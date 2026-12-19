@@ -28,7 +28,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "Which statement about `<Mip>_GetVersionInfo` is correct?"
-options = ["It is always available", "It may only be called after init", "It returns the AUTOSAR release numbers", "It may be called at any time, but exists only if `<Ma>VersionInfoApi` is on"]
+options = ["It always exists and may be called at any time, even before init", "It exists only if enabled, and may be called only after init", "It returns the AUTOSAR release numbers the module was written for", "It may be called at any time but exists only if `<Ma>VersionInfoApi` is on"]
 answer = 3
 explanation = "SWS_BSW_00164 (any time), 00051 and 00236 (pre-compile switch, default off); the structure holds vendor id, module id and SW version, not the AR release."
 source = { spec = "R19-11:SWS_BSWGeneral", section = "8.3.4" }

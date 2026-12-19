@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "Which modules may call `CanIf_Init`?"
-options = ["Any upper-layer module", "Only CanIf itself", "Only the ECU State Manager and the BSW Mode Manager", "Only the RTE"]
+options = ["Any upper layer, e.g. PduR", "CanIf itself, on first use", "Only EcuM and BswM", "Only the RTE, for the SWCs"]
 answer = 2
 explanation = "SWS_BSW_00150 restricts calls to initialization functions to EcuM and BswM, to protect the ECU against faulty initialization."
 source = { spec = "R19-11:SWS_BSWGeneral", section = "8.3.2" }
@@ -17,7 +17,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "What does `Xxx_MainFunction` do when the BSW scheduler calls it before `Xxx_Init`?"
-options = ["Reports XXX_E_UNINIT to Det", "Calls Xxx_Init itself", "Returns immediately without action and without error", "Triggers a reset"]
+options = ["Reports `XXX_E_UNINIT` to Det, then returns at once", "Calls `Xxx_Init` itself with the default configuration", "Returns at once, doing nothing and reporting no error", "Triggers a reset through EcuM because init was skipped"]
 answer = 2
 explanation = "SWS_BSW_00037: an uninitialised scheduled function returns at once without functionality and without raising errors."
 source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.11" }

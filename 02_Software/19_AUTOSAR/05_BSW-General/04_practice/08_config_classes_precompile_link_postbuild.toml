@@ -28,7 +28,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "Who selects the post-build configuration variant at startup?"
-options = ["The RTE", "Each module in its Init", "EcuM via EcuM_DeterminePbConfiguration()", "The bootloader"]
+options = ["The RTE via `Rte_Start()` at task start", "Each module itself, inside its `<Mip>_Init`", "EcuM via EcuM_DeterminePbConfiguration()", "The bootloader before starting the app"]
 answer = 2
 explanation = "SWS_BSW_00228: EcuM determines the variant and passes pointers into it to the init functions."
 source = { spec = "R19-11:SWS_BSWGeneral", section = "10.2.6" }

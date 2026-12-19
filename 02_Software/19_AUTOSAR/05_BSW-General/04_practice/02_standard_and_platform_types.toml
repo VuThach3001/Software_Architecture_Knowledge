@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "Why may `uint8_least` not be used as an API parameter type?"
-options = ["It is signed on some platforms", "Its size may differ between platforms, e.g. 32 bits on a 32-bit CPU", "It is only defined for the RTE", "MISRA forbids all typedefs in APIs"]
+options = ["It is signed on some platforms, so values can turn negative", "Its size varies by platform, e.g. 32 bits on a 32-bit CPU", "It is defined only for the RTE, not in `Platform_Types.h`", "MISRA C forbids every typedef in a module's public API"]
 answer = 1
 explanation = "`_least` types guarantee only a minimum size; the platform picks the fastest type, so they are for module-internal use such as loop counters."
 source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.18.2.1" }

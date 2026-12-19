@@ -17,7 +17,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "Why is `FUNC(rettype, memclass)` a function-like macro?"
-options = ["To allow inlining", "Because compilers differ in whether the qualifier goes before or after the return type", "To add a section pragma", "To check the return type at compile time"]
+options = ["To let `Compiler.h` mark every function for inlining", "To let `Compiler.h` put the qualifier before or after the return type", "To emit the section pragma that places the function in its memory", "To let the compiler check the return type against the declaration"]
 answer = 1
 explanation = "Some compilers want `void __far__ f()`, others `__far__ void f()`; wrapping the return type lets Compiler.h put the keyword wherever its compiler needs it."
 source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.4" }

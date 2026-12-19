@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "Which layer's implementation is microcontroller independent but ECU-hardware dependent?"
-options = ["MCAL", "ECU abstraction", "Services", "RTE"]
+options = ["Microcontroller abstraction layer", "ECU abstraction layer", "Services layer", "Runtime environment"]
 answer = 1
 explanation = "The ECU abstraction hides the board layout; its code depends on the ECU hardware, not on the microcontroller, which the MCAL hides."
 source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94ju7" }
