@@ -1,0 +1,87 @@
+note = "ecu-compiler-and-linker-n-10-reading-the-map-file"
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0073"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You need to know which archive member a variable came from. Which map do you open?"
+options = ["The relocatable map, Module Summary", "The final map, Module Summary", "The final map, Global Cross Reference", "The final map, Image Summary"]
+answer = 0
+explanation = "The absolute link has one input, `reloc_vared.elf`, so the final map's module column never names an archive member; the relocatable map does."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0074"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How do you read a region's free space in the final map?"
+options = ["Find its `.<region>_free` section in the Image Summary", "Subtract the last symbol's address from the region end", "Add the sizes of all its input sections by hand", "Read the region's line in the Module Summary"]
+answer = 0
+explanation = "Every region ends with a `_free` section that takes the remaining space, so its size is the free space."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0075"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why is the ELF (122 MB) about three times the size of the hex file (40 MB)?"
+options = ["It carries non-loaded sections such as debug information and comments", "The hex format compresses the code and data", "The ELF stores every section twice, once per load address", "The hex file only contains the RAM sections"]
+answer = 0
+explanation = "`.comment`, `.debug_info`, `.debug_str`, `.debug_line` and `.VarEd_Info` are not loaded and do not go into the hex."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0076"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`ASW2_Flash` is 768 KiB (786,432 bytes); its `_free` section is 7,776 bytes. What percentage of the block is used (one decimal)?"
+answer = 99.0
+answer_unit = "%"
+abs_tolerance = 0.1
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0077"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A symbol runs from `0x6001b628` to `0x6001b64b` (inclusive). What is its size in bytes?"
+answer = 36
+answer_unit = "bytes"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0078"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Describe how you would trace one variable from its object file to its final address and memory region in the reference package, naming the map parts you use."
+model_answer = """
+Search the symbol in the relocatable map's Module Summary: the line gives the input section (e.g. `.bss.a4..name`),
+the group it was moved into (e.g. `.bss.SWRESET.<region>_<partition>_BSS_DATA.<origin>`) and the archive member it
+came from. Then search the name in the final map's symbol list sorted numerically: start, end, size, memory region and
+output section. Check that end − start + 1 equals the size. From the names read the reset class, the region and the
+OS-Application partition.
+"""
+rubric = [
+  "Relocatable map Module Summary for origin and group",
+  "Final map symbol list for address, size, region",
+  "Size check from start and end",
+  "Interpret class, region and partition from the names",
+]
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0079"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Seven parts of the final map"
+back = "Header; Image Summary (607 output sections); Module Summary (group → output section); symbols sorted numerically; symbols sorted alphabetically; Global Cross Reference; Linker section map."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0080"
+type = "card"
+status = "draft"
+part = 4
+prompt = "GNU tools for the questions a map answers"
+back = "`size -A` / `readelf -S` (section sizes), `nm -n -S` (symbol addresses), `ld --cref` (cross reference), `ld --print-memory-usage` (region use), `bloaty` or `puncover` (what grew)."

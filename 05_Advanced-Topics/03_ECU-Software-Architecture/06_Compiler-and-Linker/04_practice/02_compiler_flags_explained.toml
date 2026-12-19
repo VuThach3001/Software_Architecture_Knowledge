@@ -1,0 +1,84 @@
+note = "ecu-compiler-and-linker-n-02-compiler-flags-explained"
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0009"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A variable with no MemMap block is compiled with the reference package's flags. Which section name does it get?"
+options = ["`.bss.a4..Name`", "`.bss`", "`.bss.Name`", "`COMMON`"]
+answer = 0
+explanation = "One section per object, the alignment added by `-split_data_sections_by_alignment`, and two dots before the symbol from `-individual_section_name_extra_dot`. `--no_commons` rules out `COMMON`."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0010"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why are unknown or malformed pragmas errors in the reference package's compile command?"
+options = ["A mistyped section pragma would silently leave objects in a default section", "Green Hills cannot compile files that contain any pragma at all", "Pragmas are forbidden by the AUTOSAR compiler abstraction", "Pragmas would otherwise slow down the compile stage noticeably"]
+answer = 0
+explanation = "Placement depends on `#pragma ghs section`; an ignored pragma would move objects without any message."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0011"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which flags make objects independent of the folder they were built in?"
+options = ["`-dbg_source_root=.` and `-remap_dwarf_path`", "`-Ogeneral` and `-Omax`", "`-keepmap` and `-mapfile_type=3`", "`-align8` and `-no_misalign_pack`"]
+answer = 0
+explanation = "Both rewrite the paths stored in the debug information relative to the workspace root."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0012"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "One compile command has 88 words; 70 are flags. The project's build parameters contribute five of them. What percentage of the flags is that, rounded to a whole number?"
+answer = 7
+answer_unit = "%"
+abs_tolerance = 0.5
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0013"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why the reference package promotes a handful of diagnostics to errors by number instead of using a general \"warnings as errors\" switch."
+model_answer = """
+The 6,551-file compile already produces about 29,800 warning lines, mostly harmless ones such as a missing newline
+or a repeated typedef. A general switch would stop every build. Promoting a few chosen diagnostics by number
+(`--diag_error=…`, one linker diagnostic as well) makes exactly the dangerous cases fatal while the noise stays a
+warning. The price is that new, unlisted warnings remain hard to see in the log.
+"""
+rubric = [
+  "Large existing warning count makes a global switch impractical",
+  "Selected diagnostics are made fatal by number",
+  "Compiler and linker diagnostics are both covered",
+  "Remaining noise hides new warnings",
+]
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0014"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Seven questions a compile command answers"
+back = "Language, target, optimisation, sections, diagnostics, debug and reproducibility, inputs and outputs (paths, dependency files)."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0015"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What do `-globalcheck` and `-argcheck` buy the reference package?"
+back = "The linker compares the declarations of a global across files; mismatched function types are reported (four \"bad argument types\" warnings in the final link)."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0016"
+type = "card"
+status = "draft"
+part = 4
+prompt = "GCC equivalents of `-individual_function_sections`, `-individual_data_sections` and `--no_commons`"
+back = "`-ffunction-sections`, `-fdata-sections`, `-fno-common`."

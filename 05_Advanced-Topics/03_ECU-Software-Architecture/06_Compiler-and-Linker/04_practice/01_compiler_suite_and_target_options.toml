@@ -1,0 +1,84 @@
+note = "ecu-compiler-and-linker-n-01-compiler-suite-and-target-options"
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which Green Hills program does the reference package's build call to compile, assemble, preprocess the linker inventories and link?"
+options = ["`ccarm`, the driver", "`elxr`, the linker", "`ax`, the archiver", "`gsrec`, the converter"]
+answer = 0
+explanation = "`ccarm` is the driver; it starts the compiler, assembler and `elxr` itself. `ax` only trims the OS archive and `gsrec` writes the hex file."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "With `-fsingle` on the Cortex-R52, how is `double` arithmetic executed?"
+options = ["By software routines from the run-time library", "By the FPU in double-precision mode", "It is rejected by the compiler as an error", "It is silently narrowed to `float` everywhere"]
+answer = 0
+explanation = "`-fsingle` declares a single-precision FPU: `float` runs in hardware, `double` through software routines."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0003"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which part of the image is not compiled through the build's own compile groups?"
+options = ["The RTA-OS kernel, built into `RTAOS.a` during `corepost`", "The reset vectors in `_out/rba_Reset_vectors.s`", "The RTE in `Rte.c`", "The OS scheduling extension in `EbOs/rba_OsArSchedExtn`"]
+answer = 0
+explanation = "The OS generator builds its 109 C files into `RTAOS.a` itself; the build only trims and links that archive."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0004"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The `<Device>` has three clusters of two Cortex-R52 cores. How many cores run code of the reference package?"
+answer = 6
+answer_unit = "cores"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0005"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why does the build write a second hex file with GNU `objcopy` when the Green Hills converter already wrote one?"
+model_answer = """
+The second file is an independent re-derivation of the same ELF by a different tool. The hex-modification tool
+compares the two and the build checks for "Two files are same". If the vendor converter dropped or shifted a
+section, or a skip option removed something it should not, the files would differ and the error would be found
+before flashing. It is a cheap diversity check on a step whose output is otherwise hard to review.
+"""
+rubric = [
+  "Same ELF converted by an independent tool",
+  "The two hex files are compared automatically",
+  "Catches converter errors or wrong skip options",
+  "Cheap check before the image reaches the post-build steps",
+]
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The four target options of the reference package's compile command"
+back = "`-cpu=cortexr52` (core), `-thumb` (instruction set), `-thumb_lib` (Thumb run-time libraries), `-fsingle` (single-precision FPU). `-DCORE_R52` is only a macro."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0007"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Five Green Hills programs in the build and their jobs"
+back = "`ccarm` driver (compile, assemble, preprocess, link), `elxr` linker, `ax` archiver, `gvared` reference editor on the relocatable ELF, `gsrec` ELF-to-hex converter."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0008"
+type = "card"
+status = "draft"
+part = 4
+prompt = "GCC spelling of `-cpu=cortexr52 -thumb` and of the Green Hills hex converter"
+back = "`-mcpu=cortex-r52 -mthumb`; hex with `objcopy -O ihex` (LLVM: `llvm-objcopy`)."
