@@ -27,7 +27,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font: 15px/1.55 var(--mono);
-  padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  /* Room for the fixed tab bar (3.5rem buttons and its border) and a margin, so it never covers the last line. */
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
 a { color: var(--accent); }
 .acc { color: var(--accent); }
