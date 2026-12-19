@@ -1,0 +1,80 @@
+note = "ecu-startup-and-shutdown-n-06-early-self-tests"
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0041"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why does boot control copy the offline memory BIST results to fixed RAM?"
+options = ["The OS reads them from there", "Its own online BISTs would overwrite them", "The debugger needs them", "NvM stores them at shutdown"]
+answer = 1
+explanation = "The source comment says the results are saved before the boot stage's online BIST; the application restores them from fixed RAM."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0042"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where is the error reaction to a failed start-up RAM test triggered?"
+options = ["Directly inside `rbf_SftyHw_MemTestRam_Strtup` when the failure is found", "In the global OS `StartupHook`, before the first task runs", "In `EcuM_AL_DriverInitOne`, via `rbf_SftyHw_MemTestRam_TrigErrReactn`", "In the boot stage, before the application is started at all"]
+answer = 2
+explanation = "The check runs early in rba_Main_Core0; the reaction waits until error handling is initialised in the init list."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0043"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does the AUTOSAR EcuM do when a module's initialisation fails during start-up?"
+options = ["It selects shutdown target OFF and switches the ECU off", "It repeats the failed init call once, then continues", "It skips StartOS and stays in the pre-OS phase", "It ignores the error; modules report and react themselves"]
+answer = 3
+explanation = "SWS_ECUStateManager 7.11.3: errors during start-up are not handled by the EcuM."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "7.11.3" }
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0044"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "About how long (in ms) does the source allow for the ABIST triggered before `EcuM_Init` to complete?"
+answer = 3.5
+answer_unit = "ms"
+abs_tolerance = 0.1
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0045"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain the pattern \"trigger early, evaluate late\" for start-up self-tests in the reference package."
+model_answer = """
+Hardware self-tests run in parallel with software, so they are started as early as possible (NBIST after the first core
+barrier, ABIST just before EcuM_Init) and their results are collected later. An error reaction needs error handling,
+sometimes an error pin, NvM and diagnostics, which only exist in the EcuM init list. So checks store their findings early
+and the reaction is triggered in DriverInitOne (TrigErrReactn, HwLogicTest_Init), which also avoids silent hangs.
+"""
+rubric = ["Tests run in parallel with start-up", "Trigger points in rba_Main_Core0", "Reaction needs error handling initialised", "Evaluation in the EcuM init list"]
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0046"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Timer-module RAM tests in the init list"
+back = "Before `rba_Gtm_Init`: pattern write/read on its variable RAM. After init: compare its code RAM with the flash copy."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0047"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does a failed BIST avoid an endless destructive reset loop?"
+back = "`rbf_SftyHw_HwLogicTest_Init` sets the error pin and resets, keeps its status in never-cleared RAM, and clears the reset request again; persistent faults end in the reset module's loop detection."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0048"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why test safety hardware at every start?"
+back = "To find latent faults in safety mechanisms (watchdog, ECC, comparators) before they are needed (ISO 26262 part 5 latent-fault metric)."

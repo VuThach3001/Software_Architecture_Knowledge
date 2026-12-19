@@ -1,0 +1,81 @@
+note = "ecu-startup-and-shutdown-n-09-startup-two-and-mode-manager"
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0065"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What is the difference between an immediate and a deferred BswM mode request port?"
+options = ["Immediate: evaluated only during BswM_Init; deferred: only during BswM_Deinit", "Immediate: rules run in the caller's context; deferred: in the next main function", "Immediate ports have no rules; deferred ports always have at least one rule", "Immediate ports serve the RTE only; deferred ports serve BSW modules only"]
+answer = 1
+explanation = "SWS_BSWModeManager 7.1.3.1."
+source = { spec = "R19-11:SWS_BSWModeManager", section = "7.1.3.1" }
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0066"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does `EcuM_StartupTwo` do on a slave core in this project?"
+options = ["Calls `BswM_Init`", "Starts the RTE", "Calls `SchM_Init` once", "Nothing at all"]
+answer = 2
+explanation = "Only the start-up core calls BswM_Init; every core calls SchM_Init, guarded by a per-core flag."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0067"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Who starts the RTE in this project?"
+options = ["An action list of the BswM rules", "`EcuM_StartupTwo` on the master", "`EcuM_Init` right before StartOS", "A process in the first init task"]
+answer = 3
+explanation = "`Rte_Start_Proc` is the sixth process of `OS_1Q1_Ini_Task`; the BswM has no RTE-start action configured."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0068"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many BswM rules are configured in this project?"
+answer = 13
+answer_unit = "rules"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0069"
+type = "written"
+status = "draft"
+part = 4
+prompt = "Compare the role of the BswM in the AUTOSAR standard with its role in the reference package."
+model_answer = """
+In the standard (EcuM-Flex) the BswM is the central mode manager: after StartPostOS it initialises the remaining BSW
+through the driver init list or rules, starts the RTE, arbitrates run requests and triggers EcuM actions such as GoDown.
+In the reference package the BswM only handles communication modes (CAN, FlexRay, LIN, diagnostic Tx), with 13 rules and
+7 ports; init is done pre-OS in the EcuM list, the RTE is started by an init-task process, and the ECU life cycle is
+system control's state machine.
+"""
+rubric = ["Standard: central mode manager after StartPostOS", "Standard: init list, RTE start, EcuM actions", "Reference: communication modes only", "Reference: life cycle in system control, init pre-OS"]
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0070"
+type = "card"
+status = "draft"
+part = 1
+prompt = "StartPostOS steps in the standard"
+back = "`SchM_Start`, `BswM_Init`, `SchM_Init`, `SchM_StartTiming` (SWS_ECUStateManager 7.3.3)."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0071"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Triggered versus conditional action lists"
+back = "Triggered: executed only when the rule result changes. Conditional: executed every time the rule is evaluated (SWS_BSWModeManager 7.2.3)."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0072"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where to look for \"go to drive / after-run / shutdown\" decisions in the reference package"
+back = "Not in the BswM: in system control's state machine `rba_SyC_States` (SysB)."
