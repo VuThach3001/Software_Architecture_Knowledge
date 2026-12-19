@@ -1,0 +1,94 @@
+note = "compilers-gcc-n-01-compile-pipeline-preprocess-to-object"
+
+[[item]]
+id = "compilers-gcc-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A function is declared in a header but defined nowhere. At which step does the build fail?"
+options = ["Preprocessing", "Compilation proper", "Assembly", "Linking"]
+answer = 3
+explanation = "Each unit compiles fine against the declaration; only the linker notices that no object defines the symbol."
+
+[[item]]
+id = "compilers-gcc-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In which step do AUTOSAR's `FUNC()` / `P2VAR()` macros and the `<Module>_MemMap.h` section pairs take effect?"
+options = ["Preprocessing", "Compilation proper", "Assembly", "Linking"]
+answer = 0
+explanation = "Both are macro and include mechanisms: the preprocessor turns them into compiler keywords and section pragmas before the compiler runs."
+
+[[item]]
+id = "compilers-gcc-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In `nm` output for an object file, what does a symbol marked `U` mean?"
+options = ["Referenced here but defined elsewhere", "Defined in an uninitialised data section", "Unused and removed", "A user-defined section"]
+answer = 0
+explanation = "`U` is an undefined reference that the linker must resolve from another object or library."
+
+[[item]]
+id = "compilers-gcc-q-0004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does an ECU build compile with one section per function and per data object? Give at least three reasons."
+model_answer = """
+With one section per object the linker can remove every function or variable that is never referenced,
+so the image only contains what is used. It can also place each object individually, following the
+linker script: code into specific flash areas, data into RAM regions per core or partition, calibration
+data into its own block. Finally the map file then reports the size and address of every single object,
+which makes memory budgets and reviews precise.
+"""
+rubric = [
+  "Unused code and data can be removed by the linker",
+  "Each object can be placed individually by the linker script",
+  "Calibration data or partition data can go to dedicated memory",
+  "The map file shows size and address per object",
+]
+
+[[item]]
+id = "compilers-gcc-q-0005"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "A full build compiles about 6,600 translation units in about 19 minutes. On average, how many units per second is that?"
+answer = 5.8
+answer_unit = "1"
+tolerance = 0.05
+explanation = "6600 / (19 × 60) ≈ 5.8 units per second — only possible because units compile independently and in parallel."
+
+[[item]]
+id = "compilers-gcc-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Translation unit"
+back = "One `.c` file plus everything its includes pull in, after preprocessing. The compiler sees exactly one at a time and turns it into one object file."
+
+[[item]]
+id = "compilers-gcc-q-0007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three things an object file holds besides machine code"
+back = "Sections (`.text`, `.rodata`, `.data`, `.bss`), a symbol table (defined and referenced symbols), relocations (places to patch with final addresses)."
+
+[[item]]
+id = "compilers-gcc-q-0008"
+type = "card"
+status = "draft"
+part = 4
+prompt = "GCC flags for one section per function and per data object, and the matching linker flag"
+back = "`-ffunction-sections -fdata-sections` when compiling, `--gc-sections` when linking."
+
+[[item]]
+id = "compilers-gcc-q-0009"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Two inputs that make the same `.c` file preprocess differently"
+back = "The include path (`-I`, which header is found first) and the predefined macros (`-D`)."

@@ -34,7 +34,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Compile pipeline preprocess to object | `01_learning/01_compile_pipeline_preprocess_to_object.md` | planned |
+| 01 | [The compile pipeline, from preprocessor to object file](01_learning/01_compile_pipeline_preprocess_to_object.md) · [practice](04_practice/01_compile_pipeline_preprocess_to_object.toml) | `01_learning/01_compile_pipeline_preprocess_to_object.md` | draft |
 | 02 | Compiler flags that matter | `01_learning/02_compiler_flags_that_matter.md` | planned |
 | 03 | Linker and linker scripts | `01_learning/03_linker_and_linker_scripts.md` | planned |
 | 04 | Object archive ELF map hex | `01_learning/04_object_archive_elf_map_hex.md` | planned |

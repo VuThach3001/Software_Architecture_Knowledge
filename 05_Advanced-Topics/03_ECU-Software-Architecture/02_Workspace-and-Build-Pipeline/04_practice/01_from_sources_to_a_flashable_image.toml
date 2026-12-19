@@ -1,0 +1,92 @@
+note = "ecu-workspace-and-build-pipeline-n-01-from-sources-to-a-flashable-image"
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which stage takes the longest in a full build of the reference package?"
+options = ["Compile", "RTE generation", "Data (descriptions to code and A2L)", "Link"]
+answer = 2
+explanation = "About 38 of 77 minutes go to the data stage; compiling takes about 19."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In which stage is the OS kernel generated?"
+options = ["configure", "rtegen", "corepost", "build.compile"]
+answer = 2
+explanation = "The OS generator runs in `corepost`, after the RTE and data stages and before compilation."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0003"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where are configuration values passed from one module's generator to another's kept?"
+options = ["`_out`", "`_fwd`", "`_bin/swb`", "`_gen/swb/module/build`"]
+answer = 1
+explanation = "Forwarded values go to `_fwd`; `_out` holds the generated configuration code and reports."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0004"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why the build generates the RTE before the OS and both before compilation."
+model_answer = """
+The RTE generator decides which runnables run in which OS task and writes the task bodies, so the OS
+has to match the RTE's task mapping; the OS kernel is generated afterwards, in corepost, most likely
+because RTE generation contributes OS objects to its input. Compilation only compiles: every generated
+source and header must exist before it starts.
+"""
+rubric = [
+  "The RTE decides runnable-to-task mapping and generates task bodies",
+  "The OS input depends on what earlier stages generate",
+  "The OS kernel is generated in corepost",
+  "All generated C must exist before compilation starts",
+]
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0005"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The data stage takes about 38 minutes of a 77-minute build. What percentage is that?"
+answer = 49
+answer_unit = "%"
+tolerance = 0.03
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The two phases of the reference package build"
+back = "1. BSW configuration process (definitions + values + build-action manifests → configuration code in `_out`, forwarded values in `_fwd`). 2. Software build (RTE, data, OS, compile, link, post-build → `_gen/swb`, `_bin/swb`)."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0007"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Build stages in order"
+back = "configure/coreproc → rtegen → data → corepost → compile → link → asap2 → exectarget → writeback."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0008"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Deliverables in `_bin/swb`"
+back = "ELF (with debug information), hex (flashing), A2L (calibration and measurement), an A2L without bypass hooks, label lists."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0009"
+type = "card"
+status = "draft"
+part = 4
+prompt = "Open-tool equivalents of the build chain"
+back = "CMake/Ninja for the sequence, Python/Jinja generators, GCC/LLVM compile and link, objcopy/srec_cat for hex and checksums, an open A2L library."
