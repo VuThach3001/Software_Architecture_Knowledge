@@ -86,7 +86,9 @@ flowchart LR
 | 8 | `exectarget` | Patch calibration data into the hex, merge hex files and add checksums, prepare bypass hooks | 7 min |
 | 9 | `writeback` | Copy results to `_bin/swb` | < 1 min |
 
-The whole run takes about 77 minutes. The compiler is not the bottleneck: the
+The action times add up to about 77 minutes, but some data-stage actions run in
+parallel, so the software build takes about 57 minutes of wall-clock time (see
+[note 04](04_build_stages_in_order.md)). The compiler is not the bottleneck: the
 **data stage** — thousands of parameter and variable descriptions validated and turned
 into code and A2L fragments — takes twice as long.
 
