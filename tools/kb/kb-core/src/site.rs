@@ -674,10 +674,13 @@ fn roadmap_page(repo: &Repo) -> String {
             escape_html(&zone.title)
         ));
         for (title, chips) in groups {
-            page.push_str(&format!(
-                "<div class=\"kb-group\"><div class=\"kb-group-title\">{}</div><div class=\"kb-chips\">\n{chips}</div></div>\n",
-                escape_html(title)
-            ));
+            // A group named like its zone (topics right under the area) shows no title of its own.
+            let heading = if title.eq_ignore_ascii_case(&zone.title) {
+                String::new()
+            } else {
+                format!("<div class=\"kb-group-title\">{}</div>", escape_html(title))
+            };
+            page.push_str(&format!("<div class=\"kb-group\">{heading}<div class=\"kb-chips\">\n{chips}</div></div>\n"));
         }
         page.push_str("</div>\n</section>\n");
     }
