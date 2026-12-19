@@ -1,0 +1,85 @@
+note = "ecu-os-and-scheduling-n-10-generated-task-bodies"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0072"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why do the `Rte_Runnable_…_Start()` and `_Return()` calls cost nothing at runtime?"
+options = ["The compiler inlines the runnable", "They are only called in debug builds of the kernel", "The OS skips them when no tracer is attached", "VFB tracing is off, so `Rte_Hook.h` defines them as empty macros"]
+answer = 3
+explanation = "`RTE_VFB_TRACE` defaults to 0; each hook expands to `((void)(0))`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0073"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where do BSW runnables such as the CAN transport layer's timing event run inside `OS_1Q1_2ms_Task`?"
+options = ["Before `Asw_Enter`, after the message receive", "Inside the extension's task end hook", "After `Asw_Exit`, before the message send", "In a separate BSW task with its own priority"]
+answer = 2
+explanation = "The application part is framed by `Asw_Enter`/`Asw_Exit`; BSW follows, so it keeps running when the application part is disabled."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0074"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which call is the very last statement of a typical generated task body?"
+options = ["`Rte_Task_Terminate(<task>)`", "`TerminateTask()`", "`<task>_TaskEndHook()`", "`Asw_Exit()`"]
+answer = 1
+explanation = "Order at the end: flush, `Rte_Task_Terminate`, end hook, then `TerminateTask()` or `ChainTask()`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0075"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many runnable calls does `OS_1Q1_1ms_Task.c` contain?"
+answer = 96
+answer_unit = "1"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0076"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Frame of a generated task body"
+back = "Start hook → dispatch → implicit buffers → sample-time push → message receive → Asw_Enter → application → Asw_Exit → BSW → message send → sample-time pop → flush → Rte_Task_Terminate → end hook → TerminateTask/ChainTask."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0077"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why receive at the start and send at the end of a task?"
+back = "All runnables of the task see one consistent snapshot of cross-task data; results become visible to others only when the task finishes."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0078"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who owns what in a task body"
+back = "RTE generator: body, buffers, tracing hooks. Scheduling extension: start/end hooks, Asw_Enter/Exit, raster counters. ESC: sample-time push/pop. Multicore framework: message receive/send. OS: TerminateTask/ChainTask."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0079"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A runnable in `OS_1Q1_2ms_Task` reads a signal written by a runnable in `OS_1Q1_1ms_Task`. Using the task frame, explain how old the value can be."
+model_answer = """
+The 2 ms task copies data in at its start. The value it sees is what the 1 ms task published at its own end,
+i.e. the last completed 1 ms activation before the 2 ms task started. Since the 1 ms task has higher priority and
+starts at the same expiry point, it usually finishes first, so the value is from the same millisecond; if the 2 ms
+task is preempted later, it still uses its start snapshot, so the value can be up to about 2 ms old by the time the
+runnable uses it.
+"""
+rubric = [
+  "Copy-in at task start",
+  "Producer publishes at its task end",
+  "Priority order at the same expiry point",
+  "Snapshot can age while the task runs",
+]

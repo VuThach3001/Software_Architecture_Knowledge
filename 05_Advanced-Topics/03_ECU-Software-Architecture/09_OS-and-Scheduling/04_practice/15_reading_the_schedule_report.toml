@@ -1,0 +1,86 @@
+note = "ecu-os-and-scheduling-n-15-reading-the-schedule-report"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0113"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which report table best reveals a runnable that was renamed and silently stopped running?"
+options = ["Processes used in one or more tasks", "List of configured software tasks", "Undefined AUTOSAR events", "TaskEndHook scheduling"]
+answer = 2
+explanation = "The schedule file still names the old event, which no component defines any more."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0114"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In the task list, what does the schedule value `OS_RES_COOP_ASW0` for `OS_0Q1_100ms_Task` mean?"
+options = ["It is scheduled by a schedule table named ASW0", "It shares an internal resource with slow core-0 tasks", "It runs on core 0 only during a cooperative mode", "It is non-preemptive towards every other task"]
+answer = 1
+explanation = "Tasks holding the same internal resource do not preempt each other; higher-priority tasks outside the group still do."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0115"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What is the reduced schedule file?"
+options = ["The schedule as actually built, after unrequired entries are filtered out", "A shortened schedule for the calibration wake-up mode", "A diff between two builds", "The schedule file without comments"]
+answer = 0
+explanation = "Same tasks and ISRs, but 4,320 processes and 526 events instead of 5,529 and 556."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0116"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many legacy processes does the report list as running in exactly one task?"
+answer = 4070
+answer_unit = "1"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0117"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Four parts of the scheduling report"
+back = "Extension general (parameters) · OS with extended configuration (tasks, ISRs) · AUTOSAR support (trigger sources, release triggers, hook scheduling) · Scheduling report (process use, unrequired, events, undefined, ISR entities, bypassed, duplicates)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0118"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Event types in the task list"
+back = "`I` init · `T` timed · `BG` background · `ETO` external trigger occurred (e.g. engine-synchronous tasks, cycle `SYNC`)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0119"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three scheduling reports per build"
+back = "`_out/rba_OsArSchedExtn_Report.html`, `_out/rba_OsArSchedExtn_TISched_Reduced.txt`, `_out/rba_OsMeasmt_report.txt` (monitored tasks and ISRs)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0120"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe a short review routine, using the reports, after someone changed the schedule file."
+model_answer = """
+Build, then compare the new report with the previous one: check the undefined-events, unrequired-processes,
+duplicate and bypass tables for new entries; look up every changed process in the process-use table to confirm the
+task count and rasters; verify priorities, cycles and chains of any touched task in the task list; read the reduced
+schedule for the changed task to confirm the order; and confirm the task is in the measurement report so its
+response time is monitored.
+"""
+rubric = [
+  "Diff the problem tables",
+  "Check process use and rasters",
+  "Check task list attributes",
+  "Confirm order in reduced schedule",
+  "Confirm monitoring coverage",
+]

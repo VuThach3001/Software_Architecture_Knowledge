@@ -1,0 +1,85 @@
+note = "ecu-os-and-scheduling-n-06-target-port-layer"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0041"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What do the target-port folders `rba_Os<Device>R52GHS` and `rba_Os<Device>M4GHS` contain?"
+options = ["Precompiled kernel libraries for the port", "Assembler start-up code for each core", "Scripts that start the OS generator or GUI, plus metadata", "Hardware-counter drivers for the timers"]
+answer = 2
+explanation = "No C at all: two batch scripts and a MetaInfo file per port. Port code is generated in `corepost`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0042"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "After a hardware-counter compare match, which call tells RTA-OS that time has advanced?"
+options = ["`IncrementCounter()`", "`Os_AdvanceCounter_<Counter>()`", "`Os_Cbk_Set_<Counter>()`", "`ActivateTask()`"]
+answer = 1
+explanation = "The counter ISR calls `Os_AdvanceCounter_<Counter>()`; the kernel then processes expiries and calls `Os_Cbk_Set_<Counter>()` for the next match."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0043"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why must category 1 ISRs have a higher priority than category 2 ISRs?"
+options = ["The OS locks category 2 levels; cat 1 must be higher", "Category 1 ISRs are always processor traps", "The compiler requires a fixed interrupt order", "Category 2 ISRs always run on another core"]
+answer = 0
+explanation = "The OS masks up to the highest category 2 level in its critical sections; category 1 handlers above that level stay responsive but must not use OS services."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0044"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Hardware-counter callbacks in `rba_OsShell_Driver_Arm.c`"
+back = "`Os_Cbk_Set_<C>` (program next match), `Os_Cbk_Now_<C>` (read timer), `Os_Cbk_State_<C>` (pending match?), `Os_Cbk_Cancel_<C>` (disable); ISR calls `Os_AdvanceCounter_<C>()`; `Os_Cbk_GetStopwatch` gives the metering time base."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0045"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Interrupt priority bands"
+back = "32: category 1 trap handlers per core · 31: one category 1 external interrupt · 30: per-core cross-core ISR · 1–29: category 2 device ISRs (timer ISRs at 3)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0046"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Chain of the monitoring alarm"
+back = "External watchdog driver → SetRelAlarm(`OS_Mo_Alarm`) → AlarmTimer compare → `OS_rba_OsShell_AlarmTimer_ISR` → `Os_AdvanceCounter_AlarmTimer` → alarm activates `OS_0C1_Mo_Task` (prio 13) → task re-arms the alarm."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0047"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Compare a hardware counter with a 1 ms tick ISR driving a software counter. Why does the reference package use hardware counters with 1 ns ticks?"
+model_answer = """
+A tick ISR interrupts every core period even when nothing is due, and its resolution is the tick (1 ms). A
+hardware counter lets the OS program the compare register for the next due expiry only, so interrupts happen
+only when something must run, and offsets can be finer than the tick (2.5 ms, 50 µs start delay). With 1 ns
+ticks offsets are written directly in nanoseconds. The cost is a driver with set/now/state/cancel callbacks.
+"""
+rubric = [
+  "Tick ISR fires periodically even when idle",
+  "Hardware counter interrupts only at due expiries",
+  "Finer offsets possible (2.5 ms, 50 µs)",
+  "Needs driver callbacks",
+]
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0121"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`SystemTimer` counts 1 ns ticks. How many ticks is the 50 µs delay used when the drive schedule table is started?"
+answer = 50000
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "50 µs / 1 ns = 50,000; the code divides 50,000 ns by the tick duration."
