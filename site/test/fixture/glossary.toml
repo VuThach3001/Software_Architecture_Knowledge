@@ -1,0 +1,11 @@
+[[term]]
+abbr = "OS"
+meaning = "Operating System"
+explain = "Schedules tasks and interrupts from a static configuration."
+topic = "atlas-system-services"
+
+[[term]]
+abbr = "BSW"
+meaning = "Basic Software"
+explain = "The AUTOSAR layers below the RTE."
+topic = "make-cmake"

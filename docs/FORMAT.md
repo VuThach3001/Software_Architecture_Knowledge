@@ -25,7 +25,8 @@ site and pick each day's practice. This page is the reference for all of them;
 - **Unknown keys** in any TOML file are an **error**, so a typo cannot hide a field.
 - **Own words only.** No source code, configuration or specification text is copied.
   A code fence longer than 15 lines in a Markdown file of the areas is a **warning**:
-  examples are short and self-written.
+  examples are short and self-written. Mermaid diagrams are not counted (see
+  [Diagrams and images](#diagrams-and-images)); they are scanned like any other text.
 - **Nothing is deleted.** A note or item that is no longer wanted gets
   `status: retired` and keeps its id, so ids are never reused.
 - **Ids** are lower case: letters, digits and `-`, unique in the whole repository (**error**).
@@ -46,6 +47,7 @@ it never renames or moves one. Every folder has a `README.md`.
   README.md                      Overview, Learning Resources, Key Concepts, Notes,
                                  In the Reference Package, Practice, Code Examples
   01_learning/NN_snake_case.md   Cornell notes
+  01_learning/assets/            the notes' own images (NN_stem-name.svg, .png, .gif)
   02_example/                    self-written example code
   03_resources/                  links and citations
   04_practice/NN_snake_case.toml practice for the note of the same stem
@@ -224,6 +226,69 @@ What an alternative toolchain uses for the same job.
 - `kb new <topic id> <NN_stem> [--title …] [--kind …] [--spec R19-11:SWS_OS:7.3]… [--code EbOs/<path>]…`
   writes a draft note and its practice file; without `--spec` and `--code` it cites the
   topic's `spec` and `packages`.
+
+## Diagrams and images
+
+A note shows its idea in a picture where one helps: a flow or an architecture note
+opens part 1 or part 2 with a diagram before the prose. Every diagram and image is
+drawn for this repository. A figure of an AUTOSAR specification or of the reference
+package's documents is never copied, traced or screenshotted; draw your own after
+reading it, and cite the source in the front matter.
+
+- **Mermaid** first: a ```` ```mermaid ```` block renders on GitHub and on the site,
+  in the site's light or dark theme (a click enlarges it). Pick the type by what it
+  shows:
+
+  | Shows | Mermaid type |
+  | --- | --- |
+  | Structure: layers, modules, dependencies | `flowchart` (`LR` or `TB`) |
+  | Calls between modules over time | `sequenceDiagram` (timing in `Note` lines) |
+  | Modes and transitions (ECU states, NM, the OS) | `stateDiagram-v2` |
+  | Build steps and start-up order over time | `gantt` |
+
+  One idea per diagram; a diagram that needs a legend is two diagrams. Mermaid blocks
+  are not counted by the 15-line code rule, and are scanned for forbidden words.
+
+```mermaid
+sequenceDiagram
+  participant App as SWC
+  participant Rte as RTE
+  participant Com as Com
+  App->>Rte: Rte_Write_Speed(value)
+  Rte->>Com: Com_SendSignal(id, &value)
+  Note over Com: sent with the next period of its I-PDU
+```
+
+- **Images** are files of the topic's `01_learning/assets/`, named
+  `<NN_stem>-<name>.svg` (or `.png`, `.gif`), and linked relatively:
+  `![Alt text](assets/01_compile_pipeline-stages.svg)`. Prefer SVG written as text;
+  an animated SVG is the "gif" of this repository (keep loops short, honour
+  `prefers-reduced-motion`, and make the first frame meaningful as a still). An image
+  that does not exist is an **error**; one outside `assets/` or on the web is an
+  **error**; a name that does not start with the note's stem, or a kind other than SVG,
+  PNG or GIF, is a **warning**; a file over 2 MB is a **warning**. SVG files are text and
+  are scanned for forbidden words and secrets like every other file. `kb build` copies the
+  images a published note shows beside its page.
+- **Every image has alt text** (between the brackets) and a caption line under it, in
+  italics, one or two sentences saying what to see.
+- **Callouts** are GitHub alerts, used sparingly and a few lines long: `> [!NOTE]`,
+  `> [!TIP]` and `> [!WARNING]` (`[!IMPORTANT]` and `[!CAUTION]` also work). The site
+  shows them as coloured boxes in every theme. The alert's lines all start with `>`.
+- **Folded detail** goes in `<details>`: derivations, long tables, deep dives the page
+  can do without. Leave a blank line after `<summary>…</summary>` and before
+  `</details>`, so the Markdown inside is read, on GitHub and on the site alike.
+
+```md
+> [!WARNING]
+> `Rte_Write` only queues the value: Com sends it with its I-PDU's next period.
+
+<details>
+<summary>The timing in detail</summary>
+
+Own words, a table or a derivation.
+
+</details>
+```
 
 ## Practice: `04_practice/NN_snake_case.toml`
 

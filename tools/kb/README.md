@@ -13,6 +13,7 @@ practice. CI runs `kb check` on every push and pull request
 | `kb index [--check]` | Rewrites the topic index of the root README between `<!-- index:start … -->` and `<!-- index:end -->` from `roadmap.toml`. `--check` writes nothing and exits with 1 when it is out of date. |
 | `kb stats` | Planned notes, notes and items per topic, by status and by type, and the glossary's cards. |
 | `kb today [--date <day>] [--events <file>] [--json]` | Today's practice from the reviewed items and the glossary cards: due reviews first, then new items, in about 35 minutes. `--events` reads the review history exported from the study site. See "The scheduler" below. |
+| `kb build [--site <folder>] [--sources-only] [--drafts]` | Builds the study site into `site/book` (see "The study site" below). Refuses to build when `kb check` finds an error or when there is no forbidden word to scan for. |
 | `kb scan [--dry-run]` | With `local.toml`: counts the files of each package of the reference package by kind and its module folders, and writes them into `architecture.toml` (only the `files` and `modules` lines). Masked names are looked up with the word of `privacy.toml` `[mask]`; every name it prints is masked. Never runs in CI. |
 
 `kb` finds the repo by looking for `roadmap.toml` in the current folder and the
@@ -59,6 +60,54 @@ runs the same code, built for WebAssembly, so the phone and the desktop agree.
 gives the same plan as the native build (`kb-sched/test/wasm.mjs` against
 `test/expected.json`).
 
+## The study site
+
+`kb build` turns the repo into a static site with [mdBook](https://rust-lang.github.io/mdBook/)
+and mdbook-katex. The site is never deployed: CI
+([site.yml](../../.github/workflows/site.yml)) uploads it as the workflow artifact
+`site` (and `site-drafts` with the drafts), to download and open locally.
+
+- **Pages.** A home page (links, counts, the topics with notes); the roadmap (every
+  topic by zone and group, coloured by priority, with its count of notes); the package
+  atlas (`architecture.toml`, a table per cluster); the glossary; a page per topic
+  (its notes as a path, the planned notes not written yet, the topics inside it, then
+  its README); and each reviewed note. Folders are titles in the menu, not pages.
+- **Notes.** A note page drops `# Cornell Notes` and `## Topic:`, takes the note's
+  title as its H1, and moves every other heading one level up, so `### Cue Column`,
+  the `####` parts and `### Summary Section` become H2, H3 and H2. The site's script
+  (`site/static/study.js`) opens a note step by step: the cue column, each part, the
+  summary. The sources follow at the end; with `local.toml` they link to the AUTOSAR
+  PDF and to the reference package folder on this machine (VS Code), and such a build
+  is for this machine only.
+- **Links.** Links to web pages, anchors and other published notes of the topic stay;
+  every other link (resources, other folders, files) becomes its text, so nothing of
+  the repo is copied in. mdBook's `{{#include}}` and the like are escaped.
+- **Diagrams and images.** A ```` ```mermaid ```` block is drawn in the browser by
+  `site/static/mermaid-init.js` with Mermaid, which `kb build` copies from
+  `site/node_modules/mermaid/dist/mermaid.min.js` (`npm ci` in `site/`, pinned by
+  `site/package.json` and its lock file; never a CDN). Without it the block stays code.
+  The images a published note shows (`01_learning/assets/`) are copied beside its page,
+  and SVGs are audited like pages. GitHub alerts (`> [!NOTE]`, `> [!TIP]`,
+  `> [!WARNING]` …) become `div.kb-callout` boxes; `<details>` blocks pass as they are.
+- **Today page.** `practice/questions.json` holds the reviewed items and a card per
+  glossary term; the page plans with the scheduler built for WebAssembly
+  (`sched.js` and `kb_sched.wasm`, which CI copies into `site/static/practice/`).
+  Progress stays on the device; it can be exported for `kb today --events`.
+- **Audit.** The pages kb writes, and then every page, script and data file of the
+  output, are scanned for the forbidden words and secret patterns (local links taken
+  out first); the output may hold only web files. A problem stops the build.
+- **`--drafts`.** Draft notes and draft or flagged items are built too, each marked
+  "(draft)", with a notice on top of each draft note. It needs its own `--site`
+  folder (a copy of `site/` without `src/` and `book/`).
+
+To build it here: install mdBook 0.5.4 and mdbook-katex 0.10.0, run `npm ci` in
+`site/` (the first time, `npm install` writes `site/package-lock.json`: commit it), put KaTeX's
+`katex.min.css`, `katex.min.js` and `fonts/*.woff2` in `site/static/katex/`, build the
+scheduler for WebAssembly into `site/static/practice/` (the steps are in site.yml),
+then run `kb build` and open `site/book/index.html`, or serve `site/book` with any
+static server so the Today page can load its files. The site's own tests are in
+[site/test](../../site/test/README.md).
+
 ## Build and run
 
 This tool is built and tested on a machine with Rust and in CI; it needs Rust 1.88 or
@@ -84,6 +133,7 @@ On Windows without the Visual Studio C++ build tools, use the GNU toolchain
 | `kb-core/src/index.rs` | `kb index`: the README topic index |
 | `kb-core/src/scan.rs` | `kb scan`: file counts of the reference package |
 | `kb-core/src/stats.rs`, `scaffold.rs` | `kb stats`, `kb new` |
+| `kb-core/src/site.rs` | `kb build`: the pages, the practice items of the site, the audits |
 | `kb-core/src/practice.rs` | Reviewed items, glossary cards and units for the scheduler |
 | `kb-sched/src/` | The scheduler: `fsrs.rs` (FSRS-5), `lib.rs` (the plan), `date.rs`, `wasm.rs` (the WebAssembly interface) |
 | `kb-core/src/tests.rs` | Tests on a small repo written into a temporary folder, plus a test that every example in FORMAT.md parses |

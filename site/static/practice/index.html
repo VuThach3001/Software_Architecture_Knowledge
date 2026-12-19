@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today&#39;s practice · Embedded and AUTOSAR Architecture Knowledge</title>
+<meta name="theme-color" content="#050505">
+<script>
+  // The colour theme chosen on this device (../themes.js), before drawing.
+  try {
+    var kbTheme = localStorage.getItem("kb-theme");
+    if (kbTheme) document.documentElement.setAttribute("data-kb-theme", kbTheme);
+    if (localStorage.getItem("kb-font") === "mono") document.documentElement.setAttribute("data-kb-font", "mono");
+  } catch (e) {}
+</script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="practice.css">
+</head>
+<body>
+<header>
+  <a href="../index.html" class="back">[&lt;] notes</a>
+  <h1><span class="acc">kb@study</span>:~$ today</h1>
+</header>
+
+<main>
+  <section id="today" class="view">
+    <div id="card"></div>
+    <p id="summary" class="summary">Loading…</p>
+  </section>
+
+  <section id="errors" class="view" hidden>
+    <h2>Mistakes</h2>
+    <p class="hint">Wrong answers and items rated "Again", newest first. Read the item&#39;s note again before the next session.</p>
+    <ol id="error-list" class="log"></ol>
+    <h2>Reported items</h2>
+    <p class="hint">These items are no longer shown in practice (on every device, with sync on). Export the data to fix them in the repository.</p>
+    <ol id="flag-list" class="log"></ol>
+  </section>
+
+  <section id="settings" class="view" hidden>
+    <h2>Topics</h2>
+    <p class="hint">Weight 0 pauses a topic. A target date is kept on this device only: in the 21 days before it, the topic comes first, and no review is put after it.</p>
+    <table id="unit-table"><thead><tr><th>Topic</th><th>Weight</th><th>Target date</th></tr></thead><tbody></tbody></table>
+
+    <h2>Look</h2>
+    <label>Colours <select id="cfg-theme"></select></label>
+    <label>Font <select id="cfg-font"></select></label>
+    <p class="hint">Chosen per device; the note pages use the same (the brush button in their top bar).</p>
+
+    <h2>Each day</h2>
+    <label>Minutes of practice <input id="cfg-minutes" type="number" min="5" max="180" step="5"></label>
+    <label>New items at most <input id="cfg-new" type="number" min="0" max="100" step="1"></label>
+    <label>Written answers at most <input id="cfg-written" type="number" min="0" max="10" step="1"></label>
+    <p class="hint">A written answer counts 15 minutes, a numeric one 3, a multiple-choice one 1 and a card half a minute.</p>
+
+    <h2>Sync</h2>
+    <p class="hint">To keep the same progress on a phone and a computer: enter the sync Worker&#39;s address and its key on each device. The key is kept on this device only. Offline, progress is saved here and sent the next time.</p>
+    <label>Address <input id="sync-url" type="url" placeholder="https://kb-sync….workers.dev" autocomplete="off"></label>
+    <label>Key <input id="sync-key" type="password" autocomplete="off"></label>
+    <p>
+      <button type="button" id="sync-on" class="primary">Save and sync</button>
+      <button type="button" id="sync-off" hidden>Turn sync off</button>
+    </p>
+    <p id="sync-status" class="hint"></p>
+
+    <h2>Data</h2>
+    <p class="hint">Export the progress to a file now and then, to keep it or to move it to a device without sync (an import merges with what is here, the settings included).</p>
+    <p>
+      <button type="button" id="export">Export data</button>
+      <label class="file">Import data <input id="import" type="file" accept="application/json,.json"></label>
+    </p>
+    <p id="data-status" class="hint"></p>
+    <p id="build" class="hint"></p>
+  </section>
+</main>
+
+<nav>
+  <button type="button" data-view="today" aria-current="page">Today</button>
+  <button type="button" data-view="errors">Mistakes</button>
+  <button type="button" data-view="settings">Settings</button>
+</nav>
+
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../themes.js"></script>
+<script type="module" src="practice.js"></script>
+</body>
+</html>

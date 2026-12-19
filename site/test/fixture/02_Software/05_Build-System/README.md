@@ -1,0 +1,3 @@
+# Folder
+
+A group folder.

@@ -9,6 +9,7 @@ pub mod practice;
 pub mod repo;
 pub mod scaffold;
 pub mod scan;
+pub mod site;
 pub mod stats;
 pub mod text;
 

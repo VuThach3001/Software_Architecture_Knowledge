@@ -6,7 +6,7 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use kb_core::scaffold::{self, NewNote};
-use kb_core::{Repo, find_root, index, kb_sched, practice, scan, stats};
+use kb_core::{Repo, find_root, index, kb_sched, practice, scan, site, stats};
 
 #[derive(Parser)]
 #[command(name = "kb", version, about = "Check, start and summarise the knowledge files of this repo (see docs/FORMAT.md)")]
@@ -60,6 +60,21 @@ enum Command {
         /// Print the plan as JSON.
         #[arg(long)]
         json: bool,
+    },
+    /// Build the study site into site/book: the roadmap, the atlas, the
+    /// glossary, a page per topic and its reviewed notes, through mdBook, plus
+    /// the files that make it an app. It is a CI artifact, never deployed.
+    Build {
+        /// The site folder with book.toml [default: site/ in the repo].
+        #[arg(long, value_name = "FOLDER")]
+        site: Option<PathBuf>,
+        /// Only write the mdBook sources into site/src; do not run mdBook.
+        #[arg(long)]
+        sources_only: bool,
+        /// A preview with the drafts: draft notes and items too, each marked
+        /// as a draft. Give it its own --site folder.
+        #[arg(long)]
+        drafts: bool,
     },
     /// Rewrite the topic index of README.md (between its markers) from roadmap.toml.
     Index {
@@ -187,6 +202,32 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             println!("Due in the next 7 days: {}", forecast.join(" "));
             for note in &plan.notes {
                 eprintln!("kb: note: {note}");
+            }
+            Ok(ExitCode::SUCCESS)
+        }
+        Command::Build { site: folder, sources_only, drafts } => {
+            let report = kb_core::check(&repo);
+            if report.errors() > 0 {
+                return Err(format!("kb check finds {} errors; fix them before building the site", report.errors()));
+            }
+            let mut draft_notes = 0;
+            if drafts {
+                if folder.is_none() {
+                    return Err("kb build --drafts needs its own --site folder, apart from the site without drafts".into());
+                }
+                let (notes, items) = site::show_drafts(&mut repo);
+                draft_notes = notes;
+                println!("kb build: a preview with {notes} draft notes and {items} draft items, each marked as a draft");
+            }
+            let folder = folder.unwrap_or_else(|| root.join(site::SITE_DIR));
+            let notes = site::write_sources(&repo, &folder)?;
+            // In a preview the drafts are counted with the notes: say how many.
+            let written = if drafts { format!("{notes} notes ({draft_notes} drafts)") } else { format!("{notes} reviewed notes") };
+            println!("kb build: {} topics and {written} written for {}", repo.topics.len(), folder.display());
+            if !sources_only {
+                site::run_mdbook(&folder)?;
+                let files = site::finish(&repo, &folder)?;
+                println!("kb build: {files} files built, checked for forbidden words, secrets and file types");
             }
             Ok(ExitCode::SUCCESS)
         }
