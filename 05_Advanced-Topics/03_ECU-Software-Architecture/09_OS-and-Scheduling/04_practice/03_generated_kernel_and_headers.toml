@@ -1,0 +1,85 @@
+note = "ecu-os-and-scheduling-n-03-generated-kernel-and-headers"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0017"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which file does the OS generator read as its configuration input?"
+options = ["`Conf/EbOs/Os/Os_EcucValues.arxml` as edited by hand", "The schedule specification file `.tisched` directly", "The scheduling extension's OS export, copied to `os_postproc`", "`Os_Cfg.h` left over from the previous build"]
+answer = 2
+explanation = "The post-process script copies `rba_OsArSchedExtn_OsConfigExport_EcucValues.arxml` (and the EcuC export) into the generator's project folder."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does the link of the reference package take from the OS generator?"
+options = ["Only the assembler files", "The library `RTAOS.a`", "Only `Os_Cfg.c`", "All 109 C files, compiled in the data stage"]
+answer = 1
+explanation = "The corepost link list names only the library; the OS tool compiles the kernel itself."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0019"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why is nearly every OS service in its own C file?"
+options = ["So that unused services are not linked", "Because the compiler cannot handle large files", "To allow one file per core", "Because AUTOSAR requires it"]
+answer = 0
+explanation = "With one object per service, a static library contributes only what the application calls."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0020"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Outputs of the OS generation in `corepost`"
+back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `rba_OsShell_Cfg.h` from the post-process) in `includes/corepost`; 109 C and 7 assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_log`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0021"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Steps of `rba_OsArSchedExtn_PostProcess.pl`"
+back = "Read the AutoConf post-process data → write `rba_OsShell_Cfg.h` → copy OS and EcuC exports to `os_postproc` → write the options file → call `rtaosgen`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`OS_NUM_*` values in `Os_Cfg.h`"
+back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks, 13 trusted functions."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0023"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`Os_Cfg.h` counts 55 ISRs although 80 are configured. How many ISRs are not counted?"
+answer = 25
+answer_unit = "1"
+abs_tolerance = 0
+explanation = "The 25 category 1 ISRs (traps and one external interrupt) bypass the OS and are not counted."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0024"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A colleague wants to fix a bug by editing `src_files/corepost/ActivateTask.c`. Explain why that does not work and what to do instead."
+model_answer = """
+The file is regenerated in every build, so the edit is lost; moreover the link takes the library RTAOS.a that
+the OS tool compiles itself, so the edited source is not even what ends up in the image. A behaviour change
+must come from the OS configuration (or the shell configuration, or a tool/port update), followed by a rebuild;
+a real kernel bug is reported to the OS vendor.
+"""
+rubric = [
+  "Generated files are overwritten in every build",
+  "The link uses the library built by the OS tool",
+  "Change configuration and rebuild instead",
+  "Kernel bugs go to the vendor or a tool update",
+]

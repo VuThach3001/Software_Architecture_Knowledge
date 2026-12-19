@@ -1,0 +1,85 @@
+note = "ecu-os-and-scheduling-n-13-init-shutdown-and-special-tasks"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0097"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What starts `OS_Drv_Timetable` in normal operation?"
+options = ["Autostart in `OS_POWERTRAIN_OPERATION`", "The ECU state manager after `StartOS`", "The end hook of `OS_0C1_IniEnd_Task`, 50 µs later", "The first 1 ms task"]
+answer = 2
+explanation = "`rba_OsShell_LastIniEndTaskProc` calls `StartScheduleTableRel` as the last init step; no table autostarts."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0098"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why can the init steps on different cores never overlap?"
+options = ["They share a spinlock", "Each init task ends with `ChainTask` to the next one", "They all run on core 0", "They have strictly falling priorities"]
+answer = 1
+explanation = "The init chain hops core 1 → 0 → 2 → 0 → 5 → 1 → 0 by `ChainTask`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0099"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How does the reference package shut the OS down?"
+options = ["Shutdown tasks on every core, sync points, then switch-off", "`ShutdownAllCores` called from the ECU state manager", "`ShutdownOS` called on each core in turn by EcuM", "Stopping the system timer so no task runs again"]
+answer = 0
+explanation = "`ShutdownHook` is only a stub; the shell runs its own sequence and starts `OS_Shutdown_Timetable`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0100"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many tasks does the calibration wake-up 10 ms chain visit per cycle?"
+answer = 12
+answer_unit = "1"
+abs_tolerance = 0
+explanation = "One per OS-Application: 0Q1, 0C1, 1C1, 1Q1, 2C1, 2Q1, 3C1, 3Q1, 4A1, 4Q1, 5A1, 5Q1."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0101"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Pre-drive → drive switch"
+back = "`OS_ReIniModeM_Task` (prio 0): application off → wait until no core is inside `Asw_Enter`/`Asw_Exit` → run non-preemptive `OS_2Q1_IniDrv_Task` → application on → hook."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0102"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Background tasks"
+back = "Basic tasks at priority 0, one per QM application plus one on core 1's safety app; re-activated by `rba_OsShell_TriggerBg_Proc` in `OS_5Q1_1ms_Task` when `SUSPENDED`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0103"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Event-activated tasks"
+back = "`OS_Event_Task_SFD` (RTE mode switches, prio 7, non-preemptive) · `OS_5Q1_OI_Task` (RTE data writes, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0104"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why does the shutdown sequence give the shutdown tasks priority 20 instead of terminating the other tasks?"
+model_answer = """
+AUTOSAR OS has no service to terminate another task. Activating a task with priority above every raster stops all
+lower work on that core at its current point, so nothing new runs and no core races ahead. The cores then meet at
+synchronisation points before the schedule table is replaced. The consequence is that interrupted tasks never
+finish, so any work that must complete has to be done inside the shutdown tasks or the shutdown table.
+"""
+rubric = [
+  "No OS service to kill another task",
+  "Highest-priority task stalls lower work",
+  "Synchronisation points across cores",
+  "Interrupted work does not complete",
+]

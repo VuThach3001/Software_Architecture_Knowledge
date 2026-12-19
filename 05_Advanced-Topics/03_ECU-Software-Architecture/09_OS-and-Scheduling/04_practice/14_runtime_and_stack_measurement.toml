@@ -1,0 +1,84 @@
+note = "ecu-os-and-scheduling-n-14-runtime-and-stack-measurement"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0105"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How does `rba_OsMeasmt_TaskRespTime_Mon` compute a task's response time?"
+options = ["Sum of the task's execution slices", "Time between `Os_Cbk_TaskStart` and `Os_Cbk_TaskEnd`", "Stopwatch now minus the kernel's activation time of the task", "Schedule-table offset minus task end"]
+answer = 2
+explanation = "It reads `Os_GetTaskActivationTime` and `Os_Cbk_GetStopwatch` at the task end, so preemption is included."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0106"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which AUTOSAR OS feature is unavailable because the reference package uses scalability class 3?"
+options = ["Memory protection", "Timing protection", "Schedule tables", "OS-Applications"]
+answer = 1
+explanation = "Timing protection belongs to classes 2 and 4; SC3 adds memory protection only."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0107"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where are lifetime maxima of response time and core load kept across power cycles?"
+options = ["In NvM blocks updated when a new maximum appears", "In the trace buffer", "In the kernel's stack-usage tables", "In the schedule report"]
+answer = 0
+explanation = "Both monitors mark their NvM RAM block as changed when the lifetime maximum grows."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0108"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many stacks does the multi-stack trace watch on this six-core ECU?"
+answer = 12
+answer_unit = "1"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0109"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three runtime measurements"
+back = "Response time per task (end-hook monitor, NvM lifetime max) · core load per core (tracer-based, Dem threshold) · stack watermarks per core (key-word markers, Dem threshold)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0110"
+type = "card"
+status = "draft"
+part = 2
+prompt = "OS trace callbacks implemented by the measurement module"
+back = "`Os_Cbk_TaskActivated`, `Os_Cbk_TaskStart`, `Os_Cbk_TaskEnd`, `Os_Cbk_ISRStart`, `Os_Cbk_ISREnd`, cross-core ISR start/end — feed the timing tracer; empty when tracing is off."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0111"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Stack monitoring vs stack watermarks"
+back = "OS stack monitoring (SWS_OS 7.5) checks at each context switch and reacts to overflow; watermarks only show the deepest use so far and warn via Dem before overflow."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0112"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why is a response-time monitor at the task end not enough to detect all timing problems?"
+model_answer = """
+It produces a sample only when the task finishes. A task that hangs, is starved by higher priorities, or whose
+activation was rejected because it was still running yields no sample, so the maximum looks fine. It must be paired
+with run counters (raster counters) or a watchdog that notices missing runs, and with core-load monitoring that shows
+overload trends before deadlines are missed.
+"""
+rubric = [
+  "Sample only on completion",
+  "Lost activations and hangs are invisible",
+  "Pair with run counters or watchdog",
+  "Core load as trend indicator",
+]

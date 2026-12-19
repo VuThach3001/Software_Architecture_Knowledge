@@ -1,0 +1,85 @@
+note = "ecu-os-and-scheduling-n-08-schedule-specification-file"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0056"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which information does the schedule specification file NOT contain?"
+options = ["The order of calls in a task", "Which ISR calls which process", "RTE events placed in a task", "Task priorities and periods"]
+answer = 3
+explanation = "Priorities, periods, cores and schedule tables stay in the OS values; the file holds only call lists."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0057"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does an `Event <component> :: <event>` line stand for?"
+options = ["An OS event that the task waits for with `WaitEvent`", "A diagnostic event reported to the Dem module", "An RTE event whose runnable is called at that position", "An expiry point of a schedule table in the OS values"]
+answer = 2
+explanation = "The generator resolves the RTE event to its runnable and emits an RTE-wrapped call; OS events are not used (0 events configured)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0058"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What kind of work sits in the 11 `TaskEndHook` blocks?"
+options = ["Raster counters of the scheduling extension", "Measurement sampling and core-5 slow-task activation", "Task chaining calls", "Error hook handlers"]
+answer = 1
+explanation = "Calibration-tool event channels, display-table sampling and three activation processes; raster counters are added by the tools."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0059"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Roughly how many `Process` lines does the file contain (thousands, one decimal)?"
+answer = 5.5
+answer_unit = "thousand"
+abs_tolerance = 0.2
+explanation = "5,529 process lines next to 556 event lines."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0060"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Top-level blocks of the schedule file"
+back = "`Task` (100: TaskBody + TaskEndHook), `Isr` (96: Process or IsrEntity), `BswModuleInstance` (8: FlexRay stack modules with their BSW implementation)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0061"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Group naming patterns"
+back = "`Codesharing<raster>Section` — calls sharing code with another task; `FixedEndSequence<raster>` — calls that must stay last. ASW range framed by `__Template_ASW_Start__` / `__Template_ASW_End__`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0062"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Schedule file vs RTE event-to-task mapping"
+back = "Text file, line order, legacy processes first-class — vs ARXML `RteEventToTaskMapping` with `RtePositionInTask`, runnables only."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0063"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A colleague moves a process from `OS_1Q1_1ms_Task` to `OS_1Q1_2ms_Task` in the schedule file. What can go wrong, and how would you check it?"
+model_answer = """
+The process now runs half as often and at priority 10 instead of 13, so it can be preempted and its outputs are
+older. Consumers in the 1 ms task may read stale values, and order relative to its producers may change. Any rate
+division or raster counter assumptions break. Check the schedule report for where the process now runs and in how
+many tasks, review producers and consumers of its signals, and measure the response time of both tasks.
+"""
+rubric = [
+  "Lower rate and lower priority",
+  "Stale data or changed order for consumers",
+  "Check in the schedule report",
+  "Measure response time or review data flow",
+]

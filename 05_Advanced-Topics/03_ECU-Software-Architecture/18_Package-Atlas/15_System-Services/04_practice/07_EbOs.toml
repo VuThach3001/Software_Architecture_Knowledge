@@ -18,6 +18,7 @@ part = 2
 prompt = "Which module turns the project's process schedule into OS configuration and wrapper components?"
 options = ["`rba_OsShell`", "`rba_OsArSchedExtn`", "`rba_OsMeasmt`", "`rba_FrOsSync`"]
 answer = 1
+explanation = "The scheduling extension reads the schedule file and writes the OS and RTE exports, wrapper components and the report; the shell, measurement and FlexRay sync modules work at run time."
 
 [[item]]
 id = "atlas-system-services-q-0003"

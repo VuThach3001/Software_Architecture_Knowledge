@@ -1,0 +1,151 @@
+---
+id: ecu-os-and-scheduling-n-12-engine-synchronous-tasks
+title: "Engine-synchronous tasks"
+kind: flow
+packages: [ESC, Epm, EbOs, Rte]
+sources:
+  spec:
+    - { release: R19-11, document: SWS_RTE, section: "4.5.1" }
+    - { release: R19-11, document: SWS_OS, section: "7.1, 7.9.11, 7.9.12" }
+  code:
+    - { package: ESC, path: "ESC/ESC_TaskLink/esc_tasklink.c", symbols: [RE_ESC_Proc, RE_ESC_Schedule_Proc, CE_ESC_ActivateSyncPre, ESC_SyncPreSwActv_Task_Isr] }
+    - { package: ESC, path: "ESC/ESC_Stack" }
+    - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched", symbols: [OS_SyncPre_Task, OS_SyncS0_Task] }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: Engine-synchronous tasks
+
+### Cue Column
+- Why does the crank interrupt not activate the segment task directly?
+- What are SyncPre, SyncS0, SyncS1, SyncFirst, SyncIni and EpmNoSync?
+- How does the task link decide which sync task runs next?
+- What happens when a sync event arrives while the previous chain is still running?
+- What does the sample-time stack do?
+- How is the runtime of sync tasks supervised?
+
+### Notes Section
+
+#### 1. Essence
+
+```mermaid
+sequenceDiagram
+    participant EPM as Crank ISR (core 4, cat 2)
+    participant SWI as SyncPre SW interrupt (core 0, cat 2)
+    participant PRE as OS_SyncPre_Task
+    participant Q as Pending FIFO
+    participant S0 as OS_SyncS0_Task
+    participant MO as OS_0Q1_Mo_SyncS0_Task
+    EPM->>SWI: CE_ESC_ActivateSyncPre, raise SW interrupt
+    SWI->>PRE: activate pre-task
+    PRE->>PRE: RE_ESC_Proc reads segment type and engine state
+    PRE->>Q: enqueue SyncS0
+    PRE->>Q: RE_ESC_Schedule_Proc dequeues
+    Q->>S0: RTE external trigger, if task is suspended
+    S0->>S0: segment processes, supervision
+    S0->>MO: ChainTask
+    MO->>Q: RE_ESC_Schedule_Proc, next pending or re-arm SyncPre
+```
+*A crank-angle event travels from a hardware interrupt through a software interrupt and a pre-task to the segment task, which chains to a monitoring task that looks for more work.*
+
+Combustion engines need work at fixed crank angles, not fixed times: injection and
+ignition calculations per cylinder segment. The interval between segments shrinks as
+the engine speeds up. An AUTOSAR OS has no notion of angle, so the angle source must
+turn into task activations. The standard tools are an ISR that activates a task, or an
+RTE *external trigger*: a trigger source releases a trigger, and the RTE activates all
+runnables (and their tasks) that listen to it (SWS_RTE 4.5.1). When the angle source
+sits on another core, the activation also crosses cores (SWS_OS 7.9.11).
+
+#### 2. In the Reference Package
+
+##### The task set
+All sync tasks run on core 0, in `OsApp_0_Q_1`, with priority 11 — above the 10 ms and
+slower rasters, below the 2 ms tasks:
+
+| Task | Started for |
+|------|-------------|
+| `OS_SyncPre_Task` | every angle event; decides what follows (activation limit 2) |
+| `OS_SyncS0_Task`, `OS_SyncS1_Task` | the two segment interrupt types in normal running |
+| `OS_SyncFirst_Task` | the first segment after synchronisation, or after a suppressed one |
+| `OS_SyncIni_Task` | (re-)initialisation of engine-position data |
+| `OS_EpmNoSync_Task` | angle events without engine synchronisation; mainly for measurement |
+| `OS_0Q1_Mo_Sync<…>_Task` | chained after each sync task; calls the scheduler of the task link |
+
+`OS_SyncS0_Task` is a heavy one: 249 processes and 22 events in the schedule file.
+
+##### From hardware to the pre-task
+The engine-position package (`Epm`) owns the crank and cam interrupts on core 4:
+category 2 timer and PLL interrupts at priorities 19 to 28. At a sync point the crank
+path calls `CE_ESC_ActivateSyncPre`. That function does not activate a task itself; it
+raises a **software interrupt**, `OS_ESC_SyncPreSwActv_Task_ISR`, a category 2 ISR on
+core 0 with priority 1. This moves the work from core 4 to core 0 and from the highest
+interrupt levels down to the lowest, so the crank ISR stays short. (A code comment
+still speaks of a category 1 caller, which suggests the design predates the current
+interrupt set-up — to verify.) If a chain is already active, the function only counts
+the request. The software ISR clears itself and activates `OS_SyncPre_Task` through
+the task link's ISR entity.
+
+##### The task link decides
+`RE_ESC_Proc`, the first entry of the pre-task, reads three inputs through the RTE:
+the type of the latest engine-position interrupt, the system state and the time since
+drive started. Before synchronisation and during init it queues `EpmNoSync` (and
+`SyncIni`). In drive or post-drive it queues `SyncS0` or `SyncS1` by segment type, or
+`SyncFirst` for the first segment. The queue is a small FIFO of pending sync tasks.
+
+`RE_ESC_Schedule_Proc` takes the next entry. It checks the target task's state with
+`GetTaskState`: only a `SUSPENDED` task is started, by calling the RTE trigger of that
+task's trigger source (`Rte_Trigger_…_TRIGSRC`). If the task is still busy, the error
+number is stored per core instead — a lost segment is recorded, not queued twice.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> ChainActive: angle event, raise SW interrupt
+    ChainActive --> ChainActive: angle event, count request
+    ChainActive --> ChainActive: Mo task dequeues next pending
+    ChainActive --> Idle: FIFO empty and no counted request
+```
+*The pre-task state machine: while a chain runs, new angle events are only counted; the monitoring task at the chain's end drains them.*
+
+##### End of a chain
+Each of SyncFirst, SyncIni, SyncS0 and SyncS1 ends with `ChainTask` to its
+`OS_0Q1_Mo_Sync<…>_Task`, which runs the scheduler again: dequeue the next pending task,
+or, if nothing is pending, re-arm the pre-task path. So at most one sync chain runs at a
+time, and requests that arrive meanwhile are served in order.
+
+##### Sample time and supervision
+Every task — raster or sync — starts with a sample-time *push* and ends with a *pop*
+from `ESC/ESC_Stack` (note 10). Processes that integrate or differentiate read the time
+step from the top of this stack, so the same code works in a 10 ms task and in a
+segment task with a speed-dependent interval. The sync tasks push several segment and
+part-segment times. Supervision runnables in the sync tasks measure their runtime
+against the segment deadline and compute a sync-task load (to verify thresholds and
+reactions).
+
+> [!TIP]
+> If a segment task is "lost" at high speed, look for the stored error number of the
+> task link and the sync-task load, not for an OS error: the activation was never made.
+
+#### 3. Worked Example
+Take a four-cylinder engine as an example: at 6,000 rpm it has a segment every 5 ms (180° at 100 rev/s). With
+priority 11, SyncS0 competes with the 2 ms and 1 ms tasks (10 and 13) above it, so its
+response time includes their load. If its chain takes longer than one segment, the next
+segment's request is counted and served late; if a task is still not suspended when its
+turn comes, that segment is dropped and recorded.
+
+#### 4. Elsewhere
+| Design | Reference package | Alternative |
+|--------|-------------------|-------------|
+| Angle to task | SW interrupt → pre-task → RTE trigger | Cat 2 crank ISR calls `ActivateTask` directly |
+| Overload | count, queue, drop with error number | activation limit > 1 (queue in OS) |
+| Time base for code | sample-time stack | pass `dT` as argument or global per task |
+
+**Related**
+- [10 Generated task bodies](10_generated_task_bodies.md) · [13 Init, shutdown and special tasks](13_init_shutdown_and_special_tasks.md) · [14 Runtime and stack measurement](14_runtime_and_stack_measurement.md)
+- [Application supervisor packages](../../18_Package-Atlas/01_Application-Supervisor/README.md)
+- General: [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->
