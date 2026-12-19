@@ -103,7 +103,10 @@ mark { background: var(--kb-accent); color: var(--kb-on-accent); padding: 0 0.15
 .chapter a.current-header { color: var(--kb-accent); font-weight: 700; }
 .chapter a.current-header::before { content: "> "; }
 .chapter li.part-title { color: var(--kb-accent); text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.06em; }
-.nav-chapters { border: 1px solid var(--kb-line); }
+/* mdBook's arrows to the previous and next page: no panel, only a faint
+   arrow that shows fully on hover or focus. The ← and → keys still turn pages. */
+.nav-chapters { border: none; background: none; opacity: 0.35; transition: opacity 0.15s; }
+.nav-chapters:hover, .nav-chapters:focus-visible { opacity: 1; background: none; }
 /* The site's themes in mdBook's brush menu (themes.js), styled as its own. */
 #mdbook-theme-list .kb-theme {
   position: relative;
