@@ -1,0 +1,85 @@
+note = "ecu-workspace-and-build-pipeline-n-04-build-stages-in-order"
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0027"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which log gives the real start time of each software-build action?"
+options = ["`_log/swb/performanceLog.txt`", "`build.log`", "`_log/bfw/build_configuration_report.txt`", "`_log/swb/build_status.log`"]
+answer = 0
+explanation = "The performance log has a start time and duration per action; `build.log` prints each action as one block when it ends."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0028"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "`corepost.dsmplausibility` started at 14:35:32. Which action's end decided that?"
+options = ["`data.msrdatavalidate`", "`data.msra2lgen`", "`data.data`", "`rtegen.codegen.rtegen`"]
+answer = 0
+explanation = "The validation ended at 14:35:32 and has a solid (data) edge to it; `data.msra2lgen`, its dashed predecessor, had ended at 14:32:12."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0029"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "An action is not on the critical path. What happens to the total build time if it gets five minutes faster?"
+options = ["Nothing, as long as it stays off the critical path", "It drops by five minutes", "It drops by the action's share of the total", "It grows, because the scheduler re-plans"]
+answer = 0
+explanation = "Only the longest chain of dependent actions fixes the wall-clock time."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0030"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The data stage's actions add up to about 38 minutes but the stage lasts 17.5 minutes of wall clock. How many minutes does the overlap save?"
+answer = 20.5
+answer_unit = "min"
+tolerance = 0.05
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0031"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why adding up the `Time taken` lines of `build.log` gives about 77 minutes, while the software build really takes about 57 minutes."
+model_answer = """
+`build.log` prints each action's output as one block with its duration when the action ends, so the log
+looks strictly sequential. The performance log shows start times: after `data.eos`, four data actions
+(`msrdatavalidate`, `data`, `pavalaospgen`, `msra2lgen`) start within 20 seconds and overlap. Their 38
+minutes of action time fill only 17.5 minutes of wall clock, so the sum of all actions overstates the
+real duration by about 20 minutes.
+"""
+rubric = [
+  "`build.log` blocks are printed when an action ends",
+  "The performance log gives start times",
+  "Four data actions overlap",
+  "Overlap saves about 20 minutes",
+]
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0032"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The build graph export: size and edge kinds"
+back = "`_log/bfw/buildgraph_bamf.gml`: 58 nodes (47 main actions + 11 special targets), 341 edges. Dashed: from the previous action in the list (order). Solid: from an action whose files it uses (data) — own reading."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0033"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Action clusters of the software build"
+back = "configure, coreproc, rtegen (conf, codegen), data, corepost, build.config, build.preprocess, build.compile, build.link, asap2, exectarget, writeback."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0034"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Special targets — what and why"
+back = "Actions outside the normal build, started on their own: e.g. `build.c_to_o`, `build.c_to_temps` (one file, keep preprocessed/assembly output), `build.check_duplicate_symbols`, `build.gen_no_debug_info`. For investigating one file or one deliverable."

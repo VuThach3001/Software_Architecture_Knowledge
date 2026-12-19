@@ -1,0 +1,85 @@
+note = "ar-layered-architecture-n-01-why-autosar"
+
+[[item]]
+id = "ar-layered-architecture-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In AUTOSAR terms, what is one ECU?"
+options = ["One housing with all its microcontrollers", "One microcontroller with its peripherals, software and configuration", "One vehicle network node, whatever its hardware", "One software component and its runnables"]
+answer = 1
+explanation = "The layered-architecture document defines an AUTOSAR ECU as one microcontroller plus peripherals and software/configuration; a housing with two microcontrollers holds two ECU instances."
+source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94jt1" }
+
+[[item]]
+id = "ar-layered-architecture-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which conformance class allows a proprietary basic software with no AUTOSAR modules inside, under a standard RTE?"
+options = ["ICC1", "ICC2", "ICC3", "None: every class needs the ICC3 modules"]
+answer = 0
+explanation = "ICC1 requires no modules or clusters inside; ICC2 groups modules into clusters; ICC3 has the individual modules. All must behave to the outside like ICC3."
+source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94t21" }
+
+[[item]]
+id = "ar-layered-architecture-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How does the standard let a supplier integrate functionality AUTOSAR does not specify?"
+options = ["By patching the RTE generator", "As a complex driver", "By adding an ICC4 class", "Only by a change request to the standard"]
+answer = 1
+explanation = "Standard modules may be extended and stay compliant; non-standard functionality is integrated as a complex driver."
+
+[[item]]
+id = "ar-layered-architecture-q-0004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain the four pillars of AUTOSAR Classic and the problem each one solves."
+model_answer = """
+Architecture: fixed layers and modules, so hardware-dependent code is confined to the lower layers and functions can be
+reused. Interfaces: standard C APIs for BSW modules and port-based interfaces for components, so modules from different
+suppliers fit together. Methodology: standard descriptions and work products from the virtual functional bus to the ECU
+executable, so tools and companies can exchange designs. Conformance classes: a definition of compliance (ICC1-3) that
+always requires ICC3 behaviour to the outside.
+"""
+rubric = [
+  "Architecture confines hardware dependence to lower layers",
+  "Interfaces let modules from different suppliers fit",
+  "Methodology standardises descriptions and tool exchange",
+  "Conformance classes define compliance, ICC3 behaviour outside",
+]
+
+[[item]]
+id = "ar-layered-architecture-q-0005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three top-level layers of AUTOSAR Classic, and the four layers inside the BSW"
+back = "Application, RTE, basic software (on the microcontroller). BSW: services, ECU abstraction, microcontroller abstraction (MCAL), complex drivers."
+
+[[item]]
+id = "ar-layered-architecture-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "R19-11 as an internal release number"
+back = "4.5.0 — the value modules publish in `<MIP>_AR_RELEASE_MAJOR/MINOR/REVISION_VERSION`. R19-11 means November 2019."
+
+[[item]]
+id = "ar-layered-architecture-q-0007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Five properties of an automotive ECU (why AUTOSAR is shaped as it is)"
+back = "Strong interaction with sensors/actuators; vehicle networks; small 16/32-bit microcontroller with limited resources; real-time system; program runs from flash."
+
+[[item]]
+id = "ar-layered-architecture-q-0008"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where does the reference package keep its standard MCAL drivers, and how are vendor extensions recognised?"
+back = "In the `Mcal` package (`Adc`, `Dio`, `Gpt`, `Icu`, `Mcu`, `Port`, `Pwm`, `Spi`, `Wdg`); vendor modules beside them carry an `rba_` prefix."

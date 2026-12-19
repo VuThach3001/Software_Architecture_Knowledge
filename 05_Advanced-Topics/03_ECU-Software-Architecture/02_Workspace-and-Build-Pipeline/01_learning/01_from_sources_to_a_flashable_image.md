@@ -1,0 +1,153 @@
+---
+id: ecu-workspace-and-build-pipeline-n-01-from-sources-to-a-flashable-image
+title: From sources to a flashable image
+kind: flow
+packages: [Conf, EbOs, Rte, CUCEL, BswLib]
+sources:
+  spec:
+    - { release: R19-11, document: TR_Methodology, section: "2.6, 2.7, 2.10" }
+    - { release: R19-11, document: TPS_ECUConfiguration }
+  code:
+    - { package: Conf, path: "Conf/BswLib/rba_MemLay" }
+    - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: From sources to a flashable image
+
+### Cue Column
+- Which two phases turn the workspace into an image, and what does the first hand to the second?
+- Name the build stages in order, from `configure` to `writeback`.
+- Which stage takes the longest, and why is it not the compiler?
+- Which folder does each stage write: `_out`, `_fwd`, `_gen/swb`, `_bin/swb`, `_log`?
+- Why is the OS generated *after* the RTE and *before* compilation?
+- Why does the link run three times?
+- What are the deliverables, and who uses each one?
+
+### Notes Section
+
+#### 1. Essence
+AUTOSAR describes ECU integration as a chain: configure the basic software, generate
+the RTE and the BSW configuration code, then compile, link and produce the files a
+flasher and a calibration tool need (TR_Methodology 2.6 and 2.7). The compile step
+itself is ordinary C compilation — see the general note
+`02_Software/05_Build-System/01_Compilers-GCC` (01): one translation unit at a time,
+one section per object, then a linker script decides where everything goes. What makes
+an ECU build different is how much of the C is **generated** before the compiler runs,
+and how much work happens **after** the link.
+
+#### 2. In the Reference Package
+
+```mermaid
+flowchart LR
+    subgraph P1["Phase 1 · BSW configuration process"]
+        direction TB
+        DEF["Parameter definitions<br/>…_EcucParamDef_confrules.arxml"] --> GEN
+        VAL["Project values<br/>Conf/Package/Module/…_EcucValues.arxml"] --> GEN
+        BAMF["Build-action manifests<br/>one .bamf per module"] --> GEN
+        GEN["Generators, phase by phase<br/>register → forward → validate → generate"]
+    end
+    subgraph P2["Phase 2 · software build"]
+        direction TB
+        RTE["rtegen · data · corepost<br/>more generated C"] --> CL["compile · link"]
+        CL --> PB["asap2 · exectarget · writeback"]
+    end
+    GEN -->|"configuration code, reports"| OUT[("_out")]
+    GEN -->|"forwarded values"| FWD[("_fwd")]
+    OUT --> RTE
+    FWD --> RTE
+    PB --> BIN[("_bin/swb<br/>ELF · hex · A2L")]
+```
+*Phase 1 only configures and generates; phase 2 starts from what phase 1 left in `_out` and `_fwd` and ends in `_bin/swb`.*
+
+##### Two phases
+1. **BSW configuration process.** Each BSW module ships parameter definitions
+   (`*_EcucParamDef_confrules.arxml`), the project supplies values
+   (`Conf/<Package>/<Module>/*_EcucValues.arxml`), and a build-action manifest per
+   module (`*.bamf`) tells the configuration framework which generator to run and in
+   which phase (register, set globals, prepare, forward, validate, generate). Output:
+   configuration code and reports in `_out`, values passed between modules in `_fwd`,
+   a log in `_log/bsw/ConfProcessLog.txt`. Details: `03_Configuration-Process`.
+2. **Software build.** A build framework runs a fixed sequence of actions on the whole
+   workspace and writes `_gen/swb` (intermediates) and `_bin/swb` (deliverables).
+
+##### The software build, stage by stage
+| # | Stage | What happens | Time in one full build |
+|---|-------|--------------|------------------------|
+| 1 | `configure`, `coreproc` | Read project and component list; collect headers and memory-layout inventory files of all packages | < 1 min |
+| 2 | `rtegen` | Build the ECU extract and RTE configuration values, generate the RTE (`Rte.c`, one C file per OS task, ~2,700 headers) and the MemMap headers | 6.5 min |
+| 3 | `data` | Validate parameter/variable descriptions, generate calibration and measurement data code and the A2L parts | 38 min |
+| 4 | `corepost` | Plausibility of fault-management data, **generate the OS kernel** from the OS configuration, insert trace instrumentation | 1.4 min |
+| 5 | `build.compile` | Assemble, compile about 6,600 units, archive libraries | 19 min |
+| 6 | `build.link` | Linker file from the memory layout, link relocatable → reduce variables → link absolute, generate hex | 1.2 min |
+| 7 | `asap2` | Compute addresses, merge and extend the A2L | 2.2 min |
+| 8 | `exectarget` | Patch calibration data into the hex, merge hex files and add checksums, prepare bypass hooks | 7 min |
+| 9 | `writeback` | Copy results to `_bin/swb` | < 1 min |
+
+The action times add up to about 77 minutes, but some data-stage actions run in
+parallel, so the software build takes about 57 minutes of wall-clock time (see
+[note 04](04_build_stages_in_order.md)). The compiler is not the bottleneck: the
+**data stage** — thousands of parameter and variable descriptions validated and turned
+into code and A2L fragments — takes twice as long.
+
+```mermaid
+gantt
+    title Software build of the reference package, wall clock
+    dateFormat HH:mm:ss
+    axisFormat %H:%M
+    section Generate
+    configure and coreproc 0.3 min :s1, 14:11:11, 14:11:29
+    rtegen 6.6 min                 :s2, 14:11:29, 14:18:03
+    data 17.5 min                  :crit, s3, 14:18:03, 14:35:32
+    corepost 1.5 min               :s4, 14:35:32, 14:36:59
+    section Build
+    compile 19.8 min               :crit, s5, 14:36:59, 14:56:48
+    link 1.3 min                   :s6, 14:56:48, 14:58:06
+    section After the link
+    asap2 2.3 min                  :s7, 14:58:06, 15:00:22
+    exectarget 6.9 min             :s8, 15:00:22, 15:07:15
+    writeback 0.6 min              :s9, 15:07:15, 15:07:49
+```
+*The nine stages to scale, from the start times in `_log/swb/performanceLog.txt`: data and compile dominate. The table adds up action times (about 77 min); the wall clock is about 57 min because four of the data stage's actions run in parallel — see note 04.*
+
+##### Why this order
+- The RTE comes first because it decides which runnables run in which OS task and
+  generates the task bodies; the OS configuration must agree with it.
+- The OS kernel is generated in `corepost`, after the RTE and the data stage. The
+  likely reason is that the OS generator's input includes OS objects contributed by the
+  RTE generation (events and task settings for runnables) (to verify).
+- Everything generated must exist before `build.compile`, which only compiles.
+- Post-link stages need final addresses: the A2L and the calibration patching read
+  the ELF and the map.
+
+##### Where things land
+- `_gen/swb/filegroup/src_files/<stage>` and `…/includes/<stage>`: generated sources and
+  headers per stage (`rtegen`, `armemmap`, `rteconfgen`, `mcop`, `data`, `corepost`).
+- `_gen/swb/module/build`: the generated linker file.
+- `_bin/swb`: ELF (~120 MB with debug information), hex (~40 MB), A2L (~95 MB) and a
+  variant of the A2L without bypass hooks, plus label lists.
+
+#### 3. Worked Example
+Follow the OS through the build. Its configuration lives in
+`Conf/EbOs/Os/Os_EcucValues.arxml`, completed during the configuration process by values
+the scheduling extension forwards (`_fwd`). In `corepost`, the OS generator writes about 110 C files — roughly
+one per OS service — into `src_files/corepost` and `Os.h`, `Os_Cfg.h`,
+`Os_ConfigInterrupts.h` and `Ioc.h` into `includes/corepost`. `build.compile` compiles
+them like any other unit and archives them as an OS library; the link places the kernel
+code and each task's stack where the memory layout says; the map file then shows every
+OS object's address. The package itself is described in the atlas page
+`18_Package-Atlas/15_System-Services` (07 `EbOs`).
+
+#### 4. Elsewhere
+- The phases are tool-independent: *configure → generate → compile → link → post-process*.
+- An open toolchain can use **CMake/Ninja** for the sequence, **Python or Jinja templates**
+  for configuration generators, **GCC/LLVM** for compile and link, **objcopy/srec_cat**
+  for hex files and checksums, and an open A2L library for the calibration description.
+- What must survive the change of tools: generated code before compilation, a linker
+  script generated from one memory-layout source, and post-link steps that read the ELF.
+  See `06_Product_Concepts/01_Open-Toolchain-ECU-Platform`.
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->

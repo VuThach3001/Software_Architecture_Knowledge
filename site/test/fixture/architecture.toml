@@ -1,0 +1,23 @@
+[[cluster]]
+id = 15
+title = "System Services"
+layer = "services"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services"
+
+[[package]]
+name = "EbOs"
+cluster = 15
+title = "Operating System"
+purpose = "The operating system and what sits around it."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md"
+autosar = ["Os"]
+files = { c = 40, h = 90, xml = 3 }
+modules = 6
+
+[[package]]
+name = "SwSACust"
+cluster = 15
+title = "Shared software"
+purpose = "Shared application software (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/08_SwSACust.md"
+masked = true

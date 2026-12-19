@@ -1,0 +1,9 @@
+note = "atlas-system-services-n-07-ebos"
+
+[[item]]
+id = "atlas-system-services-q-0001"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Is the OS kernel's C code stored in the package?"
+back = "No: it is generated from the configuration during the build."

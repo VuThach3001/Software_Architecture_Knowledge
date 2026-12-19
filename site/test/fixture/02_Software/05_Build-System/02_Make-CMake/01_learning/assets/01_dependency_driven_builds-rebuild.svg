@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img" aria-labelledby="t">
+  <title id="t">A changed header makes its three objects stale, then the image is linked again</title>
+  <style>
+    .box { fill: none; stroke: #8a8a8a; stroke-width: 2; }
+    .label { font: 12px sans-serif; fill: #8a8a8a; }
+    .stale { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { stroke: #d29922; } }
+    @media (prefers-reduced-motion: reduce) { .stale { animation: none; stroke: #d29922; } }
+  </style>
+  <rect class="box stale" x="10" y="30" width="60" height="30"/><text class="label" x="22" y="50">util.h</text>
+  <rect class="box stale" x="110" y="10" width="60" height="20"/><text class="label" x="125" y="24">a.o</text>
+  <rect class="box stale" x="110" y="35" width="60" height="20"/><text class="label" x="125" y="49">b.o</text>
+  <rect class="box stale" x="110" y="60" width="60" height="20"/><text class="label" x="125" y="74">c.o</text>
+  <rect class="box" x="230" y="30" width="80" height="30"/><text class="label" x="245" y="50">image.elf</text>
+  <path class="box" d="M70 45 L110 20 M70 45 L110 45 M70 45 L110 70 M170 20 L230 45 M170 45 L230 45 M170 70 L230 45"/>
+</svg>

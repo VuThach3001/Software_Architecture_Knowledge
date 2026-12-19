@@ -1,0 +1,198 @@
+/* The site's colour themes, shared by the notes (kb.css) and the Today page
+   (practice.css). Each sets the same tokens; the pages use only these.
+   Terminal is the site's own; the others follow the palettes of popular
+   editor themes (all MIT-licensed): GitHub Primer, One Dark Pro, Dracula,
+   Monokai, Nord, Solarized, Gruvbox, Catppuccin and Tokyo Night. The chosen
+   theme is kept on the device (themes.js) as <html data-kb-theme="…">. */
+:root, html[data-kb-theme="terminal"] {
+  --kb-scheme: dark;
+  --kb-bg: #050505;
+  --kb-panel: #0b0b0b;
+  --kb-raised: #141414;
+  --kb-fg: #d6d6d6;
+  --kb-strong: #ffffff;
+  --kb-muted: #9a9a9a;
+  --kb-faint: #2e2e2e;
+  --kb-line: #2a2a2a;
+  --kb-line-strong: #3a3a3a;
+  --kb-accent: #f5b800;
+  --kb-on-accent: #050505;
+  --kb-bad: #ff8a6e;
+  --kb-bad-line: #ff6b4a;
+}
+html[data-kb-theme="github-light"] {
+  --kb-scheme: light;
+  --kb-bg: #ffffff;
+  --kb-panel: #f6f8fa;
+  --kb-raised: #eff2f5;
+  --kb-fg: #1f2328;
+  --kb-strong: #0d1117;
+  --kb-muted: #59636e;
+  --kb-faint: #d1d9e0;
+  --kb-line: #d1d9e0;
+  --kb-line-strong: #b7c0c9;
+  --kb-accent: #0969da;
+  --kb-on-accent: #ffffff;
+  --kb-bad: #cf222e;
+  --kb-bad-line: #cf222e;
+}
+html[data-kb-theme="github-dark"] {
+  --kb-scheme: dark;
+  --kb-bg: #0d1117;
+  --kb-panel: #151b23;
+  --kb-raised: #212830;
+  --kb-fg: #e6edf3;
+  --kb-strong: #f0f6fc;
+  --kb-muted: #9198a1;
+  --kb-faint: #262c36;
+  --kb-line: #30363d;
+  --kb-line-strong: #3d444d;
+  --kb-accent: #4493f8;
+  --kb-on-accent: #0d1117;
+  --kb-bad: #f85149;
+  --kb-bad-line: #f85149;
+}
+html[data-kb-theme="one-dark"] {
+  --kb-scheme: dark;
+  --kb-bg: #282c34;
+  --kb-panel: #21252b;
+  --kb-raised: #2c313a;
+  --kb-fg: #abb2bf;
+  --kb-strong: #e6e9ef;
+  --kb-muted: #8a919d;
+  --kb-faint: #3a3f4b;
+  --kb-line: #3e4451;
+  --kb-line-strong: #4b5263;
+  --kb-accent: #61afef;
+  --kb-on-accent: #21252b;
+  --kb-bad: #e06c75;
+  --kb-bad-line: #e06c75;
+}
+html[data-kb-theme="dracula"] {
+  --kb-scheme: dark;
+  --kb-bg: #282a36;
+  --kb-panel: #21222c;
+  --kb-raised: #343746;
+  --kb-fg: #f8f8f2;
+  --kb-strong: #ffffff;
+  --kb-muted: #a4acd4;
+  --kb-faint: #3c3f52;
+  --kb-line: #44475a;
+  --kb-line-strong: #565a73;
+  --kb-accent: #bd93f9;
+  --kb-on-accent: #21222c;
+  --kb-bad: #ff5555;
+  --kb-bad-line: #ff5555;
+}
+html[data-kb-theme="monokai"] {
+  --kb-scheme: dark;
+  --kb-bg: #272822;
+  --kb-panel: #1e1f1c;
+  --kb-raised: #34352d;
+  --kb-fg: #f8f8f2;
+  --kb-strong: #ffffff;
+  --kb-muted: #a8a28a;
+  --kb-faint: #3e3d32;
+  --kb-line: #49483e;
+  --kb-line-strong: #5b5a4d;
+  --kb-accent: #a6e22e;
+  --kb-on-accent: #1e1f1c;
+  --kb-bad: #f92672;
+  --kb-bad-line: #f92672;
+}
+html[data-kb-theme="nord"] {
+  --kb-scheme: dark;
+  --kb-bg: #2e3440;
+  --kb-panel: #3b4252;
+  --kb-raised: #434c5e;
+  --kb-fg: #d8dee9;
+  --kb-strong: #eceff4;
+  --kb-muted: #a3acbc;
+  --kb-faint: #434c5e;
+  --kb-line: #4c566a;
+  --kb-line-strong: #5b6680;
+  --kb-accent: #88c0d0;
+  --kb-on-accent: #2e3440;
+  --kb-bad: #e5939b;
+  --kb-bad-line: #bf616a;
+}
+html[data-kb-theme="solarized-light"] {
+  --kb-scheme: light;
+  --kb-bg: #fdf6e3;
+  --kb-panel: #eee8d5;
+  --kb-raised: #e6dfc8;
+  --kb-fg: #4a5b62;
+  --kb-strong: #073642;
+  --kb-muted: #6c7c80;
+  --kb-faint: #e0d9c3;
+  --kb-line: #d9d2bc;
+  --kb-line-strong: #c3bca6;
+  --kb-accent: #1f6fae;
+  --kb-on-accent: #fdf6e3;
+  --kb-bad: #c22b28;
+  --kb-bad-line: #dc322f;
+}
+html[data-kb-theme="gruvbox"] {
+  --kb-scheme: dark;
+  --kb-bg: #282828;
+  --kb-panel: #1d2021;
+  --kb-raised: #32302f;
+  --kb-fg: #ebdbb2;
+  --kb-strong: #fbf1c7;
+  --kb-muted: #a89984;
+  --kb-faint: #3c3836;
+  --kb-line: #3c3836;
+  --kb-line-strong: #504945;
+  --kb-accent: #fe8019;
+  --kb-on-accent: #1d2021;
+  --kb-bad: #fb4934;
+  --kb-bad-line: #fb4934;
+}
+html[data-kb-theme="catppuccin-mocha"] {
+  --kb-scheme: dark;
+  --kb-bg: #1e1e2e;
+  --kb-panel: #181825;
+  --kb-raised: #313244;
+  --kb-fg: #cdd6f4;
+  --kb-strong: #ffffff;
+  --kb-muted: #a6adc8;
+  --kb-faint: #313244;
+  --kb-line: #45475a;
+  --kb-line-strong: #585b70;
+  --kb-accent: #cba6f7;
+  --kb-on-accent: #1e1e2e;
+  --kb-bad: #f38ba8;
+  --kb-bad-line: #f38ba8;
+}
+html[data-kb-theme="catppuccin-latte"] {
+  --kb-scheme: light;
+  --kb-bg: #eff1f5;
+  --kb-panel: #e6e9ef;
+  --kb-raised: #dce0e8;
+  --kb-fg: #4c4f69;
+  --kb-strong: #303446;
+  --kb-muted: #6c6f85;
+  --kb-faint: #ccd0da;
+  --kb-line: #ccd0da;
+  --kb-line-strong: #bcc0cc;
+  --kb-accent: #8839ef;
+  --kb-on-accent: #ffffff;
+  --kb-bad: #d20f39;
+  --kb-bad-line: #d20f39;
+}
+html[data-kb-theme="tokyo-night"] {
+  --kb-scheme: dark;
+  --kb-bg: #1a1b26;
+  --kb-panel: #16161e;
+  --kb-raised: #24283b;
+  --kb-fg: #c0caf5;
+  --kb-strong: #ffffff;
+  --kb-muted: #8f97c4;
+  --kb-faint: #292e42;
+  --kb-line: #292e42;
+  --kb-line-strong: #3b4261;
+  --kb-accent: #7aa2f7;
+  --kb-on-accent: #16161e;
+  --kb-bad: #f7768e;
+  --kb-bad-line: #f7768e;
+}

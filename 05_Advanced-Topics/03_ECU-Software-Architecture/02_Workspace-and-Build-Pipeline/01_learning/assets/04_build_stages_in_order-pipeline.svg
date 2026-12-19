@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">The reference package build, stage by stage</title>
+<desc id="dsc">Ten boxes in reading order: phase 1, the BSW configuration process, then the nine stages of the software build (configure and coreproc, rtegen, data, corepost, compile, link, asap2, exectarget, writeback). Each box lights up in turn. A timeline below shows each step to scale in wall-clock minutes of one full build: about 49 minutes for phase 1 and 57 for phase 2, of which the data stage and the compile take the most.</desc>
+<style>
+text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
+.t { font-size: 13px; font-weight: 600; }
+.d { font-size: 11px; fill: #444; }
+.m { font-size: 11px; font-weight: 600; fill: #7a4b00; }
+.h { font-size: 16px; font-weight: 700; }
+.cap { font-size: 11px; fill: #555; }
+.box { fill: #f7f7f7; stroke: #8a8a8a; stroke-width: 1.5; }
+.p1 .box { fill: #efe8ff; stroke: #7d68b8; }
+.seg { fill: #d6d6d6; stroke: #ffffff; stroke-width: 1; }
+.seg1 { fill: #c9bdf0; }
+.idle { fill: #f0f0f0; }
+.arrow { stroke: #666; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+@keyframes on {
+  0% { fill: #ffe08a; stroke: #c77700; stroke-width: 3; }
+  9.9% { fill: #ffe08a; stroke: #c77700; stroke-width: 3; }
+  10.0%, 100% { fill: #f7f7f7; stroke: #8a8a8a; stroke-width: 1.5; }
+}
+@keyframes segon {
+  0% { fill: #f0a500; }
+  9.9% { fill: #f0a500; }
+  10.0%, 100% { fill: #d6d6d6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box, .seg { animation: none !important; }
+}
+.s0 .box { animation: on 15.0s linear 0.0s infinite; }
+.g0 { animation: segon 15.0s linear 0.0s infinite; }
+.s1 .box { animation: on 15.0s linear 1.5s infinite; }
+.g1 { animation: segon 15.0s linear 1.5s infinite; }
+.s2 .box { animation: on 15.0s linear 3.0s infinite; }
+.g2 { animation: segon 15.0s linear 3.0s infinite; }
+.s3 .box { animation: on 15.0s linear 4.5s infinite; }
+.g3 { animation: segon 15.0s linear 4.5s infinite; }
+.s4 .box { animation: on 15.0s linear 6.0s infinite; }
+.g4 { animation: segon 15.0s linear 6.0s infinite; }
+.s5 .box { animation: on 15.0s linear 7.5s infinite; }
+.g5 { animation: segon 15.0s linear 7.5s infinite; }
+.s6 .box { animation: on 15.0s linear 9.0s infinite; }
+.g6 { animation: segon 15.0s linear 9.0s infinite; }
+.s7 .box { animation: on 15.0s linear 10.5s infinite; }
+.g7 { animation: segon 15.0s linear 10.5s infinite; }
+.s8 .box { animation: on 15.0s linear 12.0s infinite; }
+.g8 { animation: segon 15.0s linear 12.0s infinite; }
+.s9 .box { animation: on 15.0s linear 13.5s infinite; }
+.g9 { animation: segon 15.0s linear 13.5s infinite; }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+<rect x="0" y="0" width="980" height="420" fill="#ffffff"/>
+<text class="h" x="22" y="34">From configuration to deliverables: one full build of the reference package</text>
+<text class="cap" x="22" y="54">Boxes light up in build order (1.5 s each). Times are wall-clock minutes from the build's performance log.</text>
+<g class="s0 p1"><rect class="box" x="22" y="70" width="176" height="78" rx="8"/><text class="t" x="32" y="90">Phase 1: BSW configuration</text><text class="d" x="32" y="108">~750 actions: register,</text><text class="d" x="32" y="122">forward, validate, generate</text><text class="m" x="32" y="140">49.0 min</text></g>
+<g class="s1"><rect class="box" x="220" y="70" width="176" height="78" rx="8"/><text class="t" x="230" y="90">configure · coreproc</text><text class="d" x="230" y="108">versions, project info,</text><text class="d" x="230" y="122">header + layout inventory</text><text class="m" x="230" y="140">&lt; 1 min</text></g>
+<g class="s2"><rect class="box" x="418" y="70" width="176" height="78" rx="8"/><text class="t" x="428" y="90">rtegen</text><text class="d" x="428" y="108">RTE configuration,</text><text class="d" x="428" y="122">RTE + MemMap headers</text><text class="m" x="428" y="140">6.6 min</text></g>
+<g class="s3"><rect class="box" x="616" y="70" width="176" height="78" rx="8"/><text class="t" x="626" y="90">data</text><text class="d" x="626" y="108">load, then 4 actions in</text><text class="d" x="626" y="122">parallel: data code, A2L</text><text class="m" x="626" y="140">17.5 min</text></g>
+<g class="s4"><rect class="box" x="814" y="70" width="176" height="78" rx="8"/><text class="t" x="824" y="90">corepost</text><text class="d" x="824" y="108">plausibility, OS kernel,</text><text class="d" x="824" y="122">trace instrumentation</text><text class="m" x="824" y="140">1.5 min</text></g>
+<g class="s5"><rect class="box" x="22" y="200" width="176" height="78" rx="8"/><text class="t" x="32" y="220">compile</text><text class="d" x="32" y="238">6,551 C units on</text><text class="d" x="32" y="252">8 threads, archives</text><text class="m" x="32" y="270">19.8 min</text></g>
+<g class="s6"><rect class="box" x="220" y="200" width="176" height="78" rx="8"/><text class="t" x="230" y="220">link</text><text class="d" x="230" y="238">linker file, relocatable,</text><text class="d" x="230" y="252">reduce, absolute, hex</text><text class="m" x="230" y="270">1.3 min</text></g>
+<g class="s7"><rect class="box" x="418" y="200" width="176" height="78" rx="8"/><text class="t" x="428" y="220">asap2</text><text class="d" x="428" y="238">addresses from the ELF,</text><text class="d" x="428" y="252">merge + extend A2L</text><text class="m" x="428" y="270">2.3 min</text></g>
+<g class="s8"><rect class="box" x="616" y="200" width="176" height="78" rx="8"/><text class="t" x="626" y="220">exectarget</text><text class="d" x="626" y="238">patch calibration data,</text><text class="d" x="626" y="252">merge hex, bypass hooks</text><text class="m" x="626" y="270">6.9 min</text></g>
+<g class="s9"><rect class="box" x="814" y="200" width="176" height="78" rx="8"/><text class="t" x="824" y="220">writeback</text><text class="d" x="824" y="238">copy deliverables</text><text class="d" x="824" y="252">to _bin/swb</text><text class="m" x="824" y="270">&lt; 1 min</text></g>
+<path class="arrow" d="M198,109.0 L218,109.0"/>
+<path class="arrow" d="M396,109.0 L416,109.0"/>
+<path class="arrow" d="M594,109.0 L614,109.0"/>
+<path class="arrow" d="M792,109.0 L812,109.0"/>
+<path class="arrow" d="M902.0,148 L902.0,170 L110.0,170 L110.0,198"/>
+<path class="arrow" d="M198,239.0 L218,239.0"/>
+<path class="arrow" d="M396,239.0 L416,239.0"/>
+<path class="arrow" d="M594,239.0 L614,239.0"/>
+<path class="arrow" d="M792,239.0 L812,239.0"/>
+<text class="cap" x="22" y="164">phase 1 → _out, _fwd, _log/bsw</text>
+<text class="cap" x="220" y="164">phase 2 (software build) → _gen/swb, _bin/swb, _log/swb</text>
+<text class="t" x="22" y="320">Timeline to scale (about 113 min end to end)</text>
+<rect class="seg g0 seg1" x="22.0" y="330" width="406.2" height="26"/>
+<rect class="idle" x="428.2" y="330" width="58.0" height="26"/>
+<text class="cap" x="432.2" y="370">gap</text>
+<rect class="seg g1" x="486.3" y="330" width="3.3" height="26"/>
+<rect class="seg g2" x="489.6" y="330" width="54.7" height="26"/>
+<rect class="seg g3" x="544.3" y="330" width="145.1" height="26"/>
+<rect class="seg g4" x="689.4" y="330" width="12.4" height="26"/>
+<rect class="seg g5" x="701.8" y="330" width="164.2" height="26"/>
+<rect class="seg g6" x="866.0" y="330" width="10.8" height="26"/>
+<rect class="seg g7" x="876.8" y="330" width="19.1" height="26"/>
+<rect class="seg g8" x="895.8" y="330" width="57.2" height="26"/>
+<rect class="seg g9" x="953.0" y="330" width="5.0" height="26"/>
+<text class="d" x="26.0" y="347">phase 1 · 49</text>
+<text class="d" x="493.6" y="347">rte</text>
+<text class="d" x="548.3" y="347">data · 17.5</text>
+<text class="d" x="705.8" y="347">compile · 19.8</text>
+<text class="d" x="899.8" y="347">exec</text>
+<text class="cap" x="22" y="386">Sum of the data stage's action times is 38 min, but four of its five actions run in parallel, so it fills 17.5 min of wall clock.</text>
+</svg>

@@ -1,0 +1,210 @@
+name: site
+
+# Builds the study site with `kb build` (mdBook + KaTeX, an installable app
+# that reads offline) and uploads it as a workflow artifact. It is never
+# deployed: download the artifact from the run and open it locally. Only
+# reviewed notes go into it (a second artifact holds the drafts too), and kb
+# build's audit stops the build if a forbidden word, a secret or a file that
+# is no web file would go in.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MDBOOK: "0.5.4"
+  MDBOOK_KATEX: "0.10.0"
+  # The KaTeX that mdbook-katex renders with; its style sheet and fonts are served with the site.
+  KATEX: "0.16.4"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: tools/kb
+
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2
+        with:
+          tool: mdbook@${{ env.MDBOOK }}
+
+      # The page tests use Node's built-in WebSocket (Node 22.4 and later).
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # No release binaries of this version; built once, then cached with ~/.cargo/bin.
+      - name: Install mdbook-katex
+        run: |
+          if ! mdbook-katex --version 2>/dev/null | grep -q "$MDBOOK_KATEX"; then
+            cargo install mdbook-katex --version "$MDBOOK_KATEX" --locked
+          fi
+
+      - name: Build kb
+        working-directory: tools/kb
+        run: cargo build --locked --quiet
+
+      # The Today page plans with the same scheduler as `kb today`, built
+      # for WebAssembly; the page loads it with sched.js.
+      - name: Build the scheduler for the Today page
+        working-directory: tools/kb
+        run: |
+          cargo build --locked --quiet --release -p kb-sched --target wasm32-unknown-unknown
+          cp target/wasm32-unknown-unknown/release/kb_sched.wasm kb-sched/sched.js "$GITHUB_WORKSPACE/site/static/practice/"
+
+      # From the npm registry, unpacked without running anything: the style
+      # sheet and the woff2 fonts (every browser that runs the app reads woff2).
+      - name: Get KaTeX's style sheet and fonts
+        run: |
+          work="$RUNNER_TEMP/katex"
+          mkdir -p "$work" && cd "$work"
+          npm pack --silent "katex@$KATEX" >/dev/null
+          tar -xzf "katex-$KATEX.tgz"
+          dest="$GITHUB_WORKSPACE/site/static/katex"
+          mkdir -p "$dest/fonts"
+          cp package/dist/katex.min.css package/dist/katex.min.js "$dest/"
+          cp package/dist/fonts/*.woff2 "$dest/fonts/"
+          ls "$dest/fonts" | wc -l
+
+      # Mermaid draws the notes' diagrams in the browser. It comes from npm at
+      # the version of site/package-lock.json (never from a CDN), with no
+      # install scripts run; kb build copies its browser build into the site.
+      - name: Install Mermaid
+        working-directory: site
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts --no-audit --no-fund
+          else
+            echo "::warning::site/package-lock.json is missing: run npm install in site/ and commit the lock file."
+            npm install --ignore-scripts --no-audit --no-fund
+          fi
+          test -s node_modules/mermaid/dist/mermaid.min.js
+
+      # The test repo in site/test (see its README): the pages, the Today
+      # page, links, search and the drafts, then the same in a browser.
+      - name: Test the site build
+        env:
+          KB_PRIVACY_NAMES: Placeholder Person
+          KB_NEEDS_MERMAID: "1"
+        run: |
+          kb=tools/kb/target/debug/kb
+          for name in site-test site-test-drafts; do
+            cp -r site "$RUNNER_TEMP/$name"
+            rm -rf "$RUNNER_TEMP/$name/src" "$RUNNER_TEMP/$name/book" "$RUNNER_TEMP/$name/test"
+          done
+          "$kb" --root site/test/fixture check
+          "$kb" --root site/test/fixture build --site "$RUNNER_TEMP/site-test"
+          "$kb" --root site/test/fixture build --drafts --site "$RUNNER_TEMP/site-test-drafts"
+          book="$RUNNER_TEMP/site-test/book"
+          drafts="$RUNNER_TEMP/site-test-drafts/book"
+          ls "$book"
+          # Vendored libraries (Mermaid, KaTeX) are not our content and may hold these words;
+          # kb build's own audit still scans every file of the site.
+          if grep -rl --exclude-dir=mermaid --exclude-dir=katex -e 'vendor-slides' -e 'A draft item' -e 'Placeholder' "$book"; then
+            echo "::error::a resource, a draft or a forbidden word reached the test site"
+            exit 1
+          fi
+          if grep -rl --include='*.html' -e 'cdn\.' -e '\.kb-build' "$book"; then
+            echo "::error::the test site loads files from elsewhere, or has kb's marker"
+            exit 1
+          fi
+          test ! -e "$book/02_Software/05_Build-System/02_Make-CMake/03_resources"
+          # The app files are linked, and math is rendered while building.
+          page="$book/02_Software/05_Build-System/02_Make-CMake/01_dependency_driven_builds.html"
+          grep -q 'rel="manifest"' "$page" && grep -q 'serviceWorker.register' "$page" && grep -q 'class="katex' "$page"
+          grep -q 'href="../../../katex/katex.min.css"' "$page"
+          test -s "$book/sw.js" && test -s "$book/manifest.webmanifest" && test -s "$book/icons/icon-512.png"
+          test -s "$book/katex/katex.min.css" && grep -q 'katex/fonts/KaTeX_Main-Regular.woff2' "$book/sw.js"
+          test ! -e "$book/.kb-build"
+          for file in index.html practice.js practice.css common.js sched.js kb_sched.wasm questions.json; do
+            test -s "$book/practice/$file" && grep -q "\"practice/$file\"" "$book/sw.js"
+          done
+          test -s "$book/study.js" && grep -q '"study.js"' "$book/sw.js"
+          test -s "$book/mermaid/mermaid.min.js" && grep -q '"mermaid/mermaid.min.js"' "$book/sw.js" && grep -q 'mermaid-init.js' "$page"
+          test -s "$book/02_Software/05_Build-System/02_Make-CMake/assets/01_dependency_driven_builds-rebuild.svg"
+          node site/test/pages.mjs "$book"
+          node site/test/pages.mjs "$drafts" --drafts
+          node site/test/links.mjs "$book"
+          node site/test/search.mjs "$book"
+          node site/test/study.mjs "$book"
+          node site/test/practice.mjs "$book"
+          # And in a real browser.
+          (cd "$book" && python3 -m http.server 8123 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          sleep 1
+          chrome="$(command -v google-chrome)"
+          url=http://127.0.0.1:8123
+          topic=$url/02_Software/05_Build-System/02_Make-CMake
+          node site/test/browser.mjs "$chrome" $url/practice/index.html "#start" "#summary" "new" \
+            || { echo "::error::the Today page does not show its plan"; exit 1; }
+          node site/test/browser.mjs "$chrome" $url/practice/index.html "#card article.item" ".meta" "NEW" "#start" \
+            || { echo "::error::the Today page does not show its first item"; exit 1; }
+          node site/test/browser.mjs "$chrome" $topic/index.html ".kb-next" ".kb-stats" "notes studied" \
+            || { echo "::error::the topic page does not show its path"; exit 1; }
+          node site/test/browser.mjs "$chrome" $topic/01_dependency_driven_builds.html ".kb-stepbar" ".kb-count" "STEP 1/6" \
+            || { echo "::error::a note does not open step by step"; exit 1; }
+          node site/test/browser.mjs "$chrome" $topic/01_dependency_driven_builds.html ".kb-mermaid svg" ".kb-mermaid" "image.elf" \
+            || { echo "::error::a Mermaid diagram is not drawn"; exit 1; }
+          node site/test/browser.mjs "$chrome" $url/roadmap.html ".kb-roadmap" '.kb-chip[data-topic="make-cmake"]' "Make / CMake" \
+            || { echo "::error::the roadmap does not show its chips"; exit 1; }
+
+      # kb build refuses to build without forbidden words to scan for.
+      - name: Build the site
+        id: site
+        env:
+          KB_PRIVACY_NAMES: ${{ secrets.KB_PRIVACY_NAMES }}
+        run: |
+          if [ -z "$KB_PRIVACY_NAMES" ]; then
+            echo "::warning::Not built: add the repo secret KB_PRIVACY_NAMES (words to keep out, one per line)."
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tools/kb/target/debug/kb build
+          echo "built=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.site.outputs.built == 'true'
+        with:
+          name: site
+          path: site/book
+          include-hidden-files: true
+          retention-days: 14
+
+      # The drafts too, to read them as pages before setting them reviewed:
+      # built in a folder of its own and uploaded as a second artifact.
+      - name: Build the draft preview
+        id: drafts
+        if: steps.site.outputs.built == 'true'
+        env:
+          KB_PRIVACY_NAMES: ${{ secrets.KB_PRIVACY_NAMES }}
+        run: |
+          preview="$RUNNER_TEMP/site-drafts"
+          cp -r site "$preview"
+          rm -rf "$preview/src" "$preview/book" "$preview/test"
+          tools/kb/target/debug/kb build --drafts --site "$preview"
+          echo "book=$preview/book" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.drafts.outcome == 'success'
+        with:
+          name: site-drafts
+          path: ${{ steps.drafts.outputs.book }}
+          include-hidden-files: true
+          retention-days: 14

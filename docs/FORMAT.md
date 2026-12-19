@@ -24,7 +24,9 @@ site and pick each day's practice. This page is the reference for all of them;
 - **Math** is LaTeX between `$…$` (inline) or `$$…$$` (display).
 - **Unknown keys** in any TOML file are an **error**, so a typo cannot hide a field.
 - **Own words only.** No source code, configuration or specification text is copied.
-  A code fence longer than 15 lines is a **warning**: examples are short and self-written.
+  A code fence longer than 15 lines in a Markdown file of the areas is a **warning**:
+  examples are short and self-written. Mermaid diagrams are not counted (see
+  [Diagrams and images](#diagrams-and-images)); they are scanned like any other text.
 - **Nothing is deleted.** A note or item that is no longer wanted gets
   `status: retired` and keeps its id, so ids are never reused.
 - **Ids** are lower case: letters, digits and `-`, unique in the whole repository (**error**).
@@ -36,13 +38,16 @@ it never renames or moves one. Every folder has a `README.md`.
 
 - A **group** folder lists its children. It is a `[[folder]]` in `roadmap.toml`.
 - A **topic** folder is a `[[topic]]` in `roadmap.toml` (**error** when a topic folder
-  has no entry or an entry has no folder). Its shape:
+  has no entry or an entry has no folder). A topic may sit inside another topic
+  (`02_Make-CMake/02_Cmake`); the index lists it indented under its parent. Any other
+  folder in the areas is an **error**, and so is a folder without `README.md`. Its shape:
 
 ```
 <Topic>/
   README.md                      Overview, Learning Resources, Key Concepts, Notes,
                                  In the Reference Package, Practice, Code Examples
   01_learning/NN_snake_case.md   Cornell notes
+  01_learning/assets/            the notes' own images (NN_stem-name.svg, .png, .gif)
   02_example/                    self-written example code
   03_resources/                  links and citations
   04_practice/NN_snake_case.toml practice for the note of the same stem
@@ -89,10 +94,17 @@ packages = ["CUCEL"]
 | `[[topic]]` | `id`, `path`, `title`, `group`, `zone`, `priority`, `link`, `added` | `planned`, `spec`, `packages` |
 
 Checks: `path` exists (**error**); `zone` is a declared zone (**error**); every name in
-`packages` is a package of `architecture.toml` (**error**); a `planned` stem that has
-no note yet is listed as planned on the site, a note that is not in `planned` is fine.
+`packages` is a package of `architecture.toml` (**error**); a `planned` stem is a note
+file name (**error**) — one that has no note yet is listed as planned on the site, a note
+that is not in `planned` is fine; `spec` is `<release>:<document>` (**error**; with
+`local.toml`, a document missing from the library is a **warning**); `group` is the title
+of the parent folder or parent topic (**warning**).
 Topic id prefixes: `ar-` under `02_Software/19_AUTOSAR`, `ecu-`, `ecu-bsw-`, `ecu-asw-`
-and `atlas-` under `05_Advanced-Topics/03_ECU-Software-Architecture`, none elsewhere.
+and `atlas-` under `05_Advanced-Topics/03_ECU-Software-Architecture`, none elsewhere (**error**).
+
+The topic index of the root `README.md`, between `<!-- index:start (generated: kb index) -->`
+and `<!-- index:end -->`, is written by `kb index` from this file; `kb check` gives a
+**warning** when it is out of date.
 
 ## `architecture.toml`
 
@@ -118,6 +130,11 @@ masked = false                           # true: the name was masked (customer s
 
 A `purpose` ending in `(to verify)` was inferred and is checked when the package page is written.
 
+Checks: cluster ids and package names are unique and a package's `cluster` exists
+(**error**); `atlas` is a `[[topic]]` (**error**); `page` is
+`<atlas>/01_learning/NN_<name>.md` (**error**); `masked = true` needs `Cust` in the name
+(**error**). `kb scan` rewrites only the `files` and `modules` lines.
+
 ## `glossary.toml`
 
 ```toml
@@ -129,7 +146,8 @@ topic = "ar-mode-management"     # a topic id (error otherwise)
 ```
 
 Every term is also a flashcard (front: `abbr`, back: `meaning` and `explain`), with the id
-`glossary-<abbr in kebab case>`.
+`glossary-<abbr in kebab case>`, practised as the unit `glossary`. Checks: `abbr` is unique,
+case ignored, and its card id is unique (**error**); `topic` is a topic id (**error**).
 
 ## Notes: `01_learning/NN_snake_case.md`
 
@@ -182,10 +200,15 @@ What an alternative toolchain uses for the same job.
   `sources` (at least one `spec` or `code` entry) and `status` (`draft`, `reviewed`,
   `retired`) are required; `packages` and `tags` are optional.
 - `id` is `<topic id>-n-<file stem in kebab case>` (**error** otherwise).
-- Headings: `### Cue Column`, `### Notes Section` with `#### 1. Essence`,
+- Headings: `# Cornell Notes` and `## Topic: <title>` first, nothing else before the
+  Cue Column; then `### Cue Column`, `### Notes Section` with `#### 1. Essence`,
   `#### 2. In the Reference Package`, optional `#### 3. Worked Example`,
   `#### 4. Elsewhere`, then `### Summary Section`, in this order (**error** otherwise).
-  Deeper headings may appear inside a part.
+  Deeper headings (`#####` …) may appear inside a part; a `#` or `##` heading after the
+  Cue Column is an **error**. A `## Topic:` that differs from `title` is a **warning**.
+  On the site the title becomes the page heading and the parts move up one level, so
+  the note is read step by step: cue column, each part, summary.
+- The file name is `NN_snake_case`, or `NN_<package>` for a package page (**error** otherwise).
 - General topics weight part 1 and keep part 2 short, pointing at the advanced note;
   topics under `05_Advanced-Topics/03_ECU-Software-Architecture` weight part 2 and keep
   part 1 as a recap that links back to the general topic.
@@ -199,6 +222,73 @@ What an alternative toolchain uses for the same job.
   path exist (**warning**), and a local build makes them clickable.
 - More than about 1,500 words is a **warning**. Words are counted outside code, math and
   front matter.
+- A `reviewed` note whose Summary Section is empty or still the placeholder is a **warning**.
+- `kb new <topic id> <NN_stem> [--title …] [--kind …] [--spec R19-11:SWS_OS:7.3]… [--code EbOs/<path>]…`
+  writes a draft note and its practice file; without `--spec` and `--code` it cites the
+  topic's `spec` and `packages`.
+
+## Diagrams and images
+
+A note shows its idea in a picture where one helps: a flow or an architecture note
+opens part 1 or part 2 with a diagram before the prose. Every diagram and image is
+drawn for this repository. A figure of an AUTOSAR specification or of the reference
+package's documents is never copied, traced or screenshotted; draw your own after
+reading it, and cite the source in the front matter.
+
+- **Mermaid** first: a ```` ```mermaid ```` block renders on GitHub and on the site,
+  in the site's light or dark theme (a click enlarges it). Pick the type by what it
+  shows:
+
+  | Shows | Mermaid type |
+  | --- | --- |
+  | Structure: layers, modules, dependencies | `flowchart` (`LR` or `TB`) |
+  | Calls between modules over time | `sequenceDiagram` (timing in `Note` lines) |
+  | Modes and transitions (ECU states, NM, the OS) | `stateDiagram-v2` |
+  | Build steps and start-up order over time | `gantt` |
+
+  One idea per diagram; a diagram that needs a legend is two diagrams. Mermaid blocks
+  are not counted by the 15-line code rule, and are scanned for forbidden words.
+
+```mermaid
+sequenceDiagram
+  participant App as SWC
+  participant Rte as RTE
+  participant Com as Com
+  App->>Rte: Rte_Write_Speed(value)
+  Rte->>Com: Com_SendSignal(id, &value)
+  Note over Com: sent with the next period of its I-PDU
+```
+
+- **Images** are files of the topic's `01_learning/assets/`, named
+  `<NN_stem>-<name>.svg` (or `.png`, `.gif`), and linked relatively:
+  `![Alt text](assets/01_compile_pipeline-stages.svg)`. Prefer SVG written as text;
+  an animated SVG is the "gif" of this repository (keep loops short, honour
+  `prefers-reduced-motion`, and make the first frame meaningful as a still). An image
+  that does not exist is an **error**; one outside `assets/` or on the web is an
+  **error**; a name that does not start with the note's stem, or a kind other than SVG,
+  PNG or GIF, is a **warning**; a file over 2 MB is a **warning**. SVG files are text and
+  are scanned for forbidden words and secrets like every other file. `kb build` copies the
+  images a published note shows beside its page.
+- **Every image has alt text** (between the brackets) and a caption line under it, in
+  italics, one or two sentences saying what to see.
+- **Callouts** are GitHub alerts, used sparingly and a few lines long: `> [!NOTE]`,
+  `> [!TIP]` and `> [!WARNING]` (`[!IMPORTANT]` and `[!CAUTION]` also work). The site
+  shows them as coloured boxes in every theme. The alert's lines all start with `>`.
+- **Folded detail** goes in `<details>`: derivations, long tables, deep dives the page
+  can do without. Leave a blank line after `<summary>…</summary>` and before
+  `</details>`, so the Markdown inside is read, on GitHub and on the site alike.
+
+```md
+> [!WARNING]
+> `Rte_Write` only queues the value: Com sends it with its I-PDU's next period.
+
+<details>
+<summary>The timing in detail</summary>
+
+Own words, a table or a derivation.
+
+</details>
+```
 
 ## Practice: `04_practice/NN_snake_case.toml`
 
@@ -241,7 +331,9 @@ model_answer = """…"""
 rubric = ["Dead-code removal", "Placement by the linker file", "Smaller, predictable image"]
 ```
 
-Every item has `id` (`<topic id>-q-<anything>`), `type`, `status` (`draft`, `reviewed`,
+The file's `note` is the id of the note with the same file name (**error** otherwise, and
+a practice file without its note is an **error**); a note without a practice file is a
+**warning**. Every item has `id` (`<topic id>-q-<anything>`), `type`, `status` (`draft`, `reviewed`,
 `flagged`, `retired`) and `prompt`; it may have `part` (1 to 4: the note part it practises),
 `explanation`, `hint`, `source` (`{ spec = "R19-11:SWS_OS", section = "7.3" }` or
 `{ code = "EbOs/<path>" }`) and `tags`.
@@ -249,10 +341,13 @@ Every item has `id` (`<topic id>-q-<anything>`), `type`, `status` (`draft`, `rev
 | Type | Required | Optional | How it is checked |
 | --- | --- | --- | --- |
 | `mcq` | `options` (2 to 6, all different), `answer` (index from 0) | | The chosen index equals `answer`. Options are shuffled. |
-| `numeric` | `answer`, `answer_unit` | `tolerance` (relative, default 0.02), `abs_tolerance` | Within the tolerance. `answer = 0` needs `abs_tolerance` (**error**). |
+| `numeric` | `answer`, `answer_unit` | `tolerance` (relative, default 0.02), `abs_tolerance` (0: exactly) | Within the tolerance. `answer = 0` needs `abs_tolerance` (**error**). |
 | `written` | `model_answer`, `rubric` (3 to 6 points) | | I compare with the model answer, tick the rubric points, rate how it went. |
 | `code` | `language`, `answer_file`, `test` | `starter` | My answer is saved as `answer_file`, then `test` runs in the topic folder and must exit 0. |
-| `card` | `back` | | Flashcard: I recall, flip, rate how it went. |
+| `card` | `back` | | Flashcard: I recall, flip, rate how it went. Half a minute in the day's plan. |
+
+A field that the item's type does not use is an **error**, and so is a `source` that is
+not exactly one of `spec` (with an optional `section`) or `code`.
 
 MCQ lint: an option "all of the above" or "none of the above" is an **error**; a correct
 option more than 1.5 times as long as the longest other option is a **warning**.
@@ -266,9 +361,22 @@ The reference package is a real product; this repository describes it in own wor
 - Customer-specific package names are masked: the customer suffix becomes `Cust`.
 - Package, module, file and symbol names, and public tool and standard names, are fine.
 - `kb check` and `kb build` report as an **error** any word in `privacy.toml`
-  (`names = ["…"]`, case ignored), and secret patterns (JWTs, GitHub tokens, private keys).
-  `privacy.toml` is not committed; CI reads the same words from the repo secret
-  `KB_PRIVACY_NAMES`, one per line. The scan covers every committed text file.
+  (`names = ["…"]` and the words of `[mask]`, case ignored, as whole words), and secret
+  patterns (JWTs, GitHub, AWS, Slack and Google keys, private keys). A message shows only
+  the word's first letter and length. `privacy.toml` is not committed; CI reads the words
+  from the repo secret `KB_PRIVACY_NAMES`, one per line. The scan covers every file git
+  tracks or would add, `privacy.toml` and `local.toml` excepted.
+- `[mask]` maps a word of the reference package to what stands for it here. `kb scan`
+  and the `local.toml` path checks put the word back to find the real folder; nothing
+  else ever sees it.
+
+```toml
+# privacy.toml (not committed)
+names = ["…"]          # project identifier, customers, people, hosts
+
+[mask]
+"…" = "Cust"           # customer suffix of a package name → Cust
+```
 
 ## `local.toml`
 

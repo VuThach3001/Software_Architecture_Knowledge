@@ -1,0 +1,76 @@
+note = "ar-layered-architecture-n-03-standardized-vs-abstract-interfaces"
+
+[[item]]
+id = "ar-layered-architecture-q-0018"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which kind of interface can never be routed through a vehicle network?"
+options = ["AUTOSAR Interface", "Standardized AUTOSAR Interface", "Standardized Interface", "Sender-receiver port interface"]
+answer = 2
+explanation = "A Standardized Interface is a C API defined without the port technique, so it only works between modules on the same ECU."
+source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "tz76a" }
+
+[[item]]
+id = "ar-layered-architecture-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which interface kind do the BSW use to offer AUTOSAR Services to application components?"
+options = ["Standardized Interface", "Standardized AUTOSAR Interface", "Complex driver interface", "Callout"]
+answer = 1
+explanation = "Standardized AUTOSAR Interfaces are AUTOSAR Interfaces with syntax and semantics fixed by AUTOSAR; they typically define the AUTOSAR Services."
+
+[[item]]
+id = "ar-layered-architecture-q-0020"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A BSW module that implements an AUTOSAR Service includes which header in its own implementation header, to share types with the RTE?"
+options = ["Rte_<swc>.h", "Rte_<swc>_Type.h", "SchM_<Mip>.h", "<Mip>_Cfg.h"]
+answer = 1
+explanation = "SWS_BSW_00023: the implementation header includes the application types header `Rte_<swc>_Type.h`; the application header `Rte_<swc>.h` is only included in files using RTE APIs, never in headers other modules include."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "5.1.7.1" }
+
+[[item]]
+id = "ar-layered-architecture-q-0021"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Under which conditions may a complex driver call a module of the layered BSW, and name four modules that are typical entry points."
+model_answer = """
+Only if the module offers interfaces prepared for such access: the functions are re-entrant, callback names are
+configurable, and no upper module manages the state of that module (otherwise parallel access would change states
+without it noticing). Typical entry points: the SPI and GPT drivers, NvM for the memory stack, WdgM for the watchdog
+stack, PduR or the bus interface modules for communication, ComM and BswM for state management, Det, Dem and Dlt.
+"""
+rubric = [
+  "Re-entrant interfaces",
+  "Configurable callback names",
+  "No upper module managing the state",
+  "Names at least four entry points (SPI, GPT, NvM, WdgM, PduR, BswM, Det, Dem …)",
+]
+
+[[item]]
+id = "ar-layered-architecture-q-0022"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three kinds of interface in AUTOSAR Classic"
+back = "AUTOSAR Interface (port-based, language- and network-independent); Standardized AUTOSAR Interface (an AUTOSAR Interface fixed by the standard, for services); Standardized Interface (C API, same ECU only)."
+
+[[item]]
+id = "ar-layered-architecture-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where does the reference package keep the RTE-facing headers of its service modules?"
+back = "`_gen/swb/filegroup/includes/rtegen`: `Rte_NvM.h`, `Rte_NvM_Type.h`, `Rte_Dem.h`, `Rte_Det.h`, `Rte_EcuM.h`, `Rte_WdgM.h` …"
+
+[[item]]
+id = "ar-layered-architecture-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is the AUTOSAR Interface called 'abstract'?"
+back = "It describes the exchanged data or operations independent of programming language, ECU and network; the RTE generator decides later whether it becomes a local call or bus communication."

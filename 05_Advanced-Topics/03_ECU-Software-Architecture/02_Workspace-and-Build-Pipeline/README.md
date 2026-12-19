@@ -19,24 +19,44 @@ How the workspace turns roughly ten thousand source and description files into o
 - Workspace folders and which stage writes them
 - Build logs and failure triage
 - Component versions and tool pinning
+- Critical path and parallel actions; real timings from start times, not summed durations
+
+## Map
+```mermaid
+flowchart LR
+    N01["From sources to a flashable image"] --> N03["Two phase build"]
+    N01 --> N04["Build stages in order"]
+    N02["Workspace folders"] --> N03
+    N03 --> N04
+    N04 --> N05["Build logs and failure triage"]
+    N02 --> N05
+    N06["Component list and versions"] --> N07["Project tool pinning"]
+    N07 --> N05
+    N06 --> N02
+```
+*Start with note 01; 02–05 follow the build from its folders to its logs, 06–07 cover what is built and with which tools.*
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | From sources to a flashable image | `01_learning/01_from_sources_to_a_flashable_image.md` | planned |
-| 02 | Workspace folders | `01_learning/02_workspace_folders.md` | planned |
-| 03 | Two phase build | `01_learning/03_two_phase_build.md` | planned |
-| 04 | Build stages in order | `01_learning/04_build_stages_in_order.md` | planned |
-| 05 | Build logs and failure triage | `01_learning/05_build_logs_and_failure_triage.md` | planned |
-| 06 | Component list and versions | `01_learning/06_component_list_and_versions.md` | planned |
-| 07 | Project tool pinning | `01_learning/07_project_tool_pinning.md` | planned |
+| 01 | [From sources to a flashable image](01_learning/01_from_sources_to_a_flashable_image.md) · [practice](04_practice/01_from_sources_to_a_flashable_image.toml) | `01_learning/01_from_sources_to_a_flashable_image.md` | draft |
+| 02 | [Workspace folders](01_learning/02_workspace_folders.md) · [practice](04_practice/02_workspace_folders.toml) | `01_learning/02_workspace_folders.md` | draft |
+| 03 | [Two phase build](01_learning/03_two_phase_build.md) · [practice](04_practice/03_two_phase_build.toml) | `01_learning/03_two_phase_build.md` | draft |
+| 04 | [Build stages in order](01_learning/04_build_stages_in_order.md) · [practice](04_practice/04_build_stages_in_order.toml) | `01_learning/04_build_stages_in_order.md` | draft |
+| 05 | [Build logs and failure triage](01_learning/05_build_logs_and_failure_triage.md) · [practice](04_practice/05_build_logs_and_failure_triage.toml) | `01_learning/05_build_logs_and_failure_triage.md` | draft |
+| 06 | [Component list and versions](01_learning/06_component_list_and_versions.md) · [practice](04_practice/06_component_list_and_versions.toml) | `01_learning/06_component_list_and_versions.md` | draft |
+| 07 | [Project tool pinning](01_learning/07_project_tool_pinning.md) · [practice](04_practice/07_project_tool_pinning.toml) | `01_learning/07_project_tool_pinning.md` | draft |
 
 ## In the Reference Package
 - Root files: tool pinning (a tools `.ini` file and `proj_properties.txt`), component list (`ProjectComponents.json`), build log (`build.log`, about 570,000 lines).
 - Folders: `.buildframework` (action logs), `_out` (configuration output), `_fwd` (forwarded values), `_gen/swb` (build intermediates), `_bin/swb` (ELF, hex, A2L, map), `_log` (logs).
 - Deliverables: ELF (about 120 MB with debug information), hex (about 40 MB), A2L (about 95 MB).
+- Phase 1 (configuration process): about 750 actions in seven phases, 49 min; phase 2 (software build): 47 actions in twelve clusters, 57 min of wall clock (77 min of summed action time — four data actions run in parallel).
+- Output sizes after one full build: `_gen` 4.4 GB (30,604 files), `_log` 1.5 GB, `_out` 1.4 GB, `_bin` 1.4 GB.
+- Timings: `_log/swb/performanceLog.txt`; build graph: `_log/bfw/buildgraph_bamf.gml` (58 nodes, 341 edges); used tool versions: `_log/swb/tool_vers.log`.
+- Component list: 141 components, 28,665 versioned entries; tool set: about 70 tools per build, four project pins that deviate from the build tool's baseline.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

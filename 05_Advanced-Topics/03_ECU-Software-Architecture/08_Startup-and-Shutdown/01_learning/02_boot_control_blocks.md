@@ -1,0 +1,173 @@
+---
+id: ecu-startup-and-shutdown-n-02-boot-control-blocks
+title: Boot control blocks
+kind: concept
+packages: [BootCtrl, BswLib, Conf]
+sources:
+  spec:
+    - { release: R19-11, document: SWS_ECUStateManager, section: "7.11.1" }
+  code:
+    - { package: BootCtrl, path: "BootCtrl/rba_BootCtrl" }
+    - { package: Conf, path: "Conf/BootCtrl/rba_BootCtrl" }
+    - { package: BswLib, path: "BswLib/rba_Reset", symbols: [RbaResetHWResets, RbaResetSBResets] }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: Boot control blocks
+
+### Cue Column
+- Why does the boot control package contain Java and hex templates, but no C files?
+- Which seven hex files does boot control generation write, and which one depends on the project's configuration?
+- What are the start and end patterns in the configuration hex for?
+- Why is the configuration split into three parts with different error reactions?
+- How does boot control share the reset numbering with the application?
+- How much room is left in the configuration hex?
+
+### Notes Section
+
+#### 1. Essence
+
+```mermaid
+flowchart LR
+  B["Boot code: same binary for all projects"] --> R{"Config block valid? start and end pattern"}
+  C["Config block: generated per project"] --> R
+  R -->|"yes"| U["Use project settings"]
+  R -->|"no"| S["Safe default reaction"]
+  classDef boot fill:#fff3b0
+  class B,C,R,U,S boot
+```
+*Separate a fixed, tested binary from a small, framed settings block; the frame decides whether the settings are trusted.*
+
+A boot stage that every ECU of a platform runs must be the same, tested binary; only its
+settings differ per project. The usual way to get there is to ship the boot code **as a
+binary** and to generate a small **configuration block** that the binary reads at a fixed
+place. The block is framed by known patterns so the boot code can tell a valid block from
+erased or corrupt flash, and it is placed apart from the code so either can be replaced.
+
+AUTOSAR leaves this stage out entirely: it only describes how the application selects a
+boot target before a reset (SWS_ECUStateManager 7.11.1). The general picture of boot
+stages is in note 01 and in `02_Software/03_Microcontrollers/10_Bootloader-DFU`.
+
+#### 2. In the Reference Package
+
+```mermaid
+flowchart TB
+  subgraph Pkg["BootCtrl/rba_BootCtrl (package)"]
+    J["Java generators"]
+    T["hxt templates per device"]
+    D["device JSON: memory, resets"]
+  end
+  subgraph Cfg["Conf/BootCtrl/rba_BootCtrl"]
+    V["EcucValues of the project"]
+  end
+  subgraph Out["_out"]
+    H1["BootMgr.hex"]
+    H2["HwBase.hex"]
+    H3["Secu.hex"]
+    H4["SysChip.hex"]
+    H5["Tsw.hex"]
+    H6["Cfg.hex"]
+    H7["Epilogue.hex"]
+    R["Report.txt"]
+    RJ["ResetsHw / Sb / Traps .json"]
+  end
+  V --> J
+  T --> J
+  D --> J
+  J --> H1 & H2 & H3 & H4 & H5 & H6 & H7 & R & RJ
+  RJ --> RR["rba_Reset generator"]
+  classDef boot fill:#fff3b0
+  class J,T,D,V,H1,H2,H3,H4,H5,H6,H7,R,RJ boot
+```
+*The package turns device templates plus project values into seven hex parts; only `Cfg.hex` really holds project settings, and the reset lists flow on to `rba_Reset`.*
+
+##### Purpose
+`BootCtrl` (one module, `rba_BootCtrl`, 137 files) builds the first software stage of
+the ECU. It contains no C source at all: about forty Java classes (configuration
+readers, a hex generator, a linker for the parts, a memory manager, a report writer), a
+set of `*.hxt` hex templates per supported device, device description JSON files and
+FreeMarker templates for a header, a report and a copy script.
+
+##### The seven hex parts
+Generation writes these files to `_out` (sizes are the hex text sizes in this build):
+
+| File | Role | Size (text) |
+|---|---|---|
+| `rba_BootCtrl_HwBase.hex` | Hardware base code: clocks, cores, RAM | ~76 KB |
+| `rba_BootCtrl_Tsw.hex` | Plant (end-of-line) software support | ~37 KB |
+| `rba_BootCtrl_Secu.hex` | Security part (secure-boot handshake) | ~26 KB |
+| `rba_BootCtrl_BootMgr.hex` | Boot manager: chooses the next block | ~9 KB |
+| `rba_BootCtrl_SysChip.hex` | Set-up of the system basis chip | ~4 KB |
+| `rba_BootCtrl_Epilogue.hex` | Block end record for the memory layout | ~3 KB |
+| `rba_BootCtrl_Cfg.hex` | Project configuration block | ~3 KB |
+
+Each code part is copied from the template for the selected device; the configuration
+hex is computed from the project's values. A `flashconfig_bootctrl_cfg.h` header and
+`rba_BootCtrl_ReProgAddresses.json` (the address ranges for reprogramming) are written
+too. The whole boot control area is configured as 96 KiB, with an **original** and a
+**copy** location, so a damaged primary copy can be replaced (to verify how the
+copy is used).
+
+##### The configuration block
+The report `_out/rba_BootCtrl_Report.txt` prints the block as tables. It has three parts,
+each opened and closed by its own 32-bit start and end pattern:
+
+| Part | Evaluated | Typical contents |
+|---|---|---|
+| 1 | At oscillator frequency, before the PLL runs | Active cores per cluster, clock set, PLL modulation, logic self-test switches, multi-controller mode, reset-pin port set-up |
+| 2 | With a fixed error reaction | Size and addresses of boot control and boot header, boot manager type, reset-loop handling, secure-boot options, customer bootloader start, size and copy |
+| 3 | With a configurable error reaction | Next block id and function id, system-chip type and register values, programming and plant-software options, CAN settings for the plant software |
+
+The split follows *when* boot control can afford to fail. Part 1 is read before clocks
+are up, so it holds only what is needed to get there. Part 2 describes the layout of
+flash itself, so an error there has one safe reaction. Part 3 is everything a project
+may tune; its error reaction is configurable. After the three parts the report says
+**536 bytes remain** in the configuration hex.
+
+> [!TIP]
+> "Configuration status" words such as `rba_BootCtrl_BuildBootMgr` hold a fixed magic
+> value when that part is built and a different one when it is not (for example the
+> programming part shows "None"). Reading the report for these words is the quickest way
+> to see which optional parts a project uses.
+
+##### Shared reset numbering
+Boot control and the application's reset module must agree on reset ids: a reset raised
+in the boot stage is reported later by the application. Generation therefore writes
+three lists, `rba_BootCtrl_ResetsHw.json`, `…ResetsSb.json` and `…ResetsTraps.json`
+(hardware resets, resets of the boot stage, traps). The `rba_Reset` generator reads them
+(`RbaResetHWResets`, `RbaResetSBResets`) and turns them into its hardware, boot-stage
+and trap tables with 53, 34 and 7 entries (note 05).
+
+##### RAM owned by boot control
+The report's memory section lists RAM areas that are "immutable": a 2 KiB fixed area
+used only by boot control, per-core TCMs that it clears and leaves non-zero, and a
+small TCM area lent to the security module. The application's memory layout must keep
+these areas in mind (note 04).
+
+#### 3. Worked Example
+Answer "which block runs after boot control?" from the report alone:
+1. Find part 3 (the third start pattern in the report).
+2. Read `rba_BootCtrl_StartNextBlock`: block id `0x0050` (80).
+3. The next line is the function id: `0x000B` (11).
+4. In part 2, `rba_BootCtrl_CustBtldrId` is also `0x0050`: the next block is the customer
+   bootloader, 256 KiB at an original and a copy location.
+5. Function id 11 is the jump-table entry of that block's info table (note 01).
+
+#### 4. Elsewhere
+
+| Approach | Boot code | Settings | Trade-off |
+|---|---|---|---|
+| Reference package | Prebuilt binary parts per device | Generated config hex with framing patterns | Same tested binary everywhere; settings need a generator |
+| Typical open MCU project | Compiled with the application | `#define`s | Simple; every change rebuilds and re-tests boot code |
+| Vendor boot ROM headers | In silicon | Boot header fields in flash | Fixed format, few options |
+| MCUboot (open source) | Own image | Image header and trailer, TLVs | Well documented; built for update swapping |
+
+**Related**
+- [Bootloader and DFU (general)](../../../../02_Software/03_Microcontrollers/10_Bootloader-DFU/README.md)
+- [01 Reset vector to boot control](01_reset_vector_to_boot_control.md), [05 Reset reasons](05_reset_reasons.md)
+- Package pages: [Infrastructure atlas (BootCtrl)](../../18_Package-Atlas/12_Infrastructure/README.md)
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->

@@ -197,6 +197,7 @@ forbidden-terms list and a CI secret enforce this on every build.
 ### [Build System](02_Software/05_Build-System/)
 - 🟨 🔗 [Compilers / GCC](02_Software/05_Build-System/01_Compilers-GCC/)
 - 🟨 🔗 [Make / CMake](02_Software/05_Build-System/02_Make-CMake/)
+  - ⬜ [CMake](02_Software/05_Build-System/02_Make-CMake/02_Cmake/)
 - 🟧 [Bash Scripting](02_Software/05_Build-System/03_Bash-Scripting/)
 - ⬜ [Docker](02_Software/05_Build-System/04_Docker/)
 
