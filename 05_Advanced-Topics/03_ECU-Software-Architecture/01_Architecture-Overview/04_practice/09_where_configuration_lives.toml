@@ -1,0 +1,94 @@
+note = "ecu-architecture-overview-n-09-where-configuration-lives"
+
+[[item]]
+id = "ecu-architecture-overview-q-0067"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In TPS_ECUConfiguration, what does the parameter definition (as opposed to the configuration values) describe?"
+options = ["The values that one particular ECU uses", "Which containers and parameters exist, with ranges", "The generated C code of the module", "The calibration data of the ECU and its A2L"]
+answer = 1
+explanation = "Section 2.3 defines the parameter definition metamodel; section 2.4 the values for one ECU."
+
+[[item]]
+id = "ecu-architecture-overview-q-0068"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You need to move a legacy process to another task. Which file do you change?"
+options = ["`Conf/EbOs/Os/Os_EcucValues.arxml`", "`Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`", "The process's `_pavast.xml`", "`_out/rba_OsArSchedExtn_Component_SWCD.arxml`"]
+answer = 1
+explanation = "The `.tisched` schedule lists processes per task body; the `_out` SWCD is generated from it."
+
+[[item]]
+id = "ecu-architecture-overview-q-0069"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which folder holds the about 3,970 system constants that select variants at compile time?"
+options = ["`Conf/__CONFIG`", "`GConf`", "`TOOLCONF`", "`_fwd`"]
+answer = 1
+explanation = "`GConf/GConf_AR` holds the system constants and their values in ARXML."
+
+[[item]]
+id = "ecu-architecture-overview-q-0070"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A characteristic curve of an air-system function must be retuned. Where is that done?"
+options = ["In `Conf/AirMod`, then rebuild", "In `GConf`, as a system constant", "With a calibration tool on the running ECU", "In `_out`, in the generated code"]
+answer = 2
+explanation = "Calibration values are described in `_pavast.xml`, appear in the A2L and are tuned without rebuilding; they are not configuration."
+
+[[item]]
+id = "ecu-architecture-overview-q-0071"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many package folders does `Conf` mirror?"
+answer = 88
+answer_unit = "folders"
+tolerance = 0.05
+
+[[item]]
+id = "ecu-architecture-overview-q-0072"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Configuration shipped inside packages"
+back = "`*_EcucParamDef_confrules.arxml` definitions with rules (371) · `*_Prot_EcucValues.arxml` supplier presets · `*_confdata.xml` function configuration data (1,330) · `*.h_tpl`/`*.c_tpl` templates for project files."
+
+[[item]]
+id = "ecu-architecture-overview-q-0073"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Project configuration places"
+back = "`Conf/<Pkg>/<Module>` ECU configuration values and filled templates · `Conf/__CONFIG` ECU extract, flat map, top-level composition · `Conf/OS_Shell` process schedule · `Conf/BswLib/rba_MemLay` memory layout · `GConf` system constants · `TOOLCONF` tool settings."
+
+[[item]]
+id = "ecu-architecture-overview-q-0074"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Configuration versus calibration"
+back = "Configuration: bound at pre-compile, link or post-build time, changed by rebuilding or reloading. Calibration: characteristic values changed on the running ECU through a calibration tool and the A2L."
+
+[[item]]
+id = "ecu-architecture-overview-q-0075"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain the roles of `_fwd` and `_out` and why you never edit either."
+model_answer = """
+During the configuration process each module's generator reads the project values; some generators compute values for
+other modules and write them to _fwd (forwarded values), which later generators read. All generated configuration code,
+generated descriptions and reports go to _out. Both folders are rewritten on every run from their inputs (Conf, GConf,
+package definitions and presets), so edits there are lost; the input must be changed instead.
+"""
+rubric = [
+  "_fwd carries values between module generators",
+  "_out holds generated code, descriptions and reports",
+  "Both are regenerated on every run",
+  "Change the inputs in Conf, GConf or packages",
+]

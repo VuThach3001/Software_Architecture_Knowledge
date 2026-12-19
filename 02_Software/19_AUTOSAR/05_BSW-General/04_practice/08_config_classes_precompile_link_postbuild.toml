@@ -1,0 +1,88 @@
+note = "ar-bsw-general-n-08-config-classes-precompile-link-postbuild"
+
+[[item]]
+id = "ar-bsw-general-q-0056"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A supplier delivers a driver as object code only, and the integrator must set its channel table without recompiling the driver. Which classes are possible?"
+options = ["Only pre-compile", "Link time or post-build", "Only post-build", "None — object code cannot be configured"]
+answer = 1
+explanation = "Link-time configuration is meant for modules delivered as object code (10.2.4); post-build also works without recompiling the module."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "10.2.4" }
+
+[[item]]
+id = "ar-bsw-general-q-0057"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which way of testing a pre-compile switch is required?"
+options = ["`#ifdef CANIF_FEATURE`", "`#if defined(CANIF_FEATURE)`", "`#if (CANIF_FEATURE == STD_ON)`", "`if (CANIF_FEATURE) { … }` at run time"]
+answer = 2
+explanation = "SWS_BSW_00123: compiler switches are compared with defined values; checking only for definition is not allowed."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.5" }
+
+[[item]]
+id = "ar-bsw-general-q-0058"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Who selects the post-build configuration variant at startup?"
+options = ["The RTE via `Rte_Start()` at task start", "Each module itself, inside its `<Mip>_Init`", "EcuM via EcuM_DeterminePbConfiguration()", "The bootloader before starting the app"]
+answer = 2
+explanation = "SWS_BSW_00228: EcuM determines the variant and passes pointers into it to the init functions."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "10.2.6" }
+
+[[item]]
+id = "ar-bsw-general-q-0059"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Compare the three configuration classes in terms of when values are fixed, what must be rebuilt for a change, and run-time cost."
+model_answer = """
+Pre-compile: fixed before compilation in _Cfg.h; a change needs recompiling the module; no run-time cost and unused
+features are removed. Link time: fixed after compilation in _Lcfg.c constants; a change needs recompiling the
+configuration and relinking; access through a pointer. Post-build: fixed after linking in a _PBcfg structure in its own
+segment; a change can be flashed or selected without rebuilding the code; access through the init pointer and a frozen
+data layout, more ROM.
+"""
+rubric = [
+  "Pre-compile: before compile, recompile, no overhead",
+  "Link time: relink, pointer access",
+  "Post-build: no code rebuild, separate segment",
+  "Post-build costs: indirection, fixed layout",
+]
+
+[[item]]
+id = "ar-bsw-general-q-0060"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Configuration class versus configuration variant"
+back = "Class: when a parameter value is fixed (pre-compile, link, post-build). Variant: one of several complete configurations for different ECU roles; its variation points can be bound at any of the three times."
+
+[[item]]
+id = "ar-bsw-general-q-0061"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Who passes post-build configuration pointers to modules?"
+back = "EcuM for post-build modules that must start before BswM; BswM for the rest (SWS_BSW_00158). The pointer is a const parameter of `<Mip>_Init` (SWS_BSW_00160)."
+
+[[item]]
+id = "ar-bsw-general-q-0062"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How do you recognise a module's configuration class from its generated files?"
+back = "Only `_Cfg.h` → pre-compile; `_Lcfg.c` → link time; `_PBcfg.c` with a ConfigType structure and an init pointer → post-build."
+
+[[item]]
+id = "ar-bsw-general-q-0063"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many `*_Lcfg.c` files does the reference package's `_out` folder contain?"
+answer = 3
+answer_unit = "files"
+abs_tolerance = 0

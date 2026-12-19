@@ -40,6 +40,28 @@ and how much work happens **after** the link.
 
 #### 2. In the Reference Package
 
+```mermaid
+flowchart LR
+    subgraph P1["Phase 1 · BSW configuration process"]
+        direction TB
+        DEF["Parameter definitions<br/>…_EcucParamDef_confrules.arxml"] --> GEN
+        VAL["Project values<br/>Conf/Package/Module/…_EcucValues.arxml"] --> GEN
+        BAMF["Build-action manifests<br/>one .bamf per module"] --> GEN
+        GEN["Generators, phase by phase<br/>register → forward → validate → generate"]
+    end
+    subgraph P2["Phase 2 · software build"]
+        direction TB
+        RTE["rtegen · data · corepost<br/>more generated C"] --> CL["compile · link"]
+        CL --> PB["asap2 · exectarget · writeback"]
+    end
+    GEN -->|"configuration code, reports"| OUT[("_out")]
+    GEN -->|"forwarded values"| FWD[("_fwd")]
+    OUT --> RTE
+    FWD --> RTE
+    PB --> BIN[("_bin/swb<br/>ELF · hex · A2L")]
+```
+*Phase 1 only configures and generates; phase 2 starts from what phase 1 left in `_out` and `_fwd` and ends in `_bin/swb`.*
+
 ##### Two phases
 1. **BSW configuration process.** Each BSW module ships parameter definitions
    (`*_EcucParamDef_confrules.arxml`), the project supplies values
@@ -64,9 +86,31 @@ and how much work happens **after** the link.
 | 8 | `exectarget` | Patch calibration data into the hex, merge hex files and add checksums, prepare bypass hooks | 7 min |
 | 9 | `writeback` | Copy results to `_bin/swb` | < 1 min |
 
-The whole run takes about 77 minutes. The compiler is not the bottleneck: the
+The action times add up to about 77 minutes, but some data-stage actions run in
+parallel, so the software build takes about 57 minutes of wall-clock time (see
+[note 04](04_build_stages_in_order.md)). The compiler is not the bottleneck: the
 **data stage** — thousands of parameter and variable descriptions validated and turned
 into code and A2L fragments — takes twice as long.
+
+```mermaid
+gantt
+    title Software build of the reference package, wall clock
+    dateFormat HH:mm:ss
+    axisFormat %H:%M
+    section Generate
+    configure and coreproc 0.3 min :s1, 14:11:11, 14:11:29
+    rtegen 6.6 min                 :s2, 14:11:29, 14:18:03
+    data 17.5 min                  :crit, s3, 14:18:03, 14:35:32
+    corepost 1.5 min               :s4, 14:35:32, 14:36:59
+    section Build
+    compile 19.8 min               :crit, s5, 14:36:59, 14:56:48
+    link 1.3 min                   :s6, 14:56:48, 14:58:06
+    section After the link
+    asap2 2.3 min                  :s7, 14:58:06, 15:00:22
+    exectarget 6.9 min             :s8, 15:00:22, 15:07:15
+    writeback 0.6 min              :s9, 15:07:15, 15:07:49
+```
+*The nine stages to scale, from the start times in `_log/swb/performanceLog.txt`: data and compile dominate. The table adds up action times (about 77 min); the wall clock is about 57 min because four of the data stage's actions run in parallel — see note 04.*
 
 ##### Why this order
 - The RTE comes first because it decides which runnables run in which OS task and

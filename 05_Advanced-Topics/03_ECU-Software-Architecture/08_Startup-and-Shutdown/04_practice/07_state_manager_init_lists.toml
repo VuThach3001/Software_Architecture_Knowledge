@@ -1,0 +1,80 @@
+note = "ecu-startup-and-shutdown-n-07-state-manager-init-lists"
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0049"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In the AUTOSAR StartPreOS sequence, which step comes directly before `EcuM_AL_DriverInitOne`?"
+options = ["Call StartOS with the default application mode", "Determine the PB configuration and check its consistency", "Select the default shutdown target from the configuration", "Read the reset reason and map it to a wakeup source"]
+answer = 1
+explanation = "SWS_ECUStateManager 7.3.2: interrupts, Init Block 0, DeterminePbConfiguration and the consistency check, then Init Block I."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.2" }
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0050"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why does the reference package start the slave cores before `EcuM_AL_DriverInitOne`?"
+options = ["StartOS requires every core to be running before it", "The bootloader expects all cores to be released early", "The slave cores run parts of the init list in parallel", "Early start saves stack RAM on the master core"]
+answer = 2
+explanation = "With early slave start, each core runs its own DriverInitOne list; core 1 initialises external chips, for example."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0051"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why does core 1 wait at wait point 1 before initialising its external chips?"
+options = ["It needs NvM data that core 0 reads with NvM_ReadAll", "It must wait until the OS has started scheduling", "It must wait until terminal 15 has been debounced", "It reaches them over the serial bus that core 0 initialises first"]
+answer = 3
+explanation = "Core 0 sets point 1 after the base drivers, including SPI and DMA."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0052"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many init calls does core 0's DriverInitOne list contain in this build?"
+answer = 123
+answer_unit = "calls"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0053"
+type = "written"
+status = "draft"
+part = 4
+prompt = "Compare where `NvM_ReadAll` and the communication stacks are initialised in the AUTOSAR standard and in the reference package, and name one benefit and one cost."
+model_answer = """
+The standard places them in the UP phase after StartOS, driven by the BswM (driver init list or rules), and keeps
+the pre-OS phase short. The reference package runs them in EcuM_AL_DriverInitOne before StartOS; the BswM init list is
+empty. Benefit: all data, calibration and communication are ready before the first task runs. Cost: a long pre-OS
+phase without OS services, protection by tasks or timing supervision, and a deviation from the standard's structure.
+"""
+rubric = ["Standard: UP phase via BswM", "Reference package: pre-OS in DriverInitOne", "Benefit: data ready before first task", "Cost: long phase without OS services"]
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0054"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The `EcuM_Init` sequence in the reference package"
+back = "Interrupts and DriverInitZero (empty stubs) → DeterminePbConfiguration + check → start slave cores → DriverInitOne on every core → reset reason to wakeup source → SwitchOsAppMode (stub) → StartOS(default app mode)."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0055"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Wait points versus the synch point in the init lists"
+back = "Wait points are one-way signals (set by one core, waited for by another) between list positions; `EcuM_Synch_Point_01` is a barrier for all cores at the end."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0056"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why should the pre-OS phase be short, according to AUTOSAR?"
+back = "No OS services are available yet; only category I interrupts may be used, so long work belongs in the UP phase under BswM (SWS_ECUStateManager 7.3.2)."

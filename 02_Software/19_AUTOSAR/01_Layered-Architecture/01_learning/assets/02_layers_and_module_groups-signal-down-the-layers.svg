@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" width="680" height="480" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">A duty-cycle request travels from a software component down the AUTOSAR layers to a pin</title>
+  <desc id="d">The AUTOSAR Classic layers are drawn as coloured bands: application, RTE, services, ECU abstraction, microcontroller abstraction and the microcontroller, with complex drivers on the right. A token moves in six steps along the I/O column: the software component writes a value to its port, the RTE calls the I/O hardware abstraction, which converts the physical value and calls the PWM driver, which programs the timer of the microcontroller, which drives the pin.</desc>
+  <style>
+    .band{stroke:#555;stroke-width:1}
+    .lbl{font-weight:600;fill:#222}
+    .small{font-size:11px;fill:#333}
+    .hl{fill:none;stroke:#d0312d;stroke-width:3;opacity:0;animation:show 9s infinite}
+    .step{opacity:0;animation:show 9s infinite;font-size:13px;fill:#111}
+    .s1{animation-delay:0s}.s2{animation-delay:1.5s}.s3{animation-delay:3s}
+    .s4{animation-delay:4.5s}.s5{animation-delay:6s}.s6{animation-delay:7.5s}
+    .static{opacity:0}
+    #token{animation:travel 9s infinite}
+    @keyframes show{0%,15%{opacity:1}17%,100%{opacity:0}}
+    @keyframes travel{
+      0%,13%{transform:translate(0px,0px)}
+      16.7%,30%{transform:translate(0px,66px)}
+      33.3%,46%{transform:translate(0px,161px)}
+      50%,63%{transform:translate(0px,266px)}
+      66.7%,80%{transform:translate(0px,331px)}
+      83.3%,96%{transform:translate(0px,379px)}
+      100%{transform:translate(0px,0px)}}
+    @media (prefers-reduced-motion: reduce){
+      .hl,.step,#token{animation:none}
+      .step{opacity:0}
+      .static{opacity:1}
+    }
+  </style>
+
+  <!-- Application layer -->
+  <rect class="band" x="20" y="20" width="640" height="70" rx="6" fill="#cfe8ff"/>
+  <text class="lbl" x="32" y="40">Application layer</text>
+  <rect x="170" y="32" width="140" height="44" rx="4" fill="#ffffff" stroke="#4a78a8"/>
+  <text class="small" x="182" y="52">SWC Engine function</text>
+  <text class="small" x="182" y="68">(no hardware access)</text>
+  <rect x="430" y="32" width="150" height="44" rx="4" fill="#ffffff" stroke="#4a78a8"/>
+  <text class="small" x="442" y="52">Valve SWC</text>
+  <text class="small" x="442" y="68">duty 40 %</text>
+
+  <!-- RTE -->
+  <rect class="band" x="20" y="100" width="640" height="40" rx="6" fill="#ffe4b3"/>
+  <text class="lbl" x="32" y="125">Runtime Environment (RTE), generated per ECU</text>
+
+  <!-- BSW: services -->
+  <rect class="band" x="20" y="150" width="380" height="60" rx="6" fill="#e6d9ff"/>
+  <text class="lbl" x="32" y="170">Services layer</text>
+  <text class="small" x="32" y="190">OS · ECU state · NvM · Com · Dem · Det · WdgM</text>
+
+  <!-- ECU abstraction -->
+  <rect class="band" x="20" y="220" width="380" height="60" rx="6" fill="#d9f2d9"/>
+  <text class="lbl" x="32" y="240">ECU abstraction layer</text>
+  <text class="small" x="32" y="260">CanIf · MemIf/Fee · WdgIf · external device drivers</text>
+
+  <!-- I/O HW abstraction spans services and ECU abstraction rows -->
+  <rect class="band" x="410" y="150" width="140" height="130" rx="6" fill="#d9f2d9"/>
+  <text class="lbl" x="420" y="170">I/O hardware</text>
+  <text class="lbl" x="420" y="186">abstraction</text>
+  <text class="small" x="420" y="210">40 % →</text>
+  <text class="small" x="420" y="225">raw count</text>
+
+  <!-- MCAL -->
+  <rect class="band" x="20" y="290" width="530" height="60" rx="6" fill="#ffd6d6"/>
+  <text class="lbl" x="32" y="310">Microcontroller abstraction layer (MCAL)</text>
+  <text class="small" x="32" y="330">Mcu · Port · Dio · Adc · Can · Fls · Spi · Gpt</text>
+  <rect x="420" y="300" width="120" height="40" rx="4" fill="#ffffff" stroke="#b35050"/>
+  <text class="small" x="432" y="324">PWM driver</text>
+
+  <!-- Complex drivers -->
+  <rect class="band" x="560" y="150" width="100" height="200" rx="6" fill="#fff3b0"/>
+  <text class="lbl" x="570" y="172">Complex</text>
+  <text class="lbl" x="570" y="188">drivers</text>
+  <text class="small" x="570" y="212">RTE down to</text>
+  <text class="small" x="570" y="226">hardware,</text>
+  <text class="small" x="570" y="240">timing-critical</text>
+
+  <!-- Microcontroller -->
+  <rect class="band" x="20" y="360" width="640" height="50" rx="6" fill="#e0e0e0"/>
+  <text class="lbl" x="32" y="390">Microcontroller</text>
+  <rect x="420" y="368" width="120" height="34" rx="4" fill="#ffffff" stroke="#666"/>
+  <text class="small" x="432" y="390">timer</text>
+  <line x1="480" y1="410" x2="480" y2="428" stroke="#333" stroke-width="3"/>
+  <rect x="470" y="428" width="20" height="10" fill="#333"/>
+  <text class="small" x="500" y="438">pin → valve</text>
+
+  <!-- static path with numbered hops -->
+  <line x1="505" y1="60" x2="505" y2="420" stroke="#888" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g class="small" fill="#555">
+    <text x="512" y="96">1</text><text x="512" y="148">2</text><text x="512" y="246">3</text>
+    <text x="512" y="296">4</text><text x="512" y="364">5</text><text x="512" y="420">6</text>
+  </g>
+
+  <!-- highlights per step -->
+  <rect class="hl s1" x="428" y="30" width="154" height="48" rx="4"/>
+  <rect class="hl s2" x="18" y="98" width="644" height="44" rx="6"/>
+  <rect class="hl s3" x="408" y="148" width="144" height="134" rx="6"/>
+  <rect class="hl s4" x="418" y="298" width="124" height="44" rx="4"/>
+  <rect class="hl s5" x="418" y="366" width="124" height="38" rx="4"/>
+  <rect class="hl s6" x="466" y="424" width="28" height="18" rx="2"/>
+
+  <!-- moving token -->
+  <g id="token"><circle cx="505" cy="54" r="7" fill="#d0312d" stroke="#fff" stroke-width="2"/></g>
+
+  <!-- step captions -->
+  <g>
+    <text class="step s1" x="20" y="465">1 · The component writes "duty 40 %" to its sender port: no hardware name in its code.</text>
+    <text class="step s2" x="20" y="465">2 · The RTE routes the write to the I/O hardware abstraction (a standardized AUTOSAR interface).</text>
+    <text class="step s3" x="20" y="465">3 · I/O hardware abstraction converts 40 % into a raw value and picks the channel of this ECU.</text>
+    <text class="step s4" x="20" y="465">4 · It calls the PWM driver's standard C API with channel and duty cycle.</text>
+    <text class="step s5" x="20" y="465">5 · The PWM driver writes the timer registers of this microcontroller.</text>
+    <text class="step s6" x="20" y="465">6 · The timer drives the pin; the valve opens. Only steps 4-5 change with a new chip.</text>
+    <text class="static small" x="20" y="465">Path 1-6: SWC → RTE → I/O hardware abstraction → PWM driver → timer → pin. Only the MCAL hop changes with a new chip.</text>
+  </g>
+</svg>

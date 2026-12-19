@@ -1,0 +1,88 @@
+note = "ar-bsw-general-n-02-standard-and-platform-types"
+
+[[item]]
+id = "ar-bsw-general-q-0009"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why may `uint8_least` not be used as an API parameter type?"
+options = ["It is signed on some platforms, so values can turn negative", "Its size varies by platform, e.g. 32 bits on a 32-bit CPU", "It is defined only for the RTE, not in `Platform_Types.h`", "MISRA C forbids every typedef in a module's public API"]
+answer = 1
+explanation = "`_least` types guarantee only a minimum size; the platform picks the fastest type, so they are for module-internal use such as loop counters."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.18.2.1" }
+
+[[item]]
+id = "ar-bsw-general-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which header must a communication-related BSW module include to get the standard types?"
+options = ["Platform_Types.h directly", "ComStack_Types.h", "Compiler_Cfg.h", "Rte_Type.h"]
+answer = 1
+explanation = "SWS_Std_00016: communication modules include ComStack_Types.h, which includes the standard types header."
+source = { spec = "R19-11:SWS_StandardTypes", section = "5.2.1" }
+
+[[item]]
+id = "ar-bsw-general-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which statement on `boolean` is allowed?"
+options = ["`flag = flag + 1;`", "`flag = (a < b);`", "`flag = ~flag;`", "`flag = mask & 0x01u;`"]
+answer = 1
+explanation = "Only TRUE/FALSE, comparisons and logical expressions may be assigned to a boolean; arithmetic and bitwise operators are not allowed (SWS_Platform_00034)."
+source = { spec = "R19-11:SWS_PlatformTypes", section = "7.5" }
+
+[[item]]
+id = "ar-bsw-general-q-0012"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "Std_ReturnType values 0x02 up to which value (decimal) are available for module-specific errors?"
+answer = 63
+answer_unit = "(0x3F)"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-bsw-general-q-0013"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain why AUTOSAR keeps all integer type definitions in one Platform_Types.h reached through Std_Types.h, and what that buys when the microcontroller or compiler changes."
+model_answer = """
+Native C types have compiler- and CPU-dependent sizes, so modules must use fixed AUTOSAR types (SWS_BSW_00120).
+Putting every target- and compiler-specific type definition into one Platform_Types.h, included through Std_Types.h,
+means a change of microcontroller or compiler only changes that file (and Compiler.h), not the modules. Std_Types.h is
+the single entry point and adds shared definitions such as Std_ReturnType and STD_ON/STD_OFF. Neither file may be
+extended by a project.
+"""
+rubric = [
+  "Native types are not portable",
+  "One file holds all target/compiler-specific types",
+  "A platform change touches only that file, not modules",
+  "Std_Types.h is the single entry point with shared definitions",
+]
+
+[[item]]
+id = "ar-bsw-general-q-0014"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three CPU-describing symbols of Platform_Types.h and their values"
+back = "`CPU_TYPE` (`CPU_TYPE_8/16/32/64`), `CPU_BIT_ORDER` (`MSB_FIRST`/`LSB_FIRST`), `CPU_BYTE_ORDER` (`HIGH_BYTE_FIRST` = big endian / `LOW_BYTE_FIRST` = little endian)."
+
+[[item]]
+id = "ar-bsw-general-q-0015"
+type = "card"
+status = "draft"
+part = 4
+prompt = "AUTOSAR `_least` versus C99 `_least`"
+back = "AUTOSAR `uint8_least`: at least 8 bits, fastest type (C99 calls that `uint_fast8_t`). C99 `uint_least8_t`: at least 8 bits, smallest type."
+
+[[item]]
+id = "ar-bsw-general-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does the reference package's Platform_Types.h describe its target?"
+back = "32-bit, little endian (`CPU_TYPE_32`, `LSB_FIRST`, `LOW_BYTE_FIRST`); `uint32` = `unsigned long`; all `_least` types are 32-bit `long`. It includes a project hook `platform_types_cfg.h`, and Std_Types.h includes `Platform_AddOn_Types.h` — both beyond the standard."
