@@ -514,6 +514,8 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
    a click opens one full screen. */
 .kb-mermaid { margin: 1.2em 0; text-align: center; cursor: zoom-in; overflow-x: auto; }
 .kb-mermaid svg { max-width: 100%; height: auto; }
+/* Too wide to shrink (mermaid-init.js): it scrolls sideways from its start. */
+.kb-mermaid-wide { text-align: start; border-inline: 1px dashed var(--kb-line); }
 .kb-mermaid:focus-visible { outline: 2px solid var(--kb-accent); outline-offset: 4px; }
 .kb-mermaid-zoom {
   position: fixed;
@@ -526,7 +528,8 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
   background: color-mix(in srgb, var(--kb-bg) 94%, transparent);
   cursor: zoom-out;
 }
-.kb-mermaid-zoom svg { width: 100%; height: 100%; max-width: none !important; }
+/* !important: a wide diagram's svg carries an inline width (mermaid-init.js). */
+.kb-mermaid-zoom svg { width: 100% !important; height: 100%; max-width: none !important; }
 
 /* A note's own images and animated SVGs; the caption line under one is
    its paragraph's emphasis. */
