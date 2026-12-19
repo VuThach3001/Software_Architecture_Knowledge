@@ -136,7 +136,7 @@ const roadmap = read("roadmap.html");
 assert.match(roadmap, /<div class="kb-roadmap">/);
 assert.match(roadmap, /<section class="kb-zone" data-zone="software">\s*<div class="kb-zone-title">Software<\/div>/);
 assert.match(roadmap, /<section class="kb-zone" data-zone="advanced">/);
-assert.match(roadmap, /<div class="kb-group"><div class="kb-group-title">Build System<\/div><div class="kb-chips">/);
+assert.match(roadmap, /<div class="kb-group">\s*<div class="kb-group-title">Build System<\/div>\s*<div class="kb-chips">/);
 const chip = (id) => roadmap.match(new RegExp(`<a class="kb-chip ([^"]*)" data-topic="${id}" href="([^"]+)">`))?.slice(1);
 const [makeClasses, makeHref] = chip("make-cmake") || [];
 assert.ok(makeClasses, "a chip for make-cmake");
