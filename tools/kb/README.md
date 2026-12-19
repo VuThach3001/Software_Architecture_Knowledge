@@ -63,9 +63,22 @@ gives the same plan as the native build (`kb-sched/test/wasm.mjs` against
 ## The study site
 
 `kb build` turns the repo into a static site with [mdBook](https://rust-lang.github.io/mdBook/)
-and mdbook-katex. The site is never deployed: CI
-([site.yml](../../.github/workflows/site.yml)) uploads it as the workflow artifact
-`site` (and `site-drafts` with the drafts), to download and open locally.
+and mdbook-katex. CI ([site.yml](../../.github/workflows/site.yml)) uploads it as the
+workflow artifact `site` (and `site-drafts` with the drafts), to download and open
+locally. From `main` it can also publish both to Cloudflare Pages, at
+`https://<project>.pages.dev` and `https://drafts.<project>.pages.dev`, but only
+behind a Cloudflare Access sign-in:
+
+1. In Cloudflare Zero Trust, add an Access application for `<project>.pages.dev` and
+   `*.<project>.pages.dev` that lets only you in.
+2. Add the repo secrets `CLOUDFLARE_API_TOKEN` (with the Cloudflare Pages: Edit
+   permission) and `CLOUDFLARE_ACCOUNT_ID`.
+3. Set the repo variable `CLOUDFLARE_PAGES_PROJECT` to the project's name. Without
+   it nothing is published.
+
+Before each upload the job checks that the address answers with an Access sign-in
+and stops if it does not, so the site never goes out unguarded. A first run creates
+the project and stops at that check if step 1 is not done yet.
 
 - **Pages.** A home page (links, counts, the topics with notes); the roadmap (every
   topic by zone and group, coloured by priority, with its count of notes); the package
