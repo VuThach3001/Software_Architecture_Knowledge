@@ -17,6 +17,8 @@ nothing installed: no npm packages.
   - `02_generated_file_lists`, a draft note with the draft item `make-cmake-q-0005`: only
     in a `--drafts` build, with "(draft)" in
     its title and the notice "Draft, not reviewed." on top;
+  - in note 01 also a Mermaid flowchart, a `> [!TIP]` alert, an animated SVG of
+    `01_learning/assets/` with its caption, and a `<details>` block;
   - `03_toolchain_files`, planned: no file, listed after the topic's path;
 - topic `cmake`, nested in `make-cmake`, optional, no notes;
 - topic `atlas-system-services`, recommended, with the package page `07_EbOs` (nine
@@ -35,6 +37,9 @@ kb --root site/test/fixture build --site "$SITE"
 BOOK="$SITE/book"
 cp tools/kb/kb-sched/sched.js tools/kb/target/wasm32-unknown-unknown/release/kb_sched.wasm "$BOOK/practice/"
 ```
+
+Mermaid comes from `site/node_modules` (`npm ci` in `site/` first); with
+`KB_NEEDS_MERMAID=1`, `pages.mjs` also checks that `kb build` copied it.
 
 A second build with `--drafts` (into another folder, `$DRAFTS`) is checked by `pages.mjs`.
 

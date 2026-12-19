@@ -84,11 +84,26 @@ jobs:
           cp package/dist/fonts/*.woff2 "$dest/fonts/"
           ls "$dest/fonts" | wc -l
 
+      # Mermaid draws the notes' diagrams in the browser. It comes from npm at
+      # the version of site/package-lock.json (never from a CDN), with no
+      # install scripts run; kb build copies its browser build into the site.
+      - name: Install Mermaid
+        working-directory: site
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts --no-audit --no-fund
+          else
+            echo "::warning::site/package-lock.json is missing: run npm install in site/ and commit the lock file."
+            npm install --ignore-scripts --no-audit --no-fund
+          fi
+          test -s node_modules/mermaid/dist/mermaid.min.js
+
       # The test repo in site/test (see its README): the pages, the Today
       # page, links, search and the drafts, then the same in a browser.
       - name: Test the site build
         env:
           KB_PRIVACY_NAMES: Placeholder Person
+          KB_NEEDS_MERMAID: "1"
         run: |
           kb=tools/kb/target/debug/kb
           for name in site-test site-test-drafts; do
@@ -121,6 +136,8 @@ jobs:
             test -s "$book/practice/$file" && grep -q "\"practice/$file\"" "$book/sw.js"
           done
           test -s "$book/study.js" && grep -q '"study.js"' "$book/sw.js"
+          test -s "$book/mermaid/mermaid.min.js" && grep -q '"mermaid/mermaid.min.js"' "$book/sw.js" && grep -q 'mermaid-init.js' "$page"
+          test -s "$book/02_Software/05_Build-System/02_Make-CMake/assets/01_dependency_driven_builds-rebuild.svg"
           node site/test/pages.mjs "$book"
           node site/test/pages.mjs "$drafts" --drafts
           node site/test/links.mjs "$book"
@@ -141,6 +158,8 @@ jobs:
             || { echo "::error::the topic page does not show its path"; exit 1; }
           node site/test/browser.mjs "$chrome" $topic/01_dependency_driven_builds.html ".kb-stepbar" ".kb-count" "STEP 1/6" \
             || { echo "::error::a note does not open step by step"; exit 1; }
+          node site/test/browser.mjs "$chrome" $topic/01_dependency_driven_builds.html ".kb-mermaid svg" ".kb-mermaid" "image.elf" \
+            || { echo "::error::a Mermaid diagram is not drawn"; exit 1; }
           node site/test/browser.mjs "$chrome" $url/roadmap.html ".kb-roadmap" '.kb-chip[data-topic="make-cmake"]' "Make / CMake" \
             || { echo "::error::the roadmap does not show its chips"; exit 1; }
 

@@ -82,6 +82,13 @@ and mdbook-katex. The site is never deployed: CI
 - **Links.** Links to web pages, anchors and other published notes of the topic stay;
   every other link (resources, other folders, files) becomes its text, so nothing of
   the repo is copied in. mdBook's `{{#include}}` and the like are escaped.
+- **Diagrams and images.** A ```` ```mermaid ```` block is drawn in the browser by
+  `site/static/mermaid-init.js` with Mermaid, which `kb build` copies from
+  `site/node_modules/mermaid/dist/mermaid.min.js` (`npm ci` in `site/`, pinned by
+  `site/package.json` and its lock file; never a CDN). Without it the block stays code.
+  The images a published note shows (`01_learning/assets/`) are copied beside its page,
+  and SVGs are audited like pages. GitHub alerts (`> [!NOTE]`, `> [!TIP]`,
+  `> [!WARNING]` …) become `div.kb-callout` boxes; `<details>` blocks pass as they are.
 - **Today page.** `practice/questions.json` holds the reviewed items and a card per
   glossary term; the page plans with the scheduler built for WebAssembly
   (`sched.js` and `kb_sched.wasm`, which CI copies into `site/static/practice/`).
@@ -93,7 +100,8 @@ and mdbook-katex. The site is never deployed: CI
   "(draft)", with a notice on top of each draft note. It needs its own `--site`
   folder (a copy of `site/` without `src/` and `book/`).
 
-To build it here: install mdBook 0.5.4 and mdbook-katex 0.10.0, put KaTeX's
+To build it here: install mdBook 0.5.4 and mdbook-katex 0.10.0, run `npm ci` in
+`site/` (the first time, `npm install` writes `site/package-lock.json`: commit it), put KaTeX's
 `katex.min.css`, `katex.min.js` and `fonts/*.woff2` in `site/static/katex/`, build the
 scheduler for WebAssembly into `site/static/practice/` (the steps are in site.yml),
 then run `kb build` and open `site/book/index.html`, or serve `site/book` with any

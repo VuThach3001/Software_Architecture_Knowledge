@@ -489,3 +489,78 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
 @media print { .kb-cues { display: none !important; } }
 /* No tree marks ("├─", "└─") in these lists. */
 .content main .kb-cues .kb-cue-list > li, .content main .kb-cues .kb-cue-list > li:last-child { list-style: none; }
+
+/* ---------------------------------------------------------------- diagrams, images, callouts, details */
+
+/* Mermaid diagrams (mermaid-init.js): centred, as wide as the text at most,
+   a click opens one full screen. */
+.kb-mermaid { margin: 1.2em 0; text-align: center; cursor: zoom-in; overflow-x: auto; }
+.kb-mermaid svg { max-width: 100%; height: auto; }
+.kb-mermaid:focus-visible { outline: 2px solid var(--kb-accent); outline-offset: 4px; }
+.kb-mermaid-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2vmin;
+  background: color-mix(in srgb, var(--kb-bg) 94%, transparent);
+  cursor: zoom-out;
+}
+.kb-mermaid-zoom svg { width: 100%; height: 100%; max-width: none !important; }
+
+/* A note's own images and animated SVGs; the caption line under one is
+   its paragraph's emphasis. */
+.content main img { max-width: 100%; height: auto; }
+.content main p > img:only-child { display: block; margin: 1em auto 0.3em; }
+.content main p:has(> img:only-child) + p > em:only-child { display: block; text-align: center; color: var(--kb-muted); font-size: 0.9em; }
+@media (prefers-reduced-motion: reduce) {
+  .content main img[src$=".svg"] { animation: none; }
+}
+
+/* GitHub alerts (> [!NOTE] and the like), turned into callouts by kb build.
+   Each kind has its own hue, mixed into the theme's panel colour, so it
+   reads in light and dark themes alike. */
+.kb-callout {
+  --kb-callout: #4493f8;
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 4px solid var(--kb-callout);
+  background: color-mix(in srgb, var(--kb-callout) 10%, var(--kb-panel));
+}
+.kb-callout-tip { --kb-callout: #3fb950; }
+.kb-callout-important { --kb-callout: #ab7df8; }
+.kb-callout-warning { --kb-callout: #d29922; }
+.kb-callout-caution { --kb-callout: #f85149; }
+.content main .kb-callout-title {
+  margin: 0 0 0.3em;
+  font-family: var(--kb-mono);
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--kb-callout) 75%, var(--kb-fg));
+}
+.kb-callout-note .kb-callout-title::before { content: "ⓘ "; }
+.kb-callout-tip .kb-callout-title::before { content: "✦ "; }
+.kb-callout-important .kb-callout-title::before { content: "❖ "; }
+.kb-callout-warning .kb-callout-title::before { content: "⚠ "; }
+.kb-callout-caution .kb-callout-title::before { content: "⛔ "; }
+.kb-callout > :last-child { margin-bottom: 0; }
+
+/* <details> blocks: optional depth, folded. */
+.content main details {
+  margin: 1em 0;
+  border: 1px solid var(--kb-line);
+  background: var(--kb-panel);
+}
+.content main details > summary {
+  padding: 0.5em 0.9em;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--kb-strong);
+}
+.content main details > summary::marker { color: var(--kb-accent); }
+.content main details[open] > summary { border-bottom: 1px solid var(--kb-line); }
+.content main details > :not(summary) { margin-left: 0.9em; margin-right: 0.9em; }
+@media print { .kb-mermaid-zoom { display: none; } .content main details > :not(summary) { display: block; } }

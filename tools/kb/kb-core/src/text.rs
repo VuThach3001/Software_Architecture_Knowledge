@@ -60,12 +60,20 @@ pub fn strip_math(text: &str) -> String {
     INLINE_MATH.replace_all(&without_display, blank).into_owned()
 }
 
-/// A fenced code block: the line its opening fence is on (from 1), and how
-/// many lines it holds between its fences.
+/// A fenced code block: the line its opening fence is on (from 1), how
+/// many lines it holds between its fences, and whether it is a Mermaid
+/// diagram (```` ```mermaid ````).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Fence {
     pub line: usize,
     pub lines: usize,
+    pub mermaid: bool,
+}
+
+/// True when an opening fence line is that of a Mermaid diagram.
+pub fn is_mermaid_fence(raw: &str) -> bool {
+    let info = raw.trim_start().trim_start_matches(['`', '~']).trim();
+    info.split_whitespace().next().is_some_and(|lang| lang.eq_ignore_ascii_case("mermaid"))
 }
 
 /// One line of Markdown, as far as fences and headings go.
@@ -140,28 +148,22 @@ fn scan<'a>(text: &'a str, mut each: impl FnMut(&'a str, Option<FenceLine>)) {
 /// The fenced code blocks of a Markdown text. A block left open runs to the end.
 pub fn fences(text: &str) -> Vec<Fence> {
     let mut out = Vec::new();
-    let mut open: Option<(usize, usize)> = None;
+    let mut open: Option<Fence> = None;
     let mut number = 0;
-    scan(text, |_, state| {
+    scan(text, |raw, state| {
         number += 1;
         match state {
-            Some(FenceLine::Open) => open = Some((number, 0)),
+            Some(FenceLine::Open) => open = Some(Fence { line: number, lines: 0, mermaid: is_mermaid_fence(raw) }),
             Some(FenceLine::Inside) => {
-                if let Some((_, lines)) = open.as_mut() {
-                    *lines += 1;
+                if let Some(fence) = open.as_mut() {
+                    fence.lines += 1;
                 }
             }
-            Some(FenceLine::Close) => {
-                if let Some((line, lines)) = open.take() {
-                    out.push(Fence { line, lines });
-                }
-            }
+            Some(FenceLine::Close) => out.extend(open.take()),
             None => {}
         }
     });
-    if let Some((line, lines)) = open {
-        out.push(Fence { line, lines });
-    }
+    out.extend(open);
     out
 }
 
@@ -263,9 +265,14 @@ mod tests {
         assert_eq!(lines[4], Line::Code);
         assert_eq!(lines[5], Line::Heading(4, "1. Essence"));
         assert_eq!(lines[6], Line::Text("#hashtag"));
-        assert_eq!(fences(text), [Fence { line: 3, lines: 1 }]);
-        assert_eq!(fences("a\n~~~\nx\ny\n"), [Fence { line: 2, lines: 2 }], "an open block runs to the end");
-        assert_eq!(fences("```\n```\n```\nz\n```\n"), [Fence { line: 1, lines: 0 }, Fence { line: 3, lines: 1 }]);
+        assert_eq!(fences(text), [Fence { line: 3, lines: 1, mermaid: false }]);
+        assert_eq!(fences("a\n~~~\nx\ny\n"), [Fence { line: 2, lines: 2, mermaid: false }], "an open block runs to the end");
+        assert_eq!(
+            fences("```\n```\n```\nz\n```\n"),
+            [Fence { line: 1, lines: 0, mermaid: false }, Fence { line: 3, lines: 1, mermaid: false }]
+        );
+        assert_eq!(fences("``` Mermaid\nflowchart LR\n```\n"), [Fence { line: 1, lines: 1, mermaid: true }]);
+        assert!(is_mermaid_fence("  ~~~mermaid title") && !is_mermaid_fence("```mermaidx") && !is_mermaid_fence("```c"));
     }
 
     #[test]

@@ -29,6 +29,17 @@ of a build grows with what changed, $T \approx n_{changed} \cdot t_{compile}$,
 not with the size of the project. See the [manual](https://www.gnu.org/software/make/manual/)
 and the [vendor slides](../03_resources/vendor-slides.pdf).
 
+```mermaid
+flowchart LR
+  H[util.h] --> A[a.o]
+  H --> B[b.o]
+  H --> C[c.o]
+  A & B & C --> E[image.elf]
+```
+
+> [!TIP]
+> Ask make why it rebuilds: `make --debug=b` prints each target it finds out of date.
+
 #### 2. In the Reference Package
 The build framework keeps file groups and option files instead of hand-written
 makefiles.
@@ -39,6 +50,17 @@ Generated lists of sources, includes and objects, one per group.
 #### 3. Worked Example
 A header included by three sources changes: the three objects are compiled
 again, and the image is linked again.
+
+![A changed header makes three objects stale](assets/01_dependency_driven_builds-rebuild.svg)
+
+*The header changes; its three objects and the image are built again.*
+
+<details>
+<summary>Why the image is linked again</summary>
+
+The image depends on every object: one newer object is enough.
+
+</details>
 
 #### 4. Elsewhere
 Ninja reads the same kind of dependency files and is faster to start.

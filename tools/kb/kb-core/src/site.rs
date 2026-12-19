@@ -195,32 +195,83 @@ fn planned_title(stem: &str) -> String {
 static REFERENCE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^ {0,3}\[[^\]]+\]:\s*<?([^\s>]*)").unwrap());
 static LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(!?)\[([^\]]*)\]\(\s*<?([^)\s>]*)>?(?:\s+"[^"]*")?\s*\)"#).unwrap());
 
-/// Where a link of a page goes on the site, or None when it only works in
-/// the repo. Web pages and anchors stay. A link to a published note of the
-/// same topic stays, written as the site has it: `prefix` is the folder of
+/// What a page's links may lead to on the site: `prefix` is the folder of
 /// the notes as seen from the page (`01_learning/` from a topic's README,
-/// nothing from a note, which sits beside them).
-fn site_target(target: &str, prefix: &str, stems: &[&str]) -> Option<String> {
+/// nothing from a note, which sits beside them), `stems` the published
+/// notes of the topic, `assets` the files of its `01_learning/assets/`.
+struct Links<'a> {
+    prefix: &'a str,
+    stems: &'a [&'a str],
+    assets: &'a [String],
+}
+
+/// Where a link of a page goes on the site, or None when it only works in
+/// the repo. Web pages and anchors stay; so do a published note of the same
+/// topic and an image of its `assets/`, written as the site has them (the
+/// images are copied beside the note pages).
+fn site_target(target: &str, links: &Links) -> Option<String> {
     if target.starts_with("https://") || target.starts_with("http://") || target.starts_with('#') {
         return Some(target.to_string());
     }
     let (file, anchor) = target.split_once('#').map_or((target, None), |(file, anchor)| (file, Some(anchor)));
-    let file = file.strip_prefix("./").unwrap_or(file);
-    let stem = file.strip_prefix(prefix)?.strip_suffix(".md")?;
-    stems.contains(&stem).then(|| match anchor {
+    let file = file.strip_prefix("./").unwrap_or(file).strip_prefix(links.prefix)?;
+    if let Some(name) = file.strip_prefix(&format!("{}/", repo::ASSETS_DIR)) {
+        return links.assets.iter().any(|asset| asset == name).then(|| format!("{}/{name}", repo::ASSETS_DIR));
+    }
+    let stem = file.strip_suffix(".md")?;
+    links.stems.contains(&stem).then(|| match anchor {
         Some(anchor) => format!("{stem}.md#{anchor}"),
         None => format!("{stem}.md"),
     })
 }
 
-/// A page of the repo as a page of the site. Links that only work in the
-/// repo (to resources, other folders, files) become their text, and
-/// reference definitions to them are dropped; code is left alone. With
-/// `promote`, the note's `# Cornell Notes` and `## Topic:` headings are
-/// dropped and every other heading moves one level up.
-fn site_body(body: &str, prefix: &str, stems: &[&str], promote: bool) -> String {
+/// A GitHub alert: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`
+/// or `> [!CAUTION]` alone on the first line of a block quote.
+static CALLOUT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^ {0,3}>\s*\[!(note|tip|important|warning|caution)\]\s*$").unwrap());
+static QUOTED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^ {0,3}> ?(.*)$").unwrap());
+
+/// GitHub alerts as the site shows them: a `div.kb-callout` with its kind
+/// as a class and a title, and the quote's lines inside, still Markdown
+/// (blank lines around them, so Markdown reads them). GitHub shows the
+/// same alert in the repo; mdBook's own rendering of alerts is not relied
+/// on. Code is left alone.
+fn callouts(body: &str) -> String {
+    let lines: Vec<&str> = body.lines().collect();
+    let kinds = text::markdown_lines(body);
     let mut out = String::new();
-    for (raw, line) in body.lines().zip(text::markdown_lines(body)) {
+    let mut index = 0;
+    while index < lines.len() {
+        let caps = (kinds[index] != Line::Code).then(|| CALLOUT.captures(lines[index])).flatten();
+        let Some(caps) = caps else {
+            out.push_str(lines[index]);
+            out.push('\n');
+            index += 1;
+            continue;
+        };
+        let kind = caps[1].to_lowercase();
+        let title = format!("{}{}", kind[..1].to_uppercase(), &kind[1..]);
+        out.push_str(&format!("<div class=\"kb-callout kb-callout-{kind}\">\n<p class=\"kb-callout-title\">{title}</p>\n\n"));
+        index += 1;
+        while let Some(inner) = lines.get(index).and_then(|line| QUOTED.captures(line)) {
+            out.push_str(&inner[1]);
+            out.push('\n');
+            index += 1;
+        }
+        out.push_str("\n</div>\n");
+    }
+    out
+}
+
+/// A page of the repo as a page of the site. GitHub alerts become callouts.
+/// Links that only work in the repo (to resources, other folders, files)
+/// become their text, and reference definitions to them are dropped; code
+/// is left alone. With `promote`, the note's `# Cornell Notes` and
+/// `## Topic:` headings are dropped and every other heading moves one level
+/// up. `<details>` blocks pass as they are: mdBook shows HTML.
+fn site_body(body: &str, links: &Links, promote: bool) -> String {
+    let body = callouts(body);
+    let mut out = String::new();
+    for (raw, line) in body.lines().zip(text::markdown_lines(&body)) {
         match line {
             Line::Code => out.push_str(raw),
             Line::Heading(1, title) if promote && title == HEADING_TITLE => continue,
@@ -228,15 +279,15 @@ fn site_body(body: &str, prefix: &str, stems: &[&str], promote: bool) -> String 
             Line::Heading(level, title) if promote && level > 1 => {
                 out.push_str(&"#".repeat(level - 1));
                 out.push(' ');
-                out.push_str(&site_links(title, prefix, stems));
+                out.push_str(&site_links(title, links));
             }
             _ => {
                 if let Some(caps) = REFERENCE.captures(raw)
-                    && site_target(&caps[1], prefix, stems).is_none()
+                    && site_target(&caps[1], links).is_none()
                 {
                     continue;
                 }
-                out.push_str(&site_links(raw, prefix, stems));
+                out.push_str(&site_links(raw, links));
             }
         }
         out.push('\n');
@@ -245,7 +296,7 @@ fn site_body(body: &str, prefix: &str, stems: &[&str], promote: bool) -> String 
 }
 
 /// The links of one line, outside code spans.
-fn site_links(line: &str, prefix: &str, stems: &[&str]) -> String {
+fn site_links(line: &str, links: &Links) -> String {
     let mut out = String::new();
     for (index, part) in line.split('`').enumerate() {
         if index > 0 {
@@ -255,11 +306,54 @@ fn site_links(line: &str, prefix: &str, stems: &[&str]) -> String {
             out.push_str(part);
             continue;
         }
-        out.push_str(&LINK.replace_all(part, |caps: &Captures| match site_target(&caps[3], prefix, stems) {
+        out.push_str(&LINK.replace_all(part, |caps: &Captures| match site_target(&caps[3], links) {
             Some(target) if target == caps[3] => caps[0].to_string(),
             Some(target) => format!("{}[{}]({target})", &caps[1], &caps[2]),
             None => caps[2].to_string(),
         }));
+    }
+    out
+}
+
+/// The files of a topic's `01_learning/assets/`, by name.
+fn asset_names(repo: &Repo, topic: &Topic) -> Vec<String> {
+    let dir = repo.root.join(&topic.path).join(repo::LEARNING_DIR).join(repo::ASSETS_DIR);
+    let Ok(entries) = fs::read_dir(dir) else { return Vec::new() };
+    let mut names: Vec<String> = entries
+        .filter_map(Result::ok)
+        .filter(|entry| entry.path().is_file())
+        .map(|entry| entry.file_name().to_string_lossy().into_owned())
+        .filter(|name| !name.starts_with('.'))
+        .collect();
+    names.sort();
+    names
+}
+
+/// An image of `assets/` in a page: Markdown `](assets/…` or HTML `src="assets/…`.
+static ASSET_REF: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?:\]\(\s*<?|\bsrc\s*=\s*")(?:\./)?assets/([A-Za-z0-9._-]+)"#).unwrap());
+
+/// The images the pages show, as (path inside src/, file in the repo):
+/// each topic's images that its pages name, beside its pages. Images no
+/// published page names stay out.
+pub fn assets(repo: &Repo, files: &[(String, String)]) -> Vec<(String, PathBuf)> {
+    let mut out = Vec::new();
+    for topic in &repo.topics {
+        let names = asset_names(repo, &topic.meta);
+        let folder = format!("{}/", topic.meta.path);
+        for (path, text) in files {
+            let Some(page) = path.strip_prefix(&folder) else { continue };
+            if page.contains('/') {
+                continue;
+            }
+            for caps in ASSET_REF.captures_iter(text) {
+                let name = &caps[1];
+                let target = format!("{}{}/{name}", folder, repo::ASSETS_DIR);
+                if names.iter().any(|known| known == name) && !out.iter().any(|(path, _): &(String, PathBuf)| *path == target) {
+                    let from = repo.root.join(&topic.meta.path).join(repo::LEARNING_DIR).join(repo::ASSETS_DIR).join(name);
+                    out.push((target, from));
+                }
+            }
+        }
     }
     out
 }
@@ -435,7 +529,9 @@ fn topic_page(repo: &Repo, topic: &TopicDir, notes: &[(&Note, &NoteMeta)]) -> St
             Some(rest) => rest.split_once('\n').map_or("", |(_, body)| body),
             None => text.as_str(),
         };
-        page.push_str(&site_body(body.trim(), &format!("{}/", repo::LEARNING_DIR), &stems, false));
+        let prefix = format!("{}/", repo::LEARNING_DIR);
+        let assets = asset_names(repo, meta);
+        page.push_str(&site_body(body.trim(), &Links { prefix: &prefix, stems: &stems, assets: &assets }, false));
     }
     page
 }
@@ -467,8 +563,8 @@ fn source_list(meta: &NoteMeta, local: &Local) -> Vec<String> {
 
 /// A note as a page: its title, its body with the headings moved up, and
 /// its sources, with the note's id and topic for study.js.
-fn note_page(topic: &Topic, meta: &NoteMeta, body: &str, stems: &[&str], local: &Local) -> String {
-    let mut page = format!("# {}\n\n{}\n", plain_text(&meta.title), site_body(body.trim(), "", stems, true).trim_end());
+fn note_page(topic: &Topic, meta: &NoteMeta, body: &str, links: &Links, local: &Local) -> String {
+    let mut page = format!("# {}\n\n{}\n", plain_text(&meta.title), site_body(body.trim(), links, true).trim_end());
     page.push_str(&format!(
         "\n---\n\n<p class=\"kb-sources\" data-note=\"{}\" data-unit=\"{}\">Sources: {}</p>\n",
         escape_html(&meta.id),
@@ -737,8 +833,10 @@ pub fn sources(repo: &Repo, title: &str) -> Vec<(String, String)> {
     for topic in &repo.topics {
         let notes = published(topic);
         let stems: Vec<&str> = notes.iter().map(|(note, _)| note.stem.as_str()).collect();
+        let assets = asset_names(repo, &topic.meta);
+        let links = Links { prefix: "", stems: &stems, assets: &assets };
         for (note, meta) in &notes {
-            files.push((format!("{}/{}.md", topic.meta.path, note.stem), note_page(&topic.meta, meta, &note.body, &stems, &local)));
+            files.push((format!("{}/{}.md", topic.meta.path, note.stem), note_page(&topic.meta, meta, &note.body, &links, &local)));
         }
         files.push((format!("{}/{}", topic.meta.path, repo::README_FILE), topic_page(repo, topic, &notes)));
     }
@@ -867,7 +965,9 @@ pub fn audit(repo: &Repo, out: &Path, files: &[String]) -> Vec<String> {
         let allowed = match extension.as_deref() {
             _ if name.starts_with('.') => name == ".nojekyll",
             None => false,
-            Some("png") => file.starts_with("icons/") || name.starts_with("favicon"),
+            Some("png") => file.starts_with("icons/") || name.starts_with("favicon") || file.contains("/assets/"),
+            // The notes' own images.
+            Some("gif") => file.contains("/assets/"),
             // mdBook ships its fonts with their licences.
             Some("txt") => file.starts_with("fonts/"),
             Some(extension) => WEB_FILES.contains(&extension),
@@ -876,7 +976,7 @@ pub fn audit(repo: &Repo, out: &Path, files: &[String]) -> Vec<String> {
             problems.push(format!("{file}: not a web file kb build expects; resources of the topics never go on the site"));
             continue;
         }
-        if !matches!(extension.as_deref(), Some("html" | "js" | "json")) {
+        if !matches!(extension.as_deref(), Some("html" | "js" | "json" | "svg")) {
             continue;
         }
         let Ok(content) = fs::read_to_string(out.join(file)) else {
@@ -924,7 +1024,16 @@ pub fn write_sources(repo: &Repo, site: &Path) -> Result<usize, String> {
         .or_else(|| repo.roadmap.as_ref().map(|roadmap| roadmap.site.title.clone()))
         .unwrap_or_else(|| "Knowledge".into());
     let files = sources(repo, &title);
-    let problems = audit_sources(repo, &files);
+    let images = assets(repo, &files);
+    let mut problems = audit_sources(repo, &files);
+    for (path, from) in &images {
+        if path.ends_with(".svg") {
+            match fs::read_to_string(from) {
+                Ok(text) => problems.extend(problems_in(repo, path, &text)),
+                Err(error) => problems.push(format!("{path}: cannot be read ({error})")),
+            }
+        }
+    }
     if !problems.is_empty() {
         return Err(format!("these pages must not be built:\n  {}", problems.join("\n  ")));
     }
@@ -937,6 +1046,13 @@ pub fn write_sources(repo: &Repo, site: &Path) -> Result<usize, String> {
             fs::create_dir_all(parent).map_err(|error| format!("cannot create {}: {error}", parent.display()))?;
         }
         fs::write(&path, content).map_err(|error| format!("cannot write {}: {error}", path.display()))?;
+    }
+    for (path, from) in images {
+        let path = dir.join(path);
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent).map_err(|error| format!("cannot create {}: {error}", parent.display()))?;
+        }
+        fs::copy(&from, &path).map_err(|error| format!("cannot copy {}: {error}", from.display()))?;
     }
     Ok(notes)
 }
@@ -1000,6 +1116,26 @@ fn version(out: &Path, files: &[String]) -> Result<String, String> {
     Ok(format!("{hash:016x}"))
 }
 
+/// Mermaid's browser build, as npm installs it (site/package.json).
+const MERMAID_FILE: &str = "node_modules/mermaid/dist/mermaid.min.js";
+/// Where it goes in the site; mermaid-init.js loads it from there.
+pub const MERMAID_OUT: &str = "mermaid/mermaid.min.js";
+
+/// Copies Mermaid into the site from the site folder's node_modules, else
+/// the repo's site/node_modules. Without it, diagrams show as their code.
+/// Returns whether it was there.
+pub fn copy_mermaid(root: &Path, site: &Path, out: &Path) -> Result<bool, String> {
+    let Some(from) = [site.join(MERMAID_FILE), root.join(SITE_DIR).join(MERMAID_FILE)].into_iter().find(|path| path.is_file()) else {
+        return Ok(false);
+    };
+    let to = out.join(MERMAID_OUT);
+    if let Some(parent) = to.parent() {
+        fs::create_dir_all(parent).map_err(|error| format!("cannot create {}: {error}", parent.display()))?;
+    }
+    fs::copy(&from, &to).map_err(|error| format!("cannot copy {}: {error}", from.display()))?;
+    Ok(true)
+}
+
 /// After mdBook: copies the app files into the output, writes the practice
 /// items, audits it all, and writes the service worker with the list of
 /// files to keep offline. Returns the number of files in the site.
@@ -1014,6 +1150,7 @@ pub fn finish(repo: &Repo, site: &Path) -> Result<usize, String> {
     if statics.is_dir() {
         copy_dir(&statics, &out)?;
     }
+    copy_mermaid(&repo.root, site, &out)?;
     let practice = out.join(PRACTICE_DIR);
     fs::create_dir_all(&practice).map_err(|error| format!("cannot create {}: {error}", practice.display()))?;
     let questions = serde_json::to_string(&questions_json(repo)).map_err(|error| error.to_string())?;
@@ -1044,6 +1181,10 @@ mod tests {
         repo
     }
 
+    fn links<'a>(prefix: &'a str, stems: &'a [&'a str], assets: &'a [String]) -> Links<'a> {
+        Links { prefix, stems, assets }
+    }
+
     fn page<'a>(files: &'a [(String, String)], path: &str) -> &'a str {
         &files.iter().find(|(file, _)| file == path).unwrap_or_else(|| panic!("no page {path}")).1
     }
@@ -1053,21 +1194,90 @@ mod tests {
         let body = "See [slides](../03_resources/a.pdf), [web](https://example.org), [note 4](04_inverters.md#a), \
                     [old](09_old.md) and ![figure](img/a.png).\n```\n[code](x.pdf)\n```\n`[span](y.pdf)` [part](#summary)\n\
                     [ref]: ../03_resources/b.pdf\n";
-        let out = site_body(body, "", &["04_inverters"], false);
+        let out = site_body(body, &links("", &["04_inverters"], &[]), false);
         assert_eq!(
             out,
             "See slides, [web](https://example.org), [note 4](04_inverters.md#a), old and figure.\n```\n[code](x.pdf)\n```\n\
              `[span](y.pdf)` [part](#summary)\n"
         );
         // From a topic's README, the notes are in 01_learning/.
-        assert_eq!(site_body("[n](01_learning/04_inverters.md)\n", "01_learning/", &["04_inverters"], false), "[n](04_inverters.md)\n");
-        assert_eq!(site_body("[n](01_learning/05_draft.md)\n", "01_learning/", &["04_inverters"], false), "n\n");
+        let readme = links("01_learning/", &["04_inverters"], &[]);
+        assert_eq!(site_body("[n](01_learning/04_inverters.md)\n", &readme, false), "[n](04_inverters.md)\n");
+        assert_eq!(site_body("[n](01_learning/05_draft.md)\n", &readme, false), "n\n");
+    }
+
+    #[test]
+    fn alerts_become_callouts_and_details_stay() {
+        let body = "Text.\n\n> [!TIP]\n> Keep **one** idea.\n>\n> - a [link](../03_resources/x.pdf)\n\nAfter.\n\n\
+                    > [!warning]  \n> Careful.\n> A plain quote.\n\n```md\n> [!NOTE]\n```\n\n\
+                    <details>\n<summary>Derivation</summary>\n\nSee [web](https://example.org).\n\n</details>\n";
+        assert_eq!(
+            site_body(body, &links("", &[], &[]), false),
+            "Text.\n\n<div class=\"kb-callout kb-callout-tip\">\n<p class=\"kb-callout-title\">Tip</p>\n\nKeep **one** idea.\n\n- a link\n\n</div>\n\
+             \nAfter.\n\n<div class=\"kb-callout kb-callout-warning\">\n<p class=\"kb-callout-title\">Warning</p>\n\nCareful.\nA plain quote.\n\n</div>\n\
+             \n```md\n> [!NOTE]\n```\n\n<details>\n<summary>Derivation</summary>\n\nSee [web](https://example.org).\n\n</details>\n"
+        );
+    }
+
+    #[test]
+    fn images_of_assets_stay_and_are_copied() {
+        let names = vec!["01_x-graph.svg".to_string(), "01_x-run.gif".to_string()];
+        let note = links("", &[], &names);
+        assert_eq!(
+            site_body("![g](assets/01_x-graph.svg) ![r](./assets/01_x-run.gif) ![m](assets/01_x-gone.svg)\n", &note, false),
+            "![g](assets/01_x-graph.svg) ![r](assets/01_x-run.gif) m\n"
+        );
+        let readme = links("01_learning/", &[], &names);
+        assert_eq!(site_body("![g](01_learning/assets/01_x-graph.svg)\n", &readme, false), "![g](assets/01_x-graph.svg)\n");
+
+        let dir = crate::testdir::TestDir::new();
+        dir.write("roadmap.toml", "[site]\ntitle = \"T\"\nspec_release = \"R19-11\"\n\n[[topic]]\nid = \"t\"\npath = \"01_A/02_T\"\ntitle = \"T\"\ngroup = \"A\"\nzone = \"z\"\npriority = \"required\"\nlink = false\nadded = false\n");
+        dir.write("01_A/02_T/01_learning/assets/01_x-graph.svg", "<svg/>");
+        dir.write("01_A/02_T/01_learning/assets/01_x-unused.svg", "<svg/>");
+        let repo = Repo::load(dir.path());
+        let pages = vec![
+            ("01_A/02_T/01_x.md".to_string(), "![g](assets/01_x-graph.svg) <img src=\"assets/01_x-graph.svg\">".to_string()),
+            ("01_A/02_T/03_Sub/01_y.md".to_string(), "![g](assets/01_x-unused.svg)".to_string()),
+        ];
+        let found = assets(&repo, &pages);
+        assert_eq!(found.len(), 1, "named once, and only by the topic's own pages: {found:?}");
+        assert_eq!(found[0].0, "01_A/02_T/assets/01_x-graph.svg");
+        assert!(found[0].1.ends_with("01_learning/assets/01_x-graph.svg"));
+    }
+
+    #[test]
+    fn mermaid_is_copied_when_npm_installed_it() {
+        let dir = crate::testdir::TestDir::new();
+        let (root, site, out) = (dir.path().join("repo"), dir.path().join("preview"), dir.path().join("preview/book"));
+        assert!(!copy_mermaid(&root, &site, &out).unwrap(), "no Mermaid: diagrams stay code");
+        dir.write(&format!("repo/site/{MERMAID_FILE}"), "/* mermaid */");
+        assert!(copy_mermaid(&root, &site, &out).unwrap(), "from the repo's site folder");
+        assert_eq!(fs::read_to_string(out.join(MERMAID_OUT)).unwrap(), "/* mermaid */");
+    }
+
+    #[test]
+    fn the_output_holds_web_files_and_the_notes_images() {
+        let repo = fixture();
+        let dir = crate::testdir::TestDir::new();
+        dir.write("t/assets/01_x-run.gif", "GIF89a");
+        dir.write("t/assets/01_x-graph.svg", "<svg><text>Placeholder Person</text></svg>");
+        dir.write("t/slides.pdf", "%PDF");
+        dir.write("t/other.gif", "GIF89a");
+        let files: Vec<String> =
+            ["t/assets/01_x-run.gif", "t/assets/01_x-graph.svg", "t/slides.pdf", "t/other.gif"].map(String::from).to_vec();
+        let problems = audit(&repo, dir.path(), &files);
+        assert_eq!(problems.len(), 3, "{problems:#?}");
+        assert!(problems[0].starts_with("t/assets/01_x-graph.svg: contains \"P…\""));
+        assert!(problems[1].starts_with("t/slides.pdf: not a web file") && problems[2].starts_with("t/other.gif: not a web file"));
     }
 
     #[test]
     fn note_headings_move_up_one_level() {
         let body = "# Cornell Notes\n\n## Topic: T\n\n### Cue Column\n- q\n\n#### 1. Essence\n##### Detail\n```\n# not a heading\n```\n";
-        assert_eq!(site_body(body, "", &[], true), "\n\n## Cue Column\n- q\n\n### 1. Essence\n#### Detail\n```\n# not a heading\n```\n");
+        assert_eq!(
+            site_body(body, &links("", &[], &[]), true),
+            "\n\n## Cue Column\n- q\n\n### 1. Essence\n#### Detail\n```\n# not a heading\n```\n"
+        );
     }
 
     #[test]
@@ -1102,6 +1312,11 @@ mod tests {
             "\n---\n\n<p class=\"kb-sources\" data-note=\"make-cmake-n-01-dependency-driven-builds\" data-unit=\"make-cmake\">\
              Sources: AUTOSAR R19-11 SWS_BSWGeneral §7.1; reference package EbOs/Os</p>\n"
         ));
+        assert!(note.contains("<div class=\"kb-callout kb-callout-tip\">") && note.contains("```mermaid\nflowchart LR"));
+        assert!(note.contains("![A changed header makes three objects stale](assets/01_dependency_driven_builds-rebuild.svg)"));
+        let images = assets(&repo, &files);
+        assert_eq!(images.len(), 1);
+        assert_eq!(images[0].0, "02_Software/05_Build-System/02_Make-CMake/assets/01_dependency_driven_builds-rebuild.svg");
         assert!(!files.iter().any(|(path, _)| path.ends_with("02_generated_file_lists.md")), "no draft note");
         let topic = page(&files, "02_Software/05_Build-System/02_Make-CMake/README.md");
         assert!(topic.contains("<div class=\"kb-course\" data-unit=\"make-cmake\"></div>"));

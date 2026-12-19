@@ -86,6 +86,16 @@ assert.match(one.html, /class="katex/, "math is rendered");
 assert.match(one.html, /href="https:\/\/www\.gnu\.org\/software\/make\/manual\/"/);
 assert.ok(!/href="[^"]*vendor-slides\.pdf"/.test(one.html), "no link to a resource file");
 assert.match(text(one.html), /vendor slides/);
+// Diagrams, images, callouts and folded detail.
+assert.match(one.html, /<pre><code class="language-mermaid">flowchart LR/, "a Mermaid block, drawn in the browser");
+assert.ok(fs.existsSync(path.join(book, "mermaid-init.js")), "the script that draws the diagrams");
+if (process.env.KB_NEEDS_MERMAID) assert.ok(fs.existsSync(path.join(book, "mermaid", "mermaid.min.js")), "Mermaid, copied by kb build");
+assert.match(one.html, /<div class="kb-callout kb-callout-tip">\s*<p class="kb-callout-title">Tip<\/p>/, "a GitHub alert as a callout");
+assert.ok(!one.html.includes("[!TIP]"), "no alert marker left");
+assert.match(one.html, /<details>\s*<summary>Why the image is linked again<\/summary>/);
+const image = one.html.match(/<img src="(assets\/01_dependency_driven_builds-rebuild\.svg)"/);
+assert.ok(image, "the note's image");
+assert.ok(fs.existsSync(path.join(book, path.dirname(make.page), image[1])), "the image is copied beside the page");
 
 // The package page: nine #### headings inside part 2, no part 3.
 const ebos = data.notes["atlas-system-services-n-07-ebos"];
