@@ -1,0 +1,86 @@
+note = "ecu-workspace-and-build-pipeline-n-05-build-logs-and-failure-triage"
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0035"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A build of the reference package fails. Which file do you open first?"
+options = ["`_log/swb/build_status.log`, then the summary at the end of `build.log`", "`_log/problems_bak.log`, sorted by number of ERROR entries", "The first compiler log in `_log/swb/filegroup/compiler/src_files`", "`_log/bsw/ConfProcessLog.txt`"]
+answer = 0
+explanation = "Status first, then the summary line of the first action that did not succeed; only then that action's own logs."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0036"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "`problems_bak.log` has 1,843 entries marked ERROR, yet the build succeeded. What does that tell you?"
+options = ["Severity inside a tool's report is not what stops the build; the action's result is", "The build status file is wrong", "Phase 1 was skipped", "The errors were fixed automatically by phase 2"]
+answer = 0
+explanation = "Validation tools grade their own findings; the framework stops only when an action fails."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0037"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where is the exact command line used to compile one unit?"
+options = ["`_log/swb/module/build/build_cmds.log`", "`_log/swb/tool_vers.log`", "`_log/bfw/build_configuration_report.txt`", "`_log/swb/performanceLog.txt`"]
+answer = 0
+explanation = "`build_cmds.log` records the commands; the per-unit `.c.log` holds that unit's diagnostics."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0038"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Four compiler warnings occur 10,598 + 7,527 + 5,118 + 2,630 times among 33,254 warning lines. What percentage is that?"
+answer = 78
+answer_unit = "%"
+tolerance = 0.03
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0039"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Describe a triage order for a failed ECU build and justify why you fix the first failure rather than the most frequent message."
+model_answer = """
+Read the overall status, then the summary to find the first action that failed, then that action's block
+and its own logs, and finally reproduce the smallest failing step (one generator or one compile command)
+with its exact inputs. Later errors are often consequences of the first one, and messages that occur
+thousands of times also occur in successful builds, so they are background rather than cause; comparing
+with the last good build separates new messages from old ones.
+"""
+rubric = [
+  "Status, then first failed action",
+  "That action's own logs",
+  "Reproduce one step with its exact command or inputs",
+  "Later errors are consequences of the first",
+  "Frequent warnings are present in good builds too",
+]
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Layout of `build.log`, top to bottom"
+back = "Build configuration → full clean (one clean step per action, summary) → pre-processing (tool baseline and parameter checks) → one `Execute action:` block per action with its time → post-processing → summary (one line per action) → total time."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`.ulf` log files"
+back = "XML logs: one `LOG-ENTRY` per message with a `CATEGORY` (INFO, WARN, ERROR, SYSTEM, DEBUG); filterable without parsing free text. E.g. `CompilerSuite.ulf`, the build tool's `…_status.ulf`, `problems_bak.ulf`."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0042"
+type = "card"
+status = "draft"
+part = 4
+prompt = "Open-toolchain equivalents of `build_cmds.log` and `.ulf`"
+back = "`compile_commands.json` (CMake `CMAKE_EXPORT_COMPILE_COMMANDS`) for exact commands; SARIF diagnostics from GCC/Clang for machine-readable messages."
