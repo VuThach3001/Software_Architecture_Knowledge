@@ -772,8 +772,11 @@ fn glossary_page(repo: &Repo) -> String {
 /// that have notes.
 fn home_page(repo: &Repo, title: &str) -> String {
     let notes: usize = repo.topics.iter().map(|topic| published(topic).len()).sum();
-    let items = questions_json(repo)["items"].as_array().map_or(0, Vec::len);
-    let terms = repo.glossary.as_ref().map_or(0, |glossary| glossary.terms.len());
+    // The notes' practice items and the glossary's cards, counted apart.
+    let questions = questions_json(repo);
+    let (cards, items): (Vec<&Value>, Vec<&Value>) =
+        questions["items"].as_array().map(|items| items.iter().partition(|item| item["unit"] == GLOSSARY_UNIT)).unwrap_or_default();
+    let (items, cards) = (items.len(), cards.len());
     let packages = repo.architecture.as_ref().map_or(0, |architecture| architecture.packages.len());
     let mut page = format!(
         "# {}\n\nNotes on embedded software and on the AUTOSAR architecture of the reference package. Each note opens \
@@ -791,7 +794,7 @@ fn home_page(repo: &Repo, title: &str) -> String {
         stat(repo.topics.len(), "topics"),
         stat(notes, "notes"),
         stat(items, "practice items"),
-        stat(terms, "glossary terms"),
+        stat(cards, "glossary cards"),
         stat(packages, "packages")
     ));
     let with_notes: Vec<(&TopicDir, usize)> =
@@ -1390,6 +1393,10 @@ mod tests {
         );
         let home = page(&files, "README.md");
         assert!(home.contains("<div class=\"kb-home-links\">") && home.contains("<div><b>3</b><span>topics</span></div>"));
+        assert!(
+            home.contains("<div><b>5</b><span>practice items</span></div><div><b>2</b><span>glossary cards</span></div>"),
+            "the glossary's cards are counted apart from the notes' items: {home}"
+        );
     }
 
     #[test]
