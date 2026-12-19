@@ -442,6 +442,13 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
 .kb-atlas td:first-child, .kb-glossary td:first-child { white-space: nowrap; font-family: var(--kb-code); color: var(--kb-accent); font-weight: 700; }
 .kb-atlas th, .kb-glossary th { text-align: start; font-family: var(--kb-mono); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: var(--kb-muted); }
 .kb-atlas td, .kb-glossary td { vertical-align: top; }
+/* The atlas: "What it is" takes the room; the AUTOSAR modules wrap in a
+   narrow column; the counts stay narrow. */
+.kb-atlas th:nth-child(2) { width: 58%; }
+.kb-atlas th:nth-child(3) { width: 16%; }
+.kb-atlas td:nth-child(3) { overflow-wrap: anywhere; font-size: 0.9em; }
+.kb-atlas th:nth-child(4), .kb-atlas th:nth-child(5), .kb-atlas td:nth-child(4), .kb-atlas td:nth-child(5) { white-space: nowrap; text-align: end; }
+.kb-atlas th:nth-child(4), .kb-atlas th:nth-child(5) { width: 1%; }
 .kb-atlas small, .kb-glossary small { color: var(--kb-muted); font-family: var(--kb-mono); }
 .kb-glossary td:nth-child(2) { color: var(--kb-strong); }
 
