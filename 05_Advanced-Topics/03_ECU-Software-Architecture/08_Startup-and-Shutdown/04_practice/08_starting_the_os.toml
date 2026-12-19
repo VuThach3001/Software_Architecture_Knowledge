@@ -1,0 +1,80 @@
+note = "ecu-startup-and-shutdown-n-08-starting-the-os"
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0057"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How often does `StartOS` synchronise all cores in an AUTOSAR multicore system?"
+options = ["Once, right before the scheduler starts the first task", "Twice: before the global StartupHook and before scheduling", "Never; each core starts its scheduler independently", "Once per OS application, inside its own startup hook"]
+answer = 1
+explanation = "SWS_Os_00580 (before the global StartupHook) and SWS_Os_00579 (after it, before scheduling)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0058"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which application mode does the EcuM pass to `StartOS` in this project?"
+options = ["`OSDEFAULTAPPMODE`", "`OS_CALIBRATION_WAKEUP`", "`OS_POWERTRAIN_OPERATION`", "`DONOTCARE`"]
+answer = 2
+explanation = "The default app mode in the EcuM post-build data is OS_POWERTRAIN_OPERATION; `EcuM_SwitchOsAppMode` is an empty stub."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0059"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where is `EcuM_StartupTwo` called in the reference package?"
+options = ["As the first call of an autostart task", "At the end of `EcuM_Init`", "In the idle hook", "In the global OS `StartupHook`"]
+answer = 3
+explanation = "rba_OsShell_Hooks_Cfg.c: `StartupHook` calls only `EcuM_StartupTwo()`; the standard expects an autostart task."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0060"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "By how many 10 ms slots is the start of the 1000 ms raster delayed at the end of the init chain?"
+answer = 8
+answer_unit = "slots"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0061"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Calling `EcuM_StartupTwo` from the StartupHook deviates from the standard. Explain the benefit and one risk."
+model_answer = """
+Benefit: BswM_Init and SchM_Init run on every core inside StartOS, after the first core synchronisation and before
+scheduling, so no task can run before the BSW scheduler and mode manager are ready, and no special first task is
+needed. Risk: hooks run in a restricted context where only few OS services are allowed, so StartupTwo and the functions
+it calls must not use services such as ActivateTask or waiting; it is also harder to compare with standard behaviour.
+"""
+rubric = ["BswM and SchM ready before any task", "Runs between the two StartOS synchronisations", "Hooks allow only limited OS services", "Deviation from the standard"]
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0062"
+type = "card"
+status = "draft"
+part = 2
+prompt = "First task after power-on and the init chain"
+back = "`OS_1Q1_Ini_Task` (autostart, 666 processes) → OS_0Q1 → OS_2Q1 → OS_0C1 → OS_5Q1 Ini tasks → `OS_1Q1_IniEnd_Task` → `OS_0C1_IniEnd_Task` → cyclic rasters."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0063"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does the application mode passed to `StartOS` select?"
+back = "Which tasks, alarms and schedule tables autostart (SWS_OS 7.9.15, 7.9.31)."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0064"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why stagger the start of the slow rasters?"
+back = "So 20, 40, 50, 100, 200 and 1000 ms tasks do not all fire in the same 10 ms slot after init; `rba_OsShell_LastIniTaskProc` sets offsets of 1 to 8 slots."
