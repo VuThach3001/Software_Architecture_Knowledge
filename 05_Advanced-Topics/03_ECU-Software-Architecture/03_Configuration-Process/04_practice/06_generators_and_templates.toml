@@ -1,0 +1,95 @@
+note = "ecu-configuration-process-n-06-generators-and-templates"
+
+[[item]]
+id = "ecu-configuration-process-q-0046"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A module folder contains `Com_Cfg_c.xpt`, `Com_GenUtils.ext`, `Com_Validate_ComIpdu_Var1.chk` and `Com_Generate.oaw`. Which generator family is this?"
+options = ["openArchitectureWare: Xpand, Xtend, Check, workflow", "Java classes with FreeMarker templates", "Perl core configuration scripts", "The RTE generator of the software build"]
+answer = 0
+explanation = "`.xpt` Xpand templates, `.ext` Xtend functions, `.chk` Check rules and `.oaw` workflows belong to openArchitectureWare."
+
+[[item]]
+id = "ecu-configuration-process-q-0047"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In NvM's Java generator, what does the template `NvM_Cfg_c.ftl` receive from `NvMCodeGen`?"
+options = ["A data map with the prepared block list and a helper object", "The raw ARXML text of every NvM values file", "The compiled `.class` files of the generator", "Only the file name of the output to write"]
+answer = 0
+explanation = "The Java class reads the model, prepares data (blocks with defaults, sizes, order) and a helper, and asks the framework to process each template with that map."
+
+[[item]]
+id = "ecu-configuration-process-q-0048"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "According to TPS_ECUConfiguration A.1.2, what must hold for an extract step that rewrites values into a legacy format (e.g. OIL) before a legacy generator runs?"
+options = ["Extract and generate are fully automatic, with no engineering decisions", "The legacy file may be edited by hand between extract and generate", "The legacy generator must also read the ECU configuration values", "The extract must run after the legacy generator"]
+answer = 0
+explanation = "TPS_ECUC_01025: extract and generate contain no engineering step with decisions by an engineer; all input driving them is in the ECU configuration values."
+
+[[item]]
+id = "ecu-configuration-process-q-0049"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "NvM's code generator makes 16 template calls and its description generator 4. How many template calls does NvM's Java generation make in total?"
+answer = 20
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "16 + 4 = 20 calls; NvM's folder holds 24 templates, the rest are libraries (macros, error texts) and includes."
+
+[[item]]
+id = "ecu-configuration-process-q-0050"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why do most configuration generators split their work between program code and text templates? Give two advantages and one cost."
+model_answer = """
+The program code walks the configuration model and computes everything that needs logic: defaults,
+sizes, ordering, cross-checks. The template only lays out the text of one output file with placeholders,
+loops and conditions. Advantages: the shape of the generated C is visible and editable in one place
+without touching logic; the logic can be tested without text; one data model can feed several outputs
+(C, header, report, ARXML). Cost: two languages and an interface between them (the data map), so an
+error can sit in either, and a missing field only shows when the template runs.
+"""
+rubric = [
+  "Code: model walk and logic; template: text layout",
+  "Advantage: output format readable/editable in one place",
+  "Advantage: logic testable / one model feeds many outputs",
+  "Cost: two languages and the data-map interface",
+]
+
+[[item]]
+id = "ecu-configuration-process-q-0051"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where are the compiled Java generators, and are they built during the build?"
+back = "In `.bin`: 1,960 `.class` files in 151 folders, one per generator package (e.g. `.bin/nvm/codegen`). They are present before the build, not compiled by it."
+
+[[item]]
+id = "ecu-configuration-process-q-0052"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Logs of the configuration generators"
+back = "`_log/bsw`: per-generator log files (e.g. `NvM_CodeGen_LogFile.txt`), `oaw.log` for all openArchitectureWare workflows, `perl.log` and `ConfProcessLog.txt` for the Perl core scripts; plus one action log per action in `.buildframework/default/actionLogging`."
+
+[[item]]
+id = "ecu-configuration-process-q-0053"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How to find the template behind a generated file"
+back = "Strip the output name's extension and look for `<name>_c.ftl` / `<name>_h.ftl` (Java family) or `<name>_c.xpt` (oAW family) in the module folder; the manifest's `CONFTPL` entries list the templates an action uses."
+
+[[item]]
+id = "ecu-configuration-process-q-0054"
+type = "card"
+status = "draft"
+part = 1
+prompt = "TR_METH_01092: Generate BSW and RTE"
+back = "After the configuration is complete, BSW, RTE and OS sources are generated; each module's generator reads its parameters and writes code, and is expected to check its part for errors, consistency and completeness."

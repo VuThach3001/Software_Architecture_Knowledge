@@ -1,0 +1,86 @@
+note = "ecu-configuration-process-n-08-generated-configuration-code-and-reports"
+
+[[item]]
+id = "ecu-configuration-process-q-0063"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A module's configuration data must be replaceable after the ECU software has been built. Which configuration class and file suffix fit?"
+options = ["Post-build, `<Mod>_PBcfg.c`", "Pre-compile, `<Mod>_Cfg.h`", "Link time, `<Mod>_Lcfg.c`", "Pre-compile, `<Mod>_Cfg.c`"]
+answer = 0
+explanation = "TR_METH_01104/01105: post-build data sits at a known location and is compiled and linked independently of the module code."
+
+[[item]]
+id = "ecu-configuration-process-q-0064"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What characterises link-time configuration (TR_METH_01098–01103)?"
+options = ["A separate configuration object resolved by external references at link time", "Values fixed in a header before compiling the module", "Data loaded from flash after the ECU has started", "Values chosen by the RTE generator at run time"]
+answer = 0
+explanation = "Configuration data is compiled into its own object; the module's object code reaches it through external symbols resolved by the linker."
+
+[[item]]
+id = "ecu-configuration-process-q-0065"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where do you look first to see which value NvM actually used for one block's length?"
+options = ["`_out/NvM_Report.txt` or the completed `NvM_EcucValuesPro.arxml`", "Only `Conf/Mem/NvM/NvM_EcucValues.arxml`", "The NvM parameter definition file", "The compile command log of the software build"]
+answer = 0
+explanation = "Sources hold only what someone set; the report and the completed values show the merged result with defaults."
+
+[[item]]
+id = "ecu-configuration-process-q-0066"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`_out` holds 105 `_Cfg.c`, 3 `_Lcfg.c` and 72 `_PBcfg.c` files. What share of these configuration sources is post-build (percent, rounded)?"
+answer = 40
+answer_unit = "%"
+tolerance = 0.03
+explanation = "72 / (105 + 3 + 72) = 72 / 180 = 0.40."
+
+[[item]]
+id = "ecu-configuration-process-q-0067"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why application code uses `NvMConf_NvMBlockDescriptor_<name>` instead of a block number, and what happens in the build when a forwarder adds a block."
+model_answer = """
+The block id is assigned by the NvM generator and published as a symbolic name in NvM_Cfg.h
+(TPS_ECUC_03037: the short name of the referenced container is the symbolic name; the generator associates
+it with the value). Code that uses the name keeps working when ids shift. When a forwarder adds a block,
+the generator may renumber blocks, NvM_Cfg.h changes, and every unit that includes it (about three
+quarters of all units in the reference package) must be recompiled, though no source code changes.
+"""
+rubric = [
+  "Id assigned by generator, published as symbolic name",
+  "Names stay valid when ids shift",
+  "Adding a block changes NvM_Cfg.h",
+  "All including units recompile",
+]
+
+[[item]]
+id = "ecu-configuration-process-q-0068"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`_EcucValuesPro.arxml`"
+back = "Completed values written by a generator (9 modules, e.g. NvM, Dem, Fee, MemIf): every mandatory parameter filled, defaults included. NvM: 79 blocks × 17 parameters at least. File class `PJTECUCVPRO`."
+
+[[item]]
+id = "ecu-configuration-process-q-0069"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Non-code outputs of a module generator"
+back = "`_BSWMD.arxml` (module description), `_SWCD.arxml` (ports and interfaces), `_EOC.arxml`, completed values, reports (`.txt`, `.csv`; BswM also `.dot`/`.svg` rule diagrams)."
+
+[[item]]
+id = "ecu-configuration-process-q-0070"
+type = "card"
+status = "draft"
+part = 3
+prompt = "How generated files reach the compiler"
+back = "The software build classifies every file (`_log/swb/fileinfo.csv`): `NvM_Cfg.c` → folder `_out`, class `PJTSRC`, list `CORECFG_EBOS_SRC_FILES`; the class names match the manifests' artifact categories."
