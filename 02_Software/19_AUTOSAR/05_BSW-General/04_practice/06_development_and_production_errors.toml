@@ -1,0 +1,88 @@
+note = "ar-bsw-general-n-06-development-and-production-errors"
+
+[[item]]
+id = "ar-bsw-general-q-0040"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A CAN controller goes off-line after a bit flip in a register and recovers. Which error type is it?"
+options = ["Development error", "Runtime error", "Transient fault", "Extended production error"]
+answer = 2
+explanation = "Transient faults come from dysfunctional hardware due to noise or radiation and may heal; reported with Det_ReportTransientFault."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.2.4" }
+
+[[item]]
+id = "ar-bsw-general-q-0041"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which error type can be switched off by configuration?"
+options = ["Runtime errors", "Development errors", "Production errors", "Transient faults"]
+answer = 1
+explanation = "Development errors are activated by `<Ma>DevErrorDetect` (default off). Runtime errors cannot be switched off; production errors only where the module SWS allows."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.2.2.3" }
+
+[[item]]
+id = "ar-bsw-general-q-0042"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which function may be called before `<Mip>_Init` without raising `<MIP>_E_UNINIT`?"
+options = ["`<Mip>_DeInit`", "`<Mip>_GetVersionInfo`", "Any callback", "`<Mip>_Transmit`"]
+answer = 1
+explanation = "SWS_BSW_00243 exempts GetVersionInfo, Init and the scheduled functions."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.2.2" }
+
+[[item]]
+id = "ar-bsw-general-q-0043"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "How many error types does SWS_BSW_00144 list in R19-11?"
+answer = 6
+answer_unit = "types"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-bsw-general-q-0044"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Compare development errors and production errors: cause, receiver, switchability and consequence."
+model_answer = """
+Development errors are software bugs found during development (wrong parameters, call before init). They are reported
+to Det with Det_ReportError, can be switched off with <Ma>DevErrorDetect (default off), and act like assertions:
+Det_ReportError stops execution. Production errors are hardware problems relevant for emissions, other monitors,
+limp-home or repair. They go to Dem with Dem_SetEventStatus, cannot be switched off unless the module SWS says so,
+and lead to event-memory entries and diagnostic reactions while the software continues.
+"""
+rubric = [
+  "Development: software bug; production: hardware problem",
+  "Det_ReportError vs Dem_SetEventStatus",
+  "Development switchable (default off); production not",
+  "Assertion/stop vs event memory, continue",
+]
+
+[[item]]
+id = "ar-bsw-general-q-0045"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Parameters of Det_ReportError"
+back = "`uint16 ModuleId, uint8 InstanceId, uint8 ApiId, uint8 ErrorId` — which module, which instance, which API service, which error."
+
+[[item]]
+id = "ar-bsw-general-q-0046"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Production versus extended production error"
+back = "Both hardware/environment problems reported to Dem. Production errors meet the criteria (emissions, other monitors, limp home, repair). Extended ones add detail on the same root cause or fall below the criteria and may not create a primary event-memory entry directly."
+
+[[item]]
+id = "ar-bsw-general-q-0047"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does the reference package's Det handle a development error?"
+back = "Returns if uninitialised; calls configured hooks; stores the first 10 distinct reports in a RAM buffer (duplicates filtered); returns E_OK without halting — a deviation from SWS_Det_00026 unless a hook halts."

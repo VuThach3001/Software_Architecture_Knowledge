@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">The include chain of one BSW source file lights up while it is compiled</title>
+  <desc id="d">Compiling CanIf_Transmit.c: the file includes the module's private header, which includes CanIf.h; CanIf.h pulls in CanIf_Types.h, ComStack_Types.h and Std_Types.h, which in turn includes Platform_Types.h and Compiler.h with Compiler_Cfg.h. CanIf.h also includes the generated configuration headers CanIf_Cfg.h and CanIf_PBcfg.h. Around the code, a START_SEC define and the generated CanIf_MemMap.h select a linker section through a pragma. The result is an object file whose code sits in the selected section. Boxes light up in that order; module sources are blue, base headers grey, generated configuration yellow, generated memory mapping red.</desc>
+  <style>
+    .box{stroke:#555;stroke-width:1}
+    .src{fill:#cfe8ff}.base{fill:#e0e0e0}.gen{fill:#fff3b0}.mm{fill:#ffd6d6}.obj{fill:#d9f2d9}
+    .t{fill:#111}.s{font-size:11px;fill:#444}
+    .edge{stroke:#777;stroke-width:1.4;fill:none;marker-end:url(#a)}
+    .hl{fill:none;stroke:#d0312d;stroke-width:3;opacity:0}
+    .h1{animation:l1 10s infinite}.h2{animation:l2 10s infinite}.h3{animation:l3 10s infinite}.h4{animation:l4 10s infinite}
+    .h5{animation:l5 10s infinite}.h6{animation:l6 10s infinite}.h7{animation:l7 10s infinite}.h8{animation:l8 10s infinite}
+    @keyframes l1{0%,97%{opacity:1}100%{opacity:0}}
+    @keyframes l2{0%,12%{opacity:0}12.5%,97%{opacity:1}100%{opacity:0}}
+    @keyframes l3{0%,24.5%{opacity:0}25%,97%{opacity:1}100%{opacity:0}}
+    @keyframes l4{0%,37%{opacity:0}37.5%,97%{opacity:1}100%{opacity:0}}
+    @keyframes l5{0%,49.5%{opacity:0}50%,97%{opacity:1}100%{opacity:0}}
+    @keyframes l6{0%,62%{opacity:0}62.5%,97%{opacity:1}100%{opacity:0}}
+    @keyframes l7{0%,74.5%{opacity:0}75%,97%{opacity:1}100%{opacity:0}}
+    @keyframes l8{0%,87%{opacity:0}87.5%,97%{opacity:1}100%{opacity:0}}
+    .cap{opacity:0;animation:cap 10s infinite}
+    .c2{animation-delay:1.25s}.c3{animation-delay:2.5s}.c4{animation-delay:3.75s}
+    .c5{animation-delay:5s}.c6{animation-delay:6.25s}.c7{animation-delay:7.5s}.c8{animation-delay:8.75s}
+    @keyframes cap{0%,11.5%{opacity:1}12.5%,100%{opacity:0}}
+    .still{opacity:0}
+    @media (prefers-reduced-motion: reduce){
+      .hl,.cap{animation:none}
+      .hl{opacity:1}
+      .cap{opacity:0}
+      .still{opacity:1}
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+  </defs>
+
+  <!-- legend -->
+  <g class="s">
+    <rect x="20" y="10" width="12" height="12" class="src box"/><text x="38" y="21">module source</text>
+    <rect x="140" y="10" width="12" height="12" class="base box"/><text x="158" y="21">base header (CUCEL)</text>
+    <rect x="290" y="10" width="12" height="12" class="gen box"/><text x="308" y="21">generated configuration</text>
+    <rect x="460" y="10" width="12" height="12" class="mm box"/><text x="478" y="21">generated memory mapping</text>
+    <rect x="640" y="10" width="12" height="12" class="obj box"/><text x="658" y="21">output</text>
+  </g>
+
+  <!-- edges -->
+  <path class="edge" d="M100,86 V112"/>
+  <path class="edge" d="M100,148 V174"/>
+  <path class="edge" d="M180,192 H226"/>
+  <path class="edge" d="M380,192 H426"/>
+  <path class="edge" d="M510,210 V236"/>
+  <path class="edge" d="M480,272 L400,302"/>
+  <path class="edge" d="M540,272 L610,302"/>
+  <path class="edge" d="M640,338 V364"/>
+  <path class="edge" d="M100,210 V236"/>
+  <path class="edge" d="M176,210 C232,230 232,290 200,302"/>
+  <path class="edge" d="M180,68 H246"/>
+  <path class="edge" d="M410,68 H446"/>
+  <path class="edge" d="M600,68 H636"/>
+
+  <!-- nodes -->
+  <rect class="box src" x="20" y="50" width="160" height="36" rx="5"/><text class="t" x="34" y="73">CanIf_Transmit.c</text>
+  <rect class="box src" x="20" y="112" width="160" height="36" rx="5"/><text class="t" x="34" y="135">CanIf_Prv.h</text>
+  <rect class="box src" x="20" y="174" width="160" height="36" rx="5"/><text class="t" x="34" y="197">CanIf.h</text>
+  <rect class="box src" x="226" y="174" width="154" height="36" rx="5"/><text class="t" x="240" y="197">CanIf_Types.h</text>
+  <rect class="box base" x="426" y="174" width="170" height="36" rx="5"/><text class="t" x="440" y="197">ComStack_Types.h</text>
+  <rect class="box base" x="440" y="236" width="140" height="36" rx="5"/><text class="t" x="460" y="259">Std_Types.h</text>
+  <rect class="box base" x="300" y="302" width="160" height="36" rx="5"/><text class="t" x="314" y="325">Platform_Types.h</text>
+  <rect class="box base" x="560" y="302" width="160" height="36" rx="5"/><text class="t" x="574" y="325">Compiler.h</text>
+  <rect class="box base" x="560" y="364" width="160" height="36" rx="5"/><text class="t" x="574" y="387">Compiler_Cfg.h</text>
+  <rect class="box gen" x="20" y="236" width="160" height="36" rx="5"/><text class="t" x="34" y="259">CanIf_Cfg.h</text>
+  <rect class="box gen" x="46" y="302" width="160" height="36" rx="5"/><text class="t" x="60" y="325">CanIf_PBcfg.h</text>
+  <rect class="box mm" x="246" y="50" width="164" height="36" rx="5"/><text class="t" x="258" y="66">START_SEC_CODE +</text><text class="t" x="258" y="81">CanIf_MemMap.h</text>
+  <rect class="box mm" x="446" y="50" width="154" height="36" rx="5"/><text class="t" x="458" y="73">pragma: code section</text>
+  <rect class="box obj" x="636" y="50" width="110" height="36" rx="5"/><text class="t" x="648" y="73">CanIf_Transmit.o</text>
+
+  <!-- highlight overlays in compile order -->
+  <rect class="hl h1" x="17" y="47" width="166" height="42" rx="6"/>
+  <rect class="hl h2" x="17" y="109" width="166" height="42" rx="6"/>
+  <rect class="hl h2" x="17" y="171" width="166" height="42" rx="6"/>
+  <rect class="hl h3" x="223" y="171" width="160" height="42" rx="6"/>
+  <rect class="hl h3" x="423" y="171" width="176" height="42" rx="6"/>
+  <rect class="hl h4" x="437" y="233" width="146" height="42" rx="6"/>
+  <rect class="hl h5" x="297" y="299" width="166" height="42" rx="6"/>
+  <rect class="hl h5" x="557" y="299" width="166" height="42" rx="6"/>
+  <rect class="hl h5" x="557" y="361" width="166" height="42" rx="6"/>
+  <rect class="hl h6" x="17" y="233" width="166" height="42" rx="6"/>
+  <rect class="hl h6" x="43" y="299" width="166" height="42" rx="6"/>
+  <rect class="hl h7" x="243" y="47" width="170" height="42" rx="6"/>
+  <rect class="hl h7" x="443" y="47" width="160" height="42" rx="6"/>
+  <rect class="hl h8" x="633" y="47" width="116" height="42" rx="6"/>
+
+  <!-- captions -->
+  <g font-size="13">
+    <text class="cap c1" x="20" y="440">1 · The compiler opens one translation unit: CanIf_Transmit.c.</text>
+    <text class="cap c2" x="20" y="440">2 · It includes the module's private header, which includes the public header CanIf.h.</text>
+    <text class="cap c3" x="20" y="440">3 · CanIf.h needs its types; a communication module takes them via ComStack_Types.h.</text>
+    <text class="cap c4" x="20" y="440">4 · ComStack_Types.h includes Std_Types.h: Std_ReturnType, E_OK, STD_ON, version info type.</text>
+    <text class="cap c5" x="20" y="440">5 · Std_Types.h includes Platform_Types.h (uint8 …) and Compiler.h (FUNC, P2VAR …, configured by Compiler_Cfg.h).</text>
+    <text class="cap c6" x="20" y="440">6 · CanIf.h includes the generated configuration: switches in CanIf_Cfg.h, post-build types in CanIf_PBcfg.h.</text>
+    <text class="cap c7" x="20" y="440">7 · Before the code: define CANIF_START_SEC_CODE, include CanIf_MemMap.h, which emits the section pragma.</text>
+    <text class="cap c8" x="20" y="440">8 · The object file holds CanIf's code in the selected section; the linker file places it.</text>
+    <text class="still s" x="20" y="440">Order of inclusion while CanIf_Transmit.c compiles: source → module headers → base types and compiler abstraction → generated config → memory mapping → object.</text>
+  </g>
+</svg>

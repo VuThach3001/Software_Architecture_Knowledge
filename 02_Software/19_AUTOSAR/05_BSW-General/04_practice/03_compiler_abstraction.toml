@@ -1,0 +1,77 @@
+note = "ar-bsw-general-n-03-compiler-abstraction"
+
+[[item]]
+id = "ar-bsw-general-q-0017"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which modules may be platform dependent according to SWS_BSWGeneral 7.1.4?"
+options = ["All service modules", "MCAL, complex drivers and the OS", "Only the RTE", "All ECU-abstraction modules"]
+answer = 1
+explanation = "Everything except MCAL, complex drivers and OS is platform independent and must compile unchanged on every platform (SWS_BSW_00119)."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.4" }
+
+[[item]]
+id = "ar-bsw-general-q-0018"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is `FUNC(rettype, memclass)` a function-like macro?"
+options = ["To allow inlining", "Because compilers differ in whether the qualifier goes before or after the return type", "To add a section pragma", "To check the return type at compile time"]
+answer = 1
+explanation = "Some compilers want `void __far__ f()`, others `__far__ void f()`; wrapping the return type lets Compiler.h put the keyword wherever its compiler needs it."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.4" }
+
+[[item]]
+id = "ar-bsw-general-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which memory class is used for local pointer variables?"
+options = ["`<PREFIX>_VAR_INIT`", "`<PREFIX>_APPL_DATA`", "`AUTOMATIC`", "`TYPEDEF`"]
+answer = 2
+explanation = "Automatic (stack) variables cannot carry far/near qualifiers, so AUTOMATIC is used and defined empty (SWS_COMPILER_00036, 00046)."
+source = { spec = "R19-11:SWS_CompilerAbstraction", section = "7.1.3" }
+
+[[item]]
+id = "ar-bsw-general-q-0020"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Compiler abstraction, memory mapping and the linker file all deal with memory. Explain the division of work."
+model_answer = """
+Compiler abstraction controls how an element is reached: the addressing keywords for code, data and pointers (memory
+and pointer classes, e.g. near/far). Memory mapping controls which section an element is put into, through
+START/STOP defines and the MemMap header's pragmas. The linker settings decide where each section is placed in the
+address map. A module's source only uses the abstract names, so all three can change without touching it.
+"""
+rubric = [
+  "Compiler abstraction: reachability / addressing keywords",
+  "Memory mapping: assignment to sections",
+  "Linker: placement of sections at addresses",
+  "Module source unchanged",
+]
+
+[[item]]
+id = "ar-bsw-general-q-0021"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Compiler.h versus Compiler_Cfg.h"
+back = "Compiler.h: per compiler and platform; defines the macros (FUNC, P2VAR, VAR, CONST …), AUTOMATIC, TYPEDEF, NULL_PTR, INLINE and the compiler symbol. Compiler_Cfg.h: per project; defines the value of each module's memory and pointer classes; included by Compiler.h."
+
+[[item]]
+id = "ar-bsw-general-q-0022"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Pointer macros of the compiler abstraction"
+back = "`P2VAR` (pointer to variable data), `P2CONST` (pointer to constant data), `CONSTP2VAR` and `CONSTP2CONST` (constant pointer), `P2FUNC` (function pointer). Arguments: type, memory class of the pointer, pointer class of the target."
+
+[[item]]
+id = "ar-bsw-general-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `P2VAR(uint8, AUTOMATIC, CANIF_APPL_DATA) p` become in the reference package, and why?"
+back = "`uint8 * p`. The target has one flat 32-bit address space, so Compiler.h expands every memory and pointer class to nothing; placement is done by memory mapping and the linker file."
