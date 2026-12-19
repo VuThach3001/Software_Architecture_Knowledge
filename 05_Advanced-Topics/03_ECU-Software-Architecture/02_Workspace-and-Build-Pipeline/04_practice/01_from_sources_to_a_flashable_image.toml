@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "Which stage takes the longest in a full build of the reference package?"
-options = ["Compile", "RTE generation", "Data (descriptions to code and A2L)", "Link"]
+options = ["Compile (about 6,600 C units to object files)", "RTE generation (RTE code, task files, MemMap headers)", "Data (descriptions validated, turned into code and A2L)", "Link (relocatable link, variable reduction, hex)"]
 answer = 2
 explanation = "About 38 of the 77 minutes of summed action time go to the data stage; compiling takes about 19."
 

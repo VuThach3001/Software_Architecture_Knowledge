@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "In an AUTOSAR stack, which file does NOT have to change when the compiler changes?"
-options = ["A BSW module's `.c` file that uses `FUNC()` and MemMap START/STOP pairs", "`Compiler.h`", "The MemMap headers", "The linker script"]
+options = ["A BSW module's `.c` file written with `FUNC()` and MemMap macros", "`Compiler.h`, which turns the abstraction macros into keywords", "The MemMap headers, which turn section names into pragmas", "The linker script, which places the sections in flash and RAM"]
 answer = 0
 explanation = "Module code only uses the abstraction macros; their compiler-specific content lives in Compiler.h, Compiler_Cfg.h, MemMap headers and the linker script."
 
@@ -16,7 +16,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "Why is GCC on Arm harder to fit to AUTOSAR memory mapping than a compiler with a block section pragma?"
-options = ["GCC places objects in named sections only per object (attribute), not for a block of definitions", "GCC cannot create named sections at all", "GCC ignores `#include` inside functions", "GCC has no linker script language"]
+options = ["GCC sets a named section per object (attribute), not for a block of definitions", "GCC cannot create named sections, so everything lands in `.text` and `.data`", "GCC rejects `#include` between definitions, so MemMap headers cannot be used", "GCC's linker scripts cannot place input sections by name at fixed addresses"]
 answer = 0
 explanation = "START/STOP bracketing assumes a pragma that applies to all following definitions; GCC needs an attribute on each object or placement by the linker script."
 
@@ -26,7 +26,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "What does a compiler's ISO 26262 certificate mainly save an ECU project?"
-options = ["Most of the work to gain confidence in the tool (tool classification and qualification)", "All testing of the generated code", "The need for a linker script", "Licence costs"]
+options = ["Most of the tool-confidence work (classifying and qualifying the compiler)", "All unit and integration testing of the code that the compiler generates", "The need to review compiler warnings and to follow a coding standard", "The ECU's own safety case, since a certified compiler certifies the ECU"]
 answer = 0
 explanation = "Confidence in software tools is the user's duty; a certified tool comes with most of the evidence."
 

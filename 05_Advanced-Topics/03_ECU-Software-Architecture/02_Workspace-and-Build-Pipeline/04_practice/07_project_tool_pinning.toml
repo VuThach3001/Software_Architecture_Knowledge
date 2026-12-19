@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "A `CUSTOM_TOOL` pin in the tools `.ini` differs from the build tool's baseline. What does the build do?"
-options = ["Warns in pre-processing and continues; the build does not become non-productive", "Stops with an error", "Silently uses the baseline version", "Downloads the baseline version"]
+options = ["Warns in pre-processing and goes on; the build stays productive", "Stops in pre-processing with an error until the pin matches the baseline", "Silently ignores the pin and uses the baseline version instead", "Continues but marks the build non-productive so it cannot be released"]
 answer = 0
 explanation = "In the studied run four deviations were reported as warnings, each stating that the build stays productive."
 

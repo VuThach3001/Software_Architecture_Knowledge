@@ -16,7 +16,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "`problems_bak.log` has 1,843 entries marked ERROR, yet the build succeeded. What does that tell you?"
-options = ["Severity inside a tool's report is not what stops the build; the action's result is", "The build status file is wrong", "Phase 1 was skipped", "The errors were fixed automatically by phase 2"]
+options = ["A tool's own severity does not stop the build; only a failed action does", "The build status file is wrong, since ERROR entries always stop the build", "Phase 1 was skipped, so its validation findings never reached the framework", "Phase 2 fixed the errors automatically before compilation started"]
 answer = 0
 explanation = "Validation tools grade their own findings; the framework stops only when an action fails."
 
