@@ -1,0 +1,88 @@
+note = "ar-bsw-general-n-01-bsw-module-structure-and-file-names"
+
+[[item]]
+id = "ar-bsw-general-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What is `Eep_21_LDExt`?"
+options = ["A module abbreviation: the 21st variant of the external Eep driver", "A module implementation prefix: Eep, vendor id 21, API infix LDExt", "A post-build configuration set name: Eep set 21 for LDExt", "A MemMap section keyword for Eep data in the LDExt region"]
+answer = 1
+explanation = "`<Mip>` = `<Ma>[_<vi>_<ai>]`: module abbreviation Eep, vendorId 21, vendorApiInfix LDExt (SWS_BSW_00102)."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "5.1.1" }
+
+[[item]]
+id = "ar-bsw-general-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which header is exempt from the include-guard rule SWS_BSW_00249?"
+options = ["Std_Types.h", "Compiler.h", "The memory-mapping header", "The callback header"]
+answer = 2
+explanation = "Memory-mapping headers are included many times, once for every START and STOP of a section, so they have no include guard."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "5.1.7.1" }
+
+[[item]]
+id = "ar-bsw-general-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which file type is mandatory for every BSW module in R19-11 Table 1?"
+options = ["`<Mip>_PBcfg.c`", "`<Mip>_Lcfg.c`", "`<Mip>.h`", "`<Mip>_Irq.c`"]
+answer = 2
+explanation = "Implementation source and implementation header are mandatory (with documentation and module description); link-time, post-build and interrupt-frame sources are conditional."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "5.1.2" }
+
+[[item]]
+id = "ar-bsw-general-q-0004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "List the headers an implementation source of a BSW module includes, and say when each is required."
+model_answer = """
+Its own implementation header, always, so declarations and definitions are checked (SWS_BSW_00005). Its memory-mapping
+header `<Mip>_MemMap.h`, always (00006). The module interlink header `SchM_<Mip>.h` if it uses the BSW scheduler or has
+schedulable entities such as main functions (00007). `Dem.h` if it reports production errors (00008). Its own callback
+header if it implements callbacks, and other modules' callback headers if it calls them (00009, 00010).
+"""
+rubric = [
+  "Own implementation header, always",
+  "<Mip>_MemMap.h, always",
+  "SchM_<Mip>.h when using the BSW scheduler",
+  "Dem.h when reporting production errors",
+  "Callback headers own and called",
+]
+
+[[item]]
+id = "ar-bsw-general-q-0005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "File naming rule for BSW implementation files"
+back = "`<Mip>[_<Ie>]*.*` — module implementation prefix, optional implementation-specific extension, then the suffix of the file type. Names are case sensitive and may not differ only by case."
+
+[[item]]
+id = "ar-bsw-general-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Headers R4.2.2 listed but the R19-11 file table no longer does"
+back = "`_Cbk.h`, `_Dbg.h` (obsolete), `_Cfg.h`, `_Lcfg.h`, `_PBcfg.h`. R19-11 still refers to the configuration headers in chapter 10, and real stacks still use them."
+
+[[item]]
+id = "ar-bsw-general-q-0007"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three places where the files of one module (CanIf) live in the reference package"
+back = "Package folder `CanStack/CanIf` (delivered sources, BSWMD, templates); `_out` (generated `CanIf_Cfg.h`, `CanIf_PBcfg.c/.h`); `_gen/swb/filegroup/includes/armemmap` (`CanIf_MemMap.h`)."
+
+[[item]]
+id = "ar-bsw-general-q-0008"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`_out` holds 72 `*_PBcfg.c` files and 3 `*_Lcfg.c` files. How many post-build sources are there per link-time source?"
+answer = 24
+answer_unit = "files per file"
+abs_tolerance = 0
