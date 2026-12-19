@@ -18,7 +18,7 @@ enum Entry<'a> {
 impl Entry<'_> {
     fn path(&self) -> &str {
         match self {
-            Entry::Folder(path, _) => *path,
+            Entry::Folder(path, _) => path,
             Entry::Topic(topic) => topic.path.as_str(),
         }
     }
