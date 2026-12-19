@@ -63,9 +63,22 @@ gives the same plan as the native build (`kb-sched/test/wasm.mjs` against
 ## The study site
 
 `kb build` turns the repo into a static site with [mdBook](https://rust-lang.github.io/mdBook/)
-and mdbook-katex. The site is never deployed: CI
-([site.yml](../../.github/workflows/site.yml)) uploads it as the workflow artifact
-`site` (and `site-drafts` with the drafts), to download and open locally.
+and mdbook-katex. CI ([site.yml](../../.github/workflows/site.yml)) uploads it as the
+workflow artifact `site` (and `site-drafts` with the drafts), to download and open
+locally. From `main` it also publishes both to Cloudflare Pages, as a **public**
+site that anyone with the address can read: `https://kb-study-notes.pages.dev` and
+the drafts at `https://drafts.kb-study-notes.pages.dev`.
+
+1. The Pages project `kb-study-notes` exists (`npx wrangler pages project create
+   kb-study-notes --production-branch main`; a first run on `main` creates it too).
+   Another name goes in the repo variable `CLOUDFLARE_PAGES_PROJECT`; it is in the
+   address, so never a project, customer or company name.
+2. Add the repo secrets `CLOUDFLARE_API_TOKEN` (a custom account token with Account >
+   Cloudflare Pages > Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them nothing is
+   published.
+
+Only what `kb build` lets through goes out: its audit stops the build on a forbidden
+word or a secret.
 
 - **Pages.** A home page (links, counts, the topics with notes); the roadmap (every
   topic by zone and group, coloured by priority, with its count of notes); the package
