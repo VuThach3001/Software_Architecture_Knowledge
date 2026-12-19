@@ -1,0 +1,8 @@
+# Copy to local.toml (not committed) and set the paths on your machine.
+# With local.toml, kb check also verifies cited documents and package paths,
+# kb scan refreshes file counts in architecture.toml, and a local kb build
+# makes citations clickable.
+
+[paths]
+reference_package = "C:/path/to/the/reference/package"
+autosar_specs = "C:/path/to/the/AUTOSAR/library"   # contains R4.0 … R25-11

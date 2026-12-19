@@ -1,0 +1,2728 @@
+# The learning roadmap: one [[folder]] per group, one [[topic]] per topic folder.
+# Written by the foundation generator; edit by hand from now on. See docs/FORMAT.md.
+
+[site]
+title = "Embedded and AUTOSAR Architecture Knowledge"
+spec_release = "R19-11"
+spec_fallback = "R4.2.2"
+
+[[zone]]
+id = "software"
+title = "Software"
+
+[[zone]]
+id = "sw-hw"
+title = "Software ∩ Hardware"
+
+[[zone]]
+id = "hardware"
+title = "Hardware"
+
+[[zone]]
+id = "soft-skills"
+title = "Soft Skills"
+
+[[zone]]
+id = "advanced"
+title = "Advanced Topics"
+
+[[folder]]
+path = "01_Hardware"
+title = "Hardware"
+
+[[folder]]
+path = "01_Hardware/01_Electronics"
+title = "Electronics"
+
+[[folder]]
+path = "01_Hardware/02_Test-Equipment"
+title = "Test Equipment"
+
+[[folder]]
+path = "01_Hardware/03_Prototyping-Skills"
+title = "Prototyping Skills"
+
+[[folder]]
+path = "02_Software"
+title = "Software"
+
+[[folder]]
+path = "02_Software/01_Programming-Languages"
+title = "Programming Languages"
+
+[[folder]]
+path = "02_Software/02_Programming-Fundamentals"
+title = "Programming Fundamentals"
+
+[[folder]]
+path = "02_Software/03_Microcontrollers"
+title = "Microcontrollers"
+
+[[folder]]
+path = "02_Software/04_Operating-Systems"
+title = "Operating Systems"
+
+[[folder]]
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux"
+title = "Embedded Linux"
+
+[[folder]]
+path = "02_Software/04_Operating-Systems/03_RTOS"
+title = "Real-Time OS"
+
+[[folder]]
+path = "02_Software/05_Build-System"
+title = "Build System"
+
+[[folder]]
+path = "02_Software/06_Debugging"
+title = "Debugging"
+
+[[folder]]
+path = "02_Software/07_Version-Control"
+title = "Version Control"
+
+[[folder]]
+path = "02_Software/08_SDLC-Models"
+title = "SDLC Models"
+
+[[folder]]
+path = "02_Software/09_Testing"
+title = "Testing"
+
+[[folder]]
+path = "02_Software/10_Memory-Technologies-and-File-Systems"
+title = "Memory Technologies and File Systems"
+
+[[folder]]
+path = "02_Software/10_Memory-Technologies-and-File-Systems/01_Flash-Memory"
+title = "Flash Memory"
+
+[[folder]]
+path = "02_Software/11_Hardware-Simulation-Emulation"
+title = "Hardware Simulation / Emulation"
+
+[[folder]]
+path = "02_Software/12_Sensors-and-Actuators"
+title = "Sensors and Actuators"
+
+[[folder]]
+path = "02_Software/13_Digital-Signal-Processing"
+title = "Digital Signal Processing"
+
+[[folder]]
+path = "02_Software/14_Control-Theory"
+title = "Control Theory"
+
+[[folder]]
+path = "02_Software/15_Embedded-Security"
+title = "Embedded Security"
+
+[[folder]]
+path = "02_Software/17_IoT"
+title = "IoT (Internet of Things)"
+
+[[folder]]
+path = "02_Software/18_Edge-AI"
+title = "Edge AI"
+
+[[folder]]
+path = "02_Software/19_AUTOSAR"
+title = "AUTOSAR Classic"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols"
+title = "Interfaces and Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/01_Basic"
+title = "Basic Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/02_High-Speed"
+title = "High-Speed Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/03_Wireless"
+title = "Wireless Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/04_Industrial"
+title = "Industrial Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/05_Automotive"
+title = "Automotive Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/06_Network"
+title = "Network Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/07_Cellular"
+title = "Cellular"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/08_Digital-Audio-Protocols"
+title = "Digital Audio Protocols"
+
+[[folder]]
+path = "03_Interfaces-and-Protocols/09_Display-and-Camera-Protocols"
+title = "Display and Camera Protocols"
+
+[[folder]]
+path = "04_Soft-Skills"
+title = "Soft Skills"
+
+[[folder]]
+path = "05_Advanced-Topics"
+title = "Advanced Topics"
+
+[[folder]]
+path = "05_Advanced-Topics/03_ECU-Software-Architecture"
+title = "ECU Software Architecture"
+
+[[folder]]
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software"
+title = "Basic Software"
+
+[[folder]]
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software"
+title = "Application Software"
+
+[[folder]]
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas"
+title = "Package Atlas"
+
+[[folder]]
+path = "06_Product_Concepts"
+title = "Product Concepts"
+
+[[topic]]
+id = "basic-math-and-calculus"
+path = "01_Hardware/01_Electronics/01_Basic-Math-and-Calculus"
+title = "Basic Math and Calculus"
+group = "Electronics"
+zone = "hardware"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "principles-of-electric-circuits"
+path = "01_Hardware/01_Electronics/02_Principles-of-Electric-Circuits"
+title = "Principles of Electric Circuits"
+group = "Electronics"
+zone = "hardware"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "electronics-fundamentals"
+path = "01_Hardware/01_Electronics/03_Electronics-Fundamentals"
+title = "Electronics Fundamentals"
+group = "Electronics"
+zone = "hardware"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "digital-design"
+path = "01_Hardware/01_Electronics/04_Digital-Design"
+title = "Digital Design"
+group = "Electronics"
+zone = "hardware"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "computer-architecture"
+path = "01_Hardware/01_Electronics/05_Computer-Architecture"
+title = "Computer Architecture"
+group = "Electronics"
+zone = "hardware"
+priority = "required"
+link = true
+added = false
+planned = ["01_cortex_r_multicore_basics", "02_memory_protection_unit", "03_exception_levels_and_modes", "04_caches_and_tightly_coupled_memory", "05_hardware_security_module_core"]
+packages = ["Mcal", "BswLib", "EbOs", "SftyHw", "SecuMgr"]
+
+[[topic]]
+id = "multimeter"
+path = "01_Hardware/02_Test-Equipment/01_Multimeter"
+title = "Multimeter"
+group = "Test Equipment"
+zone = "hardware"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "logic-protocol-analyzer"
+path = "01_Hardware/02_Test-Equipment/02_Logic-Protocol-Analyzer"
+title = "Logic / Protocol Analyzer"
+group = "Test Equipment"
+zone = "hardware"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "oscilloscope"
+path = "01_Hardware/02_Test-Equipment/03_Oscilloscope"
+title = "Oscilloscope"
+group = "Test Equipment"
+zone = "hardware"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "breadboarding"
+path = "01_Hardware/03_Prototyping-Skills/01_Breadboarding"
+title = "Breadboarding"
+group = "Prototyping Skills"
+zone = "hardware"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "hardware-design-basics"
+path = "01_Hardware/03_Prototyping-Skills/02_Hardware-Design-Basics"
+title = "Hardware Design Basics"
+group = "Prototyping Skills"
+zone = "hardware"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "pcb-design-emc"
+path = "01_Hardware/03_Prototyping-Skills/03_PCB-Design-EMC"
+title = "PCB Design / EMC"
+group = "Prototyping Skills"
+zone = "hardware"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "soldering-rework"
+path = "01_Hardware/03_Prototyping-Skills/04_Soldering-Rework"
+title = "Soldering / Rework"
+group = "Prototyping Skills"
+zone = "hardware"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "fpga-development"
+path = "01_Hardware/04_FPGA-Development"
+title = "FPGA Development"
+group = "Hardware"
+zone = "hardware"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "c"
+path = "02_Software/01_Programming-Languages/01_C"
+title = "C"
+group = "Programming Languages"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_fixed_width_and_platform_types", "02_volatile_const_and_qualifiers", "03_sections_and_pragmas", "04_macro_layers_and_compiler_abstraction", "05_header_roles_and_include_hubs", "06_fixed_point_arithmetic", "07_inline_and_static_functions", "08_c99_subset_and_coding_rules"]
+spec = ["R19-11:SWS_PlatformTypes", "R19-11:SWS_StandardTypes", "R19-11:SWS_CompilerAbstraction", "R19-11:SWS_MemoryMapping"]
+packages = ["CUCEL", "CdGen", "SrvLibs"]
+
+[[topic]]
+id = "cpp"
+path = "02_Software/01_Programming-Languages/02_Cpp"
+title = "C++"
+group = "Programming Languages"
+zone = "software"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "python"
+path = "02_Software/01_Programming-Languages/03_Python"
+title = "Python"
+group = "Programming Languages"
+zone = "software"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_build_and_sil_helper_scripts"]
+packages = ["SIL_Tools"]
+
+[[topic]]
+id = "assembly"
+path = "02_Software/01_Programming-Languages/04_Assembly"
+title = "Assembly"
+group = "Programming Languages"
+zone = "software"
+priority = "optional"
+link = true
+added = false
+planned = ["01_reset_and_startup_assembly", "02_reading_disassembly_and_map"]
+packages = ["BswLib", "EbOs"]
+
+[[topic]]
+id = "rust"
+path = "02_Software/01_Programming-Languages/05_Rust"
+title = "Rust"
+group = "Programming Languages"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "zig"
+path = "02_Software/01_Programming-Languages/06_Zig"
+title = "Zig"
+group = "Programming Languages"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "go"
+path = "02_Software/01_Programming-Languages/07_Go"
+title = "Go"
+group = "Programming Languages"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "basic-discrete-mathematics"
+path = "02_Software/02_Programming-Fundamentals/00_Basic-Discrete-Mathematics"
+title = "Basic Discrete Mathematics"
+group = "Programming Fundamentals"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "algorithms-and-data-structures"
+path = "02_Software/02_Programming-Fundamentals/01_Algorithms-and-Data-Structures"
+title = "Algorithms and Data Structures"
+group = "Programming Fundamentals"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_queues_and_ring_buffers_in_bsw", "02_lookup_tables_curves_and_maps", "03_crc_and_checksums"]
+spec = ["R19-11:SWS_IFXLibrary", "R19-11:SWS_IFLLibrary", "R19-11:SWS_CRCLibrary"]
+packages = ["PartnMgr", "SrvLibs", "SrvPT", "E2EServices"]
+
+[[topic]]
+id = "design-patterns"
+path = "02_Software/02_Programming-Fundamentals/02_Design-Patterns"
+title = "Design Patterns"
+group = "Programming Fundamentals"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_layering_and_abstraction", "02_callbacks_and_callouts", "03_adapter_and_wrapper", "04_generated_configuration_tables", "05_port_and_interface_pattern"]
+spec = ["R19-11:EXP_LayeredSoftwareArchitecture"]
+packages = ["DSMBas", "SysA", "Conf", "Rte"]
+
+[[topic]]
+id = "state-machines"
+path = "02_Software/02_Programming-Fundamentals/03_State-Machines"
+title = "State Machines"
+group = "Programming Fundamentals"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_state_machine_basics", "02_ecu_state_machine", "03_bus_state_machines", "04_rule_based_mode_arbitration"]
+spec = ["R19-11:SWS_ECUStateManager", "R19-11:SWS_BSWModeManager", "R19-11:SWS_CANStateManager"]
+packages = ["ESM", "BSMM", "CanStack", "SysB"]
+
+[[topic]]
+id = "memory-management"
+path = "02_Software/02_Programming-Fundamentals/04_Memory-Management"
+title = "Memory Management"
+group = "Programming Fundamentals"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_static_allocation_only", "02_sections_init_classes_and_startup_copy", "03_stack_per_task_and_core", "04_memory_protection_regions"]
+spec = ["R19-11:SWS_MemoryMapping", "R19-11:SWS_OS"]
+packages = ["BswLib", "CUCEL", "SftyHw", "EbOs"]
+
+[[topic]]
+id = "gpio"
+path = "02_Software/03_Microcontrollers/01_GPIO"
+title = "GPIO"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_port_and_dio_concepts", "02_port_dio_drivers_in_the_package"]
+spec = ["R19-11:SWS_PortDriver", "R19-11:SWS_DIODriver"]
+packages = ["Mcal"]
+
+[[topic]]
+id = "adc-dac"
+path = "02_Software/03_Microcontrollers/02_ADC-DAC"
+title = "ADC / DAC"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_adc_groups_and_triggers", "02_adc_driver_in_the_package"]
+spec = ["R19-11:SWS_ADCDriver"]
+packages = ["Mcal", "IoSrv"]
+
+[[topic]]
+id = "timers-counters"
+path = "02_Software/03_Microcontrollers/03_Timers-Counters"
+title = "Timers / Counters"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_general_purpose_timers", "02_input_capture", "03_generic_timer_module"]
+spec = ["R19-11:SWS_GPTDriver", "R19-11:SWS_ICUDriver"]
+packages = ["Mcal", "Epm", "CDShdG"]
+
+[[topic]]
+id = "pwm"
+path = "02_Software/03_Microcontrollers/04_PWM"
+title = "PWM"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_pwm_generation", "02_pwm_driver_in_the_package"]
+spec = ["R19-11:SWS_PWMDriver"]
+packages = ["Mcal", "IoSrv"]
+
+[[topic]]
+id = "watchdog"
+path = "02_Software/03_Microcontrollers/05_Watchdog"
+title = "Watchdog"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_internal_and_external_watchdogs", "02_watchdog_supervision_chain"]
+spec = ["R19-11:SWS_WatchdogDriver", "R19-11:SWS_WatchdogInterface", "R19-11:SWS_WatchdogManager"]
+packages = ["Mcal", "WdgS", "WdgSApl", "SftyHw"]
+
+[[topic]]
+id = "interrupts"
+path = "02_Software/03_Microcontrollers/06_Interrupts"
+title = "Interrupts"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_interrupt_controller_and_priorities", "02_category_1_and_2_interrupts", "03_interrupt_configuration_in_the_package"]
+spec = ["R19-11:SWS_OS", "R19-11:EXP_InterruptHandlingExplanation"]
+packages = ["EbOs", "Mcal"]
+
+[[topic]]
+id = "dma"
+path = "02_Software/03_Microcontrollers/07_DMA"
+title = "DMA"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_dma_basics", "02_dma_driver_in_the_package"]
+packages = ["Mcal"]
+
+[[topic]]
+id = "clock-management"
+path = "02_Software/03_Microcontrollers/08_Clock-Management"
+title = "Clock Management"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_clock_tree_and_pll", "02_mcu_driver_clock_init"]
+spec = ["R19-11:SWS_MCUDriver"]
+packages = ["Mcal", "ESM"]
+
+[[topic]]
+id = "power-management"
+path = "02_Software/03_Microcontrollers/09_Power-Management"
+title = "Power Management"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_power_modes_and_wakeup", "02_main_relay_terminal_15_and_after_run"]
+spec = ["R19-11:SWS_ECUStateManager"]
+packages = ["SysB", "ESM"]
+
+[[topic]]
+id = "bootloader-dfu"
+path = "02_Software/03_Microcontrollers/10_Bootloader-DFU"
+title = "Bootloader / DFU"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_boot_stages", "02_boot_control_blocks", "03_reprogramming_over_diagnostics"]
+spec = ["R19-11:SWS_DiagnosticCommunicationManager"]
+packages = ["BootCtrl", "SecuMgr", "ComDia"]
+
+[[topic]]
+id = "rtc"
+path = "02_Software/03_Microcontrollers/11_RTC"
+title = "RTC (Real Time Clock)"
+group = "Microcontrollers"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_real_time_clock_use"]
+packages = ["SysB"]
+
+[[topic]]
+id = "os-fundamentals"
+path = "02_Software/04_Operating-Systems/01_OS-Fundamentals"
+title = "OS Fundamentals"
+group = "Operating Systems"
+zone = "software"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_tasks_scheduling_and_preemption", "02_priority_inversion_and_ceiling", "03_static_vs_dynamic_os"]
+spec = ["R19-11:SWS_OS"]
+packages = ["EbOs"]
+
+[[topic]]
+id = "linux-kernel"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/01_Linux-Kernel"
+title = "Linux Kernel"
+group = "Embedded Linux"
+zone = "software"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "device-drivers"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/02_Device-Drivers"
+title = "Device Drivers"
+group = "Embedded Linux"
+zone = "software"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "u-boot"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/03_U-Boot"
+title = "U-Boot"
+group = "Embedded Linux"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "buildroot-yocto"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/04_Buildroot-Yocto"
+title = "Buildroot / Yocto"
+group = "Embedded Linux"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "threading-parallelism"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/05_Threading-Parallelism"
+title = "Threading / Parallelism"
+group = "Embedded Linux"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "ipc"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/06_IPC"
+title = "IPC"
+group = "Embedded Linux"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "qt-framework"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/07_Qt-Framework"
+title = "Qt Framework"
+group = "Embedded Linux"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "high-performance-computing"
+path = "02_Software/04_Operating-Systems/02_Embedded-Linux/08_High-Performance-Computing"
+title = "High-Performance Computing"
+group = "Embedded Linux"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "rtos-basics"
+path = "02_Software/04_Operating-Systems/03_RTOS/01_RTOS-Basics"
+title = "RTOS Basics"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_rtos_objects", "02_rate_monotonic_and_rasters", "03_timing_and_response_time"]
+spec = ["R19-11:SWS_OS"]
+packages = ["EbOs"]
+
+[[topic]]
+id = "freertos"
+path = "02_Software/04_Operating-Systems/03_RTOS/02_FreeRTOS"
+title = "FreeRTOS"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "zephyr"
+path = "02_Software/04_Operating-Systems/03_RTOS/03_Zephyr"
+title = "Zephyr"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "qnx"
+path = "02_Software/04_Operating-Systems/03_RTOS/04_QNX"
+title = "QNX"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "ucos"
+path = "02_Software/04_Operating-Systems/03_RTOS/05_uCOS"
+title = "µC/OS"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "rt-thread"
+path = "02_Software/04_Operating-Systems/03_RTOS/06_RT-Thread"
+title = "RT-Thread"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "nuttx"
+path = "02_Software/04_Operating-Systems/03_RTOS/07_NuttX"
+title = "NuttX"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "mbed-os"
+path = "02_Software/04_Operating-Systems/03_RTOS/08_Mbed-OS"
+title = "Mbed OS"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "vxworks"
+path = "02_Software/04_Operating-Systems/03_RTOS/09_VxWorks"
+title = "VxWorks"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "azure-rtos-threadx"
+path = "02_Software/04_Operating-Systems/03_RTOS/10_Azure-RTOS-ThreadX"
+title = "Azure RTOS (ThreadX)"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "rtaos"
+path = "02_Software/04_Operating-Systems/03_RTOS/11_RTAOS"
+title = "RTA-OS (AUTOSAR OS)"
+group = "Real-Time OS"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_osek_and_autosar_os_standard", "02_configuration_objects", "03_generator_and_generated_kernel", "04_tasks_isrs_resources", "05_counters_alarms_schedule_tables", "06_os_applications_and_protection", "07_multicore_and_ioc", "08_hooks_and_error_handling"]
+spec = ["R19-11:SWS_OS", "R19-11:SRS_OS"]
+packages = ["EbOs"]
+
+[[topic]]
+id = "compilers-gcc"
+path = "02_Software/05_Build-System/01_Compilers-GCC"
+title = "Compilers / GCC"
+group = "Build System"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_compile_pipeline_preprocess_to_object", "02_compiler_flags_that_matter", "03_linker_and_linker_scripts", "04_object_archive_elf_map_hex", "05_commercial_vs_gcc_llvm_compilers"]
+spec = ["R19-11:SWS_CompilerAbstraction", "R19-11:SWS_MemoryMapping"]
+
+[[topic]]
+id = "make-cmake"
+path = "02_Software/05_Build-System/02_Make-CMake"
+title = "Make / CMake"
+group = "Build System"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_dependency_driven_builds", "02_generated_file_lists_and_option_files"]
+
+[[topic]]
+id = "cmake"
+path = "02_Software/05_Build-System/02_Make-CMake/02_Cmake"
+title = "CMake"
+group = "Make / CMake"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "bash-scripting"
+path = "02_Software/05_Build-System/03_Bash-Scripting"
+title = "Bash Scripting"
+group = "Build System"
+zone = "software"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "docker"
+path = "02_Software/05_Build-System/04_Docker"
+title = "Docker"
+group = "Build System"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "jtag-swd"
+path = "02_Software/06_Debugging/01_JTAG-SWD"
+title = "JTAG / SWD"
+group = "Debugging"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_debug_port_and_emulation_interface"]
+packages = ["CalSup"]
+
+[[topic]]
+id = "gdb"
+path = "02_Software/06_Debugging/02_GDB"
+title = "GDB"
+group = "Debugging"
+zone = "software"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "openocd"
+path = "02_Software/06_Debugging/03_OpenOCD"
+title = "OpenOCD"
+group = "Debugging"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "git"
+path = "02_Software/07_Version-Control/01_Git"
+title = "Git"
+group = "Version Control"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_component_versions_and_configuration_management"]
+
+[[topic]]
+id = "svn"
+path = "02_Software/07_Version-Control/02_SVN"
+title = "SVN"
+group = "Version Control"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "agile-scrum"
+path = "02_Software/08_SDLC-Models/01_Agile-SCRUM"
+title = "Agile / SCRUM"
+group = "SDLC Models"
+zone = "software"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "v-model"
+path = "02_Software/08_SDLC-Models/02_V-Model"
+title = "V-Model"
+group = "SDLC Models"
+zone = "software"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_v_model_and_automotive_spice"]
+
+[[topic]]
+id = "tdd-and-unit-testing"
+path = "02_Software/09_Testing/01_TDD-and-Unit-Testing"
+title = "TDD and Unit Testing"
+group = "Testing"
+zone = "software"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "ci-cd-pipelines"
+path = "02_Software/09_Testing/02_CI-CD-Pipelines"
+title = "CI/CD Pipelines"
+group = "Testing"
+zone = "software"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_headless_build_and_ci_reports"]
+
+[[topic]]
+id = "sil-hil-testing"
+path = "02_Software/09_Testing/03_SIL-HIL-Testing"
+title = "SIL / HIL Testing"
+group = "Testing"
+zone = "software"
+priority = "optional"
+link = true
+added = false
+planned = ["01_sil_hil_concepts", "02_virtual_ecu_and_virtual_bsw"]
+packages = ["vBSW", "VecuSup", "SIL_Tools"]
+
+[[topic]]
+id = "standards-and-certifications"
+path = "02_Software/09_Testing/04_Standards-and-Certifications"
+title = "Standards and Certifications"
+group = "Testing"
+zone = "software"
+priority = "optional"
+link = true
+added = false
+planned = ["01_iso_26262_overview", "02_misra_c", "03_autosar_as_a_standard", "04_iso_14229_and_obd_regulations"]
+spec = ["R19-11:EXP_FunctionalSafetyMeasures"]
+packages = ["Mo", "SftyHw", "ComDia", "DiaBas"]
+
+[[topic]]
+id = "nor-nand"
+path = "02_Software/10_Memory-Technologies-and-File-Systems/01_Flash-Memory/01_NOR-NAND"
+title = "NOR / NAND"
+group = "Flash Memory"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_nor_flash_program_erase_endurance"]
+spec = ["R19-11:SWS_FlashDriver"]
+packages = ["Mem"]
+
+[[topic]]
+id = "emmc"
+path = "02_Software/10_Memory-Technologies-and-File-Systems/01_Flash-Memory/02_eMMC"
+title = "eMMC"
+group = "Flash Memory"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "sd-card"
+path = "02_Software/10_Memory-Technologies-and-File-Systems/01_Flash-Memory/03_SD-Card"
+title = "SD Card"
+group = "Flash Memory"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "eeprom"
+path = "02_Software/10_Memory-Technologies-and-File-Systems/02_EEPROM"
+title = "EEPROM"
+group = "Memory Technologies and File Systems"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_eeprom_emulation_on_flash"]
+spec = ["R19-11:SWS_FlashEEPROMEmulation"]
+packages = ["Mem"]
+
+[[topic]]
+id = "sram-dram"
+path = "02_Software/10_Memory-Technologies-and-File-Systems/03_SRAM-DRAM"
+title = "SRAM / DRAM"
+group = "Memory Technologies and File Systems"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_ram_classes_and_reset_safe_ram"]
+packages = ["BswLib"]
+
+[[topic]]
+id = "file-systems"
+path = "02_Software/10_Memory-Technologies-and-File-Systems/04_File-Systems"
+title = "File Systems"
+group = "Memory Technologies and File Systems"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_flash_file_system_for_nv_blocks"]
+packages = ["Mem"]
+
+[[topic]]
+id = "qemu"
+path = "02_Software/11_Hardware-Simulation-Emulation/01_QEMU"
+title = "QEMU"
+group = "Hardware Simulation / Emulation"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "renode"
+path = "02_Software/11_Hardware-Simulation-Emulation/02_Renode"
+title = "Renode"
+group = "Hardware Simulation / Emulation"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "sensors"
+path = "02_Software/12_Sensors-and-Actuators/01_Sensors"
+title = "Sensors"
+group = "Sensors and Actuators"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_sensor_signal_chain_and_plausibility", "02_sensor_types_in_an_engine_ecu"]
+packages = ["AirSnsr", "TDev", "IoSrv", "DELib"]
+
+[[topic]]
+id = "actuators"
+path = "02_Software/12_Sensors-and-Actuators/02_Actuators"
+title = "Actuators"
+group = "Sensors and Actuators"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_actuator_drive_and_diagnosis", "02_power_stages_and_external_drivers"]
+packages = ["IoExtDev", "InjVlv", "DELib"]
+
+[[topic]]
+id = "dsp-basics-and-filter-design"
+path = "02_Software/13_Digital-Signal-Processing/01_DSP-Basics-and-Filter-Design"
+title = "DSP Basics and Filter Design"
+group = "Digital Signal Processing"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_discrete_filters_in_service_libraries"]
+packages = ["SrvPT", "SrvLibs"]
+
+[[topic]]
+id = "discrete-fourier-transform-fft"
+path = "02_Software/13_Digital-Signal-Processing/02_Discrete-Fourier-Transform-FFT"
+title = "Discrete Fourier Transform / FFT"
+group = "Digital Signal Processing"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "pid-controller"
+path = "02_Software/14_Control-Theory/01_PID-Controller"
+title = "PID Controller"
+group = "Control Theory"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_pid_and_governors_in_engine_control"]
+packages = ["BstCtl", "FlSply", "SpdCtl"]
+
+[[topic]]
+id = "matlab-simulink"
+path = "02_Software/14_Control-Theory/02_MATLAB-Simulink"
+title = "MATLAB / Simulink"
+group = "Control Theory"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_model_based_development_and_code_generation"]
+packages = ["CdGen"]
+
+[[topic]]
+id = "hardware-hacking"
+path = "02_Software/15_Embedded-Security/01_Hardware-Hacking"
+title = "Hardware Hacking"
+group = "Embedded Security"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "cryptography"
+path = "02_Software/15_Embedded-Security/02_Cryptography"
+title = "Cryptography"
+group = "Embedded Security"
+zone = "software"
+priority = "optional"
+link = true
+added = false
+planned = ["01_symmetric_asymmetric_hash_mac"]
+spec = ["R19-11:SWS_CryptoServiceManager"]
+packages = ["SecServices"]
+
+[[topic]]
+id = "secure-boot-and-firmware-update"
+path = "02_Software/15_Embedded-Security/03_Secure-Boot-and-Firmware-Update"
+title = "Secure Boot and Firmware Update"
+group = "Embedded Security"
+zone = "software"
+priority = "optional"
+link = true
+added = false
+planned = ["01_chain_of_trust", "02_hardware_security_module"]
+packages = ["SecuMgr"]
+
+[[topic]]
+id = "embedded-gui"
+path = "02_Software/16_Embedded-GUI"
+title = "Embedded GUI"
+group = "Software"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "delta-ota-firmware-update"
+path = "02_Software/17_IoT/01_Delta-OTA-Firmware-Update"
+title = "Delta OTA Firmware Update"
+group = "IoT (Internet of Things)"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "ai-and-ml-basics"
+path = "02_Software/18_Edge-AI/01_AI-and-ML-Basics"
+title = "AI and ML Basics"
+group = "Edge AI"
+zone = "software"
+priority = "optional"
+link = true
+added = false
+planned = ["01_ml_inference_library_on_an_ecu"]
+packages = ["MLLib"]
+
+[[topic]]
+id = "tensorflow-lite"
+path = "02_Software/18_Edge-AI/02_TensorFlow-Lite"
+title = "TensorFlow Lite"
+group = "Edge AI"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "tinyml"
+path = "02_Software/18_Edge-AI/03_TinyML"
+title = "TinyML"
+group = "Edge AI"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "ar-layered-architecture"
+path = "02_Software/19_AUTOSAR/01_Layered-Architecture"
+title = "Layered Architecture"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_why_autosar", "02_layers_and_module_groups", "03_standardized_vs_abstract_interfaces", "04_classic_vs_adaptive"]
+spec = ["R19-11:EXP_LayeredSoftwareArchitecture", "R19-11:RS_Features"]
+
+[[topic]]
+id = "ar-methodology-and-templates"
+path = "02_Software/19_AUTOSAR/02_Methodology-and-Templates"
+title = "Methodology and Templates"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_methodology_steps", "02_arxml_and_meta_model", "03_software_component_template", "04_system_template_and_ecu_extract", "05_bsw_module_description_template", "06_ecu_configuration_template", "07_release_history_4_0_to_r25"]
+spec = ["R19-11:TR_Methodology", "R19-11:TPS_SoftwareComponentTemplate", "R19-11:TPS_SystemTemplate", "R19-11:TPS_BSWModuleDescriptionTemplate", "R19-11:TPS_ECUConfiguration", "R19-11:TR_ClassicPlatformReleaseOverview"]
+
+[[topic]]
+id = "ar-software-components-and-vfb"
+path = "02_Software/19_AUTOSAR/03_Software-Components-and-VFB"
+title = "Software Components and VFB"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_virtual_functional_bus", "02_component_types", "03_ports_and_interfaces", "04_sender_receiver", "05_client_server", "06_mode_parameter_nv_trigger_interfaces", "07_data_types_three_levels", "08_compositions_and_connectors", "09_runnables_and_events", "10_inter_runnable_variables_and_exclusive_areas"]
+spec = ["R19-11:EXP_VFB", "R19-11:TPS_SoftwareComponentTemplate"]
+
+[[topic]]
+id = "ar-rte"
+path = "02_Software/19_AUTOSAR/04_RTE"
+title = "RTE"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_rte_role_and_generation_phases", "02_rte_api", "03_implicit_and_explicit_communication", "04_task_mapping_of_runnables", "05_bsw_scheduler", "06_multicore_rte_and_ioc", "07_rte_implementation_plugins", "08_measurement_and_calibration_support"]
+spec = ["R19-11:SWS_RTE", "R19-11:SRS_RTE"]
+packages = ["Rte"]
+
+[[topic]]
+id = "ar-bsw-general"
+path = "02_Software/19_AUTOSAR/05_BSW-General"
+title = "BSW General"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_bsw_module_structure_and_file_names", "02_standard_and_platform_types", "03_compiler_abstraction", "04_memory_mapping", "05_main_functions_and_init", "06_development_and_production_errors", "07_version_checks", "08_config_classes_precompile_link_postbuild"]
+spec = ["R19-11:SWS_BSWGeneral", "R19-11:SRS_BSWGeneral", "R19-11:SWS_StandardTypes", "R19-11:SWS_PlatformTypes", "R19-11:SWS_CompilerAbstraction", "R19-11:SWS_MemoryMapping"]
+
+[[topic]]
+id = "ar-ecu-configuration"
+path = "02_Software/19_AUTOSAR/06_ECU-Configuration"
+title = "ECU Configuration"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_parameter_definition_and_values", "02_containers_references_multiplicity", "03_vendor_specific_module_definitions", "04_variants_in_configuration"]
+spec = ["R19-11:TPS_ECUConfiguration", "R19-11:RS_ECUConfiguration"]
+
+[[topic]]
+id = "ar-mode-management"
+path = "02_Software/19_AUTOSAR/07_Mode-Management"
+title = "Mode Management"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_ecu_state_manager", "02_bsw_mode_manager", "03_communication_manager", "04_startup_and_shutdown_sequence"]
+spec = ["R19-11:SWS_ECUStateManager", "R19-11:SWS_BSWModeManager", "R19-11:SWS_COMManager", "R19-11:EXP_ModeManagementGuide"]
+packages = ["ESM", "BSMM", "ComServices"]
+
+[[topic]]
+id = "ar-communication-stack"
+path = "02_Software/19_AUTOSAR/08_Communication-Stack"
+title = "Communication Stack"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_pdu_concept_and_stack_overview", "02_com", "03_pdu_router", "04_can_interface", "05_can_driver_and_transceiver", "06_can_state_manager", "07_network_management", "08_can_transport_layer", "09_ipdu_multiplexer_and_large_data_com", "10_lin_stack", "11_flexray_stack"]
+spec = ["R19-11:SWS_COM", "R19-11:SWS_PDURouter", "R19-11:SWS_CANInterface", "R19-11:SWS_CANDriver", "R19-11:SWS_CANStateManager", "R19-11:SWS_CANNetworkManagement", "R19-11:SWS_CANTransportLayer", "R19-11:SWS_IPDUMultiplexer", "R19-11:SWS_LINInterface", "R19-11:SWS_FlexRayInterface"]
+packages = ["ComServices", "CanStack", "ComPtc", "LinStack", "FrStack"]
+
+[[topic]]
+id = "ar-memory-stack"
+path = "02_Software/19_AUTOSAR/09_Memory-Stack"
+title = "Memory Stack"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_memory_stack_overview", "02_nvram_manager", "03_memory_abstraction_interface", "04_flash_eeprom_emulation", "05_flash_driver"]
+spec = ["R19-11:SWS_NVRAMManager", "R19-11:SWS_MemoryAbstractionInterface", "R19-11:SWS_FlashEEPROMEmulation", "R19-11:SWS_FlashDriver", "R19-11:EXP_NVDataHandling"]
+packages = ["Mem"]
+
+[[topic]]
+id = "ar-diagnostic-stack"
+path = "02_Software/19_AUTOSAR/10_Diagnostic-Stack"
+title = "Diagnostic Stack"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_diagnostic_stack_overview", "02_dcm", "03_dem", "04_fim", "05_default_error_tracer"]
+spec = ["R19-11:SWS_DiagnosticCommunicationManager", "R19-11:SWS_DiagnosticEventManager", "R19-11:SWS_FunctionInhibitionManager", "R19-11:SWS_DefaultErrorTracer"]
+packages = ["ComDia", "DSMBas", "DiaBas"]
+
+[[topic]]
+id = "ar-mcal"
+path = "02_Software/19_AUTOSAR/11_MCAL"
+title = "MCAL"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_mcal_overview", "02_mcu_port_dio", "03_adc", "04_gpt_icu_pwm", "05_spi_handler_driver", "06_watchdog_driver", "07_flash_and_other_drivers"]
+spec = ["R19-11:SWS_MCUDriver", "R19-11:SWS_PortDriver", "R19-11:SWS_DIODriver", "R19-11:SWS_ADCDriver", "R19-11:SWS_GPTDriver", "R19-11:SWS_ICUDriver", "R19-11:SWS_PWMDriver", "R19-11:SWS_SPIHandlerDriver", "R19-11:SWS_WatchdogDriver"]
+packages = ["Mcal"]
+
+[[topic]]
+id = "ar-io-hardware-abstraction-and-cdd"
+path = "02_Software/19_AUTOSAR/12_IO-Hardware-Abstraction-and-CDD"
+title = "IO Hardware Abstraction and Complex Drivers"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_io_hardware_abstraction", "02_complex_driver_rules"]
+spec = ["R19-11:SWS_IOHardwareAbstraction", "R19-11:EXP_CDDDesignAndIntegrationGuideline"]
+packages = ["IoSrv", "Epm", "InjVlv"]
+
+[[topic]]
+id = "ar-watchdog-stack"
+path = "02_Software/19_AUTOSAR/13_Watchdog-Stack"
+title = "Watchdog Stack"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_watchdog_manager_supervision_types", "02_watchdog_interface"]
+spec = ["R19-11:SWS_WatchdogManager", "R19-11:SWS_WatchdogInterface"]
+packages = ["WdgS", "WdgSApl"]
+
+[[topic]]
+id = "ar-crypto-stack"
+path = "02_Software/19_AUTOSAR/14_Crypto-Stack"
+title = "Crypto Stack"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_csm_cryif_crypto_driver", "02_secure_onboard_communication", "03_key_manager", "04_intrusion_detection"]
+spec = ["R19-11:SWS_CryptoServiceManager", "R19-11:SWS_CryptoInterface", "R19-11:SWS_CryptoDriver", "R19-11:SWS_SecureOnboardCommunication", "R19-11:SWS_KeyManager", "R20-11:SWS_IntrusionDetectionSystemManager"]
+packages = ["SecServices"]
+
+[[topic]]
+id = "ar-end-to-end-protection"
+path = "02_Software/19_AUTOSAR/15_End-to-End-Protection"
+title = "End-to-End Protection"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_crc_library", "02_e2e_profiles_and_state_machine", "03_e2e_transformer"]
+spec = ["R19-11:SWS_CRCLibrary", "R19-11:SWS_E2ELibrary", "R19-11:SWS_E2ETransformer"]
+packages = ["E2EServices"]
+
+[[topic]]
+id = "ar-libraries"
+path = "02_Software/19_AUTOSAR/16_Libraries"
+title = "Libraries"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_fixed_and_float_math", "02_interpolation", "03_bit_handling"]
+spec = ["R19-11:SWS_MFXLibrary", "R19-11:SWS_MFLLibrary", "R19-11:SWS_IFXLibrary", "R19-11:SWS_IFLLibrary", "R19-11:SWS_BFXLibrary", "R19-11:SWS_EFXLibrary"]
+packages = ["SrvLibs"]
+
+[[topic]]
+id = "ar-measurement-and-calibration"
+path = "02_Software/19_AUTOSAR/17_Measurement-and-Calibration"
+title = "Measurement and Calibration"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "required"
+link = true
+added = true
+planned = ["01_xcp_module", "02_calibration_parameters_in_components", "03_a2l_generation_from_descriptions"]
+spec = ["R19-11:SWS_XCP", "R19-11:TR_AIMeasurementCalibrationDiagnostics"]
+packages = ["ComPtc", "CalSup"]
+
+[[topic]]
+id = "ar-timing-and-multicore"
+path = "02_Software/19_AUTOSAR/18_Timing-and-Multicore"
+title = "Timing and Multicore"
+group = "AUTOSAR Classic"
+zone = "software"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_timing_extensions", "02_os_applications_and_partitions", "03_bsw_distribution_on_multicore"]
+spec = ["R19-11:TPS_TimingExtensions", "R19-11:EXP_BSWDistributionGuide", "R19-11:SWS_OS"]
+packages = ["EbOs"]
+
+[[topic]]
+id = "uart"
+path = "03_Interfaces-and-Protocols/01_Basic/01_UART"
+title = "UART"
+group = "Basic Protocols"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_uart_frame_and_lin_physical_basis"]
+packages = ["LinStack"]
+
+[[topic]]
+id = "i2c"
+path = "03_Interfaces-and-Protocols/01_Basic/02_I2C"
+title = "I2C"
+group = "Basic Protocols"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_i2c_basics_and_driver_pointer"]
+packages = ["Mcal"]
+
+[[topic]]
+id = "spi"
+path = "03_Interfaces-and-Protocols/01_Basic/03_SPI"
+title = "SPI"
+group = "Basic Protocols"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = false
+planned = ["01_spi_sequences_jobs_channels", "02_spi_to_external_chips"]
+spec = ["R19-11:SWS_SPIHandlerDriver"]
+packages = ["Mcal", "IoExtDev"]
+
+[[topic]]
+id = "sdio"
+path = "03_Interfaces-and-Protocols/01_Basic/04_SDIO"
+title = "SDIO"
+group = "Basic Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "i3c"
+path = "03_Interfaces-and-Protocols/01_Basic/05_I3C"
+title = "I3C"
+group = "Basic Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "1-wire"
+path = "03_Interfaces-and-Protocols/01_Basic/06_1-Wire"
+title = "1-Wire"
+group = "Basic Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "ethernet"
+path = "03_Interfaces-and-Protocols/02_High-Speed/01_Ethernet"
+title = "Ethernet"
+group = "High-Speed Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "usb"
+path = "03_Interfaces-and-Protocols/02_High-Speed/02_USB"
+title = "USB"
+group = "High-Speed Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "pcie"
+path = "03_Interfaces-and-Protocols/02_High-Speed/03_PCIe"
+title = "PCIe"
+group = "High-Speed Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "bluetooth"
+path = "03_Interfaces-and-Protocols/03_Wireless/01_Bluetooth"
+title = "Bluetooth / BLE"
+group = "Wireless Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "wi-fi"
+path = "03_Interfaces-and-Protocols/03_Wireless/02_Wi-Fi"
+title = "Wi-Fi"
+group = "Wireless Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "lora"
+path = "03_Interfaces-and-Protocols/03_Wireless/03_LoRa"
+title = "LoRa / LoRaWAN"
+group = "Wireless Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "zigbee"
+path = "03_Interfaces-and-Protocols/03_Wireless/04_Zigbee"
+title = "Zigbee"
+group = "Wireless Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "thread"
+path = "03_Interfaces-and-Protocols/03_Wireless/05_Thread"
+title = "Thread"
+group = "Wireless Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "matter"
+path = "03_Interfaces-and-Protocols/03_Wireless/06_Matter"
+title = "Matter"
+group = "Wireless Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "uwb"
+path = "03_Interfaces-and-Protocols/03_Wireless/07_UWB"
+title = "UWB"
+group = "Wireless Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "modbus"
+path = "03_Interfaces-and-Protocols/04_Industrial/01_Modbus"
+title = "Modbus"
+group = "Industrial Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "profinet"
+path = "03_Interfaces-and-Protocols/04_Industrial/02_Profinet"
+title = "Profinet"
+group = "Industrial Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "ethercat"
+path = "03_Interfaces-and-Protocols/04_Industrial/03_EtherCAT"
+title = "EtherCAT"
+group = "Industrial Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "mqtt"
+path = "03_Interfaces-and-Protocols/04_Industrial/04_MQTT"
+title = "MQTT"
+group = "Industrial Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = false
+added = false
+
+[[topic]]
+id = "coap"
+path = "03_Interfaces-and-Protocols/04_Industrial/05_CoAP"
+title = "CoAP"
+group = "Industrial Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "rs485"
+path = "03_Interfaces-and-Protocols/04_Industrial/06_RS485"
+title = "RS-485"
+group = "Industrial Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "can"
+path = "03_Interfaces-and-Protocols/05_Automotive/01_CAN"
+title = "CAN"
+group = "Automotive Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = false
+planned = ["01_frame_arbitration_errors", "02_can_fd", "03_bus_off_and_recovery", "04_network_management_basics", "05_transport_protocol_iso_15765"]
+spec = ["R19-11:SWS_CANDriver", "R19-11:SWS_CANInterface", "R19-11:SWS_CANStateManager", "R19-11:SWS_CANNetworkManagement", "R19-11:SWS_CANTransportLayer"]
+packages = ["CanStack", "ComPtc", "ComServices"]
+
+[[topic]]
+id = "lin"
+path = "03_Interfaces-and-Protocols/05_Automotive/02_LIN"
+title = "LIN"
+group = "Automotive Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_lin_frame_and_schedule"]
+spec = ["R19-11:SWS_LINInterface"]
+packages = ["LinStack"]
+
+[[topic]]
+id = "most"
+path = "03_Interfaces-and-Protocols/05_Automotive/03_MOST"
+title = "MOST"
+group = "Automotive Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "flexray"
+path = "03_Interfaces-and-Protocols/05_Automotive/04_FlexRay"
+title = "FlexRay"
+group = "Automotive Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = false
+planned = ["01_cycle_static_and_dynamic_segments"]
+spec = ["R19-11:SWS_FlexRayInterface"]
+packages = ["FrStack", "EbOs"]
+
+[[topic]]
+id = "sent"
+path = "03_Interfaces-and-Protocols/05_Automotive/05_SENT"
+title = "SENT"
+group = "Automotive Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = true
+added = true
+planned = ["01_sent_frame_and_nibbles"]
+packages = ["SentStack"]
+
+[[topic]]
+id = "xcp"
+path = "03_Interfaces-and-Protocols/05_Automotive/06_XCP"
+title = "XCP"
+group = "Automotive Protocols"
+zone = "sw-hw"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_commands_daq_and_stim"]
+spec = ["R19-11:SWS_XCP"]
+packages = ["ComPtc"]
+
+[[topic]]
+id = "uds-and-obd"
+path = "03_Interfaces-and-Protocols/05_Automotive/07_UDS-and-OBD"
+title = "UDS and OBD"
+group = "Automotive Protocols"
+zone = "sw-hw"
+priority = "required"
+link = true
+added = true
+planned = ["01_uds_services_and_sessions", "02_obd_modes_and_readiness"]
+spec = ["R19-11:SWS_DiagnosticCommunicationManager"]
+packages = ["ComDia", "DiaBas"]
+
+[[topic]]
+id = "tcp-ip"
+path = "03_Interfaces-and-Protocols/06_Network/01_TCP-IP"
+title = "TCP/IP"
+group = "Network Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "udp"
+path = "03_Interfaces-and-Protocols/06_Network/02_UDP"
+title = "UDP"
+group = "Network Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "network-fundamentals"
+path = "03_Interfaces-and-Protocols/06_Network/03_Network_Fundamentals"
+title = "Network Fundamentals"
+group = "Network Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "gsm-lte"
+path = "03_Interfaces-and-Protocols/07_Cellular/01_GSM-LTE"
+title = "GSM / LTE"
+group = "Cellular"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "lte-m-5g"
+path = "03_Interfaces-and-Protocols/07_Cellular/02_LTE-M-5G"
+title = "LTE-M / 5G"
+group = "Cellular"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "nb-iot"
+path = "03_Interfaces-and-Protocols/07_Cellular/03_NB-IoT"
+title = "NB-IoT"
+group = "Cellular"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "i2s"
+path = "03_Interfaces-and-Protocols/08_Digital-Audio-Protocols/01_I2S"
+title = "I2S"
+group = "Digital Audio Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "pcm"
+path = "03_Interfaces-and-Protocols/08_Digital-Audio-Protocols/02_PCM"
+title = "PCM"
+group = "Digital Audio Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "sccb"
+path = "03_Interfaces-and-Protocols/09_Display-and-Camera-Protocols/01_SCCB"
+title = "SCCB"
+group = "Display and Camera Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "mipi-csi-2"
+path = "03_Interfaces-and-Protocols/09_Display-and-Camera-Protocols/02_MIPI-CSI-2"
+title = "MIPI CSI-2"
+group = "Display and Camera Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "mipi-dsi"
+path = "03_Interfaces-and-Protocols/09_Display-and-Camera-Protocols/03_MIPI-DSI"
+title = "MIPI DSI"
+group = "Display and Camera Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "hdmi"
+path = "03_Interfaces-and-Protocols/09_Display-and-Camera-Protocols/04_HDMI"
+title = "HDMI"
+group = "Display and Camera Protocols"
+zone = "sw-hw"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "communication-skills"
+path = "04_Soft-Skills/01_Communication-Skills"
+title = "Communication Skills"
+group = "Soft Skills"
+zone = "soft-skills"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "problem-solving-and-critical-thinking"
+path = "04_Soft-Skills/02_Problem-Solving-and-Critical-Thinking"
+title = "Problem Solving and Critical Thinking"
+group = "Soft Skills"
+zone = "soft-skills"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "teamwork-and-collaboration"
+path = "04_Soft-Skills/03_Teamwork-and-Collaboration"
+title = "Teamwork and Collaboration"
+group = "Soft Skills"
+zone = "soft-skills"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "organizational-and-time-management"
+path = "04_Soft-Skills/04_Organizational-and-Time-Management"
+title = "Organizational and Time Management"
+group = "Soft Skills"
+zone = "soft-skills"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "self-driven-and-independent"
+path = "04_Soft-Skills/05_Self-Driven-and-Independent"
+title = "Self-Driven and Independent"
+group = "Soft Skills"
+zone = "soft-skills"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "adaptability-and-patience"
+path = "04_Soft-Skills/06_Adaptability-and-Patience"
+title = "Adaptability and Patience"
+group = "Soft Skills"
+zone = "soft-skills"
+priority = "required"
+link = false
+added = false
+
+[[topic]]
+id = "advanced-discrete-mathematics"
+path = "05_Advanced-Topics/01_Advanced-Discrete-Mathematics"
+title = "Advanced Discrete Mathematics"
+group = "Advanced Topics"
+zone = "advanced"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "automotive-concepts"
+path = "05_Advanced-Topics/02_Automotive_Concepts"
+title = "Automotive Concepts"
+group = "Advanced Topics"
+zone = "advanced"
+priority = "required"
+link = true
+added = false
+planned = ["01_engine_control_basics", "02_torque_structure", "03_exhaust_aftertreatment_basics", "04_ecu_interfaces_and_calibration_access", "05_functional_safety_monitoring_concept", "06_obd_legislation_basics"]
+packages = ["CoEng", "TCE", "Mo", "DiaBas"]
+
+[[topic]]
+id = "ecu-architecture-overview"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview"
+title = "Architecture Overview"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_what_the_reference_package_is", "02_cluster_package_module_group_function_hierarchy", "03_layer_map_of_all_packages", "04_three_kinds_of_code", "05_anatomy_of_a_package", "06_anatomy_of_a_bsw_module", "07_anatomy_of_an_application_component", "08_header_suffix_roles", "09_where_configuration_lives", "10_naming_and_prefixes", "11_artifact_classes_in_the_component_list"]
+spec = ["R19-11:EXP_LayeredSoftwareArchitecture"]
+
+[[topic]]
+id = "ecu-workspace-and-build-pipeline"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline"
+title = "Workspace and Build Pipeline"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_from_sources_to_a_flashable_image", "02_workspace_folders", "03_two_phase_build", "04_build_stages_in_order", "05_build_logs_and_failure_triage", "06_component_list_and_versions", "07_project_tool_pinning"]
+spec = ["R19-11:TR_Methodology"]
+
+[[topic]]
+id = "ecu-configuration-process"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process"
+title = "Configuration Process"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_parameter_definitions_and_rules", "02_project_values_per_module", "03_build_action_manifests", "04_action_phases_register_to_generate", "05_forwarding_values_between_modules", "06_generators_and_templates", "07_typed_accessors", "08_generated_configuration_code_and_reports"]
+spec = ["R19-11:TPS_ECUConfiguration", "R19-11:TPS_BSWModuleDescriptionTemplate"]
+
+[[topic]]
+id = "ecu-description-formats"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/04_Description-Formats"
+title = "Description Formats"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_arxml_kinds_in_the_package", "02_parameter_variable_description", "03_component_config_data_and_labels", "04_system_constants_and_conditions", "05_a2l", "06_memory_layout_inventory", "07_templates_and_module_metadata", "08_address_and_value_exchange_files"]
+spec = ["R19-11:TPS_SoftwareComponentTemplate", "R19-11:TPS_ECUConfiguration"]
+
+[[topic]]
+id = "ecu-code-generation"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation"
+title = "Code Generation"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_rte_configuration_generation", "02_rte_generator_run", "03_memory_map_header_generation", "04_os_generation", "05_trace_instrumentation", "06_calibration_and_measurement_data_code", "07_message_headers", "08_model_generated_application_code"]
+spec = ["R19-11:SWS_RTE", "R19-11:SWS_MemoryMapping", "R19-11:SWS_OS"]
+
+[[topic]]
+id = "ecu-compiler-and-linker"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker"
+title = "Compiler and Linker"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_compiler_suite_and_target_options", "02_compiler_flags_explained", "03_compile_groups_and_flag_authorisation", "04_compiler_abstraction_tool", "05_assemble_compile_archive", "06_memory_layout_inventory_to_linker_file", "07_linker_file_anatomy", "08_section_naming_core_partition_init_class", "09_three_step_link", "10_reading_the_map_file"]
+spec = ["R19-11:SWS_CompilerAbstraction", "R19-11:SWS_MemoryMapping"]
+
+[[topic]]
+id = "ecu-post-build"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/07_Post-Build"
+title = "Post-Build"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_hex_generation_and_cross_check", "02_address_calculation", "03_a2l_parts_and_merge", "04_a2l_extension", "05_calibration_data_patching", "06_hex_merge_and_checksums", "07_hooks_preparation", "08_signature", "09_final_deliverables", "10_resource_model"]
+
+[[topic]]
+id = "ecu-startup-and-shutdown"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown"
+title = "Startup and Shutdown"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_reset_vector_to_boot_control", "02_boot_control_blocks", "03_jump_table_and_per_core_entry", "04_ram_initialisation", "05_reset_reasons", "06_early_self_tests", "07_state_manager_init_lists", "08_starting_the_os", "09_startup_two_and_mode_manager", "10_system_control_power_and_terminal_15", "11_shutdown_and_after_run", "12_trap_logging"]
+spec = ["R19-11:SWS_ECUStateManager", "R19-11:SWS_BSWModeManager", "R19-11:SWS_OS"]
+
+[[topic]]
+id = "ecu-os-and-scheduling"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling"
+title = "OS and Scheduling"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_os_package_tour", "02_os_configuration_values", "03_generated_kernel_and_headers", "04_task_naming_core_partition_raster", "05_os_applications_per_core", "06_target_port_layer", "07_processes_and_rasters", "08_schedule_specification_file", "09_from_schedule_to_configuration_values", "10_generated_task_bodies", "11_rate_division_inside_a_task", "12_engine_synchronous_tasks", "13_init_shutdown_and_special_tasks", "14_runtime_and_stack_measurement", "15_reading_the_schedule_report"]
+spec = ["R19-11:SWS_OS", "R19-11:SWS_RTE"]
+
+[[topic]]
+id = "ecu-rte-and-legacy-processes"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes"
+title = "RTE and Legacy Processes"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_rte_package_tour", "02_top_level_composition_and_flat_view", "03_ecu_extract_and_flat_map", "04_generated_rte_files", "05_rte_plugins_in_use", "06_process_concept", "07_message_based_data_exchange", "08_export_import_declarations", "09_processes_wrapped_as_runnables", "10_native_component_vs_legacy_process", "11_cross_core_communication", "12_bsw_scheduler_headers"]
+spec = ["R19-11:SWS_RTE", "R19-11:EXP_VFB", "R19-11:TPS_SoftwareComponentTemplate"]
+
+[[topic]]
+id = "ecu-bsw-mode-management"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/01_Mode-Management"
+title = "Mode Management"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_mode_manager_package", "02_mode_rules_and_reports", "03_communication_manager_channels", "04_partition_manager"]
+spec = ["R19-11:SWS_BSWModeManager", "R19-11:SWS_COMManager"]
+packages = ["BSMM", "ComServices", "PartnMgr"]
+
+[[topic]]
+id = "ecu-bsw-memory-stack"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/02_Memory-Stack"
+title = "Memory Stack"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_memory_package_tour", "02_nv_block_configuration", "03_nv_jobs_one_function_per_file", "04_read_all_write_all", "05_flash_emulation_and_file_system_layers", "06_flash_driver_variants", "07_memory_diagnosis_and_backup"]
+spec = ["R19-11:SWS_NVRAMManager", "R19-11:SWS_MemoryAbstractionInterface", "R19-11:SWS_FlashEEPROMEmulation", "R19-11:SWS_FlashDriver"]
+packages = ["Mem"]
+
+[[topic]]
+id = "ecu-bsw-can-stack"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/03_CAN-Stack"
+title = "CAN Stack"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_can_package_tour", "02_can_driver", "03_can_interface", "04_can_state_manager_and_bus_off", "05_can_network_management", "06_can_transceiver", "07_configuration_generators"]
+spec = ["R19-11:SWS_CANDriver", "R19-11:SWS_CANInterface", "R19-11:SWS_CANStateManager", "R19-11:SWS_CANNetworkManagement", "R19-11:SWS_CANTransceiverDriver"]
+packages = ["CanStack"]
+
+[[topic]]
+id = "ecu-bsw-com-services"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/04_Com-Services"
+title = "Com Services"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_com_services_package_tour", "02_com", "03_pdu_router", "04_network_management_interface", "05_ipdu_multiplexer_and_large_data_com", "06_network_matrix_to_configuration", "07_vehicle_communication_layers", "08_communication_coordinator"]
+spec = ["R19-11:SWS_COM", "R19-11:SWS_PDURouter", "R19-11:SWS_NetworkManagementInterface", "R19-11:SWS_IPDUMultiplexer", "R19-11:SWS_LargeDataCOM"]
+packages = ["ComServices", "ComVeh", "ComCo"]
+
+[[topic]]
+id = "ecu-bsw-transport-and-measurement-protocols"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/05_Transport-and-Measurement-Protocols"
+title = "Transport and Measurement Protocols"
+group = "Basic Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_can_transport_layer", "02_flexray_transport_layer", "03_xcp_module", "04_diagnostic_adaptation"]
+spec = ["R19-11:SWS_CANTransportLayer", "R19-11:SWS_FlexRayARTransportLayer", "R19-11:SWS_XCP"]
+packages = ["ComPtc"]
+
+[[topic]]
+id = "ecu-bsw-other-buses"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/06_Other-Buses"
+title = "Other Buses"
+group = "Basic Software"
+zone = "advanced"
+priority = "optional"
+link = true
+added = true
+planned = ["01_lin_stack", "02_flexray_stack", "03_flexray_os_synchronisation", "04_sent_stack", "05_serial_links_to_companion_chips"]
+spec = ["R19-11:SWS_LINInterface", "R19-11:SWS_FlexRayInterface"]
+packages = ["LinStack", "FrStack", "SentStack", "Mcal"]
+
+[[topic]]
+id = "ecu-bsw-protected-communication"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/07_Protected-Communication"
+title = "Protected Communication"
+group = "Basic Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_crc_and_e2e_services", "02_e2e_transformer_and_wrapper", "03_secure_onboard_communication"]
+spec = ["R19-11:SWS_E2ELibrary", "R19-11:SWS_E2ETransformer", "R19-11:SWS_SecureOnboardCommunication"]
+packages = ["E2EServices", "SecServices"]
+
+[[topic]]
+id = "ecu-bsw-diagnostic-communication"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/08_Diagnostic-Communication"
+title = "Diagnostic Communication"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_package_tour", "02_session_and_service_dispatch", "03_uds_services", "04_obd_modes", "05_diagnostic_application_layer", "06_end_of_line_services", "07_diagnostic_data_description"]
+spec = ["R19-11:SWS_DiagnosticCommunicationManager"]
+packages = ["ComDia", "ComEOL"]
+
+[[topic]]
+id = "ecu-bsw-fault-management"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/09_Fault-Management"
+title = "Fault Management"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_fault_management_architecture", "02_fault_checks", "03_debouncing", "04_event_memory_and_freeze_frames", "05_inhibition", "06_ratio_monitoring", "07_autosar_adapter_for_dem_and_fim", "08_default_error_tracer", "09_obd_base_services"]
+spec = ["R19-11:SWS_DiagnosticEventManager", "R19-11:SWS_FunctionInhibitionManager", "R19-11:SWS_DefaultErrorTracer"]
+packages = ["DSMBas", "DSMApl", "DiaBas"]
+
+[[topic]]
+id = "ecu-bsw-mcal"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/10_MCAL"
+title = "MCAL"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_mcal_package_tour", "02_driver_file_pattern_and_device_variants", "03_mcu_port_dio", "04_adc", "05_gpt_icu_pwm", "06_spi", "07_watchdog_driver", "08_generic_timer_module_driver", "09_dma_mpu_and_extra_drivers", "10_port_pin_maps"]
+spec = ["R19-11:SWS_MCUDriver", "R19-11:SWS_PortDriver", "R19-11:SWS_DIODriver", "R19-11:SWS_ADCDriver", "R19-11:SWS_GPTDriver", "R19-11:SWS_ICUDriver", "R19-11:SWS_PWMDriver", "R19-11:SWS_SPIHandlerDriver", "R19-11:SWS_WatchdogDriver"]
+packages = ["Mcal"]
+
+[[topic]]
+id = "ecu-bsw-io-services"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/11_IO-Services"
+title = "IO Services"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_io_signal_services", "02_io_diagnosis_services", "03_external_io_chips", "04_device_diagnosis"]
+spec = ["R19-11:SWS_IOHardwareAbstraction"]
+packages = ["IoSrv", "IoExtDev", "DEDia"]
+
+[[topic]]
+id = "ecu-bsw-complex-drivers"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/12_Complex-Drivers"
+title = "Complex Drivers"
+group = "Basic Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_engine_position_management", "02_engine_synchronous_control", "03_injector_valve_driver", "04_dosing_components", "05_solenoid_valve_adaptation", "06_timer_module_helper_library"]
+spec = ["R19-11:EXP_CDDDesignAndIntegrationGuideline"]
+packages = ["Epm", "ESC", "InjVlv", "DosCpt", "ESVlv", "CDShdG"]
+
+[[topic]]
+id = "ecu-bsw-safety"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/13_Safety"
+title = "Safety"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_three_level_monitoring_in_the_package", "02_function_monitoring", "03_controller_monitoring", "04_watchdog_manager_and_interface", "05_hardware_safety_tests", "06_mpu_context_wrapper", "07_program_flow_check", "08_shut_off_paths"]
+spec = ["R19-11:SWS_WatchdogManager", "R19-11:EXP_FunctionalSafetyMeasures"]
+packages = ["Mo", "WdgS", "WdgSApl", "SftyHw"]
+
+[[topic]]
+id = "ecu-bsw-security"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/14_Security"
+title = "Security"
+group = "Basic Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_security_packages_tour", "02_hsm_firmware_and_driver", "03_crypto_services", "04_key_manager", "05_secure_boot", "06_secure_debug_and_feature_activation", "07_software_update", "08_intrusion_detection", "09_immobiliser_and_access"]
+spec = ["R19-11:SWS_CryptoServiceManager", "R19-11:SWS_KeyManager", "R20-11:SWS_IntrusionDetectionSystemManager"]
+packages = ["SecServices", "SecuMgr", "SIA"]
+
+[[topic]]
+id = "ecu-bsw-calibration-and-measurement"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/15_Calibration-and-Measurement"
+title = "Calibration and Measurement"
+group = "Basic Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_calibration_support_package_tour", "02_parameters_curves_maps", "03_emulation_interface", "04_overlay_ram_and_data_sets", "05_service_based_bypass", "06_hooks_based_bypass", "07_calibration_wake_up"]
+spec = ["R19-11:TR_AIMeasurementCalibrationDiagnostics", "R19-11:SWS_XCP"]
+packages = ["CalSup"]
+
+[[topic]]
+id = "ecu-bsw-libraries"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/16_Libraries"
+title = "Libraries"
+group = "Basic Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_math_libraries", "02_powertrain_service_libraries", "03_platform_service_library", "04_code_generator_runtime", "05_conversion_and_element_libraries", "06_machine_learning_library", "07_signal_quality"]
+spec = ["R19-11:SWS_MFXLibrary", "R19-11:SWS_IFXLibrary", "R19-11:SWS_BFXLibrary"]
+packages = ["SrvLibs", "SrvPT", "BswLib", "CdGen", "MLLib", "SigQly"]
+
+[[topic]]
+id = "ecu-asw-application-architecture"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/01_Application-Architecture"
+title = "Application Architecture"
+group = "Application Software"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_domain_structure", "02_coordinators_and_torque_path", "03_device_encapsulation_layer", "04_application_supervisor", "05_customer_shared_software_mechanism", "06_system_variability_switches"]
+packages = ["CoEng", "TCE", "DELib", "SysVar"]
+
+[[topic]]
+id = "ecu-asw-air-system"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/02_Air-System"
+title = "Air System"
+group = "Application Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_air_model", "02_boost_control", "03_boost_setpoint", "04_air_sensors"]
+packages = ["AirMod", "BstCtl", "BstSet", "AirSnsr"]
+
+[[topic]]
+id = "ecu-asw-fuel-and-injection"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/03_Fuel-and-Injection"
+title = "Fuel and Injection"
+group = "Application Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_injection_system_pulses", "02_injection_setpoints", "03_injection_corrections", "04_injection_hydraulics", "05_fuel_supply_and_rail_pressure", "06_fuel_devices"]
+packages = ["InjSys", "InjSet", "InjCor", "InjHyd", "FlSply", "FlDev"]
+
+[[topic]]
+id = "ecu-asw-combustion"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/04_Combustion"
+title = "Combustion"
+group = "Application Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_combustion_control", "02_combustion_estimation", "03_glow_system", "04_misfire_detection", "05_torque_correction", "06_lambda_adaptation"]
+packages = ["CmbCtl", "CmbEst", "GlwSys", "MisfDet", "TWCor", "LamAd"]
+
+[[topic]]
+id = "ecu-asw-exhaust-aftertreatment"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/05_Exhaust-Aftertreatment"
+title = "Exhaust Aftertreatment"
+group = "Application Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_exhaust_model", "02_exhaust_temperature_management", "03_exhaust_devices", "04_oxidation_catalyst", "05_particulate_filter", "06_nox_storage_catalyst", "07_scr_catalyst_and_control", "08_dosing_control", "09_exhaust_gas_sensors", "10_inducement", "11_tampering_detection"]
+packages = ["ExhMod", "PFlt", "SCRCtl", "DnoxCtl"]
+
+[[topic]]
+id = "ecu-asw-engine-coordination"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/06_Engine-Coordination"
+title = "Engine Coordination"
+group = "Application Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_engine_coordinator", "02_engine_demand", "03_torque_coordination", "04_torque_model", "05_engine_start", "06_engine_mechanics_and_oil", "07_engine_timers"]
+packages = ["CoEng", "EngDem", "TCE", "TME", "EngStrt"]
+
+[[topic]]
+id = "ecu-asw-vehicle-and-powertrain"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/07_Vehicle-and-Powertrain"
+title = "Vehicle and Powertrain"
+group = "Application Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_powertrain_coordination", "02_vehicle_coordinator", "03_vehicle_devices", "04_vehicle_motion", "05_speed_control", "06_driver_assistance_interface", "07_electrical_supply", "08_thermal_system", "09_temperature_devices", "10_field_data_management"]
+packages = ["PwrTrn", "VehC", "SpdCtl", "FieDataMngt"]
+
+[[topic]]
+id = "ecu-asw-system-diagnosis"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/08_System-Diagnosis"
+title = "System Diagnosis"
+group = "Application Software"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_system_observer", "02_diagnostic_application", "03_fault_management_application_side"]
+packages = ["SysCo", "DiaApl", "DSMApl"]
+
+[[topic]]
+id = "ecu-end-to-end-flows"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/13_End-to-End-Flows"
+title = "End-to-End Flows"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_sensor_to_actuator", "02_can_signal_bus_to_application", "03_can_signal_application_to_bus", "04_fault_to_dtc_to_tester", "05_nv_data_write_to_flash", "06_process_from_schedule_to_task", "07_calibration_parameter_to_a2l_and_hex", "08_power_on_to_first_task", "09_shutdown_and_after_run", "10_diagnostic_request_to_response"]
+
+[[topic]]
+id = "ecu-multicore-and-variants"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/14_Multicore-and-Variants"
+title = "Multicore and Variants"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_core_allocation", "02_partitions_and_trust_levels", "03_cross_core_data_and_spinlocks", "04_system_constants", "05_software_switches", "06_device_variants", "07_customer_replacement_switches"]
+spec = ["R19-11:SWS_OS", "R19-11:EXP_BSWDistributionGuide"]
+packages = ["EbOs", "GConf", "SysVar"]
+
+[[topic]]
+id = "ecu-integration-recipes"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/15_Integration-Recipes"
+title = "Integration Recipes"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_add_an_application_component", "02_add_a_native_component", "03_add_a_bsw_module_configuration", "04_add_a_can_signal", "05_add_an_nv_block", "06_add_a_fault_check", "07_add_a_diagnostic_service", "08_add_a_calibration_parameter", "09_add_a_task_or_raster", "10_integrate_a_prebuilt_library"]
+
+[[topic]]
+id = "ecu-tool-inventory"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/16_Tool-Inventory"
+title = "Tool Inventory"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_workbench_and_ide", "02_autosar_authoring", "03_bsw_configuration_framework", "04_build_framework", "05_rte_os_and_data_generators", "06_calibration_data_tools", "07_post_build_tools", "08_documentation_tools", "09_configuration_management", "10_alternatives_table"]
+
+[[topic]]
+id = "ecu-simulation-and-ci"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/17_Simulation-and-CI"
+title = "Simulation and CI"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_virtual_ecu", "02_virtual_bsw_stubs", "03_sil_build_scripts", "04_ci_reports", "05_timing_model_export"]
+packages = ["vBSW", "VecuSup", "SIL_Tools"]
+
+[[topic]]
+id = "atlas-application-supervisor"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor"
+title = "Application Supervisor"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_ESC", "02_HESrv", "03_Mo", "04_SIA", "05_SysVar"]
+packages = ["ESC", "HESrv", "Mo", "SIA", "SysVar"]
+
+[[topic]]
+id = "atlas-air-system"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System"
+title = "Air System"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_AirMod", "02_BstCtl", "03_BstSet"]
+packages = ["AirMod", "BstCtl", "BstSet"]
+
+[[topic]]
+id = "atlas-combustion-system"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System"
+title = "Combustion System"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_CmbCtl", "02_CmbEst", "03_GlwSys", "04_LamAd", "05_MisfDet", "06_TWCor"]
+packages = ["CmbCtl", "CmbEst", "GlwSys", "LamAd", "MisfDet", "TWCor"]
+
+[[topic]]
+id = "atlas-exhaust-system"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System"
+title = "Exhaust System"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_DnoxCtl", "02_EGSPM", "03_EGSPrepn", "04_EGTaDet", "05_ExhMgT", "06_ExhMod", "07_IndcMngt", "08_NSC", "09_OxiCat", "10_PFlt", "11_SCRCat", "12_SCRCtl"]
+packages = ["DnoxCtl", "EGSPM", "EGSPrepn", "EGTaDet", "ExhMgT", "ExhMod", "IndcMngt", "NSC", "OxiCat", "PFlt", "SCRCat", "SCRCtl"]
+
+[[topic]]
+id = "atlas-engine-and-torque"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque"
+title = "Engine and Torque"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_CoEng", "02_EngDem", "03_EngM", "04_EngStrt", "05_EngTmr", "06_SysCo", "07_TCE", "08_TME"]
+packages = ["CoEng", "EngDem", "EngM", "EngStrt", "EngTmr", "SysCo", "TCE", "TME"]
+
+[[topic]]
+id = "atlas-fuel-system"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System"
+title = "Fuel System"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_FlSply", "02_InjCor", "03_InjHyd", "04_InjSet", "05_InjSys"]
+packages = ["FlSply", "InjCor", "InjHyd", "InjSet", "InjSys"]
+
+[[topic]]
+id = "atlas-powertrain-and-vehicle"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle"
+title = "Powertrain and Vehicle"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_DrAs", "02_ElSS", "03_FieDataMngt", "04_PwrTrn", "05_SpdCtl", "06_ThS", "07_VehC", "08_VehM"]
+packages = ["DrAs", "ElSS", "FieDataMngt", "PwrTrn", "SpdCtl", "ThS", "VehC", "VehM"]
+
+[[topic]]
+id = "atlas-device-encapsulation"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation"
+title = "Device Encapsulation"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_AirSnsr", "02_DALibEnhd", "03_DASrvLib", "04_DELib", "05_EGSDia", "06_ElDev", "07_ExhDvP", "08_ExhDvT", "09_FlDev", "10_HEGN", "11_Oil", "12_PtDev", "13_SCRDev", "14_TDev", "15_ThDev", "16_VehDev"]
+packages = ["AirSnsr", "DALibEnhd", "DASrvLib", "DELib", "EGSDia", "ElDev", "ExhDvP", "ExhDvT", "FlDev", "HEGN", "Oil", "PtDev", "SCRDev", "TDev", "ThDev", "VehDev"]
+
+[[topic]]
+id = "atlas-mcal"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL"
+title = "MCAL"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_Mcal"]
+packages = ["Mcal"]
+
+[[topic]]
+id = "atlas-complex-drivers"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers"
+title = "Complex Drivers"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_CDShdG", "02_DosCpt", "03_Epm", "04_ESVlv", "05_InjVlv"]
+packages = ["CDShdG", "DosCpt", "Epm", "ESVlv", "InjVlv"]
+
+[[topic]]
+id = "atlas-communication-stack"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack"
+title = "Communication Stack"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_CanStack", "02_ComCo", "03_ComDia", "04_ComEOL", "05_ComPtc", "06_ComServices", "07_ComVeh", "08_FrStack", "09_LinStack", "10_SentStack"]
+packages = ["CanStack", "ComCo", "ComDia", "ComEOL", "ComPtc", "ComServices", "ComVeh", "FrStack", "LinStack", "SentStack"]
+
+[[topic]]
+id = "atlas-infrastructure"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure"
+title = "Infrastructure"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_BootCtrl", "02_BswLib", "03_CalSup", "04_CB", "05_CUCEL", "06_PartnMgr", "07_SecuMgr", "08_SftyHw"]
+packages = ["BootCtrl", "BswLib", "CalSup", "CB", "CUCEL", "PartnMgr", "SecuMgr", "SftyHw"]
+
+[[topic]]
+id = "atlas-io-services"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services"
+title = "IO Services"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_DEDia", "02_IoExtDev", "03_IoSrv"]
+packages = ["DEDia", "IoExtDev", "IoSrv"]
+
+[[topic]]
+id = "atlas-memory-stack"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack"
+title = "Memory Stack"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_Mem"]
+packages = ["Mem"]
+
+[[topic]]
+id = "atlas-system-services"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services"
+title = "System Services"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_BSMM", "02_DiaApl", "03_DiaBas", "04_DiaSrv", "05_DSMApl", "06_DSMBas", "07_EbOs", "08_ESM", "09_SigQly", "10_SysA", "11_SysB", "12_WdgS", "13_WdgSApl"]
+packages = ["BSMM", "DiaApl", "DiaBas", "DiaSrv", "DSMApl", "DSMBas", "EbOs", "ESM", "SigQly", "SysA", "SysB", "WdgS", "WdgSApl"]
+
+[[topic]]
+id = "atlas-rte"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE"
+title = "RTE"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_Rte"]
+packages = ["Rte"]
+
+[[topic]]
+id = "atlas-autosar-libraries"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries"
+title = "AUTOSAR Libraries"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_E2EServices", "02_SecServices", "03_SrvLibs", "04_SrvPT"]
+packages = ["E2EServices", "SecServices", "SrvLibs", "SrvPT"]
+
+[[topic]]
+id = "atlas-software-and-tool-configuration"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration"
+title = "Software and Tool Configuration"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_CdGen", "02_CEL", "03_CELLCY", "04_CELPrj", "05_Conf", "06_GConf", "07_MEDC", "08_MLLib", "09_TOOLCONF"]
+packages = ["CdGen", "CEL", "CELLCY", "CELPrj", "Conf", "GConf", "MEDC", "MLLib", "TOOLCONF"]
+
+[[topic]]
+id = "atlas-customer-shared-software"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software"
+title = "Customer Shared Software"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_SwSACust", "02_SwSACust_Secu", "03_SwSComVeh_Cust", "04_SwSEBCust", "05_SwSITKCust", "06_SwSVectorCust", "07_SwSCust", "08_SwSCust_SIL", "09_CmbEstCust", "10_DevExlCust"]
+packages = ["SwSACust", "SwSACust_Secu", "SwSComVeh_Cust", "SwSEBCust", "SwSITKCust", "SwSVectorCust", "SwSCust", "SwSCust_SIL", "CmbEstCust", "DevExlCust"]
+
+[[topic]]
+id = "atlas-simulation-support"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support"
+title = "Simulation Support"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_SIL_Tools", "02_VecuSup", "03_vBSW"]
+packages = ["SIL_Tools", "VecuSup", "vBSW"]
+
+[[topic]]
+id = "atlas-workspace-folders"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders"
+title = "Workspace Folders"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_generated_intermediates", "02_configuration_output", "03_forwarded_values", "04_binaries", "05_logs", "06_ci_reports", "07_build_framework_state", "08_generator_classes_and_accessors", "09_ide_settings", "10_root_files"]
+
+[[topic]]
+id = "open-toolchain-ecu-platform"
+path = "06_Product_Concepts/01_Open-Toolchain-ECU-Platform"
+title = "Open-Toolchain ECU Platform"
+group = "Product Concepts"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["01_what_is_tool_independent", "02_compiler_and_linker_port", "03_os_alternatives", "04_rte_alternatives", "05_bsw_configuration_alternatives", "06_calibration_toolchain_alternatives", "07_minimal_skeleton"]

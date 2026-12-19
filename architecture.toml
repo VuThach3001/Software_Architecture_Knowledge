@@ -1,0 +1,1407 @@
+# Package atlas of the reference package: cluster -> package.
+# file counts come from a local scan (kb scan); purposes are own words.
+# A purpose ending in "(to verify)" is still to be checked against the package.
+
+[[cluster]]
+id = 1
+title = "Application Supervisor"
+layer = "application"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor"
+
+[[cluster]]
+id = 2
+title = "Air System"
+layer = "application"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System"
+
+[[cluster]]
+id = 3
+title = "Combustion System"
+layer = "application"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System"
+
+[[cluster]]
+id = 4
+title = "Exhaust System"
+layer = "application"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System"
+
+[[cluster]]
+id = 5
+title = "Engine and Torque"
+layer = "application"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque"
+
+[[cluster]]
+id = 6
+title = "Fuel System"
+layer = "application"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System"
+
+[[cluster]]
+id = 7
+title = "Powertrain and Vehicle"
+layer = "application"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle"
+
+[[cluster]]
+id = 8
+title = "Device Encapsulation"
+layer = "device-encapsulation"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation"
+
+[[cluster]]
+id = 9
+title = "MCAL"
+layer = "mcal"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL"
+
+[[cluster]]
+id = 10
+title = "Complex Drivers"
+layer = "complex-driver"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers"
+
+[[cluster]]
+id = 11
+title = "Communication Stack"
+layer = "services"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack"
+
+[[cluster]]
+id = 12
+title = "Infrastructure"
+layer = "services"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure"
+
+[[cluster]]
+id = 13
+title = "IO Services"
+layer = "ecu-abstraction"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services"
+
+[[cluster]]
+id = 14
+title = "Memory Stack"
+layer = "services"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack"
+
+[[cluster]]
+id = 15
+title = "System Services"
+layer = "services"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services"
+
+[[cluster]]
+id = 16
+title = "RTE"
+layer = "rte"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE"
+
+[[cluster]]
+id = 17
+title = "AUTOSAR Libraries"
+layer = "library"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries"
+
+[[cluster]]
+id = 18
+title = "Software and Tool Configuration"
+layer = "configuration"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration"
+
+[[cluster]]
+id = 19
+title = "Customer Shared Software"
+layer = "customer"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software"
+
+[[cluster]]
+id = 20
+title = "Simulation Support"
+layer = "simulation"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support"
+
+[[cluster]]
+id = 21
+title = "Workspace Folders"
+layer = "workspace"
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders"
+
+[[package]]
+name = "ESC"
+cluster = 1
+title = "Engine Synchronous Control"
+purpose = "Runs functions synchronously to crank angle: angle-based tasks and events derived from engine position (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/01_ESC.md"
+files = { arxml = 13, c = 2, h = 4, java = 1, other = 9 }
+modules = 3
+
+[[package]]
+name = "HESrv"
+cluster = 1
+title = "Hybrid and Engine Services"
+purpose = "Services shared by engine functions, such as common states and helpers (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/02_HESrv.md"
+files = { c = 2, h = 7, other = 1, xml = 8 }
+modules = 4
+
+[[package]]
+name = "Mo"
+cluster = 1
+title = "Monitoring"
+purpose = "Function and controller monitoring of the three-level safety concept: checks torque and other safety-relevant paths independently."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/03_Mo.md"
+files = { arxml = 22, bamf = 2, c = 205, h = 53, java = 27, other = 11, tpl = 8, xml = 129 }
+modules = 65
+
+[[package]]
+name = "SIA"
+cluster = 1
+title = "Immobiliser and Access"
+purpose = "Immobiliser handshake and access control to engine start."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/04_SIA.md"
+files = { arxml = 5, bamf = 1, c = 8, h = 16, other = 5, xml = 13 }
+modules = 7
+
+[[package]]
+name = "SysVar"
+cluster = 1
+title = "System Variability"
+purpose = "Software switches that select function variants of the application at build or calibration time."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/05_SysVar.md"
+files = { bamf = 1, c = 3, h = 8, other = 6, xml = 4 }
+modules = 3
+
+[[package]]
+name = "AirMod"
+cluster = 2
+title = "Air Model"
+purpose = "Physical model of the air path: masses, pressures and temperatures in intake and exhaust manifolds."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/01_AirMod.md"
+files = { c = 5, h = 14, other = 2, xml = 21 }
+modules = 11
+
+[[package]]
+name = "BstCtl"
+cluster = 2
+title = "Boost Control"
+purpose = "Closed-loop control of boost pressure through the turbocharger actuator."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/02_BstCtl.md"
+files = { c = 3, h = 9, xml = 12 }
+modules = 6
+
+[[package]]
+name = "BstSet"
+cluster = 2
+title = "Boost Setpoint"
+purpose = "Computes the boost-pressure setpoint from operating point and limits."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/03_BstSet.md"
+files = { h = 2, xml = 3 }
+modules = 2
+
+[[package]]
+name = "CmbCtl"
+cluster = 3
+title = "Combustion Control"
+purpose = "Controls combustion quantities such as start of combustion or air-fuel ratio targets (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/01_CmbCtl.md"
+files = { bamf = 1, c = 34, h = 87, other = 9, xml = 113 }
+modules = 45
+
+[[package]]
+name = "CmbEst"
+cluster = 3
+title = "Combustion Estimation"
+purpose = "Estimates combustion quantities that are not measured directly."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/02_CmbEst.md"
+files = { c = 4, h = 11, other = 4, xml = 17 }
+modules = 10
+
+[[package]]
+name = "GlwSys"
+cluster = 3
+title = "Glow System"
+purpose = "Glow-plug control for cold start and post-glow."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/03_GlwSys.md"
+files = { c = 6, h = 32, other = 1, xml = 36 }
+modules = 8
+
+[[package]]
+name = "LamAd"
+cluster = 3
+title = "Lambda Adaptation"
+purpose = "Adapts fuel or air quantities from the measured oxygen content."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/04_LamAd.md"
+files = { c = 6, h = 30, xml = 29 }
+modules = 12
+
+[[package]]
+name = "MisfDet"
+cluster = 3
+title = "Misfire Detection"
+purpose = "Detects misfires from crank-speed variations for OBD."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/05_MisfDet.md"
+files = { c = 22, h = 35, xml = 84 }
+modules = 24
+
+[[package]]
+name = "TWCor"
+cluster = 3
+title = "Torque Correction"
+purpose = "Corrections between requested and produced inner torque (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/06_TWCor.md"
+files = { c = 3, h = 9, xml = 14 }
+modules = 6
+
+[[package]]
+name = "DnoxCtl"
+cluster = 4
+title = "DeNOx Control"
+purpose = "Coordinates NOx reduction: SCR dosing demand and NOx targets."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/01_DnoxCtl.md"
+files = { arxml = 1, c = 70, h = 23, other = 28, xml = 250 }
+modules = 74
+
+[[package]]
+name = "EGSPM"
+cluster = 4
+title = "Exhaust-Gas Sensor Power Management"
+purpose = "Heater and power management of exhaust-gas sensors (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/02_EGSPM.md"
+files = { arxml = 1, c = 24, other = 19, xml = 101 }
+modules = 25
+
+[[package]]
+name = "EGSPrepn"
+cluster = 4
+title = "Exhaust-Gas Sensor Preparation"
+purpose = "Prepares exhaust-gas sensor signals for the application (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/03_EGSPrepn.md"
+files = { c = 11, h = 1, other = 2, xml = 63 }
+modules = 12
+
+[[package]]
+name = "EGTaDet"
+cluster = 4
+title = "Exhaust-Gas Tampering Detection"
+purpose = "Detects manipulation of the after-treatment system (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/04_EGTaDet.md"
+files = { c = 1, h = 1, other = 1, xml = 5 }
+modules = 2
+
+[[package]]
+name = "ExhMgT"
+cluster = 4
+title = "Exhaust Temperature Management"
+purpose = "Requests heating measures to reach and keep after-treatment temperatures."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/05_ExhMgT.md"
+files = { c = 8, h = 32, xml = 40 }
+modules = 13
+
+[[package]]
+name = "ExhMod"
+cluster = 4
+title = "Exhaust Model"
+purpose = "Models temperatures and flows along the exhaust line."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/06_ExhMod.md"
+files = { c = 12, h = 28, other = 2, xml = 60 }
+modules = 16
+
+[[package]]
+name = "IndcMngt"
+cluster = 4
+title = "Inducement Management"
+purpose = "Driver warnings and performance limits required when the SCR system is not working."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/07_IndcMngt.md"
+files = { c = 2, other = 2, xml = 8 }
+modules = 3
+
+[[package]]
+name = "NSC"
+cluster = 4
+title = "NOx Storage Catalyst"
+purpose = "Loading, regeneration and diagnosis of a NOx storage catalyst."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/08_NSC.md"
+files = { c = 1, h = 5, xml = 5 }
+modules = 3
+
+[[package]]
+name = "OxiCat"
+cluster = 4
+title = "Oxidation Catalyst"
+purpose = "Monitoring and models of the diesel oxidation catalyst."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/09_OxiCat.md"
+files = { c = 3, h = 7, xml = 12 }
+modules = 5
+
+[[package]]
+name = "PFlt"
+cluster = 4
+title = "Particulate Filter"
+purpose = "Soot loading, regeneration control and diagnosis of the particulate filter."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/10_PFlt.md"
+files = { c = 6, h = 19, other = 1, xml = 28 }
+modules = 10
+
+[[package]]
+name = "SCRCat"
+cluster = 4
+title = "SCR Catalyst"
+purpose = "Models and monitoring of the SCR catalyst (ammonia storage, efficiency)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/11_SCRCat.md"
+files = { c = 4, h = 4, other = 3, xml = 13 }
+modules = 5
+
+[[package]]
+name = "SCRCtl"
+cluster = 4
+title = "SCR Control"
+purpose = "Controls urea dosing into the SCR catalyst."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/12_SCRCtl.md"
+files = { c = 6, h = 3, xml = 20 }
+modules = 7
+
+[[package]]
+name = "CoEng"
+cluster = 5
+title = "Engine Coordinator"
+purpose = "Coordinates engine operating states and modes."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/01_CoEng.md"
+files = { arxml = 1, bamf = 1, c = 34, h = 57, other = 11, xml = 80 }
+modules = 24
+
+[[package]]
+name = "EngDem"
+cluster = 5
+title = "Engine Demand"
+purpose = "Collects engine demands and limits (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/02_EngDem.md"
+files = { c = 6, h = 9, other = 1, xml = 27 }
+modules = 8
+
+[[package]]
+name = "EngM"
+cluster = 5
+title = "Engine Mechanics"
+purpose = "Engine mechanics: friction, speed and related quantities (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/03_EngM.md"
+files = { c = 10, h = 16, other = 2, xml = 44 }
+modules = 15
+
+[[package]]
+name = "EngStrt"
+cluster = 5
+title = "Engine Start"
+purpose = "Start and stop coordination of the engine."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/04_EngStrt.md"
+files = { c = 12, h = 2, other = 12, xml = 45 }
+modules = 14
+
+[[package]]
+name = "EngTmr"
+cluster = 5
+title = "Engine Timers"
+purpose = "Engine running times and timers."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/05_EngTmr.md"
+files = { arxml = 3, c = 7, h = 4, other = 2, xml = 33 }
+modules = 9
+
+[[package]]
+name = "SysCo"
+cluster = 5
+title = "System Coordinator"
+purpose = "System observer and coordinator of system-level states (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/06_SysCo.md"
+files = { arxml = 1, c = 10, h = 9, other = 8, xml = 25 }
+modules = 13
+
+[[package]]
+name = "TCE"
+cluster = 5
+title = "Torque Coordination Engine"
+purpose = "Coordinates torque requests along the torque path."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/07_TCE.md"
+files = { c = 5, other = 4, xml = 17 }
+modules = 6
+
+[[package]]
+name = "TME"
+cluster = 5
+title = "Torque Model Engine"
+purpose = "Torque model of the engine: conversion between torque and injection quantity."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/08_TME.md"
+files = { bamf = 1, c = 20, h = 25, other = 7, xml = 54 }
+modules = 29
+
+[[package]]
+name = "FlSply"
+cluster = 6
+title = "Fuel Supply"
+purpose = "Low- and high-pressure fuel supply, including rail-pressure control."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/01_FlSply.md"
+files = { arxml = 4, bamf = 1, c = 34, h = 82, other = 21, xml = 147 }
+modules = 44
+
+[[package]]
+name = "InjCor"
+cluster = 6
+title = "Injection Correction"
+purpose = "Corrections of injection quantities and timings."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/02_InjCor.md"
+files = { c = 4, h = 13, other = 1, xml = 18 }
+modules = 8
+
+[[package]]
+name = "InjHyd"
+cluster = 6
+title = "Injection Hydraulics"
+purpose = "Hydraulic models of the injectors and the rail."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/03_InjHyd.md"
+files = { c = 25, h = 65, other = 7, xml = 92 }
+modules = 29
+
+[[package]]
+name = "InjSet"
+cluster = 6
+title = "Injection Setpoint"
+purpose = "Setpoints of injection pattern, quantities and timing."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/04_InjSet.md"
+files = { bamf = 1, c = 21, h = 32, other = 6, xml = 62 }
+modules = 24
+
+[[package]]
+name = "InjSys"
+cluster = 6
+title = "Injection System"
+purpose = "Turns setpoints into injection pulses per cylinder."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/05_InjSys.md"
+files = { bamf = 1, c = 15, h = 51, other = 6, xml = 74 }
+modules = 21
+
+[[package]]
+name = "DrAs"
+cluster = 7
+title = "Driver Assistance"
+purpose = "Interface to driver-assistance requests such as cruise control (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/01_DrAs.md"
+files = { c = 1, h = 1, other = 1, xml = 5 }
+modules = 2
+
+[[package]]
+name = "ElSS"
+cluster = 7
+title = "Electrical Supply System"
+purpose = "Battery, alternator and electrical supply functions."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/02_ElSS.md"
+files = { c = 5, h = 4, other = 1, xml = 21 }
+modules = 7
+
+[[package]]
+name = "FieDataMngt"
+cluster = 7
+title = "Field Data Management"
+purpose = "Collects field data and statistics in the ECU (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/03_FieDataMngt.md"
+files = { arxml = 32, bamf = 2, c = 171, h = 71, java = 2, other = 3, tpl = 14, xml = 7 }
+modules = 18
+
+[[package]]
+name = "PwrTrn"
+cluster = 7
+title = "Powertrain"
+purpose = "Powertrain coordination with gearbox and clutch."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/04_PwrTrn.md"
+files = { c = 15, h = 9, other = 12, xml = 67 }
+modules = 22
+
+[[package]]
+name = "SpdCtl"
+cluster = 7
+title = "Speed Control"
+purpose = "Idle and limiting-speed governors and vehicle speed limiting."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/05_SpdCtl.md"
+files = { c = 4, h = 3, other = 2, xml = 18 }
+modules = 5
+
+[[package]]
+name = "ThS"
+cluster = 7
+title = "Thermal System"
+purpose = "Cooling and thermal management."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/06_ThS.md"
+files = { c = 4, h = 1, other = 1, xml = 15 }
+modules = 5
+
+[[package]]
+name = "VehC"
+cluster = 7
+title = "Vehicle Coordinator"
+purpose = "Coordinates vehicle-level states and requests."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/07_VehC.md"
+files = { c = 6, h = 14, other = 1, xml = 31 }
+modules = 10
+
+[[package]]
+name = "VehM"
+cluster = 7
+title = "Vehicle Motion"
+purpose = "Vehicle speed, acceleration and related quantities."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/08_VehM.md"
+files = { c = 4, h = 3, other = 4, xml = 19 }
+modules = 7
+
+[[package]]
+name = "AirSnsr"
+cluster = 8
+title = "Air Sensors"
+purpose = "Device encapsulation of air-path sensors (pressure, temperature, mass flow)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/01_AirSnsr.md"
+files = { arxml = 3, c = 35, h = 31, other = 24, xml = 144 }
+modules = 42
+
+[[package]]
+name = "DALibEnhd"
+cluster = 8
+title = "Device Abstraction Library Enhanced"
+purpose = "Extended helper library for device abstraction (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/02_DALibEnhd.md"
+files = { arxml = 2, bamf = 1, java = 7, other = 4, tpl = 3, xml = 1 }
+modules = 3
+
+[[package]]
+name = "DASrvLib"
+cluster = 8
+title = "Device Abstraction Service Library"
+purpose = "Service library used by device-abstraction packages (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/03_DASrvLib.md"
+files = { c = 34, h = 36, other = 3, xml = 25 }
+modules = 22
+
+[[package]]
+name = "DELib"
+cluster = 8
+title = "Device Encapsulation Library"
+purpose = "Common functions of device encapsulation: signal conversion, plausibility, substitute values (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/04_DELib.md"
+files = { arxml = 230, bamf = 5, c = 86, h = 184, java = 17, other = 340, tpl = 7, xml = 64 }
+modules = 161
+
+[[package]]
+name = "EGSDia"
+cluster = 8
+title = "Exhaust-Gas Sensor Diagnosis"
+purpose = "Diagnosis of exhaust-gas sensors (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/05_EGSDia.md"
+files = { c = 16, h = 5, other = 6, xml = 72 }
+modules = 17
+
+[[package]]
+name = "ElDev"
+cluster = 8
+title = "Electrical Devices"
+purpose = "Device encapsulation of electrical devices."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/06_ElDev.md"
+files = { c = 4, h = 5, xml = 17 }
+modules = 7
+
+[[package]]
+name = "ExhDvP"
+cluster = 8
+title = "Exhaust Devices Pressure"
+purpose = "Device encapsulation of exhaust pressure sensors (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/07_ExhDvP.md"
+files = { c = 4, h = 7, xml = 24 }
+modules = 7
+
+[[package]]
+name = "ExhDvT"
+cluster = 8
+title = "Exhaust Devices Temperature"
+purpose = "Device encapsulation of exhaust temperature sensors (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/08_ExhDvT.md"
+files = { c = 8, h = 4, xml = 31 }
+modules = 10
+
+[[package]]
+name = "FlDev"
+cluster = 8
+title = "Fuel Devices"
+purpose = "Device encapsulation of fuel-system sensors and actuators."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/09_FlDev.md"
+files = { c = 5, h = 7, xml = 30 }
+modules = 8
+
+[[package]]
+name = "HEGN"
+cluster = 8
+title = "Heated Exhaust-Gas NOx Sensor"
+purpose = "Device encapsulation of NOx or lambda sensors (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/10_HEGN.md"
+files = { arxml = 2, c = 17, h = 4, other = 12, xml = 76 }
+modules = 18
+
+[[package]]
+name = "Oil"
+cluster = 8
+title = "Oil"
+purpose = "Oil level, pressure and quality functions."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/11_Oil.md"
+files = { arxml = 1, c = 17, h = 6, other = 3, xml = 55 }
+modules = 20
+
+[[package]]
+name = "PtDev"
+cluster = 8
+title = "Powertrain Devices"
+purpose = "Device encapsulation of powertrain sensors and actuators."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/12_PtDev.md"
+files = { arxml = 1, c = 4, h = 2, other = 3, xml = 21 }
+modules = 7
+
+[[package]]
+name = "SCRDev"
+cluster = 8
+title = "SCR Devices"
+purpose = "Device encapsulation of the urea dosing system."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/13_SCRDev.md"
+files = { c = 13, h = 4, other = 1, xml = 69 }
+modules = 14
+
+[[package]]
+name = "TDev"
+cluster = 8
+title = "Temperature Devices"
+purpose = "Device encapsulation of temperature sensors."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/14_TDev.md"
+files = { c = 42, h = 66, other = 3, xml = 208 }
+modules = 49
+
+[[package]]
+name = "ThDev"
+cluster = 8
+title = "Thermal Devices"
+purpose = "Device encapsulation of thermal-system actuators."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/15_ThDev.md"
+files = { arxml = 1, c = 5, other = 4, xml = 22 }
+modules = 6
+
+[[package]]
+name = "VehDev"
+cluster = 8
+title = "Vehicle Devices"
+purpose = "Device encapsulation of vehicle sensors and switches."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/16_VehDev.md"
+files = { c = 6, h = 2, other = 1, xml = 32 }
+modules = 10
+
+[[package]]
+name = "Mcal"
+cluster = 9
+title = "Microcontroller Abstraction Layer"
+purpose = "MCAL drivers for the target microcontroller families, plus vendor extensions (timer module, DMA, MPU, serial links)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/01_learning/01_Mcal.md"
+autosar = ["Adc", "Dio", "Gpt", "Icu", "Mcu", "Port", "Pwm", "Spi", "Wdg"]
+files = { arxml = 72, bamf = 4, c = 230, h = 377, java = 689, other = 148, tpl = 194 }
+modules = 29
+
+[[package]]
+name = "CDShdG"
+cluster = 10
+title = "Complex Driver Shared Generic Timer"
+purpose = "Helper functions shared by complex drivers that use the generic timer module (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/01_CDShdG.md"
+files = { c = 2, h = 6, other = 2, xml = 2 }
+modules = 2
+
+[[package]]
+name = "DosCpt"
+cluster = 10
+title = "Dosing Components"
+purpose = "Complex driver for the urea dosing pump and valve."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/02_DosCpt.md"
+files = { arxml = 2, bamf = 3, c = 23, h = 30, other = 8, xml = 64 }
+modules = 24
+
+[[package]]
+name = "Epm"
+cluster = 10
+title = "Engine Position Management"
+purpose = "Crank and cam signal processing, engine position and speed."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/03_Epm.md"
+files = { arxml = 7, bamf = 1, c = 47, h = 173, other = 26, xml = 82 }
+modules = 63
+
+[[package]]
+name = "ESVlv"
+cluster = 10
+title = "Electric Solenoid Valve"
+purpose = "Drive and adaptation of solenoid valves (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/04_ESVlv.md"
+files = { c = 15, h = 25, other = 10, xml = 59 }
+modules = 19
+
+[[package]]
+name = "InjVlv"
+cluster = 10
+title = "Injector Valve"
+purpose = "Complex driver that drives the injector power stages."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/05_InjVlv.md"
+files = { arxml = 4, bamf = 2, c = 41, h = 125, other = 15, xml = 71 }
+modules = 40
+
+[[package]]
+name = "CanStack"
+cluster = 11
+title = "CAN Stack"
+purpose = "CAN controller driver, interface, state manager, network management and transceiver."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/01_CanStack.md"
+autosar = ["Can", "CanIf", "CanSM", "CanNm", "CanTrcv"]
+files = { arxml = 19, bamf = 5, c = 71, h = 18, java = 15, other = 90, tpl = 48 }
+modules = 5
+
+[[package]]
+name = "ComCo"
+cluster = 11
+title = "Communication Coordinator"
+purpose = "Network-management application adapters and communication coordination."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/02_ComCo.md"
+files = { arxml = 5, bamf = 3, c = 3, h = 7, other = 8, tpl = 16, xml = 9 }
+modules = 5
+
+[[package]]
+name = "ComDia"
+cluster = 11
+title = "Diagnostic Communication"
+purpose = "Diagnostic communication manager with UDS and OBD service handlers."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/03_ComDia.md"
+autosar = ["Dcm"]
+files = { arxml = 13, bamf = 8, c = 219, h = 146, java = 6, other = 189, tpl = 52, xml = 24 }
+modules = 42
+
+[[package]]
+name = "ComEOL"
+cluster = 11
+title = "End-of-Line Communication"
+purpose = "End-of-line and service routines."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/04_ComEOL.md"
+files = { bamf = 1, c = 72, h = 199, other = 5, xml = 96 }
+modules = 70
+
+[[package]]
+name = "ComPtc"
+cluster = 11
+title = "Communication Protocols"
+purpose = "Transport layers and the measurement protocol."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/05_ComPtc.md"
+autosar = ["CanTp", "FrArTp", "Xcp"]
+files = { arxml = 18, bamf = 6, c = 82, h = 43, other = 91, tpl = 30, xml = 7 }
+modules = 8
+
+[[package]]
+name = "ComServices"
+cluster = 11
+title = "Communication Services"
+purpose = "Signal-level communication and communication management."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/06_ComServices.md"
+autosar = ["Com", "ComM", "PduR", "Nm", "LdCom", "IpduM"]
+files = { arxml = 19, bamf = 8, c = 168, h = 29, java = 23, other = 146, tpl = 123, xml = 1 }
+modules = 8
+
+[[package]]
+name = "ComVeh"
+cluster = 11
+title = "Vehicle Communication"
+purpose = "Vehicle-specific communication layers built from the network matrix."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/07_ComVeh.md"
+files = { arxml = 60, bamf = 11, c = 15, h = 46, java = 6, other = 307, tpl = 212, xml = 33 }
+modules = 19
+
+[[package]]
+name = "FrStack"
+cluster = 11
+title = "FlexRay Stack"
+purpose = "FlexRay driver, interface, state manager, network management and transceiver."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/08_FrStack.md"
+autosar = ["Fr", "FrIf", "FrSM", "FrNm", "FrTrcv"]
+files = { arxml = 12, bamf = 5, c = 32, h = 14, java = 38, other = 103, tpl = 46 }
+modules = 5
+
+[[package]]
+name = "LinStack"
+cluster = 11
+title = "LIN Stack"
+purpose = "LIN driver, interface, state manager and transceiver."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/09_LinStack.md"
+autosar = ["Lin", "LinIf", "LinSM", "LinTrcv"]
+files = { arxml = 11, bamf = 4, c = 44, h = 17, java = 15, other = 82, tpl = 47 }
+modules = 5
+
+[[package]]
+name = "SentStack"
+cluster = 11
+title = "SENT Stack"
+purpose = "SENT sensor protocol driver and interface."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/10_SentStack.md"
+files = { arxml = 10, c = 40, h = 10, other = 24, tpl = 14 }
+modules = 4
+
+[[package]]
+name = "BootCtrl"
+cluster = 12
+title = "Boot Control"
+purpose = "Boot control blocks that tell the boot stage which software is valid and where it starts."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/01_BootCtrl.md"
+files = { arxml = 3, java = 44, other = 86, tpl = 5 }
+modules = 2
+
+[[package]]
+name = "BswLib"
+cluster = 12
+title = "BSW Library"
+purpose = "Platform services: per-core main entry, memory layout, reset handling, platform service functions."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/02_BswLib.md"
+files = { arxml = 18, c = 32, h = 54, java = 80, other = 26, tpl = 41 }
+modules = 8
+
+[[package]]
+name = "CalSup"
+cluster = 12
+title = "Calibration Support"
+purpose = "Calibration emulation, overlay RAM, bypass and calibration wake-up."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/03_CalSup.md"
+files = { arxml = 30, c = 134, h = 59, java = 94, other = 21, tpl = 44, xml = 1 }
+modules = 12
+
+[[package]]
+name = "CB"
+cluster = 12
+title = "Common Base"
+purpose = "Common base definitions and generators shared by many packages (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/04_CB.md"
+files = { arxml = 6, bamf = 3, c = 6, h = 31, java = 3, other = 8, tpl = 4, xml = 7 }
+modules = 7
+
+[[package]]
+name = "CUCEL"
+cluster = 12
+title = "Compiler Abstraction and Element Library"
+purpose = "Base types, compiler abstraction and MemMap templates used by every package (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_CUCEL.md"
+autosar = ["Std_Types", "Platform_Types", "Compiler", "MemMap"]
+files = { arxml = 17, h = 2, other = 40, tpl = 18 }
+modules = 11
+
+[[package]]
+name = "PartnMgr"
+cluster = 12
+title = "Partition Manager"
+purpose = "Data exchange and state handling between OS partitions."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/06_PartnMgr.md"
+files = { c = 1, h = 1 }
+modules = 1
+
+[[package]]
+name = "SecuMgr"
+cluster = 12
+title = "Security Manager"
+purpose = "HSM driver, secure boot, secure debug, feature activation and software update."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/07_SecuMgr.md"
+files = { arxml = 5, bamf = 1, c = 65, h = 167, other = 17, xml = 1 }
+modules = 13
+
+[[package]]
+name = "SftyHw"
+cluster = 12
+title = "Safety Hardware"
+purpose = "Hardware safety tests, MPU context wrapper, program-flow checks, shut-off paths and the external watchdog."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/08_SftyHw.md"
+files = { arxml = 68, bamf = 15, c = 54, h = 62, java = 46, other = 27, tpl = 58 }
+modules = 31
+
+[[package]]
+name = "DEDia"
+cluster = 13
+title = "Device Diagnosis"
+purpose = "Diagnosis services for device encapsulation (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/01_learning/01_DEDia.md"
+files = { c = 19, h = 34, xml = 19 }
+modules = 12
+
+[[package]]
+name = "IoExtDev"
+cluster = 13
+title = "External IO Devices"
+purpose = "Drivers for external power-stage, supervisor and IO chips."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/01_learning/02_IoExtDev.md"
+files = { arxml = 18, bamf = 18, c = 235, h = 67, java = 184, other = 179, tpl = 72, xml = 3 }
+modules = 18
+
+[[package]]
+name = "IoSrv"
+cluster = 13
+title = "IO Services"
+purpose = "IO signal and IO diagnosis services between MCAL and device encapsulation."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/01_learning/03_IoSrv.md"
+autosar = ["IoHwAb"]
+files = { arxml = 18, bamf = 19, c = 117, h = 77, java = 43, other = 181, tpl = 46, xml = 7 }
+modules = 19
+
+[[package]]
+name = "Mem"
+cluster = 14
+title = "Memory"
+purpose = "NV data handling: NvM, memory abstraction, flash EEPROM emulation and flash drivers."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack/01_learning/01_Mem.md"
+autosar = ["NvM", "MemIf", "Fee", "Fls"]
+files = { arxml = 46, bamf = 3, c = 237, h = 206, java = 124, other = 68, tpl = 79, xml = 3 }
+modules = 17
+
+[[package]]
+name = "BSMM"
+cluster = 15
+title = "BSW Mode Manager"
+purpose = "Rule-based mode arbitration of basic software."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/01_BSMM.md"
+autosar = ["BswM"]
+files = { arxml = 3, c = 26, h = 27, java = 1, other = 18, tpl = 22 }
+modules = 3
+
+[[package]]
+name = "DiaApl"
+cluster = 15
+title = "Diagnostic Application"
+purpose = "Application-side diagnostic functions."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/02_DiaApl.md"
+files = { arxml = 28, c = 45, h = 89, other = 1, xml = 84 }
+modules = 24
+
+[[package]]
+name = "DiaBas"
+cluster = 15
+title = "Diagnostic Base"
+purpose = "OBD base services."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/03_DiaBas.md"
+files = { arxml = 1, bamf = 7, c = 121, h = 51, other = 128, xml = 42 }
+modules = 17
+
+[[package]]
+name = "DiaSrv"
+cluster = 15
+title = "Diagnostic Services"
+purpose = "Diagnostic service functions shared by applications (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/04_DiaSrv.md"
+files = { arxml = 1, c = 17, h = 26, xml = 21 }
+modules = 12
+
+[[package]]
+name = "DSMApl"
+cluster = 15
+title = "Diagnostic System Management Application"
+purpose = "Application-side parts of fault management."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/05_DSMApl.md"
+files = { arxml = 4, bamf = 1, c = 12, h = 36, other = 1, xml = 25 }
+modules = 12
+
+[[package]]
+name = "DSMBas"
+cluster = 15
+title = "Diagnostic System Management Base"
+purpose = "Fault management: fault checks, debouncing, event memory, inhibition and the AUTOSAR Dem/FiM adapter."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/06_DSMBas.md"
+autosar = ["Dem", "FiM", "Det"]
+files = { arxml = 6, bamf = 3, c = 150, h = 108, other = 33, tpl = 8, xml = 85 }
+modules = 23
+
+[[package]]
+name = "EbOs"
+cluster = 15
+title = "Operating System"
+purpose = "AUTOSAR OS with its shell, scheduling extension and target port."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md"
+autosar = ["Os"]
+files = { arxml = 17, bamf = 4, c = 13, h = 30, java = 77, other = 53, tpl = 45, xml = 2 }
+modules = 10
+
+[[package]]
+name = "ESM"
+cluster = 15
+title = "ECU State Manager"
+purpose = "ECU state machine, init lists, startup and shutdown."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/08_ESM.md"
+autosar = ["EcuM"]
+files = { arxml = 3, c = 17, h = 6, other = 27, tpl = 21 }
+modules = 2
+
+[[package]]
+name = "SigQly"
+cluster = 15
+title = "Signal Quality"
+purpose = "Signal quality and status handling (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/09_SigQly.md"
+files = { arxml = 1, h = 3, xml = 2 }
+modules = 4
+
+[[package]]
+name = "SysA"
+cluster = 15
+title = "System Adapters"
+purpose = "Adapters between legacy and AUTOSAR interfaces (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/10_SysA.md"
+files = { arxml = 1, c = 4, h = 17, other = 1, xml = 15 }
+modules = 8
+
+[[package]]
+name = "SysB"
+cluster = 15
+title = "System Base"
+purpose = "System control: main relay, terminal 15, power and real-time clock."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/11_SysB.md"
+files = { arxml = 17, bamf = 9, c = 27, h = 48, other = 57, tpl = 47 }
+modules = 9
+
+[[package]]
+name = "WdgS"
+cluster = 15
+title = "Watchdog Stack"
+purpose = "Watchdog manager and watchdog interface."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/12_WdgS.md"
+autosar = ["WdgM", "WdgIf"]
+files = { arxml = 4, c = 2, h = 4, other = 17, tpl = 11 }
+modules = 2
+
+[[package]]
+name = "WdgSApl"
+cluster = 15
+title = "Watchdog Stack Application"
+purpose = "Supervision adapters for application entities."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/13_WdgSApl.md"
+files = { arxml = 3, bamf = 3, h = 2, other = 26, tpl = 9 }
+modules = 3
+
+[[package]]
+name = "Rte"
+cluster = 16
+title = "Runtime Environment"
+purpose = "RTE configuration and generator inputs."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE/01_learning/01_Rte.md"
+autosar = ["Rte", "SchM"]
+files = { arxml = 10, c = 2, h = 2, java = 46, other = 12, tpl = 26 }
+modules = 6
+
+[[package]]
+name = "E2EServices"
+cluster = 17
+title = "E2E Services"
+purpose = "CRC routines, E2E library, E2E transformer and wrapper."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/01_E2EServices.md"
+autosar = ["Crc", "E2E", "E2EXf"]
+files = { arxml = 8, h = 4, other = 33, tpl = 64 }
+modules = 5
+
+[[package]]
+name = "SecServices"
+cluster = 17
+title = "Security Services"
+purpose = "Crypto stack, secure on-board communication, key management and intrusion detection."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/02_SecServices.md"
+autosar = ["Csm", "CryIf", "Crypto", "SecOC", "KeyM", "IdsM"]
+files = { arxml = 7, bamf = 8, c = 105, h = 110, java = 33, other = 68, tpl = 193 }
+modules = 9
+
+[[package]]
+name = "SrvLibs"
+cluster = 17
+title = "Service Libraries"
+purpose = "AUTOSAR math, interpolation and bit-handling libraries."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/03_SrvLibs.md"
+autosar = ["Bfx", "Efx", "Ifl", "Ifx", "Mfl", "Mfx"]
+files = { arxml = 22, bamf = 1, c = 1000, h = 137, java = 1, other = 53, tpl = 12 }
+modules = 30
+
+[[package]]
+name = "SrvPT"
+cluster = 17
+title = "Powertrain Service Libraries"
+purpose = "Powertrain-specific service functions: filters, debounce, ramps (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/04_SrvPT.md"
+files = { c = 209, h = 97, xml = 4 }
+modules = 4
+
+[[package]]
+name = "CdGen"
+cluster = 18
+title = "Code Generator Runtime"
+purpose = "Runtime macros and functions used by model-generated code."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/01_CdGen.md"
+files = { c = 102, h = 157, xml = 3 }
+modules = 4
+
+[[package]]
+name = "CEL"
+cluster = 18
+title = "Conversion and Element Library"
+purpose = "Common element library (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/02_CEL.md"
+files = { arxml = 2, xml = 3 }
+modules = 5
+
+[[package]]
+name = "CELLCY"
+cluster = 18
+title = "Element Library Lifecycle"
+purpose = "Lifecycle variant of the element library (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/03_CELLCY.md"
+files = { h = 1, xml = 2 }
+modules = 2
+
+[[package]]
+name = "CELPrj"
+cluster = 18
+title = "Element Library Project"
+purpose = "Project part of the element library (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/04_CELPrj.md"
+files = { h = 5, other = 1, xml = 16 }
+modules = 17
+
+[[package]]
+name = "Conf"
+cluster = 18
+title = "Project Configuration"
+purpose = "Project configuration: ECU configuration values, memory layout, OS schedule, top-level composition."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/05_Conf.md"
+files = { arxml = 223, bamf = 1, c = 61, h = 305, inv = 6, java = 41, other = 17, tpl = 6, xml = 111 }
+modules = 88
+
+[[package]]
+name = "GConf"
+cluster = 18
+title = "Global Configuration"
+purpose = "Global system constants and conditions."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/06_GConf.md"
+files = { arxml = 2, xml = 2 }
+modules = 3
+
+[[package]]
+name = "MEDC"
+cluster = 18
+title = "Project Frame"
+purpose = "Project frame and build settings (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/07_MEDC.md"
+files = { xml = 2 }
+modules = 1
+
+[[package]]
+name = "MLLib"
+cluster = 18
+title = "Machine Learning Library"
+purpose = "Inference functions for small models."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/08_MLLib.md"
+files = { c = 9, h = 36, other = 4, xml = 6 }
+modules = 7
+
+[[package]]
+name = "TOOLCONF"
+cluster = 18
+title = "Tool Configuration"
+purpose = "Tool and build-framework configuration."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/09_TOOLCONF.md"
+files = { bamf = 3, h = 2, other = 137, tpl = 22, xml = 7 }
+modules = 6
+
+[[package]]
+name = "SwSACust"
+cluster = 19
+title = "Shared Software A"
+purpose = "Customer-shared application software (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/01_SwSACust.md"
+masked = true
+files = { arxml = 3, c = 119, h = 26, other = 1, xml = 290 }
+modules = 119
+
+[[package]]
+name = "SwSACust_Secu"
+cluster = 19
+title = "Shared Software A Security"
+purpose = "Security part of the customer-shared software (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/02_SwSACust_Secu.md"
+masked = true
+files = { arxml = 3, c = 3, h = 4, xml = 2 }
+modules = 3
+
+[[package]]
+name = "SwSComVeh_Cust"
+cluster = 19
+title = "Shared Software Vehicle Communication"
+purpose = "Customer vehicle-communication replacement (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/03_SwSComVeh_Cust.md"
+masked = true
+files = { arxml = 11, c = 1, h = 3 }
+modules = 3
+
+[[package]]
+name = "SwSEBCust"
+cluster = 19
+title = "Shared Software EB"
+purpose = "Customer-shared software block (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/04_SwSEBCust.md"
+masked = true
+files = { arxml = 4, c = 40, h = 45 }
+modules = 1
+
+[[package]]
+name = "SwSITKCust"
+cluster = 19
+title = "Shared Software ITK"
+purpose = "Customer-shared software block (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/05_SwSITKCust.md"
+masked = true
+files = { arxml = 6, c = 13, h = 32 }
+modules = 2
+
+[[package]]
+name = "SwSVectorCust"
+cluster = 19
+title = "Shared Software Vector"
+purpose = "Customer-shared software based on third-party BSW (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/06_SwSVectorCust.md"
+masked = true
+files = { arxml = 3, c = 7, h = 18 }
+modules = 2
+
+[[package]]
+name = "SwSCust"
+cluster = 19
+title = "Shared Software"
+purpose = "Customer-shared software and replacement switches (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/07_SwSCust.md"
+masked = true
+files = { arxml = 4, c = 1, h = 2, other = 7, xml = 7 }
+modules = 7
+
+[[package]]
+name = "SwSCust_SIL"
+cluster = 19
+title = "Shared Software SIL"
+purpose = "Simulation part of the customer-shared software (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/08_SwSCust_SIL.md"
+masked = true
+files = { h = 2, other = 1 }
+modules = 1
+
+[[package]]
+name = "CmbEstCust"
+cluster = 19
+title = "Combustion Estimation Customer Variant"
+purpose = "Customer variant of combustion estimation (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/09_CmbEstCust.md"
+masked = true
+files = { c = 4, h = 1, other = 4, xml = 17 }
+modules = 6
+
+[[package]]
+name = "DevExlCust"
+cluster = 19
+title = "Device Excel Customer Variant"
+purpose = "Customer device variant (to verify)."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/10_DevExlCust.md"
+masked = true
+files = { arxml = 1, c = 2, h = 1, xml = 4 }
+modules = 3
+
+[[package]]
+name = "SIL_Tools"
+cluster = 20
+title = "SIL Tools"
+purpose = "Scripts that build and patch a virtual ECU."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/01_SIL_Tools.md"
+files = { other = 9 }
+modules = 1
+
+[[package]]
+name = "VecuSup"
+cluster = 20
+title = "Virtual ECU Support"
+purpose = "Support code for running the software as a virtual ECU."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/02_VecuSup.md"
+files = { arxml = 1, bamf = 1, c = 5, h = 14, java = 1, other = 2, tpl = 2 }
+modules = 9
+
+[[package]]
+name = "vBSW"
+cluster = 20
+title = "Virtual BSW"
+purpose = "Stubs of basic-software modules for software-in-the-loop."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/03_vBSW.md"
+files = { c = 229, h = 164, java = 67, other = 115, tpl = 2, xml = 12 }
+modules = 78
+
+[[package]]
+name = "generated_intermediates"
+cluster = 21
+title = "Generated intermediates (_gen)"
+purpose = "Build intermediates: file groups, generated sources and headers, objects, linker file."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/01_generated_intermediates.md"
+
+[[package]]
+name = "configuration_output"
+cluster = 21
+title = "Configuration output (_out)"
+purpose = "Output of the BSW configuration process: configuration code, reports, generated descriptions."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/02_configuration_output.md"
+
+[[package]]
+name = "forwarded_values"
+cluster = 21
+title = "Forwarded values (_fwd)"
+purpose = "Configuration values forwarded from one module's generator to another."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/03_forwarded_values.md"
+
+[[package]]
+name = "binaries"
+cluster = 21
+title = "Binaries (_bin)"
+purpose = "Final deliverables: ELF, hex, A2L, map and label lists."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/04_binaries.md"
+
+[[package]]
+name = "logs"
+cluster = 21
+title = "Logs (_log)"
+purpose = "Logs of the configuration process and the build."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/05_logs.md"
+
+[[package]]
+name = "ci_reports"
+cluster = 21
+title = "CI reports (_ci)"
+purpose = "Reports written for continuous integration."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/06_ci_reports.md"
+
+[[package]]
+name = "build_framework_state"
+cluster = 21
+title = "Build framework state"
+purpose = "Action logs and state of the build framework."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/07_build_framework_state.md"
+
+[[package]]
+name = "generator_classes_and_accessors"
+cluster = 21
+title = "Generator classes and accessors"
+purpose = "Compiled generators and typed configuration-value accessors."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/08_generator_classes_and_accessors.md"
+
+[[package]]
+name = "ide_settings"
+cluster = 21
+title = "IDE settings"
+purpose = "Workbench project settings."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/09_ide_settings.md"
+
+[[package]]
+name = "root_files"
+cluster = 21
+title = "Root files"
+purpose = "Tool pinning, component list, project properties and build log at the workspace root."
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/10_root_files.md"
