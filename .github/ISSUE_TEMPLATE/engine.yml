@@ -1,0 +1,18 @@
+name: Engine or site
+description: A change to the kb tool or the study site
+title: "Engine: <what>"
+labels: ["type:engine", "area:tooling"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - covered by tests in tools/kb
+        - cargo fmt, clippy -D warnings and cargo test pass in CI

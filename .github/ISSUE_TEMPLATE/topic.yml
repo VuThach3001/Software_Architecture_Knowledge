@@ -1,0 +1,31 @@
+name: Topic
+description: Notes and practice for one topic folder
+title: "Topic: <title> · <path>"
+labels: ["type:content"]
+body:
+  - type: input
+    id: path
+    attributes:
+      label: Topic folder
+      placeholder: 02_Software/05_Build-System/01_Compilers-GCC
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes to write
+      description: One line per note, `01_learning/NN_stem.md` + `04_practice/NN_stem.toml`.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Specifications and packages to cite
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - every note follows docs/FORMAT.md, own words only, status draft
+        - each note has a practice file with at least 3 items and 3 cards
+        - kb check passes

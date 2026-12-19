@@ -1,0 +1,281 @@
+# File formats
+
+This repository holds knowledge as plain files: notes in Markdown, everything else
+in TOML. The `kb` tool (in `tools/kb`) reads them to check them, build the study
+site and pick each day's practice. This page is the reference for all of them;
+`kb check` enforces the rules marked **error** and reports those marked **warning**.
+
+| File | Written by | Purpose | On the study site? |
+| --- | --- | --- | --- |
+| `roadmap.toml` | foundation generator, then by hand | Zones, groups and topic folders of the roadmap | yes |
+| `architecture.toml` | by hand; counts by `kb scan` | Clusters and packages of the reference package (the atlas) | yes |
+| `glossary.toml` | by hand | Abbreviations and terms; every term is also a flashcard | yes |
+| `<topic>/README.md` | by hand | The topic page in NeoLearning format | yes |
+| `<topic>/01_learning/NN_stem.md` | me, or a reviewed AI draft | Cornell notes | reviewed ones only |
+| `<topic>/04_practice/NN_stem.toml` | me, or a reviewed AI draft | Quiz items and flashcards of one note | reviewed ones only |
+| `<topic>/02_example/` | me | Self-written example code | linked |
+| `<topic>/03_resources/` | me | Links and citations only: no PDFs, no company files | linked |
+| `local.toml` | me, not committed | Where the reference package and the AUTOSAR specs are on my machine | never |
+| `privacy.toml` | me, not committed | Words that must never appear in the repository | never |
+
+## General rules
+
+- **Text.** Files are UTF-8 in Unicode NFC (**error** otherwise). Notes are in English.
+- **Math** is LaTeX between `$…$` (inline) or `$$…$$` (display).
+- **Unknown keys** in any TOML file are an **error**, so a typo cannot hide a field.
+- **Own words only.** No source code, configuration or specification text is copied.
+  A code fence longer than 15 lines is a **warning**: examples are short and self-written.
+- **Nothing is deleted.** A note or item that is no longer wanted gets
+  `status: retired` and keeps its id, so ids are never reused.
+- **Ids** are lower case: letters, digits and `-`, unique in the whole repository (**error**).
+
+## Folders
+
+The layout follows NeoLearning folder for folder; this repository only adds folders,
+it never renames or moves one. Every folder has a `README.md`.
+
+- A **group** folder lists its children. It is a `[[folder]]` in `roadmap.toml`.
+- A **topic** folder is a `[[topic]]` in `roadmap.toml` (**error** when a topic folder
+  has no entry or an entry has no folder). Its shape:
+
+```
+<Topic>/
+  README.md                      Overview, Learning Resources, Key Concepts, Notes,
+                                 In the Reference Package, Practice, Code Examples
+  01_learning/NN_snake_case.md   Cornell notes
+  02_example/                    self-written example code
+  03_resources/                  links and citations
+  04_practice/NN_snake_case.toml practice for the note of the same stem
+```
+
+A topic is **linked** (`link = true`: it has notes about the reference package) or
+**reserved** (`link = false`: README only, notes come later).
+
+## `roadmap.toml`
+
+```toml
+[site]
+title = "Embedded and AUTOSAR Architecture Knowledge"
+spec_release = "R19-11"        # AUTOSAR release cited by default
+spec_fallback = "R4.2.2"       # used when a document is not in spec_release
+
+[[zone]]
+id = "software"                # software | sw-hw | hardware | soft-skills | advanced
+title = "Software"
+
+[[folder]]
+path = "02_Software/05_Build-System"
+title = "Build System"
+
+[[topic]]
+id = "compilers-gcc"
+path = "02_Software/05_Build-System/01_Compilers-GCC"
+title = "Compilers / GCC"
+group = "Build System"         # the box group on the roadmap page
+zone = "software"
+priority = "required"          # required | recommended | optional (roadmap picture)
+link = true                    # linked to the reference package
+added = false                  # true when the folder is not part of the original roadmap
+planned = ["01_compile_pipeline_preprocess_to_object", "02_compiler_flags_that_matter"]
+spec = ["R19-11:SWS_CompilerAbstraction", "R19-11:SWS_MemoryMapping"]
+packages = ["CUCEL"]
+```
+
+| Table | Required | Optional |
+| --- | --- | --- |
+| `[site]` | `title`, `spec_release` | `spec_fallback` |
+| `[[zone]]` | `id`, `title` | |
+| `[[folder]]` | `path`, `title` | |
+| `[[topic]]` | `id`, `path`, `title`, `group`, `zone`, `priority`, `link`, `added` | `planned`, `spec`, `packages` |
+
+Checks: `path` exists (**error**); `zone` is a declared zone (**error**); every name in
+`packages` is a package of `architecture.toml` (**error**); a `planned` stem that has
+no note yet is listed as planned on the site, a note that is not in `planned` is fine.
+Topic id prefixes: `ar-` under `02_Software/19_AUTOSAR`, `ecu-`, `ecu-bsw-`, `ecu-asw-`
+and `atlas-` under `05_Advanced-Topics/03_ECU-Software-Architecture`, none elsewhere.
+
+## `architecture.toml`
+
+```toml
+[[cluster]]
+id = 15
+title = "System Services"
+layer = "services"   # application | device-encapsulation | services | ecu-abstraction | mcal
+                     # | complex-driver | rte | library | configuration | customer | simulation | workspace
+atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services"
+
+[[package]]
+name = "EbOs"
+cluster = 15
+title = "Operating System"
+purpose = "AUTOSAR OS with its shell, scheduling extension and target port."
+page = "…/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md"
+autosar = ["Os"]
+files = { arxml = 12, c = 40, h = 90 }   # written by kb scan
+modules = 6                              # written by kb scan
+masked = false                           # true: the name was masked (customer suffix → Cust)
+```
+
+A `purpose` ending in `(to verify)` was inferred and is checked when the package page is written.
+
+## `glossary.toml`
+
+```toml
+[[term]]
+abbr = "BswM"
+meaning = "BSW Mode Manager"
+explain = "Arbitrates mode requests with rules and runs action lists."
+topic = "ar-mode-management"     # a topic id (error otherwise)
+```
+
+Every term is also a flashcard (front: `abbr`, back: `meaning` and `explain`), with the id
+`glossary-<abbr in kebab case>`.
+
+## Notes: `01_learning/NN_snake_case.md`
+
+The file name is two digits, `_`, then lower-case words joined by `_`
+(`01_compile_pipeline_preprocess_to_object.md`); a package page uses the package name
+(`07_EbOs.md`). `NN` is the order inside the topic. The layout is the NeoLearning Cornell
+note, question first, with fixed parts:
+
+```markdown
+---
+id: compilers-gcc-n-01-compile-pipeline-preprocess-to-object
+title: The compile pipeline, from preprocessor to object file
+kind: concept
+packages: [CUCEL]
+sources:
+  spec:
+    - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1" }
+  code:
+    - { package: CUCEL, path: "CUCEL/<module folder>", symbols: [FUNC, P2VAR] }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: The compile pipeline, from preprocessor to object file
+
+### Cue Column
+- What does the preprocessor hand to the compiler?
+- …
+
+### Notes Section
+
+#### 1. Essence
+General knowledge, cited to the standard or specification.
+
+#### 2. In the Reference Package
+Packages, folders, files, configuration, generated output, who calls whom.
+
+#### 3. Worked Example
+Optional: one trace through the flow.
+
+#### 4. Elsewhere
+What an alternative toolchain uses for the same job.
+
+### Summary Section
+(I write this part myself, from memory, after practising.)
+```
+
+- Front matter: `id`, `title`, `kind` (`concept`, `package`, `flow`, `tool`, `recipe`),
+  `sources` (at least one `spec` or `code` entry) and `status` (`draft`, `reviewed`,
+  `retired`) are required; `packages` and `tags` are optional.
+- `id` is `<topic id>-n-<file stem in kebab case>` (**error** otherwise).
+- Headings: `### Cue Column`, `### Notes Section` with `#### 1. Essence`,
+  `#### 2. In the Reference Package`, optional `#### 3. Worked Example`,
+  `#### 4. Elsewhere`, then `### Summary Section`, in this order (**error** otherwise).
+  Deeper headings may appear inside a part.
+- General topics weight part 1 and keep part 2 short, pointing at the advanced note;
+  topics under `05_Advanced-Topics/03_ECU-Software-Architecture` weight part 2 and keep
+  part 1 as a recap that links back to the general topic.
+- A package page (`kind: package`) has these `#####` headings inside part 2:
+  Purpose · Position · Folder tree · Files by role · Configuration and generated output ·
+  Interfaces in and out · Scheduling · AUTOSAR mapping · Related topics.
+- **Sources.** `spec`: `release` (a folder of the AUTOSAR library), `document` (the file
+  name without `AUTOSAR_` / `AUTOSAR_CP_` and `.pdf`), optional `section`. `code`: `package`
+  (in `architecture.toml`, **error** otherwise), `path` inside the reference package,
+  optional `symbols`. With `local.toml`, `kb check` also checks that the document and the
+  path exist (**warning**), and a local build makes them clickable.
+- More than about 1,500 words is a **warning**. Words are counted outside code, math and
+  front matter.
+
+## Practice: `04_practice/NN_snake_case.toml`
+
+Practice for one note; the file name equals the note's. Five item types; none needs AI to check.
+
+```toml
+note = "compilers-gcc-n-01-compile-pipeline-preprocess-to-object"
+
+[[item]]
+id = "compilers-gcc-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which step turns `#include` and macros into plain C?"
+options = ["Preprocessor", "Compiler proper", "Assembler", "Linker"]
+answer = 0
+explanation = "The preprocessor expands includes and macros before compilation."
+
+[[item]]
+id = "compilers-gcc-q-0002"
+type = "card"
+status = "draft"
+prompt = "What does `-ffunction-sections` (or its equivalent) give the linker?"
+back = "One section per function, so unused functions can be removed and each can be placed on its own."
+
+[[item]]
+id = "compilers-gcc-q-0003"
+type = "numeric"
+status = "draft"
+prompt = "A map file shows `.text` from 0x0010_0000 to 0x0013_FFFF. How many KiB is that?"
+answer = 256
+answer_unit = "KiB"
+
+[[item]]
+id = "compilers-gcc-q-0004"
+type = "written"
+status = "draft"
+prompt = "Why does an ECU build compile with one section per function and per data object?"
+model_answer = """…"""
+rubric = ["Dead-code removal", "Placement by the linker file", "Smaller, predictable image"]
+```
+
+Every item has `id` (`<topic id>-q-<anything>`), `type`, `status` (`draft`, `reviewed`,
+`flagged`, `retired`) and `prompt`; it may have `part` (1 to 4: the note part it practises),
+`explanation`, `hint`, `source` (`{ spec = "R19-11:SWS_OS", section = "7.3" }` or
+`{ code = "EbOs/<path>" }`) and `tags`.
+
+| Type | Required | Optional | How it is checked |
+| --- | --- | --- | --- |
+| `mcq` | `options` (2 to 6, all different), `answer` (index from 0) | | The chosen index equals `answer`. Options are shuffled. |
+| `numeric` | `answer`, `answer_unit` | `tolerance` (relative, default 0.02), `abs_tolerance` | Within the tolerance. `answer = 0` needs `abs_tolerance` (**error**). |
+| `written` | `model_answer`, `rubric` (3 to 6 points) | | I compare with the model answer, tick the rubric points, rate how it went. |
+| `code` | `language`, `answer_file`, `test` | `starter` | My answer is saved as `answer_file`, then `test` runs in the topic folder and must exit 0. |
+| `card` | `back` | | Flashcard: I recall, flip, rate how it went. |
+
+MCQ lint: an option "all of the above" or "none of the above" is an **error**; a correct
+option more than 1.5 times as long as the longest other option is a **warning**.
+
+## Confidentiality
+
+The reference package is a real product; this repository describes it in own words only.
+
+- It is called **the reference package**. Its project or variant identifier, customer
+  names, people, internal hosts and tokens never appear anywhere in the repository.
+- Customer-specific package names are masked: the customer suffix becomes `Cust`.
+- Package, module, file and symbol names, and public tool and standard names, are fine.
+- `kb check` and `kb build` report as an **error** any word in `privacy.toml`
+  (`names = ["…"]`, case ignored), and secret patterns (JWTs, GitHub tokens, private keys).
+  `privacy.toml` is not committed; CI reads the same words from the repo secret
+  `KB_PRIVACY_NAMES`, one per line. The scan covers every committed text file.
+
+## `local.toml`
+
+Not committed; copy `local.example.toml`.
+
+```toml
+[paths]
+reference_package = "C:/path/to/the/reference/package"
+autosar_specs = "C:/path/to/the/AUTOSAR/library"   # folders R4.0 … R25-11
+```

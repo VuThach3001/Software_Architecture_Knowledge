@@ -1,0 +1,727 @@
+# Abbreviations and terms. Every term is also a flashcard. See docs/FORMAT.md.
+
+[[term]]
+abbr = "A2L"
+meaning = "ASAM MCD-2 MC description file"
+explain = "Describes measurable and calibratable objects with addresses and conversions for calibration tools."
+topic = "xcp"
+
+[[term]]
+abbr = "AAPCS"
+meaning = "Arm Architecture Procedure Call Standard"
+explain = "Rules for registers, stack and argument passing between functions on Arm."
+topic = "assembly"
+
+[[term]]
+abbr = "ADC"
+meaning = "Analog-to-Digital Converter"
+explain = "Peripheral that samples analogue voltages into numbers; in AUTOSAR driven by the Adc module with groups of channels."
+topic = "adc-dac"
+
+[[term]]
+abbr = "After-run"
+meaning = "After-run phase"
+explain = "Time after ignition off in which the ECU stores data and finishes tasks before power-off."
+topic = "power-management"
+
+[[term]]
+abbr = "Alarm"
+meaning = "Alarm"
+explain = "OS object that activates a task, sets an event or calls a callback when a counter reaches a value."
+topic = "rtaos"
+
+[[term]]
+abbr = "ARXML"
+meaning = "AUTOSAR XML"
+explain = "XML exchange format of AUTOSAR models: components, systems, BSW descriptions, configuration values."
+topic = "ar-methodology-and-templates"
+
+[[term]]
+abbr = "ASAM"
+meaning = "Association for Standardisation of Automation and Measuring Systems"
+explain = "Body behind XCP, A2L and other measurement and calibration standards."
+topic = "xcp"
+
+[[term]]
+abbr = "ASIL"
+meaning = "Automotive Safety Integrity Level"
+explain = "ISO 26262 risk class from A (lowest) to D (highest); QM means no safety requirement."
+topic = "standards-and-certifications"
+
+[[term]]
+abbr = "ASW"
+meaning = "Application Software"
+explain = "Software above the RTE: the functions of the ECU, made of software components."
+topic = "ar-layered-architecture"
+
+[[term]]
+abbr = "Bfx"
+meaning = "Bit Functions Library"
+explain = "AUTOSAR library for bit handling: set, clear, test, shift and rotate."
+topic = "ar-libraries"
+
+[[term]]
+abbr = "BSW"
+meaning = "Basic Software"
+explain = "Standardised software below the RTE: services, ECU abstraction, MCAL and complex drivers."
+topic = "ar-layered-architecture"
+
+[[term]]
+abbr = "BswM"
+meaning = "BSW Mode Manager"
+explain = "Arbitrates mode requests with rules and runs action lists."
+topic = "ar-mode-management"
+
+[[term]]
+abbr = "BSWMD"
+meaning = "BSW Module Description"
+explain = "ARXML that describes a BSW module's entry points, schedulable entities and resources for the RTE generator."
+topic = "ar-methodology-and-templates"
+
+[[term]]
+abbr = "Bypass"
+meaning = "Function bypass"
+explain = "Replacing an ECU function by an external computation during development."
+topic = "ecu-bsw-calibration-and-measurement"
+
+[[term]]
+abbr = "CAN"
+meaning = "Controller Area Network"
+explain = "Multi-master serial bus with priority arbitration by identifier; the main in-vehicle network."
+topic = "can"
+
+[[term]]
+abbr = "CAN FD"
+meaning = "CAN with Flexible Data rate"
+explain = "CAN variant with up to 64 data bytes and a faster data phase."
+topic = "can"
+
+[[term]]
+abbr = "CanIf"
+meaning = "CAN Interface"
+explain = "Hardware-independent layer between the CAN drivers and the upper layers; routes PDUs by handle."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "CanNm"
+meaning = "CAN Network Management"
+explain = "Coordinates sleep and wake-up of all nodes of a CAN network with NM messages."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "CanSM"
+meaning = "CAN State Manager"
+explain = "Controls the state of CAN networks and handles bus-off recovery."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "CanTp"
+meaning = "CAN Transport Layer"
+explain = "Segments and reassembles messages longer than one frame (ISO 15765-2)."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "CanTrcv"
+meaning = "CAN Transceiver Driver"
+explain = "Controls the CAN transceiver chip: modes and wake-up."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "CDD"
+meaning = "Complex Device Driver"
+explain = "Module allowed to bypass the layered architecture for timing-critical or special hardware."
+topic = "ar-io-hardware-abstraction-and-cdd"
+
+[[term]]
+abbr = "Chain of trust"
+meaning = "Chain of trust"
+explain = "Each boot stage verifies the next before running it."
+topic = "secure-boot-and-firmware-update"
+
+[[term]]
+abbr = "Com"
+meaning = "Communication module"
+explain = "Packs signals into I-PDUs and unpacks them; handles transmission modes, filters and timeouts."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "ComM"
+meaning = "Communication Manager"
+explain = "Collects communication requests of users and requests the bus states needed."
+topic = "ar-mode-management"
+
+[[term]]
+abbr = "Composition"
+meaning = "Composition software component"
+explain = "Component that contains other components and connectors."
+topic = "ar-software-components-and-vfb"
+
+[[term]]
+abbr = "Counter"
+meaning = "Counter"
+explain = "OS object that counts ticks from a timer or another source; alarms and schedule tables run on it."
+topic = "rtaos"
+
+[[term]]
+abbr = "CRC"
+meaning = "Cyclic Redundancy Check"
+explain = "Checksum computed by polynomial division; detects corrupted data."
+topic = "ar-end-to-end-protection"
+
+[[term]]
+abbr = "CryIf"
+meaning = "Crypto Interface"
+explain = "Routes crypto jobs from the Csm to crypto drivers, software or hardware."
+topic = "ar-crypto-stack"
+
+[[term]]
+abbr = "Csm"
+meaning = "Crypto Service Manager"
+explain = "Gives applications and BSW a uniform API for cryptographic jobs."
+topic = "ar-crypto-stack"
+
+[[term]]
+abbr = "DAQ"
+meaning = "Data Acquisition"
+explain = "XCP mode where the ECU sends measurement data in lists, triggered by events."
+topic = "xcp"
+
+[[term]]
+abbr = "Dcm"
+meaning = "Diagnostic Communication Manager"
+explain = "Handles diagnostic sessions, security access and UDS/OBD service requests."
+topic = "ar-diagnostic-stack"
+
+[[term]]
+abbr = "Debouncing"
+meaning = "Debouncing"
+explain = "Filtering of raw fault results so that a fault is confirmed only after it persists."
+topic = "ar-diagnostic-stack"
+
+[[term]]
+abbr = "Dem"
+meaning = "Diagnostic Event Manager"
+explain = "Stores diagnostic events, debounces them, keeps DTCs and freeze frames."
+topic = "ar-diagnostic-stack"
+
+[[term]]
+abbr = "Det"
+meaning = "Default Error Tracer"
+explain = "Receives development errors reported by BSW modules."
+topic = "ar-diagnostic-stack"
+
+[[term]]
+abbr = "DFU"
+meaning = "Device Firmware Update"
+explain = "Updating the software of a device in the field."
+topic = "bootloader-dfu"
+
+[[term]]
+abbr = "Dio"
+meaning = "Digital Input/Output driver"
+explain = "Reads and writes digital channels, channel groups and ports."
+topic = "gpio"
+
+[[term]]
+abbr = "DMA"
+meaning = "Direct Memory Access"
+explain = "Moves data between memory and peripherals without the CPU."
+topic = "dma"
+
+[[term]]
+abbr = "DOC"
+meaning = "Diesel Oxidation Catalyst"
+explain = "Catalyst that oxidises CO and hydrocarbons and produces heat for regeneration."
+topic = "ecu-asw-exhaust-aftertreatment"
+
+[[term]]
+abbr = "DPF"
+meaning = "Diesel Particulate Filter"
+explain = "Filter that traps soot and is regenerated by burning it off."
+topic = "ecu-asw-exhaust-aftertreatment"
+
+[[term]]
+abbr = "DTC"
+meaning = "Diagnostic Trouble Code"
+explain = "Code under which a fault is stored and reported to a tester."
+topic = "ar-diagnostic-stack"
+
+[[term]]
+abbr = "E2E"
+meaning = "End-to-End protection"
+explain = "Adds counter, data ID and CRC to safety-relevant data so the receiver can detect faults on the way."
+topic = "ar-end-to-end-protection"
+
+[[term]]
+abbr = "ECU"
+meaning = "Electronic Control Unit"
+explain = "Embedded computer controlling a vehicle function, such as the engine."
+topic = "automotive-concepts"
+
+[[term]]
+abbr = "ECU extract"
+meaning = "ECU extract of the system description"
+explain = "Part of the system description that concerns one ECU; input to the RTE and BSW configuration."
+topic = "ar-methodology-and-templates"
+
+[[term]]
+abbr = "ECUC"
+meaning = "ECU Configuration"
+explain = "AUTOSAR template for parameter definitions and configuration values of BSW modules."
+topic = "ar-ecu-configuration"
+
+[[term]]
+abbr = "EcuM"
+meaning = "ECU State Manager"
+explain = "Initialises the ECU, starts the OS, and handles sleep, wake-up and shutdown."
+topic = "ar-mode-management"
+
+[[term]]
+abbr = "Efx"
+meaning = "Extended Functions Library"
+explain = "AUTOSAR fixed-point library for controllers and filters."
+topic = "ar-libraries"
+
+[[term]]
+abbr = "ELF"
+meaning = "Executable and Linkable Format"
+explain = "Object and executable file format with sections, symbols and debug information."
+topic = "compilers-gcc"
+
+[[term]]
+abbr = "Exclusive area"
+meaning = "Exclusive area"
+explain = "Critical section declared in a description; the RTE or SchM implements it."
+topic = "ar-software-components-and-vfb"
+
+[[term]]
+abbr = "Fee"
+meaning = "Flash EEPROM Emulation"
+explain = "Emulates EEPROM blocks on data flash with wear levelling."
+topic = "ar-memory-stack"
+
+[[term]]
+abbr = "FiM"
+meaning = "Function Inhibition Manager"
+explain = "Disables functions when relevant faults are present."
+topic = "ar-diagnostic-stack"
+
+[[term]]
+abbr = "FlexRay"
+meaning = "FlexRay bus"
+explain = "Deterministic automotive bus with static (time-triggered) and dynamic segments."
+topic = "flexray"
+
+[[term]]
+abbr = "Fls"
+meaning = "Flash Driver"
+explain = "Reads, writes and erases internal or external flash."
+topic = "ar-memory-stack"
+
+[[term]]
+abbr = "Freeze frame"
+meaning = "Freeze frame"
+explain = "Snapshot of conditions stored together with a DTC."
+topic = "ar-diagnostic-stack"
+
+[[term]]
+abbr = "GPIO"
+meaning = "General-Purpose Input/Output"
+explain = "Pins that software reads or drives directly."
+topic = "gpio"
+
+[[term]]
+abbr = "Gpt"
+meaning = "General Purpose Timer driver"
+explain = "Starts and stops timer channels and gives time stamps and notifications."
+topic = "timers-counters"
+
+[[term]]
+abbr = "GTM"
+meaning = "Generic Timer Module"
+explain = "Timer subsystem with many channels used for angle- and time-based input and output."
+topic = "timers-counters"
+
+[[term]]
+abbr = "Hex"
+meaning = "Intel HEX or S-record file"
+explain = "Text image of the memory contents used for flashing."
+topic = "compilers-gcc"
+
+[[term]]
+abbr = "HIL"
+meaning = "Hardware-in-the-Loop"
+explain = "Testing the real ECU against a simulated plant."
+topic = "sil-hil-testing"
+
+[[term]]
+abbr = "HSM"
+meaning = "Hardware Security Module"
+explain = "Separate secure core with its own memory for keys and cryptography."
+topic = "secure-boot-and-firmware-update"
+
+[[term]]
+abbr = "I-PDU"
+meaning = "Interaction-layer PDU"
+explain = "PDU handled by Com and PduR; carries signals."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "Icu"
+meaning = "Input Capture Unit driver"
+explain = "Measures edges, periods and duty cycles of input signals."
+topic = "timers-counters"
+
+[[term]]
+abbr = "IdsM"
+meaning = "Intrusion Detection System Manager"
+explain = "Collects and filters security events reported by modules."
+topic = "ar-crypto-stack"
+
+[[term]]
+abbr = "Ifl"
+meaning = "Interpolation Floating-point Library"
+explain = "AUTOSAR library for curve and map interpolation in floating point."
+topic = "ar-libraries"
+
+[[term]]
+abbr = "Ifx"
+meaning = "Interpolation Fixed-point Library"
+explain = "AUTOSAR library for curve and map interpolation in fixed point."
+topic = "ar-libraries"
+
+[[term]]
+abbr = "Inducement"
+meaning = "Driver inducement"
+explain = "Legally required warnings and limits when the SCR system or its reagent is not working."
+topic = "ecu-asw-exhaust-aftertreatment"
+
+[[term]]
+abbr = "IOC"
+meaning = "Inter-OS-Application Communicator"
+explain = "OS service that passes data between OS applications, also across cores."
+topic = "rtaos"
+
+[[term]]
+abbr = "IoHwAb"
+meaning = "IO Hardware Abstraction"
+explain = "Layer that offers ECU signals to components independent of the microcontroller pins."
+topic = "ar-io-hardware-abstraction-and-cdd"
+
+[[term]]
+abbr = "IpduM"
+meaning = "I-PDU Multiplexer"
+explain = "Puts different signal layouts into one PDU, selected by a selector field."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "ISR"
+meaning = "Interrupt Service Routine"
+explain = "Function run by an interrupt; in AUTOSAR OS category 1 (no OS calls) or category 2."
+topic = "interrupts"
+
+[[term]]
+abbr = "KeyM"
+meaning = "Key Manager"
+explain = "Manages keys and certificates for the crypto stack."
+topic = "ar-crypto-stack"
+
+[[term]]
+abbr = "LdCom"
+meaning = "Large Data Communication"
+explain = "Passes large or dynamic-length data without the signal packing of Com."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "LIN"
+meaning = "Local Interconnect Network"
+explain = "Low-cost single-wire master/slave bus for sensors and actuators."
+topic = "lin"
+
+[[term]]
+abbr = "Link-time"
+meaning = "Link-time configuration"
+explain = "Configuration in constants resolved when linking."
+topic = "ar-bsw-general"
+
+[[term]]
+abbr = "Linker file"
+meaning = "Linker command file"
+explain = "Script that tells the linker which sections go to which memory regions."
+topic = "compilers-gcc"
+
+[[term]]
+abbr = "Map file"
+meaning = "Linker map file"
+explain = "Report of where the linker placed every section and symbol."
+topic = "compilers-gcc"
+
+[[term]]
+abbr = "MCAL"
+meaning = "Microcontroller Abstraction Layer"
+explain = "Lowest BSW layer: drivers with a standard API over the microcontroller's peripherals."
+topic = "ar-mcal"
+
+[[term]]
+abbr = "Mcu"
+meaning = "Microcontroller Unit driver"
+explain = "Initialises clocks, PLL and RAM sections, and reports reset reasons."
+topic = "clock-management"
+
+[[term]]
+abbr = "MemIf"
+meaning = "Memory Abstraction Interface"
+explain = "Routes NvM requests to Fee or Ea."
+topic = "ar-memory-stack"
+
+[[term]]
+abbr = "MemMap"
+meaning = "Memory Mapping"
+explain = "Header mechanism that places code and data in sections by start/stop macros."
+topic = "ar-bsw-general"
+
+[[term]]
+abbr = "Mfl"
+meaning = "Mathematical Floating-point Library"
+explain = "AUTOSAR floating-point math functions."
+topic = "ar-libraries"
+
+[[term]]
+abbr = "Mfx"
+meaning = "Mathematical Fixed-point Library"
+explain = "AUTOSAR fixed-point math functions with saturation."
+topic = "ar-libraries"
+
+[[term]]
+abbr = "MISRA C"
+meaning = "MISRA C coding guidelines"
+explain = "Rules for a safer subset of C used in automotive software."
+topic = "standards-and-certifications"
+
+[[term]]
+abbr = "MPU"
+meaning = "Memory Protection Unit"
+explain = "Hardware that restricts which memory each software partition may access."
+topic = "computer-architecture"
+
+[[term]]
+abbr = "NM"
+meaning = "Network Management"
+explain = "Coordinated sleep and wake-up of the nodes of a network."
+topic = "can"
+
+[[term]]
+abbr = "NvM"
+meaning = "NVRAM Manager"
+explain = "Manages non-volatile data blocks: read at startup, write at shutdown or on request."
+topic = "ar-memory-stack"
+
+[[term]]
+abbr = "OBD"
+meaning = "On-Board Diagnostics"
+explain = "Legally required emission-related diagnostics and their tester services."
+topic = "uds-and-obd"
+
+[[term]]
+abbr = "OS-Application"
+meaning = "OS Application"
+explain = "Group of tasks, ISRs and other OS objects that share a memory partition and trust level."
+topic = "rtaos"
+
+[[term]]
+abbr = "OSEK"
+meaning = "Open Systems and their Interfaces for the Electronics in Motor Vehicles"
+explain = "Automotive OS standard on which AUTOSAR OS is based."
+topic = "rtaos"
+
+[[term]]
+abbr = "Overlay RAM"
+meaning = "Overlay RAM"
+explain = "RAM that replaces flash pages at the same address so calibration can change data at run time."
+topic = "ecu-bsw-calibration-and-measurement"
+
+[[term]]
+abbr = "PDU"
+meaning = "Protocol Data Unit"
+explain = "Data unit passed between layers of the communication stack."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "PduR"
+meaning = "PDU Router"
+explain = "Routes PDUs between communication modules by static routing paths."
+topic = "ar-communication-stack"
+
+[[term]]
+abbr = "PLL"
+meaning = "Phase-Locked Loop"
+explain = "Clock multiplier that derives the system clock from an oscillator."
+topic = "clock-management"
+
+[[term]]
+abbr = "Port"
+meaning = "Port driver"
+explain = "Configures pin mode, direction and electrical properties at startup."
+topic = "gpio"
+
+[[term]]
+abbr = "Post-build"
+meaning = "Post-build configuration"
+explain = "Configuration that can be changed after linking, by a separate data set."
+topic = "ar-bsw-general"
+
+[[term]]
+abbr = "Pre-compile"
+meaning = "Pre-compile configuration"
+explain = "Configuration resolved by the C preprocessor at compile time."
+topic = "ar-bsw-general"
+
+[[term]]
+abbr = "Process"
+meaning = "Process (legacy)"
+explain = "A function without arguments called in a raster; wrapped as a runnable in the reference package."
+topic = "ecu-rte-and-legacy-processes"
+
+[[term]]
+abbr = "PWM"
+meaning = "Pulse-Width Modulation"
+explain = "Square signal whose duty cycle controls power delivered to an actuator."
+topic = "pwm"
+
+[[term]]
+abbr = "Raster"
+meaning = "Time raster"
+explain = "Fixed period at which a group of processes runs, such as 10 ms or 100 ms."
+topic = "rtos-basics"
+
+[[term]]
+abbr = "Resource"
+meaning = "Resource"
+explain = "OS object that implements priority ceiling for mutual exclusion."
+topic = "rtaos"
+
+[[term]]
+abbr = "RTE"
+meaning = "Runtime Environment"
+explain = "Generated layer that implements the virtual functional bus on one ECU."
+topic = "ar-rte"
+
+[[term]]
+abbr = "Runnable"
+meaning = "Runnable entity"
+explain = "Function of a software component that the RTE calls on an event."
+topic = "ar-software-components-and-vfb"
+
+[[term]]
+abbr = "Schedule table"
+meaning = "Schedule table"
+explain = "OS object that activates tasks and sets events at fixed offsets on a counter."
+topic = "rtaos"
+
+[[term]]
+abbr = "SchM"
+meaning = "BSW Scheduler"
+explain = "Part of the RTE that calls BSW main functions and provides exclusive areas."
+topic = "ar-rte"
+
+[[term]]
+abbr = "SCR"
+meaning = "Selective Catalytic Reduction"
+explain = "After-treatment that reduces NOx with ammonia from injected urea solution."
+topic = "ecu-asw-exhaust-aftertreatment"
+
+[[term]]
+abbr = "SecOC"
+meaning = "Secure Onboard Communication"
+explain = "Adds a MAC and freshness value to PDUs to authenticate them."
+topic = "ar-crypto-stack"
+
+[[term]]
+abbr = "SENT"
+meaning = "Single Edge Nibble Transmission"
+explain = "SAE J2716 one-wire digital sensor protocol."
+topic = "sent"
+
+[[term]]
+abbr = "SIL"
+meaning = "Software-in-the-Loop"
+explain = "Running the ECU software on a PC against a simulated environment."
+topic = "sil-hil-testing"
+
+[[term]]
+abbr = "Spi"
+meaning = "SPI Handler/Driver"
+explain = "Transfers data over SPI in channels, jobs and sequences."
+topic = "spi"
+
+[[term]]
+abbr = "Spinlock"
+meaning = "Spinlock"
+explain = "Busy-wait lock for mutual exclusion between cores."
+topic = "rtaos"
+
+[[term]]
+abbr = "SWC"
+meaning = "Software Component"
+explain = "Application unit with ports and runnables, described in ARXML."
+topic = "ar-software-components-and-vfb"
+
+[[term]]
+abbr = "SWS"
+meaning = "Software Specification"
+explain = "AUTOSAR document that specifies a module's behaviour and API."
+topic = "ar-layered-architecture"
+
+[[term]]
+abbr = "TCM"
+meaning = "Tightly Coupled Memory"
+explain = "Fast memory local to a core, accessed without the cache."
+topic = "computer-architecture"
+
+[[term]]
+abbr = "Terminal 15"
+meaning = "Ignition switch signal"
+explain = "Signal that is on while the ignition key or start button is on."
+topic = "power-management"
+
+[[term]]
+abbr = "TPS"
+meaning = "Template Specification"
+explain = "AUTOSAR document that specifies a meta-model template."
+topic = "ar-methodology-and-templates"
+
+[[term]]
+abbr = "UDS"
+meaning = "Unified Diagnostic Services"
+explain = "ISO 14229 diagnostic protocol: sessions, security access, read/write data, DTCs, flashing."
+topic = "uds-and-obd"
+
+[[term]]
+abbr = "V-model"
+meaning = "V-model"
+explain = "Development model pairing each design level with a test level."
+topic = "v-model"
+
+[[term]]
+abbr = "VFB"
+meaning = "Virtual Functional Bus"
+explain = "Abstract view where components communicate through ports, independent of ECUs."
+topic = "ar-software-components-and-vfb"
+
+[[term]]
+abbr = "WdgIf"
+meaning = "Watchdog Interface"
+explain = "Routes watchdog requests to the right watchdog driver."
+topic = "ar-watchdog-stack"
+
+[[term]]
+abbr = "WdgM"
+meaning = "Watchdog Manager"
+explain = "Supervises alive, deadline and logical program flow and triggers the watchdog only when all is well."
+topic = "ar-watchdog-stack"
+
+[[term]]
+abbr = "XCP"
+meaning = "Universal Measurement and Calibration Protocol"
+explain = "ASAM protocol to read and write ECU memory and stream measurement data."
+topic = "xcp"

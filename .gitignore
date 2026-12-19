@@ -1,0 +1,12 @@
+# company files and local settings never go into the repo
+/*.xlsx
+/*.xlsm
+/*.pdf
+privacy.toml
+local.toml
+
+# build output
+site/src/
+site/book/
+tools/kb/target/
+node_modules/
