@@ -441,6 +441,38 @@ fn note_warnings() {
 }
 
 #[test]
+fn diagrams_and_images() {
+    let dir = fixture();
+    let note = format!("{MAKE}/01_learning/01_dependency_driven_builds.md");
+    let assets = format!("{MAKE}/01_learning/assets");
+    let diagram = format!("```mermaid\nflowchart LR\n{}```", "  a --> b\n".repeat(20));
+    let images = "![The build graph](assets/01_dependency_driven_builds-graph.svg)\n\n\
+                  <img src=\"assets/01_dependency_driven_builds-gone.svg\" alt=\"Missing\">\n\n\
+                  ![Badly named](assets/graph.png)\n\n![Elsewhere](../03_resources/figure.png)\n\n\
+                  `![in code](nowhere.png)` is code.\n";
+    edit(&dir, &note, "Ninja does the same.", &format!("Ninja does the same.\n\n{diagram}\n\n{images}"));
+    dir.write(
+        &format!("{assets}/01_dependency_driven_builds-graph.svg"),
+        "<svg xmlns=\"http://www.w3.org/2000/svg\"><text>Secretco</text></svg>\n",
+    );
+    dir.write(&format!("{assets}/graph.png"), &"x".repeat(2 * 1024 * 1024 + 1));
+    dir.write(&format!("{assets}/notes.txt"), "not an image\n");
+    dir.write("privacy.toml", "names = [\"Secretco\"]\n");
+    let report = run(&dir);
+    let text = dump(&report);
+    assert!(!text.contains("a code block of"), "a Mermaid diagram may be long: {text}");
+    assert!(!text.contains("so kb skips it"), "assets/ is a folder of 01_learning: {text}");
+    assert_error(&report, &note, "image assets/01_dependency_driven_builds-gone.svg does not exist");
+    assert_warning(&report, &note, "image assets/graph.png: name it assets/01_dependency_driven_builds-<name>.svg");
+    assert_error(&report, &note, "image ../03_resources/figure.png: a note's images are its own files in 01_learning/assets/");
+    assert_warning(&report, &format!("{assets}/graph.png"), "larger than 2 MB");
+    assert_warning(&report, &format!("{assets}/notes.txt"), "not an image kb build copies");
+    assert_error(&report, &format!("{assets}/01_dependency_driven_builds-graph.svg"), "contains \"S…\" (8 characters)");
+    assert!(!text.contains("nowhere.png") && !text.contains("Secretco"), "{text}");
+    assert_eq!(report.errors(), 3, "{text}");
+}
+
+#[test]
 fn text_must_be_nfc() {
     let dir = fixture();
     let readme = format!("{MAKE}/README.md");

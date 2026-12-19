@@ -22,6 +22,8 @@ pub const LEARNING_DIR: &str = "01_learning";
 pub const EXAMPLE_DIR: &str = "02_example";
 pub const RESOURCES_DIR: &str = "03_resources";
 pub const PRACTICE_DIR: &str = "04_practice";
+/// Images of the notes, inside `01_learning/`: `assets/<NN_stem>-<name>.svg`.
+pub const ASSETS_DIR: &str = "assets";
 /// The folders of a topic, besides the topics nested in it.
 pub const TOPIC_DIRS: [&str; 4] = [LEARNING_DIR, EXAMPLE_DIR, RESOURCES_DIR, PRACTICE_DIR];
 
@@ -233,6 +235,8 @@ fn files_in(root: &Path, dir: &str, extension: &str, report: &mut Report) -> Vec
         match stem {
             Some(stem) if entry.path().is_file() => found.push((stem.to_string(), format!("{dir}/{name}"))),
             _ if name.starts_with('.') => {}
+            // The notes' images: checked with the notes.
+            _ if name == ASSETS_DIR && dir.ends_with(LEARNING_DIR) && entry.path().is_dir() => {}
             _ => report.warning(format!("{dir}/{name}"), format!("not a .{extension} file, so kb skips it")),
         }
     }

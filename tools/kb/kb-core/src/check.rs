@@ -40,6 +40,11 @@ pub const NOTE_WORD_LIMIT: usize = 1500;
 pub const FENCE_LINE_LIMIT: usize = 15;
 /// Glossary cards are practised as a unit of their own.
 pub const GLOSSARY_UNIT: &str = "glossary";
+/// An image of a note above this size is a warning: animated SVG or a
+/// smaller picture loads faster.
+pub const ASSET_SIZE_LIMIT: u64 = 2 * 1024 * 1024;
+/// The kinds of image a note may embed.
+pub const ASSET_TYPES: [&str; 3] = ["svg", "png", "gif"];
 
 /// Option texts that are not allowed in an MCQ (compared case-free, as whole words).
 const BANNED_OPTIONS: &[&str] = &["all of the above", "none of the above", "all of these", "none of these"];
@@ -54,6 +59,8 @@ static PACKAGE_STEM: LazyLock<Regex> = LazyLock::new(|| regex(r"^\d{2}_([A-Za-z0
 static RELEASE: LazyLock<Regex> = LazyLock::new(|| regex(r"^R[0-9]+([.-][0-9]+)*$"));
 static SPEC_REF: LazyLock<Regex> = LazyLock::new(|| regex(r"^(R[0-9]+(?:[.-][0-9]+)*):([A-Za-z0-9_]+)$"));
 static HTML_COMMENT: LazyLock<Regex> = LazyLock::new(|| regex(r"(?s)<!--.*?-->"));
+/// An image in Markdown, `![alt](target)`, or in HTML, `<img src="target">`.
+static IMAGE: LazyLock<Regex> = LazyLock::new(|| regex(r#"!\[[^\]]*\]\(\s*<?([^)\s>]*)|<img\b[^>]*?\bsrc\s*=\s*"([^"]*)""#));
 static DOCUMENT: LazyLock<Regex> = LazyLock::new(|| regex(r"^[A-Za-z0-9_]+$"));
 
 /// The glossary card id of a term: `glossary-<abbr in kebab case>`.
@@ -497,6 +504,7 @@ fn check_topic(context: &Context, topic: &TopicDir, ids: &mut HashMap<String, St
             Some(id) => check_practice(context, topic, id, doc, ids, report),
         }
     }
+    check_assets(context, topic, report);
     for note in &topic.notes {
         let retired = note.meta.as_ref().is_some_and(|meta| meta.status == NoteStatus::Retired);
         if !retired && !topic.practice.iter().any(|doc| doc.stem == note.stem) {
@@ -525,6 +533,7 @@ fn check_note(context: &Context, topic: &TopicDir, note: &Note, ids: &mut HashMa
     }
     let meta = note.meta.as_ref()?;
     check_headings(note, meta.kind == NoteKind::Package, &meta.title, report);
+    check_images(context, topic, note, report);
     let expected = note_id(topic.id(), &note.stem);
     if meta.id != expected {
         report.error(path, format!("id must be {expected} (topic id, -n-, file name in kebab case)"));
@@ -567,6 +576,73 @@ fn check_note(context: &Context, topic: &TopicDir, note: &Note, ids: &mut HashMa
         report.warning(path, "a reviewed note has no Summary Section yet: write it from memory after practising");
     }
     Some(meta.id.clone())
+}
+
+/// The images of a note: each one a file of `01_learning/assets/` beside
+/// it, named `<NN_stem>-<name>.svg` (or .png, .gif). Images on the web are
+/// not used: what the notes show is kept in the repo.
+fn check_images(context: &Context, topic: &TopicDir, note: &Note, report: &mut Report) {
+    let prose = text::strip_code(&note.body);
+    for (index, line) in prose.lines().enumerate() {
+        let number = note.body_line + index;
+        // Code spans show text, not images.
+        let line: String = line.split('`').step_by(2).collect::<Vec<_>>().join(" ");
+        for caps in IMAGE.captures_iter(&line) {
+            let Some(target) = caps.get(1).or_else(|| caps.get(2)).map(|target| target.as_str()) else { continue };
+            let file = target.split(['#', '?']).next().unwrap_or_default();
+            let file = file.strip_prefix("./").unwrap_or(file);
+            let Some(name) = file.strip_prefix(&format!("{}/", repo::ASSETS_DIR)).filter(|name| !name.contains('/') && !name.is_empty())
+            else {
+                report.error(
+                    &note.path,
+                    format!(
+                        "line {number}: image {target}: a note's images are its own files in {}/{}/, written assets/{}-<name>.svg",
+                        repo::LEARNING_DIR,
+                        repo::ASSETS_DIR,
+                        note.stem
+                    ),
+                );
+                continue;
+            };
+            let rel = format!("{}/{}/{}/{name}", topic.meta.path, repo::LEARNING_DIR, repo::ASSETS_DIR);
+            if !exists_exact(&context.repo.root, &rel) {
+                report.error(&note.path, format!("line {number}: image {target} does not exist ({rel})"));
+                continue;
+            }
+            let extension = name.rsplit_once('.').map(|(_, extension)| extension.to_ascii_lowercase()).unwrap_or_default();
+            if !name.starts_with(&format!("{}-", note.stem)) || !ASSET_TYPES.contains(&extension.as_str()) {
+                report
+                    .warning(&note.path, format!("line {number}: image {target}: name it assets/{}-<name>.svg (or .png, .gif)", note.stem));
+            }
+        }
+    }
+}
+
+/// The files of a topic's `01_learning/assets/`: images, not too big.
+fn check_assets(context: &Context, topic: &TopicDir, report: &mut Report) {
+    let dir = format!("{}/{}/{}", topic.meta.path, repo::LEARNING_DIR, repo::ASSETS_DIR);
+    let Ok(entries) = std::fs::read_dir(context.repo.root.join(&dir)) else { return };
+    let mut entries: Vec<_> = entries.filter_map(Result::ok).collect();
+    entries.sort_by_key(|entry| entry.file_name());
+    for entry in entries {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let rel = format!("{dir}/{name}");
+        let Ok(metadata) = entry.metadata() else { continue };
+        if metadata.is_dir() {
+            report.error(&rel, "assets/ holds image files only, no folders");
+            continue;
+        }
+        let extension = name.rsplit_once('.').map(|(_, extension)| extension.to_ascii_lowercase()).unwrap_or_default();
+        if !name.starts_with('.') && !ASSET_TYPES.contains(&extension.as_str()) {
+            report.warning(&rel, format!("not an image kb build copies ({})", ASSET_TYPES.join(", ")));
+        }
+        if metadata.len() > ASSET_SIZE_LIMIT {
+            report.warning(
+                &rel,
+                format!("{:.1} MB, larger than 2 MB: make it smaller, or draw it as SVG", metadata.len() as f64 / 1_048_576.0),
+            );
+        }
+    }
 }
 
 /// The fixed headings of a Cornell note: `# Cornell Notes`, `## Topic: <title>`,
@@ -896,7 +972,8 @@ fn check_files(repo: &Repo, report: &mut Report) {
         }
         let in_area = path.as_bytes().get(..3).is_some_and(|start| start[..2].iter().all(u8::is_ascii_digit) && start[2] == b'_');
         if markdown && in_area {
-            for fence in text::fences(&raw) {
+            // Mermaid diagrams may be long; they are scanned like any text above.
+            for fence in text::fences(&raw).into_iter().filter(|fence| !fence.mermaid) {
                 if fence.lines > FENCE_LINE_LIMIT {
                     report.warning(
                         &path,
@@ -912,7 +989,7 @@ fn check_files(repo: &Repo, report: &mut Report) {
 }
 
 /// A forbidden word as it may be shown in a log: its first letter and length.
-fn redacted(word: &str) -> String {
+pub fn redacted(word: &str) -> String {
     let first: String = word.chars().take(1).collect();
     format!("\"{first}…\" ({} characters)", word.chars().count())
 }

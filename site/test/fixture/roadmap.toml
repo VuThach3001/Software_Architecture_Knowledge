@@ -1,0 +1,68 @@
+# A tiny repo for the site tests (site/test/README.md).
+[site]
+title = "Knowledge test site"
+spec_release = "R19-11"
+spec_fallback = "R4.2.2"
+
+[[zone]]
+id = "software"
+title = "Software"
+
+[[zone]]
+id = "advanced"
+title = "Advanced Topics"
+
+[[folder]]
+path = "02_Software"
+title = "Software"
+
+[[folder]]
+path = "02_Software/05_Build-System"
+title = "Build System"
+
+[[folder]]
+path = "05_Advanced-Topics"
+title = "Advanced Topics"
+
+[[folder]]
+path = "05_Advanced-Topics/03_ECU-Software-Architecture"
+title = "ECU Software Architecture"
+
+[[folder]]
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas"
+title = "Package Atlas"
+
+[[topic]]
+id = "make-cmake"
+path = "02_Software/05_Build-System/02_Make-CMake"
+title = "Make / CMake"
+group = "Build System"
+zone = "software"
+priority = "required"
+link = true
+added = false
+planned = ["01_dependency_driven_builds", "02_generated_file_lists", "03_toolchain_files"]
+spec = ["R19-11:SWS_BSWGeneral"]
+packages = ["EbOs"]
+
+[[topic]]
+id = "cmake"
+path = "02_Software/05_Build-System/02_Make-CMake/02_Cmake"
+title = "CMake"
+group = "Make / CMake"
+zone = "software"
+priority = "optional"
+link = false
+added = false
+
+[[topic]]
+id = "atlas-system-services"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services"
+title = "System Services"
+group = "Package Atlas"
+zone = "advanced"
+priority = "recommended"
+link = true
+added = true
+planned = ["07_EbOs"]
+packages = ["EbOs"]
