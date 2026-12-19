@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const book = process.argv[2];
+// Resolved, so the root check below also holds for a path written with `/` on Windows.
+const book = path.resolve(process.argv[2]);
 const pages = [];
 (function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
