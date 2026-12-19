@@ -280,7 +280,8 @@ mod tests {
     fn secret_patterns() {
         let token = format!("ghp_{}", "a1B2".repeat(9));
         assert_eq!(secrets(&format!("x\nkey = \"{token}\"\n")), [(2, "a GitHub token")]);
-        assert_eq!(secrets("-----BEGIN OPENSSH PRIVATE KEY-----"), [(1, "a private key")]);
+        let key = format!("-----BEGIN OPENSSH {}-----", "PRIVATE KEY");
+        assert_eq!(secrets(&key), [(1, "a private key")]);
         let jwt = format!("eyJ{}.eyJ{}.{}", "a".repeat(12), "b".repeat(12), "c".repeat(12));
         assert_eq!(secrets(&jwt), [(1, "a JSON Web Token")]);
         assert!(secrets("ghp_short and AKIA in prose").is_empty());
