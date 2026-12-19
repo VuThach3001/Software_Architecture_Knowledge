@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Post-build chain of the reference package: from the linked ELF to the deliverables</title>
+<desc id="dsc">Ten numbered boxes in two lanes after the absolute link. Hex lane: hex generation with a cross-check, a calibration check of the hex against the A2L, and the hex merge that adds boot, HSM and common-base pieces and writes block checksums. A2L lane: A2L parts from the RTE measurement and calibration support data, address calculation from the ELF, the A2L merge, the A2L extension and the hooks preparation. Both lanes end in the write-back to _bin/swb. Dashed boxes after the build: signing, which happens outside the build, and the resource models. Each box lights up in build order; a timeline below shows each post-link action to scale, about 9.8 minutes in total, most of it the hooks preparation.</desc>
+<style>
+text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
+.t { font-size: 11.5px; font-weight: 700; } .d { font-size: 10.5px; fill: #444; } .h { font-size: 16px; font-weight: 700; } .cap { font-size: 11px; fill: #555; } .lane { font-size: 11px; font-weight: 700; fill: #777; }
+.box { fill: #f7f7f7; stroke: #8a8a8a; stroke-width: 1.5; } .hexl { fill: #eef6ff; stroke: #4a7fb5; } .a2ll { fill: #f3eeff; stroke: #7d68b8; } .out { fill: #eaf7ea; stroke: #4a9a4a; }
+.hl { fill: #ffe08a; stroke: #c77700; stroke-width: 3; opacity: 0; } .shl { fill: #f0a500; opacity: 0; }
+.ext { fill: #fafafa; stroke: #999; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#ah); } .dash { stroke-dasharray: 5 4; }
+.seg { stroke: #fff; stroke-width: 1; } .sh { fill: #9cc3e8; } .sa { fill: #c9bdf0; } .sm { fill: #b9dfb9; }
+@keyframes blink { 0%, 8.99% { opacity: 1; } 9.09%, 100% { opacity: 0; } }
+.k0 { animation: blink 14.3s linear 0.0s infinite; }
+.k1 { animation: blink 14.3s linear 1.3s infinite; }
+.k2 { animation: blink 14.3s linear 2.6s infinite; }
+.k3 { animation: blink 14.3s linear 3.9s infinite; }
+.k4 { animation: blink 14.3s linear 5.2s infinite; }
+.k5 { animation: blink 14.3s linear 6.5s infinite; }
+.k6 { animation: blink 14.3s linear 7.8s infinite; }
+.k7 { animation: blink 14.3s linear 9.1s infinite; }
+.k8 { animation: blink 14.3s linear 10.4s infinite; }
+.k9 { animation: blink 14.3s linear 11.7s infinite; }
+@media (prefers-reduced-motion: reduce) { .hl, .shl { animation: none !important; opacity: 0; } }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+<rect x="0" y="0" width="980" height="500" fill="#ffffff"/>
+<text class="h" x="22" y="30">After the link: from ELF to flashable, described deliverables</text>
+<text class="cap" x="22" y="49">Numbers give the build order; boxes light up in that order (1.3 s each). Blue: hex lane. Purple: A2L lane. Green: deliverables.</text>
+<text class="lane" x="160" y="88">HEX LANE</text><text class="lane" x="160" y="304">A2L LANE</text>
+<g><rect class="box " x="22" y="161" width="124" height="62" rx="8"/><rect class="hl k0" x="22" y="161" width="124" height="62" rx="8"/><text class="t" x="30" y="180">1  Absolute link</text><text class="d" x="30" y="198">ELF and map</text><text class="d" x="30" y="213">(compiler topic)</text></g>
+<g><rect class="box hexl" x="160" y="96" width="124" height="62" rx="8"/><rect class="hl k1" x="160" y="96" width="124" height="62" rx="8"/><text class="t" x="168" y="115">2  Hex + check</text><text class="d" x="168" y="133">two converters,</text><text class="d" x="168" y="148">content compared</text></g>
+<g><rect class="box a2ll" x="160" y="226" width="124" height="62" rx="8"/><rect class="hl k2" x="160" y="226" width="124" height="62" rx="8"/><text class="t" x="168" y="245">3  A2L parts</text><text class="d" x="168" y="263">from RTE MC data</text><text class="d" x="168" y="278">to A2L fragment</text></g>
+<g><rect class="box a2ll" x="298" y="226" width="124" height="62" rx="8"/><rect class="hl k3" x="298" y="226" width="124" height="62" rx="8"/><text class="t" x="306" y="245">4  Addresses</text><text class="d" x="306" y="263">ELF + DWARF:</text><text class="d" x="306" y="278">1.08 M elements</text></g>
+<g><rect class="box a2ll" x="436" y="226" width="124" height="62" rx="8"/><rect class="hl k4" x="436" y="226" width="124" height="62" rx="8"/><text class="t" x="444" y="245">5  A2L merge</text><text class="d" x="444" y="263">template, parts,</text><text class="d" x="444" y="278">customer snippets</text></g>
+<g><rect class="box a2ll" x="574" y="226" width="124" height="62" rx="8"/><rect class="hl k5" x="574" y="226" width="124" height="62" rx="8"/><text class="t" x="582" y="245">6  A2L extension</text><text class="d" x="582" y="263">+2 constants,</text><text class="d" x="582" y="278">-4,748, +101 groups</text></g>
+<g><rect class="box hexl" x="436" y="96" width="124" height="62" rx="8"/><rect class="hl k6" x="436" y="96" width="124" height="62" rx="8"/><text class="t" x="444" y="115">7  Cal. check</text><text class="d" x="444" y="133">hex vs A2L limits</text><text class="d" x="444" y="148">and axis order</text></g>
+<g><rect class="box hexl" x="574" y="96" width="124" height="62" rx="8"/><rect class="hl k7" x="574" y="96" width="124" height="62" rx="8"/><text class="t" x="582" y="115">8  Hex merge</text><text class="d" x="582" y="133">10 inputs, 14 blocks</text><text class="d" x="582" y="148">checksums written</text></g>
+<g><rect class="box a2ll" x="712" y="226" width="124" height="62" rx="8"/><rect class="hl k8" x="712" y="226" width="124" height="62" rx="8"/><text class="t" x="720" y="245">9  Hooks prep</text><text class="d" x="720" y="263">hookable objects,</text><text class="d" x="720" y="278">encrypted A2L block</text></g>
+<g><rect class="box out" x="850" y="161" width="124" height="62" rx="8"/><rect class="hl k9" x="850" y="161" width="124" height="62" rx="8"/><text class="t" x="858" y="180">10  Write back</text><text class="d" x="858" y="198">_bin/swb: hex,</text><text class="d" x="858" y="213">A2L, ELF, map</text></g>
+<path class="arrow" d="M146,192 L153,192 L153,127 L158,127"/>
+<path class="arrow" d="M146,192 L153,192 L153,257 L158,257"/>
+<path class="arrow" d="M284,257 L296,257"/>
+<path class="arrow" d="M422,257 L434,257"/>
+<path class="arrow" d="M560,257 L572,257"/>
+<path class="arrow" d="M698,257 L710,257"/>
+<path class="arrow" d="M284,127 L434,127"/>
+<path class="arrow" d="M560,127 L572,127"/>
+<path class="arrow dash" d="M594,226 L594,194 L536,194 L536,160"/>
+<text class="d" x="540" y="188">internal A2L</text>
+<path class="arrow" d="M698,127 L762,127 L762,192 L848,192"/>
+<path class="arrow" d="M836,257 L842,257 L842,192 L848,192"/>
+<path class="arrow dash" d="M686,158 L686,204 L736,204 L736,224"/>
+<text class="d" x="744" y="221">final hex</text>
+<rect class="ext" x="22" y="322" width="300" height="44" rx="8"/><text class="t" x="32" y="340">After the build: signing, outside the workspace</text><text class="d" x="32" y="356">signature and certificate fields still hold placeholders</text>
+<rect class="ext" x="340" y="322" width="320" height="44" rx="8"/><text class="t" x="350" y="340">After the build: resource models</text><text class="d" x="350" y="356">ELF to timing model; memory, OS and NV resource model</text>
+<text class="t" x="22" y="396">Post-link actions to scale (wall clock, about 9.8 min starting 14:58:01)</text>
+<rect class="seg sh" x="22.0" y="404" width="8.9" height="22"/><rect class="shl k1" x="22.0" y="404" width="8.9" height="22"/>
+<rect class="seg sa" x="30.9" y="404" width="32.6" height="22"/><rect class="shl k2" x="30.9" y="404" width="32.6" height="22"/>
+<text class="d" x="34.9" y="419">3</text>
+<rect class="seg sa" x="63.6" y="404" width="20.7" height="22"/><rect class="shl k3" x="63.6" y="404" width="20.7" height="22"/>
+<rect class="seg sa" x="84.3" y="404" width="102.4" height="22"/><rect class="shl k4" x="84.3" y="404" width="102.4" height="22"/>
+<text class="d" x="88.3" y="419">5</text>
+<rect class="seg sa" x="186.7" y="404" width="60.0" height="22"/><rect class="shl k5" x="186.7" y="404" width="60.0" height="22"/>
+<text class="d" x="190.7" y="419">6</text>
+<rect class="seg sh" x="246.7" y="404" width="91.1" height="22"/><rect class="shl k6" x="246.7" y="404" width="91.1" height="22"/>
+<text class="d" x="250.7" y="419">7</text>
+<rect class="seg sh" x="337.8" y="404" width="15.4" height="22"/><rect class="shl k7" x="337.8" y="404" width="15.4" height="22"/>
+<rect class="seg sa" x="353.2" y="404" width="551.0" height="22"/><rect class="shl k8" x="353.2" y="404" width="551.0" height="22"/>
+<text class="d" x="357.2" y="419">9</text>
+<rect class="seg sm" x="904.2" y="404" width="53.8" height="22"/><rect class="shl k9" x="904.2" y="404" width="53.8" height="22"/>
+<text class="d" x="908.2" y="419">10</text>
+<text class="d" x="22" y="444">Steps 2 to 8 (hex, A2L parts, addresses, merge, extension in two runs, calibration check, hex merge) take about 3.8 min together.</text>
+<text class="d" x="22" y="460">Step 9, the hooks preparation, takes 5 min 46 s; step 10, the write-back, 34 s. Times from the build performance log.</text>
+<text class="d" x="22" y="484">As a still picture: follow the numbers; the two lanes meet only at the calibration check, the hooks preparation and the write-back.</text>
+</svg>

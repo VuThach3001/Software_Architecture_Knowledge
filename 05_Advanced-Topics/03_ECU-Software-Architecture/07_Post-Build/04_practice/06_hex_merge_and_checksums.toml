@@ -1,0 +1,95 @@
+note = "ecu-post-build-n-06-hex-merge-and-checksums"
+
+[[item]]
+id = "ecu-post-build-q-0041"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does a hex merge fill the gaps inside a block with a defined value?"
+options = ["So the block checksum does not depend on the flasher", "So the image becomes smaller on the flash", "So the debugger can show the gaps as code", "So the A2L can describe the gaps as data"]
+answer = 0
+explanation = "A checksum covers every byte of the block; a gap left to the flasher could read differently, so the boot check would not be reproducible."
+
+[[item]]
+id = "ecu-post-build-q-0042"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which of these is NOT an input of the reference package's hex merge?"
+options = ["The A2L without hooks", "The boot-control epilogue hex", "The HSM firmware hex", "The common-base block hex"]
+answer = 0
+explanation = "The merge reads ten hex files (project, common base, HSM, seven boot pieces), plus the ADX and core exports; it does not read an A2L."
+
+[[item]]
+id = "ecu-post-build-q-0043"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does a block checksum protect against?"
+options = ["Incomplete or corrupted programming", "Deliberate change by an attacker", "A wrong A2L for the image", "Reading the flash with a debugger"]
+answer = 0
+explanation = "Anyone can re-compute a checksum after changing bytes; protection against deliberate change needs a signature."
+
+[[item]]
+id = "ecu-post-build-q-0044"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many blocks does the info block chain of the reference package link?"
+answer = 14
+answer_unit = "blocks"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0045"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Comparing the linker hex with the final hex: how many bytes of the application did the merge change?"
+answer = 573
+answer_unit = "bytes"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0046"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe what `exectarget.hexmod` produces and how the two output hex files differ."
+model_answer = """
+It merges ten Intel HEX inputs (the project hex copied from the linker hex, the common-base block, the HSM
+firmware, seven boot-control pieces) over 28 copy ranges, fills the gaps, links 14 blocks into an info block chain
+with compatibility entries and writes each block's checksum. The result is `_bin/swb/<project>.hex` (16.5 MB of
+data). The cleaned variant in `filegroup/results` is identical except one 16 KiB block blanked and its header and
+trailer fields re-computed; the removed content is kept as `_cleaned_otp.hex`.
+"""
+rubric = [
+  "Ten inputs: project, common base, HSM, boot pieces",
+  "Gap fill over copy ranges",
+  "Info block chain and checksums",
+  "Cleaned variant: one 16 KiB block blanked",
+]
+
+[[item]]
+id = "ecu-post-build-q-0047"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where in each application block does the merge write its fields?"
+back = "Three fields in the block header (22, 4 and 16 bytes, a few hundred bytes after the block start) and two 8-byte fields in the 480-byte trailer at the block end: 573 bytes in 59 runs in total."
+
+[[item]]
+id = "ecu-post-build-q-0048"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Build switch that selects the hex treatment"
+back = "`HEX_TREATMENT = merge_and_clean` in `TOOLCONF/MakeWare/swbuild_config.xml`; the hex tool's XML configurations are generated from `*.XT` templates into `_gen/swb/module/hexmod`."
+
+[[item]]
+id = "ecu-post-build-q-0049"
+type = "card"
+status = "draft"
+part = 1
+prompt = "srec_cat equivalents of merge, fill and checksum"
+back = "Several inputs on one command line (merge), `-fill 0xFF <start> <end>` (gap fill), `-crc32-l-e <address>` (store a CRC-32 little-endian at an address)."

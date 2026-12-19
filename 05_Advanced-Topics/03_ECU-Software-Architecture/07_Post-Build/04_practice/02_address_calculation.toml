@@ -1,0 +1,86 @@
+note = "ecu-post-build-n-02-address-calculation"
+
+[[item]]
+id = "ecu-post-build-q-0009"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which information does the ELF symbol table alone NOT give for address calculation?"
+options = ["Offsets of structure members and bit positions", "Absolute address of a global variable", "Size of a global variable", "Name of a global function"]
+answer = 0
+explanation = "Member offsets, array element sizes and bit fields come from the DWARF type information, not from the symbol table."
+
+[[item]]
+id = "ecu-post-build-q-0010"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which action writes `<project>_adc.adx`?"
+options = ["`asap2.adc.greenhills`", "`asap2.a2lmerge`", "`asap2.ara2lgen`", "`build.link.hexgen`"]
+answer = 0
+explanation = "The address calculator task runs in `asap2.adc.greenhills` on the absolute ELF; `asap2.a2lmerge` then builds the final `<project>.adx`."
+
+[[item]]
+id = "ecu-post-build-q-0011"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A member array of 8 `uint16` starts at offset 0x0C of its root symbol. How many bytes after the root symbol does the last element start?"
+answer = 26
+answer_unit = "bytes from the root"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0012"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The ELF-derived ADX has 1,081,344 elements, the final ADX 1,164,077. How many elements do the mapping, customer and generated ADX files add?"
+answer = 82733
+answer_unit = "elements"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0013"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe how the final ADX of the reference package is built and name the later steps that read it."
+model_answer = """
+`asap2.adc.greenhills` runs the address calculator on the absolute ELF and writes `<project>_adc.adx`
+(1,081,344 elements with label, category, address, size, compilation unit, root offset, array and bit-field data).
+The first part of `asap2.a2lmerge` merges it with the mapping ADX files (RTE part and data stage), 16 extra ADX
+files (one from the customer shared software, 15 generated into `_out`) and the core export list into
+`<project>.adx` (1,164,077 elements, 221,357 with a mapping name). The A2L template, the hex merge, the hooks
+preparation and the resource analysis read it.
+"""
+rubric = [
+  "Address calculator on the absolute ELF",
+  "Merge with mapping and extra ADX files",
+  "Mapping names link A2L names to C symbols",
+  "Readers: A2L template, hex merge, hooks preparation, resource analysis",
+]
+
+[[item]]
+id = "ecu-post-build-q-0014"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why can no A2L address exist before the absolute link?"
+back = "Addresses are assigned by the linker (section placement, ordering, dead-code removal); only the absolute ELF and its map know them."
+
+[[item]]
+id = "ecu-post-build-q-0015"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Fields of an ADX memory element"
+back = "Label name, category (DATA, ARRAY, STRUCTURE, FUNCTION, …), absolute address, size; often compilation unit and folder, root offset; arrays: element count and size; bit fields: bit position and width; functions: stack consumption."
+
+[[item]]
+id = "ecu-post-build-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "An A2L object has no address. Where do you look first?"
+back = "In the final `_gen/swb/module/asap2/<project>.adx`: if its name is missing there, it is a mapping or naming problem. The merge skips elements with a missing address, so they vanish silently."

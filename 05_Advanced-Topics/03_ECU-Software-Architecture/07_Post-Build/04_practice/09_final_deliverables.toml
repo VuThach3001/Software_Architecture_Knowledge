@@ -1,0 +1,84 @@
+note = "ecu-post-build-n-09-final-deliverables"
+
+[[item]]
+id = "ecu-post-build-q-0066"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which A2L of `_bin/swb` is the deliverable for calibration with bypass support?"
+options = ["`<project>.a2l`", "`<project>_no_ehooks.a2l`", "`<project>_internal.a2l`", "`<project>_internal_org.a2l`"]
+answer = 0
+explanation = "`<project>.a2l` is the hooks-prepared final A2L; the others are earlier stages kept for tools and diagnosis."
+
+[[item]]
+id = "ecu-post-build-q-0067"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How does a calibration tool check that an A2L belongs to the software in the ECU?"
+options = ["It compares the A2L's EPK string with the ECU memory at ADDR_EPK", "It compares the A2L file size with the hex file size", "It recomputes the A2L's own CRC on the ECU", "It reads the build date from the ELF"]
+answer = 0
+explanation = "The A2L names an EPK string and its address; the tool reads that address from the ECU and compares."
+
+[[item]]
+id = "ecu-post-build-q-0068"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which action copies the results into `_bin/swb`?"
+options = ["`writeback.write_build_results`", "`writeback.write_results_initializer`", "`exectarget.hexmod`", "`asap2.a2lmerge`"]
+answer = 0
+explanation = "`writeback.write_build_results` copies the results because `WRITE_BACK_ARTIFACTS = y` (34 s); the initialiser before it takes no measurable time."
+
+[[item]]
+id = "ecu-post-build-q-0069"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Post-link actions run from 14:58:01 to 15:07:49. How many seconds is that?"
+answer = 588
+answer_unit = "s"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0070"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Name the three core deliverables of an ECU build, who uses each, and why they must come from the same build."
+model_answer = """
+The flashable image (hex) for the flash tool and bootloader; the A2L for measurement and calibration tools; the ELF
+(with map) for debuggers and analysis tools. The A2L's addresses, layouts and EPK, and the ELF's symbols and debug
+information, describe one specific image; a rebuild moves addresses, so mixing files of different builds gives
+wrong values or a rejected EPK check.
+"""
+rubric = [
+  "Hex for flashing",
+  "A2L for calibration and measurement",
+  "ELF and map for debugging and analysis",
+  "Addresses and EPK tie them to one build",
+]
+
+[[item]]
+id = "ecu-post-build-q-0071"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Contents of `_bin/swb/filegroup`"
+back = "`interfaces/`: ELF, map, relocatable ELF and map, ELF after variable reduction, object list, object linker command file. `results/`: the cleaned checksum hex."
+
+[[item]]
+id = "ecu-post-build-q-0072"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Sizes of the main deliverables"
+back = "Hex 39.7 MB (16.5 MB data), ELF 121.6 MB, final A2L 95.0 MB; `_bin/swb` about 0.56 GB at the top, about 1.4 GB with `filegroup`."
+
+[[item]]
+id = "ecu-post-build-q-0073"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is still missing from `_bin/swb/<project>.hex` before series use?"
+back = "The signature (and certificate): their fields hold placeholders. Signing and packaging happen after the build (to verify)."
