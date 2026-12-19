@@ -1,0 +1,165 @@
+---
+id: ecu-description-formats-n-02-parameter-variable-description
+title: Parameter variable description
+kind: concept
+packages: [AirMod, CmbEst, configuration_output, generated_intermediates, logs]
+sources:
+  spec:
+    - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "5.4.1, 5.5.1, 5.5.2, 5.5.3, 5.5.5" }
+    - { release: R19-11, document: TPS_GenericStructureTemplate, section: "4.5" }
+  code:
+    - { package: AirMod, path: "AirMod/CrCsV_Mon" }
+    - { package: CmbEst, path: "CmbEst/CmbPMdl_InjChartc" }
+    - { package: configuration_output, path: "_out" }
+    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/data" }
+    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/data" }
+    - { package: logs, path: "_log/swb/performanceLog.txt" }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: Parameter variable description
+
+### Cue Column
+- What does a `*_pavast.xml` file describe, and in which XML dialect is it written?
+- Which elements carry a measurement variable, a calibration parameter and a system constant?
+- What do `SW-DATA-DEF-PROPS` say about a data object, and which AUTOSAR class inherited them?
+- Which four data-stage actions read the descriptions, and what do they write?
+- Why is the validation of these files the longest action of the software build?
+- Where do the generated `*_auto_pavala.xml` files come from?
+
+### Notes Section
+
+#### 1. Essence
+Before AUTOSAR, the MSR consortium of German carmakers and suppliers defined XML formats for
+exchanging software descriptions; MSR-SW is the one for software and its data. It describes
+each **data object** — a variable the software measures, a parameter a calibration engineer
+tunes, a constant that selects a variant — together with how to interpret its bits: base
+type, conversion to physical values, unit, limits and memory layout of curves and maps.
+
+AUTOSAR took these properties over almost unchanged. `SwDataDefProps` sits in the meta-model
+package `MSR::DataDictionary`, and TPS_SoftwareComponentTemplate 5.4.1 lists what they express:
+implementation aspects (base type, addressing method), access for the measurement and
+calibration system (`swCalibrationAccess`), semantics (compu method, unit, data constraint) and
+the record layout used for code generation. Compu methods, units, data constraints and record
+layouts follow in 5.5.1, 5.5.2, 5.5.3 and 5.5.5. The same section says these properties feed the
+generation of A2L files. So a parameter/variable description is the *source* of what later
+appears in the A2L ([note 05](05_a2l.md)); the general side is in
+[Measurement and Calibration](../../../../02_Software/19_AUTOSAR/17_Measurement-and-Calibration/README.md).
+
+#### 2. In the Reference Package
+
+```mermaid
+flowchart LR
+    PV["*_pavast.xml<br/>1,555 files in 98 packages"] --> EOS["data.eos<br/>load all descriptions"]
+    AUTO["_out/*_auto_pavala.xml<br/>535 generated"] --> EOS
+    EOS --> VAL["data.msrdatavalidate<br/>15 min, critical path"]
+    EOS --> DD["data.data<br/>data code"]
+    EOS --> A2["data.msra2lgen<br/>A2L parts"]
+    DD --> H[("1,775 &lt;comp&gt;_dat.h")]
+    DD --> C[("one merged data C file")]
+    A2 --> PARTS[("A2L fragments for asap2")]
+```
+*One loader, then three consumers that run side by side: validation, C generation and A2L generation. The validation, not the generation, decides when the next stage may start.*
+
+##### The files
+The workspace holds **1,555 `*_pavast.xml`** files spread over 98 packages, one or more per
+component. Each declares the MSR-SW DTD version 2.2.2 with a vendor extension; the root is
+`MSRSW`. Around them sit 65 `*_confrules.xml` files (rules and templates for descriptions, for
+example `CmbEst/CmbPMdl_InjChartc/…_pavast_tpl_confrules.xml`), 234 `.xt` templates of
+descriptions, and the configuration process's own output: **535 `*_auto_pavala.xml` in `_out`**,
+descriptions of the data that generated modules own.
+
+##### What is inside
+Counting element occurrences over all 1,555 files:
+
+| Element | Count | Meaning |
+|---|---|---|
+| `SW-VARIABLE` | 64,735 | Measurement variable (RAM signal) |
+| `SW-CALPRM` | 12,306 | Calibration parameter (value, curve, map) |
+| `SW-SYSTEMCONST` | 49,746 declared | Constant that selects a variant ([note 04](04_system_constants_and_conditions.md)) |
+| `SW-COMPU-METHOD` | 22,529 | Conversion between stored and physical value |
+| `SW-UNIT` / `SW-DATA-CONSTR` | 5,873 / 7,297 | Unit; limits |
+| `SW-CLASS` / `SW-CLASS-INSTANCE` | 2,375 / 3,981 | Reusable data structures and their instances |
+| `SW-SERVICE` | 19,847 | Library services a component calls |
+| `SW-FEATURE` | 2,388 | The component (function) that owns the description |
+| `SW-SYSCOND` | 128,806 | Condition under which a reference exists |
+
+`CATEGORY` tells the shape: `VALUE` (88,277 uses), `VALUE_BLOCK` (5,646), `CURVE_INDIVIDUAL`
+(3,348), `MAP_INDIVIDUAL` (2,245), `MAP_GROUPED` (970); compu methods are mostly `RAT_FUNC`
+(18,588) or `TAB_VERB` (4,129, value-to-text tables). Each component also lists its feature
+interfaces with category `EXPORT` or `IMPORT` (about 4,580 each): which data it offers to
+others and which it only uses.
+
+Every data object has its `SW-DATA-DEF-PROPS`: references to a base type, compu method, data
+constraint, unit, addressing method, code syntax and — for curves and maps — axis descriptions;
+plus a calibration-access flag. A sample file such as `AirMod/CrCsV_Mon/crcsv_mon_pavast.xml`
+(about 200 KB) shows the pattern: about 150 data-definition blocks, most with base type,
+compu method and data constraint.
+
+##### Who writes them, who reads them
+Function developers write them, mostly through their modelling tools: the companion
+configuration files of the same components name ASCET or MATLAB as their origin (to verify for
+each pavast). In the software build the data stage reads them
+([build stages](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md)):
+
+1. `data.eos` (2.5 min) loads every description into one model.
+2. `data.msrdatavalidate` (15 min) checks references, types and limits — the critical path of
+   the build.
+3. `data.data` (9 min) writes one `<component>_dat.h` per component (**1,775** headers in
+   `_gen/swb/filegroup/includes/data`) and one merged data C file (`_merged_dat.c`, about
+   535,000 lines, 22 MB) with the definitions and initial values of the calibration data.
+4. `data.msra2lgen` (11 min) writes the A2L parts that `asap2` later merges.
+
+> [!TIP]
+> When a calibration parameter is missing from the A2L, look first in the component's
+> `*_pavast.xml` for its `SW-SYSCOND`: a condition that is false for this variant most likely
+> removes the parameter from the data code *and* from the A2L (to verify on one case).
+
+#### 3. Worked Example
+**One temperature variable, from description to tool.** A self-written description in the
+MSR-SW style:
+
+```xml
+<SW-VARIABLE>
+  <SHORT-NAME>Demo_tCoolant</SHORT-NAME>
+  <CATEGORY>VALUE</CATEGORY>
+  <SW-DATA-DEF-PROPS>
+    <SW-BASE-TYPE-REF>sint16</SW-BASE-TYPE-REF>
+    <SW-COMPU-METHOD-REF>Demo_CM_Temp_0p1</SW-COMPU-METHOD-REF>
+    <SW-DATA-CONSTR-REF>Demo_DC_Temp</SW-DATA-CONSTR-REF>
+    <SW-CALIBRATION-ACCESS>READ-ONLY</SW-CALIBRATION-ACCESS>
+  </SW-DATA-DEF-PROPS>
+</SW-VARIABLE>
+```
+
+Read it like this: the C object is a signed 16-bit integer; the compu method (declared
+elsewhere in the file) says one bit is 0.1 °C; the data constraint gives the valid range;
+calibration tools may read but not write it. From this one block, `data.data` emits an
+`extern` declaration in the component's `_dat.h` so that other components can import the
+signal, and `data.msra2lgen` writes a `MEASUREMENT` with the same name, type, conversion and
+limits. The address is still missing; it is filled in after the link. A raw value of 853 is
+then shown as 85.3 °C.
+
+#### 4. Elsewhere
+
+| Need | Reference package | AUTOSAR | Open / public |
+|---|---|---|---|
+| Data object properties | MSR-SW `SW-DATA-DEF-PROPS` | `SwDataDefProps` (SWCT 5.4) | A2L blocks written by hand or by a script |
+| Conversion | `SW-COMPU-METHOD` | `CompuMethod` (SWCT 5.5.1) | A2L `COMPU_METHOD` |
+| Owner of the description | `SW-FEATURE` per component | `SwComponentType` / `BswModuleDescription` | none: one file per module by convention |
+| Vendor extras | vendor DTD extension | special data `SDG` (GST 4.5) | free-form comments |
+
+An open toolchain without MSR-SW can keep one YAML or JSON file per module listing variables
+and parameters with type, scaling and limits, generate the C declarations and the A2L blocks
+from it, and fill addresses from the ELF after the link. What must not be lost is the single
+source: C and A2L generated from the same description cannot disagree.
+
+**Related**
+- General: [Measurement and Calibration](../../../../02_Software/19_AUTOSAR/17_Measurement-and-Calibration/README.md) · [Methodology and Templates](../../../../02_Software/19_AUTOSAR/02_Methodology-and-Templates/README.md)
+- Next steps of the data: [Code Generation](../../05_Code-Generation/README.md) · [A2L](05_a2l.md) · [Address and value exchange files](08_address_and_value_exchange_files.md)
+- This topic: [Component config data and labels](03_component_config_data_and_labels.md) · [System constants and conditions](04_system_constants_and_conditions.md)
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->

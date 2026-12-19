@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Description formats through the build of the reference package</title>
+<desc id="dsc">Three columns: on the left the eight kinds of description files (ARXML configuration, ARXML descriptions, parameter/variable descriptions, component configuration data, system constants and conditions, memory layout inventory, templates and module metadata, address and value exchange files); in the middle the six build stages that read them (configuration process, rtegen, data, link, asap2, exectarget); on the right what each stage produces (configuration code, RTE code and McSupportData, data headers and data code, ELF and map, the A2L, the flashable hex). In six steps of two seconds each, one stage lights up with the files it reads and the product it writes. Dashed arrows show products of earlier stages that later stages read again.</desc>
+<style>
+text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
+.t { font-size: 12.5px; font-weight: 600; }
+.d { font-size: 10.5px; fill: #444; }
+.h { font-size: 16px; font-weight: 700; }
+.col { font-size: 12px; font-weight: 700; fill: #555; letter-spacing: 0.5px; }
+.cap { font-size: 11px; fill: #555; }
+.fb { fill: #e8f1ff; stroke: #6b8fc7; stroke-width: 1.4; }
+.sb { fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.4; }
+.pb { fill: #eaf6ea; stroke: #6aa56a; stroke-width: 1.4; }
+.a { stroke: #9a9a9a; stroke-width: 1.2; fill: none; marker-end: url(#ah); }
+.ad { stroke: #9a9a9a; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; marker-end: url(#ah); }
+.hl { opacity: 0; }
+.hl rect { fill: #ffe08a; fill-opacity: 0.6; stroke: #c77700; stroke-width: 3; }
+.hl path { stroke: #e08a00; stroke-width: 2.6; fill: none; marker-end: url(#ahh); }
+.hl text { font-size: 12px; font-weight: 700; fill: #8a4b00; }
+@keyframes step { 0% { opacity: 1; } 15.5% { opacity: 1; } 16.6% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hl { animation: none !important; opacity: 0 !important; } }
+
+.k0 { animation: step 12.0s linear 0.0s infinite; }
+.k1 { animation: step 12.0s linear 2.0s infinite; }
+.k2 { animation: step 12.0s linear 4.0s infinite; }
+.k3 { animation: step 12.0s linear 6.0s infinite; }
+.k4 { animation: step 12.0s linear 8.0s infinite; }
+.k5 { animation: step 12.0s linear 10.0s infinite; }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker></defs>
+<rect x="0" y="0" width="1000" height="600" fill="#ffffff"/>
+<text class="h" x="20" y="30">Which description feeds which build stage, and what comes out</text>
+<text class="cap" x="20" y="50">One stage lights up every 2 s with the files it reads (left, or a dashed arrow from an earlier product) and what it writes (right).</text>
+<text class="col" x="20" y="80">DESCRIPTION FILES</text><text class="col" x="360" y="80">BUILD STAGE</text><text class="col" x="700" y="80">PRODUCT</text>
+<rect class="fb" x="20" y="92" width="250" height="48" rx="7"/>
+<rect class="fb" x="20" y="152" width="250" height="48" rx="7"/>
+<rect class="fb" x="20" y="212" width="250" height="48" rx="7"/>
+<rect class="fb" x="20" y="272" width="250" height="48" rx="7"/>
+<rect class="fb" x="20" y="332" width="250" height="48" rx="7"/>
+<rect class="fb" x="20" y="392" width="250" height="48" rx="7"/>
+<rect class="fb" x="20" y="452" width="250" height="48" rx="7"/>
+<rect class="fb" x="20" y="512" width="250" height="48" rx="7"/>
+<rect class="sb" x="360" y="92" width="250" height="56" rx="7"/>
+<rect class="sb" x="360" y="172" width="250" height="56" rx="7"/>
+<rect class="sb" x="360" y="252" width="250" height="56" rx="7"/>
+<rect class="sb" x="360" y="332" width="250" height="56" rx="7"/>
+<rect class="sb" x="360" y="412" width="250" height="56" rx="7"/>
+<rect class="sb" x="360" y="492" width="250" height="56" rx="7"/>
+<rect class="pb" x="700" y="92" width="280" height="56" rx="7"/>
+<rect class="pb" x="700" y="172" width="280" height="56" rx="7"/>
+<rect class="pb" x="700" y="252" width="280" height="56" rx="7"/>
+<rect class="pb" x="700" y="332" width="280" height="56" rx="7"/>
+<rect class="pb" x="700" y="412" width="280" height="56" rx="7"/>
+<rect class="pb" x="700" y="492" width="280" height="56" rx="7"/>
+<path class="a" d="M270,116 C320,116 310,120 358,120"/>
+<path class="a" d="M270,476 C320,476 310,120 358,120"/>
+<path class="a" d="M270,356 C320,356 310,120 358,120"/>
+<path class="a" d="M610,120 L698,120"/>
+<path class="a" d="M270,176 C320,176 310,200 358,200"/>
+<path class="a" d="M610,200 L698,200"/>
+<path class="ad" d="M700,130 C655,130 655,190 612,190"/>
+<path class="a" d="M270,236 C320,236 310,280 358,280"/>
+<path class="a" d="M270,296 C320,296 310,280 358,280"/>
+<path class="a" d="M270,356 C320,356 310,280 358,280"/>
+<path class="a" d="M610,280 L698,280"/>
+<path class="a" d="M270,416 C320,416 310,360 358,360"/>
+<path class="a" d="M610,360 L698,360"/>
+<path class="ad" d="M700,290 C655,290 655,350 612,350"/>
+<path class="ad" d="M700,210 C655,210 655,350 612,350"/>
+<path class="a" d="M270,536 C320,536 310,440 358,440"/>
+<path class="a" d="M610,440 L698,440"/>
+<path class="ad" d="M700,210 C655,210 655,430 612,430"/>
+<path class="ad" d="M700,370 C655,370 655,430 612,430"/>
+<path class="ad" d="M700,290 C655,290 655,430 612,430"/>
+<path class="a" d="M270,536 C320,536 310,520 358,520"/>
+<path class="a" d="M610,520 L698,520"/>
+<path class="ad" d="M700,450 C655,450 655,510 612,510"/>
+<path class="ad" d="M700,370 C655,370 655,510 612,510"/>
+<g class="hl k0"><rect x="20" y="92" width="250" height="48" rx="7"/><path d="M270,116 C320,116 310,120 358,120"/><rect x="20" y="452" width="250" height="48" rx="7"/><path d="M270,476 C320,476 310,120 358,120"/><rect x="20" y="332" width="250" height="48" rx="7"/><path d="M270,356 C320,356 310,120 358,120"/><rect x="360" y="92" width="250" height="56" rx="7"/><rect x="700" y="92" width="280" height="56" rx="7"/><path d="M610,120 L698,120"/><text x="360" y="572">Step 1 of 6: Phase 1: configuration</text></g>
+<g class="hl k1"><rect x="20" y="152" width="250" height="48" rx="7"/><path d="M270,176 C320,176 310,200 358,200"/><rect x="700" y="92" width="280" height="56" rx="7"/><path d="M700,130 C655,130 655,190 612,190"/><rect x="360" y="172" width="250" height="56" rx="7"/><rect x="700" y="172" width="280" height="56" rx="7"/><path d="M610,200 L698,200"/><text x="360" y="572">Step 2 of 6: rtegen</text></g>
+<g class="hl k2"><rect x="20" y="212" width="250" height="48" rx="7"/><path d="M270,236 C320,236 310,280 358,280"/><rect x="20" y="272" width="250" height="48" rx="7"/><path d="M270,296 C320,296 310,280 358,280"/><rect x="20" y="332" width="250" height="48" rx="7"/><path d="M270,356 C320,356 310,280 358,280"/><rect x="360" y="252" width="250" height="56" rx="7"/><rect x="700" y="252" width="280" height="56" rx="7"/><path d="M610,280 L698,280"/><text x="360" y="572">Step 3 of 6: data</text></g>
+<g class="hl k3"><rect x="20" y="392" width="250" height="48" rx="7"/><path d="M270,416 C320,416 310,360 358,360"/><rect x="700" y="252" width="280" height="56" rx="7"/><path d="M700,290 C655,290 655,350 612,350"/><rect x="700" y="172" width="280" height="56" rx="7"/><path d="M700,210 C655,210 655,350 612,350"/><rect x="360" y="332" width="250" height="56" rx="7"/><rect x="700" y="332" width="280" height="56" rx="7"/><path d="M610,360 L698,360"/><text x="360" y="572">Step 4 of 6: compile + link</text></g>
+<g class="hl k4"><rect x="20" y="512" width="250" height="48" rx="7"/><path d="M270,536 C320,536 310,440 358,440"/><rect x="700" y="172" width="280" height="56" rx="7"/><path d="M700,210 C655,210 655,430 612,430"/><rect x="700" y="332" width="280" height="56" rx="7"/><path d="M700,370 C655,370 655,430 612,430"/><rect x="700" y="252" width="280" height="56" rx="7"/><path d="M700,290 C655,290 655,430 612,430"/><rect x="360" y="412" width="250" height="56" rx="7"/><rect x="700" y="412" width="280" height="56" rx="7"/><path d="M610,440 L698,440"/><text x="360" y="572">Step 5 of 6: asap2</text></g>
+<g class="hl k5"><rect x="20" y="512" width="250" height="48" rx="7"/><path d="M270,536 C320,536 310,520 358,520"/><rect x="700" y="412" width="280" height="56" rx="7"/><path d="M700,450 C655,450 655,510 612,510"/><rect x="700" y="332" width="280" height="56" rx="7"/><path d="M700,370 C655,370 655,510 612,510"/><rect x="360" y="492" width="250" height="56" rx="7"/><rect x="700" y="492" width="280" height="56" rx="7"/><path d="M610,520 L698,520"/><text x="360" y="572">Step 6 of 6: exectarget</text></g>
+<text class="t" x="30" y="111">ARXML: definitions + values + BAMF</text><text class="d" x="30" y="128">_EcucParamDef_confrules, _EcucValues, .bamf</text><text class="t" x="30" y="171">ARXML: SWCD, BSWMD, EOC, extract</text><text class="d" x="30" y="188">component / module / order descriptions</text><text class="t" x="30" y="231">Parameter/variable description</text><text class="d" x="30" y="248">*_pavast.xml (MSR-SW), 1,555 files</text><text class="t" x="30" y="291">Component config data</text><text class="d" x="30" y="308">*_confdata.xml, xdi/xdd, 1,330 + 1,156</text><text class="t" x="30" y="351">System constants + conditions</text><text class="d" x="30" y="368">SW-SYSTEMCONST, SW-SYSCOND, variants</text><text class="t" x="30" y="411">Memory layout inventory</text><text class="d" x="30" y="428">group.inv, locate.inv</text><text class="t" x="30" y="471">Templates + module metadata</text><text class="d" x="30" y="488">.ftl .xpt .ext *_tpl, *_MetaInfo.yaml</text><text class="t" x="30" y="531">Exchange files</text><text class="d" x="30" y="548">.adx labels, .dcm values, .aml</text><text class="t" x="370" y="114">1. Phase 1: configuration</text><text class="d" x="370" y="132">generators fill templates</text><text class="t" x="370" y="194">2. rtegen</text><text class="d" x="370" y="212">RTE configuration + RTE</text><text class="t" x="370" y="274">3. data</text><text class="d" x="370" y="292">validate, data code, A2L parts</text><text class="t" x="370" y="354">4. compile + link</text><text class="d" x="370" y="372">inventory -> linker file -> ELF</text><text class="t" x="370" y="434">5. asap2</text><text class="d" x="370" y="452">addresses, merge, extend</text><text class="t" x="370" y="514">6. exectarget</text><text class="d" x="370" y="532">patch values, merge hex</text><text class="t" x="710" y="114">Configuration C + reports</text><text class="d" x="710" y="132">_out: also BSWMD/SWCD/EOC</text><text class="t" x="710" y="194">RTE C + McSupportData</text><text class="d" x="710" y="212">_gen/swb: Rte.c, task bodies</text><text class="t" x="710" y="274">_dat.h + merged data C</text><text class="d" x="710" y="292">1,775 headers, one data C file</text><text class="t" x="710" y="354">ELF + map + raw hex</text><text class="d" x="710" y="372">prj_linker_cmd.lcf, 105,849 lines</text><text class="t" x="710" y="434">A2L (ASAM MCD-2 MC 1.60)</text><text class="d" x="710" y="452">~95 MB, 113,534 characteristics</text><text class="t" x="710" y="514">Flashable hex (Intel HEX)</text><text class="d" x="710" y="532">~40 MB, checksums added</text>
+<text class="cap" x="700" y="572">Counts from one full build of the reference package.</text>
+</svg>
