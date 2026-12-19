@@ -1,0 +1,94 @@
+note = "compilers-gcc-n-02-compiler-flags-that-matter"
+
+[[item]]
+id = "compilers-gcc-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which of these flags does NOT change the generated machine code?"
+options = ["`-g`", "`-O2`", "`-mthumb`", "`-DNDEBUG`"]
+answer = 0
+explanation = "`-g` only adds DWARF debug information; optimisation, target and macro flags change the code."
+
+[[item]]
+id = "compilers-gcc-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Two units each contain `int counter;` at file scope. Which flag turns this into a link error instead of a silent merge?"
+options = ["`-fno-common`", "`-fdata-sections`", "`-Wshadow`", "`-ffreestanding`"]
+answer = 0
+explanation = "With `-fno-common` (GCC 10 default) tentative definitions are real definitions, so the linker reports a duplicate symbol."
+
+[[item]]
+id = "compilers-gcc-q-0012"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `-fstack-usage` write next to the object file?"
+options = ["A `.su` file with each function's stack frame size", "A `.d` file listing the headers each source includes", "A `.map` file with each section's address and size", "A `.lst` file with the assembly listing per function"]
+answer = 0
+explanation = "`.su` files feed worst-case stack analysis; `.d` files come from `-MMD`."
+
+[[item]]
+id = "compilers-gcc-q-0013"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does an ECU project freeze its optimisation, target and preprocessor flags, and even keep a list of authorised flags?"
+model_answer = """
+These flags change the generated code: optimisation exposes undefined behaviour and changes timing, target
+flags change the instruction set and the floating-point ABI (mixed ABIs cannot be linked), macros change
+which code exists at all. The released image must be exactly the one that was tested, so the flags are
+fixed per compile group; an authorised-flag list stops a single file from being built with a flag nobody
+reviewed.
+"""
+rubric = [
+  "These flags change the generated code or its timing",
+  "Float ABI / target mismatch breaks linking",
+  "Released image must equal the tested image",
+  "Authorised list prevents unreviewed per-file flags",
+]
+
+[[item]]
+id = "compilers-gcc-q-0014"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The seven groups of compiler flags"
+back = "Preprocessor (`-I -D`), language (`-std`, `-ffreestanding`), target (`-mcpu -mthumb -mfloat-abi`), optimisation (`-O…`), code layout (`-ffunction-sections -fdata-sections -fno-common`), diagnostics (`-W…`), side outputs (`-g -MMD -MP -fstack-usage`)."
+
+[[item]]
+id = "compilers-gcc-q-0015"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`-Os` / `-Oz` versus `-O2`"
+back = "`-O2` optimises without trading size for speed; `-Os` optimises for size; `-Oz` (Clang, GCC 12+) for size even more aggressively."
+
+[[item]]
+id = "compilers-gcc-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How the reference package passes flags to its compiler"
+back = "Generic keys per compile group (project C, OS C, assembly) in `_gen/swb/filegroup/compiler/opt/*.opt`; a compiler-abstraction tool builds the real command; extra flags are checked against an authorisation list in `TOOLCONF/ToolConfig/CompileGroups`."
+
+[[item]]
+id = "compilers-gcc-q-0017"
+type = "card"
+status = "draft"
+part = 4
+prompt = "Green Hills spellings of common GCC flags"
+back = "`-c99` (`-std=c99`), `-cpu=cortexr52 -thumb` (`-mcpu=… -mthumb`), `-individual_function_sections` (`-ffunction-sections`), `-no_commons` (`-fno-common`), `--diag_error=<n>` (`-Werror=<name>`)."
+
+[[item]]
+id = "compilers-gcc-q-0018"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The `.su` files report static frames of 24 bytes for `main`, 48 for `ctrl_step` and 120 for `filter_run`, and the deepest call chain is main → ctrl_step → filter_run. Ignoring interrupts, what is the worst-case stack in bytes?"
+answer = 192
+answer_unit = "B"
+abs_tolerance = 0
+explanation = "Frames on one call chain add up: 24 + 48 + 120 = 192 bytes. Interrupts and dynamic frames come on top."
