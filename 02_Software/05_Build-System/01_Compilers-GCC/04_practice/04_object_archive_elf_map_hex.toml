@@ -1,0 +1,86 @@
+note = "compilers-gcc-n-04-object-archive-elf-map-hex"
+
+[[item]]
+id = "compilers-gcc-q-0027"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which part of an executable ELF do loaders and flash tools use to know what to put where?"
+options = ["Program headers (segments)", "Section headers", "The symbol table", "The DWARF line table"]
+answer = 0
+explanation = "Segments say \"load these bytes at this address\"; sections are the linker's and debugger's view."
+
+[[item]]
+id = "compilers-gcc-q-0028"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does an Intel HEX record of type `04` do?"
+options = ["Sets the upper 16 bits of the address for the following data records", "Marks the end of the file", "Holds 4 data bytes", "Gives the start address of the program"]
+answer = 0
+explanation = "Type 04 is the extended linear address record; 00 is data, 01 end of file."
+
+[[item]]
+id = "compilers-gcc-q-0029"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is the A2L file generated only after the final link?"
+options = ["It needs the final addresses of variables and parameters from the ELF", "It needs the hex checksums", "The compiler cannot run while the A2L tool runs", "It is part of the linker script"]
+answer = 0
+explanation = "An A2L describes measurable and adjustable objects by address; addresses are final only in the linked ELF."
+
+[[item]]
+id = "compilers-gcc-q-0030"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "An Intel HEX record has the bytes 03 00 20 00 AA BB CC before its checksum. What is the checksum byte, in decimal?"
+answer = 172
+answer_unit = "1"
+abs_tolerance = 0
+explanation = "Sum = 0x03+0x00+0x20+0x00+0xAA+0xBB+0xCC = 0x254; low byte 0x54; 0x100 − 0x54 = 0xAC = 172."
+
+[[item]]
+id = "compilers-gcc-q-0031"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain what a map file is good for, with two concrete questions it answers faster than the ELF."
+model_answer = """
+The map is the linker's own report of placement: for every input section the object it came from, the
+output section and address it went to, symbol sizes, region fill and often a cross reference. It answers
+\"why is this function in the image and who references it?\" via the cross reference, and \"what made the
+image grow?\" by diffing the section and module summaries of two builds. Both are slow to answer from
+the ELF alone.
+"""
+rubric = [
+  "Map = linker's placement report",
+  "Input section → output section → address, per object",
+  "Example: who references a symbol (cross reference)",
+  "Example: image growth via summary diff",
+]
+
+[[item]]
+id = "compilers-gcc-q-0032"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Object file vs archive vs executable ELF"
+back = "`.o`: relocatable ELF of one unit, no final addresses. `.a`: objects + symbol index; members pulled in only to resolve undefined symbols. `.elf`: linked, final addresses, usually with DWARF."
+
+[[item]]
+id = "compilers-gcc-q-0033"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Intel HEX record layout"
+back = "`:LLAAAATT<data>CC` — byte count, 16-bit address, type (00 data, 01 EOF, 04 extended linear address), data, checksum so that all bytes sum to 0 mod 256."
+
+[[item]]
+id = "compilers-gcc-q-0034"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why the reference package generates its hex twice"
+back = "Once through the compiler-abstraction tool, once with GNU `objcopy`; the two files are compared, a cheap guard against a tool error."

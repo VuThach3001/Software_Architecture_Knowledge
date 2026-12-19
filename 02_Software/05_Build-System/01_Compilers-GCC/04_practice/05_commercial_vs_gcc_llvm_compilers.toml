@@ -1,0 +1,87 @@
+note = "compilers-gcc-n-05-commercial-vs-gcc-llvm-compilers"
+
+[[item]]
+id = "compilers-gcc-q-0035"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In an AUTOSAR stack, which file does NOT have to change when the compiler changes?"
+options = ["A BSW module's `.c` file that uses `FUNC()` and MemMap START/STOP pairs", "`Compiler.h`", "The MemMap headers", "The linker script"]
+answer = 0
+explanation = "Module code only uses the abstraction macros; their compiler-specific content lives in Compiler.h, Compiler_Cfg.h, MemMap headers and the linker script."
+
+[[item]]
+id = "compilers-gcc-q-0036"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is GCC on Arm harder to fit to AUTOSAR memory mapping than a compiler with a block section pragma?"
+options = ["GCC places objects in named sections only per object (attribute), not for a block of definitions", "GCC cannot create named sections at all", "GCC ignores `#include` inside functions", "GCC has no linker script language"]
+answer = 0
+explanation = "START/STOP bracketing assumes a pragma that applies to all following definitions; GCC needs an attribute on each object or placement by the linker script."
+
+[[item]]
+id = "compilers-gcc-q-0037"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does a compiler's ISO 26262 certificate mainly save an ECU project?"
+options = ["Most of the work to gain confidence in the tool (tool classification and qualification)", "All testing of the generated code", "The need for a linker script", "Licence costs"]
+answer = 0
+explanation = "Confidence in software tools is the user's duty; a certified tool comes with most of the evidence."
+
+[[item]]
+id = "compilers-gcc-q-0038"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A project has 400 modules with on average 6 MemMap START/STOP pairs each. If moving to GCC means editing every object definition in every pair, and each pair holds 5 objects on average, how many definitions must be tagged?"
+answer = 12000
+answer_unit = "1"
+abs_tolerance = 0
+explanation = "400 × 6 × 5 = 12,000 — the reason projects prefer linker-script placement or a compiler with a block pragma."
+
+[[item]]
+id = "compilers-gcc-q-0039"
+type = "written"
+status = "draft"
+part = 1
+prompt = "List what has to be rewritten or re-qualified when an AUTOSAR ECU project moves from a commercial compiler to Clang/LLVM, and what stays."
+model_answer = """
+Rewritten: `Compiler.h` and `Compiler_Cfg.h` (keywords, memory classes), the MemMap headers (section
+pragmas), the linker script (from the vendor language to the GNU ld syntax), start-up code, intrinsics and
+inline assembly, the OS port for the core and compiler, and the build's flag set. Re-qualified: the new
+compiler and linker under ISO 26262 tool-confidence rules, and the whole image must be re-tested. Stays:
+module source code that only uses the AUTOSAR abstraction macros.
+"""
+rubric = [
+  "Compiler.h / Compiler_Cfg.h and MemMap headers",
+  "Linker script and start-up / assembly",
+  "OS port and flags",
+  "Tool qualification and re-test",
+  "Module code stays unchanged",
+]
+
+[[item]]
+id = "compilers-gcc-q-0040"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Compiler-specific parts of an AUTOSAR stack"
+back = "`Compiler.h`, `Compiler_Cfg.h`, MemMap headers, linker script, start-up code, intrinsics and inline assembly, OS port, build flags."
+
+[[item]]
+id = "compilers-gcc-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What ties the reference package to its compiler, and what loosens the tie"
+back = "Tied: vendor flags, the Green Hills linker file, the OS target port per core and compiler. Loosened: a compiler-abstraction tool with generic options; GNU `objcopy` already used to cross-check the hex."
+
+[[item]]
+id = "compilers-gcc-q-0042"
+type = "card"
+status = "draft"
+part = 4
+prompt = "Why Clang + lld suits an open AUTOSAR-style platform"
+back = "Block section pragma (`#pragma clang section`) fits MemMap START/STOP; GNU-style linker scripts; one compiler for target, host and virtual ECU; free."
