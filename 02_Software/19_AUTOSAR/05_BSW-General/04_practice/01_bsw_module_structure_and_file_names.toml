@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "What is `Eep_21_LDExt`?"
-options = ["A module abbreviation", "A module implementation prefix with vendor id 21 and API infix LDExt", "A configuration variant name", "A memory section name"]
+options = ["A module abbreviation: the 21st variant of the external Eep driver", "A module implementation prefix: Eep, vendor id 21, API infix LDExt", "A post-build configuration set name: Eep set 21 for LDExt", "A MemMap section keyword for Eep data in the LDExt region"]
 answer = 1
 explanation = "`<Mip>` = `<Ma>[_<vi>_<ai>]`: module abbreviation Eep, vendorId 21, vendorApiInfix LDExt (SWS_BSW_00102)."
 source = { spec = "R19-11:SWS_BSWGeneral", section = "5.1.1" }
