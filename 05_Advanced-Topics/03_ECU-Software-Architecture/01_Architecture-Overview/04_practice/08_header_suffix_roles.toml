@@ -1,0 +1,85 @@
+note = "ecu-architecture-overview-n-08-header-suffix-roles"
+
+[[item]]
+id = "ecu-architecture-overview-q-0059"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which header must every BSW implementation source include according to SWS_BSWGeneral 5.1.6.1, regardless of scheduling?"
+options = ["`Rte_<swc>.h`", "`<Mip>_MemMap.h`", "`<Mip>_Cbk.h`", "`Os.h`"]
+answer = 1
+explanation = "Own implementation header and the memory-mapping header always; `SchM_<Mip>.h` only if the BSW scheduler is used; `Rte_<swc>.h` only for service modules, in files nobody else includes."
+
+[[item]]
+id = "ecu-architecture-overview-q-0060"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which legacy header lists everything a component imports, including its generated `_dat.h` and `_msg.h`?"
+options = ["`_pub.h`", "`_inf.h`", "`_prot.h`", "`_priv.h`"]
+answer = 1
+explanation = "The `_inf.h` is the component's import list and is included only by its own `.c` file."
+
+[[item]]
+id = "ecu-architecture-overview-q-0061"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where do you find `NvM_Cfg.h` after a build?"
+options = ["`Mem/NvM`", "`Conf/Mem/NvM`", "`_out`", "`_gen/swb/filegroup/includes/data`"]
+answer = 2
+explanation = "`<Mip>_Cfg.h` is written by the module generator in the configuration process into `_out` (194 such headers)."
+
+[[item]]
+id = "ecu-architecture-overview-q-0062"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "How many times does `egrclglp_mon.c` include its `_priv.h`?"
+answer = 5
+answer_unit = "times"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-architecture-overview-q-0063"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Legacy header suffixes"
+back = "`_pub.h` exported prototypes · `_inf.h` import list (own `.c` only) · `_prot.h` constants shared inside the component · `_priv.h` static data and local functions, included once per code section · `<name>.h` aggregate re-exporting `_pub.h`."
+
+[[item]]
+id = "ecu-architecture-overview-q-0064"
+type = "card"
+status = "draft"
+part = 2
+prompt = "BSW header suffixes in the reference package"
+back = "`<Mip>.h` API · `_Types.h` types · `_Cbk.h` callbacks for lower modules · `_Prv*.h` private · `_Inl.h` inline functions · `_Cfg_SchM.h` project-filled exclusive-area protection · `_MemMap.h` sections."
+
+[[item]]
+id = "ecu-architecture-overview-q-0065"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Generated headers and where they appear"
+back = "`_Cfg.h` → `_out` · `SchM_<Mip>.h`, `Rte_<swc>.h`, `Rte_<swc>_Type.h` → `includes/rtegen` · `_MemMap.h` → `includes/armemmap` · `_dat.h` → `includes/data` · `_msg.h` → `includes/mcop`."
+
+[[item]]
+id = "ecu-architecture-overview-q-0066"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain the AUTOSAR principle behind header roles and how the legacy `_pub/_inf/_prot/_priv` split applies it."
+model_answer = """
+SWS_BSWGeneral 5.1.3 requires a module to import only the headers it needs and to export only what other modules need.
+The legacy split applies this: _pub.h exports only the prototypes others call, _prot.h keeps shared constants inside the
+component, _priv.h keeps static data and local functions file-local, and _inf.h collects the imports in one place used
+only by the component's own source. Users therefore see only the public header.
+"""
+rubric = [
+  "Restrict imported information",
+  "Restrict exported information",
+  "_pub as the only export",
+  "_prot and _priv keep internals inside",
+  "_inf as the single import list",
+]

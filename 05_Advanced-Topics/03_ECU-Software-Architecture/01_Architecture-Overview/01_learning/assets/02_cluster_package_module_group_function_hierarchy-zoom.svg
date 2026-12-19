@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" width="820" height="500" role="img" aria-labelledby="svgTitle svgDesc" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="svgTitle">From cluster to file: the containment hierarchy of the reference package</title>
+  <desc id="svgDesc">Six boxes in a staircase light up one after another, about one and a half seconds each, then the cycle repeats. 1 Cluster: a domain grouping of this knowledge base, for example 02 Air System. 2 Package (class BC): one workspace folder, for example AirMod. 3 Module (class MC): for example AirMon. 4 Group (class GC): an optional level, not used in AirMod. 5 Function component (class FC): the smallest versioned unit and one folder on disk, for example CrCsV_Mon. 6 Artifacts: the typed files of that function component, such as its C source, its parameter and variable description, its configuration data and its model-check result. A strip at the bottom shows that on disk the module and group levels are flattened: the path is package folder, then function component folder, then file; module-level files sit in a double-underscore folder.</desc>
+  <defs>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7f"/>
+    </marker>
+  </defs>
+  <style>
+    .bg{fill:#fbfcfe}
+    .box{fill:#ffffff;stroke:#5b6b7f;stroke-width:1.5}
+    .hl{fill:#ffcf40;opacity:0;animation:step 9s infinite}
+    .num{fill:#3e4c59}
+    .numt{fill:#ffffff;font-size:13px;font-weight:700}
+    .lbl{font-size:15px;font-weight:600;fill:#1f2933}
+    .sub{font-size:12px;fill:#3e4c59}
+    .code{font-family:Consolas, 'Courier New', monospace;font-size:13px;fill:#0b5394}
+    .arrow{stroke:#5b6b7f;stroke-width:1.5;fill:none}
+    .disk{fill:#eef2f7;stroke:#9aa5b1;stroke-width:1}
+    .head{font-size:17px;font-weight:700;fill:#1f2933}
+    .s1{animation-delay:0s}
+    .s2{animation-delay:1.5s}
+    .s3{animation-delay:3s}
+    .s4{animation-delay:4.5s}
+    .s5{animation-delay:6s}
+    .s6{animation-delay:7.5s}
+    @keyframes step{0%{opacity:0}2%{opacity:.55}15%{opacity:.55}17%{opacity:0}100%{opacity:0}}
+    @media (prefers-reduced-motion: reduce){.hl{animation:none;opacity:0}}
+  </style>
+  <rect class="bg" x="0" y="0" width="820" height="500"/>
+  <text class="head" x="20" y="28">From cluster to file — one path through the hierarchy</text>
+
+  <!-- connectors -->
+  <path class="arrow" marker-end="url(#arrowHead)" d="M44,102 V130 H88"/>
+  <path class="arrow" marker-end="url(#arrowHead)" d="M114,166 V194 H158"/>
+  <path class="arrow" marker-end="url(#arrowHead)" d="M184,230 V258 H228"/>
+  <path class="arrow" marker-end="url(#arrowHead)" d="M254,294 V322 H298"/>
+  <path class="arrow" marker-end="url(#arrowHead)" d="M324,358 V386 H368"/>
+
+  <!-- 1 cluster -->
+  <rect class="box" x="20" y="46" width="430" height="56" rx="8"/>
+  <rect class="hl s1" x="20" y="46" width="430" height="56" rx="8"/>
+  <circle class="num" cx="44" cy="74" r="12"/><text class="numt" x="40" y="79">1</text>
+  <text class="lbl" x="64" y="70">Cluster · <tspan class="code">02 Air System</tspan></text>
+  <text class="sub" x="64" y="90">21 domains; a grouping of this knowledge base (architecture.toml)</text>
+
+  <!-- 2 package -->
+  <rect class="box" x="90" y="110" width="430" height="56" rx="8"/>
+  <rect class="hl s2" x="90" y="110" width="430" height="56" rx="8"/>
+  <circle class="num" cx="114" cy="138" r="12"/><text class="numt" x="110" y="143">2</text>
+  <text class="lbl" x="134" y="134">Package <tspan class="code">BC</tspan> · <tspan class="code">AirMod</tspan></text>
+  <text class="sub" x="134" y="154">one folder at the workspace root; about 130 of them</text>
+
+  <!-- 3 module -->
+  <rect class="box" x="160" y="174" width="430" height="56" rx="8"/>
+  <rect class="hl s3" x="160" y="174" width="430" height="56" rx="8"/>
+  <circle class="num" cx="184" cy="202" r="12"/><text class="numt" x="180" y="207">3</text>
+  <text class="lbl" x="204" y="198">Module <tspan class="code">MC</tspan> · <tspan class="code">AirMon</tspan></text>
+  <text class="sub" x="204" y="218">a sub-domain inside a package; 142 in the component list</text>
+
+  <!-- 4 group -->
+  <rect class="box" x="230" y="238" width="430" height="56" rx="8" stroke-dasharray="6 4"/>
+  <rect class="hl s4" x="230" y="238" width="430" height="56" rx="8"/>
+  <circle class="num" cx="254" cy="266" r="12"/><text class="numt" x="250" y="271">4</text>
+  <text class="lbl" x="274" y="262">Group <tspan class="code">GC</tspan> · optional</text>
+  <text class="sub" x="274" y="282">groups related functions; not used in AirMod; 223 in total</text>
+
+  <!-- 5 function component -->
+  <rect class="box" x="300" y="302" width="430" height="56" rx="8"/>
+  <rect class="hl s5" x="300" y="302" width="430" height="56" rx="8"/>
+  <circle class="num" cx="324" cy="330" r="12"/><text class="numt" x="320" y="335">5</text>
+  <text class="lbl" x="344" y="326">Function component <tspan class="code">FC</tspan> · <tspan class="code">CrCsV_Mon</tspan></text>
+  <text class="sub" x="344" y="346">smallest versioned unit; one folder on disk</text>
+
+  <!-- 6 artifacts -->
+  <rect class="box" x="370" y="366" width="430" height="56" rx="8"/>
+  <rect class="hl s6" x="370" y="366" width="430" height="56" rx="8"/>
+  <circle class="num" cx="394" cy="394" r="12"/><text class="numt" x="390" y="399">6</text>
+  <text class="lbl" x="414" y="390">Artifacts · typed files</text>
+  <text class="code" x="414" y="410" style="font-size:11.5px">.c  _pavast.xml  _confdata.xml  _mc.ulf</text>
+
+  <!-- disk strip -->
+  <rect class="disk" x="20" y="436" width="780" height="52" rx="6"/>
+  <text class="sub" x="34" y="457" style="font-weight:600">On disk the module and group levels are flattened:</text>
+  <text class="code" x="34" y="477">AirMod/CrCsV_Mon/crcsv_mon.c      module-level files: AirMod/__AirMon/airmon.h</text>
+</svg>

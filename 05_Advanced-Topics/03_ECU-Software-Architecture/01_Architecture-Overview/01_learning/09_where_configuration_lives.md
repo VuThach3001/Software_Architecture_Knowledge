@@ -1,0 +1,168 @@
+---
+id: ecu-architecture-overview-n-09-where-configuration-lives
+title: Where configuration lives
+kind: concept
+packages: [Conf, GConf, TOOLCONF, Mem, EbOs, AirMod, configuration_output, forwarded_values]
+sources:
+  spec:
+    - { release: R19-11, document: TPS_ECUConfiguration, section: "2.3, 2.4" }
+    - { release: R19-11, document: TR_Methodology, section: "2.7.9, 3.5.2.11" }
+    - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Configuration" }
+  code:
+    - { package: Conf, path: "Conf/Mem/NvM/NvM_EcucValues.arxml" }
+    - { package: Conf, path: "Conf/__CONFIG" }
+    - { package: GConf, path: "GConf/GConf_AR" }
+    - { package: EbOs, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: Where configuration lives
+
+### Cue Column
+- What is the difference between a parameter *definition* and a parameter *value* in AUTOSAR?
+- Where are the project's ECU configuration values, and how is that folder organised?
+- What do `GConf`, `Conf/__CONFIG`, `Conf/OS_Shell` and `TOOLCONF` hold?
+- Which configuration travels *inside* packages, and why?
+- What are `_fwd` and `_out` with respect to configuration?
+- Configuration or calibration: how do you tell, and why does it matter?
+
+### Notes Section
+
+#### 1. Essence
+
+```mermaid
+flowchart LR
+  DEF["Parameter definition: module, containers, parameters, ranges"] --> VAL["Configuration values for one ECU"]
+  VAL --> GEN["Generator"] --> CODE["Configuration code"]
+  CLS["Configuration class: pre-compile, link, post-build"] -.-> CODE
+```
+*AUTOSAR separates what can be configured (definition) from what this ECU uses (values); the configuration class says when a value is bound.*
+
+AUTOSAR describes configuration in two models: the *parameter definition* of a module,
+with containers, parameters, multiplicities and ranges (TPS_ECUConfiguration 2.3), and
+the *configuration values* that one ECU sets for those definitions (2.4). Values are bound
+at pre-compile, link or post-build time (TR_Methodology 2.7.9;
+EXP_LayeredSoftwareArchitecture, "Configuration"); a supplier may also pre-configure
+values that the integrator cannot change (TR_Methodology 3.5.2.11). Configuration is
+fixed when the image is built or loaded. *Calibration* is different: characteristic
+values are changed on a running ECU through a calibration tool and an A2L file. General
+topic: [ECU Configuration](../../../../02_Software/19_AUTOSAR/06_ECU-Configuration/).
+
+#### 2. In the Reference Package
+
+```mermaid
+flowchart TB
+  subgraph PKG["Inside packages"]
+    D1["_EcucParamDef_confrules.arxml: definitions"]
+    D2["_Prot_EcucValues.arxml: preset values"]
+    D3["_confdata.xml: function configuration data"]
+    D4["*_tpl: templates for project files"]
+  end
+  subgraph PRJ["Project configuration"]
+    C1["Conf/Package/Module: values and filled templates"]
+    C2["Conf/__CONFIG: ECU extract, flat map, top-level composition"]
+    C3["Conf/OS_Shell: process schedule"]
+    G1["GConf: system constants, global conversions, long names"]
+    T1["TOOLCONF: tool and build settings"]
+  end
+  subgraph GENO["Generated"]
+    F1["_fwd: forwarded values"]
+    O1["_out: configuration code and reports"]
+  end
+  D1 --> C1
+  D4 --> C1
+  C1 --> O1
+  D2 --> O1
+  C1 --> F1 --> O1
+  G1 --> O1
+```
+*Definitions and presets ship in the packages; the project fills values in `Conf` and `GConf`; the generators write `_fwd` and `_out`.*
+
+##### The places, one by one
+| Place | Content | Size |
+|---|---|---|
+| `Conf/<Package>/<Module>/` | Project values per configurable module (`NvM_EcucValues.arxml`), project-filled templates (`NvM_Cfg_SchM.h`), project hooks | 88 package folders, 771 files, 142 `*_EcucValues.arxml` |
+| `Conf/__CONFIG/` | ECU-level inputs: ECU configuration values, ECU extract, flat map and flat views, the top-level composition, RTE connection inputs | 21 files |
+| `Conf/OS_Shell/` | The process schedule `rba_osarschedextn_schedcfg.tisched`: 100 tasks, their bodies and processes | 1 file |
+| `Conf/BswLib/rba_MemLay` | The memory layout from which the linker file is generated | see [06 Compiler and Linker](../../06_Compiler-and-Linker/) |
+| `GConf/` | `GConf_AR`: about 3,970 system constants and their values in ARXML; `GConf_Sy`: global conversion methods; `GConf_LN`: long names of labels | 4 files, about 70 MB |
+| `TOOLCONF/` | Tool and build-framework configuration: A2L merge templates, compile groups, tool settings | 171 files |
+| Inside packages | Parameter definitions with rules (371 `*_confrules.arxml`), supplier presets (`*_Prot_EcucValues.arxml`), function configuration data (1,330 `*_confdata.xml`), templates (`*.h_tpl`, `*.c_tpl`) | — |
+| `_fwd/` | Values computed by one module's generator for another, e.g. forwarded ECU configuration values | 2 files |
+| `_out/` | Everything the configuration process generates | about 7,250 files |
+
+Two folders deserve a closer look. `Conf/__CONFIG` holds the inputs that concern the
+whole ECU rather than one module: the ECU configuration values, the ECU extract and the
+flat map that give every component instance a unique name, flat views of the software
+components and the top-level composition that connects the application. These files
+feed the RTE generation (see [10 RTE and Legacy Processes](../../10_RTE-and-Legacy-Processes/)).
+`GConf` is large because it is global: its system constants are referenced by
+descriptions all over the workspace, and its long-name file gives every label a
+readable name for documentation and calibration tools.
+
+##### Three kinds of project value
+1. **ECU configuration values** (`*_EcucValues.arxml`) configure BSW modules and some
+   application components that have parameter definitions. This is AUTOSAR configuration
+   in the strict sense.
+2. **System constants** (`GConf`) are global switches and dimensions that select variants
+   at compile time; `#if` lines in C code test them (which generated header defines them
+   is to verify). See
+   [04 Description Formats](../../04_Description-Formats/) and
+   [14 Multicore and Variants](../../14_Multicore-and-Variants/).
+3. **Function configuration data** (`*_confdata.xml`) belongs to legacy function
+   components and travels with them in the package; it is a build-time choice of the
+   function's developer rather than of the ECU integrator (to verify how projects
+   override it).
+
+> [!WARNING]
+> Calibration values are **not** configuration. A characteristic curve of `AirMod` is
+> described in its `_pavast.xml`, gets an address and an entry in the A2L, and is tuned
+> on the running ECU. Do not look for it in `Conf`, and do not change it by rebuilding.
+
+#### 3. Worked Example
+
+```mermaid
+flowchart TD
+  Q{"What do you want to change?"}
+  Q -->|"a BSW module setting, e.g. a new NV block"| A["Conf/Mem/NvM/NvM_EcucValues.arxml"]
+  Q -->|"which task calls a process"| B["Conf/OS_Shell/....tisched"]
+  Q -->|"a variant switch or array size"| C["GConf/GConf_AR values"]
+  Q -->|"where code and data are placed"| D["Conf/BswLib/rba_MemLay"]
+  Q -->|"a tuning value of a function"| E["Calibration tool and A2L, not the build"]
+  Q -->|"generated code in _out"| F["Never: change its input instead"]
+```
+*One question routes almost every change to the right file.*
+
+Take four requests. *Add an NV block* → a new block container in
+`Conf/Mem/NvM/NvM_EcucValues.arxml`; the configuration process checks it against
+`Mem/NvM/NvM_EcucParamDef_confrules.arxml` and regenerates `_out/NvM_Cfg.c`. *Run a
+process in another task* → move its entry in the `.tisched` file; the scheduling
+extension and the RTE generator rewrite the task bodies. *Enable a function variant* →
+change the system-constant value in `GConf`; data headers and conditional code follow at
+the next build. *Change an idle-speed setpoint* → that is calibration, done with a
+calibration tool on the A2L, no rebuild at all.
+
+#### 4. Elsewhere
+| Concept | Reference package | Zephyr | Linux kernel |
+|---|---|---|---|
+| Definition | `_EcucParamDef_confrules.arxml` | `Kconfig` | `Kconfig` |
+| Project values | `Conf/…/*_EcucValues.arxml` | `prj.conf`, devicetree overlay | `.config` |
+| Global switches | `GConf` system constants | Kconfig symbols | Kconfig symbols |
+| Generated | `_out/*_Cfg.[ch]` | `autoconf.h`, `devicetree_generated.h` | `autoconf.h` |
+| Run-time tuning | Calibration via A2L | settings subsystem | sysfs, module parameters |
+
+The pattern carries over directly: a definition that says what can be set, a project
+file that says what is set, a generator that turns both into headers, and a strict rule
+that the generated files are outputs. What differs is how many places a project spreads
+its values over; the reference package has several because it combines AUTOSAR modules,
+legacy functions and tool settings.
+
+**Related**
+- General: [ECU Configuration](../../../../02_Software/19_AUTOSAR/06_ECU-Configuration/), [Measurement and Calibration](../../../../02_Software/19_AUTOSAR/17_Measurement-and-Calibration/)
+- Track: [03 Configuration Process](../../03_Configuration-Process/), [04 Description Formats](../../04_Description-Formats/), [Atlas: Software and Tool Configuration](../../18_Package-Atlas/18_Software-and-Tool-Configuration/)
+- This unit: [05 Anatomy of a package](05_anatomy_of_a_package.md), [06 Anatomy of a BSW module](06_anatomy_of_a_bsw_module.md)
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->

@@ -1,0 +1,80 @@
+note = "ecu-startup-and-shutdown-n-03-jump-table-and-per-core-entry"
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0017"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "According to SWS_OS 7.9.4, how do cores that all run the same main function tell themselves apart?"
+options = ["By reading the reset reason", "By calling `GetCoreID`", "By a linker symbol per core", "By the application mode"]
+answer = 1
+explanation = "The OS example switches on `GetCoreID()` inside one main function."
+source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which barrier do the cores pass right before calling `EcuM_Init`?"
+options = ["`rba_Main_SyncAllCores`", "`rba_MemLay_RamInitSync`", "`Os_StartCoreGate`", "`EcuM_Synch_Point_01`"]
+answer = 2
+explanation = "Barrier 1 is the reset-info sync, barrier 2 the RAM-init sync, barrier 3 the OS core gate; EcuM_Synch_Point_01 comes later inside DriverInitOne."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0019"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why must the master core run `rba_Reset_Init` before the first barrier?"
+options = ["StartOS reads the reset reason to pick the app mode", "The watchdog driver needs it before its first service", "The jump table is stored inside the reset data area", "The other cores need the reset information for their RAM init"]
+answer = 3
+explanation = "RAM init by reset type reads the reset information; all cores must see it, so it must exist before they continue."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0020"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The jump table holds one 32-bit address per available core. How many bytes does it take with 6 cores?"
+answer = 24
+answer_unit = "bytes"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain how `rba_Main_SyncAllCores` synchronises the cores and why it uses two variables."
+model_answer = """
+A 64-bit word holds one byte per core. Each core writes 1 into its own byte, waits a few no-ops to keep bus load low
+and rereads the word until it equals the mask of all active cores. The same handshake is repeated on a second word, so
+two barriers can follow each other directly: a fast core cannot reset or reuse the first word while a slow core is still
+checking it. Memory barriers order the writes, and the words live in early, cleared RAM.
+"""
+rubric = ["One byte per core in a 64-bit word", "Wait until the word equals the active-core mask", "Second word prevents a race between back-to-back barriers", "Memory barriers and early RAM placement"]
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three start-up barriers in `rba_Main_Core<n>`"
+back = "1. `rba_Main_SyncAllCores` (reset info ready). 2. `rba_MemLay_RamInitSync` (all RAM initialised). 3. `Os_StartCoreGate` (enter OS start-up together)."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why must `Os_CacheCoreID` run early on each core?"
+back = "Only after caching does `GetCoreID()` work, and later start-up code (OS shell resources, EcuM) depends on it."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the jump table decouple?"
+back = "The boot chain only needs the table's address (from the info table, tag 0xB); it never needs the entry functions' names or addresses."

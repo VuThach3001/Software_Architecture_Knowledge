@@ -1,0 +1,27 @@
+# The study site, built by `kb build` (see tools/kb/README.md). It is never
+# deployed: CI uploads it as a workflow artifact. kb writes src/ from
+# roadmap.toml, the reviewed notes, the atlas and the glossary; mdBook
+# builds book/.
+[book]
+title = "Embedded and AUTOSAR Architecture Knowledge"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+
+# Math between $…$ and $$…$$ is rendered while building: no script needed.
+# KaTeX's style sheet and fonts are served with the site, from static/katex
+# (CI puts them there; see tools/kb/README.md), not from a CDN.
+[preprocessor.katex]
+no-css = true
+
+[output.html]
+default-theme = "coal"
+preferred-dark-theme = "coal"
+no-section-label = true
+additional-css = ["kb.css"]
+
+[output.html.search]
+limit-results = 20
+use-boolean-and = true

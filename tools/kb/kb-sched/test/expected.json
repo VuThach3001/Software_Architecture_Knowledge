@@ -1,0 +1,106 @@
+{
+  "backlog": 0,
+  "done": 0,
+  "done_minutes": 0.0,
+  "due": 2,
+  "forecast": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "items": [
+    {
+      "due": "2026-12-11",
+      "id": "me5323-q-0001",
+      "next": [
+        1,
+        2,
+        5,
+        14
+      ],
+      "note": "me5323-n-03-c",
+      "reason": "review",
+      "retrievability": 0.668,
+      "type": "numeric",
+      "unit": "ME5323"
+    },
+    {
+      "due": "2026-12-09",
+      "id": "as5113-q-1001",
+      "next": [
+        2,
+        6,
+        6,
+        6
+      ],
+      "note": "as5113-n-01-a",
+      "reason": "review",
+      "retrievability": 0.837,
+      "type": "mcq",
+      "unit": "AS5113"
+    },
+    {
+      "id": "as5113-q-1002",
+      "next": [
+        1,
+        1,
+        3,
+        6
+      ],
+      "note": "as5113-n-01-a",
+      "reason": "new",
+      "type": "written",
+      "unit": "AS5113"
+    },
+    {
+      "id": "me5323-q-0002",
+      "next": [
+        1,
+        1,
+        3,
+        16
+      ],
+      "note": "me5323-n-03-c",
+      "reason": "new",
+      "type": "mcq",
+      "unit": "ME5323"
+    },
+    {
+      "id": "as5113-q-1003",
+      "next": [
+        1,
+        1,
+        3,
+        6
+      ],
+      "note": "as5113-n-02-b",
+      "reason": "new",
+      "type": "mcq",
+      "unit": "AS5113"
+    },
+    {
+      "id": "me5323-q-0003",
+      "next": [
+        1,
+        1,
+        3,
+        16
+      ],
+      "note": "me5323-n-04-d",
+      "reason": "new",
+      "type": "mcq",
+      "unit": "ME5323"
+    }
+  ],
+  "minutes": 22.0,
+  "new": 4,
+  "notes": [
+    "1 events are for items no longer practised"
+  ],
+  "today": "2026-12-13",
+  "unseen": 5
+}

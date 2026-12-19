@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">The compile pipeline: from a C file to an object file</title>
+<desc id="dsc">Seven boxes left to right: blink.c, preprocess, blink.i, compile, blink.s, assemble, blink.o. Above the preprocess step, a box of AUTOSAR headers (Compiler.h, Compiler_Cfg.h, the MemMap headers, Std_Types.h) feeds into step 1, because their macros are expanded by the preprocessor. Each box lights up in turn and a dot moves along the chain. Below the object file: its sections, symbol table and relocations, handed to the linker.</desc>
+<style>
+text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
+.t { font-size: 14px; font-weight: 700; }
+.d { font-size: 11px; fill: #444; }
+.h { font-size: 16px; font-weight: 700; }
+.cap { font-size: 11px; fill: #555; }
+.mono { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #333; }
+.file .box { fill: #ffffff; stroke: #8a8a8a; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.tool .box { fill: #eef4ff; stroke: #4a72b0; stroke-width: 1.5; }
+.ar .box { fill: #e6d9ff; stroke: #7d68b8; stroke-width: 1.5; }
+.arrow { stroke: #666; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+.arh { stroke: #7d68b8; stroke-width: 1.8; fill: none; marker-end: url(#ah2); }
+@keyframes on {
+  0% { opacity: 1; }
+  14.2% { opacity: 1; }
+  14.3%, 100% { opacity: 0; }
+}
+.hl { fill: #ffe08a; stroke: #c77700; stroke-width: 3; opacity: 0; }
+@keyframes tok {
+  0.0%, 14.2% { transform: translate(0.0px, 0px); }
+  14.3%, 28.5% { transform: translate(143.0px, 0px); }
+  28.6%, 42.8% { transform: translate(286.0px, 0px); }
+  42.9%, 57.0% { transform: translate(429.0px, 0px); }
+  57.1%, 71.3% { transform: translate(572.0px, 0px); }
+  71.4%, 85.6% { transform: translate(715.0px, 0px); }
+  85.7%, 99.9% { transform: translate(858.0px, 0px); }
+}
+
+.token { animation: tok 10.5s steps(1, end) infinite; }
+.s1h { animation: on 10.5s linear 1.5s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hl, .token { animation: none !important; }
+}
+.s0 .hl { animation: on 10.5s linear 0.0s infinite; }
+.s1 .hl { animation: on 10.5s linear 1.5s infinite; }
+.s2 .hl { animation: on 10.5s linear 3.0s infinite; }
+.s3 .hl { animation: on 10.5s linear 4.5s infinite; }
+.s4 .hl { animation: on 10.5s linear 6.0s infinite; }
+.s5 .hl { animation: on 10.5s linear 7.5s infinite; }
+.s6 .hl { animation: on 10.5s linear 9.0s infinite; }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d68b8"/></marker></defs>
+<rect x="0" y="0" width="980" height="330" fill="#ffffff"/>
+<text class="h" x="22" y="30">One translation unit through the compiler driver</text>
+<text class="cap" x="22" y="48">Tools are solid blue boxes, files are dashed. Each step lights up for 1.5 s; the dot shows where the unit is.</text>
+<g class="ar"><rect class="box" x="125" y="62" width="202" height="56" rx="8"/><rect class="hl s1h" x="125" y="62" width="202" height="56" rx="8"/><text class="t" x="135" y="80" style="font-size:12px">AUTOSAR headers</text><text class="mono" x="135" y="96">Compiler.h · Compiler_Cfg.h</text><text class="mono" x="135" y="110">&lt;Mod&gt;_MemMap.h · Std_Types.h</text></g>
+<path class="arh" d="M226.0,118 L226.0,147"/>
+<text class="cap" x="335" y="84">macros → compiler keywords</text>
+<text class="cap" x="335" y="98">START_SEC / STOP_SEC → section pragmas</text>
+<text class="cap" x="335" y="112">all of it happens in step 1</text>
+<g class="file s0"><rect class="box" x="22" y="150" width="122" height="74" rx="8"/><rect class="hl" x="22" y="150" width="122" height="74" rx="8"/><text class="t" x="32" y="172">blink.c</text><text class="d" x="32" y="190">one source file</text><text class="d" x="32" y="206">+ its #includes</text></g>
+<path class="arrow" d="M144,187.0 L163,187.0"/>
+<g class="tool s1"><rect class="box" x="165" y="150" width="122" height="74" rx="8"/><rect class="hl" x="165" y="150" width="122" height="74" rx="8"/><text class="t" x="175" y="172">1  Preprocess</text><text class="mono" x="175" y="190">cc -E</text><text class="d" x="175" y="206">text only</text></g>
+<path class="arrow" d="M287,187.0 L306,187.0"/>
+<g class="file s2"><rect class="box" x="308" y="150" width="122" height="74" rx="8"/><rect class="hl" x="308" y="150" width="122" height="74" rx="8"/><text class="t" x="318" y="172">blink.i</text><text class="d" x="318" y="190">plain C,</text><text class="d" x="318" y="206">no directives</text></g>
+<path class="arrow" d="M430,187.0 L449,187.0"/>
+<g class="tool s3"><rect class="box" x="451" y="150" width="122" height="74" rx="8"/><rect class="hl" x="451" y="150" width="122" height="74" rx="8"/><text class="t" x="461" y="172">2  Compile</text><text class="mono" x="461" y="190">cc -S</text><text class="d" x="461" y="206">parse, optimise</text></g>
+<path class="arrow" d="M573,187.0 L592,187.0"/>
+<g class="file s4"><rect class="box" x="594" y="150" width="122" height="74" rx="8"/><rect class="hl" x="594" y="150" width="122" height="74" rx="8"/><text class="t" x="604" y="172">blink.s</text><text class="d" x="604" y="190">assembly for</text><text class="d" x="604" y="206">the target CPU</text></g>
+<path class="arrow" d="M716,187.0 L735,187.0"/>
+<g class="tool s5"><rect class="box" x="737" y="150" width="122" height="74" rx="8"/><rect class="hl" x="737" y="150" width="122" height="74" rx="8"/><text class="t" x="747" y="172">3  Assemble</text><text class="mono" x="747" y="190">cc -c</text><text class="d" x="747" y="206">encode + record</text></g>
+<path class="arrow" d="M859,187.0 L878,187.0"/>
+<g class="file s6"><rect class="box" x="880" y="150" width="122" height="74" rx="8"/><rect class="hl" x="880" y="150" width="122" height="74" rx="8"/><text class="t" x="890" y="172">blink.o</text><text class="d" x="890" y="190">ELF object:</text><text class="d" x="890" y="206">sections, symbols</text></g>
+<g class="token"><circle cx="83.0" cy="240" r="7" fill="#f0a500" stroke="#c77700"/></g>
+<text class="mono" x="665" y="276">.text.blink_toggle  .rodata.blink_period</text>
+<text class="mono" x="665" y="292">symbols: T blink_toggle, U gpio_write</text>
+<text class="mono" x="665" y="308">relocations: call gpio_write (addr unknown)</text>
+<text class="cap" x="22" y="276">The compiler only ever sees one translation unit.</text>
+<text class="cap" x="22" y="292">Many units go through this chain in parallel;</text>
+<text class="cap" x="22" y="308">only the linker (next) sees them all together.</text>
+</svg>

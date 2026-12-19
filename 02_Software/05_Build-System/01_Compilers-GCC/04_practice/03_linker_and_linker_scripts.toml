@@ -1,0 +1,85 @@
+note = "compilers-gcc-n-03-linker-and-linker-scripts"
+
+[[item]]
+id = "compilers-gcc-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "For `.data`, where are the LMA and the VMA?"
+options = ["LMA in flash (stored initial values), VMA in RAM (used at run time)", "Both in RAM (a loader writes the initial values there first)", "Both in flash (the program reads and writes them in place)", "LMA in RAM (where it runs), VMA in flash (where values are kept)"]
+answer = 0
+explanation = "Start-up code copies the initial values from the load address in flash to the run address in RAM."
+
+[[item]]
+id = "compilers-gcc-q-0020"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`gcc main.o -lfoo` works, but `gcc -lfoo main.o` reports undefined references to functions of `libfoo.a`. Why?"
+options = ["Archives are searched once, in order, and only for symbols already undefined at that point", "The linker reads objects before libraries anyway, so the order cannot matter", "`-l` must always be the last argument", "The archive index is corrupt"]
+answer = 0
+explanation = "When `libfoo.a` is scanned first, nothing is undefined yet, so no member is pulled in."
+
+[[item]]
+id = "compilers-gcc-q-0021"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which AUTOSAR initialisation policy maps to a `NOLOAD` RAM area that start-up never touches?"
+options = ["`NO_INIT`", "`CLEARED`", "`INIT`", "`POWER_ON_CLEARED`"]
+answer = 0
+explanation = "SWS_MemoryMapping 7.2.1: NO_INIT variables are never cleared and never initialised."
+
+[[item]]
+id = "compilers-gcc-q-0022"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "A `MEMORY` region starts at 0x2000_0000 with LENGTH = 64K. What is the address of its last byte, in decimal?"
+answer = 536936447
+answer_unit = "1"
+abs_tolerance = 0
+explanation = "0x2000_0000 + 0x1_0000 − 1 = 0x2000_FFFF = 536,936,447."
+
+[[item]]
+id = "compilers-gcc-q-0023"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain what start-up code must do before `main`, and how it learns the addresses it needs."
+model_answer = """
+It sets the stack pointer, copies the initial values of `.data` from their load address in flash to their
+run address in RAM, and zeroes `.bss`; areas marked no-init are left alone. It learns the addresses from
+symbols the linker script defines (start and end of `.data` and `.bss`, and the load address via
+`LOADADDR`), so the script and the start-up code must agree on those names.
+"""
+rubric = [
+  "Set up the stack",
+  "Copy .data from LMA to VMA",
+  "Zero .bss, leave no-init areas",
+  "Addresses come from linker-script symbols",
+]
+
+[[item]]
+id = "compilers-gcc-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The two jobs of a linker"
+back = "Symbol resolution (every undefined reference defined exactly once, objects and archive members) and relocation/placement (addresses for every section, patch all relocations)."
+
+[[item]]
+id = "compilers-gcc-q-0025"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`KEEP()`, `NOLOAD`, `AT >` in a GNU ld script"
+back = "`KEEP()` protects a section from `--gc-sections`; `NOLOAD` reserves space without storing content; `> RAM AT > FLASH` sets run address in RAM and load address in flash."
+
+[[item]]
+id = "compilers-gcc-q-0026"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How the reference package gets its linker file"
+back = "Generated in `build.link.linkerpreproc`: the C preprocessor runs over the memory-layout file `Conf/BswLib/rba_MemLay/group.inv` and writes a Green Hills linker file with 47 regions; the map shows 607 output sections."

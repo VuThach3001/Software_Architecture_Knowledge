@@ -1,0 +1,77 @@
+note = "ar-layered-architecture-n-04-classic-vs-adaptive"
+
+[[item]]
+id = "ar-layered-architecture-q-0025"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which AUTOSAR standard holds the common requirements and protocols shared by Classic and Adaptive?"
+options = ["Foundation", "Methodology", "Classic Platform", "Acceptance Tests"]
+answer = 0
+explanation = "Foundation enforces interoperability between the platforms; each Classic and Adaptive release depends on a dedicated Foundation release."
+source = { spec = "R19-11:TR_ClassicPlatformReleaseOverview", section = "1.2.3.3" }
+
+[[item]]
+id = "ar-layered-architecture-q-0026"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which R19-11 concept lets Adaptive machines exchange data with Classic ECUs?"
+options = ["Signal-service translation", "Post-build loadable configuration", "BSW multicore distribution", "ICC2 clustering"]
+answer = 0
+explanation = "Signal-to-service and service-to-signal translation bridge signal-based Classic communication and service-oriented Adaptive communication."
+source = { spec = "R19-11:TR_ClassicPlatformReleaseOverview", section = "2.1.1.1.2" }
+
+[[item]]
+id = "ar-layered-architecture-q-0027"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which pair describes the Classic Platform?"
+options = ["Service-oriented, POSIX OS", "Signal-based, static OSEK-derived OS", "Service-oriented, static OS", "Signal-based, POSIX OS"]
+answer = 1
+explanation = "Classic communicates with signals and PDUs and runs the static AUTOSAR OS; Adaptive is service-oriented on a POSIX OS."
+
+[[item]]
+id = "ar-layered-architecture-q-0028"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does an engine controller stay on the Classic Platform even in a vehicle that has Adaptive machines?"
+model_answer = """
+The engine ECU is a microcontroller with limited memory, hard real-time loops synchronous to the crankshaft and high
+safety requirements. Classic fits that: static OS and schedule, RTE generated for exactly this ECU, configuration bound
+before build, code running from flash. Adaptive targets high-performance computers with POSIX and service-oriented
+communication, which adds overhead and dynamics the engine loop does not need. The two are connected by signal-service
+translation instead.
+"""
+rubric = [
+  "Microcontroller, limited resources, hard real time",
+  "Classic is static: OS, schedule, generated RTE",
+  "Adaptive targets high-performance computing and services",
+  "The platforms coexist and are bridged by translation",
+]
+
+[[item]]
+id = "ar-layered-architecture-q-0029"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Classic vs Adaptive in one line each"
+back = "Classic: embedded ECUs with hard real-time and safety constraints. Adaptive: high-performance computing ECUs for safety-related systems such as automated driving."
+
+[[item]]
+id = "ar-layered-architecture-q-0030"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where does Ethernet appear in the reference package?"
+back = "Only at the edges: an `XcpOnEth_Cfg.h` in `_out` (measurement and calibration) and Ethernet stubs in `vBSW` for the virtual ECU. No SOME/IP or socket adaptor configuration (to verify)."
+
+[[item]]
+id = "ar-layered-architecture-q-0031"
+type = "card"
+status = "draft"
+part = 4
+prompt = "Open counterparts of Classic and Adaptive"
+back = "Classic ≈ a static RTOS such as Zephyr (build-time devicetree and Kconfig, one image). Adaptive ≈ Linux with ROS 2 or a SOME/IP stack (processes, services at run time)."
