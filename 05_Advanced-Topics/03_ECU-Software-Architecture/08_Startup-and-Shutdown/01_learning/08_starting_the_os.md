@@ -86,7 +86,7 @@ sequenceDiagram
 ```
 *Power-on to the first task: everything before step 7 runs without the OS; `EcuM_StartupTwo` runs inside the start-up hook, before any task.*
 
-![Power-on to first task, step by step](assets/01_reset_vector_to_boot_control-power-on-to-first-task.svg)
+![Power-on to first task, step by step](assets/08_starting_the_os-power-on-to-first-task.svg)
 *The same path as an animation: steps 7 to 9 are this note.*
 
 ##### `StartOS` and the application modes
