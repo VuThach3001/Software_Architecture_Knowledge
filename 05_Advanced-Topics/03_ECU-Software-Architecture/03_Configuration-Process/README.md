@@ -18,7 +18,7 @@ The BSW configuration process: how parameter definitions, project values and bui
 - Parameter definitions and rules (`*_EcucParamDef_confrules.arxml`)
 - Project values (`Conf/<Pkg>/<Module>/*_EcucValues.arxml`)
 - Build-action manifests (`*.bamf`, `*_BAMF.arxml`)
-- Action phases: Register → SetGlobals → Prepare → Forward → Validate → Generate
+- Action phase names: Register, SetGlobals, Prepare, Forward, Validate, Generate, Export (they interleave in a run; data dependencies set the order)
 - Forwarded values (`_fwd`)
 - Generators: Java with FreeMarker, Xpand/Xtend workflows, Perl
 - Typed accessors (`.accessors`)
@@ -57,7 +57,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 08 | [Generated configuration code and reports](01_learning/08_generated_configuration_code_and_reports.md) · [practice](04_practice/08_generated_configuration_code_and_reports.toml) | `01_learning/08_generated_configuration_code_and_reports.md` | draft |
 
 ## In the Reference Package
-- About 180 build-action manifests; one run logs about 810 actions (193 generate, 139 forward, 59 validate, 44 register and others).
+- One run logs about 750 actions (193 generate, 139 forward, 59 validate, 44 register and others).
 - Compiled generators in `.bin`, typed value accessors in `.accessors/ecucvalues`, main log `_log/bsw/ConfProcessLog.txt`.
 - 187 parameter definition files (181 vendor-specific); 399 values files, 186 of them under `Conf`.
 - 251 manifests (179 `.bamf`, 72 `*_BAMF.arxml`) declaring 781 actions; categories: 324 forwarder, 252 generator, 79 validator, 58 all-in-one, 16 exporter.

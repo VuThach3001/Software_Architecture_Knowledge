@@ -22,7 +22,7 @@ status: draft
 
 ### Cue Column
 - What does phase 1 produce, and what is the *only* way phase 2 learns about it?
-- Name the configuration phases in the order the framework runs them.
+- Do the configuration phases run one after another? What decides the order of the actions?
 - Which configuration phase has the most actions, and which takes the most time?
 - How long does each phase take in one full run, and how long is the pause between them?
 - Where does AUTOSAR put RTE generation, and where does the reference package put it?
@@ -58,9 +58,15 @@ predecessor links. The general compile-and-link part is in
 
 ```mermaid
 flowchart TB
-    subgraph PH1["Phase 1 · configuration process · about 750 actions, 49 min"]
+    subgraph PH1["Phase 1 · configuration process · about 750 actions, 49 min · phases interleave"]
         direction LR
-        R["Register<br/>44"] --> SG["SetGlobals<br/>30"] --> PR["Prepare<br/>29"] --> FW["Forward<br/>139 + 23"] --> VA["Validate<br/>59"] --> GE["Generate<br/>193"] --> EX["Export<br/>14"]
+        R["Register<br/>44"]
+        SG["SetGlobals<br/>30"]
+        PR["Prepare<br/>29"]
+        FW["Forward<br/>139 + 23"]
+        VA["Validate<br/>59"]
+        GE["Generate<br/>193"]
+        EX["Export<br/>14"]
     end
     subgraph HAND["Hand-off on disk"]
         direction LR
@@ -73,16 +79,19 @@ flowchart TB
     end
     PH1 --> HAND --> PH2
 ```
-*Numbers in the phase-1 boxes are counts of action logs per phase name. Phase 2 sees phase 1 only through the files in `_out` and `_fwd`.*
+*Numbers in the phase-1 boxes are counts of action logs per phase name; the boxes have no arrows because the phases are not run in turn. Phase 2 sees phase 1 only through the files in `_out` and `_fwd`.*
 
 ##### Phase 1: the configuration process
 Both phases run on the same build-framework kernel with different action sets (their action logs have the same format). Phase 1
 reads every module's manifest (`*.bamf`, or `<Module>_BAMF.arxml`) and runs its actions
-grouped by phase. Each action leaves one log in `.buildframework/default/actionLogging`
+in an order derived from the data each action reads and writes, not phase by phase: the
+first Generate action starts 44 s after `Setup`, and PduR's Forward action runs about 40 min
+before PduR's Prepare action (`_log/bfw/project.log`). A phase name says *what* an action
+does, not *when* it runs. Each action leaves one log in `.buildframework/default/actionLogging`
 named `<Module>_<Phase>.txt`; the framework brackets the run with `BctStart` and
 `BctEnd`. Counted from these logs:
 
-| Phase | Actions | Time | What happens (own reading) |
+| Phase name | Actions | Time | What happens (own reading) |
 |-------|--------:|-----:|----------------------------|
 | Register | 44 | 3.1 min | Modules announce themselves and what they provide |
 | SetGlobals | 30 | 0.1 min | Project-wide switches are set |

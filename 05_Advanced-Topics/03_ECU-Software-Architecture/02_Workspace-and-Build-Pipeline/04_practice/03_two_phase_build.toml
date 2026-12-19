@@ -66,8 +66,8 @@ id = "ecu-workspace-and-build-pipeline-q-0023"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Configuration phases in framework order"
-back = "Register → SetGlobals → Prepare → Forward (+ DevInfo, PresetData) → Validate → Generate → Export, bracketed by `BctStart` and `BctEnd`."
+prompt = "Do the configuration phases run one after another?"
+back = "No. Register, SetGlobals, Prepare, Forward (+ DevInfo, PresetData), Validate, Generate and Export name what an action does. The framework orders actions by the data they read and write, so the phases interleave over the whole run, bracketed by `BctStart` and `BctEnd`."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0024"
