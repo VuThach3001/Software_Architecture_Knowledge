@@ -1,0 +1,172 @@
+---
+id: ecu-startup-and-shutdown-n-08-starting-the-os
+title: Starting the OS
+kind: flow
+packages: [EbOs, ESM, Conf, BswLib]
+sources:
+  spec:
+    - { release: R19-11, document: SWS_OS, section: "7.9.4, 7.9.15, 7.9.31, 7.12, 8.4.25" }
+    - { release: R19-11, document: SWS_ECUStateManager, section: "7.3, 7.3.2, 8.3.2.3" }
+  code:
+    - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_Prv_StartOS, EcuM_StartupTwo] }
+    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c", symbols: [StartupHook] }
+    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml" }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: Starting the OS
+
+### Cue Column
+- What does `StartOS` do on a multicore system, and where does it synchronise the cores?
+- What is an application mode, and which ones does this project define?
+- Which task runs first after power-on, and what does the init task chain look like?
+- Where is `EcuM_StartupTwo` called, and how does that differ from the standard?
+- Why are the slow cyclic tasks given different start offsets?
+- What does the idle hook do here?
+
+### Notes Section
+
+#### 1. Essence
+
+```mermaid
+flowchart LR
+  M["Master core"] -->|"StartCore"| S["Slave cores"]
+  M --> SO["StartOS(AppMode)"]
+  S --> SO
+  SO --> Y1["Sync 1"]
+  Y1 --> H["StartupHook, app hooks"]
+  H --> Y2["Sync 2"]
+  Y2 --> A["Autostart objects of AppMode"]
+  classDef os fill:#e0e0e0
+  class M,S,SO,Y1,H,Y2,A os
+```
+*`StartOS` meets all cores twice; between the meetings the hooks run, after the second the autostart objects of the mode start.*
+
+`StartOS(AppMode)` hands the core to the operating system and never returns. On a
+multicore system it is called on every core that the master activated with `StartCore`
+(SWS_OS 8.4.25). The OS then synchronises all cores **twice**: once before the global
+`StartupHook`, and once more before scheduling begins (SWS_OS 7.9.4,
+`SWS_Os_00579`/`00580`). The **application mode** passed to `StartOS` decides which
+tasks, alarms and schedule tables start automatically (7.9.15, 7.9.31); this way one
+image can start differently, for example in a normal drive mode or a calibration mode.
+Hooks run in a fixed order: the global start-up hook, then per-application start-up
+hooks (7.12).
+
+On the EcuM side, `StartOS` is the last step of StartPreOS. The STARTUP phase then
+continues in StartPostOS with `EcuM_StartupTwo`, which the standard expects to be the
+first call of an **autostarted task** (SWS_ECUStateManager 7.3, 8.3.2.3). The general
+OS concepts are in `09_OS-and-Scheduling` and in `02_Software/19_AUTOSAR/07_Mode-Management`.
+
+#### 2. In the Reference Package
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant HW as Reset and boot chain
+  participant M as rba_Main_Core0
+  participant E as EcuM (core 0)
+  participant S as Cores 1..5
+  participant OS as OS (RTA-OS)
+  participant T as First tasks
+  HW->>M: jump table entry 0
+  M->>M: RAM init, reset info, self-tests
+  M->>E: EcuM_Init
+  E->>S: StartCore for each slave
+  E->>E: DriverInitOne (core 0 list)
+  S->>S: DriverInitOne (own lists)
+  E->>OS: StartOS(OS_POWERTRAIN_OPERATION)
+  S->>OS: StartOS on every core
+  OS->>OS: sync 1, then StartupHook
+  OS->>E: EcuM_StartupTwo from StartupHook
+  OS->>OS: OS-application startup hooks, sync 2
+  OS->>T: autostart OS_1Q1_Ini_Task
+  T->>T: init task chain, then cyclic rasters
+```
+*Power-on to the first task: everything before step 7 runs without the OS; `EcuM_StartupTwo` runs inside the start-up hook, before any task.*
+
+![Power-on to first task, step by step](assets/08_starting_the_os-power-on-to-first-task.svg)
+*The same path as an animation: steps 7 to 9 are this note.*
+
+##### `StartOS` and the application modes
+The OS is RTA-OS from the `EbOs` package (see the [EbOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)).
+`EcuM_Prv_StartOS` calls `StartOS` with the default application mode from the EcuM
+post-build data (`_out/EcuM_PBcfg.c`): `OS_POWERTRAIN_OPERATION`. The OS configuration
+`Conf/EbOs/Os/Os_EcucValues.arxml` defines three modes:
+
+| Application mode | Autostart task | Use |
+|---|---|---|
+| `OS_POWERTRAIN_OPERATION` | `OS_1Q1_Ini_Task` | Normal operation (default) |
+| `OS_CALIBRATION_WAKEUP` | `OS_0Q1_CalWup_Ini_Task` | Calibration access with the ECU woken by the tool (to verify) |
+| `OSDEFAULTAPPMODE` | — | Required by the standard |
+
+The hook to choose another mode is `EcuM_SwitchOsAppMode`, called just before
+`StartOS`; in this project it is an empty stub.
+
+##### Where `EcuM_StartupTwo` runs
+`Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c` defines the global `StartupHook` with
+a single call: `EcuM_StartupTwo()`. The per-OS-application start-up hooks
+(`StartupHook_OsApp_<core>_<class>_1`) are empty. So StartPostOS runs inside the OS
+start-up, after the first synchronisation and before scheduling. This deviates from the
+standard (which wants an autostarted task) but has one clear advantage: BswM and the
+schedule manager are initialised on every core before *any* task can run (note 09).
+
+> [!NOTE]
+> OS objects are named by core and class: `OsApp_0_Q_1`, `OsApp_0_C_1`, … one QM and one
+> safety-class application per core (`C` on cores 0–3, `A` on cores 4–5); task names
+> such as `OS_1Q1_Ini_Task` follow the same scheme (core 1, QM application). The letters
+> likely mean the ASIL of the partition (to verify).
+
+##### The first task and the init chain
+`OS_1Q1_Ini_Task` is the only autostart task in normal mode. Its type is an *init* task
+and it carries 666 processes (functions configured into it). It runs the application's
+init processes and then activates the next task, forming a chain across cores:
+
+```mermaid
+flowchart LR
+  A["OS_1Q1_Ini_Task (666)"] --> B["OS_0Q1_Ini_Task (4)"]
+  B --> C["OS_2Q1_Ini_Task (2)"]
+  C --> D["OS_0C1_Ini_Task"]
+  D --> E["OS_5Q1_Ini_Task"]
+  E --> F["OS_1Q1_IniEnd_Task (669)"]
+  F --> G["OS_0C1_IniEnd_Task"]
+  G --> H["Cyclic rasters start"]
+  classDef os fill:#e0e0e0
+  class A,B,C,D,E,F,G,H os
+```
+*Init work is chained task by task (process counts in brackets), so only one init step is active at a time and the cyclic rasters start only after the chain ends.*
+
+An engine-synchronous init task (`OS_SyncIni_Task`, 42 processes) follows its own chain.
+
+##### Starting the rasters without a load peak
+`rba_OsShell_LastIniTaskProc` runs at the end of the init chain and sets the start
+counters of the slow rasters so they do not all fire in the same 10 ms slot: the 20 ms
+and 50 ms rasters start one slot late, 40 ms and 100 ms two, 200 ms four and 1000 ms
+eight. The idle hook `Os_Cbk_Idle` returns `FALSE`, so an idle core simply loops in the
+OS's idle mechanism (no sleep).
+
+#### 3. Worked Example
+A function that must run once after all BSW is up but before the 10 ms raster: configure
+it as a process of an init task (for example in the core 1 init task). It then runs
+after `EcuM_StartupTwo` (BswM and SchM ready), with OS services available, and before
+the cyclic rasters start. A function in the `DriverInitOne` list instead would run
+without the OS.
+
+#### 4. Elsewhere
+
+| Item | AUTOSAR standard | Reference package |
+|---|---|---|
+| `EcuM_StartupTwo` caller | First call of an autostart task | Global `StartupHook` |
+| Default app mode | `OSDEFAULTAPPMODE` | `OS_POWERTRAIN_OPERATION` |
+| First task | Any autostart task | One init task, then a chain across cores |
+| Raster start | Alarm offsets in the configuration | Offsets set at the end of the init chain |
+| FreeRTOS (comparison) | — | `vTaskStartScheduler()`, no modes; init done before or in a first task |
+
+**Related**
+- [OS and scheduling](../../09_OS-and-Scheduling/README.md), [EbOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)
+- [07 State manager init lists](07_state_manager_init_lists.md), [09 Startup two and mode manager](09_startup_two_and_mode_manager.md)
+- [AUTOSAR mode management (general)](../../../../02_Software/19_AUTOSAR/07_Mode-Management/README.md)
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->

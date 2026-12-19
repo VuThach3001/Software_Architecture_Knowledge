@@ -29,19 +29,37 @@ Why AUTOSAR exists and how its layered architecture separates application softwa
 - Module groups (stacks)
 - Standardised, standardised AUTOSAR and abstract interfaces
 - Classic versus Adaptive Platform
+- Module types: driver, interface, handler, manager, library
+- Layer interaction rules: no skipping two layers, no horizontal calls in the MCAL
+- Conformance classes ICC1, ICC2, ICC3
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Why autosar | `01_learning/01_why_autosar.md` | planned |
-| 02 | Layers and module groups | `01_learning/02_layers_and_module_groups.md` | planned |
-| 03 | Standardized vs abstract interfaces | `01_learning/03_standardized_vs_abstract_interfaces.md` | planned |
-| 04 | Classic vs adaptive | `01_learning/04_classic_vs_adaptive.md` | planned |
+| 01 | [Why AUTOSAR exists](01_learning/01_why_autosar.md) · [practice](04_practice/01_why_autosar.toml) | `01_learning/01_why_autosar.md` | draft |
+| 02 | [Layers and module groups](01_learning/02_layers_and_module_groups.md) · [practice](04_practice/02_layers_and_module_groups.toml) | `01_learning/02_layers_and_module_groups.md` | draft |
+| 03 | [Standardized versus abstract interfaces](01_learning/03_standardized_vs_abstract_interfaces.md) · [practice](04_practice/03_standardized_vs_abstract_interfaces.toml) | `01_learning/03_standardized_vs_abstract_interfaces.md` | draft |
+| 04 | [Classic versus Adaptive Platform](01_learning/04_classic_vs_adaptive.md) · [practice](04_practice/04_classic_vs_adaptive.toml) | `01_learning/04_classic_vs_adaptive.md` | draft |
+
+## Map
+```mermaid
+flowchart LR
+    N1["01 Why AUTOSAR exists"] --> N2["02 Layers and module groups"]
+    N2 --> N3["03 Standardized versus abstract interfaces"]
+    N1 --> N4["04 Classic versus Adaptive Platform"]
+    N3 --> N4
+    N2 -. "rules every module follows" .-> BSW["BSW General"]
+    N2 -. "specific side" .-> LM["Layer map of all packages"]
+```
+*Start with why, then the layer picture, then what crosses each boundary; Classic vs Adaptive closes the topic.*
 
 ## In the Reference Package
 - Package clusters of the reference package follow these layers; see `05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview`.
+- Packages cut the layers by stack: `CanStack` holds the CAN driver (MCAL), `CanIf` (ECU abstraction) and `CanSM`/`CanNm` (services).
+- Service modules have both faces: C APIs in their packages and RTE headers (`Rte_NvM.h`, `Rte_Dem.h`, `Rte_Det.h` …) in `_gen/swb/filegroup/includes/rtegen`.
+- Classic only: static OS, generated RTE, signal-based CAN, FlexRay, LIN and SENT; Ethernet only for XCP and simulation stubs.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

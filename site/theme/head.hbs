@@ -1,0 +1,26 @@
+<script>
+  // The colour theme chosen on this device (themes.js), set before the page
+  // is drawn so it does not flash.
+  try {
+    var kbTheme = localStorage.getItem("kb-theme");
+    if (kbTheme) document.documentElement.setAttribute("data-kb-theme", kbTheme);
+    if (localStorage.getItem("kb-font") === "mono") document.documentElement.setAttribute("data-kb-font", "mono");
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="{{ path_to_root }}themes.css">
+<link rel="stylesheet" href="{{ path_to_root }}katex/katex.min.css">
+<link rel="manifest" href="{{ path_to_root }}manifest.webmanifest">
+<meta name="theme-color" content="#050505">
+<link rel="apple-touch-icon" href="{{ path_to_root }}icons/icon-192.png">
+<script defer src="{{ path_to_root }}themes.js"></script>
+<!-- Mermaid diagrams, drawn from the site's own copy (mermaid-init.js). -->
+<script defer src="{{ path_to_root }}mermaid-init.js" data-root="{{ path_to_root }}"></script>
+<script type="module" src="{{ path_to_root }}study.js"></script>
+<script>
+  // Keeps the site readable offline; see sw.js.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("{{ path_to_root }}sw.js");
+    });
+  }
+</script>

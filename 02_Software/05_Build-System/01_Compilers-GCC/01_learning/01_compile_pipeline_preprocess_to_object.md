@@ -29,6 +29,25 @@ status: draft
 
 #### 1. Essence
 
+```mermaid
+flowchart LR
+    SRC["blink.c<br/>one source file"] --> PP["1 · Preprocess<br/>cc -E"]
+    subgraph AR["AUTOSAR headers, expanded in step 1"]
+        direction TB
+        CH["Compiler.h · Compiler_Cfg.h<br/>FUNC, P2VAR, …"]
+        MM["Module_MemMap.h<br/>START_SEC / STOP_SEC"]
+        ST["Std_Types.h"]
+    end
+    AR -->|"macros → keywords,<br/>section pragmas"| PP
+    PP -->|"blink.i"| CC["2 · Compile<br/>cc -S"]
+    CC -->|"blink.s"| AS["3 · Assemble<br/>cc -c"]
+    AS --> OBJ[("blink.o<br/>sections · symbols · relocations")]
+    OBJ -.->|"later, with all other objects"| LD["Linker"]
+    classDef hdr fill:#eef4ff,stroke:#4a72b0
+    class CH,MM,ST hdr
+```
+*Three steps per translation unit. The AUTOSAR headers do all their work in step 1: after preprocessing, the compiler sees only ordinary C with compiler keywords and section pragmas.*
+
 **One file at a time.** A C compiler never sees a whole program. It sees one
 *translation unit*: a `.c` file plus everything its `#include`s pull in. Each unit
 is turned into one object file, and only the linker, at the very end, puts the
@@ -61,6 +80,10 @@ ELF). Besides machine code an object file holds:
 
 Most toolchains run all three steps from one command (`cc -c file.c`), but each step
 can be stopped and inspected (`-E`, `-S`, `-c`).
+
+![The compile pipeline, step by step: a C file and the AUTOSAR headers through preprocess, compile and assemble to an object file](assets/01_compile_pipeline_preprocess_to_object-compile-chain.svg)
+
+*Animated: each box lights up in turn and the dot follows the unit. Note where the AUTOSAR header box lights up — together with step 1, never later.*
 
 **Sections are the hand-off to the linker.** By default a compiler puts all functions
 of a unit in one `.text` section. Asking for **one section per function and per data

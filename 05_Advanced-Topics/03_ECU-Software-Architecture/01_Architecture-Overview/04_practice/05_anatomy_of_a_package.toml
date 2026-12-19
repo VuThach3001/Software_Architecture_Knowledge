@@ -1,0 +1,84 @@
+note = "ecu-architecture-overview-n-05-anatomy-of-a-package"
+
+[[item]]
+id = "ecu-architecture-overview-q-0035"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which files does SWS_BSWGeneral list as mandatory for every BSW module?"
+options = ["Documentation, module description, source and header", "Only the implementation source and its header", "Link-time and post-build configuration sources", "An interrupt frame source and a callback header"]
+answer = 0
+explanation = "Table 1 in SWS_BSWGeneral 5.1.2: documentation, BSW module description, implementation source and header are mandatory; Lcfg, PBcfg and Irq files are conditional."
+
+[[item]]
+id = "ecu-architecture-overview-q-0036"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why is there a `Conf/Mem` folder but no `Conf/AirMod`?"
+options = ["`AirMod` is not part of the build of this project", "`AirMod` ships its configuration data in `_confdata.xml` files", "`AirMod` is configured only through `GConf` constants", "Application packages are configured only in `_fwd`"]
+answer = 1
+explanation = "`Conf` mirrors the configurable (mostly BSW) packages; application functions ship configuration data next to their code."
+
+[[item]]
+id = "ecu-architecture-overview-q-0037"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does `Mem/__Mem/Mem_MetaInfo.yaml` record?"
+options = ["The memory layout of the whole ECU", "Name, label, domain, version and alternatives", "The list of NV blocks with their sizes", "Compiler options used for the package"]
+answer = 1
+explanation = "The metadata file identifies the package and its version; NV blocks are configured in `Conf/Mem/NvM`."
+
+[[item]]
+id = "ecu-architecture-overview-q-0038"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`Mem` has 766 files and `AirMod` 42. How many times larger is `Mem`, rounded to one decimal?"
+answer = 18.2
+answer_unit = "times"
+tolerance = 0.02
+
+[[item]]
+id = "ecu-architecture-overview-q-0039"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The four places that make up a package"
+back = "1 the package folder (function-component folders and `__` containers) · 2 its entry in `ProjectComponents.json` · 3 its project configuration in `Conf/<Pkg>` · 4 its generated output in `_out` and `_gen/swb`."
+
+[[item]]
+id = "ecu-architecture-overview-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Package name ≠ AUTOSAR module name: three examples"
+back = "`BSMM` → `BswM`; `ESM` → `EcuM`; `DSMBas` → `Dem`, `FiM`, `Det` (mapping in `architecture.toml`, field `autosar`)."
+
+[[item]]
+id = "ecu-architecture-overview-q-0041"
+type = "card"
+status = "draft"
+part = 3
+prompt = "Five steps to get oriented in an unknown package"
+back = "Read `__<Pkg>/<Pkg>_MetaInfo.yaml` → list function-component folders → find the `BC` entry in the component list → open `Conf/<Pkg>` → list its files in `_out` (reports included)."
+
+[[item]]
+id = "ecu-architecture-overview-q-0042"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why are BSW packages such as `Mem` or `Mcal` much larger than application packages such as `AirMod`?"
+model_answer = """
+BSW packages ship generators (Java classes, FreeMarker or Xpand templates), configuration definitions, templates for
+project files and module descriptions besides their C code, and often variants for several devices (Mcal, flash
+drivers). An application package is mostly one C file, a few headers and description files per function component.
+So a BSW package carries tooling and variants, while application size grows only with the number of functions.
+"""
+rubric = [
+  "Generators and templates shipped with BSW",
+  "Configuration definitions and descriptions",
+  "Device or hardware variants",
+  "Application function components are small",
+]
