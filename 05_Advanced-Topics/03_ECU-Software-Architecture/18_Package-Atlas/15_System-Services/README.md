@@ -37,7 +37,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | DiaSrv | `01_learning/04_DiaSrv.md` | planned |
 | 05 | DSMApl | `01_learning/05_DSMApl.md` | planned |
 | 06 | DSMBas | `01_learning/06_DSMBas.md` | planned |
-| 07 | EbOs | `01_learning/07_EbOs.md` | planned |
+| 07 | [EbOs — the operating system package](01_learning/07_EbOs.md) · [practice](04_practice/07_EbOs.toml) | `01_learning/07_EbOs.md` | draft |
 | 08 | ESM | `01_learning/08_ESM.md` | planned |
 | 09 | SigQly | `01_learning/09_SigQly.md` | planned |
 | 10 | SysA | `01_learning/10_SysA.md` | planned |

@@ -25,7 +25,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | From sources to a flashable image | `01_learning/01_from_sources_to_a_flashable_image.md` | planned |
+| 01 | [From sources to a flashable image](01_learning/01_from_sources_to_a_flashable_image.md) · [practice](04_practice/01_from_sources_to_a_flashable_image.toml) | `01_learning/01_from_sources_to_a_flashable_image.md` | draft |
 | 02 | Workspace folders | `01_learning/02_workspace_folders.md` | planned |
 | 03 | Two phase build | `01_learning/03_two_phase_build.md` | planned |
 | 04 | Build stages in order | `01_learning/04_build_stages_in_order.md` | planned |
