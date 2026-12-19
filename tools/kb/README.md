@@ -65,27 +65,20 @@ gives the same plan as the native build (`kb-sched/test/wasm.mjs` against
 `kb build` turns the repo into a static site with [mdBook](https://rust-lang.github.io/mdBook/)
 and mdbook-katex. CI ([site.yml](../../.github/workflows/site.yml)) uploads it as the
 workflow artifact `site` (and `site-drafts` with the drafts), to download and open
-locally. From `main` it can also publish both to Cloudflare Pages, at
-`https://<project>.pages.dev` and `https://drafts.<project>.pages.dev`, but only
-behind a Cloudflare Access sign-in:
+locally. From `main` it also publishes both to Cloudflare Pages, as a **public**
+site that anyone with the address can read: `https://kb-study-notes.pages.dev` and
+the drafts at `https://drafts.kb-study-notes.pages.dev`.
 
-1. Create the Pages project, empty: `npx wrangler login`, then
-   `npx wrangler pages project create <project> --production-branch main` (or let a
-   first run on `main` create it; that run then stops at the Access check). Its name
-   is in the address: never a project, customer or company name.
-2. Put Cloudflare Access in front of it. Workers & Pages > the project > Settings >
-   General > **Enable access policy** guards the previews (`*.<project>.pages.dev`).
-   For the main address too, follow Cloudflare's known issue "Enable Access on your
-   `*.pages.dev` domain": in the Access application, delete the `*` from the public
-   hostname's subdomain, save, and enable the access policy again, so there are two
-   applications. In each, let only your own e-mail address in.
-3. Add the repo secrets `CLOUDFLARE_API_TOKEN` (a custom account token with Account >
-   Cloudflare Pages > Edit) and `CLOUDFLARE_ACCOUNT_ID`.
-4. Set the repo variable `CLOUDFLARE_PAGES_PROJECT` to the project's name. Without
-   it nothing is published.
+1. The Pages project `kb-study-notes` exists (`npx wrangler pages project create
+   kb-study-notes --production-branch main`; a first run on `main` creates it too).
+   Another name goes in the repo variable `CLOUDFLARE_PAGES_PROJECT`; it is in the
+   address, so never a project, customer or company name.
+2. Add the repo secrets `CLOUDFLARE_API_TOKEN` (a custom account token with Account >
+   Cloudflare Pages > Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them nothing is
+   published.
 
-Before each upload the job checks that the address answers with an Access sign-in
-and stops if it does not, so the site never goes out unguarded.
+Only what `kb build` lets through goes out: its audit stops the build on a forbidden
+word or a secret.
 
 - **Pages.** A home page (links, counts, the topics with notes); the roadmap (every
   topic by zone and group, coloured by priority, with its count of notes); the package
