@@ -1,0 +1,23 @@
+{
+  "today": "2026-12-13",
+  "units": [
+    { "code": "AS5113", "exam": "2026-12-20" },
+    { "code": "ME5323", "weight": 2 }
+  ],
+  "items": [
+    { "id": "as5113-q-1001", "unit": "AS5113", "note": "as5113-n-01-a", "type": "mcq" },
+    { "id": "as5113-q-1002", "unit": "AS5113", "note": "as5113-n-01-a", "type": "written" },
+    { "id": "as5113-q-1003", "unit": "AS5113", "note": "as5113-n-02-b", "type": "mcq" },
+    { "id": "as5113-q-1004", "unit": "AS5113", "note": "as5113-n-02-b", "type": "written" },
+    { "id": "me5323-q-0001", "unit": "ME5323", "note": "me5323-n-03-c", "type": "numeric" },
+    { "id": "me5323-q-0002", "unit": "ME5323", "note": "me5323-n-03-c", "type": "mcq" },
+    { "id": "me5323-q-0003", "unit": "ME5323", "note": "me5323-n-04-d", "type": "mcq" }
+  ],
+  "events": [
+    { "item": "as5113-q-1001", "at": "2026-12-01T20:10:00+07:00", "rating": 3 },
+    { "item": "as5113-q-1001", "at": "2026-12-04T20:10:00+07:00", "rating": 2 },
+    { "item": "me5323-q-0001", "at": "2026-12-10T07:00:00+07:00", "rating": 1 },
+    { "item": "me5323-q-0001", "at": "2026-12-10T07:05:00+07:00", "rating": 3 },
+    { "item": "removed-q-9", "at": "2026-12-10", "rating": 3 }
+  ]
+}
