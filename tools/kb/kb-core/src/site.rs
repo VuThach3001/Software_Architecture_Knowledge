@@ -266,16 +266,28 @@ fn callouts(body: &str) -> String {
 /// Links that only work in the repo (to resources, other folders, files)
 /// become their text, and reference definitions to them are dropped; code
 /// is left alone. With `promote`, the note's `# Cornell Notes` and
-/// `## Topic:` headings are dropped and every other heading moves one level
-/// up. `<details>` blocks pass as they are: mdBook shows HTML.
+/// `## Topic:` headings are dropped, with the blank lines after them, and
+/// every other heading moves one level up. `<details>` blocks pass as they
+/// are: mdBook shows HTML.
 fn site_body(body: &str, links: &Links, promote: bool) -> String {
     let body = callouts(body);
     let mut out = String::new();
+    let mut after_dropped = false;
     for (raw, line) in body.lines().zip(text::markdown_lines(&body)) {
+        if after_dropped && line != Line::Code && raw.trim().is_empty() {
+            continue;
+        }
+        after_dropped = false;
         match line {
             Line::Code => out.push_str(raw),
-            Line::Heading(1, title) if promote && title == HEADING_TITLE => continue,
-            Line::Heading(2, title) if promote && title.starts_with(TOPIC_PREFIX) => continue,
+            Line::Heading(1, title) if promote && title == HEADING_TITLE => {
+                after_dropped = true;
+                continue;
+            }
+            Line::Heading(2, title) if promote && title.starts_with(TOPIC_PREFIX) => {
+                after_dropped = true;
+                continue;
+            }
             Line::Heading(level, title) if promote && level > 1 => {
                 out.push_str(&"#".repeat(level - 1));
                 out.push(' ');
@@ -1276,7 +1288,7 @@ mod tests {
         let body = "# Cornell Notes\n\n## Topic: T\n\n### Cue Column\n- q\n\n#### 1. Essence\n##### Detail\n```\n# not a heading\n```\n";
         assert_eq!(
             site_body(body, &links("", &[], &[]), true),
-            "\n\n## Cue Column\n- q\n\n### 1. Essence\n#### Detail\n```\n# not a heading\n```\n"
+            "## Cue Column\n- q\n\n### 1. Essence\n#### Detail\n```\n# not a heading\n```\n"
         );
     }
 
