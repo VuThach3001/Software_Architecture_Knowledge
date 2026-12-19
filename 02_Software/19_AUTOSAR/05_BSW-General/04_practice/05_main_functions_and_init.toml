@@ -1,0 +1,85 @@
+note = "ar-bsw-general-n-05-main-functions-and-init"
+
+[[item]]
+id = "ar-bsw-general-q-0032"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which modules may call `CanIf_Init`?"
+options = ["Any upper-layer module", "Only CanIf itself", "Only the ECU State Manager and the BSW Mode Manager", "Only the RTE"]
+answer = 2
+explanation = "SWS_BSW_00150 restricts calls to initialization functions to EcuM and BswM, to protect the ECU against faulty initialization."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "8.3.2" }
+
+[[item]]
+id = "ar-bsw-general-q-0033"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `Xxx_MainFunction` do when the BSW scheduler calls it before `Xxx_Init`?"
+options = ["Reports XXX_E_UNINIT to Det", "Calls Xxx_Init itself", "Returns immediately without action and without error", "Triggers a reset"]
+answer = 2
+explanation = "SWS_BSW_00037: an uninitialised scheduled function returns at once without functionality and without raising errors."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.11" }
+
+[[item]]
+id = "ar-bsw-general-q-0034"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which signature is correct for a scheduled function of module Com with a receive part?"
+options = ["`void Com_MainFunctionRx(void)`", "`Std_ReturnType Com_MainFunction(uint8 part)`", "`void Com_Rx_Main(const Com_ConfigType* cfg)`", "`void Com_MainFunctionRx(uint32 tick)`"]
+answer = 0
+explanation = "Name `<Mip>_MainFunction[_<Sd>]`, no parameters, void return (SWS_BSW_00153, 00154)."
+source = { spec = "R19-11:SWS_BSWGeneral", section = "8.5" }
+
+[[item]]
+id = "ar-bsw-general-q-0035"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why may a BSW module never call its own or another module's main function? Give two reasons."
+model_answer = """
+SWS_BSW_00133 forbids it. Timing and order of all periodic work are decided in one place, the BSW scheduler
+configuration mapped onto OS tasks, so the integrator can see and change them; a hidden call would break that and could
+run the function in the wrong task context or with the wrong period. Calling the main function of a module that is
+not yet initialised could also give undefined behaviour, and the scheduler-only rule keeps that case controlled.
+"""
+rubric = [
+  "Rule SWS_BSW_00133",
+  "Timing / order owned by the BSW scheduler configuration",
+  "Wrong task context or period otherwise",
+  "Uninitialised module risk",
+]
+
+[[item]]
+id = "ar-bsw-general-q-0036"
+type = "card"
+status = "draft"
+part = 1
+prompt = "When may the configuration pointer passed to `<Mip>_Init` be NULL?"
+back = "With pre-compile or link-time configuration and only one configuration set (SWS_BSW_00050). With post-build configuration it must point to the selected set."
+
+[[item]]
+id = "ar-bsw-general-q-0037"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Four rules for init and de-init calls"
+back = "Init before any other function after reset (00230); init only once until de-init (00231); de-init only after init (00232) and only once (00233). State set at the end of init, at the beginning of de-init."
+
+[[item]]
+id = "ar-bsw-general-q-0038"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Exclusive area"
+back = "A named critical section declared in the module description; used through SchM enter/exit calls; the integrator chooses the mechanism. It may only protect module-internal data (SWS_BSW_00134)."
+
+[[item]]
+id = "ar-bsw-general-q-0039"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where are init and main functions called in the reference package?"
+back = "Inits: `EcuM_AL_DriverInitOne` in `_out/EcuM_Cfg_Startup.c`, each through an MPU context wrapper, post-build pointers from the EcuM configuration. Main functions: generated task bodies `_gen/swb/filegroup/src_files/rtegen/OS_<Core>_<Period>_Task.c`."

@@ -1,0 +1,87 @@
+note = "ar-bsw-general-n-04-memory-mapping"
+
+[[item]]
+id = "ar-bsw-general-q-0024"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A variable must keep its value across a software reset but may be zeroed after power-on. Which init policy fits?"
+options = ["NO_INIT", "CLEARED", "POWER_ON_CLEARED", "INIT"]
+answer = 2
+explanation = "POWER_ON_CLEARED variables are cleared only after a power-on reset; CLEARED would zero them after every reset, NO_INIT never."
+source = { spec = "R19-11:SWS_MemoryMapping", section = "7.2.1.3" }
+
+[[item]]
+id = "ar-bsw-general-q-0025"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why may a memory mapping header not be included inside a function body?"
+options = ["It would redefine the function", "Some compilers do not accept pragmas inside a function", "Include guards would fail", "The RTE forbids it"]
+answer = 1
+explanation = "SWS_MemMap_00023: a static variable that needs special placement must move to file scope instead."
+source = { spec = "R19-11:SWS_MemoryMapping", section = "7.2.1.4" }
+
+[[item]]
+id = "ar-bsw-general-q-0026"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What must a memory mapping header do when it is included with a START keyword while another section is still open?"
+options = ["Close the old section silently", "Nothing", "Detect the invalid sequence with a preprocessor check", "Generate a linker warning"]
+answer = 2
+explanation = "SWS_MemMap_00007: no START after START, no STOP without START — checked by the preprocessor."
+source = { spec = "R19-11:SWS_MemoryMapping", section = "7.2.2" }
+
+[[item]]
+id = "ar-bsw-general-q-0027"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Describe the five-step wrapping of SWS_MemMap_00003 and explain why the memory mapping header has no include guard."
+model_answer = """
+Define the start keyword, include the module's MemMap header, declare or define the objects, define the stop keyword,
+include the header again. The header reacts to whichever keyword is currently defined, emits the section switch and
+undefines the keyword. Because it must be processed every time it is included — once per START and STOP — an include
+guard would make every inclusion after the first do nothing (SWS_BSW_00249 exempts it).
+"""
+rubric = [
+  "Start define, include, objects, stop define, include",
+  "Header acts on the defined keyword and undefines it",
+  "Included many times per file",
+  "Include guard would break the mechanism",
+]
+
+[[item]]
+id = "ar-bsw-general-q-0028"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Template of a Memory Allocation Keyword for variables"
+back = "`<PREFIX>_START_SEC_VAR_<INIT_POLICY>[_<safety>][_<coreScope>]_<ALIGNMENT>` and the matching `_STOP_SEC_`. INIT_POLICY: NO_INIT, CLEARED, POWER_ON_CLEARED, INIT, POWER_ON_INIT. ALIGNMENT: BOOLEAN, 8, 16, 32, PTR, UNSPECIFIED."
+
+[[item]]
+id = "ar-bsw-general-q-0029"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why can NO_INIT variables not live in ECC-protected RAM without external supply?"
+back = "After an undervoltage the ECC codes are invalid, so the hardware or startup must initialise that RAM; the content does not survive. Memory built-in self-tests also overwrite their area."
+
+[[item]]
+id = "ar-bsw-general-q-0030"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The reference package has 1,383 MemMap headers, 1,072 of them for components. How many are not component headers?"
+answer = 311
+answer_unit = "headers"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-bsw-general-q-0031"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Shape of `CanIf_MemMap.h` in the reference package"
+back = "Generated into `_gen/swb/filegroup/includes/armemmap`; 34 start keywords in one `#if defined … #elif` chain; each branch emits a compiler section pragma and undefines the keyword; final branch `#error`; no include guard."
