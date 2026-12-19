@@ -10,3 +10,6 @@ site/src/
 site/book/
 tools/kb/target/
 node_modules/
+
+# Wrangler's local cache (Cloudflare account details)
+.wrangler/
