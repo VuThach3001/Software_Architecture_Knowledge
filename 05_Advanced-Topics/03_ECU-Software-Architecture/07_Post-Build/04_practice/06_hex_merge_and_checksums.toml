@@ -76,7 +76,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Where in each application block does the merge write its fields?"
-back = "Three fields in the block header (22, 4 and 16 bytes, a few hundred bytes after the block start) and two 8-byte fields in the 480-byte trailer at the block end: 573 bytes in 59 runs in total."
+back = "Three fields in the block header (22, 4 and 16 bytes, a few hundred bytes after the block start) and two 8-byte fields in the 480-byte trailer at the block end: 573 bytes in 70 short runs in total."
 
 [[item]]
 id = "ecu-post-build-q-0048"

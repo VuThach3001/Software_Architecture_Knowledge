@@ -88,33 +88,38 @@ with an ini file that names a command file; every command file is generated into
 - Writes `_bin/swb/<project>_internal.a2l` (93.7 MB) and a list of labels without a long
   name, `_log/swb/module/asap2/miss_long_names.txt` (2.4 MB).
 
-The two constants are read by the calibration tool (the switch names point at ETAS
-INCA): when an engineer saves a calibrated hex, the tool runs the named module, which
-re-computes the block checksums that the hex merge wrote ([note 06](06_hex_merge_and_checksums.md)).
-Without it, a calibrated hex would fail the boot-time checks (to verify for this
-project's tool set-up).
+The two constants are meant for the calibration tool (the switch names point at ETAS
+INCA). The first names a post-treatment library of the hex tool, the second a block
+start address (`BLK_START=`), which is also the start of the first linked block of the
+hex merge ([note 06](06_hex_merge_and_checksums.md)). The likely purpose: when an
+engineer saves a calibrated hex, the tool runs that library so that the block checksums
+written by the hex merge are re-computed; the inputs do not show the tool side
+(to verify).
 
 ##### Run 2: `asap2.a2lext2` (20 s)
 - Ini `a2lextd_ini_del.xml`, commands `a2lextd_main_del.xml` (101 KB): **104 commands**.
 - Three delete commands, each reading a list file:
 
-| List | Where | Lines | Deleted |
+| List | Where | Names (lines) | Deleted |
 |---|---|---|---|
-| Characteristics, project list | `TOOLCONF/MakeWare/…_cal_del_characteristics.txt` | 52 | 6 `CHARACTERISTIC` |
-| Characteristics, generated | `_out/dsm_auto_cal_del_characteristics.txt` | 4,730 | 4,722 `CHARACTERISTIC` |
-| Measurements, project list | `TOOLCONF/MakeWare/…_cal_del_measurements.txt` | 21 | 20 `MEASUREMENT` |
+| Characteristics, project list | `TOOLCONF/MakeWare/…_cal_del_characteristics.txt` | 6 (52) | 6 `CHARACTERISTIC` |
+| Characteristics, generated | `_out/dsm_auto_cal_del_characteristics.txt` | 4,722 (4,730) | 4,722 `CHARACTERISTIC` |
+| Measurements, project list | `TOOLCONF/MakeWare/…_cal_del_measurements.txt` | 20 (21) | 20 `MEASUREMENT` |
 
-- **101 add-function commands**: one `FUNCTION` per package of the component list, named
-  after the package (`EbOs`, `CanStack`, `OxiCat`, `FieDataMngt`, …), so the
-  calibration tool can show objects by package.
+The other lines are comment headers, so every listed name was found and deleted.
+
+- **101 add-function commands**: 100 add one `FUNCTION` per package, named after the
+  package (`EbOs`, `CanStack`, `OxiCat`, `FieDataMngt`, …), with a long name, a version
+  and the package's existing functions as sub-functions; the 101st, `Unknown_BC`,
+  collects functions without a package. The calibration tool can then show the
+  functions as a tree by package.
 - Writes `_bin/swb/<project>_no_ehooks.a2l` (91.8 MB).
 
-The generated deletion list comes from the fault-management package's configuration
-(the `dsm` prefix): diagnostic thresholds and debounce values that the fault management
-owns are removed from the calibration view. Why each one is hidden is a project decision
-that the lists do not explain (to verify). A list may name more objects than the A2L
-holds: the generated list has 4,730 lines but only 4,722 objects are deleted; the rest
-are presumably not in this variant.
+The generated deletion list is written by the fault-management (`dsm`) scripts from the
+module definition files; its header says it lists labels to be removed from the external
+A2L. Its 4,722 names are pairs: for each of 2,361 diagnostic fault checks, one
+`DINH_FId.…` and one `DINH_Lim.…` parameter of the fault inhibition. The lists do not
+say why these are hidden.
 
 > [!NOTE]
 > `_internal.a2l` keeps the deleted objects. It is the file the build's own checks use
@@ -128,7 +133,7 @@ are presumably not in this variant.
 |---|---|---|---|---|
 | `CHARACTERISTIC` | 118,262 | 113,534 | −4,728 | 6 + 4,722 deleted |
 | `MEASUREMENT` | 78,964 | 78,944 | −20 | 20 deleted |
-| `FUNCTION` | 3,068 | 3,169 | +101 | one per package |
+| `FUNCTION` | 3,068 | 3,169 | +101 | 100 package groups + `Unknown_BC` |
 | `SYSTEM_CONSTANT` | +2 vs. merged | same | 0 | added in run 1 |
 
 Run 2 has 104 commands = 3 delete commands + 101 add-function commands. Every number of

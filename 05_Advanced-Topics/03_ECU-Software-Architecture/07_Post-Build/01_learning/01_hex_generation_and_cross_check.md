@@ -103,13 +103,14 @@ report file and the tool roots. The exact commands land in
 | Lines | 322,521 | 644,834 |
 | Data per record | 32 bytes | 16 bytes |
 | Extended-address records | 186 | 172, plus one start-address record (type 05) |
-| Data bytes | about 10.3 MB in 19 address ranges | same content |
+| Data bytes | 10,314,310 bytes (about 10.3 MB) in 19 address ranges, 40 if every small alignment gap between sections counts | same content |
 
 The files differ as text: record length, line count and record order. Their
 **content** is the same. The hex tool's `hexcompare` command reads both, sorts the
 addresses, validates the address ranges and compares byte by byte. Its report,
-`_log/swb/module/build/hexcomparereport.log`, ends with the verdict that both inputs are
-the same, and the action is analysed for that verdict before it counts as passed.
+`_log/swb/module/build/hexcomparereport.log`, names both inputs and ends with the verdict
+that the two files are the same (the tool prints the same verdict into `createhex.log`).
+The action then analyses this report before it counts as passed.
 
 ##### Why compare at all?
 A converter bug is silent: a section that is dropped, an address window that is set

@@ -136,15 +136,18 @@ from the merged file after adding only two system constants
 When an object exists in a platform part *and* in the customer snippet, the merger
 compares them and warns on differences. In this build: 4,560 measurements with a
 different upper limit, 758 with a different lower limit, 310 with different conversion
-coefficients and 1,056 functions with a different version, about 6,700 in total, plus
-more that a switch silences. They are warnings, not errors; which definition wins is
-set by the merger's rules (to verify). All of it is in
-`_log/swb/module/asap2/a2lmerger.log`.
+coefficients and 1,056 functions with a different version, 6,684 in total; an option
+(`deactivate_specific_dupmeas_warnings`) turns off some further duplicate-measurement
+warnings. They are warnings, not errors. In the cases checked, the merged A2L keeps one
+copy of the measurement with the snippet's limits and the address from the ADX; whether
+that holds for every kind of duplicate is not stated in the inputs (to verify). All of it
+is in `_log/swb/module/asap2/a2lmerger.log`.
 
 > [!WARNING]
-> A limit mismatch is not cosmetic: a calibration tool enforces the A2L's limits. If the
-> customer snippet's narrower limit wins, a value that the software accepts can no longer
-> be written from the tool; if the wider one wins, the reverse.
+> Read a few of the limit warnings before judging them. The ones checked here are only
+> rounding: the platform part writes a limit with three decimals, the snippet the exact
+> binary value (for example 199.994 against 199.9939…). A real mismatch would matter,
+> because a calibration tool enforces the A2L's limits.
 
 #### 3. Worked Example
 **Follow one RTE measurement.** A component writes a value that the RTE buffers in a

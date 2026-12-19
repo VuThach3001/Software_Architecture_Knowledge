@@ -23,7 +23,7 @@ status: draft
 - Why can no A2L address be known before the absolute link?
 - What does DWARF debug information add to the ELF symbol table for address calculation?
 - What is an ADX file, and which two ADX files does the reference package build?
-- Where do the extra 82,733 elements of the final ADX come from?
+- Where does the net gain of 82,733 elements in the final ADX come from?
 - How does a struct member or a bit field get its own address?
 - Which later steps read the final ADX besides the A2L merge?
 
@@ -115,7 +115,7 @@ The A2L merge action starts with "ADX processing" (options in
 - **16 extra ADX files** listed in `customer_adl.lst`: one address-offset file from the
   customer shared software (`SwSCust/SwSCust_Common`) and 15 generated into `_out` by the
   fault-management and diagnostic configuration;
-- the list of core configuration exports.
+- the list of core configuration exports, used to shift the addresses of affected elements.
 
 It writes `_gen/swb/module/asap2/<project>.adx`: 474 MB and **1,164,077** elements, of
 which 221,357 carry a mapping label name next to their ELF label name, and 13 have the
@@ -152,8 +152,10 @@ the A2L `CHARACTERISTIC` gets the member address 0x6000_100C, and an A2L `BIT_MA
 of 0x1C describes the bit field. If the A2L calls the curve `Demo_Curve_C` while the C
 member is `Demo_st.curve`, a mapping entry links both names.
 
-**Counts.** 1,164,077 − 1,081,344 = 82,733 elements come from mapping, customer and
-generated ADX files.
+**Counts.** 1,164,077 − 1,081,344 = 82,733 is a *net* gain. The merge log shows both
+directions: it first drops 219 root symbols (with all their sub-elements) that are not
+unique, leaving 1,080,458 elements; the three mapping files bring it to 1,081,343; the
+16 extra ADX files and the core list make up the rest.
 
 #### 4. Elsewhere
 

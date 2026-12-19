@@ -72,7 +72,7 @@ flowchart TB
     end
     ELF --> E2A["ELF to AMALTHEA<br/>15:09:53 to 15:12:59"]
     E2A --> AM[("_bin/mtp/e2a/&lt;project&gt;.amxmi")]
-    AM --> ACC["access check<br/>15:18:33"]
+    AM --> ACC["three access checks<br/>last one 15:18:33"]
     AM --> ALL["allocation check<br/>15:19:29"]
     ELF --> RM["resource analysis<br/>from 15:23"]
     ADX --> RM
@@ -82,10 +82,11 @@ flowchart TB
 ```
 *Two models after the build: an AMALTHEA model for access and allocation checks, and an ECU resource model with a short results summary.*
 
-Neither model is a build action: they run after the 47 actions, started by the project's
-post-build batch file in `TOOLCONF/ToolConfig/PVERTools`, which calls the
-"safeguard" verifications) and by a separate resource-analysis run (to verify which
-script starts the latter).
+Neither model is a build action: both are made after the 47 actions. The AMALTHEA model
+and its checks come from the project's post-build batch file in
+`TOOLCONF/ToolConfig/PVERTools`, which calls a script of "safeguard" verifications; the
+resource model comes from a separate resource-analysis run that started at 15:23 (which
+script starts it is not visible in the inputs, to verify).
 
 ##### Model 1: ELF to AMALTHEA
 `_log/mtp/e2a/e2a.log` records the run (185 s):
@@ -99,13 +100,20 @@ script starts the latter).
   listed in a report.
 
 The model is `_bin/mtp/e2a/<project>.amxmi`: a zip of 12.5 MB with one 515 MB XML file.
-Two checks read it, with selector files from `TOOLCONF/ToolConfig/PVERTools`:
-- the **access check** reports 64,581 constraint violations against its rules (the rules
-  and their meaning are in the selector files, to verify); reports in `_log/mtp/acc`;
-- the **allocation check** writes an allocation report to `_bin/mtp/all` and a selector
-  trace report to `_log/mtp/all`.
-Two more small checks compare generated MPU and calibration-support reports with stored
-references (`_log/mtp/sfgd_mpu_chk.txt`, `sfgd_calsup_chk.txt`).
+The safeguard script runs four checks on it, each with selector and constraint files
+from `TOOLCONF/ToolConfig/PVERTools`:
+- three **access checks** with different rule sets (named CTA, EcuM and Trap). Only the
+  log of the last one survives in `_log/mtp/acc/accesscheck.log`: 64,581 constraint
+  violations (the previous run's log, kept as `.backup`, reports 32). What each rule set
+  checks is in the selector files (to verify);
+- one **allocation check**, which also writes a selector trace report.
+
+Each tool writes its Excel report into `_bin/mtp/accessCheck` or `_bin/mtp/all`; the
+script then renames it, moves it to `_log/mtp/acc` or `_log/mtp/all` (which is why the
+`_bin/mtp` folders are empty), keeps an `_orig` copy and compares it with a stored
+reference report (all but the trap report). Two more checks compare generated MPU reports and two calibration-support
+headers with stored references (`_log/mtp/sfgd_mpu_chk.txt`: no differences;
+`sfgd_calsup_chk.txt`: one of the two headers differs from its reference).
 
 ##### Model 2: the ECU resource model
 `ECURPModel.xmi` in the workspace root is a zip of 8.1 MB holding a 112 MB XMI file. The

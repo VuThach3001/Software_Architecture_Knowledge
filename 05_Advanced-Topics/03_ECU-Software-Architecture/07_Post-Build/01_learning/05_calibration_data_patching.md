@@ -102,10 +102,13 @@ Its options are in `_gen/swb/module/asap2/opt/iceara2l_cdp.opt`:
 | Hex value outside the A2L limits, "not written" | 504 messages |
 | Parameters with adaptive access, not written | 8 warnings |
 
-The tool reports the first two kinds with error severity, yet the action ends with error
-level 0 and the build continues; the signed severity list is what keeps them from
-stopping the build (to verify). The logs are `_log/swb/module/asap2/iceara2l_cdp_tool.log`
-and `iceara2l_cdp_user.log` (about 32,600 lines each).
+The tool reports the axis and limit messages with error severity, yet it ends with error
+level 0 and the build continues. The severity list is not what lets them pass: it has a
+rule for only one other message of this tool, none for these two. Why the tool does not
+turn them into a failing error level is not visible in the inputs (to verify). The
+messages are in `_log/swb/module/asap2/iceara2l_cdp_tool.log` and `iceara2l_cdp_user.log`
+(about 32,600 lines each); the counts and timings above are printed only to the build's
+console log, `_log/silent_stdout.log`.
 
 ##### Was anything patched?
 No dataset is passed to the tool in this build (the options name no DCM file), and the
@@ -118,8 +121,11 @@ evidence says the hex did not change:
 
 So in this project the step works as a **consistency check of the compiled initial
 values against the A2L**. Two small DCM files lie in `TOOLCONF/MakeWare` (8 values and
-1 value), but the build log never names them; they are used by a separate script or by
-hand (to verify). The build switch `GEN_DATA_HEX_FILE` is off as well, so no separate
+1 value), but the build log never names them. The 8-value file is read by a helper
+script in `TOOLCONF/ToolConfig/PVERTools` that runs after the build: it does not patch
+the hex but marks these parameters `READ_ONLY` in the final A2L, keeping a backup of the
+unmarked file (no backup exists, so it was not run on this build). What uses the
+1-value file is not visible (to verify). The build switch `GEN_DATA_HEX_FILE` is off as well, so no separate
 data-only hex is produced.
 
 > [!WARNING]

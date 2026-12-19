@@ -73,7 +73,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "What do the 32,076 and 504 messages of the calibration check mean?"
-back = "32,076: axis points that are not strictly increasing (one message per point). 504: hex initial values outside the A2L limits, reported as \"not written\". Both are error-level messages that the severity list keeps from stopping the build (to verify)."
+back = "32,076: axis points that are not strictly increasing (one message per point). 504: hex initial values outside the A2L limits, reported as \"not written\". Both are error-level messages, yet the tool ends with error level 0; the severity list has no rule for them, so why they do not stop the build is open (to verify)."
 
 [[item]]
 id = "ecu-post-build-q-0040"

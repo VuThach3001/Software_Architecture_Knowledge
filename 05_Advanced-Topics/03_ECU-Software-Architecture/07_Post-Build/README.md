@@ -39,7 +39,7 @@ flowchart LR
     N08 --> N09
     N09 --> N10["Resource model"]
 ```
-*Two lanes after the link: hex (01, 05, 06) and A2L (02, 03, 04); they meet in the hooks preparation (07) and the deliverables (09). Signature (08) and resource model (10) follow the build.*
+*Two lanes after the link: hex (01, 05, 06) and A2L (02, 03, 04). They meet in the calibration check (05 reads the A2L), the hex merge (06 reads the address table), the hooks preparation (07) and the deliverables (09). Signature (08) and resource model (10) follow the build.*
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:

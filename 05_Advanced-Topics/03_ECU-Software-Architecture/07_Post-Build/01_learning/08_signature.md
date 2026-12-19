@@ -116,7 +116,7 @@ the HSM security software), support for a customer signature, and the verificati
 `SecuMgr` brings the HSM driver, secure boot, secure flash and software update parts;
 its HSM interface has signature generate and verify services. In the RTE, the crypto
 service manager provides signature-verify jobs that secure diagnostics use; the
-generated `Csm_Signature.c` is one of the 6,551 compiled files.
+generated `Csm_Signature.c` is one of the 6,551 files of the project's main C compile group.
 
 ##### A second use: signed tool inputs
 Signatures also protect the build itself. The severity lists that decide which data and

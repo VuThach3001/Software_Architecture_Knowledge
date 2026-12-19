@@ -80,7 +80,7 @@ flowchart LR
     CFG["ehooks_preperations.ini<br/>TOOLCONF/MakeWare"] --> P
     P --> D["ELF and DWARF dumps<br/>292 MB"]
     P --> T["hook tool project<br/>tier1_project.xml, headers,<br/>post-build patch scripts"]
-    P --> F[("_bin/swb/&lt;project&gt;.a2l<br/>+ encrypted ECU-internals block")]
+    P --> F[("_bin/swb/&lt;project&gt;.a2l<br/>+ ECU-internals block for the hook tools")]
 ```
 *The step reads almost every artefact the build produced, writes a project for the hook tool, and turns the A2L without hooks into the final A2L.*
 
@@ -112,7 +112,7 @@ preparation front end of the build runs first, then the vendor's preparation too
 6. **Create memory sections** for hook code and data; several user-defined free sections
    are not found in the ELF or have start above end and are skipped with warnings.
 7. **Write the hook tool project** `tier1_project.xml` (24 MB) and call the vendor tool,
-   which writes the final A2L with an encrypted block that only the hook tools read.
+   which writes the final A2L with an extra block that only the hook tools read.
 
 ##### Result
 | Item | Value |
@@ -124,13 +124,14 @@ preparation front end of the build runs first, then the vendor's preparation too
 | Final A2L vs. A2L without hooks | 95.0 MB vs. 91.8 MB, same object counts, one more `IF_DATA` (ECU internals) |
 | Hex written by the step | `_gen/swb/module/ehooks/<project>_out.hex`, byte-for-byte the same content as the final hex |
 
-Processes drop out for reasons the log names: a task cycle that is not an integer
-number of milliseconds, functions with more than ten arguments (no on-target bypass), and
-functions that are not void-void (no "post dispatch").
+The logs name the limits: processes of size 0 are removed, a process whose task cycle
+is not a whole number of milliseconds is ignored, many processes are not patchable and
+cannot be dispatch points, functions with more than ten arguments get no on-target
+bypass, and functions that are not void-void get no "post dispatch".
 
 > [!NOTE]
 > The final deliverable A2L is the *hooks-prepared* one; `_no_ehooks.a2l` stays in
-> `_bin/swb` for tools that cannot handle the encrypted block. Without the hook tool,
+> `_bin/swb` for tools that cannot handle that block. Without the hook tool,
 > both describe the same software.
 
 #### 3. Worked Example

@@ -41,8 +41,10 @@ flowchart LR
 *Three deliverables that must come from the same build: the image to flash, the A2L to look inside it, and the ELF to debug and analyse it.*
 
 AUTOSAR ends ECU integration with the work product "ECU Software Delivered"
-(TR_Methodology 3.6.2.2), produced by the tasks "Generate ECU Executable" (3.6.1.27) and
-"Generate A2L" (3.6.1.29). In practice a delivery is a set of files that only make sense
+(TR_Methodology 3.6.2.2): one or more ECU executables, A2L files and loadable BSW
+configuration data, per processor, in a format AUTOSAR leaves open. The executable and the
+A2L come from the tasks "Generate ECU Executable" (3.6.1.27) and "Generate A2L"
+(3.6.1.29). In practice a delivery is a set of files that only make sense
 together:
 - the **flashable image** (Intel HEX or S-record) for the flash tool and the bootloader;
 - the **A2L** that describes the image's measurements and calibration parameters,
@@ -77,15 +79,17 @@ at the end of `build.log` then lists all 47 actions with "Success" and the total
 |---|---|---|---|
 | `<project>.hex` | 39.7 MB | final image: application, boot, HSM, common base, checksums ([note 06](06_hex_merge_and_checksums.md)) | flash tool; calibration tool as reference |
 | `<project>.a2l` | 95.0 MB | final A2L with hook information ([note 07](07_hooks_preparation.md)) | calibration and measurement, bypass tools |
-| `<project>_no_ehooks.a2l` | 91.8 MB | same objects, without the encrypted hook block ([note 04](04_a2l_extension.md)) | tools without hook support |
+| `<project>_no_ehooks.a2l` | 91.8 MB | same objects, without the hook block ([note 04](04_a2l_extension.md)) | tools without hook support |
 | `<project>_internal.a2l` | 93.7 MB | before deletions and grouping | the build's own checks |
 | `<project>_internal_org.a2l` | 76.5 MB | template with addresses, before the merge ([note 03](03_a2l_parts_and_merge.md)) | diagnosis of merge problems |
 | `<project>.elf` | 121.6 MB | absolute ELF with debug information | debugger, hooks preparation, resource models |
-| `<project>.dla`, `<project>.dnm` | 12.0 MB, 27.8 MB | debugger support files of the Green Hills tools: an archive of per-object debug files and a name index (to verify) | Green Hills debugger |
+| `<project>.dla`, `<project>.dnm` | 12.0 MB, 27.8 MB | debugger files of the Green Hills tools: `.dla` archives the per-object debug files, `.dnm` is the debug symbol table that tells the debugger what to load from it (Green Hills build manual for ARM, debugging information) | Green Hills debugger |
 
 Under `_bin/swb/filegroup`:
 - `interfaces/`: the ELF again, its map (68.4 MB), the relocatable ELF and map of the
-  first link (184 MB, 204 MB), the ELF after variable reduction (187 MB), the list of
+  first link (184 MB, 204 MB), `reloc_vared.elf` (187 MB: the relocatable ELF after the
+  Green Hills `gvared` utility redirected selected variable references for the message
+  copies), the list of
   object files and the object linker command file — the link's intermediate products,
   kept for analysis (see [Compiler and Linker](../../06_Compiler-and-Linker/README.md));
 - `results/<project>_cleaned_chksum.hex`: the cleaned image variant ([note 06](06_hex_merge_and_checksums.md)).
@@ -95,9 +99,11 @@ configuration export that the hex merge and the hooks preparation read. Together
 `_bin/swb` holds about 0.56 GB in its top folder and about 1.4 GB with `filegroup`.
 
 ##### Consistency between hex and A2L
-- The A2L's module parameters carry the **EPK** string and its address; the build switch
-  `EPROM_ID` names the section that holds it, so the linker places the same string into
-  the image (own reading of the switch, to verify).
+- The A2L's module parameters carry the **EPK** string and its address (`ADDR_EPK`). The
+  map shows that this address is the symbol `MemLay_EpkData`, 100 bytes near the start of
+  the first dataset block; a twin, `MemLay_EpkCode`, sits in the application code flash.
+  The build switch `EPROM_ID` (value `epk_section`) points the same way by name, but no
+  section of that name is in the map, so how it is used is open (to verify).
 - About 70 memory segments describe code, data, reserved flash and RAM; the five data
   flash segments declare XCP's CRC-32 as their checksum type.
 - The hex and the A2L of one build are a pair: patching values into the hex

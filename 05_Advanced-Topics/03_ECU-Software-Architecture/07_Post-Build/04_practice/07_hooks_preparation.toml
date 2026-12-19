@@ -16,9 +16,9 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "How does the final A2L differ from `_no_ehooks.a2l` in the reference package?"
-options = ["One more IF_DATA block, encrypted, same objects", "Fewer characteristics after hook filtering", "New addresses for every hookable variable", "One FUNCTION group per hookable process"]
+options = ["One more IF_DATA block for the hook tools, same objects", "Fewer characteristics after hook filtering", "New addresses for every hookable variable", "One FUNCTION group per hookable process"]
 answer = 0
-explanation = "Object counts are equal; the hooks preparation adds one encrypted ECU-internals IF_DATA block (95.0 MB vs 91.8 MB)."
+explanation = "Object counts are equal; the hooks preparation adds one ECU-internals IF_DATA block for the hook tools (95.0 MB vs 91.8 MB)."
 
 [[item]]
 id = "ecu-post-build-q-0052"
@@ -51,7 +51,7 @@ A binary hook tool changes the finished image without a rebuild: it redirects wr
 its own code and data. It therefore needs facts only the build knows: which variables and processes may be hooked
 (A2L, ELF and DWARF), free RAM and flash for hook code and data, the OS schedule and rasters, memory protection
 ranges and the addresses to patch after a hook build. The preparation collects these into a project for the hook
-tool and an extended (encrypted) A2L.
+tool and an extended A2L.
 """
 rubric = [
   "Hooks added to the finished binary",
@@ -74,7 +74,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Why do ECU processes drop out of hooking?"
-back = "Task cycle not an integer number of ms, more than ten function arguments (no on-target bypass), not void-void (no post dispatch)."
+back = "Size 0 (removed), task cycle not a whole number of ms (ignored), not patchable (no dispatch point). Partial limits: more than ten arguments (no on-target bypass), not void-void (no post dispatch)."
 
 [[item]]
 id = "ecu-post-build-q-0057"

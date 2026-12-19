@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "What does `asap2.a2lext1` add to the merged A2L?"
-options = ["Two system constants for hex post-treatment", "One FUNCTION group per package", "The encrypted hook information block", "Addresses for all calibration parameters"]
+options = ["Two system constants for hex post-treatment", "One FUNCTION group per package", "The hook information block for the hook tools", "Addresses for all calibration parameters"]
 answer = 0
 explanation = "Run 1 adds two SYSTEM_CONSTANTs naming the external hex post-treatment module and its parameter; the groups come in run 2, the hook block in the hooks preparation."
 
@@ -73,7 +73,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Why does the A2L carry \"external hex file post treatment\" system constants?"
-back = "They tell the calibration tool which module (and parameter) to run when it saves a calibrated hex, so that the block checksums written by the hex merge are re-computed."
+back = "They name a post-treatment library of the hex tool and a block start address for the calibration tool (INCA switch names). Likely purpose: re-compute the hex merge's block checksums when a calibrated hex is saved (to verify; the tool side is not in the inputs)."
 
 [[item]]
 id = "ecu-post-build-q-0032"

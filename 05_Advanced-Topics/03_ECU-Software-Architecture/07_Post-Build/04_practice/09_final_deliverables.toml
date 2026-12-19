@@ -65,7 +65,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Contents of `_bin/swb/filegroup`"
-back = "`interfaces/`: ELF, map, relocatable ELF and map, ELF after variable reduction, object list, object linker command file. `results/`: the cleaned checksum hex."
+back = "`interfaces/`: ELF, map, relocatable ELF and map, `reloc_vared.elf` (references redirected by `gvared`), object list, object linker command file. `results/`: the cleaned checksum hex."
 
 [[item]]
 id = "ecu-post-build-q-0072"
