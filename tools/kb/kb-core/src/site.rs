@@ -204,11 +204,12 @@ fn planned_title(stem: &str) -> String {
 }
 
 /// Words a planned note's title keeps in upper case, as the foundation
-/// generator does ("05_bsw_scheduler" → "BSW scheduler").
+/// generator does ("05_bsw_scheduler" → "BSW scheduler"). Each is one word of
+/// a stem: a stem has no slash, so "SOME/IP" cannot be one.
 const ACRONYMS: &[&str] = &[
-    "a2l", "adc", "arxml", "bsw", "can", "cdd", "crc", "dcm", "dem", "det", "dma", "dsp", "e2e", "ecu", "elf", "fim", "gcc", "gpio", "hex",
-    "hsm", "i2c", "ioc", "isr", "jtag", "lin", "llvm", "mcal", "ml", "mpu", "nvm", "obd", "os", "pid", "pll", "pwm", "rtc", "rte", "spi",
-    "swc", "swd", "uart", "uds", "vfb", "xcp",
+    "a2l", "adc", "api", "arxml", "asil", "bsw", "can", "cdd", "crc", "dcm", "dem", "det", "dma", "dsp", "e2e", "ecu", "elf", "fim", "gcc",
+    "gpio", "hex", "hsm", "i2c", "ioc", "isr", "jtag", "lin", "llvm", "mcal", "ml", "mpu", "nvm", "nvram", "obd", "os", "pdu", "pid",
+    "pll", "pwm", "rtc", "rte", "spi", "srs", "swc", "swd", "sws", "uart", "uds", "vfb", "wcet", "xcp",
 ];
 
 // ---------------------------------------------------------------- links and headings
@@ -1333,6 +1334,11 @@ mod tests {
         assert_eq!(planned_title("05_bsw_scheduler"), "BSW scheduler");
         assert_eq!(planned_title("06_multicore_rte_and_ioc"), "Multicore RTE and IOC");
         assert_eq!(planned_title("04_os_hooks_and_a2l"), "OS hooks and A2L");
+        assert_eq!(planned_title("02_rte_api"), "RTE API");
+        assert_eq!(planned_title("02_nvram_manager"), "NVRAM manager");
+        assert_eq!(planned_title("01_pdu_concept_and_stack_overview"), "PDU concept and stack overview");
+        assert_eq!(planned_title("05_asil_and_wcet_of_mpu_tasks"), "ASIL and WCET of MPU tasks");
+        assert_eq!(planned_title("03_sws_and_srs_documents"), "SWS and SRS documents");
         assert_eq!(no_mdbook_commands("{{#include ../x}}"), "\\{{#include ../x}}");
     }
 
