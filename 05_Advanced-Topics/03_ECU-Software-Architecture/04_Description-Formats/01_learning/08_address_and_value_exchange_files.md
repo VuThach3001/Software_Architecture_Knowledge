@@ -63,7 +63,7 @@ sequenceDiagram
     A->>M: addresses per label
     M->>X: finished A2L
     L->>X: raw hex
-    X->>X: check initial values against A2L limits; patch values
+    X->>X: check initial values against A2L limits, then patch values
 ```
 *Label maps come from the generators, addresses from the ELF; the A2L is finished only after both meet. The patch step then works on A2L and hex together.*
 
