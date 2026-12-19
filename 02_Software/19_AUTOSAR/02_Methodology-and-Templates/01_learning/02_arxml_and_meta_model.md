@@ -6,7 +6,7 @@ packages: [Conf, CanStack]
 sources:
   spec:
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "2.2, 2.3, 3, 4.2, 4.3, 4.3.1, 7.1.1" }
-    - { release: R19-11, document: TPS_XMLSchemaProductionRules, section: "3.6, 3.8, 3.9, 3.10" }
+    - { release: R19-11, document: TPS_XMLSchemaProductionRules, section: "3.6, 3.8, 3.9, 3.10, 4.2.3" }
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.2" }
     - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.3.5, 1.3.6" }
   code:
@@ -50,7 +50,7 @@ flowchart TB
 (TPS_GenericStructureTemplate 2.2). **M2**, the *meta-model*, is the vocabulary: it says
 that there is such a thing as a software component type and that it aggregates ports.
 **M1** holds the *models* that developers write with this vocabulary — a component
-called "wiper" with three ports, or the CanIf configuration of one ECU. **M0** is the
+called "wiper" with a set of ports, or the CanIf configuration of one ECU. **M0** is the
 real thing: an ECU running the software built from that model. **M3** is UML plus an
 AUTOSAR-specific UML profile in which M2 itself is drawn (above it sits OMG's MOF). An
 M1 model "instantiates" M2; turning it into XML, C or a PDF is a "transformation".
@@ -65,7 +65,7 @@ most of what you see in an ARXML file:
 | Rule | Section | Effect |
 |---|---|---|
 | XML names | 3.6 | UML names are split into tokens at capitals and digits, upper-cased and joined with hyphens: `shortName` → `SHORT-NAME`, `EcucModuleDef` → `ECUC-MODULE-DEF` |
-| Linking | 3.8 | A reference between classes becomes an element ending in `-REF` (or `-TREF` for type references) whose text is the target's path; a `DEST` attribute names the target's class |
+| Linking | 3.8, 4.2.3 | A reference between classes becomes an element ending in `-REF` (or `-TREF` for type references) whose text is the target's path; a `DEST` attribute names the target's class |
 | Incomplete data | 3.9 | By default every element is optional, so half-finished descriptions can be exchanged; completeness is checked by tools and constraints, not by the schema |
 | Version | 3.10 | The namespace carries only `r<major>.<minor>`; release 4.x and all Ryy-mm releases use `http://autosar.org/schema/r4.0` |
 
@@ -110,10 +110,11 @@ generated fragment can form one ECU configuration.
 > class `SwComponentPrototype`; search the template documents for that name.
 
 #### 2. In the Reference Package
-Outside its generated folders the reference package holds 1,203 `.arxml` files; 1,199
-declare a schema, all in the `r4.0` namespace, but with 18 different schema files. The
-most common are `AUTOSAR_4-2-2.xsd` (561 files), `AUTOSAR_00047.xsd` (154),
-`AUTOSAR_00048.xsd` (141), `AUTOSAR_4-0-2.xsd` (114) and `AUTOSAR_00051.xsd` (71). The
+Outside its `_`-prefixed build folders the reference package holds 1,203 `.arxml` files;
+1,201 are AUTOSAR files that declare a schema, all in the `r4.0` namespace, but with 19
+different schema file names (the other two are older MSR-format files with the same
+extension). The most common are `AUTOSAR_4-2-2.xsd` (561 files), `AUTOSAR_00047.xsd`
+(154), `AUTOSAR_00048.xsd` (141), `AUTOSAR_4-0-2.xsd` (114) and `AUTOSAR_00051.xsd` (71). The
 build tools read them together, which works because one namespace covers all of them.
 
 References follow the path rule: the project file `Conf/CanStack/CanIf/canif_ecucvalues.arxml`
@@ -132,8 +133,10 @@ them is the subject of
 | A2L (ASAP2) | ASAM | Measurement and calibration objects | Text format with its own grammar |
 | EMF / Ecore models | Eclipse | Any domain | Ecore meta-model; many ARXML tools are built on EMF (to verify) |
 
-The M0–M3 idea is the same as in OMG's Model Driven Architecture; what AUTOSAR adds is a
-domain profile and a fixed, versioned serialisation.
+The levels follow OMG's meta-object hierarchy, with one difference GST 2.2 points out:
+AUTOSAR draws five levels instead of OMG's classic four, because MOF sits above the
+UML-plus-profile level M3. What AUTOSAR adds is a domain profile and a fixed, versioned
+serialisation.
 
 **Related**
 - [01 Methodology steps](01_methodology_steps.md) · [06 ECU configuration template](06_ecu_configuration_template.md) ·

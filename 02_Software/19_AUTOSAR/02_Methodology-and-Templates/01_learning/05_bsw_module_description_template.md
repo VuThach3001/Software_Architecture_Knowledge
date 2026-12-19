@@ -124,14 +124,17 @@ behaviour written with the SWCT (TPS_BSWMDT_04000) — see
 
 #### 2. In the Reference Package
 120 BSWMD files (`*_BSWMD.arxml`) declare 98 module descriptions, 89 internal behaviours
-and 78 implementations, with 1,320 module entries, 272 called and 38 schedulable entities,
+and 80 implementations, with 1,327 module entries, 272 called and 38 schedulable entities,
 9 timing events and 8 interrupt entities. The implementations state their AUTOSAR base:
-50 say 4.2.2, 12 say 4.5.0 (that is R19-11), the rest older 4.x releases. 27 BSWMDs
+50 say 4.2.2, 12 say 4.5.0 (that is R19-11), 16 other 4.x releases from 4.0.2 to 4.3.0,
+and two give none. 27 BSWMDs
 refer to a vendor-specific module definition, for example `BswLib/rba_Main/rba_Main_BSWMD.arxml`.
 
-- `CanStack/CanIf/CanIf_BSWMD.arxml` — 39 module entries but no implementation part;
-  a generator script beside it (`CanIf_BSWMD_Create.ext`) suggests the implementation
-  part is produced during the build (to verify).
+- `CanStack/CanIf/CanIf_BSWMD.arxml` — 39 module entries but no implementation part.
+  The template beside it (`CanIf_BSWMD_Create.ext`) is executed by the code generator
+  during the build (the BSW generation log names `templates::BSWMD::CanIf_BSWMD_Create`)
+  and writes `_out/CanIf_Cfg_BSWMD.arxml` with the `BswImplementation`
+  (`arReleaseVersion` 4.5.0); `_out` holds 93 such `*_Cfg_BSWMD.arxml` files.
 - `CanStack/CanIf/CanIf_EOC.arxml` — a small BSW module timing with one execution-order
   constraint for CanIf's entities.
 - Build action manifests (`*.bamf`, `*_BAMF.arxml`) drive the configuration framework:

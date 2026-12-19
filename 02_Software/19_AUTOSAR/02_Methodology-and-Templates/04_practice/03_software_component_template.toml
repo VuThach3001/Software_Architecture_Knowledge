@@ -76,7 +76,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "Why does ComM have an `_SWCD.arxml` as well as a BSW module description?"
-back = "BSW modules that offer AUTOSAR interfaces to applications need an atomic component type and internal behaviour so the RTE can be generated (BSWMDT 3.4, TPS_BSWMDT_04000)."
+back = "BSW modules that offer AUTOSAR interfaces to applications need an atomic component type and internal behaviour so the RTE can be generated (BSWMDT 3.4, TPS_BSWMDT_04000). In the reference package `ComM_SWCD.arxml` delivers the interfaces and types; the service component type is generated per ECU into `_out/ComM_Cfg_SWCD.arxml`."
 
 [[item]]
 id = "ar-methodology-and-templates-q-0024"

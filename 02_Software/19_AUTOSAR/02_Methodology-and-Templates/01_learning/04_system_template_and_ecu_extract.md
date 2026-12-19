@@ -6,7 +6,7 @@ packages: [Conf, ComVeh]
 sources:
   spec:
     - { release: R19-11, document: TPS_SystemTemplate, section: "1.8, 2 (Table 2.2, constr_3027), 3, 4, 5.1, 5.2, 6, 11, 12, 12.2.1, 12.6.1" }
-    - { release: R19-11, document: TR_Methodology, section: "2.5.3, 2.5.6, 2.7.2.2.1" }
+    - { release: R19-11, document: TR_Methodology, section: "2.1.2.2, 2.5.3, 2.5.6, 2.7.2.2.1" }
   code:
     - { package: Conf, path: "Conf/__CONFIG/config_sys_extr.arxml" }
     - { package: Conf, path: "Conf/__CONFIG/config_ecu_extr.arxml" }
@@ -104,15 +104,15 @@ exactly the objects that the communication stack later configures — Com, PduR,
 Extract per subsystem: the supplier gets the compositions, the communication it must
 send and receive, and the mapping of its components, but not the rest of the vehicle.
 The methodology treats it as a *requirement* the supplier's design must meet
-(TR_Methodology 2.5.3).
+(TR_Methodology 2.1.2.2); generating it is the task of 2.5.3.
 
 **ECU Extract** (chapter 12). From the system or the subsystem description, a tool
 generates the ECU Extract for one ECU (TR_Methodology 2.5.6). Its top-level composition
 is **flattened**: the hierarchy of compositions is dissolved into a flat list of atomic
 component prototypes, the *ECU flat view* (12.2.1), with connectors re-drawn between
 them. Communication is reduced to the frames, PDUs and signals this ECU sends, receives
-or routes, including gateway, transport-protocol and network-management settings
-(12.3). Variant handling survives: system constants and their values can be part of the
+or routes, following the chain from frame to PDU to signal; transport protocol and
+network management add their own PDUs (12.3). Variant handling survives: system constants and their values can be part of the
 extract (12.6.1).
 
 The ECU Extract holds only what must be **agreed between ECUs**. How CanIf buffers a
@@ -129,15 +129,25 @@ ECU configuration (TR_Methodology 2.7.2.2.1, and [note 06](06_ecu_configuration_
 - `config_sys_extr.arxml` (SYSTEM_EXTRACT) and `config_ecu_extr.arxml` (ECU_EXTRACT),
   each with one component-to-ECU mapping, a root composition reference and many
   component-to-implementation mappings (78 and 68).
-- `config_sys_hwtopo.arxml` holds the single ECU instance.
-- `config_ecu_flatview_auto_dem_fim_swcd.arxml` — by its name an automatically flattened
-  view for the diagnostic-event and function-inhibition components (to verify).
+- `config_sys_hwtopo.arxml` holds the single ECU instance both extracts refer to.
+- The roots differ exactly as chapter 12 describes: the System Extract's root is the
+  top-level composition in `config_toplvlcomposition_swcd.arxml` (63 prototypes, 200
+  assembly connectors); the ECU Extract's root is the ECU flat view in
+  `config_ecu_flatview_swcd.arxml` (91 prototypes, 292 assembly connectors).
+- `config_ecu_flatview_auto_dem_fim_swcd.arxml` declares the same flat-view composition
+  once more with 15 assembly connectors between three application components and the
+  Dem, FiM and NvM service components (9, 3 and 3); the tools merge it
+  with the main flat view (a splitable aggregation). Its name suggests it is generated
+  (to verify).
+- Only the ECU Extract carries an `ecuExtractVersion`; the System Extract leaves it out,
+  although constr_3027 asks for it in both.
 
 The ECU Extract maps only three data elements to signals. The bus communication
-matrix of each network instead arrives as ready-made configuration values in
-`ComVeh/ComScl_NetMtrx` (`*_EcucValues.arxml` per controller and network), so the
-communication part of the methodology is shortcut here (to verify how those files are
-produced). See the [configuration process](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/README.md)
+matrix instead arrives as ready-made configuration values in `ComVeh/ComScl_NetMtrx`:
+one `*_EcucValues.arxml` per bus (CAN, FlexRay, LIN) with Com, PduR, interface,
+state-manager and network-management values, plus `General_*` files per stack. The
+communication part of the methodology is therefore shortcut here (to verify how those
+files are produced). See the [configuration process](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/README.md)
 for how the values are used.
 
 #### 4. Elsewhere

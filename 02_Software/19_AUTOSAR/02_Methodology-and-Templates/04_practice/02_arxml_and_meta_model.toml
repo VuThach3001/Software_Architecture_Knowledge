@@ -39,7 +39,7 @@ type = "numeric"
 status = "draft"
 part = 2
 prompt = "How many different AUTOSAR schema files are declared by the reference package's ARXML files (outside generated folders)?"
-answer = 18
+answer = 19
 answer_unit = "schema files"
 abs_tolerance = 0
 

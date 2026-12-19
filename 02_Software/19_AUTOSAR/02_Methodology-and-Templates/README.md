@@ -73,10 +73,10 @@ flowchart LR
 *Start with the steps and the file format; the three description templates feed the ECU configuration; the release history explains the version mix you meet in real files.*
 
 ## In the Reference Package
-- The reference package holds component descriptions (`*_SWCD.arxml`), BSW module descriptions (`*_BSWMD.arxml`), parameter definitions and ECU configuration values; its 1,203 ARXML files outside the generated folders use 18 schema files from `AUTOSAR_4-0-1.xsd` to `AUTOSAR_00052.xsd`, most of them 4.2.2.
-- System and ECU extracts are in `Conf/__CONFIG` (`config_sys_extr.arxml`, `config_ecu_extr.arxml`); the ECU Extract maps only three signals, the bus matrix arrives as configuration values in `ComVeh/ComScl_NetMtrx`.
-- 120 BSWMD files declare 98 module descriptions and 78 implementations (50 based on 4.2.2, 12 on 4.5.0 = R19-11).
-- 364 module definitions from the vendors, none of them a standardized definition; 785 module configurations in 404 value files.
+- The reference package holds component descriptions (`*_SWCD.arxml`), BSW module descriptions (`*_BSWMD.arxml`), parameter definitions and ECU configuration values; its 1,203 ARXML files outside the `_`-prefixed build folders name 19 schema files from `AUTOSAR_4-0-1.xsd` to `AUTOSAR_00052.xsd`, most of them 4.2.2.
+- System and ECU extracts are in `Conf/__CONFIG` (`config_sys_extr.arxml`, `config_ecu_extr.arxml`); the ECU Extract maps only three signals, the bus matrix arrives as configuration values per bus in `ComVeh/ComScl_NetMtrx`.
+- 120 BSWMD files declare 98 module descriptions and 80 implementations (50 based on 4.2.2, 12 on 4.5.0 = R19-11).
+- 371 module definitions, none of them a standardized definition; 788 module configurations in 419 value files.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

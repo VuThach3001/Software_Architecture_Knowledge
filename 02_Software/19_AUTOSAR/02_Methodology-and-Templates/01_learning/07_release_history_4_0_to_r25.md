@@ -46,7 +46,7 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %Y
     section 4.x numbering
-    R4.0.1 to R4.0.3 (to verify dates) :a1, 2009-12-01, 2011-12-31
+    R4.0.1 to R4.0.3 :a1, 2009-12-18, 2011-12-22
     R4.1.1 to R4.1.3 :a2, 2013-03-15, 2014-03-31
     R4.2.1, R4.2.2 :a3, 2014-10-31, 2015-07-31
     R4.3.0, R4.3.1 :a4, 2016-11-30, 2017-12-08
@@ -107,9 +107,9 @@ each, many more exist):
 
 | Release | Date | Highlights |
 |---|---|---|
-| 4.0 | 2009–2011, revisions 1–3 (to verify dates) | Memory partitioning, timing and program-flow supervision, E2E protection, multicore, debugging and log/trace; variant handling, timing model and harmonised ECUC parameter definitions in Methodology and Templates |
+| 4.0 | 2009-12, 2011-04, 2011-12 (revisions 1–3) | Memory partitioning, timing and program-flow supervision, E2E protection, multicore, debugging and log/trace; variant handling, timing model and harmonised ECUC parameter definitions in Methodology and Templates |
 | 4.1 | 2013-03 to 2014-03 | Complex-driver concept completed, partial networking on Ethernet, J1939, pretended networking, rapid prototyping; *abstract system description*; new SWS BSW General; ECUC scope "local"/"ECU" |
-| 4.2 | 2014-10, 2015-07 | CAN FD, **decentralised configuration**, large-data COM, global time sync, SecOC, sender-receiver serialisation (transformers), post-build loadable and selectable configuration |
+| 4.2 | 2014-10, 2015-07 | CAN FD, decentralised configuration (the diagnostic extract becomes part of the system description), large-data COM, global time sync, SecOC, sender-receiver serialisation (transformers), post-build loadable and selectable configuration |
 | 4.3 | 2016-11, 2017-12 | New crypto interface, V2X, SOME/IP transport protocol, hardware tests at startup and shutdown |
 | 4.4 | 2018-10 | ARTI run-time interface, RTE implementation plug-ins, bus mirroring, TLS, MCAL multicore distribution, logical execution time, model query language |
 | R19-11 | 2019-11 | IPsec, signal-to-service translation, BSW multicore distribution, FOTA, NV data enhancements |
@@ -129,7 +129,8 @@ each, many more exist):
   as `Powertrain` and `Chassis` present in R4.4.0 are gone in R19-11.
 - From R20-11 the CP folders hold no meta-model or schema zip any more (they belong to the
   shared Foundation, to verify); a `Security` cluster appears.
-- From R23-11 every file name carries the platform: `AUTOSAR_CP_TR_Methodology.pdf`.
+- From R23-11 the file names carry the platform: `AUTOSAR_CP_TR_Methodology.pdf` (only a
+  shared feature list in `General` keeps the old form).
 - PDF counts per release folder stay between 169 (R4.0.3) and 226 (R24-11).
 
 > [!NOTE]
@@ -138,11 +139,11 @@ each, many more exist):
 > 4.3.1 and 4.4.0): treat them as copies.
 
 #### 2. In the Reference Package
-The package is a snapshot of this history. Its ARXML declares 18 schema files from
+The package is a snapshot of this history. Its ARXML names 19 schema files from
 `AUTOSAR_4-0-1.xsd` to `AUTOSAR_00052.xsd` (R23-11); the largest group is 4.2.2 (561
 files), followed by 00047 and 00048 (R4.4.0 line and R19-11). The BSW implementations
-declare their base release too: 50 say 4.2.2, 12 say 4.5.0 (R19-11), the rest older 4.x
-(see [note 05](05_bsw_module_description_template.md)). Most modules, however, publish
+declare their base release too: of 80, 50 say 4.2.2, 12 say 4.5.0 (R19-11), the rest
+other 4.x releases or none (see [note 05](05_bsw_module_description_template.md)). Most modules, however, publish
 4.5 in their version macros — see
 [version checks](../../05_BSW-General/01_learning/07_version_checks.md). Specification
 citations in this repository therefore default to R19-11 with 4.2.2 as fallback.

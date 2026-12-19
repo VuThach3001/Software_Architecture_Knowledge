@@ -2,7 +2,7 @@
 id: ar-methodology-and-templates-n-01-methodology-steps
 title: Methodology steps - from system design to ECU executable
 kind: flow
-packages: [Conf]
+packages: [Conf, ComVeh]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "1.5, 1.5.1.1, 1.5.1.2, 2.1.2.1, 2.1.2.2, 2.5.3, 2.5.6, 2.7.1, 2.7.2.2, 2.7.3, 2.7.4, 2.7.7, 2.7.8" }
@@ -10,6 +10,8 @@ sources:
   code:
     - { package: Conf, path: "Conf/__CONFIG/config_sys_extr.arxml" }
     - { package: Conf, path: "Conf/__CONFIG/config_ecu_extr.arxml" }
+    - { package: Conf, path: "Conf/__CONFIG/config_ecu_flatview_swcd.arxml" }
+    - { package: ComVeh, path: "ComVeh/ComScl_NetMtrx" }
 status: draft
 ---
 
@@ -117,13 +119,16 @@ covered in [configuration classes](../../05_BSW-General/01_learning/08_config_cl
 The reference package is a supplier-side ECU project, so it starts at step 4. The
 system-level work products sit in `Conf/__CONFIG`:
 
-- `config_sys_extr.arxml` is a `System` with category `SYSTEM_EXTRACT`: one ECU instance,
-  the software composition and 78 component-to-implementation mappings.
-- `config_ecu_extr.arxml` is the matching `ECU_EXTRACT`: 68 component-to-implementation
-  mappings and only three sender-receiver-to-signal mappings — most bus communication is
-  configured in the communication modules directly (to verify).
-- Further top-level compositions (`config_toplvlcomposition_swcd.arxml` and a flat view)
-  sit beside them.
+- `config_sys_extr.arxml` is a `System` with category `SYSTEM_EXTRACT`: it references the
+  single ECU instance (declared in `config_sys_hwtopo.arxml`), has the top-level
+  composition of `config_toplvlcomposition_swcd.arxml` as its root and 78
+  component-to-implementation mappings.
+- `config_ecu_extr.arxml` is the matching `ECU_EXTRACT`: its root is the flat view of
+  `config_ecu_flatview_swcd.arxml` (atomic prototypes only, as step 5 demands), with 68
+  component-to-implementation mappings and only three sender-receiver-to-signal mappings.
+- The bus communication does not come through the extract: it arrives as ready-made
+  configuration values per bus in `ComVeh/ComScl_NetMtrx` (Com, PduR, interface and
+  network-management values in one `*_EcucValues.arxml` per bus).
 
 The integration half — base values, editing, generation and build — is automated by the
 build framework, see [From sources to a flashable image](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)

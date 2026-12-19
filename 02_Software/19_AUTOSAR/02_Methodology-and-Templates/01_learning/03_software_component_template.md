@@ -127,17 +127,23 @@ description, because the RTE generator needs ports and runnables
 (TPS_BSWModuleDescriptionTemplate 3.4, TPS_BSWMDT_04000).
 
 #### 2. In the Reference Package
-The ARXML of the reference package declares 25 application, 21 complex-driver and 13
-service component types, 26 compositions and 41 component implementations; 232
-sender-receiver and 80 client-server interfaces; 324 runnable entities; 704 assembly and
-197 delegation connectors. Examples:
+Outside its `_`-prefixed build folders the reference package's ARXML declares 68
+application (43 of them in `DELib`), 21 complex-driver and 15 service component types,
+26 compositions and 85 component implementations; 403 sender-receiver and 163
+client-server interfaces; 500 runnable entities; 704 assembly and 197 delegation
+connectors. Some names occur in more than one file. Examples:
 
-- `ComServices/ComM/ComM_SWCD.arxml` — the service-component side of ComM, next to its
-  BSW module description (the rule above).
+- `ComServices/ComM/ComM_SWCD.arxml` — ComM's delivered AUTOSAR interfaces: four
+  client-server interfaces, a mode-switch interface, the mode declaration group and data
+  types, but no component type. The `ServiceSwComponentType` itself is generated per ECU
+  during the build into `_out/ComM_Cfg_SWCD.arxml`, exactly as BSWMDT 3.4 expects for
+  services whose ports depend on the ECU configuration.
 - `ComPtc/rba_DiagLib/rba_DiagLib_Cfg_SWCD.arxml` — a service component with its
-  implementation: vendor id, code descriptor, memory section and resource consumption.
+  internal behaviour and implementation: vendor id, code descriptor, memory section and
+  resource consumption.
 - `Conf/__CONFIG/config_toplvlcomposition_swcd.arxml` — the top-level composition that
-  the system and ECU extracts point to.
+  the System Extract uses as its root; the ECU Extract uses the flat view instead
+  ([note 04](04_system_template_and_ecu_extract.md)).
 
 Much of the application software is described in other formats and converted; see
 [Parameter variable description](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/04_Description-Formats/01_learning/02_parameter_variable_description.md).

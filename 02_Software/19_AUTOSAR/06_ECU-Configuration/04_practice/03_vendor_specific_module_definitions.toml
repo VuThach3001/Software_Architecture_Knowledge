@@ -38,8 +38,8 @@ id = "ar-ecu-configuration-q-0020"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "How many of the reference package's 364 module definitions refine a standardized module with refinedModuleDef?"
-answer = 92
+prompt = "How many of the reference package's 371 module definitions refine a standardized module with refinedModuleDef?"
+answer = 94
 answer_unit = "module definitions"
 abs_tolerance = 0
 

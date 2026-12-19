@@ -39,7 +39,7 @@ type = "numeric"
 status = "draft"
 part = 2
 prompt = "How many module definitions do the reference package's definition files hold?"
-answer = 364
+answer = 371
 answer_unit = "module definitions"
 abs_tolerance = 0
 

@@ -51,14 +51,14 @@ part = 1
 prompt = "An enumeration parameter must take a different literal in two vehicle variants. Why can't its value simply carry a variation point, and what do you do instead?"
 model_answer = """
 Enumeration values are stored as EcucTextualParamValue, which is not marked atpVariation; only numerical values
-(boolean, integer, float) can carry variant-dependent values. Instead, put the variation point on the container (or a
-duplicated container instance) that holds the parameter: two instances, each with its own literal, each existing only
-under its variant's condition.
+(boolean, integer, float) can carry variant-dependent values. Instead, the existence of the value is made variant:
+write two alternative textual value elements for the parameter, each with its own literal and each existing only under
+its variant's condition (TPS_ECUConfiguration 2.4.4.1).
 """
 rubric = [
   "Textual values are not variant-capable",
   "Only numerical values carry atpVariation",
-  "Vary the containing container instead",
+  "Make the existence of alternative value elements variant",
 ]
 
 [[item]]
@@ -67,7 +67,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "The binding times of AUTOSAR variant handling, earliest first"
-back = "Blueprint derivation, system design, code generation, pre-compile, link, post-build (GST 7.1.6)."
+back = "Blueprint derivation, system design, code generation, pre-compile, link, post-build (GST 7.1.6). A SwSysCond names one of the middle four; each is the latest time, binding may happen earlier. Post-build variation uses PostBuildVariantCondition."
 
 [[item]]
 id = "ar-ecu-configuration-q-0031"

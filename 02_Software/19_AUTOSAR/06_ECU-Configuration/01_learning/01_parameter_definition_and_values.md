@@ -6,6 +6,7 @@ packages: [CanStack, Conf]
 sources:
   spec:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.3.4.2, 2.3.4.3.1, 2.3.4.3.2, 2.3.5, 2.3.5.1, 2.3.5.2, 2.3.5.3, 2.3.5.4, 2.3.5.5, 2.3.5.6, 2.3.5.7, 2.3.5.9, 2.3.7, 2.3.9, 2.4.4, 2.4.4.1, 2.4.4.2, 2.4.5.2" }
+    - { release: R19-11, document: SWS_BSWGeneral, section: "7.2.7.2" }
   code:
     - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
     - { package: Conf, path: "Conf/CanStack/CanIf/canif_ecucvalues.arxml" }
@@ -53,8 +54,9 @@ type decides which value element stores it:
 
 The split between *numerical* and *textual* values is not cosmetic: only
 `EcucNumericalParamValue.value` is marked `atpVariation`, so only booleans, integers and
-floats can carry different values in different variants; enumerations and strings
-cannot (2.4.4.1, 2.4.4.2).
+floats can carry different values in different variants. For enumerations and strings
+the value itself cannot vary; instead several alternative textual value elements are
+written, each existing only in its variant (2.4.4.1, 2.4.4.2).
 
 ```mermaid
 flowchart LR
@@ -94,7 +96,8 @@ number. Other modules must not hard-code the number; they refer to the container
 owns it. The generator of the owning module then publishes a C symbol named after the
 container's short name with the assigned number (TPS_ECUC_03037), and assigned values
 must be written back into the values file (TPS_ECUC_02107). This is where
-`#define`s such as `ComConf_ComIPdu_<name>` come from (naming pattern of SWS BSW General, to verify).
+`#define`s such as `ComConf_ComIPdu_<name>` come from: SWS BSW General names them
+`<Module>Conf_<container definition>_<short name>` (SWS_BSW_00200, 7.2.7.2).
 
 **Derived parameters and validation** (2.3.7, 2.3.9). A definition can say how a value
 is *calculated* from other values or from other templates — a derived parameter with a
@@ -107,15 +110,16 @@ evaluate to true for the configuration to be valid.
 > definition file to see type, range, default, origin and configuration class.
 
 #### 2. In the Reference Package
-The 364 vendor module definitions declare 2,987 enumeration, 2,521 integer, 2,448 string,
-2,406 boolean, 287 float, 175 function-name and 23 linker-symbol parameters (plus 254
-add-info and 12 multi-line strings). Their configuration-class entries are mostly
-`PRE-COMPILE` (23,406), then `POST-BUILD` (3,040), `PUBLISHED-INFORMATION` (1,632) and
-`LINK` (1,260); 917 parameters allow automatic values and 181 are symbolic-name values.
+The 371 module definitions (all vendor-delivered) declare 3,081 enumeration, 2,785
+integer, 2,565 boolean, 2,462 string, 389 float, 239 function-name and 25 linker-symbol
+parameters (plus 255 add-info and 12 multi-line strings). Their configuration-class
+entries are mostly `PRE-COMPILE` (25,527), then `POST-BUILD` (3,073), `LINK` (1,721) and
+`PUBLISHED-INFORMATION` (1,632); 925 elements allow automatic values and 190 are
+symbolic-name values.
 
 On the value side, textual values (about 123,000) far outnumber numerical ones (about
 30,000). CanIf's definition `CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml` mixes 159
-`AUTOSAR_ECUC` elements with about 40 vendor-tagged ones; the project file
+`AUTOSAR_ECUC` elements with 39 vendor-tagged ones; the project file
 `Conf/CanStack/CanIf/canif_ecucvalues.arxml` sets a single boolean in `CanIfPublicCfg` and
 selects `VARIANT-PRE-COMPILE`. How the remaining CanIf values are produced is the topic of
 [Project values per module](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/02_project_values_per_module.md).

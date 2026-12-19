@@ -118,9 +118,9 @@ of a feature's details may appear only when the feature is switched on. Editors 
 this to hide what does not apply, and validators to flag values that should not exist.
 
 #### 2. In the Reference Package
-Across its 364 module definitions the package declares 3,295 parameter containers and
-62 choice containers; 1,949 elements have an unbounded upper multiplicity. References:
-816 ordinary, 189 symbolic-name, 97 foreign, 68 choice, 6 instance and 2 URI
+Across its 371 module definitions the package declares 3,632 parameter containers and
+83 choice containers; 2,022 elements have an unbounded upper multiplicity. References:
+1,010 ordinary, 220 symbolic-name, 176 foreign, 72 choice, 20 instance and 18 URI
 references. The values contain about 84,000 container values and 29,000 reference
 values.
 

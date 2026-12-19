@@ -85,4 +85,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Which schema version is most common in the reference package's ARXML?"
-back = "AUTOSAR_4-2-2.xsd (561 files), followed by AUTOSAR_00047 and AUTOSAR_00048 (R4.4.0 line, R19-11); 18 schema files in total."
+back = "AUTOSAR_4-2-2.xsd (561 files), followed by AUTOSAR_00047 and AUTOSAR_00048 (R4.4.0 line, R19-11); 19 schema files in total."

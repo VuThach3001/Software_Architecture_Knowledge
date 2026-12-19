@@ -135,10 +135,10 @@ sequenceDiagram
 *The definition is read twice: by the editor to offer the right fields, by the generator to check what it receives.*
 
 #### 2. In the Reference Package
-- 371 definition files (`*_EcucParamDef_confrules.arxml`) hold 364 module definitions;
-  218 carry the vendor-specific category, the rest no category, and none is a
-  standardized definition — the StMDs are not part of the package.
-- 404 value files hold 785 module configurations; 58 of them also carry an
+- 369 definition files (most named `*_EcucParamDef_confrules.arxml`) hold 371 module
+  definitions; 217 carry the vendor-specific category, the other 154 no category, and
+  none is a standardized definition — the StMDs are not part of the package.
+- 419 value files hold 788 module configurations; 58 files also carry an
   `EcucValueCollection` that lists their module configurations.
 - CanIf shows the split: definition `CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`,
   vendor-delivered values for a helper module in `CanStack/CanIf/CanIf_Prot_EcucValues.arxml`,

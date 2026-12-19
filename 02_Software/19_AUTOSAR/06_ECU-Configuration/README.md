@@ -54,8 +54,8 @@ flowchart LR
 
 ## In the Reference Package
 - Definitions as `*_EcucParamDef_confrules.arxml`, project values as `Conf/<Pkg>/<Module>/*_EcucValues.arxml`; see `03_Configuration-Process`.
-- 364 module definitions, none standardized: 92 refine a standardized module, 266 are pure vendor modules; 409 standard elements are kept at upper multiplicity 0.
-- The definitions declare about 3,300 containers and 11,000 parameters, mostly pre-compile; the values hold about 84,000 container values, 123,000 textual and 30,000 numerical values.
+- 371 module definitions, none standardized: 94 refine a standardized module, 270 are pure vendor modules; 566 elements, 432 of them standard ones, are kept at upper multiplicity 0.
+- The definitions declare about 3,700 containers and 11,800 parameters, mostly pre-compile; the values hold about 84,000 container values, 123,000 textual and 30,000 numerical values.
 - About 6,800 variation points, all on system constants (3,965 declared in `GConf`) and mostly bound at code-generation time; no post-build variants are used.
 
 ## Practice

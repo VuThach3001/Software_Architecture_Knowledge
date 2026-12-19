@@ -39,7 +39,7 @@ type = "numeric"
 status = "draft"
 part = 2
 prompt = "How many enumeration parameter definitions do the reference package's module definitions declare (to the nearest hundred)?"
-answer = 3000
+answer = 3100
 answer_unit = "definitions"
 tolerance = 0.02
 

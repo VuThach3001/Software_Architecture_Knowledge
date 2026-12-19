@@ -83,4 +83,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Where does the reference package's bus communication matrix come from?"
-back = "Not from the ECU Extract (only three signal mappings): it arrives as ready-made configuration values per network in `ComVeh/ComScl_NetMtrx`."
+back = "Not from the ECU Extract (only three signal mappings): it arrives as ready-made configuration values, one `*_EcucValues.arxml` per bus, in `ComVeh/ComScl_NetMtrx`."

@@ -100,13 +100,14 @@ the implementer's choice (TPS_ECUC_02139, 02144).
 > invalid. Diffing the old and new VSMD is a quick upgrade impact check.
 
 #### 2. In the Reference Package
-None of the 364 module definitions is a standardized one: 218 are categorised as vendor
-specific, the rest carry no category. 92 refine a standardized module with
-`refinedModuleDef`, and 266 are pure vendor modules with neither a refinement nor a
-single `AUTOSAR_ECUC` element (complex drivers, libraries, helpers). 409 elements are
-kept with an upper multiplicity of 0. Element origins: about 4,600 `AUTOSAR_ECUC`
-against roughly 24,000 with the vendor's tag (name, version and date); a few hundred
-carry the tags of the RTE and OS suppliers.
+None of the 371 module definitions is a standardized one: 217 are categorised as vendor
+specific, the other 154 carry no category. 94 refine a standardized module with
+`refinedModuleDef`, 270 are pure vendor modules with neither a refinement nor a single
+`AUTOSAR_ECUC` element (complex drivers, libraries, helpers), and 7 use some standard
+elements without naming a refined module. 566 elements are kept with an upper
+multiplicity of 0, 432 of them with the standard origin. Element origins: about 5,400
+`AUTOSAR_ECUC` against roughly 24,100 with the vendor's tag (name, version and date);
+a few hundred carry the tags of the RTE and OS suppliers.
 
 CanIf's definition (`CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`) lives in its own
 `AUTOSAR_CanIf/EcucModuleDefs` package, refines `/AUTOSAR/EcucDefs/CanIf`, keeps the

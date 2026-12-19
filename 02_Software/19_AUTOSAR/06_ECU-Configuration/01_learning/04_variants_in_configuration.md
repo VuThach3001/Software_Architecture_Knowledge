@@ -63,16 +63,21 @@ condition holds. Two kinds of condition exist:
 - **`PostBuildVariantCondition`** — a test of a **post-build variant criterion**
   against a value; it is decided only at post-build time (TPS_ECUC 2.4.7).
 
-**Binding times** (GST 7.1.6), from earliest to latest: blueprint derivation, system
-design, code generation, pre-compile, link, post-build. A variation point is *bound* once its condition is
-evaluated; the model is then *bound* for that aspect. A bound-early point disappears
+**Binding times** (GST 7.1.6). The full scale, earliest first, is blueprint
+derivation, system design, code generation, pre-compile, link, post-build. A `SwSysCond`
+in a model names one of the middle four (`BindingTimeEnum`); blueprint derivation and
+post-build only appear as the meta-model's upper limits (`AdditionalBindingTimeEnum`),
+and post-build variation is written with `PostBuildVariantCondition` instead. The
+binding time is the *latest* moment: a variation point may be bound earlier, as soon as
+all its system constants have values (TPS_GST_00190). A bound-early point disappears
 from the generated code (the tool simply drops the element); a pre-compile point becomes
 an `#if`; a post-build point produces one data set per variant.
 
 **What can vary in ECU configuration** (2.3.4.1, 2.4.4.2). Containers, parameter values
 and reference values can carry variation points, so both *existence* and *values* may
-vary. Only numerical parameter values can hold variant-dependent values; textual ones
-(enumerations, strings) cannot — to vary those, vary the container that holds them.
+vary. Only numerical parameter values can hold variant-dependent values; for textual ones
+(enumerations, strings) the *existence* of alternative value elements is made variant
+instead — one value element per variant, each under its own condition (2.4.4.1).
 
 **Collections that fix the variant** (3.3.4, 3.3.3):
 
@@ -104,7 +109,7 @@ checksum stored on both sides.
 - Variation points are common — about 6,800 in the package's ARXML — and every one uses
   `SwSysCond`; there is no post-build variant condition, no post-build criterion and no
   module with `postBuildVariantUsed` set. Most conditions are bound at code-generation
-  time (5,684), a few dozen at pre-compile and link time, 11 at system-design time.
+  time (5,689), a few dozen at pre-compile and link time, 11 at system-design time.
 - The largest single user is `ComVeh/ComScl_NetMtrx/comscl_netmtrx_signal_mapping_ecucvalues.arxml`
   with about 3,000 variation points on the signal mapping.
 - System constants: `GConf/GConf_AR/gconf_sy_ar_con.arxml` declares 3,965 of them, and
@@ -113,7 +118,7 @@ checksum stored on both sides.
 - EcuC's `EcucVariationResolver` in `Conf/__CONFIG/config_ecucpartition_ecucvalues.arxml`
   references three predefined variants (two from the ESC area, one for adjustable
   system constants); there is no `EcucPostBuildVariants` container.
-- On the definition side 3,745 elements allow a post-build-variant value and 1,987 a
+- On the definition side 3,742 elements allow a post-build-variant value and 1,982 a
   post-build-variant multiplicity; 99 modules declare `postBuildVariantSupport = true`.
   The capability exists; this build does not use it.
 

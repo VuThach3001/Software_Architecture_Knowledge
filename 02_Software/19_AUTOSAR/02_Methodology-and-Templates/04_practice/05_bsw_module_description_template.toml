@@ -39,7 +39,7 @@ type = "numeric"
 status = "draft"
 part = 2
 prompt = "How many BswImplementation elements do the reference package's BSWMD files declare?"
-answer = 78
+answer = 80
 answer_unit = "implementations"
 abs_tolerance = 0
 
@@ -84,4 +84,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Which AUTOSAR base release do most BSW implementations of the reference package declare?"
-back = "4.2.2 (50 implementations); 12 declare 4.5.0, the internal number of R19-11; the rest older 4.x."
+back = "4.2.2 (50 of 80 implementations); 12 declare 4.5.0, the internal number of R19-11; the rest other 4.x releases (4.0.2 to 4.3.0) or none."
