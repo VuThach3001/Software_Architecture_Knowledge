@@ -1,0 +1,88 @@
+note = "ar-methodology-and-templates-n-07-release-history-4-0-to-r25"
+
+[[item]]
+id = "ar-methodology-and-templates-q-0049"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which internal release number does R19-11 have?"
+options = ["4.4.1", "4.5.0", "5.0.0", "19.11.0"]
+answer = 1
+explanation = "Release Overview R19-11 1.3.5: schema AUTOSAR_00048, platform release R19-11, internal release number R4.5.0."
+source = { spec = "R19-11:TR_ClassicPlatformReleaseOverview", section = "1.3.5" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0050"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What may a minor release such as R22-11 change?"
+options = ["Valid parts only backward-compatibly; draft parts freely", "Anything, as in a major release", "Only bug fixes, no extensions", "Nothing; it only updates the list of known issues"]
+answer = 0
+explanation = "Release Overview R19-11 1.3.2: in a minor release valid parts may only change backward-compatibly; draft parts may change incompatibly."
+source = { spec = "R19-11:TR_ClassicPlatformReleaseOverview", section = "1.3.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0051"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which release introduced CAN FD, SecOC and decentralised configuration?"
+options = ["4.0", "4.1", "4.2", "4.4"]
+answer = 2
+explanation = "The R4.2 release overview lists CAN Flexible Data Rate, Decentralized Configuration and Secure Onboard Communication among the concepts of 4.2.1."
+source = { spec = "R4.2.2:TR_ReleaseOverviewAndRevHistory", section = "3.1.1" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0052"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "Schema AUTOSAR_00048 belongs to R19-11. Which schema number belongs to R25-11?"
+answer = 54
+answer_unit = "(AUTOSAR_000xx)"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-methodology-and-templates-q-0053"
+type = "written"
+status = "draft"
+part = 1
+prompt = "How can you tell which AUTOSAR release an ARXML file and a BSW module are based on, and why does the XML namespace not help?"
+model_answer = """
+The ARXML namespace is http://autosar.org/schema/r4.0 for every 4.x and Ryy-mm release, because it only encodes major and
+minor of the schema line. The release shows in the schema file named in xsi:schemaLocation: AUTOSAR_4-2-2.xsd and similar
+up to R4.3.0, then numbered schemas such as AUTOSAR_00048.xsd (R19-11), mapped in the Release Overview. A BSW module states
+its base in BswImplementation.arReleaseVersion of its BSWMD and in its published version macros, using the internal
+release number (4.5.0 for R19-11).
+"""
+rubric = [
+  "Namespace is r4.0 for all",
+  "Schema file name shows the release",
+  "Numbered schemas mapped in the Release Overview",
+  "BSW: arReleaseVersion and version macros, internal number",
+]
+
+[[item]]
+id = "ar-methodology-and-templates-q-0054"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The four life-cycle phases of a major release"
+back = "Development → Evolution (minor releases, revisions) → Maintenance (only revisions) → Issue Notice (only lists of known issues)."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0055"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three AUTOSAR standards released together since R19-11"
+back = "Classic Platform (CP), Adaptive Platform (AP) and Foundation (FO, shared requirements and protocols)."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0056"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which schema version is most common in the reference package's ARXML?"
+back = "AUTOSAR_4-2-2.xsd (561 files), followed by AUTOSAR_00047 and AUTOSAR_00048 (R4.4.0 line, R19-11); 18 schema files in total."
