@@ -137,7 +137,7 @@ async function showCourse(box, path) {
     ${away !== null ? `<div class="kb-exam"><span>TARGET · ${escape(exam)}</span><b>${away ? `${away} day${away === 1 ? "" : "s"} left` : "TODAY"}</b></div>` : ""}
     <div class="kb-stats">
       <div><b>${progress.studied}</b><small>/${nodes.length}</small><span>notes studied</span>${bar(nodes.length ? progress.studied / nodes.length : 0)}</div>
-      <div><b class="kb-due-count">…</b><span>items due</span></div>
+      <div><b class="kb-due-count">…</b><span>reviews due</span></div>
       <div><b>${progress.seen}</b><small>/${progress.total}</small><span>items seen</span></div>
     </div>
     <a class="kb-go" href="${new URL("index.html", PRACTICE).href}">TODAY'S PRACTICE</a>

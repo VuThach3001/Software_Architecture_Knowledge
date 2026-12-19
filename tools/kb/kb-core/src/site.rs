@@ -185,10 +185,31 @@ fn planned_title(stem: &str) -> String {
     if rest.chars().any(|c| c.is_ascii_uppercase()) {
         return rest.to_string();
     }
-    let words = rest.replace('_', " ");
-    let mut chars = words.chars();
-    chars.next().map(|first| first.to_uppercase().chain(chars).collect()).unwrap_or_default()
+    let words: Vec<String> = rest
+        .split('_')
+        .filter(|word| !word.is_empty())
+        .enumerate()
+        .map(|(index, word)| {
+            if ACRONYMS.contains(&word) {
+                word.to_ascii_uppercase()
+            } else if index == 0 {
+                let mut chars = word.chars();
+                chars.next().map(|first| first.to_uppercase().chain(chars).collect()).unwrap_or_default()
+            } else {
+                word.to_string()
+            }
+        })
+        .collect();
+    words.join(" ")
 }
+
+/// Words a planned note's title keeps in upper case, as the foundation
+/// generator does ("05_bsw_scheduler" → "BSW scheduler").
+const ACRONYMS: &[&str] = &[
+    "a2l", "adc", "arxml", "bsw", "can", "cdd", "crc", "dcm", "dem", "det", "dma", "dsp", "e2e", "ecu", "elf", "fim", "gcc", "gpio", "hex",
+    "hsm", "i2c", "ioc", "isr", "jtag", "lin", "llvm", "mcal", "ml", "mpu", "nvm", "obd", "os", "pid", "pll", "pwm", "rtc", "rte", "spi",
+    "swc", "swd", "uart", "uds", "vfb", "xcp",
+];
 
 // ---------------------------------------------------------------- links and headings
 
@@ -516,7 +537,11 @@ fn topic_page(repo: &Repo, topic: &TopicDir, notes: &[(&Note, &NoteMeta)]) -> St
             .iter()
             .map(|stem| {
                 let number: String = stem.chars().take_while(char::is_ascii_digit).collect();
-                format!("<li><span class=\"kb-num\">{}</span> {}</li>\n", escape_html(&number), escape_html(&planned_title(stem)))
+                format!(
+                    "<li><span class=\"kb-num\">{}</span><span class=\"kb-planned-title\">{}</span></li>\n",
+                    escape_html(&number),
+                    escape_html(&planned_title(stem))
+                )
             })
             .collect();
         page.push_str(&format!("<ul class=\"kb-planned\">\n{items}</ul>\n\n"));
@@ -649,10 +674,13 @@ fn roadmap_page(repo: &Repo) -> String {
             escape_html(&zone.title)
         ));
         for (title, chips) in groups {
-            page.push_str(&format!(
-                "<div class=\"kb-group\"><div class=\"kb-group-title\">{}</div><div class=\"kb-chips\">\n{chips}</div></div>\n",
-                escape_html(title)
-            ));
+            // A group named like its zone (topics right under the area) shows no title of its own.
+            let heading = if title.eq_ignore_ascii_case(&zone.title) {
+                String::new()
+            } else {
+                format!("<div class=\"kb-group-title\">{}</div>", escape_html(title))
+            };
+            page.push_str(&format!("<div class=\"kb-group\">{heading}<div class=\"kb-chips\">\n{chips}</div></div>\n"));
         }
         page.push_str("</div>\n</section>\n");
     }
@@ -747,8 +775,11 @@ fn glossary_page(repo: &Repo) -> String {
 /// that have notes.
 fn home_page(repo: &Repo, title: &str) -> String {
     let notes: usize = repo.topics.iter().map(|topic| published(topic).len()).sum();
-    let items = questions_json(repo)["items"].as_array().map_or(0, Vec::len);
-    let terms = repo.glossary.as_ref().map_or(0, |glossary| glossary.terms.len());
+    // The notes' practice items and the glossary's cards, counted apart.
+    let questions = questions_json(repo);
+    let (cards, items): (Vec<&Value>, Vec<&Value>) =
+        questions["items"].as_array().map(|items| items.iter().partition(|item| item["unit"] == GLOSSARY_UNIT)).unwrap_or_default();
+    let (items, cards) = (items.len(), cards.len());
     let packages = repo.architecture.as_ref().map_or(0, |architecture| architecture.packages.len());
     let mut page = format!(
         "# {}\n\nNotes on embedded software and on the AUTOSAR architecture of the reference package. Each note opens \
@@ -766,7 +797,7 @@ fn home_page(repo: &Repo, title: &str) -> String {
         stat(repo.topics.len(), "topics"),
         stat(notes, "notes"),
         stat(items, "practice items"),
-        stat(terms, "glossary terms"),
+        stat(cards, "glossary cards"),
         stat(packages, "packages")
     ));
     let with_notes: Vec<(&TopicDir, usize)> =
@@ -1299,6 +1330,9 @@ mod tests {
         assert_eq!(url_path(Path::new("/x/A B#1.pdf")), "x/A%20B%231.pdf");
         assert_eq!(planned_title("03_toolchain_files"), "Toolchain files");
         assert_eq!(planned_title("07_EbOs"), "EbOs");
+        assert_eq!(planned_title("05_bsw_scheduler"), "BSW scheduler");
+        assert_eq!(planned_title("06_multicore_rte_and_ioc"), "Multicore RTE and IOC");
+        assert_eq!(planned_title("04_os_hooks_and_a2l"), "OS hooks and A2L");
         assert_eq!(no_mdbook_commands("{{#include ../x}}"), "\\{{#include ../x}}");
     }
 
@@ -1362,6 +1396,10 @@ mod tests {
         );
         let home = page(&files, "README.md");
         assert!(home.contains("<div class=\"kb-home-links\">") && home.contains("<div><b>3</b><span>topics</span></div>"));
+        assert!(
+            home.contains("<div><b>5</b><span>practice items</span></div><div><b>2</b><span>glossary cards</span></div>"),
+            "the glossary's cards are counted apart from the notes' items: {home}"
+        );
     }
 
     #[test]

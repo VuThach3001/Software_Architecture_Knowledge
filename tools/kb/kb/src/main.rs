@@ -210,16 +210,20 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             if report.errors() > 0 {
                 return Err(format!("kb check finds {} errors; fix them before building the site", report.errors()));
             }
+            let mut draft_notes = 0;
             if drafts {
                 if folder.is_none() {
                     return Err("kb build --drafts needs its own --site folder, apart from the site without drafts".into());
                 }
                 let (notes, items) = site::show_drafts(&mut repo);
+                draft_notes = notes;
                 println!("kb build: a preview with {notes} draft notes and {items} draft items, each marked as a draft");
             }
             let folder = folder.unwrap_or_else(|| root.join(site::SITE_DIR));
             let notes = site::write_sources(&repo, &folder)?;
-            println!("kb build: {} topics and {notes} reviewed notes written for {}", repo.topics.len(), folder.display());
+            // In a preview the drafts are counted with the notes: say how many.
+            let written = if drafts { format!("{notes} notes ({draft_notes} drafts)") } else { format!("{notes} reviewed notes") };
+            println!("kb build: {} topics and {written} written for {}", repo.topics.len(), folder.display());
             if !sources_only {
                 site::run_mdbook(&folder)?;
                 let files = site::finish(&repo, &folder)?;

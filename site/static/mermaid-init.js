@@ -46,12 +46,35 @@
     return loading;
   }
 
+  // A wide diagram (a long left-to-right graph) is not shrunk below 80% of
+  // its own size to fit the column, where its text would be too small: it
+  // keeps that width and scrolls sideways in its box. Click still enlarges it.
+  // Measured again when the box changes width (a step shown, a resize).
+  var MIN_SCALE = 0.8;
+  function fit(box) {
+    var svg = box.querySelector("svg");
+    var room = box.clientWidth;
+    if (!svg || !room) return;
+    if (svg.dataset.kbMaxWidth === undefined) svg.dataset.kbMaxWidth = svg.style.maxWidth;
+    var view = svg.viewBox && svg.viewBox.baseVal;
+    var least = view && view.width ? Math.round(view.width * MIN_SCALE) : 0;
+    var wide = least > room;
+    svg.style.maxWidth = wide ? "none" : svg.dataset.kbMaxWidth;
+    svg.style.width = wide ? least + "px" : "";
+    box.classList.toggle("kb-mermaid-wide", wide);
+  }
+  var resized = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) { fit(entry.target); });
+  }) : null;
+
   function draw(mermaid, diagram) {
     count += 1;
     return mermaid.render("kb-mermaid-" + count, diagram.source).then(function (result) {
       diagram.box.innerHTML = result.svg;
       diagram.box.hidden = false;
       diagram.pre.hidden = true;
+      fit(diagram.box);
+      if (resized) resized.observe(diagram.box);
     }).catch(function (error) {
       // A diagram Mermaid cannot read stays code, with the reason beside it.
       diagram.box.hidden = true;

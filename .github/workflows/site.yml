@@ -116,7 +116,9 @@ jobs:
           book="$RUNNER_TEMP/site-test/book"
           drafts="$RUNNER_TEMP/site-test-drafts/book"
           ls "$book"
-          if grep -rl -e 'vendor-slides' -e 'A draft item' -e 'Placeholder' "$book"; then
+          # Vendored libraries (Mermaid, KaTeX) are not our content and may hold these words;
+          # kb build's own audit still scans every file of the site.
+          if grep -rl --exclude-dir=mermaid --exclude-dir=katex -e 'vendor-slides' -e 'A draft item' -e 'Placeholder' "$book"; then
             echo "::error::a resource, a draft or a forbidden word reached the test site"
             exit 1
           fi

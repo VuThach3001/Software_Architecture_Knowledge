@@ -409,10 +409,15 @@ function showHome(plan) {
   }
   const exam = nextExam();
   const away = exam ? daysBetween(today(), exam.date) : 0;
+  // Reviews are items seen before and due again; new items have never been
+  // practised. The topic pages and "$ reviews --next 7d" count reviews only.
+  const reviews = plan.items.filter((item) => item.reason === "review").length;
+  const fresh = left - reviews;
   $("#card").innerHTML = `
     <div class="dash">
       <div class="dim">${date} · LEFT</div>
       <div class="big"><span class="count">${left}</span><span class="of">/${total} items</span></div>
+      <div class="dim split-count">${reviews} review${reviews === 1 ? "" : "s"} due · ${fresh} new</div>
       <div class="blocks">${bar(share)} <span class="dim">${Math.round(share * 100)}%</span></div>
       <div class="dim">~${Math.round(plan.minutes)} min</div>
       <button type="button" id="start" class="go">&gt; ${plan.done ? "CONTINUE" : "START"} PRACTICE <span aria-hidden="true">↵</span></button>
@@ -426,8 +431,8 @@ function showHome(plan) {
              <div class="left">${away ? `T-${away}d` : "TODAY"}</div></div>`
           : ""
       }
-      <div class="panel units"><div class="cmd">$ due --today</div>${rows([...perUnit].map(([label, count]) => ({ label, count })))}</div>
-      <div class="panel"><div class="cmd">$ due --next 7d</div>${rows(forecast(plan))}</div>
+      <div class="panel units"><div class="cmd">$ plan --today  # reviews + new</div>${rows([...perUnit].map(([label, count]) => ({ label, count })))}</div>
+      <div class="panel"><div class="cmd">$ reviews --due --next 7d</div>${rows(forecast(plan))}</div>
       <div class="binary" aria-hidden="true">01001011 01000010 00100000 01010011 01010100 01010101 01000100 01011001</div>
     </div>`;
   $("#start").addEventListener("click", showNext);
@@ -884,7 +889,7 @@ async function showDone() {
           ? `${plan.done} done today. Look over the Mistakes tab, and write the Summary Section of the notes you practised from memory.`
           : "Items show here once they are reviewed (status = reviewed)."
       }</p>
-      <div class="panel"><div class="cmd">$ due --next 7d</div>${rows(forecast(plan))}</div>
+      <div class="panel"><div class="cmd">$ reviews --due --next 7d</div>${rows(forecast(plan))}</div>
     </div>`;
 }
 

@@ -103,7 +103,10 @@ mark { background: var(--kb-accent); color: var(--kb-on-accent); padding: 0 0.15
 .chapter a.current-header { color: var(--kb-accent); font-weight: 700; }
 .chapter a.current-header::before { content: "> "; }
 .chapter li.part-title { color: var(--kb-accent); text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.06em; }
-.nav-chapters { border: 1px solid var(--kb-line); }
+/* mdBook's arrows to the previous and next page: no panel, only a faint
+   arrow that shows fully on hover or focus. The ← and → keys still turn pages. */
+.nav-chapters { border: none; background: none; opacity: 0.35; transition: opacity 0.15s; }
+.nav-chapters:hover, .nav-chapters:focus-visible { opacity: 1; background: none; }
 /* The site's themes in mdBook's brush menu (themes.js), styled as its own. */
 #mdbook-theme-list .kb-theme {
   position: relative;
@@ -421,9 +424,17 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
 }
 
 /* A topic page: the notes planned but not written yet, after its path. */
-.content main ul.kb-planned { color: var(--kb-muted); font-size: 0.9em; margin: 0.2em 0 1.2em; }
-.content main ul.kb-planned li::marker { color: var(--kb-muted); }
-.kb-planned li::after { content: " · planned"; font-family: var(--kb-mono); font-size: 0.8em; }
+/* A row like a node of the path: the number box, then the title on the same line. */
+.content main ul.kb-planned { list-style: none; padding: 0; margin: 0.2em 0 1.2em; color: var(--kb-muted); }
+.content main ul.kb-planned > li, .content main ul.kb-planned > li:last-child {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 0.6em;
+}
+.kb-planned-title { flex: 1; min-width: 0; font-size: 0.9em; }
+.kb-planned-title::after { content: " · planned"; font-family: var(--kb-mono); font-size: 0.8em; }
 
 /* The package atlas and the glossary (kb build): plain tables, the first
    column (a package, an abbreviation) kept on one line. */
@@ -431,6 +442,13 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
 .kb-atlas td:first-child, .kb-glossary td:first-child { white-space: nowrap; font-family: var(--kb-code); color: var(--kb-accent); font-weight: 700; }
 .kb-atlas th, .kb-glossary th { text-align: start; font-family: var(--kb-mono); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: var(--kb-muted); }
 .kb-atlas td, .kb-glossary td { vertical-align: top; }
+/* The atlas: "What it is" takes the room; the AUTOSAR modules wrap in a
+   narrow column; the counts stay narrow. */
+.kb-atlas th:nth-child(2) { width: 58%; }
+.kb-atlas th:nth-child(3) { width: 16%; }
+.kb-atlas td:nth-child(3) { overflow-wrap: anywhere; font-size: 0.9em; }
+.kb-atlas th:nth-child(4), .kb-atlas th:nth-child(5), .kb-atlas td:nth-child(4), .kb-atlas td:nth-child(5) { white-space: nowrap; text-align: end; }
+.kb-atlas th:nth-child(4), .kb-atlas th:nth-child(5) { width: 1%; }
 .kb-atlas small, .kb-glossary small { color: var(--kb-muted); font-family: var(--kb-mono); }
 .kb-glossary td:nth-child(2) { color: var(--kb-strong); }
 
@@ -496,6 +514,8 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
    a click opens one full screen. */
 .kb-mermaid { margin: 1.2em 0; text-align: center; cursor: zoom-in; overflow-x: auto; }
 .kb-mermaid svg { max-width: 100%; height: auto; }
+/* Too wide to shrink (mermaid-init.js): it scrolls sideways from its start. */
+.kb-mermaid-wide { text-align: start; border-inline: 1px dashed var(--kb-line); }
 .kb-mermaid:focus-visible { outline: 2px solid var(--kb-accent); outline-offset: 4px; }
 .kb-mermaid-zoom {
   position: fixed;
@@ -508,7 +528,8 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
   background: color-mix(in srgb, var(--kb-bg) 94%, transparent);
   cursor: zoom-out;
 }
-.kb-mermaid-zoom svg { width: 100%; height: 100%; max-width: none !important; }
+/* !important: a wide diagram's svg carries an inline width (mermaid-init.js). */
+.kb-mermaid-zoom svg { width: 100% !important; height: 100%; max-width: none !important; }
 
 /* A note's own images and animated SVGs; the caption line under one is
    its paragraph's emphasis. */
