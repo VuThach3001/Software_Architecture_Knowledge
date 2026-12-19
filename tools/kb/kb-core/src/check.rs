@@ -912,7 +912,7 @@ fn check_files(repo: &Repo, report: &mut Report) {
 }
 
 /// A forbidden word as it may be shown in a log: its first letter and length.
-fn redacted(word: &str) -> String {
+pub fn redacted(word: &str) -> String {
     let first: String = word.chars().take(1).collect();
     format!("\"{first}…\" ({} characters)", word.chars().count())
 }

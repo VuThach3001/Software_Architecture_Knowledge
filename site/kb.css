@@ -1,0 +1,491 @@
+/* The study site's look: square corners and Markdown's own marks (#, -, 1.)
+   in the accent colour. One font for all text (--kb-sans, or the monospace
+   one when chosen in the brush menu); --kb-mono is the same font, kept as a
+   name for headings and labels. Only code is in a fixed-width font
+   (--kb-code). The colours
+   come from themes.css (--kb-*); mdBook's theme variables are set from them
+   for every mdBook theme, so only the site's theme menu (themes.js) counts. */
+:root, html.light, html.rust, html.coal, html.navy, html.ayu {
+  --kb-code: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --kb-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --kb-mono: var(--kb-sans);
+  --bg: var(--kb-bg);
+  --fg: var(--kb-fg);
+  --sidebar-bg: var(--kb-panel);
+  --sidebar-fg: var(--kb-fg);
+  --sidebar-non-existant: var(--kb-muted);
+  --sidebar-active: var(--kb-accent);
+  --sidebar-spacer: var(--kb-line);
+  --sidebar-header-border-color: var(--kb-line);
+  --scrollbar: var(--kb-line-strong);
+  --icons: var(--kb-muted);
+  --icons-hover: var(--kb-accent);
+  --links: var(--kb-accent);
+  --inline-code-color: var(--kb-accent);
+  --theme-popup-bg: var(--kb-panel);
+  --theme-popup-border: var(--kb-line-strong);
+  --theme-hover: var(--kb-raised);
+  --quote-bg: var(--kb-raised);
+  --quote-border: var(--kb-accent);
+  --warning-border: var(--kb-bad-line);
+  --table-border-color: var(--kb-line);
+  --table-header-bg: var(--kb-raised);
+  --table-alternate-bg: var(--kb-panel);
+  --searchbar-border-color: var(--kb-line-strong);
+  --searchbar-bg: var(--kb-panel);
+  --searchbar-fg: var(--kb-fg);
+  --searchbar-shadow-color: transparent;
+  --searchresults-header-fg: var(--kb-muted);
+  --searchresults-border-color: var(--kb-line);
+  --searchresults-li-bg: var(--kb-panel);
+  --search-mark-bg: var(--kb-accent);
+  --color-scheme: var(--kb-scheme);
+  color-scheme: var(--kb-scheme);
+}
+
+* { border-radius: 0 !important; }
+html { font-family: var(--kb-sans); }
+::selection { background: var(--kb-accent); color: var(--kb-on-accent); }
+mark { background: var(--kb-accent); color: var(--kb-on-accent); padding: 0 0.15em; }
+
+/* Type: one font everywhere (mdBook's own parts included); code alone is
+   fixed-width. */
+.menu-title, .sidebar, #mdbook-searchbar, #searchbar, .nav-chapters, .mobile-nav-chapters, #mdbook-theme-list,
+.content h1, .content h2, .content h3, .content h4, .content h5, .kb-sources {
+  font-family: var(--kb-sans);
+}
+.content code, .content pre { font-family: var(--kb-code); }
+.content main { font-size: 1.05em; line-height: 1.7; }
+.content strong { color: var(--kb-strong); }
+.content a { text-underline-offset: 3px; }
+
+/* Headings carry their Markdown marks: # for the title, ## for a section,
+   ### below it. The mark never breaks from its heading. */
+.content h1 { color: var(--kb-strong); font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.content h2 {
+  color: var(--kb-strong);
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--kb-line);
+  padding-bottom: 0.35em;
+  margin-top: 2em;
+}
+.content h3, .content h4, .content h5 { color: var(--kb-strong); }
+.content h1::before, .content h2::before, .content h3::before, .content h4::before, .content h5::before {
+  color: var(--kb-accent);
+  white-space: pre;
+  font-weight: 700;
+}
+.content h1::before { content: "# "; }
+.content h2::before { content: "## "; }
+.content h3::before { content: "### "; }
+.content h4::before { content: "#### "; }
+.content h5::before { content: "##### "; }
+.content h1 a.header, .content h2 a.header, .content h3 a.header, .content h4 a.header, .content h5 a.header { color: inherit; text-decoration: none; }
+
+/* Lists drawn like the `tree` command: ├─ for an item, └─ for the last one;
+   numbered steps as 01. 02. The marks are in the terminal's type. */
+.content main ul { list-style-type: "├─ "; padding-inline-start: 2.1em; }
+.content main ul > li:last-child { list-style-type: "└─ "; }
+.content main ol { list-style-type: decimal-leading-zero; padding-inline-start: 2.6em; }
+.content main li::marker { color: var(--kb-accent); font-family: var(--kb-mono); font-weight: 700; }
+.content main li li::marker { color: var(--kb-muted); }
+/* Bold words stand out like keywords in code. */
+.content main strong { color: var(--kb-accent); font-weight: 650; }
+
+/* The menu bar and the sidebar. */
+#mdbook-menu-bar, #menu-bar { border-bottom: 1px solid var(--kb-line); }
+.menu-title { font-weight: 700; letter-spacing: 0.02em; }
+.menu-title::after { content: "_"; color: var(--kb-accent); }
+.chapter li a.active { background: var(--kb-accent); color: var(--kb-on-accent); padding: 0 0.35em; }
+/* The heading being read, in the sidebar's outline of the page. */
+.chapter a.current-header { color: var(--kb-accent); font-weight: 700; }
+.chapter a.current-header::before { content: "> "; }
+.chapter li.part-title { color: var(--kb-accent); text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.06em; }
+.nav-chapters { border: 1px solid var(--kb-line); }
+/* The site's themes in mdBook's brush menu (themes.js), styled as its own. */
+#mdbook-theme-list .kb-theme {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0.35em 1.2em 0.35em 1.8em;
+  font: inherit;
+  font-size: 0.85em;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-align: start;
+  cursor: pointer;
+  color: var(--kb-fg);
+  background: var(--kb-panel);
+}
+#mdbook-theme-list .kb-theme:hover, #mdbook-theme-list .kb-theme:focus-visible { background: var(--kb-raised); color: var(--kb-accent); }
+#mdbook-theme-list .kb-theme.theme-selected { color: var(--kb-accent); }
+#mdbook-theme-list .kb-theme.theme-selected::before { content: ">"; position: absolute; left: 0.6em; }
+#mdbook-theme-list .kb-first-font { border-top: 1px solid var(--kb-line-strong); margin-top: 0.3em; padding-top: 0.6em; }
+
+/* Inline code, code blocks and display math sit in panels like code lines. */
+.content code { background: var(--kb-raised); padding: 0.1em 0.35em; }
+.content pre { border: 1px solid var(--kb-line); }
+.content pre > code { background: var(--kb-panel); padding: 0.8em 1em; }
+.katex-display { border: 1px solid var(--kb-line); padding: 0.9em 0.6em; color: var(--kb-accent); overflow-x: auto; overflow-y: hidden; }
+
+/* Quotes (the draft notice) as comment blocks. */
+.content blockquote { border-inline-start: 3px solid var(--kb-accent); border-block: none; background: var(--kb-raised); }
+.content table { border: 1px solid var(--kb-line); }
+.content hr { border: none; border-top: 1px dashed var(--kb-line-strong); }
+
+/* The home page's link to the Today page as the main button. */
+.content a[href$="practice/index.html"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.25em 0;
+  padding: 0.85em 1.1em;
+  background: var(--kb-accent);
+  color: var(--kb-on-accent);
+  font-family: var(--kb-mono);
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.content a[href$="practice/index.html"]::before { content: "> "; white-space: pre; }
+.content a[href$="practice/index.html"]::after { content: "↵"; margin-left: auto; }
+
+/* Where a note comes from: the kind of material and its pages. */
+.kb-sources {
+  font-size: 0.8em;
+  color: var(--kb-muted);
+  border: 1px solid var(--kb-line);
+  display: inline-block;
+  padding: 0.2em 0.6em;
+}
+
+/* A topic page: the topic's notes as a path (study.js adds this device's
+   progress). A note studied is ticked, the next one stands out. The counts
+   (.kb-stats) are also the home page's: a box per count, as many in a row
+   as fit. */
+.kb-exam {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--kb-accent);
+  padding: 0.6em 0.9em;
+  font-family: var(--kb-mono);
+  font-size: 0.9em;
+}
+.kb-exam b { color: var(--kb-accent); }
+.kb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 0.6em; margin: 0.8em 0; font-family: var(--kb-mono); }
+.kb-stats > * { display: block; background: var(--kb-panel); border: 1px solid var(--kb-line); padding: 0.5em 0.7em; line-height: 1.3; color: var(--kb-muted); font-size: 0.9em; }
+.kb-stats b { font-size: 1.5em; color: var(--kb-strong); }
+.kb-stats b.kb-due-count { color: var(--kb-accent); }
+.kb-stats small { color: var(--kb-muted); }
+.kb-stats > * > span { display: block; font-size: 0.8em; color: var(--kb-muted); }
+.kb-hint { font-size: 0.8em; color: var(--kb-muted); font-family: var(--kb-mono); }
+.kb-bar { display: block; height: 5px; margin-top: 0.45em; background: var(--kb-line); }
+.kb-bar i { display: block; height: 100%; background: var(--kb-accent); }
+
+.content main ol.kb-path { list-style: none; padding: 0; margin: 1em 0; position: relative; }
+.kb-path::before { content: ""; position: absolute; left: 1.15em; top: 1em; bottom: 1em; width: 2px; background: var(--kb-line); }
+.kb-node { margin: 0 0 0.6em; position: relative; }
+.kb-node > a { display: flex; gap: 0.8em; color: inherit; text-decoration: none; }
+.kb-num {
+  flex: none;
+  width: 2.3em;
+  height: 2.3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--kb-line-strong);
+  background: var(--kb-bg);
+  color: var(--kb-muted);
+  font-family: var(--kb-mono);
+  font-weight: 700;
+  font-size: 0.9em;
+  position: relative;
+}
+.kb-body { flex: 1; min-width: 0; display: block; background: var(--kb-panel); border: 1px solid var(--kb-line); padding: 0.5em 0.8em; }
+.kb-node > a:hover .kb-body, .kb-node > a:focus-visible .kb-body { border-color: var(--kb-accent); }
+.kb-title { display: block; color: var(--kb-strong); line-height: 1.35; }
+.kb-meta { display: flex; flex-wrap: wrap; gap: 0.3em 0.6em; margin-top: 0.25em; font-family: var(--kb-mono); font-size: 0.75em; color: var(--kb-muted); }
+.kb-tag { border: 1px solid var(--kb-line-strong); padding: 0 0.35em; }
+.kb-due { background: var(--kb-accent); color: var(--kb-on-accent); padding: 0 0.35em; font-weight: 700; }
+.kb-done .kb-num, .kb-part .kb-num { border-color: var(--kb-accent); color: var(--kb-accent); }
+.kb-next .kb-num { background: var(--kb-accent); border-color: var(--kb-accent); color: var(--kb-on-accent); }
+.kb-next .kb-body { border: 2px solid var(--kb-accent); }
+.kb-next-label { display: block; font-family: var(--kb-mono); font-size: 0.72em; font-weight: 700; color: var(--kb-accent); }
+.kb-start {
+  display: block;
+  margin-top: 0.6em;
+  padding: 0.45em;
+  text-align: center;
+  background: var(--kb-accent);
+  color: var(--kb-on-accent);
+  font-family: var(--kb-mono);
+  font-weight: 800;
+  font-size: 0.85em;
+}
+
+/* A note, one step at a time (study.js): the bar on top, the steps, and the
+   buttons below them, kept in view at the bottom of the screen. */
+.kb-stepbar { margin: 0.5em 0 1em; font-family: var(--kb-mono); font-size: 0.8em; color: var(--kb-muted); scroll-margin-top: calc(var(--menu-bar-height, 50px) + 0.5em); }
+.kb-stepline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1em; }
+.kb-stepline > * { white-space: nowrap; }
+.kb-left { margin-inline-end: auto; }
+.kb-mode { font: inherit; color: var(--kb-accent); background: none; border: 1px solid var(--kb-line-strong); padding: 0.2em 0.6em; cursor: pointer; }
+.kb-segs { display: flex; gap: 4px; margin-top: 0.5em; }
+.kb-segs i { flex: 1; height: 5px; background: var(--kb-line); }
+.kb-segs i.kb-seg-done { background: var(--kb-muted); }
+.kb-segs i.kb-seg-cur { background: var(--kb-accent); }
+main:not(.kb-stepping) .kb-segs { display: none; }
+.kb-stepping .kb-step:not(.kb-cur) { display: none; }
+.kb-stepping .kb-step > h2:first-child, .kb-stepping .kb-step > .kb-crumb + h3 { margin-top: 0.3em; }
+.kb-crumb { font-family: var(--kb-mono); font-size: 0.8em; color: var(--kb-muted); }
+main:not(.kb-stepping) .kb-crumb { display: none; }
+.kb-step { min-height: 30vh; }
+main:not(.kb-stepping) .kb-step { min-height: 0; }
+
+.kb-stepnav {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 1.5em 0 1em;
+  padding: 0.6em 0;
+  background: var(--kb-bg);
+  border-top: 1px solid var(--kb-line);
+  font-family: var(--kb-mono);
+}
+.kb-stepnav button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.65em 1em;
+  cursor: pointer;
+  border: 1px solid var(--kb-line-strong);
+  background: var(--kb-panel);
+  color: var(--kb-fg);
+}
+.kb-stepnav .kb-prev { flex: 1; }
+.kb-stepnav .kb-next-step { flex: 2; background: var(--kb-accent); border-color: var(--kb-accent); color: var(--kb-on-accent); }
+.kb-stepnav button:disabled { cursor: default; opacity: 0.45; }
+.kb-stepnav.kb-finished .kb-next-step { opacity: 1; background: var(--kb-panel); color: var(--kb-accent); }
+.kb-done-links { flex-basis: 100%; display: flex; justify-content: space-between; gap: 1em; font-size: 0.9em; }
+@media print { .kb-stepbar, .kb-stepnav, .kb-check { display: none; } .kb-stepping .kb-step:not(.kb-cur) { display: block; } }
+
+/* A quick question after a step, from the note's own practice items. */
+.kb-check { margin: 1.5em 0 0.5em; border: 1px dashed var(--kb-accent); padding: 0.7em 0.9em; }
+.kb-check-head { font-family: var(--kb-mono); font-size: 0.8em; font-weight: 700; color: var(--kb-accent); }
+.kb-q { color: var(--kb-strong); }
+.kb-q p { margin: 0.4em 0; }
+.kb-opts { display: grid; gap: 0.4em; }
+.kb-opt {
+  display: flex;
+  gap: 0.7em;
+  align-items: baseline;
+  width: 100%;
+  text-align: start;
+  font: inherit;
+  font-size: 0.95em;
+  padding: 0.5em 0.7em;
+  cursor: pointer;
+  color: var(--kb-fg);
+  background: var(--kb-panel);
+  border: 1px solid var(--kb-line-strong);
+}
+.kb-opt b { font-family: var(--kb-mono); color: var(--kb-muted); }
+.kb-opt:hover:not(:disabled) { border-color: var(--kb-accent); }
+.kb-opt:disabled { cursor: default; }
+.kb-opt.kb-ok { border: 2px solid var(--kb-accent); color: var(--kb-strong); }
+.kb-opt.kb-ok b { color: var(--kb-accent); }
+.kb-opt.kb-bad { border: 2px solid var(--kb-bad-line); color: var(--kb-bad); }
+.kb-ok-text { color: var(--kb-accent); font-family: var(--kb-mono); font-weight: 700; }
+.kb-bad-text { color: var(--kb-bad); font-family: var(--kb-mono); font-weight: 700; }
+.kb-reveal { font: inherit; font-family: var(--kb-mono); font-size: 0.85em; padding: 0.45em 0.8em; cursor: pointer; color: var(--kb-accent); background: none; border: 1px solid var(--kb-accent); }
+/* The answer of a quick written question: the model answer, then the
+   rubric as a hint for marking oneself, apart from the answer. */
+.kb-ans-head { font-size: 0.8em; font-weight: 700; color: var(--kb-accent); margin-top: 0.8em; letter-spacing: 0.04em; }
+.kb-tip { margin: 1em 0 0.4em; padding: 0.55em 0.85em; border: 1px dashed var(--kb-line-strong); border-inline-start: 3px solid var(--kb-accent); background: var(--kb-panel); font-size: 0.92em; }
+.kb-tip-head { font-size: 0.8em; font-weight: 700; color: var(--kb-accent); letter-spacing: 0.04em; }
+.kb-tip-lead { margin: 0.25em 0; color: var(--kb-muted); }
+.content main .kb-tip ul { margin: 0.2em 0 0; padding-inline-start: 1.3em; }
+.content main .kb-tip ul > li, .content main .kb-tip ul > li:last-child { list-style-type: "– "; }
+.kb-check-foot { font-size: 0.75em; color: var(--kb-muted); font-family: var(--kb-mono); margin: 0.6em 0 0; }
+
+/* All text in the monospace font, when chosen in the brush menu (themes.js). */
+html[data-kb-font="mono"], html[data-kb-font="mono"].light, html[data-kb-font="mono"].rust, html[data-kb-font="mono"].coal,
+html[data-kb-font="mono"].navy, html[data-kb-font="mono"].ayu { --kb-sans: var(--kb-code); }
+html[data-kb-font="mono"] .content main { font-size: 0.98em; }
+
+/* The step being read ends with a cursor, as a prompt waits. */
+.kb-stepping .kb-cur > h2:first-of-type::after, .kb-stepping .kb-cur > h3:first-of-type::after {
+  content: "_";
+  color: var(--kb-accent);
+  animation: kb-blink 1.1s steps(1) infinite;
+}
+@keyframes kb-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kb-stepping .kb-cur > h2::after, .kb-stepping .kb-cur > h3::after { animation: none; } }
+
+/* The recall questions as a to-do list: tick the ones answered from memory. */
+.content main .kb-cue ul.kb-todo { padding-inline-start: 0; list-style: none; }
+.kb-todo li { margin: 0.35em 0; }
+.kb-todo button {
+  display: flex;
+  gap: 0.7em;
+  width: 100%;
+  text-align: start;
+  font: inherit;
+  color: var(--kb-fg);
+  background: none;
+  border: 1px solid transparent;
+  padding: 0.25em 0.4em;
+  cursor: pointer;
+}
+.kb-todo button:hover { border-color: var(--kb-line-strong); }
+.kb-todo-text { flex: 1; min-width: 0; }
+.kb-todo button::before { content: "[ ]"; flex: none; font-family: var(--kb-mono); font-weight: 700; color: var(--kb-accent); }
+.kb-todo button[aria-pressed="true"]::before { content: "[x]"; }
+.kb-todo button[aria-pressed="true"] { color: var(--kb-muted); }
+.kb-todo-count { font-family: var(--kb-mono); font-size: 0.8em; color: var(--kb-muted); }
+.kb-deck { font-family: var(--kb-mono); color: var(--kb-accent); border: 1px solid var(--kb-line-strong); padding: 0.2em 0.6em; text-decoration: none; }
+.kb-deck:hover { border-color: var(--kb-accent); }
+
+/* The home page (kb build): its main links as buttons, the Today page's
+   first and filled, and the repository's counts. */
+.kb-home-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0.5em; margin: 1em 0; font-family: var(--kb-mono); }
+.content .kb-home-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0.85em 1.1em;
+  border: 1px solid var(--kb-line-strong);
+  background: var(--kb-panel);
+  color: var(--kb-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+.content .kb-home-links a::before { content: ">"; color: var(--kb-accent); }
+.content .kb-home-links a:hover, .content .kb-home-links a:focus-visible { border-color: var(--kb-accent); color: var(--kb-accent); }
+.content .kb-home-links a[href$="practice/index.html"] { grid-column: 1 / -1; background: var(--kb-accent); border-color: var(--kb-accent); color: var(--kb-on-accent); }
+.content .kb-home-links a[href$="practice/index.html"]::before { content: "> "; color: inherit; }
+.content .kb-home-links a[href$="practice/index.html"]:hover { color: var(--kb-on-accent); }
+
+/* The roadmap (kb build): a box per zone, a card per group, a chip per
+   topic. The priority colours follow the roadmap picture (required yellow,
+   recommended orange, optional grey), mixed into the theme's panel so the
+   text stays readable on a light theme and a dark one. */
+.kb-roadmap { display: grid; gap: 1.2em; margin: 1em 0 1.5em; }
+.kb-zone { border: 1px solid var(--kb-line-strong); background: var(--kb-bg); padding: 0.7em 0.8em 0.8em; }
+.kb-zone-title { font-family: var(--kb-mono); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--kb-accent); margin-bottom: 0.6em; }
+.kb-zone-title::before { content: "## "; white-space: pre; }
+.kb-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: 0.6em; align-items: start; }
+.kb-group { border: 1px solid var(--kb-line); background: var(--kb-panel); padding: 0.5em 0.6em 0.6em; }
+.kb-group-title { font-family: var(--kb-mono); font-size: 0.78em; font-weight: 700; color: var(--kb-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.45em; }
+.kb-chips { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.kb-chip {
+  --kb-pri: #8f949c;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  max-width: 100%;
+  padding: 0.25em 0.55em;
+  border: 1px solid var(--kb-pri);
+  border-inline-start-width: 4px;
+  background: var(--kb-raised);
+  background: color-mix(in srgb, var(--kb-pri) 16%, var(--kb-panel));
+  color: var(--kb-fg);
+  font-size: 0.85em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.kb-chip.kb-required { --kb-pri: #f2c200; }
+.kb-chip.kb-recommended { --kb-pri: #f0861d; }
+.kb-chip.kb-optional { --kb-pri: #8f949c; }
+.content a.kb-chip { text-decoration: none; color: var(--kb-strong); }
+.content a.kb-chip:hover, .content a.kb-chip:focus-visible { outline: 2px solid var(--kb-pri); outline-offset: 1px; }
+/* Linked to the reference package. */
+.kb-chip.kb-linked::before { content: "🔗"; content: "🔗" / "linked:"; font-size: 0.8em; }
+/* A topic nested in the topic before it: smaller, set in, dashed. */
+.kb-chip.kb-nested { font-size: 0.75em; margin-inline-start: 0.8em; border-style: dashed; border-inline-start-style: solid; }
+/* How many notes the topic has. */
+.kb-chip-notes { font-family: var(--kb-mono); font-size: 0.8em; font-weight: 700; padding: 0 0.35em; background: var(--kb-pri); color: #111; }
+/* Started on this device (study.js): a note read or an item practised. */
+.kb-chip.kb-started { box-shadow: inset 0 -3px 0 var(--kb-accent); }
+.kb-chip.kb-started::after { content: "✓"; color: var(--kb-accent); font-weight: 800; }
+/* The zones side by side need more than a note's width. */
+@media (min-width: 1100px) {
+  .content main:has(> .kb-roadmap) { max-width: min(1100px, calc(100% - 200px)); }
+}
+
+/* A topic page: the notes planned but not written yet, after its path. */
+.content main ul.kb-planned { color: var(--kb-muted); font-size: 0.9em; margin: 0.2em 0 1.2em; }
+.content main ul.kb-planned li::marker { color: var(--kb-muted); }
+.kb-planned li::after { content: " · planned"; font-family: var(--kb-mono); font-size: 0.8em; }
+
+/* The package atlas and the glossary (kb build): plain tables, the first
+   column (a package, an abbreviation) kept on one line. */
+.content table.kb-atlas, .content table.kb-glossary { width: 100%; font-size: 0.92em; }
+.kb-atlas td:first-child, .kb-glossary td:first-child { white-space: nowrap; font-family: var(--kb-code); color: var(--kb-accent); font-weight: 700; }
+.kb-atlas th, .kb-glossary th { text-align: start; font-family: var(--kb-mono); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: var(--kb-muted); }
+.kb-atlas td, .kb-glossary td { vertical-align: top; }
+.kb-atlas small, .kb-glossary small { color: var(--kb-muted); font-family: var(--kb-mono); }
+.kb-glossary td:nth-child(2) { color: var(--kb-strong); }
+
+/* A note's recall questions beside it on a wide screen (study.js), out of
+   the way on the recall step itself. */
+.kb-cues { display: none; }
+@media (min-width: 1280px) {
+  /* Clear of mdBook's arrows to the previous and next page (92px each);
+     sizes in px, as mdBook's rem is 10px. */
+  .content main.kb-with-cues {
+    max-width: min(calc(var(--content-max-width, 750px) + 290px), calc(100% - 200px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    column-gap: 30px;
+    align-items: start;
+  }
+  main.kb-with-cues > * { grid-column: 1; }
+  /* The column spans the note's rows without sizing them (contain: size),
+     so a long list of questions adds no gaps between the note's parts; the
+     box inside it sticks while the page scrolls. */
+  main.kb-with-cues > .kb-cues {
+    display: block;
+    grid-column: 2;
+    align-self: stretch;
+    contain: size;
+    font-size: 0.88em;
+    line-height: 1.5;
+  }
+  .kb-cues-box {
+    position: sticky;
+    top: calc(var(--menu-bar-height, 50px) + 1em);
+    max-height: calc(100vh - var(--menu-bar-height, 50px) - 2em);
+    overflow-y: auto;
+    margin-top: 1em;
+    padding: 0.7em 0.9em;
+    border: 1px solid var(--kb-line);
+    background: var(--kb-panel);
+  }
+  main.kb-stepping.kb-on-cue > .kb-cues { visibility: hidden; }
+  /* mdBook's .content is a scroll box that never scrolls (the page does),
+     which would keep the column from sticking. */
+  .content:has(> main.kb-with-cues) { overflow-x: clip; overflow-y: visible; }
+}
+/* With the menu open, only from 1400px, so the text keeps 560px or more. */
+@media (min-width: 1280px) and (max-width: 1399px) {
+  html.sidebar-visible .content main.kb-with-cues { display: block; max-width: var(--content-max-width, 750px); }
+  html.sidebar-visible .content main.kb-with-cues > .kb-cues { display: none; }
+}
+.kb-cues-head { font-family: var(--kb-mono); font-size: 0.85em; font-weight: 700; color: var(--kb-accent); }
+.content main .kb-cues .kb-cue-list { list-style: none; padding: 0; margin: 0.5em 0; }
+.kb-cue-list > li { display: flex; gap: 0.5em; margin: 0.45em 0; }
+.kb-cue-list > li::before { content: "[ ]"; flex: none; font-family: var(--kb-mono); font-weight: 700; color: var(--kb-accent); }
+.kb-cue-text { flex: 1; min-width: 0; }
+.kb-cue-list > li.kb-ticked { color: var(--kb-muted); }
+.kb-cue-list > li.kb-ticked::before { content: "[x]"; }
+@media print { .kb-cues { display: none !important; } }
+/* No tree marks ("├─", "└─") in these lists. */
+.content main .kb-cues .kb-cue-list > li, .content main .kb-cues .kb-cue-list > li:last-child { list-style: none; }

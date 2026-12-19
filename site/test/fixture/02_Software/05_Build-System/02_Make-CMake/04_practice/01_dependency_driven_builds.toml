@@ -1,0 +1,37 @@
+note = "make-cmake-n-01-dependency-driven-builds"
+
+[[item]]
+id = "make-cmake-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "When does make rebuild a target?"
+options = ["When a prerequisite is newer than it", "Whenever make is run again", "Only after a clean build", "When its recipe has comments"]
+answer = 0
+explanation = "Make compares modification times of the target and its prerequisites."
+
+[[item]]
+id = "make-cmake-q-0002"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What replaces hand-written makefiles in the reference package?"
+back = "Generated file groups and option files."
+
+[[item]]
+id = "make-cmake-q-0003"
+type = "numeric"
+status = "reviewed"
+part = 1
+prompt = "A build compiles 3 changed files at 2 s each and links in 4 s. How many seconds does it take?"
+answer = 10
+answer_unit = "s"
+
+[[item]]
+id = "make-cmake-q-0004"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Why does a generated dependency file save build time?"
+model_answer = "It lists every header a source includes, so make rebuilds exactly the objects whose inputs changed, and nothing else."
+rubric = ["Lists the headers of each source", "Make compares their times", "Only the affected objects are rebuilt"]

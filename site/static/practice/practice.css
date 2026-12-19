@@ -1,0 +1,302 @@
+/* The Today page: square corners; one font for all text, fixed-width only for
+   code. The colours come from
+   the theme chosen on this device (../themes.css, ../themes.js). */
+:root, html[data-kb-theme] {
+  --bg: var(--kb-bg);
+  --panel: var(--kb-panel);
+  --raised: var(--kb-raised);
+  --fg: var(--kb-fg);
+  --strong: var(--kb-strong);
+  --muted: var(--kb-muted);
+  --faint: var(--kb-faint);
+  --line: var(--kb-line);
+  --line-strong: var(--kb-line-strong);
+  --accent: var(--kb-accent);
+  --on-accent: var(--kb-on-accent);
+  --good: var(--kb-accent);
+  --bad: var(--kb-bad);
+  --bad-line: var(--kb-bad-line);
+  --code: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: var(--sans);
+  color-scheme: var(--kb-scheme);
+}
+* { box-sizing: border-box; border-radius: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.55 var(--mono);
+  padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+}
+a { color: var(--accent); }
+.acc { color: var(--accent); }
+.dim { color: var(--muted); font-size: 0.8rem; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: calc(0.6rem + env(safe-area-inset-top)) 1rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+header h1 { font-size: 0.85rem; font-weight: 400; color: var(--muted); margin: 0; flex: 1; text-align: right; }
+header .back { color: var(--fg); text-decoration: none; border: 1px solid var(--line-strong); padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+
+/* The tab bar, at the bottom where a thumb reaches it. */
+nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+nav button {
+  min-height: 3.5rem;
+  border: none;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+nav button:first-child { border-left: none; }
+nav button[aria-current="page"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+
+main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+h2 { font-size: 0.95rem; margin: 1.75rem 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+h2::before { content: "## "; color: var(--accent); }
+h3 { font-size: 0.85rem; margin: 1.25rem 0 0.4rem; color: var(--accent); }
+h3::before { content: "/* "; }
+h3::after { content: " */"; }
+.summary { color: var(--muted); font-size: 0.8rem; margin: 1rem 0; }
+.summary:empty { display: none; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+
+button, .file {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--fg);
+  padding: 0.5rem 0.9rem;
+  min-height: 2.75rem;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.file input { display: none; }
+.file { display: inline-flex; align-items: center; }
+input[type="number"], input[type="text"], input[type="url"], input[type="password"], input[type="date"], textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  padding: 0.45rem 0.55rem;
+}
+label { display: block; margin: 0.5rem 0; }
+label input { margin-left: 0.5rem; }
+textarea { width: 100%; min-height: 12rem; line-height: 1.55; font-family: var(--sans); font-size: 16px; }
+input[type="checkbox"] {
+  appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.2rem 0 0;
+  border: 2px solid var(--muted);
+  background: transparent;
+  flex: none;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked { border-color: var(--accent); background: var(--accent); }
+
+/* Start screen */
+.dash { display: flex; flex-direction: column; gap: 0.9rem; }
+.big { display: flex; align-items: baseline; gap: 0.6rem; }
+.big .count { font-size: 5.5rem; font-weight: 800; line-height: 1; color: var(--accent); }
+.big .of { font-size: 1.1rem; color: var(--muted); }
+.blocks, .progress { white-space: nowrap; overflow: hidden; letter-spacing: -0.04em; }
+.on { color: var(--accent); }
+.off { color: var(--line-strong); }
+button.go, a.go {
+  display: flex;
+  box-sizing: border-box;
+  padding: 0 1rem;
+  text-decoration: none;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 3.4rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.exam { border: 1px solid var(--accent); padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.exam .tag { color: var(--accent); font-size: 0.72rem; letter-spacing: 0.06em; }
+.exam .name { font-weight: 700; }
+.exam .left { color: var(--accent); font-size: 1.8rem; font-weight: 800; white-space: nowrap; }
+.panel { border: 1px solid var(--line); padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; }
+.panel .cmd { color: var(--muted); font-size: 0.72rem; margin-bottom: 0.3rem; }
+.row { display: flex; gap: 0.75rem; }
+.row .label { width: 4.2rem; color: var(--muted); }
+.row .fill { flex: 1; color: var(--muted); opacity: 0.7; overflow: hidden; white-space: nowrap; }
+.row .n { color: var(--muted); }
+.row.mark .label, .row.mark .fill { color: var(--accent); }
+/* Due today per topic: a topic name is longer than a weekday; a long one is
+   cut, its whole name in the title. */
+.panel.units .row .label { width: 9.5rem; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.binary { color: var(--faint); font-size: 0.7rem; letter-spacing: 0.08em; overflow-wrap: anywhere; }
+
+/* A practice item */
+.item { border: 1px solid var(--line); background: var(--panel); padding: 1rem; }
+.progress { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.85rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; color: var(--accent); font-size: 0.75rem; letter-spacing: 0.04em; margin-bottom: 0.75rem; }
+.meta a { letter-spacing: 0; }
+.prompt { font-size: 1.05rem; font-weight: 700; line-height: 1.5; margin-bottom: 1rem; }
+.prompt p:first-child { margin-top: 0; }
+.options { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; counter-reset: option; }
+.options li { counter-increment: option; }
+.options button { width: 100%; text-align: left; background: var(--bg); display: flex; gap: 0.75rem; align-items: baseline; font-family: var(--sans); font-size: 16px; }
+.options button::before { content: "[" counter(option, upper-alpha) "]"; font-family: var(--mono); color: var(--muted); font-size: 0.85rem; }
+.options button.right { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.options button.right::before { content: "[■]"; color: var(--on-accent); }
+.options button.wrong { border-color: var(--bad-line); color: var(--bad); }
+.options button.wrong::before { content: "[x]"; color: var(--bad); }
+.options button:disabled { opacity: 1; }
+.result { padding: 0.5rem 0.75rem; margin: 0.75rem 0; border: 1px solid; }
+.result.right { border-color: var(--accent); color: var(--accent); }
+.result.right::before { content: "> "; }
+.result.wrong { border-color: var(--bad-line); color: var(--bad); }
+.result.wrong::before { content: "! "; }
+.answer { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.25rem; font-family: var(--sans); font-size: 16px; }
+.answer h3 { font-family: var(--mono); }
+.rubric { list-style: none; padding: 0; border: 1px solid var(--line); padding: 0.75rem; display: grid; gap: 0.6rem; }
+.rubric label { display: flex; gap: 0.75rem; align-items: flex-start; margin: 0; }
+.numeric { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+.numeric input[type="text"] { width: 10rem; }
+.numeric .unit { width: 5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.ratings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 1rem; }
+.ratings button { display: flex; flex-direction: column; align-items: center; padding: 0.4rem; min-height: 3.6rem; text-transform: uppercase; font-weight: 700; font-size: 0.85rem; }
+.ratings button small { color: var(--muted); font-size: 0.7rem; font-weight: 400; text-transform: none; }
+.ratings button[data-rating="1"] { border-color: var(--bad-line); color: var(--bad); }
+.ratings button.suggested { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ratings button.suggested small { color: var(--on-accent); }
+.flag { background: none; border: none; color: var(--muted); font-size: 0.75rem; padding: 0; min-height: 0; text-decoration: underline; }
+.done { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem 0; }
+.done h2 { margin: 0; font-size: 1.2rem; text-transform: none; }
+.done h2::before { content: ""; }
+
+.log { padding-left: 1.25rem; }
+.log li { margin-bottom: 0.9rem; font-family: var(--sans); }
+.log .when { color: var(--muted); font-size: 0.8rem; font-family: var(--mono); }
+.log .empty { list-style: none; color: var(--muted); font-family: var(--mono); }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 400; font-size: 0.75rem; text-transform: uppercase; }
+td input[type="number"] { width: 4.5rem; }
+pre, code { font-family: var(--code); font-size: 0.9em; }
+pre { background: var(--bg); border: 1px solid var(--line); padding: 0.5rem; overflow-x: auto; }
+.error { color: var(--bad); }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+
+/* Markdown's marks for lists, as in the notes. */
+.prompt ul, .answer ul:not(.rubric), .note-panel ul { list-style-type: "├─ "; padding-inline-start: 2em; }
+.prompt ul > li:last-child, .answer ul:not(.rubric) > li:last-child, .note-panel ul > li:last-child { list-style-type: "└─ "; }
+.prompt ol, .answer ol, .note-panel ol { list-style-type: decimal-leading-zero; }
+.prompt li::marker, .answer li::marker, .note-panel li::marker { color: var(--accent); font-family: var(--mono); font-weight: 700; }
+mark { background: var(--accent); color: var(--on-accent); padding: 0 0.1em; }
+mark.current { outline: 2px solid var(--strong); outline-offset: 1px; }
+
+/* The time for a question, counting down beside the progress bar. */
+.progress { display: flex; gap: 0.75rem; align-items: baseline; }
+.progress .timer { margin-left: auto; color: var(--fg); font-variant-numeric: tabular-nums; }
+.progress .timer.over { color: var(--bad); }
+button.peek { width: 100%; text-align: left; border-color: var(--accent); color: var(--accent); background: var(--bg); }
+
+/* The note beside the answer: a column on a wide screen, a panel above the
+   answer on a phone, so the answer stays in view. */
+body.split main { max-width: 92rem; }
+.with-note { display: grid; gap: 1rem; }
+.note-panel {
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.note-panel .bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.note-panel .bar .title { flex: 1; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-panel .bar button { min-height: 2.25rem; padding: 0.25rem 0.6rem; font-size: 0.75rem; }
+.note-panel .body { position: relative; overflow-y: auto; padding: 0 1rem 1rem; font-family: var(--sans); font-size: 15px; line-height: 1.65; max-height: 42vh; }
+.note-panel .body h1 { font-size: 1.1rem; }
+.note-panel .body h2 { font-size: 0.85rem; }
+.note-panel .body h1, .note-panel .body h2, .note-panel .body h3 { font-family: var(--mono); color: var(--strong); }
+.note-panel .body h1::before { content: "# "; color: var(--accent); white-space: pre; }
+.note-panel .body h3::before { content: "### "; color: var(--accent); white-space: pre; }
+.note-panel .body h3::after { content: ""; }
+.note-panel .body a.header { color: inherit; text-decoration: none; }
+.note-panel .body blockquote { margin: 0.5rem 0; padding: 0.25rem 0.75rem; border-left: 3px solid var(--accent); background: var(--raised); }
+@media (min-width: 900px) {
+  .with-note { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .with-note .note-panel { order: 2; position: sticky; top: 4rem; max-height: calc(100vh - 9rem); }
+  .with-note .note-panel .body { max-height: none; flex: 1; min-height: 0; }
+}
+
+/* All text in the monospace font, when chosen in Settings → Look (themes.js). */
+html[data-kb-font="mono"] { --sans: var(--code); }
+
+/* Practice style on the start screen: answer each item, or flashcards. */
+.styles { display: flex; gap: 0.5rem; }
+.styles button { flex: 1; color: var(--muted); }
+.styles button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+
+/* An item as a flashcard: the question big on its front; turned over, the
+   back flips in with the answer, and the ratings below. */
+.item.flash .prompt {
+  min-height: 38vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  padding: 1.5rem 1.2rem 1.2rem;
+  font-size: 1.2rem;
+  position: relative;
+  background: var(--bg);
+}
+.item.flash .prompt::before { content: "// FRONT"; position: absolute; top: 0.5rem; left: 0.75rem; font-size: 0.7rem; color: var(--muted); font-weight: 400; }
+.item.flash.flipped .prompt { min-height: 0; border-color: var(--line-strong); font-size: 1.05rem; }
+button.flip { width: 100%; min-height: 3.4rem; font-weight: 800; letter-spacing: 0.04em; color: var(--accent); border: 1px dashed var(--accent); background: none; }
+button.flip small, .ratings kbd { color: var(--muted); font-size: 0.7rem; font-family: var(--mono); }
+.back { border: 2px solid var(--accent); padding: 0.9rem 1.1rem; background: var(--bg); animation: kb-flip 0.35s ease-out; transform-origin: center; }
+.back .side { font-size: 0.7rem; color: var(--muted); }
+.back-answer { font-family: var(--sans); font-size: 1.25rem; font-weight: 700; color: var(--accent); margin: 0.4rem 0 0; }
+/* A card's own back: Markdown (its first line often the term in full, in bold). */
+.back-text { font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+.back-text > :first-child { margin-top: 0.4rem; }
+.back-text > :last-child { margin-bottom: 0; }
+.back-text strong { color: var(--accent); font-size: 1.15em; }
+.back-text ul { list-style-type: "├─ "; padding-inline-start: 2em; }
+.back-text ul > li:last-child { list-style-type: "└─ "; }
+.back-text li::marker { color: var(--accent); font-family: var(--mono); font-weight: 700; }
+@keyframes kb-flip { from { transform: perspective(900px) rotateY(90deg); opacity: 0.2; } to { transform: perspective(900px) rotateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .back { animation: none; } }
