@@ -185,10 +185,31 @@ fn planned_title(stem: &str) -> String {
     if rest.chars().any(|c| c.is_ascii_uppercase()) {
         return rest.to_string();
     }
-    let words = rest.replace('_', " ");
-    let mut chars = words.chars();
-    chars.next().map(|first| first.to_uppercase().chain(chars).collect()).unwrap_or_default()
+    let words: Vec<String> = rest
+        .split('_')
+        .filter(|word| !word.is_empty())
+        .enumerate()
+        .map(|(index, word)| {
+            if ACRONYMS.contains(&word) {
+                word.to_ascii_uppercase()
+            } else if index == 0 {
+                let mut chars = word.chars();
+                chars.next().map(|first| first.to_uppercase().chain(chars).collect()).unwrap_or_default()
+            } else {
+                word.to_string()
+            }
+        })
+        .collect();
+    words.join(" ")
 }
+
+/// Words a planned note's title keeps in upper case, as the foundation
+/// generator does ("05_bsw_scheduler" → "BSW scheduler").
+const ACRONYMS: &[&str] = &[
+    "a2l", "adc", "arxml", "bsw", "can", "cdd", "crc", "dcm", "dem", "det", "dma", "dsp", "e2e", "ecu", "elf", "fim", "gcc", "gpio", "hex",
+    "hsm", "i2c", "ioc", "isr", "jtag", "lin", "llvm", "mcal", "ml", "mpu", "nvm", "obd", "os", "pid", "pll", "pwm", "rtc", "rte", "spi",
+    "swc", "swd", "uart", "uds", "vfb", "xcp",
+];
 
 // ---------------------------------------------------------------- links and headings
 
@@ -1299,6 +1320,9 @@ mod tests {
         assert_eq!(url_path(Path::new("/x/A B#1.pdf")), "x/A%20B%231.pdf");
         assert_eq!(planned_title("03_toolchain_files"), "Toolchain files");
         assert_eq!(planned_title("07_EbOs"), "EbOs");
+        assert_eq!(planned_title("05_bsw_scheduler"), "BSW scheduler");
+        assert_eq!(planned_title("06_multicore_rte_and_ioc"), "Multicore RTE and IOC");
+        assert_eq!(planned_title("04_os_hooks_and_a2l"), "OS hooks and A2L");
         assert_eq!(no_mdbook_commands("{{#include ../x}}"), "\\{{#include ../x}}");
     }
 
