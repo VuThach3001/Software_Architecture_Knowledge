@@ -421,9 +421,17 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
 }
 
 /* A topic page: the notes planned but not written yet, after its path. */
-.content main ul.kb-planned { color: var(--kb-muted); font-size: 0.9em; margin: 0.2em 0 1.2em; }
-.content main ul.kb-planned li::marker { color: var(--kb-muted); }
-.kb-planned li::after { content: " · planned"; font-family: var(--kb-mono); font-size: 0.8em; }
+/* A row like a node of the path: the number box, then the title on the same line. */
+.content main ul.kb-planned { list-style: none; padding: 0; margin: 0.2em 0 1.2em; color: var(--kb-muted); }
+.content main ul.kb-planned > li, .content main ul.kb-planned > li:last-child {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 0.6em;
+}
+.kb-planned-title { flex: 1; min-width: 0; font-size: 0.9em; }
+.kb-planned-title::after { content: " · planned"; font-family: var(--kb-mono); font-size: 0.8em; }
 
 /* The package atlas and the glossary (kb build): plain tables, the first
    column (a package, an abbreviation) kept on one line. */

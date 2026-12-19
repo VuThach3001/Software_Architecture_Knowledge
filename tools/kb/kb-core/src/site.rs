@@ -537,7 +537,11 @@ fn topic_page(repo: &Repo, topic: &TopicDir, notes: &[(&Note, &NoteMeta)]) -> St
             .iter()
             .map(|stem| {
                 let number: String = stem.chars().take_while(char::is_ascii_digit).collect();
-                format!("<li><span class=\"kb-num\">{}</span> {}</li>\n", escape_html(&number), escape_html(&planned_title(stem)))
+                format!(
+                    "<li><span class=\"kb-num\">{}</span><span class=\"kb-planned-title\">{}</span></li>\n",
+                    escape_html(&number),
+                    escape_html(&planned_title(stem))
+                )
             })
             .collect();
         page.push_str(&format!("<ul class=\"kb-planned\">\n{items}</ul>\n\n"));
