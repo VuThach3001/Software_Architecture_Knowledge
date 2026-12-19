@@ -362,18 +362,21 @@ fn check_tree(context: &Context, roadmap: &RoadmapFile, report: &mut Report) {
         }
     }
     for area in areas {
-        walk_tree(context, area, report);
+        walk_tree(context, area, false, report);
     }
 }
 
-fn walk_tree(context: &Context, path: &str, report: &mut Report) {
+/// `unknown` is true below a folder already reported as unknown: the walk
+/// goes on, so the topics and folders under it are still checked, but the
+/// unknown folders under it are not reported again.
+fn walk_tree(context: &Context, path: &str, unknown: bool, report: &mut Report) {
     let root = &context.repo.root;
     let is_topic = context.topic_paths.contains(path);
     for name in repo::subfolders(root, path) {
         let child = format!("{path}/{name}");
         let is_folder = context.folder_paths.contains(child.as_str()) && !is_topic;
         if is_folder || context.topic_paths.contains(child.as_str()) {
-            walk_tree(context, &child, report);
+            walk_tree(context, &child, false, report);
         } else if is_topic && TOPIC_DIRS.contains(&name.as_str()) {
             // The topic's own folders: their files are checked with the topic.
         } else if is_topic {
@@ -382,10 +385,13 @@ fn walk_tree(context: &Context, path: &str, report: &mut Report) {
                 format!("a folder inside a topic is one of {} or a nested [[topic]] of roadmap.toml", TOPIC_DIRS.join(", ")),
             );
         } else {
-            report.error(
-                &child,
-                "this folder is neither a [[folder]] nor a [[topic]] of roadmap.toml (folders are only added, with an entry)",
-            );
+            if !unknown {
+                report.error(
+                    &child,
+                    "this folder is neither a [[folder]] nor a [[topic]] of roadmap.toml (folders are only added, with an entry)",
+                );
+            }
+            walk_tree(context, &child, true, report);
         }
     }
 }
