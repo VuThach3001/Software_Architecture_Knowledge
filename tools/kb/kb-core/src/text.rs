@@ -193,10 +193,11 @@ pub fn name_lines(text: &str, name: &str) -> Vec<usize> {
 }
 
 /// True when `needle` occurs in `haystack` as whole words, accents and case
-/// ignored. `_` separates words, so `Foo_Name` contains `Name`.
+/// ignored. `_` separates words like a space, so `Foo_Name` contains `Name`
+/// and `First_Last` contains `First Last`.
 pub fn contains_words(haystack: &str, needle: &str) -> bool {
-    let haystack = fold(haystack);
-    let needle = fold(needle);
+    let haystack = fold(&haystack.replace('_', " "));
+    let needle = fold(&needle.replace('_', " "));
     if needle.is_empty() {
         return false;
     }
@@ -243,6 +244,7 @@ mod tests {
         assert_eq!(fold("  All of  the ABOVE "), "all of the above");
         assert!(contains_words("Answer: all of the above.", "All of the above"));
         assert!(contains_words("pkg SwS_Secret_Cust", "secret"), "an underscore separates words");
+        assert!(contains_words("C:/Users/First_Last/x", "First Last"), "a name with a space, written with an underscore");
         assert!(!contains_words("Secretary", "secret"), "whole words only");
     }
 
