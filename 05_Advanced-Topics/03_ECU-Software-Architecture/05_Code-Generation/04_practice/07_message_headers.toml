@@ -1,0 +1,75 @@
+note = "ecu-code-generation-n-07-message-headers"
+
+[[item]]
+id = "ecu-code-generation-q-0046"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In which build action are the `_msg.h` headers and `mcop_copy.c` generated?"
+options = ["`rtegen.codegen.rtegen`", "`data.data`", "`corepost.rtaos`", "`build.compile.precompile`"]
+answer = 1
+explanation = "They are generation strategies (`DS_MSG_H`, `ALL_MCOP_COPY_C`) of the same `data.data` run that writes the data code."
+
+[[item]]
+id = "ecu-code-generation-q-0047"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Who calls `mcop_MsgRcvOS_<task>_Proc`?"
+options = ["The OS kernel before each task", "The generated task body `OS_<task>.c`", "Each process that reads a message", "The start-up code once"]
+answer = 1
+explanation = "The receive and send functions are runnables of the scheduling extension, called near the start and end of the RTE-generated task body."
+
+[[item]]
+id = "ecu-code-generation-q-0048"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Of 177 receive functions in `mcop_copy.c`, 152 are empty. What percentage actually copies something (one decimal)?"
+answer = 14.1
+answer_unit = "%"
+abs_tolerance = 0.1
+
+[[item]]
+id = "ecu-code-generation-q-0049"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Four access macros per bit message in `<module>_msg.h`"
+back = "Read it, set it, clear it, put a value into it. 6,123 bit messages, so 6,123 macros of each kind."
+
+[[item]]
+id = "ecu-code-generation-q-0050"
+type = "card"
+status = "draft"
+part = 1
+prompt = "AUTOSAR counterpart of message copies"
+back = "RTE data consistency (SWS_RTE 4.2.6, mechanisms 4.2.6.4) and implicit communication, which gives a runnable a copy stable for its whole run (4.3.1.5)."
+
+[[item]]
+id = "ecu-code-generation-q-0051"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Messages versus RTE in the compiled code"
+back = "1,040 compiled C files include a `_msg.h`, 374 include an RTE header: most data still flows as messages."
+
+[[item]]
+id = "ecu-code-generation-q-0052"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Explain why a schedule change requires both the RTE generator and the data stage to run again."
+model_answer = """
+The task bodies OS_<task>.c come from the RTE generator and contain the calls to the receive and send
+functions; the functions themselves and the copy variables come from data.data, which decides from the
+schedule which messages need copies in which task. If a process moves to another task, the call sites and
+the copy contents both change, so running only one of the generators would leave calls and functions out
+of step.
+"""
+rubric = [
+  "Task bodies with the calls come from the RTE generator",
+  "Copy functions and variables come from data.data",
+  "Copy need depends on the schedule",
+  "Both must match",
+]

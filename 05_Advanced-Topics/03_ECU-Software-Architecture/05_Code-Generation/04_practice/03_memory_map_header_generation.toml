@@ -1,0 +1,84 @@
+note = "ecu-code-generation-n-03-memory-map-header-generation"
+
+[[item]]
+id = "ecu-code-generation-q-0017"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which build action writes the 269 BSW module MemMap headers?"
+options = ["`rtegen.conf.rteconfgen`", "`rtegen.codegen.armemmap`", "`rtegen.codegen.rtegen`", "`build.config.header_default`"]
+answer = 1
+explanation = "`armemmap` runs templates from `CUCEL/MemMap` over the BSW module descriptions; `rteconfgen` writes the 1,072 component headers."
+
+[[item]]
+id = "ecu-code-generation-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does a generated component MemMap header in `includes/rteconfgen` do with the component's code keyword?"
+options = ["Emits a Green Hills section pragma for the code", "Renames it by OS-Application for a central header", "Maps it to a fixed `.text.app` output section", "Leaves it undefined for the linker file to decide"]
+answer = 1
+explanation = "The keyword becomes `RTECONFGEN_START_SEC_OsApp_…_CODE` and `RTEConfGen_MemMap.h` handles it; its branches are empty in this project."
+
+[[item]]
+id = "ecu-code-generation-q-0019"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Of 3,948 section pragma lines in the BSW MemMap headers, 3,626 select the default section. What share in percent names a real section?"
+answer = 8.2
+answer_unit = "%"
+tolerance = 0.05
+
+[[item]]
+id = "ecu-code-generation-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which `armemmap` warning means a declared section will not be placed as intended?"
+options = ["`AR_MEMMAP_WARN_010`, symbol missing", "`AR_MEMMAP_WARN_002`, no sections", "`AR_MEMMAP_WARN_006`, no pragma configuration", "`ARA2L_ARTOP_WARN_002`, schema"]
+answer = 2
+explanation = "Without a pragma configuration the branch only holds a comment, so the objects stay in the active (default) section."
+
+[[item]]
+id = "ecu-code-generation-q-0021"
+type = "card"
+status = "draft"
+part = 1
+prompt = "File names of generated memory mapping headers (SWS_MemoryMapping)"
+back = "BSW: `{Mip}_MemMap.h` per BSW module description, or the name its description requests (5.1.2). Component: `{componentTypeName}_MemMap.h` per component type (7.2.2)."
+
+[[item]]
+id = "ecu-code-generation-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Include path order of the project compile group"
+back = "project · corecfg · rtegen · data · mcop · corepost · armemmap · rteconfgen · swtrace."
+
+[[item]]
+id = "ecu-code-generation-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where do the compiler pragmas of the BSW MemMap headers come from?"
+back = "From 14 templates copied from `CUCEL/MemMap` into `_gen/swb/module/rtegen/iceara2ltemplates`: a generic template, pragma profiles per compiler and device family, and customer pragma configurations."
+
+[[item]]
+id = "ecu-code-generation-q-0024"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why do the component MemMap headers carry the OS-Application in the keyword although the central header places nothing yet?"
+model_answer = """
+The keyword records, per component, which OS-Applications (partitions) run its code. With all branches
+of RTEConfGen_MemMap.h empty, the code goes to the default section today; but if code had to be separated
+by partition (memory protection, per-core placement), only the one central header would need pragmas,
+and the 1,072 generated headers could stay as they are.
+"""
+rubric = [
+  "Keyword names the OS-Applications running the component",
+  "Central header branches are empty, so default section today",
+  "Partition-specific placement needs only the central header",
+  "No need to regenerate or edit the 1,072 headers",
+]

@@ -1,0 +1,84 @@
+note = "ecu-code-generation-n-01-rte-configuration-generation"
+
+[[item]]
+id = "ecu-code-generation-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where does the RTE configuration generator get the runnable-to-task decisions from?"
+options = ["The scheduling extension's export in `_out`", "A hand-edited `Rte_EcucValues.arxml` in `Conf`", "The task bodies of the previous build", "The OS generator's report in `_log`"]
+answer = 0
+explanation = "It reads `_out/rba_OsArSchedExtn_OsOverallConf.xml`, written by the configuration process from the schedule specification, and maps it onto RTE elements."
+
+[[item]]
+id = "ecu-code-generation-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which phase takes most of the 4 min 10 s of `rtegen.conf.rteconfgen`?"
+options = ["Writing the RTE values file", "Loading and merging the 942 input files", "Writing the 1,072 MemMap headers", "Writing the ECU extract and flat view"]
+answer = 1
+explanation = "About 2 min 20 s go to loading the AUTOSAR model; the MemMap headers take about 2 s."
+
+[[item]]
+id = "ecu-code-generation-q-0003"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The generated RTE values hold 5,040 RTE-event-to-task mappings and 205 BSW-event-to-task mappings. How many event mappings is that in total?"
+answer = 5245
+answer_unit = "mappings"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-code-generation-q-0004"
+type = "written"
+status = "draft"
+part = 3
+prompt = "A runnable runs in the wrong task. In which order do you check the artefacts, and why not start with the task body?"
+model_answer = """
+Schedule specification, then the scheduling export in _out, then RTEConfGen_Rte_EcucValues.arxml, then
+the generated task body. Each artefact is generated from the one before it, so the first place where the
+runnable is wrong is the place to fix; the task body is only the last copy and editing it would be
+overwritten by the next build.
+"""
+rubric = [
+  "Names the schedule specification as the source",
+  "Names the scheduling export and the generated RTE values in between",
+  "Task body is generated last",
+  "Fix at the first wrong artefact, not in generated code",
+]
+
+[[item]]
+id = "ecu-code-generation-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The five ARXML outputs of `rteconfgen`"
+back = "ECU extract, flat view (flattened composition), flat map, RTE values (`Rte` module: instances, event-to-task mapping, task chains), EcuC partition values (one partition per OS-Application). All go to the RTE generator."
+
+[[item]]
+id = "ecu-code-generation-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`rteconfgen_rteopts.txt`"
+back = "A generated `--task-recurrence` option listing the period of 56 tasks in seconds; it is appended to the RTE generator's command line."
+
+[[item]]
+id = "ecu-code-generation-q-0007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What an ECU extract adds to the system description"
+back = "Only the components mapped to this ECU, with the composition hierarchy flattened into real instances (TR_Methodology 2.5.6); it is the input of the ECU and RTE configuration."
+
+[[item]]
+id = "ecu-code-generation-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which output of `rteconfgen` is not read by the RTE generator?"
+options = ["The EcuC partition values", "The flat view", "The component MemMap headers", "The task recurrence file"]
+answer = 2
+explanation = "The 1,072 `<Component>_MemMap.h` headers go straight to the compiler through `includes/rteconfgen`."
