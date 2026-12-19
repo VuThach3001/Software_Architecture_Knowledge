@@ -1,0 +1,94 @@
+note = "ecu-os-and-scheduling-n-11-rate-division-inside-a-task"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0080"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A runnable has a 15 ms `TimingEvent` and is mapped to a task with `OsTaskPeriod` 0.01 s. What must the RTE generator do?"
+options = ["Run it every second activation", "Run it with a 5 ms offset", "Round the period to 10 ms", "Reject the configuration"]
+answer = 3
+explanation = "The event period must be an integer multiple of the task period (SWS_RTE 4.2.2.8)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0081"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does `rba_OsArSchedExtn_CntrOS_1Q1_1ms_Task_Proc` do?"
+options = ["Divides the 1 ms task into a 10 ms raster", "Activates the 10 ms task every tenth run", "Increments a run counter and calls the response-time monitor", "Resets the RTE dividers"]
+answer = 2
+explanation = "Raster counters count up and feed monitoring; they never gate calls."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0082"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "When is `Rte_RECount_OS_1Q1_1ms_Task_divby10_0` updated?"
+options = ["Before each divided runnable is called", "Once, as the last RTE step of every activation", "In the schedule-table ISR of the system timer", "Only when it reaches zero, inside the gated block"]
+answer = 1
+explanation = "At the end of the body it is decremented, or reloaded with 9 when it is zero."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0083"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many RTE divider counters does `Rte.c` define?"
+answer = 6
+answer_unit = "1"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0084"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Divide-by-10 runnable in a 1 ms task: two activations are lost between two runs. How many ms apart are the runs?"
+answer = 12
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Dividers count activations; 10 counted activations plus 2 lost ones span 12 ms."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0085"
+type = "card"
+status = "draft"
+part = 2
+prompt = "RTE divider pattern"
+back = "`uint8 Rte_RECount_<task>_divbyN_k = 0`; runnable under `if (count == 0)`; at task end: `count != 0 ? count-- : count = N-1`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0086"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three counters, three jobs"
+back = "RTE divider: gates runnables in a faster task. Shell long-period counter: activates 20 ms–1 s tasks. Raster counter: counts runs for monitoring."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0087"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Activation offset (SWS_RTE 4.2.3.2)"
+back = "Shifts the phase of time-triggered runnables in one task to smooth load; requires the worst-case execution time below the GCD of all periods and offsets. Not used in the reference package (all dividers start at 0)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0088"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why might a designer put a 10 ms runnable into the 1 ms task with a divider instead of into the 10 ms task?"
+model_answer = """
+Because it must share a data snapshot or ordering with 1 ms runnables: the data adapter's receive and transmit
+runnables frame 1 ms work and must see the same buffers and write back in the same activation. Putting them in
+the 1 ms task keeps them on the same core and in the same copy-in/copy-out frame, avoiding cross-task data
+consistency issues. The price is that they run at the 1 ms priority and add load to that activation.
+"""
+rubric = [
+  "Shared data snapshot or ordering with fast runnables",
+  "Avoids cross-task consistency problems",
+  "Cost: higher priority, load peak in that activation",
+]

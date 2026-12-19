@@ -1,0 +1,84 @@
+note = "ecu-os-and-scheduling-n-07-processes-and-rasters"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0048"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What starts the 100 ms task on core 0?"
+options = ["An expiry point of `OS_Drv_Timetable`", "An OS alarm on `SystemTimer`", "A chain from `OS_0Q1_50ms_Task`", "A down-counter called at the end of `OS_2Q1_10ms_Task`"]
+answer = 3
+explanation = "Rasters of 20 ms and above come from `rba_OsShell_ActivateLongPeriodTasks`, triggered at the end of the core-2 10 ms task."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0049"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why are the 10 ms tasks spread over offsets 0, 2, 3, 5, 7 and 9 ms?"
+options = ["Because each core has its own schedule table", "Because the timer cannot fire twice in a millisecond", "To lower the peak load in any one millisecond", "To give each core its own 10 ms phase"]
+answer = 2
+explanation = "Spreading avoids all 10 ms work landing in the same slot as the fast rasters; several cores still share offsets."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0050"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many expiry points does `OS_Drv_Timetable` have?"
+answer = 12
+answer_unit = "1"
+abs_tolerance = 0
+explanation = "0, 1, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8 and 9 ms."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0051"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "What reload value does the long-period counter use for the 200 ms raster (counter steps every 10 ms)?"
+answer = 20
+answer_unit = "1"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0052"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Process"
+back = "A `void f(void)` function with no own timing; the schedule specification places it in a task, and it runs at that task's raster in listed order."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0053"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three levels of raster activation"
+back = "1. `OS_Drv_Timetable` (1, 2, 2.5, 5, 10 ms). 2. Long-period counter after `OS_2Q1_10ms_Task` (20 ms–1 s on core 0). 3. Processes at the end of core-0 slow tasks activate core-5 twins (20, 100, 1000 ms)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0054"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Start values of the long-period counters"
+back = "20 ms: 1, 40 ms: 2, 50 ms: 1, 100 ms: 2, 200 ms: 4, 1000 ms: 8 — chosen so slow tasks rarely share a 10 ms slot (per second: 24 slots empty, 66 with one, 10 with two)."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0055"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Name one advantage and one risk of activating all slow rasters from a counter inside a 10 ms task instead of from the schedule table."
+model_answer = """
+Advantage: the schedule table stays short (10 ms), and the phase of each slow raster is chosen freely with start
+values so slow tasks rarely coincide; adding a raster needs no new table. Risk: the slow rasters depend on one
+task. If `OS_2Q1_10ms_Task` overruns, is delayed by higher-priority work, or loses an activation, every slow raster
+jitters or slips with it, and the OS cannot detect it as a missed expiry.
+"""
+rubric = [
+  "Advantage: short table or free phasing",
+  "Risk: single trigger task",
+  "Overrun or delay propagates to all slow rasters",
+]

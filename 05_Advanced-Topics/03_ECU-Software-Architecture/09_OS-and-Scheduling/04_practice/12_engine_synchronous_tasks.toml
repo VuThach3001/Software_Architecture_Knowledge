@@ -1,0 +1,86 @@
+note = "ecu-os-and-scheduling-n-12-engine-synchronous-tasks"
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0089"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How does the crank path on core 4 get `OS_SyncPre_Task` started on core 0?"
+options = ["It calls `ActivateTask` from the crank ISR", "It sets an OS event that the pre-task waits for", "It raises a priority-1 software interrupt on core 0", "It starts a schedule table synchronised to angle"]
+answer = 2
+explanation = "`CE_ESC_ActivateSyncPre` raises `OS_ESC_SyncPreSwActv_Task_ISR`; that ISR activates the pre-task."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0090"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What happens if the scheduler wants to start `OS_SyncS0_Task` but it is not suspended?"
+options = ["The OS queues a second activation of the task", "The error number is stored and the request dropped", "The request waits in the FIFO until the next event", "The ECU resets through the safety path"]
+answer = 1
+explanation = "`GetTaskState` must return `SUSPENDED`; otherwise the task link records the error number per core."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0091"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which task finds the next pending sync task after `OS_SyncS1_Task` ends?"
+options = ["`OS_0Q1_Mo_SyncS1_Task`, reached by `ChainTask`", "`OS_SyncPre_Task`, activated again by the crank ISR", "The 1 ms task on core 0", "The OS idle callback"]
+answer = 0
+explanation = "Each sync task chains to its monitoring twin, which calls `RE_ESC_Schedule_Proc`."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0092"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "Four-cylinder four-stroke engine at 3,000 rpm: time between segments in ms?"
+answer = 10
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "50 rev/s, two segments per revolution (720° / 4 = 180°), so 100 segments per second."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0093"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Sync task set"
+back = "SyncPre (every angle event, decides) · SyncS0/SyncS1 (segment types) · SyncFirst (first segment) · SyncIni (position re-init) · EpmNoSync (not synchronised, measurement) · Mo_Sync* (chained, runs scheduler). All core 0, priority 11."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0094"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Sample-time stack"
+back = "Every task pushes its time step at start and pops it at end (`ESC/ESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0095"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Inputs of `RE_ESC_Proc`"
+back = "Type of the last engine-position interrupt, system sub-state (drive/post-drive), time since drive start → enqueue EpmNoSync, SyncIni, SyncFirst, SyncS0 or SyncS1."
+
+[[item]]
+id = "ecu-os-and-scheduling-q-0096"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why the reference package serialises sync tasks through a FIFO and chained monitoring tasks instead of letting each angle event activate its task directly."
+model_answer = """
+Segment tasks share engine-position data and must run in angle order. Direct activation could start a new segment
+task while the previous chain still runs, or queue several activations whose order the OS does not know. The FIFO
+keeps order, the pre-task state machine counts events that arrive during a chain, and the monitoring task at the end
+of each chain starts the next one. Only a suspended task is started, so overload shows up as recorded drops rather
+than as hidden backlog.
+"""
+rubric = [
+  "Order and data consistency of segments",
+  "One chain at a time",
+  "FIFO and counting during an active chain",
+  "Overload visible as recorded drops",
+]
