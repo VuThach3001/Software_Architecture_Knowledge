@@ -12,6 +12,8 @@ The map before the journey: what the reference package is, how its packages are 
 - 🔗 Links:
 - 📄 AUTOSAR specifications:
   - `AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf` — General (R19-11)
+  - `AUTOSAR_SWS_BSWGeneral.pdf` — BSWGeneral (R19-11): file structure, prefixes, naming
+  - `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf`, `AUTOSAR_TPS_SoftwareComponentTemplate.pdf`, `AUTOSAR_TPS_ECUConfiguration.pdf`, `AUTOSAR_TR_Methodology.pdf` — MethodologyAndTemplates (R19-11)
 
 ## Key Concepts
 - Architecture classes: cluster, package, module, group, function component
@@ -21,6 +23,7 @@ The map before the journey: what the reference package is, how its packages are 
 - Header suffix roles
 - Where configuration lives (`Conf`, `GConf`, `_out`, `_gen`)
 - Naming and prefixes (`rba_`, `rbf_`, `rbm_`)
+- Legacy processes versus AUTOSAR software components
 - Artifact classes in the component list
 
 ## Notes
@@ -28,21 +31,47 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | What the reference package is | `01_learning/01_what_the_reference_package_is.md` | planned |
-| 02 | Cluster package module group function hierarchy | `01_learning/02_cluster_package_module_group_function_hierarchy.md` | planned |
-| 03 | Layer map of all packages | `01_learning/03_layer_map_of_all_packages.md` | planned |
-| 04 | Three kinds of code | `01_learning/04_three_kinds_of_code.md` | planned |
-| 05 | Anatomy of a package | `01_learning/05_anatomy_of_a_package.md` | planned |
-| 06 | Anatomy of a BSW module | `01_learning/06_anatomy_of_a_bsw_module.md` | planned |
-| 07 | Anatomy of an application component | `01_learning/07_anatomy_of_an_application_component.md` | planned |
-| 08 | Header suffix roles | `01_learning/08_header_suffix_roles.md` | planned |
-| 09 | Where configuration lives | `01_learning/09_where_configuration_lives.md` | planned |
-| 10 | Naming and prefixes | `01_learning/10_naming_and_prefixes.md` | planned |
-| 11 | Artifact classes in the component list | `01_learning/11_artifact_classes_in_the_component_list.md` | planned |
+| 01 | [What the reference package is](01_learning/01_what_the_reference_package_is.md) · [practice](04_practice/01_what_the_reference_package_is.toml) | `01_learning/01_what_the_reference_package_is.md` | draft |
+| 02 | [Cluster, package, module, group, function component](01_learning/02_cluster_package_module_group_function_hierarchy.md) · [practice](04_practice/02_cluster_package_module_group_function_hierarchy.toml) | `01_learning/02_cluster_package_module_group_function_hierarchy.md` | draft |
+| 03 | [Layer map of all packages](01_learning/03_layer_map_of_all_packages.md) · [practice](04_practice/03_layer_map_of_all_packages.toml) | `01_learning/03_layer_map_of_all_packages.md` | draft |
+| 04 | [Three kinds of code](01_learning/04_three_kinds_of_code.md) · [practice](04_practice/04_three_kinds_of_code.toml) | `01_learning/04_three_kinds_of_code.md` | draft |
+| 05 | [Anatomy of a package](01_learning/05_anatomy_of_a_package.md) · [practice](04_practice/05_anatomy_of_a_package.toml) | `01_learning/05_anatomy_of_a_package.md` | draft |
+| 06 | [Anatomy of a BSW module](01_learning/06_anatomy_of_a_bsw_module.md) · [practice](04_practice/06_anatomy_of_a_bsw_module.toml) | `01_learning/06_anatomy_of_a_bsw_module.md` | draft |
+| 07 | [Anatomy of an application component](01_learning/07_anatomy_of_an_application_component.md) · [practice](04_practice/07_anatomy_of_an_application_component.toml) | `01_learning/07_anatomy_of_an_application_component.md` | draft |
+| 08 | [Header suffix roles](01_learning/08_header_suffix_roles.md) · [practice](04_practice/08_header_suffix_roles.toml) | `01_learning/08_header_suffix_roles.md` | draft |
+| 09 | [Where configuration lives](01_learning/09_where_configuration_lives.md) · [practice](04_practice/09_where_configuration_lives.toml) | `01_learning/09_where_configuration_lives.md` | draft |
+| 10 | [Naming and prefixes](01_learning/10_naming_and_prefixes.md) · [practice](04_practice/10_naming_and_prefixes.toml) | `01_learning/10_naming_and_prefixes.md` | draft |
+| 11 | [Artifact classes in the component list](01_learning/11_artifact_classes_in_the_component_list.md) · [practice](04_practice/11_artifact_classes_in_the_component_list.toml) | `01_learning/11_artifact_classes_in_the_component_list.md` | draft |
+
+## Map
+```mermaid
+flowchart TB
+  N01["01 What the reference package is"] --> N02["02 Cluster, package, module, group, function component"]
+  N01 --> N03["03 Layer map of all packages"]
+  N01 --> N04["04 Three kinds of code"]
+  N02 --> N05["05 Anatomy of a package"]
+  N05 --> N06["06 Anatomy of a BSW module"]
+  N05 --> N07["07 Anatomy of an application component"]
+  N06 --> N08["08 Header suffix roles"]
+  N07 --> N08
+  N04 --> N09["09 Where configuration lives"]
+  N06 --> N09
+  N02 --> N10["10 Naming and prefixes"]
+  N02 --> N11["11 Artifact classes in the component list"]
+  N03 -.-> N10
+  N08 -.-> N10
+  N09 -.-> N11
+```
+*Start at 01; 02–04 give the big picture, 05–07 open one package, module and component, 08–11 are the reading keys for names, headers, configuration and the component list.*
 
 ## In the Reference Package
 - The workspace root holds one folder per package plus build folders (`_gen`, `_out`, `_bin`, `_fwd`, `_log`).
-- The component list `ProjectComponents.json` nests project → about 120 packages → about 1,300 function components → typed artifacts (sources, headers, descriptions, configuration templates, Java generators, build manifests).
+- The component list `ProjectComponents.json` nests project → 141 top-level entries (118 packages of class `BC`) → 142 modules (`MC`) and 223 groups (`GC`) → about 1,300 plain function components (`FC`) plus about 390 BSW modules (`FC-ARB`) and 75 AUTOSAR application parts (`FC-ARA`) → about 24,300 typed artifacts in 119 class codes.
+- On disk the hierarchy is flat: one folder per function component inside the package folder; module and package files sit in 261 `__<Name>` container folders.
+- Package folders hold about 22,700 files: 5,510 C sources, 4,914 headers, 1,203 ARXML, 1,731 Java generator classes. About 650 C files are ASCET-generated and about 170 Simulink Coder-generated; `CdGen` is the runtime of model code.
+- The application is mostly legacy: about 700 `_pavast.xml` descriptions against 23 software-component descriptions; processes are scheduled by `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched` (100 tasks).
+- Configuration: `Conf` (88 package folders, 142 `*_EcucValues.arxml`), `GConf` (about 3,970 system constants), `TOOLCONF`, presets and definitions inside packages; the configuration process writes about 7,250 files to `_out`.
+- Vendor prefixes: about 150 `rba_` module folders, 31 `rbf_` (all in `SftyHw`), one `rbm_` (`BswLib/rbm_RstExtn`).
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).
