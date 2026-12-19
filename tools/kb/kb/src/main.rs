@@ -6,7 +6,7 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use kb_core::scaffold::{self, NewNote};
-use kb_core::{Repo, Severity, find_root, index, kb_sched, practice, scan, stats};
+use kb_core::{Repo, find_root, index, kb_sched, practice, scan, stats};
 
 #[derive(Parser)]
 #[command(name = "kb", version, about = "Check, start and summarise the knowledge files of this repo (see docs/FORMAT.md)")]
