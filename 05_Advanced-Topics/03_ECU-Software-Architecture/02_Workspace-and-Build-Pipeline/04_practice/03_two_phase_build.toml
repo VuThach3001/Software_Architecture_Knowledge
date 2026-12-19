@@ -1,0 +1,94 @@
+note = "ecu-workspace-and-build-pipeline-n-03-two-phase-build"
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How does the software build (phase 2) get the results of the configuration process (phase 1)?"
+options = ["Only through files left in `_out` and `_fwd`", "It calls the phase-1 generators again", "Through a shared in-memory model of the workbench", "Through the build log"]
+answer = 0
+explanation = "Phase 2 never calls a phase-1 generator: configuration code and descriptions in `_out`, forwarded values in `_fwd` are the whole hand-off."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0019"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which configuration phase has the most actions in one run of the reference package?"
+options = ["Register", "Forward", "Validate", "Generate"]
+answer = 3
+explanation = "Generate has 193 action logs, Forward 139 (plus 23 DevInfo/PresetData variants), Validate 59, Register 44."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0020"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "According to TPS_GenericStructureTemplate 10.2.1, what determines the execution order of build actions?"
+options = ["The data each action reads, creates or modifies, plus explicit predecessor links", "The alphabetical order of the module names", "The order of the files in the component list", "Only the explicit predecessor links"]
+answer = 0
+explanation = "An action that creates data must run before an action that reads it; predecessor and follow-up links add explicit ordering."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0021"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Phase 1 ran from 13:15 to 14:04 and phase 2 from 14:11 to 15:08. What percentage of the end-to-end time (13:15 to 15:08) is phase 1?"
+answer = 43
+answer_unit = "%"
+tolerance = 0.05
+explanation = "49 min of 113 min ≈ 43 %."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0022"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why a change in C code only needs phase 2, while a change in configuration values needs both phases."
+model_answer = """
+Phase 1 reads only parameter definitions, configuration values and build-action manifests, and writes
+configuration code and forwarded values to `_out` and `_fwd`. A C-only change does not touch any of its
+inputs, so its outputs stay valid and the software build can start from them (an incremental phase 2).
+A configuration change alters phase-1 inputs: forwarded values, configuration code and generated
+descriptions must be regenerated before the RTE, data, OS and compile stages can use them.
+"""
+rubric = [
+  "Names the inputs of phase 1 (definitions, values, manifests)",
+  "Names the hand-off files (`_out`, `_fwd`)",
+  "C-only change leaves phase-1 outputs valid",
+  "Configuration change invalidates phase-1 outputs, so both phases run",
+]
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Configuration phases in framework order"
+back = "Register → SetGlobals → Prepare → Forward (+ DevInfo, PresetData) → Validate → Generate → Export, bracketed by `BctStart` and `BctEnd`."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where AUTOSAR and the reference package cut the chain differently"
+back = "AUTOSAR: one task \"Generate BSW and RTE\" (TR_Methodology 2.7.7). Reference package: BSW configuration code in phase 1; RTE and OS kernel in phase 2, inside the software build."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0025"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Build action manifest (TR_Methodology 3.5.2.19, TPS_GST 10.2)"
+back = "A description of build actions (generate, compile, link, …): per action its input, created and modified data and optional predecessors; start, build and tear-down actions."
+
+[[item]]
+id = "ecu-workspace-and-build-pipeline-q-0026"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Two logs of phase 1"
+back = "`.buildframework/default/actionLogging/<Module>_<Phase>.txt` (one per action, with its time) and `_log/bsw/ConfProcessLog.txt` (the Perl core generators: phase per module and every file written). Project validation results: `_log/problems_bak.log`."
