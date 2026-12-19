@@ -3,6 +3,7 @@
   "private": true,
   "description": "Browser files of the study site that come from npm: Mermaid, copied into the site by kb build. CI runs npm ci; nothing here is loaded from a CDN.",
   "license": "UNLICENSED",
+  "type": "module",
   "dependencies": {
     "mermaid": "^11.4.1"
   }
