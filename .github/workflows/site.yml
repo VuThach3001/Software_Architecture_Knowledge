@@ -271,7 +271,7 @@ jobs:
           url="https://$PROJECT.pages.dev/"
           headers=$(curl -sS -o /dev/null -D - --max-time 30 -H 'Accept: text/html' "$url" || true)
           if ! printf '%s\n' "$headers" | tr -d '\r' | grep -Eiq '^location: https://[a-z0-9-]+\.cloudflareaccess\.com/'; then
-            echo "::error::$url does not ask for a Cloudflare Access sign-in, so the site is not published. Add an Access application for $PROJECT.pages.dev and *.$PROJECT.pages.dev (Zero Trust > Access > Applications), then run this workflow again."
+            echo "::error::$url does not ask for a Cloudflare Access sign-in, so the site is not published. Protect it with Cloudflare Access (Workers & Pages > $PROJECT > Settings > General > Enable access policy, then the steps for the production address in tools/kb/README.md), then run this workflow again."
             exit 1
           fi
           echo "Cloudflare Access guards $url"
@@ -325,7 +325,7 @@ jobs:
           url="https://drafts.$PROJECT.pages.dev/"
           headers=$(curl -sS -o /dev/null -D - --max-time 30 -H 'Accept: text/html' "$url" || true)
           if ! printf '%s\n' "$headers" | tr -d '\r' | grep -Eiq '^location: https://[a-z0-9-]+\.cloudflareaccess\.com/'; then
-            echo "::error::$url does not ask for a Cloudflare Access sign-in, so the drafts are not published. Add an Access application for *.$PROJECT.pages.dev (Zero Trust > Access > Applications), then run this workflow again."
+            echo "::error::$url does not ask for a Cloudflare Access sign-in, so the drafts are not published. Protect it with Cloudflare Access (Workers & Pages > $PROJECT > Settings > General > Enable access policy), then run this workflow again."
             exit 1
           fi
           echo "Cloudflare Access guards $url"
