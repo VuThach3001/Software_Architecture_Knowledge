@@ -5,7 +5,7 @@ kind: flow
 packages: [EbOs, Rte, generated_intermediates, logs]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "5.1, 7.10" }
+    - { release: R19-11, document: SWS_OS, section: "5.1.2, 7.10" }
     - { release: R19-11, document: SWS_RTE, section: "3.4.2" }
   code:
     - { package: generated_intermediates, path: "_gen/swb/module/corepost/os_postproc/rba_OsShell_RTAOS.opt" }
@@ -39,7 +39,7 @@ flowchart LR
     OC["OS configuration values"] --> OG
     OG --> H["OS headers"]
     OG --> L["kernel library"]
-    OG -->|"MC-support + IOC buffers"| A2L["A2L generator"]
+    OG -->|"MC-support + IOC symbols"| A2L["A2L generator"]
     H --> CC["compile"]
     L --> LK["link"]
     classDef rte fill:#ffe4b3,stroke:#333
@@ -49,9 +49,10 @@ flowchart LR
 ```
 *In a multicore AUTOSAR build the OS generator is downstream of the RTE: the RTE decides which IOC channels exist.*
 
-A static AUTOSAR OS is generated from its configuration: the public header `Os.h` is
-standard, everything else is the vendor's (SWS_OS 5.1). On a multicore ECU one input of
-that generation comes from the RTE: when components on different cores or partitions
+A static AUTOSAR OS is generated from its configuration. The standard leaves the file
+structure of the generated code to the vendor and only requires the IOC generator to write
+one extra header, `Ioc.h`, for the users of the IOC (SWS_OS 5.1.2). On a multicore ECU one
+input of that generation comes from the RTE: when components on different cores or partitions
 exchange data, the RTE generator writes the IOC configuration (SWS_RTE 3.4.2), and the OS
 generator turns it into IOC functions and buffers (SWS_OS 7.10). The kernel generator, its
 outputs and the reasons for one C file per service are explained in depth in
@@ -69,8 +70,9 @@ sequenceDiagram
     RT->>PP: iocNeeds.arxml, Rte_McSupportData.arxml
     PP->>PP: copy package headers to includes/rtaos
     PP->>PP: scan RTE task bodies (mixed-mode check)
+    PP->>CC: rba_OsShell_Cfg.h in includes/corepost
     PP->>OG: options file, OS and EcuC exports, IOC needs
-    OG->>CC: 5 headers in includes/corepost
+    OG->>CC: Os.h, Os_Cfg.h, Os_ConfigInterrupts.h, Ioc.h
     OG->>CC: RTAOS.a in module/corepost/libs
     OG->>PP: Rte_McSupportData_updated.arxml
     Note over OG: kernel C kept in src_files/corepost, not compiled by the build
@@ -93,9 +95,12 @@ RTE). Next to the two exports of the scheduling extension (OS values and EcuC va
 copied from `_out`) it lists:
 
 - `_gen/swb/module/rtegen/iocNeeds.arxml`: the IOC channels the RTE generator needs;
-- an MC-support output file, `_gen/swb/module/corepost/Rte_McSupportData_updated.arxml`,
-  which the generator writes from the RTE's `Rte_McSupportData.arxml` with the IOC buffers
-  added, so that the A2L generator can describe them later;
+- an MC-support file to update, `_gen/swb/module/corepost/Rte_McSupportData_updated.arxml`.
+  Before the run it is a copy of the RTE's `Rte_McSupportData.arxml` (the generator's
+  backup `Rte_McSupportData_updated.bak` is byte-identical to it). The RTE leaves a
+  placeholder where the symbol of each of its 12 IOC channels belongs; the OS generator
+  fills in the names of its IOC buffers (`Os_Ioc_…`), so that the A2L generator can
+  describe them later;
 - include folders of earlier stages: `corepost`, `corecfg`, `rtaos`, `rtegen`, `armemmap`,
   `rteconfgen`, `rips` and the RTE configuration folder.
 
@@ -118,12 +123,14 @@ into `rba_OsArSchedExtn_MMS_Check.log`.
 | `module/corepost/Rte_McSupportData_updated.arxml` | `asap2.ara2lgen` |
 
 > [!NOTE]
-> The OS-and-Scheduling note left "does `build.compile` compile the kernel sources a second
-> time?" to verify. It does not: neither compile list
+> Does `build.compile` compile the kernel sources a second time? No: neither compile list
 > (`_prj_c_compilegroup.lst`, 6,551 entries; `_ebos_c_compilegroup.lst`, 23 entries)
-> contains a single file from `src_files/corepost`. The project's link library list names a
-> reduced copy of the kernel archive, `_reduced_rtaos.a`, presumably made from `RTAOS.a` (to verify
-> what the reduction removes).
+> contains a single file from `src_files/corepost`. The project's link library list
+> (`_gen/swb/module/build/prj_libraries.lst`) names `_reduced_rtaos.a`, which
+> `build.compile.libgen` makes from `RTAOS.a` by deleting eight objects listed in
+> `module/corepost/lib_rtaos_o_filenames.lst`: the interrupt disable, enable, suspend and
+> resume services, `GetSpinlock` and `Idle` (to verify where the project supplies these
+> eight instead).
 
 #### 3. Worked Example
 **A new IOC channel.** A component on core 0 starts sending a value to a component on
@@ -132,8 +139,8 @@ core 3 (different OS-Applications).
 1. `rteconfgen` and the RTE generator (notes 01 and 02) see the cross-partition connection.
    RTA-RTE adds a channel to `iocNeeds.arxml` and writes the `Rte_` code that calls the IOC.
 2. In `corepost.rtaos` the OS generator reads the new channel and generates the matching
-   IOC send and receive functions into `Ioc.h` and the kernel library, and adds the IOC
-   buffer to `Rte_McSupportData_updated.arxml`.
+   IOC send and receive functions into `Ioc.h` and the kernel library, and writes the
+   buffer's symbol name into `Rte_McSupportData_updated.arxml`.
 3. `build.compile` compiles the RTE code against the new `Ioc.h`; the link takes the
    functions from the library; the A2L generator describes the new buffer so it can be
    measured.

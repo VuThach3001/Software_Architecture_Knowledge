@@ -8,7 +8,7 @@ part = 2
 prompt = "Which build action writes the 269 BSW module MemMap headers?"
 options = ["`rtegen.conf.rteconfgen`", "`rtegen.codegen.armemmap`", "`rtegen.codegen.rtegen`", "`build.config.header_default`"]
 answer = 1
-explanation = "`armemmap` runs templates from `CUCEL/MemMap` over the BSW module descriptions; `rteconfgen` writes the 1,072 component headers."
+explanation = "`armemmap` runs its templates (profiles from `CUCEL/MemMap` plus platform and customer pragma configurations) over the BSW module descriptions; `rteconfgen` writes the 1,072 component headers."
 
 [[item]]
 id = "ecu-code-generation-q-0018"
@@ -62,7 +62,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Where do the compiler pragmas of the BSW MemMap headers come from?"
-back = "From 14 templates copied from `CUCEL/MemMap` into `_gen/swb/module/rtegen/iceara2ltemplates`: a generic template, pragma profiles per compiler and device family, and customer pragma configurations."
+back = "From 14 templates collected in `_gen/swb/module/rtegen/iceara2ltemplates`: six from `CUCEL/MemMap` (generic template, utilities, pragma profiles per device family), plus platform and customer pragma configurations (Green Hills and HighTec) and an updater template set."
 
 [[item]]
 id = "ecu-code-generation-q-0024"

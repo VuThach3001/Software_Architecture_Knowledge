@@ -16,7 +16,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "Which phase takes most of the 4 min 10 s of `rtegen.conf.rteconfgen`?"
-options = ["Writing the RTE values file", "Loading and merging the 942 input files", "Writing the 1,072 MemMap headers", "Writing the ECU extract and flat view"]
+options = ["Writing the RTE values file", "Loading and merging the 943 input files", "Writing the 1,072 MemMap headers", "Writing the ECU extract and flat view"]
 answer = 1
 explanation = "About 2 min 20 s go to loading the AUTOSAR model; the MemMap headers take about 2 s."
 

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/mcop", symbols: ["<module>_msg.h"] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/mcop/mcop_copy.c", symbols: ["mcop_MsgRcvOS_<task>_Proc", "mcop_MsgSndOS_<task>_Proc"] }
-    - { package: generated_intermediates, path: "_gen/swb/module/data", symbols: [mcop_h_files.lst, mcop] }
+    - { package: generated_intermediates, path: "_gen/swb/module/data", symbols: [mcop] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: ["OS_<task>.c"] }
     - { package: logs, path: "build.log", symbols: [data.data] }
 status: draft
@@ -89,8 +89,8 @@ for it: the message declarations from the data descriptions, and the schedule (w
 process runs in which task, see [Processes and rasters](../../09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)).
 
 ##### The headers: `includes/mcop/<module>_msg.h`
-368 headers, one per module that owns or reads messages (list in
-`_gen/swb/module/data/mcop_h_files.lst`). Read in own words, each header holds:
+368 headers, one per module that owns or reads messages. Read in own words, each header
+holds:
 
 - an `extern` declaration of every message the module touches, each behind its own
   include guard so the same declaration can appear in many headers;
@@ -98,8 +98,8 @@ process runs in which task, see [Processes and rasters](../../09_OS-and-Scheduli
 - for every **bit message** four access macros: read it, set it, clear it, and put a
   value into it. There are 6,123 bit messages, so 6,123 macros of each kind.
 
-1,040 of the compiled C files include at least one `_msg.h`, against 374 that include
-an RTE header: in this ECU, most data still flows as messages, not as RTE ports. The
+About 1,040 of the compiled C files include a `_msg.h` directly, against about 380 that
+include an `Rte_…` header (99 of those are the RTE's own files): in this ECU, most data still flows as messages, not as RTE ports. The
 folder `includes/mcop` is the fifth of the include path.
 
 ##### The copies: `src_files/mcop/mcop_copy.c`
@@ -131,10 +131,12 @@ This is the link between two generators: the RTE generator writes the call, the 
 stage writes the function. If the schedule changes, both must run again.
 
 > [!NOTE]
-> The data stage log contains 9,325 MCOP validation reports, mainly "accessed variable is
-> not owned by the module" and "callback access optimised". They are reports, not errors;
-> the build continues. A new message accessed without a declaration in the owner's data
-> description shows up here first.
+> The generator's log `_log/swb/module/data/ice_user.log` contains 9,325 MCOP validation
+> reports. The biggest groups: services defined but not used (about 3,400), messages sent
+> but never received (1,925), write accesses after the end of the copy template (1,318
+> warnings) and messages read before they are sent in the scheduling order (1,198). They
+> are reports, not errors; the build continues. A new message that nobody receives, or that
+> is read before its writer runs, shows up here.
 
 #### 3. Worked Example
 **A process starts reading a message written on another core.** Process `MyFeat_Proc10ms`

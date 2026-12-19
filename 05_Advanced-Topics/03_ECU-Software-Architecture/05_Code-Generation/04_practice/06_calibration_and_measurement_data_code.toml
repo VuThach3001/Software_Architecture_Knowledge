@@ -62,7 +62,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Inputs of `data.eos`"
-back = "1,395 PaVaSt data descriptions, PaVaSt from the configuration and RTE generators, platform and customer definition bases, calibration adjustment list, codeword and variant-coding data; built into one data model."
+back = "1,396 PaVaSt data descriptions, PaVaSt from the configuration and RTE generators, platform and customer definition bases, calibration adjustment list, codeword and variant-coding data; built into one data model."
 
 [[item]]
 id = "ecu-code-generation-q-0045"

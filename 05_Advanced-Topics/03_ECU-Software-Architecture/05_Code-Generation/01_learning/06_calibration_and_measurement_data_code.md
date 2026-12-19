@@ -76,7 +76,7 @@ gantt
 *The data stage's five actions as a timeline; the order is from the log, gaps between actions are left out.*
 
 ##### Inputs
-`data.eos` gathers the descriptions: 1,395 PaVaSt files (the per-unit data
+`data.eos` gathers the descriptions: 1,396 PaVaSt files (the per-unit data
 descriptions; list in `_gen/swb/filegroup/src_lists/pavast_files.lst`), those written by
 the configuration generators and by the RTE generator, the platform and customer
 definition bases, the calibration adjustment list, codeword and variant-coding data. It
@@ -94,7 +94,7 @@ comes out of the same run.
 | `src_files/data/pta_vect.c` | 14 KB | Per-feature type definitions for the pointer tables, mostly empty blocks |
 | `src_files/data/_epk.c` | 1 KB | The data-set identifier string in its own section |
 | `includes/data/<unit>_dat.h` | 1,775 files | Declarations, structure types and system constants per unit |
-| `includes/data/<lib>_comp.h`, `*.d` | 2 + 17 files | Library-level data and a few alternative data headers (role of the `.d` files to verify) |
+| `includes/data/<lib>_comp.h`, `*.d` | 2 + 17 files | Library-level data; a `.d` header includes its unit's `_dat.h` and adds `extern` declarations of the variables the unit imports (seven compiled files include one directly) |
 | `module/data/mapping_*.adx` and lists | — | Mapping data for the A2L, file lists for compile |
 
 **`<unit>_dat.h`.** Each header starts with the unit's system constants. Every constant is
@@ -103,7 +103,7 @@ compile with an error". The same constant appears in many units' headers, and th
 makes sure all of them agree; there are about 61,000 such guards over all headers. Then
 come the structure types of the unit's parameter blocks and the `extern` declarations of
 its variables and parameters (about 16,600 plain `extern` lines and 1,800 `extern const`).
-1,250 compiled C files include at least one `_dat.h`.
+About 1,300 compiled C files include a `_dat.h` directly.
 
 **Calibration through pointer tables.** A feature's parameters are grouped in a structure.
 The structure is defined once in a read-only section whose name starts with `.pta_data`, and
@@ -112,13 +112,13 @@ a constant pointer to it is defined in an initialised-data section starting with
 through the pointer. Because the pointer is a separate object in a separate section, the
 calibration system can make code see another copy of the parameters, for example a
 working page in RAM, without touching the code (the exact mechanism is the subject of the
-calibration topic; to verify there). A few parameter blocks go into named sections for
-internal RAM or "no pointer table" data, and 1,375 blocks stay in the default read-only
-section.
+calibration topic; to verify there). Six actuator features also put parameter data into twelve named `.rodata.caldata…`
+sections outside the pointer tables ("no pointer table" and internal-RAM data).
 
-**Measurement and other RAM.** The merged file switches sections about 17,000 times. 11,519
-variables go to the default `.bss`; the rest are placed by their purpose, as far as the
-names tell (to verify in the linker file): RAM of the monitoring layer that is checked
+**Measurement and other RAM.** The merged file holds about 21,700 section pragmas; most of
+them switch back to the default section after a named one. 4,741 pragmas name a `.bss.…`
+section for a variable, placed by purpose as far as the names tell (to verify in the
+linker file): RAM of the monitoring layer that is checked
 cyclically or kept as a complement copy (`.bss.Mo_…`), protected RAM areas (`.bss.mpram…`,
 `.bss.protram`, `.bss.accpr`), variables cleared only on power-on or on re-initialisation
 (`.bss.porst_clrd`, `.bss.ReIni`) and the environment RAM (`.bss.envram`). These names come from the units'

@@ -6,7 +6,7 @@ packages: [Rte, EbOs, generated_intermediates, configuration_output, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "3, 3.3, 4.2.2.6" }
-    - { release: R19-11, document: TR_Methodology, section: "2.5.6, 2.7.4, 2.9" }
+    - { release: R19-11, document: TR_Methodology, section: "2.5.6, 2.7.4" }
   code:
     - { package: generated_intermediates, path: "_gen/swb/module/rtegen/rteconfgen", symbols: [RTEConfGen_Rte_EcucValues.arxml, RTEConfGen_Ecu_Extract.arxml, rteconfgen_rteopts.txt] }
     - { package: configuration_output, path: "_out/rba_OsArSchedExtn_OsOverallConf.xml" }
@@ -61,8 +61,8 @@ general view of the RTE and its phases is the planned note
 ![The six generator actions of the build in order, each with its inputs, outputs and output folder, followed by the compile step that reads all output folders](assets/01_rte_configuration_generation-generators-before-compile.svg)
 
 *Animated: the generator rows light up in build order, then the compile box. As a still
-picture: six generators fill eight folders, and the compile reads them all through one
-include path. This note is row 1; the rest of the topic follows the rows.*
+picture: six generators fill their output folders, and the compile reads the include
+folders through one include path. This note is row 1; the rest of the topic follows the rows.*
 
 In the reference package nobody edits the RTE configuration. With thousands of runnables
 the mapping would be unmanageable by hand, and it already exists in another form: the
@@ -73,7 +73,7 @@ RTE values.
 
 ```mermaid
 flowchart LR
-    L["942 ARXML files<br/>SWCD, BSWMD, definitions, values"] --> G
+    L["943 ARXML files<br/>SWCD, BSWMD, definitions, values"] --> G
     S["_out/rba_OsArSchedExtn_OsOverallConf.xml<br/>processes and runnables per task"] --> G
     G["rteconfgen 1.9.1<br/>build action rtegen.conf.rteconfgen"] --> X["ECU extract, flat view, flat map"]
     G --> R["Rte and EcuC partition values"]
@@ -100,7 +100,7 @@ recorded build it ran for 4 min 10 s, the longest action of the `rtegen` stage:
 
 | Phase (from the log) | Time |
 |---|---|
-| Load the 942 files of `all_autosar_files.lst` into one model, merging split elements | about 2 min 20 s |
+| Load the 943 files of `all_autosar_files.lst` into one model, merging split elements | about 2 min 20 s |
 | Write the ECU extract, flat view and flat map | about 30 s |
 | Map the scheduling export onto RTE elements | about 30 s |
 | Write the RTE values, the task recurrence file, the partition values | about 40 s |
@@ -118,7 +118,7 @@ All files land in `_gen/swb/module/rtegen/rteconfgen` unless noted.
 |---|---|---|---|
 | `RTEConfGen_Ecu_Extract.arxml` | 1.3 MB | System mappings for this ECU: component prototype to ECU, component to implementation | RTE generator |
 | `RTEConfGen_FlatView_swcd.arxml` | 1.2 MB | The top-level composition flattened: one prototype per component instance | RTE generator |
-| `RTEConfGen_FlatMap.arxml` | < 1 KB | A flat map stub; the package already brings its own flat map, so little is added (to verify) | RTE generator |
+| `RTEConfGen_FlatMap.arxml` | < 1 KB | An empty flat map: only the named element, no entries. The log notes that the package already has a flat-map entry for the one component it would add | RTE generator |
 | `RTEConfGen_Rte_EcucValues.arxml` | 17 MB | The RTE configuration proper (counts below) | RTE generator |
 | `RTEConfGen_EcucPartition_EcucValues.arxml` | 1.2 MB | 12 EcuC partitions, one per OS-Application | RTE generator |
 | `rteconfgen_rteopts.txt` | 1.5 KB | A `--task-recurrence` option giving the period of 56 tasks in seconds | RTE generator command line |
@@ -135,11 +135,13 @@ runs back to back, for example the calibration wake-up tasks of the six cores.
 > position.
 
 ##### What the log warns about
-A clean build still prints 254 warnings and many notes here. Typical ones: about
-90 component prototypes of the flat view that have no configuration in the input (service
-components such as `BswM`, `Dcm` and `Dem` among them), 26 trigger ports that are connected
-to nothing, 25 partition parameters without a default value, and 11 RTE generation
-parameters for which the tool fills in the default. The last group matters: VFB tracing, measurement and
+A clean build still prints 249 warnings and many info notes here. By code: 157 say a BSW
+module instance "is already instantiated" (the same module is met several times), 26 trigger
+ports are connected to nothing, 25 parameters have no default value (24 of them in the
+partition container), 15 events refer to a component instance that does not exist or was
+skipped, and 11 RTE generation parameters get the tool's default. Among the info notes, 90
+component prototypes of the flat view have no configuration in the input (service
+components such as `BswM`, `Dcm` and `Dem` among them). The default-value group matters: VFB tracing, measurement and
 calibration support are left at their defaults here, which shapes what notes 02 and 05
 find in the generated code.
 

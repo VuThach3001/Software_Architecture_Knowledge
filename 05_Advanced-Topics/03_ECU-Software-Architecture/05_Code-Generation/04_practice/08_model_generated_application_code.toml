@@ -28,7 +28,7 @@ part = 2
 prompt = "Which sidecar file of a model unit does the data stage read?"
 options = ["`<unit>_xdidoc.xml`", "`<unit>_pavast.xml`", "`<unit>_types.h`", "`<unit>_ascet_confdata.xml`"]
 answer = 1
-explanation = "The PaVaSt file is the unit's data description and one of the 1,395 entries of `pavast_files.lst`; confdata goes to the configuration stage."
+explanation = "The PaVaSt file is the unit's data description and one of the 1,396 entries of `pavast_files.lst`; confdata goes to the configuration stage."
 
 [[item]]
 id = "ecu-code-generation-q-0056"

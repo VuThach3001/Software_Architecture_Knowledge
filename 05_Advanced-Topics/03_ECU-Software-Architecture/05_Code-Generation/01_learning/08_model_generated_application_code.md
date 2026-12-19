@@ -84,12 +84,14 @@ compile list gives:
 | MATLAB/Simulink (banner with model version) | 148 | 6 releases from R2013b to R2022b; 86 files from R2013b |
 | Neither (hand-written C, configuration and RTE output) | about 5,660 | — |
 
-The ASCET units are spread over 62 top-level package folders, from monitoring (`Mo`)
+The ASCET units are spread over 62 top-level folders, from monitoring (`Mo`)
 and after-treatment (`DnoxCtl`) to the air system (`AirSnsr`), and one customer package
-holds 109 of them. 97 sit in `_out`, written there during configuration (to verify
-whether these are instances of library classes). The Simulink files are mostly
+holds 109 of them. 97 sit in `_out`, written there during configuration. Their banners mark them
+as configuration-template sources, and each name joins a device with a library class
+(`<device>_delib_<class>_auto.c` for 92 of them, `<device>_dalibenhd_<class>.c` for five):
+they are per-device copies of library classes. The Simulink files are mostly
 infrastructure: 102 belong to the generator runtime in `CdGen`, 31 to a diagnosis service
-library, 9 to `_out` and only about six to application packages.
+library, 9 to `_out` and only six to application packages.
 
 ##### The unit's files
 A model unit folder holds, besides `<unit>.c` and usually `<unit>.h`, a set of sidecar
@@ -97,10 +99,11 @@ files written by the same generator run. Read in own words:
 
 | File | Role | Read by |
 |---|---|---|
-| `<unit>_pavast.xml` | Data description: the unit's variables, parameters, messages, conversions | The data stage (one of the 1,395 entries of `pavast_files.lst`), see [note 06](06_calibration_and_measurement_data_code.md) |
+| `<unit>_pavast.xml` | Data description: the unit's variables, parameters, messages, conversions | The data stage (one of the 1,396 entries of `pavast_files.lst`), see [note 06](06_calibration_and_measurement_data_code.md) |
 | `<unit>_ascet_confdata.xml` or `_matlab_confdata.xml` | Configuration items of the unit, mostly references to system constants | The configuration stage; the merged export `_gen/swb/module/coreproc/merged_corecfg_export.xml` lists it |
 | `<unit>_types.h` (Simulink) | Model-specific types | The unit's own C file |
-| `<unit>_xdidata.xml`, `<unit>_xdidoc.xml` | Interface data and documentation | Not found in any build list (to verify who reads them) |
+| `<unit>_xdidata.xml` | Diagnosis data: the unit's fault codes with name, debounce method and related settings | The diagnosis configuration: the merged export `merged_corecfg_export.xml` cites it as the source of each fault-code entry (1,141 references) |
+| `<unit>_xdidoc.xml` | Document data: file name, author, function, revision | Not found in any build list (to verify who reads it) |
 
 So the generator's output splits in two: the C code that `build.compile` compiles, and
 descriptions that earlier stages turn into more generated code. The unit's C file does
@@ -111,7 +114,7 @@ not declare its own data; it includes `<unit>_dat.h` from the data stage, the
 The C written by a model generator calls helper macros and functions for arithmetic with
 limits, interpolation, rounding and saturation. These live in the package `CdGen`:
 
-- `CodeGen`: 44 headers of service macros for ASCET code (for example arithmetic with and
+- `CodeGen`: 43 headers of service macros for ASCET code (for example arithmetic with and
   without limitation);
 - `CodeGen_Simulink`: 211 files of Simulink utility functions (for example division with
   several rounding and saturation variants);

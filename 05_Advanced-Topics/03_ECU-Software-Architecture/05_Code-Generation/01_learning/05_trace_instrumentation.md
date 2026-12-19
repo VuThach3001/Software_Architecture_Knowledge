@@ -5,7 +5,7 @@ kind: flow
 packages: [EbOs, Rte, Conf, generated_intermediates, logs]
 sources:
   spec:
-    - { release: R19-11, document: SWS_RTE, section: "5.3.7, 5.11, 5.11.1" }
+    - { release: R19-11, document: SWS_RTE, section: "5.3.7, 5.11" }
     - { release: R19-11, document: SWS_ClassicPlatformARTI, section: "1" }
   code:
     - { package: EbOs, path: "EbOs/rba_SwTrace", symbols: [T1_projGen.pl, T1_RtaOs.pm] }
@@ -60,7 +60,7 @@ instrumentation is generated too. The RTE standard defines **VFB tracing**: the 
 RTE calls a hook function at each interesting event (a runnable starts, a value is
 written, a mode switches), and the hooks are declared in the VFB tracing header
 `Rte_Hook.h` (SWS_RTE 5.3.7, 5.11). VFB tracing is switched on or off when the RTE is
-generated; when it is off, no hook is called at all (5.11.1). The OS side has its own
+generated; when it is off, no hook is called at all (5.11). The OS side has its own
 hook and callback points around tasks and interrupts. AUTOSAR R19-11 also standardised a
 run-time interface for debuggers and tracers, ARTI (SWS_ClassicPlatformARTI, chapter 1):
 the OS and RTE generators also write an "ARTI file" describing their objects, and a tool
@@ -104,8 +104,7 @@ single task body.
 The active instrumentation is the GLIWA T1 timing tracer, integrated through the packages
 `EbOs/rba_SwTrace` (the target integration) and `EbOs/rba_OsMeasmt` (the OS callbacks and
 the post-process). Its configuration is generated in the build action `corepost.swtrace`,
-which took 4 s, right after the OS generator (presumably because the tracer's
-configuration must match the final OS objects).
+which took 4 s, right after the OS generator.
 
 The action calls `EbOs/rba_OsMeasmt/rba_OsMeasmt_PostProcess.pl` with an options file
 that names two lists:
@@ -119,7 +118,7 @@ that names two lists:
 
 | Output | Size | Content (own words) | Consumer |
 |---|---|---|---|
-| `includes/swtrace/T1_config.h` | 44 KB | Sizing per core: 6 cores, a trace buffer of 1,000 entries per core, stopwatch counts, timer properties, and about 140 `T1_OS_…` macros tied to the OS objects (exact role to verify) | Tracer code and OS callbacks |
+| `includes/swtrace/T1_config.h` | 44 KB | Sizing per core: 6 cores, a trace buffer of 1,000 entries per core, stopwatch counts, timer properties, and about 150 `T1_OS_…` macros tied to the OS objects (exact role to verify) | Tracer code and OS callbacks |
 | `includes/swtrace/T1_bid.h` | 2 KB | A build id that changes with every build | Tracer code; compared by the PC tool |
 | `src_files/swtrace/T1_configGen.c` | 159 KB | Per-core data: trace buffer, task data and stack, stopwatch configuration, result and name buffers (six of each) | Compile, EbOs group |
 | `module/corepost/swtrace/T1_project.t1p` | 0.9 MB | The PC tool's project: names, ids and the build id; also records where the ELF will be for symbol look-up | Only the PC tool |
@@ -130,8 +129,8 @@ writing the T1 project file") are printed into `build.log`.
 
 ##### How it reaches the image
 - `T1_configGen.c` is one of the 23 entries of the EbOs compile group
-  (`_gen/swb/filegroup/compiler/src_lists/_ebos_c_compilegroup.lst`), the only generated
-  file in that group.
+  (`_gen/swb/filegroup/compiler/src_lists/_ebos_c_compilegroup.lst`), the only file from
+  `_gen` in that group (four others are configuration output from `_out`).
 - `includes/swtrace` is the last folder of the include path.
 - The tracer's core is not compiled at all: six prebuilt archives (`libt1base.a`,
   `libt1cont.a`, `libt1delay.a`, `libt1flex.a`, `libt1mod.a`, `libt1scope.a`) from

@@ -19,7 +19,7 @@ Everything generated before compilation: RTE configuration and code, memory-map 
 - RTE configuration generation (ECU extract, flat view, RTE and partition configuration values, per-task recurrence)
 - RTE generator run (generation phase only; RTE code, headers, BSW module description, MC-support, IOC needs)
 - Memory-map header generation (BSW headers from templates, component headers renamed per OS-Application)
-- OS generation in post-processing (reads the RTE's IOC needs, updates MC-support, kernel delivered as a library)
+- OS generation in post-processing (reads the RTE's IOC needs, fills the IOC symbols into a copy of the MC-support data, kernel linked from a library)
 - Trace instrumentation (empty VFB hooks; generated configuration of the timing tracer)
 - Data code from parameter/variable descriptions (`_merged_dat.c`, `<unit>_dat.h`, pointer tables for calibration)
 - Message headers and message copies (`*_msg.h`, `mcop_copy.c`)
@@ -59,9 +59,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 ## In the Reference Package
 - Order of the generators: `rtegen.conf.rteconfgen` (4 min) → `rtegen.codegen.rtegen` (RTA-RTE, 49 s) → `rtegen.codegen.armemmap` (1.5 min) → data stage (about 38 min) → `corepost.rtaos` (1.4 min) → `corepost.swtrace` (4 s) → `build.compile`.
 - RTE: 99 C files (`Rte.c`, `Rte_Lib.c`, 97 task bodies) and 2,685 headers in `_gen/swb/filegroup/{src_files,includes}/rtegen`; description outputs in `_gen/swb/module/rtegen`.
-- MemMap: 269 headers in `includes/armemmap` and 1,072 in `includes/rteconfgen`; only 68 BSW headers name a non-default section.
+- MemMap: 269 headers in `includes/armemmap` and 1,072 in `includes/rteconfgen`; only 69 BSW headers name a non-default section.
 - Data and messages: `_merged_dat.c` (22 MB), 1,775 `*_dat.h` in `includes/data`, 368 `*_msg.h` in `includes/mcop`, `mcop_copy.c` called from the task bodies.
-- Compile: 6,574 C units in two compile groups, 104 of them generated in this build; include order `project`, `corecfg`, `rtegen`, `data`, `mcop`, `corepost`, `armemmap`, `rteconfgen`, `swtrace`. The kernel sources in `src_files/corepost` are not compiled; the kernel is linked from a library.
+- Compile: 6,574 C units in two compile groups, 104 of them from `_gen/swb`; include order `project`, `corecfg`, `rtegen`, `data`, `mcop`, `corepost`, `armemmap`, `rteconfgen`, `swtrace`. The kernel sources in `src_files/corepost` are in neither compile list; the kernel is linked from `_reduced_rtaos.a`, a copy of `RTAOS.a` without eight objects.
 - Model code: 744 ASCET and 148 Simulink files in the compile list, all generated before the build.
 
 ## Practice

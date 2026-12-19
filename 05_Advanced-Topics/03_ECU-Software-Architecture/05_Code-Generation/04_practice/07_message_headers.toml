@@ -52,7 +52,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Messages versus RTE in the compiled code"
-back = "1,040 compiled C files include a `_msg.h`, 374 include an RTE header: most data still flows as messages."
+back = "About 1,040 compiled C files include a `_msg.h`, about 380 an `Rte_…` header (99 of them the RTE's own files): most data still flows as messages."
 
 [[item]]
 id = "ecu-code-generation-q-0052"

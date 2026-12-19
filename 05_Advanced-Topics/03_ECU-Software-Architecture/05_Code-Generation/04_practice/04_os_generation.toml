@@ -34,7 +34,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "`Rte_McSupportData_updated.arxml`"
-back = "Written by the OS generator: the RTE's MC-support data plus the IOC buffers. Read by the A2L generator `asap2.ara2lgen`."
+back = "A copy of the RTE's MC-support data in which the OS generator fills in the symbol names of the IOC buffers (`Os_Ioc_…`). Read by the A2L generator `asap2.ara2lgen`."
 
 [[item]]
 id = "ecu-code-generation-q-0029"

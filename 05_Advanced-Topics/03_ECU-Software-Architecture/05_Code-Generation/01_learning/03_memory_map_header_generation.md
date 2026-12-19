@@ -76,7 +76,7 @@ flowchart TB
     subgraph BSW["BSW modules: rtegen.codegen.armemmap, 1 min 34 s"]
         direction LR
         BM["565 ARXML files<br/>BSWMD memory sections"] --> AG["template engine"]
-        TP["14 templates from CUCEL/MemMap<br/>per compiler and device"] --> AG
+        TP["14 templates: CUCEL/MemMap profiles<br/>+ platform and customer pragma configs"] --> AG
         AG --> AH["269 Module_MemMap.h<br/>includes/armemmap"]
     end
     RC --> CC["build.compile"]
@@ -90,26 +90,30 @@ flowchart TB
 pragmas; the component route renames keywords and leaves placement to one central header.*
 
 ##### BSW modules: `rtegen.codegen.armemmap`
-The action runs last in the `rtegen` stage and took 1 min 34 s. It copies 14 template
-files from `CUCEL/MemMap` into `_gen/swb/module/rtegen/iceara2ltemplates`: a generic
-template and utilities, pragma profiles per compiler (Green Hills, and HighTec as an
-alternative) and per device family (named here as `MemMap_ArPragmaPf_<Device>_Ghs`), and
-customer pragma configurations. Its in-house template engine (an Eclipse application;
+The action runs last in the `rtegen` stage and took 1 min 34 s. It collects 14 template
+files in `_gen/swb/module/rtegen/iceara2ltemplates`. Six come from `CUCEL/MemMap`: the
+generic template, its utilities and pragma profiles (a generic one and one per device
+family, `MemMap_ArPragmaPf_<Device>`, one of them in a Green Hills variant). The other
+eight are platform and customer pragma configurations (the customer ones for Green Hills
+and for HighTec) and a second "updater" template set; the copy lists next to the folder
+(`*_templates_files_copied.lst`) record which group each file belongs to. Its in-house template engine (an Eclipse application;
 options in `_gen/swb/module/rtegen/opt/iceara2l_memmap.opt`) then:
 
 1. loads 565 ARXML files (76 s; schema warnings are printed but tolerated);
 2. collects the memory sections of every BSW module description;
-3. runs the templates once per module, about 5 s;
+3. runs the templates once per module (about 9 s; the tool reports 85 s for the whole generation);
 4. writes 269 headers to `_gen/swb/filegroup/includes/armemmap` and their list to
    `_gen/swb/module/rtegen/armemmap_h_files.lst`.
 
 Each header is one `#if defined … #elif … #error` chain. Over all 269 files there are
 2,010 start keywords and 3,948 `#pragma ghs section` lines. 3,626 of those lines select the
 compiler's *default* section: the module's code and data stay where the compiler puts
-them and the linker file decides by section name. The other 322 lines, spread over only 68
-headers, name a real section, mostly variables that must survive or be cleared by a
-particular reset (`.bss.PORST.…`, `.bss.TRAPRST.…`) plus a few label-only and fast
-sections. The RTE's own header `Rte_MemMap.h` is one of the 269.
+them and the linker file decides by section name. The other 322 lines, spread over only 69
+headers, name a real section. About a third tie variables to a particular reset
+(`.bss.PORST.…`, `.bss.TRAPRST.…`, `.data.TRAPRST.…`); the rest are cluster-, core- or
+RAM-specific data (`.bss.CLSTR.…`, `.bss.CORE…`, `.bss.SYSRAM…`), buffers shared with the
+security module (`.bss.hsm…`), calibration constants, a few code sections and eight
+label-only sections. The RTE's own header `Rte_MemMap.h` is one of the 269.
 
 ##### Components: inside `rtegen.conf.rteconfgen`
 The RTE configuration generator of [note 01](01_rte_configuration_generation.md) writes
@@ -124,8 +128,8 @@ BSW headers in two ways:
   OS-Application combinations occur: 448 components run in one OS-Application, 501 in two,
   115 in three and eight in four to twelve.
 
-The central header lives with the package headers in `includes/project` and handles 26
-such keywords, all 17 used ones among them. In this project every branch is empty, so component code lands in the
+The central header lives with the package headers in `includes/project` and has 26
+branches for such keywords (one keyword appears twice), covering all 17 used ones. In this project every branch is empty, so component code lands in the
 default code section. The point is preparation: memory partitioning by OS-Application
 could be switched on by filling one file, without regenerating 1,072 headers (to verify
 whether a build option fills it; the log shows the option for OS-Application-specific
@@ -149,8 +153,8 @@ include folders in a fixed order: `project`, `corecfg`, `rtegen`, `data`, `mcop`
 `corepost`, `armemmap`, `rteconfgen`, `swtrace`. The MemMap folders come late, and there is
 no overlap: no header name appears in more than one of `project`, `armemmap` and
 `rteconfgen` (checked by comparing the folder listings), so the search order cannot pick a
-wrong copy today. 3,341 of the 6,551 compiled project files include at least one
-`_MemMap.h`. Placement by section name is then the linker's job; see
+wrong copy today. About 3,380 of the 6,551 compiled project files include a
+`*_MemMap.h` header directly (counting `#include` lines in any letter case). Placement by section name is then the linker's job; see
 [Compiler and Linker](../../06_Compiler-and-Linker/README.md) (planned: section naming).
 
 > [!TIP]

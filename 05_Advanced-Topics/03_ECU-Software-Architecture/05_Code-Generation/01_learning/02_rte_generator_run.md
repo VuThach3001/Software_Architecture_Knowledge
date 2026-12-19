@@ -67,7 +67,7 @@ sequenceDiagram
     participant FS as _gen and _log
     BF->>W: options file config_rtegen.xml
     W->>W: check parameters, write RtegenOptions.txt
-    W->>R: options + 576 input files + task recurrence
+    W->>R: options + 577 input files + task recurrence
     R->>FS: 99 C files to src_files/rtegen
     R->>FS: 2,685 headers to includes/rtegen
     R->>FS: BSWMD, MC-support, IOC and OS needs to module/rtegen
@@ -93,17 +93,17 @@ Read in own words, `RtegenOptions.txt` says:
 
 - route `*.c` to `src_files/rtegen`, `*.h` to `includes/rtegen`, everything else to
   `module/rtegen`, the error report to `_log`;
-- read the input list `_gen/swb/module/rtegen/autosar_files_all.lst` (576 files) and
+- read the input list `_gen/swb/module/rtegen/autosar_files_all.lst` (577 files) and
   build the RTE for one named ECU instance;
 - target RTA-OS (the OS environment), allocate implicit-communication buffers per task,
   keep exclusive-area optimisation off and the configuration check *weak*;
 - demote two named errors to warnings;
 - add the task periods from `rteconfgen_rteopts.txt` (56 tasks).
 
-The 576 inputs are the ordinary component, BSW and configuration descriptions plus 13
-files that the build itself produced just before: the five outputs of `rteconfgen`, six
-exports of the scheduling extension from `_out` (its component, composition, resource and
-three configuration exports), and two global-configuration files.
+Of the 577 inputs, 298 come straight from the packages and `Conf`. 274 come from `_out`,
+written earlier in the same build by the configuration process: generated BSW module and
+component descriptions, type definitions and the scheduling extension's exports. The last
+five are the outputs of `rteconfgen`, written a minute before.
 
 ##### What comes out
 | Where | Files | Content (own words) |
@@ -124,11 +124,12 @@ three configuration exports), and two global-configuration files.
 - **The compiler.** The 99 C files are 99 of the 6,551 entries of the project compile list
   (`_gen/swb/filegroup/compiler/src_lists/_prj_c_compilegroup.lst`); `includes/rtegen` is
   the third folder of the include path, after the flattened package headers and the
-  configuration headers. A component includes its own `Rte_<Comp>.h`; 374 compiled C
-  files include an RTE header directly.
+  configuration headers. A component includes its own `Rte_<Comp>.h`; 382 compiled C
+  files include an `Rte_…` header directly, 99 of them the RTE's own C files.
 - **The OS generator** (`corepost.rtaos`, [note 04](04_os_generation.md)) reads
   `iocNeeds.arxml` and writes `_gen/swb/module/corepost/Rte_McSupportData_updated.arxml`,
-  the MC-support data extended by the IOC buffers.
+  a copy of the RTE's MC-support data in which the symbol names of the IOC buffers are
+  filled in (the RTE leaves a placeholder for each of its 12 IOC channels).
 - **The A2L generator** (`asap2.ara2lgen`) reads that *updated* file; the bypass-hook
   preparation (`exectarget.ehooks`) reads the original.
 - **Nobody** reads `osNeeds.arxml`: the generator says so itself in an info message (the OS
@@ -140,9 +141,11 @@ The run ends with "0 errors, 33,727 warnings and 6,489 info messages", and
 `_log/swb/module/rtegen/RteErr.xml` holds them in machine-readable form (17 MB).
 One code accounts for 32,839 of the warnings: an RTE event that no event-to-task mapping
 references. The legacy processes declare many events that the schedule never uses, so
-the warning is expected and is not a triage target. The rest are a few hundred
-"component type has no ports" warnings, eight data items without MC-support and eight
-activation-limit hints.
+the warning is expected and is not a triage target. Of the other 888, the largest groups
+are 568 "component type has no ports" warnings, 97 flat-map instances that reference
+several component prototypes and 83 components mapped to the same partition more than
+once; small groups include eight data items without MC-support and eight activation-limit
+hints.
 
 > [!WARNING]
 > Count warnings **per code** before and after a change. A new code, or a jump in a small

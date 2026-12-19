@@ -28,7 +28,7 @@ part = 2
 prompt = "Which generated file does the OS generator read from `module/rtegen`?"
 options = ["`osNeeds.arxml`", "`iocNeeds.arxml`", "`Rte_BSWMD.arxml`", "`rte_measurable.xml`"]
 answer = 1
-explanation = "`corepost.rtaos` reads `iocNeeds.arxml` and writes an updated MC-support file with the IOC buffers; `osNeeds.arxml` is not used."
+explanation = "`corepost.rtaos` reads `iocNeeds.arxml` and fills the IOC buffer symbols into its copy of the MC-support data; `osNeeds.arxml` is not used."
 
 [[item]]
 id = "ecu-code-generation-q-0012"
@@ -62,7 +62,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Who reads `Rte_McSupportData.arxml` and its updated copy?"
-back = "The OS generator extends it with IOC buffers into `Rte_McSupportData_updated.arxml`; the A2L generator reads the updated file, the bypass-hook preparation reads the original."
+back = "The OS generator fills the IOC buffer symbols into a copy, `Rte_McSupportData_updated.arxml`; the A2L generator reads the updated file, the bypass-hook preparation reads the original."
 
 [[item]]
 id = "ecu-code-generation-q-0016"
