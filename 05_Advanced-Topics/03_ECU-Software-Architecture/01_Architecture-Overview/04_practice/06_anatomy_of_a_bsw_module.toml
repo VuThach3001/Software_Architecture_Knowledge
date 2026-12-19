@@ -1,0 +1,85 @@
+note = "ecu-architecture-overview-n-06-anatomy-of-a-bsw-module"
+
+[[item]]
+id = "ecu-architecture-overview-q-0043"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which layer of the BSW module description models scheduling-relevant behaviour such as schedulable entities and exclusive areas?"
+options = ["BswModuleDescription", "BswInternalBehavior", "BswImplementation", "EcucModuleDef"]
+answer = 1
+explanation = "TPS_BSWModuleDescriptionTemplate 3.2: the internal behavior defines what the module needs from the OS and the BSW scheduler."
+
+[[item]]
+id = "ecu-architecture-overview-q-0044"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which file in `Mem/NvM` tells the configuration framework which generator actions the module has?"
+options = ["`NvM_EcucParamDef_confrules.arxml`", "`NvM_BAMF.arxml`", "`NvM_MetaInfo.yaml`", "`NvM_Cfg_SchM.h_tpl`"]
+answer = 1
+explanation = "The build action manifest declares forwarders, ARXML and code generation and export, with their inputs and Java classes."
+
+[[item]]
+id = "ecu-architecture-overview-q-0045"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where does the project's version of `NvM_Cfg_SchM.h` live?"
+options = ["`Mem/NvM/NvM_Cfg_SchM.h`", "`_out/NvM_Cfg_SchM.h`", "`Conf/Mem/NvM/NvM_Cfg_SchM.h`", "`_gen/swb/filegroup/includes/rtegen`"]
+answer = 2
+explanation = "The module ships `NvM_Cfg_SchM.h_tpl`; the project copies and completes it in `Conf/Mem/NvM`."
+
+[[item]]
+id = "ecu-architecture-overview-q-0046"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`Mem/NvM` has 85 C files and 61 headers out of 198 files. How many of its files are not C or headers?"
+answer = 52
+answer_unit = "files"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-architecture-overview-q-0047"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Four kinds of content in a BSW module folder (example `Mem/NvM`)"
+back = "Static code (`*.c`, `NvM.h`, `NvM_Cbk.h`, `NvM_Prv*.h`) · configuration definition (`_EcucParamDef_confrules.arxml`, `.policy`, `_Prot_EcucValues.arxml`) · generator (`_BAMF.arxml`, Java classes, `.ftl` templates) · templates for the project (`*_tpl`); plus `NvM_MetaInfo.yaml`."
+
+[[item]]
+id = "ecu-architecture-overview-q-0048"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Two generator styles in the reference package"
+back = "Java classes filling FreeMarker templates (`.ftl`, e.g. NvM) and openArchitectureWare: Xpand templates `.xpt`, Xtend `.ext`, Check `.chk`, workflows `.mwe`/`.oaw` (e.g. BswM)."
+
+[[item]]
+id = "ecu-architecture-overview-q-0049"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What NvM leaves in `_out`"
+back = "17 files: configuration C and headers (`NvM_Cfg.c`, `NvM_Cfg_Init.c`, ...), generated `NvM_Cfg_BSWMD.arxml` and `NvM_Static_Cfg_BSWMD.arxml`, the service description `NvM_Cfg_SWCD.arxml`, and `NvM_Report.txt`."
+
+[[item]]
+id = "ecu-architecture-overview-q-0050"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Trace what changes, and what does not, when the project adds one NV block."
+model_answer = """
+A new block container is added to Conf/Mem/NvM/NvM_EcucValues.arxml, checked against the parameter definition and rules
+in NvM_EcucParamDef_confrules.arxml. In the configuration process the NvM forwarders pass the block's needs to the lower
+memory modules, and the code generator rewrites NvM_Cfg.c and related files in _out. The static NvM code (NvM_Job*.c,
+NvM_MainFunction.c) does not change: it handles the new block through the generated tables at run time.
+"""
+rubric = [
+  "New container in the project values",
+  "Checked against the parameter definition",
+  "Forwarding to lower modules",
+  "Regenerated configuration code in _out",
+  "Static code unchanged",
+]

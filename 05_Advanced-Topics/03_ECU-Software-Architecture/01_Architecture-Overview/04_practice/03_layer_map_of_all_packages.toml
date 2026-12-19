@@ -1,0 +1,85 @@
+note = "ecu-architecture-overview-n-03-layer-map-of-all-packages"
+
+[[item]]
+id = "ecu-architecture-overview-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In AUTOSAR, where are sensor/actuator software components located?"
+options = ["In the ECU abstraction layer", "In the application layer, above the RTE", "In the complex drivers layer", "In the services layer"]
+answer = 1
+explanation = "They are application-layer components tied to local signals (EXP_LayeredSoftwareArchitecture, Content of Software Layers)."
+
+[[item]]
+id = "ecu-architecture-overview-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which cluster of the reference package corresponds to AUTOSAR's sensor/actuator software components?"
+options = ["09 MCAL", "13 IO Services", "08 Device Encapsulation", "10 Complex Drivers"]
+answer = 2
+explanation = "Device encapsulation turns IO signals into physical values with plausibility and fault reporting, for the application."
+
+[[item]]
+id = "ecu-architecture-overview-q-0021"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why is `Epm` (engine position management) a complex driver?"
+options = ["It is customer software delivered by the vehicle maker", "It needs tight timing on crank and cam signals", "It is generated from a model and has no hand-written code", "It only runs in the virtual ECU used for simulation"]
+answer = 1
+explanation = "AUTOSAR names special-purpose devices with very high timing constraints as a reason for complex drivers."
+
+[[item]]
+id = "ecu-architecture-overview-q-0022"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Clusters 01–07 hold 47 packages and cluster 08 holds 16. Of the 131 real packages, what percentage is function software (application plus device encapsulation)?"
+answer = 48.1
+answer_unit = "%"
+tolerance = 0.03
+
+[[item]]
+id = "ecu-architecture-overview-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Layers of the reference package with their clusters"
+back = "Application 01–07 · device encapsulation 08 · RTE 16 · services 11, 12, 14, 15 · ECU abstraction 13 · MCAL 09 · complex drivers 10 · libraries 17; outside the stack: configuration 18, customer 19, simulation 20, workspace 21."
+
+[[item]]
+id = "ecu-architecture-overview-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What the `Mcal` package contains"
+back = "The AUTOSAR drivers Adc, Dio, Gpt, Icu, Mcu, Port, Pwm, Spi, Wdg plus about 20 vendor `rba_` modules (timer module, DMA, MPU, register access, ...): all microcontroller-dependent code in one package."
+
+[[item]]
+id = "ecu-architecture-overview-q-0025"
+type = "card"
+status = "draft"
+part = 3
+prompt = "Three questions to place an unknown package in a layer"
+back = "Does it touch hardware registers? Does it model or control a physical engine quantity? Does another module call it as a service? (Plus: tight timing on hardware → complex driver.)"
+
+[[item]]
+id = "ecu-architecture-overview-q-0026"
+type = "written"
+status = "draft"
+part = 1
+prompt = "State three rules of AUTOSAR's layer interaction and give one example of each from the reference package."
+model_answer = """
+A layer may use the interfaces of the layers below it (device encapsulation such as AirSnsr calls IO services in IoSrv,
+which calls Mcal). The MCAL may not be bypassed (IoSrv does not touch registers itself). All layers may use system
+services (any package reports faults to DSMBas or is scheduled by EbOs). Some interactions upward are only allowed as
+callbacks, e.g. lower communication modules notify upper ones.
+"""
+rubric = [
+  "Use of lower layers",
+  "No bypassing of the MCAL",
+  "System services usable from all layers",
+  "Callbacks as restricted upward use",
+  "Examples from the package",
+]
