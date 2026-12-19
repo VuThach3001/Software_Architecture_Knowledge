@@ -133,6 +133,9 @@ mark { background: var(--kb-accent); color: var(--kb-on-accent); padding: 0 0.15
 .content code { background: var(--kb-raised); padding: 0.1em 0.35em; }
 .content pre { border: 1px solid var(--kb-line); }
 .content pre > code { background: var(--kb-panel); padding: 0.8em 1em; }
+/* A code span that is a link (a note's file, linked by kb build): underlined. */
+.content a > code { text-decoration: underline; text-underline-offset: 0.2em; }
+.content a:hover > code, .content a:focus-visible > code { background: var(--kb-panel); outline: 1px solid var(--kb-accent); }
 .katex-display { border: 1px solid var(--kb-line); padding: 0.9em 0.6em; color: var(--kb-accent); overflow-x: auto; overflow-y: hidden; }
 
 /* Quotes (the draft notice) as comment blocks. */
@@ -435,6 +438,11 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
 }
 .kb-planned-title { flex: 1; min-width: 0; font-size: 0.9em; }
 .kb-planned-title::after { content: " · planned"; font-family: var(--kb-mono); font-size: 0.8em; }
+/* A planned note written as a draft: a link to it on the draft preview (signed in). */
+.content main ul.kb-planned > li.kb-draft { color: var(--kb-fg); }
+.content main .kb-draft a.kb-planned-title { color: var(--kb-accent); text-decoration: none; }
+.content main .kb-draft a.kb-planned-title:hover, .content main .kb-draft a.kb-planned-title:focus-visible { text-decoration: underline; }
+.content main .kb-draft a.kb-planned-title::after { content: " · draft ↗"; color: var(--kb-muted); }
 
 /* The package atlas and the glossary (kb build): plain tables, the first
    column (a package, an abbreviation) kept on one line. */

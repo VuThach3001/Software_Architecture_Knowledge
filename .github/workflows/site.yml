@@ -173,10 +173,13 @@ jobs:
             || { echo "::error::the roadmap does not show its chips"; exit 1; }
 
       # kb build refuses to build without forbidden words to scan for.
+      # KB_DRAFTS_URL: the draft notes, not on this site, are linked to their
+      # pages on the draft preview (job preview, behind a sign-in).
       - name: Build the site
         id: site
         env:
           KB_PRIVACY_NAMES: ${{ secrets.KB_PRIVACY_NAMES }}
+          KB_DRAFTS_URL: https://drafts.${{ vars.CLOUDFLARE_PAGES_PROJECT || 'kb-study-notes' }}.pages.dev
         run: |
           if [ -z "$KB_PRIVACY_NAMES" ]; then
             echo "::warning::Not built: add the repo secret KB_PRIVACY_NAMES (words to keep out, one per line)."
