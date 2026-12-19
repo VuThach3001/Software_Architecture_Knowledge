@@ -16,7 +16,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "What does an Intel HEX record of type `04` do?"
-options = ["Sets the upper 16 bits of the address for the following data records", "Marks the end of the file", "Holds 4 data bytes", "Gives the start address of the program"]
+options = ["Sets the upper 16 bits of the address for the following data records", "Marks the end of the file, so no further records may follow it", "Holds the data bytes for a 16-bit offset from the current base", "Gives the 32-bit start address where the program begins to run"]
 answer = 0
 explanation = "Type 04 is the extended linear address record; 00 is data, 01 end of file."
 

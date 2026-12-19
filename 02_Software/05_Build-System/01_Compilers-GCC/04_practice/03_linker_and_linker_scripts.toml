@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "For `.data`, where are the LMA and the VMA?"
-options = ["LMA in flash (stored initial values), VMA in RAM (where the program uses them)", "Both in RAM", "Both in flash", "LMA in RAM, VMA in flash"]
+options = ["LMA in flash (stored initial values), VMA in RAM (used at run time)", "Both in RAM (a loader writes the initial values there first)", "Both in flash (the program reads and writes them in place)", "LMA in RAM (where it runs), VMA in flash (where values are kept)"]
 answer = 0
 explanation = "Start-up code copies the initial values from the load address in flash to the run address in RAM."
 

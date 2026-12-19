@@ -26,7 +26,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "What does `-fstack-usage` write next to the object file?"
-options = ["A `.su` file with each function's stack frame size", "A `.d` file with the headers used", "A map file", "A list of unused functions"]
+options = ["A `.su` file with each function's stack frame size", "A `.d` file listing the headers each source includes", "A `.map` file with each section's address and size", "A `.lst` file with the assembly listing per function"]
 answer = 0
 explanation = "`.su` files feed worst-case stack analysis; `.d` files come from `-MMD`."
 

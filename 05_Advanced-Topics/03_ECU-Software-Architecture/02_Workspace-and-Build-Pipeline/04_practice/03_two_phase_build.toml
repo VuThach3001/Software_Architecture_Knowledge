@@ -26,7 +26,7 @@ type = "mcq"
 status = "draft"
 part = 1
 prompt = "According to TPS_GenericStructureTemplate 10.2.1, what determines the execution order of build actions?"
-options = ["The data each action reads, creates or modifies, plus explicit predecessor links", "The alphabetical order of the module names", "The order of the files in the component list", "Only the explicit predecessor links"]
+options = ["The data actions read, create or modify, plus explicit predecessor links", "The alphabetical order of the module names in the build manifests", "The order in which components appear in the project's component list", "Only the explicit predecessor links; the data an action uses is ignored"]
 answer = 0
 explanation = "An action that creates data must run before an action that reads it; predecessor and follow-up links add explicit ordering."
 
