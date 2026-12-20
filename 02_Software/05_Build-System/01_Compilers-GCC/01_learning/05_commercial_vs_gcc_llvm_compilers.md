@@ -58,7 +58,7 @@ Clang. What they add is mostly around the compiler: support for many automotive
 derivatives, linkers with powerful placement languages, debuggers and trace, run-time
 libraries made for embedded use, long-term support of one frozen version, and above all
 **safety certification** — a certificate or qualification kit for ISO 26262 that states
-the tool may be used for safety-related software. ISO 26262-8 (clause 11, to verify)
+the tool may be used for safety-related software. ISO 26262-8 (clause 11, confidence in the use of software tools)
 asks the user to gain confidence in every tool whose error could introduce a fault:
 classify it, then qualify it if needed. With a certified compiler much of that work is
 bought; with GCC or LLVM the project (or a third-party kit) must provide it.
