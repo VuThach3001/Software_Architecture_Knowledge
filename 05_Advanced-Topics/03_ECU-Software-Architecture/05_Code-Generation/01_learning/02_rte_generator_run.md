@@ -129,7 +129,8 @@ five are the outputs of `rteconfgen`, written a minute before.
 - **The OS generator** (`corepost.rtaos`, [note 04](04_os_generation.md)) reads
   `iocNeeds.arxml` and writes `_gen/swb/module/corepost/Rte_McSupportData_updated.arxml`,
   a copy of the RTE's MC-support data in which the symbol names of the IOC buffers are
-  filled in (the RTE leaves a placeholder for each of its 12 IOC channels).
+  filled in (the RTE leaves a placeholder for each of the 12 IOC communications that are
+  measured; `iocNeeds.arxml` defines 31 IOC communications in all).
 - **The A2L generator** (`asap2.ara2lgen`) reads that *updated* file; the bypass-hook
   preparation (`exectarget.ehooks`) reads the original.
 - **Nobody** reads `osNeeds.arxml`: the generator says so itself in an info message (the OS

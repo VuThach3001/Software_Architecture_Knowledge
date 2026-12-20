@@ -98,7 +98,8 @@ copied from `_out`) it lists:
 - an MC-support file to update, `_gen/swb/module/corepost/Rte_McSupportData_updated.arxml`.
   Before the run it is a copy of the RTE's `Rte_McSupportData.arxml` (the generator's
   backup `Rte_McSupportData_updated.bak` is byte-identical to it). The RTE leaves a
-  placeholder where the symbol of each of its 12 IOC channels belongs; the OS generator
+  placeholder where the symbol of each measured IOC communication belongs (12 of the 31 in
+  `iocNeeds.arxml` carry a measurement reference); the OS generator
   fills in the names of its IOC buffers (`Os_Ioc_…`), so that the A2L generator can
   describe them later;
 - include folders of earlier stages: `corepost`, `corecfg`, `rtaos`, `rtegen`, `armemmap`,
