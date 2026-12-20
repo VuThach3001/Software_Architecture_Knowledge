@@ -93,10 +93,10 @@ gantt
   section Configuration code
   BSW configuration process (_out), before the build :done, c0, 00:00, 1m
   section Build stages
-  rtegen: RTE and MemMap headers :r1, 00:01, 7m
-  data: parameter and variable code, _dat.h :r2, after r1, 38m
-  corepost: OS kernel :r3, after r2, 2m
-  build.compile: all three kinds compiled :r4, after r3, 19m
+  rtegen - RTE and MemMap headers :r1, 00:01, 7m
+  data - parameter and variable code, _dat.h :r2, after r1, 38m
+  corepost - OS kernel :r3, after r2, 2m
+  build.compile - all three kinds compiled :r4, after r3, 19m
 ```
 *The configuration process runs as its own phase before the software build (its duration is not shown); inside the build, three stages generate code before anything is compiled. Times from the pilot note.*
 

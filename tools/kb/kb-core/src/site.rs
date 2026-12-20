@@ -1,6 +1,6 @@
-//! `kb build`: the study site. It is never deployed: CI uploads it as a
-//! workflow artifact, and on this machine it is opened from disk or a local
-//! server.
+//! `kb build`: the study site. CI uploads it as a workflow artifact and
+//! publishes it to Cloudflare Pages (.github/workflows/site.yml); on this
+//! machine it is opened from disk or a local server.
 //!
 //! kb writes mdBook sources from the repo: a home page, the roadmap (every
 //! topic by zone), the package atlas, the glossary, a page per topic (its
@@ -221,16 +221,48 @@ static LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(!?)\[([^\]]*)\]\(
 /// the notes as seen from the page (`01_learning/` from a topic's README,
 /// nothing from a note, which sits beside them), `stems` the published
 /// notes of the topic, `assets` the files of its `01_learning/assets/`.
+/// `drafts` are the topic's draft notes on the draft preview, when the site
+/// has one (`KB_DRAFTS_URL`): links to them go there.
 struct Links<'a> {
     prefix: &'a str,
     stems: &'a [&'a str],
     assets: &'a [String],
+    drafts: Option<Drafts<'a>>,
+}
+
+/// A topic's draft notes on the draft preview: `base` is the topic's folder
+/// there (`https://drafts.example.pages.dev/<topic path>`).
+#[derive(Clone, Copy)]
+struct Drafts<'a> {
+    base: &'a str,
+    stems: &'a [&'a str],
+}
+
+impl Drafts<'_> {
+    /// The page of a draft note on the preview, if `stem` is one.
+    fn page(&self, stem: &str, anchor: Option<&str>) -> Option<String> {
+        self.stems.contains(&stem).then(|| match anchor {
+            Some(anchor) => format!("{}/{stem}.html#{anchor}", self.base),
+            None => format!("{}/{stem}.html", self.base),
+        })
+    }
+}
+
+/// The draft preview's address, from `KB_DRAFTS_URL` (CI sets it for the
+/// site without drafts): an https address with nothing a link could break on.
+pub fn drafts_url() -> Option<String> {
+    let url = std::env::var("KB_DRAFTS_URL").ok()?;
+    let url = url.trim().trim_end_matches('/');
+    let fine =
+        url.starts_with("https://") && url.len() > "https://".len() && !url.contains(|c: char| c.is_whitespace() || "\"'<>()`".contains(c));
+    fine.then(|| url.to_string())
 }
 
 /// Where a link of a page goes on the site, or None when it only works in
 /// the repo. Web pages and anchors stay; so do a published note of the same
 /// topic and an image of its `assets/`, written as the site has them (the
-/// images are copied beside the note pages).
+/// images are copied beside the note pages). A draft note goes to its page
+/// on the draft preview, when there is one.
 fn site_target(target: &str, links: &Links) -> Option<String> {
     if target.starts_with("https://") || target.starts_with("http://") || target.starts_with('#') {
         return Some(target.to_string());
@@ -241,10 +273,25 @@ fn site_target(target: &str, links: &Links) -> Option<String> {
         return links.assets.iter().any(|asset| asset == name).then(|| format!("{}/{name}", repo::ASSETS_DIR));
     }
     let stem = file.strip_suffix(".md")?;
-    links.stems.contains(&stem).then(|| match anchor {
-        Some(anchor) => format!("{stem}.md#{anchor}"),
-        None => format!("{stem}.md"),
-    })
+    if links.stems.contains(&stem) {
+        return Some(match anchor {
+            Some(anchor) => format!("{stem}.md#{anchor}"),
+            None => format!("{stem}.md"),
+        });
+    }
+    links.drafts.and_then(|drafts| drafts.page(stem, anchor))
+}
+
+/// The link of a code span that names a note, such as `01_learning/03_adc.md`
+/// in a topic's list of notes: where it goes on the site, or None for other
+/// code and for a note not on the site (a planned one).
+fn code_link(code: &str, links: &Links) -> Option<String> {
+    let path = code.trim();
+    let names_note = !path.is_empty() && !path.contains(char::is_whitespace) && (path.ends_with(".md") || path.contains(".md#"));
+    if !names_note || path.starts_with("http") || path.starts_with('#') {
+        return None;
+    }
+    site_target(path, links)
 }
 
 /// A GitHub alert: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`
@@ -329,24 +376,43 @@ fn site_body(body: &str, links: &Links, promote: bool) -> String {
     out
 }
 
-/// The links of one line, outside code spans.
+/// A code span of a line while its links are matched: `\u{E000}<index>\u{E001}`.
+static CODE_MARK: LazyLock<Regex> = LazyLock::new(|| Regex::new("\u{E000}([0-9]+)\u{E001}").unwrap());
+/// A link, or a code span outside one (links are matched first, from the left).
+static LINK_OR_CODE: LazyLock<Regex> = LazyLock::new(|| Regex::new(&format!("{}|{}", LINK.as_str(), CODE_MARK.as_str())).unwrap());
+
+/// The links of one line; code spans are left alone, but a link's text may
+/// be one, and a code span that names a note on the site becomes a link to
+/// it. Text after an unclosed backquote counts as code, as before.
 fn site_links(line: &str, links: &Links) -> String {
-    let mut out = String::new();
-    for (index, part) in line.split('`').enumerate() {
-        if index > 0 {
-            out.push('`');
-        }
-        if index % 2 == 1 {
-            out.push_str(part);
-            continue;
-        }
-        out.push_str(&LINK.replace_all(part, |caps: &Captures| match site_target(&caps[3], links) {
-            Some(target) if target == caps[3] => caps[0].to_string(),
-            Some(target) => format!("{}[{}]({target})", &caps[1], &caps[2]),
-            None => caps[2].to_string(),
-        }));
+    // The code spans, each with its backquotes, and the line with marks for them.
+    let mut code: Vec<&str> = Vec::new();
+    let mut masked = String::new();
+    let mut rest = line;
+    while let Some(open) = rest.find('`') {
+        masked.push_str(&rest[..open]);
+        let end = rest[open + 1..].find('`').map_or(rest.len(), |close| open + close + 2);
+        masked.push_str(&format!("\u{E000}{}\u{E001}", code.len()));
+        code.push(&rest[open..end]);
+        rest = &rest[end..];
     }
-    out
+    masked.push_str(rest);
+    let linked = LINK_OR_CODE.replace_all(&masked, |caps: &Captures| {
+        let Some(target) = caps.get(3) else {
+            let span = code[caps[4].parse::<usize>().unwrap_or_default()];
+            let inner = span.strip_prefix('`').and_then(|span| span.strip_suffix('`'));
+            return match inner.and_then(|inner| code_link(inner, links)) {
+                Some(href) => format!("[{span}]({href})"),
+                None => caps[0].to_string(),
+            };
+        };
+        match site_target(target.as_str(), links) {
+            Some(href) if href == target.as_str() => caps[0].to_string(),
+            Some(href) => format!("{}[{}]({href})", &caps[1], &caps[2]),
+            None => caps[2].to_string(),
+        }
+    });
+    CODE_MARK.replace_all(&linked, |caps: &Captures| code[caps[1].parse::<usize>().unwrap_or_default()].to_string()).into_owned()
 }
 
 /// The files of a topic's `01_learning/assets/`, by name.
@@ -521,8 +587,9 @@ fn subtopics<'a>(repo: &'a Repo, topic: &Topic) -> Vec<&'a TopicDir> {
 
 /// A topic's page: its title, the box study.js fills, its notes as a path,
 /// the planned notes not on the site yet, the topics inside it, then its
-/// README without its title.
-fn topic_page(repo: &Repo, topic: &TopicDir, notes: &[(&Note, &NoteMeta)]) -> String {
+/// README without its title. A planned note that is a draft links to its
+/// page on the draft preview, when the site has one.
+fn topic_page(repo: &Repo, topic: &TopicDir, notes: &[(&Note, &NoteMeta)], drafts: Option<Drafts>) -> String {
     let meta = &topic.meta;
     let mut page = format!("# {}\n\n", plain_text(&meta.title));
     page.push_str(&format!("<div class=\"kb-course\" data-unit=\"{}\"></div>\n\n", escape_html(&meta.id)));
@@ -532,17 +599,31 @@ fn topic_page(repo: &Repo, topic: &TopicDir, notes: &[(&Note, &NoteMeta)]) -> St
         page.push_str(&format!("<ol class=\"kb-path\">\n{nodes}</ol>\n\n"));
     }
     let stems: Vec<&str> = notes.iter().map(|(note, _)| note.stem.as_str()).collect();
-    let planned: Vec<&String> = meta.planned.iter().filter(|stem| !stems.contains(&stem.as_str())).collect();
+    // The planned notes not on the site, and with a draft preview every draft
+    // note too (a draft need not be listed as planned), in file order.
+    let mut planned: Vec<&str> = meta.planned.iter().map(String::as_str).filter(|stem| !stems.contains(stem)).collect();
+    for stem in drafts.map_or(&[][..], |drafts| drafts.stems) {
+        if !stems.contains(stem) && !planned.contains(stem) {
+            planned.push(*stem);
+        }
+    }
+    planned.sort_unstable();
     if !planned.is_empty() {
         let items: String = planned
             .iter()
             .map(|stem| {
                 let number: String = stem.chars().take_while(char::is_ascii_digit).collect();
-                format!(
-                    "<li><span class=\"kb-num\">{}</span><span class=\"kb-planned-title\">{}</span></li>\n",
-                    escape_html(&number),
-                    escape_html(&planned_title(stem))
-                )
+                // A note that has a file (a draft) has its own title.
+                let own = topic.notes.iter().find(|note| note.stem == *stem).and_then(|note| note.meta.as_ref());
+                let title = own.map_or_else(|| planned_title(stem), |meta| plain_text(&meta.title));
+                let (number, title) = (escape_html(&number), escape_html(&title));
+                match drafts.and_then(|drafts| drafts.page(stem, None)) {
+                    Some(href) => format!(
+                        "<li class=\"kb-draft\"><span class=\"kb-num\">{number}</span><a class=\"kb-planned-title\" href=\"{}\">{title}</a></li>\n",
+                        escape_html(&href)
+                    ),
+                    None => format!("<li><span class=\"kb-num\">{number}</span><span class=\"kb-planned-title\">{title}</span></li>\n"),
+                }
             })
             .collect();
         page.push_str(&format!("<ul class=\"kb-planned\">\n{items}</ul>\n\n"));
@@ -569,7 +650,7 @@ fn topic_page(repo: &Repo, topic: &TopicDir, notes: &[(&Note, &NoteMeta)]) -> St
         };
         let prefix = format!("{}/", repo::LEARNING_DIR);
         let assets = asset_names(repo, meta);
-        page.push_str(&site_body(body.trim(), &Links { prefix: &prefix, stems: &stems, assets: &assets }, false));
+        page.push_str(&site_body(body.trim(), &Links { prefix: &prefix, stems: &stems, assets: &assets, drafts }, false));
     }
     page
 }
@@ -774,7 +855,7 @@ fn glossary_page(repo: &Repo) -> String {
 
 /// The home page: what the site is, its main pages, counts, and the topics
 /// that have notes.
-fn home_page(repo: &Repo, title: &str) -> String {
+fn home_page(repo: &Repo, title: &str, drafts_url: Option<&str>) -> String {
     let notes: usize = repo.topics.iter().map(|topic| published(topic).len()).sum();
     // The notes' practice items and the glossary's cards, counted apart.
     let questions = questions_json(repo);
@@ -788,10 +869,12 @@ fn home_page(repo: &Repo, title: &str) -> String {
          what this device remembers.\n\n",
         plain_text(title)
     );
-    page.push_str(
+    // The draft notes are on the draft preview (behind a sign-in), not here.
+    let drafts = drafts_url.map_or(String::new(), |url| format!("<a href=\"{}/\">Draft notes</a>", escape_html(url)));
+    page.push_str(&format!(
         "<div class=\"kb-home-links\"><a href=\"practice/index.html\">Today's practice</a><a href=\"roadmap.html\">Roadmap</a>\
-         <a href=\"atlas.html\">Package atlas</a><a href=\"glossary.html\">Glossary</a></div>\n\n",
-    );
+         <a href=\"atlas.html\">Package atlas</a><a href=\"glossary.html\">Glossary</a>{drafts}</div>\n\n",
+    ));
     let stat = |count: usize, label: &str| format!("<div><b>{count}</b><span>{label}</span></div>");
     page.push_str(&format!(
         "<div class=\"kb-stats\">{}{}{}{}{}</div>\n",
@@ -872,20 +955,36 @@ fn menu(repo: &Repo, parent: &str, depth: usize, lines: &mut Vec<String>) {
 /// The mdBook sources, as (path inside src/, content): SUMMARY.md, the
 /// site's own pages, and per topic its page and its reviewed notes.
 pub fn sources(repo: &Repo, title: &str) -> Vec<(String, String)> {
+    sources_with(repo, title, None)
+}
+
+/// The mdBook sources, with links to the draft notes on the draft preview at
+/// `drafts_url` (the site without drafts; see [`drafts_url`]).
+pub fn sources_with(repo: &Repo, title: &str, drafts_url: Option<&str>) -> Vec<(String, String)> {
     let local = Local::new(repo);
     let mut files = Vec::new();
+    let mut any_drafts = false;
     for topic in &repo.topics {
         let notes = published(topic);
         let stems: Vec<&str> = notes.iter().map(|(note, _)| note.stem.as_str()).collect();
+        let draft_stems: Vec<&str> = topic
+            .notes
+            .iter()
+            .filter(|note| note.meta.as_ref().is_some_and(|meta| meta.status == NoteStatus::Draft))
+            .map(|note| note.stem.as_str())
+            .collect();
+        let base = drafts_url.map(|url| format!("{url}/{}", topic.meta.path));
+        let drafts = base.as_deref().filter(|_| !draft_stems.is_empty()).map(|base| Drafts { base, stems: &draft_stems });
+        any_drafts |= drafts.is_some();
         let assets = asset_names(repo, &topic.meta);
-        let links = Links { prefix: "", stems: &stems, assets: &assets };
+        let links = Links { prefix: "", stems: &stems, assets: &assets, drafts };
         for (note, meta) in &notes {
             files.push((format!("{}/{}.md", topic.meta.path, note.stem), note_page(&topic.meta, meta, &note.body, &links, &local)));
         }
-        files.push((format!("{}/{}", topic.meta.path, repo::README_FILE), topic_page(repo, topic, &notes)));
+        files.push((format!("{}/{}", topic.meta.path, repo::README_FILE), topic_page(repo, topic, &notes, drafts)));
     }
     files.push(("SUMMARY.md".into(), summary(repo)));
-    files.push(("README.md".into(), home_page(repo, title)));
+    files.push(("README.md".into(), home_page(repo, title, drafts_url.filter(|_| any_drafts))));
     files.push((format!("{ROADMAP_PAGE}.md"), roadmap_page(repo)));
     files.push((format!("{ATLAS_PAGE}.md"), atlas_page(repo)));
     files.push((format!("{GLOSSARY_PAGE}.md"), glossary_page(repo)));
@@ -1067,7 +1166,7 @@ pub fn write_sources(repo: &Repo, site: &Path) -> Result<usize, String> {
         .clone()
         .or_else(|| repo.roadmap.as_ref().map(|roadmap| roadmap.site.title.clone()))
         .unwrap_or_else(|| "Knowledge".into());
-    let files = sources(repo, &title);
+    let files = sources_with(repo, &title, drafts_url().as_deref());
     let images = assets(repo, &files);
     let mut problems = audit_sources(repo, &files);
     for (path, from) in &images {
@@ -1226,7 +1325,7 @@ mod tests {
     }
 
     fn links<'a>(prefix: &'a str, stems: &'a [&'a str], assets: &'a [String]) -> Links<'a> {
-        Links { prefix, stems, assets }
+        Links { prefix, stems, assets, drafts: None }
     }
 
     fn page<'a>(files: &'a [(String, String)], path: &str) -> &'a str {
@@ -1248,6 +1347,51 @@ mod tests {
         let readme = links("01_learning/", &["04_inverters"], &[]);
         assert_eq!(site_body("[n](01_learning/04_inverters.md)\n", &readme, false), "[n](04_inverters.md)\n");
         assert_eq!(site_body("[n](01_learning/05_draft.md)\n", &readme, false), "n\n");
+    }
+
+    #[test]
+    fn note_paths_in_code_become_links() {
+        let readme = links("01_learning/", &["04_inverters"], &[]);
+        assert_eq!(
+            site_body("| 04 | `01_learning/04_inverters.md` | `01_learning/05_planned.md` | `make all` |\n", &readme, false),
+            "| 04 | [`01_learning/04_inverters.md`](04_inverters.md) | `01_learning/05_planned.md` | `make all` |\n"
+        );
+        // Already a link's text, unclosed, or in a code block: left alone.
+        let body = "[`01_learning/04_inverters.md`](01_learning/04_inverters.md) and `01_learning/04_inverters.md\n\
+                    ```\n`01_learning/04_inverters.md`\n```\n";
+        assert_eq!(
+            site_body(body, &readme, false),
+            "[`01_learning/04_inverters.md`](04_inverters.md) and `01_learning/04_inverters.md\n```\n`01_learning/04_inverters.md`\n```\n"
+        );
+        // A draft note goes to its page on the draft preview.
+        let drafts = Drafts { base: "https://drafts.example.pages.dev/02_Software/T", stems: &["05_draft"] };
+        let readme = Links { drafts: Some(drafts), ..links("01_learning/", &["04_inverters"], &[]) };
+        assert_eq!(
+            site_body("`01_learning/05_draft.md` and [d](01_learning/05_draft.md#a)\n", &readme, false),
+            "[`01_learning/05_draft.md`](https://drafts.example.pages.dev/02_Software/T/05_draft.html) and \
+             [d](https://drafts.example.pages.dev/02_Software/T/05_draft.html#a)\n"
+        );
+    }
+
+    #[test]
+    fn a_site_with_a_draft_preview_links_its_drafts() {
+        let repo = fixture();
+        let files = sources_with(&repo, "Test", Some("https://drafts.example.pages.dev"));
+        assert!(audit_sources(&repo, &files).is_empty());
+        assert!(!files.iter().any(|(path, _)| path.ends_with("02_generated_file_lists.md")), "the draft stays off the site");
+        let topic = page(&files, "02_Software/05_Build-System/02_Make-CMake/README.md");
+        assert!(
+            topic.contains(
+                "<li class=\"kb-draft\"><span class=\"kb-num\">02</span><a class=\"kb-planned-title\" \
+             href=\"https://drafts.example.pages.dev/02_Software/05_Build-System/02_Make-CMake/02_generated_file_lists.html\">\
+             Generated file lists</a></li>"
+            ),
+            "{topic}"
+        );
+        assert!(page(&files, "README.md").contains("<a href=\"https://drafts.example.pages.dev/\">Draft notes</a></div>"));
+        // Without a preview, nothing points at one.
+        let files = sources(&repo, "Test");
+        assert!(!files.iter().any(|(_, text)| text.contains("drafts.example") || text.contains("kb-draft\"")));
     }
 
     #[test]
