@@ -36,8 +36,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Sensor types in an engine ECU | `01_learning/02_sensor_types_in_an_engine_ecu.md` | planned |
 
 ## In the Reference Package
-- Sensors are encapsulated in device-encapsulation packages (`AirSnsr`, `TDev`, `EGSDia` and others) on top of `IoSrv`.
-- Package pages: [AirSnsr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/), [TDev](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/), [IoSrv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/), [DELib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/)
+- Sensors are encapsulated in device-encapsulation packages (`NeoAirSnsr`, `NeoTDev`, `NeoEGSDia` and others) on top of `NeoIoSrv`.
+- Package pages: [NeoAirSnsr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/), [NeoTDev](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/), [NeoIoSrv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/), [NeoDELib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

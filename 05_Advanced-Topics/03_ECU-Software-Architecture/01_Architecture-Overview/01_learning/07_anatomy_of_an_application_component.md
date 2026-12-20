@@ -2,15 +2,15 @@
 id: ecu-architecture-overview-n-07-anatomy-of-an-application-component
 title: Anatomy of an application component
 kind: concept
-packages: [AirMod, ESC, EbOs, Rte, generated_intermediates, configuration_output]
+packages: [NeoAirMod, NeoESC, NeoOs, Rte, generated_intermediates, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "3.2, 7.2, 7.3, 8" }
     - { release: R19-11, document: SWS_RTE, section: "5.3.3, 5.3.6" }
   code:
-    - { package: AirMod, path: "AirMod/EGRClgLP_Mon", symbols: [EGRClgLP_Mon_Proc, EGRClgLP_Mon_Proc_Ini] }
-    - { package: ESC, path: "ESC/ESC_Stack" }
-    - { package: EbOs, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
+    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon", symbols: [NeoEGRClgLP_Mon_Proc, NeoEGRClgLP_Mon_Proc_Ini] }
+    - { package: NeoESC, path: "NeoESC/NeoESC_Stack" }
+    - { package: NeoOs, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
 status: reviewed
 ---
 
@@ -21,10 +21,10 @@ status: reviewed
 ### Cue Column
 - What are the parts of an AUTOSAR software component: type, ports, internal behaviour, runnables, implementation?
 - What are the two forms of application component in the reference package, and how common is each?
-- Which files make up a legacy function component such as `EGRClgLP_Mon`?
+- Which files make up a legacy function component such as `NeoEGRClgLP_Mon`?
 - What is a *process*, and where is it decided which task calls it?
 - How does a legacy component exchange data with others, without ports?
-- Which files make up an AUTOSAR-style component such as `esc_stack`, and which header does the RTE generate for it?
+- Which files make up an AUTOSAR-style component such as `neoesc_stack`, and which header does the RTE generate for it?
 
 ### Notes Section
 
@@ -61,70 +61,70 @@ Two forms of application component live side by side.
 
 ```mermaid
 flowchart LR
-  subgraph LEG["Legacy function component, e.g. EGRClgLP_Mon"]
-    L1["egrclglp_mon.c: processes _Proc_Ini, _Proc"]
+  subgraph LEG["Legacy function component, e.g. NeoEGRClgLP_Mon"]
+    L1["neoegrclglp_mon.c: processes _Proc_Ini, _Proc"]
     L2["_pub.h, _inf.h, _prot.h, _priv.h"]
-    L3["_pavast.xml: parameters, variables, messages"]
+    L3["_neoparvar.xml: parameters, variables, messages"]
     L4["_confdata.xml: configuration data"]
   end
-  subgraph SWC["AUTOSAR-style component, e.g. esc_stack"]
-    S1["esc_stack.c: runnables"]
-    S2["esc_stack_SWCD.arxml: type, ports, runnables, events"]
-    S3["esc_stack_EOC.arxml: execution order"]
-    S4["Rte_esc_stack.h, generated"]
+  subgraph SWC["AUTOSAR-style component, e.g. neoesc_stack"]
+    S1["neoesc_stack.c: runnables"]
+    S2["neoesc_stack_SWCD.arxml: type, ports, runnables, events"]
+    S3["neoesc_stack_EOC.arxml: execution order"]
+    S4["Rte_neoesc_stack.h, generated"]
   end
-  TS[".tisched schedule: process to task"] --> L1
+  TS[".neosched schedule: process to task"] --> L1
   RT["RTE generator"] --> S4
 ```
 *Legacy components are scheduled by a process list and exchange global messages; AUTOSAR-style components are described in ARXML and talk through the RTE.*
 
 | | Legacy function component | AUTOSAR-style component |
 |---|---|---|
-| How many in the application clusters | about 710 (`*_pavast.xml`) | 23 (`*_SWCD.arxml`) |
+| How many in the application clusters | about 710 (`*_neoparvar.xml`) | 23 (`*_SWCD.arxml`) |
 | Unit of execution | *Process*: a `void f(void)` function | Runnable entity |
-| Who decides the task | Schedule configuration `.tisched` | RTE configuration from the SWCD |
+| Who decides the task | Schedule configuration `.neosched` | RTE configuration from the SWCD |
 | Data exchange | Global *messages*, declared in generated `_msg.h` | Ports, through `Rte_<swc>.h` |
-| Description | `_pavast.xml` (MSR format) | `_SWCD.arxml` (AUTOSAR) |
-| Calibration data | In `_pavast.xml`, constants in generated `_dat.h` | In the SWCD, accessed through the RTE |
+| Description | `_neoparvar.xml` (MSR format) | `_SWCD.arxml` (AUTOSAR) |
+| Calibration data | In `_neoparvar.xml`, constants in generated `_dat.h` | In the SWCD, accessed through the RTE |
 
 ##### The legacy form
-`AirMod/EGRClgLP_Mon` (low-pressure EGR cooler monitoring) has eight files:
-- `egrclglp_mon.c` with three processes, declared in `egrclglp_mon_pub.h`:
-  `EGRClgLP_Mon_Proc_Ini` (initialisation, called in `OS_1Q1_IniEnd_Task`),
-  `EGRClgLP_Mon_Proc` (cyclic) and `EGRClgLP_Mon_DSMClear_Proc`, called in
-  `OS_DSM_Clear_Task` when the fault memory is cleared.
+`NeoAirMod/NeoEGRClgLP_Mon` (low-pressure EGR cooler monitoring) has eight files:
+- `neoegrclglp_mon.c` with three processes, declared in `neoegrclglp_mon_pub.h`:
+  `NeoEGRClgLP_Mon_Proc_Ini` (initialisation, called in `NeoTask_C1_Q1_IniEnd`),
+  `NeoEGRClgLP_Mon_Proc` (cyclic) and `NeoEGRClgLP_Mon_DSMClear_Proc`, called in
+  `NeoTask_DSM_Clear` when the fault memory is cleared.
 - Four headers by role: `_pub.h` exported prototypes, `_inf.h` the list of everything
   the component imports, `_prot.h` constants shared inside the component, `_priv.h`
-  static state and private functions; plus `egrclglp.h`, which re-exports `_pub.h`. See
+  static state and private functions; plus `neoegrclglp.h`, which re-exports `_pub.h`. See
   [08 Header suffix roles](08_header_suffix_roles.md).
-- `egrclglp_mon_pavast.xml` describes 29 variables and 23 calibration parameters with
+- `neoegrclglp_mon_neoparvar.xml` describes 29 variables and 23 calibration parameters with
   units, conversion methods, limits and axes, and which elements the component exports
   and imports.
-- `egrclglp_mon_confdata.xml` holds configuration items and rules evaluated at build
+- `neoegrclglp_mon_confdata.xml` holds configuration items and rules evaluated at build
   time.
 
-A process is scheduled by name. `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched` lists
+A process is scheduled by name. `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched` lists
 100 tasks, each with a task body of groups and processes — about 5,500 process entries
 in total. The scheduling extension turns this list into
-`_out/rba_OsArSchedExtn_Component_SWCD.arxml`, and the RTE generator writes the calls
-into the task files: `EGRClgLP_Mon_Proc()` appears in
-`_gen/swb/filegroup/src_files/rtegen/OS_0Q1_100ms_Task.c`. Details:
+`_neoout/neo_OsArSchedExtn_Component_SWCD.arxml`, and the RTE generator writes the calls
+into the task files: `NeoEGRClgLP_Mon_Proc()` appears in
+`_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c`. Details:
 [10 RTE and Legacy Processes](../../10_RTE-and-Legacy-Processes/).
 
 ##### The AUTOSAR form
-`ESC/ESC_Stack` (part of engine-synchronous control) is described by
-`esc_stack_SWCD.arxml`: one application component type `esc_stack` with 19 runnables,
+`NeoESC/NeoESC_Stack` (part of engine-synchronous control) is described by
+`neoesc_stack_SWCD.arxml`: one application component type `neoesc_stack` with 19 runnables,
 24 required and 15 provided ports, and init, operation-invoked and external-trigger
-events. `esc_stack_EOC.arxml` adds execution-order constraints between its events. The
-C code includes `Rte_esc_stack.h`, which the RTE generator writes into
-`_gen/swb/filegroup/includes/rtegen` together with `Rte_esc_stack_Type.h`.
+events. `neoesc_stack_EOC.arxml` adds execution-order constraints between its events. The
+C code includes `Rte_neoesc_stack.h`, which the RTE generator writes into
+`_neogen/neobuild/filegroup/includes/rtegen` together with `Rte_neoesc_stack_Type.h`.
 
 > [!NOTE]
 > The build generates 1,168 `Rte_<swc>_Type.h` headers — far more than the 23
 > hand-written application SWCDs. The main reason: the scheduling extension describes every
 > legacy component as an application component type in
-> `_out/rba_OsArSchedExtn_Component_SWCD.arxml` (1,078 types, its processes as runnables),
-> so `EGRClgLP_Mon` gets `Rte_EGRClgLP_Mon.h` and `Rte_EGRClgLP_Mon_Type.h` too. The
+> `_neoout/neo_OsArSchedExtn_Component_SWCD.arxml` (1,078 types, its processes as runnables),
+> so `NeoEGRClgLP_Mon` gets `Rte_NeoEGRClgLP_Mon.h` and `Rte_NeoEGRClgLP_Mon_Type.h` too. The
 > generated task wraps each process call in RTE runnable start and return hooks. Details in
 > [10 RTE and Legacy Processes](../../10_RTE-and-Legacy-Processes/).
 
@@ -132,9 +132,9 @@ C code includes `Rte_esc_stack.h`, which the RTE generator writes into
 
 ```mermaid
 sequenceDiagram
-  participant OS as EbOs: task OS_0Q1_100ms_Task
-  participant P as EGRClgLP_Mon_Proc
-  participant M as Messages, declared in egrclglp_msg.h
+  participant OS as NeoOs: task NeoTask_C0_Q1_100ms
+  participant P as NeoEGRClgLP_Mon_Proc
+  participant M as Messages, declared in neoegrclglp_msg.h
   participant D as Fault management
   OS->>P: call in the task body every 100 ms
   P->>M: read modelled and measured temperatures
@@ -144,13 +144,13 @@ sequenceDiagram
 ```
 *One cycle of a legacy process; its C code includes no RTE header and sees only the task that calls it and the globals it reads and writes.*
 
-The task body generated for `OS_0Q1_100ms_Task` calls `EGRClgLP_Mon_Proc()` among many
+The task body generated for `NeoTask_C0_Q1_100ms` calls `NeoEGRClgLP_Mon_Proc()` among many
 others. The process reads its inputs from global messages whose extern declarations come
-from `egrclglp_msg.h` (written by `data.data` into `includes/mcop`), uses calibration
-constants whose dimensions come from `egrclglp_mon_dat.h` (also from the `data` stage), and reports
+from `neoegrclglp_msg.h` (written by `data.data` into `includes/neomsgcp`), uses calibration
+constants whose dimensions come from `neoegrclglp_mon_dat.h` (also from the `data` stage), and reports
 its monitoring result to fault management. Nothing in the C file says *when* it runs:
-that lives only in the `.tisched` schedule. The task runs on core 0: in
-`Conf/EbOs/Os/Os_EcucValues.arxml` it belongs to the OS application `OsApp_0_Q_1`, whose
+that lives only in the `.neosched` schedule. The task runs on core 0: in
+`NeoConf/NeoOs/Os/Os_EcucValues.arxml` it belongs to the OS application `NeoApp_0_Q_1`, whose
 core reference is core definition 0. The 100 ms raster is read from the task name (to
 verify in [09 OS and Scheduling](../../09_OS-and-Scheduling/)).
 

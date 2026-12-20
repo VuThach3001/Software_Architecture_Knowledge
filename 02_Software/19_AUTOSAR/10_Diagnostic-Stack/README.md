@@ -44,8 +44,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 05 | Default error tracer | `01_learning/05_default_error_tracer.md` | planned |
 
 ## In the Reference Package
-- `ComDia` (Dcm), `DSMBas` (fault manager with Dem/FiM adapter and Det), `DiaBas` (OBD services).
-- Package pages: [ComDia](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [DSMBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [DiaBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- `NeoComDia` (Dcm), `NeoDSMBas` (fault manager with Dem/FiM adapter and Det), `NeoDiaBas` (OBD services).
+- Package pages: [NeoComDia](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoDSMBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoDiaBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

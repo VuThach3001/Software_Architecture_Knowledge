@@ -59,7 +59,7 @@ prompt = "Describe what `exectarget.hexmod` produces and how the two output hex 
 model_answer = """
 It merges ten Intel HEX inputs (the project hex copied from the linker hex, the common-base block, the HSM
 firmware, seven boot-control pieces) over 28 copy ranges, fills the gaps, links 14 blocks into an info block chain
-with compatibility entries and writes each block's checksum. The result is `_bin/swb/<project>.hex` (16.5 MB of
+with compatibility entries and writes each block's checksum. The result is `_bin/neobuild/<project>.hex` (16.5 MB of
 data). The cleaned variant in `filegroup/results` is identical except one 16 KiB block blanked and its header and
 trailer fields re-computed; the removed content is kept as `_cleaned_otp.hex`.
 """
@@ -84,7 +84,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Build switch that selects the hex treatment"
-back = "`HEX_TREATMENT = merge_and_clean` in `TOOLCONF/MakeWare/swbuild_config.xml`; the hex tool's XML configurations are generated from `*.XT` templates into `_gen/swb/module/hexmod`."
+back = "`HEX_TREATMENT = merge_and_clean` in `NeoTOOLCONF/NeoMake/swbuild_config.xml`; the hex tool's XML configurations are generated from `*.XT` templates into `_neogen/neobuild/module/hexmod`."
 
 [[item]]
 id = "ecu-post-build-q-0049"

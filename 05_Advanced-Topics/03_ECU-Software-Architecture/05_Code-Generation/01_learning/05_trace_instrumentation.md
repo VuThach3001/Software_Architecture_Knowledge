@@ -2,19 +2,19 @@
 id: ecu-code-generation-n-05-trace-instrumentation
 title: "Trace instrumentation: VFB hooks and the timing tracer's generated configuration"
 kind: flow
-packages: [EbOs, Rte, Conf, generated_intermediates, logs]
+packages: [NeoOs, Rte, NeoConf, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "5.3.7, 5.11" }
     - { release: R19-11, document: SWS_ClassicPlatformARTI, section: "1" }
   code:
-    - { package: EbOs, path: "EbOs/rba_SwTrace", symbols: [T1_projGen.pl, T1_RtaOs.pm] }
-    - { package: EbOs, path: "EbOs/rba_OsMeasmt", symbols: [rba_OsMeasmt_PostProcess.pl, rba_OsMeasmt_T1PostProcess.pl] }
-    - { package: Conf, path: "Conf/EbOs/rba_SwTrace", symbols: [T1_UserCfg.inv, T1_OsCfg.inv, T1_Cfg_CAN.inv] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/swtrace", symbols: [T1_config.h, T1_bid.h] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/swtrace/T1_configGen.c" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rtegen/Rte_Hook.h" }
-    - { package: logs, path: "_log/swb/module/corepost/swtrace/rba_OsMeasmt_PostProcess.log" }
+    - { package: NeoOs, path: "NeoOs/neo_SwTrace", symbols: [T1_projGen.pl, T1_RtaOs.pm] }
+    - { package: NeoOs, path: "NeoOs/neo_OsMeasmt", symbols: [neo_OsMeasmt_PostProcess.pl, neo_OsMeasmt_T1PostProcess.pl] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_SwTrace", symbols: [T1_UserCfg.inv, T1_OsCfg.inv, T1_Cfg_CAN.inv] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/swtrace", symbols: [T1_config.h, T1_bid.h] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/swtrace/T1_configGen.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_Hook.h" }
+    - { package: logs, path: "_neolog/neobuild/module/corepost/swtrace/neo_OsMeasmt_PostProcess.log" }
 status: reviewed
 ---
 
@@ -71,14 +71,14 @@ use these points, keep a ring buffer per core, and let a PC tool read the buffer
 
 ```mermaid
 flowchart LR
-    INV["Conf/EbOs/rba_SwTrace<br/>T1_UserCfg.inv · T1_OsCfg.inv · T1_Cfg_CAN.inv"] --> PG
+    INV["NeoConf/NeoOs/neo_SwTrace<br/>T1_UserCfg.inv · T1_OsCfg.inv · T1_Cfg_CAN.inv"] --> PG
     SL["script list<br/>T1_projGen.pl · T1_RtaOs.pm · T1PostProcess.pl"] --> PG
-    PG["corepost.swtrace<br/>rba_OsMeasmt_PostProcess.pl, 4 s"] --> H["includes/swtrace<br/>T1_config.h · T1_bid.h"]
+    PG["corepost.swtrace<br/>neo_OsMeasmt_PostProcess.pl, 4 s"] --> H["includes/swtrace<br/>T1_config.h · T1_bid.h"]
     PG --> C["src_files/swtrace<br/>T1_configGen.c"]
     PG --> P["module/corepost/swtrace<br/>T1_project.t1p"]
     H --> CC["build.compile"]
     C --> CC
-    LIB["6 prebuilt T1 libraries<br/>from EbOs, per device and compiler"] --> LK["link"]
+    LIB["6 prebuilt T1 libraries<br/>from NeoOs, per device and compiler"] --> LK["link"]
     CC --> LK
     P --> PCT["T1 PC tool"]
     classDef os fill:#e0e0e0,stroke:#333
@@ -102,39 +102,39 @@ single task body.
 
 ##### 2. The timing tracer: `corepost.swtrace`
 The active instrumentation is the GLIWA T1 timing tracer, integrated through the packages
-`EbOs/rba_SwTrace` (the target integration) and `EbOs/rba_OsMeasmt` (the OS callbacks and
+`NeoOs/neo_SwTrace` (the target integration) and `NeoOs/neo_OsMeasmt` (the OS callbacks and
 the post-process). Its configuration is generated in the build action `corepost.swtrace`,
 which took 4 s, right after the OS generator.
 
-The action calls `EbOs/rba_OsMeasmt/rba_OsMeasmt_PostProcess.pl` with an options file
+The action calls `NeoOs/neo_OsMeasmt/neo_OsMeasmt_PostProcess.pl` with an options file
 that names two lists:
 
-- a **script list**, `_gen/swb/filegroup/src_lists/swtrace_script_files.lst`:
-  `rba_OsMeasmt_T1PostProcess.pl`, the project generator `EbOs/rba_SwTrace/T1_projGen.pl`
+- a **script list**, `_neogen/neobuild/filegroup/src_lists/swtrace_script_files.lst`:
+  `neo_OsMeasmt_T1PostProcess.pl`, the project generator `NeoOs/neo_SwTrace/T1_projGen.pl`
   and its OS adapter module `T1_RtaOs.pm` (for RTA-OS);
 - an **inventory list**, `swtrace_inv_files.lst`: three hand-maintained files in
-  `Conf/EbOs/rba_SwTrace`: user settings (`T1_UserCfg.inv`), OS settings (`T1_OsCfg.inv`)
+  `NeoConf/NeoOs/neo_SwTrace`: user settings (`T1_UserCfg.inv`), OS settings (`T1_OsCfg.inv`)
   and the communication settings for the CAN link to the PC tool (`T1_Cfg_CAN.inv`).
 
 | Output | Size | Content (own words) | Consumer |
 |---|---|---|---|
 | `includes/swtrace/T1_config.h` | 44 KB | Sizing per core: 6 cores, a trace buffer of 1,000 entries per core, stopwatch counts, timer properties, and about 150 `T1_OS_…` macros tied to the OS objects (exact role to verify) | Tracer code and OS callbacks |
 | `includes/swtrace/T1_bid.h` | 2 KB | A build id that changes with every build | Tracer code; compared by the PC tool |
-| `src_files/swtrace/T1_configGen.c` | 159 KB | Per-core data: trace buffer, task data and stack, stopwatch configuration, result and name buffers (six of each) | Compile, EbOs group |
+| `src_files/swtrace/T1_configGen.c` | 159 KB | Per-core data: trace buffer, task data and stack, stopwatch configuration, result and name buffers (six of each) | Compile, NeoOs group |
 | `module/corepost/swtrace/T1_project.t1p` | 0.9 MB | The PC tool's project: names, ids and the build id; also records where the ELF will be for symbol look-up | Only the PC tool |
 
-The post-process log, `_log/swb/module/corepost/swtrace/rba_OsMeasmt_PostProcess.log`,
+The post-process log, `_neolog/neobuild/module/corepost/swtrace/neo_OsMeasmt_PostProcess.log`,
 only lists the generated files; the actual steps ("patching build id header", "reading and
 writing the T1 project file") are printed into `build.log`.
 
 ##### How it reaches the image
-- `T1_configGen.c` is one of the 23 entries of the EbOs compile group
-  (`_gen/swb/filegroup/compiler/src_lists/_ebos_c_compilegroup.lst`), the only file from
-  `_gen` in that group (four others are configuration output from `_out`).
+- `T1_configGen.c` is one of the 23 entries of the NeoOs compile group
+  (`_neogen/neobuild/filegroup/compiler/src_lists/_neoos_c_compilegroup.lst`), the only file from
+  `_neogen` in that group (four others are configuration output from `_neoout`).
 - `includes/swtrace` is the last folder of the include path.
 - The tracer's core is not compiled at all: six prebuilt archives (`libt1base.a`,
   `libt1cont.a`, `libt1delay.a`, `libt1flex.a`, `libt1mod.a`, `libt1scope.a`) from
-  a device- and compiler-specific folder `EbOs/rba_SwTrace<Device>` are in the project's link library list.
+  a device- and compiler-specific folder `NeoOs/neo_SwTrace<Device>` are in the project's link library list.
 
 > [!TIP]
 > When the PC tool refuses to connect or shows nonsense names, compare the build id in
@@ -146,7 +146,7 @@ writing the T1 project file") are printed into `build.log`.
 on core 2.
 
 1. The function is bracketed with the tracer's stopwatch start and stop macros (from the
-   tracer's interface header in `Conf/EbOs/rba_SwTrace`).
+   tracer's interface header in `NeoConf/NeoOs/neo_SwTrace`).
 2. The number of user stopwatches per core is a setting of the inventory files (most likely
    `T1_UserCfg.inv`, to verify); if all are used, it is raised there, not in a generated file.
 3. The next build's `corepost.swtrace` writes the new count into `T1_config.h`, sizes the
@@ -156,7 +156,7 @@ on core 2.
    shows the stopwatch by name.
 
 The sequence shows the pattern of the whole topic: edit the inventory, let the generator
-write C, never edit `_gen`.
+write C, never edit `_neogen`.
 
 #### 4. Elsewhere
 
@@ -173,7 +173,7 @@ debug hardware and bandwidth; software tracers like T1 run in the field.
 **Related**
 - [Runtime and stack measurement](../../09_OS-and-Scheduling/01_learning/14_runtime_and_stack_measurement.md) — what the OS callbacks feed
 - [OS generation](04_os_generation.md) · [RTE generator run](02_rte_generator_run.md)
-- [EbOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)
+- [NeoOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md)
 - General: [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
 
 ### Summary Section

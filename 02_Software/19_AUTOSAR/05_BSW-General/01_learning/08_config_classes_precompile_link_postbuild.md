@@ -2,16 +2,16 @@
 id: ar-bsw-general-n-08-config-classes-precompile-link-postbuild
 title: Configuration classes - pre-compile, link time, post-build
 kind: concept
-packages: [configuration_output, CanStack, generated_intermediates]
+packages: [configuration_output, NeoCanStack, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1.6.2, 5.1.6.3, 7.1.5, 8.3.2, 10.1.5, 10.2.3, 10.2.4, 10.2.5, 10.2.6" }
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "9000a, 9000b, 9000e, y000h, y000m, y000n, axcvb" }
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.1.1.22, 5.1.1.23, 5.1.1.26" }
   code:
-    - { package: configuration_output, path: "_out", symbols: [CanIf_Cfg.h, CANIF_CONFIGURATION_VARIANT, CanIf_PBcfg.c, EcuM_PBcfg.c, EcuM_Lcfg.c, E2EXf_Lcfg.c] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED] }
-    - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Init.c] }
+    - { package: configuration_output, path: "_neoout", symbols: [CanIf_Cfg.h, CANIF_CONFIGURATION_VARIANT, CanIf_PBcfg.c, EcuM_PBcfg.c, EcuM_Lcfg.c, E2EXf_Lcfg.c] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED] }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [CanIf_Init.c] }
 status: reviewed
 ---
 
@@ -112,16 +112,16 @@ y000m): those state which classes a module implementation allows for its paramet
 > variant switch and whether `<Mip>_Init` actually uses its pointer (CanIf below).
 
 #### 2. In the Reference Package
-- `_out` holds 194 `*_Cfg.h`, 105 `*_Cfg.c`, 72 `*_PBcfg.c`, 58 `*_PBcfg.h` and only three
+- `_neoout` holds 194 `*_Cfg.h`, 105 `*_Cfg.c`, 72 `*_PBcfg.c`, 58 `*_PBcfg.h` and only three
   `*_Lcfg.c` (`EcuM_Lcfg.c`, `E2EXf_Lcfg.c` and one gateway router) — link time is as rare as
   the theory predicts.
-- CanIf has a `_out/CanIf_PBcfg.c` with its `CanIf_Config` structure, but it is configured as
-  pre-compile: `CANIF_CONFIGURATION_VARIANT` is `CANIF_CFG_VAR_PC` in `_out/CanIf_Cfg.h`, so
+- CanIf has a `_neoout/CanIf_PBcfg.c` with its `CanIf_Config` structure, but it is configured as
+  pre-compile: `CANIF_CONFIGURATION_VARIANT` is `CANIF_CFG_VAR_PC` in `_neoout/CanIf_Cfg.h`, so
   `CanIf_Init` ignores its parameter and uses `&CanIf_Config`, and EcuM's table passes
   `NULL_PTR` for CanIf (note 05). The structure sits in `CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED`;
   `CanIf_MemMap.h` also offers `..._CONFIG_DATA_POSTBUILD_*` keywords, but no CanIf source uses
-  them. Its optional features are pre-compile switches in `_out/CanIf_Cfg.h`.
-- There is one EcuM configuration set: the array of sets in `_out/EcuM_PBcfg.c` has a single
+  them. Its optional features are pre-compile switches in `_neoout/CanIf_Cfg.h`.
+- There is one EcuM configuration set: the array of sets in `_neoout/EcuM_PBcfg.c` has a single
   entry (`ECUM_NO_OF_ECUMCONFIGSETS` is 1). Hardware and vehicle variants are handled
   elsewhere — see the planned note
   [Device variants](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/14_Multicore-and-Variants/01_learning/06_device_variants.md).

@@ -12,25 +12,25 @@ One package page per package of the Air System cluster: purpose, position, folde
 - 🔗 Links:
 
 ## Key Concepts
-- AirMod — Physical model of the air path: masses, pressures and temperatures in intake and exhaust manifolds.
-- BstCtl — Closed-loop control of boost pressure through the turbocharger actuator.
-- BstSet — Computes the boost-pressure setpoint from operating point and limits.
+- NeoAirMod — Physical model of the air path: masses, pressures and temperatures in intake and exhaust manifolds.
+- NeoBstCtl — Closed-loop control of boost pressure through the turbocharger actuator.
+- NeoBstSet — Computes the boost-pressure setpoint from operating point and limits.
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | AirMod | `01_learning/01_AirMod.md` | planned |
-| 02 | BstCtl | `01_learning/02_BstCtl.md` | planned |
-| 03 | BstSet | `01_learning/03_BstSet.md` | planned |
+| 01 | NeoAirMod | `01_learning/01_NeoAirMod.md` | planned |
+| 02 | NeoBstCtl | `01_learning/02_NeoBstCtl.md` | planned |
+| 03 | NeoBstSet | `01_learning/03_NeoBstSet.md` | planned |
 
 ## In the Reference Package
 - Layer: application.
-- `AirMod`: 11 module folders; 5 c, 14 h, 21 xml.
-- `BstCtl`: 6 module folders; 3 c, 9 h, 12 xml.
-- `BstSet`: 2 module folders; 2 h, 3 xml.
-- Package pages: [AirMod](./), [BstCtl](./), [BstSet](./)
+- `NeoAirMod`: 11 module folders; 5 c, 14 h, 21 xml.
+- `NeoBstCtl`: 6 module folders; 3 c, 9 h, 12 xml.
+- `NeoBstSet`: 2 module folders; 2 h, 3 xml.
+- Package pages: [NeoAirMod](./), [NeoBstCtl](./), [NeoBstSet](./)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

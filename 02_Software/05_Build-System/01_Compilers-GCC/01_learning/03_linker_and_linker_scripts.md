@@ -2,14 +2,14 @@
 id: compilers-gcc-n-03-linker-and-linker-scripts
 title: Linker and linker scripts
 kind: concept
-packages: [BswLib, Conf, generated_intermediates]
+packages: [NeoBswLib, NeoConf, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_MemoryMapping, section: "7.1, 7.2.1, 7.2.1.3" }
     - { release: R19-11, document: TR_Methodology, section: "2.7.8" }
   code:
-    - { package: Conf, path: "Conf/BswLib/rba_MemLay" }
-    - { package: generated_intermediates, path: "_gen/swb/module/build" }
+    - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build" }
 status: reviewed
 ---
 
@@ -89,8 +89,8 @@ sequenceDiagram
 #### 2. In the Reference Package
 The linker files are **generated**: `build.link.linkerpreproc` runs the C preprocessor
 twice over inventories that include the memory-layout configuration headers.
-`Conf/BswLib/rba_MemLay/group.inv` becomes `rel_linker_cmd.lcf` for the relocatable link,
-and `locate.inv` becomes `_gen/swb/module/build/prj_linker_cmd.lcf` for the absolute link
+`NeoConf/NeoBswLib/neo_MemLay/group.inv` becomes `rel_linker_cmd.lcf` for the relocatable link,
+and `locate.inv` becomes `_neogen/neobuild/module/build/prj_linker_cmd.lcf` for the absolute link
 (about 106,000 lines, but only about 2,750 of them with text; Green Hills syntax with `MEMORY`, `DEFAULTS` and `SECTIONS` blocks). It declares 47 memory
 regions — application flash blocks, data-set flash blocks, overlay RAM for calibration,
 cluster RAM, tightly coupled memory per core, system RAM, a flash configuration area and a
@@ -104,7 +104,7 @@ object is a member of `_prj_link_archive.a`, listed with the OS archives in
 `obj_linker_cmd_ghs_mode.lcf`), a step that redirects variable references in that
 relocatable ELF to their message copies (the Green Hills tool `gvared`, driven by a
 generated list of references), then the absolute link with the full linker file. Both links
-pass `-u rba_Main_Core0`, which marks core 0's start function as undefined from the outset
+pass `-u neo_Main_Core0`, which marks core 0's start function as undefined from the outset
 so that the archive member defining it is pulled in. Details:
 [Compiler and Linker](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/README.md)
 and [Build stages in order](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md).

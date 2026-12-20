@@ -2,15 +2,15 @@
 id: ecu-startup-and-shutdown-n-08-starting-the-os
 title: Starting the OS
 kind: flow
-packages: [EbOs, ESM, Conf, BswLib]
+packages: [NeoOs, NeoESM, NeoConf, NeoBswLib]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.9.4, 7.9.15, 7.9.31, 7.12, 8.4.25" }
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3, 7.3.2, 8.3.2.3" }
   code:
-    - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_Prv_StartOS, EcuM_StartupTwo] }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c", symbols: [StartupHook] }
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml" }
+    - { package: NeoESM, path: "NeoESM/EcuM", symbols: [EcuM_Prv_StartOS, EcuM_StartupTwo] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
 status: reviewed
 ---
 
@@ -65,7 +65,7 @@ OS concepts are in `09_OS-and-Scheduling` and in `02_Software/19_AUTOSAR/07_Mode
 sequenceDiagram
   autonumber
   participant HW as Reset and boot chain
-  participant M as rba_Main_Core0
+  participant M as neo_Main_Core0
   participant E as EcuM (core 0)
   participant S as Cores 1..5
   participant OS as OS (RTA-OS)
@@ -76,12 +76,12 @@ sequenceDiagram
   E->>S: StartCore for each slave
   E->>E: DriverInitOne (core 0 list)
   S->>S: DriverInitOne (own lists)
-  E->>OS: StartOS(OS_POWERTRAIN_OPERATION)
+  E->>OS: StartOS(NEO_POWERTRAIN_OPERATION)
   S->>OS: StartOS on every core
   OS->>OS: sync 1, then StartupHook
   OS->>E: EcuM_StartupTwo from StartupHook
   OS->>OS: OS-application startup hooks, sync 2
-  OS->>T: autostart OS_1Q1_Ini_Task
+  OS->>T: autostart NeoTask_C1_Q1_Ini
   T->>T: init task chain, then cyclic rasters
 ```
 *Power-on to the first task: everything before step 7 runs without the OS; `EcuM_StartupTwo` runs inside the start-up hook, before any task.*
@@ -90,60 +90,60 @@ sequenceDiagram
 *The same path as an animation: steps 7 to 9 are this note.*
 
 ##### `StartOS` and the application modes
-The OS is RTA-OS from the `EbOs` package (see the [EbOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)).
+The OS is RTA-OS from the `NeoOs` package (see the [NeoOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md)).
 `EcuM_Prv_StartOS` calls `StartOS` with the default application mode from the EcuM
-post-build data (`_out/EcuM_PBcfg.c`): `OS_POWERTRAIN_OPERATION`. The OS configuration
-`Conf/EbOs/Os/Os_EcucValues.arxml` defines three modes:
+post-build data (`_neoout/EcuM_PBcfg.c`): `NEO_POWERTRAIN_OPERATION`. The OS configuration
+`NeoConf/NeoOs/Os/Os_EcucValues.arxml` defines three modes:
 
 | Application mode | Autostart task | Use |
 |---|---|---|
-| `OS_POWERTRAIN_OPERATION` | `OS_1Q1_Ini_Task` | Normal operation (default) |
-| `OS_CALIBRATION_WAKEUP` | `OS_0Q1_CalWup_Ini_Task` | Calibration wake-up, started by `rba_CalWup` (use with the ECU woken by the tool: to verify) |
+| `NEO_POWERTRAIN_OPERATION` | `NeoTask_C1_Q1_Ini` | Normal operation (default) |
+| `NEO_CALIBRATION_WAKEUP` | `NeoTask_C0_Q1_CalWup_Ini` | Calibration wake-up, started by `neo_CalWup` (use with the ECU woken by the tool: to verify) |
 | `OSDEFAULTAPPMODE` | — | Required by the standard |
 
 The EcuM hook to choose another mode is `EcuM_SwitchOsAppMode`, called just before
 `StartOS`; in this project it is an empty stub. The calibration wake-up mode is entered
-elsewhere: `rba_CalWup_StartOS` (`Conf/CalSup/rba_CalWup/rba_CalWup_Cfg_Cbk.h`) calls the
-OS core gate itself (when so configured) and then `StartOS(OS_CALIBRATION_WAKEUP)`.
+elsewhere: `neo_CalWup_StartOS` (`NeoConf/NeoCalSup/neo_CalWup/neo_CalWup_Cfg_Cbk.h`) calls the
+OS core gate itself (when so configured) and then `StartOS(NEO_CALIBRATION_WAKEUP)`.
 
 ##### Where `EcuM_StartupTwo` runs
-`Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c` defines the global `StartupHook` with
+`NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` defines the global `StartupHook` with
 a single call: `EcuM_StartupTwo()`. The per-OS-application start-up hooks
-(`StartupHook_OsApp_<core>_<class>_1`) are empty. So StartPostOS runs inside the OS
+(`StartupHook_NeoApp_<core>_<class>_1`) are empty. So StartPostOS runs inside the OS
 start-up, after the first synchronisation and before scheduling. This deviates from the
 standard (which wants an autostarted task) but has one clear advantage: BswM and the
 schedule manager are initialised on every core before *any* task can run (note 09).
 
 > [!NOTE]
-> OS objects are named by core and class: `OsApp_0_Q_1`, `OsApp_0_C_1`, … one QM and one
+> OS objects are named by core and class: `NeoApp_0_Q_1`, `NeoApp_0_C_1`, … one QM and one
 > safety-class application per core (`C` on cores 0–3, `A` on cores 4–5); task names
-> such as `OS_1Q1_Ini_Task` follow the same scheme (core 1, QM application). The letters
+> such as `NeoTask_C1_Q1_Ini` follow the same scheme (core 1, QM application). The letters
 > likely mean the ASIL of the partition (to verify).
 
 ##### The first task and the init chain
-`OS_1Q1_Ini_Task` is the only autostart task in normal mode. Its type is an *init* task
+`NeoTask_C1_Q1_Ini` is the only autostart task in normal mode. Its type is an *init* task
 and it carries 666 processes (functions configured into it; counts from
-`_out/rba_OsArSchedExtn_TISched_Reduced.txt`). It runs the application's
+`_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`). It runs the application's
 init processes and then activates the next task, forming a chain across cores:
 
 ```mermaid
 flowchart LR
-  A["OS_1Q1_Ini_Task (666)"] --> B["OS_0Q1_Ini_Task (4)"]
-  B --> C["OS_2Q1_Ini_Task (2)"]
-  C --> D["OS_0C1_Ini_Task"]
-  D --> E["OS_5Q1_Ini_Task"]
-  E --> F["OS_1Q1_IniEnd_Task (670)"]
-  F --> G["OS_0C1_IniEnd_Task"]
+  A["NeoTask_C1_Q1_Ini (666)"] --> B["NeoTask_C0_Q1_Ini (4)"]
+  B --> C["NeoTask_C2_Q1_Ini (2)"]
+  C --> D["NeoTask_C0_C1_Ini"]
+  D --> E["NeoTask_C5_Q1_Ini"]
+  E --> F["NeoTask_C1_Q1_IniEnd (670)"]
+  F --> G["NeoTask_C0_C1_IniEnd"]
   G --> H["Cyclic rasters start"]
   classDef os fill:#e0e0e0
   class A,B,C,D,E,F,G,H os
 ```
 *Init work is chained task by task (process counts in brackets; the two unmarked tasks run only events), so only one init step is active at a time and the cyclic rasters start only after the chain ends.*
 
-An engine-synchronous init task (`OS_SyncIni_Task`, 41 processes) follows its own chain.
+An engine-synchronous init task (`NeoTask_SyncIni`, 41 processes) follows its own chain.
 
 ##### Starting the rasters without a load peak
-`rba_OsShell_LastIniTaskProc` runs as an event of `OS_5Q1_Ini_Task`, the last `Ini` task
+`neo_OsShell_LastIniTaskProc` runs as an event of `NeoTask_C5_Q1_Ini`, the last `Ini` task
 of the chain, and sets the start counters of the slow rasters so they do not all fire in
 the same 10 ms slot: 1 for the 20 ms and 50 ms rasters, 2 for 40 ms and 100 ms, 4 for
 200 ms and 8 for 1000 ms. The idle hook `Os_Cbk_Idle` returns `FALSE`, so an idle core simply loops in the
@@ -161,13 +161,13 @@ without the OS.
 | Item | AUTOSAR standard | Reference package |
 |---|---|---|
 | `EcuM_StartupTwo` caller | First call of an autostart task | Global `StartupHook` |
-| Default app mode | `OSDEFAULTAPPMODE` | `OS_POWERTRAIN_OPERATION` |
+| Default app mode | `OSDEFAULTAPPMODE` | `NEO_POWERTRAIN_OPERATION` |
 | First task | Any autostart task | One init task, then a chain across cores |
 | Raster start | Alarm offsets in the configuration | Offsets set at the end of the init chain |
 | FreeRTOS (comparison) | — | `vTaskStartScheduler()`, no modes; init done before or in a first task |
 
 **Related**
-- [OS and scheduling](../../09_OS-and-Scheduling/README.md), [EbOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)
+- [OS and scheduling](../../09_OS-and-Scheduling/README.md), [NeoOs atlas page](../../18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md)
 - [07 State manager init lists](07_state_manager_init_lists.md), [09 Startup two and mode manager](09_startup_two_and_mode_manager.md)
 - [AUTOSAR mode management (general)](../../../../02_Software/19_AUTOSAR/07_Mode-Management/README.md)
 

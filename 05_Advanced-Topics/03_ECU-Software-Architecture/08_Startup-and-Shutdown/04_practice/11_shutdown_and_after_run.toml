@@ -19,7 +19,7 @@ part = 2
 prompt = "Where does `EcuM_OnGoOffTwo` run in the reference package?"
 options = ["After `ShutdownOS`, from the ShutdownHook", "In the idle hook of every core", "Directly from the OS shell on core 0", "In the 10 ms task during DRIVE"]
 answer = 2
-explanation = "The OS is never shut down; `rba_OsShell_switch2ShutdownExit` starts the shutdown schedule table and then calls EcuM_OnGoOffTwo and EcuM_AL_SwitchOff directly."
+explanation = "The OS is never shut down; `neo_OsShell_switch2ShutdownExit` starts the shutdown schedule table and then calls EcuM_OnGoOffTwo and EcuM_AL_SwitchOff directly."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0083"
@@ -27,16 +27,16 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "How does the ECU finally switch off after `EcuM_AL_SwitchOff` opens the main relay?"
-options = ["`Mcu_PerformReset` is called", "The OS calls ShutdownAllCores", "It enters a low-power sleep mode", "`rba_SyC_PowerOff` loops until the supply fails"]
+options = ["`Mcu_PerformReset` is called", "The OS calls ShutdownAllCores", "It enters a low-power sleep mode", "`neo_SyC_PowerOff` loops until the supply fails"]
 answer = 3
-explanation = "rba_SyC_PowerOff is an endless loop. If power stays (for example a stuck relay), the 10.7 s shutdown watchdog resets the ECU; if T15 comes back, the shutdown 10 ms task requests a reset first."
+explanation = "neo_SyC_PowerOff is an endless loop. If power stays (for example a stuck relay), the 10.7 s shutdown watchdog resets the ECU; if T15 comes back, the shutdown 10 ms task requests a reset first."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0084"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "What watchdog timeout (in seconds) is set during shutdown on the core that runs `OS_0Q1_Shutdown_10ms_Task`?"
+prompt = "What watchdog timeout (in seconds) is set during shutdown on the core that runs `NeoTask_C0_Q1_Shutdown_10ms`?"
 answer = 10.7
 answer_unit = "s"
 abs_tolerance = 0.1
@@ -53,7 +53,7 @@ network, delay) while users hold it with prolonger bits. Then WAIT and PREPARE_S
 calls Rte_Stop. On SHUTDOWN, EcuM_OnGoOffOne is called and the shutdown task list is switched in; cores stop interrupts,
 set their shutdown watchdog and meet in two syncs. The other cores then loop and serve their watchdog, while core 0
 starts the shutdown schedule table and calls EcuM_OnGoOffTwo (NvM_WriteAll, EEPROM, crypto deinit) and
-EcuM_AL_SwitchOff, which opens the main relay (T15 off) and calls rba_SyC_PowerOff.
+EcuM_AL_SwitchOff, which opens the main relay (T15 off) and calls neo_SyC_PowerOff.
 """
 rubric = ["POSTDRIVE after-run with prolongers", "WAIT and PREPARE_SHUTDOWN with Rte_Stop", "OnGoOffOne and shutdown task list", "OnGoOffTwo with NvM_WriteAll while the OS still runs", "AL_SwitchOff opens the relay and PowerOff loops"]
 

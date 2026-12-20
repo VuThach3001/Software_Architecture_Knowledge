@@ -2,16 +2,16 @@
 id: ecu-code-generation-n-01-rte-configuration-generation
 title: "RTE configuration generation: from the schedule export to RTE values"
 kind: flow
-packages: [Rte, EbOs, generated_intermediates, configuration_output, logs]
+packages: [Rte, NeoOs, generated_intermediates, configuration_output, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "3, 3.3, 4.2.2.6" }
     - { release: R19-11, document: TR_Methodology, section: "2.5.6, 2.7.4" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/rtegen/rteconfgen", symbols: [RTEConfGen_Rte_EcucValues.arxml, RTEConfGen_Ecu_Extract.arxml, rteconfgen_rteopts.txt] }
-    - { package: configuration_output, path: "_out/rba_OsArSchedExtn_OsOverallConf.xml" }
-    - { package: logs, path: "_log/swb/module/rtegen/rteconfgen/rteconfgen.log" }
-    - { package: logs, path: "build.log", symbols: [rtegen.conf.rteconfgen] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen", symbols: [NeoRteCfgGen_Rte_EcucValues.arxml, NeoRteCfgGen_Ecu_Extract.arxml, neortecfggen_rteopts.txt] }
+    - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
+    - { package: logs, path: "_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log" }
+    - { package: logs, path: "build.log", symbols: [rtegen.conf.neortecfggen] }
 status: reviewed
 ---
 
@@ -66,16 +66,16 @@ folders through one include path. This note is row 1; the rest of the topic foll
 
 In the reference package nobody edits the RTE configuration. With thousands of runnables
 the mapping would be unmanageable by hand, and it already exists in another form: the
-scheduling extension (`EbOs/rba_OsArSchedExtn`, see
+scheduling extension (`NeoOs/neo_OsArSchedExtn`, see
 [OS and Scheduling](../../09_OS-and-Scheduling/README.md)) decides which process runs in
-which task. The build action `rtegen.conf.rteconfgen` turns that decision into AUTOSAR
+which task. The build action `rtegen.conf.neortecfggen` turns that decision into AUTOSAR
 RTE values.
 
 ```mermaid
 flowchart LR
     L["943 ARXML files<br/>SWCD, BSWMD, definitions, values"] --> G
-    S["_out/rba_OsArSchedExtn_OsOverallConf.xml<br/>processes and runnables per task"] --> G
-    G["rteconfgen 1.9.1<br/>build action rtegen.conf.rteconfgen"] --> X["ECU extract, flat view, flat map"]
+    S["_neoout/neo_OsArSchedExtn_OsOverallConf.xml<br/>processes and runnables per task"] --> G
+    G["neortecfggen 1.9.1<br/>build action rtegen.conf.neortecfggen"] --> X["ECU extract, flat view, flat map"]
     G --> R["Rte and EcuC partition values"]
     G --> T["task recurrence options"]
     G --> M["1,072 component MemMap headers"]
@@ -92,10 +92,10 @@ flowchart LR
 export. Everything it writes except the MemMap headers goes to the RTE generator.*
 
 ##### The run
-The action logs into `build.log` and `_log/swb/module/rtegen/rteconfgen/rteconfgen.log`.
+The action logs into `build.log` and `_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log`.
 It starts because a global build switch for mixed-mode scheduling is on; with it off the
 action would do nothing. The tool is an Eclipse-based Java application (version 1.9.1)
-that reads its options from `_gen/swb/module/rtegen/rteconfgen/rteconfgen.opt`. In the
+that reads its options from `_neogen/neobuild/module/rtegen/neortecfggen/neortecfggen.opt`. In the
 recorded build it ran for 4 min 10 s, the longest action of the `rtegen` stage:
 
 | Phase (from the log) | Time |
@@ -112,17 +112,17 @@ memory, which is why the merged-element and proxy lists it writes to the log fol
 look when it gets slower.
 
 ##### What comes out
-All files land in `_gen/swb/module/rtegen/rteconfgen` unless noted.
+All files land in `_neogen/neobuild/module/rtegen/neortecfggen` unless noted.
 
 | File | Size | Content (own words) | Read by |
 |---|---|---|---|
-| `RTEConfGen_Ecu_Extract.arxml` | 1.3 MB | System mappings for this ECU: component prototype to ECU, component to implementation | RTE generator |
-| `RTEConfGen_FlatView_swcd.arxml` | 1.2 MB | The top-level composition flattened: one prototype per component instance | RTE generator |
-| `RTEConfGen_FlatMap.arxml` | < 1 KB | An empty flat map: only the named element, no entries. The log notes that the package already has a flat-map entry for the one component it would add | RTE generator |
-| `RTEConfGen_Rte_EcucValues.arxml` | 17 MB | The RTE configuration proper (counts below) | RTE generator |
-| `RTEConfGen_EcucPartition_EcucValues.arxml` | 1.2 MB | 12 EcuC partitions, one per OS-Application | RTE generator |
-| `rteconfgen_rteopts.txt` | 1.5 KB | A `--task-recurrence` option giving the period of 56 tasks in seconds | RTE generator command line |
-| `includes/rteconfgen/*_MemMap.h` | 1,072 files | Component memory-mapping headers | compile, see note 03 |
+| `NeoRteCfgGen_Ecu_Extract.arxml` | 1.3 MB | System mappings for this ECU: component prototype to ECU, component to implementation | RTE generator |
+| `NeoRteCfgGen_FlatView_swcd.arxml` | 1.2 MB | The top-level composition flattened: one prototype per component instance | RTE generator |
+| `NeoRteCfgGen_FlatMap.arxml` | < 1 KB | An empty flat map: only the named element, no entries. The log notes that the package already has a flat-map entry for the one component it would add | RTE generator |
+| `NeoRteCfgGen_Rte_EcucValues.arxml` | 17 MB | The RTE configuration proper (counts below) | RTE generator |
+| `NeoRteCfgGen_EcucPartition_EcucValues.arxml` | 1.2 MB | 12 EcuC partitions, one per OS-Application | RTE generator |
+| `neortecfggen_rteopts.txt` | 1.5 KB | A `--task-recurrence` option giving the period of 56 tasks in seconds | RTE generator command line |
+| `includes/neortecfggen/*_MemMap.h` | 1,072 files | Component memory-mapping headers | compile, see note 03 |
 
 The 17 MB RTE values file is easy to summarise by counting its containers: 1,168
 component instances, 5,040 RTE-event-to-task mappings, 57 BSW module instances, 205
@@ -150,13 +150,13 @@ find in the generated code.
 runnable `MyFeat_Proc10ms` (an invented name).
 
 1. The schedule specification puts it into the 10 ms task of core 2; the configuration
-   process writes that into the scheduling export `_out/rba_OsArSchedExtn_OsOverallConf.xml`.
-2. `rteconfgen` finds the component instance in the flat view and the runnable's timing
+   process writes that into the scheduling export `_neoout/neo_OsArSchedExtn_OsOverallConf.xml`.
+2. `neortecfggen` finds the component instance in the flat view and the runnable's timing
    event in its internal behaviour, and writes one `RteEventToTaskMapping` into
-   `RTEConfGen_Rte_EcucValues.arxml`: the event, the task, and the position in the task.
-3. It also adds the task's period (0.01 s) to `rteconfgen_rteopts.txt`.
+   `NeoRteCfgGen_Rte_EcucValues.arxml`: the event, the task, and the position in the task.
+3. It also adds the task's period (0.01 s) to `neortecfggen_rteopts.txt`.
 4. The RTE generator (note 02) reads both and writes the call into the task body
-   `OS_2Q1_10ms_Task.c` (the body's layout is explained in
+   `NeoTask_C2_Q1_10ms.c` (the body's layout is explained in
    [Generated task bodies](../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md)).
 
 If the runnable shows up in the wrong task, the order of checks is therefore: schedule

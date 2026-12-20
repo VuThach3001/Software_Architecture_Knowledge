@@ -6,7 +6,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which RTE-stage file makes the OS generator depend on the RTE generator?"
-options = ["`osNeeds.arxml`", "`iocNeeds.arxml`", "`Rte_BSWMD.arxml`", "`rteconfgen_rteopts.txt`"]
+options = ["`osNeeds.arxml`", "`iocNeeds.arxml`", "`Rte_BSWMD.arxml`", "`neortecfggen_rteopts.txt`"]
 answer = 1
 explanation = "The OS generator turns the IOC channels listed in `iocNeeds.arxml` into IOC functions and buffers."
 
@@ -42,7 +42,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Five headers in `includes/corepost`"
-back = "`Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h`, `rba_OsShell_Cfg.h`; the folder is the sixth of the include path."
+back = "`Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h`, `neo_OsShell_Cfg.h`; the folder is the sixth of the include path."
 
 [[item]]
 id = "ecu-code-generation-q-0030"

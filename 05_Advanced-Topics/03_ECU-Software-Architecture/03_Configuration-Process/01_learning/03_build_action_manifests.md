@@ -2,14 +2,14 @@
 id: ecu-configuration-process-n-03-build-action-manifests
 title: Build action manifests
 kind: concept
-packages: [Mem, ComServices, build_framework_state]
+packages: [Mem, NeoComServices, build_framework_state]
 sources:
   spec:
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "10.2, 10.2.1, 10.2.2, 10.2.3, 10.2.5" }
     - { release: R19-11, document: TR_Methodology, section: "3.5.2.19" }
   code:
-    - { package: Mem, path: "Mem/NvM/NvM_BAMF.arxml" }
-    - { package: ComServices, path: "ComServices/ComM/ComM.bamf" }
+    - { package: Mem, path: "Mem/NvM/NvM_NEOBAM.arxml" }
+    - { package: NeoComServices, path: "NeoComServices/ComM/ComM.neobam" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
 status: reviewed
 ---
@@ -54,7 +54,7 @@ The general role of the manifest in the build is described in
 flowchart LR
     subgraph IN["Input data"]
         D1["AR_OBJECT<br/>NvM module definition"]
-        D2["AR_OBJECT<br/>rba_MemLib published values"]
+        D2["AR_OBJECT<br/>neo_MemLib published values"]
         J["ARTIFACT · JAVA<br/>NvMCodeGen · PROCESSOR"]
         T["ARTIFACT · CONFTPL<br/>NvM_* templates"]
     end
@@ -70,9 +70,9 @@ flowchart LR
 *One action of NvM's manifest, as declared: configuration elements and files in, files out. The framework orders actions by matching what one creates with what another reads.*
 
 ##### Two formats, one model
-Each module ships its manifest in its folder: 179 files named `<Module>.bamf` (an XML
+Each module ships its manifest in its folder: 179 files named `<Module>.neobam` (an XML
 format of the tool supplier with its own namespace, but the same element names as
-AUTOSAR) and 72 files named `<Module>_BAMF.arxml` (AUTOSAR R4 format). Together: **251
+AUTOSAR) and 72 files named `<Module>_NEOBAM.arxml` (AUTOSAR R4 format). Together: **251
 manifests with 781 build actions**. The configuration process wraps them between a
 `Setup` start action and a tear-down action, the two singletons among the categories
 (category values as written in the manifests):
@@ -125,7 +125,7 @@ only *read* NvM's values, so no data edge connects them, yet the export must see
 values as the generator left them (own reading of why).
 
 #### 3. Worked Example
-**NvM's five actions** (`Mem/NvM/NvM_BAMF.arxml`, 555 lines):
+**NvM's five actions** (`Mem/NvM/NvM_NEOBAM.arxml`, 555 lines):
 
 | Action | Category | Creates | Ran at |
 |---|---|---|---|
@@ -137,7 +137,7 @@ values as the generator left them (own reading of why).
 
 Start times from `.buildframework/default/actionLogging/<Action>.txt`. The two forwarders
 create what the two generators read, so they run first; the export follows its declared
-predecessor. ComM's manifest (`ComServices/ComM/ComM.bamf`, 851 lines) has four actions in
+predecessor. ComM's manifest (`NeoComServices/ComM/ComM.neobam`, 851 lines) has four actions in
 the same pattern — `ComMPreparator` and `ComMForwarder` (FORWARDER), `ComMValidator`,
 `ComMGenerator` — and its forwarder declares that it creates parameters of **other**
 modules: Com notifications, NvM block length and RAM address

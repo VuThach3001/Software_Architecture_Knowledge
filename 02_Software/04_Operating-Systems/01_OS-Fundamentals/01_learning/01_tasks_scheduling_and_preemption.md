@@ -2,13 +2,13 @@
 id: os-fundamentals-n-01-tasks-scheduling-and-preemption
 title: "Tasks, scheduling and preemption"
 kind: concept
-packages: [EbOs, Conf, generated_intermediates]
+packages: [NeoOs, NeoConf, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "1, 2.1, 4.3, 7.1.1, 7.7.2.1, 7.9.2, 10.2.31" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsTaskPriority, OsTaskSchedule, OsTaskActivation, OsEvent] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen/OS_1Q1_1ms_Task.c", symbols: [TASK, TerminateTask] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsTaskPriority, OsTaskSchedule, OsTaskActivation, OsEvent] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_1ms.c", symbols: [TASK, TerminateTask] }
 status: draft
 ---
 
@@ -121,12 +121,12 @@ SWS_OS 7.11 keeps all four classes inside every AUTOSAR scalability class.
 
 | Fact | Where |
 |---|---|
-| 97 tasks, all basic: the configuration has no `OsEvent`, so no task can enter WAITING | `Conf/EbOs/Os/Os_EcucValues.arxml` |
-| 92 tasks `FULL`, 5 `NON`: four init or dummy tasks of core 2 at priority 1 and `OS_Event_Task_SFD` at 7 | same file, `OsTaskSchedule` |
+| 97 tasks, all basic: the configuration has no `OsEvent`, so no task can enter WAITING | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| 92 tasks `FULL`, 5 `NON`: four init or dummy tasks of core 2 at priority 1 and `NeoTask_Event_SFD` at 7 | same file, `OsTaskSchedule` |
 | Priorities 0 (background and init) to 22 (the shutdown 10 ms task) | `OsTaskPriority` |
-| Activation limit 1 for 87 tasks, 2 for 8, 9 for `OS_Event_Task_SFD`, 40 for `OS_5Q1_OI_Task` | `OsTaskActivation` |
-| Several tasks share a priority on one core, e.g. `OS_0Q1_Infra_10ms_Task` and `OS_0C1_10ms_Task` at 8 on core 0 | `OsTaskPriority` |
-| Each body is a generated `TASK(<name>)` function that calls its runnables in order and ends with `TerminateTask()` | `_gen/swb/filegroup/src_files/rtegen/OS_1Q1_1ms_Task.c` |
+| Activation limit 1 for 87 tasks, 2 for 8, 9 for `NeoTask_Event_SFD`, 40 for `NeoTask_C5_Q1_OI` | `OsTaskActivation` |
+| Several tasks share a priority on one core, e.g. `NeoTask_C0_Q1_Infra_10ms` and `NeoTask_C0_C1_10ms` at 8 on core 0 | `OsTaskPriority` |
+| Each body is a generated `TASK(<name>)` function that calls its runnables in order and ends with `TerminateTask()` | `_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_1ms.c` |
 
 Basic tasks only, with queued activations and shared priorities, is BCC2 in OSEK terms (my
 reading; the configuration names no class). How the names encode core and partition, which

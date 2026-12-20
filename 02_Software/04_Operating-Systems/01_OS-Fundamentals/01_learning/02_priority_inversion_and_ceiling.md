@@ -2,17 +2,17 @@
 id: os-fundamentals-n-02-priority-inversion-and-ceiling
 title: "Priority inversion and the priority ceiling"
 kind: concept
-packages: [EbOs, Conf, Rte, BswLib, generated_intermediates]
+packages: [NeoOs, NeoConf, Rte, NeoBswLib, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "4.5.3, 7.1.2.1, 7.7.2.1, 7.9.22, 7.9.29, 7.9.30, 10.2.20, 10.2.22, 10.2.30, 10.2.31, 12.7" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsResource, OS_RES_COOP_ASW0, OS_RES_COOP_ASW5, OsUseResScheduler] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen/OS_0Q1_1000ms_Task.c", symbols: [Schedule] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen/Rte_Lib.c", symbols: [Rte_WriteQueue_GetProtection, Rte_RealGetResource] }
-    - { package: Conf, path: "Conf/Rte/Rte/Rte_UserCfg.h", symbols: [RTE_RESOURCE_IMPL] }
-    - { package: BswLib, path: "BswLib/rba_BswSrv/rba_BswSrv_Lock.h", symbols: [rba_BswSrv_GetLockCommon, rba_BswSrv_SuspendCoreLocalInt] }
-    - { package: Conf, path: "Conf/ComPtc/CanTp/CanTp_Cfg_SchM.h", symbols: [SchM_Enter_CanTp_EXCLUSIVE_AREA] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsResource, NeoRes_COOP_ASW0, NeoRes_COOP_ASW5, OsUseResScheduler] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_1000ms.c", symbols: [Schedule] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c", symbols: [Rte_WriteQueue_GetProtection, Rte_RealGetResource] }
+    - { package: NeoConf, path: "NeoConf/Rte/Rte/Rte_UserCfg.h", symbols: [RTE_RESOURCE_IMPL] }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h", symbols: [neo_BswSrv_GetLockCommon, neo_BswSrv_SuspendCoreLocalInt] }
+    - { package: NeoConf, path: "NeoConf/NeoComPtc/CanTp/CanTp_Cfg_SchM.h", symbols: [SchM_Enter_CanTp_EXCLUSIVE_AREA] }
 status: draft
 ---
 
@@ -115,22 +115,22 @@ bounds it with a configured *lock budget* (scalability classes 2 and 4).
 
 #### 2. In the Reference Package
 
-- **14 resources** in `Conf/EbOs/Os/Os_EcucValues.arxml`: twelve `STANDARD` ones, one per
+- **14 resources** in `NeoConf/NeoOs/Os/Os_EcucValues.arxml`: twelve `STANDARD` ones, one per
   OS-Application (`RTE_RESOURCE_OS_APP_<OsApplication>`), and two `INTERNAL` ones,
-  `OS_RES_COOP_ASW0` (seven tasks of core 0, priorities 0 to 5: the 20, 50, 100, 200 and
-  1000 ms tasks and two DSM tasks) and `OS_RES_COOP_ASW5` (the
+  `NeoRes_COOP_ASW0` (seven tasks of core 0, priorities 0 to 5: the 20, 50, 100, 200 and
+  1000 ms tasks and two DSM tasks) and `NeoRes_COOP_ASW5` (the
   20, 100 and 1000 ms tasks of core 5). `OsUseResScheduler` is false.
 - **Rescheduling points.** The generated bodies of the group members below the group's ceiling
-  call `Schedule()` between runnables: 87 times in `OS_0Q1_1000ms_Task.c`, 595 times in
-  `OS_0Q1_100ms_Task.c` (in `_gen/swb/filegroup/src_files/rtegen`). The 20 ms tasks, which carry
+  call `Schedule()` between runnables: 87 times in `NeoTask_C0_Q1_1000ms.c`, 595 times in
+  `NeoTask_C0_Q1_100ms.c` (in `_neogen/neobuild/filegroup/src_files/rtegen`). The 20 ms tasks, which carry
   the group's top priority, have none, since no group member could use the gap.
-- **The RTE mostly avoids the OS resource.** `Conf/Rte/Rte/Rte_UserCfg.h` maps the RTE's
+- **The RTE mostly avoids the OS resource.** `NeoConf/Rte/Rte/Rte_UserCfg.h` maps the RTE's
   protection to a core-local interrupt lock. Only queue writes whose notification activates a
   task or sets an event take the OS-Application's resource (`Rte_WriteQueue_GetProtection` in `Rte_Lib.c`), and a
   nesting counter makes sure `GetResource` is called only for the outermost lock.
 - **No OS spinlocks** are configured. BSW exclusive areas use library locks instead: for example
-  the CanTp exclusive area in `Conf/ComPtc/CanTp/CanTp_Cfg_SchM.h` enters and leaves the common
-  spinlock of `BswLib/rba_BswSrv/rba_BswSrv_Lock.h`, which falls back to the core-local
+  the CanTp exclusive area in `NeoConf/NeoComPtc/CanTp/CanTp_Cfg_SchM.h` enters and leaves the common
+  spinlock of `NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h`, which falls back to the core-local
   interrupt lock in a single-core build.
 
 How the cooperative groups show up in the generated dispatch tables and the schedule report is

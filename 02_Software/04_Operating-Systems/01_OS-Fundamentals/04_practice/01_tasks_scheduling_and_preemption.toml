@@ -93,4 +93,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Task model of the reference package in numbers"
-back = "97 tasks, all basic (no OsEvent); 92 FULL and 5 NON; priorities 0 to 22; 87 allow one activation, 8 allow two, OS_Event_Task_SFD allows 9 and OS_5Q1_OI_Task 40."
+back = "97 tasks, all basic (no OsEvent); 92 FULL and 5 NON; priorities 0 to 22; 87 allow one activation, 8 allow two, NeoTask_Event_SFD allows 9 and NeoTask_C5_Q1_OI 40."

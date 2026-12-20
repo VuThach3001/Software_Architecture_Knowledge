@@ -32,8 +32,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Diagnostic adaptation | `01_learning/04_diagnostic_adaptation.md` | planned |
 
 ## In the Reference Package
-- `ComPtc`: CanTp, FrArTp, Xcp and diagnostic adaptation.
-- Package pages: [ComPtc](../../18_Package-Atlas/11_Communication-Stack/)
+- `NeoComPtc`: CanTp, FrArTp, Xcp and diagnostic adaptation.
+- Package pages: [NeoComPtc](../../18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

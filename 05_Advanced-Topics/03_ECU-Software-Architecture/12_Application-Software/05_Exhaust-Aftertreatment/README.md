@@ -42,8 +42,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 11 | Tampering detection | `01_learning/11_tampering_detection.md` | planned |
 
 ## In the Reference Package
-- `ExhMod`, `ExhMgT`, `ExhDvP`, `ExhDvT`, `OxiCat`, `PFlt`, `NSC`, `SCRCat`, `SCRCtl`, `DnoxCtl`, `DosCpt`, `EGSDia`, `EGSPM`, `EGSPrepn`, `HEGN`, `IndcMngt`, `EGTaDet`.
-- Package pages: [ExhMod](../../18_Package-Atlas/04_Exhaust-System/), [PFlt](../../18_Package-Atlas/04_Exhaust-System/), [SCRCtl](../../18_Package-Atlas/04_Exhaust-System/), [DnoxCtl](../../18_Package-Atlas/04_Exhaust-System/)
+- `NeoExhMod`, `NeoExhMgT`, `NeoExhDvP`, `NeoExhDvT`, `NeoOxiCat`, `NeoPFlt`, `NeoNSC`, `NeoSCRCat`, `NeoSCRCtl`, `NeoDnoxCtl`, `NeoDosCpt`, `NeoEGSDia`, `NeoEGSPM`, `NeoEGSPrepn`, `NeoHEGN`, `NeoIndcMngt`, `NeoEGTaDet`.
+- Package pages: [NeoExhMod](../../18_Package-Atlas/04_Exhaust-System/), [NeoPFlt](../../18_Package-Atlas/04_Exhaust-System/), [NeoSCRCtl](../../18_Package-Atlas/04_Exhaust-System/), [NeoDnoxCtl](../../18_Package-Atlas/04_Exhaust-System/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

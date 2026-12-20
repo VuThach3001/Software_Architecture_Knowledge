@@ -2,15 +2,15 @@
 id: ecu-compiler-and-linker-n-07-linker-file-anatomy
 title: Linker file anatomy
 kind: concept
-packages: [Conf, generated_intermediates, configuration_output]
+packages: [NeoConf, generated_intermediates, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_MemoryMapping, section: "7.2.1.3" }
     - { release: R19-11, document: SWS_OS, section: "7.7.1" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/build/prj_linker_cmd.lcf" }
-    - { package: Conf, path: "Conf/BswLib/rba_MemLay/locate.inv" }
-    - { package: configuration_output, path: "_out/rba_MemLay_Report.txt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/prj_linker_cmd.lcf" }
+    - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay/locate.inv" }
+    - { package: configuration_output, path: "_neoout/neo_MemLay_Report.txt" }
 status: reviewed
 ---
 
@@ -55,7 +55,7 @@ data in a contiguous range the MPU can describe (SWS_OS 7.7.1), and AUTOSAR memo
 supplies the section names that make such ranges possible (SWS_MemoryMapping 7.2.1.3).
 
 #### 2. In the Reference Package
-`_gen/swb/module/build/prj_linker_cmd.lcf` is the preprocessed `locate.inv`
+`_neogen/neobuild/module/build/prj_linker_cmd.lcf` is the preprocessed `locate.inv`
 ([note 06](06_memory_layout_inventory_to_linker_file.md)), Green Hills syntax, 105,849 lines.
 It has the three blocks `MEMORY`, `DEFAULTS` (empty) and `SECTIONS`.
 
@@ -71,10 +71,10 @@ It has the three blocks `MEMORY`, `DEFAULTS` (empty) and `SECTIONS`.
 | Core-local TCM | `CORE<n>_TCMA` (64 KiB) and `CORE<n>_TCMC` (16 KiB) for cores 0–5 | — |
 | Shared TCM-B | `RAM_ALL_TCMB` | 16 KiB |
 | System RAM | `SYSRAM0`, `SYSRAM1` (minus a security-manager share) | 128 KiB, ~113 KiB |
-| Special RAM | `SECUMGR_SHRDRAM`, `CB_FIXRAM`, `DFA_RAM`, `CALIBRATION_RAM` (length 0) | 12 KiB, 1 KiB, 4 MiB, 0 |
+| Special RAM | `NEOSECUMGR_SHRDRAM`, `NeoCB_FIXRAM`, `DFA_RAM`, `CALIBRATION_RAM` (length 0) | 12 KiB, 1 KiB, 4 MiB, 0 |
 | Trap | `must_be_empty` | 0 |
 
-Origins and lengths are written as expressions of the generated `RBA_MEMLAY_…` addresses,
+Origins and lengths are written as expressions of the generated `NEO_MEMLAY_…` addresses,
 so the file never hard-codes a size the configuration does not know.
 
 ##### SECTIONS, top to bottom
@@ -85,7 +85,7 @@ so the file never hard-codes a size the configuration does not know.
    block, with `__ASW<n>_START` and `__ASW<n>_DATASTART` symbols — header space that later
    build steps fill (to verify which).
 3. **RAM regions**, one after another (see below).
-4. **Code and constants** per flash block and OS-Application, e.g. `.text.ASW2.OSAPP_2_Q_1_CODE`.
+4. **Code and constants** per flash block and OS-Application, e.g. `.text.ASW2.NEOAPP_2_Q_1_CODE`.
 5. **Calibration data** per data-set block (`.rodata.caldata.DS<n>`) and the overlay RAM areas.
 6. **Free space and epilogs.** Each flash block ends with `.<block>_free` and an epilog
    aligned to 32 and 64 bytes with `_DATAEND`, `_EPILOG_START` and `_EPILOG_END` symbols.
@@ -106,9 +106,9 @@ sections: 590 come from this file, the other 17 are debug and tool sections the 
 flowchart LR
     S[".CORE2_TCMA_start<br/>__CORE2_TCMA_START"] --> B[".bss.CORE2_TCMA_SWRESET<br/>NOLOAD"]
     B --> D[".data.CORE2_TCMA_SWRESET<br/>load copy in ASW0_Flash"]
-    D --> PS[".…OSAPP_2_Q_1…_start<br/>64-byte aligned<br/>__CORE_PROTECTION_…_START"]
-    PS --> PB["bss + data of<br/>OsApp_2_Q_1"]
-    PB --> PE[".…OSAPP_2_Q_1…_end<br/>__CORE_PROTECTION_…_END"]
+    D --> PS[".…NEOAPP_2_Q_1…_start<br/>64-byte aligned<br/>__CORE_PROTECTION_…_START"]
+    PS --> PB["bss + data of<br/>NeoApp_2_Q_1"]
+    PB --> PE[".…NEOAPP_2_Q_1…_end<br/>__CORE_PROTECTION_…_END"]
     PE --> F[".bss.CORE2_TCMA_free<br/>rest of the region"]
 ```
 *Shared data first, then one protected block per OS-Application, then the unused rest as a named section.*
@@ -121,7 +121,7 @@ flowchart LR
   aligned to 64 bytes, with `__CORE_PROTECTION_<osapp>_<kind>_<region>_START/END` (102 pairs,
   63 of them also with `_SIZE` and `_NEXT`) and `__XBAR_PROTECTION_…` (63 sets), plus MPU
   padding symbols between regions. The generated configuration of the MPU module
-  (`_out/rba_Mpu_Cfg_CoreMpu.c`, `…_CoreMpuSfgd.c`, `…_Firewall.c`) takes its region bounds
+  (`_neoout/neo_Mpu_Cfg_CoreMpu.c`, `…_CoreMpuSfgd.c`, `…_Firewall.c`) takes its region bounds
   from the `__CORE_PROTECTION_…` symbols, and a safety-hardware configuration check reads them
   too; no generated C file reads the `XBAR` symbols, which by name belong to the bus
   crossbar's protection (to verify).

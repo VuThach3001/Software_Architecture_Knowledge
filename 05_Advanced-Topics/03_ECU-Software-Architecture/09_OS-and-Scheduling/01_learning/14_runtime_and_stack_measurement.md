@@ -2,16 +2,16 @@
 id: ecu-os-and-scheduling-n-14-runtime-and-stack-measurement
 title: "Runtime and stack measurement"
 kind: concept
-packages: [EbOs, Conf]
+packages: [NeoOs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.5, 7.7.2, 7.12" }
   code:
-    - { package: EbOs, path: "EbOs/rba_OsMeasmt/rba_OsMeasmt.c", symbols: [Os_Cbk_TaskStart, Os_Cbk_TaskEnd, Os_Cbk_ISRStart] }
-    - { package: EbOs, path: "EbOs/rba_OsMeasmt/rba_OsMeasmt_TaskRespTime.c", symbols: [rba_OsMeasmt_TaskRespTime_Mon] }
-    - { package: EbOs, path: "EbOs/rba_OsMeasmt/rba_OsMeasmt_CoreLoad.c", symbols: [rba_OsMeasmt_GetCoreLoadInfo_Proc] }
-    - { package: EbOs, path: "EbOs/rba_OsMeasmt/rba_OsMeasmt_MultiStackTrace.c" }
-    - { package: Conf, path: "Conf/EbOs/rba_MultiStackTrace/rba_MultiStackTrace_Cfg.h" }
+    - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt.c", symbols: [Os_Cbk_TaskStart, Os_Cbk_TaskEnd, Os_Cbk_ISRStart] }
+    - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_TaskRespTime.c", symbols: [neo_OsMeasmt_TaskRespTime_Mon] }
+    - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_CoreLoad.c", symbols: [neo_OsMeasmt_GetCoreLoadInfo_Proc] }
+    - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_MultiStackTrace.c" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_MultiStackTrace/neo_MultiStackTrace_Cfg.h" }
 status: reviewed
 ---
 
@@ -66,7 +66,7 @@ reaction.
 
 ##### Response time per task
 At the end of each task, the raster-counter process (note 11) calls
-`rba_OsMeasmt_TaskRespTime_Mon`. It asks the kernel for the task's activation time,
+`neo_OsMeasmt_TaskRespTime_Mon`. It asks the kernel for the task's activation time,
 subtracts it from the current stopwatch (`Os_Cbk_GetStopwatch`, note 06) and gets the
 response time — activation to completion, including preemption. It keeps three values:
 
@@ -76,21 +76,21 @@ response time — activation to completion, including preemption. It keeps three
 | cycle maximum | largest since last reset | calibration flag or trigger |
 | lifetime maximum | largest ever, stored in an NvM block, survives power cycles | the same reset sets it to the current value |
 
-The measurement report in `_out/rba_OsMeasmt_report.txt` lists 96 tasks (priority,
+The measurement report in `_neoout/neo_OsMeasmt_report.txt` lists 96 tasks (priority,
 activation limit, core) and 55 ISRs (priority, category, core); the generated
 configuration counts the same 96 tasks and 55 ISRs.
 
 ##### Load per core
-`rba_OsMeasmt_GetCoreLoadInfo_Proc` converts a load figure per core (fraction of 64k)
+`neo_OsMeasmt_GetCoreLoadInfo_Proc` converts a load figure per core (fraction of 64k)
 into a percentage and keeps current, cycle maximum and lifetime maximum, again with an
 NvM table. The code can report a Dem event (`…_CoreLoadThreshold`) when a core passes
 a calibratable threshold, but this build switches that check off
-(`RBA_OSMEASMT_CORELOAD_DEM` is `STD_OFF` in `_out/rba_OsMeasmt_Cfg.h`). The load figure
+(`NEO_OSMEASMT_CORELOAD_DEM` is `STD_OFF` in `_neoout/neo_OsMeasmt_Cfg.h`). The load figure
 comes from the timing tracer (GLIWA T1): the same file enables the tracer-based core
 load and the software trace.
 
 ##### Trace callbacks
-`rba_OsMeasmt.c` implements the kernel callbacks `Os_Cbk_TaskActivated`,
+`neo_OsMeasmt.c` implements the kernel callbacks `Os_Cbk_TaskActivated`,
 `Os_Cbk_TaskStart`, `Os_Cbk_TaskEnd`, `Os_Cbk_ISRStart`, `Os_Cbk_ISREnd` and the cross-core
 ISR start/end pair. With the tracer on they write start, stop and activation events
 into the tracer's buffer with interrupts briefly locked; with it off they compile to
@@ -103,14 +103,14 @@ when mixed-mode scheduling needs it.
 > no sample, so pair this with the raster counters to see missing runs.
 
 ##### Stacks
-`rba_OsMeasmt_MultiStackTrace.c` checks stacks per core without OS support. Its
-configuration (`Conf/EbOs/rba_MultiStackTrace/rba_MultiStackTrace_Cfg.h`) enables it,
+`neo_OsMeasmt_MultiStackTrace.c` checks stacks per core without OS support. Its
+configuration (`NeoConf/NeoOs/neo_MultiStackTrace/neo_MultiStackTrace_Cfg.h`) enables it,
 and for this device family it watches one stack per core, six in all (the 12-stack
 branch, with a second context-save stack per core, is for another controller family).
 It does not pre-fill the stacks with a pattern and defines eight limit positions per
 stack, marked with fixed "key" words: two at the stack's overflow and underflow
-boundaries and six at 95, 90, 85, 80, 75 and 70 % of the stack (`_out/rba_OsMeasmt_Cfg.h`,
-`_out/rba_OsMeasmt_MultiStackTrace_Cfg.h`). A periodic process per core checks which
+boundaries and six at 95, 90, 85, 80, 75 and 70 % of the stack (`_neoout/neo_OsMeasmt_Cfg.h`,
+`_neoout/neo_OsMeasmt_MultiStackTrace_Cfg.h`). A periodic process per core checks which
 markers have been overwritten and keeps current and lifetime maxima; a handler on core
 0 reports a Dem event (`…_Threshold`) when a limit is crossed. No package source outside
 the kernel calls the kernel's own stack-usage APIs (`GetTaskMaxStackUsage` and
@@ -129,7 +129,7 @@ flowchart TB
 *Watermarks instead of a guard: the deepest overwritten marker shows the worst stack use so far.*
 
 #### 3. Worked Example
-`OS_1Q1_2ms_Task` is activated at t = 4.000 ms and ends at 4.380 ms after being
+`NeoTask_C1_Q1_2ms` is activated at t = 4.000 ms and ends at 4.380 ms after being
 preempted once by the 1 ms task. Its end hook calls the raster counter, which
 increments the run count and calls the monitor: current = 380 µs. If the cycle maximum
 was 350 µs it becomes 380 µs; if the lifetime maximum read from NvM was 420 µs, it

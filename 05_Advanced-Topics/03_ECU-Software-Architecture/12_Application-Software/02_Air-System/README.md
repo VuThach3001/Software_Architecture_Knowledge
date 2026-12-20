@@ -28,8 +28,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Air sensors | `01_learning/04_air_sensors.md` | planned |
 
 ## In the Reference Package
-- `AirMod`, `BstCtl`, `BstSet`, `AirSnsr`.
-- Package pages: [AirMod](../../18_Package-Atlas/02_Air-System/), [BstCtl](../../18_Package-Atlas/02_Air-System/), [BstSet](../../18_Package-Atlas/02_Air-System/), [AirSnsr](../../18_Package-Atlas/08_Device-Encapsulation/)
+- `NeoAirMod`, `NeoBstCtl`, `NeoBstSet`, `NeoAirSnsr`.
+- Package pages: [NeoAirMod](../../18_Package-Atlas/02_Air-System/), [NeoBstCtl](../../18_Package-Atlas/02_Air-System/), [NeoBstSet](../../18_Package-Atlas/02_Air-System/), [NeoAirSnsr](../../18_Package-Atlas/08_Device-Encapsulation/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

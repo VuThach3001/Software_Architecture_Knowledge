@@ -39,8 +39,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 08 | Shut off paths | `01_learning/08_shut_off_paths.md` | planned |
 
 ## In the Reference Package
-- `Mo` (function and controller monitoring), `WdgS`, `WdgSApl`, `SftyHw` (`rbf_SftyHw_*`: hardware tests, MPU context wrapper, program-flow checks, shut-off paths, external watchdog).
-- Package pages: [Mo](../../18_Package-Atlas/01_Application-Supervisor/), [WdgS](../../18_Package-Atlas/15_System-Services/), [WdgSApl](../../18_Package-Atlas/15_System-Services/), [SftyHw](../../18_Package-Atlas/12_Infrastructure/)
+- `NeoMo` (function and controller monitoring), `NeoWdgS`, `NeoWdgSApl`, `NeoSftyHw` (`neof_SftyHw_*`: hardware tests, MPU context wrapper, program-flow checks, shut-off paths, external watchdog).
+- Package pages: [NeoMo](../../18_Package-Atlas/01_Application-Supervisor/), [NeoWdgS](../../18_Package-Atlas/15_System-Services/), [NeoWdgSApl](../../18_Package-Atlas/15_System-Services/), [NeoSftyHw](../../18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

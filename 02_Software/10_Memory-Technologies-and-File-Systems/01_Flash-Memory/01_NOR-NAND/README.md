@@ -32,7 +32,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Nor flash program erase endurance | `01_learning/01_nor_flash_program_erase_endurance.md` | planned |
 
 ## In the Reference Package
-- Flash drivers per device in `Mem` (`rba_Fls<Device>`), with memory ECC handling and memory diagnosis.
+- Flash drivers per device in `Mem` (`neo_Fls<Device>`), with memory ECC handling and memory diagnosis.
 - Package pages: [Mem](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack/)
 
 ## Practice

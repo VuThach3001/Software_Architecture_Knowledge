@@ -2,17 +2,17 @@
 id: make-cmake-n-02-generated-file-lists-and-option-files
 title: Generated file lists and option files
 kind: concept
-packages: [generated_intermediates, logs, TOOLCONF]
+packages: [generated_intermediates, logs, NeoTOOLCONF]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.8" }
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "10.2.2" }
   code:
-    - { package: logs, path: "_log/swb/fileinfo.csv" }
-    - { package: logs, path: "_log/swb/All_Commands.log" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler" }
-    - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/CompileGroups" }
+    - { package: logs, path: "_neolog/neobuild/fileinfo.csv" }
+    - { package: logs, path: "_neolog/neobuild/All_Commands.log" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_lists" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/CompileGroups" }
 status: reviewed
 ---
 
@@ -95,9 +95,9 @@ information in a form that editors and static-analysis tools read.
 
 ```mermaid
 flowchart LR
-    FI["_log/swb/fileinfo.csv<br/>15,494 files classified"] --> SL["filegroup/src_lists<br/>37 lists by kind"]
+    FI["_neolog/neobuild/fileinfo.csv<br/>15,494 files classified"] --> SL["filegroup/src_lists<br/>37 lists by kind"]
     FI --> CG["compiler/src_lists<br/>3 compile groups"]
-    IG["_log/swb/ignoreinfo.csv<br/>144 files excluded"] -.-> FI
+    IG["_neolog/neobuild/ignoreinfo.csv<br/>144 files excluded"] -.-> FI
     CG --> OPT["compiler/opt/*.opt"]
     OPT --> CS["compiler abstraction tool"]
     CS --> OL["compiler/obj_lists"]
@@ -106,26 +106,26 @@ flowchart LR
 *The software build's file inventory decides every list; the compile groups carry an option file each, and the compiler run leaves object lists and dependency files.*
 
 The software build writes no makefiles by hand; it generates lists and option files in
-`_gen/swb/filegroup` (details per folder in
+`_neogen/neobuild/filegroup` (details per folder in
 [Workspace folders](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/02_workspace_folders.md)):
 
-- **Inventory.** `_log/swb/fileinfo.csv` lists 15,494 files with their folder, a **file
+- **Inventory.** `_neolog/neobuild/fileinfo.csv` lists 15,494 files with their folder, a **file
   class** (for example `SWSRC` hand-written source, `SWHDR` header, `PJTSRC` and `PJTHDR`
   generated configuration source and header, `PJTBSWMD` generated module description) and
   the **file list** they go into (for example `PRJ_SOURCE_FILES`, 5,232 files).
-  `_log/swb/ignoreinfo.csv` records the 144 files a rule excluded, with the rule.
+  `_neolog/neobuild/ignoreinfo.csv` records the 144 files a rule excluded, with the rule.
 - **Lists.** `filegroup/src_lists` holds 37 `.lst` files by kind (AUTOSAR descriptions,
-  data descriptions, OS headers, …), 163 `.lst` files in `_gen/swb` overall.
+  data descriptions, OS headers, …), 163 `.lst` files in `_neogen/neobuild` overall.
 - **Compile groups.** `filegroup/compiler` has three: project C (6,551 sources, of which
-  1,234 come from `_out` and 103 from `_gen`), a small OS-related C group (23 sources, with
+  1,234 come from `_neoout` and 103 from `_neogen`), a small OS-related C group (23 sources, with
   an extra trace option) and an assembler group with a single source, the reset vectors
-  `_out/rba_Reset_vectors.s`. Each has a source list, an option file (`opt/*.opt`, 20 to 32
+  `_neoout/neo_Reset_vectors.s`. Each has a source list, an option file (`opt/*.opt`, 20 to 32
   lines: task, source list, the include folders in order, C standard, flags to add and
-  remove, a check against the list of authorised flags in `TOOLCONF/ToolConfig/CompileGroups`,
+  remove, a check against the list of authorised flags in `NeoTOOLCONF/ToolConfig/CompileGroups`,
   object and dependency folders) and an object list; the two C groups also write a resolved
   tool command (`mak/*_tool_cmd.mak`). Together the three object lists name all 6,575 objects.
 - **Linker.** `filegroup/linker` holds option files and archiver scripts per library.
-- **The record.** `_log/swb/All_Commands.log` logs every tool call of the software build
+- **The record.** `_neolog/neobuild/All_Commands.log` logs every tool call of the software build
   (about 6,600 commented commands); 25 of them pass an `--optionsfile`.
 
 The flags themselves and their authorisation are the subject of
@@ -135,10 +135,10 @@ The flags themselves and their authorisation are the subject of
 **Follow one generated file into the compiler.**
 
 1. The NvM manifest says its code generator creates artifacts of class `PJTSRC` named
-   `NvM_*` with type `c` (`Mem/NvM/NvM_BAMF.arxml`).
-2. The generator writes `_out/NvM_Cfg.c` during the configuration process.
-3. The software build's inventory classifies it: row `NvM_Cfg.c` in `_out`, class
-   `PJTSRC`, list `CORECFG_EBOS_SRC_FILES`.
+   `NvM_*` with type `c` (`Mem/NvM/NvM_NEOBAM.arxml`).
+2. The generator writes `_neoout/NvM_Cfg.c` during the configuration process.
+3. The software build's inventory classifies it: row `NvM_Cfg.c` in `_neoout`, class
+   `PJTSRC`, list `CORECFG_NEOOS_SRC_FILES`.
 4. The project C compile group lists it (`compiler/src_lists/_prj_c_compilegroup.lst`),
    next to the hand-written `Mem/NvM/NvM_Init.c`.
 5. The compiler run, driven by `compiler/opt/_prj_c_compilegroup.opt`, writes

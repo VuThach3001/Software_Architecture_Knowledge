@@ -2,16 +2,16 @@
 id: ecu-architecture-overview-n-08-header-suffix-roles
 title: Header suffix roles
 kind: concept
-packages: [AirMod, Mem, CdGen, CUCEL, generated_intermediates, configuration_output]
+packages: [NeoAirMod, Mem, NeoCdGen, NeoCel, generated_intermediates, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1.3, 5.1.6.1, 5.1.7.1, 5.1.7.2" }
     - { release: R19-11, document: SWS_MemoryMapping, section: "7.2.2" }
     - { release: R19-11, document: SWS_RTE, section: "5.3.3, 5.3.6" }
   code:
-    - { package: AirMod, path: "AirMod/EGRClgLP_Mon", symbols: [EGRClgLP_Mon_Proc] }
+    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon", symbols: [NeoEGRClgLP_Mon_Proc] }
     - { package: Mem, path: "Mem/NvM" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes" }
 status: reviewed
 ---
 
@@ -90,48 +90,48 @@ exception here (an `#elif` branch of the guard).
 | `_Cbk.h` | 32 | Callback prototypes for lower modules |
 | `_Prv*.h` / `_Priv.h` | about 590 | Private to the module (NvM alone: 58) |
 | `_Inl.h` / `_inl.h` | about 220 | Inline functions, included by private headers |
-| `_Cfg_SchM.h` | about 100 | Project-filled protection of exclusive areas (template `_tpl`, copy in `Conf`) |
+| `_Cfg_SchM.h` | about 100 | Project-filled protection of exclusive areas (template `_tpl`, copy in `NeoConf`) |
 | `_MemMap.h` | about 50 static | Memory sections of the module |
 
 ##### Always generated
 | Header | Where | Made by |
 |---|---|---|
-| `<Mip>_Cfg.h` | `_out` (194) | module generator in the configuration process |
-| `SchM_<Mip>.h` | `_gen/swb/filegroup/includes/rtegen` (338) | RTE generator, BSW scheduler part |
+| `<Mip>_Cfg.h` | `_neoout` (194) | module generator in the configuration process |
+| `SchM_<Mip>.h` | `_neogen/neobuild/filegroup/includes/rtegen` (338) | RTE generator, BSW scheduler part |
 | `Rte_<swc>.h`, `Rte_<swc>_Type.h` | same folder (about 2,350 `Rte_*` headers) | RTE generator |
 | `<x>_MemMap.h` | `…/includes/armemmap` (269) | MemMap generation in `rtegen` |
-| `<fc>_dat.h` | `…/includes/data` (about 1,775) | data stage, from `_pavast.xml` |
-| `<module>_msg.h` | `…/includes/mcop` (368) | data stage (`data.data`) |
+| `<fc>_dat.h` | `…/includes/data` (about 1,775) | data stage, from `_neoparvar.xml` |
+| `<module>_msg.h` | `…/includes/neomsgcp` (368) | data stage (`data.data`) |
 
 > [!TIP]
 > Five-second rule: lower-case with `_pub/_inf/_prot/_priv` → legacy application;
 > module prefix with `_Prv/_Inl/_Types` → BSW internals; `_Cfg`, `SchM_`, `Rte_`,
-> `_MemMap`, `_dat`, `_msg` → generated, look in `_out` or `_gen`, never in the package.
+> `_MemMap`, `_dat`, `_msg` → generated, look in `_neoout` or `_neogen`, never in the package.
 
-`CdGen` adds its own family for model code: `_limit.h` / `_nolimit.h` and `_sat.h`
+`NeoCdGen` adds its own family for model code: `_limit.h` / `_nolimit.h` and `_sat.h`
 variants of arithmetic helpers, chosen by whether the generated code needs saturation.
 
 #### 3. Worked Example
 
 ```mermaid
 flowchart TB
-  C["egrclglp_mon.c"] --> INF["egrclglp_mon_inf.h"]
-  C --> PRIV["egrclglp_mon_priv.h (x5)"]
+  C["neoegrclglp_mon.c"] --> INF["neoegrclglp_mon_inf.h"]
+  C --> PRIV["neoegrclglp_mon_priv.h (x5)"]
   INF --> SRV["service headers: srvb.h, dsm.h ..."]
-  INF --> OWN["egrclglp.h"] --> PUB["egrclglp_mon_pub.h"]
-  INF --> MSG["egrclglp_msg.h (generated, data.data)"]
-  INF --> DAT["egrclglp_mon_dat.h (generated, data)"]
-  INF --> PROT["egrclglp_mon_prot.h"]
+  INF --> OWN["neoegrclglp.h"] --> PUB["neoegrclglp_mon_pub.h"]
+  INF --> MSG["neoegrclglp_msg.h (generated, data.data)"]
+  INF --> DAT["neoegrclglp_mon_dat.h (generated, data)"]
+  INF --> PROT["neoegrclglp_mon_prot.h"]
 ```
 *The include graph of one legacy component: one import list, one private header used per code section, and two generated headers that carry messages and data.*
 
-`egrclglp_mon.c` includes `common.h`, then `egrclglp_mon_inf.h`, then
-`egrclglp_mon_priv.h` five times. The `_inf.h` pulls in the service headers it needs (base
-services, fault management, bypass), the package's own aggregate `egrclglp.h` (which
-re-exports `egrclglp_mon_pub.h` with the three process prototypes), the generated
-message header `egrclglp_msg.h`, the generated data header `egrclglp_mon_dat.h` and the
+`neoegrclglp_mon.c` includes `common.h`, then `neoegrclglp_mon_inf.h`, then
+`neoegrclglp_mon_priv.h` five times. The `_inf.h` pulls in the service headers it needs (base
+services, fault management, bypass), the package's own aggregate `neoegrclglp.h` (which
+re-exports `neoegrclglp_mon_pub.h` with the three process prototypes), the generated
+message header `neoegrclglp_msg.h`, the generated data header `neoegrclglp_mon_dat.h` and the
 protected header with bit positions. During the build, the project headers are copied
-to `_gen/swb/filegroup/includes/project` (about 4,700 files), next to the generated ones,
+to `_neogen/neobuild/filegroup/includes/project` (about 4,700 files), next to the generated ones,
 so the compiler finds all of them through a handful of include paths.
 
 #### 4. Elsewhere

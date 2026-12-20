@@ -2,16 +2,16 @@
 id: ecu-architecture-overview-n-05-anatomy-of-a-package
 title: Anatomy of a package
 kind: concept
-packages: [Mem, AirMod, BSMM, Mcal, Conf, configuration_output, root_files]
+packages: [Mem, NeoAirMod, NeoBSMM, Mcal, NeoConf, configuration_output, root_files]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1, 5.1.2, 5.1.4" }
     - { release: R19-11, document: TR_Methodology, section: "2.6.3" }
   code:
     - { package: Mem, path: "Mem/__Mem/Mem_MetaInfo.yaml" }
-    - { package: AirMod, path: "AirMod/__AirMod" }
-    - { package: BSMM, path: "BSMM" }
-    - { package: Conf, path: "Conf/Mem/NvM" }
+    - { package: NeoAirMod, path: "NeoAirMod/__NeoAirMod" }
+    - { package: NeoBSMM, path: "NeoBSMM" }
+    - { package: NeoConf, path: "NeoConf/Mem/NvM" }
 status: reviewed
 ---
 
@@ -23,7 +23,7 @@ status: reviewed
 - What four places in the workspace together make up "a package"?
 - What is inside a package folder besides function-component folders?
 - What does a `<Package>_MetaInfo.yaml` record?
-- Why does `Conf/Mem` exist but `Conf/AirMod` does not?
+- Why does `NeoConf/Mem` exist but `NeoConf/NeoAirMod` does not?
 - How large is a typical package, and which packages are the giants?
 - Five steps to get oriented in a package you have never opened.
 
@@ -63,17 +63,17 @@ A package is spread over four places. Only the first is the package folder itsel
 ```mermaid
 flowchart TB
   subgraph PF["1 Package folder, e.g. Mem/"]
-    FC["One folder per function component: NvM/, Fee/, rba_MemLib/ ..."]
+    FC["One folder per function component: NvM/, Fee/, neo_MemLib/ ..."]
     SC["__Mem/: package container, Mem_MetaInfo.yaml"]
   end
   subgraph CL["2 Component list"]
-    E["Entry BC Mem with version and children"]
+    E["Entry NeoBC Mem with version and children"]
   end
   subgraph CF["3 Project configuration"]
-    V["Conf/Mem/NvM/NvM_EcucValues.arxml and project-filled headers"]
+    V["NeoConf/Mem/NvM/NvM_EcucValues.arxml and project-filled headers"]
   end
   subgraph OUT["4 Generated output"]
-    O["_out/NvM_Cfg.c ... and _gen/swb"]
+    O["_neoout/NvM_Cfg.c ... and _neogen/neobuild"]
   end
   E -.->|"describes"| PF
   PF -->|"definitions, generators"| OUT
@@ -84,11 +84,11 @@ flowchart TB
 ##### 1. The package folder
 - **Function-component folders**, one per function component, all siblings (see
   [02 Hierarchy](02_cluster_package_module_group_function_hierarchy.md)). In a BSW package
-  these are modules: `Mem/NvM`, `Mem/Fee`, `Mem/rba_MemLib`. In an application package
-  they are functions: `AirMod/CrCsV_Mon`.
+  these are modules: `Mem/NvM`, `Mem/Fee`, `Mem/neo_MemLib`. In an application package
+  they are functions: `NeoAirMod/NeoCrCsV_Mon`.
 - **Container folders** `__<Package>` and `__<Module>` for files that belong to the
-  package or a module as a whole: package-level headers (`AirMod/__AirMod/airmod.h`,
-  `airmod_pub.h`), a package-level description (`airmod_pavast.xml`) and, in BSW
+  package or a module as a whole: package-level headers (`NeoAirMod/__NeoAirMod/neoairmod.h`,
+  `neoairmod_pub.h`), a package-level description (`neoairmod_neoparvar.xml`) and, in BSW
   packages, a metadata file.
 - **Metadata.** `Mem/__Mem/Mem_MetaInfo.yaml` gives the package name, a human label
   ("Memory Services"), the product domain it belongs to, a version (major, minor, patch)
@@ -103,39 +103,39 @@ a file in the folder that is not listed is not part of the delivery (to verify h
 build treats such files).
 
 ##### 3. Project configuration
-A configurable package has a counterpart folder in `Conf`: `Conf/Mem/NvM/` holds the
+A configurable package has a counterpart folder in `NeoConf`: `NeoConf/Mem/NvM/` holds the
 project's `NvM_EcucValues.arxml` and `NvM_Cfg_SchM.h`, the exclusive-area header the
-project fills from the template `Mem/NvM/NvM_Cfg_SchM.h_tpl`. Of the 88 folders in `Conf`,
+project fills from the template `Mem/NvM/NvM_Cfg_SchM.h_tpl`. Of the 88 folders in `NeoConf`,
 58 carry the name of a package; the others group project configuration that belongs to
-no single package, such as `OS_Shell` (the process schedule) or `Common`.
-Pure application packages like `AirMod` have none: their configuration data travels in
+no single package, such as `NeoOsShell` (the process schedule) or `Common`.
+Pure application packages like `NeoAirMod` have none: their configuration data travels in
 `_confdata.xml` files inside the package. See
 [09 Where configuration lives](09_where_configuration_lives.md).
 
 ##### 4. Generated output
-The configuration process writes the package's generated code and reports into `_out`
+The configuration process writes the package's generated code and reports into `_neoout`
 (for the memory stack 76 files named after its modules: `NvM_Cfg.c`, `Fee_Cfg.h`,
 `MemIf_Cfg.h`, reports, …), the
-software build adds RTE, MemMap and data headers in `_gen/swb`.
+software build adds RTE, MemMap and data headers in `_neogen/neobuild`.
 
 ##### Three packages compared
-| | `AirMod` | `BSMM` | `Mem` |
+| | `NeoAirMod` | `NeoBSMM` | `Mem` |
 |---|---|---|---|
 | Cluster, layer | 02, application | 15, services | 14, services |
 | Files | 42 | 97 | 766 |
 | Main file types | 21 `.xml`, 14 `.h`, 5 `.c`, 2 `.ulf` | 27 `.h`, 26 `.c`, 22 `.xpt` | 237 `.c`, 206 `.h`, 124 `.java`, 79 `.ftl`, 46 `.arxml` |
-| Function-component folders | 9 | 2 (`BswM`, `rba_BswM_ConfigTools`) | 16 (4 AUTOSAR, 12 `rba_`) |
-| Container folders | `__AirMod`, `__AirMon` | `__BSMM` | `__Mem` |
-| `Conf` counterpart | none | `Conf/BSMM` | `Conf/Mem` |
+| Function-component folders | 9 | 2 (`BswM`, `neo_BswM_ConfigTools`) | 16 (4 AUTOSAR, 12 `neo_`) |
+| Container folders | `__NeoAirMod`, `__NeoAirMon` | `__NeoBSMM` | `__Mem` |
+| `NeoConf` counterpart | none | `NeoConf/NeoBSMM` | `NeoConf/Mem` |
 
 Across the 131 package folders the median size is about 75 files; the smallest has two,
-the largest are `Mcal` (about 1,700 files), `SrvLibs` (about 1,200) and `DELib` (about
+the largest are `Mcal` (about 1,700 files), `NeoSrvLibs` (about 1,200) and `NeoDELib` (about
 930). Size follows the kind of content: generators and many hardware variants make BSW
 packages large, one-function application packages stay small.
 
 > [!TIP]
-> The package name is not always the AUTOSAR module name: `BSMM` holds `BswM`, `ESM`
-> holds `EcuM`, and `DSMBas` holds the fault-management modules behind `Dem`, `FiM`
+> The package name is not always the AUTOSAR module name: `NeoBSMM` holds `BswM`, `NeoESM`
+> holds `EcuM`, and `NeoDSMBas` holds the fault-management modules behind `Dem`, `FiM`
 > and `Det`. Look up the mapping in
 > `architecture.toml` (`autosar = [...]`) or the atlas page.
 
@@ -145,22 +145,22 @@ Get oriented in `Mem` in five steps:
 ```mermaid
 flowchart LR
   S1["1 Read __Mem/Mem_MetaInfo.yaml"] --> S2["2 List the module folders"]
-  S2 --> S3["3 Find BC Mem in ProjectComponents.json"]
-  S3 --> S4["4 Open Conf/Mem"]
-  S4 --> S5["5 List _out/NvM_* and friends"]
+  S2 --> S3["3 Find NeoBC Mem in ProjectComponents.json"]
+  S3 --> S4["4 Open NeoConf/Mem"]
+  S4 --> S5["5 List _neoout/NvM_* and friends"]
 ```
 *Folder, list, configuration, output: the same order works for any package.*
 
 1. The metadata says: memory services, version 23.0.7.
 2. The folders show the AUTOSAR stack `NvM` → `MemIf` → `Fee` → `Fls`, plus vendor
    modules for backups, diagnosis, a shared memory library, NvM adaptation and flash
-   variants for several device families (written `rba_Fls<Device>` here).
-3. The component list shows that `NvM` is an `FC-ARB` split into a code part and a
+   variants for several device families (written `neo_Fls<Device>` here).
+3. The component list shows that `NvM` is a `NeoFC-ARB` split into a code part and a
    parameter part, with Java generator packages and FreeMarker templates as artifacts.
-4. `Conf/Mem` has nine folders, one per configured module. Most hold the module's
-   `_EcucValues.arxml` and its `_Cfg_SchM.h`; `rba_EepAdaptDGS` carries only configuration
-   data and the SchM header, `rba_MemEcc` only a MemMap header.
-5. `_out` shows what the generators made of it, including human-readable reports
+4. `NeoConf/Mem` has nine folders, one per configured module. Most hold the module's
+   `_EcucValues.arxml` and its `_Cfg_SchM.h`; `neo_EepAdaptDGS` carries only configuration
+   data and the SchM header, `neo_MemEcc` only a MemMap header.
+5. `_neoout` shows what the generators made of it, including human-readable reports
    (`NvM_Report.txt`).
 
 After these steps you know what the package does, which modules it has, how they are
@@ -173,8 +173,8 @@ package's own page in the [atlas](../../18_Package-Atlas/14_Memory-Stack/) goes 
 | Identity and version | `__<Pkg>/<Pkg>_MetaInfo.yaml`, component list | `zephyr/module.yml`, west manifest revision | `project(... VERSION ...)` |
 | Code | Function-component folders | `src/`, `include/` | target sources |
 | Configuration definition | `*_EcucParamDef_confrules.arxml` | `Kconfig` | cache variables |
-| Project values | `Conf/<Pkg>/...` | `prj.conf` in the application | toolchain or preset files |
-| Generated output | `_out`, `_gen` | `build/zephyr/include/generated` | build tree |
+| Project values | `NeoConf/<Pkg>/...` | `prj.conf` in the application | toolchain or preset files |
+| Generated output | `_neoout`, `_neogen` | `build/zephyr/include/generated` | build tree |
 
 **Related**
 - General: [BSW General](../../../../02_Software/19_AUTOSAR/05_BSW-General/), [ECU Configuration](../../../../02_Software/19_AUTOSAR/06_ECU-Configuration/)

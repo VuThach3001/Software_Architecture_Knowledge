@@ -46,8 +46,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 12 | BSW scheduler headers | `01_learning/12_bsw_scheduler_headers.md` | planned |
 
 ## In the Reference Package
-- `Conf/__CONFIG`: top-level composition (about 63 component prototypes, 200 connectors), ECU flat view (about 91 prototypes, 290 connectors), ECU and system extracts.
-- About 1,080 wrapper component types are generated (`_out/rba_OsArSchedExtn_Component_SWCD.arxml`): each process `X_Proc` becomes runnable `RE_X_Proc` with a timing event on its task.
+- `NeoConf/__CONFIG`: top-level composition (about 63 component prototypes, 200 connectors), ECU flat view (about 91 prototypes, 290 connectors), ECU and system extracts.
+- About 1,080 wrapper component types are generated (`_neoout/neo_OsArSchedExtn_Component_SWCD.arxml`): each process `X_Proc` becomes runnable `RE_X_Proc` with a timing event on its task.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

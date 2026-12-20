@@ -26,9 +26,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "In the application clusters, which description kind dominates?"
-options = ["Software-component descriptions (`*_SWCD.arxml`)", "Parameter-and-variable descriptions (`*_pavast.xml`)", "BSW module descriptions (`*_BSWMD.arxml`)", "A2L fragments"]
+options = ["Software-component descriptions (`*_SWCD.arxml`)", "Parameter-and-variable descriptions (`*_neoparvar.xml`)", "BSW module descriptions (`*_BSWMD.arxml`)", "A2L fragments"]
 answer = 1
-explanation = "About 710 `*_pavast.xml` files against 23 `*_SWCD.arxml`: most application code is legacy processes, not AUTOSAR software components."
+explanation = "About 710 `*_neoparvar.xml` files against 23 `*_SWCD.arxml`: most application code is legacy processes, not AUTOSAR software components."
 
 [[item]]
 id = "ecu-architecture-overview-q-0004"
@@ -47,13 +47,13 @@ status = "reviewed"
 part = 2
 prompt = "Name four things the reference package contains beyond what the AUTOSAR layered architecture defines, with one example each."
 model_answer = """
-Vendor modules with the rba_ prefix next to standard modules (e.g. rba_MemLib in Mem); a legacy application of
-processes described by *_pavast.xml files (e.g. AirMod); a device-encapsulation layer between IO services and the
-application (cluster 08, e.g. AirSnsr); model-generated code from ASCET or Simulink; and tooling in the workspace
-such as Java generators, templates, TOOLCONF and simulation support (SIL_Tools, vBSW).
+Vendor modules with the neo_ prefix next to standard modules (e.g. neo_MemLib in Mem); a legacy application of
+processes described by *_neoparvar.xml files (e.g. NeoAirMod); a device-encapsulation layer between IO services and the
+application (cluster 08, e.g. NeoAirSnsr); model-generated code from ASCET or Simulink; and tooling in the workspace
+such as Java generators, templates, NeoTOOLCONF and simulation support (NeoSIL_Tools, NeoVBsw).
 """
 rubric = [
-  "Vendor rba_ modules",
+  "Vendor neo_ modules",
   "Legacy process-based application",
   "Device-encapsulation layer",
   "Model-generated code or tooling in the workspace",
@@ -65,7 +65,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The five build folders at the workspace root"
-back = "`_out` generated configuration code and reports · `_fwd` forwarded configuration values · `_gen` build intermediates · `_bin` deliverables (ELF, hex, A2L) · `_log` logs."
+back = "`_neoout` generated configuration code and reports · `_neofwd` forwarded configuration values · `_neogen` build intermediates · `_bin` deliverables (ELF, hex, A2L) · `_neolog` logs."
 
 [[item]]
 id = "ecu-architecture-overview-q-0007"
@@ -81,7 +81,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Size of the reference package workspace"
-back = "About 130 package folders, 141 top-level components, about 22,700 files in package folders (5,510 .c, 4,914 .h, 1,203 .arxml) and about 7,250 generated files in `_out`."
+back = "About 130 package folders, 141 top-level components, about 22,700 files in package folders (5,510 .c, 4,914 .h, 1,203 .arxml) and about 7,250 generated files in `_neoout`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0009"
@@ -89,4 +89,4 @@ type = "card"
 status = "reviewed"
 part = 3
 prompt = "Layer path of an analogue sensor value"
-back = "Mcal (Adc) → IoSrv (IO services, electrical diagnosis) → device encapsulation (e.g. AirSnsr: physical value, plausibility, faults to DSMBas) → application (e.g. AirMod, BstCtl)."
+back = "Mcal (Adc) → NeoIoSrv (IO services, electrical diagnosis) → device encapsulation (e.g. NeoAirSnsr: physical value, plausibility, faults to NeoDSMBas) → application (e.g. NeoAirMod, NeoBstCtl)."
