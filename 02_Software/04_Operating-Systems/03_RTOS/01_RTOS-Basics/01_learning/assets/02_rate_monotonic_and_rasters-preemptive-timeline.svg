@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" width="780" height="350" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Rate-monotonic fixed-priority preemptive scheduling of four rasters on one core over one 10 ms hyperperiod</title>
+<desc id="d">Four periodic tasks with periods 1, 2, 5 and 10 ms and execution times 0.2, 0.4, 1.0 and 2.0 ms run on one core. Priorities follow the rate-monotonic rule: the shorter the period, the higher the priority. Small triangles mark releases. A light band shows the time from release to completion of each job (its response time); solid boxes show when the job really runs. The 10 ms task is preempted again and again and completes at 7.0 ms, inside its 10 ms deadline. A cursor steps through the ten 1 ms slots and highlights the jobs that run in the current slot. Values are illustrative, not measured.</desc>
+<style>.lbl{font-size:12px;fill:#222}.sm{font-size:10px;fill:#555}.ttl{font-size:14px;font-weight:600;fill:#222}.b{stroke:#222;stroke-width:.6;animation:glow 10s infinite}@keyframes glow{0%{stroke-width:2.6;opacity:1}9.5%{stroke-width:2.6;opacity:1}10%{stroke-width:.6;opacity:.85}100%{stroke-width:.6;opacity:.85}}.slot{animation:sweep 10s steps(10,end) infinite}@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(600px)}}@media (prefers-reduced-motion: reduce){.b,.slot{animation:none}}</style>
+<rect width="780" height="350" fill="#fff"/>
+<text x="12" y="22" class="ttl">Rate monotonic on one core: shorter period, higher priority (one 10 ms hyperperiod)</text>
+<g class="slot"><rect x="140" y="40" width="60" height="196" fill="#fff7cc"/></g>
+<line x1="140" y1="44" x2="140" y2="236" stroke="#ddd"/><text x="140" y="244" class="sm" text-anchor="middle">0 ms</text>
+<line x1="200" y1="44" x2="200" y2="236" stroke="#ddd"/><text x="200" y="244" class="sm" text-anchor="middle">1 ms</text>
+<line x1="260" y1="44" x2="260" y2="236" stroke="#ddd"/><text x="260" y="244" class="sm" text-anchor="middle">2 ms</text>
+<line x1="320" y1="44" x2="320" y2="236" stroke="#ddd"/><text x="320" y="244" class="sm" text-anchor="middle">3 ms</text>
+<line x1="380" y1="44" x2="380" y2="236" stroke="#ddd"/><text x="380" y="244" class="sm" text-anchor="middle">4 ms</text>
+<line x1="440" y1="44" x2="440" y2="236" stroke="#ddd"/><text x="440" y="244" class="sm" text-anchor="middle">5 ms</text>
+<line x1="500" y1="44" x2="500" y2="236" stroke="#ddd"/><text x="500" y="244" class="sm" text-anchor="middle">6 ms</text>
+<line x1="560" y1="44" x2="560" y2="236" stroke="#ddd"/><text x="560" y="244" class="sm" text-anchor="middle">7 ms</text>
+<line x1="620" y1="44" x2="620" y2="236" stroke="#ddd"/><text x="620" y="244" class="sm" text-anchor="middle">8 ms</text>
+<line x1="680" y1="44" x2="680" y2="236" stroke="#ddd"/><text x="680" y="244" class="sm" text-anchor="middle">9 ms</text>
+<line x1="740" y1="44" x2="740" y2="236" stroke="#ddd"/><text x="740" y="244" class="sm" text-anchor="middle">10 ms</text>
+<text x="12" y="74" class="lbl">τ1  1 ms</text><text x="12" y="86" class="sm">prio 4 (highest)</text>
+<line x1="140" y1="92" x2="740" y2="92" stroke="#eee"/>
+<rect x="140.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="200.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="260.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="320.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="380.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="440.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="500.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="560.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="620.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<rect x="680.0" y="68" width="12.0" height="14" fill="#5b8def" fill-opacity=".18"/>
+<path d="M136.0,56 L144.0,56 L140.0,63 Z" fill="#555"/>
+<path d="M196.0,56 L204.0,56 L200.0,63 Z" fill="#555"/>
+<path d="M256.0,56 L264.0,56 L260.0,63 Z" fill="#555"/>
+<path d="M316.0,56 L324.0,56 L320.0,63 Z" fill="#555"/>
+<path d="M376.0,56 L384.0,56 L380.0,63 Z" fill="#555"/>
+<path d="M436.0,56 L444.0,56 L440.0,63 Z" fill="#555"/>
+<path d="M496.0,56 L504.0,56 L500.0,63 Z" fill="#555"/>
+<path d="M556.0,56 L564.0,56 L560.0,63 Z" fill="#555"/>
+<path d="M616.0,56 L624.0,56 L620.0,63 Z" fill="#555"/>
+<path d="M676.0,56 L684.0,56 L680.0,63 Z" fill="#555"/>
+<rect class="b" style="animation-delay:0s" x="140.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:1s" x="200.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:2s" x="260.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:3s" x="320.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:4s" x="380.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:5s" x="440.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:6s" x="500.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:7s" x="560.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:8s" x="620.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<rect class="b" style="animation-delay:9s" x="680.0" y="62" width="12.0" height="26" fill="#5b8def"/>
+<text x="12" y="120" class="lbl">τ2  2 ms</text><text x="12" y="132" class="sm">prio 3</text>
+<line x1="140" y1="138" x2="740" y2="138" stroke="#eee"/>
+<rect x="140.0" y="114" width="36.0" height="14" fill="#3fb37f" fill-opacity=".18"/>
+<rect x="260.0" y="114" width="36.0" height="14" fill="#3fb37f" fill-opacity=".18"/>
+<rect x="380.0" y="114" width="36.0" height="14" fill="#3fb37f" fill-opacity=".18"/>
+<rect x="500.0" y="114" width="36.0" height="14" fill="#3fb37f" fill-opacity=".18"/>
+<rect x="620.0" y="114" width="36.0" height="14" fill="#3fb37f" fill-opacity=".18"/>
+<path d="M136.0,102 L144.0,102 L140.0,109 Z" fill="#555"/>
+<path d="M256.0,102 L264.0,102 L260.0,109 Z" fill="#555"/>
+<path d="M376.0,102 L384.0,102 L380.0,109 Z" fill="#555"/>
+<path d="M496.0,102 L504.0,102 L500.0,109 Z" fill="#555"/>
+<path d="M616.0,102 L624.0,102 L620.0,109 Z" fill="#555"/>
+<rect class="b" style="animation-delay:0s" x="152.0" y="108" width="24.0" height="26" fill="#3fb37f"/>
+<rect class="b" style="animation-delay:2s" x="272.0" y="108" width="24.0" height="26" fill="#3fb37f"/>
+<rect class="b" style="animation-delay:4s" x="392.0" y="108" width="24.0" height="26" fill="#3fb37f"/>
+<rect class="b" style="animation-delay:6s" x="512.0" y="108" width="24.0" height="26" fill="#3fb37f"/>
+<rect class="b" style="animation-delay:8s" x="632.0" y="108" width="24.0" height="26" fill="#3fb37f"/>
+<text x="12" y="166" class="lbl">τ3  5 ms</text><text x="12" y="178" class="sm">prio 2</text>
+<line x1="140" y1="184" x2="740" y2="184" stroke="#eee"/>
+<rect x="140.0" y="160" width="108.0" height="14" fill="#e8a33d" fill-opacity=".18"/>
+<rect x="440.0" y="160" width="108.0" height="14" fill="#e8a33d" fill-opacity=".18"/>
+<path d="M136.0,148 L144.0,148 L140.0,155 Z" fill="#555"/>
+<path d="M436.0,148 L444.0,148 L440.0,155 Z" fill="#555"/>
+<rect class="b" style="animation-delay:0s" x="176.0" y="154" width="24.0" height="26" fill="#e8a33d"/>
+<rect class="b" style="animation-delay:1s" x="212.0" y="154" width="36.0" height="26" fill="#e8a33d"/>
+<rect class="b" style="animation-delay:5s" x="452.0" y="154" width="48.0" height="26" fill="#e8a33d"/>
+<rect class="b" style="animation-delay:6s" x="536.0" y="154" width="12.0" height="26" fill="#e8a33d"/>
+<text x="12" y="212" class="lbl">τ4  10 ms</text><text x="12" y="224" class="sm">prio 1</text>
+<line x1="140" y1="230" x2="740" y2="230" stroke="#eee"/>
+<rect x="140.0" y="206" width="420.0" height="14" fill="#b46fd1" fill-opacity=".18"/>
+<path d="M136.0,194 L144.0,194 L140.0,201 Z" fill="#555"/>
+<rect class="b" style="animation-delay:1s" x="248.0" y="200" width="12.0" height="26" fill="#b46fd1"/>
+<rect class="b" style="animation-delay:2s" x="296.0" y="200" width="24.0" height="26" fill="#b46fd1"/>
+<rect class="b" style="animation-delay:3s" x="332.0" y="200" width="48.0" height="26" fill="#b46fd1"/>
+<rect class="b" style="animation-delay:4s" x="416.0" y="200" width="24.0" height="26" fill="#b46fd1"/>
+<rect class="b" style="animation-delay:6s" x="548.0" y="200" width="12.0" height="26" fill="#b46fd1"/>
+<path d="M140,252 L140,258 L560,258 L560,252" fill="none" stroke="#b46fd1" stroke-width="1.5"/>
+<text x="350.0" y="271" class="sm" text-anchor="middle" fill="#6b2f86">τ4 response time R4 = 7.0 ms (deadline 10 ms)</text>
+<text x="656.0" y="217" class="sm" text-anchor="middle">idle</text>
+<text x="12" y="296" class="sm">▼ release (start of a period; the next release is the deadline)</text>
+<rect x="12" y="304" width="14" height="10" fill="#b46fd1" fill-opacity=".18"/><text x="32" y="313" class="sm">released, waiting or preempted</text>
+<rect x="210" y="304" width="14" height="10" fill="#b46fd1" stroke="#222" stroke-width=".6"/><text x="230" y="313" class="sm">running</text>
+<text x="12" y="336" class="sm">C = 0.2, 0.4, 1.0, 2.0 ms; utilisation 80 %, above the Liu-and-Layland bound of 75.7 % for four tasks, yet every deadline is met. Values are illustrative.</text>
+</svg>

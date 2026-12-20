@@ -29,7 +29,7 @@ pub fn fold(text: &str) -> String {
 }
 
 /// An id part from a name: lower case, every run of other characters one
-/// `-` ("07_EbOs" → "07-ebos", "After-run" → "after-run", "I²C" → "i-c").
+/// `-` ("07_NeoOs" → "07-neoos", "After-run" → "after-run", "I²C" → "i-c").
 pub fn kebab(text: &str) -> String {
     let mut out = String::new();
     for c in text.chars().flat_map(char::to_lowercase) {
@@ -250,7 +250,7 @@ mod tests {
 
     #[test]
     fn kebab_ids() {
-        assert_eq!(kebab("07_EbOs"), "07-ebos");
+        assert_eq!(kebab("07_NeoOs"), "07-neoos");
         assert_eq!(kebab("01_compile_pipeline"), "01-compile-pipeline");
         assert_eq!(kebab("After-run"), "after-run");
         assert_eq!(kebab("I/O (HW)"), "i-o-hw");

@@ -1,0 +1,96 @@
+note = "os-fundamentals-n-01-tasks-scheduling-and-preemption"
+
+[[item]]
+id = "os-fundamentals-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which task state exists only for extended tasks in OSEK and AUTOSAR OS?"
+options = ["READY", "WAITING", "SUSPENDED", "RUNNING"]
+answer = 1
+explanation = "A basic task cannot block by itself (SWS_OS 2.1), so only an extended task can wait for an event and enter WAITING."
+source = { spec = "R19-11:SWS_OS", section = "2.1" }
+
+[[item]]
+id = "os-fundamentals-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Two tasks of the same priority become ready on the same core. Which runs first?"
+options = ["The one activated first", "The one with the shorter period", "Both, by time slicing", "The one with the lower task id"]
+answer = 0
+explanation = "Tasks of equal priority on one core run in the order of activation (SWS_OS 7.9.2); OSEK OS has no time slicing."
+source = { spec = "R19-11:SWS_OS", section = "7.9.2" }
+
+[[item]]
+id = "os-fundamentals-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A task configured with `OsTaskSchedule = NON` is running. What can still take the CPU from it before a rescheduling point?"
+options = ["A higher-priority task", "An interrupt", "A task on the same core with equal priority", "The idle task"]
+answer = 1
+explanation = "A non-preemptive task keeps the CPU against other tasks until it terminates, chains, calls Schedule() or waits; interrupts always lie above tasks (SWS_OS 7.1.1)."
+source = { spec = "R19-11:SWS_OS", section = "7.1.1, 10.2.31" }
+
+[[item]]
+id = "os-fundamentals-q-0004"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Low (priority 1, 4 ms of CPU) is activated at 0 ms and is non-preemptive. High (priority 3, 1 ms) is activated at 1 ms. What is High's response time, from activation to end, in ms?"
+answer = 4
+answer_unit = "ms"
+abs_tolerance = 0
+
+[[item]]
+id = "os-fundamentals-q-0005"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain why a multicore AUTOSAR ECU has no single global scheduler, and what that means for priorities."
+model_answer = """
+Every task and ISR is bound to one core and never migrates; each core runs its own scheduler over the tasks assigned
+to it (SWS_OS 7.9.2). Priorities are therefore only compared within a core: a low-priority task on one core may run
+at the same time as a high-priority task on another, and the order of equal-priority tasks on different cores is
+not defined by activation order. Anything that relies on priorities, such as the resource ceiling, only protects
+against tasks of the same core.
+"""
+rubric = [
+  "Tasks are bound to a core and do not migrate",
+  "Each core schedules independently",
+  "Priorities only compare within a core",
+  "Consequence: low and high tasks run in parallel on different cores",
+]
+
+[[item]]
+id = "os-fundamentals-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Basic task versus extended task"
+back = "Basic: cannot block by itself; states SUSPENDED, READY, RUNNING; runs to completion. Extended: may wait for OS events; adds the WAITING state (SWS_OS 2.1)."
+
+[[item]]
+id = "os-fundamentals-q-0007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Rescheduling points of a non-preemptive OSEK task"
+back = "TerminateTask, ChainTask, an explicit Schedule() call, and (extended tasks) WaitEvent. Interrupts still preempt it."
+
+[[item]]
+id = "os-fundamentals-q-0008"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `OsTaskActivation = 1` mean for a periodic task that overruns?"
+back = "Only one activation may be pending. An activation that arrives while the task is still READY or RUNNING is refused (E_OS_LIMIT, seen by the error hook), so the period is lost."
+
+[[item]]
+id = "os-fundamentals-q-0009"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Task model of the reference package in numbers"
+back = "97 tasks, all basic (no OsEvent); 92 FULL and 5 NON; priorities 0 to 22; 87 allow one activation, 8 allow two, NeoTask_Event_SFD allows 9 and NeoTask_C5_Q1_OI 40."
