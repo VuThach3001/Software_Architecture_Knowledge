@@ -68,17 +68,19 @@ flowchart TB
     T1["TOOLCONF: tool and build settings"]
   end
   subgraph GENO["Generated"]
-    F1["_fwd: forwarded values"]
+    F1["_fwd: converted schedule, record of forwarded values"]
     O1["_out: configuration code and reports"]
   end
   D1 --> C1
   D4 --> C1
   C1 --> O1
   D2 --> O1
-  C1 --> F1 --> O1
+  C3 -->|"converter"| F1
+  F1 -->|"converted schedule"| O1
+  C1 -.->|"forwarded values, recorded"| F1
   G1 --> O1
 ```
-*Definitions and presets ship in the packages; the project fills values in `Conf` and `GConf`; the generators write `_fwd` and `_out`.*
+*Definitions and presets ship in the packages; the project fills values in `Conf` and `GConf`; the configuration process writes `_out`. `_fwd` holds the converted schedule (an input of that process) and a record of the forwarded values that the software build does not read.*
 
 ##### The places, one by one
 | Place | Content | Size |
@@ -107,8 +109,10 @@ readable name for documentation and calibration tools.
    application components that have parameter definitions. This is AUTOSAR configuration
    in the strict sense.
 2. **System constants** (`GConf`) are global switches and dimensions that select variants
-   at compile time; `#if` lines in C code test them (which generated header defines them
-   is to verify). See
+   at compile time; `#if` lines in C code test them. The data stage writes them as
+   macros: `_gen/swb/filegroup/includes/data/gconf_sy_dat.h` defines about 1,440 of them,
+   and 1,414 of the 1,775 component headers `*_dat.h` repeat the ones they reference,
+   guarded by `#ifndef`. See
    [04 Description Formats](../../04_Description-Formats/) and
    [14 Multicore and Variants](../../14_Multicore-and-Variants/).
 3. **Function configuration data** (`*_confdata.xml`) belongs to legacy function
