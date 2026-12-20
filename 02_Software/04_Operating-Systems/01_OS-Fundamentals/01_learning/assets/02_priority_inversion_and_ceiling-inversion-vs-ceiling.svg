@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Priority inversion without a protocol, and the same three tasks under the immediate priority ceiling</title>
+<desc id="d">Two timelines of one core, 10 time units each, with a high (H), medium (M) and low (L) priority task. L takes a shared resource R at time 1. Top: with plain locking, H arrives at 2, runs until it needs R at 3 and blocks; M arrives at 4 and runs for 3 units while H still waits, so H is blocked for 5 units and finishes at 9.5. Bottom: with the immediate priority ceiling used by OSEK and AUTOSAR OS, L runs at the ceiling (the priority of H) while it holds R, so neither H nor M can preempt it; L releases R at 4, H runs at once and finishes at 6.5, then M runs. H is blocked once, for at most one critical section of L. A cursor steps through the time units and each piece of work lights up when it starts. Self-drawn, illustrative times.</desc>
+<style>
+.lbl{font-size:12px;fill:#222}.sm{font-size:10.5px;fill:#555}.ttl{font-size:14px;font-weight:600;fill:#222}.ev{font-size:10px;fill:#222;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round}
+.b{stroke:#222;stroke-width:.6;animation:glow 10s infinite}
+@keyframes glow{0%{stroke-width:2.6;opacity:1}8%{stroke-width:2.6;opacity:1}10%{stroke-width:.6;opacity:.85}100%{stroke-width:.6;opacity:.85}}
+.cur{animation:sweep 10s steps(10,end) infinite}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(540px)}}
+@media (prefers-reduced-motion: reduce){.b,.cur{animation:none}}
+</style>
+<defs><pattern id="cs" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="#000" fill-opacity=".28"/></pattern><pattern id="wt" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="1.4" height="6" fill="#999"/></pattern><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#333"/></marker></defs>
+<rect width="800" height="440" fill="#fff"/>
+<text x="12" y="28" class="ttl">Plain lock (no protocol): M delays H for as long as M runs</text>
+<text x="12" y="66" class="lbl">H high</text>
+<line x1="110" y1="76" x2="650" y2="76" stroke="#ddd"/>
+<text x="12" y="102" class="lbl">M medium</text>
+<line x1="110" y1="112" x2="650" y2="112" stroke="#ddd"/>
+<text x="12" y="138" class="lbl">L low</text>
+<line x1="110" y1="148" x2="650" y2="148" stroke="#ddd"/>
+<line x1="110" y1="42" x2="110" y2="150" stroke="#eee"/>
+<text x="110" y="162" class="sm" text-anchor="middle">0</text>
+<line x1="164" y1="42" x2="164" y2="150" stroke="#eee"/>
+<text x="164" y="162" class="sm" text-anchor="middle">1</text>
+<line x1="218" y1="42" x2="218" y2="150" stroke="#eee"/>
+<text x="218" y="162" class="sm" text-anchor="middle">2</text>
+<line x1="272" y1="42" x2="272" y2="150" stroke="#eee"/>
+<text x="272" y="162" class="sm" text-anchor="middle">3</text>
+<line x1="326" y1="42" x2="326" y2="150" stroke="#eee"/>
+<text x="326" y="162" class="sm" text-anchor="middle">4</text>
+<line x1="380" y1="42" x2="380" y2="150" stroke="#eee"/>
+<text x="380" y="162" class="sm" text-anchor="middle">5</text>
+<line x1="434" y1="42" x2="434" y2="150" stroke="#eee"/>
+<text x="434" y="162" class="sm" text-anchor="middle">6</text>
+<line x1="488" y1="42" x2="488" y2="150" stroke="#eee"/>
+<text x="488" y="162" class="sm" text-anchor="middle">7</text>
+<line x1="542" y1="42" x2="542" y2="150" stroke="#eee"/>
+<text x="542" y="162" class="sm" text-anchor="middle">8</text>
+<line x1="596" y1="42" x2="596" y2="150" stroke="#eee"/>
+<text x="596" y="162" class="sm" text-anchor="middle">9</text>
+<line x1="650" y1="42" x2="650" y2="150" stroke="#eee"/>
+<text x="650" y="162" class="sm" text-anchor="middle">10</text>
+<g class="cur"><rect x="110" y="40" width="54" height="112" fill="#fff3b0" fill-opacity=".8" stroke="#a89120" stroke-width=".8"/></g>
+<rect x="272" y="54" width="270" height="18" fill="url(#wt)" stroke="#999" stroke-width=".6"/>
+<g><rect class="b" style="animation-delay:0s" x="110.0" y="122" width="54.0" height="26" fill="#5b8def"/>
+</g>
+<g><rect class="b" style="animation-delay:1s" x="164.0" y="122" width="54.0" height="26" fill="#5b8def"/>
+<rect x="164.0" y="122" width="54.0" height="26" fill="url(#cs)" pointer-events="none"/>
+<text x="191.0" y="139" class="ev" text-anchor="middle">R</text>
+</g>
+<g><rect class="b" style="animation-delay:2s" x="218.0" y="50" width="54.0" height="26" fill="#e8706a"/>
+</g>
+<g><rect class="b" style="animation-delay:3s" x="272.0" y="122" width="54.0" height="26" fill="#5b8def"/>
+<rect x="272.0" y="122" width="54.0" height="26" fill="url(#cs)" pointer-events="none"/>
+<text x="299.0" y="139" class="ev" text-anchor="middle">R</text>
+</g>
+<g><rect class="b" style="animation-delay:4s" x="326.0" y="86" width="162.0" height="26" fill="#f2b14c"/>
+<text x="407.0" y="103" class="ev" text-anchor="middle">M runs</text>
+</g>
+<g><rect class="b" style="animation-delay:7s" x="488.0" y="122" width="54.0" height="26" fill="#5b8def"/>
+<rect x="488.0" y="122" width="54.0" height="26" fill="url(#cs)" pointer-events="none"/>
+<text x="515.0" y="139" class="ev" text-anchor="middle">R</text>
+</g>
+<g><rect class="b" style="animation-delay:8s" x="542.0" y="50" width="81.0" height="26" fill="#e8706a"/>
+<rect x="542.0" y="50" width="81.0" height="26" fill="url(#cs)" pointer-events="none"/>
+<text x="582.5" y="67" class="ev" text-anchor="middle">R</text>
+</g>
+<g><rect class="b" style="animation-delay:9.5s" x="623.0" y="122" width="27.0" height="26" fill="#5b8def"/>
+</g>
+<line x1="164" y1="110" x2="164" y2="121" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="167" y="117" class="ev">Get R</text>
+<line x1="218" y1="38" x2="218" y2="49" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="221" y="45" class="ev">H ready</text>
+<line x1="272" y1="38" x2="272" y2="49" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="275" y="45" class="ev">needs R</text>
+<line x1="326" y1="74" x2="326" y2="85" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="329" y="81" class="ev">M ready</text>
+<line x1="542" y1="110" x2="542" y2="121" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="545" y="117" class="ev">Release R</text>
+<text x="658" y="68" class="sm">H blocked 3 → 8:</text>
+<text x="658" y="82" class="sm">5 units, 3 of them</text>
+<text x="658" y="96" class="sm">caused by M</text>
+<text x="12" y="226" class="ttl">Immediate priority ceiling (OSEK / AUTOSAR GetResource)</text>
+<text x="12" y="264" class="lbl">H high</text>
+<line x1="110" y1="274" x2="650" y2="274" stroke="#ddd"/>
+<text x="12" y="300" class="lbl">M medium</text>
+<line x1="110" y1="310" x2="650" y2="310" stroke="#ddd"/>
+<text x="12" y="336" class="lbl">L low</text>
+<line x1="110" y1="346" x2="650" y2="346" stroke="#ddd"/>
+<line x1="110" y1="240" x2="110" y2="348" stroke="#eee"/>
+<text x="110" y="360" class="sm" text-anchor="middle">0</text>
+<line x1="164" y1="240" x2="164" y2="348" stroke="#eee"/>
+<text x="164" y="360" class="sm" text-anchor="middle">1</text>
+<line x1="218" y1="240" x2="218" y2="348" stroke="#eee"/>
+<text x="218" y="360" class="sm" text-anchor="middle">2</text>
+<line x1="272" y1="240" x2="272" y2="348" stroke="#eee"/>
+<text x="272" y="360" class="sm" text-anchor="middle">3</text>
+<line x1="326" y1="240" x2="326" y2="348" stroke="#eee"/>
+<text x="326" y="360" class="sm" text-anchor="middle">4</text>
+<line x1="380" y1="240" x2="380" y2="348" stroke="#eee"/>
+<text x="380" y="360" class="sm" text-anchor="middle">5</text>
+<line x1="434" y1="240" x2="434" y2="348" stroke="#eee"/>
+<text x="434" y="360" class="sm" text-anchor="middle">6</text>
+<line x1="488" y1="240" x2="488" y2="348" stroke="#eee"/>
+<text x="488" y="360" class="sm" text-anchor="middle">7</text>
+<line x1="542" y1="240" x2="542" y2="348" stroke="#eee"/>
+<text x="542" y="360" class="sm" text-anchor="middle">8</text>
+<line x1="596" y1="240" x2="596" y2="348" stroke="#eee"/>
+<text x="596" y="360" class="sm" text-anchor="middle">9</text>
+<line x1="650" y1="240" x2="650" y2="348" stroke="#eee"/>
+<text x="650" y="360" class="sm" text-anchor="middle">10</text>
+<g class="cur"><rect x="110" y="238" width="54" height="112" fill="#fff3b0" fill-opacity=".8" stroke="#a89120" stroke-width=".8"/></g>
+<rect x="164" y="317" width="162" height="30" fill="none" stroke="#c0392b" stroke-dasharray="4 3"/>
+<rect x="218" y="252" width="108" height="18" fill="url(#wt)" stroke="#999" stroke-width=".6"/>
+<rect x="326" y="288" width="135.0" height="18" fill="url(#wt)" stroke="#999" stroke-width=".6"/>
+<g><rect class="b" style="animation-delay:0s" x="110.0" y="320" width="54.0" height="26" fill="#5b8def"/>
+</g>
+<g><rect class="b" style="animation-delay:1s" x="164.0" y="320" width="162.0" height="26" fill="#5b8def"/>
+<rect x="164.0" y="320" width="162.0" height="26" fill="url(#cs)" pointer-events="none"/>
+<text x="245.0" y="337" class="ev" text-anchor="middle">R, L at the priority of H</text>
+</g>
+<g><rect class="b" style="animation-delay:4s" x="326.0" y="248" width="54.0" height="26" fill="#e8706a"/>
+</g>
+<g><rect class="b" style="animation-delay:5s" x="380.0" y="248" width="81.0" height="26" fill="#e8706a"/>
+<rect x="380.0" y="248" width="81.0" height="26" fill="url(#cs)" pointer-events="none"/>
+<text x="420.5" y="265" class="ev" text-anchor="middle">R</text>
+</g>
+<g><rect class="b" style="animation-delay:6.5s" x="461.0" y="284" width="162.0" height="26" fill="#f2b14c"/>
+<text x="542.0" y="301" class="ev" text-anchor="middle">M runs</text>
+</g>
+<g><rect class="b" style="animation-delay:9.5s" x="623.0" y="320" width="27.0" height="26" fill="#5b8def"/>
+</g>
+<line x1="164" y1="308" x2="164" y2="319" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="167" y="315" class="ev">Get R</text>
+<line x1="218" y1="236" x2="218" y2="247" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="221" y="243" class="ev">H ready</text>
+<line x1="326" y1="272" x2="326" y2="283" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="329" y="279" class="ev">M ready</text>
+<text x="658" y="266" class="sm">H blocked 2 → 4:</text>
+<text x="658" y="280" class="sm">at most one critical</text>
+<text x="658" y="294" class="sm">section of L</text>
+<rect x="110" y="402" width="14" height="12" fill="#5b8def"/><rect x="110" y="402" width="14" height="12" fill="url(#cs)"/><text x="130" y="412" class="sm">holding R (critical section)</text>
+<rect x="300" y="402" width="14" height="12" fill="url(#wt)" stroke="#999" stroke-width=".6"/><text x="320" y="412" class="sm">ready or blocked, not running</text>
+<rect x="490" y="402" width="14" height="12" fill="#fff3b0" stroke="#a89120" stroke-width=".8"/><text x="510" y="412" class="sm">cursor: current time unit</text>
+<text x="110" y="430" class="sm">One core, illustrative times. Each block lights up when it starts.</text>
+</svg>

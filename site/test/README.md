@@ -22,7 +22,7 @@ Mermaid from `site/node_modules`.
     `01_learning/assets/` with its caption, and a `<details>` block;
   - `03_toolchain_files`, planned: no file, listed after the topic's path;
 - topic `cmake`, nested in `make-cmake`, optional, no notes;
-- topic `atlas-system-services`, recommended, with the package page `07_EbOs` (nine
+- topic `atlas-system-services`, recommended, with the package page `07_NeoOs` (nine
   `####` headings in part 2) and the card `atlas-system-services-q-0001`;
 - glossary terms `OS` and `BSW`: the cards `glossary-os` and `glossary-bsw`.
 

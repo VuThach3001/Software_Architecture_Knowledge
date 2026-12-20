@@ -1,0 +1,88 @@
+note = "os-fundamentals-n-02-priority-inversion-and-ceiling"
+
+[[item]]
+id = "os-fundamentals-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What turns a bounded priority inversion into an unbounded one?"
+options = ["A medium task preempts the lock holder", "The high task holds two locks at once", "The lock is released in LIFO order", "An interrupt arrives during the section"]
+answer = 0
+explanation = "While the low task holds the lock, any medium task that needs no lock can preempt it, and the high task then waits for the medium work as well."
+
+[[item]]
+id = "os-fundamentals-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "When does `GetResource` raise the calling task's priority under the OSEK/AUTOSAR protocol?"
+options = ["When a higher task blocks on it", "As soon as the resource is taken", "Only if an ISR also uses it", "At the next timer tick"]
+answer = 1
+explanation = "OSEK and AUTOSAR use the immediate priority ceiling: the task runs at the resource's ceiling from GetResource to ReleaseResource (SWS_OS 7.9.22). Raising on blocking is priority inheritance."
+source = { spec = "R19-11:SWS_OS", section = "7.9.22" }
+
+[[item]]
+id = "os-fundamentals-q-0012"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is an OS resource not enough to protect data shared by tasks on two cores?"
+options = ["Resources cannot be nested", "Resources are only for ISRs", "Priorities are local to a core", "Resources need timing protection"]
+answer = 2
+explanation = "The ceiling raises a priority on one core only; a task on another core is not affected. The generator rejects such a resource and spinlocks are used instead (SWS_OS 7.9.22, 7.9.30)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.22, 7.9.30" }
+
+[[item]]
+id = "os-fundamentals-q-0013"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Resource R is used by tasks of priority 2, 6 and 3, and by no ISR. What is R's ceiling priority?"
+answer = 6
+answer_unit = "priority"
+abs_tolerance = 0
+
+[[item]]
+id = "os-fundamentals-q-0014"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Compare priority inheritance and the immediate priority ceiling: when the priority changes, how long a high task can be blocked, and what each needs to know in advance."
+model_answer = """
+Inheritance raises the lock holder to the blocked task's priority only when a higher task actually blocks; it needs no
+configuration, but blocking can chain over several critical sections and deadlocks between locks remain possible.
+The immediate ceiling raises the holder to the highest priority of all users as soon as it takes the lock; on one
+core a task is then blocked at most once, by one lower-priority critical section, before it starts, and resource
+deadlocks cannot occur. The price is that the full list of users must be known in advance, which a statically
+configured OS such as OSEK/AUTOSAR has.
+"""
+rubric = [
+  "Inheritance: raise on blocking; ceiling: raise on taking",
+  "Inheritance can chain; ceiling blocks at most once",
+  "Ceiling prevents deadlock on one core",
+  "Ceiling needs all users known offline",
+]
+
+[[item]]
+id = "os-fundamentals-q-0015"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Internal resource (OSEK/AUTOSAR)"
+back = "Taken automatically when the task starts, released when it terminates or calls Schedule(). Tasks sharing one form a cooperative group: no preemption inside the group, tasks above its ceiling still preempt. Not allowed for NON tasks."
+
+[[item]]
+id = "os-fundamentals-q-0016"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Two deadlocks of spinlocks and AUTOSAR's counter-measures"
+back = "1) Spinning on a lock held by a preempted task of the same core: same-core use is an error, and the lock method can suspend interrupts. 2) Two cores taking two locks in opposite order: nesting only along a configured, cycle-free successor order (SWS_OS 7.9.29)."
+
+[[item]]
+id = "os-fundamentals-q-0017"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Locks of the reference package"
+back = "14 OS resources: 12 standard (one per OS-Application, used by the RTE for task notifications) and 2 internal cooperative groups (slow rasters of cores 0 and 5, with Schedule() between runnables). No OS spinlocks; the RTE uses a core-local interrupt lock and BSW exclusive areas use library spinlocks."
