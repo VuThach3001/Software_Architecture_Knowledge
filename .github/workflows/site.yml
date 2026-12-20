@@ -182,7 +182,7 @@ jobs:
 
       # kb build refuses to build without forbidden words to scan for.
       # KB_DRAFTS_URL: the draft notes, not on this site, are linked to their
-      # pages on the draft preview (job preview, behind a sign-in).
+      # pages on the draft preview (job preview).
       - name: Build the site
         id: site
         env:
