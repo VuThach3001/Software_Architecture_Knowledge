@@ -85,10 +85,10 @@ flowchart TB
 
 ##### Purpose
 `BootCtrl` (one module, `rba_BootCtrl`, 137 files) builds the first software stage of
-the ECU. It contains no C source at all: about forty Java classes (configuration
+the ECU. It contains no C source at all: 44 Java classes (configuration
 readers, a hex generator, a linker for the parts, a memory manager, a report writer), a
 set of `*.hxt` hex templates per supported device, device description JSON files and
-FreeMarker templates for a header, a report and a copy script.
+five FreeMarker templates (three headers, the report and a hex copy script).
 
 ##### The seven hex parts
 Generation writes these files to `_out` (sizes are the hex text sizes in this build):
@@ -117,12 +117,13 @@ each opened and closed by its own 32-bit start and end pattern:
 | Part | Evaluated | Typical contents |
 |---|---|---|
 | 1 | At oscillator frequency, before the PLL runs | Active cores per cluster, clock set, PLL modulation, logic self-test switches, multi-controller mode, reset-pin port set-up |
-| 2 | With a fixed error reaction | Size and addresses of boot control and boot header, boot manager type, reset-loop handling, secure-boot options, customer bootloader start, size and copy |
+| 2 | With the error reaction "start the plant software" | Size and addresses of boot control and boot header, boot manager type, reset-loop handling, secure-boot options, customer bootloader start, size and copy |
 | 3 | With a configurable error reaction | Next block id and function id, system-chip type and register values, programming and plant-software options, CAN settings for the plant software |
 
 The split follows *when* boot control can afford to fail. Part 1 is read before clocks
 are up, so it holds only what is needed to get there. Part 2 describes the layout of
-flash itself, so an error there has one safe reaction. Part 3 is everything a project
+flash itself; the report titles it "evaluation with error reaction plant software", so an
+error there starts the plant software instead of the next block. Part 3 is everything a project
 may tune; its error reaction is configurable. After the three parts the report says
 **536 bytes remain** in the configuration hex.
 

@@ -74,14 +74,15 @@ sequenceDiagram
   SC->>EM: EcuM_OnGoOffOne (enter SHUTDOWN)
   SC->>OS: switch to shutdown task list
   OS->>OS: per core: disable interrupts, sync, shutdown hooks
-  OS->>OS: OS_0Q1_Shutdown_10ms_Task checks wakeups
-  OS->>EM: OS_0Q1_Shutdown_Seq_Task runs EcuM_OnGoOffTwo
+  OS->>OS: core 0 after sync 2: start shutdown schedule table
+  OS->>OS: OS_0Q1_Shutdown_10ms_Task checks wakeups and T15
+  OS->>EM: rba_OsShell calls EcuM_OnGoOffTwo
   EM->>EM: NvM_WriteAll, EEPROM, crypto deinit
   OS->>EM: EcuM_AL_SwitchOff
   EM->>HW: open main relay, rba_SyC_PowerOff
   HW-->>OS: power drops (or watchdog resets)
 ```
-*The OS keeps running until the power is gone: OffPostOS work runs in an OS task, not after `ShutdownOS`.*
+*The OS keeps running until the power is gone: OffPostOS work runs on core 0 inside the OS shell's shutdown code, with the shutdown tasks still scheduled, not after `ShutdownOS`.*
 
 ##### The after-run
 POSTDRIVE has its own sub-state machine in `rba_SyC_States`:
@@ -105,11 +106,11 @@ stateDiagram-v2
 
 Users hold the phases with prolonger bits (note 10), and timeouts are logged in NvM.
 After POSTDRIVE the ECU goes to WAIT, whose own sub-states (prolong, network, delay)
-run once more, and then to PREPARE_SHUTDOWN, where it can still return to driving.
-Depending on configuration a platform resets instead of shutting down: when T15
-returns during after-run (`…AFTERRUN_SOFTWARERESET_ON_T15`) or when leaving POSTDRIVE
-(`…LEAVE_POSTDRIVE_WITH_SOFTRESET`); `rba_SyC_PrepareEcuReset` first finishes EEPROM
-writes.
+run once more, and then to PREPARE_SHUTDOWN, where a drive or wait request leads to an
+ECU reset (note 10). Depending on configuration a platform also resets when T15 returns
+during after-run (`…AFTERRUN_SOFTWARERESET_ON_T15`, set in this project) or on every exit
+from POSTDRIVE (`…LEAVE_POSTDRIVE_WITH_SOFTRESET`, not set). `rba_SyC_PrepareEcuReset`
+first enters the EEPROM adapter's exclusive area, so no EEPROM RAM write is in progress.
 
 ##### Entering SHUTDOWN
 - Entering PREPARE_SHUTDOWN: `Rte_Stop()`.
@@ -119,42 +120,55 @@ writes.
 - Each core's shutdown process `rba_OsShell_Shutdown_<n>Q1_Proc` disables all
   configured interrupts (keeping only the system timer alive on the core that owns it),
   meets the other cores at a first sync, runs the OS-application shutdown hooks and
-  waits in a second sync that never returns. The source comment says cores not used in
-  shutdown stay in this endless loop until power is gone; on core 0 the higher-priority
-  shutdown tasks still run on top of it (to verify).
+  waits in a second sync (`rba_OsShell_Sync2Shutdown`) that never returns. Every core
+  except the one that owns `OS_0Q1_Shutdown_10ms_Task` (core 0) then loops forever and
+  serves its watchdog. Core 0 instead runs the last part of the shutdown,
+  `rba_OsShell_switch2ShutdownExit` (`Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c`).
 - The shutdown hooks set the **watchdog for shutdown**: 10.7 s on the core that runs
   `OS_0Q1_Shutdown_10ms_Task`, 1 s on the others. They also switch SPI to polling and
   the serial link to synchronous mode, since interrupts are off.
 
-##### OffPostOS as tasks
-`OS_0Q1_Shutdown_10ms_Task` runs `rba_SyC_ShutdownServices_CheckWakeup`. The event task
-`OS_0Q1_Shutdown_Seq_Task` runs two processes: `EcuM_OnGoOffTwo` and
-`EcuM_AL_SwitchOff`. `EcuM_OnGoOffTwo` (`_out/EcuM_Cfg_Shutdown.c`) has about 30 calls:
+##### OffPostOS on core 0
+`rba_OsShell_switch2ShutdownExit` calls the OS shell's "entering shutdown" hook, waits
+1 ms so that a last tick of the drive schedule table cannot overlap the new one, starts
+the schedule table `OS_Shutdown_Timetable` and then calls `EcuM_OnGoOffTwo` and
+`EcuM_AL_SwitchOff` directly. The table activates `OS_0Q1_Shutdown_10ms_Task` (priority
+22), which runs `rba_SyC_ShutdownServices_CheckWakeup` on top of this code. The event
+task `OS_0Q1_Shutdown_Seq_Task` is configured with the same two processes, but no code
+that activates it was found (to verify).
+
+`EcuM_OnGoOffTwo` (`_out/EcuM_Cfg_Shutdown.c`) stores the shutdown duration and then makes
+24 calls:
 
 | Group | Examples |
 |---|---|
 | Bookkeeping | shutdown duration into the EcuM NvM block, after-run timeout info |
 | System control | `rba_SyC_ShutDownFirst`, `…Mid`, `…Last` |
-| Devices | external chips, power stages, RTC |
+| Devices | system chip, power signal module, RTC |
 | Watchdog | watchdog service between long steps, `rba_Reset_SetWdogMarker` |
-| Memory | EEPROM shutdown init, **`NvM_WriteAll`**, EEPROM shutdown, `Fee_Rb_WritePersistentData` |
+| Memory | EEPROM shutdown init, **`NvM_WriteAll`**, EEPROM shutdown, memory diagnosis, `Fee_Rb_WritePersistentData` |
 | Security | SecOC, Csm and crypto deinit |
 
 `EcuM_AL_SwitchOff` then shuts down calibration data management, prepares the relay
 stuck diagnosis, writes after-run diagnosis data, **opens the main relay**
-(`rba_MRly_Ctrl_OpenShDwn`), runs the stuck diagnosis and calls `rba_SyC_PowerOff`,
+(`rba_MRly_Ctrl_OpenShDwn`, which opens it only if the power module reads T15 as off),
+runs the stuck diagnosis and calls `rba_SyC_PowerOff`,
 an endless loop that waits for the supply to fail.
 
 > [!WARNING]
 > There is no `ShutdownOS` and no `ShutdownAllCores`. The OS `ShutdownHook` calls
-> `EcuM_Shutdown` only in builds for other targets. If the power does not drop (relay
-> stuck, T15 back on), the shutdown watchdog bites after 10.7 s and the ECU restarts.
+> `EcuM_Shutdown` only in builds for other targets. If the power does not drop (for
+> example a stuck relay), core 0 no longer serves its watchdog and the 10.7 s shutdown
+> watchdog resets the ECU.
 
 #### 3. Worked Example
-T15 returns while `NvM_WriteAll` runs: the state machine is already in SHUTDOWN, so it
-cannot go back. `EcuM_AL_SwitchOff` opens the relay, but T15 keeps the ECU powered;
-`rba_SyC_PowerOff` loops, the watchdog expires, the ECU resets and starts again with a
-watchdog reset id (to verify) — in this design, a fresh start is the way back to DRIVE.
+T15 returns while `NvM_WriteAll` runs. The state machine is already in SHUTDOWN, so it
+cannot go back. But `OS_0Q1_Shutdown_10ms_Task` has a higher priority than the shutdown
+code: within 10 ms `rba_SyC_ShutdownServices_CheckWakeup` reads the shutdown T15 signal as
+on and requests a reset with the shutdown-services T15 id
+(`SysB/rba_SyC_ShutdownServices/rba_SyC_ShutdownServices.c`). The ECU starts again; in
+this design a fresh start is the way back to DRIVE. The relay never opened: with T15 on,
+`rba_MRly_Ctrl_OpenShDwn` would not open it anyway.
 
 #### 4. Elsewhere
 
@@ -163,7 +177,7 @@ watchdog reset id (to verify) — in this design, a fresh start is the way back 
 | Decision to go down | BswM rules, no run requests | `rba_SyC_States`, prolongers released |
 | `NvM_WriteAll` | UP phase, before OffPreOS | In `EcuM_OnGoOffTwo` (OS still running) |
 | OS end | `ShutdownOS`/`ShutdownAllCores` | Never; shutdown task list |
-| OffPostOS | After the OS, from `ShutdownHook` | Event task `OS_0Q1_Shutdown_Seq_Task` |
+| OffPostOS | After the OS, from `ShutdownHook` | Called by the OS shell on core 0 after the shutdown syncs |
 | Final step | `EcuM_AL_SwitchOff` or `EcuM_AL_Reset` | Relay open + endless loop + watchdog |
 
 **Related**

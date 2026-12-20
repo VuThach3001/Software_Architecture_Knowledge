@@ -98,8 +98,9 @@ and an unknown trap (note 12). Application ids include `RBA_MAIN_OS_RETURN_E` (t
 returned to `rba_Main_Core<n>`) and resets that system control requests (note 10).
 
 ##### Asking for a reset
-Code calls `rba_ResetRequest(id, userValue)`; the 32-bit user value is stored with the
-id for later analysis. Before resetting, `rba_Reset` saves an **environment** in RAM
+Code calls `rba_ResetRequest(id, userValue)`, or the adapter
+`rba_Reset_Request(group, id, userValue)` from `BswLib/rba_BswLibAdapt/reset.h`; the 32-bit
+user value is stored with the id for later analysis. Before resetting, `rba_Reset` saves an **environment** in RAM
 that survives the reset: the id, its bitwise **complement** and the user value. At the
 next start `rba_Reset_Init` reads the hardware flags in a fixed order — power-on first,
 then destructive, then functional events — and, for a software reset, checks that id
@@ -108,8 +109,9 @@ unexpectedly; it is then handled like a trap (note 04).
 
 ##### Classes and per-id configuration
 Each id has a 16-bit configuration word in its group's table (`_out/rba_Reset_Cfg.c`).
-It packs a **reset class** (0, 1 or 2), a **loop condition** index and further flags (the
-exact bit meaning is to verify). In this build 180 entries are class 0, 35 class 1 and
+It packs a **loop condition** index (bits 0–4), a **reset class** 0, 1 or 2 (bits 5–6),
+history-buffer visibility (bit 7) and a destructive flag (bit 8)
+(`BswLib/rba_Reset/rba_Reset_DefinesPrv.h`; the report prints the same four fields per id). In this build 180 entries are class 0, 35 class 1 and
 26 class 2; all boot-stage entries are class 1. Applications read the class through
 `rba_Reset_GetResetClassification()`; what each class means for the reaction is
 project policy (to verify).
@@ -124,8 +126,8 @@ looping ECU cannot be reprogrammed. `Reset_CheckForLoop` (`rba_Reset_LoopHndl.c`
 a history buffer of recent reset ids with the time between them. It counts equal and
 different ids against a **loop condition**: a minimum cycle time and a maximum number of
 software resets within it. The table in this build has five conditions, for example
-"at most 8 resets within 6,000,000" and "at most 3 within 2,000,000" (time base likely
-microseconds, so 6 s and 2 s, to verify). A per-id special condition is checked first,
+"8 resets within 6,000,000 µs" (the default) and "3 within 2,000,000 µs" (special), that is
+6 s and 2 s (`_out/rba_Reset_Report.txt`). A per-id special condition is checked first,
 then the default.
 
 > [!WARNING]
@@ -142,13 +144,17 @@ is small; the reference package's own reset logic lives in `rba_Reset`, not in
 `EcuM_LoopDetection`. The EcuM still has 4 reset modes and 4 shutdown causes configured.
 
 #### 3. Worked Example
-System control wants a restart when terminal 15 comes back during after-run:
-1. It calls `rba_SyC_PrepareEcuReset()` (finish pending EEPROM writes), then requests a
-   reset with its "T15" reason and user value 42.
-2. `rba_Reset` stores id, complement and 42, then resets.
-3. On restart the flags say "functional software reset"; id and complement match; the
-   RAM-init type is "software reset", so TrapRst and PoRst RAM survive.
-4. The id goes into the history; one such reset is far from a loop condition.
+Terminal 15 comes back during after-run. This project sets the system-control option
+`…AFTERRUN_SOFTWARERESET_ON_T15`, so leaving POSTDRIVE with T15 on restarts the ECU
+(`SysB/rba_SyC_States/rba_SyC_States.c`, the leave-POSTDRIVE hook):
+1. System control calls `rba_SyC_PrepareEcuReset()`, which enters the EEPROM adapter's
+   exclusive area so that no EEPROM RAM write is in progress, then
+   `rba_Reset_Request(RBA_SYC, RBA_SYC_RESET_T15, 42)`.
+2. `rba_Reset` stores id `0x6000`, its complement and 42, then resets.
+3. On restart the flags say "software reset"; id and complement match. The id is not
+   destructive, so the RAM-init type is "software reset" and TrapRst and PoRst RAM survive.
+4. The id goes into the history; its loop condition is `RBA_RESET_NO_LOOPCOND` and its
+   class is 0 (`_out/rba_Reset_Report.txt`).
 5. Later, diagnostics read the reason and the user value.
 
 #### 4. Elsewhere

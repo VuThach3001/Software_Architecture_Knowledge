@@ -16,10 +16,10 @@ id = "ecu-startup-and-shutdown-q-0018"
 type = "mcq"
 status = "draft"
 part = 2
-prompt = "Which barrier do the cores pass right before calling `EcuM_Init`?"
+prompt = "Where do cores 1 to 5 wait right before calling `EcuM_Init`?"
 options = ["`rba_Main_SyncAllCores`", "`rba_MemLay_RamInitSync`", "`Os_StartCoreGate`", "`EcuM_Synch_Point_01`"]
 answer = 2
-explanation = "Barrier 1 is the reset-info sync, barrier 2 the RAM-init sync, barrier 3 the OS core gate; EcuM_Synch_Point_01 comes later inside DriverInitOne."
+explanation = "`Os_StartCoreGate` is `Os_AwaitStartup`: core 0 passes at once, the others wait until the master's `StartCore` (inside `EcuM_Init`) releases them. The two barriers are the reset-info and RAM-init syncs; EcuM_Synch_Point_01 comes later inside DriverInitOne."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0019"
@@ -48,8 +48,9 @@ status = "draft"
 part = 2
 prompt = "Explain how `rba_Main_SyncAllCores` synchronises the cores and why it uses two variables."
 model_answer = """
-A 64-bit word holds one byte per core. Each core writes 1 into its own byte, waits a few no-ops to keep bus load low
-and rereads the word until it equals the mask of all active cores. The same handshake is repeated on a second word, so
+A 64-bit word holds one byte per core. Each core first sets the word to zero, writes 1 into its own byte, waits 16
+no-ops to keep bus load low and rereads the word; it writes its byte again if a later core's zeroing wiped it, until
+the word equals the mask of all active cores. The same handshake is repeated on a second word, so
 two barriers can follow each other directly: a fast core cannot reset or reuse the first word while a slow core is still
 checking it. Memory barriers order the writes, and the words live in early, cleared RAM.
 """
@@ -60,8 +61,8 @@ id = "ecu-startup-and-shutdown-q-0022"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Three start-up barriers in `rba_Main_Core<n>`"
-back = "1. `rba_Main_SyncAllCores` (reset info ready). 2. `rba_MemLay_RamInitSync` (all RAM initialised). 3. `Os_StartCoreGate` (enter OS start-up together)."
+prompt = "Two barriers and one gate in `rba_Main_Core<n>`"
+back = "1. `rba_Main_SyncAllCores` (reset info ready). 2. `rba_MemLay_RamInitSync` (all RAM initialised). Then `Os_StartCoreGate`: core 0 passes, cores 1 to 5 wait until the master's `StartCore` releases them."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0023"

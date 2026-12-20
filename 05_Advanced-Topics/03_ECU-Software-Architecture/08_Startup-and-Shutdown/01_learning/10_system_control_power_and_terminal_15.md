@@ -85,25 +85,33 @@ stateDiagram-v2
   DRIVE --> POSTDRIVE: T15 off and released
   POSTDRIVE --> DRIVE: drive requested again
   POSTDRIVE --> WAIT: after-run finished
-  PREPARE_SHUTDOWN --> PREPARE_DRIVE: drive requested
-  PREPARE_SHUTDOWN --> WAIT: request during preparation
+  PREPARE_SHUTDOWN --> RESET: drive or wait requested
   PREPARE_SHUTDOWN --> SHUTDOWN: preparation finished
+  RESET --> [*]
   SHUTDOWN --> [*]
 ```
-*Every path from DRIVE to SHUTDOWN goes through POSTDRIVE, WAIT and PREPARE_SHUTDOWN, and each of these can still return to driving.*
+*Every path from DRIVE to SHUTDOWN goes through POSTDRIVE, WAIT and PREPARE_SHUTDOWN. POSTDRIVE and WAIT can still return to driving; from PREPARE_SHUTDOWN the only way back is an ECU reset.*
 
 `rba_SyC_States` has eight main states, numbered BOOT 0 to SHUTDOWN 7. WAIT is the hub:
 the ECU sits there after init and after the after-run, and leaves either to drive or to
-shut down. WAIT and POSTDRIVE have **sub-states**: WAIT runs through init, prolong,
-network, delay and finished; POSTDRIVE through init, diagnosis begin, storage begin,
-prolong, network, diagnosis end, storage end, delay and finished (note 11).
+shut down. WAIT, POSTDRIVE and PREPARE_SHUTDOWN have **sub-states**: WAIT runs through
+init, prolong, network, delay and finished; POSTDRIVE through init, diagnosis begin,
+storage begin, prolong, network, diagnosis end, storage end, delay and finished (note 11);
+PREPARE_SHUTDOWN through init, main relay, diagnosis, storage, delay and finished.
+
+A drive or wait request in PREPARE_SHUTDOWN does not switch state. With the project's
+reset callouts enabled (`Conf/SysB/rba_SyC/rba_SyC_Environment_Cfg.h`), the project file
+`Conf/SysB/rba_SyC_States/rba_SyC_States_Cfg_Project.c` requests a reset instead:
+`RBA_SYC_RESET_T15` for a drive request, `RBA_SYC_RESET_RESTART` for a wait request
+(user values `0xA0` and `0xA1`; `0xA2` and `0xA3` for the same requests in SHUTDOWN).
 
 ##### Prolongers
 Functions that need the ECU awake longer register as **users** with rights. This
 project has 35 users (sensor and actuator diagnoses, heater controls, a test interface,
 the SysA adapter …), each a bit in a 5-byte bitfield. Rights are *prolong* (keep the
 current state), *delay* and *shorten or ignore network* (the user may end the wait for
-network management). Each state with prolongers (WAIT, POSTDRIVE, PREPARE_SHUTDOWN)
+network management). Here 12 users have *prolong* only and 23 have *prolong* and
+*shorten*; none has *delay*. Each state with prolongers (WAIT, POSTDRIVE, PREPARE_SHUTDOWN)
 has its own bitfield, plus scope bitfields; all are visible as measurement points
 (`_out/rba_SyC_States_Report.txt`). A timeout history in NvM records who prolonged too
 long.
@@ -123,7 +131,8 @@ A T15 state from the vehicle network also exists (a FlexRay signal) for plausibi
 `rba_MRly` is configured as **AlwaysOn**: the relay stays closed in every state and
 opens only at the very end, in `EcuM_AL_SwitchOff` (`rba_MRly_Ctrl_OpenShDwn`), and only
 with T15 off. Other options would open it in WAIT, in PREPARE_SHUTDOWN or by a callout.
-A stuck relay (does not open) is diagnosed; the configured reaction is "shut down".
+A stuck relay (does not open) is diagnosed; this diagnosis is configured to run in the
+shutdown phase (the other choices are "off" or once per drive cycle in the up phase).
 
 ##### Effects on the OS and the RTE
 - Every main-state change can switch the **OS task list** through
@@ -142,9 +151,12 @@ A stuck relay (does not open) is diagnosed; the configured reaction is "shut dow
 The driver turns the key off and on again within a few seconds:
 1. Logical T15 goes low after the debounce time; DRIVE → POSTDRIVE; post-drive task list.
 2. The after-run starts: diagnosis and storage phases, prolongers hold it.
-3. T15 comes back high: POSTDRIVE → DRIVE directly, without a restart (one project
-   option instead forces a software reset when T15 returns during after-run).
-4. The main relay never opened, because it opens only at switch-off.
+3. T15 comes back high and the state machine leaves POSTDRIVE towards DRIVE. This
+   project sets `…AFTERRUN_SOFTWARERESET_ON_T15`, so the leave-POSTDRIVE hook calls
+   `rba_SyC_PrepareEcuReset` and requests the reset `RBA_SYC_RESET_T15` (note 05).
+   Without that option the ECU would go back to DRIVE without a restart.
+4. The main relay never opened, because it opens only at switch-off, so the ECU restarts
+   with its supply held.
 
 #### 4. Elsewhere
 

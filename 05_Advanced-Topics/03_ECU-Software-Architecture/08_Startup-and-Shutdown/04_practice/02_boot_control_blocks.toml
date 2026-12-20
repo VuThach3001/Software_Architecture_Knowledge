@@ -16,7 +16,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "Which configuration part of boot control is evaluated before the PLL runs?"
-options = ["Part 2 (fixed error reaction)", "Part 3 (configurable error reaction)", "Part 1 (at oscillator frequency)", "The epilogue"]
+options = ["Part 2 (error reaction: plant software)", "Part 3 (configurable error reaction)", "Part 1 (at oscillator frequency)", "The epilogue"]
 answer = 2
 explanation = "Part 1 holds what is needed to bring up clocks and cores; it is read at oscillator frequency."
 
@@ -49,10 +49,10 @@ prompt = "Why is the boot control configuration framed by start and end patterns
 model_answer = """
 The patterns let the boot code recognise a complete, valid block and reject erased or corrupt flash. The parts are
 split by when and how boot control may react to an error: part 1 is read at oscillator frequency and only brings up
-clocks and cores; part 2 describes the flash layout and has a fixed error reaction; part 3 holds the project-tunable
+clocks and cores; part 2 describes the flash layout, and an error there starts the plant software; part 3 holds the project-tunable
 settings (next block, system chip, plant software) with a configurable error reaction.
 """
-rubric = ["Patterns detect a valid versus erased or corrupt block", "Part 1 read before the PLL", "Part 2 layout with fixed error reaction", "Part 3 project settings with configurable reaction"]
+rubric = ["Patterns detect a valid versus erased or corrupt block", "Part 1 read before the PLL", "Part 2 layout, error reaction starts the plant software", "Part 3 project settings with configurable reaction"]
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0014"

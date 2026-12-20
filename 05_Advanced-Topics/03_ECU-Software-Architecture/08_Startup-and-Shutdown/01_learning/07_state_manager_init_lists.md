@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.1.2, 7.3.2, 7.3.5, 7.3.6, 7.3.7, 7.9.5, 7.11.3, 8.3.2.2" }
   code:
     - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_Init, EcuM_Prv_StartSlaveCores, EcuM_Prv_StartOS] }
-    - { package: Conf, path: "Conf/ESM/EcuM/EcuM_Callout_Stubs.c", symbols: [EcuM_AL_DriverInitZero, EcuM_AL_SetProgrammableInterrupts, EcuM_SwitchOsAppMode] }
+    - { package: Conf, path: "Conf/ESM/EcuM/EcuM_Callout_Stubs.c", symbols: [EcuM_AL_SetProgrammableInterrupts, EcuM_SwitchOsAppMode] }
 status: draft
 ---
 
@@ -86,16 +86,21 @@ gantt
 The EcuM is the ESM package's `EcuM` (`ESM/EcuM`), configured to multicore with six OS
 cores, start-up core 0, and the option to start slave cores early. The sequence:
 
-1. Master: `EcuM_AL_SetProgrammableInterrupts` and `EcuM_AL_DriverInitZero` — both
-   empty stubs in `Conf/ESM/EcuM/EcuM_Callout_Stubs.c`.
-2. `EcuM_DeterminePbConfiguration`, then the post-build consistency check.
-3. `EcuM_Prv_StartSlaveCores`: the master calls `StartCore` for each slave core —
+1. Master: set the phase to START_PREOS. `EcuM_AL_SetProgrammableInterrupts` is called
+   only if `ECUM_INTERRUPTS_ENABLE` is set; it is `FALSE` here, so the stub in
+   `Conf/ESM/EcuM/EcuM_Callout_Stubs.c` is not called.
+2. Every core: `EcuM_AL_DriverInitZero`, generated empty in `_out/EcuM_Cfg_Startup.c`.
+3. Master: `EcuM_DeterminePbConfiguration`, then the post-build consistency check.
+4. Master: `EcuM_Prv_StartSlaveCores` (`ESM/EcuM/EcuM_Prv.c`) loops over all OS core ids
+   0 to 5, calls `StartCore` for each and calls `EcuM_ErrorHook` if one fails. This is
    *before* driver init, unlike the standard's order, because the slave cores carry part
    of the init list (switch "slave core earlier start" on).
-4. `EcuM_AL_DriverInitOne` on **every** core, with a core-specific list.
-5. Master: map the MCU reset reason to a wakeup source (note 05).
-6. `EcuM_SwitchOsAppMode` (empty stub, meant for a calibration wake-up mode, note 08).
-7. `EcuM_Prv_StartOS`: `StartOS` with the configured default application mode.
+5. `EcuM_AL_DriverInitOne` on **every** core, with a core-specific list.
+6. Master: map the MCU reset reason to a wakeup source (note 05), set the default
+   shutdown target and mark the EcuM as initialised.
+7. Every core: `EcuM_SwitchOsAppMode` (empty stub, its comment names the calibration
+   wake-up, note 08), then `EcuM_Prv_StartOS`: `StartOS` with the default application
+   mode of the post-build configuration.
 
 Return values of the init calls are cast to `void`, in line with 7.11.3. With
 "startup duration" on, the EcuM measures `DriverInitZero`, `DeterminePbConfiguration`
@@ -103,7 +108,7 @@ and `DriverInitOne` per core with `EcuM_GetTicks` and keeps them in microseconds
 
 ##### What the init lists contain
 The list is generated into `_out/EcuM_Cfg_Startup.c`. Core 0 has 123 calls, core 1
-has 31 and cores 2 to 5 have a handful each. Most calls go through the `SftyHw` MPU
+has 31 and cores 2 to 5 have 6 each. Most calls go through the `SftyHw` MPU
 context wrapper. In order, core 0 runs roughly:
 
 | Block | Examples |
@@ -134,10 +139,11 @@ sequenceDiagram
   C1->>C1: external power, injector stage chips
   C0->>C0: NvM_Init, safety evaluation
   C1->>C0: set 2 (chips ready)
+  C2->>C2: watchdog, calibration and data-management core init
+  C1->>C1: calibration and data-management core init
   C0->>C0: T15, comm stacks, NvM_ReadAll
   C0->>C1: set 3
   C0->>C2: set 3
-  C2->>C2: calibration and data-management core init
   Note over C0,C2: EcuM_Synch_Point_01 on all cores
 ```
 *Wait points are one-way signals between list positions; the final synch point is a barrier for all six cores.*
@@ -163,7 +169,7 @@ does not need it before `wait_2`.
 
 | Item | AUTOSAR standard | Reference package |
 |---|---|---|
-| Init Block 0 | DET, drivers without configuration | Empty stub |
+| Init Block 0 | DET, drivers without configuration | Generated empty |
 | Init Block I | MCU, port, GPT, watchdog … | 123 calls on core 0, lists on all cores |
 | Slave start | After Init Block I | Before Init Block I |
 | `NvM_ReadAll`, comm stacks | UP phase, through BswM | Pre-OS, in Init Block I |
