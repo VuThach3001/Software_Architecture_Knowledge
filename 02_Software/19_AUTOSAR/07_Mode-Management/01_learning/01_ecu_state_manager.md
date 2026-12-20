@@ -5,7 +5,7 @@ kind: concept
 packages: [ESM, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_ECUStateManager, section: "1, 7.1, 7.1.1, 7.1.2, 7.1.3, 7.1.4, 7.1.5, 7.5, 7.6, 7.6.2, 7.6.3, 7.6.4, 7.7, 7.7.1, 7.7.2, 7.9, 7.9.1, 7.9.2, 7.10, 7.11.3, 8.3.2.1" }
+    - { release: R19-11, document: SWS_ECUStateManager, section: "1, 7.1, 7.1.1, 7.1.2, 7.1.3, 7.1.4, 7.1.5, 7.5, 7.5.5, 7.6, 7.6.2, 7.6.3, 7.6.4, 7.6.4.3, 7.7, 7.7.1, 7.7.2, 7.9, 7.9.1, 7.9.2, 7.10, 7.11.3, 8.3.2.1" }
     - { release: R19-11, document: EXP_ModeManagementGuide, section: "2.3, 3.3.1" }
   code:
     - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_MainFunction.c, EcuM_RequestRUN.c, EcuM_SetState.c] }
@@ -119,7 +119,7 @@ sequenceDiagram
   participant B as BswM
   S->>E: EcuM_ReleaseRUN (last one)
   E->>B: BswM_EcuM_RequestedState(POST_RUN, released)
-  B->>E: EcuM_SetState(APP_POST_RUN)
+  B->>E: EcuM_SetState(POST_RUN)
   E-->>S: mode switch POST_RUN via RTE
   S->>E: EcuM_ReleasePOST_RUN
   E->>B: BswM_EcuM_RequestedState(SHUTDOWN, released)
@@ -140,23 +140,26 @@ Initialisation errors are *not* handled by the EcuM: modules report their own er
 | EcuM is `ESM/EcuM`, multicore with 6 OS cores, start-up core 0 | `_out/EcuM_Cfg.h` |
 | Mode handling is off (`ECUM_CFG_MODE_HANDLING` is `STD_OFF`), although the module ships `EcuM_RequestRUN.c` and `EcuM_SetState.c` | `_out/EcuM_Cfg.h`, `ESM/EcuM` |
 | No SLEEP: sleep support `FALSE`, 0 sleep modes; the default shutdown target is OFF | `_out/EcuM_Cfg.h`, `_out/EcuM_PBcfg.c` |
-| 7 wakeup sources (power, reset, internal reset, internal and external watchdog, LIN, main bus), none with validation | `_out/EcuM_Cfg.h` |
-| 4 reset modes (MCU, WdgM, I/O, one project-specific) and 4 shutdown causes; one flex user, system control `rba_SyC` | `_out/EcuM_Cfg.h` |
+| 7 wakeup sources (power, reset, internal reset, internal and external watchdog, LIN, main bus), none with validation; the BswM has no EcuM wakeup port, so no wakeup state reaches it | `_out/EcuM_Cfg.h`, `_out/BswM_Cfg_MRP.h` |
+| 4 reset modes (MCU, WdgM, I/O, and one for the platform reset module) and 4 shutdown causes (unknown, ECU state, WdgM, Dcm); one flex user, system control `rba_SyC` | `_out/EcuM_Cfg.h` |
 | `EcuM_MainFunction` runs on each core in a 10 ms infrastructure task (`OS_<n>Q1_Infra_10ms_Task`) | `_out/rba_OsArSchedExtn_TISched_Reduced.txt` |
 
-So the EcuM here does start-up, the final switch-off and the reset-reason bookkeeping; RUN
-and POST_RUN are replaced by system control's DRIVE and POSTDRIVE. The details are in the
+So the EcuM here does start-up and the reset-reason bookkeeping, and it supplies the
+switch-off callouts (`EcuM_OnGoOffTwo`, `EcuM_AL_SwitchOff`) that the OS shell calls at the
+very end; RUN and POST_RUN are replaced by system control's DRIVE and POSTDRIVE. The details are in the
 advanced notes: [07 State manager init lists](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md),
 [09 Startup two and mode manager](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/09_startup_two_and_mode_manager.md),
 [10 System control, power and terminal 15](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/10_system_control_power_and_terminal_15.md)
 and [11 Shutdown and after-run](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md).
 
 #### 3. Worked Example
-A body ECU sleeps; a CAN frame arrives (standard behaviour, 7.5 and 7.6.4):
-1. The transceiver wakes the MCU; the CAN driver's wakeup check calls `EcuM_SetWakeupEvent`.
-   The source becomes PENDING, and the EcuM tells the BswM.
-2. The WakeupRestart sequence re-initialises the drivers of the restart list and returns to
-   UP; the EcuM starts the source (`EcuM_StartWakeupSources`) and a validation timer.
+A body ECU sleeps; a CAN frame arrives (standard behaviour, 7.5.5 and 7.6.4):
+1. The frame wakes the MCU out of Halt or Poll. The WakeupRestart sequence restores the
+   normal MCU mode and calls `EcuM_AL_DriverRestart`, which re-initialises the drivers of the
+   restart list, then unlocks the scheduler (7.5.5).
+2. While re-initialising, the CAN transceiver driver finds that it caused the wakeup and
+   calls `EcuM_SetWakeupEvent`. The source becomes PENDING, its validation timer starts, the
+   EcuM tells the BswM and starts the source (`EcuM_StartWakeupSources`) (7.6.2, 7.6.4.3).
 3. `EcuM_MainFunction` polls the validation. If the CAN stack sees a real frame in time,
    `EcuM_ValidateWakeupEvent` is called: the source is VALIDATED, ComM receives
    `ComM_EcuM_WakeUpIndication`, the BswM gets the new state and its rules bring the ECU to

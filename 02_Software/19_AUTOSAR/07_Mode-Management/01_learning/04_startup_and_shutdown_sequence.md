@@ -36,7 +36,7 @@ status: draft
 
 ![The ECU life cycle in nine steps: reset, StartPreOS, StartOS, StartPostOS, BswM start-up, run, decision to go down, OffPreOS, OffPostOS](assets/04_startup_and_shutdown_sequence-ecu-life-cycle.svg)
 
-*Read the snake 1 → 9. Steps 1–4 belong to the EcuM, steps 5–7 to the BswM's rules, steps 8–9 to the EcuM again: the EcuM opens and closes, the BswM does the middle.*
+*Read the snake 1 → 9. Step 1 is boot code, steps 2–4 belong to the EcuM, steps 5–7 to the BswM's rules, steps 8–9 to the EcuM again: the EcuM opens and closes, the BswM does the middle.*
 
 ```mermaid
 gantt
@@ -147,7 +147,8 @@ and signal the master, which waits for all of them and then calls `ShutdownAllCo
 
 The EcuM *module* still contains the standard path: `ESM/EcuM/EcuM_MainFunction.c` calls
 `EcuM_OnGoOffOne`, `BswM_Deinit`, `SchM_Deinit` and `ShutdownAllCores` or `ShutdownOS`. The
-project simply never enters it. OS start on all six cores is covered in
+project never enters it: apart from the BswM's (unconfigured) action, no code calls
+`EcuM_GoDownHaltPoll`. OS start on all six cores is covered in
 [08 Starting the OS](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/08_starting_the_os.md).
 
 #### 3. Worked Example
@@ -173,7 +174,7 @@ A CAN wakeup arrives while a standard ECU is in OffPreOS (7.4, 7.4.1):
 | Before the OS | StartPreOS init blocks | `main()`: hardware init, create tasks | `SYS_INIT` levels PRE_KERNEL_1 and _2 | Bootloader, kernel early init |
 | OS start | `StartOS`, never returns | `vTaskStartScheduler`, never returns | Kernel starts the main thread | Kernel starts PID 1 |
 | Rest of start-up | BswM rules, RTE start | Application tasks | POST_KERNEL and APPLICATION levels | systemd units by dependency |
-| Shutdown | BswM rules → OffPreOS → OffPostOS | Not defined by the kernel | `sys_reboot`; power-off is board code | systemd stops units in reverse order, then power-off |
+| Shutdown | BswM rules → OffPreOS → OffPostOS | Not defined by the kernel | `sys_reboot`; power-off is SoC- or board-specific (to verify) | systemd stops units in reverse order, then power-off |
 
 AUTOSAR Adaptive replaces this fixed sequence with Execution Management, which starts and
 stops processes for each requested machine or function-group state (to verify). The Classic

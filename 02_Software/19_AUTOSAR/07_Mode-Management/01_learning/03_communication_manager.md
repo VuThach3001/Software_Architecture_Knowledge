@@ -5,7 +5,7 @@ kind: concept
 packages: [ComServices, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_COMManager, section: "1, 5.3, 5.4, 7, 7.1.1, 7.2, 7.2.2, 7.2.3, 7.2.4, 7.3.1, 7.3.1.1, 7.3.1.2, 7.4, 7.5, 9.1, 9.2" }
+    - { release: R19-11, document: SWS_COMManager, section: "1, 5.3, 5.4, 7, 7.1.1, 7.2, 7.2.2, 7.2.3, 7.2.4, 7.3.1, 7.3.1.1, 7.3.1.2, 7.4, 7.5, 9.1, 9.2, 9.3" }
     - { release: R19-11, document: EXP_ModeManagementGuide, section: "3.4" }
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.6.2" }
   code:
@@ -67,8 +67,8 @@ CanSM, FrSM, LinSM or EthSM (7.4).
 
 Requests are combined with **"highest wins"**: one user asking for FULL is enough
 (SWS_ComM_00686). Requests are not queued; a user's newer request overwrites its older one
-(SWS_ComM_00500). An active diagnostic session indicated by the Dcm counts as a FULL request
-(SWS_ComM_00866). Every channel has its own state machine, so a LIN channel can be awake
+(SWS_ComM_00500). With NM variant FULL, LIGHT or NONE, an active diagnostic session indicated by the Dcm counts
+as a FULL request (SWS_ComM_00866). Every channel has its own state machine, so a LIN channel can be awake
 while the CAN channel sleeps (SWS_ComM_00051).
 
 **The sub-states.** NO_COMMUNICATION splits into *no pending request* and *request pending*
@@ -99,7 +99,7 @@ sequenceDiagram
   C->>N: Nm_NetworkRelease(channel)
   N-->>C: ComM_Nm_PrepareBusSleepMode, later ComM_Nm_BusSleepMode
 ```
-*An active start-up on CAN, then the release (after 9.1). A passive wakeup is the same, but ComM calls `Nm_PassiveStartUp` instead (9.2).*
+*An active start-up on CAN (after 9.1), then the release (after 9.3). A passive wakeup is the same, but ComM calls `Nm_PassiveStartUp` instead (9.2).*
 
 **NM variants** set how a channel leaves the bus (7.5):
 
@@ -134,9 +134,10 @@ EXP_ModeManagementGuide 3.4).
   channel and one reserved CAN user. Synchronous wakeup is off; wake-up inhibition and limit to
   no-com are enabled; reset after forced no-com is off.
 - `CommunicationAllowed` is not set by the BswM (it has no ComM actions, note 02). The
-  network-management process `NmAppl_Std_Proc_Ini`, in the first init task, sets it TRUE for
-  every channel; a FlexRay-synchronised process sets it FALSE once system control is in
-  PREPARE_SHUTDOWN or SHUTDOWN (`_out/nmappl_std_comm_lcfg.c`).
+  network-management process `NmAppl_Std_Proc_Ini`, in the init task `OS_1Q1_Ini_Task`, sets
+  it TRUE for every channel; `NmAppl_Std_Proc_FrSyncnJob`, in a FlexRay-synchronised task, sets
+  it FALSE once system control is in PREPARE_SHUTDOWN or SHUTDOWN
+  (`_out/nmappl_std_comm_lcfg.c`, `_out/rba_OsArSchedExtn_TISched_Reduced.txt`).
 - User requests come from a project communication layer: `_out/comco_lyr_commusrif_cfg.c`
   calls `ComM_RequestComMode` per bus user and per PNC user.
 - Channel main functions run in `OS_2Q1_10ms_Task` (LIN), `OS_5Q1_5ms_Task` (CAN) and a

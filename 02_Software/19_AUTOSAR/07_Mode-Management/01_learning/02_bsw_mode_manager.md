@@ -153,6 +153,9 @@ partition, each with its own configuration, executing its action lists locally (
 - 7 mode request ports — one CAN, one FlexRay and one LIN state-manager indication, three
   diagnostic communication-mode requests and one generic request — all `BSWM_IMMEDIATE`
   (`_out/BswM_PBcfg.c`, `_out/BswM_Cfg_MRP.h`). There is no ComM indication port.
+- 13 rules, all with initial state FALSE; 12 have only a true action list, and the rule for
+  "diagnostics: receive on, transmit off" also has a false list (`BswM_Cfg_Rule_cast` in
+  `_out/BswM_PBcfg.c`).
 - 13 action lists (`BSWM_TOTAL_NO_OF_ACTIONLIST`): 11 triggered, 2 conditional (the two
   lists for the diagnostic communication-control modes).
 - Actions (`_out/BswM_Cfg_AC.h`): 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch
