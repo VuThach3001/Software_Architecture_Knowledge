@@ -37,13 +37,13 @@ The reference package splits periodic work into small C functions with no argume
 and no return value, called **processes**. A process does not decide when it runs:
 the schedule specification lists it inside a task, and the task is activated with a
 fixed period — its **raster**. Because many processes share one task, the OS needs only
-a few dozen tasks for more than four thousand functions.
+97 tasks for about 5,000 distinct processes.
 
 ```mermaid
 flowchart LR
     ST["OS_Drv_Timetable: 10 ms, 12 expiry points"] -->|"ActivateTask"| R1["1, 2, 2.5, 5, 10 ms tasks"]
     R1 -->|"10 ms task runs a counter"| LP["rba_OsShell_ActivateLongPeriodTasks"]
-    LP -->|"ActivateTask"| R2["20, 40, 50, 100, 200, 1000 ms tasks on core 0"]
+    LP -->|"ActivateTask"| R2["20, 50, 100, 200, 1000 ms tasks on core 0"]
     R2 -->|"process at the end"| R3["20, 100, 1000 ms tasks on core 5"]
     R1 --> P["processes in schedule order"]
     R2 --> P
@@ -85,14 +85,17 @@ diagnostics) in slots where the fast rasters have finished. In total the table m
 calibration wake-up) and `OS_Shutdown_Timetable` (one point).
 
 ##### Slow rasters come from a counter
-Rasters of 20 ms and above are not in any table. At the end of `OS_2Q1_10ms_Task` an
-event calls `rba_OsShell_ActivateLongPeriodTasks`. It keeps one down-counter per raster
-(reload values 2, 4, 5, 10, 20 and 100 for 20, 40, 50, 100, 200 and 1000 ms) and
-activates the core-0 tasks when a counter reaches zero. Start values (1, 2, 1, 2, 4, 8)
-are chosen so the slow tasks **do not all fall into the same 10 ms slot**: a comment
-counts, per second, 24 slots with no slow task, 66 with one, and 10 with two.
-Processes near the end of `OS_0Q1_20ms_Task`, `OS_0Q1_100ms_Task` and
-`OS_0Q1_1000ms_Task` then activate the core-5 twins.
+Rasters of 20 ms and above are not in any table. Near the end of `OS_2Q1_10ms_Task`'s
+list an event calls `rba_OsShell_ActivateLongPeriodTasks`. It keeps one down-counter per
+raster (reload values 2, 5, 10, 20 and 100 for 20, 50, 100, 200 and 1000 ms) and
+activates the core-0 tasks when a counter reaches zero (`OS_0Q1_20ms_Task`,
+`OS_0Q1_50ms_Task`, `OS_0C1_100ms_Task` and `OS_0Q1_100ms_Task`, `OS_0Q1_200ms_Task`,
+`OS_0Q1_1000ms_Task`). A 40 ms branch exists in the code but is compiled only when a
+40 ms task is configured, which it is not. Start values (1, 1, 2, 4, 8) are chosen so
+the slow tasks **do not all fall into the same 10 ms slot**: a comment counts, per
+second, 24 slots with no slow task, 66 with one, and 10 with two. Processes in the end
+hooks of `OS_0Q1_20ms_Task`, `OS_0Q1_100ms_Task` and `OS_0Q1_1000ms_Task`
+(`SwadpActivate_5Q1_<raster>_Task_Proc`) then activate the core-5 twins.
 
 > [!NOTE]
 > A slow raster's period is only as good as its trigger. If `OS_2Q1_10ms_Task`

@@ -15,7 +15,7 @@ How every function gets CPU time: the OS package and configuration, the generate
   - `AUTOSAR_SWS_RTE.pdf` — RTE (R19-11)
 
 ## Key Concepts
-- About 97 tasks, 80 ISRs and 12 OS applications on six cores (two per core: QM and a safety partition)
+- 97 tasks, 80 ISRs and 12 OS applications on six cores (two per core: QM and a safety partition)
 - Task name = core + partition + raster
 - Rasters: 1, 2, 2.5, 5, 10 ms from a 10 ms schedule table; 20 ms–1 s from a counter in a 10 ms task
 - Schedule specification with about 5,500 process entries
@@ -72,7 +72,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 ## In the Reference Package
 - The schedule specification is a `.tisched` file under `Conf/OS_Shell`; forwarded values go to `_fwd`; readable reports are `_out/rba_OsArSchedExtn_Report.html` and `_out/rba_OsArSchedExtn_TISched_Reduced.txt`.
 - Task bodies are generated as `_gen/swb/filegroup/src_files/rtegen/OS_<core><partition>1_<raster>_Task.c`.
-- The OS generator reads the scheduling extension's export (`_out/…_OsConfigExport_EcucValues.arxml`), not the hand-edited OS values; it adds `OsTaskPeriod` and RTE counters.
+- The OS generator reads the scheduling extension's export (`_out/…_OsConfigExport_EcucValues.arxml`), not the hand-edited OS values; the export adds `OsTaskPeriod` and RTE counters and alarms.
 - The kernel is generated into `_gen/swb/filegroup/src_files/corepost` (109 files) and linked from `RTAOS.a`; hardware-counter callbacks live in `EbOs/rba_OsShell`.
 - Mode, init, shutdown and slow-raster logic: `Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c`; engine-synchronous task link: `ESC/ESC_TaskLink`.
 

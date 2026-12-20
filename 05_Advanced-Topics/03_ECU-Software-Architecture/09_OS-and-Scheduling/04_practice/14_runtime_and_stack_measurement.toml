@@ -36,9 +36,10 @@ type = "numeric"
 status = "draft"
 part = 2
 prompt = "How many stacks does the multi-stack trace watch on this six-core ECU?"
-answer = 12
+answer = 6
 answer_unit = "1"
 abs_tolerance = 0
+explanation = "One stack per core on this device family; the 12-stack variant (with context-save stacks) belongs to another controller family."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0109"
@@ -46,7 +47,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Three runtime measurements"
-back = "Response time per task (end-hook monitor, NvM lifetime max) · core load per core (tracer-based, Dem threshold) · stack watermarks per core (key-word markers, Dem threshold)."
+back = "Response time per task (end-hook monitor, NvM lifetime max) · core load per core (tracer-based, NvM lifetime max; Dem threshold switched off in this build) · stack watermarks per core (key-word markers, Dem threshold)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0110"

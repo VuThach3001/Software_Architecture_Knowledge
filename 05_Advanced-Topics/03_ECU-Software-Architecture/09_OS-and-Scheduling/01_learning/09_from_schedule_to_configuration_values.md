@@ -62,9 +62,10 @@ the **scheduling extension**, `EbOs/rba_OsArSchedExtn`.
 
 ##### Step 1: text to ECUC values
 A converter reads the schedule file and writes
-`_fwd/…_tischedToEcucvalues_fwd.arxml`: a list of 100 task call lists with 5,959
-entries, 556 RTE call-list instances, 106 ISR entities and 100 task start hooks. It
-runs in a few seconds and logs to `_log/TischedToAutosar_Converter/`. The output is a
+`_fwd/…_tischedToEcucvalues_fwd.arxml`: 100 task call lists with 5,959 entries
+(5,403 processes and 556 RTE events, each event with an instance parameter), 100
+end-hook lists with 21 entries, 100 start-hook lists (all empty), 96 ISRs with 106 ISR
+entities and the 8 BSW module instances. It runs in about five seconds and logs to `_log/TischedToAutosar_Converter/`. The output is a
 "forward" file: values for another module's container, not edited by hand.
 
 ##### Step 2: the extension's own configuration
@@ -74,18 +75,21 @@ OS values nor the schedule file know:
 | Container | Count | Purpose |
 |-----------|-------|---------|
 | `OsTaskMapping` | 97 | real task → virtual task (`OS_1Q1_1ms_Task` → `OS_1ms_Task`) |
-| `VirtualTaskSetting` | 20 | cycle, measurement raster, event type, trigger source per virtual task |
-| `OsTaskChain` | 22 | chain relations to emit as `ChainTask` |
+| `VirtualTaskSetting` | 20 | cycle, measurement raster, event type, trigger source per virtual task (on top of 33 generic settings shipped with the extension, note 04) |
+| `OsChainTask` | 22 | chain relations to emit as `ChainTask` |
 | general parameters | — | mixed-mode scheduling, ISR counter, hook mode, raster counters, ASW disabling |
 
 ##### Step 3: prepare, check, generate
-The build runs several actions of the extension in order:
+The extension's build description (`rba_OsArSchedExtn.bamf`) declares 19 actions. They
+do not run as a block in this order: the configuration process interleaves them with
+other modules' actions, ordered by data dependencies (`_log/bfw/project.log`).
 
 | Action | Kind | Result |
 |--------|------|--------|
 | Prepare | forwarder | collects values from OS, RTE and the forward file |
-| OsConfigCheck, TISchedCheck | validator | stops the build on inconsistent tasks, events or ISRs |
-| Generate | generator | exports, C sources, report |
+| OsConfigCheck, TISchedCheck | validator | check tasks, events and ISRs of the schedule file against the OS values |
+| OsConfigExport, EcucExport, RteConfigExport (each for AUTOSAR 4.5, 4.6 and 4.7) | exporter | the three export files |
+| Generate | generator | C sources, report |
 | Trigger_Generate / Trigger_Forward | generator / forwarder | trigger-source files for event-driven tasks |
 | OsTaskPeriod_Forward | forwarder | `OsTaskPeriod` for the RTE |
 | RasterCounter_Generate | generator | raster-counter C files |
@@ -99,7 +103,7 @@ In `_out` the main files are:
 | `…_OsConfigExport_EcucValues.arxml` | 1.2 MB | OS generator (note 03) |
 | `…_RteConfigExport_EcucValues.arxml` | 180 KB | RTE generator |
 | `…_EcucConfigExport_EcucValues.arxml` | 66 KB | EcuC (cores, partitions) |
-| `…_OsOverallConf.xml` | 1.1 MB | RTE generator, as overall schedule input |
+| `…_OsOverallConf.xml` | 1.1 MB | read as schedule input by the RTE configuration step, the data, A2L and `coreproc` steps |
 | `…_Component_SWCD.arxml`, `…_Composition_SWCD.arxml` | 5.7 / 1.0 MB | RTE: a generated component per process group |
 | `…_Cfg.c/.h`, `…_Isr_Cfg.c`, `…_RasterCnt_Cfg.c/.h` | small | compiled into the image |
 | `…_Report.html`, `…_TISched_Reduced.txt` | 730 / 264 KB | people (note 15) |
@@ -107,7 +111,7 @@ In `_out` the main files are:
 The OS export is the one the kernel is built from, not the hand-written OS values. It
 adds `OsTaskPeriod` (SWS_OS 10.2.31: information for the RTE, e.g. 0.001 s for 1 ms
 tasks, 0.0025 s for the 2.5 ms task) and the extra RTE counters and alarms — which is
-why the generated kernel has six counters while the OS values declare two.
+why the generated kernel has six counters while the OS values declare four.
 
 > [!TIP]
 > When the kernel and the OS values disagree, read the OS export in `_out` first: it is

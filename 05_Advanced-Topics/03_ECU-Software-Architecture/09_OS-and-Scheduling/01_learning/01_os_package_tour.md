@@ -143,10 +143,11 @@ behind R19-11.
 
 ##### What is hand-written in the project
 Only a few files: the OS values (`Os_EcucValues.arxml`, about 1.2 MB), the schedule
-specification (`rba_osarschedextn_schedcfg.tisched`, about 400 KB), and three C files
-of the shell: `rba_OsShell_Hooks_Cfg.c` (start-up, shutdown and idle hooks per
-OS-Application), `rba_OsShell_ModeM_Cfg.c` (mode handling, slow-raster activation,
-shutdown sequence) and their headers. Everything else in the OS chain is generated.
+specification (`rba_osarschedextn_schedcfg.tisched`, about 400 KB), and two C files
+of the shell with their headers: `rba_OsShell_Hooks_Cfg.c` (global and per-OS-Application
+start-up and shutdown hooks, the error hook, the idle callback and the per-core
+shutdown processes) and `rba_OsShell_ModeM_Cfg.c` (mode handling, slow-raster
+activation, shutdown sequence). Everything else in the OS chain is generated.
 
 #### 3. Worked Example
 Follow one task, `OS_1Q1_2ms_Task`, through the three places.
