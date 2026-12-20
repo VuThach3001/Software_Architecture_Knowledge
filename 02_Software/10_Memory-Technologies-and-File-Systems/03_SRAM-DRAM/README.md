@@ -31,8 +31,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | RAM classes and reset safe RAM | `01_learning/01_ram_classes_and_reset_safe_ram.md` | planned |
 
 ## In the Reference Package
-- Init classes are visible in output section names; RAM init is done by `rba_Main` with `rba_MemLay` tables.
-- Package pages: [BswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
+- Init classes are visible in output section names; RAM init is done by `neo_Main` with `neo_MemLay` tables.
+- Package pages: [NeoBswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

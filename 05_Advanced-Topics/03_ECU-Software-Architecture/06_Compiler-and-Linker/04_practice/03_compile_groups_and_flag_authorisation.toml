@@ -67,15 +67,15 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The three compile groups and their sizes"
-back = "`_prj_s_compilegroup`: 1 assembly file (reset vectors). `_prj_c_compilegroup`: 6,551 C files. `_ebos_c_compilegroup`: 23 C files of the OS extensions."
+back = "`_prj_s_compilegroup`: 1 assembly file (reset vectors). `_prj_c_compilegroup`: 6,551 C files. `_neoos_c_compilegroup`: 23 C files of the OS extensions."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0023"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Files one compile group leaves under `_gen/swb/filegroup/compiler/`"
-back = "`src_lists/<g>.lst`, `opt/<g>.opt` (generic options), `mak/<g>_tool_cmd.mak` (real command), `obj_lists/<g>_o.lst`, `state/<g>_state.txt` (OK); plus a group log under `_log`."
+prompt = "Files one compile group leaves under `_neogen/neobuild/filegroup/compiler/`"
+back = "`src_lists/<g>.lst`, `opt/<g>.opt` (generic options), `mak/<g>_tool_cmd.mak` (real command), `obj_lists/<g>_o.lst`, `state/<g>_state.txt` (OK); plus a group log under `_neolog`."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0024"

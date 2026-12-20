@@ -2,7 +2,7 @@
 id: ar-methodology-and-templates-n-07-release-history-4-0-to-r25
 title: Release history from 4.0 to R25-11
 kind: concept
-packages: [Conf, CanStack]
+packages: [NeoConf, NeoCanStack]
 sources:
   spec:
     - { release: R4.1.3, document: TR_ReleaseOverviewAndRevHistory, section: "4" }
@@ -18,8 +18,8 @@ sources:
     - { release: R25-11, document: TR_ReleaseOverview, section: "1.4.1, 1.4.4, 1.4.5, 2.1.1" }
     - { release: R19-11, document: TPS_XMLSchemaProductionRules, section: "3.10" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_BSWMD.arxml" }
-    - { package: Conf, path: "Conf/__CONFIG/config_ecu_extr.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_BSWMD.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_extr.arxml" }
 status: reviewed
 ---
 

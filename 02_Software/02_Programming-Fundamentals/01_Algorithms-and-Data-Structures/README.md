@@ -40,10 +40,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 03 | CRC and checksums | `01_learning/03_crc_and_checksums.md` | planned |
 
 ## In the Reference Package
-- `PartnMgr` provides a FIFO between partitions.
-- Curves and maps are interpolated with the AUTOSAR interpolation libraries in `SrvLibs` (Ifl/Ifx) and the powertrain services in `SrvPT`.
-- CRC routines are in `E2EServices` (Crc).
-- Package pages: [PartnMgr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [SrvLibs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/), [SrvPT](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/), [E2EServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
+- `NeoPartnMgr` provides a FIFO between partitions.
+- Curves and maps are interpolated with the AUTOSAR interpolation libraries in `NeoSrvLibs` (Ifl/Ifx) and the powertrain services in `NeoSrvPT`.
+- CRC routines are in `NeoE2EServices` (Crc).
+- Package pages: [NeoPartnMgr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoSrvLibs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoSrvPT](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoE2EServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

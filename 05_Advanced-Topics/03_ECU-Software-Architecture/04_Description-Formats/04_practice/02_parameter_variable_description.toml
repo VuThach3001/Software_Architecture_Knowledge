@@ -25,7 +25,7 @@ id = "ecu-description-formats-q-0011"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which element declares a calibration parameter in a `*_pavast.xml`?"
+prompt = "Which element declares a calibration parameter in a `*_neoparvar.xml`?"
 options = ["`SW-CALPRM`", "`SW-VARIABLE`", "`SW-SYSTEMCONST`", "`SW-SERVICE`"]
 answer = 0
 explanation = "`SW-VARIABLE` is a measured variable, `SW-SYSTEMCONST` a variant selector, `SW-SERVICE` a library service."
@@ -45,7 +45,7 @@ id = "ecu-description-formats-q-0013"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Follow one calibration curve declared in a `*_pavast.xml` through the data stage. Which files does it end up in, and what is still missing at that point?"
+prompt = "Follow one calibration curve declared in a `*_neoparvar.xml` through the data stage. Which files does it end up in, and what is still missing at that point?"
 model_answer = """
 `data.eos` loads it with all other descriptions and `data.msrdatavalidate` checks its references,
 types and limits. `data.data` writes an extern declaration into the component's `_dat.h` and the
@@ -60,7 +60,7 @@ id = "ecu-description-formats-q-0014"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "`*_pavast.xml`: how many, which dialect, what root?"
+prompt = "`*_neoparvar.xml`: how many, which dialect, what root?"
 back = "1,555 files in 98 packages; MSR-SW DTD 2.2.2 with a vendor extension; root `MSRSW`. One or more per component."
 
 [[item]]
@@ -68,8 +68,8 @@ id = "ecu-description-formats-q-0015"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "`_out/*_pavast.xml` and `_out/*_pavala.xml`"
-back = "Written by the configuration process: 525 descriptions of data owned by generated modules, which `data.eos` loads, and 535 lists of configuration items, which `data.pavalaospgen` reads (listed with the project's global one for the A2L step in `msr_pavala_files.lst`)."
+prompt = "`_neoout/*_neoparvar.xml` and `_neoout/*_neoparval.xml`"
+back = "Written by the configuration process: 525 descriptions of data owned by generated modules, which `data.eos` loads, and 535 lists of configuration items, which `data.neoparvalospgen` reads (listed with the project's global one for the A2L step in `msr_neoparval_files.lst`)."
 
 [[item]]
 id = "ecu-description-formats-q-0016"

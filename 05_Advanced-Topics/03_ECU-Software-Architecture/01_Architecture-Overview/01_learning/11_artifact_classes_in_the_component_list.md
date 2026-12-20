@@ -2,14 +2,14 @@
 id: ecu-architecture-overview-n-11-artifact-classes-in-the-component-list
 title: Artifact classes in the component list
 kind: concept
-packages: [root_files, AirMod, Mem, BSMM, generated_intermediates]
+packages: [root_files, NeoAirMod, Mem, NeoBSMM, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "3.5.2.9, 3.5.2.10, 3.5.2.13, 3.5.2.16, 3.5.2.19, 3.5.2.21, 3.5.2.22" }
   code:
     - { package: root_files, path: "ProjectComponents.json" }
-    - { package: AirMod, path: "AirMod/CrCsV_Mon" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists" }
+    - { package: NeoAirMod, path: "NeoAirMod/NeoCrCsV_Mon" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_lists" }
 status: reviewed
 ---
 
@@ -22,7 +22,7 @@ status: reviewed
 - Name the five families of artifact classes and the biggest class in each.
 - What is the difference between `TDATA`, `TDATA-ARA`, `TDATA-ARB` and `TDATA-EOC`?
 - Which `CONF…` classes belong to the generator, which to the definition, which to templates?
-- What do `SPEC`, `XDIDATA`, `XDIDOC` and `MDLCHKRES` hold?
+- What do `SPEC`, `NEOSPECDATA`, `NEOSPECDOC` and `MDLCHKRES` hold?
 - How does the build use the classes?
 
 ### Notes Section
@@ -56,7 +56,7 @@ topic: [Methodology and Templates](../../../../02_Software/19_AUTOSAR/02_Methodo
 
 #### 2. In the Reference Package
 In `ProjectComponents.json` every leaf of the tree is an **artifact**, written
-`CLASS : name / version;revision`, e.g. `SWSRC : crcsv_mon / …`. There are about 24,300
+`CLASS : name / version;revision`, e.g. `SWSRC : neocrcsv_mon / …`. There are about 24,300
 of them; together with the container classes the list uses 119 class codes.
 
 ```mermaid
@@ -89,11 +89,11 @@ counted is to verify).
 ##### Descriptions
 | Class | Count | Typical file | Content |
 |---|---|---|---|
-| `TDATA` | 1,515 | `_pavast.xml` | Parameters and variables of a legacy function (MSR format) |
+| `TDATA` | 1,515 | `_neoparvar.xml` | Parameters and variables of a legacy function (MSR format) |
 | `TDATA-ARA` | 171 | `_SWCD.arxml` | AUTOSAR application component description |
 | `TDATA-ARB` | 125 | `_BSWMD.arxml` | BSW module description |
 | `TDATA-EOC` | 46 | `_EOC.arxml` | Execution-order constraints between events |
-| `CTDATA`, `BTDATA` | 69 | various | `CTDATA`: conversion methods, global definitions and axis points of application packages (`afs_vd_compu`, `coeng_glbdef`); `BTDATA`: build-tool data such as code syntaxes, MemMap pragma settings and A2L merger templates |
+| `CTDATA`, `BTDATA` | 69 | various | `CTDATA`: conversion methods, global definitions and axis points of application packages (`afs_vd_compu`, `neocoeng_glbdef`); `BTDATA`: build-tool data such as code syntaxes, MemMap pragma settings and A2L merger templates |
 
 <details><summary>Configuration and generator classes (about 8,760 artifacts)</summary>
 
@@ -109,7 +109,7 @@ counted is to verify).
 | `CONFWF` | 279 | `.oaw`, `.mwe` | Generator workflows |
 | `CONFCHK` | 127 | `.chk` | Validation rules |
 | `CONFPATH` | 156 | `.javapath` | Pointer from the framework to a Java generator |
-| `BAMF` | 253 | `.bamf`, `_BAMF.arxml` | Build action manifests |
+| `NEOBAM` | 253 | `.neobam`, `_NEOBAM.arxml` | Build action manifests |
 | `CONFTPLHDR`, `CONFTPLSRC` | 684 | `.h_tpl`, `.ht`, `.c_tpl`, `.ct` | Templates for project-filled headers and sources |
 | `CONFTPLTDA`, `CONFTPLXML` | 284 | `.xt`, `.arxml_tpl` | Templates for descriptions |
 | `METAINFO` | 119 | `_MetaInfo.yaml` | Package and module metadata |
@@ -120,20 +120,20 @@ counted is to verify).
 ##### Documentation and diagnosis data
 | Class | Count | Typical file | Content |
 |---|---|---|---|
-| `SPEC` | about 2,040 entries | mostly not in the workspace | The function specification; may contain `XDIDATA`/`XDIDOC` |
-| `XDIDATA` | 515 | `_xdidata.xml` | Fault checks the function declares for fault management |
-| `XDIDOC` | 512 | `_xdidoc.xml` | Documentation of those fault checks |
+| `SPEC` | about 2,040 entries | mostly not in the workspace | The function specification; may contain `NEOSPECDATA`/`NEOSPECDOC` |
+| `NEOSPECDATA` | 515 | `_neospecdata.xml` | Fault checks the function declares for fault management |
+| `NEOSPECDOC` | 512 | `_neospecdoc.xml` | Documentation of those fault checks |
 | `MDLCHKRES` | 195 | `_mc.ulf` | Model-check result, inside a `SWLOG` container |
 | `DOCHINT`, `CHANGELOG` | 38 | `.docx`, `.yaml` | Integration hints, change logs |
 
 > [!NOTE]
 > Class names are short codes, not file extensions. The same extension can belong to
-> several classes (`.arxml` is `TDATA-ARA`, `TDATA-ARB`, `CONFDATA`, `CONFRULES` or `BAMF`),
+> several classes (`.arxml` is `TDATA-ARA`, `TDATA-ARB`, `CONFDATA`, `CONFRULES` or `NEOBAM`),
 > so the class, not the extension, tells you an artifact's purpose.
 
 ##### How the build uses the classes
 The build reads the component list and collects artifacts by class into file lists under
-`_gen/swb/filegroup/src_lists` (37 lists). `pavast_files.lst`, for example, lists 1,396
+`_neogen/neobuild/filegroup/src_lists` (37 lists). `neoparvar_files.lst`, for example, lists 1,396
 parameter-and-variable descriptions for the data stage; other lists collect AUTOSAR
 descriptions, A2L parts and OS headers. Sources and headers feed the compile stage;
 configuration classes are used by the configuration process, never compiled directly
@@ -141,27 +141,27 @@ configuration classes are used by the configuration process, never compiled dire
 [02 Workspace and Build Pipeline](../../02_Workspace-and-Build-Pipeline/)).
 
 #### 3. Worked Example
-Read the artifacts of one function component, `CrCsV_Mon` in `AirMod`:
+Read the artifacts of one function component, `NeoCrCsV_Mon` in `NeoAirMod`:
 
 ```mermaid
 flowchart LR
-  FC["FC CrCsV_Mon"] --> S["SWSRC crcsv_mon: .c"]
-  FC --> T["TDATA crcsv_mon: _pavast.xml"]
+  FC["NeoFC NeoCrCsV_Mon"] --> S["SWSRC neocrcsv_mon: .c"]
+  FC --> T["TDATA neocrcsv_mon: _neoparvar.xml"]
   FC --> CD["CONFDATA x3: _confdata.xml, _ascet_confdata.xml, _prot_confdata.xml"]
-  FC --> SP["SPEC CrCsV_Mon"]
-  SP --> XD["XDIDATA, XDIDOC"]
-  FC --> L["SWLOG CrCsV_Mon"] --> MC["MDLCHKRES crcsv_mon_mc: .ulf"]
+  FC --> SP["SPEC NeoCrCsV_Mon"]
+  SP --> XD["NEOSPECDATA, NEOSPECDOC"]
+  FC --> L["SWLOG NeoCrCsV_Mon"] --> MC["MDLCHKRES neocrcsv_mon_mc: .ulf"]
 ```
 *Eight files, five purposes: code, description, configuration data, fault-check declarations and a model-check record.*
 
 From the classes alone you can tell that this is model-generated application code
 (`_ascet_confdata` and a model-check result), that it has calibration data and variables
-(`TDATA`), that it reports faults (`XDIDATA`), and that it has no header of its own: the C file
-includes ASCET service headers and the generated `crcsv_mon_dat.h` and `crcsv_msg.h`,
-and declares its two processes `CrCsV_Mon_Proc` and `CrCsV_Mon_Proc_Ini` itself; the
-generated `Rte_CrCsV_Mon.h` declares them once more for the task code. Compare
-`NvM`: its `FC-ARB-B` part has `SWSRC`, `SWHDR`, `BAMF`, `CONFPATH`, `JAVAPAC` with `JAVA` and
-`CONFTPL` children, `METAINFO` and `SPEC`; its `FC-ARB-P` part has `CONFDATA`, `CONFPROPS` and
+(`TDATA`), that it reports faults (`NEOSPECDATA`), and that it has no header of its own: the C file
+includes ASCET service headers and the generated `neocrcsv_mon_dat.h` and `neocrcsv_msg.h`,
+and declares its two processes `NeoCrCsV_Mon_Proc` and `NeoCrCsV_Mon_Proc_Ini` itself; the
+generated `Rte_NeoCrCsV_Mon.h` declares them once more for the task code. Compare
+`NvM`: its `NeoFC-ARB-B` part has `SWSRC`, `SWHDR`, `NEOBAM`, `CONFPATH`, `JAVAPAC` with `JAVA` and
+`CONFTPL` children, `METAINFO` and `SPEC`; its `NeoFC-ARB-P` part has `CONFDATA`, `CONFPROPS` and
 `CONFRULES` — the module and its configuration definition, delivered as two parts.
 
 #### 4. Elsewhere

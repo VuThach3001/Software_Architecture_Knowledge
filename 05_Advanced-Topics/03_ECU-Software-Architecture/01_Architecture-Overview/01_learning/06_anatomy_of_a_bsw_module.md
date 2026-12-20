@@ -2,7 +2,7 @@
 id: ecu-architecture-overview-n-06-anatomy-of-a-bsw-module
 title: Anatomy of a BSW module
 kind: concept
-packages: [Mem, BSMM, Conf, configuration_output]
+packages: [Mem, NeoBSMM, NeoConf, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1.2, 5.1.4, 5.1.6.1, 5.1.7.1" }
@@ -10,8 +10,8 @@ sources:
     - { release: R19-11, document: TR_Methodology, section: "3.5.2.5, 3.5.2.9, 3.5.2.11, 3.5.2.19" }
   code:
     - { package: Mem, path: "Mem/NvM", symbols: [NvM_MainFunction] }
-    - { package: BSMM, path: "BSMM/BswM" }
-    - { package: Conf, path: "Conf/Mem/NvM" }
+    - { package: NeoBSMM, path: "NeoBSMM/BswM" }
+    - { package: NeoConf, path: "NeoConf/Mem/NvM" }
 status: reviewed
 ---
 
@@ -23,10 +23,10 @@ status: reviewed
 - Which parts does AUTOSAR's "BSW module delivered bundle" contain?
 - What are the three layers of a BSW module description, and in which files does the reference package deliver them for `NvM`?
 - In `Mem/NvM`, which files are static code, which are the configuration definition, which are the generator?
-- What does `NvM_Prot_EcucValues.arxml` hold, and what does `NvM_BAMF.arxml` tell the framework?
-- Which template files does the project copy into `Conf`, and why?
+- What does `NvM_Prot_EcucValues.arxml` hold, and what does `NvM_NEOBAM.arxml` tell the framework?
+- Which template files does the project copy into `NeoConf`, and why?
 - How do the Java/FreeMarker generators of `NvM` differ from the Xpand generators of `BswM`?
-- Which files does `NvM` leave in `_out`?
+- Which files does `NvM` leave in `_neoout`?
 
 ### Notes Section
 
@@ -69,7 +69,7 @@ flowchart LR
     P3["NvM_Prot_EcucValues.arxml"]
   end
   subgraph GEN["Generator"]
-    G1["NvM_BAMF.arxml"]
+    G1["NvM_NEOBAM.arxml"]
     G2["nvm/: 20 Java classes"]
     G3["nvm/templates: 24 .ftl"]
   end
@@ -104,7 +104,7 @@ flowchart LR
   them as such is to verify).
 
 ##### Generator
-- `NvM_BAMF.arxml` is the module's build action manifest. It declares five actions:
+- `NvM_NEOBAM.arxml` is the module's build action manifest. It declares five actions:
   two *forwarders*, `NvM_GenerateArxml`, `NvM_GenerateCode` and `NvM_Export`, each with
   its input objects, Java classes and template patterns. Both forwarders write into NvM's
   own configuration: `NvM_ForwardServiceNeeds` turns the NV block needs that software
@@ -116,15 +116,15 @@ flowchart LR
   marker file; the reference package has 156 of them next to Java generators, and the few
   non-empty ones explain in a comment that the file marks its folder as Java source so
   that the configuration tool can process it.
-- `BSMM/BswM` shows the second generator style in the package: openArchitectureWare
+- `NeoBSMM/BswM` shows the second generator style in the package: openArchitectureWare
   with 17 Xpand templates (`BswM_Cfg_c.xpt`, …), Xtend helpers (`.ext`), Check
   validations (`.chk`) and workflow files (`.mwe`).
 
 ##### Templates and output
-The project copies `NvM_Cfg_SchM.h_tpl` to `Conf/Mem/NvM/NvM_Cfg_SchM.h` and fills in how
+The project copies `NvM_Cfg_SchM.h_tpl` to `NeoConf/Mem/NvM/NvM_Cfg_SchM.h` and fills in how
 the module's exclusive areas are protected; `NvM_Prj_MainFunctionWrapper.c_tpl` is a
 starting point for project code that calls the main function. After the configuration
-process `_out` holds 17 `NvM_*` files: configuration C and headers, a generated
+process `_neoout` holds 17 `NvM_*` files: configuration C and headers, a generated
 `NvM_Cfg_BSWMD.arxml` and `NvM_Static_Cfg_BSWMD.arxml`, a service-component description
 `NvM_Cfg_SWCD.arxml` for the RTE, and `NvM_Report.txt`.
 
@@ -140,10 +140,10 @@ process `_out` holds 17 `NvM_*` files: configuration C and headers, a generated
 ```mermaid
 sequenceDiagram
   participant F as Configuration framework
-  participant B as NvM_BAMF.arxml
+  participant B as NvM_NEOBAM.arxml
   participant J as NvM Java generator
-  participant C as Conf/Mem/NvM
-  participant O as _out
+  participant C as NeoConf/Mem/NvM
+  participant O as _neoout
   F->>B: read declared actions
   F->>J: run forwarders
   J->>C: read block configuration
@@ -155,7 +155,7 @@ sequenceDiagram
 *One module through the configuration process. The action logs show this order in this run: both forwarders, then GenerateArxml, GenerateCode and Export, all within 40 s (13:56–13:57).*
 
 Adding an NV block shows every part at work: the block is a new container in
-`Conf/Mem/NvM/NvM_EcucValues.arxml` (or, for a software component, an NV block need that
+`NeoConf/Mem/NvM/NvM_EcucValues.arxml` (or, for a software component, an NV block need that
 `NvM_ForwardServiceNeeds` turns into such a container), its allowed parameters come from
 the confrules file, the code generator writes it into `NvM_Cfg.c`, and the static code in
 `NvM_Job*.c` handles it at run time without any change.
@@ -166,7 +166,7 @@ the confrules file, the code generator writes it into `NvM_Cfg.c`, and the stati
 | Static code | `<Mip>_*.c`, `<Mip>.h`, private headers | Same, in any C project |
 | Configuration definition | `_EcucParamDef_confrules.arxml` | Kconfig, JSON Schema, YAML schema |
 | Generator | Java + FreeMarker, or Xpand/Xtend | Python + Jinja2 |
-| Build actions | `_BAMF.arxml` | CMake custom commands, Ninja rules |
+| Build actions | `_NEOBAM.arxml` | CMake custom commands, Ninja rules |
 | Module description | Generated BSWMD | Hand-written header comment or none |
 
 **Related**

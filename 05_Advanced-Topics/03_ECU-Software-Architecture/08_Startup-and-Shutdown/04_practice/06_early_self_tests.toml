@@ -16,9 +16,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where is the error reaction to a failed start-up RAM test triggered?"
-options = ["Directly inside `rbf_SftyHw_MemTestRam_Strtup` when the failure is found", "In the global OS `StartupHook`, before the first task runs", "In `EcuM_AL_DriverInitOne`, via `rbf_SftyHw_MemTestRam_TrigErrReactn`", "In the boot stage, before the application is started at all"]
+options = ["Directly inside `neof_SftyHw_MemTestRam_Strtup` when the failure is found", "In the global OS `StartupHook`, before the first task runs", "In `EcuM_AL_DriverInitOne`, via `neof_SftyHw_MemTestRam_TrigErrReactn`", "In the boot stage, before the application is started at all"]
 answer = 2
-explanation = "The check runs early in rba_Main_Core0; the reaction waits until error handling is initialised in the init list."
+explanation = "The check runs early in neo_Main_Core0; the reaction waits until error handling is initialised in the init list."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0043"
@@ -53,7 +53,7 @@ barrier, ABIST just before EcuM_Init) and their results are collected later. An 
 sometimes an error pin, NvM and diagnostics, which only exist in the EcuM init list. So checks store their findings early
 and the reaction is triggered in DriverInitOne (TrigErrReactn, HwLogicTest_Init), which also avoids silent hangs.
 """
-rubric = ["Tests run in parallel with start-up", "Trigger points in rba_Main_Core0", "Reaction needs error handling initialised", "Evaluation in the EcuM init list"]
+rubric = ["Tests run in parallel with start-up", "Trigger points in neo_Main_Core0", "Reaction needs error handling initialised", "Evaluation in the EcuM init list"]
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0046"
@@ -61,7 +61,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Timer-module RAM tests in the init list"
-back = "Before `rba_Gtm_Init`: pattern write/read on its variable RAM. After init: compare its code RAM with the flash copy."
+back = "Before `neo_Gtm_Init`: pattern write/read on its variable RAM. After init: compare its code RAM with the flash copy."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0047"
@@ -69,7 +69,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "How does a failed BIST avoid an endless destructive reset loop?"
-back = "`rbf_SftyHw_HwLogicTest_Init` clears its error status at every start, copies a destructive-reset request from temperature monitoring into it and then clears that request, so it does not repeat on every start. A BIST error leads to a power-on reset request through `rbf_SftyHw_ErrHndlgSrv_ReqPwrOnRst`."
+back = "`neof_SftyHw_HwLogicTest_Init` clears its error status at every start, copies a destructive-reset request from temperature monitoring into it and then clears that request, so it does not repeat on every start. A BIST error leads to a power-on reset request through `neof_SftyHw_ErrHndlgSrv_ReqPwrOnRst`."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0048"

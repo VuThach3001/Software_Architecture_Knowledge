@@ -2,13 +2,13 @@
 id: ecu-os-and-scheduling-n-05-os-applications-per-core
 title: "OS-Applications per core"
 kind: concept
-packages: [EbOs, Conf, Rte]
+packages: [NeoOs, NeoConf, Rte]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.6, 7.7.1, 7.7.5, 7.9, 7.10" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, EcucPartition, EcucCoreDefinition] }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, EcucPartition, EcucCoreDefinition] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c" }
 status: reviewed
 ---
 
@@ -31,28 +31,28 @@ status: reviewed
 ```mermaid
 flowchart TB
     subgraph C0["Core 0"]
-        A0Q["OsApp_0_Q_1: 29 tasks, 10 ISRs"]
-        A0C["OsApp_0_C_1: 10 tasks, 2 ISRs"]
+        A0Q["NeoApp_0_Q_1: 29 tasks, 10 ISRs"]
+        A0C["NeoApp_0_C_1: 10 tasks, 2 ISRs"]
     end
     subgraph C1["Core 1"]
-        A1Q["OsApp_1_Q_1: 11 tasks, 6 ISRs"]
-        A1C["OsApp_1_C_1: 3 tasks"]
+        A1Q["NeoApp_1_Q_1: 11 tasks, 6 ISRs"]
+        A1C["NeoApp_1_C_1: 3 tasks"]
     end
     subgraph C2["Core 2"]
-        A2Q["OsApp_2_Q_1: 15 tasks, 12 ISRs"]
-        A2C["OsApp_2_C_1: 2 tasks"]
+        A2Q["NeoApp_2_Q_1: 15 tasks, 12 ISRs"]
+        A2C["NeoApp_2_C_1: 2 tasks"]
     end
     subgraph C3["Core 3"]
-        A3Q["OsApp_3_Q_1: 4 tasks, 24 ISRs"]
-        A3C["OsApp_3_C_1: 2 tasks"]
+        A3Q["NeoApp_3_Q_1: 4 tasks, 24 ISRs"]
+        A3C["NeoApp_3_C_1: 2 tasks"]
     end
     subgraph C4["Core 4"]
-        A4Q["OsApp_4_Q_1: 4 tasks, 17 ISRs"]
-        A4A["OsApp_4_A_1: 2 tasks"]
+        A4Q["NeoApp_4_Q_1: 4 tasks, 17 ISRs"]
+        A4A["NeoApp_4_A_1: 2 tasks"]
     end
     subgraph C5["Core 5"]
-        A5Q["OsApp_5_Q_1: 13 tasks, 9 ISRs"]
-        A5A["OsApp_5_A_1: 2 tasks"]
+        A5Q["NeoApp_5_Q_1: 13 tasks, 9 ISRs"]
+        A5A["NeoApp_5_A_1: 2 tasks"]
     end
     classDef qm fill:#e0e0e0,stroke:#333
     classDef safe fill:#ffd6d6,stroke:#333
@@ -73,7 +73,7 @@ protection* ([11_RTAOS](../../../../02_Software/04_Operating-Systems/03_RTOS/11_
 #### 2. In the Reference Package
 
 ##### Twelve OS-Applications, two per core
-`Conf/EbOs/Os/Os_EcucValues.arxml` declares `OsApp_<core>_<partition>_1` for cores 0–5,
+`NeoConf/NeoOs/Os/Os_EcucValues.arxml` declares `NeoApp_<core>_<partition>_1` for cores 0–5,
 each with a reference `OsApplicationCoreRef` to `EcucCoreDefinition_<n>` and a
 reference `OsAppEcucPartitionRef` to its own `EcucPartition`. On every core one
 OS-Application is the QM partition (`Q`) and one is a safety partition (`C` on cores
@@ -81,21 +81,21 @@ OS-Application is the QM partition (`Q`) and one is a safety partition (`C` on c
 
 | OS-Application | Tasks | ISRs | Also owns |
 |----------------|-------|------|-----------|
-| `OsApp_0_Q_1` | 29 | 10 | `Rte_TickCounter`, `Rte_TOutCounter` |
-| `OsApp_0_C_1` | 10 | 2 | `AlarmTimer`, `OS_Mo_Alarm` |
-| `OsApp_1_Q_1` | 11 | 6 | `SystemTimer`, all three schedule tables |
-| `OsApp_1_C_1` | 3 | 0 | — |
-| `OsApp_2_Q_1` | 15 | 12 | — |
-| `OsApp_2_C_1` | 2 | 0 | — |
-| `OsApp_3_Q_1` | 4 | 24 | — |
-| `OsApp_3_C_1` | 2 | 0 | — |
-| `OsApp_4_Q_1` | 4 | 17 | — |
-| `OsApp_4_A_1` | 2 | 0 | — |
-| `OsApp_5_Q_1` | 13 | 9 | — |
-| `OsApp_5_A_1` | 2 | 0 | — |
+| `NeoApp_0_Q_1` | 29 | 10 | `Rte_TickCounter`, `Rte_TOutCounter` |
+| `NeoApp_0_C_1` | 10 | 2 | `AlarmTimer`, `NeoAlarm_NeoMo` |
+| `NeoApp_1_Q_1` | 11 | 6 | `SystemTimer`, all three schedule tables |
+| `NeoApp_1_C_1` | 3 | 0 | — |
+| `NeoApp_2_Q_1` | 15 | 12 | — |
+| `NeoApp_2_C_1` | 2 | 0 | — |
+| `NeoApp_3_Q_1` | 4 | 24 | — |
+| `NeoApp_3_C_1` | 2 | 0 | — |
+| `NeoApp_4_Q_1` | 4 | 17 | — |
+| `NeoApp_4_A_1` | 2 | 0 | — |
+| `NeoApp_5_Q_1` | 13 | 9 | — |
+| `NeoApp_5_A_1` | 2 | 0 | — |
 
 The scheduling extension's OS export adds two RTE time-out counters and two alarms,
-all owned by `OsApp_2_Q_1` (note 09).
+all owned by `NeoApp_2_Q_1` (note 09).
 
 The table shows the work split: core 0 carries application rasters, engine-synchronous
 tasks and safety monitoring; core 1 runs the fast rasters and owns the system timer
@@ -123,7 +123,7 @@ protection without timing protection (note 02).
 ##### Partitions behind the applications
 Each `EcucPartition` has `PartitionCanBeRestarted = false`: there is no
 restart of a single partition, any fatal error escalates to the whole ECU. Only the
-partition of `OsApp_0_Q_1` has `EcucPartitionBswModuleExecution = true`, i.e. is
+partition of `NeoApp_0_Q_1` has `EcucPartitionBswModuleExecution = true`, i.e. is
 declared as the one that runs basic-software modules (to verify how the BSW of other
 cores is accounted for).
 
@@ -133,8 +133,8 @@ the three schedule tables and `AlarmTimer`; `SystemTimer` and the two RTE counte
 the OS values are open to the six QM applications only. This allows any core to activate
 any task — for example chain tasks across cores (note 13) — at the cost of weaker
 service protection. Per-application hooks: start-up and shutdown hooks are on for all
-twelve (`StartupHook_OsApp_<…>` and `ShutdownHook_OsApp_<…>` in
-`Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c`), error hooks are off.
+twelve (`StartupHook_NeoApp_<…>` and `ShutdownHook_NeoApp_<…>` in
+`NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c`), error hooks are off.
 
 ##### Trusted functions and IOC
 The kernel has 13 trusted functions: one MPU-context wrapper per OS-Application from
@@ -145,10 +145,10 @@ even notes channels whose sender and receiver turn out to be in the same
 OS-Application.
 
 #### 3. Worked Example
-Where can `OS_rba_OsShell_SystemTimer_ISR` run, and who may touch the schedule tables?
-The ISR belongs to `OsApp_1_Q_1`, so it runs on core 1. The schedule tables are owned by
+Where can `NeoIsr_neo_OsShell_SystemTimer` run, and who may touch the schedule tables?
+The ISR belongs to `NeoApp_1_Q_1`, so it runs on core 1. The schedule tables are owned by
 the same application and driven by `SystemTimer`, also owned there. When the table
-activates `OS_5Q1_10ms_Task`, the activation crosses from core 1 to core 5 — allowed
+activates `NeoTask_C5_Q1_10ms`, the activation crosses from core 1 to core 5 — allowed
 because every task accepts all twelve applications, and carried out by the kernel's
 cross-core mechanism (SWS_OS 7.9.11).
 

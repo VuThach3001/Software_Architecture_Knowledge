@@ -6,7 +6,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "A build of the reference package fails. Which file do you open first?"
-options = ["`_log/swb/build_status.log`, then the summary at the end of `build.log`", "`_log/problems_bak.log`, sorted by number of ERROR entries", "The first compiler log in `_log/swb/filegroup/compiler/src_files`", "`_log/bsw/ConfProcessLog.txt`"]
+options = ["`_neolog/neobuild/build_status.log`, then the summary at the end of `build.log`", "`_neolog/problems_bak.log`, sorted by number of ERROR entries", "The first compiler log in `_neolog/neobuild/filegroup/compiler/src_files`", "`_neolog/bsw/ConfProcessLog.txt`"]
 answer = 0
 explanation = "Status first, then the summary line of the first action that did not succeed; only then that action's own logs."
 
@@ -26,7 +26,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where is the exact command line used to compile one unit?"
-options = ["`_log/swb/module/build/build_cmds.log`", "`_log/swb/tool_vers.log`", "`_log/bfw/build_configuration_report.txt`", "`_log/swb/performanceLog.txt`"]
+options = ["`_neolog/neobuild/module/build/build_cmds.log`", "`_neolog/neobuild/tool_vers.log`", "`_neolog/neofw/build_configuration_report.txt`", "`_neolog/neobuild/performanceLog.txt`"]
 answer = 0
 explanation = "`build_cmds.log` records the commands; the per-unit `.c.log` holds that unit's diagnostics."
 

@@ -5,10 +5,10 @@ id = "ecu-os-and-scheduling-q-0097"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What starts `OS_Drv_Timetable` in normal operation?"
-options = ["Autostart in `OS_POWERTRAIN_OPERATION`", "The ECU state manager after `StartOS`", "The end hook of `OS_0C1_IniEnd_Task`, 50 µs later", "The first 1 ms task"]
+prompt = "What starts `NeoTable_Drv` in normal operation?"
+options = ["Autostart in `NEO_POWERTRAIN_OPERATION`", "The ECU state manager after `StartOS`", "The end hook of `NeoTask_C0_C1_IniEnd`, 50 µs later", "The first 1 ms task"]
 answer = 2
-explanation = "`rba_OsShell_LastIniEndTaskProc` calls `StartScheduleTableRel` as the last init step; no table autostarts."
+explanation = "`neo_OsShell_LastIniEndTaskProc` calls `StartScheduleTableRel` as the last init step; no table autostarts."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0098"
@@ -28,7 +28,7 @@ part = 2
 prompt = "How does the reference package shut the OS down?"
 options = ["Shutdown tasks on every core, sync points, then switch-off", "`ShutdownAllCores` called from the ECU state manager", "`ShutdownOS` called on each core in turn by EcuM", "Stopping the system timer so no task runs again"]
 answer = 0
-explanation = "`ShutdownHook` is only a stub; the shell runs its own sequence and starts `OS_Shutdown_Timetable`."
+explanation = "`ShutdownHook` is only a stub; the shell runs its own sequence and starts `NeoTable_Shutdown`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0100"
@@ -47,7 +47,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Pre-drive → drive switch"
-back = "`OS_ReIniModeM_Task` (prio 0): application off → wait until no core is inside `Asw_Enter`/`Asw_Exit` → run non-preemptive `OS_2Q1_IniDrv_Task` → application on → hook."
+back = "`NeoTask_ReIniModeM` (prio 0): application off → wait until no core is inside `Asw_Enter`/`Asw_Exit` → run non-preemptive `NeoTask_C2_Q1_IniDrv` → application on → hook."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0102"
@@ -55,7 +55,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Background tasks"
-back = "Basic tasks at priority 0, one per QM application plus one on core 1's safety app; re-activated by `rba_OsShell_TriggerBg_Proc` in `OS_5Q1_1ms_Task` when `SUSPENDED`."
+back = "Basic tasks at priority 0, one per QM application plus one on core 1's safety app; re-activated by `neo_OsShell_TriggerBg_Proc` in `NeoTask_C5_Q1_1ms` when `SUSPENDED`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0103"
@@ -63,7 +63,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Event-activated tasks"
-back = "`OS_Event_Task_SFD` (RTE mode switches, prio 7, non-preemptive) · `OS_5Q1_OI_Task` (mostly RTE operation-invoked events, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
+back = "`NeoTask_Event_SFD` (RTE mode switches, prio 7, non-preemptive) · `NeoTask_C5_Q1_OI` (mostly RTE operation-invoked events, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0104"

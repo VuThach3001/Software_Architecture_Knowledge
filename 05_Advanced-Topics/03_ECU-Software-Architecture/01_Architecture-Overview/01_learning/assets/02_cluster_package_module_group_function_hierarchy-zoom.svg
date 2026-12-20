@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" width="820" height="500" role="img" aria-labelledby="svgTitle svgDesc" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <title id="svgTitle">From cluster to file: the containment hierarchy of the reference package</title>
-  <desc id="svgDesc">Six boxes in a staircase light up one after another, about one and a half seconds each, then the cycle repeats. 1 Cluster: a domain grouping of this knowledge base, for example 02 Air System. 2 Package (class BC): one workspace folder, for example AirMod. 3 Module (class MC): for example AirMon. 4 Group (class GC): an optional level, not used in AirMod. 5 Function component (class FC): the smallest versioned unit and one folder on disk, for example CrCsV_Mon. 6 Artifacts: the typed files of that function component, such as its C source, its parameter and variable description, its configuration data and its model-check result. A strip at the bottom shows that on disk the module and group levels are flattened: the path is package folder, then function component folder, then file; module-level files sit in a double-underscore folder.</desc>
+  <desc id="svgDesc">Six boxes in a staircase light up one after another, about one and a half seconds each, then the cycle repeats. 1 Cluster: a domain grouping of this knowledge base, for example 02 Air System. 2 Package (class NeoBC): one workspace folder, for example NeoAirMod. 3 Module (class NeoMC): for example NeoAirMon. 4 Group (class NeoGC): an optional level, not used in NeoAirMod. 5 Function component (class NeoFC): the smallest versioned unit and one folder on disk, for example NeoCrCsV_Mon. 6 Artifacts: the typed files of that function component, such as its C source, its parameter and variable description, its configuration data and its model-check result. A strip at the bottom shows that on disk the module and group levels are flattened: the path is package folder, then function component folder, then file; module-level files sit in a double-underscore folder.</desc>
   <defs>
     <marker id="arrowHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7f"/>
@@ -48,14 +48,14 @@
   <rect class="box" x="90" y="110" width="430" height="56" rx="8"/>
   <rect class="hl s2" x="90" y="110" width="430" height="56" rx="8"/>
   <circle class="num" cx="114" cy="138" r="12"/><text class="numt" x="110" y="143">2</text>
-  <text class="lbl" x="134" y="134">Package <tspan class="code">BC</tspan> · <tspan class="code">AirMod</tspan></text>
+  <text class="lbl" x="134" y="134">Package <tspan class="code">BC</tspan> · <tspan class="code">NeoAirMod</tspan></text>
   <text class="sub" x="134" y="154">one folder at the workspace root; about 130 of them</text>
 
   <!-- 3 module -->
   <rect class="box" x="160" y="174" width="430" height="56" rx="8"/>
   <rect class="hl s3" x="160" y="174" width="430" height="56" rx="8"/>
   <circle class="num" cx="184" cy="202" r="12"/><text class="numt" x="180" y="207">3</text>
-  <text class="lbl" x="204" y="198">Module <tspan class="code">MC</tspan> · <tspan class="code">AirMon</tspan></text>
+  <text class="lbl" x="204" y="198">Module <tspan class="code">MC</tspan> · <tspan class="code">NeoAirMon</tspan></text>
   <text class="sub" x="204" y="218">a sub-domain inside a package; 142 in the component list</text>
 
   <!-- 4 group -->
@@ -63,13 +63,13 @@
   <rect class="hl s4" x="230" y="238" width="430" height="56" rx="8"/>
   <circle class="num" cx="254" cy="266" r="12"/><text class="numt" x="250" y="271">4</text>
   <text class="lbl" x="274" y="262">Group <tspan class="code">GC</tspan> · optional</text>
-  <text class="sub" x="274" y="282">groups related functions; not used in AirMod; 223 in total</text>
+  <text class="sub" x="274" y="282">groups related functions; not used in NeoAirMod; 223 in total</text>
 
   <!-- 5 function component -->
   <rect class="box" x="300" y="302" width="430" height="56" rx="8"/>
   <rect class="hl s5" x="300" y="302" width="430" height="56" rx="8"/>
   <circle class="num" cx="324" cy="330" r="12"/><text class="numt" x="320" y="335">5</text>
-  <text class="lbl" x="344" y="326">Function component <tspan class="code">FC</tspan> · <tspan class="code">CrCsV_Mon</tspan></text>
+  <text class="lbl" x="344" y="326">Function component <tspan class="code">FC</tspan> · <tspan class="code">NeoCrCsV_Mon</tspan></text>
   <text class="sub" x="344" y="346">smallest versioned unit; one folder on disk</text>
 
   <!-- 6 artifacts -->
@@ -77,10 +77,10 @@
   <rect class="hl s6" x="370" y="366" width="430" height="56" rx="8"/>
   <circle class="num" cx="394" cy="394" r="12"/><text class="numt" x="390" y="399">6</text>
   <text class="lbl" x="414" y="390">Artifacts · typed files</text>
-  <text class="code" x="414" y="410" style="font-size:11.5px">.c  _pavast.xml  _confdata.xml  _mc.ulf</text>
+  <text class="code" x="414" y="410" style="font-size:11.5px">.c  _neoparvar.xml  _confdata.xml  _mc.ulf</text>
 
   <!-- disk strip -->
   <rect class="disk" x="20" y="436" width="780" height="52" rx="6"/>
   <text class="sub" x="34" y="457" style="font-weight:600">On disk the module and group levels are flattened:</text>
-  <text class="code" x="34" y="477">AirMod/CrCsV_Mon/crcsv_mon.c      module-level files: AirMod/__AirMon/airmon.h</text>
+  <text class="code" x="34" y="477">NeoAirMod/NeoCrCsV_Mon/neocrcsv_mon.c      module-level files: NeoAirMod/__NeoAirMon/neoairmon.h</text>
 </svg>

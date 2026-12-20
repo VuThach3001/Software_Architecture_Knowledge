@@ -34,7 +34,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Flash file system for NV blocks | `01_learning/01_flash_file_system_for_nv_blocks.md` | planned |
 
 ## In the Reference Package
-- `rba_FeeFs2` and `rba_FeeFs3` in `Mem` keep NV blocks in a log-structured layout on data flash.
+- `neo_FeeFs2` and `neo_FeeFs3` in `Mem` keep NV blocks in a log-structured layout on data flash.
 - Package pages: [Mem](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack/)
 
 ## Practice

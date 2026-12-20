@@ -2,17 +2,17 @@
 id: ar-bsw-general-n-04-memory-mapping
 title: Memory mapping
 kind: concept
-packages: [CanStack, CUCEL, generated_intermediates]
+packages: [NeoCanStack, NeoCel, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_MemoryMapping, section: "1, 5.1.2, 7.1, 7.2.1, 7.2.1.3, 7.2.1.4, 7.2.2, 7.3" }
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1.6.1 (SWS_BSW_00006), 5.1.7.1 (SWS_BSW_00249), 7.1.13" }
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "5.1" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CODE] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rteconfgen", symbols: ["<Component>_MemMap.h"] }
-    - { package: CUCEL, path: "CUCEL/MemMap", symbols: [MemMap_ArTemplate.xpt, "MemMap_ArPragmaPf_<Device>.xpt"] }
-    - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Transmit.c] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CODE] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neortecfggen", symbols: ["<Component>_MemMap.h"] }
+    - { package: NeoCel, path: "NeoCel/MemMap", symbols: [MemMap_ArTemplate.xpt, "MemMap_ArPragmaPf_<Device>.xpt"] }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [CanIf_Transmit.c] }
 status: reviewed
 ---
 
@@ -125,12 +125,12 @@ include guard (SWS_BSW_00249).
 
 #### 2. In the Reference Package
 - There are 1,383 `*_MemMap.h` files: 1,072 for components in
-  `_gen/swb/filegroup/includes/rteconfgen` and 269 for BSW modules in
-  `_gen/swb/filegroup/includes/armemmap`, both sets generated during the build; the other 42
+  `_neogen/neobuild/filegroup/includes/neortecfggen` and 269 for BSW modules in
+  `_neogen/neobuild/filegroup/includes/armemmap`, both sets generated during the build; the other 42
   are 14 headers each in the `project` and `rtaos` include folders and 14 in package folders. The component
-  headers come from the RTE configuration generator (build action `rtegen.conf.rteconfgen`).
+  headers come from the RTE configuration generator (build action `rtegen.conf.neortecfggen`).
   The module headers come from the build action `rtegen.codegen.armemmap`, which uses the
-  `CUCEL/MemMap` templates (`MemMap_ArTemplate.xpt` and a pragma profile per device such as
+  `NeoCel/MemMap` templates (`MemMap_ArTemplate.xpt` and a pragma profile per device such as
   `MemMap_ArPragmaPf_ST.xpt`) plus platform and project pragma configurations.
 - `armemmap/CanIf_MemMap.h` (122 lines) handles 17 start and 17 stop keywords — code, fast
   code, post-build configuration, constants and cleared variables by alignment — in one

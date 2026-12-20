@@ -2,15 +2,15 @@
 id: ecu-startup-and-shutdown-n-09-startup-two-and-mode-manager
 title: Startup two and mode manager
 kind: concept
-packages: [ESM, BSMM, Rte, Conf, EbOs]
+packages: [NeoESM, NeoBSMM, Rte, NeoConf, NeoOs]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "5.2, 7.1.2, 7.3.3, 7.3.7, 8.3.2.3" }
     - { release: R19-11, document: SWS_BSWModeManager, section: "7.1, 7.1.3.1, 7.1.4, 7.2.3, 7.2.4, 7.2.5, 8.3.15" }
   code:
-    - { package: ESM, path: "ESM/EcuM/EcuM_Startup.c", symbols: [EcuM_StartupTwo] }
-    - { package: BSMM, path: "BSMM/BswM", symbols: [BswM_Init, BswM_MainFunction] }
-    - { package: Conf, path: "Conf/SWAdp/swadp.c", symbols: [Rte_Start_Proc] }
+    - { package: NeoESM, path: "NeoESM/EcuM/EcuM_Startup.c", symbols: [EcuM_StartupTwo] }
+    - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_Init, BswM_MainFunction] }
+    - { package: NeoConf, path: "NeoConf/SWAdp/swadp.c", symbols: [Rte_Start_Proc] }
 status: reviewed
 ---
 
@@ -67,7 +67,7 @@ After `BswM_Init`, rules depend on initial mode values until requests arrive (7.
 #### 2. In the Reference Package
 
 ##### `EcuM_StartupTwo`
-`ESM/EcuM/EcuM_Startup.c` keeps a flag per core so that each core runs it once:
+`NeoESM/EcuM/EcuM_Startup.c` keeps a flag per core so that each core runs it once:
 - the **start-up core** sets the private phase to "post-OS start-up" and calls
   `BswM_Init` with the post-build configuration;
 - **every core** calls `SchM_Init()`.
@@ -78,14 +78,14 @@ generator's, and the BSW main functions are mapped as processes into OS tasks (n
 `StartOS`, before the first task (note 08).
 
 ##### Where the RTE starts
-`Rte_Start` is called by `Rte_Start_Proc` (in `Conf/SWAdp/swadp.c`), an early process of
-the first init task `OS_1Q1_Ini_Task`, right after `Dem_Init` and two driver processes
-(`_out/rba_OsArSchedExtn_TISched_Reduced.txt`). So the RTE is started by the task
+`Rte_Start` is called by `Rte_Start_Proc` (in `NeoConf/SWAdp/swadp.c`), an early process of
+the first init task `NeoTask_C1_Q1_Ini`, right after `Dem_Init` and two driver processes
+(`_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`). So the RTE is started by the task
 configuration, not by a BswM action. It is stopped by system control when the ECU
 prepares to shut down (note 11).
 
 ##### What the BswM does here
-The BswM (`BSMM/BswM`, generated `_out/BswM_Cfg*.c`, report `_out/BswM_Report.html` with
+The BswM (`NeoBSMM/BswM`, generated `_neoout/BswM_Cfg*.c`, report `_neoout/BswM_Report.html` with
 one graph per rule) has 7 mode request ports and 13 rules, all about **communication**:
 
 | Port source | Rules (examples) | Actions |
@@ -96,11 +96,11 @@ one graph per rule) has 7 mode request ports and 13 rules, all about **communica
 | Diagnostic comm mode (3 buses) | enable or disable Rx/Tx | Enable or disable transmission |
 | Diagnostic generic request (sub-bus) | start / stop Tx | Enable or disable bus transmission |
 
-All 7 ports are processed **immediately** (`BSWM_IMMEDIATE` in `_out/BswM_PBcfg.c`; the
+All 7 ports are processed **immediately** (`BSWM_IMMEDIATE` in `_neoout/BswM_PBcfg.c`; the
 number of deferred requests is 0). `BswM_MainFunction` still runs every 10 ms, in
-`OS_2Q1_10ms_Task`. The actions are 9 user callouts into the project's communication
+`NeoTask_C2_Q1_10ms`. The actions are 9 user callouts into the project's communication
 layer, 16 PDU-group switches, 4 network-management controls and 1 LIN schedule switch
-(`_out/BswM_Cfg_AC.h`).
+(`_neoout/BswM_Cfg_AC.h`).
 
 What the BswM does **not** do here:
 - no EcuM mode indications, run requests or wakeup sources are configured;
@@ -111,7 +111,7 @@ What the BswM does **not** do here:
 
 > [!TIP]
 > If you look for "who decides to go to drive, after-run or shutdown", do not search the
-> BswM. In this project that is system control's state machine (`rba_SyC_States`,
+> BswM. In this project that is system control's state machine (`neo_SyC_States`,
 > note 10); the BswM only reacts to bus states.
 
 <details>
@@ -149,7 +149,7 @@ The CAN state manager reports "bus-off" on the sub-bus:
 **Related**
 - [AUTOSAR mode management (general)](../../../../02_Software/19_AUTOSAR/07_Mode-Management/README.md)
 - [08 Starting the OS](08_starting_the_os.md), [10 System control, power and terminal 15](10_system_control_power_and_terminal_15.md)
-- Package pages: [System services atlas (BSMM, ESM)](../../18_Package-Atlas/15_System-Services/README.md)
+- Package pages: [System services atlas (NeoBSMM, NeoESM)](../../18_Package-Atlas/15_System-Services/README.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

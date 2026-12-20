@@ -2,14 +2,14 @@
 id: ecu-architecture-overview-n-02-cluster-package-module-group-function-hierarchy
 title: Cluster, package, module, group, function component
 kind: concept
-packages: [AirMod, Mem, BSMM, DELib, root_files]
+packages: [NeoAirMod, Mem, NeoBSMM, NeoDELib, root_files]
 sources:
   spec:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Architecture - Overview of Software Layers (detailed view)" }
     - { release: R19-11, document: TPS_BSWModuleDescriptionTemplate, section: "3.1, 3.3" }
   code:
     - { package: root_files, path: "ProjectComponents.json" }
-    - { package: AirMod, path: "AirMod", symbols: [AirMon, CrCsV_Mon] }
+    - { package: NeoAirMod, path: "NeoAirMod", symbols: [NeoAirMon, NeoCrCsV_Mon] }
     - { package: Mem, path: "Mem/NvM" }
 status: reviewed
 ---
@@ -20,9 +20,9 @@ status: reviewed
 
 ### Cue Column
 - Which of the five levels exists only in this knowledge base and not in the component list?
-- What are the class codes `BC`, `MC`, `GC`, `FC` and `SC`, and which one holds files directly?
+- What are the class codes `NeoBC`, `NeoMC`, `NeoGC`, `NeoFC` and `NeoSC`, and which one holds files directly?
 - Which level is the smallest versioned unit?
-- Why does `AirMod/CrCsV_Mon/` not sit inside an `AirMon/` folder on disk?
+- Why does `NeoAirMod/NeoCrCsV_Mon/` not sit inside a `NeoAirMon/` folder on disk?
 - What lives in a folder whose name starts with `__`?
 - What do the suffixes `-ARB`, `-ARA`, `-B` and `-P` on a function-component class mean?
 - Roughly how many modules, groups and function components does the package have?
@@ -62,17 +62,17 @@ package uses its own.
 | Level | Class code | Count | What it is |
 |---|---|---|---|
 | Cluster | none | 21 | A domain grouping of **this knowledge base** (`architecture.toml`) |
-| Package | `BC` (also `BX`, `CC`, `CEL`, `BC_MO`, `GENC`, `IC`, `AC`) | 141 top-level entries, 118 `BC` | One folder at the workspace root, versioned as a whole |
-| Module | `MC` | 142 | A sub-domain inside a package, e.g. `AirMon` in `AirMod` |
-| Group | `GC` | 223 | An optional level that bundles related function components |
-| Function component | `FC` and variants | about 1,300 plain `FC`, about 2,350 with all variants | The smallest versioned unit; one folder on disk |
+| Package | `NeoBC` (also `NeoBX`, `NeoCC`, `NeoCEL`, `NeoBC_MO`, `NeoGENC`, `NeoIC`, `NeoAC`) | 141 top-level entries, 118 `NeoBC` | One folder at the workspace root, versioned as a whole |
+| Module | `NeoMC` | 142 | A sub-domain inside a package, e.g. `NeoAirMon` in `NeoAirMod` |
+| Group | `NeoGC` | 223 | An optional level that bundles related function components |
+| Function component | `NeoFC` and variants | about 1,300 plain `NeoFC`, about 2,350 with all variants | The smallest versioned unit; one folder on disk |
 | Artifact | `SWSRC`, `SWHDR`, `TDATA`, … | about 24,300 | One typed file |
 
 The component list `ProjectComponents.json` starts at one project root entry, then the
 package entries, and nests the rest. Containment is flexible: a package may hold
 function components directly (380 times), or through modules and groups; a module may
 hold groups or function components; a group holds function components. A shared
-container of class `SC` (299 of them) sits next to function components at package,
+container of class `NeoSC` (299 of them) sits next to function components at package,
 module or group level and holds files that belong to the container itself — mostly
 shared headers and descriptions.
 
@@ -82,17 +82,17 @@ shared headers and descriptions.
 > ([03 Layer map](03_layer_map_of_all_packages.md)).
 
 ##### Variants of the function-component class
-- `FC-ARB` — a function component that is an **AUTOSAR basic-software module**
-  (`NvM`, `BswM`, `CanTp`, `rba_MemLib`; 391 of them).
-- `FC-ARA` — a function component that is an **AUTOSAR application** part with a
+- `NeoFC-ARB` — a function component that is an **AUTOSAR basic-software module**
+  (`NvM`, `BswM`, `CanTp`, `neo_MemLib`; 391 of them).
+- `NeoFC-ARA` — a function component that is an **AUTOSAR application** part with a
   software-component description (75).
 - `-B` and `-P` — a component split into two delivered parts, for example `NvM` as
-  `FC-ARB-B` (code, generator, templates) and `FC-ARB-P` (parameter definition and preset
+  `NeoFC-ARB-B` (code, generator, templates) and `NeoFC-ARB-P` (parameter definition and preset
   values). The letters probably stand for base and parameter or partial part (to verify).
-- `BCC`, `MCC`, `GCC`, `FCC`, `FCC-AR` — the **project-configuration counterparts** of a
+- `NeoBCC`, `NeoMCC`, `NeoGCC`, `NeoFCC`, `NeoFCC-AR` — the **project-configuration counterparts** of a
   package, module, group or function component. All of them sit under the top-level
-  `CC : CONFIG` entry, which is the `Conf` folder: `FCC-AR : NvM` holds `NvM_EcucValues`
-  and `NvM_Cfg_SchM` (the files of `Conf/Mem/NvM`), `FCC-AR : BswM` the `BswM` values. Their
+  `NeoCC : CONFIG` entry, which is the `NeoConf` folder: `NeoFCC-AR : NvM` holds `NvM_EcucValues`
+  and `NvM_Cfg_SchM` (the files of `NeoConf/Mem/NvM`), `NeoFCC-AR : BswM` the `BswM` values. Their
   versions carry a project tag.
 
 ##### On disk
@@ -103,51 +103,51 @@ underscores:
 
 ```mermaid
 flowchart LR
-  P["AirMod/"] --> F1["CrCsV_Mon/ (FC)"]
-  P --> F2["EGRClgLP_Mon/ (FC)"]
-  P --> F3["AirMod_If/ (FC)"]
-  P --> S1["__AirMod/ (SC of the package)"]
-  P --> S2["__AirMon/ (SC of the module)"]
+  P["NeoAirMod/"] --> F1["NeoCrCsV_Mon/ (NeoFC)"]
+  P --> F2["NeoEGRClgLP_Mon/ (NeoFC)"]
+  P --> F3["NeoAirMod_If/ (NeoFC)"]
+  P --> S1["__NeoAirMod/ (NeoSC of the package)"]
+  P --> S2["__NeoAirMon/ (NeoSC of the module)"]
 ```
 *All function components are siblings on disk, whatever their module; `__` folders carry what belongs to the package or module itself.*
 
-There are 261 such `__` folders across the workspace. `AirMod/__AirMod` holds the
-package-level headers (`airmod.h`, `airmod_pub.h`) and description, `AirMod/__AirMon`
-the module header `airmon.h`, and `BSMM/__BSMM` only the package's metadata file. Large
+There are 261 such `__` folders across the workspace. `NeoAirMod/__NeoAirMod` holds the
+package-level headers (`neoairmod.h`, `neoairmod_pub.h`) and description, `NeoAirMod/__NeoAirMon`
+the module header `neoairmon.h`, and `NeoBSMM/__NeoBSMM` only the package's metadata file. Large
 basic-software modules add sub-folders of their own for generators: `Mem/NvM/nvm/` holds
 the Java generator packages `arxmlgen`, `codegen`, `forward`, `templates`, `utils` and
 `validateSw`.
 
 #### 3. Worked Example
-Take `AirMod` (cluster 02, Air System) and read it at every level:
+Take `NeoAirMod` (cluster 02, Air System) and read it at every level:
 
 ```mermaid
 flowchart TB
-  BC["BC AirMod"] --> FC1["FC AirMod_If"]
-  BC --> FC2["FC BstMon_Pipe"]
-  BC --> MC["MC AirMon"]
-  BC --> SC0["SC AirMod"]
-  MC --> FC3["FC CrCsV_Mon"]
-  MC --> FC4["FC EGRClgLP_Mon"]
-  MC --> SC1["SC AirMon: airmon.h"]
-  FC4 --> B["FC-B EGRClgLP_Mon"]
-  FC4 --> PP["FC-P EGRClgLP_Mon_inl"]
+  BC["NeoBC NeoAirMod"] --> FC1["NeoFC NeoAirMod_If"]
+  BC --> FC2["NeoFC NeoBstMon_Pipe"]
+  BC --> MC["NeoMC NeoAirMon"]
+  BC --> SC0["NeoSC NeoAirMod"]
+  MC --> FC3["NeoFC NeoCrCsV_Mon"]
+  MC --> FC4["NeoFC NeoEGRClgLP_Mon"]
+  MC --> SC1["NeoSC NeoAirMon: neoairmon.h"]
+  FC4 --> B["NeoFC-B NeoEGRClgLP_Mon"]
+  FC4 --> PP["NeoFC-P NeoEGRClgLP_Mon_inl"]
 ```
-*Part of the `AirMod` tree from the component list; the package also holds axis-point and global-definition components not drawn here.*
+*Part of the `NeoAirMod` tree from the component list; the package also holds axis-point and global-definition components not drawn here.*
 
-1. **Package** `AirMod`, one version for the whole folder, 42 files.
-2. **Function components directly under the package**, e.g. `AirMod_If` and
-   `BstMon_Pipe`.
-3. **Module** `AirMon` (air-system monitoring) with its own function components and a
-   shared container whose only file is the header `airmon.h`.
-4. **No groups** in this package. In larger packages groups appear: `DELib` has five
-   groups (`DELibCmn`, `DELibGlb`, `StdSens`, …) next to eight modules.
-5. **Function component** `CrCsV_Mon`: folder `AirMod/CrCsV_Mon/` with `crcsv_mon.c`, its
-   description `crcsv_mon_pavast.xml`, three configuration-data files, the model-check
-   result `crcsv_mon_mc.ulf`, and `_xdidata.xml` / `_xdidoc.xml`, which declare its fault
+1. **Package** `NeoAirMod`, one version for the whole folder, 42 files.
+2. **Function components directly under the package**, e.g. `NeoAirMod_If` and
+   `NeoBstMon_Pipe`.
+3. **Module** `NeoAirMon` (air-system monitoring) with its own function components and a
+   shared container whose only file is the header `neoairmon.h`.
+4. **No groups** in this package. In larger packages groups appear: `NeoDELib` has five
+   groups (`NeoDELibCmn`, `NeoDELibGlb`, `StdSens`, …) next to eight modules.
+5. **Function component** `NeoCrCsV_Mon`: folder `NeoAirMod/NeoCrCsV_Mon/` with `neocrcsv_mon.c`, its
+   description `neocrcsv_mon_neoparvar.xml`, three configuration-data files, the model-check
+   result `neocrcsv_mon_mc.ulf`, and `_neospecdata.xml` / `_neospecdoc.xml`, which declare its fault
    checks for fault management and document them.
-6. `EGRClgLP_Mon` shows the split form: a base part with sources and headers and a second
-   part `EGRClgLP_Mon_inl` that only carries a specification entry.
+6. `NeoEGRClgLP_Mon` shows the split form: a base part with sources and headers and a second
+   part `NeoEGRClgLP_Mon_inl` that only carries a specification entry.
 
 The list tells you *ownership and version*; the disk tells you *where the file is*. When
 the two disagree in depth, trust the list for structure and the disk for paths.

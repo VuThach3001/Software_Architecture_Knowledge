@@ -2,16 +2,16 @@
 id: ecu-os-and-scheduling-n-11-rate-division-inside-a-task
 title: "Rate division inside a task"
 kind: concept
-packages: [Rte, EbOs, Conf]
+packages: [Rte, NeoOs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.8, 4.2.3.2" }
     - { release: R19-11, document: SWS_OS, section: "10.2.31" }
   code:
-    - { package: Rte, path: "_gen/swb/filegroup/src_files/rtegen/Rte.c", symbols: [Rte_RECount_OS_1Q1_1ms_Task_divby10_0] }
-    - { package: Rte, path: "_gen/swb/filegroup/src_files/rtegen/OS_1Q1_1ms_Task.c" }
-    - { package: EbOs, path: "_out/rba_OsArSchedExtn_RasterCnt_Cfg.c", symbols: [rba_OsArSchedExtn_CntrOS_1Q1_1ms_Task_Proc] }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c", symbols: [rba_OsShell_ActivateLongPeriodTasks] }
+    - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte.c", symbols: [Rte_RECount_NeoTask_C1_Q1_1ms_divby10_0] }
+    - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_1ms.c" }
+    - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_RasterCnt_Cfg.c", symbols: [neo_OsArSchedExtn_CntrNeoTask_C1_Q1_1ms_Proc] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c", symbols: [neo_OsShell_ActivateLongPeriodTasks] }
 status: reviewed
 ---
 
@@ -67,12 +67,12 @@ the task to smooth the load (SWS_RTE 4.2.3.2).
 
 | Counter | Task (period) | Divider | Runnable period | Divided runnables |
 |---------|---------------|---------|-----------------|-------------------|
-| `…_OS_1Q1_1ms_Task_divby10_0` | 1 ms | 10 | 10 ms | data adapter Rx and Tx of a global library |
-| `…_OS_1Q1_5ms_Task_divby2_0` | 5 ms | 2 | 10 ms | hardware security module request and result |
-| `…_OS_2Q1_10ms_Task_divby10_0` | 10 ms | 10 | 100 ms | coolant-heater plausibility check and its adapter |
-| `…_OS_2Q1_10ms_Task_divby100_0` | 10 ms | 100 | 1 s | field-data protocol main function |
-| `…_OS_5Q1_5ms_Task_divby20_0` | 5 ms | 20 | 100 ms | `Ivd_MainFunction` |
-| `…_OS_5Q1_Infra_10ms_Task_divby10_0` | 10 ms | 10 | 100 ms | field-data configuration time-out check and data handling |
+| `…_NeoTask_C1_Q1_1ms_divby10_0` | 1 ms | 10 | 10 ms | data adapter Rx and Tx of a global library |
+| `…_NeoTask_C1_Q1_5ms_divby2_0` | 5 ms | 2 | 10 ms | hardware security module request and result |
+| `…_NeoTask_C2_Q1_10ms_divby10_0` | 10 ms | 10 | 100 ms | coolant-heater plausibility check and its adapter |
+| `…_NeoTask_C2_Q1_10ms_divby100_0` | 10 ms | 100 | 1 s | field-data protocol main function |
+| `…_NeoTask_C5_Q1_5ms_divby20_0` | 5 ms | 20 | 100 ms | `Ivd_MainFunction` |
+| `…_NeoTask_C5_Q1_Infra_10ms_divby10_0` | 10 ms | 10 | 100 ms | field-data configuration time-out check and data handling |
 
 Only a handful of runnables use dividers; nearly everything else sits in a task of its
 own period. The periods come from the export values of the scheduling extension
@@ -80,7 +80,7 @@ own period. The periods come from the export values of the scheduling extension
 or engine-synchronous tasks.
 
 ##### How the generated code works
-In `OS_1Q1_1ms_Task.c` the divided calls are wrapped in an `if` on the counter being
+In `NeoTask_C1_Q1_1ms.c` the divided calls are wrapped in an `if` on the counter being
 zero. The data adapter's receive runnable sits early in the body, its transmit runnable
 near the end, both under the same counter, so they run in the same activation. When
 the transmit runnable runs it also sets a flag in a write-back bit array, so the implicit
@@ -99,7 +99,7 @@ every divided runnable runs in the first activation after start-up.
 they activate whole tasks of 20 ms to 1 s from a 10 ms task.
 
 **Raster counters** of the scheduling extension look similar but only count. For each
-task and most ISRs, `_out/rba_OsArSchedExtn_RasterCnt_Cfg.c` defines a `uint16`
+task and most ISRs, `_neoout/neo_OsArSchedExtn_RasterCnt_Cfg.c` defines a `uint16`
 counter and a `…_Cntr<task or ISR>_Proc` that increments it; the task versions also
 call the response-time monitor of the measurement module (note 14). The extension adds this process to every
 task end hook itself (auto assembly). The counters tell measurement tools and
@@ -121,7 +121,7 @@ flowchart LR
 *Three counters with similar names but different jobs: dividing runnables, activating tasks, and counting runs.*
 
 #### 3. Worked Example
-Activation number k of `OS_2Q1_10ms_Task` starts at time 10·k ms. With the divide-by-100
+Activation number k of `NeoTask_C2_Q1_10ms` starts at time 10·k ms. With the divide-by-100
 counter starting at 0, the field-data main function runs at k = 0, 100, 200 …, i.e. at
 0 s, 1 s, 2 s. Between runs the counter goes 99, 98, … 1, 0. If the core is overloaded
 and three activations are lost in the first second, the second run happens at

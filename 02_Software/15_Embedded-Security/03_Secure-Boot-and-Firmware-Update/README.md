@@ -36,8 +36,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Hardware security module | `01_learning/02_hardware_security_module.md` | planned |
 
 ## In the Reference Package
-- `SecuMgr` (HSM driver, secure boot, secure debug, feature activation, software update); HSM firmware delivered as a hex file.
-- Package pages: [SecuMgr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
+- `NeoSecuMgr` (HSM driver, secure boot, secure debug, feature activation, software update); HSM firmware delivered as a hex file.
+- Package pages: [NeoSecuMgr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

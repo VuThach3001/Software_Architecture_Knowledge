@@ -2,7 +2,7 @@
 id: ar-methodology-and-templates-n-02-arxml-and-meta-model
 title: ARXML and the meta-model
 kind: concept
-packages: [Conf, CanStack]
+packages: [NeoConf, NeoCanStack]
 sources:
   spec:
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "2.2, 2.3, 3, 4.2, 4.3, 4.3.1, 7.1.1" }
@@ -10,8 +10,8 @@ sources:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.2" }
     - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.3.5, 1.3.6" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
-    - { package: Conf, path: "Conf/CanStack/CanIf/canif_ecucvalues.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml" }
 status: reviewed
 ---
 
@@ -117,7 +117,7 @@ extension). The most common are `AUTOSAR_4-2-2.xsd` (561 files), `AUTOSAR_00047.
 (154), `AUTOSAR_00048.xsd` (141), `AUTOSAR_4-0-2.xsd` (114) and `AUTOSAR_00051.xsd` (71). The
 build tools read them together, which works because one namespace covers all of them.
 
-References follow the path rule: the project file `Conf/CanStack/CanIf/canif_ecucvalues.arxml`
+References follow the path rule: the project file `NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml`
 points with `DEFINITION-REF` into the package `/AUTOSAR_CanIf/EcucModuleDefs/CanIf` of the
 module's own `CanIf_EcucParamdef_confrules.arxml`. Which ARXML kinds exist and who reads
 them is the subject of

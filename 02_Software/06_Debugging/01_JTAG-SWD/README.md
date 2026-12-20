@@ -32,8 +32,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Debug port and emulation interface | `01_learning/01_debug_port_and_emulation_interface.md` | planned |
 
 ## In the Reference Package
-- Calibration emulation interfaces are supported by `CalSup`; trace instrumentation is added in the build's post-processing.
-- Package pages: [CalSup](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
+- Calibration emulation interfaces are supported by `NeoCalSup`; trace instrumentation is added in the build's post-processing.
+- Package pages: [NeoCalSup](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

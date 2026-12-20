@@ -2,15 +2,15 @@
 id: ecu-startup-and-shutdown-n-11-shutdown-and-after-run
 title: Shutdown and after-run
 kind: flow
-packages: [SysB, SysA, ESM, EbOs, Mem, WdgS, Conf]
+packages: [NeoSysB, NeoSysA, NeoESM, NeoOs, Mem, NeoWdgS, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.4, 7.4.1, 7.4.2, 7.7, 8.3.2.4, 8.6.3.1, 8.6.3.2, 8.6.3.3" }
     - { release: R19-11, document: SWS_OS, section: "7.9.7, 7.9.18" }
   code:
-    - { package: SysB, path: "SysB/rba_SyC_States", symbols: [rba_SyC_PrepareEcuReset] }
-    - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_OnGoOffOne, EcuM_OnGoOffTwo, EcuM_AL_SwitchOff] }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell", symbols: [rba_OsShell_SetWdogShutDown] }
+    - { package: NeoSysB, path: "NeoSysB/neo_SyC_States", symbols: [neo_SyC_PrepareEcuReset] }
+    - { package: NeoESM, path: "NeoESM/EcuM", symbols: [EcuM_OnGoOffOne, EcuM_OnGoOffTwo, EcuM_AL_SwitchOff] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell", symbols: [neo_OsShell_SetWdogShutDown] }
 status: reviewed
 ---
 
@@ -63,7 +63,7 @@ users release it.
 
 ```mermaid
 sequenceDiagram
-  participant SC as rba_SyC_States
+  participant SC as neo_SyC_States
   participant RTE as RTE
   participant OS as OS shell
   participant EM as EcuM
@@ -75,17 +75,17 @@ sequenceDiagram
   SC->>OS: switch to shutdown task list
   OS->>OS: per core: disable interrupts, sync, shutdown hooks
   OS->>OS: core 0 after sync 2: start shutdown schedule table
-  OS->>OS: OS_0Q1_Shutdown_10ms_Task checks wakeups and T15
-  OS->>EM: rba_OsShell calls EcuM_OnGoOffTwo
+  OS->>OS: NeoTask_C0_Q1_Shutdown_10ms checks wakeups and T15
+  OS->>EM: neo_OsShell calls EcuM_OnGoOffTwo
   EM->>EM: NvM_WriteAll, EEPROM, crypto deinit
   OS->>EM: EcuM_AL_SwitchOff
-  EM->>HW: open main relay, rba_SyC_PowerOff
+  EM->>HW: open main relay, neo_SyC_PowerOff
   HW-->>OS: power drops (or watchdog resets)
 ```
 *The OS keeps running until the power is gone: OffPostOS work runs on core 0 inside the OS shell's shutdown code, with the shutdown tasks still scheduled, not after `ShutdownOS`.*
 
 ##### The after-run
-POSTDRIVE has its own sub-state machine in `rba_SyC_States`:
+POSTDRIVE has its own sub-state machine in `neo_SyC_States`:
 
 ```mermaid
 stateDiagram-v2
@@ -109,50 +109,50 @@ After POSTDRIVE the ECU goes to WAIT, whose own sub-states (prolong, network, de
 run once more, and then to PREPARE_SHUTDOWN, where a drive or wait request leads to an
 ECU reset (note 10). Depending on configuration a platform also resets when T15 returns
 during after-run (`…AFTERRUN_SOFTWARERESET_ON_T15`, set in this project) or on every exit
-from POSTDRIVE (`…LEAVE_POSTDRIVE_WITH_SOFTRESET`, not set). `rba_SyC_PrepareEcuReset`
+from POSTDRIVE (`…LEAVE_POSTDRIVE_WITH_SOFTRESET`, not set). `neo_SyC_PrepareEcuReset`
 first enters the EEPROM adapter's exclusive area, so no EEPROM RAM write is in progress.
 
 ##### Entering SHUTDOWN
 - Entering PREPARE_SHUTDOWN: `Rte_Stop()`.
 - PREPARE_SHUTDOWN → SHUTDOWN: `EcuM_OnGoOffOne()`, then
-  `rba_OsShell_SwitchTasklist(…SHUTDOWN…)`. The older "shutdown 1.0 with `EcuM_GoDown`"
+  `neo_OsShell_SwitchTasklist(…SHUTDOWN…)`. The older "shutdown 1.0 with `EcuM_GoDown`"
   path is rejected at build time.
-- Each core's shutdown process `rba_OsShell_Shutdown_<n>Q1_Proc` disables all
+- Each core's shutdown process `neo_OsShell_Shutdown_<n>Q1_Proc` disables all
   configured interrupts (keeping only the system timer alive on the core that owns it),
   meets the other cores at a first sync, runs the OS-application shutdown hooks and
-  waits in a second sync (`rba_OsShell_Sync2Shutdown`) that never returns. Every core
-  except the one that owns `OS_0Q1_Shutdown_10ms_Task` (core 0) then loops forever and
+  waits in a second sync (`neo_OsShell_Sync2Shutdown`) that never returns. Every core
+  except the one that owns `NeoTask_C0_Q1_Shutdown_10ms` (core 0) then loops forever and
   serves its watchdog. Core 0 instead runs the last part of the shutdown,
-  `rba_OsShell_switch2ShutdownExit` (`Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c`).
+  `neo_OsShell_switch2ShutdownExit` (`NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c`).
 - The shutdown hooks set the **watchdog for shutdown**: 10.7 s on the core that runs
-  `OS_0Q1_Shutdown_10ms_Task`, 1 s on the others. They also switch SPI to polling and
+  `NeoTask_C0_Q1_Shutdown_10ms`, 1 s on the others. They also switch SPI to polling and
   the serial link to synchronous mode, since interrupts are off.
 
 ##### OffPostOS on core 0
-`rba_OsShell_switch2ShutdownExit` calls the OS shell's "entering shutdown" hook, waits
+`neo_OsShell_switch2ShutdownExit` calls the OS shell's "entering shutdown" hook, waits
 1 ms so that a last tick of the drive schedule table cannot overlap the new one, starts
-the schedule table `OS_Shutdown_Timetable` and then calls `EcuM_OnGoOffTwo` and
-`EcuM_AL_SwitchOff` directly. The table activates `OS_0Q1_Shutdown_10ms_Task` (priority
-22), which runs `rba_SyC_ShutdownServices_CheckWakeup` on top of this code. The event
-task `OS_0Q1_Shutdown_Seq_Task` is configured with the same two processes, but no code
+the schedule table `NeoTable_Shutdown` and then calls `EcuM_OnGoOffTwo` and
+`EcuM_AL_SwitchOff` directly. The table activates `NeoTask_C0_Q1_Shutdown_10ms` (priority
+22), which runs `neo_SyC_ShutdownServices_CheckWakeup` on top of this code. The event
+task `NeoTask_C0_Q1_Shutdown_Seq` is configured with the same two processes, but no code
 that activates it was found (to verify).
 
-`EcuM_OnGoOffTwo` (`_out/EcuM_Cfg_Shutdown.c`) stores the shutdown duration and then makes
+`EcuM_OnGoOffTwo` (`_neoout/EcuM_Cfg_Shutdown.c`) stores the shutdown duration and then makes
 24 calls:
 
 | Group | Examples |
 |---|---|
 | Bookkeeping | shutdown duration into the EcuM NvM block, after-run timeout info |
-| System control | `rba_SyC_ShutDownFirst`, `…Mid`, `…Last` |
+| System control | `neo_SyC_ShutDownFirst`, `…Mid`, `…Last` |
 | Devices | system chip, power signal module, RTC |
-| Watchdog | watchdog service between long steps, `rba_Reset_SetWdogMarker` |
+| Watchdog | watchdog service between long steps, `neo_Reset_SetWdogMarker` |
 | Memory | EEPROM shutdown init, **`NvM_WriteAll`**, EEPROM shutdown, memory diagnosis, `Fee_Rb_WritePersistentData` |
 | Security | SecOC, Csm and crypto deinit |
 
 `EcuM_AL_SwitchOff` then shuts down calibration data management, prepares the relay
 stuck diagnosis, writes after-run diagnosis data, **opens the main relay**
-(`rba_MRly_Ctrl_OpenShDwn`, which opens it only if the power module reads T15 as off),
-runs the stuck diagnosis and calls `rba_SyC_PowerOff`,
+(`neo_MRly_Ctrl_OpenShDwn`, which opens it only if the power module reads T15 as off),
+runs the stuck diagnosis and calls `neo_SyC_PowerOff`,
 an endless loop that waits for the supply to fail.
 
 > [!WARNING]
@@ -163,18 +163,18 @@ an endless loop that waits for the supply to fail.
 
 #### 3. Worked Example
 T15 returns while `NvM_WriteAll` runs. The state machine is already in SHUTDOWN, so it
-cannot go back. But `OS_0Q1_Shutdown_10ms_Task` has a higher priority than the shutdown
-code: within 10 ms `rba_SyC_ShutdownServices_CheckWakeup` reads the shutdown T15 signal as
+cannot go back. But `NeoTask_C0_Q1_Shutdown_10ms` has a higher priority than the shutdown
+code: within 10 ms `neo_SyC_ShutdownServices_CheckWakeup` reads the shutdown T15 signal as
 on and requests a reset with the shutdown-services T15 id
-(`SysB/rba_SyC_ShutdownServices/rba_SyC_ShutdownServices.c`). The ECU starts again; in
+(`NeoSysB/neo_SyC_ShutdownServices/neo_SyC_ShutdownServices.c`). The ECU starts again; in
 this design a fresh start is the way back to DRIVE. The relay never opened: with T15 on,
-`rba_MRly_Ctrl_OpenShDwn` would not open it anyway.
+`neo_MRly_Ctrl_OpenShDwn` would not open it anyway.
 
 #### 4. Elsewhere
 
 | Item | AUTOSAR standard | Reference package |
 |---|---|---|
-| Decision to go down | BswM rules, no run requests | `rba_SyC_States`, prolongers released |
+| Decision to go down | BswM rules, no run requests | `neo_SyC_States`, prolongers released |
 | `NvM_WriteAll` | UP phase, before OffPreOS | In `EcuM_OnGoOffTwo` (OS still running) |
 | OS end | `ShutdownOS`/`ShutdownAllCores` | Never; shutdown task list |
 | OffPostOS | After the OS, from `ShutdownHook` | Called by the OS shell on core 0 after the shutdown syncs |
@@ -183,7 +183,7 @@ this design a fresh start is the way back to DRIVE. The relay never opened: with
 **Related**
 - [AUTOSAR mode management (general)](../../../../02_Software/19_AUTOSAR/07_Mode-Management/README.md), [Watchdog stack](../../../../02_Software/19_AUTOSAR/13_Watchdog-Stack/README.md)
 - [10 System control, power and terminal 15](10_system_control_power_and_terminal_15.md), [12 Trap logging](12_trap_logging.md)
-- Package pages: [System services atlas (SysB, WdgS)](../../18_Package-Atlas/15_System-Services/README.md)
+- Package pages: [System services atlas (NeoSysB, NeoWdgS)](../../18_Package-Atlas/15_System-Services/README.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

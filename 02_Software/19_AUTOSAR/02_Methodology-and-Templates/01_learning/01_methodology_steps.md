@@ -2,16 +2,16 @@
 id: ar-methodology-and-templates-n-01-methodology-steps
 title: Methodology steps - from system design to ECU executable
 kind: flow
-packages: [Conf, ComVeh]
+packages: [NeoConf, NeoComVeh]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "1.5, 1.5.1.1, 1.5.1.2, 2.1.2.1, 2.1.2.2, 2.5.3, 2.5.6, 2.7.1, 2.7.2.2, 2.7.3, 2.7.4, 2.7.7, 2.7.8" }
     - { release: R19-11, document: TPS_SystemTemplate, section: "2 (Table 2.2)" }
   code:
-    - { package: Conf, path: "Conf/__CONFIG/config_sys_extr.arxml" }
-    - { package: Conf, path: "Conf/__CONFIG/config_ecu_extr.arxml" }
-    - { package: Conf, path: "Conf/__CONFIG/config_ecu_flatview_swcd.arxml" }
-    - { package: ComVeh, path: "ComVeh/ComScl_NetMtrx" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_sys_extr.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_extr.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
+    - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_NetMtrx" }
 status: reviewed
 ---
 
@@ -117,7 +117,7 @@ covered in [configuration classes](../../05_BSW-General/01_learning/08_config_cl
 
 #### 2. In the Reference Package
 The reference package is a supplier-side ECU project, so it starts at step 4. The
-system-level work products sit in `Conf/__CONFIG`:
+system-level work products sit in `NeoConf/__CONFIG`:
 
 - `config_sys_extr.arxml` is a `System` with category `SYSTEM_EXTRACT`: it references the
   single ECU instance (declared in `config_sys_hwtopo.arxml`), has the top-level
@@ -127,7 +127,7 @@ system-level work products sit in `Conf/__CONFIG`:
   `config_ecu_flatview_swcd.arxml` (atomic prototypes only, as step 5 demands), with 68
   component-to-implementation mappings and only three sender-receiver-to-signal mappings.
 - The bus communication does not come through the extract: it arrives as ready-made
-  configuration values per bus in `ComVeh/ComScl_NetMtrx` (Com, PduR, interface and
+  configuration values per bus in `NeoComVeh/NeoComScl_NetMtrx` (Com, PduR, interface and
   network-management values in one `*_EcucValues.arxml` per bus).
 
 The integration half — base values, editing, generation and build — is automated by the

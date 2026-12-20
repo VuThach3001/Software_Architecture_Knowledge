@@ -2,15 +2,15 @@
 id: ar-layered-architecture-n-04-classic-vs-adaptive
 title: Classic versus Adaptive Platform
 kind: concept
-packages: [EbOs, Rte, CanStack, ComServices, vBSW]
+packages: [NeoOs, Rte, NeoCanStack, NeoComServices, NeoVBsw]
 sources:
   spec:
     - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.2.3, 1.2.4, 1.2.5, 1.3.2, 1.3.6, 2.1, 2.1.1.1.2" }
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Introduction (94jt1); 1.1 (94ju9); Integration and Runtime Aspects (y331b)" }
   code:
-    - { package: EbOs, path: "EbOs/Os" }
-    - { package: configuration_output, path: "_out", symbols: [Xcp_Cfg.h, XcpOnEth_Cfg.h] }
-    - { package: vBSW, path: "vBSW" }
+    - { package: NeoOs, path: "NeoOs/Os" }
+    - { package: configuration_output, path: "_neoout", symbols: [Xcp_Cfg.h, XcpOnEth_Cfg.h] }
+    - { package: NeoVBsw, path: "NeoVBsw" }
 status: reviewed
 ---
 
@@ -111,15 +111,15 @@ both platforms, such as IPsec and an extension of diagnostics over IP (2.1).
 
 #### 2. In the Reference Package
 - The reference package is a Classic Platform software for one microcontroller ECU: a static
-  AUTOSAR OS (`EbOs/Os`), an RTE generated for this ECU (`Rte`), and generated task bodies
+  AUTOSAR OS (`NeoOs/Os`), an RTE generated for this ECU (`Rte`), and generated task bodies
   that call runnables and BSW main functions in fixed rasters (planned note
   [Generated task bodies](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md)).
-- Its networks are signal-based: CAN, FlexRay, LIN and SENT stacks (`CanStack`, `FrStack`,
-  `LinStack`, `SentStack`, `ComServices`).
-- Ethernet appears only in simulation: `vBSW` has Ethernet stubs (`vEth`, `vEthTrcv`) for the
-  virtual ECU. XCP on Ethernet is switched off in `_out/Xcp_Cfg.h` (only XCP on FlexRay is on),
+- Its networks are signal-based: CAN, FlexRay, LIN and SENT stacks (`NeoCanStack`, `NeoFrStack`,
+  `NeoLinStack`, `NeoSentStack`, `NeoComServices`).
+- Ethernet appears only in simulation: `NeoVBsw` has Ethernet stubs (`vEth`, `vEthTrcv`) for the
+  virtual ECU. XCP on Ethernet is switched off in `_neoout/Xcp_Cfg.h` (only XCP on FlexRay is on),
   and the generated `XcpOnEth_Cfg.h` is an empty header. The package has no socket adaptor,
-  TCP/IP, Ethernet interface or service discovery module, and `_out` has no configuration for
+  TCP/IP, Ethernet interface or service discovery module, and `_neoout` has no configuration for
   them, so service-oriented communication, and with it signal-service translation, is not part
   of this software.
 - The package as a whole: planned note [What the reference package is](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/01_what_the_reference_package_is.md).

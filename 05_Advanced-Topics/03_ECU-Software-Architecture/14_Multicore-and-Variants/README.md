@@ -37,8 +37,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Customer replacement switches | `01_learning/07_customer_replacement_switches.md` | planned |
 
 ## In the Reference Package
-- OS applications per core (`OsApp_<core>_<Q|C|A>_1`), system constants in `GConf`, software switches in `SysVar`, device variants in `Mcal` and `EbOs`, customer replacements in the `SwS*` packages.
-- Package pages: [EbOs](../18_Package-Atlas/15_System-Services/), [GConf](../18_Package-Atlas/18_Software-and-Tool-Configuration/), [SysVar](../18_Package-Atlas/01_Application-Supervisor/)
+- OS applications per core (`NeoApp_<core>_<Q|C|A>_1`), system constants in `NeoGConf`, software switches in `NeoSysVar`, device variants in `Mcal` and `NeoOs`, customer replacements in the `SwS*` packages.
+- Package pages: [NeoOs](../18_Package-Atlas/15_System-Services/), [NeoGConf](../18_Package-Atlas/18_Software-and-Tool-Configuration/), [NeoSysVar](../18_Package-Atlas/01_Application-Supervisor/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

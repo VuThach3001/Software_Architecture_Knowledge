@@ -42,8 +42,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 09 | Immobiliser and access | `01_learning/09_immobiliser_and_access.md` | planned |
 
 ## In the Reference Package
-- `SecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM), `SecuMgr` (HSM driver, secure boot, debug, feature activation, software update), `SIA` (immobiliser and access).
-- Package pages: [SecServices](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [SecuMgr](../../18_Package-Atlas/12_Infrastructure/), [SIA](../../18_Package-Atlas/01_Application-Supervisor/)
+- `NeoSecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM), `NeoSecuMgr` (HSM driver, secure boot, debug, feature activation, software update), `NeoSIA` (immobiliser and access).
+- Package pages: [NeoSecServices](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoSecuMgr](../../18_Package-Atlas/12_Infrastructure/), [NeoSIA](../../18_Package-Atlas/01_Application-Supervisor/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

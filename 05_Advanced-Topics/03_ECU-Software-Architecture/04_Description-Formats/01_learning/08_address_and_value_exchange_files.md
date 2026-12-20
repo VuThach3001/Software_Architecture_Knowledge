@@ -2,18 +2,18 @@
 id: ecu-description-formats-n-08-address-and-value-exchange-files
 title: Address and value exchange files
 kind: concept
-packages: [Conf, TOOLCONF, BootCtrl, configuration_output, generated_intermediates, binaries, root_files]
+packages: [NeoConf, NeoTOOLCONF, NeoBootCtrl, configuration_output, generated_intermediates, binaries, root_files]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "4.2.9.4" }
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "5.7.4" }
   code:
-    - { package: configuration_output, path: "_out" }
-    - { package: generated_intermediates, path: "_gen/swb/module/asap2" }
-    - { package: generated_intermediates, path: "_gen/swb/module/data/mapping_h_c.adx" }
-    - { package: Conf, path: "Conf/ApplDatSet" }
-    - { package: TOOLCONF, path: "TOOLCONF/MakeWare/calib_readonly_prj.dcm" }
-    - { package: binaries, path: "_bin/swb" }
+    - { package: configuration_output, path: "_neoout" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/data/mapping_h_c.adx" }
+    - { package: NeoConf, path: "NeoConf/ApplDatSet" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/calib_readonly_prj.dcm" }
+    - { package: binaries, path: "_bin/neobuild" }
     - { package: root_files, path: "build.log" }
 status: reviewed
 ---
@@ -72,28 +72,28 @@ sequenceDiagram
 All `.adx` files have the root `ADDRESS-CALCULATOR`; the content differs:
 
 - **Label → symbol** (`LABEL-NAME`, `MAP-LABEL-NAME`): which linker symbol holds an A2L label.
-  The diagnostic generators write 15 of them into `_out` (for example `dfc_auto.adx`, 4,197
+  The diagnostic generators write 15 of them into `_neoout` (for example `dfc_auto.adx`, 4,197
   entries; `dinh_fidview_auto.adx`, 69,494 entries; two are empty); the data stage writes
-  `_gen/swb/module/data/mapping_h_c.adx` (93,155 entries); the AUTOSAR side
-  `_gen/swb/module/asap2/ar_a2lgen_mapping.adx` (463). The A2L step's list `customer_adl.lst`
+  `_neogen/neobuild/module/data/mapping_h_c.adx` (93,155 entries); the AUTOSAR side
+  `_neogen/neobuild/module/asap2/ar_a2lgen_mapping.adx` (463). The A2L step's list `customer_adl.lst`
   names 16 such files.
 - **Label → root symbol + offset** (`ROOT-OFFSET`): a label that is a member inside a larger
   structure. One customer file of this kind sits in the customer package
-  (`SwSCust/SwSCust_Common/addressoffset_*.adx`, about 12 MB).
-- **Symbol → address**: written from the ELF in `_gen/swb/module/asap2`. `asap2.adc.greenhills`
+  (`NeoSwSCust/NeoSwSCust_Common/addressoffset_*.adx`, about 12 MB).
+- **Symbol → address**: written from the ELF in `_neogen/neobuild/module/asap2`. `asap2.adc.greenhills`
   (13 s) writes `<project>_adc.adx`: 1,081,344 memory elements, each with `ABSOLUTE-ADDRESS`,
   `SIZE`, section-header index and a `CATEGORY` — data 854,714, arrays 70,128, structures 41,338,
   functions 30,517, plus 67,636 compiler-generated symbols. `asap2.a2lmerge` reads it with the
   label maps and writes `<project>.adx` (1,164,077 elements, 221,357 of them with a
-  `MAP-LABEL-NAME`), which `exectarget.hexmod` reads later (stage file lists in `_log/bfw/debug`).
+  `MAP-LABEL-NAME`), which `exectarget.hexmod` reads later (stage file lists in `_neolog/neofw/debug`).
 
 `asap2.a2lmerge` joins them: label → symbol → address. A label whose symbol was
 removed by the linker or renamed by a generator has no address — a typical source of A2L
 warnings.
 
 ##### DCM: values by name
-Three `.dcm` files exist: `Conf/ApplDatSet/` holds a project data set (62 single values, 11
-value blocks, 3 curves, 3 group curves, 2 axis distributions), `TOOLCONF/MakeWare` holds
+Three `.dcm` files exist: `NeoConf/ApplDatSet/` holds a project data set (62 single values, 11
+value blocks, 3 curves, 3 group curves, 2 axis distributions), `NeoTOOLCONF/NeoMake` holds
 `calib_readonly_prj.dcm` (8 values) and a small one for a glow-plug function. DCM keywords are
 German: `FESTWERT` value, `FESTWERTEBLOCK` value block, `KENNLINIE` curve, `KENNFELD` map,
 `GRUPPENKENNLINIE` curve with a shared axis, `STUETZSTELLENVERTEILUNG` axis points; each block
@@ -106,9 +106,9 @@ limits are reported as errors and the value is not written. Which DCM files this
 actually patches is not visible in the log (to verify).
 
 ##### Intel HEX
-The deliverable `_bin/swb/<project>.hex` (about 40 MB) has 516,352 records: 516,098 data records,
+The deliverable `_bin/neobuild/<project>.hex` (about 40 MB) has 516,352 records: 516,098 data records,
 253 extended-linear-address records (type `04`: each sets the upper 16 bits of the address,
-so the image touches 253 windows of 64 KiB) and one end-of-file record. `_out` holds ten partial
+so the image touches 253 windows of 64 KiB) and one end-of-file record. `_neoout` holds ten partial
 hex files — boot-control parts, a security-module image, microcode for an IO extension — that
 `exectarget.hexmod` merges with the application before checksums are added; `.hxt` files
 are their templates ([note 07](07_templates_and_module_metadata.md)). The Green Hills debugger

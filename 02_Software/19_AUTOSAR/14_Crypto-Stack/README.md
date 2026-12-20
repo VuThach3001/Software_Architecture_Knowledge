@@ -44,8 +44,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Intrusion detection | `01_learning/04_intrusion_detection.md` | planned |
 
 ## In the Reference Package
-- `SecServices` (Csm, CryIf, Crypto with HSM back-end, SecOC, KeyM, IdsM).
-- Package pages: [SecServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
+- `NeoSecServices` (Csm, CryIf, Crypto with HSM back-end, SecOC, KeyM, IdsM).
+- Package pages: [NeoSecServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

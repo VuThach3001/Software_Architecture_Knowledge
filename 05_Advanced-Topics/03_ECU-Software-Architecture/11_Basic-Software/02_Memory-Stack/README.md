@@ -38,7 +38,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Memory diagnosis and backup | `01_learning/07_memory_diagnosis_and_backup.md` | planned |
 
 ## In the Reference Package
-- `Mem`: NvM, MemIf, `rba_FeeFs2`/`rba_FeeFs3`, `rba_Fls<Device>`, `rba_MemLib`, `rba_MemDiag`, `rba_MemBckp`; about 345 NV blocks in the resource model.
+- `Mem`: NvM, MemIf, `neo_FeeFs2`/`neo_FeeFs3`, `neo_Fls<Device>`, `neo_MemLib`, `neo_MemDiag`, `neo_MemBckp`; about 345 NV blocks in the resource model.
 - Package pages: [Mem](../../18_Package-Atlas/14_Memory-Stack/)
 
 ## Practice
