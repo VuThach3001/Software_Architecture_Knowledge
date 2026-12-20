@@ -82,8 +82,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 ## In the Reference Package
 - Per-core entry functions `neo_Main_Core0` … `neo_Main_Core5` (configured in `NeoConf/NeoBswLib/neo_Main`) initialise RAM, reset handling and the MPU, run self-tests and call `EcuM_Init`.
 - Driver init order is generated into `_neoout/EcuM_Cfg_Startup.c`: error tracer, system control (first init), timer module, watchdog, watchdog interface, DMA, serial link, SPI, ADC, MCU, port, DIO, watchdog manager, flash, PWM, ICU, … flash emulation, NvM and more (123 calls on core 0).
-- Most of these init calls go through the MPU context wrapper of `NeoSftyHw` (`…_neof_SftyHw_MpuCntxtWrpr_Wrapped`).
-- Boot control (`NeoBootCtrl/neo_BootCtrl`) ships prebuilt hex parts per device plus a generated configuration block; it starts the customer bootloader block by memory-layout block id and function id, and the application's info table points to `neo_Main_JumpTable_cau32`.
+- Most of these init calls go through the MPU context wrapper of `NeoSftyHw` (`…_neof_NeoSftyHw_MpuCntxtWrpr_Wrapped`).
+- Boot control (`NeoBootCtrl/neo_NeoBootCtrl`) ships prebuilt hex parts per device plus a generated configuration block; it starts the customer bootloader block by memory-layout block id and function id, and the application's info table points to `neo_Main_JumpTable_cau32`.
 - RAM is initialised per core from generated set/copy tables in four classes (each reset, software reset, trap reset, power-on), chosen by the reset type from `neo_Reset`.
 - `neo_Reset` numbers resets in five groups (hardware, boot stage, traps, application soft and software resets), stores software reset ids with a complement, and detects reset loops.
 - `EcuM_Init` starts the slave cores before the driver init lists; `NvM_ReadAll` and the communication stacks run before `StartOS`; `EcuM_StartupTwo` is called from the OS `StartupHook`.

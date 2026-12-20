@@ -10,7 +10,7 @@ sources:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "y331a, y331b, y331c" }
     - { release: R19-11, document: SWS_RTE, section: "6.5.1, 6.5.2, 8.5.3" }
   code:
-    - { package: configuration_output, path: "_neoout", symbols: [EcuM_Cfg_Startup.c, EcuM_AL_DriverInitOne, "neof_SftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c"] }
+    - { package: configuration_output, path: "_neoout", symbols: [EcuM_Cfg_Startup.c, EcuM_AL_DriverInitOne, "neof_NeoSftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c"] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: ["NeoTask_<Core>_<Period>.c", NvM_MainFunction, CanSM_MainFunction] }
     - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [CanIf_Init.c] }
 status: reviewed
@@ -130,7 +130,7 @@ flowchart LR
 - Module inits are called from `EcuM_AL_DriverInitOne` in the generated `_neoout/EcuM_Cfg_Startup.c`
   — standard and supplier-specific modules alike, with `Det_Init` before `Mcu_Init` and the
   communication stacks. 86 distinct init functions are called through a generated
-  memory-protection wrapper (`_neoout/neof_SftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`); 14 more,
+  memory-protection wrapper (`_neoout/neof_NeoSftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`); 14 more,
   such as `neo_Gtm_Init`, `neo_Emm_Init` and the repeated `neo_Dme_CoreX_Init`, are called directly. Each init receives its entry of
   `ModuleInitPtrPB` in `_neoout/EcuM_PBcfg.c`: about 50 entries point to a configuration
   structure (`&Mcu_Config`, `&Port_Config` …), 36 are `NULL_PTR` — among them CanIf and the

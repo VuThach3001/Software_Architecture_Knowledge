@@ -51,7 +51,7 @@ id = "ecu-os-and-scheduling-q-0022"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "`NEO_NUM_*` values in `Os_Cfg.h`"
+prompt = "`OS_NUM_*` values in `Os_Cfg.h`"
 back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks, 13 trusted functions."
 
 [[item]]

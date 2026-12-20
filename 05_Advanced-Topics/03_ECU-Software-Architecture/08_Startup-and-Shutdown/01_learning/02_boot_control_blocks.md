@@ -7,8 +7,8 @@ sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.11.1" }
   code:
-    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_BootCtrl" }
-    - { package: NeoConf, path: "NeoConf/NeoBootCtrl/neo_BootCtrl" }
+    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_NeoBootCtrl" }
+    - { package: NeoConf, path: "NeoConf/NeoBootCtrl/neo_NeoBootCtrl" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [NeoResetHWResets, NeoResetSBResets] }
 status: reviewed
 ---
@@ -54,12 +54,12 @@ stages is in note 01 and in `02_Software/03_Microcontrollers/10_Bootloader-DFU`.
 
 ```mermaid
 flowchart TB
-  subgraph Pkg["NeoBootCtrl/neo_BootCtrl (package)"]
+  subgraph Pkg["NeoBootCtrl/neo_NeoBootCtrl (package)"]
     J["Java generators"]
     T["hxt templates per device"]
     D["device JSON: memory, resets"]
   end
-  subgraph Cfg["NeoConf/NeoBootCtrl/neo_BootCtrl"]
+  subgraph Cfg["NeoConf/NeoBootCtrl/neo_NeoBootCtrl"]
     V["EcucValues of the project"]
   end
   subgraph Out["_neoout"]
@@ -84,7 +84,7 @@ flowchart TB
 *The package turns device templates plus project values into seven hex parts; only `Cfg.hex` really holds project settings, and the reset lists flow on to `neo_Reset`.*
 
 ##### Purpose
-`NeoBootCtrl` (one module, `neo_BootCtrl`, 137 files) builds the first software stage of
+`NeoBootCtrl` (one module, `neo_NeoBootCtrl`, 137 files) builds the first software stage of
 the ECU. It contains no C source at all: 44 Java classes (configuration
 readers, a hex generator, a linker for the parts, a memory manager, a report writer), a
 set of `*.hxt` hex templates per supported device, device description JSON files and
@@ -95,23 +95,23 @@ Generation writes these files to `_neoout` (sizes are the hex text sizes in this
 
 | File | Role | Size (text) |
 |---|---|---|
-| `neo_BootCtrl_HwBase.hex` | Hardware base code: clocks, cores, RAM | ~76 KB |
-| `neo_BootCtrl_Tsw.hex` | Plant (end-of-line) software support | ~37 KB |
-| `neo_BootCtrl_Secu.hex` | Security part (secure-boot handshake) | ~26 KB |
-| `neo_BootCtrl_BootMgr.hex` | Boot manager: chooses the next block | ~9 KB |
-| `neo_BootCtrl_SysChip.hex` | Set-up of the system basis chip | ~4 KB |
-| `neo_BootCtrl_Epilogue.hex` | Block end record for the memory layout | ~3 KB |
-| `neo_BootCtrl_Cfg.hex` | Project configuration block | ~3 KB |
+| `neo_NeoBootCtrl_HwBase.hex` | Hardware base code: clocks, cores, RAM | ~76 KB |
+| `neo_NeoBootCtrl_Tsw.hex` | Plant (end-of-line) software support | ~37 KB |
+| `neo_NeoBootCtrl_Secu.hex` | Security part (secure-boot handshake) | ~26 KB |
+| `neo_NeoBootCtrl_BootMgr.hex` | Boot manager: chooses the next block | ~9 KB |
+| `neo_NeoBootCtrl_SysChip.hex` | Set-up of the system basis chip | ~4 KB |
+| `neo_NeoBootCtrl_Epilogue.hex` | Block end record for the memory layout | ~3 KB |
+| `neo_NeoBootCtrl_Cfg.hex` | Project configuration block | ~3 KB |
 
 Each code part is copied from the template for the selected device; the configuration
 hex is computed from the project's values. A `flashconfig_neobootctrl_cfg.h` header and
-`neo_BootCtrl_ReProgAddresses.json` (the address ranges for reprogramming) are written
+`neo_NeoBootCtrl_ReProgAddresses.json` (the address ranges for reprogramming) are written
 too. The whole boot control area is configured as 96 KiB, with an **original** and a
 **copy** location, so a damaged primary copy can be replaced (to verify how the
 copy is used).
 
 ##### The configuration block
-The report `_neoout/neo_BootCtrl_Report.txt` prints the block as tables. It has three parts,
+The report `_neoout/neo_NeoBootCtrl_Report.txt` prints the block as tables. It has three parts,
 each opened and closed by its own 32-bit start and end pattern:
 
 | Part | Evaluated | Typical contents |
@@ -128,7 +128,7 @@ may tune; its error reaction is configurable. After the three parts the report s
 **536 bytes remain** in the configuration hex.
 
 > [!TIP]
-> "Configuration status" words such as `neo_BootCtrl_BuildBootMgr` hold a fixed magic
+> "Configuration status" words such as `neo_NeoBootCtrl_BuildBootMgr` hold a fixed magic
 > value when that part is built and a different one when it is not (for example the
 > programming part shows "None"). Reading the report for these words is the quickest way
 > to see which optional parts a project uses.
@@ -136,7 +136,7 @@ may tune; its error reaction is configurable. After the three parts the report s
 ##### Shared reset numbering
 Boot control and the application's reset module must agree on reset ids: a reset raised
 in the boot stage is reported later by the application. Generation therefore writes
-three lists, `neo_BootCtrl_ResetsHw.json`, `…ResetsSb.json` and `…ResetsTraps.json`
+three lists, `neo_NeoBootCtrl_ResetsHw.json`, `…ResetsSb.json` and `…ResetsTraps.json`
 (hardware resets, resets of the boot stage, traps). The `neo_Reset` generator reads them
 (`NeoResetHWResets`, `NeoResetSBResets`) and turns them into its hardware, boot-stage
 and trap tables with 53, 34 and 7 entries (note 05).
@@ -150,9 +150,9 @@ these areas in mind (note 04).
 #### 3. Worked Example
 Answer "which block runs after boot control?" from the report alone:
 1. Find part 3 (the third start pattern in the report).
-2. Read `neo_BootCtrl_StartNextBlock`: block id `0x0050` (80).
+2. Read `neo_NeoBootCtrl_StartNextBlock`: block id `0x0050` (80).
 3. The next line is the function id: `0x000B` (11).
-4. In part 2, `neo_BootCtrl_CustBtldrId` is also `0x0050`: the next block is the customer
+4. In part 2, `neo_NeoBootCtrl_CustBtldrId` is also `0x0050`: the next block is the customer
    bootloader, 256 KiB at an original and a copy location.
 5. Function id 11 is the jump-table entry of that block's info table (note 01).
 

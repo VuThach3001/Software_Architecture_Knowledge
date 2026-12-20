@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Three scheduling reports per build"
-back = "`_neoout/neo_OsArSchedExtn_Report.html`, `_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`, `_neoout/neo_OsMeasmt_report.txt` (monitored tasks and ISRs)."
+back = "`_neoout/neo_OsArSchedExtn_Report.html`, `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`, `_neoout/neo_OsMeasmt_report.txt` (monitored tasks and ISRs)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0120"

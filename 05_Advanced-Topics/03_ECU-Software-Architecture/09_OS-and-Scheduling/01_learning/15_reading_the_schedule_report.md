@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: SWS_RTE, section: "4.5.1, 8.5.1" }
   code:
     - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_Report.html" }
-    - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_TISched_Reduced.txt" }
+    - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt" }
     - { package: NeoOs, path: "_neoout/neo_OsMeasmt_report.txt" }
 status: reviewed
 ---
@@ -33,7 +33,7 @@ status: reviewed
 ```mermaid
 flowchart LR
     G["Generate action of the scheduling extension"] --> H["Report.html: 4 parts, 17 tables"]
-    G --> R["TISched_Reduced.txt: schedule as built"]
+    G --> R["NeoSched_Reduced.txt: schedule as built"]
     M["measurement module post-processing"] --> MR["neo_OsMeasmt_report.txt: monitored tasks and ISRs"]
     H --> Q1["Where and at what priority does a task run?"]
     H --> Q2["Where does a process run?"]
@@ -117,7 +117,7 @@ for a mistake — compare its rasters.
 > stopped running.
 
 ##### The reduced schedule
-`_neoout/neo_OsArSchedExtn_TISched_Reduced.txt` repeats the schedule file in its own
+`_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt` repeats the schedule file in its own
 format, after filtering: 100 tasks, 96 ISRs, 11 end hooks, but 4,320 processes and 526
 events instead of 5,529 and 556. It is the best answer to "in what order does task X
 really call things in this build", without reading generated C.

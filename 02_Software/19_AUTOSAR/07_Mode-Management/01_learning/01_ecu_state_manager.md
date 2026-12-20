@@ -142,7 +142,7 @@ Initialisation errors are *not* handled by the EcuM: modules report their own er
 | No SLEEP: sleep support `FALSE`, 0 sleep modes; the default shutdown target is OFF | `_neoout/EcuM_Cfg.h`, `_neoout/EcuM_PBcfg.c` |
 | 7 wakeup sources (power, reset, internal reset, internal and external watchdog, LIN, main bus), none with validation; the BswM has no EcuM wakeup port, so no wakeup state reaches it | `_neoout/EcuM_Cfg.h`, `_neoout/BswM_Cfg_MRP.h` |
 | 4 reset modes (MCU, WdgM, I/O, and one for the platform reset module) and 4 shutdown causes (unknown, ECU state, WdgM, Dcm); one flex user, system control `neo_SyC` | `_neoout/EcuM_Cfg.h` |
-| `EcuM_MainFunction` runs on each core in a 10 ms infrastructure task (`NeoTask_C<n>_Q1_Infra_10ms`) | `_neoout/neo_OsArSchedExtn_TISched_Reduced.txt` |
+| `EcuM_MainFunction` runs on each core in a 10 ms infrastructure task (`NeoTask_C<n>_Q1_Infra_10ms`) | `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt` |
 
 So the EcuM here does start-up and the reset-reason bookkeeping, and it supplies the
 switch-off callouts (`EcuM_OnGoOffTwo`, `EcuM_AL_SwitchOff`) that the OS shell calls at the

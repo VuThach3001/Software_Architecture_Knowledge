@@ -123,7 +123,7 @@ schedule manager are initialised on every core before *any* task can run (note 0
 ##### The first task and the init chain
 `NeoTask_C1_Q1_Ini` is the only autostart task in normal mode. Its type is an *init* task
 and it carries 666 processes (functions configured into it; counts from
-`_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`). It runs the application's
+`_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`). It runs the application's
 init processes and then activates the next task, forming a chain across cores:
 
 ```mermaid

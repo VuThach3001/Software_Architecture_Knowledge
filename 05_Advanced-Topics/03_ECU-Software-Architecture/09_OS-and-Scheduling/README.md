@@ -70,7 +70,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | 15 | [Reading the schedule report](01_learning/15_reading_the_schedule_report.md) · [practice](04_practice/15_reading_the_schedule_report.toml) | `01_learning/15_reading_the_schedule_report.md` | reviewed |
 
 ## In the Reference Package
-- The schedule specification is a `.neosched` file under `NeoConf/NeoOsShell`; forwarded values go to `_neofwd`; readable reports are `_neoout/neo_OsArSchedExtn_Report.html` and `_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`.
+- The schedule specification is a `.neosched` file under `NeoConf/NeoOsShell`; forwarded values go to `_neofwd`; readable reports are `_neoout/neo_OsArSchedExtn_Report.html` and `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`.
 - Task bodies are generated as `_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C<core>_<partition>1_<raster>.c`.
 - The OS generator reads the scheduling extension's export (`_neoout/…_OsConfigExport_EcucValues.arxml`), not the hand-edited OS values; the export adds `OsTaskPeriod` and RTE counters and alarms.
 - The kernel is generated into `_neogen/neobuild/filegroup/src_files/corepost` (109 files) and linked from `RTAOS.a`; hardware-counter callbacks live in `NeoOs/neo_OsShell`.

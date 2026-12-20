@@ -137,7 +137,7 @@ EXP_ModeManagementGuide 3.4).
   network-management process `NmAppl_Std_Proc_Ini`, in the init task `NeoTask_C1_Q1_Ini`, sets
   it TRUE for every channel; `NmAppl_Std_Proc_FrSyncnJob`, in a FlexRay-synchronised task, sets
   it FALSE once system control is in PREPARE_SHUTDOWN or SHUTDOWN
-  (`_neoout/nmappl_std_comm_lcfg.c`, `_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`).
+  (`_neoout/nmappl_std_comm_lcfg.c`, `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`).
 - User requests come from a project communication layer: `_neoout/neocomco_lyr_commusrif_cfg.c`
   calls `ComM_RequestComMode` per bus user and per PNC user.
 - Channel main functions run in `NeoTask_C2_Q1_10ms` (LIN), `NeoTask_C5_Q1_5ms` (CAN) and a

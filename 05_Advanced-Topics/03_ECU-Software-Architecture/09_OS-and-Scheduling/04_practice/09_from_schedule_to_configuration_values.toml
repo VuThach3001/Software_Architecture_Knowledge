@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Validator actions of the scheduling extension"
-back = "`OsConfigCheck` and `TISchedCheck`: check that tasks, events and ISRs in the schedule file fit the OS values."
+back = "`OsConfigCheck` and `NeoSchedCheck`: check that tasks, events and ISRs in the schedule file fit the OS values."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0071"
