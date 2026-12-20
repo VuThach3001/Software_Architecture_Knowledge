@@ -73,7 +73,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 ## In the Reference Package
 - About 6,600 compile entries; the compile stage takes about 19 minutes in a full build.
-- The generated linker file (about 106,000 lines) is in `_gen/swb/module/build/`.
+- The generated linker file (about 106,000 lines, about 2,750 of them with text) is in `_gen/swb/module/build/`.
 - Memory regions: reset vector, code and data-set flash areas, overlay RAM, cluster RAM, per-core TCM, system RAM.
 - Three compile groups: one assembly file (reset vectors), 6,551 C files, and 23 C files of the OS extensions built with the timing-tool switch; 6,575 objects in one flat folder.
 - Every compiler-suite step goes through the Compiler Suite Abstraction Layer (generic `.opt` files in, vendor commands out, all logged in `build_cmds.log`).

@@ -91,7 +91,7 @@ The linker files are **generated**: `build.link.linkerpreproc` runs the C prepro
 twice over inventories that include the memory-layout configuration headers.
 `Conf/BswLib/rba_MemLay/group.inv` becomes `rel_linker_cmd.lcf` for the relocatable link,
 and `locate.inv` becomes `_gen/swb/module/build/prj_linker_cmd.lcf` for the absolute link
-(about 106,000 lines, Green Hills syntax with `MEMORY`, `DEFAULTS` and `SECTIONS` blocks). It declares 47 memory
+(about 106,000 lines, but only about 2,750 of them with text; Green Hills syntax with `MEMORY`, `DEFAULTS` and `SECTIONS` blocks). It declares 47 memory
 regions — application flash blocks, data-set flash blocks, overlay RAM for calibration,
 cluster RAM, tightly coupled memory per core, system RAM, a flash configuration area and a
 region called `must_be_empty` that catches anything placed by mistake — and the map
