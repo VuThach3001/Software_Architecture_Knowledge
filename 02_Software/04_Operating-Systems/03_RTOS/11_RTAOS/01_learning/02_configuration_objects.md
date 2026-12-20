@@ -2,13 +2,13 @@
 id: rtaos-n-02-configuration-objects
 title: Configuration objects of the AUTOSAR OS
 kind: concept
-packages: [EbOs, Conf]
+packages: [NeoOs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.6.1, 7.9.1, 7.9.15, 7.9.30, 7.9.31, 10.2 (10.2.1, 10.2.3, 10.2.9, 10.2.12, 10.2.13, 10.2.14, 10.2.17, 10.2.20, 10.2.22, 10.2.23, 10.2.30, 10.2.31), 10.3" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, OsApplication, OsAppMode] }
-    - { package: EbOs, path: "EbOs/Os/Os_EcucParamDef_confrules.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, OsApplication, OsAppMode] }
+    - { package: NeoOs, path: "NeoOs/Os/Os_EcucParamDef_confrules.arxml" }
 status: draft
 ---
 
@@ -112,7 +112,7 @@ the modes of BswM or the ECU state manager.
 > that activate them.
 
 #### 2. In the Reference Package
-`Conf/EbOs/Os/Os_EcucValues.arxml` (about 1.2 MB) holds the project values. Counting its
+`NeoConf/NeoOs/Os/Os_EcucValues.arxml` (about 1.2 MB) holds the project values. Counting its
 containers:
 
 | Kind | Count | Kind | Count |
@@ -125,7 +125,7 @@ containers:
 
 Besides the standard containers the file has vendor containers of RTA-OS, such as
 `OsRTATarget` (the port and its version) and `OsTrace`, defined in the vendor parameter
-definition `EbOs/Os/Os_EcucParamDef_confrules.arxml`. The OS tool does not read these
+definition `NeoOs/Os/Os_EcucParamDef_confrules.arxml`. The OS tool does not read these
 values directly: the scheduling extension exports an extended copy with 6 counters and
 3 alarms. Every container and number is explained in
 [OS configuration values](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md);

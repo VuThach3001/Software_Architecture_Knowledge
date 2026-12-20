@@ -2,17 +2,17 @@
 id: ecu-workspace-and-build-pipeline-n-02-workspace-folders
 title: Workspace folders
 kind: concept
-packages: [root_files, Conf, TOOLCONF, configuration_output, forwarded_values, generated_intermediates, binaries, logs, build_framework_state, generator_classes_and_accessors, ide_settings, ci_reports]
+packages: [root_files, NeoConf, NeoTOOLCONF, configuration_output, forwarded_values, generated_intermediates, binaries, logs, build_framework_state, generator_classes_and_accessors, ide_settings, ci_reports]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.7, 2.7.8" }
   code:
-    - { package: Conf, path: "Conf/Mem/NvM" }
-    - { package: configuration_output, path: "_out" }
-    - { package: forwarded_values, path: "_fwd" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup" }
-    - { package: binaries, path: "_bin/swb" }
-    - { package: logs, path: "_log/swb" }
+    - { package: NeoConf, path: "NeoConf/Mem/NvM" }
+    - { package: configuration_output, path: "_neoout" }
+    - { package: forwarded_values, path: "_neofwd" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup" }
+    - { package: binaries, path: "_bin/neobuild" }
+    - { package: logs, path: "_neolog/neobuild" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
     - { package: generator_classes_and_accessors, path: ".accessors/ecucvalues" }
 status: reviewed
@@ -24,8 +24,8 @@ status: reviewed
 
 ### Cue Column
 - Which folders of the workspace are *inputs* that someone edits, and which are *outputs* a build rewrites?
-- What does the leading `_` in `_out`, `_fwd`, `_gen`, `_bin` and `_log` signal?
-- Which phase writes `_out` and `_fwd`, and which writes `_gen/swb` and `_bin/swb`?
+- What does the leading `_` in `_neoout`, `_neofwd`, `_neogen`, `_bin` and `_neolog` signal?
+- Which phase writes `_neoout` and `_neofwd`, and which writes `_neogen/neobuild` and `_bin/neobuild`?
 - Where do the generated headers of each build stage go, and why are they kept per stage?
 - How big is each output folder after one full build, and which one is the largest?
 - Where would you look for the C code that the configuration of `NvM` produced?
@@ -39,21 +39,21 @@ flowchart LR
     subgraph IN["Inputs: versioned, edited by people"]
         direction TB
         PKG["Package folders<br/>sources, headers, definitions"]
-        CONF["Conf<br/>project configuration values"]
-        TC["TOOLCONF + root files<br/>tool and build settings"]
+        CONF["NeoConf<br/>project configuration values"]
+        TC["NeoTOOLCONF + root files<br/>tool and build settings"]
     end
     subgraph P1OUT["Written by phase 1"]
         direction TB
-        OUT["_out<br/>configuration code, reports"]
-        FWD["_fwd<br/>forwarded values"]
-        BFW[".buildframework<br/>action logs, state"]
+        OUT["_neoout<br/>configuration code, reports"]
+        FWD["_neofwd<br/>forwarded values"]
+        NEOFW[".buildframework<br/>action logs, state"]
     end
     subgraph P2OUT["Written by phase 2"]
         direction TB
-        GEN["_gen/swb<br/>intermediates"]
-        BIN["_bin/swb<br/>deliverables"]
+        GEN["_neogen/neobuild<br/>intermediates"]
+        BIN["_bin/neobuild<br/>deliverables"]
     end
-    LOG["_log<br/>logs of both phases"]
+    LOG["_neolog<br/>logs of both phases"]
     IN --> P1OUT --> P2OUT
     IN --> P2OUT
     P1OUT -.-> LOG
@@ -80,10 +80,10 @@ the component list have a folder of the same name; see note 06). Each holds the 
 sources and headers, parameter definitions and one build-action manifest per module.
 Three more input folders matter for the build:
 
-- `Conf` — 88 sub-folders, 58 of them named after a package, with the project's configuration values
-  (`Conf/<Package>/<Module>/<Module>_EcucValues.arxml`) and a few hand-written
+- `NeoConf` — 88 sub-folders, 58 of them named after a package, with the project's configuration values
+  (`NeoConf/<Package>/<Module>/<Module>_EcucValues.arxml`) and a few hand-written
   configuration headers.
-- `TOOLCONF` — settings of the tools themselves: compile groups and the list of
+- `NeoTOOLCONF` — settings of the tools themselves: compile groups and the list of
   authorised compiler flags (`ToolConfig/CompileGroups`), configuration-process settings,
   templates for the A2L merger and the A2L generator, and project build lists.
 - Root files — tool pinning (a `<Family>_tools.ini` and `proj_properties.txt`, note 07),
@@ -96,65 +96,65 @@ Three more input folders matter for the build:
 | `.bin` | present before the build (to verify) | Compiled generator classes and model validators, one folder per module generator (151 entries) | small |
 | `.accessors/ecucvalues` | present before the build (to verify) | Typed Java accessors to the configuration values, one per module | small |
 | `.buildframework` | phase 1 | One log per configuration action (`default/actionLogging`, about 750 files) and the framework's saved state | 829 files, 293 MB |
-| `_out` | phase 1 | Configuration code (1,248 `.c`, 1,141 `.h`), 413 generated ARXML files, reports, and 1,367 diagrams as `.dot` + `.svg` | 7,249 files, 1.4 GB |
-| `_fwd` | schedule converter, phase 1 | Two ARXML files: the converted schedule, written before phase 1 and read by it, and a record of all forwarded values, written at the end of phase 1 and not read by the software build | 2 files, 77 MB |
-| `_gen/swb` | phase 2 | Intermediates: `filegroup/` (generated sources and headers per stage, 6,575 objects, dependency files, compiler and linker options, archives) and `module/` (one working folder per stage, e.g. `build/` with the linker files, relocatable ELF and map) | 30,604 files, 4.4 GB |
-| `_bin/swb` | phase 2, `writeback` | Deliverables: ELF, hex, four A2L variants, two Green Hills debugger files (`.dla`, `.dnm`); in `filegroup/` the ELFs and maps of the link steps and a checksum-cleaned hex | 17 files, 1.4 GB |
-| `_log` | both | `bsw/` (configuration process), `bfw/` (framework report and build graph), `swb/` (software build: status, timings, tool versions, one compiler log per unit) | 7,143 files, 1.5 GB |
+| `_neoout` | phase 1 | Configuration code (1,248 `.c`, 1,141 `.h`), 413 generated ARXML files, reports, and 1,367 diagrams as `.dot` + `.svg` | 7,249 files, 1.4 GB |
+| `_neofwd` | schedule converter, phase 1 | Two ARXML files: the converted schedule, written before phase 1 and read by it, and a record of all forwarded values, written at the end of phase 1 and not read by the software build | 2 files, 77 MB |
+| `_neogen/neobuild` | phase 2 | Intermediates: `filegroup/` (generated sources and headers per stage, 6,575 objects, dependency files, compiler and linker options, archives) and `module/` (one working folder per stage, e.g. `build/` with the linker files, relocatable ELF and map) | 30,604 files, 4.4 GB |
+| `_bin/neobuild` | phase 2, `writeback` | Deliverables: ELF, hex, four A2L variants, two Green Hills debugger files (`.dla`, `.dnm`); in `filegroup/` the ELFs and maps of the link steps and a checksum-cleaned hex | 17 files, 1.4 GB |
+| `_neolog` | both | `bsw/` (configuration process), `neofw/` (framework report and build graph), `neobuild/` (software build: status, timings, tool versions, one compiler log per unit) | 7,143 files, 1.5 GB |
 | `_ci` | CI jobs | Reports of static checks (unused system constants, statistics) | 12 files |
 
 The leading underscore is the convention for "generated, safe to throw away": the full clean
 at the top of `build.log` runs a clean step for every action of the software build and
 then deletes the build's output folders before the first action starts. Whether a clean also
-empties `_out` and `_fwd`, or whether only phase 1 rewrites them, is not visible in the
+empties `_neoout` and `_neofwd`, or whether only phase 1 rewrites them, is not visible in the
 phase-2 log (to verify).
 
 ##### Generated code is kept per stage
-`_gen/swb/filegroup/includes/<stage>` and `…/src_files/<stage>` hold what each stage
+`_neogen/neobuild/filegroup/includes/<stage>` and `…/src_files/<stage>` hold what each stage
 generated, so the compiler's include path is just the list of these folders in a fixed
 order. The largest are `project` (4,744 headers gathered from all packages), `rtegen`
 (2,685 headers; 99 C files — 97 task bodies plus `Rte.c` and `Rte_Lib.c`), `data` (1,794),
-`corecfg` (1,140), `rteconfgen` (1,072), `mcop` (368), `armemmap` (269 MemMap headers)
+`corecfg` (1,140), `neortecfggen` (1,072), `neomsgcp` (368), `armemmap` (269 MemMap headers)
 and `corepost` (102 OS C files and 7 assembler files; 5 headers). A per-stage folder tells you at a glance *who*
 generated a header — very useful when two stages produce a file of the same name.
 
 > [!TIP]
 > When a header is "not found" or the wrong one is used, list the `includes/<stage>`
 > folders in the order of the include path (`--incl_dirs` in
-> `_gen/swb/filegroup/compiler/opt/*.opt`) and search them in that order.
+> `_neogen/neobuild/filegroup/compiler/opt/*.opt`) and search them in that order.
 
 #### 3. Worked Example
 Follow `NvM` through the workspace:
 
-1. **Input.** The module's sources and its manifest (`NvM_BAMF.arxml`) are in `Mem/NvM`;
-   the project's values in `Conf/Mem/NvM/NvM_EcucValues.arxml`.
+1. **Input.** The module's sources and its manifest (`NvM_NEOBAM.arxml`) are in `Mem/NvM`;
+   the project's values in `NeoConf/Mem/NvM/NvM_EcucValues.arxml`.
 2. **Phase 1.** Actions such as `NvM_ForwardServiceNeeds`, `NvM_GenerateCode`,
    `NvM_GenerateArxml` and `NvM_Export` each leave a log in
    `.buildframework/default/actionLogging`; the generator's own log is
-   `_log/bsw/NvM_CodeGen_LogFile.txt`. The code lands in `_out` (`NvM_Cfg.c`, `NvM_Cfg.h`,
+   `_neolog/bsw/NvM_CodeGen_LogFile.txt`. The code lands in `_neoout` (`NvM_Cfg.c`, `NvM_Cfg.h`,
    `NvM_Cfg_Init.c`, …) together with a generated module description.
 3. **Phase 2.** `rtegen.codegen.armemmap` writes `NvM_MemMap.h` into
-   `_gen/swb/filegroup/includes/armemmap`; `build.compile.compile` turns each `NvM_*.c`
-   into `_gen/swb/filegroup/objects/NvM_*.o` and writes one log per unit to
-   `_log/swb/filegroup/compiler/src_files/NvM_*.c.log`.
+   `_neogen/neobuild/filegroup/includes/armemmap`; `build.compile.compile` turns each `NvM_*.c`
+   into `_neogen/neobuild/filegroup/objects/NvM_*.o` and writes one log per unit to
+   `_neolog/neobuild/filegroup/compiler/src_files/NvM_*.c.log`.
 4. **Deliverable.** The objects go into the project archive, the link places them, and
-   their addresses appear in the map and the ELF in `_bin/swb`.
+   their addresses appear in the map and the ELF in `_bin/neobuild`.
 
 #### 4. Elsewhere
 | Concern | Reference package | Typical open setup |
 |---------|------------------|--------------------|
 | Inputs vs outputs | Root package folders vs `_`-prefixed folders | `src/` vs `build/` (CMake out-of-source build) |
-| Per-stage generated code | `_gen/swb/filegroup/includes/<stage>` | `build/generated/<generator>/` |
+| Per-stage generated code | `_neogen/neobuild/filegroup/includes/<stage>` | `build/generated/<generator>/` |
 | Objects | One flat folder of 6,575 `.o` files | Mirrors the source tree under `build/` |
-| Deliverables | `_bin/swb` | `build/` or an install/`dist/` folder |
-| Logs | `_log`, per phase and per unit | Console output, CI artefacts |
+| Deliverables | `_bin/neobuild` | `build/` or an install/`dist/` folder |
+| Logs | `_neolog`, per phase and per unit | Console output, CI artefacts |
 
 The idea that carries over: **one producer per output folder**, never write into an input
 folder, and keep generated headers apart by producer so the include order is explicit.
 
 **Related**
 - [From sources to a flashable image](01_from_sources_to_a_flashable_image.md) · [Two-phase build](03_two_phase_build.md) · [Build stages in order](04_build_stages_in_order.md)
-- [Build logs and failure triage](05_build_logs_and_failure_triage.md) — what each `_log` file tells you
+- [Build logs and failure triage](05_build_logs_and_failure_triage.md) — what each `_neolog` file tells you
 - Atlas: [Workspace folders](../../18_Package-Atlas/21_Workspace-Folders/README.md)
 - General: [Object files, archives, ELF, map and hex](../../../../02_Software/05_Build-System/01_Compilers-GCC/01_learning/04_object_archive_elf_map_hex.md)
 

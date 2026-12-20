@@ -2,12 +2,12 @@
 id: rtaos-n-04-tasks-isrs-resources
 title: Tasks, ISRs and resources
 kind: concept
-packages: [EbOs, Conf]
+packages: [NeoOs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "4.5.3, 7.1.1, 7.1.2.1, 7.7, 7.7.3.2, 7.7.3.3, 7.9.2, 7.9.22, 7.11, 10.2.17, 10.2.22, 10.2.31" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsTaskSchedule, OsTaskActivation, OsIsrCategory, OsResourceProperty, OsUseResScheduler, OS_RES_COOP_ASW0] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTaskSchedule, OsTaskActivation, OsIsrCategory, OsResourceProperty, OsUseResScheduler, NeoRes_COOP_ASW0] }
 status: draft
 ---
 
@@ -92,14 +92,14 @@ an ordinary resource (SWS_OS 7.1.2.1, `OsUseResScheduler`).
 > cores you need spinlocks (note 07).
 
 #### 2. In the Reference Package
-The project's task and ISR set (`Conf/EbOs/Os/Os_EcucValues.arxml`), counted:
+The project's task and ISR set (`NeoConf/NeoOs/Os/Os_EcucValues.arxml`), counted:
 
 | Object | Values |
 |---|---|
 | 97 tasks | all basic (0 `OsEvent`); 92 `FULL`, 5 `NON`; 87 allow one activation, 8 allow two, one 9 and one 40 |
 | Priorities | 0 (init, background) to 22 (shutdown 10 ms task); many tasks share a priority across cores |
 | 80 ISRs | 55 `CATEGORY_2`, 25 `CATEGORY_1` |
-| 14 resources | 12 `STANDARD` (one RTE resource per OS-Application), 2 `INTERNAL` (`OS_RES_COOP_ASW0`, `OS_RES_COOP_ASW5`) |
+| 14 resources | 12 `STANDARD` (one RTE resource per OS-Application), 2 `INTERNAL` (`NeoRes_COOP_ASW0`, `NeoRes_COOP_ASW5`) |
 | `OsUseResScheduler` | `false` |
 
 In OSEK terms this is a basic-task system with queued activations and shared priorities, which

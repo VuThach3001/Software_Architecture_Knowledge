@@ -42,7 +42,7 @@ prompt = "How many OsTask containers does the reference package's Os_EcucValues.
 answer = 97
 answer_unit = "tasks"
 abs_tolerance = 0
-source = { code = "Conf/EbOs/Os/Os_EcucValues.arxml" }
+source = { code = "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
 
 [[item]]
 id = "rtaos-q-0013"
@@ -86,4 +86,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Which OS object kinds does the reference package leave empty?"
-back = "OsEvent, OsSpinlock and OsIoc: 0 each in Conf/EbOs/Os/Os_EcucValues.arxml. All tasks are basic, cores lock with platform services, and IOC channels come from the RTE side."
+back = "OsEvent, OsSpinlock and OsIoc: 0 each in NeoConf/NeoOs/Os/Os_EcucValues.arxml. All tasks are basic, cores lock with platform services, and IOC channels come from the RTE side."

@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "You need the exact number of parameter-definition files in the package. What is the reliable way to count them?"
-options = ["Count files containing `<ECUC-MODULE-DEF`", "Count files named `*_EcucParamDef_confrules.arxml`", "Count files named `*_confrules.arxml`", "Count the module folders under `Conf`"]
+options = ["Count files containing `<ECUC-MODULE-DEF`", "Count files named `*_EcucParamDef_confrules.arxml`", "Count files named `*_confrules.arxml`", "Count the module folders under `NeoConf`"]
 answer = 0
 explanation = "Suffixes vary in case and form (371 `_confrules.arxml`, 187 with `EcucParamDef` in exactly that spelling); the `ECUC-MODULE-DEF` element is what makes a file a definition (369 files)."
 
@@ -25,7 +25,7 @@ id = "ecu-description-formats-q-0003"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Why does `_out` contain BSWMD, SWCD and EOC files?"
+prompt = "Why does `_neoout` contain BSWMD, SWCD and EOC files?"
 options = ["Configured modules get their descriptions generated with their code", "They are copies kept for the build log", "The RTE generator writes them back after rtegen", "They are templates that the next build fills"]
 answer = 0
 explanation = "A generated module only knows its runnables, ports and entities after configuration, so phase 1 writes its descriptions (176 BSWMD, 91 EOC, 75 SWCD) next to its code."
@@ -35,7 +35,7 @@ id = "ecu-description-formats-q-0004"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Outside `_gen` and `_log` there are 1,203 ARXML files in the packages, 413 in `_out` and 2 in `_fwd`. How many in total?"
+prompt = "Outside `_neogen` and `_neolog` there are 1,203 ARXML files in the packages, 413 in `_neoout` and 2 in `_neofwd`. How many in total?"
 answer = 1618
 answer_unit = "files"
 abs_tolerance = 0
@@ -45,11 +45,11 @@ id = "ecu-description-formats-q-0005"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Name the ARXML files that `rtegen.conf.rteconfgen` writes under `_gen/swb` and say what each is for."
+prompt = "Name the ARXML files that `rtegen.conf.neortecfggen` writes under `_neogen/neobuild` and say what each is for."
 model_answer = """
-It writes an ECU extract of its own (`RTEConfGen_Ecu_Extract.arxml`), a flat view and a flat map of all
-component instances (`RTEConfGen_FlatView_swcd.arxml`, `RTEConfGen_FlatMap.arxml`), the RTE's own
-configuration values (`RTEConfGen_Rte_EcucValues.arxml`) and what the OS and IOC must provide
+It writes an ECU extract of its own (`NeoRteCfgGen_Ecu_Extract.arxml`), a flat view and a flat map of all
+component instances (`NeoRteCfgGen_FlatView_swcd.arxml`, `NeoRteCfgGen_FlatMap.arxml`), the RTE's own
+configuration values (`NeoRteCfgGen_Rte_EcucValues.arxml`) and what the OS and IOC must provide
 (`osNeeds.arxml`, `iocNeeds.arxml`). The RTE generator then reads them and also writes
 `Rte_McSupportData.arxml` for the A2L step.
 """
@@ -69,7 +69,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "ARXML file-name suffixes in the reference package"
-back = "`_EcucParamDef_confrules` (definition), `_EcucValues` (values), `_BSWMD`, `_SWCD`/`_swcd`, `_EOC`, `_BAMF`, `_SwSystemconsts`, `_PredefinedVariants`. A convention only: case and spelling vary."
+back = "`_EcucParamDef_confrules` (definition), `_EcucValues` (values), `_BSWMD`, `_SWCD`/`_swcd`, `_EOC`, `_NEOBAM`, `_SwSystemconsts`, `_PredefinedVariants`. A convention only: case and spelling vary."
 
 [[item]]
 id = "ecu-description-formats-q-0008"
@@ -77,4 +77,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The project's ECU extract"
-back = "`Conf/__CONFIG/config_ecu_extr.arxml`: 68 component-to-implementation mappings and three sender-receiver-to-signal mappings; `config_sys_extr.arxml` holds the system side."
+back = "`NeoConf/__CONFIG/config_ecu_extr.arxml`: 68 component-to-implementation mappings and three sender-receiver-to-signal mappings; `config_sys_extr.arxml` holds the system side."

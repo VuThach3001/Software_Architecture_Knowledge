@@ -45,9 +45,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | [Generated file lists and option files](01_learning/02_generated_file_lists_and_option_files.md) · [practice](04_practice/02_generated_file_lists_and_option_files.toml) | `01_learning/02_generated_file_lists_and_option_files.md` | reviewed |
 
 ## In the Reference Package
-- The build framework keeps file groups (sources, includes, objects, dependencies) and option files under `_gen/swb/filegroup` instead of makefiles.
-- One Make-format dependency file per object (`_gen/swb/filegroup/depends`, 6,577 files); 75 % of the objects list the generated `NvM_Cfg.h`.
-- File inventory `_log/swb/fileinfo.csv` (15,494 files with class and list), exclusions in `ignoreinfo.csv`; three compile groups, each a source list plus an option file; every tool call in `_log/swb/All_Commands.log`.
+- The build framework keeps file groups (sources, includes, objects, dependencies) and option files under `_neogen/neobuild/filegroup` instead of makefiles.
+- One Make-format dependency file per object (`_neogen/neobuild/filegroup/depends`, 6,577 files); 75 % of the objects list the generated `NvM_Cfg.h`.
+- File inventory `_neolog/neobuild/fileinfo.csv` (15,494 files with class and list), exclusions in `ignoreinfo.csv`; three compile groups, each a source list plus an option file; every tool call in `_neolog/neobuild/All_Commands.log`.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

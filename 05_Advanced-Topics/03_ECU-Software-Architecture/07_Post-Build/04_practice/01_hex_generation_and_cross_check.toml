@@ -66,7 +66,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Linker hex of the reference package: name, tool, record size"
-back = "`_gen/swb/module/build/<project>_linker.hex`, written by Green Hills `gsrec` with 32-byte Intel HEX records, RAM sections skipped; about 10.3 MB of data in 19 ranges."
+back = "`_neogen/neobuild/module/build/<project>_linker.hex`, written by Green Hills `gsrec` with 32-byte Intel HEX records, RAM sections skipped; about 10.3 MB of data in 19 ranges."
 
 [[item]]
 id = "ecu-post-build-q-0007"
@@ -74,7 +74,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where do you read that the hex cross-check passed?"
-back = "`_log/swb/module/build/hexcomparereport.log` (verdict: both input hex files are the same); messages in `createhex.log`, commands in `build_cmds.log`."
+back = "`_neolog/neobuild/module/build/hexcomparereport.log` (verdict: both input hex files are the same); messages in `createhex.log`, commands in `build_cmds.log`."
 
 [[item]]
 id = "ecu-post-build-q-0008"

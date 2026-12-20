@@ -2,15 +2,15 @@
 id: rtaos-n-08-hooks-and-error-handling
 title: Hooks and error handling
 kind: concept
-packages: [EbOs, Conf, generated_intermediates]
+packages: [NeoOs, NeoConf, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.1.2, 7.5, 7.7.3.2, 7.7.3.3, 7.9.4, 7.9.7, 7.12, 7.15, 8.7, 10.2.10, 10.2.16, 10.2.20" }
   code:
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c", symbols: [StartupHook, ShutdownHook, ErrorHook, StartupHook_OsApp_0_Q_1, Os_Cbk_Idle] }
-    - { package: EbOs, path: "EbOs/rba_OsShell/rba_OsShell_ErrorHook.c", symbols: [rba_OsShell_ErrorHook] }
-    - { package: EbOs, path: "EbOs/Os/Os_Errorhook_cfg.c_tpl" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/corepost/Os.h", symbols: [OSErrorGetServiceId, E_OS_LIMIT] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook, ShutdownHook, ErrorHook, StartupHook_NeoApp_0_Q_1, Os_Cbk_Idle] }
+    - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_ErrorHook.c", symbols: [neo_OsShell_ErrorHook] }
+    - { package: NeoOs, path: "NeoOs/Os/Os_Errorhook_cfg.c_tpl" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [OSErrorGetServiceId, E_OS_LIMIT] }
 status: draft
 ---
 
@@ -108,13 +108,13 @@ parameters (`OsUseGetServiceId`, `OsUseParameterAccess` in `OsOS`).
 #### 2. In the Reference Package
 | Fact | Where |
 |---|---|
-| `StartupHook`, `ShutdownHook`, `ErrorHook` on; `PreTaskHook`, `PostTaskHook`, `ProtectionHook` off | `OsHooks` in `Conf/EbOs/Os/Os_EcucValues.arxml` |
+| `StartupHook`, `ShutdownHook`, `ErrorHook` on; `PreTaskHook`, `PostTaskHook`, `ProtectionHook` off | `OsHooks` in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
 | All 12 OS-Applications: startup and shutdown hooks on, error hook off | `OsApplicationHooks`, same file |
 | `OsUseGetServiceId` and `OsUseParameterAccess` true; `Os.h` defines `OSErrorGetServiceId` and the `OSError_…` macros | OS values; `Os.h` |
-| `Os.h` numbers the status codes: `E_OK` 0, the eight OSEK codes 1–8 in the order listed above (so `E_OS_LIMIT` is 4), the SWS_OS 7.15 codes 9–23, and five vendor codes `E_OS_SYS_…` 24–28 | `_gen/swb/filegroup/includes/corepost/Os.h` |
-| `ErrorHook` forwards to `rba_OsShell_ErrorHook`, which counts each error code in its own counter, counts `E_OS_LIMIT` per task (through the service id) and then calls a debug-halt macro unless that is switched off | `rba_OsShell_Hooks_Cfg.c`; `EbOs/rba_OsShell/rba_OsShell_ErrorHook.c` |
-| A template with its own `ErrorHook` that would report OS errors to Det and Dem exists, but it is unused: no copy of it exists anywhere in the package, and the project's `ErrorHook` is the shell's | `EbOs/Os/Os_Errorhook_cfg.c_tpl` |
-| `ShutdownHook` exists so the kernel links; a comment says neither `ShutdownOS` nor `ShutdownAllCores` is used, and the shell's per-core shutdown code calls the `ShutdownHook_<App>` functions itself | `rba_OsShell_Hooks_Cfg.c` |
+| `Os.h` numbers the status codes: `E_OK` 0, the eight OSEK codes 1–8 in the order listed above (so `E_OS_LIMIT` is 4), the SWS_OS 7.15 codes 9–23, and five vendor codes `E_OS_SYS_…` 24–28 | `_neogen/neobuild/filegroup/includes/corepost/Os.h` |
+| `ErrorHook` forwards to `neo_OsShell_ErrorHook`, which counts each error code in its own counter, counts `E_OS_LIMIT` per task (through the service id) and then calls a debug-halt macro unless that is switched off | `neo_OsShell_Hooks_Cfg.c`; `NeoOs/neo_OsShell/neo_OsShell_ErrorHook.c` |
+| A template with its own `ErrorHook` that would report OS errors to Det and Dem exists, but it is unused: no copy of it exists anywhere in the package, and the project's `ErrorHook` is the shell's | `NeoOs/Os/Os_Errorhook_cfg.c_tpl` |
+| `ShutdownHook` exists so the kernel links; a comment says neither `ShutdownOS` nor `ShutdownAllCores` is used, and the shell's per-core shutdown code calls the `ShutdownHook_<App>` functions itself | `neo_OsShell_Hooks_Cfg.c` |
 
 The startup hook is where the OS hands control back to the ECU state manager, see
 [Starting the OS](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/08_starting_the_os.md);
@@ -155,7 +155,7 @@ That is exactly what the reference package's shell does with `E_OS_LIMIT`.
 **Related**
 - [06 OS-Applications and protection](06_os_applications_and_protection.md) · [07 Multicore and IOC](07_multicore_and_ioc.md) · [01 OSEK and the AUTOSAR OS standard](01_osek_and_autosar_os_standard.md)
 - AUTOSAR side: [Mode management](../../../../19_AUTOSAR/07_Mode-Management/README.md)
-- Specific side: [EbOs package page](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)
+- Specific side: [NeoOs package page](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

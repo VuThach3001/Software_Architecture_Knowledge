@@ -2,15 +2,15 @@
 id: rtaos-n-03-generator-and-generated-kernel
 title: The OS generator and the generated kernel
 kind: flow
-packages: [EbOs, generated_intermediates]
+packages: [NeoOs, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "5.1, 7.1.2.1, 7.9.1, 7.9.29, 7.9.30, 7.10.4, 7.10.6" }
   code:
-    - { package: EbOs, path: "EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/corepost", symbols: [Os.h, Os_Cfg.h, Ioc.h, Os_ConfigInterrupts.h] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/corepost" }
-    - { package: generated_intermediates, path: "_gen/swb/module/corepost/libs", symbols: [RTAOS.a] }
+    - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost", symbols: [Os.h, Os_Cfg.h, Ioc.h, Os_ConfigInterrupts.h] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/corepost/libs", symbols: [RTAOS.a] }
 status: draft
 ---
 
@@ -100,11 +100,11 @@ using the hardware description.
 #### 2. In the Reference Package
 The four output kinds of the table above are all visible in the build output. The generator,
 RTA-OS 12.3.0 (`rtaosgen`), runs in the `corepost` stage, called by the post-process script of
-the scheduling extension (`EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl`). It writes
+the scheduling extension (`NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl`). It writes
 the public headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h` and `Ioc.h` to
-`_gen/swb/filegroup/includes/corepost`, 102 kernel and configuration C files and 7 port
+`_neogen/neobuild/filegroup/includes/corepost`, 102 kernel and configuration C files and 7 port
 assembler files to `src_files/corepost`, and a kernel library
-`_gen/swb/module/corepost/libs/RTAOS.a` that it compiles itself. So the kernel reaches the
+`_neogen/neobuild/module/corepost/libs/RTAOS.a` that it compiles itself. So the kernel reaches the
 linker as a library, not as sources: no compile list names the 102 C files, and the link uses a
 reduced copy of the library. The details (who copies which input, the options
 file, which services are removed and why) are in
@@ -151,7 +151,7 @@ and per-channel IOC code.
 **Related**
 - [02 Configuration objects](02_configuration_objects.md) · [07 Multicore and IOC](07_multicore_and_ioc.md)
 - Build side: [From sources to a flashable image](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)
-- Specific side: [Generated kernel and headers](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/03_generated_kernel_and_headers.md) · [EbOs package page](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)
+- Specific side: [Generated kernel and headers](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/03_generated_kernel_and_headers.md) · [NeoOs package page](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

@@ -6,7 +6,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which log gives the real start time of each software-build action?"
-options = ["`_log/swb/performanceLog.txt`", "`build.log`", "`_log/bfw/build_configuration_report.txt`", "`_log/swb/build_status.log`"]
+options = ["`_neolog/neobuild/performanceLog.txt`", "`build.log`", "`_neolog/neofw/build_configuration_report.txt`", "`_neolog/neobuild/build_status.log`"]
 answer = 0
 explanation = "The performance log has a start time and duration per action; `build.log` prints each action as one block when it ends."
 
@@ -49,7 +49,7 @@ prompt = "Explain why adding up the `Time taken` lines of `build.log` gives abou
 model_answer = """
 `build.log` prints each action's output as one block with its duration when the action ends, so the log
 looks strictly sequential. The performance log shows start times: after `data.eos`, four data actions
-(`msrdatavalidate`, `data`, `pavalaospgen`, `msra2lgen`) start within 20 seconds and overlap. Their 38
+(`msrdatavalidate`, `data`, `neoparvalospgen`, `msra2lgen`) start within 20 seconds and overlap. Their 38
 minutes of action time fill only 17.5 minutes of wall clock, so the sum of all actions overstates the
 real duration by about 20 minutes.
 """
@@ -66,7 +66,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The build graph export: size and edge kinds"
-back = "`_log/bfw/buildgraph_bamf.gml`: 58 nodes (47 main actions + 11 special targets), 341 edges. Dashed (48): from the previous action in the list (order). Solid: from an action whose files it uses (data) — own reading."
+back = "`_neolog/neofw/buildgraph_neobam.gml`: 58 nodes (47 main actions + 11 special targets), 341 edges. Dashed (48): from the previous action in the list (order). Solid: from an action whose files it uses (data) — own reading."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0033"
@@ -74,7 +74,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Action clusters of the software build"
-back = "16 clusters in `_log/bfw/build_configuration_report.txt`, some nested (`build`, `rtegen`, `hexmod`). The twelve that split the list: configure, coreproc, rtegen (conf, codegen), data, corepost, build.config, build.preprocess, build.compile, build.link, asap2, exectarget, writeback."
+back = "16 clusters in `_neolog/neofw/build_configuration_report.txt`, some nested (`build`, `rtegen`, `hexmod`). The twelve that split the list: configure, coreproc, rtegen (conf, codegen), data, corepost, build.config, build.preprocess, build.compile, build.link, asap2, exectarget, writeback."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0034"

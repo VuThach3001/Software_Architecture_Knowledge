@@ -2,7 +2,7 @@
 id: ar-bsw-general-n-06-development-and-production-errors
 title: Development and production errors
 kind: concept
-packages: [DSMBas, CanStack, configuration_output]
+packages: [NeoDSMBas, NeoCanStack, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.2, 7.2.1, 7.2.2, 7.2.3, 7.2.4, 7.2.5" }
@@ -10,10 +10,10 @@ sources:
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.1.6.1" }
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "09op0, nji99, g7zre" }
   code:
-    - { package: DSMBas, path: "DSMBas/Det", symbols: [Det.c, Det.h, Det_ReportError, Det_GetBufferEntry] }
-    - { package: Conf, path: "Conf/DSMBas/Det", symbols: [Det_ErrorSaver.c, Det_ErrorSaver] }
-    - { package: configuration_output, path: "_out", symbols: [Det_Cfg.h, CanIf_Cfg.h, CANIF_DEV_ERROR_DETECT] }
-    - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Prv.h] }
+    - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det.c, Det.h, Det_ReportError, Det_GetBufferEntry] }
+    - { package: NeoConf, path: "NeoConf/NeoDSMBas/Det", symbols: [Det_ErrorSaver.c, Det_ErrorSaver] }
+    - { package: configuration_output, path: "_neoout", symbols: [Det_Cfg.h, CanIf_Cfg.h, CANIF_DEV_ERROR_DETECT] }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [CanIf_Prv.h] }
 status: reviewed
 ---
 
@@ -108,22 +108,22 @@ the Dem configuration assigns and exports as symbolic names (SWS_BSW_00143). The
 cannot be switched off unless the module specification says so (SWS_BSW_00205).
 
 #### 2. In the Reference Package
-- Det lives in `DSMBas/Det` (`Det.c`, `Det.h`, `Det_Prv.h`, `Det_Types.h`); `_out/Det_Cfg.h`
+- Det lives in `NeoDSMBas/Det` (`Det.c`, `Det.h`, `Det_Prv.h`, `Det_Types.h`); `_neoout/Det_Cfg.h`
   enables a 10-entry RAM error buffer with duplicate filtering, API consistency checks, no
   version-info API, no buffer read API and no forwarding to the log and trace module.
 - `Det_ReportError` returns if Det is uninitialised, calls the configured hooks, stores the
   first ten distinct reports and returns `E_OK` — it does **not** halt. The only hook
-  (`_out/Det_Externals.h`: one hook, no runtime-error or transient-fault callouts) is
-  `Det_ErrorSaver` in `Conf/DSMBas/Det/Det_ErrorSaver.c`, which only counts the reports and
+  (`_neoout/Det_Externals.h`: one hook, no runtime-error or transient-fault callouts) is
+  `Det_ErrorSaver` in `NeoConf/NeoDSMBas/Det/Det_ErrorSaver.c`, which only counts the reports and
   keeps the first and the last one. So this configuration deviates from SWS_Det_00026: a
   development error is recorded, not stopped. The buffer read services `Det_GetLastBufferIndex`
   and `Det_GetBufferEntry` exist in `Det.c` but are compiled out here
   (`DET_CFG_ERRORBUFFERAPI_SUPPORTED` is `FALSE`); the buffer is read with a debugger.
-- 112 generated headers in `_out` mention a development-error switch. Of the 89 definitions,
+- 112 generated headers in `_neoout` mention a development-error switch. Of the 89 definitions,
   10 are off (`STD_OFF` or `FALSE`) and the rest on or tied to another switch
-  (`CANIF_DEV_ERROR_DETECT` is `STD_ON` in `_out/CanIf_Cfg.h`).
+  (`CANIF_DEV_ERROR_DETECT` is `STD_ON` in `_neoout/CanIf_Cfg.h`).
 - Details: planned notes [Default error tracer](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/09_Fault-Management/01_learning/08_default_error_tracer.md)
-  and [DSMBas package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/06_DSMBas.md).
+  and [NeoDSMBas package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/06_NeoDSMBas.md).
 
 #### 3. Worked Example
 A self-written API with the standard development checks:

@@ -2,15 +2,15 @@
 id: rtaos-n-01-osek-and-autosar-os-standard
 title: OSEK and the AUTOSAR OS standard
 kind: concept
-packages: [EbOs, Conf, generated_intermediates]
+packages: [NeoOs, NeoConf, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "1, 4.1, 4.4, 4.6, 7.1, 7.11" }
     - { release: R19-11, document: SRS_OS, section: "4.2" }
   code:
-    - { package: EbOs, path: "EbOs/Os", symbols: [RTAOSTool_12_3_0.bat, Os_SetupOSTool.bat] }
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsScalabilityClass, OsStatus, OsNumberOfCores] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/corepost/Os.h", symbols: [OS_AR_RELEASE_MAJOR_VERSION, OS_SCALABILITY_CLASS_3, DeclareTask] }
+    - { package: NeoOs, path: "NeoOs/Os", symbols: [RTAOSTool_12_3_0.bat, Os_SetupOSTool.bat] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsScalabilityClass, OsStatus, OsNumberOfCores] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [NEO_AR_RELEASE_MAJOR_VERSION, NEO_SCALABILITY_CLASS_3, DeclareTask] }
 status: draft
 ---
 
@@ -103,11 +103,11 @@ requires and is faster.
 #### 2. In the Reference Package
 | Fact | Where |
 |---|---|
-| Scalability class `SC3`, status `EXTENDED`, 6 cores | `OsOS` in `Conf/EbOs/Os/Os_EcucValues.arxml` |
-| The generated `Os.h` defines `OS_SCALABILITY_CLASS_3` and `OS_EXTENDED_STATUS` | `_gen/swb/filegroup/includes/corepost/Os.h` |
+| Scalability class `SC3`, status `EXTENDED`, 6 cores | `OsOS` in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| The generated `Os.h` defines `NEO_SCALABILITY_CLASS_3` and `NEO_EXTENDED_STATUS` | `_neogen/neobuild/filegroup/includes/corepost/Os.h` |
 | Same header: AUTOSAR release 4.5.0, vendor software major version 12 | version macros at the top of `Os.h` |
 | `DeclareTask`, `DeclareResource`, `DeclareAlarm`, `DeclareEvent` exist as empty macros, as SWS_OS 7.1.2.1 asks | `Os.h` |
-| The OS tool, RTA-OS, is pinned to version 12.3.0 | `EbOs/Os/RTAOSTool_12_3_0.bat` |
+| The OS tool, RTA-OS, is pinned to version 12.3.0 | `NeoOs/Os/RTAOSTool_12_3_0.bat` |
 
 So the reference package uses the memory-protection half of AUTOSAR OS and leaves timing
 protection out. Release 4.5.0 is the classic-platform release number behind R19-11. The
@@ -141,7 +141,7 @@ that multi-supplier ECUs need.
 **Related**
 - [02 Configuration objects](02_configuration_objects.md) · [04 Tasks, ISRs and resources](04_tasks_isrs_resources.md) · [06 OS-Applications and protection](06_os_applications_and_protection.md)
 - General RTOS ideas: [RTOS basics](../../01_RTOS-Basics/README.md) · [OS fundamentals](../../../01_OS-Fundamentals/README.md)
-- Specific side: [EbOs package page](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md)
+- Specific side: [NeoOs package page](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

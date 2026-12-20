@@ -82,4 +82,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where are init and main functions called in the reference package?"
-back = "Inits: `EcuM_AL_DriverInitOne` in `_out/EcuM_Cfg_Startup.c`, 86 of them through an MPU context wrapper, configuration pointers (or NULL_PTR, e.g. for CanIf) from `ModuleInitPtrPB` in the EcuM configuration. Main functions: generated task bodies `_gen/swb/filegroup/src_files/rtegen/OS_<Core>_<Period>_Task.c`."
+back = "Inits: `EcuM_AL_DriverInitOne` in `_neoout/EcuM_Cfg_Startup.c`, 86 of them through an MPU context wrapper, configuration pointers (or NULL_PTR, e.g. for CanIf) from `ModuleInitPtrPB` in the EcuM configuration. Main functions: generated task bodies `_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_<Core>_<Period>.c`."

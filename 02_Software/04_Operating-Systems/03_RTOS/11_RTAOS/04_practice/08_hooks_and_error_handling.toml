@@ -86,4 +86,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Hooks configured in the reference package"
-back = "System StartupHook, ShutdownHook and ErrorHook on; PreTaskHook, PostTaskHook and ProtectionHook off; every OS-Application has startup and shutdown hooks but no error hook. ErrorHook forwards to rba_OsShell_ErrorHook, which counts errors per code and E_OS_LIMIT per task."
+back = "System StartupHook, ShutdownHook and ErrorHook on; PreTaskHook, PostTaskHook and ProtectionHook off; every OS-Application has startup and shutdown hooks but no error hook. ErrorHook forwards to neo_OsShell_ErrorHook, which counts errors per code and E_OS_LIMIT per task."

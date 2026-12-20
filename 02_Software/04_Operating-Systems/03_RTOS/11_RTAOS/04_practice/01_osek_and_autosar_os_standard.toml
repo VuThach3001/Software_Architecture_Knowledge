@@ -87,4 +87,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Scalability class, status and core count of the reference package's OS"
-back = "SC3 (memory protection and OS-Applications, no timing protection), EXTENDED status, 6 cores; set in `OsOS` of Conf/EbOs/Os/Os_EcucValues.arxml and visible as OS_SCALABILITY_CLASS_3 in the generated Os.h."
+back = "SC3 (memory protection and OS-Applications, no timing protection), EXTENDED status, 6 cores; set in `OsOS` of NeoConf/NeoOs/Os/Os_EcucValues.arxml and visible as NEO_SCALABILITY_CLASS_3 in the generated Os.h."

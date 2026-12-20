@@ -2,15 +2,15 @@
 id: rtaos-n-07-multicore-and-ioc
 title: Multicore and the IOC
 kind: flow
-packages: [EbOs, Conf, ESM, generated_intermediates]
+packages: [NeoOs, NeoConf, NeoESM, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "4.5, 7.9.1, 7.9.2, 7.9.3, 7.9.4, 7.9.5, 7.9.7, 7.9.10, 7.9.11, 7.9.15, 7.9.22, 7.9.25, 7.9.29, 7.10, 8.5.4" }
   code:
-    - { package: ESM, path: "ESM/EcuM/EcuM_Prv.c", symbols: [EcuM_Prv_StartSlaveCores, StartCore, StartOS] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/corepost/Os.h", symbols: [Os_StartCoreGate, Os_AwaitStartup] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/corepost/Ioc.h", symbols: [IocWrite_, IocRead_] }
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsNumberOfCores, OsApplicationCoreRef] }
+    - { package: NeoESM, path: "NeoESM/EcuM/EcuM_Prv.c", symbols: [EcuM_Prv_StartSlaveCores, StartCore, StartOS] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [Os_StartCoreGate, Os_AwaitStartup] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Ioc.h", symbols: [IocWrite_, IocRead_] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsNumberOfCores, OsApplicationCoreRef] }
 status: draft
 ---
 
@@ -126,11 +126,11 @@ flowchart LR
 #### 2. In the Reference Package
 | Fact | Where |
 |---|---|
-| `OsNumberOfCores` = 6; 12 OS-Applications, two per core | `Conf/EbOs/Os/Os_EcucValues.arxml` |
-| The ECU state manager starts the cores in a loop over the configured OS cores, calling `StartCore` and its own error hook on failure, before `StartOS` | `EcuM_Prv_StartSlaveCores` in `ESM/EcuM/EcuM_Prv.c` |
+| `OsNumberOfCores` = 6; 12 OS-Applications, two per core | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| The ECU state manager starts the cores in a loop over the configured OS cores, calling `StartCore` and its own error hook on failure, before `StartOS` | `EcuM_Prv_StartSlaveCores` in `NeoESM/EcuM/EcuM_Prv.c` |
 | `Os_StartCoreGate` is a macro for the vendor service `Os_AwaitStartup`: core 0 passes at once, the other cores wait until core 0's `StartCore` releases them — a gate, not a barrier where all cores meet | `Os.h` in `includes/corepost` |
 | No `OsSpinlock` (0 spinlocks); the post-process deletes the generated `GetSpinlock.c` among eight services, and code uses the platform's own lock services | OS values; generated kernel |
-| `Ioc.h` declares 30 `IocWrite_…` and 21 `IocRead_…` functions and no `IocSend_`/`IocReceive_`: only unqueued channels (`IocWrite` is the unqueued form, 8.5.4.1). Writers outnumber readers because one task reads nine channels together through a single generated group-read function of the vendor, not through `IocRead_…`; several short write and read functions are plain macros on a shared variable | `_gen/swb/filegroup/includes/corepost/Ioc.h` |
+| `Ioc.h` declares 30 `IocWrite_…` and 21 `IocRead_…` functions and no `IocSend_`/`IocReceive_`: only unqueued channels (`IocWrite` is the unqueued form, 8.5.4.1). Writers outnumber readers because one task reads nine channels together through a single generated group-read function of the vendor, not through `IocRead_…`; several short write and read functions are plain macros on a shared variable | `_neogen/neobuild/filegroup/includes/corepost/Ioc.h` |
 
 Where each OS-Application runs and why is in
 [OS-Applications per core](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md);

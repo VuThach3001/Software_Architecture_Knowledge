@@ -2,18 +2,18 @@
 id: ecu-description-formats-n-07-templates-and-module-metadata
 title: Templates and module metadata
 kind: concept
-packages: [Mcal, ComVeh, ComDia, CanStack, BSMM, BootCtrl, SrvLibs, logs, generated_intermediates]
+packages: [Mcal, NeoComVeh, NeoComDia, NeoCanStack, NeoBSMM, NeoBootCtrl, NeoSrvLibs, logs, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TPS_BSWModuleDescriptionTemplate, section: "7.1, 8.2, 8.9" }
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "10" }
     - { release: R19-11, document: TPS_ECUConfiguration, section: "4.1" }
   code:
-    - { package: BSMM, path: "BSMM/BswM" }
-    - { package: CanStack, path: "CanStack/CanIf" }
-    - { package: BootCtrl, path: "BootCtrl/rba_BootCtrl" }
-    - { package: logs, path: "_log/bsw" }
-    - { package: generated_intermediates, path: "_gen/swb/module/data" }
+    - { package: NeoBSMM, path: "NeoBSMM/BswM" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf" }
+    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_BootCtrl" }
+    - { package: logs, path: "_neolog/bsw" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/data" }
 status: reviewed
 ---
 
@@ -53,45 +53,45 @@ flowchart LR
     FTL[".ftl · FreeMarker<br/>717 files"] --> J["Java generators<br/>(.java, .class)"]
     XPT[".xpt Xpand + .ext Xtend<br/>954 + 583 files"] --> OAW["oAW workflows<br/>.oaw, .mwe"]
     PM[".pm Perl modules<br/>265 files"] --> PERL["Perl generators"]
-    J --> OUT[("_out: C, H, ARXML")]
+    J --> OUT[("_neoout: C, H, ARXML")]
     OAW --> OUT
     PERL --> OUT
-    J -.-> L1["_log/bsw/*_FTL.log"]
-    OAW -.-> L2["_log/bsw/oaw.log"]
-    PERL -.-> L3["_log/bsw/perl.log"]
+    J -.-> L1["_neolog/bsw/*_FTL.log"]
+    OAW -.-> L2["_neolog/bsw/oaw.log"]
+    PERL -.-> L3["_neolog/bsw/perl.log"]
 ```
 *Three generator families in phase 1, each with its own template language and its own log. When a generated file looks wrong, the log of its family is the place to start.*
 
 ##### Template kinds, by extension
 | Extension | Files | Engine / role | Where most are |
 |---|---|---|---|
-| `.ftl` | 717 | FreeMarker (`${…}`, `<#list>`) for Java generators | Mcal (194), Mem, IoExtDev, SftyHw |
-| `.xpt` | 954 | Xpand (`«FOREACH»`, `«IF»`) | ComVeh (212), SecServices, ComServices, E2EServices |
-| `.ext` | 583 | Xtend helper functions for Xpand | ComVeh, ComServices, FrStack, ComDia |
-| `.oaw` / `.mwe` | 187 / 92 | workflow files that wire model, checks and templates | SysB, ComServices, ComVeh |
-| `.h_tpl` / `.c_tpl` | 220 / 141 | C integration skeletons for the project to adopt | IoSrv, ComDia (86 `.c_tpl`) |
-| `.ht` / `.ct` / `.xt` / `.rt` | 151 / 172 / 234 / 41 | header, C, description and text templates of three library packages (roles to verify) | DELib, IoSrv, IoExtDev |
-| `.arxml_tpl` / `.arxmlt` | 11 / 29 | ARXML skeletons | DELib (29 `.arxmlt`) |
-| `.hxt` | 41 | Intel HEX templates (binary patterns) | BootCtrl (35), SecuMgr |
+| `.ftl` | 717 | FreeMarker (`${…}`, `<#list>`) for Java generators | Mcal (194), Mem, NeoIoExtDev, NeoSftyHw |
+| `.xpt` | 954 | Xpand (`«FOREACH»`, `«IF»`) | NeoComVeh (212), NeoSecServices, NeoComServices, NeoE2EServices |
+| `.ext` | 583 | Xtend helper functions for Xpand | NeoComVeh, NeoComServices, NeoFrStack, NeoComDia |
+| `.oaw` / `.mwe` | 187 / 92 | workflow files that wire model, checks and templates | NeoSysB, NeoComServices, NeoComVeh |
+| `.h_tpl` / `.c_tpl` | 220 / 141 | C integration skeletons for the project to adopt | NeoIoSrv, NeoComDia (86 `.c_tpl`) |
+| `.ht` / `.ct` / `.xt` / `.rt` | 151 / 172 / 234 / 41 | header, C, description and text templates of three library packages (roles to verify) | NeoDELib, NeoIoSrv, NeoIoExtDev |
+| `.arxml_tpl` / `.arxmlt` | 11 / 29 | ARXML skeletons | NeoDELib (29 `.arxmlt`) |
+| `.hxt` | 41 | Intel HEX templates (binary patterns) | NeoBootCtrl (35), NeoSecuMgr |
 
 The syntax gives the engine away: `${` and `<#` mean FreeMarker; guillemets `«…»` mean Xpand.
-The engines are confirmed by the logs in `_log/bsw`: `oaw.log` (5.2 MB), `perl.log` (3.8 MB) and
+The engines are confirmed by the logs in `_neolog/bsw`: `oaw.log` (5.2 MB), `perl.log` (3.8 MB) and
 generator logs named `…_Generator_FTL.log`. An example of Xpand is
-`BSMM/BswM/BswM_Cfg_BSWMD_arxml.xpt`, a template that, judging by its name, writes the BSW mode manager's
-*own* module description — one source of the BSWMD files in `_out`
+`NeoBSMM/BswM/BswM_Cfg_BSWMD_arxml.xpt`, a template that, judging by its name, writes the BSW mode manager's
+*own* module description — one source of the BSWMD files in `_neoout`
 ([note 01](01_arxml_kinds_in_the_package.md)).
 
-The data stage has its own template set: `_gen/swb/module/data/icetemplates` holds 15 `.xpt`
+The data stage has its own template set: `_neogen/neobuild/module/data/icetemplates` holds 15 `.xpt`
 and 2 `.ext` files (code syntaxes, pragma configurations per target) copied from a platform set
 (15 files) and a customer set (2 files) before the run.
 
 > [!WARNING]
 > Not every template is used. Only 8 of the 141 `.c_tpl` names have a same-named `.c` file under
-> `Conf` or `_out`. A `.c_tpl` such as `CanStack/CanIf/CanIf_Integn.c_tpl` is a skeleton the
+> `NeoConf` or `_neoout`. A `.c_tpl` such as `NeoCanStack/CanIf/CanIf_Integn.c_tpl` is a skeleton the
 > integrator *may* copy and complete; changing the template changes nothing in this build.
 
 ##### Module metadata
-**119 `*_MetaInfo.yaml`** files (in 14 packages, most in SrvLibs, Mcal, Mem, CalSup, CUCEL) and
+**119 `*_MetaInfo.yaml`** files (in 14 packages, most in NeoSrvLibs, Mcal, Mem, NeoCalSup, NeoCel) and
 **23 `*_Changelog.yaml`** (all in Mcal) describe building blocks. The files share one commented
 layout, with keys such as `name` (package or package.component), `label` (human-readable),
 `version` with `major`, `minor`, `patch`, `domain` (the product line — one public BSW product name

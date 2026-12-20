@@ -34,8 +34,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 06 | Timer module helper library | `01_learning/06_timer_module_helper_library.md` | planned |
 
 ## In the Reference Package
-- `Epm`, `ESC`, `InjVlv`, `DosCpt`, `ESVlv`, `CDShdG`.
-- Package pages: [Epm](../../18_Package-Atlas/10_Complex-Drivers/), [ESC](../../18_Package-Atlas/01_Application-Supervisor/), [InjVlv](../../18_Package-Atlas/10_Complex-Drivers/), [DosCpt](../../18_Package-Atlas/10_Complex-Drivers/), [ESVlv](../../18_Package-Atlas/10_Complex-Drivers/), [CDShdG](../../18_Package-Atlas/10_Complex-Drivers/)
+- `NeoEpm`, `NeoESC`, `NeoInjVlv`, `NeoDosCpt`, `NeoESVlv`, `NeoCDShdG`.
+- Package pages: [NeoEpm](../../18_Package-Atlas/10_Complex-Drivers/), [NeoESC](../../18_Package-Atlas/01_Application-Supervisor/), [NeoInjVlv](../../18_Package-Atlas/10_Complex-Drivers/), [NeoDosCpt](../../18_Package-Atlas/10_Complex-Drivers/), [NeoESVlv](../../18_Package-Atlas/10_Complex-Drivers/), [NeoCDShdG](../../18_Package-Atlas/10_Complex-Drivers/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

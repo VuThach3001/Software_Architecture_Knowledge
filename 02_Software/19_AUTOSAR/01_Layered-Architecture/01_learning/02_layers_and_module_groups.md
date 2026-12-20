@@ -2,15 +2,15 @@
 id: ar-layered-architecture-n-02-layers-and-module-groups
 title: Layers and module groups
 kind: concept
-packages: [Mcal, IoSrv, IoExtDev, Rte, CanStack, Mem, Epm, InjVlv]
+packages: [Mcal, NeoIoSrv, NeoIoExtDev, Rte, NeoCanStack, Mem, NeoEpm, NeoInjVlv]
 sources:
   spec:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "1.1 (94qu9, 94ju3, 94ju4, 94ju6, 94ju7, 94jwe, 94ju8, 94ju9, 94j33); module types (94jui, 94juq, 94jwx, 94jww, 94j22, 99j22); 1.2 (oiu42, ddeaq, zzttz, wwwaa, xxdxx); 1.6.1 (a6ztr, 1xdfr)" }
     - { release: R19-11, document: RS_Features, section: "4.1.1, 4.1.2" }
   code:
     - { package: Mcal, path: "Mcal" }
-    - { package: IoSrv, path: "IoSrv" }
-    - { package: CanStack, path: "CanStack" }
+    - { package: NeoIoSrv, path: "NeoIoSrv" }
+    - { package: NeoCanStack, path: "NeoCanStack" }
     - { package: Mem, path: "Mem" }
 status: reviewed
 ---
@@ -182,18 +182,18 @@ The reference package groups its packages into clusters, and each cluster carrie
 
 | Layer | Clusters and example packages |
 |---|---|
-| Application | Seven function clusters (air, fuel, combustion, exhaust …) and device encapsulation (`AirSnsr`, `TDev`, `VehDev`) |
+| Application | Seven function clusters (air, fuel, combustion, exhaust …) and device encapsulation (`NeoAirSnsr`, `NeoTDev`, `NeoVehDev`) |
 | RTE | `Rte` |
-| Services | Communication stack (`CanStack`, `ComServices`), memory stack (`Mem`), system services (`EbOs`, `ESM`, `BSMM`, `DSMBas`) |
-| ECU abstraction | IO services: `IoSrv`, `IoExtDev` (drivers for external power-stage and IO chips) |
+| Services | Communication stack (`NeoCanStack`, `NeoComServices`), memory stack (`Mem`), system services (`NeoOs`, `NeoESM`, `NeoBSMM`, `NeoDSMBas`) |
+| ECU abstraction | IO services: `NeoIoSrv`, `NeoIoExtDev` (drivers for external power-stage and IO chips) |
 | MCAL | `Mcal` |
-| Complex drivers | `Epm` (crank and cam), `InjVlv` (injectors), `DosCpt`, `ESVlv` |
+| Complex drivers | `NeoEpm` (crank and cam), `NeoInjVlv` (injectors), `NeoDosCpt`, `NeoESVlv` |
 
-So `CanStack` holds the CAN driver `rba_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction)
+So `NeoCanStack` holds the CAN driver `neo_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction)
 and `CanSM`/`CanNm` (services) in one package: a package is one column of the stack picture, not one band of the
 layer picture. Device encapsulation is application software in the role the standard gives to
 sensor/actuator components, but not of that type: the generated component descriptions in
-`_out` (`rba_OsArSchedExtn_Component_SWCD.arxml`) declare its modules as ordinary application
+`_neoout` (`neo_OsArSchedExtn_Component_SWCD.arxml`) declare its modules as ordinary application
 component types, and no sensor/actuator component type occurs anywhere in the package. The complete mapping is
 in the planned note [03 Layer map of all packages](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/03_layer_map_of_all_packages.md);
 the drivers in [MCAL package tour](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/10_MCAL/01_learning/01_mcal_package_tour.md)
@@ -226,7 +226,7 @@ sequenceDiagram
 *Only the RTE call is visible to the component; the scaling and the channel number belong to the ECU, the register write to the microcontroller.*
 
 In the reference package the same path runs from a device-encapsulation package through the
-IO signal services of `IoSrv` to the `Mcal` drivers; the end-to-end trace is the planned note
+IO signal services of `NeoIoSrv` to the `Mcal` drivers; the end-to-end trace is the planned note
 [Sensor to actuator](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/13_End-to-End-Flows/01_learning/01_sensor_to_actuator.md).
 
 #### 4. Elsewhere

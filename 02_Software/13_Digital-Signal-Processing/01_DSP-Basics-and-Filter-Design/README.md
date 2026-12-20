@@ -35,8 +35,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Discrete filters in service libraries | `01_learning/01_discrete_filters_in_service_libraries.md` | planned |
 
 ## In the Reference Package
-- Filters, debounce and ramps in the powertrain service libraries `SrvPT`; math in `SrvLibs`.
-- Package pages: [SrvPT](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/), [SrvLibs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
+- Filters, debounce and ramps in the powertrain service libraries `NeoSrvPT`; math in `NeoSrvLibs`.
+- Package pages: [NeoSrvPT](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoSrvLibs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

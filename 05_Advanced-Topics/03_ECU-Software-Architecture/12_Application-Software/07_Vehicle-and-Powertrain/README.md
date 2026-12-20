@@ -40,8 +40,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 10 | Field data management | `01_learning/10_field_data_management.md` | planned |
 
 ## In the Reference Package
-- `PwrTrn`, `VehC`, `VehDev`, `VehM`, `SpdCtl`, `DrAs`, `ElSS`, `ElDev`, `ThS`, `ThDev`, `TDev`, `FieDataMngt`.
-- Package pages: [PwrTrn](../../18_Package-Atlas/07_Powertrain-and-Vehicle/), [VehC](../../18_Package-Atlas/07_Powertrain-and-Vehicle/), [SpdCtl](../../18_Package-Atlas/07_Powertrain-and-Vehicle/), [FieDataMngt](../../18_Package-Atlas/07_Powertrain-and-Vehicle/)
+- `NeoPwrTrn`, `NeoVehC`, `NeoVehDev`, `NeoVehM`, `NeoSpdCtl`, `NeoDrAs`, `NeoElSS`, `NeoElDev`, `NeoThS`, `NeoThDev`, `NeoTDev`, `NeoFieDataMngt`.
+- Package pages: [NeoPwrTrn](../../18_Package-Atlas/07_Powertrain-and-Vehicle/), [NeoVehC](../../18_Package-Atlas/07_Powertrain-and-Vehicle/), [NeoSpdCtl](../../18_Package-Atlas/07_Powertrain-and-Vehicle/), [NeoFieDataMngt](../../18_Package-Atlas/07_Powertrain-and-Vehicle/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

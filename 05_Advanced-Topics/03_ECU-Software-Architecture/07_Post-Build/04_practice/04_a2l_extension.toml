@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which file does the second extension run write?"
-options = ["`_bin/swb/<project>_no_ehooks.a2l`", "`_bin/swb/<project>_internal.a2l`", "`_bin/swb/<project>.a2l`", "`_bin/swb/<project>_internal_org.a2l`"]
+options = ["`_bin/neobuild/<project>_no_ehooks.a2l`", "`_bin/neobuild/<project>_internal.a2l`", "`_bin/neobuild/<project>.a2l`", "`_bin/neobuild/<project>_internal_org.a2l`"]
 answer = 0
 explanation = "`asap2.a2lext2` reads `_internal.a2l` and writes `_no_ehooks.a2l`; the final `.a2l` comes from the hooks preparation."
 
@@ -65,7 +65,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The three deletion lists of `asap2.a2lext2`"
-back = "Project list of characteristics in `TOOLCONF/MakeWare` (6 deleted), generated list from fault management `_out/dsm_auto_cal_del_characteristics.txt` (4,722 deleted), project list of measurements in `TOOLCONF/MakeWare` (20 deleted)."
+back = "Project list of characteristics in `NeoTOOLCONF/NeoMake` (6 deleted), generated list from fault management `_neoout/dsm_auto_cal_del_characteristics.txt` (4,722 deleted), project list of measurements in `NeoTOOLCONF/NeoMake` (20 deleted)."
 
 [[item]]
 id = "ecu-post-build-q-0031"

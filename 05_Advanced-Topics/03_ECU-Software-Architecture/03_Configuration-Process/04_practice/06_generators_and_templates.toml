@@ -76,7 +76,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Logs of the configuration generators"
-back = "`_log/bsw`: per-generator log files (e.g. `NvM_CodeGen_LogFile.txt`), `oaw.log` for all openArchitectureWare workflows, `perl.log` and `ConfProcessLog.txt` for the Perl core scripts; plus one action log per action in `.buildframework/default/actionLogging`."
+back = "`_neolog/bsw`: per-generator log files (e.g. `NvM_CodeGen_LogFile.txt`), `oaw.log` for all openArchitectureWare workflows, `perl.log` and `ConfProcessLog.txt` for the Perl core scripts; plus one action log per action in `.buildframework/default/actionLogging`."
 
 [[item]]
 id = "ecu-configuration-process-q-0053"

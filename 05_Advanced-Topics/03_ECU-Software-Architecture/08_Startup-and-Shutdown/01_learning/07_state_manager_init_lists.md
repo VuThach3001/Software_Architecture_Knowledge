@@ -2,13 +2,13 @@
 id: ecu-startup-and-shutdown-n-07-state-manager-init-lists
 title: State manager init lists
 kind: flow
-packages: [ESM, Conf, SftyHw, Mem, SysB]
+packages: [NeoESM, NeoConf, NeoSftyHw, Mem, NeoSysB]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.1.2, 7.3.2, 7.3.5, 7.3.6, 7.3.7, 7.9.5, 7.11.3, 8.3.2.2" }
   code:
-    - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_Init, EcuM_Prv_StartSlaveCores, EcuM_Prv_StartOS] }
-    - { package: Conf, path: "Conf/ESM/EcuM/EcuM_Callout_Stubs.c", symbols: [EcuM_AL_SetProgrammableInterrupts, EcuM_SwitchOsAppMode] }
+    - { package: NeoESM, path: "NeoESM/EcuM", symbols: [EcuM_Init, EcuM_Prv_StartSlaveCores, EcuM_Prv_StartOS] }
+    - { package: NeoConf, path: "NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c", symbols: [EcuM_AL_SetProgrammableInterrupts, EcuM_SwitchOsAppMode] }
 status: reviewed
 ---
 
@@ -64,9 +64,9 @@ gantt
   dateFormat X
   axisFormat %s
   section Boot chain
-  Boot ROM and BootCtrl          :a1, 0, 3s
+  Boot ROM and NeoBootCtrl          :a1, 0, 3s
   Bootloader hand-over           :a2, after a1, 1s
-  section rba_Main (all cores)
+  section neo_Main (all cores)
   RAM init and stacks            :b1, after a2, 2s
   Reset info and self-tests      :b2, after b1, 2s
   MPU, vector tables, core gate  :b3, after b2, 1s
@@ -83,15 +83,15 @@ gantt
 *The bars show order and overlap only; the long `DriverInitOne` bar is the point: almost the whole BSW is initialised before the OS starts.*
 
 ##### `EcuM_Init` in this project
-The EcuM is the ESM package's `EcuM` (`ESM/EcuM`), configured to multicore with six OS
+The EcuM is the NeoESM package's `EcuM` (`NeoESM/EcuM`), configured to multicore with six OS
 cores, start-up core 0, and the option to start slave cores early. The sequence:
 
 1. Master: set the phase to START_PREOS. `EcuM_AL_SetProgrammableInterrupts` is called
    only if `ECUM_INTERRUPTS_ENABLE` is set; it is `FALSE` here, so the stub in
-   `Conf/ESM/EcuM/EcuM_Callout_Stubs.c` is not called.
-2. Every core: `EcuM_AL_DriverInitZero`, generated empty in `_out/EcuM_Cfg_Startup.c`.
+   `NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c` is not called.
+2. Every core: `EcuM_AL_DriverInitZero`, generated empty in `_neoout/EcuM_Cfg_Startup.c`.
 3. Master: `EcuM_DeterminePbConfiguration`, then the post-build consistency check.
-4. Master: `EcuM_Prv_StartSlaveCores` (`ESM/EcuM/EcuM_Prv.c`) loops over all OS core ids
+4. Master: `EcuM_Prv_StartSlaveCores` (`NeoESM/EcuM/EcuM_Prv.c`) loops over all OS core ids
    0 to 5, calls `StartCore` for each and calls `EcuM_ErrorHook` if one fails. This is
    *before* driver init, unlike the standard's order, because the slave cores carry part
    of the init list (switch "slave core earlier start" on).
@@ -107,8 +107,8 @@ Return values of the init calls are cast to `void`, in line with 7.11.3. With
 and `DriverInitOne` per core with `EcuM_GetTicks` and keeps them in microseconds.
 
 ##### What the init lists contain
-The list is generated into `_out/EcuM_Cfg_Startup.c`. Core 0 has 123 calls, core 1
-has 31 and cores 2 to 5 have 6 each. Most calls go through the `SftyHw` MPU
+The list is generated into `_neoout/EcuM_Cfg_Startup.c`. Core 0 has 123 calls, core 1
+has 31 and cores 2 to 5 have 6 each. Most calls go through the `NeoSftyHw` MPU
 context wrapper. In order, core 0 runs roughly:
 
 | Block | Examples |
@@ -121,7 +121,7 @@ context wrapper. In order, core 0 runs roughly:
 | Safety evaluation | error handling, RAM-test reaction, BIST evaluation (note 06) |
 | I/O diagnosis | ADC signals, power diagnosis, reset monitor, RTC |
 | — | **wait for point 2** |
-| System | power manager, `rba_T15_Init`, measurement and calibration, main relay |
+| System | power manager, `neo_T15_Init`, measurement and calibration, main relay |
 | Communication | CAN, LIN, FlexRay stacks, network management, ComM, PduR, Com, FiM |
 | Data | **`NvM_ReadAll`**, Dcm, trap-log mirror (note 12), SecOC and crypto |
 | End | system-control last init, **set wait point 3**, synch point, `EcuM_Ini_done` |
@@ -179,7 +179,7 @@ does not need it before `wait_2`.
 **Related**
 - [AUTOSAR mode management (general)](../../../../02_Software/19_AUTOSAR/07_Mode-Management/README.md)
 - [06 Early self-tests](06_early_self_tests.md), [08 Starting the OS](08_starting_the_os.md), [09 Startup two and mode manager](09_startup_two_and_mode_manager.md)
-- Package pages: [System services atlas (ESM)](../../18_Package-Atlas/15_System-Services/README.md)
+- Package pages: [System services atlas (NeoESM)](../../18_Package-Atlas/15_System-Services/README.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

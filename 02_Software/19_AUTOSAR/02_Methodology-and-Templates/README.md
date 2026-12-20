@@ -74,7 +74,7 @@ flowchart LR
 
 ## In the Reference Package
 - The reference package holds component descriptions (`*_SWCD.arxml`), BSW module descriptions (`*_BSWMD.arxml`), parameter definitions and ECU configuration values; its 1,203 ARXML files outside the `_`-prefixed build folders name 19 schema files from `AUTOSAR_4-0-1.xsd` to `AUTOSAR_00052.xsd`, most of them 4.2.2.
-- System and ECU extracts are in `Conf/__CONFIG` (`config_sys_extr.arxml`, `config_ecu_extr.arxml`); the ECU Extract maps only three signals, the bus matrix arrives as configuration values per bus in `ComVeh/ComScl_NetMtrx`.
+- System and ECU extracts are in `NeoConf/__CONFIG` (`config_sys_extr.arxml`, `config_ecu_extr.arxml`); the ECU Extract maps only three signals, the bus matrix arrives as configuration values per bus in `NeoComVeh/NeoComScl_NetMtrx`.
 - 120 BSWMD files declare 98 module descriptions and 80 implementations (50 based on 4.2.2, 12 on 4.5.0 = R19-11).
 - 371 module definitions, none of them a standardized definition; 788 module configurations in 419 value files.
 

@@ -2,15 +2,15 @@
 id: rtaos-n-06-os-applications-and-protection
 title: OS-Applications and protection
 kind: concept
-packages: [EbOs, Conf, generated_intermediates]
+packages: [NeoOs, NeoConf, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.6, 7.7, 7.7.1, 7.7.2, 7.7.3, 7.7.5, 7.8, 7.11, 8.7.1" }
     - { release: R19-11, document: SRS_OS, section: "4.2.2" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsTrusted, OsTrustedApplicationWithProtection, OsProtectionHook] }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c", symbols: [Os_Cbk_CheckMemoryAccess] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_TRUSTED_FUNCTIONS] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsTrusted, OsTrustedApplicationWithProtection, OsProtectionHook] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [Os_Cbk_CheckMemoryAccess] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [NEO_NUM_TRUSTED_FUNCTIONS] }
 status: draft
 ---
 
@@ -124,12 +124,12 @@ SC2, SC3 and SC4 (00542).
 #### 2. In the Reference Package
 | Fact | Source |
 |---|---|
-| 12 OS-Applications, all `OsTrusted = true` | `Conf/EbOs/Os/Os_EcucValues.arxml` |
+| 12 OS-Applications, all `OsTrusted = true` | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
 | The 6 QM ones have `OsTrustedApplicationWithProtection = true`, the 6 safety ones `false` | same file |
 | Class SC3: memory protection, no timing protection | `OsOS` (note 01) |
 | `OsProtectionHook = false`, so by SWS_Os_00107 a protection error shuts the OS down (what RTA-OS does exactly is to verify) | `OsHooks` in the same file |
-| 13 trusted functions: one MPU-context wrapper per OS-Application plus one IOC receiver callback. The project values declare none; they come from the extended export the generator reads | `OS_NUM_TRUSTED_FUNCTIONS` in `Os_Cfg.h` |
-| The shell supplies the vendor callback `Os_Cbk_CheckMemoryAccess`; it grants read, write and execute access for every query | `Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c` |
+| 13 trusted functions: one MPU-context wrapper per OS-Application plus one IOC receiver callback. The project values declare none; they come from the extended export the generator reads | `NEO_NUM_TRUSTED_FUNCTIONS` in `Os_Cfg.h` |
+| The shell supplies the vendor callback `Os_Cbk_CheckMemoryAccess`; it grants read, write and execute access for every query | `NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` |
 
 So the design fences QM code away from safety data while keeping all code privileged. Which
 application owns what on which core, and how the partitions are set up, is in

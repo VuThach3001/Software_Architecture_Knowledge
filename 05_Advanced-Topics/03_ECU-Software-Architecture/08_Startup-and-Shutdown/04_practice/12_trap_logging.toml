@@ -5,10 +5,10 @@ id = "ecu-startup-and-shutdown-q-0089"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Who calls `rba_TrapLog_Handler` when a trap occurs?"
-options = ["The OS `ProtectionHook` after a memory protection fault", "The exception handling of `rba_Reset`, as its log callback", "The EcuM, from its error hook during the UP phase", "The 50 ms task, when it polls the trap status"]
+prompt = "Who calls `neo_TrapLog_Handler` when a trap occurs?"
+options = ["The OS `ProtectionHook` after a memory protection fault", "The exception handling of `neo_Reset`, as its log callback", "The EcuM, from its error hook during the UP phase", "The 50 ms task, when it polls the trap status"]
 answer = 1
-explanation = "rba_Reset owns the exception vectors; its exception handling structure names rba_TrapLog_Handler as the log callback."
+explanation = "neo_Reset owns the exception vectors; its exception handling structure names neo_TrapLog_Handler as the log callback."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0090"
@@ -28,7 +28,7 @@ part = 2
 prompt = "When is the trap log copied from power-on-cleared RAM into the RAM mirror?"
 options = ["Inside the trap handler, before the reset", "In `EcuM_OnGoOffTwo`, during the shutdown", "In the boot stage, before the application runs", "In DriverInitOne, after `NvM_ReadAll` and `Dcm_Init`"]
 answer = 3
-explanation = "`rba_TrapLog_Update_RamMirror_Ini` needs the NvM data (the ring buffer) first, so it follows NvM_ReadAll."
+explanation = "`neo_TrapLog_Update_RamMirror_Ini` needs the NvM data (the ring buffer) first, so it follows NvM_ReadAll."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0092"
@@ -59,7 +59,7 @@ id = "ecu-startup-and-shutdown-q-0094"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "What does `rba_TrapLog_Handler` save?"
+prompt = "What does `neo_TrapLog_Handler` save?"
 back = "Exception type and core id, fault status and address registers (also hypervisor level), SP/LR of several modes, interconnect and firewall error registers, system time, component ids, last function context, call stack (depth 4), a callback, calibrated additional addresses and values, calibration page. For a later trap: only this core's context and call stack."
 
 [[item]]
@@ -76,4 +76,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "How is the trap log written to NvM?"
-back = "`rba_TrapLog_Proc` in `OS_0Q1_50ms_Task` calls `rba_TrapLog_Write_NvM`: one of 24 blocks per call, skipping to the next block after more than 3 failed requests (no error reported). Then the NvM flag returns to 'no core' and the power-on-cleared log is cleared."
+back = "`neo_TrapLog_Proc` in `NeoTask_C0_Q1_50ms` calls `neo_TrapLog_Write_NvM`: one of 24 blocks per call, skipping to the next block after more than 3 failed requests (no error reported). Then the NvM flag returns to 'no core' and the power-on-cleared log is cleared."

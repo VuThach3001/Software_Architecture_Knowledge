@@ -50,7 +50,7 @@ model_answer = """
 An object passed to the linker directly is always included, but an archive member is pulled in only when it
 defines a symbol that is still undefined. The search therefore starts from root symbols; anything no root reaches
 stays out. Start-up code is referenced by nothing in C — the hardware jumps to it — so the reference package
-forces it in with `-u rba_Main_Core0` on both links, which marks the core-0 entry as undefined and pulls its
+forces it in with `-u neo_Main_Core0` on both links, which marks the core-0 entry as undefined and pulls its
 member and everything it calls. The reset vectors come in the same way through the objects that reference them
 (to verify).
 """
@@ -58,7 +58,7 @@ rubric = [
   "Archive members are linked only on demand",
   "Root symbols decide what is reachable",
   "Start-up code has no caller in C",
-  "`-u rba_Main_Core0` forces the entry in",
+  "`-u neo_Main_Core0` forces the entry in",
 ]
 
 [[item]]
@@ -67,7 +67,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The three archives `libgen` builds"
-back = "`_prj_link_archive.a` (6,552 objects, 157.5 MB), `_prj_ebos.a` (23 OS-extension objects), `_reduced_rtaos.a` (RTA-OS library minus eight members)."
+back = "`_prj_link_archive.a` (6,552 objects, 157.5 MB), `_prj_neoos.a` (23 OS-extension objects), `_reduced_rtaos.a` (RTA-OS library minus eight members)."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0039"
@@ -75,7 +75,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The six actions of `build.compile`, in order"
-back = "assemble → precompile (version and saturation checks) → compile (two C groups, 18 min 41 s) → postcompile → libgen (archives) → discosafe compile-compare (empty here)."
+back = "assemble → precompile (version and saturation checks) → compile (two C groups, 18 min 41 s) → postcompile → libgen (archives) → neosafe compile-compare (empty here)."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0040"

@@ -39,8 +39,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Configuration generators | `01_learning/07_configuration_generators.md` | planned |
 
 ## In the Reference Package
-- `CanStack`: `rba_Can` (M_CAN controller driver), CanIf, CanSM, CanNm, CanTrcv; generators as Xpand templates (`*.xpt`) and workflows (`*.oaw`).
-- Package pages: [CanStack](../../18_Package-Atlas/11_Communication-Stack/)
+- `NeoCanStack`: `neo_Can` (M_CAN controller driver), CanIf, CanSM, CanNm, CanTrcv; generators as Xpand templates (`*.xpt`) and workflows (`*.oaw`).
+- Package pages: [NeoCanStack](../../18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

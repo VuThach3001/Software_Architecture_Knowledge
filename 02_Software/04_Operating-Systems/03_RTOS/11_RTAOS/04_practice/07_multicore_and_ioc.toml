@@ -5,8 +5,8 @@ id = "rtaos-q-0049"
 type = "mcq"
 status = "draft"
 part = 1
-prompt = "Core 0 calls StartOS with OS_MODE_A, core 1 with DONOTCARE. Which mode does core 1 run in?"
-options = ["OS_MODE_A, taken from core 0", "OSDEFAULTAPPMODE, the fallback", "No mode: StartOS loops forever", "Each core keeps its own mode"]
+prompt = "Core 0 calls StartOS with NEO_MODE_A, core 1 with DONOTCARE. Which mode does core 1 run in?"
+options = ["NEO_MODE_A, taken from core 0", "OSDEFAULTAPPMODE, the fallback", "No mode: StartOS loops forever", "Each core keeps its own mode"]
 answer = 0
 explanation = "SWS_Os_00609: a core passing DONOTCARE uses the mode of the other cores; at least one core must give a real mode (00610)."
 source = { spec = "R19-11:SWS_OS", section = "7.9.15" }

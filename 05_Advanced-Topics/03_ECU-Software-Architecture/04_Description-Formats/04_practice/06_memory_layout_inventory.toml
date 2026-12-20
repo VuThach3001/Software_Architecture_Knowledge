@@ -18,7 +18,7 @@ part = 2
 prompt = "Where are the `TEMPLATE_*` macros that the inventories call defined?"
 options = ["In a header the configuration process generates", "In the compiler's built-in macro set", "At the top of each inventory file", "In the build framework's option files"]
 answer = 0
-explanation = "The memory-layout module's generator writes `_out/rba_MemLay_LinkerMacro_Cfg.h` with the macro bodies in the linker's syntax."
+explanation = "The memory-layout module's generator writes `_neoout/neo_MemLay_LinkerMacro_Cfg.h` with the macro bodies in the linker's syntax."
 
 [[item]]
 id = "ecu-description-formats-q-0043"
@@ -49,7 +49,7 @@ prompt = "Explain why the reference package splits the memory layout into invent
 model_answer = """
 The inventories (`group.inv`, `locate.inv`) say what goes where: which sections form which groups and
 where the groups are placed, with `#ifdef` blocks for variants. The generated header
-`rba_MemLay_LinkerMacro_Cfg.h` says how to write that in the linker's syntax. The preprocessor combines
+`neo_MemLay_LinkerMacro_Cfg.h` says how to write that in the linker's syntax. The preprocessor combines
 them into the linker command files. For another device or compiler you change the module's
 configuration so that the generator writes a different macro header (and adapt address ranges); the
 inventories can largely stay as they are.
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The two memory-layout inventories"
-back = "`Conf/BswLib/rba_MemLay/group.inv` (347 lines, section groups → `rel_linker_cmd.lcf`) and `locate.inv` (787 lines, placement → `prj_linker_cmd.lcf`)."
+back = "`NeoConf/NeoBswLib/neo_MemLay/group.inv` (347 lines, section groups → `rel_linker_cmd.lcf`) and `locate.inv` (787 lines, placement → `prj_linker_cmd.lcf`)."
 
 [[item]]
 id = "ecu-description-formats-q-0047"
@@ -70,7 +70,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Which action preprocesses the inventories, and with which include path?"
-back = "`build.link.linkerpreproc` (15 s): the compiler suite's preprocessor, with the header folders of every generation stage (project, corecfg, rtegen, data, mcop, corepost, armemmap, rteconfgen, swtrace)."
+back = "`build.link.linkerpreproc` (15 s): the compiler suite's preprocessor, with the header folders of every generation stage (project, corecfg, rtegen, data, neomsgcp, corepost, armemmap, neortecfggen, swtrace)."
 
 [[item]]
 id = "ecu-description-formats-q-0048"
@@ -78,4 +78,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "`.inv` files that are not memory layout"
-back = "Three in `Conf/EbOs/rba_SwTrace` (timing-analysis tool configuration) and `Conf/vBSW/vBSWconf/lnkcmd.inv` (GNU-style linker script template for the virtual ECU)."
+back = "Three in `NeoConf/NeoOs/neo_SwTrace` (timing-analysis tool configuration) and `NeoConf/NeoVBsw/vBSWconf/lnkcmd.inv` (GNU-style linker script template for the virtual ECU)."

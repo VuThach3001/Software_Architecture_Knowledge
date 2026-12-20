@@ -2,17 +2,17 @@
 id: ecu-workspace-and-build-pipeline-n-04-build-stages-in-order
 title: Build stages in order
 kind: flow
-packages: [Rte, EbOs, Conf, BswLib, logs, generated_intermediates, binaries]
+packages: [Rte, NeoOs, NeoConf, NeoBswLib, logs, generated_intermediates, binaries]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.7, 2.7.8" }
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "10.2.1" }
   code:
-    - { package: logs, path: "_log/bfw/build_configuration_report.txt" }
-    - { package: logs, path: "_log/bfw/buildgraph_bamf.gml" }
-    - { package: logs, path: "_log/swb/performanceLog.txt" }
-    - { package: Conf, path: "Conf/BswLib/rba_MemLay" }
-    - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
+    - { package: logs, path: "_neolog/neofw/build_configuration_report.txt" }
+    - { package: logs, path: "_neolog/neofw/buildgraph_neobam.gml" }
+    - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
+    - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay" }
+    - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn" }
 status: reviewed
 ---
 
@@ -66,7 +66,7 @@ lights up with them. As a still picture: the timeline shows that phase 1, the da
 and the compile take almost all of the time.*
 
 ##### 47 actions in nine stages
-`_log/bfw/build_configuration_report.txt` lists the software build's 47 **main actions**
+`_neolog/neofw/build_configuration_report.txt` lists the software build's 47 **main actions**
 in order and groups them into 16 **action clusters**, some of them nested (`build` holds
 `build.config`, `build.preprocess`, `build.compile` and `build.link`; `rtegen` holds
 `rtegen.conf` and `rtegen.codegen`; `hexmod` spans `exectarget` and `writeback`). Twelve
@@ -83,10 +83,10 @@ action's name is `<cluster>.<action>`; its log block in `build.log` starts with
 | Stage | Actions (time) |
 |-------|----------------|
 | configure, coreproc | `configure.configure` (1 s, version check), `configure.projectinfo` (1 s), `coreproc.coreproc` (2 s), `coreproc.process_core_headerfiles` (13 s), `coreproc.process_core_invfiles` (1 s), `coreproc.mdx2msr` (0 s) |
-| rtegen | `rtegen.conf.gfaeos` (0 s), `rtegen.conf.condc` (0 s), `rtegen.conf.rteconfgen` (4 min 11 s, RTE configuration), `rtegen.conf.rips` (0 s), `rtegen.codegen.rtegen` (49 s, RTE generator), `rtegen.codegen.armemmap` (1 min 34 s, MemMap headers) |
-| data | `data.eos` (2 min 27 s, loads all descriptions), `data.msrdatavalidate` (15 min 1 s), `data.data` (9 min 9 s), `data.pavalaospgen` (17 s), `data.msra2lgen` (11 min 21 s, A2L parts) |
+| rtegen | `rtegen.conf.gfaeos` (0 s), `rtegen.conf.condc` (0 s), `rtegen.conf.neortecfggen` (4 min 11 s, RTE configuration), `rtegen.conf.rips` (0 s), `rtegen.codegen.rtegen` (49 s, RTE generator), `rtegen.codegen.armemmap` (1 min 34 s, MemMap headers) |
+| data | `data.eos` (2 min 27 s, loads all descriptions), `data.msrdatavalidate` (15 min 1 s), `data.data` (9 min 9 s), `data.neoparvalospgen` (17 s), `data.msra2lgen` (11 min 21 s, A2L parts) |
 | corepost | `corepost.dsmplausibility` (1 s), `corepost.rtaos` (1 min 22 s, OS kernel), `corepost.swtrace` (4 s, trace project and build-id header) |
-| compile | `build.config.header_default` (57 s), five `build.preprocess.*` actions (0 s each), `build.compile.assemble` (1 s), `.precompile` (1 s), `.compile` (18 min 41 s), `.postcompile` (2 s), `.libgen` (5 s, archives), `.discosafe_compile_compare` (0 s) |
+| compile | `build.config.header_default` (57 s), five `build.preprocess.*` actions (0 s each), `build.compile.assemble` (1 s), `.precompile` (1 s), `.compile` (18 min 41 s), `.postcompile` (2 s), `.libgen` (5 s, archives), `.neosafe_compile_compare` (0 s) |
 | link | `build.link.linkerpreproc` (15 s, linker file), `.linker.relocatable` (31 s), `.linker.vared` (5 s, `gvared` redirects references to message copies), `.linker.absolute` (22 s), `.hexgen` (6 s) |
 | asap2 | `asap2.ara2lgen` (21 s), `asap2.adc.greenhills` (13 s, addresses from the ELF), `asap2.a2lmerge` (1 min 4 s), `asap2.a2lext1` (18 s), `asap2.a2lext2` (20 s) |
 | exectarget | `exectarget.icecdp` (57 s, calibration data patch), `exectarget.hexmod` (10 s, hex merge and checksums), `exectarget.ehooks` (5 min 46 s, bypass-hook preparation) |
@@ -98,11 +98,11 @@ Eleven actions take no measurable time, but they stay in the list, so the order 
 same for every project. Three of them say in `build.log` why they do nothing:
 `rtegen.conf.gfaeos` (the global parameter `ENABLE_MM_DATA_CONSISTENCY` is `n`),
 `rtegen.conf.rips` (`ENABLE_MM_SCHEDULING` is not set) and
-`build.compile.discosafe_compile_compare` (its source list is empty). The other eight
+`build.compile.neosafe_compile_compare` (its source list is empty). The other eight
 log only the folders they create (why they have nothing to do is to verify).
 
 ##### The build graph
-`_log/bfw/buildgraph_bamf.gml` is the framework's graph export: 58 nodes (the 47 main
+`_neolog/neofw/buildgraph_neobam.gml` is the framework's graph export: 58 nodes (the 47 main
 actions and 11 **special targets**) and 341 edges, 48 dashed and 293 solid. All main actions but one have a dashed edge from the
 action before them in the list (`build.link.linkerpreproc` gets its dashed edge from
 `build.compile.libgen` instead); solid edges connect
@@ -116,7 +116,7 @@ flowchart LR
     AM["rtegen.codegen.armemmap"] -.-> EOS["data.eos"]
     EOS -.-> MV["data.msrdatavalidate"]
     MV -.-> DD["data.data"]
-    DD -.-> PV["data.pavalaospgen"]
+    DD -.-> PV["data.neoparvalospgen"]
     PV -.-> A2["data.msra2lgen"]
     EOS --> A2
     A2 -.-> DP["corepost.dsmplausibility"]
@@ -140,7 +140,7 @@ gantt
     data.eos            :e, 14:18:03, 14:20:30
     data.msrdatavalidate :crit, v, 14:20:31, 14:35:32
     data.data           :d, 14:20:32, 14:29:41
-    data.pavalaospgen   :p, 14:20:34, 14:20:51
+    data.neoparvalospgen   :p, 14:20:34, 14:20:51
     data.msra2lgen      :a, 14:20:51, 14:32:12
     corepost starts     :milestone, c, 14:35:32, 0m
 ```
@@ -154,7 +154,7 @@ in parallel is not visible in the logs (to verify).
 > [!WARNING]
 > The `Time taken` lines in `build.log` are printed when an action **ends**, and an
 > action's whole output appears as one block. Adding them up overstates the build time;
-> use `_log/swb/performanceLog.txt` for real timings.
+> use `_neolog/neobuild/performanceLog.txt` for real timings.
 
 ##### Special targets
 Eleven actions are not run by a normal build but can be started on their own, for

@@ -37,8 +37,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Calibration wake up | `01_learning/07_calibration_wake_up.md` | planned |
 
 ## In the Reference Package
-- `CalSup` (emulation drivers, dynamic memory emulation, emulation-chip driver, service-based bypass, calibration wake-up); overlay RAM and data-set flash regions in the memory layout; bypass hooks prepared in the post-build.
-- Package pages: [CalSup](../../18_Package-Atlas/12_Infrastructure/)
+- `NeoCalSup` (emulation drivers, dynamic memory emulation, emulation-chip driver, service-based bypass, calibration wake-up); overlay RAM and data-set flash regions in the memory layout; bypass hooks prepared in the post-build.
+- Package pages: [NeoCalSup](../../18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).
