@@ -5,7 +5,7 @@ kind: concept
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral }
-status: reviewed
+status: draft
 ---
 
 # Cornell Notes

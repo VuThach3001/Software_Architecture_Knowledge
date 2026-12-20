@@ -3,7 +3,7 @@ note = "make-cmake-n-02-generated-file-lists"
 [[item]]
 id = "make-cmake-q-0005"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 prompt = "A draft item: it stays off the published site."
 options = ["Yes", "No"]
 answer = 0
