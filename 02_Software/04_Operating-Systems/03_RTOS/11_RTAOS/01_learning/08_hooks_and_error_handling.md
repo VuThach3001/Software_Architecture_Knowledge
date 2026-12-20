@@ -138,7 +138,7 @@ sequenceDiagram
     EH->>K: OSErrorGetServiceId() = ActivateTask
     EH->>K: OSError_ActivateTask_TaskID() = T_10ms
     K->>EA: ErrorHook of the faulty application, if configured
-    Note over K: the activation is lost; T_10ms continues its current run
+    Note over K: the activation is lost, T_10ms continues its current run
 ```
 *The error hook learns both the service and the task, so a per-task overrun counter is possible.*
 
