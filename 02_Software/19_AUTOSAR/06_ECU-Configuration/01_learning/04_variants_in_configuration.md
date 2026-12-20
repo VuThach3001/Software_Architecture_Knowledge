@@ -2,16 +2,16 @@
 id: ar-ecu-configuration-n-04-variants-in-configuration
 title: Variants in configuration
 kind: concept
-packages: [GConf, Conf, ComVeh]
+packages: [NeoGConf, NeoConf, NeoComVeh]
 sources:
   spec:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.3.4.1, 2.3.4.3.3, 2.4.4.2, 2.4.7, 3.3.3, 3.3.4, 4.5" }
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "7.1, 7.1.6" }
   code:
-    - { package: GConf, path: "GConf/GConf_AR/gconf_sy_ar_con.arxml" }
-    - { package: GConf, path: "GConf/GConf_AR/gconf_sy_ar_val.arxml" }
-    - { package: Conf, path: "Conf/__CONFIG/config_ecucpartition_ecucvalues.arxml" }
-    - { package: ComVeh, path: "ComVeh/ComScl_NetMtrx/comscl_netmtrx_signal_mapping_ecucvalues.arxml" }
+    - { package: NeoGConf, path: "NeoGConf/NeoGConf_AR/neogconf_sy_ar_con.arxml" }
+    - { package: NeoGConf, path: "NeoGConf/NeoGConf_AR/neogconf_sy_ar_val.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecucpartition_ecucvalues.arxml" }
+    - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_NetMtrx/neocomscl_netmtrx_signal_mapping_ecucvalues.arxml" }
 status: reviewed
 ---
 
@@ -110,13 +110,13 @@ checksum stored on both sides.
   `SwSysCond`; there is no post-build variant condition, no post-build criterion and no
   module with `postBuildVariantUsed` set. Most conditions are bound at code-generation
   time (5,689), a few dozen at pre-compile and link time, 11 at system-design time.
-- The largest single user is `ComVeh/ComScl_NetMtrx/comscl_netmtrx_signal_mapping_ecucvalues.arxml`
+- The largest single user is `NeoComVeh/NeoComScl_NetMtrx/neocomscl_netmtrx_signal_mapping_ecucvalues.arxml`
   with about 3,000 variation points on the signal mapping.
-- System constants: `GConf/GConf_AR/gconf_sy_ar_con.arxml` declares 3,965 of them, and
-  `gconf_sy_ar_val.arxml` gives a value for each one in a value set with its own predefined
+- System constants: `NeoGConf/NeoGConf_AR/neogconf_sy_ar_con.arxml` declares 3,965 of them, and
+  `neogconf_sy_ar_val.arxml` gives a value for each one in a value set with its own predefined
   variant. The package holds ten value sets and ten predefined variants in all.
-- EcuC's `EcucVariationResolver` in `Conf/__CONFIG/config_ecucpartition_ecucvalues.arxml`
-  references three predefined variants (two from the ESC area, one for adjustable
+- EcuC's `EcucVariationResolver` in `NeoConf/__CONFIG/config_ecucpartition_ecucvalues.arxml`
+  references three predefined variants (two from the NeoESC area, one for adjustable
   system constants); there is no `EcucPostBuildVariants` container.
 - On the definition side 3,742 elements allow a post-build-variant value and 1,982 a
   post-build-variant multiplicity; 99 modules declare `postBuildVariantSupport = true`.

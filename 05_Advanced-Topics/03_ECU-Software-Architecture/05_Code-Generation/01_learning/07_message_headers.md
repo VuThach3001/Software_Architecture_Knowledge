@@ -7,10 +7,10 @@ sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "4.2.6, 4.2.6.4, 4.3.1.5" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/mcop", symbols: ["<module>_msg.h"] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/mcop/mcop_copy.c", symbols: ["mcop_MsgRcvOS_<task>_Proc", "mcop_MsgSndOS_<task>_Proc"] }
-    - { package: generated_intermediates, path: "_gen/swb/module/data", symbols: [mcop] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: ["OS_<task>.c"] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp", symbols: ["<module>_msg.h"] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/neomsgcp/neomsgcp_copy.c", symbols: ["neomsgcp_MsgRcvNeoTask_<task>_Proc", "neomsgcp_MsgSndNeoTask_<task>_Proc"] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/data", symbols: [neomsgcp] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: ["NeoTask_<task>.c"] }
     - { package: logs, path: "build.log", symbols: [data.data] }
 status: reviewed
 ---
@@ -24,9 +24,9 @@ status: reviewed
 - Which generator writes the 368 `_msg.h` headers, and in which build action?
 - What do the four access macros per bit message do?
 - What problem do message copies solve, and which AUTOSAR mechanism solves the same one?
-- Why are most receive and send functions in `mcop_copy.c` empty?
+- Why are most receive and send functions in `neomsgcp_copy.c` empty?
 - Where are the copy functions called from?
-- Which MCOP validation messages fill the log, and are they errors?
+- Which NEOMSGCP validation messages fill the log, and are they errors?
 
 ### Notes Section
 
@@ -62,10 +62,10 @@ its own version of this, outside the RTE.
 
 ```mermaid
 flowchart LR
-    M["Message declarations<br/>in the data descriptions"] --> DD["data.data<br/>MCOP strategies"]
+    M["Message declarations<br/>in the data descriptions"] --> DD["data.data<br/>NEOMSGCP strategies"]
     S["Schedule: which process<br/>runs in which task"] --> DD
-    DD --> MH["368 module_msg.h<br/>includes/mcop"]
-    DD --> MC["mcop_copy.c<br/>src_files/mcop"]
+    DD --> MH["368 module_msg.h<br/>includes/neomsgcp"]
+    DD --> MC["neomsgcp_copy.c<br/>src_files/neomsgcp"]
     DD --> MX["coherency and bypass<br/>description files"]
     MH --> CC["build.compile"]
     MC --> CC
@@ -81,14 +81,14 @@ flowchart LR
 ##### Who writes it
 The message code is not a stage of its own. It is a group of generation strategies inside
 `data.data` (the same run as the data code of [note 06](06_calibration_and_measurement_data_code.md)):
-`DS_MSG_H` writes the message headers in about 12 s and `ALL_MCOP_COPY_C` writes the copy
+`DS_MSG_H` writes the message headers in about 12 s and `ALL_NEOMSGCP_COPY_C` writes the copy
 file in about 12 s; further strategies write description files for bypass hooks and
-coherency checks. MCOP is the name of this message copy step (the expansion of the
+coherency checks. NEOMSGCP is the name of this message copy step (the expansion of the
 acronym is not given in the logs). The generator needs two inputs
 for it: the message declarations from the data descriptions, and the schedule (which
 process runs in which task, see [Processes and rasters](../../09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)).
 
-##### The headers: `includes/mcop/<module>_msg.h`
+##### The headers: `includes/neomsgcp/<module>_msg.h`
 368 headers, one per module that owns or reads messages. Read in own words, each header
 holds:
 
@@ -100,11 +100,11 @@ holds:
 
 About 1,040 of the compiled C files include a `_msg.h` directly, against about 380 that
 include an `Rte_…` header (99 of those are the RTE's own files): in this ECU, most data still flows as messages, not as RTE ports. The
-folder `includes/mcop` is the fifth of the include path.
+folder `includes/neomsgcp` is the fifth of the include path.
 
-##### The copies: `src_files/mcop/mcop_copy.c`
+##### The copies: `src_files/neomsgcp/neomsgcp_copy.c`
 One file of 2.8 MB, 162,114 lines. For each of 153 tasks and ISRs it defines a receive
-function (`mcop_MsgRcvOS_<task>_Proc`) and a send function (`mcop_MsgSndOS_<task>_Proc`),
+function (`neomsgcp_MsgRcvNeoTask_<task>_Proc`) and a send function (`neomsgcp_MsgSndNeoTask_<task>_Proc`),
 plus a pair for each of 24 exception and trap handlers, and it
 defines the copy variables, several of them in named RAM sections such as the
 re-initialised or environment RAM. A receive function copies messages from their global
@@ -121,7 +121,7 @@ redirected to the copy instead of the global variable is not visible in the gene
 headers (to verify).
 
 ##### Where they are called
-96 of the 99 RTE C files call copy functions: an `OS_<task>.c` calls its receive function
+96 of the 99 RTE C files call copy functions: a `NeoTask_<task>.c` calls its receive function
 near the start and its send function near the end. Both calls are runnables of the
 scheduling extension, mapped into the task like any other runnable and framed by the trace
 hooks of
@@ -131,7 +131,7 @@ This is the link between two generators: the RTE generator writes the call, the 
 stage writes the function. If the schedule changes, both must run again.
 
 > [!NOTE]
-> The generator's log `_log/swb/module/data/ice_user.log` contains 9,325 MCOP validation
+> The generator's log `_neolog/neobuild/module/data/ice_user.log` contains 9,325 NEOMSGCP validation
 > reports. The biggest groups: services defined but not used (about 3,400), messages sent
 > but never received (1,925), write accesses after the end of the copy template (1,318
 > warnings) and messages read before they are sent in the scheduling order (1,198). They
@@ -149,7 +149,7 @@ core 0.
    and two lines to the receive function of the 10 ms task.
 3. The 10 ms task body, unchanged, still calls its receive function at the start; the
    process now reads a value that stays the same for the whole task run.
-4. `build.compile` compiles `mcop_copy.c` and the process file with the new header.
+4. `build.compile` compiles `neomsgcp_copy.c` and the process file with the new header.
 
 #### 4. Elsewhere
 
@@ -157,7 +157,7 @@ core 0.
 |---|---|---|---|
 | Data item | Global message, declared in `_msg.h` | Data element on a port | Global variable |
 | Consistency | Copy in and out per task, only where needed | Implicit read/write buffers per task, or explicit with protection (SWS_RTE 4.2.6.4) | Disable interrupts or a mutex |
-| Generated where | Data stage (`mcop_copy.c`) | RTE generator (`Rte.c`, task bodies) | By hand |
+| Generated where | Data stage (`neomsgcp_copy.c`) | RTE generator (`Rte.c`, task bodies) | By hand |
 | Called where | Generated task bodies | Generated task bodies | By hand |
 
 **Related**

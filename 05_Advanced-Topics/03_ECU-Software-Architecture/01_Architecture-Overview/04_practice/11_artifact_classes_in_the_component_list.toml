@@ -8,17 +8,17 @@ part = 2
 prompt = "Which artifact class marks a BSW module description (`_BSWMD.arxml`)?"
 options = ["`TDATA`", "`TDATA-ARA`", "`TDATA-ARB`", "`CONFRULES`"]
 answer = 2
-explanation = "`-ARB` marks AUTOSAR basic software, `-ARA` AUTOSAR application (SWCD); plain `TDATA` is the legacy `_pavast.xml`."
+explanation = "`-ARB` marks AUTOSAR basic software, `-ARA` AUTOSAR application (SWCD); plain `TDATA` is the legacy `_neoparvar.xml`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0085"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What does an `XDIDATA` artifact such as `crcsv_mon_xdidata.xml` contain?"
+prompt = "What does a `NEOSPECDATA` artifact such as `neocrcsv_mon_neospecdata.xml` contain?"
 options = ["Calibration values of the function", "Fault checks declared for fault management", "A model-check result of the ASCET model", "Linker settings for the function's sections"]
 answer = 1
-explanation = "`XDIDATA` declares fault checks (with their properties) for fault management; `XDIDOC` documents them."
+explanation = "`NEOSPECDATA` declares fault checks (with their properties) for fault management; `NEOSPECDOC` documents them."
 
 [[item]]
 id = "ecu-architecture-overview-q-0086"
@@ -46,7 +46,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Five artifact families with their main classes"
-back = "Code: `SWSRC`, `SWHDR` · descriptions: `TDATA`, `TDATA-ARA`, `TDATA-ARB`, `TDATA-EOC` · configuration and generators: `CONFDATA`, `CONFRULES`, `JAVA`, `CONFGEN`, `CONFTPL*`, `BAMF` · documentation and diagnosis: `SPEC`, `XDIDATA`, `XDIDOC`, `MDLCHKRES` · tools: `TOOL*`, `MW*`."
+back = "Code: `SWSRC`, `SWHDR` · descriptions: `TDATA`, `TDATA-ARA`, `TDATA-ARB`, `TDATA-EOC` · configuration and generators: `CONFDATA`, `CONFRULES`, `JAVA`, `CONFGEN`, `CONFTPL*`, `NEOBAM` · documentation and diagnosis: `SPEC`, `NEOSPECDATA`, `NEOSPECDOC`, `MDLCHKRES` · tools: `TOOL*`, `MW*`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0089"
@@ -54,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Generator-related artifact classes and their files"
-back = "`JAVA` `.java` + `CONFTPL`/`FREEMTPL` `.ftl` (Java/FreeMarker) · `CONFGEN` `.xpt`, `CONFLIB` `.ext`, `CONFWF` `.oaw`/`.mwe`, `CONFCHK` `.chk` (Xpand family) · `CONFPATH` `.javapath` · `BAMF` build action manifest."
+back = "`JAVA` `.java` + `CONFTPL`/`FREEMTPL` `.ftl` (Java/FreeMarker) · `CONFGEN` `.xpt`, `CONFLIB` `.ext`, `CONFWF` `.oaw`/`.mwe`, `CONFCHK` `.chk` (Xpand family) · `CONFPATH` `.javapath` · `NEOBAM` build action manifest."
 
 [[item]]
 id = "ecu-architecture-overview-q-0090"
@@ -69,16 +69,16 @@ id = "ecu-architecture-overview-q-0091"
 type = "written"
 status = "reviewed"
 part = 3
-prompt = "From the artifact classes of `CrCsV_Mon` alone, what can you conclude about the function, and why?"
+prompt = "From the artifact classes of `NeoCrCsV_Mon` alone, what can you conclude about the function, and why?"
 model_answer = """
 It is model-generated application code: it has an _ascet_confdata CONFDATA and a model-check result (MDLCHKRES in a
-SWLOG). It has variables and calibration parameters, because it carries a TDATA _pavast.xml. It reports to fault
-management, because its SPEC contains XDIDATA and XDIDOC. It has one SWSRC and no SWHDR, so it relies on generated and
+SWLOG). It has variables and calibration parameters, because it carries a TDATA _neoparvar.xml. It reports to fault
+management, because its SPEC contains NEOSPECDATA and NEOSPECDOC. It has one SWSRC and no SWHDR, so it relies on generated and
 service headers rather than its own.
 """
 rubric = [
   "Model-generated (ascet confdata, model-check result)",
   "Variables and calibration from TDATA",
-  "Fault checks from XDIDATA",
+  "Fault checks from NEOSPECDATA",
   "No own header",
 ]

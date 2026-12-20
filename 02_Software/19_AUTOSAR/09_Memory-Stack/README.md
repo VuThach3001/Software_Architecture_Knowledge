@@ -45,7 +45,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 05 | Flash driver | `01_learning/05_flash_driver.md` | planned |
 
 ## In the Reference Package
-- `Mem` (NvM, MemIf, `rba_FeeFs*`, `rba_Fls*`).
+- `Mem` (NvM, MemIf, `neo_FeeFs*`, `neo_Fls*`).
 - Package pages: [Mem](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack/)
 
 ## Practice

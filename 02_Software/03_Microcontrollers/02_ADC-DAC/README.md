@@ -36,8 +36,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - `Mcal/Adc`: static driver code plus a Java generator with FreeMarker templates (`Adc_Cfg_h.ftl`, `Adc_PBcfg_c.ftl`).
-- IO signal services in `IoSrv` turn raw results into signals.
-- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [IoSrv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/)
+- IO signal services in `NeoIoSrv` turn raw results into signals.
+- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [NeoIoSrv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

@@ -29,8 +29,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Virtual ECU and virtual BSW | `01_learning/02_virtual_ecu_and_virtual_bsw.md` | planned |
 
 ## In the Reference Package
-- `vBSW` provides virtual BSW stubs (`vCan`, `vOS`, `vAdc` and others), `VecuSup` virtual-ECU support and `SIL_Tools` the scripts; a separate SIL toolchain builds it.
-- Package pages: [vBSW](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/), [VecuSup](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/), [SIL_Tools](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/)
+- `NeoVBsw` provides virtual BSW stubs (`vCan`, `vOS`, `vAdc` and others), `NeoVecuSup` virtual-ECU support and `NeoSIL_Tools` the scripts; a separate SIL toolchain builds it.
+- Package pages: [NeoVBsw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/), [NeoVecuSup](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/), [NeoSIL_Tools](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

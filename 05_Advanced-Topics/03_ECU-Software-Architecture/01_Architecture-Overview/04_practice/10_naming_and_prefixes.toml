@@ -15,18 +15,18 @@ id = "ecu-architecture-overview-q-0077"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "In which package are all 31 `rbf_` module folders?"
-options = ["`Mem`", "`BswLib`", "`SftyHw`", "`Mcal`"]
+prompt = "In which package are all 31 `neof_` module folders?"
+options = ["`Mem`", "`NeoBswLib`", "`NeoSftyHw`", "`Mcal`"]
 answer = 2
-explanation = "The `rbf_` prefix appears only on the hardware-safety function modules in `SftyHw`."
+explanation = "The `neof_` prefix appears only on the hardware-safety function modules in `NeoSftyHw`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0078"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What is the C file name of the legacy function component `EGRClgLP_Mon`?"
-options = ["`EGRClgLP_Mon.c`", "`egrclglp_mon.c`", "`EGRCLGLP_MON.c`", "`rba_EGRClgLP_Mon.c`"]
+prompt = "What is the C file name of the legacy function component `NeoEGRClgLP_Mon`?"
+options = ["`NeoEGRClgLP_Mon.c`", "`neoegrclglp_mon.c`", "`NEOEGRCLGLP_MON.c`", "`neo_NeoEGRClgLP_Mon.c`"]
 answer = 1
 explanation = "Legacy application files are lower-case versions of the function name; BSW files keep the prefix case."
 
@@ -35,7 +35,7 @@ id = "ecu-architecture-overview-q-0079"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Of 2,152 module- or function-level folders inside package folders, 156 start with `rba_`, 31 with `rbf_` and 1 with `rbm_`. How many carry one of the three vendor prefixes?"
+prompt = "Of 2,152 module- or function-level folders inside package folders, 156 start with `neo_`, 31 with `neof_` and 1 with `neom_`. How many carry one of the three vendor prefixes?"
 answer = 188
 answer_unit = "folders"
 abs_tolerance = 0
@@ -46,7 +46,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Vendor prefixes in the basic software"
-back = "`rba_` supplier BSW modules and AUTOSAR add-ons (about 150 module folders, e.g. `rba_MemLib`, `rba_OsArSchedExtn`) · `rbf_` hardware-safety functions in `SftyHw` (31) · `rbm_` one module, `BswLib/rbm_RstExtn`."
+back = "`neo_` supplier BSW modules and AUTOSAR add-ons (about 150 module folders, e.g. `neo_MemLib`, `neo_OsArSchedExtn`) · `neof_` hardware-safety functions in `NeoSftyHw` (31) · `neom_` one module, `NeoBswLib/neom_RstExtn`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0081"
@@ -69,15 +69,15 @@ id = "ecu-architecture-overview-q-0083"
 type = "written"
 status = "reviewed"
 part = 3
-prompt = "Decode `Mem/rba_MemLib/rba_MemLib_Cfg_SchM.h_tpl`: package, owner, module, role and what the project does with it."
+prompt = "Decode `Mem/neo_MemLib/neo_MemLib_Cfg_SchM.h_tpl`: package, owner, module, role and what the project does with it."
 model_answer = """
-Package Mem (memory stack). The rba_ prefix marks a supplier BSW module, rba_MemLib (a shared memory library).
+Package Mem (memory stack). The neo_ prefix marks a supplier BSW module, neo_MemLib (a shared memory library).
 _Cfg_SchM.h is the configuration header that protects the module's exclusive areas; the _tpl suffix marks it as a
-template. The project copies it to Conf/Mem/rba_MemLib/rba_MemLib_Cfg_SchM.h and fills in the protection mechanism.
+template. The project copies it to NeoConf/Mem/neo_MemLib/neo_MemLib_Cfg_SchM.h and fills in the protection mechanism.
 """
 rubric = [
   "Package Mem",
-  "rba_ = supplier module",
+  "neo_ = supplier module",
   "_Cfg_SchM = exclusive-area configuration",
-  "_tpl = template copied into Conf",
+  "_tpl = template copied into NeoConf",
 ]

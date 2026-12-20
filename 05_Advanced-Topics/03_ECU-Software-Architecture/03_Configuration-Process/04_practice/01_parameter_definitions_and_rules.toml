@@ -6,9 +6,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where does the reference package keep the parameter definition of a BSW module such as NvM?"
-options = ["In the module folder, as `NvM_EcucParamDef_confrules.arxml`", "In `Conf/Mem/NvM`, next to the project values", "In `_out`, written by the NvM generator", "In `.accessors/ecucvalues/NvM.java`"]
+options = ["In the module folder, as `NvM_EcucParamDef_confrules.arxml`", "In `NeoConf/Mem/NvM`, next to the project values", "In `_neoout`, written by the NvM generator", "In `.accessors/ecucvalues/NvM.java`"]
 answer = 0
-explanation = "Each module ships its definition next to its sources (187 BSW files with exactly this name pattern). `Conf` holds values, `_out` generated output, `.accessors` the typed Java view of the values."
+explanation = "Each module ships its definition next to its sources (187 BSW files with exactly this name pattern). `NeoConf` holds values, `_neoout` generated output, `.accessors` the typed Java view of the values."
 
 [[item]]
 id = "ecu-configuration-process-q-0002"

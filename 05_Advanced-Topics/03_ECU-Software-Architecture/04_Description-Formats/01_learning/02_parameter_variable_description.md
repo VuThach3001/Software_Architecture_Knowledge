@@ -2,18 +2,18 @@
 id: ecu-description-formats-n-02-parameter-variable-description
 title: Parameter variable description
 kind: concept
-packages: [AirMod, CmbEst, configuration_output, generated_intermediates, logs]
+packages: [NeoAirMod, NeoCmbEst, configuration_output, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "5.4.1, 5.5.1, 5.5.2, 5.5.3, 5.5.5" }
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "4.5" }
   code:
-    - { package: AirMod, path: "AirMod/CrCsV_Mon" }
-    - { package: CmbEst, path: "CmbEst/CmbPMdl_InjChartc" }
-    - { package: configuration_output, path: "_out" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/data" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/data" }
-    - { package: logs, path: "_log/swb/performanceLog.txt" }
+    - { package: NeoAirMod, path: "NeoAirMod/NeoCrCsV_Mon" }
+    - { package: NeoCmbEst, path: "NeoCmbEst/NeoCmbPMdl_InjChartc" }
+    - { package: configuration_output, path: "_neoout" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/data" }
+    - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
 status: reviewed
 ---
 
@@ -22,12 +22,12 @@ status: reviewed
 ## Topic: Parameter variable description
 
 ### Cue Column
-- What does a `*_pavast.xml` file describe, and in which XML dialect is it written?
+- What does a `*_neoparvar.xml` file describe, and in which XML dialect is it written?
 - Which elements carry a measurement variable, a calibration parameter and a system constant?
 - What do `SW-DATA-DEF-PROPS` say about a data object, and which AUTOSAR class inherited them?
 - Which four data-stage actions read the descriptions, and what do they write?
 - Why is the validation of these files the longest action of the software build?
-- What are the generated `*_pavast.xml` and `*_pavala.xml` files in `_out`?
+- What are the generated `*_neoparvar.xml` and `*_neoparval.xml` files in `_neoout`?
 
 ### Notes Section
 
@@ -52,8 +52,8 @@ appears in the A2L ([note 05](05_a2l.md)); the general side is in
 
 ```mermaid
 flowchart LR
-    PV["*_pavast.xml<br/>1,555 files in 98 packages"] --> EOS["data.eos<br/>load all descriptions"]
-    AUTO["_out/*_pavast.xml<br/>525 generated"] --> EOS
+    PV["*_neoparvar.xml<br/>1,555 files in 98 packages"] --> EOS["data.eos<br/>load all descriptions"]
+    AUTO["_neoout/*_neoparvar.xml<br/>525 generated"] --> EOS
     EOS --> VAL["data.msrdatavalidate<br/>15 min, critical path"]
     EOS --> DD["data.data<br/>data code"]
     EOS --> A2["data.msra2lgen<br/>A2L parts"]
@@ -64,14 +64,14 @@ flowchart LR
 *One loader, then three consumers that run side by side: validation, C generation and A2L generation. The validation, not the generation, decides when the next stage may start.*
 
 ##### The files
-The workspace holds **1,555 `*_pavast.xml`** files spread over 98 packages, one or more per
+The workspace holds **1,555 `*_neoparvar.xml`** files spread over 98 packages, one or more per
 component. Each declares the MSR-SW DTD version 2.2.2 with a vendor extension; the root is
 `MSRSW`. Around them sit 65 `*_confrules.xml` files (rules and templates for descriptions, for
-example `CmbEst/CmbPMdl_InjChartc/…_pavast_tpl_confrules.xml`), 234 `.xt` templates of
-descriptions, and the configuration process's own output: **525 `*_pavast.xml` in `_out`** (462
-named `_auto_pavast`), descriptions of the data that generated modules own. Next to them sit 535
-`*_pavala.xml` files: lists of configuration items, not data descriptions, which a separate data
-step (`data.pavalaospgen`) reads.
+example `NeoCmbEst/NeoCmbPMdl_InjChartc/…_neoparvar_tpl_confrules.xml`), 234 `.xt` templates of
+descriptions, and the configuration process's own output: **525 `*_neoparvar.xml` in `_neoout`** (462
+named `_auto_neoparvar`), descriptions of the data that generated modules own. Next to them sit 535
+`*_neoparval.xml` files: lists of configuration items, not data descriptions, which a separate data
+step (`data.neoparvalospgen`) reads.
 
 ##### What is inside
 Counting element occurrences over all 1,555 package files (comments ignored):
@@ -96,7 +96,7 @@ others and which it only uses.
 
 Every data object has its `SW-DATA-DEF-PROPS`: references to a base type, compu method, data
 constraint, unit, addressing method, code syntax and — for curves and maps — axis descriptions;
-plus a calibration-access flag. A sample file such as `AirMod/CrCsV_Mon/crcsv_mon_pavast.xml`
+plus a calibration-access flag. A sample file such as `NeoAirMod/NeoCrCsV_Mon/neocrcsv_mon_neoparvar.xml`
 (about 200 KB) shows the pattern: about 150 data-definition blocks, most with base type,
 compu method and data constraint.
 
@@ -107,17 +107,17 @@ In the software build the data stage reads them
 ([build stages](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md)):
 
 1. `data.eos` (2.5 min) loads the descriptions into one model: 1,396 of the package files (the
-   other 159 are not on this build's list) and the 525 generated ones in `_out`.
+   other 159 are not on this build's list) and the 525 generated ones in `_neoout`.
 2. `data.msrdatavalidate` (15 min) checks references, types and limits — the critical path of
    the build.
 3. `data.data` (9 min) writes one `<component>_dat.h` per component (**1,775** headers in
-   `_gen/swb/filegroup/includes/data`) and one merged data C file (`_merged_dat.c`, about
+   `_neogen/neobuild/filegroup/includes/data`) and one merged data C file (`_merged_dat.c`, about
    535,000 lines, 22 MB) with the definitions and initial values of the calibration data.
 4. `data.msra2lgen` (11 min) writes the A2L parts that `asap2` later merges.
 
 > [!TIP]
 > When a calibration parameter is missing from the A2L, look first in the component's
-> `*_pavast.xml` for its `SW-SYSCOND`: a condition that is false for this variant most likely
+> `*_neoparvar.xml` for its `SW-SYSCOND`: a condition that is false for this variant most likely
 > removes the parameter from the data code *and* from the A2L (to verify on one case).
 
 #### 3. Worked Example

@@ -2,18 +2,18 @@
 id: ecu-description-formats-n-04-system-constants-and-conditions
 title: System constants and conditions
 kind: concept
-packages: [ESC, DELib, FieDataMngt, AirMod, generated_intermediates]
+packages: [NeoESC, NeoDELib, NeoFieDataMngt, NeoAirMod, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "7.6.4, 7.6.5, 7.6.7, 7.7.3" }
     - { release: R19-11, document: TPS_ECUConfiguration, section: "3.3.4" }
     - { release: R19-11, document: TPS_FeatureModelExchangeFormat }
   code:
-    - { package: ESC, path: "ESC/__ESC/ESC_SwSystemconsts.arxml" }
-    - { package: ESC, path: "ESC/__ESC/ESC_PredefinedVariants.arxml" }
-    - { package: DELib, path: "DELib/__DASwCpt/daswcpt_systemconstantvalueset.arxml" }
-    - { package: FieDataMngt, path: "FieDataMngt/__FieDataMngt" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/data" }
+    - { package: NeoESC, path: "NeoESC/__NeoESC/NeoESC_SwSystemconsts.arxml" }
+    - { package: NeoESC, path: "NeoESC/__NeoESC/NeoESC_PredefinedVariants.arxml" }
+    - { package: NeoDELib, path: "NeoDELib/__NeoDASwCpt/neodaswcpt_systemconstantvalueset.arxml" }
+    - { package: NeoFieDataMngt, path: "NeoFieDataMngt/__NeoFieDataMngt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
 status: reviewed
 ---
 
@@ -62,15 +62,15 @@ or post-build (GST 7.6.4 and 7.6.5). Values come in **value sets**, grouped into
 #### 2. In the Reference Package
 
 ##### Two worlds, one idea
-| | AUTOSAR side (ARXML) | MSR side (`*_pavast.xml`, `*_confdata.xml`) |
+| | AUTOSAR side (ARXML) | MSR side (`*_neoparvar.xml`, `*_confdata.xml`) |
 |---|---|---|
-| Declarations | `SW-SYSTEMCONST` in 6 files (`*_SwSystemconsts.arxml` and similar) | 49,746 declarations in pavast files |
+| Declarations | `SW-SYSTEMCONST` in 6 files (`*_SwSystemconsts.arxml` and similar) | 49,746 declarations in neoparvar files |
 | Values | 10 `SW-SYSTEMCONSTANT-VALUE-SET`s and 10 `PREDEFINED-VARIANT`s, each kind in 8 files | values given in the declarations: 20,854 coded and 7,719 physical value entries |
-| Conditions | 6,805 variation points in 219 package files | 128,764 `SW-SYSCOND` in pavast, 27,456 in confdata |
+| Conditions | 6,805 variation points in 219 package files | 128,764 `SW-SYSCOND` in neoparvar, 27,456 in confdata |
 
-An example of the AUTOSAR side: `ESC/__ESC/ESC_SwSystemconsts.arxml` declares 39 constants with
-long names and data properties; `ESC/__ESC/ESC_PredefinedVariants.arxml` assigns 34 values in
-one value set. `DELib/__DASwCpt` and `FieDataMngt/__FieDataMngt` follow the same pattern. The
+An example of the AUTOSAR side: `NeoESC/__NeoESC/NeoESC_SwSystemconsts.arxml` declares 39 constants with
+long names and data properties; `NeoESC/__NeoESC/NeoESC_PredefinedVariants.arxml` assigns 34 values in
+one value set. `NeoDELib/__NeoDASwCpt` and `NeoFieDataMngt/__NeoFieDataMngt` follow the same pattern. The
 `__<Package>` folder seems to be each package's place for package-wide descriptions.
 
 ##### Binding times in use
@@ -85,7 +85,7 @@ flowchart LR
 *Binding times of the `SW-SYSCOND` conditions in the package's ARXML, earliest to latest. Almost everything is decided by the generators; nothing is left for post-build.*
 
 ##### What conditions guard
-In the pavast files, conditions sit almost always on **references**, not on declarations:
+In the neoparvar files, conditions sit almost always on **references**, not on declarations:
 on variable references (46,003), on accessed variables (44,468), service references (14,278),
 calibration-parameter references (7,431) and system-constant references (5,493). So a
 component's interface changes with the variant: it reads a signal only if a sensor exists,

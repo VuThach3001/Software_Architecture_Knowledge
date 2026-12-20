@@ -17,7 +17,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where do cores 1 to 5 wait right before calling `EcuM_Init`?"
-options = ["`rba_Main_SyncAllCores`", "`rba_MemLay_RamInitSync`", "`Os_StartCoreGate`", "`EcuM_Synch_Point_01`"]
+options = ["`neo_Main_SyncAllCores`", "`neo_MemLay_RamInitSync`", "`Os_StartCoreGate`", "`EcuM_Synch_Point_01`"]
 answer = 2
 explanation = "`Os_StartCoreGate` is `Os_AwaitStartup`: core 0 passes at once, the others wait until the master's `StartCore` (inside `EcuM_Init`) releases them. The two barriers are the reset-info and RAM-init syncs; EcuM_Synch_Point_01 comes later inside DriverInitOne."
 
@@ -26,7 +26,7 @@ id = "ecu-startup-and-shutdown-q-0019"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Why must the master core run `rba_Reset_Init` before the first barrier?"
+prompt = "Why must the master core run `neo_Reset_Init` before the first barrier?"
 options = ["StartOS reads the reset reason to pick the app mode", "The watchdog driver needs it before its first service", "The jump table is stored inside the reset data area", "The other cores need the reset information for their RAM init"]
 answer = 3
 explanation = "RAM init by reset type reads the reset information; all cores must see it, so it must exist before they continue."
@@ -46,7 +46,7 @@ id = "ecu-startup-and-shutdown-q-0021"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Explain how `rba_Main_SyncAllCores` synchronises the cores and why it uses two variables."
+prompt = "Explain how `neo_Main_SyncAllCores` synchronises the cores and why it uses two variables."
 model_answer = """
 A 64-bit word holds one byte per core. Each core first sets the word to zero, writes 1 into its own byte, waits 16
 no-ops to keep bus load low and rereads the word; it writes its byte again if a later core's zeroing wiped it, until
@@ -61,8 +61,8 @@ id = "ecu-startup-and-shutdown-q-0022"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Two barriers and one gate in `rba_Main_Core<n>`"
-back = "1. `rba_Main_SyncAllCores` (reset info ready). 2. `rba_MemLay_RamInitSync` (all RAM initialised). Then `Os_StartCoreGate`: core 0 passes, cores 1 to 5 wait until the master's `StartCore` releases them."
+prompt = "Two barriers and one gate in `neo_Main_Core<n>`"
+back = "1. `neo_Main_SyncAllCores` (reset info ready). 2. `neo_MemLay_RamInitSync` (all RAM initialised). Then `Os_StartCoreGate`: core 0 passes, cores 1 to 5 wait until the master's `StartCore` releases them."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0023"

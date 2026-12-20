@@ -15,7 +15,7 @@ id = "ecu-os-and-scheduling-q-0114"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "In the task list, what does the schedule value `OS_RES_COOP_ASW0` for `OS_0Q1_100ms_Task` mean?"
+prompt = "In the task list, what does the schedule value `NeoRes_COOP_ASW0` for `NeoTask_C0_Q1_100ms` mean?"
 options = ["It is scheduled by a schedule table named ASW0", "It shares an internal resource with slow core-0 tasks", "It runs on core 0 only during a cooperative mode", "It is non-preemptive towards every other task"]
 answer = 1
 explanation = "Tasks holding the same internal resource do not preempt each other; higher-priority tasks outside the group still do."
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Three scheduling reports per build"
-back = "`_out/rba_OsArSchedExtn_Report.html`, `_out/rba_OsArSchedExtn_TISched_Reduced.txt`, `_out/rba_OsMeasmt_report.txt` (monitored tasks and ISRs)."
+back = "`_neoout/neo_OsArSchedExtn_Report.html`, `_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`, `_neoout/neo_OsMeasmt_report.txt` (monitored tasks and ISRs)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0120"

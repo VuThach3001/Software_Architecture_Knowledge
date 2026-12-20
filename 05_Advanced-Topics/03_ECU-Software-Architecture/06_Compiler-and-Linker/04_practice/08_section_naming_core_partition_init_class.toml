@@ -5,7 +5,7 @@ id = "ecu-compiler-and-linker-q-0057"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "In `.bss.CLSTR00_RAM_OSAPP_0_Q_1_BSS_DATA_SWRESET`, what does `SWRESET` say?"
+prompt = "In `.bss.CLSTR00_RAM_NEOAPP_0_Q_1_BSS_DATA_SWRESET`, what does `SWRESET` say?"
 options = ["The section is cleared after every reset", "The section survives software resets", "The section belongs to the software-reset handler", "The section is only used before the OS starts"]
 answer = 0
 explanation = "`SWRESET` is the init class cleared on every reset, software resets included; `TRAPRST` and `PORST` survive more."
@@ -25,17 +25,17 @@ id = "ecu-compiler-and-linker-q-0059"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What does `OSAPP_4_A_1` in a section name identify?"
+prompt = "What does `NEOAPP_4_A_1` in a section name identify?"
 options = ["The safety OS-Application of core 4", "The fourth QM application of all cores", "Alignment 4 in address space A", "The fourth flash block of core 1"]
 answer = 0
-explanation = "Partition names follow `OsApp_<core>_<Q|C|A>_1`; on cores 4 and 5 the safety partition uses the letter A."
+explanation = "Partition names follow `NeoApp_<core>_<Q|C|A>_1`; on cores 4 and 5 the safety partition uses the letter A."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0060"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Six cores each have one QM and one safety OS-Application. How many partition names `OSAPP_<core>_<letter>_1` can appear in section names?"
+prompt = "Six cores each have one QM and one safety OS-Application. How many partition names `NEOAPP_<core>_<letter>_1` can appear in section names?"
 answer = 12
 answer_unit = "partitions"
 abs_tolerance = 0
@@ -45,11 +45,11 @@ id = "ecu-compiler-and-linker-q-0061"
 type = "written"
 status = "reviewed"
 part = 3
-prompt = "`rba_Main_SyncCoreA_u64` is declared in a MemMap block for `SYSRAM0` but ends up in `SYSRAM1`. Explain how, and how you would find this out."
+prompt = "`neo_Main_SyncCoreA_u64` is declared in a MemMap block for `SYSRAM0` but ends up in `SYSRAM1`. Explain how, and how you would find this out."
 model_answer = """
-The compiler puts it in `.bss.SYSRAM0_SWRESET.a8..rba_Main_SyncCoreA_u64` as its MemMap header asks. In the
+The compiler puts it in `.bss.SYSRAM0_SWRESET.a8..neo_Main_SyncCoreA_u64` as its MemMap header asks. In the
 relocatable link a FIX placement list names exactly this object and moves it into the group
-`.bss.SWRESET.SYSRAM1_OSAPP_1_Q_1_BSS_DATA.FIX`; the absolute link places that group in region SYSRAM1. The
+`.bss.SWRESET.SYSRAM1_NEOAPP_1_Q_1_BSS_DATA.FIX`; the absolute link places that group in region SYSRAM1. The
 relocatable map's module summary shows the input section and the group side by side; the absolute map's symbol
 list shows the group, the region and the address.
 """

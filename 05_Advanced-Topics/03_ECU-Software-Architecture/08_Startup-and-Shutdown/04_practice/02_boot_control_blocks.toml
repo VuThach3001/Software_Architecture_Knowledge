@@ -5,7 +5,7 @@ id = "ecu-startup-and-shutdown-q-0009"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What does the `BootCtrl/rba_BootCtrl` package ship for the boot code itself?"
+prompt = "What does the `NeoBootCtrl/neo_BootCtrl` package ship for the boot code itself?"
 options = ["C sources compiled with the application", "Prebuilt hex templates per device", "An assembler startup file", "A linker script only"]
 answer = 1
 explanation = "The package has no C files: Java generators copy `*.hxt` templates for the selected device and generate the configuration hex."
@@ -25,10 +25,10 @@ id = "ecu-startup-and-shutdown-q-0011"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which generator reads `rba_BootCtrl_ResetsHw.json`, `…ResetsSb.json` and `…ResetsTraps.json`?"
-options = ["The OS generator", "The EcuM generator", "The memory-layout generator", "The `rba_Reset` generator"]
+prompt = "Which generator reads `neo_BootCtrl_ResetsHw.json`, `…ResetsSb.json` and `…ResetsTraps.json`?"
+options = ["The OS generator", "The EcuM generator", "The memory-layout generator", "The `neo_Reset` generator"]
 answer = 3
-explanation = "`RbaResetHWResets` and `RbaResetSBResets` read the lists so boot stage and application share reset ids."
+explanation = "`NeoResetHWResets` and `NeoResetSBResets` read the lists so boot stage and application share reset ids."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0012"

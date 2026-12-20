@@ -30,8 +30,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 05 | Timing model export | `01_learning/05_timing_model_export.md` | planned |
 
 ## In the Reference Package
-- `vBSW`, `VecuSup`, `SIL_Tools`, `_ci`; a timing model (Amalthea format) is exported from the ELF.
-- Package pages: [vBSW](../18_Package-Atlas/20_Simulation-Support/), [VecuSup](../18_Package-Atlas/20_Simulation-Support/), [SIL_Tools](../18_Package-Atlas/20_Simulation-Support/)
+- `NeoVBsw`, `NeoVecuSup`, `NeoSIL_Tools`, `_ci`; a timing model (Amalthea format) is exported from the ELF.
+- Package pages: [NeoVBsw](../18_Package-Atlas/20_Simulation-Support/), [NeoVecuSup](../18_Package-Atlas/20_Simulation-Support/), [NeoSIL_Tools](../18_Package-Atlas/20_Simulation-Support/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

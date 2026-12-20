@@ -2,17 +2,17 @@
 id: ecu-compiler-and-linker-n-01-compiler-suite-and-target-options
 title: Compiler suite and target options
 kind: tool
-packages: [TOOLCONF, EbOs, generated_intermediates, logs]
+packages: [NeoTOOLCONF, NeoOs, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1, 7.1.1" }
     - { release: R19-11, document: TR_Methodology, section: "2.7.8" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/opt/_prj_c_compilegroup.opt" }
-    - { package: logs, path: "_log/swb/module/build/build_cmds.log" }
-    - { package: logs, path: "_log/swb/tool_vers.log" }
-    - { package: EbOs, path: "EbOs/Os" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/opt/_prj_c_compilegroup.opt" }
+    - { package: logs, path: "_neolog/neobuild/module/build/build_cmds.log" }
+    - { package: logs, path: "_neolog/neobuild/tool_vers.log" }
+    - { package: NeoOs, path: "NeoOs/Os" }
 status: reviewed
 ---
 
@@ -71,11 +71,11 @@ flowchart TB
         GVARED["gvared<br/>reference editor"]
         GSREC["gsrec<br/>hex converter"]
     end
-    CSAL["Compiler-abstraction tool"] --> CCARM
-    CSAL --> AX
-    CSAL --> GVARED
-    CSAL --> GSREC
-    CSAL --> OBJC["GNU objcopy<br/>(MinGW GCC 10.4)"]
+    NEOCOMPABS["Compiler-abstraction tool"] --> CCARM
+    NEOCOMPABS --> AX
+    NEOCOMPABS --> GVARED
+    NEOCOMPABS --> GSREC
+    NEOCOMPABS --> OBJC["GNU objcopy<br/>(MinGW GCC 10.4)"]
     RTAOS["RTA-OS build<br/>(corepost)"] --> LIB[("RTAOS.a")]
 ```
 *Who calls which program: almost everything goes through the compiler-abstraction tool; only the OS kernel library is built by the OS tooling itself.*
@@ -84,7 +84,7 @@ flowchart TB
 The compiler is Green Hills for Arm, a 2023.1 release (the map file's header names patch
 level 2023.1.4), installed as a pinned tool folder `c:/toolbase/greenhills_arm/<version>`
 (pinning: [Project tool pinning](../../02_Workspace-and-Build-Pipeline/01_learning/07_project_tool_pinning.md)).
-`_log/swb/module/build/build_cmds.log` shows which of its programs the build calls:
+`_neolog/neobuild/module/build/build_cmds.log` shows which of its programs the build calls:
 
 | Program | Role in the build | Seen in |
 |---|---|---|
@@ -127,8 +127,8 @@ of this build contains no such switch, so here the key has no effect.
   compiled by `ccarm` through the compiler-abstraction tool in three compile groups
   ([note 03](03_compile_groups_and_flag_authorisation.md)).
 - **The OS kernel**: in the `corepost` stage the RTA-OS generator writes 109 C files to
-  `_gen/swb/filegroup/src_files/corepost` and builds them itself into
-  `_gen/swb/module/corepost/libs/RTAOS.a` (1.6 MB, with a signature file next to it). The
+  `_neogen/neobuild/filegroup/src_files/corepost` and builds them itself into
+  `_neogen/neobuild/module/corepost/libs/RTAOS.a` (1.6 MB, with a signature file next to it). The
   build only takes that archive and trims it ([note 05](05_assemble_compile_archive.md)).
   Which options the OS build uses is not visible in the compile logs (to verify in the OS
   build's own log).

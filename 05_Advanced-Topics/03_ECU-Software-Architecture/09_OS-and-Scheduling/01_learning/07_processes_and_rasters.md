@@ -2,15 +2,15 @@
 id: ecu-os-and-scheduling-n-07-processes-and-rasters
 title: "Processes and rasters: how periodic work is laid out"
 kind: concept
-packages: [EbOs, Conf, Rte]
+packages: [NeoOs, NeoConf, Rte]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.1, 7.3, 10.2.23, 10.2.26" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.6, 4.2.2.8" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OS_Drv_Timetable, OsScheduleTableExpiryPoint] }
-    - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c", symbols: [rba_OsShell_ActivateLongPeriodTasks] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [NeoTable_Drv, OsScheduleTableExpiryPoint] }
+    - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c", symbols: [neo_OsShell_ActivateLongPeriodTasks] }
 status: reviewed
 ---
 
@@ -41,8 +41,8 @@ fixed period — its **raster**. Because many processes share one task, the OS n
 
 ```mermaid
 flowchart LR
-    ST["OS_Drv_Timetable: 10 ms, 12 expiry points"] -->|"ActivateTask"| R1["1, 2, 2.5, 5, 10 ms tasks"]
-    R1 -->|"10 ms task runs a counter"| LP["rba_OsShell_ActivateLongPeriodTasks"]
+    ST["NeoTable_Drv: 10 ms, 12 expiry points"] -->|"ActivateTask"| R1["1, 2, 2.5, 5, 10 ms tasks"]
+    R1 -->|"10 ms task runs a counter"| LP["neo_OsShell_ActivateLongPeriodTasks"]
     LP -->|"ActivateTask"| R2["20, 50, 100, 200, 1000 ms tasks on core 0"]
     R2 -->|"process at the end"| R3["20, 100, 1000 ms tasks on core 5"]
     R1 --> P["processes in schedule order"]
@@ -65,7 +65,7 @@ uses both worlds side by side; note 10 shows how they meet in one task body.
 #### 2. In the Reference Package
 
 ##### The schedule table carries rasters up to 10 ms
-`OS_Drv_Timetable` lasts 10 ms (10,000,000 ticks of the 1 ns `SystemTimer`), repeats,
+`NeoTable_Drv` lasts 10 ms (10,000,000 ticks of the 1 ns `SystemTimer`), repeats,
 and has twelve expiry points. Every millisecond point activates the 1 ms tasks; even
 points add the 2 ms tasks; 0, 2.5, 5 and 7.5 ms carry the 2.5 ms task; 0 and 5 ms
 carry the 5 ms tasks; and the 10 ms tasks are **spread** across the cycle:
@@ -81,25 +81,25 @@ carry the 5 ms tasks; and the 10 ms tasks are **spread** across the cycle:
 
 Spreading keeps the peak load low and puts the infrastructure work (communication,
 diagnostics) in slots where the fast rasters have finished. In total the table makes
-58 activations per cycle. Two smaller tables exist: `OS_CalWup_Timetable` (five points,
-six activations, calibration wake-up) and `OS_Shutdown_Timetable` (one point, one
+58 activations per cycle. Two smaller tables exist: `NeoTable_CalWup` (five points,
+six activations, calibration wake-up) and `NeoTable_Shutdown` (one point, one
 activation); all three together make 65.
 
 ##### Slow rasters come from a counter
-Rasters of 20 ms and above are not in any table. Near the end of `OS_2Q1_10ms_Task`'s
-list an event calls `rba_OsShell_ActivateLongPeriodTasks`. It keeps one down-counter per
+Rasters of 20 ms and above are not in any table. Near the end of `NeoTask_C2_Q1_10ms`'s
+list an event calls `neo_OsShell_ActivateLongPeriodTasks`. It keeps one down-counter per
 raster (reload values 2, 5, 10, 20 and 100 for 20, 50, 100, 200 and 1000 ms) and
-activates the core-0 tasks when a counter reaches zero (`OS_0Q1_20ms_Task`,
-`OS_0Q1_50ms_Task`, `OS_0C1_100ms_Task` and `OS_0Q1_100ms_Task`, `OS_0Q1_200ms_Task`,
-`OS_0Q1_1000ms_Task`). A 40 ms branch exists in the code but is compiled only when a
+activates the core-0 tasks when a counter reaches zero (`NeoTask_C0_Q1_20ms`,
+`NeoTask_C0_Q1_50ms`, `NeoTask_C0_C1_100ms` and `NeoTask_C0_Q1_100ms`, `NeoTask_C0_Q1_200ms`,
+`NeoTask_C0_Q1_1000ms`). A 40 ms branch exists in the code but is compiled only when a
 40 ms task is configured, which it is not. Start values (1, 1, 2, 4, 8) are chosen so
 the slow tasks **do not all fall into the same 10 ms slot**: a comment counts, per
 second, 24 slots with no slow task, 66 with one, and 10 with two. Processes in the end
-hooks of `OS_0Q1_20ms_Task`, `OS_0Q1_100ms_Task` and `OS_0Q1_1000ms_Task`
+hooks of `NeoTask_C0_Q1_20ms`, `NeoTask_C0_Q1_100ms` and `NeoTask_C0_Q1_1000ms`
 (`SwadpActivate_5Q1_<raster>_Task_Proc`) then activate the core-5 twins.
 
 > [!NOTE]
-> A slow raster's period is only as good as its trigger. If `OS_2Q1_10ms_Task`
+> A slow raster's period is only as good as its trigger. If `NeoTask_C2_Q1_10ms`
 > overruns, every raster from 20 ms to 1 s slips with it.
 
 ##### Processes inside a task
@@ -108,10 +108,10 @@ processes and RTE events. Examples:
 
 | Task | Processes | RTE events |
 |------|-----------|------------|
-| `OS_1Q1_1ms_Task` | 93 | 7 |
-| `OS_1Q1_2ms_Task` | 29 | 3 |
-| `OS_2Q1_10ms_Task` | 824 | 57 |
-| `OS_0Q1_100ms_Task` | 713 | 6 |
+| `NeoTask_C1_Q1_1ms` | 93 | 7 |
+| `NeoTask_C1_Q1_2ms` | 29 | 3 |
+| `NeoTask_C2_Q1_10ms` | 824 | 57 |
+| `NeoTask_C0_Q1_100ms` | 713 | 6 |
 
 Order is meaningful: a process that computes a value runs before the process that
 uses it in the same raster. Groups mark ranges that belong together, for example
@@ -126,8 +126,8 @@ scheduling extension's raster counters, despite the similar name, only count how
 often each task ran. Note 11 compares both.
 
 #### 3. Worked Example
-At 5 ms on core 1: the expiry point activates `OS_1Q1_1ms_Task` (13),
-`OS_1Q1_2x5ms_Task` (10) and `OS_1Q1_5ms_Task` (9). The 1 ms task runs its 93
+At 5 ms on core 1: the expiry point activates `NeoTask_C1_Q1_1ms` (13),
+`NeoTask_C1_Q1_2x5ms` (10) and `NeoTask_C1_Q1_5ms` (9). The 1 ms task runs its 93
 processes first. Then the 2.5 ms task runs, then the 5 ms task. If the 1 ms task of
 6 ms arrives while the 5 ms task is still running, the 5 ms task is preempted and
 resumes afterwards. The background task runs whenever nothing else is ready.

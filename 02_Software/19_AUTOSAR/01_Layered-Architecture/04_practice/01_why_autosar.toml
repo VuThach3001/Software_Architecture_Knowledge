@@ -82,4 +82,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where does the reference package keep its standard MCAL drivers, and how are vendor extensions recognised?"
-back = "In the `Mcal` package (`Adc`, `Dio`, `Gpt`, `Icu`, `Mcu`, `Port`, `Pwm`, `Spi`, `Wdg`); vendor modules beside them carry an `rba_` prefix."
+back = "In the `Mcal` package (`Adc`, `Dio`, `Gpt`, `Icu`, `Mcu`, `Port`, `Pwm`, `Spi`, `Wdg`); vendor modules beside them carry a `neo_` prefix."

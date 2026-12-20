@@ -2,18 +2,18 @@
 id: ecu-code-generation-n-03-memory-map-header-generation
 title: "Memory map header generation: two generators, 1,341 headers"
 kind: flow
-packages: [CUCEL, Rte, generated_intermediates, logs]
+packages: [NeoCel, Rte, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_MemoryMapping, section: "5.1.2, 7.2.2" }
     - { release: R19-11, document: TR_Methodology, section: "3.1.2.7, 3.1.2.8" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: ["<Module>_MemMap.h", Rte_MemMap.h] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rteconfgen", symbols: ["<Component>_MemMap.h"] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/project/RTEConfGen_MemMap.h" }
-    - { package: generated_intermediates, path: "_gen/swb/module/rtegen/iceara2ltemplates" }
-    - { package: CUCEL, path: "CUCEL/MemMap", symbols: [MemMap_ArTemplate.xpt, MemMap_ArUtils.ext] }
-    - { package: logs, path: "build.log", symbols: [rtegen.codegen.armemmap, rtegen.conf.rteconfgen] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap", symbols: ["<Module>_MemMap.h", Rte_MemMap.h] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neortecfggen", symbols: ["<Component>_MemMap.h"] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/project/NeoRteCfgGen_MemMap.h" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neoara2ltemplates" }
+    - { package: NeoCel, path: "NeoCel/MemMap", symbols: [MemMap_ArTemplate.xpt, MemMap_ArUtils.ext] }
+    - { package: logs, path: "build.log", symbols: [rtegen.codegen.armemmap, rtegen.conf.neortecfggen] }
 status: reviewed
 ---
 
@@ -67,16 +67,16 @@ Memory Mapping Header* and *Generate SWC Memory Mapping Header* (TR_Methodology 
 
 ```mermaid
 flowchart TB
-    subgraph SWC["Components: rtegen.conf.rteconfgen, 2 s inside a 4 min run"]
+    subgraph SWC["Components: rtegen.conf.neortecfggen, 2 s inside a 4 min run"]
         direction LR
-        RM["AUTOSAR model + OS-Application<br/>of every component instance"] --> RG["rteconfgen"]
-        RG --> RH["1,072 Component_MemMap.h<br/>includes/rteconfgen"]
-        RH --> RC["RTEConfGen_MemMap.h<br/>includes/project"]
+        RM["AUTOSAR model + OS-Application<br/>of every component instance"] --> RG["neortecfggen"]
+        RG --> RH["1,072 Component_MemMap.h<br/>includes/neortecfggen"]
+        RH --> RC["NeoRteCfgGen_MemMap.h<br/>includes/project"]
     end
     subgraph BSW["BSW modules: rtegen.codegen.armemmap, 1 min 34 s"]
         direction LR
         BM["565 ARXML files<br/>BSWMD memory sections"] --> AG["template engine"]
-        TP["14 templates: CUCEL/MemMap profiles<br/>+ platform and customer pragma configs"] --> AG
+        TP["14 templates: NeoCel/MemMap profiles<br/>+ platform and customer pragma configs"] --> AG
         AG --> AH["269 Module_MemMap.h<br/>includes/armemmap"]
     end
     RC --> CC["build.compile"]
@@ -91,19 +91,19 @@ pragmas; the component route renames keywords and leaves placement to one centra
 
 ##### BSW modules: `rtegen.codegen.armemmap`
 The action runs last in the `rtegen` stage and took 1 min 34 s. It collects 14 template
-files in `_gen/swb/module/rtegen/iceara2ltemplates`. Six come from `CUCEL/MemMap`: the
+files in `_neogen/neobuild/module/rtegen/neoara2ltemplates`. Six come from `NeoCel/MemMap`: the
 generic template, its utilities and pragma profiles (a generic one and one per device
 family, `MemMap_ArPragmaPf_<Device>`, one of them in a Green Hills variant). The other
 eight are platform and customer pragma configurations (the customer ones for Green Hills
 and for HighTec) and a second "updater" template set; the copy lists next to the folder
 (`*_templates_files_copied.lst`) record which group each file belongs to. Its in-house template engine (an Eclipse application;
-options in `_gen/swb/module/rtegen/opt/iceara2l_memmap.opt`) then:
+options in `_neogen/neobuild/module/rtegen/opt/neoara2l_memmap.opt`) then:
 
 1. loads 565 ARXML files (76 s; schema warnings are printed but tolerated);
 2. collects the memory sections of every BSW module description;
 3. runs the templates once per module (about 9 s; the tool reports 85 s for the whole generation);
-4. writes 269 headers to `_gen/swb/filegroup/includes/armemmap` and their list to
-   `_gen/swb/module/rtegen/armemmap_h_files.lst`.
+4. writes 269 headers to `_neogen/neobuild/filegroup/includes/armemmap` and their list to
+   `_neogen/neobuild/module/rtegen/armemmap_h_files.lst`.
 
 Each header is one `#if defined … #elif … #error` chain. Over all 269 files there are
 2,010 start keywords and 3,948 `#pragma ghs section` lines. 3,626 of those lines select the
@@ -115,7 +115,7 @@ RAM-specific data (`.bss.CLSTR.…`, `.bss.CORE…`, `.bss.SYSRAM…`), buffers 
 security module (`.bss.hsm…`), calibration constants, a few code sections and eight
 label-only sections. The RTE's own header `Rte_MemMap.h` is one of the 269.
 
-##### Components: inside `rtegen.conf.rteconfgen`
+##### Components: inside `rtegen.conf.neortecfggen`
 The RTE configuration generator of [note 01](01_rte_configuration_generation.md) writes
 1,072 component headers in about two seconds, at the end of its run. They differ from the
 BSW headers in two ways:
@@ -123,8 +123,8 @@ BSW headers in two ways:
 - **Code only.** Each header maps just the component's `START_SEC_CODE` and
   `STOP_SEC_CODE` keyword (in two spellings, upper and mixed case).
 - **No pragma.** The keyword is renamed to one that names the OS-Applications whose tasks
-  run the component, for example `RTECONFGEN_START_SEC_OsApp_1_Q_1_OsApp_2_Q_1_CODE`,
-  and the header includes the central `RTEConfGen_MemMap.h`. 17 different
+  run the component, for example `NEORTECFGGEN_START_SEC_NeoApp_1_Q_1_NeoApp_2_Q_1_CODE`,
+  and the header includes the central `NeoRteCfgGen_MemMap.h`. 17 different
   OS-Application combinations occur: 448 components run in one OS-Application, 501 in two,
   115 in three and eight in four to twelve.
 
@@ -144,15 +144,15 @@ address methods set to `n`).
 
 `AR_MEMMAP_WARN_006` is the one that matters: the section exists in the description, but
 the generated header cannot place it, so its objects silently fall into a default section.
-On the component side, `rteconfgen` warns five times that two descriptions produce a header
+On the component side, `neortecfggen` warns five times that two descriptions produce a header
 of the same name.
 
 ##### How the compile consumes them
-The compile options (`_gen/swb/filegroup/compiler/opt/_prj_c_compilegroup.opt`) list the
-include folders in a fixed order: `project`, `corecfg`, `rtegen`, `data`, `mcop`,
-`corepost`, `armemmap`, `rteconfgen`, `swtrace`. The MemMap folders come late, and there is
+The compile options (`_neogen/neobuild/filegroup/compiler/opt/_prj_c_compilegroup.opt`) list the
+include folders in a fixed order: `project`, `corecfg`, `rtegen`, `data`, `neomsgcp`,
+`corepost`, `armemmap`, `neortecfggen`, `swtrace`. The MemMap folders come late, and there is
 no overlap: no header name appears in more than one of `project`, `armemmap` and
-`rteconfgen` (checked by comparing the folder listings), so the search order cannot pick a
+`neortecfggen` (checked by comparing the folder listings), so the search order cannot pick a
 wrong copy today. About 3,380 of the 6,551 compiled project files include a
 `*_MemMap.h` header directly (counting `#include` lines in any letter case). Placement by section name is then the linker's job; see
 [Compiler and Linker](../../06_Compiler-and-Linker/README.md) (planned: section naming).
@@ -185,7 +185,7 @@ buffer is not where the design wants it.
 | Aspect | Reference package | Vector / EB tools | Hand-written (open toolchain) |
 |---|---|---|---|
 | Source of sections | Module and component descriptions | Same, plus a MemMap module configuration | Developer's list |
-| Pragma mapping | Templates per compiler and device in `CUCEL/MemMap` | Generic and section-specific mappings configured in the tool | One header with GCC `__attribute__((section(...)))` macros |
+| Pragma mapping | Templates per compiler and device in `NeoCel/MemMap` | Generic and section-specific mappings configured in the tool | One header with GCC `__attribute__((section(...)))` macros |
 | Component placement | Keyword renamed per OS-Application, central header | Mapped per component or per memory class | Usually not separated |
 | Unmapped section | Warning, falls back to default | Usually an error (to verify) | Compile error from the `#error` branch |
 
