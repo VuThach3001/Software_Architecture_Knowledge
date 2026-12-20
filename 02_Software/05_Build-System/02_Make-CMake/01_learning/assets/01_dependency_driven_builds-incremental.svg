@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">An incremental rebuild, step by step</title>
+<desc id="dsc">Three C files and two headers build three objects and one ELF. The header config.h is edited; the objects a.o and c.o, whose compiler-written dependency files list config.h, are out of date and are recompiled; b.o depends only on b.c and util.h and is reused; finally app.elf is linked again. A step list on the right highlights the current step. As a still picture the final state is shown.</desc>
+<style>
+text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
+.t { font-size: 14px; font-weight: 600; }
+.st { font-size: 13px; }
+.h { font-size: 16px; font-weight: 700; }
+.cap { font-size: 12px; fill: #555; }
+.tag { font-size: 11px; fill: #333; font-style: italic; }
+.box { fill: #f7f7f7; stroke: #8a8a8a; stroke-width: 1.5; }
+.hdr { fill: #eef4ff; stroke: #4a72b0; }
+.ov { stroke-width: 2.5; }
+.chg { fill: #ffd27f; stroke: #c77700; }
+.ood { fill: #ff9e9e; stroke: #b03030; }
+.new { fill: #a8e6a1; stroke: #2f7d32; }
+.keep { fill: #cfe0f5; stroke: #4a72b0; }
+.cur { fill: #fff1c9; stroke: #c77700; stroke-width: 1.2; }
+.arrow { stroke: #777; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+.hot { stroke: #c77700; stroke-width: 3; }
+.go { stroke: #2f7d32; stroke-width: 3; }
+@keyframes c1 { 0%, 16.66% { opacity: 0; } 16.67%, 100% { opacity: 1; } }
+@keyframes c2 { 0%, 33.32% { opacity: 0; } 33.33%, 100% { opacity: 1; } }
+@keyframes c3 { 0%, 49.99% { opacity: 0; } 50.00%, 100% { opacity: 1; } }
+@keyframes c4 { 0%, 66.66% { opacity: 0; } 66.67%, 100% { opacity: 1; } }
+@keyframes c5 { 0%, 83.32% { opacity: 0; } 83.33%, 100% { opacity: 1; } }
+@keyframes w0 { 0%, 16.66% { opacity: 1; } 16.67%, 100% { opacity: 0; } }
+@keyframes w1 { 0%, 16.66% { opacity: 0; } 16.67%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+@keyframes w2 { 0%, 33.32% { opacity: 0; } 33.33%, 49.99% { opacity: 1; } 50.00%, 100% { opacity: 0; } }
+@keyframes w3 { 0%, 49.99% { opacity: 0; } 50.00%, 66.66% { opacity: 1; } 66.67%, 100% { opacity: 0; } }
+@keyframes w4 { 0%, 66.66% { opacity: 0; } 66.67%, 83.32% { opacity: 1; } 83.33%, 100% { opacity: 0; } }
+@keyframes w5 { 0%, 83.32% { opacity: 0; } 83.33%, 99.99% { opacity: 1; } 100.00%, 100% { opacity: 0; } }
+.c1 { animation: c1 9.0s linear infinite; }
+.c2 { animation: c2 9.0s linear infinite; }
+.c3 { animation: c3 9.0s linear infinite; }
+.c4 { animation: c4 9.0s linear infinite; }
+.c5 { animation: c5 9.0s linear infinite; }
+.w0 { opacity: 0; animation: w0 9.0s linear infinite; }
+.w1 { opacity: 0; animation: w1 9.0s linear infinite; }
+.w2 { opacity: 0; animation: w2 9.0s linear infinite; }
+.w3 { opacity: 0; animation: w3 9.0s linear infinite; }
+.w4 { opacity: 0; animation: w4 9.0s linear infinite; }
+.w5 { opacity: 0; animation: w5 9.0s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .c1, .c2, .c3, .c4, .w0, .w1, .w2, .w3, .w4, .w5 { animation: none !important; }
+  .c1, .c2, .c3, .c4 { opacity: 1; }
+  .w0, .w1, .w2, .w3, .w4 { opacity: 0; }
+  .w5 { opacity: 1; }
+}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+<rect x="0" y="0" width="1000" height="370" fill="#ffffff"/>
+<text class="h" x="30" y="32">Incremental build: only what depends on the change is redone</text>
+<text class="cap" x="30" y="52">sources and headers  →  objects  →  ELF; header edges come from the compiler's dependency files</text>
+<path class="arrow" d="M140,110 L358,110"/>
+<path class="arrow" d="M140,200 L358,200"/>
+<path class="arrow" d="M140,290 L358,290"/>
+<path class="arrow" d="M290,142 L358,118"/>
+<path class="arrow" d="M290,152 L358,282"/>
+<path class="arrow" d="M290,248 L358,206"/>
+<path class="arrow" d="M290,262 L358,286"/>
+<path class="arrow" d="M470,110 L538,190"/>
+<path class="arrow" d="M470,200 L538,200"/>
+<path class="arrow" d="M470,290 L538,210"/>
+<g class="c1"><path class="arrow hot" d="M290,142 L358,118"/><path class="arrow hot" d="M290,152 L358,282"/></g>
+<g class="c4"><path class="arrow go" d="M470,110 L538,190"/><path class="arrow go" d="M470,290 L538,210"/><path class="arrow go" d="M470,200 L538,200"/></g>
+<rect class="box" x="30" y="90" width="110" height="40" rx="7"/>
+<text class="t" x="42" y="115">a.c</text>
+<rect class="box" x="30" y="180" width="110" height="40" rx="7"/>
+<text class="t" x="42" y="205">b.c</text>
+<rect class="box" x="30" y="270" width="110" height="40" rx="7"/>
+<text class="t" x="42" y="295">c.c</text>
+<rect class="box hdr" x="180" y="124" width="110" height="36" rx="7"/>
+<text class="t" x="192" y="147">config.h</text>
+<rect class="box hdr" x="180" y="236" width="110" height="36" rx="7"/>
+<text class="t" x="192" y="259">util.h</text>
+<rect class="box" x="360" y="90" width="110" height="40" rx="7"/>
+<text class="t" x="372" y="115">a.o</text>
+<rect class="box" x="360" y="180" width="110" height="40" rx="7"/>
+<text class="t" x="372" y="205">b.o</text>
+<rect class="box" x="360" y="270" width="110" height="40" rx="7"/>
+<text class="t" x="372" y="295">c.o</text>
+<rect class="box" x="540" y="175" width="110" height="50" rx="7"/>
+<text class="t" x="552" y="205">app.elf</text>
+<g class="c0s"><rect class="ov chg" x="180" y="124" width="110" height="36" rx="7"/><text class="t" x="192" y="147">config.h</text><text class="tag" x="184" y="174">changed</text></g>
+<g class="c1"><rect class="ov ood" x="360" y="90" width="110" height="40" rx="7"/><text class="t" x="372" y="115">a.o</text><text class="tag" x="410" y="115">out of date</text></g>
+<g class="c2"><rect class="ov new" x="360" y="90" width="110" height="40" rx="7"/><text class="t" x="372" y="115">a.o</text><text class="tag" x="410" y="115">recompiled</text></g>
+<g class="c1"><rect class="ov ood" x="360" y="270" width="110" height="40" rx="7"/><text class="t" x="372" y="295">c.o</text><text class="tag" x="410" y="295">out of date</text></g>
+<g class="c2"><rect class="ov new" x="360" y="270" width="110" height="40" rx="7"/><text class="t" x="372" y="295">c.o</text><text class="tag" x="410" y="295">recompiled</text></g>
+<g class="c3"><rect class="ov keep" x="360" y="180" width="110" height="40" rx="7"/><text class="t" x="372" y="205">b.o</text><text class="tag" x="410" y="205">reused</text></g>
+<g class="c4"><rect class="ov new" x="540" y="175" width="110" height="50" rx="7"/><text class="t" x="552" y="205">app.elf</text><text class="tag" x="552" y="219">linked again</text></g>
+<rect class="w0 cur" x="688" y="72" width="300" height="30" rx="6"/>
+<text class="st" x="698" y="92">1  config.h is edited: newer time stamp</text>
+<rect class="w1 cur" x="688" y="112" width="300" height="30" rx="6"/>
+<text class="st" x="698" y="132">2  a.o and c.o list it in their .d files</text>
+<rect class="w2 cur" x="688" y="152" width="300" height="30" rx="6"/>
+<text class="st" x="698" y="172">3  recompile a.c and c.c only</text>
+<rect class="w3 cur" x="688" y="192" width="300" height="30" rx="6"/>
+<text class="st" x="698" y="212">4  b.o is newer than all its inputs: reused</text>
+<rect class="w4 cur" x="688" y="232" width="300" height="30" rx="6"/>
+<text class="st" x="698" y="252">5  link app.elf again</text>
+<rect class="w5 cur" x="688" y="272" width="300" height="30" rx="6"/>
+<text class="st" x="698" y="292">6  done: 2 of 3 compiles and the link ran</text>
+<text class="cap" x="30" y="356">Legend: orange = changed input, red = out of date, green = rebuilt, blue = reused. Each step lasts 1.5 s.</text>
+</svg>

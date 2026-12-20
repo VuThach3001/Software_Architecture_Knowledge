@@ -90,7 +90,7 @@ flowchart TB
 | `GConf/` | `GConf_AR`: about 3,970 system constants and their values in ARXML; `GConf_Sy`: global conversion methods; `GConf_LN`: long names of labels | 4 files, about 70 MB |
 | `TOOLCONF/` | Tool and build-framework configuration: A2L merge templates, compile groups, tool settings | 171 files |
 | Inside packages | Parameter definitions with rules (371 `*_confrules.arxml`), supplier presets (`*_Prot_EcucValues.arxml`), function configuration data (1,330 `*_confdata.xml`), templates (`*.h_tpl`, `*.c_tpl`) | — |
-| `_fwd/` | Values computed by one module's generator for another, e.g. forwarded ECU configuration values | 2 files |
+| `_fwd/` | The converted schedule (a phase-1 input) and a record of the values forwarded between modules, written at the end of phase 1; the build framework excludes that record from its inputs | 2 files |
 | `_out/` | Everything the configuration process generates | about 7,250 files |
 
 Two folders deserve a closer look. `Conf/__CONFIG` holds the inputs that concern the

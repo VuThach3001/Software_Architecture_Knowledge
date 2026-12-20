@@ -1,0 +1,86 @@
+note = "ecu-configuration-process-n-07-typed-accessors"
+
+[[item]]
+id = "ecu-configuration-process-q-0055"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What is the main advantage of typed accessors over generic access by name strings?"
+options = ["Misspelt names and wrong types fail at compile time", "They pick up a changed definition without recompiling", "They need no parameter definitions at all", "They make the generated C code smaller"]
+answer = 0
+explanation = "Typed accessors are generated from the definitions; names and types become Java identifiers and types. The price is regeneration and recompilation when a definition changes."
+
+[[item]]
+id = "ecu-configuration-process-q-0056"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which accessor view shows every element of every variant, with system conditions unresolved?"
+options = ["The product-line view", "The product view", "The post-build selectable variant view", "The exclusive variant view"]
+answer = 0
+explanation = "The product view (default) resolves system conditions; the product-line view shows everything; the post-build variant views show one named variant."
+
+[[item]]
+id = "ecu-configuration-process-q-0057"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How is a container such as `NvMBlockDescriptor` represented in the reference package's accessors?"
+options = ["As a static class nested in the module class `NvM`", "As a separate Java package `nvm.blockdescriptor`", "As a string key in a map of the module object", "As an XML schema type read at run time"]
+answer = 0
+explanation = "Each module class nests one static class per container (19 in NvM, 3,576 in all 218 files)."
+
+[[item]]
+id = "ecu-configuration-process-q-0058"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "828 of the 1,731 Java files in module folders import accessor classes. What percentage is that (rounded)?"
+answer = 48
+answer_unit = "%"
+tolerance = 0.03
+explanation = "828 / 1,731 ≈ 0.478, about 48 %."
+
+[[item]]
+id = "ecu-configuration-process-q-0059"
+type = "written"
+status = "draft"
+part = 2
+prompt = "`NvMForwardServiceNeeds` gets the root accessor object but then looks up NvM's containers by name strings. Explain why a generator might do that, and what it gives up."
+model_answer = """
+The lookup goes through a helper shared by several memory-stack modules. Shared code cannot use one
+module's generated classes for another module, so it works with generic containers and parameter names,
+which makes it reusable across modules and independent of regenerated accessor classes. It gives up the
+compile-time check: a misspelt name or a wrong type is found only when the action runs, and the IDE cannot
+list the available parameters.
+"""
+rubric = [
+  "Shared helper across modules",
+  "Generic access avoids dependency on one module's classes",
+  "Loses compile-time checking of names and types",
+  "Errors appear only at run time",
+]
+
+[[item]]
+id = "ecu-configuration-process-q-0060"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three methods per parameter in an accessor class"
+back = "`get<Param>s()` (all values), `get<Param>()` (the first or none), `create<Param>(value [, variation point])` (used by forwarders). They return typed parameter objects."
+
+[[item]]
+id = "ecu-configuration-process-q-0061"
+type = "card"
+status = "draft"
+part = 1
+prompt = "TPS_ECUConfiguration 2.2: two ways for an editor to know the definitions"
+back = "Interpret the definition files at run time (changes available at once) or hard-code the structure into the tool (better user support). Typed accessors are the second way for generator code."
+
+[[item]]
+id = "ecu-configuration-process-q-0062"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`.accessors/ecucvalues` in numbers"
+back = "218 Java source files (about 659,000 lines): 217 module classes, one per module definition, plus the root `EcucValues`; 3,576 nested container classes; `NvM.java` alone 291 KB."

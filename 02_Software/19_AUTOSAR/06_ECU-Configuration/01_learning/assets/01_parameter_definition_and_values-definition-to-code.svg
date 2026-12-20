@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+  <title id="t">From a parameter definition to generated configuration code</title>
+  <desc id="d">Six numbered steps in two rows, read like a snake. Top row, definition side, left to right: 1 AUTOSAR publishes the standardized module definition in package /AUTOSAR/EcucDefs; 2 the module vendor refines it into a vendor-specific module definition, restricting multiplicities and adding vendor parameters; 3 the base configuration creates mandatory instances and fills initial values. Bottom row, value side, right to left: 4 the integrator edits the values, each with a DEFINITION-REF to its definition; 5 tools validate type, range, multiplicity and configuration class against the definition; 6 the module generator writes the configuration source files such as Xxx_Cfg.h and Xxx_PBcfg.c. Each step is outlined in orange in turn, 1.5 seconds per step, and the cycle repeats.</desc>
+  <style>
+    .box { stroke: #555; stroke-width: 1.5; rx: 10; }
+    .def { fill: #fff3b0; }
+    .val { fill: #cfe8ff; }
+    .gen { fill: #e0e0e0; }
+    .num { font: bold 15px sans-serif; fill: #333; }
+    .lbl { font: 14px sans-serif; fill: #111; }
+    .sub { font: 11.5px sans-serif; fill: #333; }
+    .mono { font: 11.5px monospace; fill: #333; }
+    .row { font: italic 12px sans-serif; fill: #555; }
+    .arr { stroke: #444; stroke-width: 2; fill: none; marker-end: url(#a); }
+    .hl  { fill: none; stroke: #e07b00; stroke-width: 5; rx: 12; opacity: 0;
+           animation: lit 9s infinite; }
+    @keyframes lit { 0% { opacity: 1; } 15.5% { opacity: 1; } 16.7% { opacity: 0; } 100% { opacity: 0; } }
+    #h1 { animation-delay: 0s; }   #h2 { animation-delay: 1.5s; } #h3 { animation-delay: 3s; }
+    #h4 { animation-delay: 4.5s; } #h5 { animation-delay: 6s; }   #h6 { animation-delay: 7.5s; }
+    @media (prefers-reduced-motion: reduce) { .hl { animation: none; opacity: 0; } }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <text class="row" x="20" y="18">Definition side (once per module implementation)</text>
+  <text class="row" x="20" y="348">Value side (once per ECU)</text>
+
+  <!-- top row: left to right -->
+  <rect class="box def" x="20"  y="30" width="270" height="110"/>
+  <text class="num" x="32" y="54">1</text><text class="lbl" x="52" y="54">Standardized definition</text>
+  <text class="sub" x="32" y="80">AUTOSAR, one per module</text>
+  <text class="mono" x="32" y="100">/AUTOSAR/EcucDefs/CanIf</text>
+  <text class="sub" x="32" y="120">containers, parameters, ranges</text>
+
+  <rect class="box def" x="345" y="30" width="270" height="110"/>
+  <text class="num" x="357" y="54">2</text><text class="lbl" x="377" y="54">Vendor-specific definition</text>
+  <text class="sub" x="357" y="80">refines the standard one:</text>
+  <text class="sub" x="357" y="100">narrower multiplicities and</text>
+  <text class="sub" x="357" y="120">ranges, vendor parameters</text>
+
+  <rect class="box val" x="670" y="30" width="270" height="110"/>
+  <text class="num" x="682" y="54">3</text><text class="lbl" x="702" y="54">Base configuration</text>
+  <text class="sub" x="682" y="80">mandatory instances created,</text>
+  <text class="sub" x="682" y="100">initial values: fixed, extract,</text>
+  <text class="sub" x="682" y="120">recommended, default</text>
+
+  <!-- bottom row: right to left -->
+  <rect class="box val" x="670" y="210" width="270" height="110"/>
+  <text class="num" x="682" y="234">4</text><text class="lbl" x="702" y="234">Edit values</text>
+  <text class="sub" x="682" y="260">integrator and tools set values;</text>
+  <text class="sub" x="682" y="280">each one points back with</text>
+  <text class="mono" x="682" y="300">DEFINITION-REF</text>
+
+  <rect class="box val" x="345" y="210" width="270" height="110"/>
+  <text class="num" x="357" y="234">5</text><text class="lbl" x="377" y="234">Validate</text>
+  <text class="sub" x="357" y="260">type, min/max, multiplicity,</text>
+  <text class="sub" x="357" y="280">configuration class, validation</text>
+  <text class="sub" x="357" y="300">conditions, references resolve</text>
+
+  <rect class="box gen" x="20"  y="210" width="270" height="110"/>
+  <text class="num" x="32" y="234">6</text><text class="lbl" x="52" y="234">Generate</text>
+  <text class="sub" x="32" y="260">module generator reads its values</text>
+  <text class="mono" x="32" y="280">Xxx_Cfg.h  Xxx_PBcfg.c</text>
+  <text class="sub" x="32" y="300">symbolic names become #defines</text>
+
+  <!-- arrows -->
+  <path class="arr" d="M290,85 L343,85"/>
+  <path class="arr" d="M615,85 L668,85"/>
+  <path class="arr" d="M805,140 L805,208"/>
+  <path class="arr" d="M670,265 L617,265"/>
+  <path class="arr" d="M345,265 L292,265"/>
+
+  <!-- highlight frames -->
+  <rect id="h1" class="hl" x="15"  y="25"  width="280" height="120"/>
+  <rect id="h2" class="hl" x="340" y="25"  width="280" height="120"/>
+  <rect id="h3" class="hl" x="665" y="25"  width="280" height="120"/>
+  <rect id="h4" class="hl" x="665" y="205" width="280" height="120"/>
+  <rect id="h5" class="hl" x="340" y="205" width="280" height="120"/>
+  <rect id="h6" class="hl" x="15"  y="205" width="280" height="120"/>
+</svg>
