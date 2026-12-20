@@ -82,4 +82,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How the reference package gets its linker file"
-back = "Generated in `build.link.linkerpreproc`: the C preprocessor runs over the memory-layout file `Conf/BswLib/rba_MemLay/group.inv` and writes a Green Hills linker file with 47 regions; the map shows 607 output sections."
+back = "Generated in `build.link.linkerpreproc`: the C preprocessor runs twice over the memory-layout inventories in `Conf/BswLib/rba_MemLay` — `group.inv` gives `rel_linker_cmd.lcf` (sections only) for the relocatable link, `locate.inv` gives `prj_linker_cmd.lcf` with 47 memory regions for the absolute link; the map shows 607 output sections."
