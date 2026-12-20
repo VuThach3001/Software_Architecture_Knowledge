@@ -2,15 +2,15 @@
 id: ecu-post-build-n-09-final-deliverables
 title: Final deliverables
 kind: concept
-packages: [binaries, generated_intermediates, logs, TOOLCONF]
+packages: [binaries, generated_intermediates, logs, NeoTOOLCONF]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "3.6.1.27, 3.6.1.29, 3.6.2.2" }
   code:
-    - { package: binaries, path: "_bin/swb" }
-    - { package: binaries, path: "_bin/swb/filegroup" }
-    - { package: logs, path: "_log/swb/performanceLog.txt" }
-    - { package: TOOLCONF, path: "TOOLCONF/MakeWare/swbuild_config.xml" }
+    - { package: binaries, path: "_bin/neobuild" }
+    - { package: binaries, path: "_bin/neobuild/filegroup" }
+    - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/swbuild_config.xml" }
 status: reviewed
 ---
 
@@ -20,9 +20,9 @@ status: reviewed
 
 ### Cue Column
 - Which files leave a build, and who uses each one?
-- Why are there four A2L files in `_bin/swb`, and which one is the deliverable?
+- Why are there four A2L files in `_bin/neobuild`, and which one is the deliverable?
 - How does a calibration tool know that an A2L belongs to the software in the ECU?
-- What does `writeback.write_build_results` do, and what is under `_bin/swb/filegroup`?
+- What does `writeback.write_build_results` do, and what is under `_bin/neobuild/filegroup`?
 - How long do the post-link actions take, and which one dominates?
 - What is still missing from the hex before it can go into a vehicle?
 
@@ -68,12 +68,12 @@ the post-link time.*
 
 ##### The write-back
 The last stage, `writeback`, has two actions: an initialiser (0 s) and
-`writeback.write_build_results` (34 s), which copies the results into `_bin/swb` because
-`WRITE_BACK_ARTIFACTS = y` in `TOOLCONF/MakeWare/swbuild_config.xml`. The build summary
+`writeback.write_build_results` (34 s), which copies the results into `_bin/neobuild` because
+`WRITE_BACK_ARTIFACTS = y` in `NeoTOOLCONF/NeoMake/swbuild_config.xml`. The build summary
 at the end of `build.log` then lists all 47 actions with "Success" and the total of
 56 min 40 s.
 
-##### What is in `_bin/swb`
+##### What is in `_bin/neobuild`
 
 | File | Size | What it is | Who uses it |
 |---|---|---|---|
@@ -85,7 +85,7 @@ at the end of `build.log` then lists all 47 actions with "Success" and the total
 | `<project>.elf` | 121.6 MB | absolute ELF with debug information | debugger, hooks preparation, resource models |
 | `<project>.dla`, `<project>.dnm` | 12.0 MB, 27.8 MB | debugger files of the Green Hills tools: `.dla` archives the per-object debug files, `.dnm` is the debug symbol table that tells the debugger what to load from it (Green Hills build manual for ARM, debugging information) | Green Hills debugger |
 
-Under `_bin/swb/filegroup`:
+Under `_bin/neobuild/filegroup`:
 - `interfaces/`: the ELF again, its map (68.4 MB), the relocatable ELF and map of the
   first link (184 MB, 204 MB), `reloc_vared.elf` (187 MB: the relocatable ELF after the
   Green Hills `gvared` utility redirected selected variable references for the message
@@ -94,9 +94,9 @@ Under `_bin/swb/filegroup`:
   kept for analysis (see [Compiler and Linker](../../06_Compiler-and-Linker/README.md));
 - `results/<project>_cleaned_chksum.hex`: the cleaned image variant ([note 06](06_hex_merge_and_checksums.md)).
 
-`_bin/swb/module/coreproc/merged_corecfg_export.xml` carries the merged core
+`_bin/neobuild/module/coreproc/merged_corecfg_export.xml` carries the merged core
 configuration export that the hex merge and the hooks preparation read. Together,
-`_bin/swb` holds about 0.56 GB in its top folder and about 1.4 GB with `filegroup`.
+`_bin/neobuild` holds about 0.56 GB in its top folder and about 1.4 GB with `filegroup`.
 
 ##### Consistency between hex and A2L
 - The A2L's module parameters carry the **EPK** string and its address (`ADDR_EPK`). The
@@ -134,7 +134,7 @@ gantt
 *Strictly sequential, about 9.8 minutes; the hooks preparation alone is 59 % of it.*
 
 > [!WARNING]
-> The hex in `_bin/swb` is **not yet signed**: the signature and certificate fields hold
+> The hex in `_bin/neobuild` is **not yet signed**: the signature and certificate fields hold
 > placeholders ([note 08](08_signature.md)). Signing, and any packaging into a flash
 > container, happen after this build (to verify).
 

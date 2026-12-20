@@ -26,16 +26,16 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where do you find `NvM_Cfg.h` after a build?"
-options = ["`Mem/NvM`", "`Conf/Mem/NvM`", "`_out`", "`_gen/swb/filegroup/includes/data`"]
+options = ["`Mem/NvM`", "`NeoConf/Mem/NvM`", "`_neoout`", "`_neogen/neobuild/filegroup/includes/data`"]
 answer = 2
-explanation = "`<Mip>_Cfg.h` is written by the module generator in the configuration process into `_out` (194 such headers)."
+explanation = "`<Mip>_Cfg.h` is written by the module generator in the configuration process into `_neoout` (194 such headers)."
 
 [[item]]
 id = "ecu-architecture-overview-q-0062"
 type = "numeric"
 status = "reviewed"
 part = 3
-prompt = "How many times does `egrclglp_mon.c` include its `_priv.h`?"
+prompt = "How many times does `neoegrclglp_mon.c` include its `_priv.h`?"
 answer = 5
 answer_unit = "times"
 abs_tolerance = 0
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Generated headers and where they appear"
-back = "`_Cfg.h` → `_out` · `SchM_<Mip>.h`, `Rte_<swc>.h`, `Rte_<swc>_Type.h` → `includes/rtegen` · `_MemMap.h` → `includes/armemmap` · `_dat.h` → `includes/data` · `_msg.h` → `includes/mcop`."
+back = "`_Cfg.h` → `_neoout` · `SchM_<Mip>.h`, `Rte_<swc>.h`, `Rte_<swc>_Type.h` → `includes/rtegen` · `_MemMap.h` → `includes/armemmap` · `_dat.h` → `includes/data` · `_msg.h` → `includes/neomsgcp`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0066"

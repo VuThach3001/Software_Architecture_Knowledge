@@ -36,9 +36,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Watchdog supervision chain | `01_learning/02_watchdog_supervision_chain.md` | planned |
 
 ## In the Reference Package
-- `Mcal/Wdg` per core, `WdgS` (WdgM and WdgIf), `WdgSApl` (supervision adapters).
-- `SftyHw` handles the external watchdog and the shut-off paths.
-- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [WdgS](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [WdgSApl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [SftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
+- `Mcal/Wdg` per core, `NeoWdgS` (WdgM and WdgIf), `NeoWdgSApl` (supervision adapters).
+- `NeoSftyHw` handles the external watchdog and the shut-off paths.
+- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [NeoWdgS](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoWdgSApl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoSftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

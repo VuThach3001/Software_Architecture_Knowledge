@@ -2,15 +2,15 @@
 id: rtos-basics-n-03-timing-and-response-time
 title: "Timing and response time"
 kind: concept
-packages: [EbOs, Conf]
+packages: [NeoOs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "2.1, 7.7.2.1, 7.7.2.2, 7.11" }
   code:
-    - { package: EbOs, path: "EbOs/rba_OsMeasmt/rba_OsMeasmt_TaskRespTime.c", symbols: [rba_OsMeasmt_TaskRespTime_Mon, Os_GetTaskActivationTime, Os_Cbk_GetStopwatch] }
-    - { package: EbOs, path: "_out/rba_OsMeasmt_Cfg.h", symbols: [RBA_OSMEASMT_TASKRESPTIME_ID_COUNT, RBA_OSMEASMT_CORELOAD_DEM] }
-    - { package: EbOs, path: "_out/rba_OsArSchedExtn_Report.html", symbols: [rba_OsArSchedExtn_RespTimeMeasAfterRteCopy] }
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsScalabilityClass, OsTaskActivation] }
+    - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_TaskRespTime.c", symbols: [neo_OsMeasmt_TaskRespTime_Mon, Os_GetTaskActivationTime, Os_Cbk_GetStopwatch] }
+    - { package: NeoOs, path: "_neoout/neo_OsMeasmt_Cfg.h", symbols: [NEO_OSMEASMT_TASKRESPTIME_ID_COUNT, NEO_OSMEASMT_CORELOAD_DEM] }
+    - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_Report.html", symbols: [neo_OsArSchedExtn_RespTimeMeasAfterRteCopy] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsScalabilityClass, OsTaskActivation] }
 status: draft
 ---
 
@@ -116,17 +116,17 @@ flowchart LR
 
 #### 2. In the Reference Package
 
-- The OS runs in scalability class 3 (`OsScalabilityClass` in `Conf/EbOs/Os/Os_EcucValues.arxml`),
+- The OS runs in scalability class 3 (`OsScalabilityClass` in `NeoConf/NeoOs/Os/Os_EcucValues.arxml`),
   so it has no timing protection: budgets are not enforced by the kernel.
-- Instead, response time is *measured*: `rba_OsMeasmt_TaskRespTime_Mon` subtracts the
+- Instead, response time is *measured*: `neo_OsMeasmt_TaskRespTime_Mon` subtracts the
   task's activation time (`Os_GetTaskActivationTime`) from the current stopwatch
   (`Os_Cbk_GetStopwatch`). That is the SWS_OS response time, preemptions included. The
-  generated configuration reserves 96 slots (`RBA_OSMEASMT_TASKRESPTIME_ID_COUNT`).
-- The scheduling report shows `rba_OsArSchedExtn_RespTimeMeasAfterRteCopy` set to TRUE: the
+  generated configuration reserves 96 slots (`NEO_OSMEASMT_TASKRESPTIME_ID_COUNT`).
+- The scheduling report shows `neo_OsArSchedExtn_RespTimeMeasAfterRteCopy` set to TRUE: the
   measurement moves to the task end hook, after the RTE's copy operations, so their time is
   counted too.
 - Core load is computed per core, but the Dem check on a load threshold is off
-  (`RBA_OSMEASMT_CORELOAD_DEM` is `STD_OFF` in `_out/rba_OsMeasmt_Cfg.h`).
+  (`NEO_OSMEASMT_CORELOAD_DEM` is `STD_OFF` in `_neoout/neo_OsMeasmt_Cfg.h`).
 - 87 of the 97 tasks have an activation limit of 1, so an activation that arrives while the
   previous job is still running is lost rather than queued.
 

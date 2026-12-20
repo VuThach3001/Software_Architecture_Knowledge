@@ -70,7 +70,7 @@ id = "ecu-os-and-scheduling-q-0063"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "A colleague moves a process from `OS_1Q1_1ms_Task` to `OS_1Q1_2ms_Task` in the schedule file. What can go wrong, and how would you check it?"
+prompt = "A colleague moves a process from `NeoTask_C1_Q1_1ms` to `NeoTask_C1_Q1_2ms` in the schedule file. What can go wrong, and how would you check it?"
 model_answer = """
 The process now runs half as often and at priority 10 instead of 13, so it can be preempted and its outputs are
 older. Consumers in the 1 ms task may read stale values, and order relative to its producers may change. Any rate

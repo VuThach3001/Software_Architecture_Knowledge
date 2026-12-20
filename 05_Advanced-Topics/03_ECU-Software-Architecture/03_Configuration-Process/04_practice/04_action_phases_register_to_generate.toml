@@ -76,7 +76,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "What does `BctEnd` do and where do its results go?"
-back = "Closes the configuration run (50 s) with a validation of the whole project; findings go to `_log/problems_bak.log` (here 1,843 error and 7,667 warning entries)."
+back = "Closes the configuration run (50 s) with a validation of the whole project; findings go to `_neolog/problems_bak.log` (here 1,843 error and 7,667 warning entries)."
 
 [[item]]
 id = "ecu-configuration-process-q-0035"
@@ -92,4 +92,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Two logs that name the phases"
-back = "`.buildframework/default/actionLogging/<Module>_<Phase>.txt` (one per action, with start time and duration) and `_log/bsw/ConfProcessLog.txt` (Perl core scripts: \"<Phase> phase for module …\")."
+back = "`.buildframework/default/actionLogging/<Module>_<Phase>.txt` (one per action, with start time and duration) and `_neolog/bsw/ConfProcessLog.txt` (Perl core scripts: \"<Phase> phase for module …\")."

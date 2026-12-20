@@ -2,15 +2,15 @@
 id: ecu-post-build-n-10-resource-model
 title: Resource model
 kind: concept
-packages: [binaries, logs, TOOLCONF, generated_intermediates]
+packages: [binaries, logs, NeoTOOLCONF, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "3.6.1.30" }
   code:
     - { package: binaries, path: "_bin/mtp" }
-    - { package: logs, path: "_log/mtp" }
-    - { package: generated_intermediates, path: "_gen/mtp/e2a" }
-    - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/PVERTools" }
+    - { package: logs, path: "_neolog/mtp" }
+    - { package: generated_intermediates, path: "_neogen/mtp/e2a" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools" }
 status: reviewed
 ---
 
@@ -66,7 +66,7 @@ timing analysis.
 ```mermaid
 flowchart TB
     subgraph BUILD["the build, until 15:07:49"]
-        ELF["_bin/swb/&lt;project&gt;.elf"]
+        ELF["_bin/neobuild/&lt;project&gt;.elf"]
         ADX["final ADX"]
         HEX["final hex"]
     end
@@ -77,46 +77,46 @@ flowchart TB
     ELF --> RM["resource analysis<br/>from 15:23"]
     ADX --> RM
     HEX --> RM
-    RM --> X[("ECURPModel.xmi")]
-    RM --> J[("results JSON in _log")]
+    RM --> X[("NeoEcuResModel.xmi")]
+    RM --> J[("results JSON in _neolog")]
 ```
 *Two models after the build: an AMALTHEA model for access and allocation checks, and an ECU resource model with a short results summary.*
 
 Neither model is a build action: both are made after the 47 actions. The AMALTHEA model
 and its checks come from the project's post-build batch file in
-`TOOLCONF/ToolConfig/PVERTools`, which calls a script of "safeguard" verifications; the
+`NeoTOOLCONF/ToolConfig/NeoSwVerTools`, which calls a script of "safeguard" verifications; the
 resource model comes from a separate resource-analysis run that started at 15:23 (which
 script starts it is not visible in the inputs, to verify).
 
 ##### Model 1: ELF to AMALTHEA
-`_log/mtp/e2a/e2a.log` records the run (185 s):
+`_neolog/mtp/e2a/e2a.log` records the run (185 s):
 - 31,765 **runnables** (functions) and 95,431 **labels** (variables) found in the ELF;
   3 symbols ignored (start at 0 with a size), 156 aliases ignored, 699 static symbols
   renamed to make them unique;
 - 30,776 functions disassembled and analysed for symbol and pointer accesses; the
-  disassembly is kept in `_gen/mtp/e2a/<project>_disassembly.zip`;
+  disassembly is kept in `_neogen/mtp/e2a/<project>_disassembly.zip`;
 - a task-to-core mapping loaded, component models built for runnables and labels;
 - 607,611 of 613,828 access links (who reads or writes what) added; 6,217 ignored and
   listed in a report.
 
 The model is `_bin/mtp/e2a/<project>.amxmi`: a zip of 12.5 MB with one 515 MB XML file.
 The safeguard script runs four checks on it, each with selector and constraint files
-from `TOOLCONF/ToolConfig/PVERTools`:
+from `NeoTOOLCONF/ToolConfig/NeoSwVerTools`:
 - three **access checks** with different rule sets (named CTA, EcuM and Trap). Only the
-  log of the last one survives in `_log/mtp/acc/accesscheck.log`: 64,581 constraint
+  log of the last one survives in `_neolog/mtp/acc/accesscheck.log`: 64,581 constraint
   violations (the previous run's log, kept as `.backup`, reports 32). What each rule set
   checks is in the selector files (to verify);
 - one **allocation check**, which also writes a selector trace report.
 
 Each tool writes its Excel report into `_bin/mtp/accessCheck` or `_bin/mtp/all`; the
-script then renames it, moves it to `_log/mtp/acc` or `_log/mtp/all` (which is why the
+script then renames it, moves it to `_neolog/mtp/acc` or `_neolog/mtp/all` (which is why the
 `_bin/mtp` folders are empty), keeps an `_orig` copy and compares it with a stored
 reference report (all but the trap report). Two more checks compare generated MPU reports and two calibration-support
-headers with stored references (`_log/mtp/sfgd_mpu_chk.txt`: no differences;
-`sfgd_calsup_chk.txt`: one of the two headers differs from its reference).
+headers with stored references (`_neolog/mtp/sfgd_mpu_chk.txt`: no differences;
+`sfgd_neocalsup_chk.txt`: one of the two headers differs from its reference).
 
 ##### Model 2: the ECU resource model
-`ECURPModel.xmi` in the workspace root is a zip of 8.1 MB holding a 112 MB XMI file. The
+`NeoEcuResModel.xmi` in the workspace root is a zip of 8.1 MB holding a 112 MB XMI file. The
 resource-analysis tool builds it from four partial models and merges them:
 
 | Part | Built from | Contents (counts in the XMI) |
@@ -134,7 +134,7 @@ describes. It then tries to validate the device's resource maxima and to upload 
 model to a central database; both need a network service and fail in this copy.
 
 ##### The results summary
-A results JSON in `_log` holds three numbers:
+A results JSON in `_neolog` holds three numbers:
 
 | Area | Used | Total | Use |
 |---|---|---|---|

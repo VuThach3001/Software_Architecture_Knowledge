@@ -41,11 +41,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 05 | Hardware security module core | `01_learning/05_hardware_security_module_core.md` | planned |
 
 ## In the Reference Package
-- Target: six Cortex-R52 cores in three clusters plus a Cortex-M4 co-core; the OS target port is in `EbOs` and the MCU drivers in `Mcal`.
-- Memory regions (code and data-set flash, overlay RAM, cluster RAM, per-core TCM, system RAM) come from the memory-layout inventory in `Conf/BswLib/rba_MemLay`.
-- Per-core entry code in `BswLib/rba_Main` switches the exception level, sets up the MPU and runs early memory tests.
-- HSM firmware is delivered as a separate hex in the configuration output; its driver is in `SecuMgr`.
-- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [BswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [EbOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [SftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [SecuMgr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
+- Target: six Cortex-R52 cores in three clusters plus a Cortex-M4 co-core; the OS target port is in `NeoOs` and the MCU drivers in `Mcal`.
+- Memory regions (code and data-set flash, overlay RAM, cluster RAM, per-core TCM, system RAM) come from the memory-layout inventory in `NeoConf/NeoBswLib/neo_MemLay`.
+- Per-core entry code in `NeoBswLib/neo_Main` switches the exception level, sets up the MPU and runs early memory tests.
+- HSM firmware is delivered as a separate hex in the configuration output; its driver is in `NeoSecuMgr`.
+- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [NeoBswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoSftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoSecuMgr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

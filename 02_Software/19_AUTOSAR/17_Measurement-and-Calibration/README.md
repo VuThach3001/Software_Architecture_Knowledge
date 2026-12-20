@@ -38,8 +38,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 03 | A2L generation from descriptions | `01_learning/03_a2l_generation_from_descriptions.md` | planned |
 
 ## In the Reference Package
-- `ComPtc/Xcp`, `CalSup`, and the A2L steps of the post-build (`07_Post-Build`).
-- Package pages: [ComPtc](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [CalSup](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
+- `NeoComPtc/Xcp`, `NeoCalSup`, and the A2L steps of the post-build (`07_Post-Build`).
+- Package pages: [NeoComPtc](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoCalSup](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

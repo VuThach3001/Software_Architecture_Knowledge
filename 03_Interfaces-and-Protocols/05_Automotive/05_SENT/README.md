@@ -24,8 +24,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | SENT frame and nibbles | `01_learning/01_sent_frame_and_nibbles.md` | planned |
 
 ## In the Reference Package
-- `SentStack` (driver, interface and adapter).
-- Package pages: [SentStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
+- `NeoSentStack` (driver, interface and adapter).
+- Package pages: [NeoSentStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

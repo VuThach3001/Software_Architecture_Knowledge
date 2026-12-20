@@ -2,7 +2,7 @@
 id: ecu-configuration-process-n-06-generators-and-templates
 title: Generators and templates
 kind: concept
-packages: [Mem, ComServices, DiaBas, generator_classes_and_accessors, logs]
+packages: [Mem, NeoComServices, NeoDiaBas, generator_classes_and_accessors, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.7" }
@@ -10,9 +10,9 @@ sources:
   code:
     - { package: Mem, path: "Mem/NvM/nvm/codegen/NvMCodeGen.java" }
     - { package: Mem, path: "Mem/NvM/nvm/templates" }
-    - { package: ComServices, path: "ComServices/Com", symbols: [Com_Generate.oaw, Com_Validate.oaw] }
+    - { package: NeoComServices, path: "NeoComServices/Com", symbols: [Com_Generate.oaw, Com_Validate.oaw] }
     - { package: generator_classes_and_accessors, path: ".bin" }
-    - { package: logs, path: "_log/bsw" }
+    - { package: logs, path: "_neolog/bsw" }
 status: reviewed
 ---
 
@@ -52,7 +52,7 @@ sequenceDiagram
     participant J as NvMCodeGen (Java)
     participant A as Typed accessors
     participant T as FreeMarker templates
-    participant O as _out
+    participant O as _neoout
     BF->>J: run(context) for action NvM_GenerateCode
     J->>A: get the NvM configuration model
     J->>J: build block list, defaults, sizes, sort
@@ -67,9 +67,9 @@ sequenceDiagram
 ##### Three families
 | Family | Files in the module folder | Count in the workspace | Example |
 |---|---|---:|---|
-| Java + FreeMarker | `<module>/codegen/*.java`, `templates/*.ftl`, `<Module>.javapath` | 1,731 `.java`, 717 `.ftl` | `Mem/NvM`, `ComServices/ComM` |
-| openArchitectureWare | `*.oaw` / `*.mwe` workflows, `*.xpt` templates, `*.ext` functions, `*.chk` checks | 187 + 92, 954, 583, 127 | `ComServices/Com`, `ComServices/PduR`, `SecServices/Csm` |
-| Perl core scripts | `*.pm` modules | 265 `.pm` | diagnosis basics (`DiaBas`, 85), `vBSW` (50), external I/O devices (42) |
+| Java + FreeMarker | `<module>/codegen/*.java`, `templates/*.ftl`, `<Module>.javapath` | 1,731 `.java`, 717 `.ftl` | `Mem/NvM`, `NeoComServices/ComM` |
+| openArchitectureWare | `*.oaw` / `*.mwe` workflows, `*.xpt` templates, `*.ext` functions, `*.chk` checks | 187 + 92, 954, 583, 127 | `NeoComServices/Com`, `NeoComServices/PduR`, `NeoSecServices/Csm` |
+| Perl core scripts | `*.pm` modules | 265 `.pm` | diagnosis basics (`NeoDiaBas`, 85), `NeoVBsw` (50), external I/O devices (42) |
 
 *Counts outside the generated folders; own tally.*
 
@@ -93,7 +93,7 @@ run the templates. The action log of `Com_Validate` records just that: the workf
 prepared, run and ended (11.8 s).
 
 **Perl.** The oldest family: core scripts run per module and per phase by a central
-configuration script (`conf_process.pm`), which writes `_log/bsw/ConfProcessLog.txt` with
+configuration script (`conf_process.pm`), which writes `_neolog/bsw/ConfProcessLog.txt` with
 every file each step reads.
 
 ##### Compiled generators and logs
@@ -102,7 +102,7 @@ generator packages (`.bin/comm`, `.bin/nvm/codegen`, …), next to compiled mode
 Neither run log shows a Java compile step, and all these files carry the time stamp 15:19,
 eleven minutes after the software build ended, together with the workspace's `.classpath`:
 `.bin` is written by the workspace tooling, not by the build (to verify how the configuration
-framework loads the generator classes during the run). The logs of a run sit in `_log/bsw`: one file per Java generator that asks
+framework loads the generator classes during the run). The logs of a run sit in `_neolog/bsw`: one file per Java generator that asks
 for it (`NvM_CodeGen_LogFile.txt`, 212 KB), `oaw.log` (27,432 lines) for all openArchitectureWare
 workflows, `perl.log` (29,570 lines) for the core scripts.
 

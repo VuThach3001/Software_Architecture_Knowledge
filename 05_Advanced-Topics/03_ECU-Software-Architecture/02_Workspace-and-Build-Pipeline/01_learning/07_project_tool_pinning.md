@@ -2,15 +2,15 @@
 id: ecu-workspace-and-build-pipeline-n-07-project-tool-pinning
 title: Project tool pinning
 kind: tool
-packages: [root_files, logs, TOOLCONF, EbOs]
+packages: [root_files, logs, NeoTOOLCONF, NeoOs]
 sources:
   spec:
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "10.2.3" }
   code:
     - { package: root_files, path: "proj_properties.txt" }
     - { package: root_files, path: "tool_details.json" }
-    - { package: logs, path: "_log/swb/tool_vers.log" }
-    - { package: logs, path: "_log/swb/build_status.log" }
+    - { package: logs, path: "_neolog/neobuild/tool_vers.log" }
+    - { package: logs, path: "_neolog/neobuild/build_status.log" }
 status: reviewed
 ---
 
@@ -89,7 +89,7 @@ The workspace root holds a short tools `.ini` file (`<Family>_tools.ini`, 25 lin
 | `#CUSTOM_TOOL` | Commented-out pins — an older RTE-generator version and another compiler build — kept as history |
 | `PRJ_TOOL_BSW`, `PRJ_TOOL_SEL` | Selectors: which OS target port and OS compiler, which compiler for compile groups 1 and 2 |
 | `PRJ_EHOOKS_PREP_…` | Versions of the bypass-hook preparation tools |
-| `PRJ_SILVER_VERSION`, `PRJ_TOOLCHAIN_DEF` | Simulation: the virtual-ECU tool version and a `.bamf` that defines its tool chain |
+| `PRJ_SILVER_VERSION`, `PRJ_TOOLCHAIN_DEF` | Simulation: the virtual-ECU tool version and a `.neobam` that defines its tool chain |
 | `PRJ_CFG_NAME`, `PRJ_CONTAINER` | The build configuration file and the workspace container |
 
 `proj_properties.txt` repeats the same settings with numbered keys (`CUSTOM_TOOL_1` …
@@ -106,7 +106,7 @@ are allowed but visible. Then `configure.configure` runs a version check of the 
 itself ("versions match").
 
 ##### What was really used
-`_log/swb/tool_vers.log` lists about 70 tools, each with the folder it was taken from,
+`_neolog/neobuild/tool_vers.log` lists about 70 tools, each with the folder it was taken from,
 `c:\toolbase\<tool>\<version>`: the build tool and 13 plug-ins of the same version, about
 25 Eclipse platform components, about 20 generators and converters (RTE configuration,
 address calculation, A2L generation, signature tools, the RTE generator RTA-RTE 12.2),
@@ -132,8 +132,8 @@ records — 238 distinct tool-and-version pairs of 222 tools — and every one s
 2. Let CI provision the tool: the version must exist in the local tool folder, which
    `tool_details.json` will show as available.
 3. Build. The pre-processing warning for the merger disappears; three remain.
-4. Check `_log/swb/tool_vers.log`: the merger's folder now ends in the new version.
-5. Compare the new A2L in `_bin/swb` with the previous one. Only the merger changed, so
+4. Check `_neolog/neobuild/tool_vers.log`: the merger's folder now ends in the new version.
+5. Compare the new A2L in `_bin/neobuild` with the previous one. Only the merger changed, so
    any difference in the A2L is the tool's doing — review it before release.
 
 One change, one tool, one comparison: that is the point of pinning.

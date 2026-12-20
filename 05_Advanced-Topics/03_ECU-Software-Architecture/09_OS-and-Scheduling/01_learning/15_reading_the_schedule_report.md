@@ -2,15 +2,15 @@
 id: ecu-os-and-scheduling-n-15-reading-the-schedule-report
 title: "Reading the schedule report"
 kind: recipe
-packages: [EbOs, Conf]
+packages: [NeoOs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "10.2.31" }
     - { release: R19-11, document: SWS_RTE, section: "4.5.1, 8.5.1" }
   code:
-    - { package: EbOs, path: "_out/rba_OsArSchedExtn_Report.html" }
-    - { package: EbOs, path: "_out/rba_OsArSchedExtn_TISched_Reduced.txt" }
-    - { package: EbOs, path: "_out/rba_OsMeasmt_report.txt" }
+    - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_Report.html" }
+    - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_TISched_Reduced.txt" }
+    - { package: NeoOs, path: "_neoout/neo_OsMeasmt_report.txt" }
 status: reviewed
 ---
 
@@ -34,7 +34,7 @@ status: reviewed
 flowchart LR
     G["Generate action of the scheduling extension"] --> H["Report.html: 4 parts, 17 tables"]
     G --> R["TISched_Reduced.txt: schedule as built"]
-    M["measurement module post-processing"] --> MR["rba_OsMeasmt_report.txt: monitored tasks and ISRs"]
+    M["measurement module post-processing"] --> MR["neo_OsMeasmt_report.txt: monitored tasks and ISRs"]
     H --> Q1["Where and at what priority does a task run?"]
     H --> Q2["Where does a process run?"]
     H --> Q3["What is wrong in the schedule file?"]
@@ -51,12 +51,12 @@ summary next to it. For the OS and RTE, the questions are always the same: which
 exist with which priority, period and owner; which runnables run in which task and in
 what order (SWS_RTE 8.5.1); which events are triggered from outside (SWS_RTE 4.5.1);
 and what the generator had to ignore. In the reference package these answers live in
-three files in `_out`.
+three files in `_neoout`.
 
 #### 2. In the Reference Package
 
 ##### The HTML report at a glance
-`_out/rba_OsArSchedExtn_Report.html` (about 730 KB, with a style sheet next to it) has
+`_neoout/neo_OsArSchedExtn_Report.html` (about 730 KB, with a style sheet next to it) has
 17 tables in four parts:
 
 | Part | Tables | Answers |
@@ -70,9 +70,9 @@ three files in `_out`.
 Each row of the software-task table combines OS values and the extension's virtual
 task settings:
 
-| Column | Meaning | Example for `OS_1Q1_1ms_Task` |
+| Column | Meaning | Example for `NeoTask_C1_Q1_1ms` |
 |--------|---------|-------------------------------|
-| priority, owning application | from OS values | 13, `OsApp_1_Q_1` |
+| priority, owning application | from OS values | 13, `NeoApp_1_Q_1` |
 | task type | software task (ISRs have their own table) | `SOFTWARE` |
 | event type | `I` init, `T` timed, `BG` background, `ETO` external trigger | `T` |
 | schedule | preemptive, or the internal resource that groups it | `Preemptive` |
@@ -117,24 +117,24 @@ for a mistake — compare its rasters.
 > stopped running.
 
 ##### The reduced schedule
-`_out/rba_OsArSchedExtn_TISched_Reduced.txt` repeats the schedule file in its own
+`_neoout/neo_OsArSchedExtn_TISched_Reduced.txt` repeats the schedule file in its own
 format, after filtering: 100 tasks, 96 ISRs, 11 end hooks, but 4,320 processes and 526
 events instead of 5,529 and 556. It is the best answer to "in what order does task X
 really call things in this build", without reading generated C.
 
 ##### The measurement report
-`_out/rba_OsMeasmt_report.txt` lists the 96 tasks (priority, activation limit, core)
+`_neoout/neo_OsMeasmt_report.txt` lists the 96 tasks (priority, activation limit, core)
 and 55 ISRs (priority, category, core) that the measurement module monitors — a quick
 cross-check that a new task is covered by response-time monitoring. The only task
-missing is a dummy sync-init task of `OsApp_2_Q_1`, the one row of the task list with
+missing is a dummy sync-init task of `NeoApp_2_Q_1`, the one row of the task list with
 response-time monitoring `false`.
 
 #### 3. Worked Example
-Read two real rows side by side. `OS_0Q1_100ms_Task`: priority 3, `OsApp_0_Q_1`, event
-type `T`, schedule `OS_RES_COOP_ASW0`, cycle `100`, measurement raster `100ms` — a timed
-task that runs cooperatively with the other slow core-0 tasks. `OS_SyncS0_Task`:
+Read two real rows side by side. `NeoTask_C0_Q1_100ms`: priority 3, `NeoApp_0_Q_1`, event
+type `T`, schedule `NeoRes_COOP_ASW0`, cycle `100`, measurement raster `100ms` — a timed
+task that runs cooperatively with the other slow core-0 tasks. `NeoTask_SyncS0`:
 priority 11, event type `ETO`, cycle `SYNC`, measurement raster `SYNC_0`, chain task
-`OS_0Q1_Mo_SyncS0_Task` — an externally triggered, angle-synchronous task (note 12).
+`NeoTask_C0_Q1_NeoMo_SyncS0` — an externally triggered, angle-synchronous task (note 12).
 
 Now a hypothetical question: "Why does my 100 ms function run every 10 ms?" Look up
 its process in "MSR processes used". If it lists two tasks, the 100 ms task and a
@@ -146,7 +146,7 @@ source before removing the line.
 | Tool chain | Human-readable output |
 |------------|-----------------------|
 | Reference package | HTML report, reduced schedule, measurement list |
-| RTA-OS alone | configuration summary HTML in `_log` (note 03) |
+| RTA-OS alone | configuration summary HTML in `_neolog` (note 03) |
 | AUTOSAR RTE generators | contract and mapping reports, timing exports |
 
 **Related**

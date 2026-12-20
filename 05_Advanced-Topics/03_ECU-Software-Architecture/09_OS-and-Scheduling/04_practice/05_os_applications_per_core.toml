@@ -6,9 +6,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which OS-Application owns `SystemTimer` and the three schedule tables?"
-options = ["`OsApp_0_Q_1`", "`OsApp_0_C_1`", "`OsApp_1_Q_1`", "`OsApp_2_Q_1`"]
+options = ["`NeoApp_0_Q_1`", "`NeoApp_0_C_1`", "`NeoApp_1_Q_1`", "`NeoApp_2_Q_1`"]
 answer = 2
-explanation = "The system timer, its ISR and all schedule tables are on core 1 in `OsApp_1_Q_1`."
+explanation = "The system timer, its ISR and all schedule tables are on core 1 in `NeoApp_1_Q_1`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0034"
@@ -28,7 +28,7 @@ part = 2
 prompt = "Which core runs the most interrupt service routines?"
 options = ["Core 3", "Core 0", "Core 1", "Core 5"]
 answer = 0
-explanation = "`OsApp_3_Q_1` owns 24 ISRs (timers, DMA, ADC, SENT, MSC) but only 4 tasks."
+explanation = "`NeoApp_3_Q_1` owns 24 ISRs (timers, DMA, ADC, SENT, MSC) but only 4 tasks."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0036"
@@ -47,7 +47,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "OS-Applications of the reference package"
-back = "12, two per core: `OsApp_<n>_Q_1` (QM) and `OsApp_<n>_C_1` (cores 0–3) or `OsApp_<n>_A_1` (cores 4–5); all trusted, QM ones with protection; partitions not restartable."
+back = "12, two per core: `NeoApp_<n>_Q_1` (QM) and `NeoApp_<n>_C_1` (cores 0–3) or `NeoApp_<n>_A_1` (cores 4–5); all trusted, QM ones with protection; partitions not restartable."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0038"

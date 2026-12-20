@@ -34,8 +34,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Engine timers | `01_learning/07_engine_timers.md` | planned |
 
 ## In the Reference Package
-- `CoEng`, `EngDem`, `TCE`, `TME`, `EngStrt`, `EngM`, `Oil`, `EngTmr`.
-- Package pages: [CoEng](../../18_Package-Atlas/05_Engine-and-Torque/), [EngDem](../../18_Package-Atlas/05_Engine-and-Torque/), [TCE](../../18_Package-Atlas/05_Engine-and-Torque/), [TME](../../18_Package-Atlas/05_Engine-and-Torque/), [EngStrt](../../18_Package-Atlas/05_Engine-and-Torque/)
+- `NeoCoEng`, `NeoEngDem`, `NeoTCE`, `NeoTME`, `NeoEngStrt`, `NeoEngM`, `NeoOil`, `NeoEngTmr`.
+- Package pages: [NeoCoEng](../../18_Package-Atlas/05_Engine-and-Torque/), [NeoEngDem](../../18_Package-Atlas/05_Engine-and-Torque/), [NeoTCE](../../18_Package-Atlas/05_Engine-and-Torque/), [NeoTME](../../18_Package-Atlas/05_Engine-and-Torque/), [NeoEngStrt](../../18_Package-Atlas/05_Engine-and-Torque/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

@@ -62,14 +62,14 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "System constants: AUTOSAR side vs MSR side in the package"
-back = "ARXML: 6 files declare `SW-SYSTEMCONST`, 8 hold the 10 value sets, 8 the 10 predefined variants, 6,805 variation points in package files. MSR: 49,746 declarations in pavast files, 128,764 `SW-SYSCOND`."
+back = "ARXML: 6 files declare `SW-SYSTEMCONST`, 8 hold the 10 value sets, 8 the 10 predefined variants, 6,805 variation points in package files. MSR: 49,746 declarations in neoparvar files, 128,764 `SW-SYSCOND`."
 
 [[item]]
 id = "ecu-description-formats-q-0031"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Where do conditions sit in a pavast file?"
+prompt = "Where do conditions sit in a neoparvar file?"
 back = "Mostly on references: variable references (46,003), accessed variables (44,468), service references (14,278), calibration-parameter references (7,431). The component's interface changes with the variant."
 
 [[item]]

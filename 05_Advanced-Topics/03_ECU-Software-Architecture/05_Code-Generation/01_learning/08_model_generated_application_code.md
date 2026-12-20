@@ -2,15 +2,15 @@
 id: ecu-code-generation-n-08-model-generated-application-code
 title: "Model-generated application code: generated before the build, compiled like hand code"
 kind: flow
-packages: [CdGen, generated_intermediates, configuration_output]
+packages: [NeoCdGen, generated_intermediates, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.4.1" }
   code:
-    - { package: CdGen, path: "CdGen", symbols: [CodeGen, CodeGen_Simulink, DfpCl, __CdGen] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/src_lists/_prj_c_compilegroup.lst" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists/pavast_files.lst" }
-    - { package: generated_intermediates, path: "_gen/swb/module/coreproc/merged_corecfg_export.xml" }
+    - { package: NeoCdGen, path: "NeoCdGen", symbols: [CodeGen, CodeGen_Simulink, NeoDfpCl, __NeoCdGen] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/src_lists/_prj_c_compilegroup.lst" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_lists/neoparvar_files.lst" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/coreproc/merged_corecfg_export.xml" }
 status: reviewed
 ---
 
@@ -22,7 +22,7 @@ status: reviewed
 - Is any application code generated from models during the reference package's build?
 - How many compiled C files come from ASCET models, and how many from Simulink models?
 - Which files travel with each generated unit, and which build stage reads each of them?
-- What is the `CdGen` package for?
+- What is the `NeoCdGen` package for?
 - How does a model-generated unit reach its data and messages?
 - Why are several generator versions in one image not a problem for the build?
 
@@ -59,11 +59,11 @@ what does the build do with it?
 ```mermaid
 flowchart TB
     U["Model unit folder<br/>unit.c, unit.h, sidecar files"] --> P1["Configuration stage<br/>reads the configuration data"]
-    U --> P2["Data stage<br/>reads the PaVaSt data description"]
+    U --> P2["Data stage<br/>reads the NeoParVar data description"]
     U --> P3["build.compile<br/>compiles unit.c"]
     P2 --> DH["unit_dat.h and module_msg.h"]
     DH --> P3
-    LIB["CdGen: generator runtime<br/>service macros and helpers"] --> P3
+    LIB["NeoCdGen: generator runtime<br/>service macros and helpers"] --> P3
     classDef app fill:#cfe8ff,stroke:#333
     classDef svc fill:#e6d9ff,stroke:#333
     class U app
@@ -84,14 +84,14 @@ compile list gives:
 | MATLAB/Simulink (banner with model version) | 148 | 6 releases from R2013b to R2022b; 86 files from R2013b |
 | Neither (hand-written C, configuration and RTE output) | about 5,660 | — |
 
-The ASCET units are spread over 62 top-level folders, from monitoring (`Mo`)
-and after-treatment (`DnoxCtl`) to the air system (`AirSnsr`), and one customer package
-holds 109 of them. 97 sit in `_out`, written there during configuration. Their banners mark them
+The ASCET units are spread over 62 top-level folders, from monitoring (`NeoMo`)
+and after-treatment (`NeoDnoxCtl`) to the air system (`NeoAirSnsr`), and one customer package
+holds 109 of them. 97 sit in `_neoout`, written there during configuration. Their banners mark them
 as configuration-template sources, and each name joins a device with a library class
-(`<device>_delib_<class>_auto.c` for 92 of them, `<device>_dalibenhd_<class>.c` for five):
+(`<device>_neodelib_<class>_auto.c` for 92 of them, `<device>_neodalibenhd_<class>.c` for five):
 they are per-device copies of library classes. The Simulink files are mostly
-infrastructure: 102 belong to the generator runtime in `CdGen`, 31 to a diagnosis service
-library, 9 to `_out` and only six to application packages.
+infrastructure: 102 belong to the generator runtime in `NeoCdGen`, 31 to a diagnosis service
+library, 9 to `_neoout` and only six to application packages.
 
 ##### The unit's files
 A model unit folder holds, besides `<unit>.c` and usually `<unit>.h`, a set of sidecar
@@ -99,45 +99,45 @@ files written by the same generator run. Read in own words:
 
 | File | Role | Read by |
 |---|---|---|
-| `<unit>_pavast.xml` | Data description: the unit's variables, parameters, messages, conversions | The data stage (one of the 1,396 entries of `pavast_files.lst`), see [note 06](06_calibration_and_measurement_data_code.md) |
-| `<unit>_ascet_confdata.xml` or `_matlab_confdata.xml` | Configuration items of the unit, mostly references to system constants | The configuration stage; the merged export `_gen/swb/module/coreproc/merged_corecfg_export.xml` lists it |
+| `<unit>_neoparvar.xml` | Data description: the unit's variables, parameters, messages, conversions | The data stage (one of the 1,396 entries of `neoparvar_files.lst`), see [note 06](06_calibration_and_measurement_data_code.md) |
+| `<unit>_ascet_confdata.xml` or `_matlab_confdata.xml` | Configuration items of the unit, mostly references to system constants | The configuration stage; the merged export `_neogen/neobuild/module/coreproc/merged_corecfg_export.xml` lists it |
 | `<unit>_types.h` (Simulink) | Model-specific types | The unit's own C file |
-| `<unit>_xdidata.xml` | Diagnosis data: the unit's fault codes with name, debounce method and related settings | The diagnosis configuration: the merged export `merged_corecfg_export.xml` cites it as the source of each fault-code entry (1,141 references) |
-| `<unit>_xdidoc.xml` | Document data: file name, author, function, revision | Not found in any build list (to verify who reads it) |
+| `<unit>_neospecdata.xml` | Diagnosis data: the unit's fault codes with name, debounce method and related settings | The diagnosis configuration: the merged export `merged_corecfg_export.xml` cites it as the source of each fault-code entry (1,141 references) |
+| `<unit>_neospecdoc.xml` | Document data: file name, author, function, revision | Not found in any build list (to verify who reads it) |
 
 So the generator's output splits in two: the C code that `build.compile` compiles, and
 descriptions that earlier stages turn into more generated code. The unit's C file does
 not declare its own data; it includes `<unit>_dat.h` from the data stage, the
 `<module>_msg.h` headers of note 07 and the generator's service headers.
 
-##### The generator runtime: `CdGen`
+##### The generator runtime: `NeoCdGen`
 The C written by a model generator calls helper macros and functions for arithmetic with
-limits, interpolation, rounding and saturation. These live in the package `CdGen`:
+limits, interpolation, rounding and saturation. These live in the package `NeoCdGen`:
 
 - `CodeGen`: 43 headers of service macros for ASCET code (for example arithmetic with and
   without limitation);
 - `CodeGen_Simulink`: 211 files of Simulink utility functions (for example division with
   several rounding and saturation variants);
-- `DfpCl`: a class library with its own data header in `includes/data` (`DfpCl_comp.h`);
-- `__CdGen`: the common headers the generated code includes first.
+- `NeoDfpCl`: a class library with its own data header in `includes/data` (`NeoDfpCl_comp.h`);
+- `__NeoCdGen`: the common headers the generated code includes first.
 
-All of `CdGen` is ordinary source to the build: its headers are found through the
+All of `NeoCdGen` is ordinary source to the build: its headers are found through the
 flattened `includes/project` folder, its C files are in the compile list.
 
 > [!TIP]
 > When a model-generated unit fails to compile after a platform update, look at the
 > generator version in its banner first. Units from an old generator version depend on
-> service macros that a newer `CdGen` may have changed; the fix is usually a regenerated
+> service macros that a newer `NeoCdGen` may have changed; the fix is usually a regenerated
 > unit, not an edited C file.
 
 #### 3. Worked Example
 **A function developer releases a new version of unit `myfeat` (invented), built in Simulink.**
 
 1. On their PC the model is generated: `myfeat.c`, `myfeat.h`, `myfeat_types.h`,
-   `myfeat_pavast.xml`, `myfeat_matlab_confdata.xml` and the documentation files.
+   `myfeat_neoparvar.xml`, `myfeat_matlab_confdata.xml` and the documentation files.
 2. The files are delivered into the package folder in the workspace.
 3. In the build, the configuration stage reads the configuration items; the data stage
-   reads `myfeat_pavast.xml` and writes `myfeat_dat.h` and the definitions in
+   reads `myfeat_neoparvar.xml` and writes `myfeat_dat.h` and the definitions in
    `_merged_dat.c`; if the unit brings a new process, the schedule and the RTE generator
    place it in a task.
 4. `build.compile` compiles `myfeat.c` with those headers.
@@ -152,8 +152,8 @@ together.
 |---|---|---|---|
 | Generator | ASCET and Simulink, run by function developers | Simulink Embedded Coder or TargetLink, often in the CI | Scilab/Xcos code generation, hand-written C |
 | When | Before delivery, not in the ECU build | Often in the build or CI pipeline | — |
-| Data description | PaVaSt sidecar per unit | ARXML component description and A2L fragments | — |
-| Runtime library | `CdGen` package | Generator's own library (e.g. fixed-point utilities) | — |
+| Data description | NeoParVar sidecar per unit | ARXML component description and A2L fragments | — |
+| Runtime library | `NeoCdGen` package | Generator's own library (e.g. fixed-point utilities) | — |
 
 **Related**
 - General: [MATLAB and Simulink](../../../../02_Software/14_Control-Theory/02_MATLAB-Simulink/README.md)

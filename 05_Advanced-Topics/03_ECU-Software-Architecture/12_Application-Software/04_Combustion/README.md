@@ -32,8 +32,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 06 | Lambda adaptation | `01_learning/06_lambda_adaptation.md` | planned |
 
 ## In the Reference Package
-- `CmbCtl`, `CmbEst`, `GlwSys`, `MisfDet`, `TWCor`, `LamAd`.
-- Package pages: [CmbCtl](../../18_Package-Atlas/03_Combustion-System/), [CmbEst](../../18_Package-Atlas/03_Combustion-System/), [GlwSys](../../18_Package-Atlas/03_Combustion-System/), [MisfDet](../../18_Package-Atlas/03_Combustion-System/), [TWCor](../../18_Package-Atlas/03_Combustion-System/), [LamAd](../../18_Package-Atlas/03_Combustion-System/)
+- `NeoCmbCtl`, `NeoCmbEst`, `NeoGlwSys`, `NeoMisfDet`, `NeoTWCor`, `NeoLamAd`.
+- Package pages: [NeoCmbCtl](../../18_Package-Atlas/03_Combustion-System/), [NeoCmbEst](../../18_Package-Atlas/03_Combustion-System/), [NeoGlwSys](../../18_Package-Atlas/03_Combustion-System/), [NeoMisfDet](../../18_Package-Atlas/03_Combustion-System/), [NeoTWCor](../../18_Package-Atlas/03_Combustion-System/), [NeoLamAd](../../18_Package-Atlas/03_Combustion-System/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

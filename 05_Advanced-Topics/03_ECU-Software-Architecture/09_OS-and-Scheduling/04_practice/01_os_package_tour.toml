@@ -6,7 +6,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where is the C source of the OS kernel of the reference package kept between builds?"
-options = ["In `EbOs/Os` as static C files shipped with the tool", "In `Conf/EbOs/Os` next to the hand-edited OS values", "Nowhere: the OS tool regenerates it in `corepost` each build", "In the RTE package as a prebuilt object library"]
+options = ["In `NeoOs/Os` as static C files shipped with the tool", "In `NeoConf/NeoOs/Os` next to the hand-edited OS values", "Nowhere: the OS tool regenerates it in `corepost` each build", "In the RTE package as a prebuilt object library"]
 answer = 2
 explanation = "The package only pins the tool and port versions; the kernel is generated from the exported OS configuration during the build."
 
@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which module reads the schedule specification and merges it with the OS values?"
-options = ["`rba_OsShell`", "`rba_OsArSchedExtn`", "`rba_OsMeasmt`", "`Os`"]
+options = ["`neo_OsShell`", "`neo_OsArSchedExtn`", "`neo_OsMeasmt`", "`Os`"]
 answer = 1
 explanation = "The scheduling extension reads the schedule file, merges it with the project's OS values and exports OS and RTE configuration."
 
@@ -25,7 +25,7 @@ id = "ecu-os-and-scheduling-q-0003"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which build stage writes the task bodies `OS_<...>_Task.c`?"
+prompt = "Which build stage writes the task bodies `NeoTask_<...>.c`?"
 options = ["`rtegen`", "`corepost`", "`build.compile`", "`data`"]
 answer = 0
 explanation = "Task bodies are written by the RTE generator in `rtegen`; the kernel follows later in `corepost`."
@@ -36,7 +36,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The three places of OS material"
-back = "`EbOs/` (shipped definitions, generators, shell and measurement C, tool scripts) · `Conf/EbOs/<Module>/` and `Conf/OS_Shell/` (project values, hook and mode C, schedule file) · `_fwd`, `_out`, `_gen/swb/filegroup/...` (generated exports, reports, task bodies, kernel)."
+back = "`NeoOs/` (shipped definitions, generators, shell and measurement C, tool scripts) · `NeoConf/NeoOs/<Module>/` and `NeoConf/NeoOsShell/` (project values, hook and mode C, schedule file) · `_neofwd`, `_neoout`, `_neogen/neobuild/filegroup/...` (generated exports, reports, task bodies, kernel)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0005"
@@ -52,7 +52,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Hand-written OS files of the project"
-back = "`Conf/EbOs/Os/Os_EcucValues.arxml`, `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`, `rba_OsShell_Hooks_Cfg.c` and `rba_OsShell_ModeM_Cfg.c` (with headers) in `Conf/EbOs/rba_OsShell`."
+back = "`NeoConf/NeoOs/Os/Os_EcucValues.arxml`, `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched`, `neo_OsShell_Hooks_Cfg.c` and `neo_OsShell_ModeM_Cfg.c` (with headers) in `NeoConf/NeoOs/neo_OsShell`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0007"
@@ -78,7 +78,7 @@ id = "ecu-os-and-scheduling-q-0008"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "What period, in milliseconds, does the scheduling extension export for `OS_1Q1_2x5ms_Task`?"
+prompt = "What period, in milliseconds, does the scheduling extension export for `NeoTask_C1_Q1_2x5ms`?"
 answer = 2.5
 answer_unit = "ms"
 explanation = "`2x5` means 2.5: the export carries an `OsTaskPeriod` of 0.0025 s."

@@ -5,8 +5,8 @@ id = "ecu-os-and-scheduling-q-0025"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which OS-Application owns `OS_4A1_CalWup_10ms_Task`?"
-options = ["`OsApp_4_Q_1`", "`OsApp_1_A_4`", "`OsApp_4_A_1`", "`OsApp_0_C_1`"]
+prompt = "Which OS-Application owns `NeoTask_C4_A1_CalWup_10ms`?"
+options = ["`NeoApp_4_Q_1`", "`NeoApp_1_A_4`", "`NeoApp_4_A_1`", "`NeoApp_0_C_1`"]
 answer = 2
 explanation = "Core 4, partition A, instance 1."
 
@@ -18,14 +18,14 @@ part = 2
 prompt = "What raster does `2x5ms` in a task name stand for?"
 options = ["10 ms", "2.5 ms", "2 ms and 5 ms", "25 ms"]
 answer = 1
-explanation = "`OS_1Q1_2x5ms_Task` has a period of 0.0025 s."
+explanation = "`NeoTask_C1_Q1_2x5ms` has a period of 0.0025 s."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0027"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which information is NOT encoded in a task name such as `OS_2Q1_10ms_Task`?"
+prompt = "Which information is NOT encoded in a task name such as `NeoTask_C2_Q1_10ms`?"
 options = ["Priority", "Core", "Partition", "Raster"]
 answer = 0
 explanation = "Priority comes from the configuration; most rasters share one priority on every core, but the core-0 1 ms and 2 ms tasks sit higher (14 and 12)."
@@ -35,7 +35,7 @@ id = "ecu-os-and-scheduling-q-0028"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many of the 97 tasks follow the `OS_<core><partition>1_` pattern?"
+prompt = "How many of the 97 tasks follow the `NeoTask_C<core>_<partition>1_` pattern?"
 answer = 83
 answer_unit = "1"
 abs_tolerance = 0
@@ -46,7 +46,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Task name pattern"
-back = "`OS_<core 0-5><partition Q/C/A><instance 1>_<raster or role>_Task`; the middle part is the owning OS-Application `OsApp_<core>_<partition>_<instance>`."
+back = "`NeoTask_C<core 0-5>_<partition Q/C/A><instance 1>_<raster or role>`; the `C…_…1` part is the owning OS-Application `NeoApp_<core>_<partition>_<instance>`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0030"
@@ -54,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Virtual tasks"
-back = "The scheduling extension maps each real task to a core-free virtual task (`OS_1Q1_1ms_Task` → `OS_1ms_Task`); virtual task settings (33 generic ones shipped with the extension, 20 added or overridden by the project) give event type, cycle and measurement raster once for all."
+back = "The scheduling extension maps each real task to a core-free virtual task (`NeoTask_C1_Q1_1ms` → `NeoTask_1ms`); virtual task settings (33 generic ones shipped with the extension, 20 added or overridden by the project) give event type, cycle and measurement raster once for all."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0031"
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Tasks without a core prefix"
-back = "Engine-synchronous tasks (SyncFirst, SyncIni, SyncPre, SyncS0, SyncS1, EpmNoSync), DSM clear/re-init, FlexRay sync jobs 1–3, rail-pressure ADC sync, `OS_ReIniModeM_Task`, `OS_Event_Task_SFD` — 14 in total."
+back = "Engine-synchronous tasks (SyncFirst, SyncIni, SyncPre, SyncS0, SyncS1, NeoEpmNoSync), DSM clear/re-init, FlexRay sync jobs 1–3, rail-pressure ADC sync, `NeoTask_ReIniModeM`, `NeoTask_Event_SFD` — 14 in total."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0032"

@@ -26,9 +26,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where are configuration values passed from one module's generator to another's kept?"
-options = ["`_out`", "`_fwd`", "`_bin/swb`", "`_gen/swb/module/build`"]
+options = ["`_neoout`", "`_neofwd`", "`_bin/neobuild`", "`_neogen/neobuild/module/build`"]
 answer = 1
-explanation = "Forwarded values go to `_fwd`; `_out` holds the generated configuration code and reports."
+explanation = "Forwarded values go to `_neofwd`; `_neoout` holds the generated configuration code and reports."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0004"
@@ -66,7 +66,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The two phases of the reference package build"
-back = "1. BSW configuration process (definitions + values + build-action manifests → configuration code in `_out`; a record of the forwarded values in `_fwd`, which phase 2 does not read). 2. Software build (RTE, data, OS, compile, link, post-build → `_gen/swb`, `_bin/swb`)."
+back = "1. BSW configuration process (definitions + values + build-action manifests → configuration code in `_neoout`; a record of the forwarded values in `_neofwd`, which phase 2 does not read). 2. Software build (RTE, data, OS, compile, link, post-build → `_neogen/neobuild`, `_bin/neobuild`)."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0007"
@@ -81,7 +81,7 @@ id = "ecu-workspace-and-build-pipeline-q-0008"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Deliverables in `_bin/swb`"
+prompt = "Deliverables in `_bin/neobuild`"
 back = "ELF (with debug information), hex (flashing), A2L (calibration and measurement), an A2L without bypass hooks and two internal A2L variants, two Green Hills debugger files (`.dla`, `.dnm`)."
 
 [[item]]

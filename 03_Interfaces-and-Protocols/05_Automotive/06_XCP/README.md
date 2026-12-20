@@ -26,8 +26,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Commands DAQ and stim | `01_learning/01_commands_daq_and_stim.md` | planned |
 
 ## In the Reference Package
-- `ComPtc/Xcp`; the XCP part of the A2L is generated in the configuration output.
-- Package pages: [ComPtc](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
+- `NeoComPtc/Xcp`; the XCP part of the A2L is generated in the configuration output.
+- Package pages: [NeoComPtc](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

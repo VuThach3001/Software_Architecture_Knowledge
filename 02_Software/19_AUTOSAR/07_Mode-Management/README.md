@@ -42,8 +42,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Startup and shutdown sequence | `01_learning/04_startup_and_shutdown_sequence.md` | planned |
 
 ## In the Reference Package
-- `ESM` (EcuM), `BSMM` (BswM), `ComServices/ComM`.
-- Package pages: [ESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [BSMM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [ComServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
+- `NeoESM` (EcuM), `NeoBSMM` (BswM), `NeoComServices/ComM`.
+- Package pages: [NeoESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoBSMM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoComServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

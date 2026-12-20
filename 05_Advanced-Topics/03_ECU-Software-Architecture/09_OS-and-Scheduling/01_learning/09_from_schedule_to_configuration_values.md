@@ -2,15 +2,15 @@
 id: ecu-os-and-scheduling-n-09-from-schedule-to-configuration-values
 title: "From schedule specification to configuration values"
 kind: flow
-packages: [EbOs, Conf, Rte]
+packages: [NeoOs, NeoConf, Rte]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.6, 8.5.1" }
     - { release: R19-11, document: SWS_OS, section: "10.2.31" }
   code:
-    - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
-    - { package: Conf, path: "Conf/EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_EcucValues.arxml", symbols: [OsTaskMapping, VirtualTaskSetting, OsTaskChain] }
-    - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
+    - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_EcucValues.arxml", symbols: [OsTaskMapping, VirtualTaskSetting, OsTaskChain] }
+    - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn" }
 status: reviewed
 ---
 
@@ -42,7 +42,7 @@ flowchart TB
     EXT --> CC["C sources: config, ISR wrappers, raster counters"]
     OSX --> OSG["OS generator: kernel"]
     RTX --> RTG["RTE generator: task bodies"]
-    RTG --> TB["OS_..._Task.c"]
+    RTG --> TB["NeoTask_....c"]
     classDef os fill:#e0e0e0,stroke:#333
     classDef rte fill:#ffe4b3,stroke:#333
     classDef svc fill:#e6d9ff,stroke:#333
@@ -56,33 +56,33 @@ AUTOSAR expects the order of runnables in a task in the RTE configuration
 (`RteEventToTaskMapping`, SWS_RTE 4.2.2.6) and the RTE generator to build task bodies
 from it (SWS_RTE 8.5.1). The reference package writes the order in its own text file
 (note 08), so a tool chain must translate it into exactly those values. That chain is
-the **scheduling extension**, `EbOs/rba_OsArSchedExtn`.
+the **scheduling extension**, `NeoOs/neo_OsArSchedExtn`.
 
 #### 2. In the Reference Package
 
 ##### Step 1: text to ECUC values
 A converter reads the schedule file and writes
-`_fwd/…_tischedToEcucvalues_fwd.arxml`: 100 task call lists with 5,959 entries
+`_neofwd/…_tischedToEcucvalues_fwd.arxml`: 100 task call lists with 5,959 entries
 (5,403 processes and 556 RTE events, each event with an instance parameter), 100
 end-hook lists with 21 entries, 100 start-hook lists (all empty), 96 ISRs with 106 ISR
-entities and the 8 BSW module instances. It runs in about five seconds and logs to `_log/TischedToAutosar_Converter/`. The output is a
+entities and the 8 BSW module instances. It runs in about five seconds and logs to `_neolog/NeoSchedToAutosar_Converter/`. The output is a
 "forward" file: values for another module's container, not edited by hand.
 
 ##### Step 2: the extension's own configuration
-`Conf/EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_EcucValues.arxml` adds what neither the
+`NeoConf/NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_EcucValues.arxml` adds what neither the
 OS values nor the schedule file know:
 
 | Container | Count | Purpose |
 |-----------|-------|---------|
-| `OsTaskMapping` | 97 | real task → virtual task (`OS_1Q1_1ms_Task` → `OS_1ms_Task`) |
+| `OsTaskMapping` | 97 | real task → virtual task (`NeoTask_C1_Q1_1ms` → `NeoTask_1ms`) |
 | `VirtualTaskSetting` | 20 | cycle, measurement raster, event type, trigger source per virtual task (on top of 33 generic settings shipped with the extension, note 04) |
 | `OsChainTask` | 22 | chain relations to emit as `ChainTask` |
 | general parameters | — | mixed-mode scheduling, ISR counter, hook mode, raster counters, ASW disabling |
 
 ##### Step 3: prepare, check, generate
-The extension's build description (`rba_OsArSchedExtn.bamf`) declares 19 actions. They
+The extension's build description (`neo_OsArSchedExtn.neobam`) declares 19 actions. They
 do not run as a block in this order: the configuration process interleaves them with
-other modules' actions, ordered by data dependencies (`_log/bfw/project.log`).
+other modules' actions, ordered by data dependencies (`_neolog/neofw/project.log`).
 
 | Action | Kind | Result |
 |--------|------|--------|
@@ -96,7 +96,7 @@ other modules' actions, ordered by data dependencies (`_log/bfw/project.log`).
 | EcucProc | generator | binary post-processing input for the kernel step |
 
 ##### Step 4: the outputs
-In `_out` the main files are:
+In `_neoout` the main files are:
 
 | File | Size | Consumer |
 |------|------|----------|
@@ -114,7 +114,7 @@ tasks, 0.0025 s for the 2.5 ms task) and the extra RTE counters and alarms — w
 why the generated kernel has six counters while the OS values declare four.
 
 > [!TIP]
-> When the kernel and the OS values disagree, read the OS export in `_out` first: it is
+> When the kernel and the OS values disagree, read the OS export in `_neoout` first: it is
 > what the generator actually saw.
 
 ##### Legacy processes become components
@@ -138,13 +138,13 @@ build; they are warnings for the integrator to review (to verify which findings 
 validators treat as errors).
 
 #### 3. Worked Example
-Follow `rba_Distab_T1ms_Proc`, a measurement process. It sits in the `TaskEndHook` of
-`OS_1Q1_1ms_Task` in the schedule file. The converter writes it into that task's call
+Follow `neo_Distab_T1ms_Proc`, a measurement process. It sits in the `TaskEndHook` of
+`NeoTask_C1_Q1_1ms` in the schedule file. The converter writes it into that task's call
 list. The extension then does two things: it describes it as a runnable
-`RE_rba_Distab_T1ms_Proc` in the generated component description, and — because it is
-an end-hook entry — it writes the C function `OS_1Q1_1ms_Task_TaskEndHook()` into its
+`RE_neo_Distab_T1ms_Proc` in the generated component description, and — because it is
+an end-hook entry — it writes the C function `NeoTask_C1_Q1_1ms_TaskEndHook()` into its
 `_Cfg.c`, calling the process followed by the raster-counter process of the task. The
-RTE generator's task body `OS_1Q1_1ms_Task.c` simply calls that hook as its last step
+RTE generator's task body `NeoTask_C1_Q1_1ms.c` simply calls that hook as its last step
 before `TerminateTask()` (note 10). Body entries take the other path: they appear as
 calls inside the RTE task body itself.
 

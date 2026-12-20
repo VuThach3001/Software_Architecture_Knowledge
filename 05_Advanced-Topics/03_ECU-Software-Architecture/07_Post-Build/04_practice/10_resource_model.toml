@@ -65,7 +65,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The two models written after the reference package's build"
-back = "`_bin/mtp/e2a/<project>.amxmi`: AMALTHEA model from the ELF (runnables, labels, accesses), used by access and allocation checks. `ECURPModel.xmi`: ECU resource model with architecture, ELF, OS and hardware/memory parts."
+back = "`_bin/mtp/e2a/<project>.amxmi`: AMALTHEA model from the ELF (runnables, labels, accesses), used by access and allocation checks. `NeoEcuResModel.xmi`: ECU resource model with architecture, ELF, OS and hardware/memory parts."
 
 [[item]]
 id = "ecu-post-build-q-0080"

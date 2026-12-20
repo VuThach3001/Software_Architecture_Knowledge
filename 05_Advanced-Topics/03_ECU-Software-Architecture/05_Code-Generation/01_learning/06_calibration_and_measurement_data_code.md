@@ -8,11 +8,11 @@ sources:
     - { release: R19-11, document: SWS_RTE, section: "4.2.9, 4.2.9.3, 4.2.9.4" }
     - { release: R19-11, document: TR_Methodology, section: "2.9" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/data", symbols: [_merged_dat.c, _epk.c, pta_vect.c] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/data", symbols: ["<unit>_dat.h", "<unit>.d", "<lib>_comp.h"] }
-    - { package: generated_intermediates, path: "_gen/swb/module/data", symbols: [mapping_d.adx, mapping_h_c.adx, data_c_files.lst, data_header_files.lst] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists/pavast_files.lst" }
-    - { package: logs, path: "build.log", symbols: [data.eos, data.msrdatavalidate, data.data, data.pavalaospgen, data.msra2lgen] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/data", symbols: [_merged_dat.c, _epk.c, pta_vect.c] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data", symbols: ["<unit>_dat.h", "<unit>.d", "<lib>_comp.h"] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/data", symbols: [mapping_d.adx, mapping_h_c.adx, data_c_files.lst, data_header_files.lst] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_lists/neoparvar_files.lst" }
+    - { package: logs, path: "build.log", symbols: [data.eos, data.msrdatavalidate, data.data, data.neoparvalospgen, data.msra2lgen] }
 status: reviewed
 ---
 
@@ -70,18 +70,18 @@ gantt
     data.eos load and model 2.5 min      :a1, 00:00, 147s
     data.msrdatavalidate 15 min          :a2, after a1, 901s
     data.data code generation 9 min      :a3, after a2, 549s
-    data.pavalaospgen 17 s               :a4, after a3, 17s
+    data.neoparvalospgen 17 s               :a4, after a3, 17s
     data.msra2lgen 11 min                :a5, after a4, 681s
 ```
 *The data stage's five actions as a timeline; the order is from the log, gaps between actions are left out.*
 
 ##### Inputs
-`data.eos` gathers the descriptions: 1,396 PaVaSt files (the per-unit data
-descriptions; list in `_gen/swb/filegroup/src_lists/pavast_files.lst`), those written by
+`data.eos` gathers the descriptions: 1,396 NeoParVar files (the per-unit data
+descriptions; list in `_neogen/neobuild/filegroup/src_lists/neoparvar_files.lst`), those written by
 the configuration generators and by the RTE generator, the platform and customer
 definition bases, the calibration adjustment list, codeword and variant-coding data. It
 builds one in-memory data model (the log reports about 104 s for that step) and saves it
-under `_gen/swb/module/data/xmo`. `data.msrdatavalidate` checks the model for 15 minutes.
+under `_neogen/neobuild/module/data/xmo`. `data.msrdatavalidate` checks the model for 15 minutes.
 `data.data` then runs the generator (ICE 3.15.0) over 2,846 component fragments with 386
 generation strategies; each output file is one strategy (for example the merged C file
 takes 46 s, the data headers 92 s). The message code of [note 07](07_message_headers.md)
@@ -119,7 +119,7 @@ sections outside the pointer tables ("no pointer table" and internal-RAM data).
 them switch back to the default section after a named one. 4,741 pragmas name a `.bss.…`
 section for a variable, placed by purpose as far as the names tell (to verify in the
 linker file): RAM of the monitoring layer that is checked
-cyclically or kept as a complement copy (`.bss.Mo_…`), protected RAM areas (`.bss.mpram…`,
+cyclically or kept as a complement copy (`.bss.NeoMo_…`), protected RAM areas (`.bss.mpram…`,
 `.bss.protram`, `.bss.accpr`), variables cleared only on power-on or on re-initialisation
 (`.bss.porst_clrd`, `.bss.ReIni`) and the environment RAM (`.bss.envram`). These names come from the units'
 data descriptions; the linker file gives them addresses.
@@ -145,7 +145,7 @@ data set and the flashed software belong together.
 **A new parameter for feature `MyFeat` (invented).** The developer adds a curve
 `MyFeat_TrqLim_CUR` to the feature's data description and uses it in the code.
 
-1. `data.eos` reads the changed PaVaSt file; `data.msrdatavalidate` checks name, type,
+1. `data.eos` reads the changed NeoParVar file; `data.msrdatavalidate` checks name, type,
    conversion and axis.
 2. `data.data` adds the curve to `MyFeat`'s parameter structure in `myfeat_dat.h`, defines its
    default values inside the structure in `_merged_dat.c` (section `.pta_data…`), and keeps the
@@ -159,7 +159,7 @@ data set and the flashed software belong together.
 
 | Aspect | Reference package | AUTOSAR RTE-managed data | Typical open toolchain |
 |---|---|---|---|
-| Source of truth | Per-unit data descriptions (PaVaSt) | Component descriptions with calibration ports | C source with attributes |
+| Source of truth | Per-unit data descriptions (NeoParVar) | Component descriptions with calibration ports | C source with attributes |
 | Code | One merged C file, header per unit | RTE buffers and calibration access in `Rte.c` | Hand-written globals |
 | Calibration access | Pointer tables per feature | ROM, RAM copy, pointer or init RAM (SWS_RTE 4.2.9.3) | Linker-section overlay |
 | Description | A2L from the model plus ELF addresses | MC-support data → A2L | A2L from ELF with a generator such as `a2ltool` (to verify) |

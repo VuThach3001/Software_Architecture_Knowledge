@@ -97,4 +97,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How does the reference package watch task timing, given scalability class 3?"
-back = "No kernel timing protection. At each task end, rba_OsMeasmt_TaskRespTime_Mon computes stopwatch minus activation time (Os_GetTaskActivationTime), after the RTE copies; it keeps current and maximum values. Core load is computed per core, its Dem threshold check is off."
+back = "No kernel timing protection. At each task end, neo_OsMeasmt_TaskRespTime_Mon computes stopwatch minus activation time (Os_GetTaskActivationTime), after the RTE copies; it keeps current and maximum values. Core load is computed per core, its Dem threshold check is off."

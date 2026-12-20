@@ -17,9 +17,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which application mode does the EcuM pass to `StartOS` in this project?"
-options = ["`OSDEFAULTAPPMODE`", "`OS_CALIBRATION_WAKEUP`", "`OS_POWERTRAIN_OPERATION`", "`DONOTCARE`"]
+options = ["`OSDEFAULTAPPMODE`", "`NEO_CALIBRATION_WAKEUP`", "`NEO_POWERTRAIN_OPERATION`", "`DONOTCARE`"]
 answer = 2
-explanation = "The default app mode in the EcuM post-build data is OS_POWERTRAIN_OPERATION; `EcuM_SwitchOsAppMode` is an empty stub."
+explanation = "The default app mode in the EcuM post-build data is NEO_POWERTRAIN_OPERATION; `EcuM_SwitchOsAppMode` is an empty stub."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0059"
@@ -29,14 +29,14 @@ part = 2
 prompt = "Where is `EcuM_StartupTwo` called in the reference package?"
 options = ["As the first call of an autostart task", "At the end of `EcuM_Init`", "In the idle hook", "In the global OS `StartupHook`"]
 answer = 3
-explanation = "rba_OsShell_Hooks_Cfg.c: `StartupHook` calls only `EcuM_StartupTwo()`; the standard expects an autostart task."
+explanation = "neo_OsShell_Hooks_Cfg.c: `StartupHook` calls only `EcuM_StartupTwo()`; the standard expects an autostart task."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0060"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Which start counter does `rba_OsShell_LastIniTaskProc` set for the 1000 ms raster?"
+prompt = "Which start counter does `neo_OsShell_LastIniTaskProc` set for the 1000 ms raster?"
 answer = 8
 answer_unit = "raster ticks"
 abs_tolerance = 0
@@ -61,7 +61,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "First task after power-on and the init chain"
-back = "`OS_1Q1_Ini_Task` (autostart, 666 processes) → OS_0Q1 → OS_2Q1 → OS_0C1 → OS_5Q1 Ini tasks → `OS_1Q1_IniEnd_Task` → `OS_0C1_IniEnd_Task` → cyclic rasters."
+back = "`NeoTask_C1_Q1_Ini` (autostart, 666 processes) → NeoTask_C0_Q1 → NeoTask_C2_Q1 → NeoTask_C0_C1 → NeoTask_C5_Q1 Ini tasks → `NeoTask_C1_Q1_IniEnd` → `NeoTask_C0_C1_IniEnd` → cyclic rasters."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0063"
@@ -77,4 +77,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Why stagger the start of the slow rasters?"
-back = "So 20, 40, 50, 100, 200 and 1000 ms tasks do not all fire in the same 10 ms slot after init; `rba_OsShell_LastIniTaskProc` sets their start counters to values from 1 to 8."
+back = "So 20, 40, 50, 100, 200 and 1000 ms tasks do not all fire in the same 10 ms slot after init; `neo_OsShell_LastIniTaskProc` sets their start counters to values from 1 to 8."

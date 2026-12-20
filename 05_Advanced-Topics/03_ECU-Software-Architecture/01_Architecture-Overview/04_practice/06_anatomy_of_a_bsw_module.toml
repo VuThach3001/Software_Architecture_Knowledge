@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which file in `Mem/NvM` tells the configuration framework which generator actions the module has?"
-options = ["`NvM_EcucParamDef_confrules.arxml`", "`NvM_BAMF.arxml`", "`NvM_MetaInfo.yaml`", "`NvM_Cfg_SchM.h_tpl`"]
+options = ["`NvM_EcucParamDef_confrules.arxml`", "`NvM_NEOBAM.arxml`", "`NvM_MetaInfo.yaml`", "`NvM_Cfg_SchM.h_tpl`"]
 answer = 1
 explanation = "The build action manifest declares forwarders, ARXML and code generation and export, with their inputs and Java classes."
 
@@ -26,9 +26,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where does the project's version of `NvM_Cfg_SchM.h` live?"
-options = ["`Mem/NvM/NvM_Cfg_SchM.h`", "`_out/NvM_Cfg_SchM.h`", "`Conf/Mem/NvM/NvM_Cfg_SchM.h`", "`_gen/swb/filegroup/includes/rtegen`"]
+options = ["`Mem/NvM/NvM_Cfg_SchM.h`", "`_neoout/NvM_Cfg_SchM.h`", "`NeoConf/Mem/NvM/NvM_Cfg_SchM.h`", "`_neogen/neobuild/filegroup/includes/rtegen`"]
 answer = 2
-explanation = "The module ships `NvM_Cfg_SchM.h_tpl`; the project copies and completes it in `Conf/Mem/NvM`."
+explanation = "The module ships `NvM_Cfg_SchM.h_tpl`; the project copies and completes it in `NeoConf/Mem/NvM`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0046"
@@ -46,7 +46,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Four kinds of content in a BSW module folder (example `Mem/NvM`)"
-back = "Static code (`*.c`, `NvM.h`, `NvM_Cbk.h`, `NvM_Prv*.h`) · configuration definition (`_EcucParamDef_confrules.arxml`, `.policy`, `_Prot_EcucValues.arxml`) · generator (`_BAMF.arxml`, Java classes, `.ftl` templates) · templates for the project (`*_tpl`); plus `NvM_MetaInfo.yaml`."
+back = "Static code (`*.c`, `NvM.h`, `NvM_Cbk.h`, `NvM_Prv*.h`) · configuration definition (`_EcucParamDef_confrules.arxml`, `.policy`, `_Prot_EcucValues.arxml`) · generator (`_NEOBAM.arxml`, Java classes, `.ftl` templates) · templates for the project (`*_tpl`); plus `NvM_MetaInfo.yaml`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0048"
@@ -61,7 +61,7 @@ id = "ecu-architecture-overview-q-0049"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "What NvM leaves in `_out`"
+prompt = "What NvM leaves in `_neoout`"
 back = "17 files: configuration C and headers (`NvM_Cfg.c`, `NvM_Cfg_Init.c`, ...), generated `NvM_Cfg_BSWMD.arxml` and `NvM_Static_Cfg_BSWMD.arxml`, the service description `NvM_Cfg_SWCD.arxml`, and `NvM_Report.txt`."
 
 [[item]]
@@ -71,16 +71,16 @@ status = "reviewed"
 part = 3
 prompt = "Trace what changes, and what does not, when the project adds one NV block."
 model_answer = """
-A new block container is added to Conf/Mem/NvM/NvM_EcucValues.arxml, checked against the parameter definition and rules
+A new block container is added to NeoConf/Mem/NvM/NvM_EcucValues.arxml, checked against the parameter definition and rules
 in NvM_EcucParamDef_confrules.arxml (for a software component's block, NvM_ForwardServiceNeeds creates the container
 from the component's NV block needs instead). In the configuration process the code generator rewrites NvM_Cfg.c and
-related files in _out. The static NvM code (NvM_Job*.c,
+related files in _neoout. The static NvM code (NvM_Job*.c,
 NvM_MainFunction.c) does not change: it handles the new block through the generated tables at run time.
 """
 rubric = [
   "New container in the project values",
   "Checked against the parameter definition",
   "Component NV block needs are forwarded into NvM's configuration",
-  "Regenerated configuration code in _out",
+  "Regenerated configuration code in _neoout",
   "Static code unchanged",
 ]

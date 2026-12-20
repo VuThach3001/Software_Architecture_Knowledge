@@ -2,17 +2,17 @@
 id: ecu-post-build-n-07-hooks-preparation
 title: Hooks preparation
 kind: flow
-packages: [CalSup, Rte, EbOs, TOOLCONF, generated_intermediates, binaries, logs]
+packages: [NeoCalSup, Rte, NeoOs, NeoTOOLCONF, generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "4.9, 4.9.5" }
     - { release: R19-11, document: TR_Methodology, section: "3.6.1.31" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/ehooks" }
-    - { package: TOOLCONF, path: "TOOLCONF/MakeWare/ehooks_preperations.ini" }
-    - { package: TOOLCONF, path: "TOOLCONF/MakeWare/swbuild_config.xml" }
-    - { package: binaries, path: "_bin/swb" }
-    - { package: logs, path: "_log/swb/module/ehooks" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/ehooks" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/ehooks_preperations.ini" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/swbuild_config.xml" }
+    - { package: binaries, path: "_bin/neobuild" }
+    - { package: logs, path: "_neolog/neobuild/module/ehooks" }
 status: reviewed
 ---
 
@@ -77,32 +77,32 @@ flowchart LR
         X["final ADX, bypass reports"]
     end
     IN --> P["exectarget.ehooks<br/>5 min 46 s"]
-    CFG["ehooks_preperations.ini<br/>TOOLCONF/MakeWare"] --> P
+    CFG["ehooks_preperations.ini<br/>NeoTOOLCONF/NeoMake"] --> P
     P --> D["ELF and DWARF dumps<br/>292 MB"]
     P --> T["hook tool project<br/>tier1_project.xml, headers,<br/>post-build patch scripts"]
-    P --> F[("_bin/swb/&lt;project&gt;.a2l<br/>+ ECU-internals block for the hook tools")]
+    P --> F[("_bin/neobuild/&lt;project&gt;.a2l<br/>+ ECU-internals block for the hook tools")]
 ```
 *The step reads almost every artefact the build produced, writes a project for the hook tool, and turns the A2L without hooks into the final A2L.*
 
 ##### Switches and configuration
-`TOOLCONF/MakeWare/swbuild_config.xml` enables the step (`ENABLE_EHOOKS_PROCESSING`),
+`NeoTOOLCONF/NeoMake/swbuild_config.xml` enables the step (`ENABLE_EHOOKS_PROCESSING`),
 asks for a final A2L with hook information (`ENABLE_FINAL_EHOOKS_A2L`), selects the
 service-based bypass flavour (`EHOOKS_BYPASS_MODE`) and uses the normal, not the cleaned,
 hex (`ENABLE_CLEANED_HEX_FOR_EHOOKS = n`). The project's rules are in
-`TOOLCONF/MakeWare/ehooks_preperations.ini` (215 lines): about 30 memory-protection
+`NeoTOOLCONF/NeoMake/ehooks_preperations.ini` (215 lines): about 30 memory-protection
 ranges, 29 additional memory sections for hook code and data, 24 process settings,
 9 patch addresses and a few single settings. The hook tool is ETAS **EHOOKS**; a
 preparation front end of the build runs first, then the vendor's preparation tool.
 
 ##### What happens, in order
 1. **Validate inputs.** The A2L without hooks, the final hex, the ELF, the OS scheduling
-   export of the scheduling extension (`rba_OsArSchedExtn_OsOverallConf.xml`), the
+   export of the scheduling extension (`neo_OsArSchedExtn_OsOverallConf.xml`), the
    measurement-copy information, the merged core configuration export, the bypass
    reports, `Rte.c`, the RTE object list, the RTE MC support data and the final ADX. One
    RTE hooks file is missing, so support for the AUTOSAR part is reported as incomplete.
 2. **Dump the ELF** and parse it; read A2L variables, OS processes and rasters,
    measurement copies, diagnostic information.
-3. **Dump DWARF** (`_log/swb/module/ehooks/elf_dwarf.dat`, 292 MB) and generate function
+3. **Dump DWARF** (`_neolog/neobuild/module/ehooks/elf_dwarf.dat`, 292 MB) and generate function
    pointer prototypes for bypass functions into `Tier1ExternalBypass.h` and
    `Tier1PlatformSupport.h`.
 4. **Check bypass paths.** Hook-based XCP bypass is not configured (its hook table symbol
@@ -122,7 +122,7 @@ preparation front end of the build runs first, then the vendor's preparation too
 | Bytes patched after a hook build | 8 |
 | Supported bypass kinds | internal; external over the ETK; service-based bypass |
 | Final A2L vs. A2L without hooks | 95.0 MB vs. 91.8 MB, same object counts, one more `IF_DATA` (ECU internals) |
-| Hex written by the step | `_gen/swb/module/ehooks/<project>_out.hex`, byte-for-byte the same content as the final hex |
+| Hex written by the step | `_neogen/neobuild/module/ehooks/<project>_neoout.hex`, byte-for-byte the same content as the final hex |
 
 The logs name the limits: processes of size 0 are removed, a process whose task cycle
 is not a whole number of milliseconds is ignored, many processes are not patchable and
@@ -131,7 +131,7 @@ bypass, and functions that are not void-void get no "post dispatch".
 
 > [!NOTE]
 > The final deliverable A2L is the *hooks-prepared* one; `_no_ehooks.a2l` stays in
-> `_bin/swb` for tools that cannot handle that block. Without the hook tool,
+> `_bin/neobuild` for tools that cannot handle that block. Without the hook tool,
 > both describe the same software.
 
 #### 3. Worked Example

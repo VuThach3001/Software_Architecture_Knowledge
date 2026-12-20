@@ -15,7 +15,7 @@ id = "ecu-os-and-scheduling-q-0073"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Where do BSW runnables such as the CAN transport layer's timing event run inside `OS_1Q1_2ms_Task`?"
+prompt = "Where do BSW runnables such as the CAN transport layer's timing event run inside `NeoTask_C1_Q1_2ms`?"
 options = ["Before `Asw_Enter`, after the message receive", "Inside the extension's task end hook", "After `Asw_Exit`, before the message send", "In a separate BSW task with its own priority"]
 answer = 2
 explanation = "The application part is framed by `Asw_Enter`/`Asw_Exit`; BSW follows, so it keeps running when the application part is disabled."
@@ -35,7 +35,7 @@ id = "ecu-os-and-scheduling-q-0075"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many runnable calls does `OS_1Q1_1ms_Task.c` contain?"
+prompt = "How many runnable calls does `NeoTask_C1_Q1_1ms.c` contain?"
 answer = 96
 answer_unit = "1"
 abs_tolerance = 0
@@ -62,14 +62,14 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Who owns what in a task body"
-back = "RTE generator: body, buffers, tracing hooks. Scheduling extension: start/end hooks, Asw_Enter/Exit, raster counters. ESC: sample-time push/pop. Multicore framework: message receive/send. OS: TerminateTask/ChainTask."
+back = "RTE generator: body, buffers, tracing hooks. Scheduling extension: start/end hooks, Asw_Enter/Exit, raster counters. NeoESC: sample-time push/pop. Multicore framework: message receive/send. OS: TerminateTask/ChainTask."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0079"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "A runnable in `OS_1Q1_2ms_Task` reads a signal written by a runnable in `OS_1Q1_1ms_Task`. Using the task frame, explain how old the value can be."
+prompt = "A runnable in `NeoTask_C1_Q1_2ms` reads a signal written by a runnable in `NeoTask_C1_Q1_1ms`. Using the task frame, explain how old the value can be."
 model_answer = """
 The 2 ms task copies data in at its start. The value it sees is what the 1 ms task published at its own end,
 i.e. the last completed 1 ms activation before the 2 ms task started. Since the 1 ms task has higher priority and

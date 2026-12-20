@@ -42,8 +42,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 09 | OBD base services | `01_learning/09_obd_base_services.md` | planned |
 
 ## In the Reference Package
-- `DSMBas` (fault checks, event memory, inhibition, ratio monitoring, debouncing, Det, adapter headers `dem.h` and `fim.h`), `DSMApl`, `DiaBas`.
-- Package pages: [DSMBas](../../18_Package-Atlas/15_System-Services/), [DSMApl](../../18_Package-Atlas/15_System-Services/), [DiaBas](../../18_Package-Atlas/15_System-Services/)
+- `NeoDSMBas` (fault checks, event memory, inhibition, ratio monitoring, debouncing, Det, adapter headers `dem.h` and `fim.h`), `NeoDSMApl`, `NeoDiaBas`.
+- Package pages: [NeoDSMBas](../../18_Package-Atlas/15_System-Services/), [NeoDSMApl](../../18_Package-Atlas/15_System-Services/), [NeoDiaBas](../../18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

@@ -2,14 +2,14 @@
 id: rtos-basics-n-02-rate-monotonic-and-rasters
 title: "Rate monotonic and rasters"
 kind: concept
-packages: [EbOs, Conf]
+packages: [NeoOs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.3.1, 7.9.2, 10.2.31" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.1, 4.2.2.8" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsTaskPriority, OS_Drv_Timetable, OS_RES_COOP_ASW0] }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c", symbols: [RBA_OSSHELL_RELOAD_VAL_R20MS_CTR] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTaskPriority, NeoTable_Drv, NeoRes_COOP_ASW0] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c", symbols: [NEO_OSSHELL_RELOAD_VAL_R20MS_CTR] }
 status: draft
 ---
 
@@ -94,17 +94,17 @@ high-priority task runs on another (SWS_OS 7.9.2, SWS_Os_00569). So RM is applie
 
 #### 2. In the Reference Package
 
-Priorities from `Conf/EbOs/Os/Os_EcucValues.arxml` for two cores (larger is higher):
+Priorities from `NeoConf/NeoOs/Os/Os_EcucValues.arxml` for two cores (larger is higher):
 
 | Raster | Core 0 task | Prio | Core 1 task | Prio |
 |---|---|---|---|---|
-| 1 ms | `OS_0C1_1ms_Task` | 14 | `OS_1Q1_1ms_Task` | 13 |
-| 2 ms | `OS_0C1_2ms_Task` | 12 | `OS_1Q1_2ms_Task` | 10 |
-| 2.5 ms | — | — | `OS_1Q1_2x5ms_Task` | 10 |
-| 5 ms | — | — | `OS_1Q1_5ms_Task` | 9 |
-| 10 ms | `OS_0C1_10ms_Task` and others | 8 | `OS_1C1_10ms_Task` and others | 8 |
-| 20 / 50 / 100 / 200 / 1000 ms | `OS_0Q1_<raster>_Task` | 5 / 4 / 3 / 2 / 1 | — | — |
-| background | `OS_0Q1_Bg_Task` | 0 | `OS_1Q1_Bg_Task` | 0 |
+| 1 ms | `NeoTask_C0_C1_1ms` | 14 | `NeoTask_C1_Q1_1ms` | 13 |
+| 2 ms | `NeoTask_C0_C1_2ms` | 12 | `NeoTask_C1_Q1_2ms` | 10 |
+| 2.5 ms | — | — | `NeoTask_C1_Q1_2x5ms` | 10 |
+| 5 ms | — | — | `NeoTask_C1_Q1_5ms` | 9 |
+| 10 ms | `NeoTask_C0_C1_10ms` and others | 8 | `NeoTask_C1_C1_10ms` and others | 8 |
+| 20 / 50 / 100 / 200 / 1000 ms | `NeoTask_C0_Q1_<raster>_Task` | 5 / 4 / 3 / 2 / 1 | — | — |
+| background | `NeoTask_C0_Q1_Bg` | 0 | `NeoTask_C1_Q1_Bg` | 0 |
 
 - Raster tasks follow RM, with three deliberate deviations. On core 1, the 2 ms and 2.5 ms
   tasks share priority 10, so they run in activation order (SWS_OS 7.9.2). The
@@ -112,12 +112,12 @@ Priorities from `Conf/EbOs/Os/Os_EcucValues.arxml` for two cores (larger is high
   core 0. They have no period; their deadline is a crank segment, which suggests they are
   placed by deadline (design intent to verify). The
   shutdown tasks take the top (20 to 22).
-- The fast rasters 1, 2, 2.5, 5 and 10 ms all divide 10 ms, so `OS_Drv_Timetable` lasts
+- The fast rasters 1, 2, 2.5, 5 and 10 ms all divide 10 ms, so `NeoTable_Drv` lasts
   10 ms with 12 expiry points (0, 1, 2, 2.5, 3 … 9 ms). The slow rasters come from
   counters in a 10 ms task with reload values 2, 5, 10, 20 and 100
-  (`rba_OsShell_ModeM_Cfg.c`; a 40 ms branch is compiled only when a 40 ms task exists).
+  (`neo_OsShell_ModeM_Cfg.c`; a 40 ms branch is compiled only when a 40 ms task exists).
   The hyperperiod of all rasters is 1000 ms.
-- The slow core-0 rasters share the internal resource `OS_RES_COOP_ASW0`, so among
+- The slow core-0 rasters share the internal resource `NeoRes_COOP_ASW0`, so among
   themselves they behave non-preemptively while faster rasters still preempt them.
 
 Deeper: [processes and rasters](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)

@@ -61,7 +61,7 @@ prompt = "The fast rasters of the reference package are 1, 2, 2.5, 5 and 10 ms. 
 answer = 10
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "The least common multiple of 1, 2, 2.5, 5 and 10 ms is 10 ms, which is the duration of OS_Drv_Timetable."
+explanation = "The least common multiple of 1, 2, 2.5, 5 and 10 ms is 10 ms, which is the duration of NeoTable_Drv."
 
 [[item]]
 id = "rtos-basics-q-0016"

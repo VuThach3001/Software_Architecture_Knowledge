@@ -35,9 +35,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 03 | Generic timer module | `01_learning/03_generic_timer_module.md` | planned |
 
 ## In the Reference Package
-- `Mcal/Gpt`, `Mcal/Icu` and the timer-module driver `rba_Gtm`.
-- `Epm` uses capture and timer channels for crank and cam sensing; `CDShdG` holds timer-module helper functions.
-- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [Epm](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/), [CDShdG](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/)
+- `Mcal/Gpt`, `Mcal/Icu` and the timer-module driver `neo_Gtm`.
+- `NeoEpm` uses capture and timer channels for crank and cam sensing; `NeoCDShdG` holds timer-module helper functions.
+- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [NeoEpm](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/), [NeoCDShdG](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

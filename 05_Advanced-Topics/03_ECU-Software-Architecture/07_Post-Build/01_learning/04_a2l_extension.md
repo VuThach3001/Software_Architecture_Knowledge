@@ -2,17 +2,17 @@
 id: ecu-post-build-n-04-a2l-extension
 title: A2L extension
 kind: flow
-packages: [TOOLCONF, configuration_output, generated_intermediates, binaries, logs]
+packages: [NeoTOOLCONF, configuration_output, generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.9, 3.6.1.29" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/asap2" }
-    - { package: TOOLCONF, path: "TOOLCONF/MakeWare/swbuild_config.xml" }
-    - { package: TOOLCONF, path: "TOOLCONF/MakeWare" }
-    - { package: configuration_output, path: "_out" }
-    - { package: binaries, path: "_bin/swb" }
-    - { package: logs, path: "_log/swb/module/asap2" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/swbuild_config.xml" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake" }
+    - { package: configuration_output, path: "_neoout" }
+    - { package: binaries, path: "_bin/neobuild" }
+    - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
 ---
 
@@ -64,9 +64,9 @@ project's own rules are applied to them.
 ```mermaid
 flowchart LR
     MER[("_merged.a2l<br/>118,262 CHAR")] --> X1["asap2.a2lext1, 18 s<br/>+2 SYSTEM_CONSTANT"]
-    X1 --> INT[("_bin/swb/&lt;project&gt;_internal.a2l<br/>118,262 CHAR · 78,964 MEAS · 3,068 FUNC")]
+    X1 --> INT[("_bin/neobuild/&lt;project&gt;_internal.a2l<br/>118,262 CHAR · 78,964 MEAS · 3,068 FUNC")]
     INT --> X2["asap2.a2lext2, 20 s<br/>104 commands"]
-    X2 --> NOE[("_bin/swb/&lt;project&gt;_no_ehooks.a2l<br/>113,534 CHAR · 78,944 MEAS · 3,169 FUNC")]
+    X2 --> NOE[("_bin/neobuild/&lt;project&gt;_no_ehooks.a2l<br/>113,534 CHAR · 78,944 MEAS · 3,169 FUNC")]
     INT --> CDP["calibration check (note 05)"]
     NOE --> EH["hooks preparation (note 07)"]
 ```
@@ -74,19 +74,19 @@ flowchart LR
 
 Both runs use the same A2L extender (a vendor tool, version 2.25 in this build), called
 with an ini file that names a command file; every command file is generated into
-`_gen/swb/module/asap2` from the build switches in `TOOLCONF/MakeWare/swbuild_config.xml`.
+`_neogen/neobuild/module/asap2` from the build switches in `NeoTOOLCONF/NeoMake/swbuild_config.xml`.
 
 ##### Run 1: `asap2.a2lext1` (18 s)
 - Ini `a2lextd_ini_add.xml`, commands `a2lextd_main_add.xml`, which includes
   `a2lextd_add_const.xml`: three commands in total.
-- Reads `_gen/swb/module/asap2/<project>_merged.a2l`, builds the object model (with a few
+- Reads `_neogen/neobuild/module/asap2/<project>_merged.a2l`, builds the object model (with a few
   warnings about measurements whose model is not found), and adds two
   `SYSTEM_CONSTANT`s: **"external hex file post treatment name"** and **"… parameter"**.
   Their values name a hex post-treatment module and its start-block parameter; the keys
   and values come from the build switches `INCA_ASAP2_SYSCONST1_KEY/VAL` and
   `…2_KEY/VAL`.
-- Writes `_bin/swb/<project>_internal.a2l` (93.7 MB) and a list of labels without a long
-  name, `_log/swb/module/asap2/miss_long_names.txt` (2.4 MB).
+- Writes `_bin/neobuild/<project>_internal.a2l` (93.7 MB) and a list of labels without a long
+  name, `_neolog/neobuild/module/asap2/miss_long_names.txt` (2.4 MB).
 
 The two constants are meant for the calibration tool (the switch names point at ETAS
 INCA). The first names a post-treatment library of the hex tool, the second a block
@@ -102,18 +102,18 @@ written by the hex merge are re-computed; the inputs do not show the tool side
 
 | List | Where | Names (lines) | Deleted |
 |---|---|---|---|
-| Characteristics, project list | `TOOLCONF/MakeWare/…_cal_del_characteristics.txt` | 6 (52) | 6 `CHARACTERISTIC` |
-| Characteristics, generated | `_out/dsm_auto_cal_del_characteristics.txt` | 4,722 (4,730) | 4,722 `CHARACTERISTIC` |
-| Measurements, project list | `TOOLCONF/MakeWare/…_cal_del_measurements.txt` | 20 (21) | 20 `MEASUREMENT` |
+| Characteristics, project list | `NeoTOOLCONF/NeoMake/…_cal_del_characteristics.txt` | 6 (52) | 6 `CHARACTERISTIC` |
+| Characteristics, generated | `_neoout/dsm_auto_cal_del_characteristics.txt` | 4,722 (4,730) | 4,722 `CHARACTERISTIC` |
+| Measurements, project list | `NeoTOOLCONF/NeoMake/…_cal_del_measurements.txt` | 20 (21) | 20 `MEASUREMENT` |
 
 The other lines are comment headers, so every listed name was found and deleted.
 
 - **101 add-function commands**: 100 add one `FUNCTION` per package, named after the
-  package (`EbOs`, `CanStack`, `OxiCat`, `FieDataMngt`, …), with a long name, a version
+  package (`NeoOs`, `NeoCanStack`, `NeoOxiCat`, `NeoFieDataMngt`, …), with a long name, a version
   and the package's existing functions as sub-functions; the 101st, `Unknown_BC`,
   collects functions without a package. The calibration tool can then show the
   functions as a tree by package.
-- Writes `_bin/swb/<project>_no_ehooks.a2l` (91.8 MB).
+- Writes `_bin/neobuild/<project>_no_ehooks.a2l` (91.8 MB).
 
 The generated deletion list is written by the fault-management (`dsm`) scripts from the
 module definition files; its header says it lists labels to be removed from the external

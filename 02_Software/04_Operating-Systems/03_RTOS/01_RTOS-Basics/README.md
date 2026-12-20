@@ -59,8 +59,8 @@ flowchart LR
 - Rasters from 1 ms to 1000 ms plus engine-synchronous and background tasks; task names encode core, partition and raster.
 - The project OS values configure 97 basic tasks (no events), 80 ISRs (25 category 1, 55 category 2), 14 resources (2 internal), 4 counters, 1 alarm and 3 schedule tables, in scalability class 3.
 - Raster priorities fall as periods grow (on core 1: 1 ms 13, 2 ms and 2.5 ms 10, 5 ms 9, 10 ms 8, background 0); the fast rasters divide 10 ms, the length of the main schedule table.
-- No kernel timing protection: response time per task (activation to end, after the RTE copies) and core load are measured by `rba_OsMeasmt`.
-- Package pages: [EbOs](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- No kernel timing protection: response time per task (activation to end, after the RTE copies) and core load are measured by `neo_OsMeasmt`.
+- Package pages: [NeoOs](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).
