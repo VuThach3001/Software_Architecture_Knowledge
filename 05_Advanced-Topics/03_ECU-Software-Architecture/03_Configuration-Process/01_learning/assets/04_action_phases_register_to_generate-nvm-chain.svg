@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 470" width="990" height="470" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Configuration phases are roles, not barriers: the NvM and ComM chain</title>
+<desc id="dsc">Upper part: one bar per phase name (Register, SetGlobals, Prepare, Forward, Validate, Generate, Export) from the first to the last start time of its actions in one run of the configuration process, 13:16 to 14:04; every bar spans almost the whole run, so phases interleave. Dots mark the actions of the lower chain on their phase lane. Lower part: nine boxes light up in run order: Setup, ComMPreparator, ComMForwarder (declared to write NvM block length and address), NvM_ForwardServiceNeeds (switched off in this project), ComMValidator, NvM_GenerateCode, ComMGenerator, NvM_Export, BctEnd. Each step lasts 1.5 seconds.</desc>
+<style>
+text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
+.h { font-size: 16px; font-weight: 700; }
+.cap { font-size: 11.5px; fill: #555; }
+.ln { font-size: 12px; font-weight: 600; }
+.ax { font-size: 11px; fill: #555; }
+.bn { font-size: 12px; font-weight: 700; }
+.bd { font-size: 10.5px; fill: #444; }
+.bt { font-size: 10.5px; font-weight: 600; fill: #7a4b00; }
+.grid { stroke: #e3e3e3; stroke-width: 1; }
+.axis { stroke: #999; stroke-width: 1; stroke-dasharray: 3 3; }
+.span { fill: #e6d9ff; stroke: #9a86d0; stroke-width: 1; }
+.mk { fill: #2f7d32; stroke: #fff; stroke-width: 1.5; }
+.mkc { fill: none; stroke: #c77700; stroke-width: 3; }
+.box { fill: #f7f7f7; stroke: #8a8a8a; stroke-width: 1.5; }
+.done { fill: #e3f4e1; stroke: #2f7d32; stroke-width: 1.5; }
+.now { fill: #ffe08a; stroke: #c77700; stroke-width: 3; }
+.arrow { stroke: #666; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+@keyframes cur0 { 0%, 11.10% { opacity: 1; } 11.11%, 100% { opacity: 0; } }
+@keyframes vis0 { 0%, 100% { opacity: 1; } }
+.cur0 { opacity: 0; animation: cur0 13.5s linear infinite; }
+.vis0 { animation: vis0 13.5s linear infinite; }
+@keyframes cur1 { 0%, 11.10% { opacity: 0; } 11.11%, 22.21% { opacity: 1; } 22.22%, 100% { opacity: 0; } }
+@keyframes vis1 { 0%, 11.10% { opacity: 0; } 11.11%, 100% { opacity: 1; } }
+.cur1 { opacity: 0; animation: cur1 13.5s linear infinite; }
+.vis1 { animation: vis1 13.5s linear infinite; }
+@keyframes cur2 { 0%, 22.21% { opacity: 0; } 22.22%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+@keyframes vis2 { 0%, 22.21% { opacity: 0; } 22.22%, 100% { opacity: 1; } }
+.cur2 { opacity: 0; animation: cur2 13.5s linear infinite; }
+.vis2 { animation: vis2 13.5s linear infinite; }
+@keyframes cur3 { 0%, 33.32% { opacity: 0; } 33.33%, 44.43% { opacity: 1; } 44.44%, 100% { opacity: 0; } }
+@keyframes vis3 { 0%, 33.32% { opacity: 0; } 33.33%, 100% { opacity: 1; } }
+.cur3 { opacity: 0; animation: cur3 13.5s linear infinite; }
+.vis3 { animation: vis3 13.5s linear infinite; }
+@keyframes cur4 { 0%, 44.43% { opacity: 0; } 44.44%, 55.55% { opacity: 1; } 55.56%, 100% { opacity: 0; } }
+@keyframes vis4 { 0%, 44.43% { opacity: 0; } 44.44%, 100% { opacity: 1; } }
+.cur4 { opacity: 0; animation: cur4 13.5s linear infinite; }
+.vis4 { animation: vis4 13.5s linear infinite; }
+@keyframes cur5 { 0%, 55.55% { opacity: 0; } 55.56%, 66.66% { opacity: 1; } 66.67%, 100% { opacity: 0; } }
+@keyframes vis5 { 0%, 55.55% { opacity: 0; } 55.56%, 100% { opacity: 1; } }
+.cur5 { opacity: 0; animation: cur5 13.5s linear infinite; }
+.vis5 { animation: vis5 13.5s linear infinite; }
+@keyframes cur6 { 0%, 66.66% { opacity: 0; } 66.67%, 77.77% { opacity: 1; } 77.78%, 100% { opacity: 0; } }
+@keyframes vis6 { 0%, 66.66% { opacity: 0; } 66.67%, 100% { opacity: 1; } }
+.cur6 { opacity: 0; animation: cur6 13.5s linear infinite; }
+.vis6 { animation: vis6 13.5s linear infinite; }
+@keyframes cur7 { 0%, 77.77% { opacity: 0; } 77.78%, 88.88% { opacity: 1; } 88.89%, 100% { opacity: 0; } }
+@keyframes vis7 { 0%, 77.77% { opacity: 0; } 77.78%, 100% { opacity: 1; } }
+.cur7 { opacity: 0; animation: cur7 13.5s linear infinite; }
+.vis7 { animation: vis7 13.5s linear infinite; }
+@keyframes cur8 { 0%, 88.88% { opacity: 0; } 88.89%, 99.99% { opacity: 1; } 100.00%, 100% { opacity: 0; } }
+@keyframes vis8 { 0%, 88.88% { opacity: 0; } 88.89%, 100% { opacity: 1; } }
+.cur8 { opacity: 0; animation: cur8 13.5s linear infinite; }
+.vis8 { animation: vis8 13.5s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cur0, .vis0, .cur1, .vis1, .cur2, .vis2, .cur3, .vis3, .cur4, .vis4, .cur5, .vis5, .cur6, .vis6, .cur7, .vis7, .cur8, .vis8 { animation: none !important; }
+  .cur0, .cur1, .cur2, .cur3, .cur4, .cur5, .cur6, .cur7, .cur8 { opacity: 0; }
+  .vis0, .vis1, .vis2, .vis3, .vis4, .vis5, .vis6, .vis7, .vis8 { opacity: 1; }
+}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+<rect x="0" y="0" width="990" height="470" fill="#ffffff"/>
+<text class="h" x="20" y="30">One configuration run: phase names overlap, data decides the order</text>
+<text class="cap" x="20" y="50">Start times from the action logs of one full run (phase 1, 49 min). Each step of the chain below lights up for 1.5 s.</text>
+<text class="cap" x="20" y="68">Phase name</text>
+<line x1="235.3" y1="82" x2="235.3" y2="246" class="grid"/><text class="ax" x="221.3" y="260">13:20</text>
+<line x1="398.6" y1="82" x2="398.6" y2="246" class="grid"/><text class="ax" x="384.6" y="260">13:30</text>
+<line x1="561.8" y1="82" x2="561.8" y2="246" class="grid"/><text class="ax" x="547.8" y="260">13:40</text>
+<line x1="725.1" y1="82" x2="725.1" y2="246" class="grid"/><text class="ax" x="711.1" y="260">13:50</text>
+<line x1="888.4" y1="82" x2="888.4" y2="246" class="grid"/><text class="ax" x="874.4" y="260">14:00</text>
+<text class="ln" x="160" y="96" text-anchor="end">Register</text>
+<rect class="span" x="189.3" y="86" width="692.8" height="12" rx="3"/>
+<text class="ln" x="160" y="118" text-anchor="end">SetGlobals</text>
+<rect class="span" x="211.6" y="108" width="604.6" height="12" rx="3"/>
+<text class="ln" x="160" y="140" text-anchor="end">Prepare</text>
+<rect class="span" x="191.2" y="130" width="648.7" height="12" rx="3"/>
+<text class="ln" x="160" y="162" text-anchor="end">Forward</text>
+<rect class="span" x="192.0" y="152" width="736.9" height="12" rx="3"/>
+<text class="ln" x="160" y="184" text-anchor="end">Validate</text>
+<rect class="span" x="191.8" y="174" width="732.0" height="12" rx="3"/>
+<text class="ln" x="160" y="206" text-anchor="end">Generate</text>
+<rect class="span" x="191.0" y="196" width="740.4" height="12" rx="3"/>
+<text class="ln" x="160" y="228" text-anchor="end">Export</text>
+<rect class="span" x="208.6" y="218" width="695.2" height="12" rx="3"/>
+<line x1="170" y1="250" x2="970" y2="250" class="axis"/>
+<text class="ln" x="160" y="254" text-anchor="end">framework</text>
+<g class="vis0"><circle class="mk" cx="179.0" cy="250" r="5"/></g>
+<g class="cur0"><circle class="mkc" cx="179.0" cy="250" r="8"/></g>
+<g class="vis1"><circle class="mk" cx="191.5" cy="136" r="5"/></g>
+<g class="cur1"><circle class="mkc" cx="191.5" cy="136" r="8"/></g>
+<g class="vis2"><circle class="mk" cx="619.5" cy="158" r="5"/></g>
+<g class="cur2"><circle class="mkc" cx="619.5" cy="158" r="8"/></g>
+<g class="vis3"><circle class="mk" cx="828.8" cy="158" r="5"/></g>
+<g class="cur3"><circle class="mkc" cx="828.8" cy="158" r="8"/></g>
+<g class="vis4"><circle class="mk" cx="829.6" cy="180" r="5"/></g>
+<g class="cur4"><circle class="mkc" cx="829.6" cy="180" r="8"/></g>
+<g class="vis5"><circle class="mk" cx="831.5" cy="202" r="5"/></g>
+<g class="cur5"><circle class="mkc" cx="831.5" cy="202" r="8"/></g>
+<g class="vis6"><circle class="mk" cx="836.9" cy="202" r="5"/></g>
+<g class="cur6"><circle class="mkc" cx="836.9" cy="202" r="8"/></g>
+<g class="vis7"><circle class="mk" cx="839.7" cy="224" r="5"/></g>
+<g class="cur7"><circle class="mkc" cx="839.7" cy="224" r="8"/></g>
+<g class="vis8"><circle class="mk" cx="954.5" cy="250" r="5"/></g>
+<g class="cur8"><circle class="mkc" cx="954.5" cy="250" r="8"/></g>
+<rect class="box" x="20" y="300" width="178" height="58" rx="7"/>
+<g class="vis0"><rect class="done" x="20" y="300" width="178" height="58" rx="7"/></g>
+<g class="cur0"><rect class="now" x="20" y="300" width="178" height="58" rx="7"/></g>
+<text class="bn" x="28" y="319">Setup</text><text class="bd" x="28" y="336">framework start</text><text class="bt" x="28" y="351">13:16:33</text>
+<rect class="box" x="212" y="300" width="178" height="58" rx="7"/>
+<g class="vis1"><rect class="done" x="212" y="300" width="178" height="58" rx="7"/></g>
+<g class="cur1"><rect class="now" x="212" y="300" width="178" height="58" rx="7"/></g>
+<text class="bn" x="220" y="319">ComMPreparator</text><text class="bd" x="220" y="336">Prepare: channel and user ids</text><text class="bt" x="220" y="351">13:17:19</text>
+<rect class="box" x="404" y="300" width="178" height="58" rx="7"/>
+<g class="vis2"><rect class="done" x="404" y="300" width="178" height="58" rx="7"/></g>
+<g class="cur2"><rect class="now" x="404" y="300" width="178" height="58" rx="7"/></g>
+<text class="bn" x="412" y="319">ComMForwarder</text><text class="bd" x="412" y="336">Forward: declares NvM writes</text><text class="bt" x="412" y="351">13:43:32</text>
+<rect class="box" x="596" y="300" width="178" height="58" rx="7"/>
+<g class="vis3"><rect class="done" x="596" y="300" width="178" height="58" rx="7"/></g>
+<g class="cur3"><rect class="now" x="596" y="300" width="178" height="58" rx="7"/></g>
+<text class="bn" x="604" y="319">NvM_ForwardServiceNeeds</text><text class="bd" x="604" y="336">Forward: SWC-need blocks (off)</text><text class="bt" x="604" y="351">13:56:21</text>
+<rect class="box" x="788" y="300" width="178" height="58" rx="7"/>
+<g class="vis4"><rect class="done" x="788" y="300" width="178" height="58" rx="7"/></g>
+<g class="cur4"><rect class="now" x="788" y="300" width="178" height="58" rx="7"/></g>
+<text class="bn" x="796" y="319">ComMValidator</text><text class="bd" x="796" y="336">Validate ComM values</text><text class="bt" x="796" y="351">13:56:24</text>
+<rect class="box" x="20" y="392" width="178" height="58" rx="7"/>
+<g class="vis5"><rect class="done" x="20" y="392" width="178" height="58" rx="7"/></g>
+<g class="cur5"><rect class="now" x="20" y="392" width="178" height="58" rx="7"/></g>
+<text class="bn" x="28" y="411">NvM_GenerateCode</text><text class="bd" x="28" y="428">Generate NvM_Cfg.c/.h, report</text><text class="bt" x="28" y="443">13:56:31</text>
+<rect class="box" x="212" y="392" width="178" height="58" rx="7"/>
+<g class="vis6"><rect class="done" x="212" y="392" width="178" height="58" rx="7"/></g>
+<g class="cur6"><rect class="now" x="212" y="392" width="178" height="58" rx="7"/></g>
+<text class="bn" x="220" y="411">ComMGenerator</text><text class="bd" x="220" y="428">Generate ComM_Cfg.c, PBcfg</text><text class="bt" x="220" y="443">13:56:51</text>
+<rect class="box" x="404" y="392" width="178" height="58" rx="7"/>
+<g class="vis7"><rect class="done" x="404" y="392" width="178" height="58" rx="7"/></g>
+<g class="cur7"><rect class="now" x="404" y="392" width="178" height="58" rx="7"/></g>
+<text class="bn" x="412" y="411">NvM_Export</text><text class="bd" x="412" y="428">Export NvM_EcucValuesPro</text><text class="bt" x="412" y="443">13:57:01</text>
+<rect class="box" x="596" y="392" width="178" height="58" rx="7"/>
+<g class="vis8"><rect class="done" x="596" y="392" width="178" height="58" rx="7"/></g>
+<g class="cur8"><rect class="now" x="596" y="392" width="178" height="58" rx="7"/></g>
+<text class="bn" x="604" y="411">BctEnd</text><text class="bd" x="604" y="428">validate project, problems log</text><text class="bt" x="604" y="443">14:04:03</text>
+<path class="arrow" d="M198,329.0 L210,329.0"/>
+<path class="arrow" d="M390,329.0 L402,329.0"/>
+<path class="arrow" d="M582,329.0 L594,329.0"/>
+<path class="arrow" d="M774,329.0 L786,329.0"/>
+<path class="arrow" d="M877.0,358 L877.0,370 L109.0,370 L109.0,390"/>
+<path class="arrow" d="M198,421.0 L210,421.0"/>
+<path class="arrow" d="M390,421.0 L402,421.0"/>
+<path class="arrow" d="M582,421.0 L594,421.0"/>
+<text class="cap" x="792" y="410">Bars: first to last start time</text>
+<text class="cap" x="792" y="426">of all actions with that phase</text>
+<text class="cap" x="792" y="442">name. Dots: the chain below.</text>
+<text class="ln" x="20" y="290">The ComM → NvM chain, in run order</text>
+</svg>

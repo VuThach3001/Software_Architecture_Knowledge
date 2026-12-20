@@ -134,11 +134,11 @@ sequenceDiagram
   participant B as NvM_BAMF.arxml
   participant J as NvM Java generator
   participant C as Conf/Mem/NvM
-  participant O as _out and _fwd
+  participant O as _out
   F->>B: read declared actions
   F->>J: run forwarders
   J->>C: read block configuration
-  J->>O: forwarded values for other modules
+  J->>F: forwarded values into other modules' configuration
   F->>J: run GenerateArxml and GenerateCode
   J->>O: NvM_Cfg_*.c/h, BSWMD, SWCD, report
   Note over F,O: later: rtegen reads the SWCD and BSWMD, compile builds static plus generated code
