@@ -96,8 +96,9 @@ so the file never hard-codes a size the configuration does not know.
 8. **Project and customer parts**: epilog and checksum configuration, an MPU region-address
    check, and two customer-shared linker fragments, all included at the end.
 
-The file defines about 3,000 distinct symbols and about 580 output sections; the map later reports
-607, the difference being debug and tool sections the linker adds.
+The file defines about 3,000 distinct symbols. The map's Image Summary later lists 607 output
+sections: 590 come from this file, the other 17 are debug and tool sections the linker adds
+(`.debug_…`, `.comment`, `.VarEd_Info` and similar).
 
 ##### Inside one RAM region
 
@@ -117,10 +118,13 @@ flowchart LR
 - **Initialised data** has a `ROM(…)` twin — the load image — and all 77 such twins are placed
   in `ASW0_Flash`, with `…_DATA_FLASHSTART` and `…_FLASHEND` symbols for the copy loop.
 - **Protection blocks**: an OS-Application's data is bracketed by `_start`/`_end` sections
-  aligned to 64 bytes, with `__CORE_PROTECTION_<osapp>_<region>_START/END/SIZE` (117 sets) and,
-  for some, `__XBAR_PROTECTION_…` (63 sets) for a bus-level firewall, plus MPU padding symbols
-  between regions. The safety-hardware software programs the MPU from these symbols
-  (to verify which module reads them).
+  aligned to 64 bytes, with `__CORE_PROTECTION_<osapp>_<kind>_<region>_START/END` (102 pairs,
+  63 of them also with `_SIZE` and `_NEXT`) and `__XBAR_PROTECTION_…` (63 sets), plus MPU
+  padding symbols between regions. The generated configuration of the MPU module
+  (`_out/rba_Mpu_Cfg_CoreMpu.c`, `…_CoreMpuSfgd.c`, `…_Firewall.c`) takes its region bounds
+  from the `__CORE_PROTECTION_…` symbols, and a safety-hardware configuration check reads them
+  too; no generated C file reads the `XBAR` symbols, which by name belong to the bus
+  crossbar's protection (to verify).
 - **Free space**: `.bss.<region>_free` fills the rest and defines `__<REGION>_FREE_START`,
   `_FREE_END` — the map then shows free space directly ([note 10](10_reading_the_map_file.md)).
 

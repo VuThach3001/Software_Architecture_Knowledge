@@ -55,7 +55,8 @@ lens; the target options are in [note 01](01_compiler_suite_and_target_options.m
 
 #### 2. In the Reference Package
 Every C file is compiled with the same command, 88 words long — 70 flags plus the driver,
-ten include-folder words and the source, object and dependency paths. It is written once per compile group into
+ten include-folder words (`-I-` and nine folders) and seven words for paths (source,
+object, dependency file, object folder and the path mapping of `-remap_dwarf_path`). It is written once per compile group into
 `_gen/swb/filegroup/compiler/mak/<group>_tool_cmd.mak` and every call is logged in
 `_log/swb/module/build/build_cmds.log`. Sorted:
 
@@ -78,25 +79,28 @@ pie showData
 | Group | Flags | What they do |
 |---|---|---|
 | Language | `-c99`, `--no_vla`, `--gnu_asm`, `-Dasm=__asm__`, `-preprocess_assembly_files`, `-nostartfiles` | C99; variable-length arrays forbidden; GNU-style inline assembly accepted; no compiler start-up code (the project has its own reset vectors) |
-| Optimisation | `-Ogeneral`, `-Omax`, `-Xgvared` | General optimisation strategy at the highest level (to verify how the two combine); `-Xgvared` prepares the objects for the reference editor of the middle link step ([note 09](09_three_step_link.md); to verify) |
-| Layout | `-align8`, `-no_misalign_pack`, `--no_commons` | 8-byte alignment rule; packed structures are not accessed misaligned; every tentative definition gets real storage instead of a common block |
+| Optimisation | `-Ogeneral`, `-Omax`, `-Xgvared` | `-Ogeneral` picks the strategy that improves size and speed alike; `-Omax` makes the compiler pursue that strategy as hard as it can, regardless of compile time; `-Xgvared` switches off optimisations that are unsafe for the reference editor of the middle link step ([note 09](09_three_step_link.md)) |
+| Layout | `-align8`, `-no_misalign_pack`, `--no_commons` | 8-byte objects and the stack of non-leaf functions on 8-byte boundaries; the target is treated as unable to access misaligned data, so packed members get extra code; every tentative definition gets real storage instead of a common block |
 
 ##### Section flags
-Seven `-individual_…_sections` flags give *every* function and data object its own section,
+Six `-individual_…_sections` flags give *every* function and data object its own section,
 including those placed by a `#pragma` or an `__attribute__`. Two more shape the name:
 `-split_data_sections_by_alignment` adds the object's alignment, and
 `-individual_section_name_extra_dot` puts two dots between section and symbol. A variable
-without a MemMap section therefore lands in a section such as `.bss.a4..BswM_Prv_ctrInterrupt_u8`
-(4-byte aligned, zero-initialised); one inside a MemMap block gets the pragma's name
+without a MemMap section therefore lands in a section such as `.bss.a1..BswM_Prv_ctrInterrupt_u8`
+(1-byte aligned, zero-initialised); one inside a MemMap block gets the pragma's name
 followed by `..` and the symbol. The linker file can then pick objects by alignment
 (largest first, to waste no padding) and by name ([note 08](08_section_naming_core_partition_init_class.md)).
 
 ##### Diagnostic flags
 - Warnings switched on: `-Wundef` (an undefined macro in `#if`), `-Wimplicit-int`, `-Wshadow`.
-- Promoted to errors by number: four compiler diagnostics (`--diag_error=193`, `940`,
-  `1056`, `223`) and one linker diagnostic (`-elxr_diag_error=283`); three are demoted to
-  warnings (`--diag_warning=…`). What each number means is in the vendor's message list
-  (to verify; 940 is plausibly "missing return value").
+- Promoted to errors by number: four compiler diagnostics and one linker diagnostic. In the
+  compiler's diagnostics reference they are 193 (an undefined macro in `#if` counts as zero),
+  940 (missing `return` at the end of a non-void function), 1056 (returning a pointer to a
+  local variable), 223 (a function declared implicitly) and, for the linker, 283 (a section
+  the section map does not include is appended after the last section). Three more are set
+  to warning level (`--diag_warning=…`): 549 (variable used before its value is set), 1980
+  (not enough initialisers) and 2003 (a cast to a pointer with stricter alignment).
 - Pragmas checked strictly: an unknown or malformed `#pragma` is an error
   (`--unknown_pragma_errors`, `--incorrect_pragma_errors`) — essential when placement
   depends on `#pragma ghs section`, because a typo would otherwise silently leave the object
@@ -113,16 +117,18 @@ symbols. `-map -Man -Ml -Mx -Ms -keepmap -mapfile_type=3` are link-time options 
 the map file (sorted symbol lists, locals, cross reference; [note 10](10_reading_the_map_file.md)).
 Three flags make objects independent of where and when they were built:
 `-dbg_source_root=.`, `-remap_dwarf_path` (debug paths relative to the workspace root) and
-`--canonical_xof_time` (a fixed time stamp in the object; to verify).
+`--canonical_xof_time` (a dummy value instead of the compile time in the begin- and
+end-of-file debug symbols). `-X5261` adds a `.debug_control_flow` section (blocks and their
+successors) to the DWARF output; the final map shows it at 2.8 MB. Meanings from the
+Green Hills build manual and its supplement in the compiler's `manuals` folder.
 
 ##### Project flags
 Only five words come from the project's build parameters (`COMPILER_ADD_FLAGS` in
 `_log/swb/parameter.log`): four `-D` macros that redirect a few legacy header names to
-`system.h` and `dsm.h`, and `-fNaN_cmp_unordered` (comparisons with NaN treated as
-unordered, as IEEE 754 requires; to verify), which the fixed profile also contains, so it
-appears twice. Everything else is the tooling's fixed profile
-for this device and compiler ([note 04](04_compiler_abstraction_tool.md)). `-X5261` is not
-documented anywhere in the package (to verify).
+`system.h` and `dsm.h`, and `-fNaN_cmp_unordered` (C comparisons with a NaN operand
+handled as unordered, at some cost in speed; off by default), which the fixed profile also
+contains, so it appears twice. Everything else is the tooling's fixed profile
+for this device and compiler ([note 04](04_compiler_abstraction_tool.md)).
 
 > [!WARNING]
 > The prj compile-group log holds about 29,800 warning lines for 6,551 files. The top

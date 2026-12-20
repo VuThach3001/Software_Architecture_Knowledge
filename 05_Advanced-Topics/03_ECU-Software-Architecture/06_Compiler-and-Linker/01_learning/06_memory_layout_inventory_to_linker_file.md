@@ -141,8 +141,10 @@ compiler driver as a pure preprocessor on the inventory — C language, keep com
 predefined macros, the nine generated include folders, a mode that preserves linker
 directives, and `-D__ghs__` from the build parameters `LINKER_INV_REL_ADD_FLAGS` and
 `LINKER_INV_ABS_ADD_FLAGS`. Outputs: `_gen/swb/module/build/rel_linker_cmd.lcf` (65,397 lines,
-10.7 MB) and `prj_linker_cmd.lcf` (105,849 lines, 0.9 MB, about 31,900 of them non-empty),
-plus a dependency makefile each. The logs show a handful of preprocessor warnings —
+10.7 MB, but only 372 lines carry text — one of them a single 10 MB line, the expanded
+placement lists) and `prj_linker_cmd.lcf` (105,849 lines, 0.9 MB, about 2,750 lines with
+text; the rest are empty or whitespace-only lines left by the preprocessor), plus a
+dependency makefile each. The logs show a handful of preprocessor warnings —
 redefined template macros in `big_align_locomo_macros.h`, a header without a final newline —
 and the unauthorised `-D__ghs__` ([note 03](03_compile_groups_and_flag_authorisation.md)).
 

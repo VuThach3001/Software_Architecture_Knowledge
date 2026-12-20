@@ -26,7 +26,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "Which symbols mark an OS-Application's data range for memory protection?"
-options = ["`__CORE_PROTECTION_<osapp>_<region>_START` / `_END`", "`__<REGION>_FREE_START` / `_FREE_END`", "`__ASW<n>_PROLOG_START` / `_EPILOG_END`", "`__<REGION>_SWRESET_DATA_FLASHSTART` / `_FLASHEND`"]
+options = ["`__CORE_PROTECTION_<osapp>_<kind>_<region>_START` / `_END`", "`__<REGION>_FREE_START` / `_FREE_END`", "`__ASW<n>_PROLOG_START` / `_EPILOG_END`", "`__<REGION>_SWRESET_DATA_FLASHSTART` / `_FLASHEND`"]
 answer = 0
 explanation = "Each OS-Application block is bracketed by 64-byte aligned start and end sections that define the core-protection symbols."
 

@@ -82,8 +82,9 @@ gantt
 5. **`build.compile.libgen`** — three archives in 5.1 s.
 6. **`build.compile.discosafe_compile_compare`** — an optional recompile-and-compare of
    selected files; its source list is empty here, so it exits at once ("No Compile and compare
-   verification Run"). The name suggests a check that a second compile gives identical
-   objects (to verify).
+   verification Run"). The tool's user guide describes the matching task as a comparison
+   of objects compiled on a distributed build cluster with the same objects compiled
+   locally.
 
 ##### Objects
 All 6,575 objects (6,551 + 23 + 1) land in **one flat folder**, `_gen/swb/filegroup/objects`
@@ -128,7 +129,7 @@ came from. Counting distinct members:
 | `_prj_link_archive.a` | 4,135 of 6,552 |
 | `_prj_ebos.a` | 20 of 23 |
 | `_reduced_rtaos.a` | 57 |
-| One prebuilt customer-shared library | 2,309 |
+| Two prebuilt customer-shared libraries | 2,309 and 10 |
 | Six timing libraries | 38 together |
 
 About 2,400 project objects contribute nothing. The ones checked are variant files for

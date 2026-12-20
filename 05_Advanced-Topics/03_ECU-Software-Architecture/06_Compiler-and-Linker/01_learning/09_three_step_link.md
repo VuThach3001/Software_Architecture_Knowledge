@@ -106,7 +106,7 @@ reference editor:
 | Input | Role |
 |---|---|
 | `relocatable.elf` | The merged object |
-| `_gen/swb/module/data/mcop/mcop_adaptrefs.txt` | Instructions, generated in the data stage: 16,027 lines of the form "in function F, replace variable V by V's copy `V__C<n>_<m>`" for 2,779 functions |
+| `_gen/swb/module/data/mcop/mcop_adaptrefs.txt` | Instructions, generated in the data stage: 16,015 lines (after a comment header) of the form "in function F, replace variable V by V's copy `V__C<n>_<m>`" for 2,779 functions |
 | `reloc_vared.elf` | Output; it carries the instruction file as an extra section `.VarEd_Info` (exactly 1,432,607 bytes, the file's size) |
 
 The idea: data written by one task and read by another (possibly on another core) must not
@@ -117,8 +117,12 @@ send and receive groups keep related signals consistent (switches
 `coherency_report.xml` lists the groups). Instead of recompiling every reader to use its copy,
 the build **rewrites the readers' relocations** in the merged object. The copy suffix
 `__C<n>_<m>` most likely names a copy set per task context (to verify); the most frequent,
-`__C8_2`, has about 3,900 references. The compile flag `-Xgvared` probably makes the
-generated code safe for this rewrite (to verify, [note 02](02_compiler_flags_explained.md)).
+`__C8_2`, has about 3,900 references. The compile flag `-Xgvared` makes the generated code
+safe for this rewrite: the Green Hills supplementary manual says it switches off optimisations
+that do not work with `gvared` ([note 02](02_compiler_flags_explained.md)). The same manual
+describes `gvared` as replacing, per function, references to an original symbol with
+references to an alias, read from a control file; `-efull` copies that file into
+`.VarEd_Info`.
 
 The log has two kinds of warning: 110 "function not found" (instructions for functions that
 do not exist in this variant) and about 3,190 "no references to variable … found in function"
@@ -136,8 +140,9 @@ map options, and writes `_bin/swb/<project>.elf` (122 MB with DWARF) and the map
 ([note 10](10_reading_the_map_file.md)). The build asks to remove `-delete` and `-data_delete`
 (unused-code and unused-data removal); they are not on the command line, so the tool only
 warns that it could not remove them. Four warnings "bad argument types for function" come from
-the cross-module checks of [note 02](02_compiler_flags_explained.md): a function declared
-`void` in one file and used as returning `int` in another — real findings worth a ticket.
+the cross-module checks of [note 02](02_compiler_flags_explained.md): the definition and a
+call disagree on the return type (`void` versus `int`, both ways round) or on one argument
+type — real findings worth a ticket.
 
 Then `build.link.hexgen` writes the hex file twice and compares it
 ([note 01](01_compiler_suite_and_target_options.md)); everything after that belongs to

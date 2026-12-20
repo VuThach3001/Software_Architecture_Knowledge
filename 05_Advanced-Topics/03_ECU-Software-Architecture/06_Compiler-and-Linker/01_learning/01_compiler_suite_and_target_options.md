@@ -110,15 +110,17 @@ for the compiler expands it into four target options:
 |---|---|
 | `-cpu=cortexr52` | Generate code and schedule instructions for the Cortex-R52 core |
 | `-thumb` | Use the Thumb instruction set (16/32-bit mixed encoding, denser than A32) |
-| `-thumb_lib` | Link the Thumb variants of the compiler's run-time libraries |
-| `-fsingle` | The FPU is single-precision: `float` runs in hardware, `double` in software routines |
+| `-thumb_lib` | Link the Thumb variants of the compiler's run-time libraries (implies `-thumb`) |
+| `-fsingle` | Hardware floating point for single precision, software routines for double precision |
 | `-DCORE_R52` | A macro the sources can test, not a code-generation option |
 
-The `-fsingle` choice matches the Cortex-R52's typical FPU configuration; engine code is
-written in `float` and fixed-point, so a stray `double` constant costs a software call
-(to verify against the device's FPU configuration). The relocatable link also passes
-`--spfp_math_lib_enable yes` to the abstraction tool, which reads as "use the
-single-precision math library" (to verify).
+With `-fsingle` (meaning as in the Green Hills build manual for Arm, floating-point options),
+`double` arithmetic always becomes a software call, so a stray `double` constant in `float`
+code is expensive; whether the device's FPU could do double precision in hardware is not
+visible in the package (to verify). The relocatable link's options file also sets
+`--spfp_math_lib_enable yes`. The abstraction tool's user guide says this adds
+`-lspfpmath` only for a few older compiler suites of other device families; the link command
+of this build contains no such switch, so here the key has no effect.
 
 ##### Two compile paths
 - **Everything except the OS kernel**: generated and hand-written C from all packages,

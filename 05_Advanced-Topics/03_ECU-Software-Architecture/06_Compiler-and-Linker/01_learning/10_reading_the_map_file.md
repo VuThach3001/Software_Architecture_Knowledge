@@ -63,7 +63,7 @@ So: **origin** questions go to the relocatable map, **address** questions to the
 1. **Header** — linker release (2023.1.4) and build information.
 2. **Image Summary** — 607 output sections: name, base address, size (hex and decimal), file
    offset. One line per section, ordered as placed.
-3. **Module Summary** — 194 lines: each relocatable *group* and the output section it became
+3. **Module Summary** — about 230 entries, 189 of them a relocatable *group* and the output section it became
    (`.bss.SWRESET.CLSTR01_RAM_OSAPP_1_Q_1_BSS_DATA.FIX -> .bss.CLSTR01_RAM_…_SWRESET`).
 4. **Symbols sorted numerically** — about 127,200 symbols with the columns *name, global/local,
    start–end, size, memory region, output section, input section, module*.
@@ -74,9 +74,11 @@ So: **origin** questions go to the relocatable map, **address** questions to the
    they matched and the symbols defined there (all the `__…_START`/`_END` markers of
    [note 07](07_linker_file_anatomy.md)).
 
-The map options of the link command (`-map`, `-Man`, `-Ml`, `-Mx`, `-Ms`, `-keepmap`,
-`-mapfile_type=3`) switch these parts on; which letter adds which part is in the vendor manual
-(to verify).
+The map options of the link command switch these parts on (Green Hills build manual for Arm,
+linker output options): `-map` writes the map, `-Man` both symbol lists (by name and by
+address), `-Ml` adds local symbols, `-Mx` the cross reference, `-Ms` the linker section map,
+`-mapfile_type=3` the extended symbol columns (memory left out for symbols outside a region),
+and `-keepmap` keeps the map even when the link fails.
 
 ##### Free space in one look
 Because every region ends with a named `_free` section ([note 07](07_linker_file_anatomy.md)),
@@ -111,8 +113,10 @@ xychart-beta
 ##### What makes the files big
 The Image Summary also lists sections that are not loaded: `.comment` (30.8 MB),
 `.debug_info` (21.4 MB), `.debug_str` (7.0 MB), `.debug_line` (4.0 MB) and a 1.4 MB
-`.VarEd_Info` from the reference editor. That is why the ELF (122 MB) is three times the size
-of the hex file (40 MB), which only holds loadable bytes.
+`.VarEd_Info` from the reference editor. `.comment` is so large because `-version_info` makes
+every object record the compiler version and its driver options there. That is why the ELF
+(122 MB) is about five times the size of the hex file the link step writes
+(`<project>_linker.hex`, 24.8 MB), which only holds loadable bytes.
 
 #### 3. Worked Example
 **Trace `BswM_Prv_DeferredRuleEvaluation_b` from object to address.**

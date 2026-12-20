@@ -95,8 +95,8 @@ The partition digit is the core (0–5); on each core `Q` is the QM partition an
 0–3) or `A` (cores 4 and 5) the safety partition
 ([OS-Applications per core](../../09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md)).
 Reading `C` and `A` as ASIL C and ASIL A matches AUTOSAR's `{safety}` part (to verify).
-In the absolute linker file the QM partitions appear most often (`OSAPP_0_Q_1`: about 1,000
-mentions), followed by core 4's safety partition (about 800).
+In the absolute linker file core 0's QM partition appears most often (`OSAPP_0_Q_1`: about
+1,000 mentions), followed by core 4's safety partition (about 800).
 
 ##### Order inside a group
 The group templates list subsections by falling alignment — `a8`, `a4`, `a2`, `a1`, then `ax` —

@@ -18,7 +18,7 @@ part = 2
 prompt = "With `-fsingle` on the Cortex-R52, how is `double` arithmetic executed?"
 options = ["By software routines from the run-time library", "By the FPU in double-precision mode", "It is rejected by the compiler as an error", "It is silently narrowed to `float` everywhere"]
 answer = 0
-explanation = "`-fsingle` declares a single-precision FPU: `float` runs in hardware, `double` through software routines."
+explanation = "`-fsingle` selects hardware floating point for single precision and software floating point for double precision."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0003"
@@ -65,7 +65,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "The four target options of the reference package's compile command"
-back = "`-cpu=cortexr52` (core), `-thumb` (instruction set), `-thumb_lib` (Thumb run-time libraries), `-fsingle` (single-precision FPU). `-DCORE_R52` is only a macro."
+back = "`-cpu=cortexr52` (core), `-thumb` (instruction set), `-thumb_lib` (Thumb run-time libraries), `-fsingle` (hardware single, software double precision). `-DCORE_R52` is only a macro."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0007"

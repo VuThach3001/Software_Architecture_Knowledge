@@ -35,8 +35,8 @@ id = "ecu-compiler-and-linker-q-0044"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "`prj_linker_cmd.lcf` has 105,849 lines, of which about 31,900 are non-empty. What fraction is empty, in percent (whole number)?"
-answer = 70
+prompt = "`prj_linker_cmd.lcf` has 105,849 lines, of which about 2,750 carry text. What fraction carries no text, in percent (whole number)?"
+answer = 97
 answer_unit = "%"
 abs_tolerance = 1
 

@@ -104,9 +104,11 @@ Every options file starts with `--task`. One full build runs these:
 | `gen_absolute_elf` | `build.link.linker.absolute` | `…/linker_gen_absolute_elf.opt` |
 | `createhex` | `build.link.hexgen` | `…/createhex.opt` |
 
-A twelfth task, `create_c_temp_files` (keep preprocessed output), exists in the
-authorisation list and backs the special target that compiles one file to temporaries
-([Build stages in order](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md); to verify).
+A twelfth task, `create_c_temp_files`, exists in the authorisation list; the tool's user
+guide describes it as `compile_c_files` that also keeps the preprocessed (`.i`), assembly
+(`.s`) and listing (`.lst`) files. That it backs the special target that compiles one file to
+temporaries ([Build stages in order](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md))
+is likely but not shown in this build (to verify).
 
 ##### Generic keys in, vendor flags out
 | Generic key in `.opt` | Becomes in the Green Hills command |
@@ -121,19 +123,19 @@ authorisation list and backs the special target that compiles one file to tempor
 | `--write_tool_cmd f.mak` | writes `COMPILER_DIR` and `COMPILER_FLAGS` as a makefile fragment |
 
 The fixed profile — more than 50 of the 70 flags ([note 02](02_compiler_flags_explained.md)) —
-is not in any project file; it comes with the tool for the given device and compiler
-(to verify where it is stored). For a link, the tool adds the linker file, the object list
+is not in any project file; it is built into the tool's program code (its Green Hills Arm
+compiler class in the tool's Java archive contains the flag strings). For a link, the tool adds the linker file, the object list
 file, the map name and the output, and for `createhex` it runs three programs in a row:
 the vendor converter, GNU `objcopy` and a compare.
 
 ##### Checks before compiling
 `build.compile.precompile` runs two checks. `versioncheck` confirms that the tool speaks
 interface version 20, the one the build framework expects (`csal_itf_version_check.log`).
-`ppc_sat_instruction_check` scans the eight prebuilt archives listed in
+`ppc_sat_instruction_check` is given the eight prebuilt archives listed in
 `_gen/swb/module/build/sat_check_obj_lib.lst` (six timing-tool libraries, two customer-shared
-libraries) for saturation instructions, presumably ones that the target core cannot execute
-or that a device erratum forbids (to verify; the task name suggests it was first written for
-another architecture).
+libraries) — code the tool did not compile itself. Its user guide describes a search for
+saturation instructions that is valid only for four PowerPC device types; for this Arm device
+the log shows nothing but the success line, so the check is effectively a pass-through here.
 
 ##### What it logs
 | File | Content |
