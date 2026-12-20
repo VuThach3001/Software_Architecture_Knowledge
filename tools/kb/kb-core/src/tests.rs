@@ -56,7 +56,7 @@ link = true
 added = false
 planned = ["01_dependency_driven_builds", "02_generated_file_lists"]
 spec = ["R19-11:SWS_BSWGeneral"]
-packages = ["EbOs"]
+packages = ["NeoOs"]
 
 [[topic]]
 id = "cmake"
@@ -77,8 +77,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["07_EbOs"]
-packages = ["EbOs"]
+planned = ["07_NeoOs"]
+packages = ["NeoOs"]
 "#;
 
 const ARCHITECTURE: &str = r#"[[cluster]]
@@ -88,21 +88,21 @@ layer = "services"
 atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services"
 
 [[package]]
-name = "EbOs"
+name = "NeoOs"
 cluster = 15
 title = "Operating System"
 purpose = "The OS and what sits around it."
-page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md"
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md"
 autosar = ["Os"]
 files = { c = 2, h = 3 }
 modules = 2
 
 [[package]]
-name = "SwSACust"
+name = "NeoSwSACust"
 cluster = 15
 title = "Shared software"
 purpose = "Shared application software (to verify)."
-page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/08_SwSACust.md"
+page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/08_NeoSwSACust.md"
 masked = true
 "#;
 
@@ -117,12 +117,12 @@ const NOTE: &str = r#"---
 id: make-cmake-n-01-dependency-driven-builds
 title: Dependency-driven builds
 kind: concept
-packages: [EbOs]
+packages: [NeoOs]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.1" }
   code:
-    - { package: EbOs, path: "EbOs/Os" }
+    - { package: NeoOs, path: "NeoOs/Os" }
 status: reviewed
 ---
 
@@ -166,7 +166,7 @@ type = "card"
 status = "reviewed"
 prompt = "What replaces makefiles in the reference package?"
 back = "Generated file groups and option files."
-source = { code = "EbOs/Os" }
+source = { code = "NeoOs/Os" }
 
 [[item]]
 id = "make-cmake-q-0003"
@@ -180,7 +180,7 @@ abs_tolerance = 0
 
 fn package_page() -> String {
     let mut page = String::from(
-        "---\nid: atlas-system-services-n-07-ebos\ntitle: EbOs\nkind: package\npackages: [EbOs]\nsources:\n  code:\n    - { package: EbOs, path: \"EbOs\" }\nstatus: draft\n---\n\n# Cornell Notes\n\n## Topic: EbOs\n\n### Cue Column\n- Where is the kernel?\n\n### Notes Section\n\n#### 1. Essence\nA static kernel.\n\n#### 2. In the Reference Package\n",
+        "---\nid: atlas-system-services-n-07-neoos\ntitle: NeoOs\nkind: package\npackages: [NeoOs]\nsources:\n  code:\n    - { package: NeoOs, path: \"NeoOs\" }\nstatus: draft\n---\n\n# Cornell Notes\n\n## Topic: NeoOs\n\n### Cue Column\n- Where is the kernel?\n\n### Notes Section\n\n#### 1. Essence\nA static kernel.\n\n#### 2. In the Reference Package\n",
     );
     for heading in crate::check::PACKAGE_HEADINGS {
         page.push_str(&format!("\n##### {heading}\nText.\n"));
@@ -213,8 +213,8 @@ fn fixture() -> TestDir {
     dir.write(&format!("{MAKE}/01_learning/01_dependency_driven_builds.md"), NOTE);
     dir.write(&format!("{MAKE}/04_practice/01_dependency_driven_builds.toml"), PRACTICE);
     dir.write(&format!("{MAKE}/02_example/.gitkeep"), "");
-    dir.write(&format!("{ATLAS}/01_learning/07_EbOs.md"), &package_page());
-    dir.write(&format!("{ATLAS}/04_practice/07_EbOs.toml"), "note = \"atlas-system-services-n-07-ebos\"\n");
+    dir.write(&format!("{ATLAS}/01_learning/07_NeoOs.md"), &package_page());
+    dir.write(&format!("{ATLAS}/04_practice/07_NeoOs.toml"), "note = \"atlas-system-services-n-07-neoos\"\n");
     write_readme(&dir);
     dir
 }
@@ -327,8 +327,8 @@ fn every_example_in_format_md_parses() {
 fn roadmap_rules() {
     let dir = fixture();
     edit(&dir, "roadmap.toml", "zone = \"advanced\"", "zone = \"nowhere\"");
-    edit(&dir, "roadmap.toml", "packages = [\"EbOs\"]", "packages = [\"Nope\"]");
-    edit(&dir, "roadmap.toml", "planned = [\"07_EbOs\"]", "planned = [\"7_ebos\"]");
+    edit(&dir, "roadmap.toml", "packages = [\"NeoOs\"]", "packages = [\"Nope\"]");
+    edit(&dir, "roadmap.toml", "planned = [\"07_NeoOs\"]", "planned = [\"7_neoos\"]");
     edit(&dir, "roadmap.toml", "spec = [\"R19-11:SWS_BSWGeneral\"]", "spec = [\"SWS_BSWGeneral\"]");
     edit(&dir, "roadmap.toml", "group = \"Make / CMake\"", "group = \"Build\"");
     edit(&dir, "roadmap.toml", "spec_fallback = \"R4.2.2\"", "spec_fallback = \"4.2.2\"\nextra = 1");
@@ -339,7 +339,7 @@ fn roadmap_rules() {
     assert_error(&report, "roadmap.toml", "site.spec_fallback");
     assert_error(&report, "roadmap.toml", "zone \"nowhere\" is not a declared [[zone]]");
     assert_error(&report, "roadmap.toml", "package Nope is not a package");
-    assert_error(&report, "roadmap.toml", "planned \"7_ebos\"");
+    assert_error(&report, "roadmap.toml", "planned \"7_neoos\"");
     assert_error(&report, "roadmap.toml", "\"SWS_BSWGeneral\" is not a release and a document");
     assert_warning(&report, "roadmap.toml", "group \"Build\" is not the title of its parent folder");
 }
@@ -400,7 +400,7 @@ fn note_rules() {
     let note = format!("{MAKE}/01_learning/01_dependency_driven_builds.md");
     edit(&dir, &note, "id: make-cmake-n-01-dependency-driven-builds", "id: make-cmake-n-01-builds");
     edit(&dir, &note, "#### 4. Elsewhere", "## Elsewhere");
-    edit(&dir, &note, "    - { package: EbOs, path: \"EbOs/Os\" }", "    - { package: Nope, path: \"../Os\" }");
+    edit(&dir, &note, "    - { package: NeoOs, path: \"NeoOs/Os\" }", "    - { package: Nope, path: \"../Os\" }");
     edit(&dir, &note, "status: reviewed", "status: reviewed\nowner: me");
     let report = run(&dir);
     assert_error(&report, &note, "unknown field `owner`");
@@ -412,7 +412,7 @@ fn note_rules() {
     assert_error(&report, &note, "package Nope is not a package");
     assert_error(&report, &note, "must be a relative path inside the reference package");
 
-    let page = format!("{ATLAS}/01_learning/07_EbOs.md");
+    let page = format!("{ATLAS}/01_learning/07_NeoOs.md");
     edit(&dir, &page, "##### Scheduling\n", "##### Timing\n");
     edit(&dir, &page, "# Cornell Notes\n\n", "");
     dir.write(&format!("{MAKE}/01_learning/1-bad.md"), NOTE);
@@ -515,7 +515,7 @@ status = "draft"
 prompt = "Zero?"
 answer = 0
 answer_unit = "V"
-source = { spec = "R19-11:SWS_OS", code = "EbOs" }
+source = { spec = "R19-11:SWS_OS", code = "NeoOs" }
 
 [[item]]
 id = "make-cmake-q-0001"
@@ -553,18 +553,18 @@ rubric = ["One", "Two"]
 #[test]
 fn architecture_and_glossary_rules() {
     let dir = fixture();
-    edit(&dir, "architecture.toml", "name = \"SwSACust\"", "name = \"SwSA\"");
+    edit(&dir, "architecture.toml", "name = \"NeoSwSACust\"", "name = \"NeoSwSA\"");
     edit(&dir, "architecture.toml", "cluster = 15\ntitle = \"Shared software\"", "cluster = 16\ntitle = \"Shared software\"");
-    edit(&dir, "architecture.toml", "01_learning/07_EbOs.md", "07_EbOs.md");
+    edit(&dir, "architecture.toml", "01_learning/07_NeoOs.md", "07_NeoOs.md");
     let glossary = format!(
         "{GLOSSARY}\n[[term]]\nabbr = \"os\"\nmeaning = \"m\"\nexplain = \"e\"\ntopic = \"nowhere\"\n\n[[term]]\nabbr = \"A/B\"\nmeaning = \"m\"\nexplain = \"e\"\ntopic = \"cmake\"\n\n[[term]]\nabbr = \"A-B\"\nmeaning = \"m\"\nexplain = \"\"\ntopic = \"cmake\"\n"
     );
     dir.write("glossary.toml", &glossary);
     let report = run(&dir);
-    assert_error(&report, "architecture.toml", "package SwSA: masked = true, but the name has no Cust");
-    assert_error(&report, "architecture.toml", "package SwSA: cluster 16 is not a [[cluster]]");
-    assert_error(&report, "architecture.toml", "package EbOs: page must be");
-    assert_error(&report, &format!("{ATLAS}/01_learning/07_EbOs.md"), "not the page of a package");
+    assert_error(&report, "architecture.toml", "package NeoSwSA: masked = true, but the name has no Cust");
+    assert_error(&report, "architecture.toml", "package NeoSwSA: cluster 16 is not a [[cluster]]");
+    assert_error(&report, "architecture.toml", "package NeoOs: page must be");
+    assert_error(&report, &format!("{ATLAS}/01_learning/07_NeoOs.md"), "not the page of a package");
     assert_error(&report, "glossary.toml", "term os: listed twice");
     assert_error(&report, "glossary.toml", "topic \"nowhere\" is not a topic id");
     assert_error(&report, "glossary.toml", "id glossary-a-b is also used in");
@@ -601,27 +601,28 @@ fn local_sources_are_looked_up() {
     let dir = fixture();
     let outside = TestDir::new();
     outside.write("specs/R19-11/AUTOSAR_CP_SWS_BSWGeneral.pdf", "");
-    outside.write("package/EbOs/Os/x.c", "");
-    outside.write("package/SwSAQuux/Mod/y.c", "");
+    // The real folders have other names; privacy.toml maps them (invented words).
+    outside.write("package/RealOs/Os/x.c", "");
+    outside.write("package/RealSwSAQuux/Mod/y.c", "");
     let base = outside.path().display().to_string().replace('\\', "/");
     dir.write("local.toml", &format!("[paths]\nreference_package = \"{base}/package\"\nautosar_specs = \"{base}/specs\"\n"));
-    dir.write("privacy.toml", "[mask]\nQuux = \"Cust\"\n");
+    dir.write("privacy.toml", "[mask]\nQuux = \"Cust\"\n\n[rename]\nRealOs = \"NeoOs\"\nRealSwSA = \"NeoSwSA\"\n");
     let note = format!("{MAKE}/01_learning/01_dependency_driven_builds.md");
     edit(
         &dir,
         &note,
-        "    - { package: EbOs, path: \"EbOs/Os\" }",
-        "    - { package: EbOs, path: \"EbOs/Os\" }\n    - { package: SwSACust, path: \"SwSACust/Mod\" }",
+        "    - { package: NeoOs, path: \"NeoOs/Os\" }",
+        "    - { package: NeoOs, path: \"NeoOs/Os\" }\n    - { package: NeoSwSACust, path: \"NeoSwSACust/Mod\" }",
     );
     let report = run(&dir);
     assert!(report.items.is_empty(), "found:\n{}", dump(&report));
 
     edit(&dir, &note, "document: SWS_BSWGeneral", "document: SWS_Missing");
-    edit(&dir, &note, "path: \"SwSACust/Mod\"", "path: \"SwSACust/Gone\"");
+    edit(&dir, &note, "path: \"NeoSwSACust/Mod\"", "path: \"NeoSwSACust/Gone\"");
     edit(&dir, "roadmap.toml", "spec = [\"R19-11:SWS_BSWGeneral\"]", "spec = [\"R20-11:SWS_BSWGeneral\"]");
     let report = run(&dir);
     assert_warning(&report, &note, "SWS_Missing is not in the R19-11 folder");
-    assert_warning(&report, &note, "path \"SwSACust/Gone\" does not exist in the reference package");
+    assert_warning(&report, &note, "path \"NeoSwSACust/Gone\" does not exist in the reference package");
     assert_warning(&report, "roadmap.toml", "release R20-11 is not a folder of the AUTOSAR library");
 }
 
@@ -638,22 +639,22 @@ fn a_new_note_passes_the_check() {
     let note = read(&dir, &format!("{MAKE}/01_learning/02_generated_file_lists.md"));
     assert!(note.contains("title: \"Generated file lists\""), "{note}");
     assert!(note.contains("{ release: \"R19-11\", document: \"SWS_BSWGeneral\" }"), "the topic's spec by default: {note}");
-    assert!(note.contains("{ package: \"EbOs\", path: \"EbOs\" }"), "the topic's packages by default: {note}");
+    assert!(note.contains("{ package: \"NeoOs\", path: \"NeoOs\" }"), "the topic's packages by default: {note}");
 
     let spec = ["R4.2.2:SWS_OS:7.3".to_string()];
-    let code = ["EbOs/rba_OsShell".to_string()];
+    let code = ["NeoOs/neo_OsShell".to_string()];
     let page = NewNote {
         topic: "atlas-system-services",
-        stem: "08_SwSACust",
+        stem: "08_NeoSwSACust",
         title: Some("Shared \"software\""),
         kind: None,
         spec: &spec,
         code: &code,
     };
     new_note(&repo, &page).unwrap();
-    let text = read(&dir, &format!("{ATLAS}/01_learning/08_SwSACust.md"));
+    let text = read(&dir, &format!("{ATLAS}/01_learning/08_NeoSwSACust.md"));
     assert!(text.contains("kind: package"), "a package page is kind: package");
-    assert!(text.contains("packages: [\"SwSACust\", \"EbOs\"]"), "{text}");
+    assert!(text.contains("packages: [\"NeoSwSACust\", \"NeoOs\"]"), "{text}");
     assert!(text.contains("section: \"7.3\""));
 
     let report = run(&dir);

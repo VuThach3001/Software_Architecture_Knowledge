@@ -30,7 +30,7 @@ use regex::{Captures, Regex};
 use serde_json::{Map, Value, json};
 
 use crate::check::{self, GLOSSARY_UNIT, HEADING_TITLE, TOPIC_PREFIX, glossary_id};
-use crate::model::{ItemStatus, NoteMeta, NoteStatus, Topic};
+use crate::model::{ItemStatus, NoteMeta, NoteStatus, PrivacyFile, Topic};
 use crate::practice::GLOSSARY_NOTE;
 use crate::repo::{self, Note, Repo, TopicDir};
 use crate::text::{self, Line};
@@ -179,7 +179,7 @@ fn reading_minutes(body: &str) -> usize {
 }
 
 /// A title from a planned file name: "03_toolchain_files" → "Toolchain
-/// files", "07_EbOs" → "EbOs" (a package page keeps its name).
+/// files", "07_NeoOs" → "NeoOs" (a package page keeps its name).
 fn planned_title(stem: &str) -> String {
     let rest = stem.split_once('_').map_or(stem, |(_, rest)| rest);
     if rest.chars().any(|c| c.is_ascii_uppercase()) {
@@ -465,8 +465,8 @@ pub fn assets(repo: &Repo, files: &[(String, String)]) -> Vec<(String, PathBuf)>
 struct Local {
     specs: Option<PathBuf>,
     code: Option<PathBuf>,
-    /// The masked word → the words it stands for (privacy.toml).
-    unmask: Vec<(String, String)>,
+    /// privacy.toml, for its masks and Neo names.
+    privacy: PrivacyFile,
 }
 
 /// A link kb adds from local.toml; taken out before the audits.
@@ -480,7 +480,7 @@ impl Local {
         Local {
             specs: dir(paths.and_then(|paths| paths.autosar_specs.as_ref())),
             code: dir(paths.and_then(|paths| paths.reference_package.as_ref())),
-            unmask: repo.privacy.mask.iter().map(|(word, mask)| (mask.clone(), word.clone())).collect(),
+            privacy: repo.privacy.clone(),
         }
     }
 
@@ -491,19 +491,11 @@ impl Local {
         find_file(&dir, &names).map(|path| format!("file:///{}", url_path(&path)))
     }
 
-    /// A path of the reference package, with the masked words put back.
+    /// A path of the reference package, with the Neo names and masked words put back.
     fn code(&self, path: &str) -> Option<String> {
         let root = self.code.as_ref()?;
-        let mut candidates = vec![path.to_string()];
-        for (mask, word) in &self.unmask {
-            let more: Vec<String> = candidates
-                .iter()
-                .filter(|candidate| candidate.contains(mask.as_str()))
-                .map(|candidate| candidate.replace(mask.as_str(), word))
-                .collect();
-            candidates.extend(more);
-        }
-        candidates
+        self.privacy
+            .real_candidates(path)
             .iter()
             .map(|candidate| root.join(candidate))
             .find(|path| path.exists())
@@ -1474,7 +1466,7 @@ mod tests {
         assert_eq!(escape_html("<a & \"b\">"), "&lt;a &amp; &quot;b&quot;&gt;");
         assert_eq!(url_path(Path::new("/x/A B#1.pdf")), "x/A%20B%231.pdf");
         assert_eq!(planned_title("03_toolchain_files"), "Toolchain files");
-        assert_eq!(planned_title("07_EbOs"), "EbOs");
+        assert_eq!(planned_title("07_NeoOs"), "NeoOs");
         assert_eq!(planned_title("05_bsw_scheduler"), "BSW scheduler");
         assert_eq!(planned_title("06_multicore_rte_and_ioc"), "Multicore RTE and IOC");
         assert_eq!(planned_title("04_os_hooks_and_a2l"), "OS hooks and A2L");
@@ -1506,7 +1498,7 @@ mod tests {
         assert!(note.contains("[manual](https://www.gnu.org/software/make/manual/)") && note.contains("the vendor slides."));
         assert!(note.ends_with(
             "\n---\n\n<p class=\"kb-sources\" data-note=\"make-cmake-n-01-dependency-driven-builds\" data-unit=\"make-cmake\">\
-             Sources: AUTOSAR R19-11 SWS_BSWGeneral §7.1; reference package EbOs/Os</p>\n"
+             Sources: AUTOSAR R19-11 SWS_BSWGeneral §7.1; reference package NeoOs/Os</p>\n"
         ));
         assert!(note.contains("<div class=\"kb-callout kb-callout-tip\">") && note.contains("```mermaid\nflowchart LR"));
         assert!(note.contains("![A changed header makes three objects stale](assets/01_dependency_driven_builds-rebuild.svg)"));
@@ -1532,7 +1524,7 @@ mod tests {
         let block = &roadmap[roadmap.find("<div class=\"kb-roadmap\">").unwrap()..];
         assert!(!block.trim_end().contains("\n\n"), "the roadmap is one HTML block");
         assert!(page(&files, "atlas.md").contains(
-            "<a href=\"05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/07_EbOs.html\">EbOs</a>"
+            "<a href=\"05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/07_NeoOs.html\">NeoOs</a>"
         ));
         assert!(page(&files, "glossary.md").contains("<tr id=\"bsw\"><td><b>BSW</b></td><td>Basic Software</td>"));
         let summary = page(&files, "SUMMARY.md");

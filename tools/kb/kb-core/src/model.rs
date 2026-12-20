@@ -319,7 +319,7 @@ impl ItemStatus {
 }
 
 /// Where an item comes from: `{ spec = "R19-11:SWS_OS", section = "7.3" }`
-/// or `{ code = "EbOs/<path>" }`.
+/// or `{ code = "NeoOs/<path>" }`.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ItemSource {
@@ -377,7 +377,10 @@ pub struct Item {
 
 /// Words that must never appear in the repository, and masks: a word of the
 /// reference package (a customer suffix in a package name) and what stands
-/// for it here, e.g. `[mask]` `Xyz = "Cust"`. Masked words are forbidden too.
+/// for it here, e.g. `[mask]` `Xyz = "Cust"`. `[rename]` maps a real name of
+/// the reference package to its Neo name (`RealOs = "NeoOs"`, a prefix
+/// `abc_ = "neo_"`, a file extension `xyz = "NEOXYZ"`). Masked and renamed
+/// words are forbidden too.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PrivacyFile {
@@ -385,16 +388,76 @@ pub struct PrivacyFile {
     pub names: Vec<String>,
     #[serde(default)]
     pub mask: BTreeMap<String, String>,
+    #[serde(default)]
+    pub rename: BTreeMap<String, String>,
 }
 
 impl PrivacyFile {
-    /// Every forbidden word: the names and the masked words.
+    /// Every forbidden word: the names, the masked and the renamed words.
+    /// `_` at either end is dropped, so a prefix `abc_` is found in
+    /// `abc_Name` (kb reads `_` as a space between words).
     pub fn forbidden(&self) -> Vec<&str> {
-        let mut words: Vec<&str> =
-            self.names.iter().chain(self.mask.keys()).map(String::as_str).filter(|word| !word.trim().is_empty()).collect();
+        let mut words: Vec<&str> = self
+            .names
+            .iter()
+            .chain(self.mask.keys())
+            .chain(self.rename.keys())
+            .map(|word| word.trim_matches('_'))
+            .filter(|word| !word.trim().is_empty())
+            .collect();
         words.sort_unstable();
         words.dedup();
         words
+    }
+
+    /// What stands here for a word of the reference package → that word:
+    /// first the renames, the longest Neo name first, then the masks.
+    fn stand_ins(&self) -> Vec<(&str, &str)> {
+        let mut renames: Vec<(&str, &str)> =
+            self.rename.iter().map(|(real, neo)| (neo.as_str(), real.as_str())).filter(|(neo, _)| !neo.is_empty()).collect();
+        renames.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then(a.0.cmp(b.0)));
+        let masks = self.mask.iter().map(|(word, masked)| (masked.as_str(), word.as_str())).filter(|(masked, _)| !masked.is_empty());
+        renames.into_iter().chain(masks).collect()
+    }
+
+    /// The names a path written here may have in the reference package: the
+    /// path itself, then with each Neo name or mask put back (alone and
+    /// together). Only used to look up files on this machine.
+    pub fn real_candidates(&self, path: &str) -> Vec<String> {
+        let mut candidates = vec![path.to_string()];
+        for (stand_in, real) in self.stand_ins() {
+            let more: Vec<String> = candidates
+                .iter()
+                .filter(|candidate| candidate.contains(stand_in))
+                .map(|candidate| candidate.replace(stand_in, real))
+                .filter(|candidate| !candidates.contains(candidate))
+                .collect();
+            candidates.extend(more);
+        }
+        candidates
+    }
+
+    /// A name of the reference package as it may be shown here: renamed
+    /// words (the longest first), then masked words, replaced.
+    pub fn shown(&self, name: &str) -> String {
+        let mut renames: Vec<(&String, &String)> = self.rename.iter().filter(|(real, _)| !real.is_empty()).collect();
+        renames.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then(a.0.cmp(b.0)));
+        let mut shown = name.to_string();
+        for (real, neo) in renames {
+            shown = shown.replace(real.as_str(), neo);
+        }
+        for (word, masked) in &self.mask {
+            if !word.is_empty() {
+                shown = shown.replace(word.as_str(), masked);
+            }
+        }
+        shown
+    }
+
+    /// The file kind of an extension renamed in `[rename]` (case ignored):
+    /// its Neo name in lower case.
+    pub fn renamed_kind(&self, extension: &str) -> Option<String> {
+        self.rename.iter().find(|(real, _)| real.eq_ignore_ascii_case(extension)).map(|(_, neo)| neo.to_lowercase())
     }
 }
 
