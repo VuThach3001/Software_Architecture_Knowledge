@@ -438,7 +438,7 @@ html[data-kb-font="mono"] .content main { font-size: 0.98em; }
 }
 .kb-planned-title { flex: 1; min-width: 0; font-size: 0.9em; }
 .kb-planned-title::after { content: " · planned"; font-family: var(--kb-mono); font-size: 0.8em; }
-/* A planned note written as a draft: a link to it on the draft preview (signed in). */
+/* A planned note written as a draft: a link to it on the draft preview. */
 .content main ul.kb-planned > li.kb-draft { color: var(--kb-fg); }
 .content main .kb-draft a.kb-planned-title { color: var(--kb-accent); text-decoration: none; }
 .content main .kb-draft a.kb-planned-title:hover, .content main .kb-draft a.kb-planned-title:focus-visible { text-decoration: underline; }
