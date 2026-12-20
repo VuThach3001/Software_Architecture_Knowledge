@@ -1,0 +1,81 @@
+note = "ecu-description-formats-n-04-system-constants-and-conditions"
+
+[[item]]
+id = "ecu-description-formats-q-0025"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What distinguishes a system constant from a calibration parameter?"
+options = ["It selects what is built and cannot change in the vehicle", "It is stored in RAM instead of flash", "It is always a Boolean on/off switch", "It can only be set by the RTE at start-up"]
+answer = 0
+explanation = "A `SwSystemconst` is an operand of variant conditions (GST 7.6.7); its value is fixed before the software is built."
+
+[[item]]
+id = "ecu-description-formats-q-0026"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which binding time do almost all `SW-SYSCOND` conditions in the package's ARXML use?"
+options = ["Code-generation time", "Pre-compile time", "Link time", "Post-build"]
+answer = 0
+explanation = "5,689 conditions are bound at code generation, 44 at pre-compile, 34 at link time, 11 at system design; none post-build."
+
+[[item]]
+id = "ecu-description-formats-q-0027"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Two component descriptions give the same system constant different values. Where does the build fail?"
+options = ["At compile time, in the guarded define", "In the configuration process", "At link time, as a duplicate symbol", "In the A2L merge"]
+answer = 0
+explanation = "Each `_dat.h` defines the constant only if it is undefined and raises `#error` if it already has a different value."
+
+[[item]]
+id = "ecu-description-formats-q-0028"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The data headers contain 61,231 guarded system-constant definitions of 27,625 distinct names. On average, how many headers define each name?"
+answer = 2.2
+answer_unit = "headers per name"
+tolerance = 0.05
+
+[[item]]
+id = "ecu-description-formats-q-0029"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain how system constants, value sets, predefined variants and variation points work together in AUTOSAR."
+model_answer = """
+A system constant (`SwSystemconst`) is a named variant selector with data properties. A variation
+point carries a condition (`ConditionByFormula`) over system constants and a binding time that says
+when it is decided. Values come in `SwSystemconstantValueSet`s; a `PredefinedVariant` groups the value
+sets of one consistent variant, and an `EvaluatedVariantSet` lists the approved variants. At the
+binding time a tool evaluates each condition with the chosen variant's values and keeps or drops the
+element.
+"""
+rubric = ["System constant = operand / selector", "Variation point with formula condition", "Binding time decides when", "Value sets grouped into predefined variants", "Elements kept or dropped by evaluation"]
+
+[[item]]
+id = "ecu-description-formats-q-0030"
+type = "card"
+status = "draft"
+part = 2
+prompt = "System constants: AUTOSAR side vs MSR side in the package"
+back = "ARXML: 6 files declare `SW-SYSTEMCONST`, 8 hold the 10 value sets, 8 the 10 predefined variants, 6,805 variation points in package files. MSR: 49,746 declarations in pavast files, 128,764 `SW-SYSCOND`."
+
+[[item]]
+id = "ecu-description-formats-q-0031"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where do conditions sit in a pavast file?"
+back = "Mostly on references: variable references (46,003), accessed variables (44,468), service references (14,278), calibration-parameter references (7,431). The component's interface changes with the variant."
+
+[[item]]
+id = "ecu-description-formats-q-0032"
+type = "card"
+status = "draft"
+part = 3
+prompt = "The guard pattern for a system constant in `_dat.h`"
+back = "`#ifndef X` / `#define X (v)` / `#elif (X != (v))` / `#error` / `#endif`: the first header defines it, an equal value passes, a different value stops the compile."
