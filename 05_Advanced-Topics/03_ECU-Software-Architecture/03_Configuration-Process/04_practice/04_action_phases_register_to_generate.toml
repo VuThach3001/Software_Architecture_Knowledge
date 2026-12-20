@@ -1,0 +1,95 @@
+note = "ecu-configuration-process-n-04-action-phases-register-to-generate"
+
+[[item]]
+id = "ecu-configuration-process-q-0028"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In one run of the configuration process, when does the first action with Generate in its name start?"
+options = ["44 seconds after `Setup`, long before the last Register action", "Only after every Register, Forward and Validate action has ended", "Right after the last Register action, 42 minutes into the run", "At the end, together with `BctEnd`"]
+answer = 0
+explanation = "`Bfx_Generate` starts at 13:17:17, 44 s after `Setup` (13:16:33); the last Register action starts at 13:59:37. Phase names do not form stages."
+
+[[item]]
+id = "ecu-configuration-process-q-0029"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why can `PduR_Forward` start forty minutes before `PduR_Prepare`?"
+options = ["It reads nothing that `PduR_Prepare` creates, so nothing holds it back", "Forward actions always have priority over Prepare actions", "`PduR_Prepare` failed and was retried later", "The framework runs actions in alphabetical order of their full names"]
+answer = 0
+explanation = "Order comes from declared data (and explicit predecessors). With no data edge between them, the forwarder is ready early."
+
+[[item]]
+id = "ecu-configuration-process-q-0030"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does TR_Methodology 2.7.4 say about the order of BSW configuration steps?"
+options = ["It is not prescribed; activities may read what others wrote", "COM must always be configured before the OS", "The RTE is configured last, after every BSW module", "All modules are configured in parallel, never in sequence"]
+answer = 0
+explanation = "TR_METH_01089: the methodology does not prescribe an order; one activity's output can be another's input (e.g. configuring the RTE produces a description that configuring Com reads)."
+
+[[item]]
+id = "ecu-configuration-process-q-0031"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "`ComMForwarder` starts at 13:43:32 and `NvM_GenerateCode` at 13:56:31. How many minutes lie between them (one decimal)?"
+answer = 13.0
+answer_unit = "min"
+tolerance = 0.02
+explanation = "13:56:31 − 13:43:32 = 12 min 59 s ≈ 13.0 min."
+
+[[item]]
+id = "ecu-configuration-process-q-0032"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A colleague says: \"The configuration process first registers all modules, then forwards, then validates, then generates.\" Correct the statement using evidence from the logs."
+model_answer = """
+The phase names describe the kind of work, not stages. Sorted by start time, actions of every phase name are
+spread over the whole run: the first Generate action (Bfx_Generate) starts 44 s after Setup, the last
+Register action 42 minutes later; Forward, Validate and Generate actions all start between 13:17 and 14:02.
+The order comes from the data each action declares in its manifest: an action runs when what it reads has
+been created. Inside one module the phase order usually holds (ComM: Preparator, Forwarder, Validator,
+Generator), but not always (PduR_Forward before PduR_Prepare).
+"""
+rubric = [
+  "Phases are roles, not stages",
+  "Evidence with times (first Generate early, last Register late)",
+  "Order from declared data relations",
+  "Within a module usually ordered, with an exception",
+]
+
+[[item]]
+id = "ecu-configuration-process-q-0033"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Phase names of the configuration process"
+back = "Register, SetGlobals, Prepare, Forward (also ForwardDevInfo, ForwardPresetData, ForwardToMcal), Validate, Generate, Export — bracketed by `Setup`/`BctStart` and `BctEnd`."
+
+[[item]]
+id = "ecu-configuration-process-q-0034"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `BctEnd` do and where do its results go?"
+back = "Closes the configuration run (50 s) with a validation of the whole project; findings go to `_log/problems_bak.log` (here 1,843 error and 7,667 warning entries)."
+
+[[item]]
+id = "ecu-configuration-process-q-0035"
+type = "card"
+status = "draft"
+part = 3
+prompt = "Why is NvM's code generated so late in the run?"
+back = "Twenty actions declare that they write into NvM's configuration (trap logger, OS measurement, system control, ComM's forwarder, NvM's own forwarders, …); NvM's generator reads all of it, so it is last in line, not slow (5 s)."
+
+[[item]]
+id = "ecu-configuration-process-q-0036"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Two logs that name the phases"
+back = "`.buildframework/default/actionLogging/<Module>_<Phase>.txt` (one per action, with start time and duration) and `_log/bsw/ConfProcessLog.txt` (Perl core scripts: \"<Phase> phase for module …\")."

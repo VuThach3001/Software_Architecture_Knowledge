@@ -1,0 +1,84 @@
+note = "ecu-post-build-n-10-resource-model"
+
+[[item]]
+id = "ecu-post-build-q-0074"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does AUTOSAR's task \"Measure Resources\" update?"
+options = ["The implementation descriptions of components and BSW", "The ECU configuration values of the OS", "The linker command file of the project", "The A2L's memory segments"]
+answer = 0
+explanation = "TR_Methodology 3.6.1.30 measures consumption from the executable and map and writes it into SWC and BSW implementation descriptions."
+
+[[item]]
+id = "ecu-post-build-q-0075"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why does the ECU resource model record the checksum of the final hex?"
+options = ["To tie the model to the exact image it describes", "To let the flash tool verify the image", "To sign the model for the database", "To compress the model inside the zip"]
+answer = 0
+explanation = "The analysis sets the hex checksum in the XMI, so every model can be matched to its build."
+
+[[item]]
+id = "ecu-post-build-q-0076"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "RAM: 1,109,928 of 1,817,600 bytes used. How many bytes are free?"
+answer = 707672
+answer_unit = "bytes"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0077"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The ELF-to-AMALTHEA run added 607,611 of 613,828 access links. How many were ignored?"
+answer = 6217
+answer_unit = "links"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0078"
+type = "written"
+status = "draft"
+part = 3
+prompt = "A map-file summary says 700 KB of RAM are free. Why is that not enough to decide whether a new 6 KB function fits, and what does a resource model add?"
+model_answer = """
+RAM is split into areas per core and partition, with rules on what may live where. A total says nothing about
+whether the free bytes are in the area the new data must use. A resource model holds each object with its memory
+area, partition, task and core, and the accesses between functions and variables, so an allocation check can say
+where the data would go and whether access rules still hold.
+"""
+rubric = [
+  "RAM split per core and partition",
+  "Total free bytes may be in the wrong area",
+  "Model knows object, area, task, core and accesses",
+  "Allocation and access checks use it",
+]
+
+[[item]]
+id = "ecu-post-build-q-0079"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The two models written after the reference package's build"
+back = "`_bin/mtp/e2a/<project>.amxmi`: AMALTHEA model from the ELF (runnables, labels, accesses), used by access and allocation checks. `ECURPModel.xmi`: ECU resource model with architecture, ELF, OS and hardware/memory parts."
+
+[[item]]
+id = "ecu-post-build-q-0080"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three usage figures of the results summary"
+back = "RAM 61.07 % (1,109,928 / 1,817,600 B), application code area 65.52 % (6,451,576 / 9,846,784 B), dataset area 63.98 % (3,857,696 / 6,029,312 B); all OK."
+
+[[item]]
+id = "ecu-post-build-q-0081"
+type = "card"
+status = "draft"
+part = 1
+prompt = "AMALTHEA in one line"
+back = "Open model format of the Eclipse APP4MC project for multicore software (runnables, labels, accesses), hardware and their mapping, used for timing analysis."

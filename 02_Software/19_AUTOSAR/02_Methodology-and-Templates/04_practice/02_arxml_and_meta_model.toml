@@ -1,0 +1,87 @@
+note = "ar-methodology-and-templates-n-02-arxml-and-meta-model"
+
+[[item]]
+id = "ar-methodology-and-templates-q-0009"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "On which meta level is the CanIf configuration of one particular ECU?"
+options = ["M0", "M1", "M2", "M3"]
+answer = 1
+explanation = "GST 2.2: models written by developers with the AUTOSAR vocabulary are M1; M2 is the meta-model, M0 the running ECU."
+source = { spec = "R19-11:TPS_GenericStructureTemplate", section = "2.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which XML name does the production rule give the UML class `EcucNumericalParamValue`?"
+options = ["`EcucNumericalParamValue`", "`ECUC_NUMERICAL_PARAM_VALUE`", "`ecuc-numerical-param-value`", "`ECUC-NUMERICAL-PARAM-VALUE`"]
+answer = 3
+explanation = "XMLSPR 3.6: split into tokens at capitals and digits, upper-case them and join with hyphens."
+source = { spec = "R19-11:TPS_XMLSchemaProductionRules", section = "3.6" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does the schema make nearly every ARXML element optional?"
+options = ["To keep the XSD file small", "So incomplete descriptions can be exchanged", "Because XML cannot express required elements", "So that variants can be bound post-build"]
+answer = 1
+explanation = "XMLSPR 3.9: by default all elements are optional to allow exchange of incomplete descriptions; completeness is checked elsewhere."
+source = { spec = "R19-11:TPS_XMLSchemaProductionRules", section = "3.9" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0012"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many different AUTOSAR schema files are declared by the reference package's ARXML files (outside generated folders)?"
+answer = 19
+answer_unit = "schema files"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-methodology-and-templates-q-0013"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain how one ARXML element refers to another, and what happens when a package is renamed."
+model_answer = """
+Identifiable elements have a SHORT-NAME that is unique in its namespace. An element's identity is the absolute path of
+short names from the root package (/Pkg/Sub/Element). A reference is an element ending in -REF (or -TREF) whose text
+is that path and whose DEST attribute names the target class. Renaming a package changes every path below it, so
+every reference into the package must be updated; the file the target lives in does not matter.
+"""
+rubric = [
+  "SHORT-NAME unique in namespace",
+  "Absolute short-name path as identity",
+  "-REF element with DEST attribute",
+  "Renaming breaks references; files irrelevant",
+]
+
+[[item]]
+id = "ar-methodology-and-templates-q-0014"
+type = "card"
+status = "draft"
+part = 1
+prompt = "atpSplitable"
+back = "Stereotype on a meta-model relation: its content may be spread over several ARXML files, which tools merge virtually into one model (GST 2.3, TPS_GST_00027)."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0015"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does the namespace http://autosar.org/schema/r4.0 tell you?"
+back = "Only the major.minor of the schema line: all 4.x and Ryy-mm releases share it. The exact release is in the schema file name, e.g. AUTOSAR_4-2-2.xsd or AUTOSAR_00048.xsd (R19-11)."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0016"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The four meta levels M0–M3"
+back = "M0: the running ECU. M1: your models (ARXML). M2: the AUTOSAR meta-model (vocabulary). M3: UML with the AUTOSAR template profile."

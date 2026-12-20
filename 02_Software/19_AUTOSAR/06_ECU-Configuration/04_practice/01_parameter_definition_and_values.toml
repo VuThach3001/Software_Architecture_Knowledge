@@ -1,0 +1,88 @@
+note = "ar-ecu-configuration-n-01-parameter-definition-and-values"
+
+[[item]]
+id = "ar-ecu-configuration-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In which value element is the setting of an `EcucEnumerationParamDef` stored?"
+options = ["ECUC-NUMERICAL-PARAM-VALUE", "ECUC-TEXTUAL-PARAM-VALUE", "ECUC-REFERENCE-VALUE", "ECUC-ADD-INFO-PARAM-VALUE"]
+answer = 1
+explanation = "TPS_ECUC_02126: values of enumeration and string-like definitions are stored as EcucTextualParamValue."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.4.4.1" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which kind of parameter value can carry different values in different variants?"
+options = ["A textual value such as an enumeration", "A function-name value", "A numerical value such as an integer", "None: values never vary"]
+answer = 2
+explanation = "2.4.4.2: only EcucNumericalParamValue.value is marked atpVariation; EcucTextualParamValue is not subject to variation."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.4.4.2" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A parameter definition carries `origin = AUTOSAR_ECUC`. What does that tell you?"
+options = ["The value was set by AUTOSAR", "It is a published-information parameter", "It may only be changed at pre-compile time", "It is defined by the AUTOSAR standard"]
+answer = 3
+explanation = "2.3.4.3.1 (TPS_ECUC_02015): origin says whether the parameter is standardized ('AUTOSAR_ECUC') or vendor-specific."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.4.3.1" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0004"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many enumeration parameter definitions do the reference package's module definitions declare (to the nearest hundred)?"
+answer = 3100
+answer_unit = "definitions"
+tolerance = 0.02
+
+[[item]]
+id = "ar-ecu-configuration-q-0005"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain symbolic name values: why they exist and how a number set in one module reaches C code in another."
+model_answer = """
+Many parameters are handle ids (PDU ids, channel ids). Other modules must not hard-code the number; they refer to the
+container that owns the id by a symbolic name reference. The owning module's definition marks the id parameter with
+symbolicNameValue = true. The configuration editor or generator assigns the actual number and writes it back into the
+values; the owning module's generator publishes a C symbol named after the container's short name with that number,
+which the other modules' code uses.
+"""
+rubric = [
+  "Handle ids must not be hard-coded",
+  "Reference to the owning container",
+  "symbolicNameValue on the id parameter",
+  "Generator publishes a symbol from the short name",
+]
+
+[[item]]
+id = "ar-ecu-configuration-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The four configuration classes a parameter definition can name"
+back = "PreCompile, Link, PostBuild — plus PublishedInformation for facts fixed before compilation; given per supported configuration variant (2.3.4.3.2)."
+
+[[item]]
+id = "ar-ecu-configuration-q-0007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Scope of a configuration element: local versus ECU"
+back = "local: only the defining module uses it. ECU: it may be shared with (depended on by) other modules (EcucScopeEnum, 2.3.4.2)."
+
+[[item]]
+id = "ar-ecu-configuration-q-0008"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Derived parameter versus validation condition"
+back = "Derived parameter: its value is calculated by a formula from other values or templates. Validation condition: a formula over other values that must be true for the configuration to be valid (2.3.7, 2.3.9)."

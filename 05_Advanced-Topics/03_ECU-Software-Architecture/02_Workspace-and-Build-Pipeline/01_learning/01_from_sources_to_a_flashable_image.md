@@ -55,12 +55,11 @@ flowchart LR
         CL --> PB["asap2 · exectarget · writeback"]
     end
     GEN -->|"configuration code, reports"| OUT[("_out")]
-    GEN -->|"forwarded values"| FWD[("_fwd")]
+    GEN -->|"record of forwarded values"| FWD[("_fwd")]
     OUT --> RTE
-    FWD --> RTE
     PB --> BIN[("_bin/swb<br/>ELF · hex · A2L")]
 ```
-*Phase 1 only configures and generates; phase 2 starts from what phase 1 left in `_out` and `_fwd` and ends in `_bin/swb`.*
+*Phase 1 only configures and generates; phase 2 starts from what phase 1 left in `_out` and ends in `_bin/swb`. `_fwd` only keeps a record of the forwarded values; phase 2 does not read it.*
 
 ##### Two phases
 1. **BSW configuration process.** Each BSW module ships parameter definitions
@@ -68,7 +67,7 @@ flowchart LR
    (`Conf/<Package>/<Module>/*_EcucValues.arxml`), and a build-action manifest per
    module (`*.bamf`) tells the configuration framework which generator to run and in
    which phase (register, set globals, prepare, forward, validate, generate). Output:
-   configuration code and reports in `_out`, values passed between modules in `_fwd`,
+   configuration code and reports in `_out`, a record of the values passed between modules in `_fwd`,
    a log in `_log/bsw/ConfProcessLog.txt`. Details: `03_Configuration-Process`.
 2. **Software build.** A build framework runs a fixed sequence of actions on the whole
    workspace and writes `_gen/swb` (intermediates) and `_bin/swb` (deliverables).
@@ -132,7 +131,7 @@ gantt
 #### 3. Worked Example
 Follow the OS through the build. Its configuration lives in
 `Conf/EbOs/Os/Os_EcucValues.arxml`, completed during the configuration process by values
-the scheduling extension forwards (`_fwd`). In `corepost`, the OS generator writes about 110 C files — roughly
+the scheduling extension forwards from the converted schedule (the input file in `_fwd`). In `corepost`, the OS generator writes about 110 C files — roughly
 one per OS service — into `src_files/corepost` and `Os.h`, `Os_Cfg.h`,
 `Os_ConfigInterrupts.h` and `Ioc.h` into `includes/corepost`. `build.compile` compiles
 them like any other unit and archives them as an OS library; the link places the kernel

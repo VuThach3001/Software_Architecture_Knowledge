@@ -97,7 +97,7 @@ Three more input folders matter for the build:
 | `.accessors/ecucvalues` | present before the build (to verify) | Typed Java accessors to the configuration values, one per module | small |
 | `.buildframework` | phase 1 | One log per configuration action (`default/actionLogging`, about 750 files) and the framework's saved state | 829 files, 293 MB |
 | `_out` | phase 1 | Configuration code (1,248 `.c`, 1,141 `.h`), 413 generated ARXML files, reports, and 1,367 diagrams as `.dot` + `.svg` | 7,249 files, 1.4 GB |
-| `_fwd` | phase 1 | Two large ARXML files of values forwarded between module generators | 2 files, 77 MB |
+| `_fwd` | schedule converter, phase 1 | Two ARXML files: the converted schedule, written before phase 1 and read by it, and a record of all forwarded values, written at the end of phase 1 and read by neither phase | 2 files, 77 MB |
 | `_gen/swb` | phase 2 | Intermediates: `filegroup/` (generated sources and headers per stage, 6,575 objects, dependency files, compiler and linker options, archives) and `module/` (one working folder per stage, e.g. `build/` with the linker files, relocatable ELF and map) | 30,604 files, 4.4 GB |
 | `_bin/swb` | phase 2, `writeback` | Deliverables: ELF, hex, several A2L variants, label and name lists | 17 files, 1.4 GB |
 | `_log` | both | `bsw/` (configuration process), `bfw/` (framework report and build graph), `swb/` (software build: status, timings, tool versions, one compiler log per unit) | 7,143 files, 1.5 GB |

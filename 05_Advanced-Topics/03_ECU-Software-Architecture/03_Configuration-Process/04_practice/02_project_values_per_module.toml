@@ -1,0 +1,94 @@
+note = "ecu-configuration-process-n-02-project-values-per-module"
+
+[[item]]
+id = "ecu-configuration-process-q-0010"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where are the project's values for the OS module expected, by the reference package's convention?"
+options = ["`Conf/EbOs/Os/Os_EcucValues.arxml`", "`EbOs/Os/Os_EcucParamDef_confrules.arxml`", "`_fwd/ecuc_configuration_values_fwd.arxml`", "`_out/Os_EcucValuesPro.arxml`"]
+answer = 0
+explanation = "Project values follow `Conf/<Package>/<Module>/<Module>_EcucValues.arxml`. The module folder holds the definition; `_fwd` and `_out` are generated."
+
+[[item]]
+id = "ecu-configuration-process-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Two values files both contain an NvM container named `NvM_ConfigId` with different parameters. What does a tool following TPS_ECUConfiguration 2.4.2.1 do?"
+options = ["Merge them into one container with both sets of parameters", "Reject the configuration as a duplicate container", "Keep the container from the file read last", "Create two blocks, `NvM_ConfigId` and `NvM_ConfigId_1`"]
+answer = 0
+explanation = "Module configuration values are splitable: elements with the same short name in several files are the same element, and their contents are combined."
+
+[[item]]
+id = "ecu-configuration-process-q-0012"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where is the ComM configuration of the reference package written?"
+options = ["Only in the per-bus values files of `ComVeh/ComScl_NetMtrx`", "In `Conf/ComServices/ComM/ComM_EcucValues.arxml`", "In `ComServices/ComM/ComM_Prot_EcucValues.arxml` only", "Nowhere; ComM needs no values"]
+answer = 0
+explanation = "There is no `Conf/ComServices/ComM` folder; ComM values are in the network-derived files, one per bus. The ComM Prot file holds generator settings, not the channels."
+
+[[item]]
+id = "ecu-configuration-process-q-0013"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "NvM's own project file defines 3 of the 79 NvM blocks the generated configuration ends up with. What percentage is that (rounded to a whole number)?"
+answer = 4
+answer_unit = "%"
+tolerance = 0.15
+explanation = "3 / 79 ≈ 0.038, about 4 %. Most blocks come from other packages' values files and from forwarders."
+
+[[item]]
+id = "ecu-configuration-process-q-0014"
+type = "written"
+status = "draft"
+part = 3
+prompt = "You need to know every NvM block the generator used. Why is `Conf/Mem/NvM/NvM_EcucValues.arxml` the wrong place to look, and where do you look instead?"
+model_answer = """
+NvM's project file holds only a few blocks. Blocks also come from the supplier's Prot file, from 15
+values files and a few other ARXML files in other packages (functions bring their own blocks) and from
+other modules' actions that write blocks into NvM's configuration during the run (recorded in `_fwd`).
+The configuration tool merges all of these by container name. The complete set is in the merged output: `_out/NvM_EcucValuesPro.arxml` (79 blocks, all parameters
+filled), the symbolic names in `_out/NvM_Cfg.h` or `_out/NvM_Report.txt`.
+"""
+rubric = [
+  "Values are spread over many files (supplier, other packages)",
+  "Forwarders add derived blocks",
+  "Tool merges by container name",
+  "Names a merged output: EcucValuesPro, NvM_Cfg.h or report",
+]
+
+[[item]]
+id = "ecu-configuration-process-q-0015"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`*_Prot_EcucValues.arxml`"
+back = "Values shipped with a module in its own folder (75 files outside `Conf`), e.g. NvM's two internal blocks `NvM_MultiBlock` and `NvM_ConfigId`; the project extends them in `Conf` by using the same container names."
+
+[[item]]
+id = "ecu-configuration-process-q-0016"
+type = "card"
+status = "draft"
+part = 1
+prompt = "TPS_ECUC_06040"
+back = "The tool takes the EcucValueCollection as input; it can be provided as multiple files in an arbitrary package structure (TPS_ECUConfiguration 4.4)."
+
+[[item]]
+id = "ecu-configuration-process-q-0017"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why does `Conf/Mem/NvM/NvM_EcucValues.arxml` contain an RTE container?"
+back = "A values file may carry several modules: next to NvM's values it holds the RTE's description of NvM as a BSW module instance, so NvM's scheduling side is configured where NvM is."
+
+[[item]]
+id = "ecu-configuration-process-q-0018"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three groups of values files (399 in total)"
+back = "186 project files in `Conf/<Package>/<Module>`, 75 supplier `*_Prot_EcucValues.arxml` in module folders, 138 in application, communication and service packages (network-derived values and contributions to other modules)."
