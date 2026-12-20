@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import vm from "node:vm";
 
 const book = path.resolve(process.argv[2]);
 const drafts = process.argv.includes("--drafts");
@@ -90,6 +91,23 @@ assert.match(text(one.html), /vendor slides/);
 assert.match(one.html, /<pre><code class="language-mermaid">flowchart LR/, "a Mermaid block, drawn in the browser");
 assert.ok(fs.existsSync(path.join(book, "mermaid-init.js")), "the script that draws the diagrams");
 if (process.env.KB_NEEDS_MERMAID) assert.ok(fs.existsSync(path.join(book, "mermaid", "mermaid.min.js")), "Mermaid, copied by kb build");
+// The site's diagram style: in a dark theme a box the note fills gets the
+// dark panel, light text and the fill's hue, saturated, as its border; in a light theme it
+// keeps the fill and gets contrasting text.
+const mermaidInit = { exports: {} };
+vm.runInNewContext(fs.readFileSync(path.join(book, "mermaid-init.js"), "utf8"), { module: mermaidInit });
+const { restyle } = mermaidInit.exports;
+const source = "flowchart LR\n  classDef base fill:#e0e0e0,stroke:#666,stroke-width:2px\n  style X fill:#123;\n  classDef own fill:#fff,color:#333\n  classDef line stroke:#000";
+assert.equal(
+  restyle(source, { dark: true, panel: "#0b0b0b", text: "#d6d6d6" }),
+  "flowchart LR\n  classDef base fill:#0b0b0b,stroke:#9e9e9e,color:#d6d6d6,stroke-width:2px\n  style X fill:#0b0b0b,stroke:#5f9edd,color:#d6d6d6;\n\
+  classDef own fill:#0b0b0b,stroke:#9e9e9e,color:#d6d6d6\n  classDef line stroke:#000",
+);
+assert.equal(
+  restyle(source, { dark: false, panel: "#f6f8fa", text: "#1f2328" }),
+  "flowchart LR\n  classDef base fill:#e0e0e0,stroke:#666,stroke-width:2px,color:#1f2328\n  style X fill:#123,color:#f0f0f0;\n\
+  classDef own fill:#fff,color:#333\n  classDef line stroke:#000",
+);
 assert.match(one.html, /<div class="kb-callout kb-callout-tip">\s*<p class="kb-callout-title">Tip<\/p>/, "a GitHub alert as a callout");
 assert.ok(!one.html.includes("[!TIP]"), "no alert marker left");
 assert.match(one.html, /<details>\s*<summary>Why the image is linked again<\/summary>/);

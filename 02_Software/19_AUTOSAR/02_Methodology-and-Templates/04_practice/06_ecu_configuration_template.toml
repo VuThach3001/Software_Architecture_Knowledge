@@ -1,0 +1,87 @@
+note = "ar-methodology-and-templates-n-06-ecu-configuration-template"
+
+[[item]]
+id = "ar-methodology-and-templates-q-0041"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does the ECU Configuration Parameter Definition of a module describe?"
+options = ["The values chosen for one specific ECU", "The C structures that the generator writes", "Allowed containers, parameters, types, ranges", "Which OS task runs the module main function"]
+answer = 2
+explanation = "TPS_ECUConfiguration 2.2: the definition specifies structure and restrictions; the values description holds the actual settings."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0042"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In which package does AUTOSAR deliver the standardized module definitions?"
+options = ["`/AUTOSAR/EcucDefs/`", "`/AUTOSAR/StMD/`", "`/EcucModuleDefs/AUTOSAR/`", "In each vendor's own package"]
+answer = 0
+explanation = "TPS_ECUC_02130: the StMD is provided inside /AUTOSAR/EcucDefs/; vendor definitions must use a different package."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.1" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0043"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "When building the base configuration, which source of an initial value has the highest priority?"
+options = ["The definition's default value", "The vendor's recommended configuration", "A value derived from the ECU Extract", "A value fixed by the preconfigured configuration"]
+answer = 3
+explanation = "TPS_ECUC_01019–01023: preconfigured (fixed) values first, then ECU Extract, then recommended values, then defaults."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "4.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0044"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many module definitions do the reference package's definition files hold?"
+answer = 371
+answer_unit = "module definitions"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-methodology-and-templates-q-0045"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why can the values of one module be spread over several ARXML files, and how are they put back together?"
+model_answer = """
+The container content of EcucModuleConfigurationValues is marked splitable (TPS_ECUC_02089), so a module's values can be
+delivered in several files, for example pre-compile values from one process step and post-build values from another, or
+vendor-fixed values separately from project values. Tools merge all files virtually into one model: elements with the
+same short-name path (or the same definition reference) are the same element.
+"""
+rubric = [
+  "Container content is splitable",
+  "Different process steps or owners per file",
+  "Virtual merge by tools",
+  "Identity by short-name path or definition reference",
+]
+
+[[item]]
+id = "ar-methodology-and-templates-q-0046"
+type = "card"
+status = "draft"
+part = 1
+prompt = "EcucValueCollection"
+back = "Anchor of an ECU's configuration values: references the ECU Extract and all EcucModuleConfigurationValues of that ECU (TPS_ECUConfiguration 2.4.1)."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0047"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why one generic configuration language instead of a schema per module?"
+back = "Standardized and vendor parameters use the same elements (containers, parameters, references), so generic editors work for any module and vendor parameters can be standardized later (2.1)."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0048"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does an EcucModuleConfigurationValues element reference?"
+back = "Its module definition (DEFINITION-REF), the BswImplementation it configures, and it states the chosen implementation configuration variant."

@@ -2,7 +2,8 @@
 
 Tests of the study site's browser side (`site/static`, `site/kb.css`) and of the pages
 `kb build` writes, on a tiny repository in `fixture/`. They need Node 22 or later and
-nothing installed: no npm packages.
+nothing installed: no npm packages. Only the diagram check (`mermaid.mjs`, below) needs
+Mermaid from `site/node_modules`.
 
 ## The fixture
 
@@ -55,6 +56,32 @@ Each takes the book folder as its first argument and exits 1 on a failure.
 | `node site/test/pages.mjs "$DRAFTS" --drafts` | The same on the `--drafts` build: the draft note is built, on the path, marked "(draft)" and with its notice on top. |
 | `node site/test/links.mjs "$BOOK"` | Every relative link of every page leads to a file of the site. |
 | `node site/test/search.mjs "$BOOK"` | mdBook's own search index, run under Node: "prerequisite" finds the reviewed note. Other queries can be given as `"<query> => <page prefix>"` (or `=> -` for none). |
+
+### The diagrams
+
+On the site a diagram Mermaid cannot read silently stays a code block. `mermaid.mjs`
+reads every ```` ```mermaid ```` block of every `.md` under the area folders (the
+top-level `NN_…` folders) with the Mermaid of `site/package.json`, and exits 1 on one it
+cannot read, named by file, line and number (also as a GitHub annotation). It takes a
+repository root, not a book, and needs `npm ci` in `site/` first:
+
+```sh
+(cd site && npm ci --ignore-scripts)
+node site/test/mermaid.mjs .                                                  # the notes
+node site/test/mermaid.mjs site/test/fixture --bad site/test/mermaid-bad.md   # its own test
+```
+
+"Read" is what Mermaid does before it draws: `mermaid.parse()`, then the diagram's data
+compiled by its getters, which the renderer calls first. Some mistakes only show there:
+a Gantt task name with a colon and then a comma parses, but its tasks do not compile.
+Drawing the SVG needs a browser and is not checked. Each diagram is also read as
+restyled by `mermaid-init.js` for a dark and a light theme. Mermaid runs in Node without
+a DOM; only its DOMPurify needs one, and gets stand-ins that keep the text unchanged.
+
+`--bad <file>` is the check's own test: every diagram in that file must be refused.
+`mermaid-bad.md` holds known-bad diagrams (the Gantt colon, a semicolon in a sequence
+message, a broken edge in a list item, an unknown type in a block quote) and one good
+diagram inside another fence, which must not be taken for a diagram.
 
 ### In a browser
 

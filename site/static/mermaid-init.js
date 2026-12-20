@@ -4,8 +4,76 @@
 // from a CDN), in the colours of the theme chosen on this device, and draws
 // them again when the theme changes. A click opens a diagram full screen;
 // a click or Escape closes it. Without Mermaid the blocks stay code.
+// The site draws every diagram alike: in a dark theme each box is a dark
+// panel with light text and a thin border, gold (the accent) unless the note
+// gives the box a colour of its own (classDef or style with fill:, the layer
+// palette of docs/VISUALS.md), which then becomes its border. In a light
+// theme the note's fills stay, with text that contrasts with them.
 (function () {
   "use strict";
+  // The text colour for a fill "#rgb" or "#rrggbb": dark on a light fill,
+  // light on a dark one (WCAG relative luminance, split at 0.4).
+  function textFor(fill) {
+    var hex = fill.replace("#", "");
+    if (hex.length === 3) hex = hex.replace(/./g, "$&$&");
+    var lum = [0, 2, 4].map(function (at) {
+      var c = parseInt(hex.substr(at, 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2] > 0.4 ? "#1f2328" : "#f0f0f0";
+  }
+
+  // A pale fill as a border on a dark panel: the same hue, saturated (65 to
+  // 80%) and at 62% lightness, so the layer colours stay apart.
+  function borderFor(fill) {
+    var hex = fill.replace("#", "");
+    if (hex.length === 3) hex = hex.replace(/./g, "$&$&");
+    var rgb = [0, 2, 4].map(function (at) { return parseInt(hex.substr(at, 2), 16) / 255; });
+    var max = Math.max.apply(null, rgb), min = Math.min.apply(null, rgb), d = max - min;
+    var l = (max + min) / 2;
+    var sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    var hue = d === 0 ? 0 : max === rgb[0] ? ((rgb[1] - rgb[2]) / d + 6) % 6 : max === rgb[1] ? (rgb[2] - rgb[0]) / d + 2 : (rgb[0] - rgb[1]) / d + 4;
+    sat = sat > 0.02 ? Math.min(Math.max(sat, 0.65), 0.8) : 0;
+    l = 0.62;
+    var c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs((hue % 2) - 1)), m = l - c / 2;
+    var parts = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(hue) % 6];
+    return "#" + parts.map(function (v) { return ("0" + Math.round((v + m) * 255).toString(16)).slice(-2); }).join("");
+  }
+
+  var STYLE_LINE = /^(\s*(?:classDef|style)\s+\S+\s+)([^;%]*?)(\s*;?\s*)$/;
+  var HEX = /^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
+  var REPLACED = /^(?:fill|stroke|color)$/;
+  // A diagram's source in the site's style. Each classDef or style line that
+  // sets a hex fill is rewritten; `theme` is {dark, panel, text}: in a dark
+  // theme the fill's hue becomes the border, the box `panel` and its text `text`;
+  // in a light one the line gets a contrasting text colour if it has none.
+  function restyle(source, theme) {
+    var dark = theme && theme.dark && HEX.test(theme.panel) && HEX.test(theme.text);
+    return source.split("\n").map(function (line) {
+      var parts = STYLE_LINE.exec(line);
+      if (!parts) return line;
+      var props = parts[2].split(",").map(function (prop) {
+        var at = prop.indexOf(":");
+        return at < 0 ? null : { name: prop.slice(0, at).trim(), value: prop.slice(at + 1).trim() };
+      });
+      if (props.indexOf(null) >= 0) return line;
+      var fill = props.filter(function (prop) { return prop.name === "fill"; })[0];
+      if (!fill || !HEX.test(fill.value)) return line;
+      if (!dark) {
+        if (props.some(function (prop) { return prop.name === "color"; })) return line;
+        return parts[1] + parts[2] + ",color:" + textFor(fill.value) + parts[3];
+      }
+      var kept = props.filter(function (prop) { return !REPLACED.test(prop.name); })
+        .map(function (prop) { return prop.name + ":" + prop.value; });
+      return parts[1] + ["fill:" + theme.panel, "stroke:" + borderFor(fill.value), "color:" + theme.text].concat(kept).join(",") + parts[3];
+    }).join("\n");
+  }
+  if (typeof document === "undefined") {
+    // Node (site/test/pages.mjs): only the source rewriting, to test it.
+    if (typeof module !== "undefined") module.exports = { restyle: restyle };
+    return;
+  }
+
   var script = document.currentScript;
   var root = (script && script.getAttribute("data-root")) || "";
   var diagrams = [];
@@ -69,7 +137,9 @@
 
   function draw(mermaid, diagram) {
     count += 1;
-    return mermaid.render("kb-mermaid-" + count, diagram.source).then(function (result) {
+    var theme = colours();
+    var source = restyle(diagram.source, { dark: theme.darkMode, panel: theme.primaryColor, text: theme.primaryTextColor });
+    return mermaid.render("kb-mermaid-" + count, source).then(function (result) {
       diagram.box.innerHTML = result.svg;
       diagram.box.hidden = false;
       diagram.pre.hidden = true;

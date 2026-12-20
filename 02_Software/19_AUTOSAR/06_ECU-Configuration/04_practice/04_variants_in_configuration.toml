@@ -1,0 +1,86 @@
+note = "ar-ecu-configuration-n-04-variants-in-configuration"
+
+[[item]]
+id = "ar-ecu-configuration-q-0025"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which collection supplies the values that decide a `SwSysCond` formula?"
+options = ["PostBuildVariantCriterionValueSet", "SwSystemconstantValueSet", "EcucPostBuildVariants", "EcucValueCollection"]
+answer = 1
+explanation = "SwSysCond is a formula over system constants; their values come from a SwSystemconstantValueSet, referenced through a PredefinedVariant (3.3.4)."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "3.3.4" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0026"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A module must use a different number of PDU containers in two post-build variants. Which definition attribute must allow it?"
+options = ["postBuildVariantValue", "postBuildVariantMultiplicity", "requiresIndex", "upperMultiplicityInfinite"]
+answer = 1
+explanation = "TPS_ECUC_08015: postBuildVariantMultiplicity says whether the number of instances may differ between post-build variants; postBuildVariantValue is about values."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.4.3.3" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0027"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which EcuC container lists the predefined variants for which post-build configuration sets are generated?"
+options = ["EcucVariationResolver", "EcucPartitionCollection", "EcucPostBuildVariants", "EcucConfigSet"]
+answer = 2
+explanation = "3.3.3: EcucPostBuildVariants references, via EcucPostBuildVariantRef, the predefined variants every post-build capable module must be configured for."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "3.3.3" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0028"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many system constants does GConf's constants file in the reference package declare?"
+answer = 3965
+answer_unit = "system constants"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-ecu-configuration-q-0029"
+type = "written"
+status = "draft"
+part = 1
+prompt = "An enumeration parameter must take a different literal in two vehicle variants. Why can't its value simply carry a variation point, and what do you do instead?"
+model_answer = """
+Enumeration values are stored as EcucTextualParamValue, which is not marked atpVariation; only numerical values
+(boolean, integer, float) can carry variant-dependent values. Instead, the existence of the value is made variant:
+write two alternative textual value elements for the parameter, each with its own literal and each existing only under
+its variant's condition (TPS_ECUConfiguration 2.4.4.1).
+"""
+rubric = [
+  "Textual values are not variant-capable",
+  "Only numerical values carry atpVariation",
+  "Make the existence of alternative value elements variant",
+]
+
+[[item]]
+id = "ar-ecu-configuration-q-0030"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The binding times of AUTOSAR variant handling, earliest first"
+back = "Blueprint derivation, system design, code generation, pre-compile, link, post-build (GST 7.1.6). A SwSysCond names one of the middle four; each is the latest time, binding may happen earlier. Post-build variation uses PostBuildVariantCondition."
+
+[[item]]
+id = "ar-ecu-configuration-q-0031"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which kind of condition do all variation points in the reference package use, and when are most of them bound?"
+back = "SwSysCond on system constants; most are bound at code-generation time. No post-build variant conditions are used."
+
+[[item]]
+id = "ar-ecu-configuration-q-0032"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Purpose of the post-build consistency check (TPS_ECUC 4.5)"
+back = "At init, detect whether the post-build set matches the pre-compile and link-time configuration the code was built with, e.g. by comparing a checksum stored in both."

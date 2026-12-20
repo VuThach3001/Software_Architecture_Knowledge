@@ -1,0 +1,86 @@
+note = "ecu-compiler-and-linker-n-05-assemble-compile-archive"
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0033"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which members are deleted when `_reduced_rtaos.a` is made from `RTAOS.a`?"
+options = ["Interrupt enable/disable/suspend/resume, `GetSpinlock` and the idle object", "All schedule-table and alarm services the project does not use", "The debug sections of every member, to make the archive smaller", "The members that the OS generator marked as project-specific"]
+answer = 0
+explanation = "The MRI script deletes eight members: six interrupt services, `getspinlock.o` and `idle.o`."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0034"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why can the order of the eleven archives in `obj_linker_cmd.lcf` be ignored?"
+options = ["They are wrapped in one `GROUP( … )`, searched until nothing new resolves", "The linker sorts archives by name before it searches them", "Every archive member is always linked, whatever the order", "The relocatable link resolves no symbols, so order is irrelevant"]
+answer = 0
+explanation = "A group is searched repeatedly; with plain archive lists a member needed by a later archive could be missed."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0035"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "About 2,400 objects of the project archive do not appear in the relocatable map's module summary. What does that mean?"
+options = ["They contribute nothing on this target and were not linked", "They failed to compile and were replaced by stubs", "They were merged into the OS archive before linking", "They are linked but hidden by the map options"]
+answer = 0
+explanation = "An archive member is linked only if it resolves a needed symbol; the checked ones are variant files for other devices or the virtual ECU."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0036"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The main C group compiles 6,551 files in 1,100.7 s of tool time. How many files per second is that?"
+answer = 5.95
+answer_unit = "files/s"
+tolerance = 0.03
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0037"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain why linking from archives can leave objects out of the image, and how the reference package makes sure the start-up code is not one of them."
+model_answer = """
+An object passed to the linker directly is always included, but an archive member is pulled in only when it
+defines a symbol that is still undefined. The search therefore starts from root symbols; anything no root reaches
+stays out. Start-up code is referenced by nothing in C — the hardware jumps to it — so the reference package
+forces it in with `-u rba_Main_Core0` on both links, which marks the core-0 entry as undefined and pulls its
+member and everything it calls. The reset vectors come in the same way through the objects that reference them
+(to verify).
+"""
+rubric = [
+  "Archive members are linked only on demand",
+  "Root symbols decide what is reachable",
+  "Start-up code has no caller in C",
+  "`-u rba_Main_Core0` forces the entry in",
+]
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0038"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The three archives `libgen` builds"
+back = "`_prj_link_archive.a` (6,552 objects, 157.5 MB), `_prj_ebos.a` (23 OS-extension objects), `_reduced_rtaos.a` (RTA-OS library minus eight members)."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0039"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The six actions of `build.compile`, in order"
+back = "assemble → precompile (version and saturation checks) → compile (two C groups, 18 min 41 s) → postcompile → libgen (archives) → discosafe compile-compare (empty here)."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0040"
+type = "card"
+status = "draft"
+part = 4
+prompt = "GNU spellings of an MRI archive script, member deletion and a repeated archive search"
+back = "`ar -M < script.mri`; `ar d lib.a a.o`; `--start-group … --end-group`."

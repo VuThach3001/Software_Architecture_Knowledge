@@ -1,0 +1,84 @@
+note = "ecu-post-build-n-04-a2l-extension"
+
+[[item]]
+id = "ecu-post-build-q-0025"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does `asap2.a2lext1` add to the merged A2L?"
+options = ["Two system constants for hex post-treatment", "One FUNCTION group per package", "The hook information block for the hook tools", "Addresses for all calibration parameters"]
+answer = 0
+explanation = "Run 1 adds two SYSTEM_CONSTANTs naming the external hex post-treatment module and its parameter; the groups come in run 2, the hook block in the hooks preparation."
+
+[[item]]
+id = "ecu-post-build-q-0026"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which file does the second extension run write?"
+options = ["`_bin/swb/<project>_no_ehooks.a2l`", "`_bin/swb/<project>_internal.a2l`", "`_bin/swb/<project>.a2l`", "`_bin/swb/<project>_internal_org.a2l`"]
+answer = 0
+explanation = "`asap2.a2lext2` reads `_internal.a2l` and writes `_no_ehooks.a2l`; the final `.a2l` comes from the hooks preparation."
+
+[[item]]
+id = "ecu-post-build-q-0027"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "`_internal.a2l` has 118,262 characteristics; run 2 deletes 6 and 4,722. How many remain?"
+answer = 113534
+answer_unit = "characteristics"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0028"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Run 2 has 104 commands; three of them delete. How many FUNCTION groups does it add?"
+answer = 101
+answer_unit = "functions"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0029"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why should A2L edits like deletions and groupings run as a build step with versioned command files instead of being done by hand?"
+model_answer = """
+The A2L is regenerated in every build; hand edits are lost or must be repeated, and nobody can review them.
+Command files under version control make the edits repeatable, reviewable and traceable, and the block counts
+of each run can be checked against the commands (e.g. 3 deletes + 101 groups = 104 commands). The build also
+keeps the unedited `_internal.a2l` for its own checks.
+"""
+rubric = [
+  "A2L is regenerated in every build",
+  "Hand edits are lost and not reviewable",
+  "Versioned command files are repeatable",
+  "Counts can be checked per run",
+]
+
+[[item]]
+id = "ecu-post-build-q-0030"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The three deletion lists of `asap2.a2lext2`"
+back = "Project list of characteristics in `TOOLCONF/MakeWare` (6 deleted), generated list from fault management `_out/dsm_auto_cal_del_characteristics.txt` (4,722 deleted), project list of measurements in `TOOLCONF/MakeWare` (20 deleted)."
+
+[[item]]
+id = "ecu-post-build-q-0031"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why does the A2L carry \"external hex file post treatment\" system constants?"
+back = "They name a post-treatment library of the hex tool and a block start address for the calibration tool (INCA switch names). Likely purpose: re-compute the hex merge's block checksums when a calibrated hex is saved (to verify; the tool side is not in the inputs)."
+
+[[item]]
+id = "ecu-post-build-q-0032"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which A2L does the calibration check read, and why that one?"
+back = "`_internal.a2l`: it still contains every object (before deletions), so the check covers all parameters in the hex."
