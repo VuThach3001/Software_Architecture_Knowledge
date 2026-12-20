@@ -12,35 +12,57 @@ From ELF to deliverables: hex generation and cross-check, address calculation, A
 - 🔗 Links:
 
 ## Key Concepts
-- Hex generation and cross-check
-- Address calculation (`.adx`)
-- A2L parts and merge
-- A2L extension
-- Calibration data patched into the hex
-- Hex merge and checksums
-- Bypass-hook preparation
-- Signature
-- Resource model export
+- Hex generation and cross-check: two converters (`gsrec`, `objcopy`), compared by content
+- Address calculation (`.adx`): ELF + DWARF to an address table, merged with name mappings
+- A2L parts and merge: data-stage template with placeholders, RTE part, interface parts, snippets
+- A2L extension: system constants, deletion lists, one `FUNCTION` per package
+- Calibration data patched into the hex, or checked against the A2L
+- Hex merge and checksums: ten inputs, gap fill, a chain of 14 blocks with checksums
+- Bypass-hook preparation for binary hooks
+- Signature: room reserved in the boot epilogue and block trailers; signing after the build
+- Resource model export: AMALTHEA model and ECU resource model
+
+## Map
+```mermaid
+flowchart LR
+    N01["Hex generation and cross-check"] --> N05["Calibration data patching"]
+    N01 --> N06["Hex merge and checksums"]
+    N02["Address calculation"] --> N03["A2L parts and merge"]
+    N03 --> N04["A2L extension"]
+    N04 --> N05
+    N05 --> N06
+    N02 --> N06
+    N04 --> N07["Hooks preparation"]
+    N06 --> N07
+    N06 --> N08["Signature"]
+    N07 --> N09["Final deliverables"]
+    N08 --> N09
+    N09 --> N10["Resource model"]
+```
+*Two lanes after the link: hex (01, 05, 06) and A2L (02, 03, 04). They meet in the calibration check (05 reads the A2L), the hex merge (06 reads the address table), the hooks preparation (07) and the deliverables (09). Signature (08) and resource model (10) follow the build.*
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Hex generation and cross check | `01_learning/01_hex_generation_and_cross_check.md` | planned |
-| 02 | Address calculation | `01_learning/02_address_calculation.md` | planned |
-| 03 | A2L parts and merge | `01_learning/03_a2l_parts_and_merge.md` | planned |
-| 04 | A2L extension | `01_learning/04_a2l_extension.md` | planned |
-| 05 | Calibration data patching | `01_learning/05_calibration_data_patching.md` | planned |
-| 06 | Hex merge and checksums | `01_learning/06_hex_merge_and_checksums.md` | planned |
-| 07 | Hooks preparation | `01_learning/07_hooks_preparation.md` | planned |
-| 08 | Signature | `01_learning/08_signature.md` | planned |
-| 09 | Final deliverables | `01_learning/09_final_deliverables.md` | planned |
-| 10 | Resource model | `01_learning/10_resource_model.md` | planned |
+| 01 | [Hex generation and cross-check](01_learning/01_hex_generation_and_cross_check.md) · [practice](04_practice/01_hex_generation_and_cross_check.toml) | `01_learning/01_hex_generation_and_cross_check.md` | draft |
+| 02 | [Address calculation](01_learning/02_address_calculation.md) · [practice](04_practice/02_address_calculation.toml) | `01_learning/02_address_calculation.md` | draft |
+| 03 | [A2L parts and merge](01_learning/03_a2l_parts_and_merge.md) · [practice](04_practice/03_a2l_parts_and_merge.toml) | `01_learning/03_a2l_parts_and_merge.md` | draft |
+| 04 | [A2L extension](01_learning/04_a2l_extension.md) · [practice](04_practice/04_a2l_extension.toml) | `01_learning/04_a2l_extension.md` | draft |
+| 05 | [Calibration data patching](01_learning/05_calibration_data_patching.md) · [practice](04_practice/05_calibration_data_patching.toml) | `01_learning/05_calibration_data_patching.md` | draft |
+| 06 | [Hex merge and checksums](01_learning/06_hex_merge_and_checksums.md) · [practice](04_practice/06_hex_merge_and_checksums.toml) | `01_learning/06_hex_merge_and_checksums.md` | draft |
+| 07 | [Hooks preparation](01_learning/07_hooks_preparation.md) · [practice](04_practice/07_hooks_preparation.toml) | `01_learning/07_hooks_preparation.md` | draft |
+| 08 | [Signature](01_learning/08_signature.md) · [practice](04_practice/08_signature.toml) | `01_learning/08_signature.md` | draft |
+| 09 | [Final deliverables](01_learning/09_final_deliverables.md) · [practice](04_practice/09_final_deliverables.toml) | `01_learning/09_final_deliverables.md` | draft |
+| 10 | [Resource model](01_learning/10_resource_model.md) · [practice](04_practice/10_resource_model.toml) | `01_learning/10_resource_model.md` | draft |
 
 ## In the Reference Package
-- Final outputs in `_bin/swb`: ELF, hex (cleaned, with checksums), A2L (final and a variant without hooks), label lists.
-- A resource model (zipped XMI) describes objects, sections, symbols, OS tasks and NV blocks after the link.
+- Post-link stages `build.link.hexgen`, `asap2` (5 actions) and `exectarget` (3 actions), then `writeback`: about 9.8 minutes, more than half of it the hooks preparation.
+- Intermediates in `_gen/swb/module/build`, `asap2`, `hexmod` and `ehooks`; logs in `_log/swb/module/<same names>`; switches in `TOOLCONF/MakeWare/swbuild_config.xml`.
+- Final outputs in `_bin/swb`: ELF, final hex (application, boot pieces, HSM firmware, common base, block checksums), four A2L stages (final with hook information, without hooks, internal, internal before merge), Green Hills debugger files; `filegroup/` holds the link intermediates and a cleaned hex.
+- The image leaves the build unsigned: signature and certificate fields hold placeholders.
+- After the build: an AMALTHEA model (`_bin/mtp/e2a`, zipped XMI) for access and allocation checks, and an ECU resource model (`ECURPModel.xmi`, zipped) with architecture, ELF, OS, memory and NV parts.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).
