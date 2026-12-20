@@ -75,7 +75,7 @@ flowchart LR
 *Start with the standard and its objects, then the run-time objects and time base, then isolation, multicore and the hooks that tie error handling together.*
 
 ## In the Reference Package
-- `EbOs` wraps the kernel: `Os` (parameter definitions, error-hook templates), `rba_OsShell` (hooks, mode handling, core start), `rba_OsArSchedExtn` (scheduling extension), a Cortex-R52 target port.
+- `EbOs` wraps the kernel: `Os` (parameter definitions, error-hook templates), `rba_OsShell` (hooks, mode handling, core start), `rba_OsArSchedExtn` (scheduling extension) and the target port of the OS.
 - Configuration in `Conf/EbOs`: 97 tasks, 80 ISRs, 14 resources, 12 OS applications, 4 counters (6 in the export the OS tool reads), 1 alarm (3 in the export), 3 schedule tables.
 - Class SC3 with EXTENDED status on 6 cores; all tasks basic (no events), 55 category 2 and 25 category 1 ISRs, 12 standard and 2 internal resources.
 - All 12 OS-Applications are trusted, the 6 QM ones with write protection; no ProtectionHook, no spinlocks, only unqueued IOC channels (`IocWrite_`/`IocRead_`).

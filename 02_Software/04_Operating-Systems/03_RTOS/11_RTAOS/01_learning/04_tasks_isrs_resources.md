@@ -5,7 +5,7 @@ kind: concept
 packages: [EbOs, Conf]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "4.5.3, 7.1.1, 7.1.2.1, 7.7, 7.7.3.3, 7.9.2, 7.9.22, 10.2.17, 10.2.22, 10.2.31" }
+    - { release: R19-11, document: SWS_OS, section: "4.5.3, 7.1.1, 7.1.2.1, 7.7, 7.7.3.2, 7.7.3.3, 7.9.2, 7.9.22, 7.11, 10.2.17, 10.2.22, 10.2.31" }
   code:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsTaskSchedule, OsTaskActivation, OsIsrCategory, OsResourceProperty, OsUseResScheduler, OS_RES_COOP_ASW0] }
 status: draft
@@ -45,6 +45,7 @@ stateDiagram-v2
 ISR calls `SetEvent`. OSEK groups systems into four **conformance classes**: BCC1 (basic tasks,
 one activation, one task per priority), BCC2 (adds queued activations and several tasks per
 priority), ECC1 and ECC2 (the same with extended tasks) — OSEK/VDX OS 2.2.3, public knowledge.
+SWS_OS Table 4 (7.11) requires all OSEK conformance classes in every scalability class.
 In AUTOSAR the limit on queued activations is `OsTaskActivation`, and a task that returns
 without terminating is terminated by the OS, which reports `E_OS_MISSINGEND` to the error hook
 (SWS_Os_00052, 00069).
@@ -61,7 +62,7 @@ them.
 | | Category 1 | Category 2 |
 |---|---|---|
 | Framed by the OS | No: the handler is the vector | Yes: the OS wrapper saves context and can reschedule on exit |
-| OS services | Only the interrupt enable/disable family (OSEK) | Activate tasks, set events, get resources … |
+| OS services | Only the six interrupt disable/enable and suspend/resume services (SWS_OS 7.7.3.2, Tab. 1) | Activate tasks, set events, get resources … |
 | Protection | None; with OS-Applications they must be trusted (SWS_OS 7.7) | Timing and memory protection possible |
 | Use | Very fast or very early handlers, traps | Ordinary drivers |
 

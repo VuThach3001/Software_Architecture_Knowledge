@@ -84,10 +84,10 @@ reading below is mine, checked column by column in the PDF:
 
 | Feature (section) | SC1 | SC2 | SC3 | SC4 | Hardware needed |
 |---|---|---|---|---|---|
-| OSEK OS, counters, free-running timer, schedule tables, stack monitoring | ✓ | ✓ | ✓ | ✓ | — |
+| OSEK OS (all conformance classes), counter interface, free-running timer interface, schedule tables, stack monitoring | ✓ | ✓ | ✓ | ✓ | — |
 | ProtectionHook (7.8) | | ✓ | ✓ | ✓ | — |
 | Timing protection (7.7.2), global-time synchronisation (7.4) | | ✓ | | ✓ | timer with high-priority interrupt; global time source |
-| Memory protection (7.7.1), OS-Applications, service protection, trusted functions | | | ✓ | ✓ | MPU; privileged and non-privileged modes |
+| Memory protection (7.7.1), OS-Applications, service protection, trusted functions | | | ✓ | ✓ | MPU (memory protection); privileged and non-privileged modes (trusted functions) |
 
 Table 5 adds minimum counts: at least 2 schedule tables in SC1 and SC3 and 8 in SC2 and
 SC4, at least 2 OS-Applications in SC3 and SC4, at least 8 software counters in every
@@ -107,7 +107,7 @@ requires and is faster.
 | The generated `Os.h` defines `OS_SCALABILITY_CLASS_3` and `OS_EXTENDED_STATUS` | `_gen/swb/filegroup/includes/corepost/Os.h` |
 | Same header: AUTOSAR release 4.5.0, vendor software major version 12 | version macros at the top of `Os.h` |
 | `DeclareTask`, `DeclareResource`, `DeclareAlarm`, `DeclareEvent` exist as empty macros, as SWS_OS 7.1.2.1 asks | `Os.h` |
-| The OS tool, ETAS RTA-OS, is pinned to version 12.3.0 | `EbOs/Os/RTAOSTool_12_3_0.bat` |
+| The OS tool, RTA-OS, is pinned to version 12.3.0 | `EbOs/Os/RTAOSTool_12_3_0.bat` |
 
 So the reference package uses the memory-protection half of AUTOSAR OS and leaves timing
 protection out. Release 4.5.0 is the classic-platform release number behind R19-11. The

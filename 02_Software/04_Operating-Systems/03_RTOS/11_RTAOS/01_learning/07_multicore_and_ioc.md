@@ -130,7 +130,7 @@ flowchart LR
 | The ECU state manager starts the cores in a loop over the configured OS cores, calling `StartCore` and its own error hook on failure, before `StartOS` | `EcuM_Prv_StartSlaveCores` in `ESM/EcuM/EcuM_Prv.c` |
 | `Os_StartCoreGate` is a macro for the vendor service `Os_AwaitStartup`: core 0 passes at once, the other cores wait until core 0's `StartCore` releases them — a gate, not a barrier where all cores meet | `Os.h` in `includes/corepost` |
 | No `OsSpinlock` (0 spinlocks); the post-process deletes the generated `GetSpinlock.c` among eight services, and code uses the platform's own lock services | OS values; generated kernel |
-| `Ioc.h` declares 30 `IocWrite_…` and 21 `IocRead_…` functions and no `IocSend_`/`IocReceive_`: only unqueued channels. That writers outnumber readers fits N:1 channels, where each sender gets its own `IocWrite_<Id>_<SenderId>` (SWS_OS 8.5.4.1; to verify per channel) | `_gen/swb/filegroup/includes/corepost/Ioc.h` |
+| `Ioc.h` declares 30 `IocWrite_…` and 21 `IocRead_…` functions and no `IocSend_`/`IocReceive_`: only unqueued channels (`IocWrite` is the unqueued form, 8.5.4.1). Writers outnumber readers because one task reads nine channels together through a single generated group-read function of the vendor, not through `IocRead_…`; several short write and read functions are plain macros on a shared variable | `_gen/swb/filegroup/includes/corepost/Ioc.h` |
 
 Where each OS-Application runs and why is in
 [OS-Applications per core](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md);
@@ -146,7 +146,7 @@ needs `L2` then `L1`.
 1. A takes `L1`; at the same moment B takes `L2`.
 2. A spins on `L2`, B spins on `L1`: both cores are stuck for good.
 3. Fix: configure the successor order `L1 → L2` (`OsSpinlockSuccessor`). B's request for `L1`
-   while holding `L2` now fails with an error (SWS_Os_00661) instead of hanging, which points the
+   while holding `L2` now fails with `E_OS_NESTING_DEADLOCK` (SWS_Os_00661) instead of hanging, which points the
    integrator at the wrong order. B is rewritten to take `L1` first.
 
 #### 4. Elsewhere

@@ -96,9 +96,10 @@ to them is granted instead.
 **Static means pre-compile.** The parameters that shape the kernel — `OsTaskSchedule`,
 `OsIsrCategory`, `OsStatus` and `OsUseResScheduler`, for example — are allowed only at
 pre-compile time in every variant (chapter 10 tables). The generator may therefore size arrays,
-choose code paths and drop unused services at build time. The few post-build entries the
-chapter lists are mostly references (to verify the complete list); the object set itself never
-changes after the build.
+choose code paths and drop unused services at build time. The module as a whole supports only
+`VARIANT-PRE-COMPILE` and declares no post-build variant support (10.2.1); a handful of
+parameters carry a post-build mark in their tables, but the object set itself never changes
+after the build.
 
 **Application modes.** `StartOS(mode)` selects which tasks, alarms and schedule tables
 autostart (SWS_OS 7.9.15, 7.9.31). An `OsAppMode` named `OSDEFAULTAPPMODE` must always exist

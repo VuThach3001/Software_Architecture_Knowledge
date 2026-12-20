@@ -5,7 +5,7 @@ kind: flow
 packages: [EbOs, generated_intermediates]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "5.1, 7.1.2.1, 7.9.1, 7.9.30, 7.10.4, 7.10.6" }
+    - { release: R19-11, document: SWS_OS, section: "5.1, 7.1.2.1, 7.9.1, 7.9.29, 7.9.30, 7.10.4, 7.10.6" }
   code:
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/corepost", symbols: [Os.h, Os_Cfg.h, Ioc.h, Os_ConfigInterrupts.h] }
@@ -74,9 +74,10 @@ that covers every core, so all ids are unique across cores (SWS_Os_00567). On mu
 kernel shares code but keeps separate data per core (SWS_OS 7.9.1).
 
 **Offline checks.** Some errors are cheaper to catch in the generator than at run time.
-SWS_OS 7.9.30 requires the generator to stop when a resource is assigned to tasks on different
-cores, and the spinlock nesting order of 7.9.29 is likewise a configuration-time contract.
-Vendors add many more checks of their own (to verify per product).
+SWS_OS 7.9.30 makes the generator stop with an error when a resource is used by tasks or ISRs
+on different cores, when an alarm or schedule table runs on (or an alarm increments) a counter
+of another core, when the spinlock successor list (7.9.29) contains a cycle, and when an
+OS-Application is bound to a core that does not exist (SWS_Os_00663–00667).
 
 **The IOC comes second.** IOC functions are generated per data element, not as a generic API
 (7.10.4), so the IOC generator needs to know every inter-OS-Application connection. That
@@ -97,23 +98,16 @@ using the hardware description.
 > generator's own checks no longer cover them. Change the configuration instead.
 
 #### 2. In the Reference Package
-The OS tool here is ETAS RTA-OS 12.3.0 with its generator `rtaosgen`. It runs in the
-`corepost` build stage, called by the post-process script of the scheduling extension
-(`EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl`), which first copies the exported
-OS and EcuC values into `_gen/swb/module/corepost/os_postproc` and writes an options file
-`rba_OsShell_RTAOS.opt` there. What comes out, counted in the build output:
-
-| Output | Count or file |
-|---|---|
-| Headers in `_gen/swb/filegroup/includes/corepost` | `Os.h` (1,517 lines), `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` |
-| Kernel C in `src_files/corepost` | 102 files, most named after one service (`ActivateTask.c`, `SetRelAlarm.c` …) |
-| Port assembler in `src_files/corepost` | 7 `.s` files (vectors, IRQ and FIQ entry, core init …) |
-| Kernel library | `_gen/swb/module/corepost/libs/RTAOS.a` with a signature file |
-| Report | `Configuration Summary.html` in `_log/swb/module/corepost/os_postproc` |
-
-The tool compiles the kernel into `RTAOS.a` itself; no compile list names the 102 C files, and
-the link uses a reduced copy of the library from which eight services were removed. Why, and
-what that means for debugging, is explained in
+The four output kinds of the table above are all visible in the build output. The generator,
+RTA-OS 12.3.0 (`rtaosgen`), runs in the `corepost` stage, called by the post-process script of
+the scheduling extension (`EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl`). It writes
+the public headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h` and `Ioc.h` to
+`_gen/swb/filegroup/includes/corepost`, 102 kernel and configuration C files and 7 port
+assembler files to `src_files/corepost`, and a kernel library
+`_gen/swb/module/corepost/libs/RTAOS.a` that it compiles itself. So the kernel reaches the
+linker as a library, not as sources: no compile list names the 102 C files, and the link uses a
+reduced copy of the library. The details (who copies which input, the options
+file, which services are removed and why) are in
 [Generated kernel and headers](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/03_generated_kernel_and_headers.md)
 and [OS generation](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/04_os_generation.md).
 
@@ -144,7 +138,7 @@ was decided by the generator, which is why the same `ActivateTask.c` serves ever
 #### 4. Elsewhere
 | Kernel | Generator | Input | Output |
 |---|---|---|---|
-| ETAS RTA-OS | `rtaosgen` | AUTOSAR ARXML | Headers, C, port assembler, kernel library, report |
+| RTA-OS | `rtaosgen` | AUTOSAR ARXML | Headers, C, port assembler, kernel library, report |
 | Trampoline (open OSEK/AUTOSAR) | `goil` | OIL | Configuration C and headers (public knowledge) |
 | ERIKA Enterprise | RT-Druid | OIL | Configuration and makefiles (public knowledge) |
 | FreeRTOS | none | `FreeRTOSConfig.h` macros | The same kernel sources, compiled with those macros |

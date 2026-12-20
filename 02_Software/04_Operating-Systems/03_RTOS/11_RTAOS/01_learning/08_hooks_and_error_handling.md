@@ -82,8 +82,9 @@ count and decide — not to do long work.
 value; the OSEK codes are `E_OS_ACCESS`, `E_OS_CALLEVEL`, `E_OS_ID`, `E_OS_LIMIT`,
 `E_OS_NOFUNC`, `E_OS_RESOURCE`, `E_OS_STATE` and `E_OS_VALUE` (ISO 17356-3, public
 knowledge). AUTOSAR adds codes for wrong service ids, illegal addresses, a missing
-`TerminateTask`, services called with interrupts disabled, stack faults, the four protection
-errors, unavailable cores, spinlock deadlocks and null pointers (SWS_OS 7.15). A few rules turn
+`TerminateTask`, services called with interrupts disabled, stack faults, the five protection
+errors (memory, time, arrival, locked, exception), unavailable cores, spinlock misuse and
+deadlocks, and null pointers (SWS_OS 7.15); their values are left to the implementation. A few rules turn
 errors into calls:
 
 - services without a `StatusType` result do not raise the error hook, except
@@ -110,8 +111,9 @@ parameters (`OsUseGetServiceId`, `OsUseParameterAccess` in `OsOS`).
 | `StartupHook`, `ShutdownHook`, `ErrorHook` on; `PreTaskHook`, `PostTaskHook`, `ProtectionHook` off | `OsHooks` in `Conf/EbOs/Os/Os_EcucValues.arxml` |
 | All 12 OS-Applications: startup and shutdown hooks on, error hook off | `OsApplicationHooks`, same file |
 | `OsUseGetServiceId` and `OsUseParameterAccess` true; `Os.h` defines `OSErrorGetServiceId` and the `OSError_…` macros | OS values; `Os.h` |
+| `Os.h` numbers the status codes: `E_OK` 0, the eight OSEK codes 1–8 in the order listed above (so `E_OS_LIMIT` is 4), the SWS_OS 7.15 codes 9–23, and five vendor codes `E_OS_SYS_…` 24–28 | `_gen/swb/filegroup/includes/corepost/Os.h` |
 | `ErrorHook` forwards to `rba_OsShell_ErrorHook`, which counts each error code in its own counter, counts `E_OS_LIMIT` per task (through the service id) and then calls a debug-halt macro unless that is switched off | `rba_OsShell_Hooks_Cfg.c`; `EbOs/rba_OsShell/rba_OsShell_ErrorHook.c` |
-| A template that would report OS errors to Det and Dem exists, but no generated copy of it is in the build output (to verify that it is unused) | `EbOs/Os/Os_Errorhook_cfg.c_tpl` |
+| A template with its own `ErrorHook` that would report OS errors to Det and Dem exists, but it is unused: no copy of it exists anywhere in the package, and the project's `ErrorHook` is the shell's | `EbOs/Os/Os_Errorhook_cfg.c_tpl` |
 | `ShutdownHook` exists so the kernel links; a comment says neither `ShutdownOS` nor `ShutdownAllCores` is used, and the shell's per-core shutdown code calls the `ShutdownHook_<App>` functions itself | `rba_OsShell_Hooks_Cfg.c` |
 
 The startup hook is where the OS hands control back to the ECU state manager, see

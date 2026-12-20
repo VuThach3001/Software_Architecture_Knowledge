@@ -5,9 +5,10 @@ kind: flow
 packages: [EbOs, Conf]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "2.1, 7.1.2, 7.2, 7.3, 7.4, 7.9.25, 10.2.3, 10.2.6, 10.2.13, 10.2.23, 10.2.24" }
+    - { release: R19-11, document: SWS_OS, section: "2.1, 7.1.2, 7.2, 7.3, 7.4, 7.9.25, 10.2.2, 10.2.3, 10.2.4, 10.2.5, 10.2.6, 10.2.7, 10.2.8, 10.2.13, 10.2.23, 10.2.24" }
   code:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [SystemTimer, AlarmTimer, Rte_TickCounter, Rte_TOutCounter, OS_Mo_Alarm, OS_Drv_Timetable, OS_CalWup_Timetable, OS_Shutdown_Timetable] }
+    - { package: EbOs, path: "EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c_tpl", symbols: [StartScheduleTableRel] }
 status: draft
 ---
 
@@ -38,7 +39,7 @@ seconds unless the configuration says so (`OsSecondsPerTick`). SWS_OS 2.1 define
 |---|---|---|
 | Advanced by | A timer peripheral; the OS reads its value | Code calling `IncrementCounter` (or an alarm action) |
 | Typical tick | Timer resolution, e.g. 1 ns or 1 µs | Whatever the caller's period is, e.g. 1 ms |
-| Cost | Typically one interrupt per *due* expiry (the OS programs the next match), not per tick | One call per tick |
+| Cost | Typically one interrupt per *due* expiry (the OS programs the next match), not per tick — implementation practice, not an SWS_OS rule | One call per tick |
 
 Each counter has `OsCounterMaxAllowedValue` (it wraps to 0 after it), `OsCounterMinCycle`
 (smallest allowed cycle of an alarm on it) and `OsCounterTicksPerBase` (10.2.13). The OS sets
@@ -50,7 +51,7 @@ base for measurements (SWS_OS 7.2).
 **Alarms** come from OSEK. An alarm is a single timed action bound to one counter: it expires
 after a relative (`SetRelAlarm`) or absolute (`SetAbsAlarm`) tick value, optionally again every
 *cycle* ticks. Its action is one of: activate a task, set an event, call a callback, or
-increment another (software) counter (10.2.4–10.2.8). Callbacks are allowed only in SC1, because
+increment another (software) counter (10.2.2, 10.2.4, 10.2.5, 10.2.7, 10.2.8). Callbacks are allowed only in SC1, because
 they cannot be protected cheaply (SWS_Os_00242); counter cascading is an AUTOSAR addition
 (SWS_Os_00301). Alarms can autostart per application mode, relative or absolute (10.2.6).
 
@@ -88,8 +89,10 @@ s + Initial Offset; `StartScheduleTableRel(T, o)` when it equals now + o + Initi
 crank angle in engine control, or a network's global time. *Implicit*: the driving counter *is*
 the time to follow; the table's duration must equal the counter's modulus and it may only be
 started absolute (SWS_Os_00429, 00430). *Explicit*: the table runs on a local counter, and the
-application reports the global time with `SyncScheduleTable`; the OS stretches or shrinks delays
-until the drift is within a configured precision.
+application reports the global time with `SyncScheduleTable`; the OS then shortens or lengthens
+the delays of adjustable expiry points (by at most their configured `MaxShorten`/`MaxLengthen`)
+until the deviation is gone, and reports the table as synchronous while the deviation is within
+`OsScheduleTblExplicitPrecision` (SWS_Os_00417–00421).
 
 > [!NOTE]
 > On multicore, a counter may only be advanced by its own core, and alarms and schedule
@@ -103,11 +106,12 @@ In `Conf/EbOs/Os/Os_EcucValues.arxml`:
 | `SystemTimer`, `AlarmTimer` | `HARDWARE`, 1E-09 s per tick (1 ns), max value 4,294,967,295 |
 | `Rte_TickCounter`, `Rte_TOutCounter` | `SOFTWARE`, 0.001 s per tick, max value 65,535 |
 | `OS_Mo_Alarm` (the only alarm) | on `AlarmTimer`, activates a monitoring task |
-| `OS_Drv_Timetable` | `SystemTimer`, duration 10,000,000 ticks (10 ms), repeating; 12 expiry points at 0, 1, 2, 2.5, 3 … 9 ms with 58 task activations |
-| `OS_CalWup_Timetable`, `OS_Shutdown_Timetable` | same counter and duration; 5 and 1 expiry points |
+| `OS_Drv_Timetable` | `SystemTimer`, duration 10,000,000 ticks (10 ms), repeating; 12 expiry points at 0, 1, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8 and 9 ms with 58 task activations |
+| `OS_CalWup_Timetable`, `OS_Shutdown_Timetable` | same counter and duration, repeating; 5 and 1 expiry points (6 and 1 activations) |
 | Synchronisation | `NONE` for all three: they follow the local timer |
 
-No table autostarts; init code starts the drive table relative. How the 10 ms table produces
+No table and no alarm autostarts; the OS shell's mode-management code starts the drive table with
+`StartScheduleTableRel` (`EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c_tpl`). How the 10 ms table produces
 the 1 ms to 1000 ms rasters, and how the shell drives the two hardware counters, is explained in
 [Processes and rasters](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md),
 [Target port layer](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/06_target_port_layer.md)

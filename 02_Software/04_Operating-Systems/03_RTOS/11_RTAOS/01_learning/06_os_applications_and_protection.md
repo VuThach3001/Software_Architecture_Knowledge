@@ -110,14 +110,16 @@ the user's `ProtectionHook(error)`, which runs with OS rights (00211) and return
 
 | Return value | Reaction |
 |---|---|
-| `PRO_IGNORE` | Continue; allowed only for `E_OS_PROTECTION_ARRIVAL` (00106, 00475) |
+| `PRO_IGNORE` | Continue; allowed only for `E_OS_PROTECTION_ARRIVAL` (00106); for any other error it leads to `ShutdownOS` (00475) |
 | `PRO_TERMINATETASKISR` | Kill the faulty task or ISR; release its resources, re-enable interrupts (00553, 00108) |
 | `PRO_TERMINATEAPPL` | Kill the whole OS-Application (00554) |
 | `PRO_TERMINATEAPPL_RESTART` | Kill it and activate its `OsRestartTask` (00555, 00111) |
 | `PRO_SHUTDOWN` | `ShutdownOS` (00556) |
 
-Without a ProtectionHook, every protection error shuts the OS down (SWS_Os_00107); an invalid
-return value counts as "no hook" (00308). The hook exists in SC2, SC3 and SC4 (00542).
+For `E_OS_PROTECTION_ARRIVAL` only `PRO_IGNORE` and `PRO_SHUTDOWN` are valid; any other value
+also shuts down (SWS_Os_00506). Without a ProtectionHook, every protection error shuts the OS
+down (SWS_Os_00107); an invalid return value counts as "no hook" (00308). The hook exists in
+SC2, SC3 and SC4 (00542).
 
 #### 2. In the Reference Package
 | Fact | Source |
@@ -126,8 +128,8 @@ return value counts as "no hook" (00308). The hook exists in SC2, SC3 and SC4 (0
 | The 6 QM ones have `OsTrustedApplicationWithProtection = true`, the 6 safety ones `false` | same file |
 | Class SC3: memory protection, no timing protection | `OsOS` (note 01) |
 | `OsProtectionHook = false`, so by SWS_Os_00107 a protection error shuts the OS down (what RTA-OS does exactly is to verify) | `OsHooks` in the same file |
-| 13 trusted functions: one MPU-context wrapper per OS-Application plus one IOC receiver callback | `OS_NUM_TRUSTED_FUNCTIONS` in `Os_Cfg.h` |
-| The shell supplies the vendor callback `Os_Cbk_CheckMemoryAccess`, which answers memory-access queries | `Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c` |
+| 13 trusted functions: one MPU-context wrapper per OS-Application plus one IOC receiver callback. The project values declare none; they come from the extended export the generator reads | `OS_NUM_TRUSTED_FUNCTIONS` in `Os_Cfg.h` |
+| The shell supplies the vendor callback `Os_Cbk_CheckMemoryAccess`; it grants read, write and execute access for every query | `Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c` |
 
 So the design fences QM code away from safety data while keeping all code privileged. Which
 application owns what on which core, and how the partitions are set up, is in

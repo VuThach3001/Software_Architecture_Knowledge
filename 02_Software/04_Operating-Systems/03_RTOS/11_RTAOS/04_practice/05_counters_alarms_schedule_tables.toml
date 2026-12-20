@@ -83,7 +83,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "Four possible actions of an expiring alarm"
-back = "Activate a task, set an event, call an alarm callback (SC1 only), increment a software counter (SWS_OS 10.2.4–10.2.8, SWS_Os_00242, 00301)."
+back = "Activate a task, set an event, call an alarm callback (SC1 only), increment a software counter (SWS_OS 10.2.2, 10.2.4, 10.2.5, 10.2.7, 10.2.8; SWS_Os_00242, 00301)."
 
 [[item]]
 id = "rtaos-q-0040"
