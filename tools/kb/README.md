@@ -9,19 +9,20 @@ practice. CI runs `kb check` on every push and pull request
 | Command | What it does |
 | --- | --- |
 | `kb check [--strict]` | Checks every file. Prints each problem as `error:` or `warning:` with its file, and exits with 1 when there is an error (with `--strict`, also when there is a warning). |
-| `kb new <topic id> <NN_stem> [--title …] [--kind …] [--spec …]… [--code …]…` | Creates `01_learning/<NN_stem>.md` and `04_practice/<NN_stem>.toml` in the topic's folder, both drafts that pass `kb check`. `--spec R19-11:SWS_OS:7.3` and `--code EbOs/rba_OsShell` add sources; without them the topic's `spec` and `packages` are cited. A stem `NN_<package>` that is a package's page becomes a package page with its `#####` headings. |
+| `kb new <topic id> <NN_stem> [--title …] [--kind …] [--spec …]… [--code …]…` | Creates `01_learning/<NN_stem>.md` and `04_practice/<NN_stem>.toml` in the topic's folder, both drafts that pass `kb check`. `--spec R19-11:SWS_OS:7.3` and `--code NeoOs/neo_OsShell` add sources; without them the topic's `spec` and `packages` are cited. A stem `NN_<package>` that is a package's page becomes a package page with its `#####` headings. |
 | `kb index [--check]` | Rewrites the topic index of the root README between `<!-- index:start … -->` and `<!-- index:end -->` from `roadmap.toml`. `--check` writes nothing and exits with 1 when it is out of date. |
 | `kb stats` | Planned notes, notes and items per topic, by status and by type, and the glossary's cards. |
 | `kb today [--date <day>] [--events <file>] [--json]` | Today's practice from the reviewed items and the glossary cards: due reviews first, then new items, in about 35 minutes. `--events` reads the review history exported from the study site. See "The scheduler" below. |
 | `kb build [--site <folder>] [--sources-only] [--drafts]` | Builds the study site into `site/book` (see "The study site" below). Refuses to build when `kb check` finds an error or when there is no forbidden word to scan for. |
-| `kb scan [--dry-run]` | With `local.toml`: counts the files of each package of the reference package by kind and its module folders, and writes them into `architecture.toml` (only the `files` and `modules` lines). Masked names are looked up with the word of `privacy.toml` `[mask]`; every name it prints is masked. Never runs in CI. |
+| `kb scan [--dry-run]` | With `local.toml`: counts the files of each package of the reference package by kind and its module folders, and writes them into `architecture.toml` (only the `files` and `modules` lines). Neo and masked names are looked up with the real words of `privacy.toml` `[rename]` and `[mask]`, and an extension renamed there is counted under its Neo name; every name it prints is renamed and masked. Never runs in CI. |
 
 `kb` finds the repo by looking for `roadmap.toml` in the current folder and the
 folders above it; `--root <folder>` names it instead. Nothing is overwritten: `new`
 stops if a file is already there.
 
 The privacy scan reads the forbidden words from `privacy.toml` (not committed:
-`names` and the words of `[mask]`) and from the environment variable
+`names` and the real words of `[mask]` and `[rename]`, `_` at either end dropped)
+and from the environment variable
 `KB_PRIVACY_NAMES`, one word per line; CI sets it from the repo secret of the same
 name. It covers every file git tracks or would add (`git ls-files --cached
 --others --exclude-standard`), and also looks for secret patterns. A message shows
