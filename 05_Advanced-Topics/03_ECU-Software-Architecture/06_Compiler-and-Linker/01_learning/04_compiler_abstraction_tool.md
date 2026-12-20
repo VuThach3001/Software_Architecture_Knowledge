@@ -2,17 +2,17 @@
 id: ecu-compiler-and-linker-n-04-compiler-abstraction-tool
 title: Compiler abstraction tool
 kind: tool
-packages: [CUCEL, generated_intermediates, logs]
+packages: [NeoCel, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1, 7.1.3, 7.1.6" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/build/opt" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/opt" }
-    - { package: logs, path: "_log/swb/module/build/csal_itf_version_check.log" }
-    - { package: logs, path: "_log/swb/module/build/csal_saturation_check.log" }
-    - { package: logs, path: "_log/swb/module/build/build_cmds.log" }
-    - { package: CUCEL, path: "CUCEL/Compiler" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/opt" }
+    - { package: logs, path: "_neolog/neobuild/module/build/neocompabs_itf_version_check.log" }
+    - { package: logs, path: "_neolog/neobuild/module/build/neocompabs_saturation_check.log" }
+    - { package: logs, path: "_neolog/neobuild/module/build/build_cmds.log" }
+    - { package: NeoCel, path: "NeoCel/Compiler" }
 status: reviewed
 ---
 
@@ -67,9 +67,9 @@ sequenceDiagram
     participant T as Abstraction tool
     participant C as ccarm / ax / gvared / gsrec
     participant L as Logs
-    A->>T: csal.cmd --optionsfile group.opt --cs_home selector
+    A->>T: neocompabs.cmd --optionsfile group.opt --cs_home selector
     T->>T: read generic keys, check add/del flags
-    T->>L: CSAL-WARNING lines (unauthorised flags)
+    T->>L: NEOCOMPABS-WARNING lines (unauthorised flags)
     T->>T: build vendor command, write .mak
     loop every source, 8 threads
         T->>C: ccarm … file.c -o file.o
@@ -82,9 +82,9 @@ sequenceDiagram
 *One call of the tool: options file in, commands out, everything logged; the build action only sees the final status line.*
 
 ##### What it is
-The tool calls itself the **Compiler Suite Abstraction Layer** (CSAL), version 3.18.1,
+The tool calls itself the **Compiler Suite Abstraction Layer** (NEOCOMPABS), version 3.18.1,
 installed as a pinned tool next to the compiler. Every compiler-suite step of the software
-build goes through it: build actions call `csal.cmd` with an options file, a compatibility
+build goes through it: build actions call `neocompabs.cmd` with an options file, a compatibility
 mode and a "compiler home" selector that names which installed compiler to use. It reports
 "Running with 2 thread per core, 8 threads in total" — the machine's four cores times two.
 
@@ -93,11 +93,11 @@ Every options file starts with `--task`. One full build runs these:
 
 | Task | Action | Options file |
 |---|---|---|
-| `assemble_s_files` | `build.compile.assemble` | `_gen/swb/filegroup/compiler/opt/_prj_s_compilegroup.opt` |
-| `versioncheck` | `build.compile.precompile` | `…/module/build/opt/csal_itf_version_check.opt` |
-| `ppc_sat_instruction_check` | `build.compile.precompile` | `…/csal_saturation_check.opt` |
+| `assemble_s_files` | `build.compile.assemble` | `_neogen/neobuild/filegroup/compiler/opt/_prj_s_compilegroup.opt` |
+| `versioncheck` | `build.compile.precompile` | `…/module/build/opt/neocompabs_itf_version_check.opt` |
+| `ppc_sat_instruction_check` | `build.compile.precompile` | `…/neocompabs_saturation_check.opt` |
 | `compile_c_files` (×2) | `build.compile.compile` | two C-group `.opt` files |
-| `archive` (×3) | `build.compile.libgen` | `_gen/swb/filegroup/linker/opt/*.opt` |
+| `archive` (×3) | `build.compile.libgen` | `_neogen/neobuild/filegroup/linker/opt/*.opt` |
 | `preprocess_relocatable_inv`, `preprocess_absolute_inv` | `build.link.linkerpreproc` | `…/module/build/opt/preprocessor_*.opt` |
 | `gen_relocatable_elf` | `build.link.linker.relocatable` | `…/linker_gen_relocatable_elf.opt` |
 | `msgcopy` | `build.link.linker.vared` | `…/msgcopy.opt` |
@@ -130,9 +130,9 @@ the vendor converter, GNU `objcopy` and a compare.
 
 ##### Checks before compiling
 `build.compile.precompile` runs two checks. `versioncheck` confirms that the tool speaks
-interface version 20, the one the build framework expects (`csal_itf_version_check.log`).
+interface version 20, the one the build framework expects (`neocompabs_itf_version_check.log`).
 `ppc_sat_instruction_check` is given the eight prebuilt archives listed in
-`_gen/swb/module/build/sat_check_obj_lib.lst` (six timing-tool libraries, two customer-shared
+`_neogen/neobuild/module/build/sat_check_obj_lib.lst` (six timing-tool libraries, two customer-shared
 libraries) — code the tool did not compile itself. Its user guide describes a search for
 saturation instructions that is valid only for four PowerPC device types; for this Arm device
 the log shows nothing but the success line, so the check is effectively a pass-through here.
@@ -140,10 +140,10 @@ the log shows nothing but the success line, so the check is effectively a pass-t
 ##### What it logs
 | File | Content |
 |---|---|
-| `_log/swb/module/build/build_cmds.log` | Every command, one block per file: 13,176 non-empty lines, 12 MB |
-| `_log/swb/module/build/CompilerSuite.ulf` | All messages of all tasks in a structured log format, 79 MB |
-| `_log/swb/filegroup/compiler/groups/<group>.log` | Diagnostics of one compile group |
-| `_log/swb/module/build/<task>.log` | One per link-side task |
+| `_neolog/neobuild/module/build/build_cmds.log` | Every command, one block per file: 13,176 non-empty lines, 12 MB |
+| `_neolog/neobuild/module/build/CompilerSuite.ulf` | All messages of all tasks in a structured log format, 79 MB |
+| `_neolog/neobuild/filegroup/compiler/groups/<group>.log` | Diagnostics of one compile group |
+| `_neolog/neobuild/module/build/<task>.log` | One per link-side task |
 
 > [!TIP]
 > To reproduce a single compile by hand, take its block from `build_cmds.log` — it holds the
@@ -158,7 +158,7 @@ compiler suite.
   `--cpu_type` stay generic), the source lists, the build actions.
 - **Touched in the tool:** a new profile for the device and compiler, new mappings of the
   generic keys, new link and archive tasks, a new hex converter.
-- **Touched in the project:** the add flags (`-u rba_Main_Core0` might be spelt differently),
+- **Touched in the project:** the add flags (`-u neo_Main_Core0` might be spelt differently),
   the linker inventories' syntax (the memory-layout package already keeps per-compiler static
   linker headers for Green Hills, HighTec and Tasking), every MemMap pragma, the OS target
   port, and the prebuilt libraries.
@@ -169,7 +169,7 @@ pragmas — the expensive part of a compiler change, as the general note argues.
 #### 4. Elsewhere
 | Need | Reference package | Open-source counterpart |
 |---|---|---|
-| Generic options → vendor flags | CSAL `.opt` files | CMake toolchain file + compiler-id generator expressions |
+| Generic options → vendor flags | NEOCOMPABS `.opt` files | CMake toolchain file + compiler-id generator expressions |
 | Compiler selection | "compiler home" selector | `CMAKE_C_COMPILER`, Bazel toolchain resolution |
 | Command logging | `build_cmds.log` | `compile_commands.json`, `ninja -t commands` |
 | Parallel compile | 8 threads inside the tool | `ninja -j`, `make -j` |

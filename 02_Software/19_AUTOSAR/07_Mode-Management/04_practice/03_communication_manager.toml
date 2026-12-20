@@ -95,4 +95,4 @@ part = 2
 prompt = "In the reference package, who sets `ComM_CommunicationAllowed` to TRUE?"
 options = ["A BswM action list", "The EcuM after StartOS", "An NM application init process", "`ComM_Init` itself"]
 answer = 2
-explanation = "`NmAppl_Std_Proc_Ini` in `_out/nmappl_std_comm_lcfg.c` sets it TRUE for all channels; the BswM has no ComM actions."
+explanation = "`NmAppl_Std_Proc_Ini` in `_neoout/nmappl_std_comm_lcfg.c` sets it TRUE for all channels; the BswM has no ComM actions."

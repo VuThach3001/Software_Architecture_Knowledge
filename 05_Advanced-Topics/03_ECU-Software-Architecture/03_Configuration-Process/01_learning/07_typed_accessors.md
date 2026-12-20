@@ -54,7 +54,7 @@ decides which elements are visible in a given variant (2.4.7).
 
 #### 2. In the Reference Package
 `.accessors/ecucvalues` holds **218 Java source files** (about 659,000 lines): 217, one per
-module definition — `NvM.java`, `ComM.java`, `Os.java`, `rba_OsShell.java`, … — and the root
+module definition — `NvM.java`, `ComM.java`, `Os.java`, `neo_OsShell.java`, … — and the root
 class `EcucValues.java`. All 218 carry the same time stamp, 13:14 on the day of the run: just
 after the schedule converter (13:13) and before the configuration process starts, so they are
 regenerated from the parameter definitions for each run (to verify which tool step writes them).
@@ -104,7 +104,7 @@ before generation, post-build selectable variants coexist in the generated data
 ##### Who uses them
 828 of the 1,731 Java files in module folders import accessor classes; the most common import
 is the root `EcucValues` (418 files). The generators of the description generator module
-(`rba_ArxmlGen`), the ADC and port drivers are frequent users of deeper container classes.
+(`neo_ArxmlGen`), the ADC and port drivers are frequent users of deeper container classes.
 Generic access survives next to it: `NvMForwardServiceNeeds.java` takes the root object but
 then looks up the NvM module and its common container through a shared memory-stack helper by
 **name strings** — convenient for code shared between several memory modules whose classes

@@ -6,9 +6,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "How does the software build (phase 2) get the results of the configuration process (phase 1)?"
-options = ["Only through files left in `_out`", "It calls the phase-1 generators again", "Through a shared in-memory model of the workbench", "Through the build log"]
+options = ["Only through files left in `_neoout`", "It calls the phase-1 generators again", "Through a shared in-memory model of the workbench", "Through the build log"]
 answer = 0
-explanation = "Phase 2 never calls a phase-1 generator: configuration code, descriptions and exported values in `_out` are the whole hand-off. The forwarded-values file in `_fwd` is a record that phase 2 does not read."
+explanation = "Phase 2 never calls a phase-1 generator: configuration code, descriptions and exported values in `_neoout` are the whole hand-off. The forwarded-values file in `_neofwd` is a record that phase 2 does not read."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0019"
@@ -49,15 +49,15 @@ part = 2
 prompt = "Explain why a change in C code only needs phase 2, while a change in configuration values needs both phases."
 model_answer = """
 Phase 1 reads only parameter definitions, configuration values and build-action manifests, and writes
-configuration code, descriptions and exported values to `_out` (plus a record of forwarded values in
-`_fwd`). A C-only change does not touch any of its
+configuration code, descriptions and exported values to `_neoout` (plus a record of forwarded values in
+`_neofwd`). A C-only change does not touch any of its
 inputs, so its outputs stay valid and the software build can start from them (an incremental phase 2).
 A configuration change alters phase-1 inputs: forwarded values, configuration code and generated
 descriptions must be regenerated before the RTE, data, OS and compile stages can use them.
 """
 rubric = [
   "Names the inputs of phase 1 (definitions, values, manifests)",
-  "Names the hand-off folder (`_out`)",
+  "Names the hand-off folder (`_neoout`)",
   "C-only change leaves phase-1 outputs valid",
   "Configuration change invalidates phase-1 outputs, so both phases run",
 ]
@@ -92,4 +92,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Two logs of phase 1"
-back = "`.buildframework/default/actionLogging/<Module>_<Phase>.txt` (one per action, with its time) and `_log/bsw/ConfProcessLog.txt` (the Perl core generators: phase per module and every file written). Project validation results: `_log/problems_bak.log`."
+back = "`.buildframework/default/actionLogging/<Module>_<Phase>.txt` (one per action, with its time) and `_neolog/bsw/ConfProcessLog.txt` (the Perl core generators: phase per module and every file written). Project validation results: `_neolog/problems_bak.log`."

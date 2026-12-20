@@ -2,7 +2,7 @@
 id: ecu-configuration-process-n-01-parameter-definitions-and-rules
 title: Parameter definitions and rules
 kind: concept
-packages: [Mem, ComServices, TOOLCONF]
+packages: [Mem, NeoComServices, NeoTOOLCONF]
 sources:
   spec:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.2, 2.3.2, 2.3.4.3, 2.3.9, 4.1" }
@@ -10,8 +10,8 @@ sources:
   code:
     - { package: Mem, path: "Mem/NvM/NvM_EcucParamDef_confrules.arxml" }
     - { package: Mem, path: "Mem/NvM/NvM_EcucParamDef.policy" }
-    - { package: ComServices, path: "ComServices/ComM/ComM_EcucParamDef_confrules.arxml" }
-    - { package: ComServices, path: "ComServices/Com" }
+    - { package: NeoComServices, path: "NeoComServices/ComM/ComM_EcucParamDef_confrules.arxml" }
+    - { package: NeoComServices, path: "NeoComServices/Com" }
 status: reviewed
 ---
 
@@ -69,7 +69,7 @@ flowchart TB
     end
     DEF --> TOOL["Configuration tool loads<br/>the definitions"]
     POL --> TOOL
-    TOOL --> VAL["Project values in Conf/…"]
+    TOOL --> VAL["Project values in NeoConf/…"]
     CHK -->|"Validate action"| VAL
 ```
 *Each module brings three kinds of rule: the definition (structure), an optional policy (presentation) and validator code (consistency).*
@@ -77,14 +77,14 @@ flowchart TB
 ##### The definition files
 Every BSW module folder holds one definition named
 `<Module>_EcucParamDef_confrules.arxml` — 187 files with exactly this spelling, next to the C
-sources (for example `Mem/NvM`, `ComServices/ComM`, `CanStack/CanNm`). A few modules use a
+sources (for example `Mem/NvM`, `NeoComServices/ComM`, `NeoCanStack/CanNm`). A few modules use a
 slightly different spelling (`CanIf_EcucParamdef_confrules.arxml`) or ship a template
 from which the definition is produced (`Can_EcucParamDef.arxml_tpl`). Other spellings add
 171 more — a few BSW modules, but mostly application-side packages in lower case
-(`<package>_<item>_ecucparamdef_confrules.arxml`, 125 of them in `DELib`) — so the workspace
+(`<package>_<item>_ecucparamdef_confrules.arxml`, 125 of them in `NeoDELib`) — so the workspace
 holds 358 definition files in all. Of the 187 BSW
 files, 179 declare their module as vendor-specific (181 module definitions: one file,
-`rba_BswLibAdapt`, defines three); 71 carry an explicit reference to the standardized
+`neo_BswLibAdapt`, defines three); 71 carry an explicit reference to the standardized
 definition they refine. Each element has an **origin** tag: either the AUTOSAR standard, or
 the supplier's own mark with the module version and date in which the element was added —
 a quick way to tell a standard parameter from an extension.
@@ -117,9 +117,9 @@ No definition file in the workspace uses AUTOSAR's validation conditions (no
 **code**, run as `Validate` actions of the configuration process
 ([note 04](04_action_phases_register_to_generate.md)):
 
-- **Java validators**, for example `ComServices/ComM/comm/ComMValidator.java` or
+- **Java validators**, for example `NeoComServices/ComM/comm/ComMValidator.java` or
   `Mem/NvM/nvm/validateSw/NvMValidateSw.java`;
-- **Check rules** of the openArchitectureWare toolkit, 127 `.chk` files: `ComServices/Com`
+- **Check rules** of the openArchitectureWare toolkit, 127 `.chk` files: `NeoComServices/Com`
   has one per container kind (signals, I-PDUs, I-PDU groups, gateway mappings), each rule
   naming a context, a condition and an error message, run for every post-build variant;
 - **Perl checks** in the older core configuration scripts.
@@ -136,9 +136,9 @@ the cross-parameter and cross-module ones.
   presentation, not validity (own reading).
 - **Legacy rule files.** 65 `*_confrules.xml` files in an older MSR format describe the
   configuration of application-software packages; they predate the ARXML definitions. In
-  this run the Perl core log `_log/bsw/ConfProcessLog.txt` shows only three of them being
-  read, all by the device-encapsulation library's scripts (`DELib_StdSens`, `DELib_ElecActr`,
-  `DELib_StdActr`).
+  this run the Perl core log `_neolog/bsw/ConfProcessLog.txt` shows only three of them being
+  read, all by the device-encapsulation library's scripts (`NeoDELib_StdSens`, `NeoDELib_ElecActr`,
+  `NeoDELib_StdActr`).
 
 #### 3. Worked Example
 **Reading one parameter.** In `NvM_EcucParamDef_confrules.arxml`, the block length

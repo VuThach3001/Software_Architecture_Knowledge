@@ -2,15 +2,15 @@
 id: ar-mode-management-n-03-communication-manager
 title: Communication manager
 kind: concept
-packages: [ComServices, configuration_output]
+packages: [NeoComServices, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_COMManager, section: "1, 5.3, 5.4, 7, 7.1.1, 7.2, 7.2.2, 7.2.3, 7.2.4, 7.3.1, 7.3.1.1, 7.3.1.2, 7.4, 7.5, 9.1, 9.2, 9.3" }
     - { release: R19-11, document: EXP_ModeManagementGuide, section: "3.4" }
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.6.2" }
   code:
-    - { package: ComServices, path: "ComServices/ComM", symbols: [ComM_RequestComMode, ComM_CommunicationAllowed, ComM_EcuM_WakeUpIndication] }
-    - { package: configuration_output, path: "_out", symbols: [ComM_Cfg_Internal.h, ComM_PBcfg.c, nmappl_std_comm_lcfg.c, NmAppl_Std_Proc_Ini, comco_lyr_commusrif_cfg.c] }
+    - { package: NeoComServices, path: "NeoComServices/ComM", symbols: [ComM_RequestComMode, ComM_CommunicationAllowed, ComM_EcuM_WakeUpIndication] }
+    - { package: configuration_output, path: "_neoout", symbols: [ComM_Cfg_Internal.h, ComM_PBcfg.c, nmappl_std_comm_lcfg.c, NmAppl_Std_Proc_Ini, neocomco_lyr_commusrif_cfg.c] }
 status: draft
 ---
 
@@ -127,21 +127,21 @@ channels (7.1.1). I-PDU groups of the PNCs are switched by the BswM, not by ComM
 EXP_ModeManagementGuide 3.4).
 
 #### 2. In the Reference Package
-- ComM is `ComServices/ComM`; configuration in `_out/ComM_Cfg_Internal.h` and
-  `_out/ComM_PBcfg.c`. **3 channels**: FlexRay main bus (NM FULL, partial networking on,
+- ComM is `NeoComServices/ComM`; configuration in `_neoout/ComM_Cfg_Internal.h` and
+  `_neoout/ComM_PBcfg.c`. **3 channels**: FlexRay main bus (NM FULL, partial networking on,
   5 ms), LIN (NM LIGHT, 10 ms) and a CAN sub-bus (NM FULL, 5 ms).
 - **56 PNCs**, all on the FlexRay channel, and **60 users**: 56 named like the PNCs, one per
   channel and one reserved CAN user. Synchronous wakeup is off; wake-up inhibition and limit to
   no-com are enabled; reset after forced no-com is off.
 - `CommunicationAllowed` is not set by the BswM (it has no ComM actions, note 02). The
-  network-management process `NmAppl_Std_Proc_Ini`, in the init task `OS_1Q1_Ini_Task`, sets
+  network-management process `NmAppl_Std_Proc_Ini`, in the init task `NeoTask_C1_Q1_Ini`, sets
   it TRUE for every channel; `NmAppl_Std_Proc_FrSyncnJob`, in a FlexRay-synchronised task, sets
   it FALSE once system control is in PREPARE_SHUTDOWN or SHUTDOWN
-  (`_out/nmappl_std_comm_lcfg.c`, `_out/rba_OsArSchedExtn_TISched_Reduced.txt`).
-- User requests come from a project communication layer: `_out/comco_lyr_commusrif_cfg.c`
+  (`_neoout/nmappl_std_comm_lcfg.c`, `_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`).
+- User requests come from a project communication layer: `_neoout/neocomco_lyr_commusrif_cfg.c`
   calls `ComM_RequestComMode` per bus user and per PNC user.
-- Channel main functions run in `OS_2Q1_10ms_Task` (LIN), `OS_5Q1_5ms_Task` (CAN) and a
-  FlexRay-synchronised task (FlexRay channel and PNCs) (`_out/rba_OsArSchedExtn_OsOverallConf.xml`).
+- Channel main functions run in `NeoTask_C2_Q1_10ms` (LIN), `NeoTask_C5_Q1_5ms` (CAN) and a
+  FlexRay-synchronised task (FlexRay channel and PNCs) (`_neoout/neo_OsArSchedExtn_OsOverallConf.xml`).
 
 `ComM_Init` itself runs pre-OS in the EcuM init list
 ([07 State manager init lists](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md));

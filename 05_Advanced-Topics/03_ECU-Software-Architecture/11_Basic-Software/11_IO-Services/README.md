@@ -30,8 +30,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Device diagnosis | `01_learning/04_device_diagnosis.md` | planned |
 
 ## In the Reference Package
-- `IoSrv` (`rba_IoSig*`, `rba_IoDiag*`), `IoExtDev` (external power-stage, supervisor and IO chips), `DEDia` (device diagnosis).
-- Package pages: [IoSrv](../../18_Package-Atlas/13_IO-Services/), [IoExtDev](../../18_Package-Atlas/13_IO-Services/), [DEDia](../../18_Package-Atlas/13_IO-Services/)
+- `NeoIoSrv` (`neo_IoSig*`, `neo_IoDiag*`), `NeoIoExtDev` (external power-stage, supervisor and IO chips), `NeoDEDia` (device diagnosis).
+- Package pages: [NeoIoSrv](../../18_Package-Atlas/13_IO-Services/), [NeoIoExtDev](../../18_Package-Atlas/13_IO-Services/), [NeoDEDia](../../18_Package-Atlas/13_IO-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

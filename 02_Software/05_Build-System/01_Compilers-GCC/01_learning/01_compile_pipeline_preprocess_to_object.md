@@ -2,14 +2,14 @@
 id: compilers-gcc-n-01-compile-pipeline-preprocess-to-object
 title: The compile pipeline, from preprocessor to object file
 kind: concept
-packages: [CUCEL]
+packages: [NeoCel]
 sources:
   spec:
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1, 8.2" }
     - { release: R19-11, document: SWS_MemoryMapping }
     - { release: R19-11, document: TR_Methodology, section: "2.7" }
   code:
-    - { package: CUCEL, path: "CUCEL", symbols: [FUNC, P2VAR, P2CONST] }
+    - { package: NeoCel, path: "NeoCel", symbols: [FUNC, P2VAR, P2CONST] }
 status: reviewed
 ---
 
@@ -112,10 +112,10 @@ per translation unit), with a commercial compiler for Arm (Green Hills) in C99 m
 maximum optimisation, Thumb code for the Cortex-R52 cores, and one section per
 function and per data object (`-c99`, `-Omax`, `-thumb`, `-cpu=cortexr52`,
 `-individual_function_sections`, `-individual_data_sections` in the generated command).
-`Compiler.h`, `Platform_Types.h` and `Std_Types.h` are generated into `_out` from Xpand
-templates of the `CUCEL` package, which also holds the MemMap pragma templates; the MemMap
-headers themselves are generated (269 in `_gen/swb/filegroup/includes/armemmap`, more in
-`…/rteconfgen`). The include path is not
+`Compiler.h`, `Platform_Types.h` and `Std_Types.h` are generated into `_neoout` from Xpand
+templates of the `NeoCel` package, which also holds the MemMap pragma templates; the MemMap
+headers themselves are generated (269 in `_neogen/neobuild/filegroup/includes/armemmap`, more in
+`…/neortecfggen`). The include path is not
 hand-written: the build framework assembles it from generated file groups.
 The full story — stages, flags, file groups, archives and the three-step link — is in
 `05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline`

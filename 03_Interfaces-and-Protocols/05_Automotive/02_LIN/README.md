@@ -26,8 +26,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | LIN frame and schedule | `01_learning/01_lin_frame_and_schedule.md` | planned |
 
 ## In the Reference Package
-- `LinStack` (Lin, LinIf, LinSM, LinTrcv).
-- Package pages: [LinStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
+- `NeoLinStack` (Lin, LinIf, LinSM, LinTrcv).
+- Package pages: [NeoLinStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

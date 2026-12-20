@@ -65,7 +65,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where does the reference package keep the RTE-facing headers of its service modules?"
-back = "`_gen/swb/filegroup/includes/rtegen`: `Rte_NvM.h`, `Rte_NvM_Type.h`, `Rte_Dem.h`, `Rte_Det.h`, `Rte_EcuM.h`, `Rte_WdgM.h` …"
+back = "`_neogen/neobuild/filegroup/includes/rtegen`: `Rte_NvM.h`, `Rte_NvM_Type.h`, `Rte_Dem.h`, `Rte_Det.h`, `Rte_EcuM.h`, `Rte_WdgM.h` …"
 
 [[item]]
 id = "ar-layered-architecture-q-0024"

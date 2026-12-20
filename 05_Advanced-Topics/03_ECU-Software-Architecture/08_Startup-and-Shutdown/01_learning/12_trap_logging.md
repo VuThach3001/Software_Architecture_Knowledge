@@ -2,13 +2,13 @@
 id: ecu-startup-and-shutdown-n-12-trap-logging
 title: Trap logging
 kind: flow
-packages: [BswLib, Mem, EbOs, ESM, SftyHw]
+packages: [NeoBswLib, Mem, NeoOs, NeoESM, NeoSftyHw]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.7.2" }
   code:
-    - { package: BswLib, path: "BswLib/rba_TrapLog", symbols: [rba_TrapLog_Handler, rba_TrapLog_Update_RamMirror_Ini, rba_TrapLog_Proc, rba_TrapLog_Write_NvM, rba_TrapLog_ClrLog] }
-    - { package: BswLib, path: "BswLib/rba_Reset", symbols: [rba_Reset_Callback_Cfg] }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler, neo_TrapLog_Update_RamMirror_Ini, neo_TrapLog_Proc, neo_TrapLog_Write_NvM, neo_TrapLog_ClrLog] }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [neo_Reset_Callback_Cfg] }
 status: reviewed
 ---
 
@@ -19,7 +19,7 @@ status: reviewed
 ### Cue Column
 - What is a trap, and why log it before resetting?
 - Which RAM can hold a log across the reset, and why only that RAM?
-- What does `rba_TrapLog_Handler` save, and in which order?
+- What does `neo_TrapLog_Handler` save, and in which order?
 - What happens when two cores trap at the same time, or a second trap follows?
 - How does the log get from RAM into non-volatile memory?
 - Why is the risky part of the logging done last?
@@ -63,12 +63,12 @@ platform-specific.
 ```mermaid
 sequenceDiagram
   participant CPU as Core with trap
-  participant RR as rba_Reset exception handling
-  participant TL as rba_TrapLog_Handler
+  participant RR as neo_Reset exception handling
+  participant TL as neo_TrapLog_Handler
   participant PR as Power-on-cleared RAM
   participant INI as DriverInitOne
   participant MR as RAM mirror (saved zone)
-  participant T50 as OS_0Q1_50ms_Task
+  participant T50 as NeoTask_C0_Q1_50ms
   participant NV as NvM
   CPU->>RR: exception vector
   RR->>TL: log callback
@@ -76,23 +76,23 @@ sequenceDiagram
   TL->>RR: return
   RR->>CPU: trap reset (boot chain runs again)
   INI->>INI: NvM_ReadAll, Dcm_Init
-  INI->>MR: rba_TrapLog_Update_RamMirror_Ini
+  INI->>MR: neo_TrapLog_Update_RamMirror_Ini
   PR-->>MR: shift ring buffer, newest trap at index 0
-  T50->>NV: rba_TrapLog_Proc writes 24 blocks step by step
+  T50->>NV: neo_TrapLog_Proc writes 24 blocks step by step
   T50->>PR: clear power-on-cleared log when all written
 ```
 *Read top to bottom: the trap is logged in the exception context, survives the trap reset in power-on-cleared RAM, is copied into the RAM mirror during the next start and reaches NvM from a 50 ms task.*
 
 ##### Who calls the logger
 The reset module owns the exception vectors. Its exception handling structure in
-`_out/rba_Reset_Cfg.c` names `rba_TrapLog_Handler` as the log callback, so every trap
-first enters `rba_Reset`, which saves a few registers itself, then calls the trap
+`_neoout/neo_Reset_Cfg.c` names `neo_TrapLog_Handler` as the log callback, so every trap
+first enters `neo_Reset`, which saves a few registers itself, then calls the trap
 logger, then performs the trap reset with one of the 7 trap reset ids (note 05). After
 the reset "the boot block is executed", in the words of the handler's description: the
 whole chain of notes 01 to 03 runs again.
 
-##### What `rba_TrapLog_Handler` saves
-In order (`BswLib/rba_TrapLog/rba_TrapLog_<Device>.c`):
+##### What `neo_TrapLog_Handler` saves
+In order (`NeoBswLib/neo_TrapLog/neo_TrapLog_<Device>.c`):
 1. If an over-the-air update is in progress, check first whether the exception belongs
    to it.
 2. Take the logger semaphore and set this core's "active" bit.
@@ -111,7 +111,7 @@ In order (`BswLib/rba_TrapLog/rba_TrapLog_<Device>.c`):
    on other cores.
 
 The log lands in temporary variables of the `VAR_POWER_ON_CLEARED` kind
-(`_out/rba_TrapLog_Cfg.c`), which the code calls "PORST RAM". That RAM class is cleared
+(`_neoout/neo_TrapLog_Cfg.c`), which the code calls "PORST RAM". That RAM class is cleared
 only by a power-on or a simulated power-on (note 04), so a trap reset keeps it.
 
 > [!TIP]
@@ -125,25 +125,25 @@ consequences.
 
 ##### From RAM to NvM
 - In `EcuM_AL_DriverInitOne`, after `NvM_ReadAll` and `Dcm_Init`,
-  `rba_TrapLog_Update_RamMirror_Ini` treats the NvM data as a **ring buffer of 4 trap
-  instances** (`RBA_TRAPLOG_INSTANCE_NB`). If a new trap is waiting, it shifts older
+  `neo_TrapLog_Update_RamMirror_Ini` treats the NvM data as a **ring buffer of 4 trap
+  instances** (`NEO_TRAPLOG_INSTANCE_NB`). If a new trap is waiting, it shifts older
   entries by one and copies the new trap from the temporary variables to index 0 of the
   RAM mirror. The mirror arrays are `VAR_SAVED_ZONE` (the TrapRst class).
-- `rba_TrapLog_Proc` in `OS_0Q1_50ms_Task` first checks the NvM flag against its
-  complement (a mismatch requests the reset `RBA_TRAPLOG_COMPCHK`). If a trap is waiting
-  and no handler is active, it calls `rba_TrapLog_Write_NvM`. That function writes the
+- `neo_TrapLog_Proc` in `NeoTask_C0_Q1_50ms` first checks the NvM flag against its
+  complement (a mismatch requests the reset `NEO_TRAPLOG_COMPCHK`). If a trap is waiting
+  and no handler is active, it calls `neo_TrapLog_Write_NvM`. That function writes the
   mirror into 24 NvM blocks, one block per call and only when that block is not still
   pending. After more than 3 failed write requests it moves on to the next block; no
   error is reported.
 - When all blocks are written, the NvM flag goes back to "no core",
-  `rba_TrapLog_ClrLog_PORST_RAM` clears the temporary log, and the next trap can be logged.
-- The calibration value `rba_TrapLog_ResetLog_C` clears the whole log once
-  (`rba_TrapLog_ClrLog`) when set to "reset"; setting it back to "no reset" re-arms it.
+  `neo_TrapLog_ClrLog_PORST_RAM` clears the temporary log, and the next trap can be logged.
+- The calibration value `neo_TrapLog_ResetLog_C` clears the whole log once
+  (`neo_TrapLog_ClrLog`) when set to "reset"; setting it back to "no reset" re-arms it.
 - Other services: `…_st_invalidateLog` and a handler for the fault collection unit.
 
 #### 3. Worked Example
 A null pointer is dereferenced on core 2 in a 10 ms task: the data abort enters
-`rba_Reset`, `rba_TrapLog_Handler` logs core 2's registers, the faulting function's
+`neo_Reset`, `neo_TrapLog_Handler` logs core 2's registers, the faulting function's
 context and 4 call-stack entries, and the trap reset follows. RAM init after a trap
 clears the SwReset and TrapRst classes but keeps the PoRst class that holds the log. In the next
 `DriverInitOne`, the mirror is updated; within the first seconds of the next drive the
@@ -154,7 +154,7 @@ calibration tool and resolves the stored return addresses against the map file.
 
 | Platform | Capture | Survives reset in | Persisted by |
 |---|---|---|---|
-| Reference package | `rba_Reset` → `rba_TrapLog_Handler` | Power-on-cleared RAM, then a saved-zone mirror | Ring buffer, 24 NvM blocks, 50 ms task |
+| Reference package | `neo_Reset` → `neo_TrapLog_Handler` | Power-on-cleared RAM, then a saved-zone mirror | Ring buffer, 24 NvM blocks, 50 ms task |
 | Cortex-M (typical) | HardFault handler stacks registers | `.noinit` RAM | Flash write after reboot |
 | Zephyr | `k_sys_fatal_error_handler`, coredump | Retained memory | Coredump backend (flash, UART) |
 | Linux | Kernel oops/panic | pstore / ramoops | pstore filesystem |
@@ -162,7 +162,7 @@ calibration tool and resolves the stored return addresses against the map file.
 **Related**
 - [04 RAM initialisation](04_ram_initialisation.md), [05 Reset reasons](05_reset_reasons.md), [11 Shutdown and after-run](11_shutdown_and_after_run.md)
 - [Watchdog stack (general)](../../../../02_Software/19_AUTOSAR/13_Watchdog-Stack/README.md)
-- Package pages: [Infrastructure atlas (BswLib)](../../18_Package-Atlas/12_Infrastructure/README.md)
+- Package pages: [Infrastructure atlas (NeoBswLib)](../../18_Package-Atlas/12_Infrastructure/README.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

@@ -86,7 +86,7 @@ part = 2
 prompt = "Where does the reference package call `NvM_WriteAll` at shutdown?"
 options = ["In a BswM action list", "In `EcuM_OnGoOffTwo`", "In the OS `ShutdownHook`", "In `EcuM_OnGoOffOne`"]
 answer = 1
-explanation = "`_out/EcuM_Cfg_Shutdown.c` contains the EcuM_OnGoOffTwo list with NvM_WriteAll; the standard places it in UP under BswM control."
+explanation = "`_neoout/EcuM_Cfg_Shutdown.c` contains the EcuM_OnGoOffTwo list with NvM_WriteAll; the standard places it in UP under BswM control."
 
 [[item]]
 id = "ar-mode-management-q-0036"

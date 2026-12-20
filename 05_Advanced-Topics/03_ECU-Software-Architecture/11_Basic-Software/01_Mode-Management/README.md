@@ -31,8 +31,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Partition manager | `01_learning/04_partition_manager.md` | planned |
 
 ## In the Reference Package
-- `BSMM/BswM` (mode rules; the configuration output holds about 1,300 rule graphs), `ComServices/ComM`, `PartnMgr`.
-- Package pages: [BSMM](../../18_Package-Atlas/15_System-Services/), [ComServices](../../18_Package-Atlas/11_Communication-Stack/), [PartnMgr](../../18_Package-Atlas/12_Infrastructure/)
+- `NeoBSMM/BswM` (mode rules; the configuration output holds about 1,300 rule graphs), `NeoComServices/ComM`, `NeoPartnMgr`.
+- Package pages: [NeoBSMM](../../18_Package-Atlas/15_System-Services/), [NeoComServices](../../18_Package-Atlas/11_Communication-Stack/), [NeoPartnMgr](../../18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

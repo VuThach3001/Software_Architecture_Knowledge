@@ -2,7 +2,7 @@
 id: ar-layered-architecture-n-01-why-autosar
 title: Why AUTOSAR exists
 kind: concept
-packages: [Mcal, IoSrv, CUCEL]
+packages: [Mcal, NeoIoSrv, NeoCel]
 sources:
   spec:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Introduction (pages 94jt2, 94jt1); 1.1 (94qu9, 94ju3); 1.5 (9dfc8, 92jc9, 94t21, 94p21)" }
@@ -11,8 +11,8 @@ sources:
     - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.3.1, 1.3.2, 1.3.5" }
   code:
     - { package: Mcal, path: "Mcal" }
-    - { package: IoSrv, path: "IoSrv" }
-    - { package: CUCEL, path: "CUCEL/Standard" }
+    - { package: NeoIoSrv, path: "NeoIoSrv" }
+    - { package: NeoCel, path: "NeoCel/Standard" }
 status: reviewed
 ---
 
@@ -120,12 +120,12 @@ layers cannot be added (page 94jt1).
   RTE, services, IO services (ECU abstraction), MCAL, complex drivers and libraries. The full
   map is in `05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview` (planned
   note [03 Layer map of all packages](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/03_layer_map_of_all_packages.md)).
-- The base headers of every module come from `CUCEL` (`CUCEL/Standard` holds the template
-  `Std_Types_h.xpt`); the generated `Std_Types.h` in `_out` declares AUTOSAR release 4.5.0
+- The base headers of every module come from `NeoCel` (`NeoCel/Standard` holds the template
+  `Std_Types_h.xpt`); the generated `Std_Types.h` in `_neoout` declares AUTOSAR release 4.5.0
   (`STD_AR_RELEASE_MAJOR/MINOR/REVISION_VERSION` = 4, 5, 0), the internal number of R19-11.
 - Extension in practice: the `Mcal` package holds the standard drivers (`Adc`, `Dio`, `Gpt`,
-  `Icu`, `Mcu`, `Port`, `Pwm`, `Spi`, `Wdg`) next to vendor modules with an `rba_` prefix, and
-  `IoSrv` adds IO signal and IO diagnosis services between the MCAL and the device
+  `Icu`, `Mcu`, `Port`, `Pwm`, `Spi`, `Wdg`) next to vendor modules with a `neo_` prefix, and
+  `NeoIoSrv` adds IO signal and IO diagnosis services between the MCAL and the device
   encapsulation. That is the "extend, stay
   compliant, configure through the same process" rule from page 94jt1.
 - Overview of the package itself: planned note [01 What the reference package is](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/01_what_the_reference_package_is.md).

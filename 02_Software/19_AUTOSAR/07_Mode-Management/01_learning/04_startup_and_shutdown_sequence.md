@@ -2,17 +2,17 @@
 id: ar-mode-management-n-04-startup-and-shutdown-sequence
 title: Startup and shutdown sequence
 kind: flow
-packages: [ESM, Conf, configuration_output]
+packages: [NeoESM, NeoConf, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.1.2, 7.3, 7.3.1, 7.3.2, 7.3.3, 7.3.5, 7.3.6, 7.3.7, 7.4, 7.4.1, 7.4.2, 7.9.5, 7.9.6, 7.11.3, 8.3.2.1" }
     - { release: R19-11, document: EXP_ModeManagementGuide, section: "3.3.2, 3.3.3, 3.3.4, 3.3.5" }
     - { release: R19-11, document: SWS_COMManager, section: "5.5" }
   code:
-    - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_Startup.c, EcuM_StartupTwo, EcuM_MainFunction.c] }
-    - { package: configuration_output, path: "_out", symbols: [EcuM_Cfg_Startup.c, EcuM_Cfg_Shutdown.c, NvM_ReadAll, NvM_WriteAll] }
-    - { package: Conf, path: "Conf/SWAdp/swadp.c", symbols: [Rte_Start] }
-    - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c", symbols: [ShutdownOS, ShutdownAllCores] }
+    - { package: NeoESM, path: "NeoESM/EcuM", symbols: [EcuM_Startup.c, EcuM_StartupTwo, EcuM_MainFunction.c] }
+    - { package: configuration_output, path: "_neoout", symbols: [EcuM_Cfg_Startup.c, EcuM_Cfg_Shutdown.c, NvM_ReadAll, NvM_WriteAll] }
+    - { package: NeoConf, path: "NeoConf/SWAdp/swadp.c", symbols: [Rte_Start] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [ShutdownOS, ShutdownAllCores] }
 status: draft
 ---
 
@@ -138,14 +138,14 @@ and signal the master, which waits for all of them and then calls `ShutdownAllCo
 
 | Step | Standard | Reference package | Deep dive |
 |---|---|---|---|
-| Heavy init | UP phase, BswM | Pre-OS: `NvM_ReadAll` and the comm stacks are in the EcuM list in `_out/EcuM_Cfg_Startup.c` | [07](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md) |
-| StartPostOS | 4 calls | `EcuM_StartupTwo` (`ESM/EcuM/EcuM_Startup.c`): `BswM_Init` on the start-up core, `SchM_Init` on every core; no `SchM_Start`, no `SchM_StartTiming` | [09](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/09_startup_two_and_mode_manager.md) |
-| RTE start | BswM action | `Rte_Start` in `Conf/SWAdp/swadp.c`, run as an init-task process | [09](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/09_startup_two_and_mode_manager.md) |
+| Heavy init | UP phase, BswM | Pre-OS: `NvM_ReadAll` and the comm stacks are in the EcuM list in `_neoout/EcuM_Cfg_Startup.c` | [07](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md) |
+| StartPostOS | 4 calls | `EcuM_StartupTwo` (`NeoESM/EcuM/EcuM_Startup.c`): `BswM_Init` on the start-up core, `SchM_Init` on every core; no `SchM_Start`, no `SchM_StartTiming` | [09](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/09_startup_two_and_mode_manager.md) |
+| RTE start | BswM action | `Rte_Start` in `NeoConf/SWAdp/swadp.c`, run as an init-task process | [09](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/09_startup_two_and_mode_manager.md) |
 | Decide to go down | BswM rules | System control's state machine | [10](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/10_system_control_power_and_terminal_15.md) |
-| `NvM_WriteAll` | UP, before OffPreOS | In `EcuM_OnGoOffTwo` (`_out/EcuM_Cfg_Shutdown.c`) | [11](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md) |
-| OS end | `ShutdownOS` / `ShutdownAllCores` | Not used: the OS shell hooks say so in `Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c` | [11](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md) |
+| `NvM_WriteAll` | UP, before OffPreOS | In `EcuM_OnGoOffTwo` (`_neoout/EcuM_Cfg_Shutdown.c`) | [11](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md) |
+| OS end | `ShutdownOS` / `ShutdownAllCores` | Not used: the OS shell hooks say so in `NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` | [11](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md) |
 
-The EcuM *module* still contains the standard path: `ESM/EcuM/EcuM_MainFunction.c` calls
+The EcuM *module* still contains the standard path: `NeoESM/EcuM/EcuM_MainFunction.c` calls
 `EcuM_OnGoOffOne`, `BswM_Deinit`, `SchM_Deinit` and `ShutdownAllCores` or `ShutdownOS`. The
 project never enters it: apart from the BswM's (unconfigured) action, no code calls
 `EcuM_GoDownHaltPoll`. OS start on all six cores is covered in

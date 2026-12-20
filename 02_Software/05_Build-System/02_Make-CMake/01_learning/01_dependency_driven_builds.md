@@ -8,9 +8,9 @@ sources:
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "10.2" }
     - { release: R19-11, document: TR_Methodology, section: "2.7.8" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/depends" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/objects" }
-    - { package: logs, path: "_log/bfw/buildgraph_bamf.gml" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/depends" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
+    - { package: logs, path: "_neolog/neofw/buildgraph_neobam.gml" }
 status: reviewed
 ---
 
@@ -112,16 +112,16 @@ list it, then the link. As a still picture: the grey object is the one that is r
 #### 2. In the Reference Package
 The reference package does not use hand-written makefiles, but it keeps the same
 evidence a dependency-driven build needs. For each of the 6,575 objects in
-`_gen/swb/filegroup/objects` there is a Make-format dependency file in
-`_gen/swb/filegroup/depends` (`<unit>_depend.mak`, 6,577 files), written by the compiler
-itself during the compile (`-MD -MF <file>` on every command line in `_log/swb/All_Commands.log`):
+`_neogen/neobuild/filegroup/objects` there is a Make-format dependency file in
+`_neogen/neobuild/filegroup/depends` (`<unit>_depend.mak`, 6,577 files), written by the compiler
+itself during the compile (`-MD -MF <file>` on every command line in `_neolog/neobuild/All_Commands.log`):
 one rule per object listing the source and every header it read, by its path in the
 per-stage include folders (`includes/project`, `includes/corecfg`, `includes/rtegen`,
-…). A configuration unit such as `_out/Adc_PBcfg.c` already depends on more than a
+…). A configuration unit such as `_neoout/Adc_PBcfg.c` already depends on more than a
 hundred headers this way.
 
 At the level of whole actions, the build framework keeps a second graph:
-`_log/bfw/buildgraph_bamf.gml` (58 nodes, 341 edges) orders the 47 actions of the
+`_neolog/neofw/buildgraph_neobam.gml` (58 nodes, 341 edges) orders the 47 actions of the
 software build, and AUTOSAR's build action manifest defines the same idea — actions
 ordered by the data they read and create (TPS_GenericStructureTemplate 10.2). How the
 framework uses the dependency files to skip unchanged units is not visible in the logs. The

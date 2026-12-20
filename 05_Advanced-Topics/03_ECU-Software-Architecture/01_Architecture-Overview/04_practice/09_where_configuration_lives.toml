@@ -16,9 +16,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "You need to move a legacy process to another task. Which file do you change?"
-options = ["`Conf/EbOs/Os/Os_EcucValues.arxml`", "`Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`", "The process's `_pavast.xml`", "`_out/rba_OsArSchedExtn_Component_SWCD.arxml`"]
+options = ["`NeoConf/NeoOs/Os/Os_EcucValues.arxml`", "`NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched`", "The process's `_neoparvar.xml`", "`_neoout/neo_OsArSchedExtn_Component_SWCD.arxml`"]
 answer = 1
-explanation = "The `.tisched` schedule lists processes per task body; the `_out` SWCD is generated from it."
+explanation = "The `.neosched` schedule lists processes per task body; the `_neoout` SWCD is generated from it."
 
 [[item]]
 id = "ecu-architecture-overview-q-0069"
@@ -26,9 +26,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which folder holds the about 3,970 system constants that select variants at compile time?"
-options = ["`Conf/__CONFIG`", "`GConf`", "`TOOLCONF`", "`_fwd`"]
+options = ["`NeoConf/__CONFIG`", "`NeoGConf`", "`NeoTOOLCONF`", "`_neofwd`"]
 answer = 1
-explanation = "`GConf/GConf_AR` holds the system constants and their values in ARXML."
+explanation = "`NeoGConf/NeoGConf_AR` holds the system constants and their values in ARXML."
 
 [[item]]
 id = "ecu-architecture-overview-q-0070"
@@ -36,16 +36,16 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "A characteristic curve of an air-system function must be retuned. Where is that done?"
-options = ["In `Conf/AirMod`, then rebuild", "In `GConf`, as a system constant", "With a calibration tool on the running ECU", "In `_out`, in the generated code"]
+options = ["In `NeoConf/NeoAirMod`, then rebuild", "In `NeoGConf`, as a system constant", "With a calibration tool on the running ECU", "In `_neoout`, in the generated code"]
 answer = 2
-explanation = "Calibration values are described in `_pavast.xml`, appear in the A2L and are tuned without rebuilding; they are not configuration."
+explanation = "Calibration values are described in `_neoparvar.xml`, appear in the A2L and are tuned without rebuilding; they are not configuration."
 
 [[item]]
 id = "ecu-architecture-overview-q-0071"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many sub-folders does `Conf` have (58 of them named after a package)?"
+prompt = "How many sub-folders does `NeoConf` have (58 of them named after a package)?"
 answer = 88
 answer_unit = "folders"
 tolerance = 0.05
@@ -64,7 +64,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Project configuration places"
-back = "`Conf/<Pkg>/<Module>` ECU configuration values and filled templates · `Conf/__CONFIG` ECU extract, flat map, top-level composition · `Conf/OS_Shell` process schedule · `Conf/BswLib/rba_MemLay` memory layout · `GConf` system constants · `TOOLCONF` tool settings."
+back = "`NeoConf/<Pkg>/<Module>` ECU configuration values and filled templates · `NeoConf/__CONFIG` ECU extract, flat map, top-level composition · `NeoConf/NeoOsShell` process schedule · `NeoConf/NeoBswLib/neo_MemLay` memory layout · `NeoGConf` system constants · `NeoTOOLCONF` tool settings."
 
 [[item]]
 id = "ecu-architecture-overview-q-0074"
@@ -79,17 +79,17 @@ id = "ecu-architecture-overview-q-0075"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Explain the roles of `_fwd` and `_out` and why you never edit either."
+prompt = "Explain the roles of `_neofwd` and `_neoout` and why you never edit either."
 model_answer = """
 During the configuration process each module's generator reads the project values; forwarders compute values for
 other modules and write them into those modules' configuration inside the framework; at the end, a record of all
-forwarded values is written to _fwd, which no later step reads. All generated configuration code,
-generated descriptions and reports go to _out. Both folders are rewritten on every run from their inputs (Conf, GConf,
+forwarded values is written to _neofwd, which no later step reads. All generated configuration code,
+generated descriptions and reports go to _neoout. Both folders are rewritten on every run from their inputs (NeoConf, NeoGConf,
 package definitions and presets), so edits there are lost; the input must be changed instead.
 """
 rubric = [
-  "_fwd holds a record of the forwarded values (plus the converted schedule), not a hand-off",
-  "_out holds generated code, descriptions and reports",
+  "_neofwd holds a record of the forwarded values (plus the converted schedule), not a hand-off",
+  "_neoout holds generated code, descriptions and reports",
   "Both are regenerated on every run",
-  "Change the inputs in Conf, GConf or packages",
+  "Change the inputs in NeoConf, NeoGConf or packages",
 ]

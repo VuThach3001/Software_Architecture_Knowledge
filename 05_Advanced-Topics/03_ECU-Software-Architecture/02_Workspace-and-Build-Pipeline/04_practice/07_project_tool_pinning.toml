@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where do you see the folder each tool was really taken from in a build?"
-options = ["`_log/swb/tool_vers.log`", "`proj_properties.txt`", "`ProjectComponents.json`", "`_log/swb/performanceLog.txt`"]
+options = ["`_neolog/neobuild/tool_vers.log`", "`proj_properties.txt`", "`ProjectComponents.json`", "`_neolog/neobuild/performanceLog.txt`"]
 answer = 0
 explanation = "`tool_vers.log` lists about 70 tools with their resolved `<tool>\\<version>` folder."
 
@@ -66,7 +66,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "What the tools `.ini` pins (four groups)"
-back = "Build tool, workbench and BSW tool set versions; project-specific `CUSTOM_TOOL` pins (compiler, hex tool, A2L tools); selectors for OS port/compiler and compile groups; simulation tool version and tool-chain `.bamf`."
+back = "Build tool, workbench and BSW tool set versions; project-specific `CUSTOM_TOOL` pins (compiler, hex tool, A2L tools); selectors for OS port/compiler and compile groups; simulation tool version and tool-chain `.neobam`."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0057"

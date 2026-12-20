@@ -66,12 +66,12 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | 04 | [Startup and shutdown sequence](01_learning/04_startup_and_shutdown_sequence.md) · [practice](04_practice/04_startup_and_shutdown_sequence.toml) | `01_learning/04_startup_and_shutdown_sequence.md` | draft |
 
 ## In the Reference Package
-- `ESM` (EcuM), `BSMM` (BswM), `ComServices/ComM`.
-- EcuM: 6 cores, ECU mode handling off, no sleep, default target OFF, 7 wakeup sources without validation (`_out/EcuM_Cfg.h`).
+- `NeoESM` (EcuM), `NeoBSMM` (BswM), `NeoComServices/ComM`.
+- EcuM: 6 cores, ECU mode handling off, no sleep, default target OFF, 7 wakeup sources without validation (`_neoout/EcuM_Cfg.h`).
 - BswM: one instance, 7 immediate request ports, 13 action lists, only communication actions (I-PDU groups, NM, LIN schedule, callouts).
 - ComM: 3 channels (FlexRay with 56 PNCs, LIN, CAN), 60 users; `CommunicationAllowed` is set by an NM application process, not by the BswM.
 - Start-up and shutdown differ from the standard: heavy init pre-OS, `NvM_WriteAll` in `EcuM_OnGoOffTwo`, no `ShutdownOS` (advanced unit 08, notes 07–11).
-- Package pages: [ESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [BSMM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [ComServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
+- Package pages: [NeoESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoBSMM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoComServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

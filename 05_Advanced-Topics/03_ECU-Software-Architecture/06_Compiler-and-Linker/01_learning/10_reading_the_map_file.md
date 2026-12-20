@@ -7,9 +7,9 @@ sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.8" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/build" }
-    - { package: generated_intermediates, path: "_gen/swb/module/build/relocatable.map" }
-    - { package: binaries, path: "_bin/swb" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/relocatable.map" }
+    - { package: binaries, path: "_bin/neobuild" }
 status: reviewed
 ---
 
@@ -51,7 +51,7 @@ who references what. It is the cheapest tool for "where is it?", "why is it ther
 ##### Two maps
 | | Relocatable map | Final map |
 |---|---|---|
-| File | `_gen/swb/module/build/relocatable.map` | `_gen/swb/module/build/<project>.map` |
+| File | `_neogen/neobuild/module/build/relocatable.map` | `_neogen/neobuild/module/build/<project>.map` |
 | Written by | step 1 of the link ([note 09](09_three_step_link.md)) | step 3 |
 | Size | 204 MB, 1.64 million lines | 68 MB, 535,000 lines |
 | Addresses | Offsets inside groups (no real addresses yet) | Final addresses and regions |
@@ -64,7 +64,7 @@ So: **origin** questions go to the relocatable map, **address** questions to the
 2. **Image Summary** — 607 output sections: name, base address, size (hex and decimal), file
    offset. One line per section, ordered as placed.
 3. **Module Summary** — about 230 entries, 189 of them a relocatable *group* and the output section it became
-   (`.bss.SWRESET.CLSTR01_RAM_OSAPP_1_Q_1_BSS_DATA.FIX -> .bss.CLSTR01_RAM_…_SWRESET`).
+   (`.bss.SWRESET.CLSTR01_RAM_NEOAPP_1_Q_1_BSS_DATA.FIX -> .bss.CLSTR01_RAM_…_SWRESET`).
 4. **Symbols sorted numerically** — about 127,200 symbols with the columns *name, global/local,
    start–end, size, memory region, output section, input section, module*.
 5. **Symbols sorted alphabetically** — the same list by name.
@@ -123,13 +123,13 @@ every object record the compiler version and its driver options there. That is w
 
 1. **Relocatable map, Module Summary**: search the symbol. The line reads, in own words,
    "offset `0x18b28`, size `0x24`, input section `.bss.a4..BswM_Prv_DeferredRuleEvaluation_b`
-   → group `.bss.SWRESET.CLSTR00_RAM_OSAPP_0_Q_1_BSS_DATA.LOCOMO`, from
+   → group `.bss.SWRESET.CLSTR00_RAM_NEOAPP_0_Q_1_BSS_DATA.LOCOMO`, from
    `_prj_link_archive.a(bswm_cfg_rl.o)`". So: a 36-byte, 4-byte aligned, zero-initialised
    variable of the BSW mode manager's generated rule file, moved by the access-frequency list
    into core 0's QM partition in cluster RAM 00.
 2. **Final map, symbols sorted numerically**: search the name. Start `0x6001b628`, end
    `0x6001b64b`, size `0x24`, memory `CLSTR00_RAM`, output section
-   `.bss.CLSTR00_RAM_OSAPP_0_Q_1_BSS_DATA_SWRESET`.
+   `.bss.CLSTR00_RAM_NEOAPP_0_Q_1_BSS_DATA_SWRESET`.
 3. **Check**: `0x6001b64b − 0x6001b628 + 1 = 0x24` = 36 bytes. ✓
 4. **Meaning**: cleared on every reset, inside core 0's QM protection range, on the cluster RAM
    that core 0 shares with core 1.

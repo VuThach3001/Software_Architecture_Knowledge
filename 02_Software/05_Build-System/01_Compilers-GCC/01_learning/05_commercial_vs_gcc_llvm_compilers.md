@@ -2,14 +2,14 @@
 id: compilers-gcc-n-05-commercial-vs-gcc-llvm-compilers
 title: Commercial vs GCC LLVM compilers
 kind: concept
-packages: [CUCEL, EbOs, TOOLCONF]
+packages: [NeoCel, NeoOs, NeoTOOLCONF]
 sources:
   spec:
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1.3, 7.1.4" }
     - { release: R19-11, document: SWS_MemoryMapping, section: "7.1" }
   code:
-    - { package: CUCEL, path: "CUCEL", symbols: [FUNC, P2VAR] }
-    - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/CompileGroups" }
+    - { package: NeoCel, path: "NeoCel", symbols: [FUNC, P2VAR] }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/CompileGroups" }
 status: reviewed
 ---
 

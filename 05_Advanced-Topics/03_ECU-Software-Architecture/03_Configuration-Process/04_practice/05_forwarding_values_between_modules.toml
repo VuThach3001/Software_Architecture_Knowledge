@@ -5,10 +5,10 @@ id = "ecu-configuration-process-q-0037"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What does `_fwd/ecuc_configuration_values_fwd.arxml` contain?"
-options = ["Only the values written by forwarder actions", "A copy of every values file in `Conf`, merged", "The parameter definitions of all modules", "The generated C configuration code as ARXML"]
+prompt = "What does `_neofwd/ecuc_configuration_values_fwd.arxml` contain?"
+options = ["Only the values written by forwarder actions", "A copy of every values file in `NeoConf`, merged", "The parameter definitions of all modules", "The generated C configuration code as ARXML"]
 answer = 0
-explanation = "It holds forwarded values only (132 module configurations), each container marked with the action that wrote it; hand-written values such as NvM's common container stay in `Conf` and are not copied. It is written at the end of phase 1 as a record; phase 2 does not read it."
+explanation = "It holds forwarded values only (132 module configurations), each container marked with the action that wrote it; hand-written values such as NvM's common container stay in `NeoConf` and are not copied. It is written at the end of phase 1 as a record; phase 2 does not read it."
 
 [[item]]
 id = "ecu-configuration-process-q-0038"
@@ -16,9 +16,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "A forwarded NvM block has a wrong CRC setting. What is the right fix?"
-options = ["Change the source of the forwarding action, then rerun", "Edit the block in `_fwd/ecuc_configuration_values_fwd.arxml`", "Edit `_out/NvM_Cfg.c` and rebuild phase 2 only", "Add the block a second time in `Conf/Mem/NvM`"]
+options = ["Change the source of the forwarding action, then rerun", "Edit the block in `_neofwd/ecuc_configuration_values_fwd.arxml`", "Edit `_neoout/NvM_Cfg.c` and rebuild phase 2 only", "Add the block a second time in `NeoConf/Mem/NvM`"]
 answer = 0
-explanation = "`_fwd` and `_out` are regenerated on every run; the forwarder derives the block from its source (its `FWD_INFO` mark in `_fwd` names the action), so the source must change."
+explanation = "`_neofwd` and `_neoout` are regenerated on every run; the forwarder derives the block from its source (its `FWD_INFO` mark in `_neofwd` names the action), so the source must change."
 
 [[item]]
 id = "ecu-configuration-process-q-0039"
@@ -39,7 +39,7 @@ prompt = "The trap logger contributes one NvM block per core and kind of record,
 answer = 21
 answer_unit = "blocks"
 abs_tolerance = 0
-explanation = "3 kinds × (6 + 1) = 21 (registers, context, call stack); three more trap-log blocks of other kinds bring the trap logger's total to 24, all written by `rba_TrapLog_Generate`."
+explanation = "3 kinds × (6 + 1) = 21 (registers, context, call stack); three more trap-log blocks of other kinds bring the trap logger's total to 24, all written by `neo_TrapLog_Generate`."
 
 [[item]]
 id = "ecu-configuration-process-q-0041"
@@ -85,7 +85,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "`FWD-STATE=DELETED`"
-back = "An administrative mark on a container in the forwarded file (61 times): a forwarder removed a container that a values file had contributed, e.g. five sensor-gradient NvM blocks of `DELib_StdSens`, removed by the device-encapsulation component action; they are missing from the generated NvM configuration."
+back = "An administrative mark on a container in the forwarded file (61 times): a forwarder removed a container that a values file had contributed, e.g. five sensor-gradient NvM blocks of `NeoDELib_StdSens`, removed by the device-encapsulation component action; they are missing from the generated NvM configuration."
 
 [[item]]
 id = "ecu-configuration-process-q-0045"

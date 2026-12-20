@@ -53,10 +53,10 @@ flowchart LR
 *Start with what a parameter is; containers and references give the structure; vendor definitions and variants build on both.*
 
 ## In the Reference Package
-- Definitions as `*_EcucParamDef_confrules.arxml`, project values as `Conf/<Pkg>/<Module>/*_EcucValues.arxml`; see `03_Configuration-Process`.
+- Definitions as `*_EcucParamDef_confrules.arxml`, project values as `NeoConf/<Pkg>/<Module>/*_EcucValues.arxml`; see `03_Configuration-Process`.
 - 371 module definitions, none standardized: 94 refine a standardized module, 270 are pure vendor modules; 566 elements, 432 of them standard ones, are kept at upper multiplicity 0.
 - The definitions declare about 3,700 containers and 11,800 parameters, mostly pre-compile; the values hold about 84,000 container values, 123,000 textual and 30,000 numerical values.
-- About 6,800 variation points, all on system constants (3,965 declared in `GConf`) and mostly bound at code-generation time; no post-build variants are used.
+- About 6,800 variation points, all on system constants (3,965 declared in `NeoGConf`) and mostly bound at code-generation time; no post-build variants are used.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

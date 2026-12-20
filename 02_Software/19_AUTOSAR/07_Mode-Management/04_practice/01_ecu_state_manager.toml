@@ -95,4 +95,4 @@ part = 2
 prompt = "In the reference package, which setting explains why no SW-C calls `EcuM_RequestRUN`?"
 options = ["Sleep support is set to FALSE", "ECU mode handling is switched off", "The default target is RESET", "Multicore support is switched off"]
 answer = 1
-explanation = "`ECUM_CFG_MODE_HANDLING` is `STD_OFF` in `_out/EcuM_Cfg.h`; system control's DRIVE and POSTDRIVE replace RUN and POST_RUN. Multicore is on and the default target is OFF."
+explanation = "`ECUM_CFG_MODE_HANDLING` is `STD_OFF` in `_neoout/EcuM_Cfg.h`; system control's DRIVE and POSTDRIVE replace RUN and POST_RUN. Multicore is on and the default target is OFF."

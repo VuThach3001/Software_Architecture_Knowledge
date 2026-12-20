@@ -2,7 +2,7 @@
 id: ar-bsw-general-n-07-version-checks
 title: Version checks
 kind: concept
-packages: [BSMM, CanStack, configuration_output]
+packages: [NeoBSMM, NeoCanStack, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1.8, 8.3.4, 10.3" }
@@ -10,9 +10,9 @@ sources:
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.1.6.7" }
     - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.3.1, 1.3.2, 1.3.5" }
   code:
-    - { package: BSMM, path: "BSMM/BswM", symbols: [BswM.c, BswM_CanSM.h] }
-    - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf.h, CANIF_AR_RELEASE_MAJOR_VERSION] }
-    - { package: configuration_output, path: "_out", symbols: [Compiler.h, COMPILER_AR_RELEASE_MINOR_VERSION] }
+    - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM.c, BswM_CanSM.h] }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [CanIf.h, CANIF_AR_RELEASE_MAJOR_VERSION] }
+    - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, COMPILER_AR_RELEASE_MINOR_VERSION] }
 status: reviewed
 ---
 
@@ -124,19 +124,19 @@ one source of truth per module.
 #### 2. In the Reference Package
 - The published information is present throughout: about 101 module definitions declare AUTOSAR
   minor version 5 (R19-11), about 14 still declare minor 2 (for example `PduR.h`, the Nm and
-  FlexRay state-manager configuration headers, `Conf/BswPfAdp/SchM.h` and several supplier
-  `rba_*` libraries), two declare 0. The generated base headers `Std_Types.h` and `Compiler.h`
+  FlexRay state-manager configuration headers, `NeoConf/BswPfAdp/SchM.h` and several supplier
+  `neo_*` libraries), two declare 0. The generated base headers `Std_Types.h` and `Compiler.h`
   both declare 4.5.0.
 - 183 C sources and headers in the package folders contain an AUTOSAR-release comparison; in
   88 of them every such check is commented out — for example the CanSM check in
-  `BSMM/BswM/BswM_CanSM.h`, the Det check in `BSMM/BswM/BswM.c` and the checks for the upper
-  modules in `CanStack/CanIf/CanIf_Prv.h`. The mixed minor versions above are a likely reason
+  `NeoBSMM/BswM/BswM_CanSM.h`, the Det check in `NeoBSMM/BswM/BswM.c` and the checks for the upper
+  modules in `NeoCanStack/CanIf/CanIf_Prv.h`. The mixed minor versions above are a likely reason
   (to verify against the package's integration documentation).
 - `BswM_Init` (in `BswM.c`) makes a different check at run time: it accepts the post-build
   configuration only if the module id, vendor id and SW major/minor version stored in it match
   BswM's own published information — a guard against configuration data generated for
   another BswM version.
-- The Det configuration switches `GetVersionInfo` off (`_out/Det_Cfg.h`), in line with the default.
+- The Det configuration switches `GetVersionInfo` off (`_neoout/Det_Cfg.h`), in line with the default.
 - Related planned notes: [Anatomy of a BSW module](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/06_anatomy_of_a_bsw_module.md),
   [Project values per module](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/02_project_values_per_module.md).
 

@@ -97,4 +97,4 @@ part = 2
 prompt = "Which kind of action does the reference package's BswM configure most often?"
 options = ["EcuM shutdown target", "I-PDU group switch", "RTE start and stop", "ComM allow communication"]
 answer = 1
-explanation = "`_out/BswM_Cfg_AC.h`: 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch and 9 user callouts; EcuM, RTE and ComM actions are all 0."
+explanation = "`_neoout/BswM_Cfg_AC.h`: 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch and 9 user callouts; EcuM, RTE and ComM actions are all 0."

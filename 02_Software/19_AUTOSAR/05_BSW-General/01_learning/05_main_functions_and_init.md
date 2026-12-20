@@ -2,7 +2,7 @@
 id: ar-bsw-general-n-05-main-functions-and-init
 title: Main functions and init
 kind: concept
-packages: [configuration_output, generated_intermediates, CanStack]
+packages: [configuration_output, generated_intermediates, NeoCanStack]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.1.11, 7.1.12, 8.3.2, 8.3.3, 8.5" }
@@ -10,9 +10,9 @@ sources:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "y331a, y331b, y331c" }
     - { release: R19-11, document: SWS_RTE, section: "6.5.1, 6.5.2, 8.5.3" }
   code:
-    - { package: configuration_output, path: "_out", symbols: [EcuM_Cfg_Startup.c, EcuM_AL_DriverInitOne, "rbf_SftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c"] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: ["OS_<Core>_<Period>_Task.c", NvM_MainFunction, CanSM_MainFunction] }
-    - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Init.c] }
+    - { package: configuration_output, path: "_neoout", symbols: [EcuM_Cfg_Startup.c, EcuM_AL_DriverInitOne, "neof_SftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c"] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: ["NeoTask_<Core>_<Period>.c", NvM_MainFunction, CanSM_MainFunction] }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [CanIf_Init.c] }
 status: reviewed
 ---
 
@@ -117,7 +117,7 @@ exclusive area may only protect data inside the module (SWS_BSW_00134).
 #### 2. In the Reference Package
 ```mermaid
 flowchart LR
-    ECUM["EcuM_AL_DriverInitOne in _out/EcuM_Cfg_Startup.c"] --> W["MPU context wrapper per module"]
+    ECUM["EcuM_AL_DriverInitOne in _neoout/EcuM_Cfg_Startup.c"] --> W["MPU context wrapper per module"]
     W --> INI["Det_Init, Mcu_Init(&Mcu_Config), … CanIf_Init(NULL_PTR)"]
     TASK["generated OS task body, one per core and period"] --> MF["NvM_MainFunction, CanSM_MainFunction, Com_MainFunctionRx …"]
     classDef srv fill:#e6d9ff,stroke:#7d5fb2
@@ -127,18 +127,18 @@ flowchart LR
 ```
 *Init and scheduling are both generated: one list in EcuM's startup file, one function per OS task.*
 
-- Module inits are called from `EcuM_AL_DriverInitOne` in the generated `_out/EcuM_Cfg_Startup.c`
+- Module inits are called from `EcuM_AL_DriverInitOne` in the generated `_neoout/EcuM_Cfg_Startup.c`
   — standard and supplier-specific modules alike, with `Det_Init` before `Mcu_Init` and the
   communication stacks. 86 distinct init functions are called through a generated
-  memory-protection wrapper (`_out/rbf_SftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`); 14 more,
-  such as `rba_Gtm_Init`, `rba_Emm_Init` and the repeated `rba_Dme_CoreX_Init`, are called directly. Each init receives its entry of
-  `ModuleInitPtrPB` in `_out/EcuM_PBcfg.c`: about 50 entries point to a configuration
+  memory-protection wrapper (`_neoout/neof_SftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`); 14 more,
+  such as `neo_Gtm_Init`, `neo_Emm_Init` and the repeated `neo_Dme_CoreX_Init`, are called directly. Each init receives its entry of
+  `ModuleInitPtrPB` in `_neoout/EcuM_PBcfg.c`: about 50 entries point to a configuration
   structure (`&Mcu_Config`, `&Port_Config` …), 36 are `NULL_PTR` — among them CanIf and the
   rest of the CAN and LIN stacks, which are configured as pre-compile (note 08).
   `EcuM_AL_DriverInitZero` is empty in this configuration.
 - Main functions are called from 97 generated task-body files in
-  `_gen/swb/filegroup/src_files/rtegen`, named `OS_<Core>_<Period>_Task.c` (e.g.
-  `OS_5Q1_5ms_Task.c`) or after an event, each call framed by RTE runnable hooks such as
+  `_neogen/neobuild/filegroup/src_files/rtegen`, named `NeoTask_<Core>_<Period>.c` (e.g.
+  `NeoTask_C5_Q1_5ms.c`) or after an event, each call framed by RTE runnable hooks such as
   `Rte_Runnable_CanSM_SE_MainFunction_Start`/`_Return`. `NvM_MainFunction` runs in a background task, `CanSM_MainFunction` in a
   5 ms task, `BswM_MainFunction` in a 10 ms task, and `Com_MainFunctionRx`/`Tx` once per bus
   (`_MAIN_BUS`, `_Motor_SUBCAN`, `_Motor_LIN`).

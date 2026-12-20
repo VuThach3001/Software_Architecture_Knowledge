@@ -5,7 +5,7 @@ id = "ecu-os-and-scheduling-q-0041"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What do the target-port folders `rba_Os<Device>R52GHS` and `rba_Os<Device>M4GHS` contain?"
+prompt = "What do the target-port folders `neo_Os<Device>R52GHS` and `neo_Os<Device>M4GHS` contain?"
 options = ["Precompiled kernel libraries for the port", "Assembler start-up code for each core", "Scripts that start the OS generator or GUI, plus metadata", "Hardware-counter drivers for the timers"]
 answer = 2
 explanation = "No C at all: two batch scripts and a MetaInfo file per port. Port code is generated in `corepost`."
@@ -35,7 +35,7 @@ id = "ecu-os-and-scheduling-q-0044"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Hardware-counter callbacks in `rba_OsShell_Driver_Arm.c`"
+prompt = "Hardware-counter callbacks in `neo_OsShell_Driver_Arm.c`"
 back = "`Os_Cbk_Set_<C>` (program next match), `Os_Cbk_Now_<C>` (read timer), `Os_Cbk_State_<C>` (pending match?), `Os_Cbk_Cancel_<C>` (disable); ISR calls `Os_AdvanceCounter_<C>()`; `Os_Cbk_GetStopwatch` gives the metering time base."
 
 [[item]]
@@ -52,7 +52,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Chain of the monitoring alarm"
-back = "External watchdog driver → SetRelAlarm(`OS_Mo_Alarm`) → AlarmTimer compare → `OS_rba_OsShell_AlarmTimer_ISR` → `Os_AdvanceCounter_AlarmTimer` → alarm activates `OS_0C1_Mo_Task` (prio 13) → task re-arms the alarm."
+back = "External watchdog driver → SetRelAlarm(`NeoAlarm_NeoMo`) → AlarmTimer compare → `NeoIsr_neo_OsShell_AlarmTimer` → `Os_AdvanceCounter_AlarmTimer` → alarm activates `NeoTask_C0_C1_NeoMo` (prio 13) → task re-arms the alarm."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0047"

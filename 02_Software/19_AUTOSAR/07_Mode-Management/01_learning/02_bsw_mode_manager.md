@@ -2,15 +2,15 @@
 id: ar-mode-management-n-02-bsw-mode-manager
 title: BSW mode manager
 kind: concept
-packages: [BSMM, configuration_output]
+packages: [NeoBSMM, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWModeManager, section: "1, 5.2, 5.4, 5.5, 7.1, 7.1.1, 7.1.2, 7.1.3, 7.1.3.1, 7.1.4, 7.2, 7.2.1, 7.2.2, 7.2.3, 7.2.4, 7.2.5, 7.3, 7.4, 7.6, 9.1, 9.2, 10.2.49" }
     - { release: R19-11, document: EXP_ModeManagementGuide, section: "2.2, 2.5, 3.1, 3.2, 3.3, 3.4" }
     - { release: R19-11, document: SWS_ECUStateManager, section: "1" }
   code:
-    - { package: BSMM, path: "BSMM/BswM", symbols: [BswM_Init, BswM_MainFunction, BswM_RequestMode] }
-    - { package: configuration_output, path: "_out", symbols: [BswM_Cfg_General.h, BswM_Cfg_AC.h, BswM_Cfg_MRP.h, BswM_PBcfg.c, BswM_PBcfg.h, BSWM_IMMEDIATE, BSWM_TRIGGER, BSWM_CONDITION] }
+    - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_Init, BswM_MainFunction, BswM_RequestMode] }
+    - { package: configuration_output, path: "_neoout", symbols: [BswM_Cfg_General.h, BswM_Cfg_AC.h, BswM_Cfg_MRP.h, BswM_PBcfg.c, BswM_PBcfg.h, BSWM_IMMEDIATE, BSWM_TRIGGER, BSWM_CONDITION] }
 status: draft
 ---
 
@@ -148,17 +148,17 @@ main function and are always arbitrated deferred (7.3). **Multicore:** there is 
 partition, each with its own configuration, executing its action lists locally (7.4).
 
 #### 2. In the Reference Package
-- One BswM (`BSMM/BswM`), not distributed: multicore support is off and the main function
-  period is 10 ms (`_out/BswM_Cfg_General.h`); `BswM_MainFunction` runs in `OS_2Q1_10ms_Task`.
+- One BswM (`NeoBSMM/BswM`), not distributed: multicore support is off and the main function
+  period is 10 ms (`_neoout/BswM_Cfg_General.h`); `BswM_MainFunction` runs in `NeoTask_C2_Q1_10ms`.
 - 7 mode request ports — one CAN, one FlexRay and one LIN state-manager indication, three
   diagnostic communication-mode requests and one generic request — all `BSWM_IMMEDIATE`
-  (`_out/BswM_PBcfg.c`, `_out/BswM_Cfg_MRP.h`). There is no ComM indication port.
+  (`_neoout/BswM_PBcfg.c`, `_neoout/BswM_Cfg_MRP.h`). There is no ComM indication port.
 - 13 rules, all with initial state FALSE; 12 have only a true action list, and the rule for
   "diagnostics: receive on, transmit off" also has a false list (`BswM_Cfg_Rule_cast` in
-  `_out/BswM_PBcfg.c`).
+  `_neoout/BswM_PBcfg.c`).
 - 13 action lists (`BSWM_TOTAL_NO_OF_ACTIONLIST`): 11 triggered, 2 conditional (the two
   lists for the diagnostic communication-control modes).
-- Actions (`_out/BswM_Cfg_AC.h`): 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch
+- Actions (`_neoout/BswM_Cfg_AC.h`): 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch
   and 9 user callouts. Zero ComM, EcuM, RTE or SchM actions, and no timers.
 
 So this BswM is a communication-mode switchboard only; the ECU life cycle runs elsewhere. See
