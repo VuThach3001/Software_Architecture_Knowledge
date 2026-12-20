@@ -1,0 +1,100 @@
+note = "rtos-basics-n-03-timing-and-response-time"
+
+[[item]]
+id = "rtos-basics-q-0020"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which time includes the preemptions a task suffers?"
+options = ["Response time", "Execution time", "Execution budget", "Time frame"]
+answer = 0
+explanation = "Response time runs from being made ready to the specified response and includes all preemptions; execution time excludes them (SWS_OS 2.1)."
+source = { spec = "R19-11:SWS_OS", section = "2.1" }
+
+[[item]]
+id = "rtos-basics-q-0021"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does AUTOSAR OS not use deadline monitoring for timing protection?"
+options = ["Deadlines cannot be configured in the OS", "A missed deadline may be caused by another task", "Deadline checks need a second hardware timer", "Deadlines only exist for category 1 ISRs"]
+answer = 1
+explanation = "A correct task can miss its deadline because an unrelated task ran too long or arrived too early; the miss shows where the fault appears, not who caused it (SWS_OS 7.7.2.1)."
+source = { spec = "R19-11:SWS_OS", section = "7.7.2.1" }
+
+[[item]]
+id = "rtos-basics-q-0022"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which AUTOSAR OS mechanism limits how often a task may be activated?"
+options = ["Time frame", "Execution budget", "Lock budget", "Activation offset"]
+answer = 0
+explanation = "Inter-arrival time protection enforces at least one OsTaskTimeFrame between activations; an early activation is refused and the ProtectionHook is called with E_OS_PROTECTION_ARRIVAL (SWS_OS 7.7.2.2)."
+source = { spec = "R19-11:SWS_OS", section = "7.7.2.2" }
+
+[[item]]
+id = "rtos-basics-q-0023"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Periods 1, 2, 5 ms; execution times 0.2, 0.4, 1.0 ms; rate-monotonic priorities. A lower task holds a shared resource for at most 0.3 ms (B = 0.3 ms for the 5 ms task). What is the worst-case response time of the 5 ms task?"
+answer = 2.7
+answer_unit = "ms"
+tolerance = 0.01
+explanation = "Iterate R = 1.0 + 0.3 + ceil(R/1)·0.2 + ceil(R/2)·0.4: 1.9 → 2.1 → 2.7 → 2.7."
+
+[[item]]
+id = "rtos-basics-q-0024"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Same task set plus a 10 ms task with C = 2.0 ms at the lowest priority, no blocking. What is its worst-case response time?"
+answer = 7.0
+answer_unit = "ms"
+tolerance = 0.01
+explanation = "3.6 → 4.6 → 5.2 → 6.4 → 7.0 → 7.0; it matches the completion time in the timeline of note 02."
+
+[[item]]
+id = "rtos-basics-q-0025"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain response-time analysis for fixed-priority preemptive scheduling: the equation, why it iterates, and its inputs."
+model_answer = """
+The worst case for a task is its critical instant: released together with all higher-priority tasks. Its response time
+is its own execution time C, plus blocking B from lower-priority tasks holding a shared resource, plus the execution of
+every higher-priority job that arrives before it completes: sum over higher tasks of ceil(R/Tj)·Cj. R appears on both
+sides, so start with C + B + sum of Cj, insert the result, and repeat until R stops changing (schedulable if R ≤ D) or
+exceeds D. Inputs are WCETs, periods (or minimum inter-arrival times), blocking times and, if present, release jitter.
+"""
+rubric = [
+  "Critical instant: released with all higher-priority tasks",
+  "R = C + B + sum of ceil(R/Tj)·Cj",
+  "Fixed-point iteration until stable or beyond the deadline",
+  "Inputs: WCET, periods, blocking, jitter",
+]
+
+[[item]]
+id = "rtos-basics-q-0026"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three factors that decide whether a task meets its deadline (SWS_OS 7.7.2.1), and the AUTOSAR guard for each"
+back = "Execution time of tasks and ISRs → execution budget. Blocking by lower work holding resources or locking interrupts → lock budget. Arrival rate → time frame (inter-arrival protection). Violations call the ProtectionHook; scalability classes 2 and 4."
+
+[[item]]
+id = "rtos-basics-q-0027"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Release jitter versus response jitter"
+back = "Release jitter: activations do not arrive exactly one period apart (timer granularity, activation by another task or ISR). Response jitter: completion times vary from job to job (varying preemption, varying execution paths)."
+
+[[item]]
+id = "rtos-basics-q-0028"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does the reference package watch task timing, given scalability class 3?"
+back = "No kernel timing protection. At each task end, rba_OsMeasmt_TaskRespTime_Mon computes stopwatch minus activation time (Os_GetTaskActivationTime), after the RTE copies; it keeps current and maximum values. Core load is computed per core, its Dem threshold check is off."

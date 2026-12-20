@@ -1,0 +1,108 @@
+note = "rtos-basics-n-02-rate-monotonic-and-rasters"
+
+[[item]]
+id = "rtos-basics-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Under the rate-monotonic rule, which task gets the highest priority?"
+options = ["The task with the shortest period", "The task with the longest execution time", "The task with the highest utilisation", "The task that was configured first"]
+answer = 0
+explanation = "Rate monotonic orders priorities by period: the shorter the period, the higher the priority (Liu and Layland, 1973)."
+
+[[item]]
+id = "rtos-basics-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A task set has U = 0.80 and four tasks, above the Liu and Layland bound of 0.757. What follows?"
+options = ["Some deadline will certainly be missed", "The test cannot decide; an exact analysis is needed", "Rate monotonic must be replaced by deadline monotonic", "The set is schedulable only without preemption"]
+answer = 1
+explanation = "The utilisation bound is sufficient, not necessary. Above it, response-time analysis or simulation of the critical instant decides; the example set of note 02 still meets every deadline."
+
+[[item]]
+id = "rtos-basics-q-0012"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "When is deadline-monotonic priority assignment preferable to rate monotonic?"
+options = ["When deadlines are shorter than periods", "When all periods are harmonic", "When tasks share no resources", "When the core has more than one priority level"]
+answer = 0
+explanation = "With constrained deadlines (D < T), ordering by deadline is optimal among fixed-priority assignments (Leung and Whitehead, 1982); rate monotonic is the special case D = T."
+
+[[item]]
+id = "rtos-basics-q-0013"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How does a multicore AUTOSAR OS apply task priorities?"
+options = ["Per core: each core schedules its own tasks independently", "Globally: the highest-priority ready task runs on any free core", "Per OS-Application, regardless of the core", "Globally, but only for tasks of the same raster"]
+answer = 0
+explanation = "Cores schedule independently, tasks do not migrate, and a low-priority task may run on one core while a high-priority task runs on another (SWS_OS 7.9.2)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.2" }
+
+[[item]]
+id = "rtos-basics-q-0014"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "Compute the Liu and Layland utilisation bound for three tasks, in percent (one decimal)."
+answer = 78.0
+answer_unit = "%"
+tolerance = 0.005
+explanation = "3 × (2^(1/3) − 1) = 0.7798, about 78.0 %."
+
+[[item]]
+id = "rtos-basics-q-0015"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The fast rasters of the reference package are 1, 2, 2.5, 5 and 10 ms. What is their hyperperiod, i.e. the duration a schedule table needs to hold all their releases?"
+answer = 10
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The least common multiple of 1, 2, 2.5, 5 and 10 ms is 10 ms, which is the duration of OS_Drv_Timetable."
+
+[[item]]
+id = "rtos-basics-q-0016"
+type = "written"
+status = "draft"
+part = 2
+prompt = "The reference package mostly follows rate monotonic. Name its deviations from a pure rate-monotonic order and explain each."
+model_answer = """
+On core 1 the 2 ms and the 2.5 ms task share priority 10, so they do not preempt each other and run in activation
+order. The engine-synchronous tasks (priority 11) have no period; they sit between the 2 ms and 10 ms rasters of core
+0, placed by their segment deadline rather than a period. Shutdown tasks take the top priorities (20 to 22), and
+background tasks priority 0. The slow core-0 rasters share an internal resource, so among themselves they do not
+preempt each other, while faster rasters still preempt them.
+"""
+rubric = [
+  "Equal priority for 2 ms and 2.5 ms on core 1",
+  "Event-driven sync tasks placed by deadline, not period",
+  "Shutdown at the top, background at 0",
+  "Internal resource makes slow rasters non-preemptive among themselves",
+]
+
+[[item]]
+id = "rtos-basics-q-0017"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Liu and Layland utilisation bound"
+back = "U = Σ Ci/Ti ≤ n(2^(1/n) − 1): 82.8 % for 2 tasks, 75.7 % for 4, tends to ln 2 ≈ 69.3 %. Assumes independent periodic tasks, D = T, full preemption, one processor. Sufficient, not necessary."
+
+[[item]]
+id = "rtos-basics-q-0018"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Raster"
+back = "A standard period (1, 2, 5, 10, 100 ms …) shared by many functions; all runnables of that period run in one task. The RTE rejects a TimingEvent whose period is not an integer multiple of the task's OsTaskPeriod (SWS_RTE 4.2.2.8)."
+
+[[item]]
+id = "rtos-basics-q-0019"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where do the slow rasters of the reference package come from?"
+back = "Not from a schedule table: down-counters in a 10 ms task with reload values 2, 5, 10, 20 and 100 activate the 20, 50, 100, 200 and 1000 ms tasks. A 40 ms branch is compiled only if a 40 ms task exists. The hyperperiod of all rasters is 1000 ms."
