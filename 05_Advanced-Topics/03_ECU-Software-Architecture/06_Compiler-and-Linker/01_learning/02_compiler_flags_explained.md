@@ -12,7 +12,7 @@ sources:
     - { package: logs, path: "_log/swb/module/build/build_cmds.log" }
     - { package: logs, path: "_log/swb/filegroup/compiler/groups/_prj_c_compilegroup.log" }
     - { package: logs, path: "_log/swb/parameter.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

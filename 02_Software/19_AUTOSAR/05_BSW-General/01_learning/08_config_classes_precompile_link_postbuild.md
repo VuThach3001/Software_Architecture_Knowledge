@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_out", symbols: [CanIf_Cfg.h, CANIF_CONFIGURATION_VARIANT, CanIf_PBcfg.c, EcuM_PBcfg.c, EcuM_Lcfg.c, E2EXf_Lcfg.c] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Init.c] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

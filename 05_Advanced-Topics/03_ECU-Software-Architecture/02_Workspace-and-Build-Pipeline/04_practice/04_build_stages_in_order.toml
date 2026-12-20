@@ -3,7 +3,7 @@ note = "ecu-workspace-and-build-pipeline-n-04-build-stages-in-order"
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0027"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which log gives the real start time of each software-build action?"
 options = ["`_log/swb/performanceLog.txt`", "`build.log`", "`_log/bfw/build_configuration_report.txt`", "`_log/swb/build_status.log`"]
@@ -13,7 +13,7 @@ explanation = "The performance log has a start time and duration per action; `bu
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0028"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`corepost.dsmplausibility` started at 14:35:32. Which action's end decided that?"
 options = ["`data.msrdatavalidate`", "`data.msra2lgen`", "`data.data`", "`rtegen.codegen.rtegen`"]
@@ -23,7 +23,7 @@ explanation = "The validation ended at 14:35:32 and has a solid (data) edge to i
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0029"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An action is not on the critical path. What happens to the total build time if it gets five minutes faster?"
 options = ["Nothing, as long as it stays off the critical path", "It drops by five minutes", "It drops by the action's share of the total", "It grows, because the scheduler re-plans"]
@@ -33,7 +33,7 @@ explanation = "Only the longest chain of dependent actions fixes the wall-clock 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0030"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The data stage's actions add up to about 38 minutes but the stage lasts 17.5 minutes of wall clock. How many minutes does the overlap save?"
 answer = 20.5
@@ -43,7 +43,7 @@ tolerance = 0.05
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0031"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why adding up the `Time taken` lines of `build.log` gives about 77 minutes, while the software build really takes about 57 minutes."
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0032"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The build graph export: size and edge kinds"
 back = "`_log/bfw/buildgraph_bamf.gml`: 58 nodes (47 main actions + 11 special targets), 341 edges. Dashed (48): from the previous action in the list (order). Solid: from an action whose files it uses (data) — own reading."
@@ -71,7 +71,7 @@ back = "`_log/bfw/buildgraph_bamf.gml`: 58 nodes (47 main actions + 11 special t
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0033"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Action clusters of the software build"
 back = "16 clusters in `_log/bfw/build_configuration_report.txt`, some nested (`build`, `rtegen`, `hexmod`). The twelve that split the list: configure, coreproc, rtegen (conf, codegen), data, corepost, build.config, build.preprocess, build.compile, build.link, asap2, exectarget, writeback."
@@ -79,7 +79,7 @@ back = "16 clusters in `_log/bfw/build_configuration_report.txt`, some nested (`
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Special targets — what and why"
 back = "Actions outside the normal build, started on their own: e.g. `build.c_to_o`, `build.c_to_temps` (one file, keep preprocessed/assembly output), `build.check_duplicate_symbols`, `build.gen_no_debug_info`. For investigating one file or one deliverable."

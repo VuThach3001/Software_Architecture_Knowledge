@@ -3,7 +3,7 @@ note = "ar-bsw-general-n-07-version-checks"
 [[item]]
 id = "ar-bsw-general-q-0048"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which published information elements must an inter-module check compare (SWS_BSW_00036)?"
 options = ["Vendor id and module id", "AUTOSAR release major and minor", "SW major, minor and patch", "AUTOSAR release revision only"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_BSWGeneral", section = "5.1.8" }
 [[item]]
 id = "ar-bsw-general-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A vendor adds a new optional API to a module without changing existing APIs. Which number increases?"
 options = ["SW major", "SW minor", "SW patch", "AR release minor"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:SWS_BSWGeneral", section = "10.3" }
 [[item]]
 id = "ar-bsw-general-q-0050"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which statement about `<Mip>_GetVersionInfo` is correct?"
 options = ["It always exists and may be called at any time, even before init", "It exists only if enabled, and may be called only after init", "It returns the AUTOSAR release numbers the module was written for", "It may be called at any time but exists only if `<Ma>VersionInfoApi` is on"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:SWS_BSWGeneral", section = "8.3.4" }
 [[item]]
 id = "ar-bsw-general-q-0051"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "R19-11 corresponds to AUTOSAR release 4.x.0. What is x?"
 answer = 5
@@ -46,7 +46,7 @@ abs_tolerance = 0
 [[item]]
 id = "ar-bsw-general-q-0052"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does the inter-module check compare AUTOSAR release numbers and not the vendor's SW version numbers? What are its limits?"
 model_answer = """
@@ -66,7 +66,7 @@ rubric = [
 [[item]]
 id = "ar-bsw-general-q-0053"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The eight published information defines"
 back = "`<MIP>_VENDOR_ID`, `<MIP>_MODULE_ID`, `<MIP>_AR_RELEASE_MAJOR/MINOR/REVISION_VERSION`, `<MIP>_SW_MAJOR/MINOR/PATCH_VERSION`."
@@ -74,7 +74,7 @@ back = "`<MIP>_VENDOR_ID`, `<MIP>_MODULE_ID`, `<MIP>_AR_RELEASE_MAJOR/MINOR/REVI
 [[item]]
 id = "ar-bsw-general-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Content of Std_VersionInfoType"
 back = "vendorID, moduleID, sw_major_version, sw_minor_version, sw_patch_version."
@@ -82,7 +82,7 @@ back = "vendorID, moduleID, sw_major_version, sw_minor_version, sw_patch_version
 [[item]]
 id = "ar-bsw-general-q-0055"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "State of version checks in the reference package"
 back = "Most modules declare AR 4.5, about 14 still 4.2; of 183 files with AR-release comparisons, 88 have all of them commented out (e.g. the CanSM check in `BswM_CanSM.h`). `BswM_Init` checks at run time that the post-build configuration carries BswM's own ids and SW major/minor version."

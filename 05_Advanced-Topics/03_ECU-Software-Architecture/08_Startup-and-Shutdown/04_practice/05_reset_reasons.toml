@@ -3,7 +3,7 @@ note = "ecu-startup-and-shutdown-n-05-reset-reasons"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0033"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A reset id has the value `0x3002`. Which group does it belong to?"
 options = ["Hardware resets", "Traps", "Boot-stage resets", "Application software resets"]
@@ -13,7 +13,7 @@ explanation = "Offsets: hardware 0x0000, boot stage 0x1000, traps 0x3000, applic
 [[item]]
 id = "ecu-startup-and-shutdown-q-0034"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What happens when `rba_Reset` detects a reset loop?"
 options = ["The ECU opens the main relay and switches off", "The loop is only logged and start-up continues", "The software stays in the customer bootloader", "RAM initialisation is skipped on the next start"]
@@ -23,7 +23,7 @@ explanation = "The configuration switches to the boot-stage table and the ECU st
 [[item]]
 id = "ecu-startup-and-shutdown-q-0035"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "For what does the AUTOSAR EcuM use `Mcu_GetResetReason` during StartPreOS?"
 options = ["To select which RAM init class must be cleared", "To decide whether a reset loop has been reached", "To choose the OS application mode for StartOS", "To map the reset reason to a configured wakeup source"]
@@ -34,7 +34,7 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.6.6" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0036"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many reset ids does the application software reset group (offset 0x6000) configure in this build?"
 answer = 141
@@ -44,7 +44,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0037"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does a software reset store its id together with the bitwise complement, and what happens if they do not match?"
 model_answer = """
@@ -58,7 +58,7 @@ rubric = ["Id is kept in reset-surviving RAM", "Complement check detects corrupt
 [[item]]
 id = "ecu-startup-and-shutdown-q-0038"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Loop condition fields in `rba_Reset`"
 back = "A minimum cycle time and the maximum number of software resets allowed within it (e.g. 8 within 6,000,000 µs, that is 6 s). Per-id special condition first, then the default."
@@ -66,7 +66,7 @@ back = "A minimum cycle time and the maximum number of software resets allowed w
 [[item]]
 id = "ecu-startup-and-shutdown-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Services of `rba_Reset` for applications"
 back = "`rba_ResetRequest(id, userValue)`, `rba_Reset_GetResetReason`, `rba_Reset_GetResetClassification`, `rba_Reset_GetResetCounter`, `rba_Reset_SoftResetDetected`, `rba_Reset_isSystemRecoveryRst`."
@@ -74,7 +74,7 @@ back = "`rba_ResetRequest(id, userValue)`, `rba_Reset_GetResetReason`, `rba_Rese
 [[item]]
 id = "ecu-startup-and-shutdown-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do the hardware, boot-stage and trap reset lists come from?"
 back = "From JSON files written by boot control generation for the selected device; the `rba_Reset` generator reads them so both stages share one numbering."

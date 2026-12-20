@@ -3,7 +3,7 @@ note = "compilers-gcc-n-01-compile-pipeline-preprocess-to-object"
 [[item]]
 id = "compilers-gcc-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A function is declared in a header but defined nowhere. At which step does the build fail?"
 options = ["Preprocessing", "Compilation proper", "Assembly", "Linking"]
@@ -13,7 +13,7 @@ explanation = "Each unit compiles fine against the declaration; only the linker 
 [[item]]
 id = "compilers-gcc-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which step do AUTOSAR's `FUNC()` / `P2VAR()` macros and the `<Module>_MemMap.h` section pairs take effect?"
 options = ["Preprocessing", "Compilation proper", "Assembly", "Linking"]
@@ -23,7 +23,7 @@ explanation = "Both are macro and include mechanisms: the preprocessor turns the
 [[item]]
 id = "compilers-gcc-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In `nm` output for an object file, what does a symbol marked `U` mean?"
 options = ["Referenced here but defined elsewhere", "Defined in an uninitialised data section", "Unused and removed", "A user-defined section"]
@@ -33,7 +33,7 @@ explanation = "`U` is an undefined reference that the linker must resolve from a
 [[item]]
 id = "compilers-gcc-q-0004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does an ECU build compile with one section per function and per data object? Give at least three reasons."
 model_answer = """
@@ -53,7 +53,7 @@ rubric = [
 [[item]]
 id = "compilers-gcc-q-0005"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A full build compiles about 6,600 translation units in about 19 minutes. On average, how many units per second is that?"
 answer = 5.8
@@ -64,7 +64,7 @@ explanation = "6600 / (19 × 60) ≈ 5.8 units per second — only possible beca
 [[item]]
 id = "compilers-gcc-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Translation unit"
 back = "One `.c` file plus everything its includes pull in, after preprocessing. The compiler sees exactly one at a time and turns it into one object file."
@@ -72,7 +72,7 @@ back = "One `.c` file plus everything its includes pull in, after preprocessing.
 [[item]]
 id = "compilers-gcc-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Three things an object file holds besides machine code"
 back = "Sections (`.text`, `.rodata`, `.data`, `.bss`), a symbol table (defined and referenced symbols), relocations (places to patch with final addresses)."
@@ -80,7 +80,7 @@ back = "Sections (`.text`, `.rodata`, `.data`, `.bss`), a symbol table (defined 
 [[item]]
 id = "compilers-gcc-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "GCC flags for one section per function and per data object, and the matching linker flag"
 back = "`-ffunction-sections -fdata-sections` when compiling, `--gc-sections` when linking."
@@ -88,7 +88,7 @@ back = "`-ffunction-sections -fdata-sections` when compiling, `--gc-sections` wh
 [[item]]
 id = "compilers-gcc-q-0009"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Two inputs that make the same `.c` file preprocess differently"
 back = "The include path (`-I`, which header is found first) and the predefined macros (`-D`)."

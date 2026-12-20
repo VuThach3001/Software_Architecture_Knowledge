@@ -11,7 +11,7 @@ sources:
     - { package: logs, path: "_log/mtp" }
     - { package: generated_intermediates, path: "_gen/mtp/e2a" }
     - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/PVERTools" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

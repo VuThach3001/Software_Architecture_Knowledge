@@ -3,7 +3,7 @@ note = "ar-layered-architecture-n-02-layers-and-module-groups"
 [[item]]
 id = "ar-layered-architecture-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which layer's implementation is microcontroller independent but ECU-hardware dependent?"
 options = ["Microcontroller abstraction layer", "ECU abstraction layer", "Services layer", "Runtime environment"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94ju7" }
 [[item]]
 id = "ar-layered-architecture-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which module type may evaluate and change the content of the data it handles?"
 options = ["Driver", "Interface", "Handler", "Manager"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94j22" }
 [[item]]
 id = "ar-layered-architecture-q-0011"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A driver for an external EEPROM on SPI lives in which layer?"
 options = ["MCAL", "ECU abstraction", "Services", "Complex drivers"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94juq" }
 [[item]]
 id = "ar-layered-architecture-q-0012"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which layer are horizontal interfaces between modules not allowed (apart from configurable notifications)?"
 options = ["Services", "ECU abstraction", "MCAL", "Complex drivers"]
@@ -47,7 +47,7 @@ source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "a6ztr" }
 [[item]]
 id = "ar-layered-architecture-q-0013"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does the I/O hardware abstraction connect directly to the RTE, while memory and communication requests pass through a services-layer module first?"
 model_answer = """
@@ -67,7 +67,7 @@ rubric = [
 [[item]]
 id = "ar-layered-architecture-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Layer-skipping rules"
 back = "Skipping one layer should be avoided; skipping two or more is not allowed; the MCAL may never be skipped. Every layer may use system services."
@@ -75,7 +75,7 @@ back = "Skipping one layer should be avoided; skipping two or more is not allowe
 [[item]]
 id = "ar-layered-architecture-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Five properties of an AUTOSAR library"
 back = "Callable from BSW, RTE, SWCs and integration code; runs in the caller's context; only calls libraries; re-entrant, stateless, needs no init; synchronous (no wait points)."
@@ -83,7 +83,7 @@ back = "Callable from BSW, RTE, SWCs and integration code; runs in the caller's 
 [[item]]
 id = "ar-layered-architecture-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the `CanStack` package of the reference package span three layers?"
 back = "Packages follow stacks (columns), not layers (bands): `CanStack` holds the CAN driver `rba_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction) and `CanSM`/`CanNm` (services)."
@@ -91,7 +91,7 @@ back = "Packages follow stacks (columns), not layers (bands): `CanStack` holds t
 [[item]]
 id = "ar-layered-architecture-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Above the RTE the architecture style changes from … to …"
 back = "From layered to component style: components communicate through ports and the RTE, independent of the ECU they are mapped to."

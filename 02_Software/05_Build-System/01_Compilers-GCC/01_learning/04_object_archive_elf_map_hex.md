@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/linker/libs" }
     - { package: generated_intermediates, path: "_gen/swb/module/build" }
     - { package: binaries, path: "_bin/swb" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

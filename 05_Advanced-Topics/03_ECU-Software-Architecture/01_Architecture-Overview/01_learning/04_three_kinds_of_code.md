@@ -12,7 +12,7 @@ sources:
     - { package: DELib, path: "DELib/DASwCpt_ActrClng" }
     - { package: CdGen, path: "CdGen/CodeGen" }
     - { package: Mem, path: "Mem/NvM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

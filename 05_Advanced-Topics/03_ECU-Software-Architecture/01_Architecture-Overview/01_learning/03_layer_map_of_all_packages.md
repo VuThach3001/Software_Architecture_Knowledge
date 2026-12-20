@@ -10,7 +10,7 @@ sources:
     - { package: Mcal, path: "Mcal" }
     - { package: IoSrv, path: "IoSrv" }
     - { package: AirSnsr, path: "AirSnsr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

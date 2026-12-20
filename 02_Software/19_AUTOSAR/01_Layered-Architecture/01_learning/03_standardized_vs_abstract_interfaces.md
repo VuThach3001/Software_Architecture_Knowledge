@@ -11,7 +11,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rtegen", symbols: [Rte_NvM.h, Rte_NvM_Type.h, Rte_Det.h] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [PduR_CanIf.h, CanIf_Cbk.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -16,7 +16,7 @@ sources:
     - { package: logs, path: "_log/swb/module/build/linker_gen_relocatable_elf.log" }
     - { package: logs, path: "_log/swb/performanceLog.txt" }
     - { package: binaries, path: "_bin/swb" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

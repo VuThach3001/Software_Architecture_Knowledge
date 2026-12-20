@@ -11,7 +11,7 @@ sources:
     - { package: SysB, path: "SysB/rba_SyC_States", symbols: [rba_SyC_PrepareEcuReset] }
     - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_OnGoOffOne, EcuM_OnGoOffTwo, EcuM_AL_SwitchOff] }
     - { package: Conf, path: "Conf/EbOs/rba_OsShell", symbols: [rba_OsShell_SetWdogShutDown] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

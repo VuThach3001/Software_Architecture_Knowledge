@@ -13,7 +13,7 @@ sources:
     - { package: logs, path: "_log/swb/performanceLog.txt" }
     - { package: Conf, path: "Conf/BswLib/rba_MemLay" }
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

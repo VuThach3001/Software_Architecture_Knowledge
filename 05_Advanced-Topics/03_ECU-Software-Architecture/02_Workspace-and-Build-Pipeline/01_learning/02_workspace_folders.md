@@ -15,7 +15,7 @@ sources:
     - { package: logs, path: "_log/swb" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
     - { package: generator_classes_and_accessors, path: ".accessors/ecucvalues" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

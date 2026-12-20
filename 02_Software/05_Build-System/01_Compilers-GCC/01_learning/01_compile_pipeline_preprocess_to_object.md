@@ -10,7 +10,7 @@ sources:
     - { release: R19-11, document: TR_Methodology, section: "2.7" }
   code:
     - { package: CUCEL, path: "CUCEL", symbols: [FUNC, P2VAR, P2CONST] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

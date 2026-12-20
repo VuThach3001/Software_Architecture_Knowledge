@@ -66,18 +66,18 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Reset vector to boot control](01_learning/01_reset_vector_to_boot_control.md) · [practice](04_practice/01_reset_vector_to_boot_control.toml) | `01_learning/01_reset_vector_to_boot_control.md` | draft |
-| 02 | [Boot control blocks](01_learning/02_boot_control_blocks.md) · [practice](04_practice/02_boot_control_blocks.toml) | `01_learning/02_boot_control_blocks.md` | draft |
-| 03 | [Jump table and per-core entry](01_learning/03_jump_table_and_per_core_entry.md) · [practice](04_practice/03_jump_table_and_per_core_entry.toml) | `01_learning/03_jump_table_and_per_core_entry.md` | draft |
-| 04 | [RAM initialisation](01_learning/04_ram_initialisation.md) · [practice](04_practice/04_ram_initialisation.toml) | `01_learning/04_ram_initialisation.md` | draft |
-| 05 | [Reset reasons](01_learning/05_reset_reasons.md) · [practice](04_practice/05_reset_reasons.toml) | `01_learning/05_reset_reasons.md` | draft |
-| 06 | [Early self-tests](01_learning/06_early_self_tests.md) · [practice](04_practice/06_early_self_tests.toml) | `01_learning/06_early_self_tests.md` | draft |
-| 07 | [State manager init lists](01_learning/07_state_manager_init_lists.md) · [practice](04_practice/07_state_manager_init_lists.toml) | `01_learning/07_state_manager_init_lists.md` | draft |
-| 08 | [Starting the OS](01_learning/08_starting_the_os.md) · [practice](04_practice/08_starting_the_os.toml) | `01_learning/08_starting_the_os.md` | draft |
-| 09 | [Startup two and mode manager](01_learning/09_startup_two_and_mode_manager.md) · [practice](04_practice/09_startup_two_and_mode_manager.toml) | `01_learning/09_startup_two_and_mode_manager.md` | draft |
-| 10 | [System control, power and terminal 15](01_learning/10_system_control_power_and_terminal_15.md) · [practice](04_practice/10_system_control_power_and_terminal_15.toml) | `01_learning/10_system_control_power_and_terminal_15.md` | draft |
-| 11 | [Shutdown and after-run](01_learning/11_shutdown_and_after_run.md) · [practice](04_practice/11_shutdown_and_after_run.toml) | `01_learning/11_shutdown_and_after_run.md` | draft |
-| 12 | [Trap logging](01_learning/12_trap_logging.md) · [practice](04_practice/12_trap_logging.toml) | `01_learning/12_trap_logging.md` | draft |
+| 01 | [Reset vector to boot control](01_learning/01_reset_vector_to_boot_control.md) · [practice](04_practice/01_reset_vector_to_boot_control.toml) | `01_learning/01_reset_vector_to_boot_control.md` | reviewed |
+| 02 | [Boot control blocks](01_learning/02_boot_control_blocks.md) · [practice](04_practice/02_boot_control_blocks.toml) | `01_learning/02_boot_control_blocks.md` | reviewed |
+| 03 | [Jump table and per-core entry](01_learning/03_jump_table_and_per_core_entry.md) · [practice](04_practice/03_jump_table_and_per_core_entry.toml) | `01_learning/03_jump_table_and_per_core_entry.md` | reviewed |
+| 04 | [RAM initialisation](01_learning/04_ram_initialisation.md) · [practice](04_practice/04_ram_initialisation.toml) | `01_learning/04_ram_initialisation.md` | reviewed |
+| 05 | [Reset reasons](01_learning/05_reset_reasons.md) · [practice](04_practice/05_reset_reasons.toml) | `01_learning/05_reset_reasons.md` | reviewed |
+| 06 | [Early self-tests](01_learning/06_early_self_tests.md) · [practice](04_practice/06_early_self_tests.toml) | `01_learning/06_early_self_tests.md` | reviewed |
+| 07 | [State manager init lists](01_learning/07_state_manager_init_lists.md) · [practice](04_practice/07_state_manager_init_lists.toml) | `01_learning/07_state_manager_init_lists.md` | reviewed |
+| 08 | [Starting the OS](01_learning/08_starting_the_os.md) · [practice](04_practice/08_starting_the_os.toml) | `01_learning/08_starting_the_os.md` | reviewed |
+| 09 | [Startup two and mode manager](01_learning/09_startup_two_and_mode_manager.md) · [practice](04_practice/09_startup_two_and_mode_manager.toml) | `01_learning/09_startup_two_and_mode_manager.md` | reviewed |
+| 10 | [System control, power and terminal 15](01_learning/10_system_control_power_and_terminal_15.md) · [practice](04_practice/10_system_control_power_and_terminal_15.toml) | `01_learning/10_system_control_power_and_terminal_15.md` | reviewed |
+| 11 | [Shutdown and after-run](01_learning/11_shutdown_and_after_run.md) · [practice](04_practice/11_shutdown_and_after_run.toml) | `01_learning/11_shutdown_and_after_run.md` | reviewed |
+| 12 | [Trap logging](01_learning/12_trap_logging.md) · [practice](04_practice/12_trap_logging.toml) | `01_learning/12_trap_logging.md` | reviewed |
 
 ## In the Reference Package
 - Per-core entry functions `rba_Main_Core0` … `rba_Main_Core5` (configured in `Conf/BswLib/rba_Main`) initialise RAM, reset handling and the MPU, run self-tests and call `EcuM_Init`.

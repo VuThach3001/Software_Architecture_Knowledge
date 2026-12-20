@@ -3,7 +3,7 @@ note = "ecu-compiler-and-linker-n-03-compile-groups-and-flag-authorisation"
 [[item]]
 id = "ecu-compiler-and-linker-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What separates the OS-extension compile group from the main C group in the reference package?"
 options = ["The timing-tool switch, which adds one macro", "A different optimisation level for the OS", "A different compiler version for the OS", "Assembly instead of C compilation"]
@@ -13,7 +13,7 @@ explanation = "`--gliwa_t1 y` adds one macro to the command; all other flags are
 [[item]]
 id = "ecu-compiler-and-linker-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A project adds a flag that is not on the authorisation list. What happens in this build?"
 options = ["A warning in the group log, and the compile goes on", "The build stops before the compile stage begins", "The flag is silently dropped from the command", "The flag is used only for the assembly group"]
@@ -23,7 +23,7 @@ explanation = "The check is advisory: every unlisted add flag gives a `not found
 [[item]]
 id = "ecu-compiler-and-linker-q-0019"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which build parameter adds flags to the absolute link?"
 options = ["`LINKER_ABS_ADD_FLAGS`", "`LINKER_INV_ABS_ADD_FLAGS`", "`COMPILER_ADD_FLAGS`", "`LINKER_REL_ADD_FLAGS`"]
@@ -33,7 +33,7 @@ explanation = "`LINKER_INV_ABS_…` is for preprocessing the locate inventory; `
 [[item]]
 id = "ecu-compiler-and-linker-q-0020"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The authorisation list has 21 device types with six tasks each. How many task entries is that?"
 answer = 126
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-compiler-and-linker-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does every link of the reference package print warnings about unauthorised flags, and what would make the check useful again?"
 model_answer = """
@@ -64,7 +64,7 @@ rubric = [
 [[item]]
 id = "ecu-compiler-and-linker-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The three compile groups and their sizes"
 back = "`_prj_s_compilegroup`: 1 assembly file (reset vectors). `_prj_c_compilegroup`: 6,551 C files. `_ebos_c_compilegroup`: 23 C files of the OS extensions."
@@ -72,7 +72,7 @@ back = "`_prj_s_compilegroup`: 1 assembly file (reset vectors). `_prj_c_compileg
 [[item]]
 id = "ecu-compiler-and-linker-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Files one compile group leaves under `_gen/swb/filegroup/compiler/`"
 back = "`src_lists/<g>.lst`, `opt/<g>.opt` (generic options), `mak/<g>_tool_cmd.mak` (real command), `obj_lists/<g>_o.lst`, `state/<g>_state.txt` (OK); plus a group log under `_log`."
@@ -80,7 +80,7 @@ back = "`src_lists/<g>.lst`, `opt/<g>.opt` (generic options), `mak/<g>_tool_cmd.
 [[item]]
 id = "ecu-compiler-and-linker-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "CMake and Bazel counterparts of a compile group with extra flags"
 back = "CMake: a target with `target_compile_options`. Bazel: a `cc_library` with `copts`; toolchain features can restrict or remove flags."

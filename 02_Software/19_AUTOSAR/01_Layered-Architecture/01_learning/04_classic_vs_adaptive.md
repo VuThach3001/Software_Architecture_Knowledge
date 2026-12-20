@@ -11,7 +11,7 @@ sources:
     - { package: EbOs, path: "EbOs/Os" }
     - { package: configuration_output, path: "_out", symbols: [Xcp_Cfg.h, XcpOnEth_Cfg.h] }
     - { package: vBSW, path: "vBSW" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

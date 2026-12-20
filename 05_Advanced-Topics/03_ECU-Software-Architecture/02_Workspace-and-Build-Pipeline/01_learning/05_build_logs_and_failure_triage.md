@@ -13,7 +13,7 @@ sources:
     - { package: logs, path: "_log/swb/module/build/CompilerSuite.ulf" }
     - { package: logs, path: "_log/swb/filegroup/compiler/src_files" }
     - { package: logs, path: "_log/problems_bak.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

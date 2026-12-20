@@ -3,7 +3,7 @@ note = "ar-ecu-configuration-n-01-parameter-definition-and-values"
 [[item]]
 id = "ar-ecu-configuration-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which value element is the setting of an `EcucEnumerationParamDef` stored?"
 options = ["ECUC-NUMERICAL-PARAM-VALUE", "ECUC-TEXTUAL-PARAM-VALUE", "ECUC-REFERENCE-VALUE", "ECUC-ADD-INFO-PARAM-VALUE"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.4.4.1" }
 [[item]]
 id = "ar-ecu-configuration-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which kind of parameter value can carry different values in different variants?"
 options = ["A textual value such as an enumeration", "A function-name value", "A numerical value such as an integer", "None: values never vary"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.4.4.2" }
 [[item]]
 id = "ar-ecu-configuration-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A parameter definition carries `origin = AUTOSAR_ECUC`. What does that tell you?"
 options = ["The value was set by AUTOSAR", "It is a published-information parameter", "It may only be changed at pre-compile time", "It is defined by the AUTOSAR standard"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.4.3.1" }
 [[item]]
 id = "ar-ecu-configuration-q-0004"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many enumeration parameter definitions do the reference package's module definitions declare (to the nearest hundred)?"
 answer = 3100
@@ -46,7 +46,7 @@ tolerance = 0.02
 [[item]]
 id = "ar-ecu-configuration-q-0005"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain symbolic name values: why they exist and how a number set in one module reaches C code in another."
 model_answer = """
@@ -66,7 +66,7 @@ rubric = [
 [[item]]
 id = "ar-ecu-configuration-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The four configuration classes a parameter definition can name"
 back = "PreCompile, Link, PostBuild — plus PublishedInformation for facts fixed before compilation; given per supported configuration variant (2.3.4.3.2)."
@@ -74,7 +74,7 @@ back = "PreCompile, Link, PostBuild — plus PublishedInformation for facts fixe
 [[item]]
 id = "ar-ecu-configuration-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Scope of a configuration element: local versus ECU"
 back = "local: only the defining module uses it. ECU: it may be shared with (depended on by) other modules (EcucScopeEnum, 2.3.4.2)."
@@ -82,7 +82,7 @@ back = "local: only the defining module uses it. ECU: it may be shared with (dep
 [[item]]
 id = "ar-ecu-configuration-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Derived parameter versus validation condition"
 back = "Derived parameter: its value is calculated by a formula from other values or templates. Validation condition: a formula over other values that must be true for the configuration to be valid (2.3.7, 2.3.9)."

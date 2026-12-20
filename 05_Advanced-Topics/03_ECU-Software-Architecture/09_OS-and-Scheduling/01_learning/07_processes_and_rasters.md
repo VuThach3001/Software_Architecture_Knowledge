@@ -11,7 +11,7 @@ sources:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OS_Drv_Timetable, OsScheduleTableExpiryPoint] }
     - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
     - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c", symbols: [rba_OsShell_ActivateLongPeriodTasks] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

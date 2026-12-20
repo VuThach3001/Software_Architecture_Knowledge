@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-02-cluster-package-module-group-function-hie
 [[item]]
 id = "ecu-architecture-overview-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which level of the hierarchy is not part of `ProjectComponents.json`?"
 options = ["Cluster", "Package", "Module", "Function component"]
@@ -13,7 +13,7 @@ explanation = "Clusters are the knowledge base's grouping of packages into 21 do
 [[item]]
 id = "ecu-architecture-overview-q-0011"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the smallest versioned unit that also has its own folder on disk?"
 options = ["Package (`BC`), the root folder", "Module (`MC`), a sub-domain", "Group (`GC`), an optional level", "Function component (`FC`)"]
@@ -23,7 +23,7 @@ explanation = "Each function component has a version in the component list and o
 [[item]]
 id = "ecu-architecture-overview-q-0012"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the class `FC-ARB` mark?"
 options = ["An application function with a software-component description", "A function component that is an AUTOSAR basic-software module", "A customer-specific copy of a function", "A tool configuration entry"]
@@ -33,7 +33,7 @@ explanation = "`FC-ARB` entries are BSW modules such as `NvM`, `BswM` or `rba_Me
 [[item]]
 id = "ecu-architecture-overview-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the module header `airmon.h` of module `AirMon` in package `AirMod` live on disk?"
 options = ["`AirMod/AirMon/airmon.h`", "`AirMod/__AirMon/airmon.h`", "`Conf/AirMod/airmon.h`", "`_out/airmon.h`"]
@@ -43,7 +43,7 @@ explanation = "Modules have no folder; the files of their shared container (`SC`
 [[item]]
 id = "ecu-architecture-overview-q-0014"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The component list has 1,316 plain `FC` entries and 391 `FC-ARB` entries. What share of these two together are BSW modules, in percent?"
 answer = 22.9
@@ -53,7 +53,7 @@ tolerance = 0.03
 [[item]]
 id = "ecu-architecture-overview-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Class codes of the component list, top to bottom"
 back = "Project root → `BC` package (also `BX`, `CC`, `CEL`, `BC_MO`, `GENC`, `IC`, `AC`) → `MC` module → `GC` group → `FC` function component (variants `FC-ARB`, `FC-ARA`, `-B`/`-P`) → typed artifacts; `SC` = shared container at package, module or group level."
@@ -61,7 +61,7 @@ back = "Project root → `BC` package (also `BX`, `CC`, `CEL`, `BC_MO`, `GENC`, 
 [[item]]
 id = "ecu-architecture-overview-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How the hierarchy maps to folders"
 back = "Package = folder at the workspace root; function component = folder inside it; modules and groups are flattened away; their shared files go to `__<Name>/` folders (261 of them)."
@@ -69,7 +69,7 @@ back = "Package = folder at the workspace root; function component = folder insi
 [[item]]
 id = "ecu-architecture-overview-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "AUTOSAR's own nesting of basic software"
 back = "Layer → functional group (e.g. Memory Services) → module (e.g. NvM); several modules delivered together form a BSW cluster (TPS_BSWModuleDescriptionTemplate 3.1)."
@@ -77,7 +77,7 @@ back = "Layer → functional group (e.g. Memory Services) → module (e.g. NvM);
 [[item]]
 id = "ecu-architecture-overview-q-0018"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The component list and the folder tree describe the same package at different depths. Explain the difference and when you rely on each."
 model_answer = """

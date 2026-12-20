@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-07-anatomy-of-an-application-component"
 [[item]]
 id = "ecu-architecture-overview-q-0051"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which generated header does the C code of an AUTOSAR software component include to call the RTE API?"
 options = ["`SchM_<Mip>.h`", "`Rte_<swc>.h`", "`<Mip>_Cfg.h`", "`Os.h`"]
@@ -13,7 +13,7 @@ explanation = "The application header file `Rte_<swc>.h` is generated per compon
 [[item]]
 id = "ecu-architecture-overview-q-0052"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is it decided that `EGRClgLP_Mon_Proc` runs in `OS_0Q1_100ms_Task`?"
 options = ["In `egrclglp_mon.c`", "In `egrclglp_mon_pavast.xml`", "In `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`", "In `Conf/EbOs/Os/Os_EcucValues.arxml`"]
@@ -23,7 +23,7 @@ explanation = "The schedule configuration lists processes per task body; the sch
 [[item]]
 id = "ecu-architecture-overview-q-0053"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does a legacy function component read data produced by another component?"
 options = ["Through `Rte_Read` calls on its ports", "Through global messages declared in `_msg.h`", "Through `NvM_ReadBlock` on a shared block", "Through a client-server port of the RTE"]
@@ -33,7 +33,7 @@ explanation = "Legacy components exchange global messages; the data stage (`data
 [[item]]
 id = "ecu-architecture-overview-q-0054"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The application clusters hold about 710 parameter-and-variable descriptions and 23 SWCDs. About what percentage of application components are AUTOSAR-style?"
 answer = 3.1
@@ -43,7 +43,7 @@ tolerance = 0.1
 [[item]]
 id = "ecu-architecture-overview-q-0055"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Files of the legacy function component `EGRClgLP_Mon`"
 back = "`egrclglp_mon.c` (processes `_Proc_Ini`, `_Proc`, `_DSMClear_Proc`), `_pub.h`, `_inf.h`, `_prot.h`, `_priv.h`, `egrclglp.h`, `_pavast.xml` (variables, calibration parameters, imports and exports), `_confdata.xml`."
@@ -51,7 +51,7 @@ back = "`egrclglp_mon.c` (processes `_Proc_Ini`, `_Proc`, `_DSMClear_Proc`), `_p
 [[item]]
 id = "ecu-architecture-overview-q-0056"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Files of the AUTOSAR-style component `esc_stack`"
 back = "`esc_stack.c` (runnables), `esc_stack_SWCD.arxml` (type, 19 runnables, ports, events), `esc_stack_EOC.arxml` (execution order), plus generated `Rte_esc_stack.h` and `Rte_esc_stack_Type.h`."
@@ -59,7 +59,7 @@ back = "`esc_stack.c` (runnables), `esc_stack_SWCD.arxml` (type, 19 runnables, p
 [[item]]
 id = "ecu-architecture-overview-q-0057"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Parts of an AUTOSAR software component (SWC template)"
 back = "Component type with ports (3.2) · internal behaviour with runnable entities (7.2) started by RTE events (7.3) · implementation linking to code (8)."
@@ -67,7 +67,7 @@ back = "Component type with ports (3.2) · internal behaviour with runnable enti
 [[item]]
 id = "ecu-architecture-overview-q-0058"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Compare a legacy process with an AUTOSAR runnable: how each is scheduled, how it exchanges data and where it is described."
 model_answer = """

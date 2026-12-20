@@ -9,7 +9,7 @@ sources:
   code:
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl" }
     - { package: EbOs, path: "EbOs/Os/Os_SetupOSTool.bat" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

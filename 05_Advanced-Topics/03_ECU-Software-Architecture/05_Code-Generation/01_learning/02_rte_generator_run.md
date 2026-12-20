@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: [Rte.c, Rte_Lib.c, "OS_<task>.c"] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rtegen", symbols: [Rte_Type.h, Rte_Hook.h, Rte_Cfg.h] }
     - { package: logs, path: "_log/swb/module/rtegen/rtegen.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

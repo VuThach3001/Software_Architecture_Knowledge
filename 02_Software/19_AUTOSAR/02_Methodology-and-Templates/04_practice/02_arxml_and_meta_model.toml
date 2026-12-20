@@ -3,7 +3,7 @@ note = "ar-methodology-and-templates-n-02-arxml-and-meta-model"
 [[item]]
 id = "ar-methodology-and-templates-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "On which meta level is the CanIf configuration of one particular ECU?"
 options = ["M0", "M1", "M2", "M3"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:TPS_GenericStructureTemplate", section = "2.2" }
 [[item]]
 id = "ar-methodology-and-templates-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which XML name does the production rule give the UML class `EcucNumericalParamValue`?"
 options = ["`EcucNumericalParamValue`", "`ECUC_NUMERICAL_PARAM_VALUE`", "`ecuc-numerical-param-value`", "`ECUC-NUMERICAL-PARAM-VALUE`"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:TPS_XMLSchemaProductionRules", section = "3.6" }
 [[item]]
 id = "ar-methodology-and-templates-q-0011"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does the schema make nearly every ARXML element optional?"
 options = ["To keep the XSD file small", "So incomplete descriptions can be exchanged", "Because XML cannot express required elements", "So that variants can be bound post-build"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:TPS_XMLSchemaProductionRules", section = "3.9" }
 [[item]]
 id = "ar-methodology-and-templates-q-0012"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many different AUTOSAR schema files are declared by the reference package's ARXML files (outside generated folders)?"
 answer = 19
@@ -46,7 +46,7 @@ abs_tolerance = 0
 [[item]]
 id = "ar-methodology-and-templates-q-0013"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain how one ARXML element refers to another, and what happens when a package is renamed."
 model_answer = """
@@ -65,7 +65,7 @@ rubric = [
 [[item]]
 id = "ar-methodology-and-templates-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "atpSplitable"
 back = "Stereotype on a meta-model relation: its content may be spread over several ARXML files, which tools merge virtually into one model (GST 2.3, TPS_GST_00027)."
@@ -73,7 +73,7 @@ back = "Stereotype on a meta-model relation: its content may be spread over seve
 [[item]]
 id = "ar-methodology-and-templates-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the namespace http://autosar.org/schema/r4.0 tell you?"
 back = "Only the major.minor of the schema line: all 4.x and Ryy-mm releases share it. The exact release is in the schema file name, e.g. AUTOSAR_4-2-2.xsd or AUTOSAR_00048.xsd (R19-11)."
@@ -81,7 +81,7 @@ back = "Only the major.minor of the schema line: all 4.x and Ryy-mm releases sha
 [[item]]
 id = "ar-methodology-and-templates-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The four meta levels M0–M3"
 back = "M0: the running ECU. M1: your models (ARXML). M2: the AUTOSAR meta-model (vocabulary). M3: UML with the AUTOSAR template profile."

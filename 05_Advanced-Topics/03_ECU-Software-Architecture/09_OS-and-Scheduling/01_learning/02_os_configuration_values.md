@@ -9,7 +9,7 @@ sources:
   code:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsIsr, OsApplication, OsScheduleTable] }
     - { package: EbOs, path: "EbOs/Os/Os_EcucParamDef_confrules.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

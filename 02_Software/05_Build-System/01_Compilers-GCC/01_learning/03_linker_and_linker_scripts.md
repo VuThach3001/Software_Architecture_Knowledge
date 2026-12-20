@@ -10,7 +10,7 @@ sources:
   code:
     - { package: Conf, path: "Conf/BswLib/rba_MemLay" }
     - { package: generated_intermediates, path: "_gen/swb/module/build" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "ecu-description-formats-n-05-a2l"
 [[item]]
 id = "ecu-description-formats-q-0033"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the AUTOSAR RTE generator write instead of an A2L file?"
 options = ["McSupportData, an intermediate description", "A2L parts in ASAM MCD-2 MC format", "A calibration hex file per component", "An XCP slave configuration"]
@@ -13,7 +13,7 @@ explanation = "SWS_RTE 4.2.9.4: the A2L is outside AUTOSAR's focus; McSupportDat
 [[item]]
 id = "ecu-description-formats-q-0034"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which A2L block says how the bytes of a calibration parameter lie in memory?"
 options = ["`RECORD_LAYOUT`", "`COMPU_METHOD`", "`MEMORY_SEGMENT`", "`AXIS_PTS`"]
@@ -23,7 +23,7 @@ explanation = "The record layout gives position and data type of values and axis
 [[item]]
 id = "ecu-description-formats-q-0035"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which action computes the addresses that go into the A2L?"
 options = ["`asap2.adc.greenhills`", "`data.msra2lgen`", "`asap2.a2lext2`", "`exectarget.icecdp`"]
@@ -33,7 +33,7 @@ explanation = "It reads the ELF after the link and writes every symbol's address
 [[item]]
 id = "ecu-description-formats-q-0036"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A `COMPU_METHOD` is `RAT_FUNC` with `COEFFS 0 100 0 0 0 1`. The raw value read is 2500. What physical value does the tool show?"
 answer = 25
@@ -43,7 +43,7 @@ tolerance = 0.001
 [[item]]
 id = "ecu-description-formats-q-0037"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe how the delivered A2L of the reference package is assembled, from the descriptions to `_bin/swb`."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["MSR parts from the data stage", "AUTOSAR part from McSupportData", "A
 [[item]]
 id = "ecu-description-formats-q-0038"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The delivered A2L in numbers"
 back = "ASAP2 1.60, ~95 MB: 113,534 characteristics, 78,944 measurements, 37,656 axis descriptions, 6,780 compu methods, 212 record layouts, 73 memory segments, 41,569 `IF_DATA`."
@@ -67,7 +67,7 @@ back = "ASAP2 1.60, ~95 MB: 113,534 characteristics, 78,944 measurements, 37,656
 [[item]]
 id = "ecu-description-formats-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The four A2L files in `_bin/swb`"
 back = "`<project>.a2l` (delivered), `_internal.a2l` (nothing hidden, 118,262 characteristics), `_no_ehooks.a2l` (output of `a2lext2`, input of the ehooks step), `_internal_org.a2l` (intermediate of the merge, before the snippets)."
@@ -75,7 +75,7 @@ back = "`<project>.a2l` (delivered), `_internal.a2l` (nothing hidden, 118,262 ch
 [[item]]
 id = "ecu-description-formats-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`IF_DATA` and `.aml`"
 back = "`IF_DATA` blocks carry tool- or interface-specific data (XCP, emulator probe, bypass); an A2ML (`.aml`) definition types them. In the package: `TOOLCONF/AGI/ASAP_XCP`, `ASAP_ETK`, `ASAP_BYPASS`, `ASAP_SVBB`."

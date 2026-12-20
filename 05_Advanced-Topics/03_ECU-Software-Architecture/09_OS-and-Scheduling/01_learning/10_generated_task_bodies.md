@@ -10,7 +10,7 @@ sources:
   code:
     - { package: Rte, path: "_gen/swb/filegroup/src_files/rtegen", symbols: [OS_1Q1_2ms_Task, Rte_Task_Dispatch, Rte_Task_Terminate] }
     - { package: EbOs, path: "_out/rba_OsArSchedExtn_Cfg.c", symbols: [OS_1Q1_2ms_Task_TaskEndHook] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

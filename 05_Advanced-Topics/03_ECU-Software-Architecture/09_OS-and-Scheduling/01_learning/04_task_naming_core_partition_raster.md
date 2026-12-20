@@ -9,7 +9,7 @@ sources:
   code:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsIsr, OsApplication] }
     - { package: Conf, path: "Conf/EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_EcucValues.arxml", symbols: [rba_OsArSchedExtn_OsTaskMapping] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

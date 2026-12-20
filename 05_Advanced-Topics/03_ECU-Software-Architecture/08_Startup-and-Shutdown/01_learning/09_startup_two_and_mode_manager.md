@@ -11,7 +11,7 @@ sources:
     - { package: ESM, path: "ESM/EcuM/EcuM_Startup.c", symbols: [EcuM_StartupTwo] }
     - { package: BSMM, path: "BSMM/BswM", symbols: [BswM_Init, BswM_MainFunction] }
     - { package: Conf, path: "Conf/SWAdp/swadp.c", symbols: [Rte_Start_Proc] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

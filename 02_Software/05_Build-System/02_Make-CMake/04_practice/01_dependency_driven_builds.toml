@@ -3,7 +3,7 @@ note = "make-cmake-n-01-dependency-driven-builds"
 [[item]]
 id = "make-cmake-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When does Make run the recipe of a target whose prerequisites are all up to date?"
 options = ["When the target is missing or older than a prerequisite", "Every time, unless the target is marked `.PHONY`", "Only when the recipe text itself has changed", "Only when `make -B` or `clean` is given"]
@@ -13,7 +13,7 @@ explanation = "Make compares modification times: a missing target, or one older 
 [[item]]
 id = "make-cmake-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What do the GCC flags `-MMD -MP` add to a build?"
 options = ["A Make fragment per object listing the headers it read", "One precompiled header shared by all units", "A map file with the address of every symbol", "A list of unused headers to remove"]
@@ -23,7 +23,7 @@ explanation = "The compiler writes a `.d` file with one rule per object (source 
 [[item]]
 id = "make-cmake-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is an output folder usually an order-only prerequisite (after `|`)?"
 options = ["It must exist first, but its newer time stamp must not force rebuilds", "Order-only prerequisites are built in parallel with the target", "Folders cannot be targets of a normal rule in Make", "It makes Make delete the folder after the build"]
@@ -33,7 +33,7 @@ explanation = "A folder's time stamp changes whenever a file is added to it; as 
 [[item]]
 id = "make-cmake-q-0004"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "In the reference package, 4,965 of 6,577 dependency files list `NvM_Cfg.h`. What share of all units would a time-stamp build recompile after that header is rewritten (percent, rounded)?"
 answer = 75
@@ -44,7 +44,7 @@ explanation = "4,965 / 6,577 ≈ 0.755, about 75 %."
 [[item]]
 id = "make-cmake-q-0005"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why a hand-written rule `main.o: main.c` makes a build incorrect, and how compiler-generated dependency files fix it."
 model_answer = """
@@ -64,7 +64,7 @@ rubric = [
 [[item]]
 id = "make-cmake-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "CMake vs Ninja: who does what?"
 back = "CMake configures (reads CMakeLists and the toolchain file) and generates a build system; Ninja (or Make) executes it: compares time stamps, reads compiler dependency output, keeps a command log, runs in parallel."
@@ -72,7 +72,7 @@ back = "CMake configures (reads CMakeLists and the toolchain file) and generates
 [[item]]
 id = "make-cmake-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is recursive make considered harmful?"
 back = "Each sub-make sees only part of the graph, so edges across directories are lost: too little is rebuilt (stale results) or too much (to be safe), and parallelism is limited."
@@ -80,7 +80,7 @@ back = "Each sub-make sees only part of the graph, so edges across directories a
 [[item]]
 id = "make-cmake-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the reference package keep its per-object dependency information?"
 back = "`_gen/swb/filegroup/depends/<unit>_depend.mak`: one Make-format rule per object (6,577 files), listing the source and every header by its path in the per-stage include folders."
@@ -88,7 +88,7 @@ back = "`_gen/swb/filegroup/depends/<unit>_depend.mak`: one Make-format rule per
 [[item]]
 id = "make-cmake-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Which build tool decides that a target is out of date by comparing content hashes rather than time stamps?"
 options = ["Bazel", "GNU Make", "Ninja", "CMake"]

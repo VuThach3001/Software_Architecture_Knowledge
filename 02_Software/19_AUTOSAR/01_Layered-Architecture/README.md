@@ -38,10 +38,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Why AUTOSAR exists](01_learning/01_why_autosar.md) · [practice](04_practice/01_why_autosar.toml) | `01_learning/01_why_autosar.md` | draft |
-| 02 | [Layers and module groups](01_learning/02_layers_and_module_groups.md) · [practice](04_practice/02_layers_and_module_groups.toml) | `01_learning/02_layers_and_module_groups.md` | draft |
-| 03 | [Standardized versus abstract interfaces](01_learning/03_standardized_vs_abstract_interfaces.md) · [practice](04_practice/03_standardized_vs_abstract_interfaces.toml) | `01_learning/03_standardized_vs_abstract_interfaces.md` | draft |
-| 04 | [Classic versus Adaptive Platform](01_learning/04_classic_vs_adaptive.md) · [practice](04_practice/04_classic_vs_adaptive.toml) | `01_learning/04_classic_vs_adaptive.md` | draft |
+| 01 | [Why AUTOSAR exists](01_learning/01_why_autosar.md) · [practice](04_practice/01_why_autosar.toml) | `01_learning/01_why_autosar.md` | reviewed |
+| 02 | [Layers and module groups](01_learning/02_layers_and_module_groups.md) · [practice](04_practice/02_layers_and_module_groups.toml) | `01_learning/02_layers_and_module_groups.md` | reviewed |
+| 03 | [Standardized versus abstract interfaces](01_learning/03_standardized_vs_abstract_interfaces.md) · [practice](04_practice/03_standardized_vs_abstract_interfaces.toml) | `01_learning/03_standardized_vs_abstract_interfaces.md` | reviewed |
+| 04 | [Classic versus Adaptive Platform](01_learning/04_classic_vs_adaptive.md) · [practice](04_practice/04_classic_vs_adaptive.toml) | `01_learning/04_classic_vs_adaptive.md` | reviewed |
 
 ## Map
 ```mermaid

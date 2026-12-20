@@ -11,7 +11,7 @@ sources:
     - { package: binaries, path: "_bin/swb/filegroup" }
     - { package: logs, path: "_log/swb/performanceLog.txt" }
     - { package: TOOLCONF, path: "TOOLCONF/MakeWare/swbuild_config.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

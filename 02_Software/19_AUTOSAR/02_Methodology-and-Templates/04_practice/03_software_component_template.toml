@@ -3,7 +3,7 @@ note = "ar-methodology-and-templates-n-03-software-component-template"
 [[item]]
 id = "ar-methodology-and-templates-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which component type cannot aggregate an internal behaviour?"
 options = ["ParameterSwComponentType", "ServiceSwComponentType", "SensorActuatorSwComponentType", "ComplexDeviceDriverSwComponentType"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:TPS_SoftwareComponentTemplate", section = "3.2.3" }
 [[item]]
 id = "ar-methodology-and-templates-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A composition shows the same door-controller type four times. What does the composition actually contain?"
 options = ["Four copies of the component type", "Four implementations of one behaviour", "Four prototypes typed by one component type", "One type with a multiplicity of four"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:TPS_SoftwareComponentTemplate", section = "3.3" }
 [[item]]
 id = "ar-methodology-and-templates-q-0019"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which level of the template says which RTE event starts which runnable?"
 options = ["The VFB level (component type)", "The internal behaviour", "The implementation", "The data type mapping set"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:TPS_SoftwareComponentTemplate", section = "7.2" }
 [[item]]
 id = "ar-methodology-and-templates-q-0020"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many assembly connectors does the reference package's ARXML declare (rounded to the nearest hundred)?"
 answer = 700
@@ -46,7 +46,7 @@ tolerance = 0.05
 [[item]]
 id = "ar-methodology-and-templates-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does the template separate application data types from implementation data types, and what joins them?"
 model_answer = """
@@ -65,7 +65,7 @@ rubric = [
 [[item]]
 id = "ar-methodology-and-templates-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Assembly versus delegation connector"
 back = "Assembly: joins a P-port and an R-port of two prototypes inside one composition. Delegation: forwards an inner prototype's port to the enclosing composition's outer port."
@@ -73,7 +73,7 @@ back = "Assembly: joins a P-port and an R-port of two prototypes inside one comp
 [[item]]
 id = "ar-methodology-and-templates-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does ComM have an `_SWCD.arxml` as well as a BSW module description?"
 back = "BSW modules that offer AUTOSAR interfaces to applications need an atomic component type and internal behaviour so the RTE can be generated (BSWMDT 3.4, TPS_BSWMDT_04000). In the reference package `ComM_SWCD.arxml` delivers the interfaces and types; the service component type is generated per ECU into `_out/ComM_Cfg_SWCD.arxml`."
@@ -81,7 +81,7 @@ back = "BSW modules that offer AUTOSAR interfaces to applications need an atomic
 [[item]]
 id = "ar-methodology-and-templates-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The six port interface kinds"
 back = "Sender-receiver, client-server, trigger, mode switch, parameter and NV data."

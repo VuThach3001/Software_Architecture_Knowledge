@@ -47,14 +47,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [ARXML kinds in the package](01_learning/01_arxml_kinds_in_the_package.md) · [practice](04_practice/01_arxml_kinds_in_the_package.toml) | `01_learning/01_arxml_kinds_in_the_package.md` | draft |
-| 02 | [Parameter variable description](01_learning/02_parameter_variable_description.md) · [practice](04_practice/02_parameter_variable_description.toml) | `01_learning/02_parameter_variable_description.md` | draft |
-| 03 | [Component config data and labels](01_learning/03_component_config_data_and_labels.md) · [practice](04_practice/03_component_config_data_and_labels.toml) | `01_learning/03_component_config_data_and_labels.md` | draft |
-| 04 | [System constants and conditions](01_learning/04_system_constants_and_conditions.md) · [practice](04_practice/04_system_constants_and_conditions.toml) | `01_learning/04_system_constants_and_conditions.md` | draft |
-| 05 | [A2L](01_learning/05_a2l.md) · [practice](04_practice/05_a2l.toml) | `01_learning/05_a2l.md` | draft |
-| 06 | [Memory layout inventory](01_learning/06_memory_layout_inventory.md) · [practice](04_practice/06_memory_layout_inventory.toml) | `01_learning/06_memory_layout_inventory.md` | draft |
-| 07 | [Templates and module metadata](01_learning/07_templates_and_module_metadata.md) · [practice](04_practice/07_templates_and_module_metadata.toml) | `01_learning/07_templates_and_module_metadata.md` | draft |
-| 08 | [Address and value exchange files](01_learning/08_address_and_value_exchange_files.md) · [practice](04_practice/08_address_and_value_exchange_files.toml) | `01_learning/08_address_and_value_exchange_files.md` | draft |
+| 01 | [ARXML kinds in the package](01_learning/01_arxml_kinds_in_the_package.md) · [practice](04_practice/01_arxml_kinds_in_the_package.toml) | `01_learning/01_arxml_kinds_in_the_package.md` | reviewed |
+| 02 | [Parameter variable description](01_learning/02_parameter_variable_description.md) · [practice](04_practice/02_parameter_variable_description.toml) | `01_learning/02_parameter_variable_description.md` | reviewed |
+| 03 | [Component config data and labels](01_learning/03_component_config_data_and_labels.md) · [practice](04_practice/03_component_config_data_and_labels.toml) | `01_learning/03_component_config_data_and_labels.md` | reviewed |
+| 04 | [System constants and conditions](01_learning/04_system_constants_and_conditions.md) · [practice](04_practice/04_system_constants_and_conditions.toml) | `01_learning/04_system_constants_and_conditions.md` | reviewed |
+| 05 | [A2L](01_learning/05_a2l.md) · [practice](04_practice/05_a2l.toml) | `01_learning/05_a2l.md` | reviewed |
+| 06 | [Memory layout inventory](01_learning/06_memory_layout_inventory.md) · [practice](04_practice/06_memory_layout_inventory.toml) | `01_learning/06_memory_layout_inventory.md` | reviewed |
+| 07 | [Templates and module metadata](01_learning/07_templates_and_module_metadata.md) · [practice](04_practice/07_templates_and_module_metadata.toml) | `01_learning/07_templates_and_module_metadata.md` | reviewed |
+| 08 | [Address and value exchange files](01_learning/08_address_and_value_exchange_files.md) · [practice](04_practice/08_address_and_value_exchange_files.toml) | `01_learning/08_address_and_value_exchange_files.md` | reviewed |
 
 ## In the Reference Package
 - ARXML: 1,618 files outside `_gen`/`_log` (1,203 in packages, 413 in `_out`, 2 in `_fwd`); in the packages 369 files hold parameter definitions, 419 values, 98 BSW module descriptions, 74 build-action manifests, 45 execution-order constraints; ECU extract `Conf/__CONFIG/config_ecu_extr.arxml`.

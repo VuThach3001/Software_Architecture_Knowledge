@@ -11,7 +11,7 @@ sources:
     - { package: Mem, path: "Mem/NvM/NvM_BAMF.arxml" }
     - { package: ComServices, path: "ComServices/ComM/ComM.bamf" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

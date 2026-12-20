@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-10-naming-and-prefixes"
 [[item]]
 id = "ecu-architecture-overview-q-0076"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How is the AUTOSAR module implementation prefix `<Mip>` formed when a vendor API infix is defined?"
 options = ["`<Ma>`", "`<Ma>_<vi>_<ai>`", "`<vi>_<Ma>`", "`<Ma>_<Ie>`"]
@@ -13,7 +13,7 @@ explanation = "SWS_BSW_00102: module abbreviation, vendor ID and vendor API infi
 [[item]]
 id = "ecu-architecture-overview-q-0077"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which package are all 31 `rbf_` module folders?"
 options = ["`Mem`", "`BswLib`", "`SftyHw`", "`Mcal`"]
@@ -23,7 +23,7 @@ explanation = "The `rbf_` prefix appears only on the hardware-safety function mo
 [[item]]
 id = "ecu-architecture-overview-q-0078"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the C file name of the legacy function component `EGRClgLP_Mon`?"
 options = ["`EGRClgLP_Mon.c`", "`egrclglp_mon.c`", "`EGRCLGLP_MON.c`", "`rba_EGRClgLP_Mon.c`"]
@@ -33,7 +33,7 @@ explanation = "Legacy application files are lower-case versions of the function 
 [[item]]
 id = "ecu-architecture-overview-q-0079"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Of 2,152 module- or function-level folders inside package folders, 156 start with `rba_`, 31 with `rbf_` and 1 with `rbm_`. How many carry one of the three vendor prefixes?"
 answer = 188
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-architecture-overview-q-0080"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Vendor prefixes in the basic software"
 back = "`rba_` supplier BSW modules and AUTOSAR add-ons (about 150 module folders, e.g. `rba_MemLib`, `rba_OsArSchedExtn`) · `rbf_` hardware-safety functions in `SftyHw` (31) · `rbm_` one module, `BswLib/rbm_RstExtn`."
@@ -51,7 +51,7 @@ back = "`rba_` supplier BSW modules and AUTOSAR add-ons (about 150 module folder
 [[item]]
 id = "ecu-architecture-overview-q-0081"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Role suffixes in application and device names"
 back = "`_Co` coordinator · `_Mon` monitoring · `_Corr` correction · `_Adpr` adapter · `_GlbDef`, `_Axispoints` shared data · `_DD` device driver and `_VD` virtual device in device encapsulation (to verify) · `_Proc`, `_Proc_Ini` processes."
@@ -59,7 +59,7 @@ back = "`_Co` coordinator · `_Mon` monitoring · `_Corr` correction · `_Adpr` 
 [[item]]
 id = "ecu-architecture-overview-q-0082"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "AUTOSAR naming rules for BSW identifiers (SWS_BSWGeneral 7.1.6)"
 back = "Macros, enumeration literals and status values `<MIP>_<SN>` in capitals; error values `<MIP>_E_<EN>`; files `<Mip>[_<Ie>].*`, case-sensitive, no two names differing only in case."
@@ -67,7 +67,7 @@ back = "Macros, enumeration literals and status values `<MIP>_<SN>` in capitals;
 [[item]]
 id = "ecu-architecture-overview-q-0083"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Decode `Mem/rba_MemLib/rba_MemLib_Cfg_SchM.h_tpl`: package, owner, module, role and what the project does with it."
 model_answer = """

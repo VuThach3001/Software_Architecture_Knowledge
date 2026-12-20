@@ -3,7 +3,7 @@ note = "ecu-workspace-and-build-pipeline-n-01-from-sources-to-a-flashable-image"
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which stage has the largest summed action time in a full build of the reference package?"
 options = ["Compile (about 6,600 C units to object files)", "RTE generation (RTE code, task files, MemMap headers)", "Data (descriptions validated, turned into code and A2L)", "Link (relocatable link, reference adaptation, hex)"]
@@ -13,7 +13,7 @@ explanation = "About 38 of the 77 minutes of summed action time go to the data s
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which stage is the OS kernel generated?"
 options = ["configure", "rtegen", "corepost", "build.compile"]
@@ -23,7 +23,7 @@ explanation = "The OS generator runs in `corepost`, after the RTE and data stage
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are configuration values passed from one module's generator to another's kept?"
 options = ["`_out`", "`_fwd`", "`_bin/swb`", "`_gen/swb/module/build`"]
@@ -33,7 +33,7 @@ explanation = "Forwarded values go to `_fwd`; `_out` holds the generated configu
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why the build generates the RTE before the OS and both before compilation."
 model_answer = """
@@ -53,7 +53,7 @@ rubric = [
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0005"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The data stage takes about 38 of the 77 minutes of summed action time. What percentage of the action time is that?"
 answer = 49
@@ -63,7 +63,7 @@ tolerance = 0.03
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The two phases of the reference package build"
 back = "1. BSW configuration process (definitions + values + build-action manifests → configuration code in `_out`; a record of the forwarded values in `_fwd`, which phase 2 does not read). 2. Software build (RTE, data, OS, compile, link, post-build → `_gen/swb`, `_bin/swb`)."
@@ -71,7 +71,7 @@ back = "1. BSW configuration process (definitions + values + build-action manife
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Build stages in order"
 back = "configure/coreproc → rtegen → data → corepost → compile → link → asap2 → exectarget → writeback."
@@ -79,7 +79,7 @@ back = "configure/coreproc → rtegen → data → corepost → compile → link
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Deliverables in `_bin/swb`"
 back = "ELF (with debug information), hex (flashing), A2L (calibration and measurement), an A2L without bypass hooks and two internal A2L variants, two Green Hills debugger files (`.dla`, `.dnm`)."
@@ -87,7 +87,7 @@ back = "ELF (with debug information), hex (flashing), A2L (calibration and measu
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0009"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Open-tool equivalents of the build chain"
 back = "CMake/Ninja for the sequence, Python/Jinja generators, GCC/LLVM compile and link, objcopy/srec_cat for hex and checksums, an open A2L library."

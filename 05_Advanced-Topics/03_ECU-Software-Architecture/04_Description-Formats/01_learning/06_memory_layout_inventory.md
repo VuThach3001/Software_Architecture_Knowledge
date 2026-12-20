@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_out/rba_MemLay_LinkerMacro_Cfg.h" }
     - { package: generated_intermediates, path: "_gen/swb/module/build" }
     - { package: Conf, path: "Conf/vBSW/vBSWconf/lnkcmd.inv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

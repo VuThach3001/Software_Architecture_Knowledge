@@ -10,7 +10,7 @@ sources:
   code:
     - { package: CUCEL, path: "CUCEL", symbols: [FUNC, P2VAR] }
     - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/CompileGroups" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

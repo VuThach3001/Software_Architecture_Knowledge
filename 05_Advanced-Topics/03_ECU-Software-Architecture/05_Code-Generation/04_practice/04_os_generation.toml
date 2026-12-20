@@ -3,7 +3,7 @@ note = "ecu-code-generation-n-04-os-generation"
 [[item]]
 id = "ecu-code-generation-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which RTE-stage file makes the OS generator depend on the RTE generator?"
 options = ["`osNeeds.arxml`", "`iocNeeds.arxml`", "`Rte_BSWMD.arxml`", "`rteconfgen_rteopts.txt`"]
@@ -13,7 +13,7 @@ explanation = "The OS generator turns the IOC channels listed in `iocNeeds.arxml
 [[item]]
 id = "ecu-code-generation-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many files of `src_files/corepost` appear in the two compile lists?"
 options = ["All 109", "Only the 7 assembler files", "None", "Only `Os_Cfg.c`"]
@@ -23,7 +23,7 @@ explanation = "The kernel is linked from its library; the generated sources are 
 [[item]]
 id = "ecu-code-generation-q-0027"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`includes/rtaos`"
 back = "A flat copy of the 4,744 package headers (same content as `includes/project`), made in `corepost.rtaos` so the OS tool sees one folder."
@@ -31,7 +31,7 @@ back = "A flat copy of the 4,744 package headers (same content as `includes/proj
 [[item]]
 id = "ecu-code-generation-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`Rte_McSupportData_updated.arxml`"
 back = "A copy of the RTE's MC-support data in which the OS generator fills in the symbol names of the IOC buffers (`Os_Ioc_…`). Read by the A2L generator `asap2.ara2lgen`."
@@ -39,7 +39,7 @@ back = "A copy of the RTE's MC-support data in which the OS generator fills in t
 [[item]]
 id = "ecu-code-generation-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Five headers in `includes/corepost`"
 back = "`Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h`, `rba_OsShell_Cfg.h`; the folder is the sixth of the include path."
@@ -47,7 +47,7 @@ back = "`Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h`, `rba_OsShell_Cfg.h
 [[item]]
 id = "ecu-code-generation-q-0030"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Explain what would go wrong if the OS were generated before the RTE in a multicore build."
 model_answer = """

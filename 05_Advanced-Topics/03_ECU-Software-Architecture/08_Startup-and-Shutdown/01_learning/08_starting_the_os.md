@@ -11,7 +11,7 @@ sources:
     - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_Prv_StartOS, EcuM_StartupTwo] }
     - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c", symbols: [StartupHook] }
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

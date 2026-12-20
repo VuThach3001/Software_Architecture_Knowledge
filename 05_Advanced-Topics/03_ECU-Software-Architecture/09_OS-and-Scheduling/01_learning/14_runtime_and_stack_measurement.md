@@ -12,7 +12,7 @@ sources:
     - { package: EbOs, path: "EbOs/rba_OsMeasmt/rba_OsMeasmt_CoreLoad.c", symbols: [rba_OsMeasmt_GetCoreLoadInfo_Proc] }
     - { package: EbOs, path: "EbOs/rba_OsMeasmt/rba_OsMeasmt_MultiStackTrace.c" }
     - { package: Conf, path: "Conf/EbOs/rba_MultiStackTrace/rba_MultiStackTrace_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

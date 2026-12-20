@@ -3,7 +3,7 @@ note = "ecu-compiler-and-linker-n-09-three-step-link"
 [[item]]
 id = "ecu-compiler-and-linker-q-0065"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the middle link step change in `relocatable.elf`?"
 options = ["Which symbol a variable reference points to, per function", "The addresses of the output sections in each region", "The order of the archives in the link group", "The optimisation level of selected functions"]
@@ -13,7 +13,7 @@ explanation = "The reference editor redirects references in listed functions fro
 [[item]]
 id = "ecu-compiler-and-linker-q-0066"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why must reference editing happen before the absolute link?"
 options = ["References are still relocations to symbols, not encoded addresses", "The absolute link deletes every symbol from the ELF", "The editor cannot read files larger than 150 MB", "The map file is only written by the relocatable link"]
@@ -23,7 +23,7 @@ explanation = "In a relocatable object, changing a reference means changing the 
 [[item]]
 id = "ecu-compiler-and-linker-q-0067"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many input files does the absolute link of the reference package have?"
 options = ["One: `reloc_vared.elf`", "Eleven archives", "6,575 objects", "Two: the ELF and the map"]
@@ -33,7 +33,7 @@ explanation = "All objects were merged in step 1; step 3 only places the single 
 [[item]]
 id = "ecu-compiler-and-linker-q-0068"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Relocatable link 31.0 s, reference edit 4.5 s, absolute link 21.8 s. How many seconds do the three link steps take together?"
 answer = 57.3
@@ -43,7 +43,7 @@ abs_tolerance = 0.2
 [[item]]
 id = "ecu-compiler-and-linker-q-0069"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The reference editor prints about 3,190 \"no references to variable found in function\" warnings and none for a reader that is missing from its instruction file. What does this mean for someone checking data consistency?"
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-compiler-and-linker-q-0070"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The three link steps with their linker files and outputs"
 back = "1 relocatable: `rel_linker_cmd.lcf` + 11 archives → `relocatable.elf`. 2 reference edit: `gvared` + `mcop_adaptrefs.txt` → `reloc_vared.elf`. 3 absolute: `prj_linker_cmd.lcf` + that one ELF → final ELF + map."
@@ -71,7 +71,7 @@ back = "1 relocatable: `rel_linker_cmd.lcf` + 11 archives → `relocatable.elf`.
 [[item]]
 id = "ecu-compiler-and-linker-q-0071"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is `.VarEd_Info` in the final ELF?"
 back = "A section the reference editor adds: the whole instruction file (1,432,607 bytes) embedded, so the ELF records which references were redirected."
@@ -79,7 +79,7 @@ back = "A section the reference editor adds: the whole instruction file (1,432,6
 [[item]]
 id = "ecu-compiler-and-linker-q-0072"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "GNU counterparts of a relocatable link and a symbol redirect"
 back = "`ld -r` (or `gcc -r`) for the partial link; `objcopy --redefine-sym old=new` renames a symbol everywhere — not per function as the reference editor does."

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, EcucPartition, EcucCoreDefinition] }
     - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

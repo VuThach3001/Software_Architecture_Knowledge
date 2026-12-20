@@ -3,7 +3,7 @@ note = "ar-ecu-configuration-n-03-vendor-specific-module-definitions"
 [[item]]
 id = "ar-ecu-configuration-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The StMD gives a container multiplicity 0..*. Which multiplicity may a VSMD give it?"
 options = ["1..*", "0..* only, unchanged", "Any, as long as the short name is kept", "2..* only if the StMD allows it"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "4.1" }
 [[item]]
 id = "ar-ecu-configuration-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A vendor does not support a standardized parameter. What does the VSMD do with it?"
 options = ["Deletes it", "Renames it with a vendor prefix", "Keeps it, with upper multiplicity 0", "Moves it to /AUTOSAR/EcucDefs"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "4.1" }
 [[item]]
 id = "ar-ecu-configuration-q-0019"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which attribute links a vendor-specific module definition to the standardized one it refines?"
 options = ["vendorSpecificModuleDef", "refinedModuleDef", "definition", "relatedTraceItem"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.2" }
 [[item]]
 id = "ar-ecu-configuration-q-0020"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many of the reference package's 371 module definitions refine a standardized module with refinedModuleDef?"
 answer = 94
@@ -46,7 +46,7 @@ abs_tolerance = 0
 [[item]]
 id = "ar-ecu-configuration-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A CanIf from vendor X must reference a Can driver from vendor Y. Which paths appear where, and why does this work?"
 model_answer = """
@@ -66,7 +66,7 @@ rubric = [
 [[item]]
 id = "ar-ecu-configuration-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The two allowed categories of EcucModuleDef"
 back = "STANDARDIZED_MODULE_DEFINITION and VENDOR_SPECIFIC_MODULE_DEFINITION — no others (TPS_ECUC_06043, constr_3022)."
@@ -74,7 +74,7 @@ back = "STANDARDIZED_MODULE_DEFINITION and VENDOR_SPECIFIC_MODULE_DEFINITION —
 [[item]]
 id = "ar-ecu-configuration-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What may a VSMD change in a standard parameter, and what not?"
 back = "May: narrow min/max and multiplicity, change or add the default, restrict the configuration variants. Not: short name, origin, or drop the element."
@@ -82,7 +82,7 @@ back = "May: narrow min/max and multiplicity, change or add the default, restric
 [[item]]
 id = "ar-ecu-configuration-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does CanIf_EcucParamdef.policy next to CanIf's definition do?"
 back = "Groups CanIf's parameters into supported standard, vendor-specific and unsupported standard ones for the configuration tool."

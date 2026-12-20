@@ -31,17 +31,17 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [What the reference package is](01_learning/01_what_the_reference_package_is.md) · [practice](04_practice/01_what_the_reference_package_is.toml) | `01_learning/01_what_the_reference_package_is.md` | draft |
-| 02 | [Cluster, package, module, group, function component](01_learning/02_cluster_package_module_group_function_hierarchy.md) · [practice](04_practice/02_cluster_package_module_group_function_hierarchy.toml) | `01_learning/02_cluster_package_module_group_function_hierarchy.md` | draft |
-| 03 | [Layer map of all packages](01_learning/03_layer_map_of_all_packages.md) · [practice](04_practice/03_layer_map_of_all_packages.toml) | `01_learning/03_layer_map_of_all_packages.md` | draft |
-| 04 | [Three kinds of code](01_learning/04_three_kinds_of_code.md) · [practice](04_practice/04_three_kinds_of_code.toml) | `01_learning/04_three_kinds_of_code.md` | draft |
-| 05 | [Anatomy of a package](01_learning/05_anatomy_of_a_package.md) · [practice](04_practice/05_anatomy_of_a_package.toml) | `01_learning/05_anatomy_of_a_package.md` | draft |
-| 06 | [Anatomy of a BSW module](01_learning/06_anatomy_of_a_bsw_module.md) · [practice](04_practice/06_anatomy_of_a_bsw_module.toml) | `01_learning/06_anatomy_of_a_bsw_module.md` | draft |
-| 07 | [Anatomy of an application component](01_learning/07_anatomy_of_an_application_component.md) · [practice](04_practice/07_anatomy_of_an_application_component.toml) | `01_learning/07_anatomy_of_an_application_component.md` | draft |
-| 08 | [Header suffix roles](01_learning/08_header_suffix_roles.md) · [practice](04_practice/08_header_suffix_roles.toml) | `01_learning/08_header_suffix_roles.md` | draft |
-| 09 | [Where configuration lives](01_learning/09_where_configuration_lives.md) · [practice](04_practice/09_where_configuration_lives.toml) | `01_learning/09_where_configuration_lives.md` | draft |
-| 10 | [Naming and prefixes](01_learning/10_naming_and_prefixes.md) · [practice](04_practice/10_naming_and_prefixes.toml) | `01_learning/10_naming_and_prefixes.md` | draft |
-| 11 | [Artifact classes in the component list](01_learning/11_artifact_classes_in_the_component_list.md) · [practice](04_practice/11_artifact_classes_in_the_component_list.toml) | `01_learning/11_artifact_classes_in_the_component_list.md` | draft |
+| 01 | [What the reference package is](01_learning/01_what_the_reference_package_is.md) · [practice](04_practice/01_what_the_reference_package_is.toml) | `01_learning/01_what_the_reference_package_is.md` | reviewed |
+| 02 | [Cluster, package, module, group, function component](01_learning/02_cluster_package_module_group_function_hierarchy.md) · [practice](04_practice/02_cluster_package_module_group_function_hierarchy.toml) | `01_learning/02_cluster_package_module_group_function_hierarchy.md` | reviewed |
+| 03 | [Layer map of all packages](01_learning/03_layer_map_of_all_packages.md) · [practice](04_practice/03_layer_map_of_all_packages.toml) | `01_learning/03_layer_map_of_all_packages.md` | reviewed |
+| 04 | [Three kinds of code](01_learning/04_three_kinds_of_code.md) · [practice](04_practice/04_three_kinds_of_code.toml) | `01_learning/04_three_kinds_of_code.md` | reviewed |
+| 05 | [Anatomy of a package](01_learning/05_anatomy_of_a_package.md) · [practice](04_practice/05_anatomy_of_a_package.toml) | `01_learning/05_anatomy_of_a_package.md` | reviewed |
+| 06 | [Anatomy of a BSW module](01_learning/06_anatomy_of_a_bsw_module.md) · [practice](04_practice/06_anatomy_of_a_bsw_module.toml) | `01_learning/06_anatomy_of_a_bsw_module.md` | reviewed |
+| 07 | [Anatomy of an application component](01_learning/07_anatomy_of_an_application_component.md) · [practice](04_practice/07_anatomy_of_an_application_component.toml) | `01_learning/07_anatomy_of_an_application_component.md` | reviewed |
+| 08 | [Header suffix roles](01_learning/08_header_suffix_roles.md) · [practice](04_practice/08_header_suffix_roles.toml) | `01_learning/08_header_suffix_roles.md` | reviewed |
+| 09 | [Where configuration lives](01_learning/09_where_configuration_lives.md) · [practice](04_practice/09_where_configuration_lives.toml) | `01_learning/09_where_configuration_lives.md` | reviewed |
+| 10 | [Naming and prefixes](01_learning/10_naming_and_prefixes.md) · [practice](04_practice/10_naming_and_prefixes.toml) | `01_learning/10_naming_and_prefixes.md` | reviewed |
+| 11 | [Artifact classes in the component list](01_learning/11_artifact_classes_in_the_component_list.md) · [practice](04_practice/11_artifact_classes_in_the_component_list.toml) | `01_learning/11_artifact_classes_in_the_component_list.md` | reviewed |
 
 ## Map
 ```mermaid

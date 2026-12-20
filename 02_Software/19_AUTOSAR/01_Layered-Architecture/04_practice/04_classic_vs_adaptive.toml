@@ -3,7 +3,7 @@ note = "ar-layered-architecture-n-04-classic-vs-adaptive"
 [[item]]
 id = "ar-layered-architecture-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which AUTOSAR standard holds the common requirements and protocols shared by Classic and Adaptive?"
 options = ["Foundation", "Methodology", "Classic Platform", "Acceptance Tests"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:TR_ClassicPlatformReleaseOverview", section = "1.2.3.3
 [[item]]
 id = "ar-layered-architecture-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which R19-11 concept lets Adaptive machines exchange data with Classic ECUs?"
 options = ["Signal-service translation", "Post-build loadable configuration", "BSW multicore distribution", "ICC2 clustering"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:TR_ClassicPlatformReleaseOverview", section = "2.1.1.1
 [[item]]
 id = "ar-layered-architecture-q-0027"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which pair describes the Classic Platform?"
 options = ["Service-oriented, POSIX OS", "Signal-based, static OSEK-derived OS", "Service-oriented, static OS", "Signal-based, POSIX OS"]
@@ -35,7 +35,7 @@ explanation = "Classic communicates with signals and PDUs and runs the static AU
 [[item]]
 id = "ar-layered-architecture-q-0028"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does an engine controller stay on the Classic Platform even in a vehicle that has Adaptive machines?"
 model_answer = """
@@ -55,7 +55,7 @@ rubric = [
 [[item]]
 id = "ar-layered-architecture-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Classic vs Adaptive in one line each"
 back = "Classic: embedded ECUs with hard real-time and safety constraints. Adaptive: high-performance computing ECUs for safety-related systems such as automated driving."
@@ -63,7 +63,7 @@ back = "Classic: embedded ECUs with hard real-time and safety constraints. Adapt
 [[item]]
 id = "ar-layered-architecture-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does Ethernet appear in the reference package?"
 back = "Only in simulation: Ethernet stubs in `vBSW` for the virtual ECU. XCP on Ethernet is off in `_out/Xcp_Cfg.h` (XCP runs on FlexRay); there is no socket adaptor, TCP/IP or SOME/IP module."
@@ -71,7 +71,7 @@ back = "Only in simulation: Ethernet stubs in `vBSW` for the virtual ECU. XCP on
 [[item]]
 id = "ar-layered-architecture-q-0031"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Open counterparts of Classic and Adaptive"
 back = "Classic ≈ a static RTOS such as Zephyr (build-time devicetree and Kconfig, one image). Adaptive ≈ Linux with ROS 2 or a SOME/IP stack (processes, services at run time)."

@@ -17,7 +17,7 @@ sources:
     - { package: ESC, path: "ESC/ESC_TaskLink" }
     - { package: configuration_output, path: "_out" }
     - { package: generated_intermediates, path: "_gen/swb" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

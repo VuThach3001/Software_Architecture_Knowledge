@@ -41,8 +41,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Dependency driven builds](01_learning/01_dependency_driven_builds.md) · [practice](04_practice/01_dependency_driven_builds.toml) | `01_learning/01_dependency_driven_builds.md` | draft |
-| 02 | [Generated file lists and option files](01_learning/02_generated_file_lists_and_option_files.md) · [practice](04_practice/02_generated_file_lists_and_option_files.toml) | `01_learning/02_generated_file_lists_and_option_files.md` | draft |
+| 01 | [Dependency driven builds](01_learning/01_dependency_driven_builds.md) · [practice](04_practice/01_dependency_driven_builds.toml) | `01_learning/01_dependency_driven_builds.md` | reviewed |
+| 02 | [Generated file lists and option files](01_learning/02_generated_file_lists_and_option_files.md) · [practice](04_practice/02_generated_file_lists_and_option_files.toml) | `01_learning/02_generated_file_lists_and_option_files.md` | reviewed |
 
 ## In the Reference Package
 - The build framework keeps file groups (sources, includes, objects, dependencies) and option files under `_gen/swb/filegroup` instead of makefiles.

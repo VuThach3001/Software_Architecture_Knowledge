@@ -13,7 +13,7 @@ sources:
     - { package: ComServices, path: "ComServices/Com", symbols: [Com_Generate.oaw, Com_Validate.oaw] }
     - { package: generator_classes_and_accessors, path: ".bin" }
     - { package: logs, path: "_log/bsw" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -12,7 +12,7 @@ sources:
     - { package: SysB, path: "SysB/rba_MRly", symbols: [rba_MRly_Init, rba_MRly_Ctrl_OpenShDwn] }
     - { package: SysB, path: "SysB/rba_SyC_Power", symbols: [rba_SyC_PowerOff] }
     - { package: SysA, path: "SysA", symbols: [T15_Vld2Lcy, MRly_Vld2Lcy, SyC_Vld2Lcy, SyC_AftRunDiag] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "ecu-description-formats-n-06-memory-layout-inventory"
 [[item]]
 id = "ecu-description-formats-q-0041"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which linker command file does `locate.inv` become?"
 options = ["`prj_linker_cmd.lcf`, for the absolute link", "`rel_linker_cmd.lcf`, for the relocatable link", "`obj_linker_cmd.lcf`, the object list", "`lnkcmd.inv`, for the virtual ECU"]
@@ -13,7 +13,7 @@ explanation = "`preprocessor_absolute_inv.opt` maps `locate.inv` to `prj_linker_
 [[item]]
 id = "ecu-description-formats-q-0042"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are the `TEMPLATE_*` macros that the inventories call defined?"
 options = ["In a header the configuration process generates", "In the compiler's built-in macro set", "At the top of each inventory file", "In the build framework's option files"]
@@ -23,7 +23,7 @@ explanation = "The memory-layout module's generator writes `_out/rba_MemLay_Link
 [[item]]
 id = "ecu-description-formats-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does AUTOSAR standardise about memory layout?"
 options = ["Section keywords and `MemMap.h` mapping only", "The complete linker script format", "Absolute addresses of every module", "The order of the three linker runs"]
@@ -33,7 +33,7 @@ explanation = "SWS_MemoryMapping 7.2 covers how code and data are put into named
 [[item]]
 id = "ecu-description-formats-q-0044"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`locate.inv` has 787 lines and becomes a linker command file of 105,849 lines. By what factor does preprocessing expand it (rounded)?"
 answer = 134
@@ -43,7 +43,7 @@ tolerance = 0.02
 [[item]]
 id = "ecu-description-formats-q-0045"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why the reference package splits the memory layout into inventories and a generated macro header, and what you would change to move the build to another device or compiler."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["Inventory = what goes where", "Macro header = linker syntax", "Prepro
 [[item]]
 id = "ecu-description-formats-q-0046"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The two memory-layout inventories"
 back = "`Conf/BswLib/rba_MemLay/group.inv` (347 lines, section groups → `rel_linker_cmd.lcf`) and `locate.inv` (787 lines, placement → `prj_linker_cmd.lcf`)."
@@ -67,7 +67,7 @@ back = "`Conf/BswLib/rba_MemLay/group.inv` (347 lines, section groups → `rel_l
 [[item]]
 id = "ecu-description-formats-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which action preprocesses the inventories, and with which include path?"
 back = "`build.link.linkerpreproc` (15 s): the compiler suite's preprocessor, with the header folders of every generation stage (project, corecfg, rtegen, data, mcop, corepost, armemmap, rteconfgen, swtrace)."
@@ -75,7 +75,7 @@ back = "`build.link.linkerpreproc` (15 s): the compiler suite's preprocessor, wi
 [[item]]
 id = "ecu-description-formats-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`.inv` files that are not memory layout"
 back = "Three in `Conf/EbOs/rba_SwTrace` (timing-analysis tool configuration) and `Conf/vBSW/vBSWconf/lnkcmd.inv` (GNU-style linker script template for the virtual ECU)."

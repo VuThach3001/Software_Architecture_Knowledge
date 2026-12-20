@@ -10,7 +10,7 @@ sources:
     - { package: generator_classes_and_accessors, path: ".accessors/ecucvalues" }
     - { package: generator_classes_and_accessors, path: ".accessors/ecucvalues/NvM.java" }
     - { package: Mem, path: "Mem/NvM/nvm/forward/NvMForwardServiceNeeds.java" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

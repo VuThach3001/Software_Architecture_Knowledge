@@ -3,7 +3,7 @@ note = "ecu-code-generation-n-05-trace-instrumentation"
 [[item]]
 id = "ecu-code-generation-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do the 11,148 hook macros of `Rte_Hook.h` cost nothing at run time?"
 options = ["The linker removes them as dead code", "VFB tracing is off, so they expand to empty statements", "They are only used in the simulation build", "The compiler inlines them into one call"]
@@ -13,7 +13,7 @@ explanation = "VFB tracing is left at its default and the header's trace switch 
 [[item]]
 id = "ecu-code-generation-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which output of `corepost.swtrace` never reaches the ECU image?"
 options = ["`T1_config.h`", "`T1_bid.h`", "`T1_configGen.c`", "`T1_project.t1p`"]
@@ -23,7 +23,7 @@ explanation = "The `.t1p` project file stays in `_gen/swb/module/corepost/swtrac
 [[item]]
 id = "ecu-code-generation-q-0033"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The tracer keeps a buffer of 1,000 entries on each of 6 cores. How many trace entries is that in total?"
 answer = 6000
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-code-generation-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Inputs of `corepost.swtrace`"
 back = "Three inventory files in `Conf/EbOs/rba_SwTrace` (`T1_UserCfg.inv`, `T1_OsCfg.inv`, `T1_Cfg_CAN.inv`) and a script list (`rba_OsMeasmt_T1PostProcess.pl`, `T1_projGen.pl`, `T1_RtaOs.pm`), driven by `rba_OsMeasmt_PostProcess.pl`."
@@ -41,7 +41,7 @@ back = "Three inventory files in `Conf/EbOs/rba_SwTrace` (`T1_UserCfg.inv`, `T1_
 [[item]]
 id = "ecu-code-generation-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How the tracer gets into the image"
 back = "`T1_configGen.c` compiled in the EbOs compile group; `T1_config.h` and `T1_bid.h` via `includes/swtrace` (last include folder); six prebuilt T1 archives in the link library list."
@@ -49,7 +49,7 @@ back = "`T1_configGen.c` compiled in the EbOs compile group; `T1_config.h` and `
 [[item]]
 id = "ecu-code-generation-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "VFB tracing header (SWS_RTE 5.3.7)"
 back = "`Rte_Hook[_<client>].h`: declares or defines the trace hook functions the RTE calls at each configured event; tracing is enabled or disabled when the RTE is generated (5.11)."
@@ -57,7 +57,7 @@ back = "`Rte_Hook[_<client>].h`: declares or defines the trace hook functions th
 [[item]]
 id = "ecu-code-generation-q-0037"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A developer needs one more stopwatch on core 2. Describe the change and what the next build regenerates."
 model_answer = """

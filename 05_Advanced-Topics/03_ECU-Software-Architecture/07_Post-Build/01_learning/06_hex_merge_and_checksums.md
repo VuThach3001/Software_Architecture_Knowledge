@@ -15,7 +15,7 @@ sources:
     - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/PVERTools" }
     - { package: binaries, path: "_bin/swb" }
     - { package: logs, path: "_log/swb/module/hexmod" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

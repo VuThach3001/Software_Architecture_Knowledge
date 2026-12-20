@@ -3,7 +3,7 @@ note = "ecu-description-formats-n-08-address-and-value-exchange-files"
 [[item]]
 id = "ecu-description-formats-q-0057"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does a label-map `.adx` entry with `LABEL-NAME` and `MAP-LABEL-NAME` tell the address calculator?"
 options = ["Which linker symbol holds an A2L label", "Which value to patch into the hex", "Which section a symbol is placed in", "Which tool may write the label"]
@@ -13,7 +13,7 @@ explanation = "It maps the tool-visible label to the symbol in the ELF; the addr
 [[item]]
 id = "ecu-description-formats-q-0058"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which public ASAM format plays the role of a DCM file?"
 options = ["CDF 2.0 (`.cdfx`)", "MCD-2 MC (`.a2l`)", "MDF 4 (`.mf4`)", "ODX (`.odx`)"]
@@ -23,7 +23,7 @@ explanation = "CDF exchanges calibration values by name; A2L describes the objec
 [[item]]
 id = "ecu-description-formats-q-0059"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "An Intel HEX record starts `:02000004`. What does it do?"
 options = ["Sets the upper 16 address bits", "Writes two data bytes at address 0", "Marks the end of the file", "Gives the start address of the program"]
@@ -33,7 +33,7 @@ explanation = "Type `04` is the extended linear address record; type `00` is dat
 [[item]]
 id = "ecu-description-formats-q-0060"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Compute the checksum byte (decimal) of an Intel HEX record whose other bytes are 02 00 00 04 80 00."
 answer = 122
@@ -44,7 +44,7 @@ hint = "Sum the bytes, keep the low byte, take the two's complement."
 [[item]]
 id = "ecu-description-formats-q-0061"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain how the address of an A2L label is found in the reference package and name two reasons why a label can end up without an address."
 model_answer = """
@@ -60,7 +60,7 @@ rubric = ["Label maps from generators", "ELF-derived symbol addresses", "Merge j
 [[item]]
 id = "ecu-description-formats-q-0062"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "DCM keywords"
 back = "`FESTWERT` value, `FESTWERTEBLOCK` value block, `KENNLINIE` curve, `KENNFELD` map, `GRUPPENKENNLINIE` curve with shared axis, `STUETZSTELLENVERTEILUNG` axis points; each block ends with `END`."
@@ -68,7 +68,7 @@ back = "`FESTWERT` value, `FESTWERTEBLOCK` value block, `KENNLINIE` curve, `KENN
 [[item]]
 id = "ecu-description-formats-q-0063"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The delivered hex in numbers"
 back = "About 40 MB, 516,352 records: 516,098 data, 253 extended-linear-address (253 windows of 64 KiB), 1 end of file."
@@ -76,7 +76,7 @@ back = "About 40 MB, 516,352 records: 516,098 data, 253 extended-linear-address 
 [[item]]
 id = "ecu-description-formats-q-0064"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What `exectarget.icecdp` does with A2L and hex"
 back = "Loads the internal A2L (118,484 parameters, 78,964 measurements) and the hex, checks each initial value against its limits (violations reported, value not written), and can patch values from DCM files."

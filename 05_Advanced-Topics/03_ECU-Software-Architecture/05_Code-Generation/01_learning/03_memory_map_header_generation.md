@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/rtegen/iceara2ltemplates" }
     - { package: CUCEL, path: "CUCEL/MemMap", symbols: [MemMap_ArTemplate.xpt, MemMap_ArUtils.ext] }
     - { package: logs, path: "build.log", symbols: [rtegen.codegen.armemmap, rtegen.conf.rteconfgen] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

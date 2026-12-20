@@ -10,7 +10,7 @@ sources:
   code:
     - { package: Conf, path: "Conf/BswLib/rba_Main/rba_Main_Cfg_<Device>.c", symbols: [rba_Main_JumpTable_cau32, rba_Main_Core0, rba_Main_Core1] }
     - { package: BswLib, path: "BswLib/rba_Main", symbols: [rba_Main_SyncAllCores, RBA_MAIN_STACK_INIT, rba_Main_SwitchToEL1] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -10,7 +10,7 @@ sources:
     - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c", symbols: [rba_OsShell_LastIniEndTaskProc, rba_OsShell_ReIniModeM_Proc, rba_OsShell_Sync1Shutdown, rba_OsShell_Sync2Shutdown, rba_OsShell_TriggerBg_Proc] }
     - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c", symbols: [ShutdownHook] }
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsAppMode, OsTaskAutostart] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

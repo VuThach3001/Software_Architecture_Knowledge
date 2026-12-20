@@ -12,7 +12,7 @@ sources:
     - { package: AirMod, path: "AirMod/__AirMod" }
     - { package: BSMM, path: "BSMM" }
     - { package: Conf, path: "Conf/Mem/NvM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

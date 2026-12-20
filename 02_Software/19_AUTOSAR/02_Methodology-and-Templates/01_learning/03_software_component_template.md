@@ -11,7 +11,7 @@ sources:
     - { package: ComServices, path: "ComServices/ComM/ComM_SWCD.arxml" }
     - { package: ComPtc, path: "ComPtc/rba_DiagLib/rba_DiagLib_Cfg_SWCD.arxml" }
     - { package: Conf, path: "Conf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

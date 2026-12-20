@@ -10,7 +10,7 @@ sources:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: AirMod, path: "AirMod/CrCsV_Mon" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

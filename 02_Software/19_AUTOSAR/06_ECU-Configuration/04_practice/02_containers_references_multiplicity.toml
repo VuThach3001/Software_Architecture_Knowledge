@@ -3,7 +3,7 @@ note = "ar-ecu-configuration-n-02-containers-references-multiplicity"
 [[item]]
 id = "ar-ecu-configuration-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A parameter definition specifies no multiplicity at all. How often must the parameter occur in the values?"
 options = ["Zero or one time", "Exactly once", "At least once", "Any number of times"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.4.2" }
 [[item]]
 id = "ar-ecu-configuration-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which reference definition lets a CanIf value point to a frame described with the System Template?"
 options = ["EcucReferenceDef", "EcucChoiceReferenceDef", "EcucForeignReferenceDef", "EcucUriReferenceDef"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.6.3" }
 [[item]]
 id = "ar-ecu-configuration-q-0011"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What may an EcucReferenceDef point to?"
 options = ["A single parameter of another module", "A container in the same ECU configuration", "Any ARXML element by path", "A C symbol in the generated code"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.6.1" }
 [[item]]
 id = "ar-ecu-configuration-q-0012"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A choice container offers three to-be-chosen containers. How many of them does one instance of the choice contain?"
 answer = 1
@@ -46,7 +46,7 @@ abs_tolerance = 0
 [[item]]
 id = "ar-ecu-configuration-q-0013"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a multiplicity configuration class of PostBuild mean for a container such as a received PDU, and what does it imply for the module's code?"
 model_answer = """
@@ -65,7 +65,7 @@ rubric = [
 [[item]]
 id = "ar-ecu-configuration-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The six kinds of ECUC reference definition"
 back = "Reference, choice reference, foreign reference, instance reference, symbolic name reference, URI reference (2.3.6)."
@@ -73,7 +73,7 @@ back = "Reference, choice reference, foreign reference, instance reference, symb
 [[item]]
 id = "ar-ecu-configuration-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Choice container rule"
 back = "Each to-be-chosen container has multiplicity 0..1; each instance of the choice contains exactly one of them (TPS_ECUC_02067, 02012)."
@@ -81,7 +81,7 @@ back = "Each to-be-chosen container has multiplicity 0..1; each instance of the 
 [[item]]
 id = "ar-ecu-configuration-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does CanIf's vendor definition treat the time-triggered CAN containers of the standard?"
 back = "It keeps them but sets their multiplicity to 0..0 — present in the definition, never used."

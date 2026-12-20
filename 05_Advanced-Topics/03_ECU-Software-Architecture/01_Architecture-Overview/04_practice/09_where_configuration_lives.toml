@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-09-where-configuration-lives"
 [[item]]
 id = "ecu-architecture-overview-q-0067"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In TPS_ECUConfiguration, what does the parameter definition (as opposed to the configuration values) describe?"
 options = ["The values that one particular ECU uses", "Which containers and parameters exist, with ranges", "The generated C code of the module", "The calibration data of the ECU and its A2L"]
@@ -13,7 +13,7 @@ explanation = "Section 2.3 defines the parameter definition metamodel; section 2
 [[item]]
 id = "ecu-architecture-overview-q-0068"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You need to move a legacy process to another task. Which file do you change?"
 options = ["`Conf/EbOs/Os/Os_EcucValues.arxml`", "`Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`", "The process's `_pavast.xml`", "`_out/rba_OsArSchedExtn_Component_SWCD.arxml`"]
@@ -23,7 +23,7 @@ explanation = "The `.tisched` schedule lists processes per task body; the `_out`
 [[item]]
 id = "ecu-architecture-overview-q-0069"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder holds the about 3,970 system constants that select variants at compile time?"
 options = ["`Conf/__CONFIG`", "`GConf`", "`TOOLCONF`", "`_fwd`"]
@@ -33,7 +33,7 @@ explanation = "`GConf/GConf_AR` holds the system constants and their values in A
 [[item]]
 id = "ecu-architecture-overview-q-0070"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A characteristic curve of an air-system function must be retuned. Where is that done?"
 options = ["In `Conf/AirMod`, then rebuild", "In `GConf`, as a system constant", "With a calibration tool on the running ECU", "In `_out`, in the generated code"]
@@ -43,7 +43,7 @@ explanation = "Calibration values are described in `_pavast.xml`, appear in the 
 [[item]]
 id = "ecu-architecture-overview-q-0071"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many sub-folders does `Conf` have (58 of them named after a package)?"
 answer = 88
@@ -53,7 +53,7 @@ tolerance = 0.05
 [[item]]
 id = "ecu-architecture-overview-q-0072"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Configuration shipped inside packages"
 back = "`*_EcucParamDef_confrules.arxml` definitions with rules (371) · `*_Prot_EcucValues.arxml` supplier presets · `*_confdata.xml` function configuration data (1,330) · `*.h_tpl`/`*.c_tpl` templates for project files."
@@ -61,7 +61,7 @@ back = "`*_EcucParamDef_confrules.arxml` definitions with rules (371) · `*_Prot
 [[item]]
 id = "ecu-architecture-overview-q-0073"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Project configuration places"
 back = "`Conf/<Pkg>/<Module>` ECU configuration values and filled templates · `Conf/__CONFIG` ECU extract, flat map, top-level composition · `Conf/OS_Shell` process schedule · `Conf/BswLib/rba_MemLay` memory layout · `GConf` system constants · `TOOLCONF` tool settings."
@@ -69,7 +69,7 @@ back = "`Conf/<Pkg>/<Module>` ECU configuration values and filled templates · `
 [[item]]
 id = "ecu-architecture-overview-q-0074"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Configuration versus calibration"
 back = "Configuration: bound at pre-compile, link or post-build time, changed by rebuilding or reloading. Calibration: characteristic values changed on the running ECU through a calibration tool and the A2L."
@@ -77,7 +77,7 @@ back = "Configuration: bound at pre-compile, link or post-build time, changed by
 [[item]]
 id = "ecu-architecture-overview-q-0075"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain the roles of `_fwd` and `_out` and why you never edit either."
 model_answer = """

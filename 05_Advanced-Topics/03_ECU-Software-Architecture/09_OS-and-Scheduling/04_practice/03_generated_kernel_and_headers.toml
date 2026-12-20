@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-03-generated-kernel-and-headers"
 [[item]]
 id = "ecu-os-and-scheduling-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file does the OS generator read as its configuration input?"
 options = ["`Conf/EbOs/Os/Os_EcucValues.arxml` as edited by hand", "The schedule specification file `.tisched` directly", "The scheduling extension's OS export, copied to `os_postproc`", "`Os_Cfg.h` left over from the previous build"]
@@ -13,7 +13,7 @@ explanation = "The post-process script copies `rba_OsArSchedExtn_OsConfigExport_
 [[item]]
 id = "ecu-os-and-scheduling-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the link of the reference package take from the OS generator?"
 options = ["Only the assembler files", "The library `RTAOS.a`", "Only `Os_Cfg.c`", "All 102 C files, compiled in the data stage"]
@@ -23,7 +23,7 @@ explanation = "The corepost link list names only the library; the OS tool compil
 [[item]]
 id = "ecu-os-and-scheduling-q-0019"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is nearly every OS service in its own C file?"
 options = ["So that unused services are not linked", "Because the compiler cannot handle large files", "To allow one file per core", "Because AUTOSAR requires it"]
@@ -33,7 +33,7 @@ explanation = "With one object per service, a static library contributes only wh
 [[item]]
 id = "ecu-os-and-scheduling-q-0020"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Outputs of the OS generation in `corepost`"
 back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `rba_OsShell_Cfg.h` from the post-process) in `includes/corepost`; 102 C and 7 assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_log`."
@@ -41,7 +41,7 @@ back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `rba_
 [[item]]
 id = "ecu-os-and-scheduling-q-0021"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Steps of `rba_OsArSchedExtn_PostProcess.pl`"
 back = "Read the AutoConf post-process data → write `rba_OsShell_Cfg.h` → copy OS and EcuC exports to `os_postproc` → write the options file → call `rtaosgen`."
@@ -49,7 +49,7 @@ back = "Read the AutoConf post-process data → write `rba_OsShell_Cfg.h` → co
 [[item]]
 id = "ecu-os-and-scheduling-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`OS_NUM_*` values in `Os_Cfg.h`"
 back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks, 13 trusted functions."
@@ -57,7 +57,7 @@ back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables
 [[item]]
 id = "ecu-os-and-scheduling-q-0023"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`Os_Cfg.h` counts 55 ISRs although 80 are configured. How many ISRs are not counted?"
 answer = 25
@@ -68,7 +68,7 @@ explanation = "The 25 category 1 ISRs (traps and one external interrupt) bypass 
 [[item]]
 id = "ecu-os-and-scheduling-q-0024"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A colleague wants to fix a bug by editing `src_files/corepost/ActivateTask.c`. Explain why that does not work and what to do instead."
 model_answer = """

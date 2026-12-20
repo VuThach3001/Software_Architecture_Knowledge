@@ -11,7 +11,7 @@ sources:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: AirMod, path: "AirMod", symbols: [AirMon, CrCsV_Mon] }
     - { package: Mem, path: "Mem/NvM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

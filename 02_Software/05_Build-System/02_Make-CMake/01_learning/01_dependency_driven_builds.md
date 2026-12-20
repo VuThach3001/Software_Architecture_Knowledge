@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/depends" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/objects" }
     - { package: logs, path: "_log/bfw/buildgraph_bamf.gml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

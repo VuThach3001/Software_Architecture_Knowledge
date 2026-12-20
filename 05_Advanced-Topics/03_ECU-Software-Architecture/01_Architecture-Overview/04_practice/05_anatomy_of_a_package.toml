@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-05-anatomy-of-a-package"
 [[item]]
 id = "ecu-architecture-overview-q-0035"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which files does SWS_BSWGeneral list as mandatory for every BSW module?"
 options = ["Documentation, module description, source and header", "Only the implementation source and its header", "Link-time and post-build configuration sources", "An interrupt frame source and a callback header"]
@@ -13,7 +13,7 @@ explanation = "Table 1 in SWS_BSWGeneral 5.1.2: documentation, BSW module descri
 [[item]]
 id = "ecu-architecture-overview-q-0036"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is there a `Conf/Mem` folder but no `Conf/AirMod`?"
 options = ["`AirMod` is not part of the build of this project", "`AirMod` ships its configuration data in `_confdata.xml` files", "`AirMod` is configured only through `GConf` constants", "Application packages are configured only in `_fwd`"]
@@ -23,7 +23,7 @@ explanation = "`Conf` mirrors the configurable (mostly BSW) packages; applicatio
 [[item]]
 id = "ecu-architecture-overview-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `Mem/__Mem/Mem_MetaInfo.yaml` record?"
 options = ["The memory layout of the whole ECU", "Name, label, domain, version and alternatives", "The list of NV blocks with their sizes", "Compiler options used for the package"]
@@ -33,7 +33,7 @@ explanation = "The metadata file identifies the package and its version; NV bloc
 [[item]]
 id = "ecu-architecture-overview-q-0038"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`Mem` has 766 files and `AirMod` 42. How many times larger is `Mem`, rounded to one decimal?"
 answer = 18.2
@@ -43,7 +43,7 @@ tolerance = 0.02
 [[item]]
 id = "ecu-architecture-overview-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The four places that make up a package"
 back = "1 the package folder (function-component folders and `__` containers) · 2 its entry in `ProjectComponents.json` · 3 its project configuration in `Conf/<Pkg>` · 4 its generated output in `_out` and `_gen/swb`."
@@ -51,7 +51,7 @@ back = "1 the package folder (function-component folders and `__` containers) ·
 [[item]]
 id = "ecu-architecture-overview-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Package name ≠ AUTOSAR module name: three examples"
 back = "`BSMM` → `BswM`; `ESM` → `EcuM`; `DSMBas` → `Dem`, `FiM`, `Det` (mapping in `architecture.toml`, field `autosar`)."
@@ -59,7 +59,7 @@ back = "`BSMM` → `BswM`; `ESM` → `EcuM`; `DSMBas` → `Dem`, `FiM`, `Det` (m
 [[item]]
 id = "ecu-architecture-overview-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Five steps to get oriented in an unknown package"
 back = "Read `__<Pkg>/<Pkg>_MetaInfo.yaml` → list function-component folders → find the `BC` entry in the component list → open `Conf/<Pkg>` → list its files in `_out` (reports included)."
@@ -67,7 +67,7 @@ back = "Read `__<Pkg>/<Pkg>_MetaInfo.yaml` → list function-component folders �
 [[item]]
 id = "ecu-architecture-overview-q-0042"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why are BSW packages such as `Mem` or `Mcal` much larger than application packages such as `AirMod`?"
 model_answer = """

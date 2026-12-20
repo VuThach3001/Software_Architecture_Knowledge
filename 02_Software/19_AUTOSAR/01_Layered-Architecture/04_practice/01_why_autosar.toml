@@ -3,7 +3,7 @@ note = "ar-layered-architecture-n-01-why-autosar"
 [[item]]
 id = "ar-layered-architecture-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In AUTOSAR terms, what is one ECU?"
 options = ["One housing with all its microcontrollers", "One microcontroller with its peripherals, software and configuration", "One vehicle network node, whatever its hardware", "One software component and its runnables"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94jt1" }
 [[item]]
 id = "ar-layered-architecture-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which conformance class allows a proprietary basic software with no AUTOSAR modules inside, under a standard RTE?"
 options = ["ICC1", "ICC2", "ICC3", "None: every class needs the ICC3 modules"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:EXP_LayeredSoftwareArchitecture", section = "94t21" }
 [[item]]
 id = "ar-layered-architecture-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How does the standard let a supplier integrate functionality AUTOSAR does not specify?"
 options = ["By patching the RTE generator", "As a complex driver", "By adding an ICC4 class", "Only by a change request to the standard"]
@@ -35,7 +35,7 @@ explanation = "Standard modules may be extended and stay compliant; non-standard
 [[item]]
 id = "ar-layered-architecture-q-0004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain the four pillars of AUTOSAR Classic and the problem each one solves."
 model_answer = """
@@ -55,7 +55,7 @@ rubric = [
 [[item]]
 id = "ar-layered-architecture-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The three top-level layers of AUTOSAR Classic, and the four layers inside the BSW"
 back = "Application, RTE, basic software (on the microcontroller). BSW: services, ECU abstraction, microcontroller abstraction (MCAL), complex drivers."
@@ -63,7 +63,7 @@ back = "Application, RTE, basic software (on the microcontroller). BSW: services
 [[item]]
 id = "ar-layered-architecture-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "R19-11 as an internal release number"
 back = "4.5.0 — the value modules publish in `<MIP>_AR_RELEASE_MAJOR/MINOR/REVISION_VERSION`. R19-11 means November 2019."
@@ -71,7 +71,7 @@ back = "4.5.0 — the value modules publish in `<MIP>_AR_RELEASE_MAJOR/MINOR/REV
 [[item]]
 id = "ar-layered-architecture-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Five properties of an automotive ECU (why AUTOSAR is shaped as it is)"
 back = "Strong interaction with sensors/actuators; vehicle networks; small 16/32-bit microcontroller with limited resources; real-time system; program runs from flash."
@@ -79,7 +79,7 @@ back = "Strong interaction with sensors/actuators; vehicle networks; small 16/32
 [[item]]
 id = "ar-layered-architecture-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the reference package keep its standard MCAL drivers, and how are vendor extensions recognised?"
 back = "In the `Mcal` package (`Adc`, `Dio`, `Gpt`, `Icu`, `Mcu`, `Port`, `Pwm`, `Spi`, `Wdg`); vendor modules beside them carry an `rba_` prefix."

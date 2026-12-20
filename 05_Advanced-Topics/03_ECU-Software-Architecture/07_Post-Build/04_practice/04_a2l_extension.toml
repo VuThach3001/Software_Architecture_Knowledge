@@ -3,7 +3,7 @@ note = "ecu-post-build-n-04-a2l-extension"
 [[item]]
 id = "ecu-post-build-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `asap2.a2lext1` add to the merged A2L?"
 options = ["Two system constants for hex post-treatment", "One FUNCTION group per package", "The hook information block for the hook tools", "Addresses for all calibration parameters"]
@@ -13,7 +13,7 @@ explanation = "Run 1 adds two SYSTEM_CONSTANTs naming the external hex post-trea
 [[item]]
 id = "ecu-post-build-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file does the second extension run write?"
 options = ["`_bin/swb/<project>_no_ehooks.a2l`", "`_bin/swb/<project>_internal.a2l`", "`_bin/swb/<project>.a2l`", "`_bin/swb/<project>_internal_org.a2l`"]
@@ -23,7 +23,7 @@ explanation = "`asap2.a2lext2` reads `_internal.a2l` and writes `_no_ehooks.a2l`
 [[item]]
 id = "ecu-post-build-q-0027"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "`_internal.a2l` has 118,262 characteristics; run 2 deletes 6 and 4,722. How many remain?"
 answer = 113534
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0028"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Run 2 has 104 commands; three of them delete. How many FUNCTION groups does it add?"
 answer = 101
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0029"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why should A2L edits like deletions and groupings run as a build step with versioned command files instead of being done by hand?"
 model_answer = """
@@ -62,7 +62,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The three deletion lists of `asap2.a2lext2`"
 back = "Project list of characteristics in `TOOLCONF/MakeWare` (6 deleted), generated list from fault management `_out/dsm_auto_cal_del_characteristics.txt` (4,722 deleted), project list of measurements in `TOOLCONF/MakeWare` (20 deleted)."
@@ -70,7 +70,7 @@ back = "Project list of characteristics in `TOOLCONF/MakeWare` (6 deleted), gene
 [[item]]
 id = "ecu-post-build-q-0031"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the A2L carry \"external hex file post treatment\" system constants?"
 back = "They name a post-treatment library of the hex tool and a block start address for the calibration tool (INCA switch names). Likely purpose: re-compute the hex merge's block checksums when a calibrated hex is saved (to verify; the tool side is not in the inputs)."
@@ -78,7 +78,7 @@ back = "They name a post-treatment library of the hex tool and a block start add
 [[item]]
 id = "ecu-post-build-q-0032"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which A2L does the calibration check read, and why that one?"
 back = "`_internal.a2l`: it still contains every object (before deletions), so the check covers all parameters in the hex."

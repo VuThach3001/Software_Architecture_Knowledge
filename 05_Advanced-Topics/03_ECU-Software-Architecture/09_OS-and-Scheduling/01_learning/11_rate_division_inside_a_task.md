@@ -12,7 +12,7 @@ sources:
     - { package: Rte, path: "_gen/swb/filegroup/src_files/rtegen/OS_1Q1_1ms_Task.c" }
     - { package: EbOs, path: "_out/rba_OsArSchedExtn_RasterCnt_Cfg.c", symbols: [rba_OsArSchedExtn_CntrOS_1Q1_1ms_Task_Proc] }
     - { package: Conf, path: "Conf/EbOs/rba_OsShell/rba_OsShell_ModeM_Cfg.c", symbols: [rba_OsShell_ActivateLongPeriodTasks] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

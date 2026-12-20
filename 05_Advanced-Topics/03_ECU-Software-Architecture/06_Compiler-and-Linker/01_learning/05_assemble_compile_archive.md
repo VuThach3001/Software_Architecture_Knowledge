@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/build/obj_linker_cmd.lcf" }
     - { package: logs, path: "_log/swb/performanceLog.txt" }
     - { package: logs, path: "build.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

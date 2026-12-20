@@ -11,7 +11,7 @@ sources:
     - { package: AirMod, path: "AirMod/EGRClgLP_Mon", symbols: [EGRClgLP_Mon_Proc, EGRClgLP_Mon_Proc_Ini] }
     - { package: ESC, path: "ESC/ESC_Stack" }
     - { package: EbOs, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

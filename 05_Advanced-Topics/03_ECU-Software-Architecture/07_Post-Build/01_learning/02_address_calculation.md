@@ -12,7 +12,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/asap2/opt" }
     - { package: configuration_output, path: "_out" }
     - { package: logs, path: "_log/swb/module/asap2" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

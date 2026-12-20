@@ -12,7 +12,7 @@ sources:
     - { package: IoSrv, path: "IoSrv" }
     - { package: CanStack, path: "CanStack" }
     - { package: Mem, path: "Mem" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

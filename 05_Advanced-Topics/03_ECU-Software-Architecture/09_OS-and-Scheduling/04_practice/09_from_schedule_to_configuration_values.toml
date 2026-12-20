@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-09-from-schedule-to-configuration-values"
 [[item]]
 id = "ecu-os-and-scheduling-q-0064"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file does the OS generator actually build the kernel from?"
 options = ["The hand-edited OS values in `Conf/EbOs/Os`", "The schedule specification file", "The overall schedule XML", "The OS export written by the scheduling extension"]
@@ -13,7 +13,7 @@ explanation = "The export adds `OsTaskPeriod` and RTE counters and alarms to the
 [[item]]
 id = "ecu-os-and-scheduling-q-0065"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does an `OsTaskMapping` entry in the extension's own values do?"
 options = ["Maps a runnable to a task position", "Maps a task to a core", "Maps a real task to a core-free virtual task", "Maps a task to a schedule table"]
@@ -23,7 +23,7 @@ explanation = "97 mappings such as `OS_1Q1_1ms_Task` → `OS_1ms_Task`; virtual 
 [[item]]
 id = "ecu-os-and-scheduling-q-0066"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the call to a `TaskEndHook` process end up in C?"
 options = ["Inline in the RTE task body, after the BSW calls", "In `<task>_TaskEndHook()` in the extension's `_Cfg.c`", "In the OS kernel's post-task hook callback", "In `Rte.c` as part of the RTE lifecycle API"]
@@ -33,7 +33,7 @@ explanation = "The extension writes the hook function; the RTE task body calls i
 [[item]]
 id = "ecu-os-and-scheduling-q-0067"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many task call lists does the converter write into the forward file?"
 answer = 100
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-os-and-scheduling-q-0068"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Chain from schedule text to task body"
 back = "Schedule file → converter → forward ECUC values → extension (prepare, check, generate) → OS export + RTE export + overall schedule XML + C config → OS generator (kernel) and RTE generator (`OS_<…>_Task.c`)."
@@ -51,7 +51,7 @@ back = "Schedule file → converter → forward ECUC values → extension (prepa
 [[item]]
 id = "ecu-os-and-scheduling-q-0069"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why the kernel has 6 counters but the OS values only 4"
 back = "The scheduling extension's OS export adds two RTE time-out counters and two alarms (owned by `OsApp_2_Q_1`), plus `OsTaskPeriod`, to the four counters of the OS values (`SystemTimer`, `AlarmTimer` and two RTE counters)."
@@ -59,7 +59,7 @@ back = "The scheduling extension's OS export adds two RTE time-out counters and 
 [[item]]
 id = "ecu-os-and-scheduling-q-0070"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Validator actions of the scheduling extension"
 back = "`OsConfigCheck` and `TISchedCheck`: check that tasks, events and ISRs in the schedule file fit the OS values."
@@ -67,7 +67,7 @@ back = "`OsConfigCheck` and `TISchedCheck`: check that tasks, events and ISRs in
 [[item]]
 id = "ecu-os-and-scheduling-q-0071"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why the reference package needs generated software-component descriptions for legacy processes."
 model_answer = """

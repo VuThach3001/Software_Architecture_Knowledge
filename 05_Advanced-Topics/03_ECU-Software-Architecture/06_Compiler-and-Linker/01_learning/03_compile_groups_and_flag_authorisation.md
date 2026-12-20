@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/src_lists" }
     - { package: logs, path: "_log/swb/parameter.log" }
     - { package: logs, path: "_log/swb/filegroup/compiler/groups" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

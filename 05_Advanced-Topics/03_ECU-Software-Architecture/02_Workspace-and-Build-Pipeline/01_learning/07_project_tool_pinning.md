@@ -11,7 +11,7 @@ sources:
     - { package: root_files, path: "tool_details.json" }
     - { package: logs, path: "_log/swb/tool_vers.log" }
     - { package: logs, path: "_log/swb/build_status.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

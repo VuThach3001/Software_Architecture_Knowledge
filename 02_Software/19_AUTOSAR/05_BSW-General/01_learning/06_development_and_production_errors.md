@@ -14,7 +14,7 @@ sources:
     - { package: Conf, path: "Conf/DSMBas/Det", symbols: [Det_ErrorSaver.c, Det_ErrorSaver] }
     - { package: configuration_output, path: "_out", symbols: [Det_Cfg.h, CanIf_Cfg.h, CANIF_DEV_ERROR_DETECT] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Prv.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

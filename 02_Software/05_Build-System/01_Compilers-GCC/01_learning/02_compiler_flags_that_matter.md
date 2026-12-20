@@ -10,7 +10,7 @@ sources:
   code:
     - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/CompileGroups" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/opt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

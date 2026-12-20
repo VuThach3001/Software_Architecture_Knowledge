@@ -10,7 +10,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/build/opt" }
     - { package: generated_intermediates, path: "_gen/swb/module/build" }
     - { package: logs, path: "_log/swb/module/build" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

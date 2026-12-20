@@ -11,7 +11,7 @@ sources:
     - { package: ESC, path: "ESC/ESC_TaskLink/esc_tasklink.c", symbols: [RE_ESC_Proc, RE_ESC_Schedule_Proc, CE_ESC_ActivateSyncPre, ESC_SyncPreSwActv_Task_Isr] }
     - { package: ESC, path: "ESC/ESC_Stack" }
     - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched", symbols: [OS_SyncPre_Task, OS_SyncS0_Task] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

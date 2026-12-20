@@ -3,7 +3,7 @@ note = "ecu-startup-and-shutdown-n-09-startup-two-and-mode-manager"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0065"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the difference between an immediate and a deferred BswM mode request port?"
 options = ["Immediate: evaluated only during BswM_Init; deferred: only during BswM_Deinit", "Immediate: rules run in the caller's context; deferred: in the next main function", "Immediate ports have no rules; deferred ports always have at least one rule", "Immediate ports serve the RTE only; deferred ports serve BSW modules only"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_BSWModeManager", section = "7.1.3.1" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0066"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `EcuM_StartupTwo` do on a slave core in this project?"
 options = ["Calls `BswM_Init`", "Starts the RTE", "Calls `SchM_Init` once", "Nothing at all"]
@@ -24,7 +24,7 @@ explanation = "Only the start-up core calls BswM_Init; every core calls SchM_Ini
 [[item]]
 id = "ecu-startup-and-shutdown-q-0067"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who starts the RTE in this project?"
 options = ["An action list of the BswM rules", "`EcuM_StartupTwo` on the master", "`EcuM_Init` right before StartOS", "A process in the first init task"]
@@ -34,7 +34,7 @@ explanation = "`Rte_Start_Proc` is an early process of `OS_1Q1_Ini_Task`, right 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0068"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many BswM rules are configured in this project?"
 answer = 13
@@ -44,7 +44,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0069"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Compare the role of the BswM in the AUTOSAR standard with its role in the reference package."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["Standard: central mode manager after StartPostOS", "Standard: init li
 [[item]]
 id = "ecu-startup-and-shutdown-q-0070"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "StartPostOS steps in the standard"
 back = "`SchM_Start`, `BswM_Init`, `SchM_Init`, `SchM_StartTiming` (SWS_ECUStateManager 7.3.3)."
@@ -67,7 +67,7 @@ back = "`SchM_Start`, `BswM_Init`, `SchM_Init`, `SchM_StartTiming` (SWS_ECUState
 [[item]]
 id = "ecu-startup-and-shutdown-q-0071"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Triggered versus conditional action lists"
 back = "Triggered: executed only when the rule result changes. Conditional: executed every time the rule is evaluated (SWS_BSWModeManager 7.2.3)."
@@ -75,7 +75,7 @@ back = "Triggered: executed only when the rule result changes. Conditional: exec
 [[item]]
 id = "ecu-startup-and-shutdown-q-0072"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where to look for \"go to drive / after-run / shutdown\" decisions in the reference package"
 back = "Not in the BswM: in system control's state machine `rba_SyC_States` (SysB)."
