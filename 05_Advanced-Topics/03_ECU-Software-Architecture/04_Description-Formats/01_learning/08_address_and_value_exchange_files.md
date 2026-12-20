@@ -57,15 +57,16 @@ sequenceDiagram
     participant A as asap2.adc.greenhills
     participant M as asap2 merge / extension
     participant X as exectarget.icecdp
-    G->>A: label maps (.adx: label → symbol)
+    G->>M: label maps (.adx: label → symbol)
     L->>A: ELF with symbols and debug info
-    A->>A: ELF-derived .adx (symbol → address, size, category)
-    A->>M: addresses per label
-    M->>X: finished A2L
+    A->>A: ELF-derived _adc.adx (symbol → address, size, category)
+    A->>M: addresses per symbol
+    M->>M: join label → symbol → address, merge A2L parts
+    M->>X: internal A2L
     L->>X: raw hex
     X->>X: check initial values against A2L limits, then patch values
 ```
-*Label maps come from the generators, addresses from the ELF; the A2L is finished only after both meet. The patch step then works on A2L and hex together.*
+*Label maps come from the generators, addresses from the ELF; the two meet in the merge. The patch step then works on A2L and hex together.*
 
 ##### ADX: three shapes
 All `.adx` files have the root `ADDRESS-CALCULATOR`; the content differs:
@@ -79,13 +80,14 @@ All `.adx` files have the root `ADDRESS-CALCULATOR`; the content differs:
 - **Label → root symbol + offset** (`ROOT-OFFSET`): a label that is a member inside a larger
   structure. One customer file of this kind sits in the customer package
   (`SwSCust/SwSCust_Common/addressoffset_*.adx`, about 12 MB).
-- **Symbol → address**: written from the ELF in `_gen/swb/module/asap2`. `<project>.adx` has
-  1,164,077 memory elements, each with `ABSOLUTE-ADDRESS`, `SIZE`, section-header index and a
-  `CATEGORY` — data 854,714, arrays 70,128, structures 41,338, functions 30,517, plus
-  compiler-generated symbols. `<project>_adc.adx` (1,081,344 elements) is the address
-  calculator's working copy (which one is input and which output: to verify).
+- **Symbol → address**: written from the ELF in `_gen/swb/module/asap2`. `asap2.adc.greenhills`
+  (13 s) writes `<project>_adc.adx`: 1,081,344 memory elements, each with `ABSOLUTE-ADDRESS`,
+  `SIZE`, section-header index and a `CATEGORY` — data 854,714, arrays 70,128, structures 41,338,
+  functions 30,517, plus 67,636 compiler-generated symbols. `asap2.a2lmerge` reads it with the
+  label maps and writes `<project>.adx` (1,164,077 elements, 221,357 of them with a
+  `MAP-LABEL-NAME`), which `exectarget.hexmod` reads later (stage file lists in `_log/bfw/debug`).
 
-`asap2.adc.greenhills` (13 s) joins them: label → symbol → address. A label whose symbol was
+`asap2.a2lmerge` joins them: label → symbol → address. A label whose symbol was
 removed by the linker or renamed by a generator has no address — a typical source of A2L
 warnings.
 
@@ -97,7 +99,7 @@ German: `FESTWERT` value, `FESTWERTEBLOCK` value block, `KENNLINIE` curve, `KENN
 `GRUPPENKENNLINIE` curve with a shared axis, `STUETZSTELLENVERTEILUNG` axis points; each block
 ends with `END`.
 
-The consumer is `exectarget.icecdp` (57 s): `build.log` shows it loading the A2L (118,484
+The consumer is `exectarget.icecdp` (57 s): `build.log` shows it loading the internal A2L (118,484
 calibration parameters, 78,964 measurements) and the hex, checking every initial value in the
 hex against the parameter's limits, and offering DCM patching options. Values outside the
 limits are reported as errors and the value is not written. Which DCM files this project

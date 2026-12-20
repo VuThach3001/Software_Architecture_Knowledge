@@ -65,8 +65,8 @@ or post-build (GST 7.6.4 and 7.6.5). Values come in **value sets**, grouped into
 | | AUTOSAR side (ARXML) | MSR side (`*_pavast.xml`, `*_confdata.xml`) |
 |---|---|---|
 | Declarations | `SW-SYSTEMCONST` in 6 files (`*_SwSystemconsts.arxml` and similar) | 49,746 declarations in pavast files |
-| Values | 9 files with `SW-SYSTEMCONSTANT-VALUE-SET`, 8 with `PREDEFINED-VARIANT` | values given in the declarations: 20,854 coded and 7,719 physical value entries |
-| Conditions | 7,745 variation points in 245 files | 128,806 `SW-SYSCOND` in pavast, 27,456 in confdata |
+| Values | 10 `SW-SYSTEMCONSTANT-VALUE-SET`s and 10 `PREDEFINED-VARIANT`s, each kind in 8 files | values given in the declarations: 20,854 coded and 7,719 physical value entries |
+| Conditions | 6,805 variation points in 219 package files | 128,764 `SW-SYSCOND` in pavast, 27,456 in confdata |
 
 An example of the AUTOSAR side: `ESC/__ESC/ESC_SwSystemconsts.arxml` declares 39 constants with
 long names and data properties; `ESC/__ESC/ESC_PredefinedVariants.arxml` assigns 34 values in
@@ -77,7 +77,7 @@ one value set. `DELib/__DASwCpt` and `FieDataMngt/__FieDataMngt` follow the same
 
 ```mermaid
 flowchart LR
-    SD["system design<br/>11"] --> CG["code generation<br/>5,684"]
+    SD["system design<br/>11"] --> CG["code generation<br/>5,689"]
     CG --> PC["pre-compile<br/>44"]
     PC --> LT["link<br/>34"]
     LT --> PB["post-build<br/>0"]
@@ -86,16 +86,17 @@ flowchart LR
 
 ##### What conditions guard
 In the pavast files, conditions sit almost always on **references**, not on declarations:
-on variable references (46,003), on accessed variables (44,471), service references (14,281),
+on variable references (46,003), on accessed variables (44,468), service references (14,278),
 calibration-parameter references (7,431) and system-constant references (5,493). So a
 component's interface changes with the variant: it reads a signal only if a sensor exists,
-calls a service only if a function is built. Most formulas are simple comparisons: a constant against a
-number, `(SC == n)`, alone 28,810 times; a few combine several constants with `&&` and `||`.
+calls a service only if a function is built. The formulas compare constants with numbers: a
+single `(SC == n)`, with or without brackets, 37,377 times; 50,073 combine several comparisons
+with `&&` or `||`; the rest use `!=`, `>`, `>=` or test a constant alone.
 
 ##### From description to C
 The data stage turns each system constant into a C macro in the `_dat.h` of every component
 that uses it (section "Declaration of System Constants"). Across the 1,775 data headers there
-are **61,219** such definitions of **27,613** distinct names in 1,506 headers — the same constant
+are **61,231** such definitions of **27,625** distinct names in 1,506 headers — the same constant
 is repeated in every user's header. Each definition is guarded so that a second, different
 value is a compile error (see the worked example).
 
@@ -126,7 +127,7 @@ Case 1: both components were generated with 4. The first header defines it, the 
 it defined and equal — nothing happens. Case 2: component B's description still says 6
 because it was taken from another project. A C file that includes `demo_a_dat.h` and then
 `demo_b_dat.h` stops with the error. The fix is in the description, not in C: correct B's value
-set, regenerate, and the 27,613 names stay consistent across 1,506 headers.
+set, regenerate, and the 27,625 names stay consistent across 1,506 headers.
 
 #### 4. Elsewhere
 

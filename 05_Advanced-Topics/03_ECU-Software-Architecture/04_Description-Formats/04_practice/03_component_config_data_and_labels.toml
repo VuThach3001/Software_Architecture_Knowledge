@@ -8,17 +8,17 @@ part = 2
 prompt = "Which configuration domain appears in the most `*_confdata.xml` files?"
 options = ["`OS`", "`DSM`", "`EEP`", "`SIGNALS`"]
 answer = 0
-explanation = "881 files carry `OS` items, mostly `OS_PROCESS_REQUIRE`; `DSM` follows with 289."
+explanation = "869 files carry `OS` items, mostly `OS_PROCESS_REQUIRE`; `DSM` follows with 288."
 
 [[item]]
 id = "ecu-description-formats-q-0018"
 type = "mcq"
 status = "draft"
 part = 2
-prompt = "A component requires a process that the task schedule does not contain. What happens in this build?"
+prompt = "The task schedule names a process that no component requires with `OS_PROCESS_REQUIRE`. What happens in this build?"
 options = ["The generator warns and ignores it", "The build stops with an error", "The RTE creates a new task for it", "The process runs in the idle task"]
 answer = 0
-explanation = "The OS scheduling extension's generator logs a warning per unknown process (1,147 in `_log/bfw/project.log`) and goes on."
+explanation = "The OS scheduling extension's generator logs a warning per such process (1,147 in `_log/bfw/project.log`) and goes on."
 
 [[item]]
 id = "ecu-description-formats-q-0019"
@@ -78,4 +78,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "The three A2L deletion lists"
-back = "`_out/dsm_auto_cal_del_characteristics.txt` (4,728 labels, generated) and two hand-written project lists in `TOOLCONF/MakeWare` (13 characteristics, 20 measurements)."
+back = "`_out/dsm_auto_cal_del_characteristics.txt` (4,722 labels, generated) and two hand-written project lists in `TOOLCONF/MakeWare` (6 characteristics, 20 measurements)."

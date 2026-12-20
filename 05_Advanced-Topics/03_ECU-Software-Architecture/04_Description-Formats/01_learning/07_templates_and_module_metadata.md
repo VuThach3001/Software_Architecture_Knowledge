@@ -52,7 +52,7 @@ management needs the same facts outside the AUTOSAR model, in a form a script ca
 flowchart LR
     FTL[".ftl · FreeMarker<br/>717 files"] --> J["Java generators<br/>(.java, .class)"]
     XPT[".xpt Xpand + .ext Xtend<br/>954 + 583 files"] --> OAW["oAW workflows<br/>.oaw, .mwe"]
-    PM[".pm Perl modules<br/>279 files"] --> PERL["Perl generators"]
+    PM[".pm Perl modules<br/>265 files"] --> PERL["Perl generators"]
     J --> OUT[("_out: C, H, ARXML")]
     OAW --> OUT
     PERL --> OUT
@@ -83,7 +83,7 @@ generator logs named `…_Generator_FTL.log`. An example of Xpand is
 
 The data stage has its own template set: `_gen/swb/module/data/icetemplates` holds 15 `.xpt`
 and 2 `.ext` files (code syntaxes, pragma configurations per target) copied from a platform set
-(14 files) and a customer set (1 file) before the run.
+(15 files) and a customer set (2 files) before the run.
 
 > [!WARNING]
 > Not every template is used. Only 8 of the 141 `.c_tpl` names have a same-named `.c` file under

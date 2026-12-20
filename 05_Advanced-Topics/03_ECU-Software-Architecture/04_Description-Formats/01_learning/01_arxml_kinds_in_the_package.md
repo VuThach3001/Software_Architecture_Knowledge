@@ -77,25 +77,26 @@ The general view — the methodology and what each template is for — is in
 ##### How many, and of which kind
 Outside the build intermediates the workspace holds 1,618 `.arxml` files: 1,203 inside the
 packages, 413 in `_out` (written by the configuration process) and 2 in `_fwd`; `_gen` adds 13
-more. Counting files that contain at least one element of a kind (a file may hold several):
+more. Counting the package files that contain at least one element of a kind (a file may hold
+several; comments ignored):
 
-| Kind (root element) | Files | Typical name |
+| Kind (element) | Files | Typical name |
 |---|---|---|
 | `ECUC-MODULE-DEF` | 369 | `<Module>_EcucParamDef_confrules.arxml` |
-| `ECUC-MODULE-CONFIGURATION-VALUES` | 420 | `<Module>_EcucValues.arxml`, also lower case |
+| `ECUC-MODULE-CONFIGURATION-VALUES` | 419 | `<Module>_EcucValues.arxml`, also lower case |
 | `BSW-MODULE-DESCRIPTION` / `BSW-IMPLEMENTATION` | 98 / 79 | `<Module>_BSWMD.arxml` |
 | Application / service / complex-driver component types | 68 / 15 / 21 | `<Comp>_SWCD.arxml`, `_swcd.arxml`, `_swc.arxml` |
 | Compositions, implementations | 26 / 85 | in the same files |
 | Sender-receiver / client-server interfaces | 58 / 50 | in the same files |
 | `BUILD-ACTION-MANIFEST` | 74 | `<Module>_BAMF.arxml` (plus 179 plain `.bamf`) |
-| `EXECUTION-ORDER-CONSTRAINT` | 46 | `<Module>_EOC.arxml` |
-| `ECU-EXTRACT` | 4 | `Conf/__CONFIG/config_ecu_extr.arxml` |
-| Data types, compu methods | 154 implementation, 75 application / 101 | in the SWCD files |
-| System constants, value sets, predefined variants | 6 / 9 / 8 | `_SwSystemconsts`, `_PredefinedVariants` ([note 04](04_system_constants_and_conditions.md)) |
+| `EXECUTION-ORDER-CONSTRAINT` | 45 | `<Module>_EOC.arxml` |
+| `SYSTEM` of category `ECU_EXTRACT` | 1 | `Conf/__CONFIG/config_ecu_extr.arxml` |
+| Data types, compu methods | 120 implementation, 75 application / 55 | in the SWCD files |
+| System constants, value sets, predefined variants | 6 / 8 / 8 | `_SwSystemconsts`, `_PredefinedVariants` ([note 04](04_system_constants_and_conditions.md)) |
 
-The suffix is a convention, not a rule: 371 files end in `_confrules.arxml` but only 188 spell
+The suffix is a convention, not a rule: 371 files end in `_confrules.arxml` but only 187 spell
 `EcucParamDef` in exactly that case, and values appear as `_EcucValues`, `_ecucvalues` or
-`_ecuvalues`. When a count matters, look at the root element, not the name.
+`_ecuvalues`. When a count matters, look at the elements, not the name.
 
 A typical BSW module folder such as `CanStack/CanIf` carries the four together: parameter
 definition, BSWMD, EOC and BAMF, with the project's values in `Conf/<Package>/<Module>`. A
@@ -105,24 +106,27 @@ component folder such as `ESC/ESC_TaskLink` adds an SWCD next to them.
 - **Phase 1, the configuration process**, reads definitions, values and build-action
   manifests, runs one generator per module, and writes configuration code and reports to
   `_out` — see [Configuration Process](../../03_Configuration-Process/README.md).
-- It also **writes descriptions**: `_out` holds 171 BSWMD, 91 EOC, 73 SWCD and 31 documentation
+- It also **writes descriptions**: `_out` holds 176 BSWMD, 91 EOC, 75 SWCD and 31 documentation
   parts (`_DocPart`), plus 9 `_EcucValuesPro` files. A generated module (a configured
   communication layer, a diagnostic service) only knows its runnables, ports and schedulable
   entities after configuration, so its description is generated with its code.
-- **`rtegen.conf.rteconfgen`** reads the component, module and order descriptions with the
-  extract and writes, under `_gen/swb`, `RTEConfGen_Ecu_Extract.arxml`, a flat view and flat map
-  of all component instances, `RTEConfGen_Rte_EcucValues.arxml` (the RTE's own configuration)
-  and `osNeeds.arxml` / `iocNeeds.arxml` (what the OS must provide).
-- **`rtegen.codegen.rtegen`** generates the RTE and `Rte_McSupportData.arxml`, the
-  measurement and calibration description that the A2L step reads later
-  ([note 05](05_a2l.md)).
+- **`rtegen.conf.rteconfgen`** reads, by its file lists in `_log/bfw/debug`, 296 package
+  descriptions (component and module descriptions, the extracts in `Conf/__CONFIG`), 268
+  descriptions generated into `_out`, 413 value files and the 371 parameter-definition files.
+  It writes, under `_gen/swb/module/rtegen/rteconfgen`, `RTEConfGen_Ecu_Extract.arxml`, a flat
+  view and flat map of all component instances, `RTEConfGen_Rte_EcucValues.arxml` (the RTE's own
+  configuration) and `RTEConfGen_EcucPartition_EcucValues.arxml`. No stage's file list names the
+  `*_EOC.arxml` files (who reads them: to verify).
+- **`rtegen.codegen.rtegen`** generates the RTE, `osNeeds.arxml` / `iocNeeds.arxml` (what the
+  OS must provide) and `Rte_McSupportData.arxml`, the measurement and calibration description
+  that the A2L step reads later ([note 05](05_a2l.md)).
 
 The project's extract `Conf/__CONFIG/config_ecu_extr.arxml` (about 96 KB) holds 68
 component-to-implementation mappings and three sender-receiver-to-signal mappings; a
 companion `config_sys_extr.arxml` holds the system side.
 
 > [!NOTE]
-> The package also has 41 ARXML *templates* (`.arxml_tpl`, `.arxmlt`): skeletons that a
+> The packages also hold 40 ARXML *templates* (`.arxml_tpl`, `.arxmlt`): skeletons that a
 > generator completes. They are not read as descriptions; see
 > [note 07](07_templates_and_module_metadata.md).
 

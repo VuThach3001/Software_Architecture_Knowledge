@@ -28,7 +28,7 @@ part = 2
 prompt = "Which action computes the addresses that go into the A2L?"
 options = ["`asap2.adc.greenhills`", "`data.msra2lgen`", "`asap2.a2lext2`", "`exectarget.icecdp`"]
 answer = 0
-explanation = "It reads the ELF and the label-to-symbol maps after the link; the merge then writes the addresses into the A2L."
+explanation = "It reads the ELF after the link and writes every symbol's address (`_adc.adx`); the merge joins them with the label-to-symbol maps and writes the addresses into the A2L."
 
 [[item]]
 id = "ecu-description-formats-q-0036"
@@ -48,13 +48,13 @@ part = 2
 prompt = "Describe how the delivered A2L of the reference package is assembled, from the descriptions to `_bin/swb`."
 model_answer = """
 In the data stage `data.msra2lgen` writes A2L parts from the MSR descriptions. After the link, the
-`asap2` stage converts the RTE's McSupportData into `ar_a2lgen.a2l`, computes addresses from the ELF and
-the `.adx` label maps (`adc.greenhills`), and merges all parts with the XCP interface part
-(`_out/Xcp_A2L.a2l`, typed by the `.aml` files in `TOOLCONF/AGI`) into one merged A2L. Two extension
-steps apply add and delete lists, producing the internal A2L and the delivered one without the
-deleted labels; `writeback` copies them to `_bin/swb`.
+`asap2` stage converts the RTE's McSupportData into `ar_a2lgen.a2l`, computes symbol addresses from the
+ELF (`adc.greenhills`), and the merge joins them with the `.adx` label maps and merges all parts and two
+A2L snippets into one merged A2L (the interface parts come from the phase-1 exports and the `.aml` files
+in `TOOLCONF/AGI`). Two extension steps apply add and delete lists and write the internal A2L and the
+`_no_ehooks` file into `_bin/swb`; `exectarget.ehooks` writes the delivered A2L from the latter.
 """
-rubric = ["MSR parts from the data stage", "AUTOSAR part from McSupportData", "Addresses from ELF + label maps", "Merge with interface part / A2ML", "Extension: add and delete lists"]
+rubric = ["MSR parts from the data stage", "AUTOSAR part from McSupportData", "Addresses from the ELF, joined with label maps in the merge", "Interface parts / A2ML", "Extension: add and delete lists, then ehooks"]
 
 [[item]]
 id = "ecu-description-formats-q-0038"
@@ -62,7 +62,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "The delivered A2L in numbers"
-back = "ASAP2 1.60, ~95 MB: 113,534 characteristics, 78,944 measurements, 37,656 axis descriptions, 5,783 compu methods, 212 record layouts, 73 memory segments, 41,569 `IF_DATA`."
+back = "ASAP2 1.60, ~95 MB: 113,534 characteristics, 78,944 measurements, 37,656 axis descriptions, 6,780 compu methods, 212 record layouts, 73 memory segments, 41,569 `IF_DATA`."
 
 [[item]]
 id = "ecu-description-formats-q-0039"
@@ -70,7 +70,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "The four A2L files in `_bin/swb`"
-back = "`<project>.a2l` (delivered), `_internal.a2l` (nothing hidden, 118,262 characteristics), `_no_ehooks.a2l` (without bypass hooks, to verify), `_internal_org.a2l` (an earlier state, to verify)."
+back = "`<project>.a2l` (delivered), `_internal.a2l` (nothing hidden, 118,262 characteristics), `_no_ehooks.a2l` (output of `a2lext2`, input of the ehooks step), `_internal_org.a2l` (intermediate of the merge, before the snippets)."
 
 [[item]]
 id = "ecu-description-formats-q-0040"

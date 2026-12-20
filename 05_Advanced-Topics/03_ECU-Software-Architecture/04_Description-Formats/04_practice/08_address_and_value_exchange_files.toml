@@ -50,12 +50,12 @@ prompt = "Explain how the address of an A2L label is found in the reference pack
 model_answer = """
 Generators write label maps (`.adx` with `LABEL-NAME` → `MAP-LABEL-NAME`): the diagnostic generators into
 `_out`, the data stage `mapping_h_c.adx`, the AUTOSAR side `ar_a2lgen_mapping.adx`; a customer file maps
-labels to a root symbol plus offset. After the link an ADX with every ELF symbol's absolute address,
-size and category is written, and `asap2.adc.greenhills` joins label → symbol → address for the merge.
+labels to a root symbol plus offset. After the link `asap2.adc.greenhills` writes an ADX with every ELF
+symbol's absolute address, size and category, and `asap2.a2lmerge` joins label → symbol → address.
 A label has no address if its symbol was removed by the linker (unused, variable reduction) or if a
 generator renamed the symbol so the map no longer matches.
 """
-rubric = ["Label maps from generators", "ELF-derived symbol addresses", "adc joins label → symbol → address", "Symbol removed by the linker", "Symbol renamed / map mismatch"]
+rubric = ["Label maps from generators", "ELF-derived symbol addresses", "Merge joins label → symbol → address", "Symbol removed by the linker", "Symbol renamed / map mismatch"]
 
 [[item]]
 id = "ecu-description-formats-q-0062"
@@ -79,4 +79,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "What `exectarget.icecdp` does with A2L and hex"
-back = "Loads the A2L (118,484 parameters, 78,964 measurements) and the hex, checks each initial value against its limits (violations reported, value not written), and can patch values from DCM files."
+back = "Loads the internal A2L (118,484 parameters, 78,964 measurements) and the hex, checks each initial value against its limits (violations reported, value not written), and can patch values from DCM files."

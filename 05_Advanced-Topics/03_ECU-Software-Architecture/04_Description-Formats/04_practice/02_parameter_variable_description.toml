@@ -68,8 +68,8 @@ id = "ecu-description-formats-q-0015"
 type = "card"
 status = "draft"
 part = 2
-prompt = "`_out/*_auto_pavala.xml`"
-back = "535 descriptions written by the configuration process for data owned by generated modules; listed with one more for the A2L step in `msr_pavala_files.lst`."
+prompt = "`_out/*_pavast.xml` and `_out/*_pavala.xml`"
+back = "Written by the configuration process: 525 descriptions of data owned by generated modules, which `data.eos` loads, and 535 lists of configuration items, which `data.pavalaospgen` reads (listed with the project's global one for the A2L step in `msr_pavala_files.lst`)."
 
 [[item]]
 id = "ecu-description-formats-q-0016"

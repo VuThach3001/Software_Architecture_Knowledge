@@ -73,16 +73,17 @@ The package holds **1,330 `*_confdata.xml`** files (1,241 in the function packag
 `Conf`). They use the same MSR-SW dialect as the parameter/variable descriptions
 ([note 02](02_parameter_variable_description.md)), but their body is a `CONF-SPEC`: nested
 **configuration items**, each a `SHORT-NAME` with a text value (`VT`, about 150,000 of them)
-or a number (`VF`, about 16,800). The top-level item names the domain:
+or a number (`VF`, about 16,800). The top-level item names the domain (files counted once per
+domain they contain):
 
 | Domain | Files | Most common items |
 |---|---|---|
-| `OS` | 881 | `OS_PROCESS_REQUIRE` (11,431): a process this component needs scheduled |
-| `DSM` | 289 | function-identifier additions (11,606), element names, inhibitions |
-| `EEP` | 92 | non-volatile data needs |
-| `SIGNALS` | 54 | diagnostic signals: limits, PID elements (2,722 PID entries) |
+| `OS` | 869 | `OS_PROCESS_REQUIRE` (11,431): a process this component needs scheduled |
+| `DSM` | 288 | function-identifier additions (11,606), element names, inhibitions |
+| `EEP` | 87 | non-volatile data needs |
+| `SIGNALS` | 51 | diagnostic signals: limits, PID elements (2,722 PID entries) |
 | `BYP` | 52 | bypass support |
-| others | about 200 | `AVS`, `ATS`, `INJSET`, `COENG`, `DIO`, `ADC`, … |
+| others | fewer each | `AVS`, `ATS`, `INJSET`, `COENG`, `DIO`, `ADC`, … |
 
 The file name tells the origin: 439 end in `_ascet_confdata.xml`, a few in `_matlab_confdata.xml`
 — their `ADMIN-DATA` names the modelling tool that wrote them. A small example is
@@ -96,23 +97,24 @@ and 129 `*_xdd*.xml` files (`_xddgq`, `_xddbq`, `_xddcarb`, `_xddsic`) with the 
 individual monitors.
 
 ##### Who reads them
-- **OS items.** The OS scheduling extension's generator (`EbOs/rba_OsArSchedExtn`) checks each
-  required process against the processes the task schedule
-  (`Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`) knows. A process it cannot find is
-  ignored with a warning — `_log/bfw/project.log` has 1,147 such warnings, most likely
-  processes of functions that this variant does not use (to verify). The converted schedule
+- **OS items.** The OS scheduling extension's generator (`EbOs/rba_OsArSchedExtn`) matches the
+  processes of the task schedule (`Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`) against
+  the `OS_PROCESS_REQUIRE` items. A scheduled process that no component requires is ignored
+  with a warning — `_log/bfw/project.log` has 1,147 such warnings, most likely schedule entries
+  of functions that this variant does not contain (to verify). The converted schedule
   reaches the OS as forwarded values in `_fwd`.
 - **DSM and XDI items.** The diagnostic generators of phase 1 read them; `_log/bsw/ConfProcessLog.txt`
   shows the largest inputs are under `Conf/DSMApl` (fault-inhibition data, thousands of log
-  lines each). They write C code, **15 label-to-symbol files** `_out/*_auto.adx` (for example
+  lines each). They write C code, **15 label-to-symbol files** `_out/*.adx` (for example
   `dfc_auto.adx` with 4,197 entries; see [note 08](08_address_and_value_exchange_files.md)) and
   a list of labels to remove from the delivered A2L.
 
 ##### Labels in and out of the A2L
 The `asap2` stage builds two A2L files from the same data: an internal one and the delivered
 one ([note 05](05_a2l.md)). Three plain-text **deletion lists** decide the difference:
-`_out/dsm_auto_cal_del_characteristics.txt` (4,728 labels, generated) and two project lists in
-`TOOLCONF/MakeWare` (13 characteristics, 20 measurements, written by hand).
+`_out/dsm_auto_cal_del_characteristics.txt` (4,722 labels, generated) and two project lists in
+`TOOLCONF/MakeWare` (6 characteristics, 20 measurements, written by hand). Together they are
+exactly the 4,728 characteristics and 20 measurements that only the internal A2L has.
 
 > [!NOTE]
 > Hiding a label from the A2L does not remove the data from the hex: the parameter is still
@@ -145,8 +147,11 @@ A self-written configuration item in the same style, asking for two processes:
 ```
 
 Read it as "component Demo needs these two processes to exist in some task". It does not say
-*which* task or rate: that is the schedule's job. If the schedule lacks `Demo_Proc_10ms`, the
-generator warns and the process never runs — a silent functional gap worth checking in the log.
+*which* task or rate: that is the schedule's job. The log shows the reverse check: a process that
+the schedule names but no component requires is ignored with a warning (1,147 in this build).
+What happens when a required process such as `Demo_Proc_10ms` is missing from the schedule is not
+visible in the logs (to verify) — worth checking, because a process that is never scheduled
+never runs.
 
 #### 4. Elsewhere
 

@@ -27,7 +27,7 @@ status: draft
 - What do `SW-DATA-DEF-PROPS` say about a data object, and which AUTOSAR class inherited them?
 - Which four data-stage actions read the descriptions, and what do they write?
 - Why is the validation of these files the longest action of the software build?
-- Where do the generated `*_auto_pavala.xml` files come from?
+- What are the generated `*_pavast.xml` and `*_pavala.xml` files in `_out`?
 
 ### Notes Section
 
@@ -53,7 +53,7 @@ appears in the A2L ([note 05](05_a2l.md)); the general side is in
 ```mermaid
 flowchart LR
     PV["*_pavast.xml<br/>1,555 files in 98 packages"] --> EOS["data.eos<br/>load all descriptions"]
-    AUTO["_out/*_auto_pavala.xml<br/>535 generated"] --> EOS
+    AUTO["_out/*_pavast.xml<br/>525 generated"] --> EOS
     EOS --> VAL["data.msrdatavalidate<br/>15 min, critical path"]
     EOS --> DD["data.data<br/>data code"]
     EOS --> A2["data.msra2lgen<br/>A2L parts"]
@@ -68,27 +68,29 @@ The workspace holds **1,555 `*_pavast.xml`** files spread over 98 packages, one 
 component. Each declares the MSR-SW DTD version 2.2.2 with a vendor extension; the root is
 `MSRSW`. Around them sit 65 `*_confrules.xml` files (rules and templates for descriptions, for
 example `CmbEst/CmbPMdl_InjChartc/…_pavast_tpl_confrules.xml`), 234 `.xt` templates of
-descriptions, and the configuration process's own output: **535 `*_auto_pavala.xml` in `_out`**,
-descriptions of the data that generated modules own.
+descriptions, and the configuration process's own output: **525 `*_pavast.xml` in `_out`** (462
+named `_auto_pavast`), descriptions of the data that generated modules own. Next to them sit 535
+`*_pavala.xml` files: lists of configuration items, not data descriptions, which a separate data
+step (`data.pavalaospgen`) reads.
 
 ##### What is inside
-Counting element occurrences over all 1,555 files:
+Counting element occurrences over all 1,555 package files (comments ignored):
 
 | Element | Count | Meaning |
 |---|---|---|
-| `SW-VARIABLE` | 64,735 | Measurement variable (RAM signal) |
-| `SW-CALPRM` | 12,306 | Calibration parameter (value, curve, map) |
+| `SW-VARIABLE` | 67,484 | Measurement variable (RAM signal) |
+| `SW-CALPRM` | 14,412 | Calibration parameter (value, curve, map) |
 | `SW-SYSTEMCONST` | 49,746 declared | Constant that selects a variant ([note 04](04_system_constants_and_conditions.md)) |
-| `SW-COMPU-METHOD` | 22,529 | Conversion between stored and physical value |
-| `SW-UNIT` / `SW-DATA-CONSTR` | 5,873 / 7,297 | Unit; limits |
-| `SW-CLASS` / `SW-CLASS-INSTANCE` | 2,375 / 3,981 | Reusable data structures and their instances |
-| `SW-SERVICE` | 19,847 | Library services a component calls |
-| `SW-FEATURE` | 2,388 | The component (function) that owns the description |
-| `SW-SYSCOND` | 128,806 | Condition under which a reference exists |
+| `SW-COMPU-METHOD` | 22,721 | Conversion between stored and physical value |
+| `SW-UNIT` / `SW-DATA-CONSTR` | 5,907 / 8,993 | Unit; limits |
+| `SW-CLASS` / `SW-CLASS-INSTANCE` | 2,746 / 4,187 | Reusable data structures and their instances |
+| `SW-SERVICE` | 21,492 | Library services a component calls |
+| `SW-FEATURE` | 2,617 | The component (function) that owns the description |
+| `SW-SYSCOND` | 128,764 | Condition under which a reference exists |
 
-`CATEGORY` tells the shape: `VALUE` (88,277 uses), `VALUE_BLOCK` (5,646), `CURVE_INDIVIDUAL`
-(3,348), `MAP_INDIVIDUAL` (2,245), `MAP_GROUPED` (970); compu methods are mostly `RAT_FUNC`
-(18,588) or `TAB_VERB` (4,129, value-to-text tables). Each component also lists its feature
+`CATEGORY` tells the shape: `VALUE` (88,135 uses), `VALUE_BLOCK` (5,646), `CURVE_INDIVIDUAL`
+(3,346), `MAP_INDIVIDUAL` (2,245), `MAP_GROUPED` (970); compu methods are mostly `RAT_FUNC`
+(18,587) or `TAB_VERB` (4,129, value-to-text tables). Each component also lists its feature
 interfaces with category `EXPORT` or `IMPORT` (about 4,580 each): which data it offers to
 others and which it only uses.
 
@@ -99,12 +101,13 @@ plus a calibration-access flag. A sample file such as `AirMod/CrCsV_Mon/crcsv_mo
 compu method and data constraint.
 
 ##### Who writes them, who reads them
-Function developers write them, mostly through their modelling tools: the companion
-configuration files of the same components name ASCET or MATLAB as their origin (to verify for
-each pavast). In the software build the data stage reads them
+Function developers write them, mostly through their modelling tools: the `ADMIN-DATA` of 701
+of the 1,555 files names the tool (675 ASCET, 25 MATLAB, one Simulink); the others name none.
+In the software build the data stage reads them
 ([build stages](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md)):
 
-1. `data.eos` (2.5 min) loads every description into one model.
+1. `data.eos` (2.5 min) loads the descriptions into one model: 1,396 of the package files (the
+   other 159 are not on this build's list) and the 525 generated ones in `_out`.
 2. `data.msrdatavalidate` (15 min) checks references, types and limits — the critical path of
    the build.
 3. `data.data` (9 min) writes one `<component>_dat.h` per component (**1,775** headers in
