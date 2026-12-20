@@ -25,7 +25,7 @@ status: draft
 - How is `build.log` laid out, from its first line to its last?
 - Why can a validation log contain 1,843 entries marked ERROR while the build succeeds?
 - Where is the log of one single compiled file, and where is its exact command line?
-- Which four compiler warnings make up most of the 33,000 in a clean build, and why are they repeated so often?
+- Which four compiler warnings make up most of the 33,000 warning lines of a clean build, and why are they repeated so often?
 - Why fix the *first* failure rather than the most frequent message?
 
 ### Notes Section
@@ -100,17 +100,20 @@ warning, but the first place to look when a build that used to work changes beha
 ##### What a clean build already prints
 Knowing the background noise is half of triage.
 
-- **Compiler:** 33,254 warning lines and no errors. Four kinds make up three quarters:
+- **Compiler:** `build.log` has 33,254 warning lines, 29,904 of them in the compile
+  action, and no compile errors. Four kinds make up three quarters of all warning lines:
   a typedef declared twice with the same type (10,598), a file not ending with a
   newline (7,527), an incompatible macro redefinition (5,118) and a nested comment
-  (2,630). They come from shared project and generated headers and are repeated for every
-  unit that includes them — the `In file included from` lines show the chain.
+  (2,630); a few of the newline and macro warnings come from preprocessing the linker
+  inventories. They come from shared project and generated headers and are repeated for
+  every unit that includes them — the `In file included from` lines show the chain.
 - **RTE generator:** about 40,000 lines with message codes `Wnnnnnn` / `Innnnnn`; one
-  warning code alone (an RTE event not mapped to a task) accounts for 32,839 of them,
-  each pointing at a generated description in `_out`.
+  warning code alone (an RTE event not mapped to a task) accounts for 32,839 of them;
+  all but about 170 point at a generated description in `_out`.
 - **Linker:** cross-unit type checks (a function declared `void` in one unit and called as
-  `int` in another) and messages of the reference-adaptation step about listed objects that
-  are not in the relocatable ELF.
+  `int` in another). The reference-adaptation step (`gvared`) adds about 3,300 warning
+  lines: mostly a listed variable with no reference in the listed function, and about
+  110 listed functions or objects that are not in the relocatable ELF.
 - **Compiler-abstraction tool:** warnings for flags that are not in the project's list of
   authorised flags (see the compiler topic, note 02).
 - **Phase 1:** 1,843 ERROR entries in `problems_bak.log` (mostly validation codes of the
@@ -132,9 +135,9 @@ not know.
 3. In its block, the line `# Compiling source file [<Package>/<Module>/x.c] (n/6551)` is
    followed by the error. The progress counter tells how far the compile got.
 4. `_log/swb/filegroup/compiler/src_files/x.c.log` has the full diagnostic: a typical
-   MemMap header ends with an `#error` for an unknown section name, so the message names
-   the header in `_gen/swb/filegroup/includes/armemmap` (to verify for this project's
-   headers).
+   MemMap header ends with an `#error` for an unknown section name — all 269 headers in
+   `_gen/swb/filegroup/includes/armemmap` do; in `NvM_MemMap.h` it reports a wrong pragma command — so
+   the message names the module's header in that folder.
 5. `_log/swb/module/build/build_cmds.log` has the exact command line; the special target
    `build.c_to_temps` keeps the preprocessed file, which shows which section macro reached
    the header.
