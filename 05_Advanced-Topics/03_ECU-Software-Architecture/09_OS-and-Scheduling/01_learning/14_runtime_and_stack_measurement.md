@@ -40,14 +40,14 @@ flowchart LR
     RT --> NV["NvM: lifetime maxima"]
     T1 --> CL["core-load monitor"]
     CL --> NV
-    CL --> DEM["Dem event: core-load threshold"]
+    CL -.->|"switched off in this build"| DEM["Dem event: core-load threshold"]
     ST["stack fill check per core"] --> DEM2["Dem event: stack threshold"]
     classDef os fill:#e0e0e0,stroke:#333
     classDef svc fill:#e6d9ff,stroke:#333
     class K,CB os
     class T1,RC,RT,CL,ST,NV,DEM,DEM2 svc
 ```
-*Three measurements built around the kernel: response time per task, load per core, stack use per core — each with a stored maximum and a diagnostic threshold.*
+*Three measurements built around the kernel: response time per task, load per core, stack use per core — each with a stored maximum; stack use also has an active diagnostic threshold.*
 
 AUTOSAR OS offers *protection*: stack monitoring that detects overflow at a context
 switch (SWS_OS 7.5) and timing protection with execution budgets and arrival-rate
@@ -74,18 +74,20 @@ response time — activation to completion, including preemption. It keeps three
 |-------|---------|-------|
 | current | this activation | every run |
 | cycle maximum | largest since last reset | calibration flag or trigger |
-| lifetime maximum | largest ever | stored in an NvM block, survives power cycles |
+| lifetime maximum | largest ever, stored in an NvM block, survives power cycles | the same reset sets it to the current value |
 
-The measurement report in `_out/rba_OsMeasmt_report.txt` lists 96 tasks and 55 ISRs
-with priority, category and core; the configuration holds matching monitoring lists.
+The measurement report in `_out/rba_OsMeasmt_report.txt` lists 96 tasks (priority,
+activation limit, core) and 55 ISRs (priority, category, core); the generated
+configuration counts the same 96 tasks and 55 ISRs.
 
 ##### Load per core
 `rba_OsMeasmt_GetCoreLoadInfo_Proc` converts a load figure per core (fraction of 64k)
 into a percentage and keeps current, cycle maximum and lifetime maximum, again with an
-NvM table. If any core passes a calibratable threshold it reports a Dem event
-(`…_CoreLoadThreshold`). The load figure comes from the timing tracer (GLIWA T1) when
-tracing is built in; a build switch selects a variant with or without the tracer
-(to verify which variant this build uses and how load is computed without it).
+NvM table. The code can report a Dem event (`…_CoreLoadThreshold`) when a core passes
+a calibratable threshold, but this build switches that check off
+(`RBA_OSMEASMT_CORELOAD_DEM` is `STD_OFF` in `_out/rba_OsMeasmt_Cfg.h`). The load figure
+comes from the timing tracer (GLIWA T1): the same file enables the tracer-based core
+load and the software trace.
 
 ##### Trace callbacks
 `rba_OsMeasmt.c` implements the kernel callbacks `Os_Cbk_TaskActivated`,
@@ -102,14 +104,17 @@ when mixed-mode scheduling needs it.
 
 ##### Stacks
 `rba_OsMeasmt_MultiStackTrace.c` checks stacks per core without OS support. Its
-configuration (`Conf/EbOs/rba_MultiStackTrace/rba_MultiStackTrace_Cfg.h`) enables it
-for 12 stacks (two per core; to verify which two), does not pre-fill the stacks with a
-pattern, and defines eight limit positions per stack, marked with fixed "key" words —
-for example at 95, 90, 85, 80, 75 and 70 % of the stack. A periodic process per core
-checks which markers have been overwritten, keeps current and lifetime maxima, and
-reports a Dem event (`…_Threshold`) when a limit is crossed. The kernel's own stack-usage APIs
-(`GetTaskMaxStackUsage` and similar) provide a second view in development builds
-(to verify which builds call them).
+configuration (`Conf/EbOs/rba_MultiStackTrace/rba_MultiStackTrace_Cfg.h`) enables it,
+and for this device family it watches one stack per core, six in all (the 12-stack
+branch, with a second context-save stack per core, is for another controller family).
+It does not pre-fill the stacks with a pattern and defines eight limit positions per
+stack, marked with fixed "key" words: two at the stack's overflow and underflow
+boundaries and six at 95, 90, 85, 80, 75 and 70 % of the stack (`_out/rba_OsMeasmt_Cfg.h`,
+`_out/rba_OsMeasmt_MultiStackTrace_Cfg.h`). A periodic process per core checks which
+markers have been overwritten and keeps current and lifetime maxima; a handler on core
+0 reports a Dem event (`…_Threshold`) when a limit is crossed. No package source outside
+the kernel calls the kernel's own stack-usage APIs (`GetTaskMaxStackUsage` and
+similar).
 
 ```mermaid
 flowchart TB

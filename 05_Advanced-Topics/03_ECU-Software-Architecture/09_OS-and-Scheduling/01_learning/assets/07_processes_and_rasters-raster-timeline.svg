@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title id="t">Processes inside rasters on core 1 over one 10 ms schedule-table cycle</title>
-<desc id="d">Timeline from 0 to 10 ms for the tasks of core 1. Each coloured box is one activation of a raster task; the thin stripes inside a box are the processes it calls in schedule order. Higher-priority rasters run first in each millisecond, the 10 ms infrastructure task is preempted by the 2.5 ms task at 2.5 ms, and the background task fills idle time. A cursor steps through the ten 1 ms slots and highlights the activations of the current slot. Durations are illustrative, not measured.</desc>
+<desc id="d">Timeline from 0 to 10 ms for the QM raster tasks and the background task of core 1 (the safety partition's 10 ms task, started at 7 ms, is left out). Each coloured box is one activation of a raster task; the thin stripes inside a box are the processes it calls in schedule order. Higher-priority rasters run first in each millisecond, the 10 ms infrastructure task is preempted by the 2.5 ms task at 2.5 ms, and the background task fills idle time. A cursor steps through the ten 1 ms slots and highlights the activations of the current slot. Durations are illustrative, not measured.</desc>
 <style>
 .lbl{font-size:12px;fill:#222}.sm{font-size:10px;fill:#555}.ttl{font-size:14px;font-weight:600;fill:#222}
 .b{stroke:#222;stroke-width:.6;opacity:.8;animation:glow 10s infinite}

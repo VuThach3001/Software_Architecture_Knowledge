@@ -35,7 +35,7 @@ id = "ecu-os-and-scheduling-q-0116"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "How many legacy processes does the report list as running in exactly one task?"
+prompt = "How many legacy processes does the report list with `n times` = 1 (scheduled exactly once)?"
 answer = 4070
 answer_unit = "1"
 abs_tolerance = 0

@@ -67,7 +67,7 @@ list of blocks with C-like braces:
 |-------|-------|-------|
 | `Task <name>` | 100 | `TaskBody { … }` and `TaskEndHook { … }` |
 | `Isr <name>` | 96 | `Process` lines or one `IsrEntity component :: entity` |
-| `BswModuleInstance <name>` | 8 | a reference to the module's BSW implementation (FlexRay stack modules) |
+| `BswModuleInstance <name>` | 8 | a reference to the module's BSW implementation (six FlexRay modules plus `Com` and `ComM`) |
 
 The file has 7,212 lines (about 390 KB) with 5,529 `Process` lines, 556 `Event` lines and
 33 `Group` blocks. The header says it was produced by a scheduling tool from a
@@ -105,13 +105,14 @@ link component.
 |------|-----------|--------|
 | `OS_1Q1_2ms_Task` | 29 | 3 |
 | `OS_1Q1_1ms_Task` | 93 | 7 |
-| `OS_0Q1_Mo_SyncS0_Task` | 249 | 22 |
+| `OS_SyncS0_Task` | 249 | 22 |
 | `OS_0Q1_100ms_Task` | 713 | 6 |
 | `OS_2Q1_10ms_Task` | 824 | 57 |
 
 The file also contains task blocks that the OS does not configure (a calibration
-wake-up background task and two CAN ISR blocks); the tools ignore or report them
-(to verify which). Conversely, the file has no priorities, periods or cores — those
+wake-up background task and two CAN ISR blocks). They are carried into the reduced
+schedule listing in `_out` and go no further: no OS or RTE export, no task body and no
+line in the converter or generator log mentions them. Conversely, the file has no priorities, periods or cores — those
 belong to the OS values.
 
 > [!WARNING]

@@ -28,7 +28,7 @@ part = 2
 prompt = "Which information is NOT encoded in a task name such as `OS_2Q1_10ms_Task`?"
 options = ["Priority", "Core", "Partition", "Raster"]
 answer = 0
-explanation = "Priority comes from the configuration, though each raster has the same priority on every core."
+explanation = "Priority comes from the configuration; most rasters share one priority on every core, but the core-0 1 ms and 2 ms tasks sit higher (14 and 12)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0028"
@@ -54,7 +54,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Virtual tasks"
-back = "The scheduling extension maps each real task to a core-free virtual task (`OS_1Q1_1ms_Task` → `OS_1ms_Task`); 20 virtual task settings give event type, cycle and measurement raster once for all."
+back = "The scheduling extension maps each real task to a core-free virtual task (`OS_1Q1_1ms_Task` → `OS_1ms_Task`); virtual task settings (33 generic ones shipped with the extension, 20 added or overridden by the project) give event type, cycle and measurement raster once for all."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0031"

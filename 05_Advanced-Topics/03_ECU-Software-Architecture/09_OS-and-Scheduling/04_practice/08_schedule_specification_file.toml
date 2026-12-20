@@ -47,7 +47,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Top-level blocks of the schedule file"
-back = "`Task` (100: TaskBody + TaskEndHook), `Isr` (96: Process or IsrEntity), `BswModuleInstance` (8: FlexRay stack modules with their BSW implementation)."
+back = "`Task` (100: TaskBody + TaskEndHook), `Isr` (96: Process or IsrEntity), `BswModuleInstance` (8: six FlexRay modules plus `Com` and `ComM`, each with its BSW implementation)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0061"

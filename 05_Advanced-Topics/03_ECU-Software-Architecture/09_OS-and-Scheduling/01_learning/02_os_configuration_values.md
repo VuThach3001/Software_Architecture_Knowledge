@@ -105,14 +105,16 @@ Two tasks autostart: `OS_1Q1_Ini_Task` in powertrain operation and
 `OS_0Q1_CalWup_Ini_Task` in calibration wake-up (note 13).
 
 ##### Tasks in numbers
-Priorities run from 0 (background, init) to 22 (shutdown sequence). Most tasks allow
+Priorities run from 0 (background, init) to 22 (the shutdown 10 ms task). Most tasks allow
 one activation; a few event-driven ones allow more (40 for `OS_5Q1_OI_Task`, 9 for
 `OS_Event_Task_SFD`). Five tasks are non-preemptive (`OsTaskSchedule = NON`), all
 others fully preemptive. The two internal resources `OS_RES_COOP_ASW0` and
 `OS_RES_COOP_ASW5` make the slow application rasters of cores 0 and 5 cooperative
 among themselves: a task holding an internal resource runs at the group's ceiling, so
-the 20 ms task cannot preempt the 1000 ms task of the same group (to verify against
-the generated priority table).
+the 20 ms task cannot preempt the 1000 ms task of the same group. The generated
+`Os_Cfg.c` confirms it: the dispatch masks of the 50, 100, 200 and 1000 ms tasks of
+core 0 reach up to the 20 ms task's level, and the schedule report lists the group
+members with `OS_RES_COOP_ASW0` or `OS_RES_COOP_ASW5` instead of `Preemptive`.
 
 ##### Schedule tables
 All three tables run on `SystemTimer` with a duration of 10,000,000 ticks, which is

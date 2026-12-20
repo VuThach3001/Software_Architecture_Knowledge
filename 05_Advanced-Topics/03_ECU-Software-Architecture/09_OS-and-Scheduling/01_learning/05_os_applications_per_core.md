@@ -94,6 +94,9 @@ OS-Application is the QM partition (`Q`) and one is a safety partition (`C` on c
 | `OsApp_5_Q_1` | 13 | 9 | — |
 | `OsApp_5_A_1` | 2 | 0 | — |
 
+The scheduling extension's OS export adds two RTE time-out counters and two alarms,
+all owned by `OsApp_2_Q_1` (note 09).
+
 The table shows the work split: core 0 carries application rasters, engine-synchronous
 tasks and safety monitoring; core 1 runs the fast rasters and owns the system timer
 with the schedule tables; core 2 hosts communication (FlexRay and CAN interrupts, the
@@ -125,8 +128,9 @@ declared as the one that runs basic-software modules (to verify how the BSW of o
 cores is accounted for).
 
 ##### Access lists
-Each task lists all twelve OS-Applications as `OsTaskAccessingApplication`, and the
-counters and schedule tables are open to all as well. This allows any core to activate
+Each task lists all twelve OS-Applications as `OsTaskAccessingApplication`, and so do
+the three schedule tables and `AlarmTimer`; `SystemTimer` and the two RTE counters of
+the OS values are open to the six QM applications only. This allows any core to activate
 any task — for example chain tasks across cores (note 13) — at the cost of weaker
 service protection. Per-application hooks: start-up and shutdown hooks are on for all
 twelve (`StartupHook_OsApp_<…>` and `ShutdownHook_OsApp_<…>` in

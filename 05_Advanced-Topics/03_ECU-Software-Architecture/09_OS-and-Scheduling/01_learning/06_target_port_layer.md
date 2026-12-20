@@ -141,19 +141,20 @@ controller family; a build switch picks one.
 ##### Interrupt priorities and cross-core signalling
 The 80 ISRs form clear bands: category 1 trap handlers at 32 (undefined instruction,
 supervisor call, prefetch and data abort, per core), one category 1 external interrupt
-at 31, the per-core `OS_<n>Q1_rba_OsShell_CrossCoreIsr_ISR` at 30, and category 2
-device ISRs between 1 and 29. Category 1 handlers must be above category 2, because
+at 31, the per-core `OS_<n>Q1_rba_OsShell_CrossCoreIsr_ISR` (category 2) at 30, and
+category 2 device ISRs between 1 and 29. Category 1 handlers must be above category 2, because
 the OS cannot be called from them.
 
 The cross-core ISR belongs to `rba_OsShell_Cdrv.c`: a small driver that lets one core
 raise a software interrupt on another and passes the interrupt id through a per-core
 FIFO, so platform code can forward work to a specific core. The kernel's own
-cross-core activations use the port's mechanism in the generated cross-core file
-(to verify whether both share the same hardware channel).
+cross-core activations use a separate channel: the generator log reports that it
+allocated interrupt id 20 on each core (`CPU<n>_INTID20`) for its cross-core interrupt,
+while the shell's cross-core ISRs sit on id 19 (`Os_ConfigInterrupts.h`).
 
 > [!TIP]
-> If a schedule-table activation on another core arrives late, look at the cross-core
-> interrupt priority (30) and at long interrupt locks on the *target* core.
+> If a schedule-table activation on another core arrives late, look at the kernel's
+> cross-core interrupt (id 20) and at long interrupt locks on the *target* core.
 
 #### 3. Worked Example
 Trace one 1 ms step of `OS_Drv_Timetable`. At offset 1 ms the system-timer compare

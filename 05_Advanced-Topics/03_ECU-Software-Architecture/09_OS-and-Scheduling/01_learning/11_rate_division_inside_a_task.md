@@ -71,7 +71,7 @@ the task to smooth the load (SWS_RTE 4.2.3.2).
 | `…_OS_1Q1_5ms_Task_divby2_0` | 5 ms | 2 | 10 ms | hardware security module request and result |
 | `…_OS_2Q1_10ms_Task_divby10_0` | 10 ms | 10 | 100 ms | coolant-heater plausibility check and its adapter |
 | `…_OS_2Q1_10ms_Task_divby100_0` | 10 ms | 100 | 1 s | field-data protocol main function |
-| `…_OS_5Q1_5ms_Task_divby20_0` | 5 ms | 20 | 100 ms | a main function of an inter-ECU service |
+| `…_OS_5Q1_5ms_Task_divby20_0` | 5 ms | 20 | 100 ms | `Ivd_MainFunction` |
 | `…_OS_5Q1_Infra_10ms_Task_divby10_0` | 10 ms | 10 | 100 ms | field-data configuration time-out check and data handling |
 
 Only a handful of runnables use dividers; nearly everything else sits in a task of its
@@ -86,9 +86,8 @@ near the end, both under the same counter, so they run in the same activation. W
 the transmit runnable runs it also sets a flag in a write-back bit array, so the implicit
 buffer flush copies its outputs only in that activation. The very last RTE step of the
 body updates the counter: if it is not zero it is decremented, else it is reloaded with
-9. No activation offsets are configured: all counters start at 0, so every divided
-runnable runs in the first activation after start-up (to verify that no offset is used
-elsewhere).
+9. No activation offsets are configured: all six counters in `Rte.c` start at 0, so
+every divided runnable runs in the first activation after start-up.
 
 > [!WARNING]
 > A divider counts *activations*, not time. If a 1 ms activation is lost (the task is
@@ -101,8 +100,8 @@ they activate whole tasks of 20 ms to 1 s from a 10 ms task.
 
 **Raster counters** of the scheduling extension look similar but only count. For each
 task and most ISRs, `_out/rba_OsArSchedExtn_RasterCnt_Cfg.c` defines a `uint16`
-counter and a `…_Cntr<task>_Proc` that increments it and calls the response-time
-monitor of the measurement module (note 14). The extension adds this process to every
+counter and a `…_Cntr<task or ISR>_Proc` that increments it; the task versions also
+call the response-time monitor of the measurement module (note 14). The extension adds this process to every
 task end hook itself (auto assembly). The counters tell measurement tools and
 monitoring functions that a raster is alive and how often it ran; they never gate a
 call.

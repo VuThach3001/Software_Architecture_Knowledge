@@ -63,7 +63,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Start values of the long-period counters"
-back = "20 ms: 1, 40 ms: 2, 50 ms: 1, 100 ms: 2, 200 ms: 4, 1000 ms: 8 — chosen so slow tasks rarely share a 10 ms slot (per second: 24 slots empty, 66 with one, 10 with two)."
+back = "20 ms: 1, 50 ms: 1, 100 ms: 2, 200 ms: 4, 1000 ms: 8 (the 40 ms branch is compiled out) — chosen so slow tasks rarely share a 10 ms slot (per second: 24 slots empty, 66 with one, 10 with two)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0055"
