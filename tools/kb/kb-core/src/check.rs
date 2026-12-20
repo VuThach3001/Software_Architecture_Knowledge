@@ -9,7 +9,7 @@ use regex::Regex;
 
 use crate::diag::Report;
 use crate::index;
-use crate::model::{Item, ItemSource, ItemType, NoteKind, NoteStatus, Package, RoadmapFile, Topic};
+use crate::model::{Item, ItemSource, ItemType, NoteKind, NoteStatus, Package, PrivacyFile, RoadmapFile, Topic};
 use crate::repo::{self, Note, PracticeDoc, Repo, TOPIC_DIRS, TopicDir, exists_exact, parent_of};
 use crate::text::{self, Line};
 
@@ -146,8 +146,8 @@ impl<'a> Context<'a> {
 struct Local {
     specs: Option<PathBuf>,
     code: Option<PathBuf>,
-    /// Masks of privacy.toml: the masked word → the words it stands for.
-    unmask: Vec<(String, String)>,
+    /// privacy.toml, for its masks and Neo names.
+    privacy: PrivacyFile,
     /// The PDF file names found under each release folder.
     found: RefCell<HashMap<String, Option<BTreeSet<String>>>>,
 }
@@ -159,7 +159,7 @@ impl Local {
         Local {
             specs: dir(paths.and_then(|paths| paths.autosar_specs.as_ref())),
             code: dir(paths.and_then(|paths| paths.reference_package.as_ref())),
-            unmask: repo.privacy.mask.iter().map(|(word, mask)| (mask.clone(), word.clone())).collect(),
+            privacy: repo.privacy.clone(),
             found: RefCell::new(HashMap::new()),
         }
     }
@@ -187,18 +187,10 @@ impl Local {
     }
 
     /// None when there is no reference package to look in; else whether the
-    /// path exists there, with the masked words put back.
+    /// path exists there, with the Neo names and masked words put back.
     fn code_exists(&self, path: &str) -> Option<bool> {
         let root = self.code.as_ref()?;
-        let mut candidates = vec![path.to_string()];
-        for (mask, word) in &self.unmask {
-            let more: Vec<String> = candidates
-                .iter()
-                .filter(|candidate| candidate.contains(mask.as_str()))
-                .map(|candidate| candidate.replace(mask.as_str(), word))
-                .collect();
-            candidates.extend(more);
-        }
+        let candidates = self.privacy.real_candidates(path);
         Some(candidates.iter().any(|candidate| root.join(candidate).exists()))
     }
 }
