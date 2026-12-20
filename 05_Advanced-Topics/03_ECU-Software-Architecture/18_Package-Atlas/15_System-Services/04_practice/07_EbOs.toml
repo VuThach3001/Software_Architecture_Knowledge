@@ -73,4 +73,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "OS configuration size of the reference package"
-back = "About 97 tasks, 80 ISRs, 14 resources, 12 OS-Applications, 6 counters, 3 schedule tables."
+back = "In `Conf/EbOs/Os/Os_EcucValues.arxml`: 97 tasks, 80 ISRs, 14 resources, 12 OS-Applications, 4 counters, 1 alarm, 3 schedule tables (the scheduling extension's export adds 2 counters and 2 alarms)."

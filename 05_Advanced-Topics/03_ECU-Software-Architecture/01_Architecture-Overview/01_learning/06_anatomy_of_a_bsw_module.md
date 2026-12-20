@@ -21,7 +21,7 @@ status: draft
 
 ### Cue Column
 - Which parts does AUTOSAR's "BSW module delivered bundle" contain?
-- What are the three layers of a BSW module description, and which one is generated in the reference package?
+- What are the three layers of a BSW module description, and in which files does the reference package deliver them for `NvM`?
 - In `Mem/NvM`, which files are static code, which are the configuration definition, which are the generator?
 - What does `NvM_Prot_EcucValues.arxml` hold, and what does `NvM_BAMF.arxml` tell the framework?
 - Which template files does the project copy into `Conf`, and why?
@@ -94,24 +94,31 @@ flowchart LR
 - `NvM_EcucParamDef_confrules.arxml` (about 6,000 lines) defines every container and
   parameter a project may set, with the supplier's rules attached.
 - `NvM_EcucParamDef.policy` is a structured text file that walks the same containers
-  (`Module NvM { Container NvMCommon { … } }`); it appears to state per parameter what an
-  integrator may change (to verify).
-- `NvM_Prot_EcucValues.arxml` holds values for block descriptors and their properties
-  that the supplier fixes in advance — AUTOSAR's pre-configured configuration (mapping
-  to verify).
+  (`Module NvM { Container NvMCommon { … } }`) and sorts their parameter names into named
+  groups (general features, queue sizes, notifications, unsupported features kept only
+  for AUTOSAR compatibility, …). It holds no values and no permissions; which tool reads
+  the grouping is not visible in the package (to verify).
+- `NvM_Prot_EcucValues.arxml` holds two complete block descriptors that the module needs
+  for itself, `NvM_MultiBlock` and `NvM_ConfigId`, with all their properties set by the
+  supplier — close to AUTOSAR's pre-configured configuration (whether the tool enforces
+  them as such is to verify).
 
 ##### Generator
 - `NvM_BAMF.arxml` is the module's build action manifest. It declares five actions:
-  two *forwarders* (`NvM_ForwardServiceNeeds`, `NvM_ForwardWriteMon`), `NvM_GenerateArxml`,
-  `NvM_GenerateCode` and `NvM_Export`, each with its input objects, Java classes and
-  template patterns.
+  two *forwarders*, `NvM_GenerateArxml`, `NvM_GenerateCode` and `NvM_Export`, each with
+  its input objects, Java classes and template patterns. Both forwarders write into NvM's
+  own configuration: `NvM_ForwardServiceNeeds` turns the NV block needs that software
+  components declare into NvM block descriptors (with the RTE callback names), and
+  `NvM_ForwardWriteMon` adds a block for the write monitor when that feature is on.
 - The Java packages under `Mem/NvM/nvm/` (`codegen`, `forward`, `arxmlgen`, `utils`,
   `validateSw`) read the configuration and fill 24 FreeMarker templates
   (`NvM_Cfg_c.ftl`, `NvM_Cfg_h.ftl`, `NvM_Report_txt.ftl`, …). `NvM.javapath` is an empty
-  marker file that names the generator for the framework (to verify).
+  marker file; the reference package has 156 of them next to Java generators, and the few
+  non-empty ones explain in a comment that the file marks its folder as Java source so
+  that the configuration tool can process it.
 - `BSMM/BswM` shows the second generator style in the package: openArchitectureWare
-  with Xpand templates (`BswM_Cfg_c.xpt`), Xtend helpers (`.ext`), Check validations
-  (`.chk`) and workflow files (`.mwe`, `.oaw`).
+  with 17 Xpand templates (`BswM_Cfg_c.xpt`, …), Xtend helpers (`.ext`), Check
+  validations (`.chk`) and workflow files (`.mwe`).
 
 ##### Templates and output
 The project copies `NvM_Cfg_SchM.h_tpl` to `Conf/Mem/NvM/NvM_Cfg_SchM.h` and fills in how
@@ -122,9 +129,11 @@ process `_out` holds 17 `NvM_*` files: configuration C and headers, a generated
 `NvM_Cfg_SWCD.arxml` for the RTE, and `NvM_Report.txt`.
 
 > [!NOTE]
-> In the reference package the BSW module description is **generated** from the
-> configuration, not shipped as a fixed file: its behaviour part depends on which main
-> functions and exclusive areas the project configures (reason inferred, to verify).
+> In the reference package the BSW module description is **generated** by
+> `NvM_GenerateArxml`, not shipped as a fixed file: `NvM_Static_Cfg_BSWMD.arxml` holds the
+> implementation and 51 module entries, `NvM_Cfg_BSWMD.arxml` the internal behaviour (the
+> main function as schedulable entity, 38 called entities) and measurement data types.
+> Why it is generated rather than shipped is not stated (to verify).
 
 #### 3. Worked Example
 
@@ -138,18 +147,18 @@ sequenceDiagram
   F->>B: read declared actions
   F->>J: run forwarders
   J->>C: read block configuration
-  J->>F: forwarded values into other modules' configuration
+  J->>F: block descriptors added to NvM's own configuration
   F->>J: run GenerateArxml and GenerateCode
   J->>O: NvM_Cfg_*.c/h, BSWMD, SWCD, report
   Note over F,O: later: rtegen reads the SWCD and BSWMD, compile builds static plus generated code
 ```
-*One module through the configuration process; the exact phase each action runs in is covered in 03 Configuration Process (to verify there).*
+*One module through the configuration process. The action logs show this order in this run: both forwarders, then GenerateArxml, GenerateCode and Export, all within 40 s (13:56–13:57).*
 
 Adding an NV block shows every part at work: the block is a new container in
-`Conf/Mem/NvM/NvM_EcucValues.arxml`, its allowed parameters come from the confrules
-file, the forwarders pass the block's needs to the memory stack below (`MemIf`, `Fee`),
-the code generator writes it into `NvM_Cfg.c`, and the static code in `NvM_Job*.c`
-handles it at run time without any change.
+`Conf/Mem/NvM/NvM_EcucValues.arxml` (or, for a software component, an NV block need that
+`NvM_ForwardServiceNeeds` turns into such a container), its allowed parameters come from
+the confrules file, the code generator writes it into `NvM_Cfg.c`, and the static code in
+`NvM_Job*.c` handles it at run time without any change.
 
 #### 4. Elsewhere
 | Part | Reference package | Open alternative |

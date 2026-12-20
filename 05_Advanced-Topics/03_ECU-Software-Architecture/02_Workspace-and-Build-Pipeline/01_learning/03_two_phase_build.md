@@ -107,9 +107,9 @@ The remaining time goes to a few heavy single actions: a library package's globa
 from `.dot` to `.svg` (4.0 min), and `BctEnd` (0.8 min), which validates the whole project
 and writes `_log/problems_bak.log`. The Perl-based "core" generators keep a second log,
 `_log/bsw/ConfProcessLog.txt`, with the same phase names per module (Register, Forward,
-Generate, …) and every file they write. The action times add up to 48 min, and the
-first and last time stamps of the action logs are 49 min apart, so phase 1 runs essentially
-one action after another (to verify).
+Generate, …) and every file they write. The action times add up to 48 min, about the
+span from the start of `Setup` to the end of `BctEnd`, and no two action logs overlap in
+time (start stamp plus duration): phase 1 runs one action after another.
 
 ##### The hand-off
 Phase 2 never calls a phase-1 generator. It reads what phase 1 left:

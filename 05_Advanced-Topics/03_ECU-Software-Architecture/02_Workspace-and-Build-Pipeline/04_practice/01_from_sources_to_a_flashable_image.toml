@@ -5,10 +5,10 @@ id = "ecu-workspace-and-build-pipeline-q-0001"
 type = "mcq"
 status = "draft"
 part = 2
-prompt = "Which stage takes the longest in a full build of the reference package?"
+prompt = "Which stage has the largest summed action time in a full build of the reference package?"
 options = ["Compile (about 6,600 C units to object files)", "RTE generation (RTE code, task files, MemMap headers)", "Data (descriptions validated, turned into code and A2L)", "Link (relocatable link, reference adaptation, hex)"]
 answer = 2
-explanation = "About 38 of the 77 minutes of summed action time go to the data stage; compiling takes about 19."
+explanation = "About 38 of the 77 minutes of summed action time go to the data stage; compiling takes about 19. On the wall clock the data stage's parallel actions bring it to 17.5 min, just under compiling (19.8 min)."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0002"
@@ -38,9 +38,10 @@ part = 2
 prompt = "Explain why the build generates the RTE before the OS and both before compilation."
 model_answer = """
 The RTE generator decides which runnables run in which OS task and writes the task bodies, so the OS
-has to match the RTE's task mapping; the OS kernel is generated afterwards, in corepost, most likely
-because RTE generation contributes OS objects to its input. Compilation only compiles: every generated
-source and header must exist before it starts.
+has to match the RTE's task mapping; the OS kernel is generated afterwards, in corepost, because its
+inputs include results of earlier stages: the RTE's task files and IOC needs, and the message-copy
+configuration of the data stage. Compilation only compiles: every generated source and header must
+exist before it starts.
 """
 rubric = [
   "The RTE decides runnable-to-task mapping and generates task bodies",
@@ -81,7 +82,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Deliverables in `_bin/swb`"
-back = "ELF (with debug information), hex (flashing), A2L (calibration and measurement), an A2L without bypass hooks, label lists."
+back = "ELF (with debug information), hex (flashing), A2L (calibration and measurement), an A2L without bypass hooks and two internal A2L variants, two Green Hills debugger files (`.dla`, `.dnm`)."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0009"

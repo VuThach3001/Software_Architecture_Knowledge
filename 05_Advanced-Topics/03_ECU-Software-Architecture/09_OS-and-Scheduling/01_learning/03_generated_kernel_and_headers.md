@@ -5,7 +5,7 @@ kind: flow
 packages: [EbOs, Rte]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "5.1, 7.1, 7.10" }
+    - { release: R19-11, document: SWS_OS, section: "5.1, 7.1, 7.10, 8.4" }
   code:
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl" }
     - { package: EbOs, path: "EbOs/Os/Os_SetupOSTool.bat" }
@@ -41,8 +41,10 @@ flowchart LR
 ```
 *A static OS is a code generator plus a library: the headers are for callers, the library is for the linker.*
 
-SWS_OS 5.1 fixes the public header (`Os.h`) and leaves the rest of the file structure to
-the vendor. Since every object is known in advance (SWS_OS 7.1), a generator can
+SWS_OS 5.1 leaves the code file structure to the vendor and names only one header: the
+IOC generator's `Ioc.h`, which every IOC user includes; the API tables of chapter 8 (8.4)
+give `Os.h` as the header through which the services are available. Since every object
+is known in advance (SWS_OS 7.1), a generator can
 specialise the kernel: it emits constant tables for tasks, ISRs, counters and schedule
 tables, drops services that are not configured, and produces the IOC functions
 (`Ioc.h`) for exactly the communication channels that exist (SWS_OS 7.10). The
@@ -121,7 +123,10 @@ takes the library; the C sources are there for debugging and review. `build.comp
 not compile them a second time: neither compile list (`_prj_c_compilegroup.lst`,
 `_ebos_c_compilegroup.lst`) contains a file from `src_files/corepost`. Strictly, the link
 takes `_reduced_rtaos.a`, a copy of the library made in `build.compile.libgen` without
-eight objects (see [OS generation](../../05_Code-Generation/01_learning/04_os_generation.md)). This also explains the
+eight objects (see [OS generation](../../05_Code-Generation/01_learning/04_os_generation.md)):
+the OS's own interrupt enable/disable and suspend/resume services, `Idle` and
+`GetSpinlock`. The post-process script deletes the same eight C files after generation,
+so that code uses the platform's own lock services. This also explains the
 generated banner that recommends always using the generator for production code.
 
 > [!WARNING]
@@ -147,10 +152,11 @@ and receiver are in the same OS-Application.
 Question: *does the kernel contain `WaitEvent`?* `src_files/corepost/WaitEvent.c`
 exists, yet `OS_NUM_EVENTS` is 0. The file is generated, but with no extended task
 no code path can reach it; since the library is linked selectively, the service
-costs nothing at run time. A missing file, by contrast, means the service was not
-generated — for example there is no `GetSpinlock.c`, matching 0 spinlocks
-(`ReleaseSpinlock.c` and `TryToGetSpinlock.c` are there for the API surface; to verify
-why only those two).
+costs nothing at run time. A missing file does not prove the service was not generated:
+the generator log lists `GetSpinlock.c` among its 110 C outputs, but the post-process
+script deleted it with seven other interrupt and idle services, and their objects are
+removed from the library copy that is linked. `ReleaseSpinlock.c` and `TryToGetSpinlock.c`
+stay, although `OS_NUM_SPINLOCKS` is 0.
 
 #### 4. Elsewhere
 | Aspect | RTA-OS in the reference package | Open kernels |
