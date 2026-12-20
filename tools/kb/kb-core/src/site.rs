@@ -1069,8 +1069,10 @@ fn toml_number(value: &toml::Value) -> Option<Value> {
 /// Forbidden words and secrets in a text, as problems of `path`.
 fn problems_in(repo: &Repo, path: &str, text: &str) -> Vec<String> {
     let mut problems = Vec::new();
+    // Folded once: a page is long and the list of words may be too.
+    let folded = text::word_text(text);
     for word in repo.privacy.forbidden() {
-        if text::contains_words(text, word) {
+        if text::contains_folded(&folded, &text::word_text(word)) {
             problems.push(format!("{path}: contains {}, a word listed in privacy.toml or KB_PRIVACY_NAMES", check::redacted(word)));
         }
     }

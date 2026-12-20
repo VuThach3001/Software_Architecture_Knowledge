@@ -187,24 +187,48 @@ pub fn visible_len(text: &str) -> usize {
     kept.split_whitespace().collect::<Vec<_>>().join(" ").chars().count()
 }
 
-/// Line numbers of the lines that contain `name` as whole words, accents and case ignored.
-pub fn name_lines(text: &str, name: &str) -> Vec<usize> {
-    text.lines().enumerate().filter(|(_, line)| contains_words(line, name)).map(|(index, _)| index + 1).collect()
+/// For each name, the numbers of the lines that contain it as whole words
+/// (as `contains_words` finds them): `(index of the name, line)`, by name,
+/// then line. Every line and every name is folded only once, so a long list
+/// of names stays fast.
+pub fn names_in_lines(text: &str, names: &[&str]) -> Vec<(usize, usize)> {
+    let names: Vec<(usize, String)> =
+        names.iter().enumerate().map(|(index, name)| (index, word_text(name))).filter(|(_, name)| !name.is_empty()).collect();
+    let mut found = Vec::new();
+    for (line_index, line) in text.lines().enumerate() {
+        let line = word_text(line);
+        for (name_index, name) in &names {
+            if contains_folded(&line, name) {
+                found.push((*name_index, line_index + 1));
+            }
+        }
+    }
+    found.sort_unstable();
+    found
+}
+
+/// A text made ready for whole-word matching: `_` read as a space, then
+/// folded. Match many names against it with `contains_folded`.
+pub fn word_text(text: &str) -> String {
+    fold(&text.replace('_', " "))
+}
+
+/// `contains_words` for a haystack and a needle both made with `word_text`.
+pub fn contains_folded(haystack: &str, needle: &str) -> bool {
+    if needle.is_empty() {
+        return false;
+    }
+    let boundary = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric());
+    haystack
+        .match_indices(needle)
+        .any(|(at, _)| boundary(haystack[..at].chars().next_back()) && boundary(haystack[at + needle.len()..].chars().next()))
 }
 
 /// True when `needle` occurs in `haystack` as whole words, accents and case
 /// ignored. `_` separates words like a space, so `Foo_Name` contains `Name`
 /// and `First_Last` contains `First Last`.
 pub fn contains_words(haystack: &str, needle: &str) -> bool {
-    let haystack = fold(&haystack.replace('_', " "));
-    let needle = fold(&needle.replace('_', " "));
-    if needle.is_empty() {
-        return false;
-    }
-    let boundary = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric());
-    haystack
-        .match_indices(&needle)
-        .any(|(at, _)| boundary(haystack[..at].chars().next_back()) && boundary(haystack[at + needle.len()..].chars().next()))
+    contains_folded(&word_text(haystack), &word_text(needle))
 }
 
 /// Patterns of secrets that must never be committed, with what they are.
@@ -246,6 +270,22 @@ mod tests {
         assert!(contains_words("pkg SwS_Secret_Cust", "secret"), "an underscore separates words");
         assert!(contains_words("C:/Users/First_Last/x", "First Last"), "a name with a space, written with an underscore");
         assert!(!contains_words("Secretary", "secret"), "whole words only");
+    }
+
+    #[test]
+    fn names_in_lines_finds_what_contains_words_finds() {
+        let text = "Foo_Name here\nnothing\nthe  SECRET, and Name\n_name_ again\nSecretary";
+        let names = ["name", "secret", "First Last", "", "_"];
+        let mut expected = Vec::new();
+        for (index, name) in names.iter().enumerate() {
+            for (line_index, line) in text.lines().enumerate() {
+                if contains_words(line, name) {
+                    expected.push((index, line_index + 1));
+                }
+            }
+        }
+        assert_eq!(names_in_lines(text, &names), expected);
+        assert_eq!(expected, [(0, 1), (0, 3), (0, 4), (1, 3)]);
     }
 
     #[test]
