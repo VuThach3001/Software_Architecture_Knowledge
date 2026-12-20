@@ -5,7 +5,6 @@ kind: concept
 packages: [Conf, CanStack]
 sources:
   spec:
-    - { release: R4.0.3, document: Release4.0_Overview_RevHistory, section: "4, 5.1" }
     - { release: R4.1.3, document: TR_ReleaseOverviewAndRevHistory, section: "4" }
     - { release: R4.2.2, document: TR_ReleaseOverviewAndRevHistory, section: "3.1.1" }
     - { release: R4.3.0, document: TR_ClassicPlatformReleaseOverview, section: "3.1.1.1" }
@@ -61,6 +60,9 @@ gantt
     R25-11 = 4.11.0 :milestone, b7, 2025-11-27, 0d
 ```
 *Until 2018 a release line had several revisions; since R19-11 there is one release per year, each a minor release of the same internal 4.x line.*
+
+The R4.0 dates come from the 4.0 overview, whose file name does not follow the usual
+pattern: `AUTOSAR_Release4.0_Overview_RevHistory.pdf` in the R4.0.3 folder, sections 4 and 5.1.
 
 **Two numbering schemes.** Up to 4.4.0 the Classic Platform used `R<major>.<minor>.<revision>`
 — 4.2.1, 4.2.2. From November 2019 the platforms are released together as `Ryy-mm`,
