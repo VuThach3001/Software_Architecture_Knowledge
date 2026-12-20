@@ -1,0 +1,81 @@
+note = "ecu-description-formats-n-07-templates-and-module-metadata"
+
+[[item]]
+id = "ecu-description-formats-q-0049"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A template file contains `«FOREACH» … «ENDFOREACH»`. Which engine runs it?"
+options = ["Xpand, in an oAW workflow", "FreeMarker, in a Java generator", "A Perl generator module", "The C preprocessor"]
+answer = 0
+explanation = "Guillemets mark Xpand; FreeMarker uses `${…}` and `<#…>` directives."
+
+[[item]]
+id = "ecu-description-formats-q-0050"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Where does AUTOSAR keep a BSW module's version and vendor information?"
+options = ["In its `BswImplementation`", "In its `EcucModuleDef`", "In the `BswModuleEntry`", "In the ECU extract"]
+answer = 0
+explanation = "`BswImplementation` carries `swVersion`, `vendorId` and `arReleaseVersion` (TPS_BSWModuleDescriptionTemplate 7.1, 8.2)."
+
+[[item]]
+id = "ecu-description-formats-q-0051"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You edit `CanStack/CanIf/CanIf_Integn.c_tpl` and rebuild. What changes in the image?"
+options = ["Probably nothing: it is a skeleton to copy", "The CAN interface code is regenerated", "The RTE adds the new integration calls", "The build fails until the template is approved"]
+answer = 0
+explanation = "Most `.c_tpl` files are integration skeletons; only 8 of 141 have a same-named `.c` under `Conf` or `_out`."
+
+[[item]]
+id = "ecu-description-formats-q-0052"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The package has 954 `.xpt` and 717 `.ftl` templates. How many Xpand and FreeMarker templates together?"
+answer = 1671
+answer_unit = "files"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-description-formats-q-0053"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A generated configuration header looks wrong. Describe how you find out which generator and which template produced it."
+model_answer = """
+First identify the module from the file name and look in its package folder for templates: `.ftl`
+means a Java/FreeMarker generator, `.xpt`/`.ext` with `.oaw`/`.mwe` an oAW workflow, `.pm` a Perl
+generator. The module's build-action manifest names the generator and phase. Then read the log of
+that family in `_log/bsw` (`…_Generator_FTL.log`, `oaw.log`, `perl.log`) for the run that wrote the
+file, and only then compare template, input values and output. Check that the template is really
+used: `_tpl` skeletons are not.
+"""
+rubric = ["Module from the file name", "Template extension gives the engine", "Build-action manifest names generator and phase", "Family log in `_log/bsw`", "Skeleton templates are not used"]
+
+[[item]]
+id = "ecu-description-formats-q-0054"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three generator families in phase 1 and their logs"
+back = "Java + FreeMarker (`.ftl`; `…_Generator_FTL.log`), oAW with Xpand/Xtend (`.xpt`, `.ext`, `.oaw`, `.mwe`; `oaw.log`), Perl (`.pm`; `perl.log`)."
+
+[[item]]
+id = "ecu-description-formats-q-0055"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`*_MetaInfo.yaml`"
+back = "119 files in 14 packages: `name`, `label`, `version` (major, minor, patch), `domain` (product line), `alternative` block. Not mentioned in any build log: probably for packaging tools (to verify)."
+
+[[item]]
+id = "ecu-description-formats-q-0056"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`.hxt`, `.xt`, `.arxml_tpl`"
+back = "`.hxt`: Intel HEX templates (BootCtrl, SecuMgr). `.xt`: templates of MSR-SW descriptions. `.arxml_tpl` / `.arxmlt`: ARXML skeletons that a generator completes."

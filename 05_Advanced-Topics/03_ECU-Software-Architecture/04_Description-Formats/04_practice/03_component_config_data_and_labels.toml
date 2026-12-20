@@ -1,0 +1,81 @@
+note = "ecu-description-formats-n-03-component-config-data-and-labels"
+
+[[item]]
+id = "ecu-description-formats-q-0017"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which configuration domain appears in the most `*_confdata.xml` files?"
+options = ["`OS`", "`DSM`", "`EEP`", "`SIGNALS`"]
+answer = 0
+explanation = "869 files carry `OS` items, mostly `OS_PROCESS_REQUIRE`; `DSM` follows with 288."
+
+[[item]]
+id = "ecu-description-formats-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The task schedule names a process that no component requires with `OS_PROCESS_REQUIRE`. What happens in this build?"
+options = ["The generator warns and ignores it", "The build stops with an error", "The RTE creates a new task for it", "The process runs in the idle task"]
+answer = 0
+explanation = "The OS scheduling extension's generator logs a warning per such process (1,147 in `_log/bfw/project.log`) and goes on."
+
+[[item]]
+id = "ecu-description-formats-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Where does AUTOSAR put vendor-specific name-value data that has no standard element?"
+options = ["Special data `SDG`/`SD`", "An extra `ECUC-MODULE-DEF`", "The `DESC` of the element", "A separate XSD extension"]
+answer = 0
+explanation = "TPS_GenericStructureTemplate 4.5: special data groups carry tool or vendor data in a standard way."
+
+[[item]]
+id = "ecu-description-formats-q-0020"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The internal A2L has 118,262 characteristics, the delivered one 113,534. How many labels did the deletion lists remove?"
+answer = 4728
+answer_unit = "labels"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-description-formats-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain what a label is and trace how a diagnostic label can end up missing from the delivered A2L while its data is still flashed."
+model_answer = """
+A label is the name under which a calibration parameter or measurement appears in the A2L, as the
+calibration tool sees it. Diagnostic configuration items (`DSM`, XDI) are read by the diagnostic
+generators in phase 1; besides C code and label-to-symbol files they write
+`_out/dsm_auto_cal_del_characteristics.txt`. The asap2 stage builds an internal A2L and removes every
+name on that list (and on the project lists) from the delivered one. The data object is still compiled,
+linked and in the hex; only the tool can no longer see it.
+"""
+rubric = ["Label = A2L name seen by the tool", "Diagnostic generator writes the deletion list", "asap2 removes listed names from the delivered A2L", "Data still in the hex"]
+
+[[item]]
+id = "ecu-description-formats-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`*_confdata.xml`: count, structure, value kinds"
+back = "1,330 files (1,241 in function packages, 89 in `Conf`); MSR-SW `CONF-SPEC` with nested `CONF-ITEM`s; text values `VT` (~150,000) and numbers `VF` (~16,800)."
+
+[[item]]
+id = "ecu-description-formats-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "XDI and XDD files"
+back = "515 `*_xdidata.xml`, 512 `*_xdidoc.xml`, 129 `*_xdd*.xml`: diagnostic data as configuration items — which fault path inhibits which function, names, enables, limp-home."
+
+[[item]]
+id = "ecu-description-formats-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The three A2L deletion lists"
+back = "`_out/dsm_auto_cal_del_characteristics.txt` (4,722 labels, generated) and two hand-written project lists in `TOOLCONF/MakeWare` (6 characteristics, 20 measurements)."

@@ -65,9 +65,11 @@ gives the same plan as the native build (`kb-sched/test/wasm.mjs` against
 `kb build` turns the repo into a static site with [mdBook](https://rust-lang.github.io/mdBook/)
 and mdbook-katex. CI ([site.yml](../../.github/workflows/site.yml)) uploads it as the
 workflow artifact `site` (and `site-drafts` with the drafts), to download and open
-locally. From `main` it also publishes both to Cloudflare Pages, as a **public**
-site that anyone with the address can read: `https://kb-study-notes.pages.dev` and
-the drafts at `https://drafts.kb-study-notes.pages.dev`.
+locally. From `main` it also publishes both to Cloudflare Pages: the **public** site
+`https://kb-study-notes.pages.dev`, which anyone with the address can read, and the
+draft preview `https://drafts.kb-study-notes.pages.dev`, behind the Pages project's
+"Preview access" sign-in. CI builds the public site with `KB_DRAFTS_URL` set to the
+preview, so a draft note is linked there from its topic page and the home page.
 
 1. The Pages project `kb-study-notes` exists (`npx wrangler pages project create
    kb-study-notes --production-branch main`; a first run on `main` creates it too).
@@ -94,11 +96,19 @@ word or a secret.
   is for this machine only.
 - **Links.** Links to web pages, anchors and other published notes of the topic stay;
   every other link (resources, other folders, files) becomes its text, so nothing of
-  the repo is copied in. mdBook's `{{#include}}` and the like are escaped.
+  the repo is copied in. A code span that names a note, such as `` `01_learning/03_adc.md` ``
+  in a topic's table of notes, becomes a link to the note's page. With `KB_DRAFTS_URL`
+  (an `https://` address), a link or code span naming a draft note goes to its page
+  there, and the draft is listed with the planned notes as a link. mdBook's
+  `{{#include}}` and the like are escaped.
 - **Diagrams and images.** A ```` ```mermaid ```` block is drawn in the browser by
   `site/static/mermaid-init.js` with Mermaid, which `kb build` copies from
   `site/node_modules/mermaid/dist/mermaid.min.js` (`npm ci` in `site/`, pinned by
   `site/package.json` and its lock file; never a CDN). Without it the block stays code.
+  In a dark theme every box is drawn alike: a dark panel, light text and a thin border,
+  the accent colour unless the note fills the box itself (`classDef` or `style` with a
+  hex `fill:`), whose hue, saturated, then becomes the border. In a light theme such a
+  box keeps its fill and gets text that contrasts with it.
   The images a published note shows (`01_learning/assets/`) are copied beside its page,
   and SVGs are audited like pages. GitHub alerts (`> [!NOTE]`, `> [!TIP]`,
   `> [!WARNING]` …) become `div.kb-callout` boxes; `<details>` blocks pass as they are.
