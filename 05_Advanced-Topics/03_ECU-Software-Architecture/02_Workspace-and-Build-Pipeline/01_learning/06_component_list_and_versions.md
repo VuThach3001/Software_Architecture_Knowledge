@@ -69,12 +69,13 @@ time stamps (to verify their meaning).
 | 1 | Components | 141 |
 | 2 | Sub-components and groups | about 1,100 |
 | 3 – 8 | Further sub-components and **elements** (typed files) | about 27,400 |
-| — | All entries / leaves (elements) | 28,665 / 24,267 |
+| — | All entries below the root / leaves (elements) | 28,665 / 24,267 |
 
 Kinds on level 1 (own reading of the codes, to verify): 118 base components `BC` — the
 ordinary packages such as `EbOs`; 2 `BC_MO` for the monitoring and safety-hardware
-packages; 9 `BX` for software shared with the customer (masked as `…Cust` in this
-repository); 5 `CC` configuration containers; 4 `CEL` element libraries (`CEL`, `CELLCY`,
+packages; 9 `BX` entries: the software shared with the customer (masked as `…Cust` in this
+repository; two of its packages are listed twice, with different versions) and `SIL_Tools`;
+5 `CC` configuration containers; 4 `CEL` element libraries (`CEL`, `CELLCY`,
 `CELPrj`, `CUCEL`); and one each of `AC` (the project frame), `GENC` (global configuration,
 `GConf`) and `IC` (tool configuration, `TOOLCONF`). 137 of the 141 have a folder of the same
 name in the workspace root; the four without one are configuration containers.
@@ -89,14 +90,15 @@ pie showData
     "Configuration data CONFDATA" : 1744
     "Java generators JAVA" : 1731
     "Specifications SPEC" : 1520
-    "Test data TDATA" : 1515
+    "Parameter/variable descriptions TDATA" : 1515
 ```
-*Sources and headers are less than half of all elements: configuration data, generators, specifications and test data together outnumber them.*
+*Sources and headers are less than half of all elements; configuration data, generators, specifications, descriptions and the many smaller types make up the rest.*
 
 Other frequent types are generator code and templates (`CONFGEN` 932, `CONFLIB` 762,
 `CONFTPL` 669, `CONFRULES` 436), description data and documents (`XDIDATA` 515,
-`XDIDOC` 512) and 253 build-action manifests (`BAMF`). The expansion of `TDATA` as
-"test data" is a guess (to verify).
+`XDIDOC` 512) and 253 build-action manifests (`BAMF`). `TDATA` is not test data: its
+artifacts are the `_pavast.xml` parameter-and-variable descriptions of the legacy functions
+(see [Artifact classes](../../01_Architecture-Overview/01_learning/11_artifact_classes_in_the_component_list.md)).
 
 ##### One component from the inside
 `BC : EbOs` has eight children: five `FC-ARB` sub-components (`rba_FrOsSync`,
