@@ -30,7 +30,7 @@ enum Command {
     New {
         /// Topic id of roadmap.toml, e.g. compilers-gcc.
         topic: String,
-        /// The file name: two digits and lower-case words, e.g. 01_compile_pipeline (07_EbOs for a package page).
+        /// The file name: two digits and lower-case words, e.g. 01_compile_pipeline (07_NeoOs for a package page).
         stem: String,
         /// Note title [default: from the file name].
         #[arg(long)]
@@ -41,7 +41,7 @@ enum Command {
         /// An AUTOSAR source: RELEASE:DOCUMENT or RELEASE:DOCUMENT:SECTION, e.g. R19-11:SWS_OS:7.3. Repeat for more.
         #[arg(long, value_name = "SPEC")]
         spec: Vec<String>,
-        /// A reference-package source: PACKAGE/PATH, e.g. EbOs/rba_OsShell. Repeat for more.
+        /// A reference-package source: PACKAGE/PATH, e.g. NeoOs/neo_OsShell. Repeat for more.
         /// Without --spec and --code, the topic's spec and packages in roadmap.toml are cited.
         #[arg(long, value_name = "PATH")]
         code: Vec<String>,

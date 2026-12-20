@@ -1,0 +1,88 @@
+note = "os-fundamentals-n-03-static-vs-dynamic-os"
+
+[[item]]
+id = "os-fundamentals-q-0018"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How does an AUTOSAR Classic application start a new task at run time?"
+options = ["It calls a create service with a stack size", "It activates a task that is already configured", "It allocates a control block from the OS heap", "It asks the RTE to spawn one"]
+answer = 1
+explanation = "Neither the OSEK API nor the AUTOSAR additions in SWS_OS 8.4 can create a task, and the OS has no dynamic memory (SWS_OS 4.6.3); every task exists from the build on and is only activated."
+source = { spec = "R19-11:SWS_OS", section = "4.6.3, 8.4" }
+
+[[item]]
+id = "os-fundamentals-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which scalability classes include timing protection?"
+options = ["SC1 and SC3", "SC2 and SC4", "SC3 and SC4", "Only SC4"]
+answer = 1
+explanation = "SWS_OS 7.11 Table 4: timing protection and global time synchronisation are in SC2 and SC4; memory protection and OS-Applications in SC3 and SC4."
+source = { spec = "R19-11:SWS_OS", section = "7.11" }
+
+[[item]]
+id = "os-fundamentals-q-0020"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A resource is referenced by tasks on two cores. When does an AUTOSAR system detect this?"
+options = ["At the first GetResource call", "When the error hook runs", "When the OS is generated", "During the first shutdown"]
+answer = 2
+explanation = "The OS generator must stop with an error for a resource used by tasks or ISRs on different cores (SWS_OS 7.9.30)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.30" }
+
+[[item]]
+id = "os-fundamentals-q-0021"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The reference package configures 14 OS resources, 2 of them internal. What value does the generated `NEO_NUM_RESOURCES` have?"
+answer = 12
+answer_unit = "resources"
+abs_tolerance = 0
+
+[[item]]
+id = "os-fundamentals-q-0022"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Give three advantages and one cost of a statically configured OS for an engine ECU."
+model_answer = """
+Advantages: no heap and no run-time creation, so memory use is known and cannot run out; the generator checks the
+configuration before the build (cross-core resources, counter assignment, spinlock order), so errors appear at build
+time rather than in the field; with every task, priority and lock user known, ceilings, stack depth and response
+times can be computed, and the tables are constant arrays sized at build time. Cost: any change to the task set
+needs a configuration change and a rebuild.
+"""
+rubric = [
+  "Known memory, no heap exhaustion",
+  "Offline checks by the generator",
+  "Enables analysis: ceilings, stacks, response times",
+  "Cost: rebuild for every structural change",
+]
+
+[[item]]
+id = "os-fundamentals-q-0023"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Five traits of the AUTOSAR OS (SWS_OS 1)"
+back = "Configured and scaled statically; amenable to real-time reasoning; priority-based scheduling; run-time protection (memory, timing); hostable on low-end controllers without external resources."
+
+[[item]]
+id = "os-fundamentals-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What stays dynamic in a static OS?"
+back = "Behaviour, not structure: which tasks are activated and when (alarms, schedule tables), the application mode chosen at start, and termination or restart of an OS-Application after a protection error."
+
+[[item]]
+id = "os-fundamentals-q-0025"
+type = "card"
+status = "draft"
+part = 4
+prompt = "FreeRTOS: `xTaskCreate` versus `xTaskCreateStatic`"
+back = "xTaskCreate takes the control block and stack from the FreeRTOS heap and can fail at run time; xTaskCreateStatic uses memory the caller provides, so allocation cannot fail. Both still create the task at run time."
