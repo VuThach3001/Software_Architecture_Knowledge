@@ -11,7 +11,8 @@ sources:
     - { package: Rte, path: "_gen/swb/filegroup/src_files/rtegen", symbols: [OS_2Q1_10ms_Task, OS_5Q1_5ms_Task, OS_0Q1_Infra_10ms_Task, EcuM_MainFunction, BswM_MainFunction] }
     - { package: ESM, path: "Conf/ESM/EcuM/EcuM_Common_EcucValues.arxml", symbols: [EcuMEcucCoreDefinitionRef, EcuMDriverInitItem] }
     - { package: Conf, path: "Conf/BSMM/BswM/BswM_Cfg_SchM.h", symbols: [SchM_Enter_BswM] }
-    - { package: BswLib, path: "BswLib/rba_BswSrv/rba_BswSrv_Lock.c", symbols: [rba_BswSrv_GetLockCommon, rba_BswSrv_GetLockNonest] }
+    - { package: BswLib, path: "BswLib/rba_BswSrv/rba_BswSrv_Lock.h", symbols: [rba_BswSrv_GetLockCommon, rba_BswSrv_GetLockNonest] }
+    - { package: BswLib, path: "BswLib/rba_BswSrv/rba_BswSrv_Lock.c" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [rba_Mpu_MemMap.h] }
 status: draft
 ---
@@ -59,9 +60,10 @@ and the CAN cluster on another (2.1.2). Safety: modules of different integrity g
 partitions (chapter 3).
 
 **Clusters and partitions.** A *BSW functional cluster* is a group of modules that together
-reach a bus, memory, I/O or a watchdog — ideally a whole stack from service to driver (2.1.3.1).
-A cluster can live in one partition, in all of them, or be split; a cluster type exists at most
-once per partition, and there is at most one QM BSW partition per core (2.1.1). Only partitions
+reach a bus, memory, I/O or a watchdog — ideally a whole stack from service to driver (2.1.3,
+2.1.3.1). A cluster can live in one partition, in all of them, or be split, and there is at most
+one QM BSW partition per core (2.1.1); the same cluster exists at most once per BSW partition
+(2.1.3.1). Only partitions
 with `EcucPartitionBswModuleExecution` set may run BSW: they are the *BSW partitions*
 (2.1.3.4).
 
@@ -83,7 +85,7 @@ mostly one code, and keep the standard API, so other modules do not change (2.2.
 protocol is not standardised; the vendor decides how much the satellite does.
 
 ![A token walks one request from an application on core 5 through the satellite, the IOC and the master on core 1 to the driver and back](assets/03_bsw_distribution_on_multicore-master-satellite.svg)
-*Follow the orange token: the caller's delay is the IOC copy, the wait for the master's next main-function run, the driver time and the copy back.*
+*Follow the orange token: the caller's delay is the IOC copy, the wait for the master's next main-function run, the driver time, the copy back and the satellite's report.*
 
 **Talking across partitions.** BSW modules cannot use the RTE for this: the RTE may not run yet
 during startup. The BSW scheduler therefore offers `SchM_Call`, `SchM_Result`, `SchM_Send` and
@@ -124,20 +126,24 @@ whole stacks per partition and fewer IOC copies (3.2.9).
 - **Com split by bus.** The receive and transmit main functions exist once per bus; one pair runs
   in a 10 ms task on core 2, one in `OS_5Q1_5ms_Task` on core 5, and the FlexRay pair in two FlexRay
   job tasks on core 2 — the disjoint-data pattern.
-- **Per-core init.** In `Conf/ESM/EcuM/EcuM_Common_EcucValues.arxml`, 75 EcuM items carry a core
-  reference (20 core 0, 31 core 1, 6 each on cores 2–5); the watchdog driver, for example, has
-  one init item per core instance.
+- **Per-core init.** In `Conf/ESM/EcuM/EcuM_Common_EcucValues.arxml`, 75 of the 194
+  `EcuMDriverInitItem`s carry a core reference (20 core 0, 31 core 1, 6 each on cores 2–5); the
+  watchdog driver, for example, has one init item per core instance.
 - **BSW partition flag.** Only one of the 12 partitions sets
   `EcucPartitionBswModuleExecution`, yet BSW main functions run on all six cores (to verify how
   the tools use the flag).
-- **Locks without OS spinlocks.** The RTE values give 6 exclusive areas `OS_RESOURCE` and 2
-  `NONE`, none `OS_SPINLOCK`. Of 74 integrator headers `*_Cfg_SchM.h` under `Conf`, 38 map
-  `SchM_Enter_<Module>` to the common lock of `BswLib/rba_BswSrv`, 10 to per-object
-  non-nesting locks, 6 to core-local interrupt suspension; the library is a spinlock
-  implementation for up to eight cores.
-- **No `_LOCAL` keywords.** None of the 269 BSW memory-mapping headers uses the suffix. 43
-  (mostly libraries such as `Crc` and `E2E`) offer sections named after the safety
-  OS-Applications (`BSW_OSAPP_0_C_1_…`), and `rba_Mpu_MemMap.h` has one code section per core.
+- **Locks without OS spinlocks.** The RTE values in `Conf/__CONFIG` give 6 exclusive areas
+  `OS_RESOURCE` and 2 `NONE`, none `OS_SPINLOCK`. Of 74 integrator headers `*_Cfg_SchM.h` under
+  `Conf`, 38 map `SchM_Enter_<Module>` to the common lock of `BswLib/rba_BswSrv` (8 of them also
+  use core-local interrupt suspension), 10 to per-object non-nesting locks and 6 only to
+  core-local interrupt suspension; the other 20 call none of these library functions. The
+  library's `rba_BswSrv_Lock.c` describes itself as a spinlock implementation for up to eight
+  cores.
+- **No `_LOCAL` keywords.** None of the 269 memory-mapping headers in
+  `_gen/swb/filegroup/includes/armemmap` uses the suffix. 43 of them offer sections named after
+  the safety OS-Applications (`BSW_OSAPP_0_C_1_…`): 25 safety-hardware modules
+  (`rbf_SftyHw_…`), 8 libraries such as `Crc` and `E2E`, and 10 others such as EcuM and the
+  RTE. `rba_Mpu_MemMap.h` has one code section per core.
 
 Deeper: [OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md),
 [Jump table and per-core entry](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md),
@@ -148,8 +154,9 @@ An application on core 5 asks a memory service whose flash driver is type I and 
 (illustrative). The satellite on core 5 takes the call and returns "pending"; `SchM_Send` copies
 the request through the IOC; the master's 10 ms main function finds it on its next run — up to
 10 ms later; the driver writes; the result goes back through the IOC; the satellite's own main
-function reports it. Worst case before the flash even starts: about one master period plus two
-small copies. Mapping the application to core 1 would remove the copies but not the period —
+function reports it. Worst case before the flash even starts: about one master period plus one
+small copy; the answer then adds the copy back and up to one period of the satellite's main
+function. Mapping the application to core 1 would remove the copies but not the period —
 which is why the guide asks to place users next to the hardware they use (2.1.2).
 
 #### 4. Elsewhere

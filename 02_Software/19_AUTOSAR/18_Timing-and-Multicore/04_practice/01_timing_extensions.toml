@@ -85,8 +85,9 @@ status = "draft"
 part = 3
 prompt = "Express the requirement 'when the pedal moves, the throttle is actuated within 30 ms' with the timing extensions, and say how you would check a design against it."
 model_answer = """
-Define a stimulus event where the pedal sensor component writes its output and a response event where the throttle
-actuator component reads its input (VFB events). Link them with an event chain, split into segments per component.
+Define a stimulus event where the pedal sensor component receives data on its input port and a response event where
+the throttle actuator component sends data on its output port (VFB events, as in the standard's engine example), so
+both end components are inside the chain. Link them with an event chain, split into segments along the path.
 Attach a LatencyTimingConstraint of type reaction with a maximum of 30 ms to the chain. To check a design, bound each
 segment: with unsynchronised periodic tasks each stage may add up to its period plus its response time, plus any
 cross-core copy; the sum must stay below 30 ms. Measurement on the target then confirms the margin.

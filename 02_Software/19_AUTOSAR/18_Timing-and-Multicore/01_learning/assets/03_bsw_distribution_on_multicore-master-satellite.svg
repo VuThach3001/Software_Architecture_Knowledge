@@ -24,11 +24,11 @@
 <text x="16" y="24" class="ttl">Master/satellite: a service request crossing from core 5 to core 1 and back</text>
 <!-- panels -->
 <rect x="16" y="40" width="262" height="300" rx="8" fill="#f7f7f7" stroke="#999"/>
-<text x="28" y="58" class="lbl" font-weight="600">Core 5 · BSW partition B</text>
+<text x="28" y="58" class="lbl" font-weight="600">Core 5 · satellite's BSW partition</text>
 <rect x="300" y="40" width="180" height="300" rx="8" fill="#f2f2f2" stroke="#999" stroke-dasharray="5 4"/>
 <text x="312" y="58" class="lbl" font-weight="600">OS · IOC (7.10)</text>
 <rect x="502" y="40" width="262" height="300" rx="8" fill="#f7f7f7" stroke="#999"/>
-<text x="514" y="58" class="lbl" font-weight="600">Core 1 · BSW partition A</text>
+<text x="514" y="58" class="lbl" font-weight="600">Core 1 · master's BSW partition</text>
 <!-- boxes -->
 <rect class="bx s s1" x="36" y="78" width="220" height="54" rx="6" fill="#cfe8ff"/>
 <text x="66" y="100" class="lbl">Application calls the service</text>
@@ -69,6 +69,6 @@
 <path d="M30,285 C6,285 6,105 34,105" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
 <!-- token -->
 <g class="tok" transform="translate(255,105)"><circle r="9" fill="#d9480f" stroke="#fff" stroke-width="2"/></g>
-<text x="16" y="364" class="sm">Delay seen by the caller ≈ IOC copy + wait for the master's next main-function run + driver time + copy back.</text>
+<text x="16" y="364" class="sm">Delay seen by the caller ≈ IOC copy + wait for the master's next run + driver time + copy back + satellite's report.</text>
 <text x="16" y="382" class="sm">Generic pattern from AUTOSAR EXP_BSWDistributionGuide 2.2.2 and 2.2.3 (R19-11); illustrative, not a trace of a real module.</text>
 </svg>

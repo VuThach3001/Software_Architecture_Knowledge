@@ -86,7 +86,8 @@ The application calls the normal service API; the satellite on core 5 accepts th
 with SchM_Send, which the BSW scheduler implements with an IOC send: an atomic copy across cores. The master on core 1
 takes the request in its next main-function run, which can be up to one main-function period later, and lets the driver
 access the flash. The result returns through the IOC and the satellite reports it to the caller. Delay: IOC copy, wait
-for the master's next run, driver time, copy back. Placing the user on core 1 removes the copies but not the wait.
+for the master's next run, driver time, copy back and the satellite's report. Placing the user on core 1 removes the
+copies but not the wait.
 """
 rubric = [
   "Satellite offers the same API on core 5",

@@ -5,7 +5,7 @@ kind: concept
 packages: [EbOs, Conf, Rte]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "7.6.1, 7.6.2, 7.7.5, 7.9.1, 7.9.2, 7.9.3, 7.9.11, 7.9.22, 7.7.2, 7.9.25, 7.9.27, 7.9.28, 7.9.29, 7.9.30, 7.10.1, 7.10.2, 7.10.3, 8.5.4.1, 10.2.9" }
+    - { release: R19-11, document: SWS_OS, section: "7.6.1, 7.6.2, 7.7.5, 7.9.1, 7.9.2, 7.9.3, 7.9.11, 7.9.22, 7.7.2, 7.9.25, 7.9.27, 7.9.28, 7.9.29, 7.9.30, 7.10.1, 7.10.2, 7.10.3, 8.4.4, 8.5.4.1, 10.2.9" }
     - { release: R19-11, document: EXP_BSWDistributionGuide, section: "3.2.2" }
   code:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, EcucPartition, OsNumberOfCores, OsScalabilityClass] }
@@ -69,8 +69,10 @@ trusted.
 **Partition.** The ECU configuration speaks of *partitions* (`EcucPartition`); the OS
 container `OsApplication` points to the partition it implements with `OsAppEcucPartitionRef`
 and to its core with `OsApplicationCoreRef` (10.2.9). The BSW distribution guide lists the
-settings a BSW partition's OS-Application gets: trusted, with or without protection, and a flag
-that delays a timing violation until the task leaves the partition (EXP 3.2.2).
+settings a BSW partition's OS-Application gets: trusted, with or without protection, and
+`OsTrustedApplicationDelayTimingViolationCall` set (EXP 3.2.2). That flag lets a timing-protection
+error raised while a caller is inside a trusted function wait until the call returns to an
+OS-Application without the flag (SWS_OS 8.4.4, SWS_Os_00565).
 
 ```mermaid
 stateDiagram-v2
@@ -94,7 +96,8 @@ OS-Application: all its tasks and ISRs run on its core (SWS_Os_00570, 00571, 005
 every task must run somewhere, OS-Applications are obligatory on multicore, also in SC1 and SC2
 (7.9.3, SWS_Os_00764). Each core schedules on its own: a low-priority task on one core runs in
 parallel with a high-priority task on another, and tasks never migrate (7.9.2) — what
-multiprocessor scheduling theory calls *partitioned* fixed-priority scheduling.
+multiprocessor scheduling theory calls *partitioned* fixed-priority scheduling (survey: Davis and
+Burns, 2011).
 
 | Across cores | Rule (SWS_OS) |
 |---|---|
@@ -102,7 +105,7 @@ multiprocessor scheduling theory calls *partitioned* fixed-priority scheduling.
 | Counter | incremented only by its own core (7.9.25, SWS_Os_00629) |
 | Alarm, schedule table | driven only by a counter on the same core (SWS_Os_00630, 00631), but may activate tasks and set events on other cores (7.9.27, 7.9.28) |
 | Resource | same core only; priority ceiling cannot work across cores, the generator rejects it (7.9.22, 7.9.30) |
-| Spinlock | different cores only: a busy-wait lock; taking one already held on the same core is an error (7.9.29, SWS_Os_00658) |
+| Spinlock | different cores only: a busy-wait lock; a task or ISR that takes a spinlock also assigned to a task or ISR on its own core gets an error (7.9.29, SWS_Os_00658, 00659) |
 | Data | IOC (7.10) |
 
 **IOC.** The Inter-OS-Application Communicator is part of the OS (SWS_Os_00671) and carries data
@@ -116,11 +119,11 @@ Its normal client is the RTE; inside one OS-Application the RTE alone is cheaper
 | Item | Value in `Conf/EbOs/Os/Os_EcucValues.arxml` |
 |---|---|
 | Cores, class | `OsNumberOfCores` 6, `OsScalabilityClass` SC3 |
-| OS-Applications | 12, two per core (one QM, one safety), all `OsTrusted`; 6 with `OsTrustedApplicationWithProtection` |
+| OS-Applications | 12, two per core (one QM, one safety), all `OsTrusted`; the 6 QM ones set `OsTrustedApplicationWithProtection` |
 | Partitions | 12 `EcucPartition`, all `PartitionCanBeRestarted` false; no `OsRestartTask` |
 | Counters, alarm, tables | 4 counters; the one alarm uses `AlarmTimer`, the three schedule tables `SystemTimer` — each owned by the same OS-Application as its user |
 | Spinlocks | no `OsSpinlock` container; the OS post-process script deletes the generated `GetSpinlock.c` |
-| IOC | no `OsIoc` values; the 12 channels come from the RTE generator's `iocNeeds.arxml` |
+| IOC | no `OsIoc` values; the RTE generator's `_gen/swb/module/rtegen/iocNeeds.arxml` requests 31 IOC communications, all last-is-best (unqueued); 12 of them carry a measurement reference |
 
 The layout per core, the access lists and the trusted functions are in
 [OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md);
@@ -129,7 +132,8 @@ how the cores start before `StartOS` is in
 
 #### 3. Worked Example
 The three schedule tables of the reference package belong to the QM application of core 1, yet
-they activate raster tasks on all six cores. Is that legal? Check the rules one by one:
+the drive table `OS_Drv_Timetable` alone activates 23 different tasks on all six cores (58
+activations over its 12 expiry points). Is that legal? Check the rules one by one:
 
 1. Counter: the tables are driven by `SystemTimer`, owned by the same OS-Application, so the
    counter is incremented and processed on core 1 (SWS_Os_00629, 00630, 00643).

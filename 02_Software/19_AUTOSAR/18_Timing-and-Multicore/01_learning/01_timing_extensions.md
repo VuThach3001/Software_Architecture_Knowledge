@@ -5,7 +5,7 @@ kind: concept
 packages: [CanStack, configuration_output, DELib, Rte]
 sources:
   spec:
-    - { release: R19-11, document: TPS_TimingExtensions, section: "2, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 4.1, 4.6, 5, 5.6.1, 6, 6.1, 6.2, 7, 7.1, 7.1.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 8.2.1, 8.2.2" }
+    - { release: R19-11, document: TPS_TimingExtensions, section: "2, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 4.1, 4.6, 5, 5.6.1, 6, 6.1, 6.2, 7, 7.1, 7.1.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 8.2.1, 8.2.2, 8.2.3.1" }
   code:
     - { package: CanStack, path: "CanStack/CanIf/CanIf_EOC.arxml", symbols: [BSW-MODULE-TIMING, EXECUTION-ORDER-CONSTRAINT] }
     - { package: configuration_output, path: "_out/Com_EOC.arxml", symbols: [Com_BswModuleTiming, EOC_T_xxms] }
@@ -133,10 +133,12 @@ flowchart TB
   CanIf's init entity), 8 `SwcTiming` (four adapter components under `Conf/ConfAr`, two in
   `ESC`, two in `FieDataMngt`) and 93 `EcuTiming` (23 in the device-encapsulation library `DELib`, 66 generated into
   `_out`, the rest in `SysB` and `EbOs`).
-- The 127 views hold 495 `EXECUTION-ORDER-CONSTRAINT`s. No ARXML file in the package uses a
-  latency, age, synchronization, execution-time or event-triggering constraint. Of the 180
-  constraints that state `IS-EVENT`, 128 order *events* and 52 *executable entities*; 47 files
-  switch constraints with system constants bound at code-generation time.
+- 126 of the 127 views hold the 495 `EXECUTION-ORDER-CONSTRAINT`s (one view in `SentStack` is
+  empty). No ARXML file in the package uses a latency, age, synchronization, offset,
+  execution-time or event-triggering constraint. Of the 180 constraints that state `IS-EVENT`,
+  128 order *events* and 52 *executable entities*. 47 files put variation points on constraints,
+  conditions on system constants: 39 files bind them at pre-compile time, 9 at code-generation
+  time (one file uses both).
 - `_out/Com_EOC.arxml` orders three receive main functions before three transmit main functions,
   one pair per bus. The generated task bodies place the pairs in different tasks (a 10 ms task on
   core 2, a 5 ms task on core 5, and for FlexRay two separate job tasks on core 2); inside
@@ -149,9 +151,13 @@ flowchart TB
 
 #### 3. Worked Example
 Requirement 1 of the standard's engine example (8.2.2): when the accelerator pedal moves, the
-throttle must be actuated within 30 ms. As TIMEX: a `TDEventVfb` on the pedal sensor's output
-(stimulus), one on the throttle actuator's input (response), an event chain between them with
-segments per component, and a `LatencyTimingConstraint` of type *reaction*, maximum 30 ms.
+throttle must be actuated within 30 ms. The standard models it in the VFB view (8.2.3.1): the
+stimulus is a `TDEventVfb` for data *received* on the pedal sensor component's input port, the
+response one for data *sent* on the throttle actuator component's output port, so the sensor
+and actuator components are inside the chain. An event chain links them, split into segments
+along the path (pedal sensor, voter, throttle controller, actuator and the links between them),
+and a `LatencyTimingConstraint` of type *reaction* bounds it: maximum 30 ms (the listing also
+sets a minimum of 28 ms).
 
 Now check a design with illustrative numbers: pedal read in a 5 ms task (response time 1 ms),
 voter and controller in a 10 ms task on another core (3 ms), actuator output in a 5 ms task
