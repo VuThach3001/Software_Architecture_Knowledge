@@ -22,7 +22,7 @@ status: draft
 - Which file holds the project's OS configuration, and which build stage turns it into C?
 - How many tasks, ISRs and OS-Applications does the reference package configure?
 - What does the target-port folder per core type contain, and why are there two?
-- How does the OS stay in step with FlexRay time?
+- Which module would keep the OS in step with FlexRay time, and does this image use it?
 
 ### Notes Section
 
@@ -42,8 +42,8 @@ General topic: `02_Software/04_Operating-Systems/03_RTOS/11_RTAOS`.
 parameter definitions and generator set-up, the shell that connects the kernel to the
 rest of the platform, the scheduling extension that turns the project's process schedule
 into OS and RTE configuration, run-time measurement and trace, and FlexRay
-synchronisation. The **kernel source is not in the package**: it is generated from the
-configuration by the OS tool during the build.
+synchronisation. The **kernel source is not in the package**: the OS tool generates it
+from the configuration during the build and compiles it into a library.
 
 ##### Position
 Cluster *System Services*, layer: services (system services, below the RTE). Called by
@@ -60,7 +60,7 @@ flowchart LR
     subgraph GEN["Generation"]
         EXT["rba_OsArSchedExtn: OS and RTE exports, report"]
         RTEG["RTE generator: task bodies"]
-        OSG["OS tool in stage corepost: kernel C and headers"]
+        OSG["OS tool in stage corepost: kernel headers, C and library RTAOS.a"]
     end
     subgraph BLD["Build"]
         CC["compile and link"]
@@ -106,7 +106,7 @@ flowchart TB
     PORT["target ports: Cortex-R52 and Cortex-M4"] --> K
     EXT["rba_OsArSchedExtn: scheduling extension"] -->|"OS export"| K
     SH["rba_OsShell: hooks, modes, timer drivers"] <-->|"callbacks"| K
-    FR["rba_FrOsSync: FlexRay time"] --> SH
+    FR["rba_FrOsSync: FlexRay time"] -->|"SyncScheduleTableRel"| K
     K -->|"trace callbacks"| MS["rba_OsMeasmt: core load, response time"]
     MS --> MST["rba_MultiStackTrace: stack watermarks"]
     MS --> SWT["rba_SwTrace: T1 trace"]
@@ -122,34 +122,43 @@ flowchart TB
   time), `rba_OsMeasmt` (core load, multi-stack trace), `rba_OsArSchedExtn` (callbacks).
 - **Templates** (`*.c_tpl`, `*.h_tpl`, FreeMarker `.ftl`): hook and mode-handling
   configuration, MemMap and scheduler headers, core start.
-- **Generators** (Java, with `.javapath` and build-action manifests `*.bamf`): one per
-  `rba_` module; Perl post-processing scripts in the scheduling extension and measurement.
+- **Generators** (Java, with `.javapath` and a build-action manifest, `*.bamf` or
+  `_BAMF.arxml`): one each in `rba_OsShell`, `rba_OsArSchedExtn`, `rba_OsMeasmt`,
+  `rba_SwTrace` and `rba_FrOsSync`; Perl post-processing scripts in the scheduling
+  extension, measurement and trace modules.
 - **Descriptions**: `*_EcucParamDef_confrules.arxml` (parameter definitions),
   `*_SwAddrMethod_BSWMD.arxml` (memory classes), `*_MetaInfo.yaml` (module metadata).
 
 ##### Configuration and generated output
 - Project values in `Conf/EbOs/<Module>/` — the OS itself in `Conf/EbOs/Os/Os_EcucValues.arxml`
-  (about 97 tasks, 80 ISRs, 14 resources, 12 OS-Applications, 6 counters, 3 schedule tables),
-  hook and mode-handling configuration as hand-written C in `Conf/EbOs/rba_OsShell/`.
+  (97 tasks, 80 ISRs, 14 resources, 12 OS-Applications, 4 counters, 1 alarm, 3 schedule
+  tables; the scheduling extension's export, which the OS tool reads, has 6 counters and
+  3 alarms), hook and mode-handling configuration as hand-written C in `Conf/EbOs/rba_OsShell/`.
 - The schedule of processes per raster comes from `Conf/OS_Shell` (`.tisched`); the
   converter turns it into configuration values in `_fwd` before the configuration
   process; the scheduling extension reads them, forwards OS configuration values and writes
   `rba_OsArSchedExtn_*` configuration C, wrapper component descriptions and an HTML report
   into `_out`.
-- In the build stage `corepost` the OS tool generates the kernel: about 110 C files (one per
-  OS service, e.g. task activation, schedule-table control, spinlocks) in
-  `_gen/swb/filegroup/src_files/corepost` and `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`,
-  `Ioc.h` in `…/includes/corepost`.
+- In the build stage `corepost` the OS tool generates the kernel from the scheduling
+  extension's export (`_out/rba_OsArSchedExtn_OsConfigExport_EcucValues.arxml`): 102 C files
+  (mostly one per OS service, e.g. task activation, schedule-table control) and 7 assembler
+  files in `_gen/swb/filegroup/src_files/corepost`, `Os.h`, `Os_Cfg.h`,
+  `Os_ConfigInterrupts.h`, `Ioc.h` in `…/includes/corepost`, and the compiled library
+  `RTAOS.a` that the link uses. The post-process script deletes eight further generated
+  files (the OS's own interrupt enable/disable, `Idle`, `GetSpinlock`), so that code uses
+  the platform's lock services instead.
 
 ##### Interfaces in and out
 - In: `StartOS` from the ECU state manager on every core; interrupts; task activations from
   alarms and schedule tables.
 - Out: task bodies generated by the RTE (`OS_<core><partition>1_<raster>_Task`), hook calls
-  into `rba_OsShell`, measurement results to calibration tools, FlexRay time from the
-  FlexRay interface to `rba_FrOsSync`.
+  into `rba_OsShell`, measurement results to calibration tools. `rba_FrOsSync` would
+  re-align a schedule table with `SyncScheduleTableRel`; in this build its object is
+  compiled, but none of its symbols appears in either map file, so the image does not
+  contain it.
 
 ##### Scheduling
-The OS *is* the scheduler: periodic tasks per raster (1 ms … 1000 ms) on each core,
+The OS *is* the scheduler: periodic tasks per raster (1 ms … 1000 ms) spread over the six cores,
 engine-synchronous tasks, init and background tasks. Task names encode core, partition
 (QM, ASIL) and raster. Details: `09_OS-and-Scheduling`.
 
