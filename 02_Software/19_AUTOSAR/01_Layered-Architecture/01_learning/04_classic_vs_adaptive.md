@@ -5,11 +5,11 @@ kind: concept
 packages: [EbOs, Rte, CanStack, ComServices, vBSW]
 sources:
   spec:
-    - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.2.3, 1.2.4, 1.2.5, 2.1, 2.1.1.1.2" }
+    - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.2.3, 1.2.4, 1.2.5, 1.3.2, 1.3.6, 2.1, 2.1.1.1.2" }
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Introduction (94jt1); 1.1 (94ju9); Integration and Runtime Aspects (y331b)" }
   code:
     - { package: EbOs, path: "EbOs/Os" }
-    - { package: configuration_output, path: "_out", symbols: [XcpOnEth_Cfg.h] }
+    - { package: configuration_output, path: "_out", symbols: [Xcp_Cfg.h, XcpOnEth_Cfg.h] }
     - { package: vBSW, path: "vBSW" }
 status: draft
 ---
@@ -93,9 +93,9 @@ the local R19-11 Classic library.
 **What stays the same.** The two platforms are not strangers. Foundation defines the protocols
 the Classic Platform implements and the common specification parts that apply to both, and the
 features of the Classic Platform are derived from its project objectives
-(TR_ClassicPlatformReleaseOverview 1.2.5). In practice that means one release numbering, one
-XML schema family for descriptions, and shared protocols, so a system description can contain
-Classic ECUs and Adaptive machines side by side. What differs is *when* decisions are bound:
+(TR_ClassicPlatformReleaseOverview 1.2.5). The internal release number (R4.5.0 for R19-11) is
+used for all platforms (1.3.2), and the overview lists one schema version per release for both
+platforms (1.3.6). What differs is *when* decisions are bound:
 Classic binds almost everything before the image is built, Adaptive leaves more for deployment
 and start-up.
 
@@ -116,11 +116,12 @@ both platforms, such as IPsec and an extension of diagnostics over IP (2.1).
   [Generated task bodies](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md)).
 - Its networks are signal-based: CAN, FlexRay, LIN and SENT stacks (`CanStack`, `FrStack`,
   `LinStack`, `SentStack`, `ComServices`).
-- Ethernet appears only at the edges: `_out` holds an `XcpOnEth_Cfg.h` for measurement and
-  calibration, and `vBSW` has Ethernet stubs for the virtual ECU. No socket adaptor or SOME/IP
-  configuration is generated in `_out`, so service-oriented communication, and with it
-  signal-service translation, is not part of this software (to verify in the network
-  configuration).
+- Ethernet appears only in simulation: `vBSW` has Ethernet stubs (`vEth`, `vEthTrcv`) for the
+  virtual ECU. XCP on Ethernet is switched off in `_out/Xcp_Cfg.h` (only XCP on FlexRay is on),
+  and the generated `XcpOnEth_Cfg.h` is an empty header. The package has no socket adaptor,
+  TCP/IP, Ethernet interface or service discovery module, and `_out` has no configuration for
+  them, so service-oriented communication, and with it signal-service translation, is not part
+  of this software.
 - The package as a whole: planned note [What the reference package is](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/01_what_the_reference_package_is.md).
 
 #### 4. Elsewhere
