@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d">
+  <title id="t">The AUTOSAR Classic ECU life cycle, from reset to switch-off</title>
+  <desc id="d">Nine numbered steps in three rows, read like a snake. STARTUP phase: 1 reset and C start-up code; 2 EcuM_Init runs the StartPreOS sequence with init block 0, the post-build configuration and init block I; 3 StartOS, after which an autostarted task calls EcuM_StartupTwo; 4 the StartPostOS sequence starts the schedule manager and initialises the BSW Mode Manager. UP phase: 5 BswM rules initialise the remaining BSW, read NvM and start the RTE; 6 the software components run and ComM users request communication; 7 when nobody needs the ECU any more, BswM stops the RTE, writes NvM and calls EcuM_GoDownHaltPoll. SHUTDOWN phase: 8 OffPreOS de-initialises BswM and SchM and calls ShutdownOS; 9 OffPostOS, called from the shutdown hook, runs EcuM_OnGoOffTwo and then switches the ECU off or resets it. Each step lights up in turn, about 1.2 seconds per step, and the cycle repeats.</desc>
+  <style>
+    .box { stroke: #555; stroke-width: 1.5; rx: 10; }
+    .hw  { fill: #e8e8e8; }
+    .svc { fill: #e6d9ff; }
+    .os  { fill: #e0e0e0; }
+    .app { fill: #cfe8ff; }
+    .num { font: bold 15px sans-serif; fill: #333; }
+    .lbl { font: 14px sans-serif; fill: #111; }
+    .sub { font: 11.5px monospace; fill: #333; }
+    .ph  { font: bold 11px sans-serif; fill: #7d5fb2; letter-spacing: 1px; }
+    .arr { stroke: #444; stroke-width: 2; fill: none; marker-end: url(#a); }
+    .hl  { fill: none; stroke: #e07b00; stroke-width: 5; rx: 12; opacity: 0;
+           animation: lit 10.8s infinite; }
+    .cap { font: italic 12px sans-serif; fill: #444; }
+    @keyframes lit { 0% { opacity: 1; } 10% { opacity: 1; } 11.2% { opacity: 0; } 100% { opacity: 0; } }
+    #h1 { animation-delay: 0s; }   #h2 { animation-delay: 1.2s; } #h3 { animation-delay: 2.4s; }
+    #h4 { animation-delay: 3.6s; } #h5 { animation-delay: 4.8s; } #h6 { animation-delay: 6s; }
+    #h7 { animation-delay: 7.2s; } #h8 { animation-delay: 8.4s; } #h9 { animation-delay: 9.6s; }
+    @media (prefers-reduced-motion: reduce) { .hl { animation: none; opacity: 0; } }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <!-- row 1: STARTUP, left to right -->
+  <rect class="box hw"  x="20"  y="20" width="270" height="110"/>
+  <text class="ph"  x="200" y="40">STARTUP</text>
+  <text class="num" x="34"  y="44">1</text>
+  <text class="lbl" x="56"  y="44">Reset, C start-up</text>
+  <text class="sub" x="34"  y="72">stack set up,</text>
+  <text class="sub" x="34"  y="92">variables initialised</text>
+  <text class="sub" x="34"  y="112">then call EcuM_Init</text>
+
+  <rect class="box svc" x="345" y="20" width="270" height="110"/>
+  <text class="ph"  x="525" y="40">STARTUP</text>
+  <text class="num" x="359" y="44">2</text>
+  <text class="lbl" x="381" y="44">StartPreOS</text>
+  <text class="sub" x="359" y="72">init block 0 (DET first)</text>
+  <text class="sub" x="359" y="92">post-build config check</text>
+  <text class="sub" x="359" y="112">init block I (MCU, port…)</text>
+
+  <rect class="box os"  x="670" y="20" width="270" height="110"/>
+  <text class="ph"  x="850" y="40">STARTUP</text>
+  <text class="num" x="684" y="44">3</text>
+  <text class="lbl" x="706" y="44">StartOS</text>
+  <text class="sub" x="684" y="72">OS takes over,</text>
+  <text class="sub" x="684" y="92">an autostart task calls</text>
+  <text class="sub" x="684" y="112">EcuM_StartupTwo</text>
+
+  <!-- row 2: STARTUP end and UP, right to left -->
+  <rect class="box svc" x="670" y="185" width="270" height="110"/>
+  <text class="ph"  x="850" y="205">STARTUP</text>
+  <text class="num" x="684" y="209">4</text>
+  <text class="lbl" x="706" y="209">StartPostOS</text>
+  <text class="sub" x="684" y="237">SchM_Start, BswM_Init,</text>
+  <text class="sub" x="684" y="257">SchM_Init,</text>
+  <text class="sub" x="684" y="277">SchM_StartTiming</text>
+
+  <rect class="box svc" x="345" y="185" width="270" height="110"/>
+  <text class="ph"  x="555" y="205">UP</text>
+  <text class="num" x="359" y="209">5</text>
+  <text class="lbl" x="381" y="209">BswM brings it up</text>
+  <text class="sub" x="359" y="237">NvM_Init, NvM_ReadAll,</text>
+  <text class="sub" x="359" y="257">comm stack init,</text>
+  <text class="sub" x="359" y="277">Rte_Start</text>
+
+  <rect class="box app" x="20"  y="185" width="270" height="110"/>
+  <text class="ph"  x="230" y="205">UP</text>
+  <text class="num" x="34"  y="209">6</text>
+  <text class="lbl" x="56"  y="209">Run</text>
+  <text class="sub" x="34"  y="237">SW-Cs run, request modes,</text>
+  <text class="sub" x="34"  y="257">ComM users ask for</text>
+  <text class="sub" x="34"  y="277">full communication</text>
+
+  <!-- row 3: going down, left to right -->
+  <rect class="box svc" x="20"  y="350" width="270" height="110"/>
+  <text class="ph"  x="230" y="370">UP</text>
+  <text class="num" x="34"  y="374">7</text>
+  <text class="lbl" x="56"  y="374">Decide to go down</text>
+  <text class="sub" x="34"  y="402">BswM: Rte_Stop,</text>
+  <text class="sub" x="34"  y="422">NvM_WriteAll, target,</text>
+  <text class="sub" x="34"  y="442">EcuM_GoDownHaltPoll</text>
+
+  <rect class="box os"  x="345" y="350" width="270" height="110"/>
+  <text class="ph"  x="525" y="370">SHUTDOWN</text>
+  <text class="num" x="359" y="374">8</text>
+  <text class="lbl" x="381" y="374">OffPreOS</text>
+  <text class="sub" x="359" y="402">OnGoOffOne, BswM_Deinit,</text>
+  <text class="sub" x="359" y="422">SchM_Deinit, wakeups?</text>
+  <text class="sub" x="359" y="442">ShutdownOS</text>
+
+  <rect class="box hw"  x="670" y="350" width="270" height="110"/>
+  <text class="ph"  x="850" y="370">SHUTDOWN</text>
+  <text class="num" x="684" y="374">9</text>
+  <text class="lbl" x="706" y="374">OffPostOS</text>
+  <text class="sub" x="684" y="402">hook → EcuM_Shutdown,</text>
+  <text class="sub" x="684" y="422">OnGoOffTwo, then</text>
+  <text class="sub" x="684" y="442">AL_SwitchOff or AL_Reset</text>
+
+  <!-- arrows -->
+  <path class="arr" d="M290,75 L343,75"/>
+  <path class="arr" d="M615,75 L668,75"/>
+  <path class="arr" d="M805,130 L805,183"/>
+  <path class="arr" d="M670,240 L617,240"/>
+  <path class="arr" d="M345,240 L292,240"/>
+  <path class="arr" d="M155,295 L155,348"/>
+  <path class="arr" d="M290,405 L343,405"/>
+  <path class="arr" d="M615,405 L668,405"/>
+
+  <!-- highlight frames, lit one after another -->
+  <rect id="h1" class="hl" x="16"  y="16"  width="278" height="118"/>
+  <rect id="h2" class="hl" x="341" y="16"  width="278" height="118"/>
+  <rect id="h3" class="hl" x="666" y="16"  width="278" height="118"/>
+  <rect id="h4" class="hl" x="666" y="181" width="278" height="118"/>
+  <rect id="h5" class="hl" x="341" y="181" width="278" height="118"/>
+  <rect id="h6" class="hl" x="16"  y="181" width="278" height="118"/>
+  <rect id="h7" class="hl" x="16"  y="346" width="278" height="118"/>
+  <rect id="h8" class="hl" x="341" y="346" width="278" height="118"/>
+  <rect id="h9" class="hl" x="666" y="346" width="278" height="118"/>
+
+  <text class="cap" x="20" y="476">Colours: grey hardware/OS, violet EcuM and BswM, blue application. Read 1 → 9. Drawn after SWS_ECUStateManager 7.1–7.4 (R19-11).</text>
+</svg>

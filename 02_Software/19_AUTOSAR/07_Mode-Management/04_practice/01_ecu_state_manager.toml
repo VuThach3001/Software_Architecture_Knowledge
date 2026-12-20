@@ -1,0 +1,98 @@
+note = "ar-mode-management-n-01-ecu-state-manager"
+
+[[item]]
+id = "ar-mode-management-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "With flexible ECU management, in which phase is the EcuM passive while the BswM drives the ECU?"
+options = ["STARTUP", "UP", "SHUTDOWN", "SLEEP"]
+answer = 1
+explanation = "SWS_ECUStateManager 1 and 7.1.2: in the UP phase the BswM arbitrates modes and runs the remaining initialisation; the EcuM only arbitrates RUN/POST_RUN requests and handles wakeups."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "7.1.2" }
+
+[[item]]
+id = "ar-mode-management-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A wakeup event was detected but the configured validation timeout expired first. Which state does the wakeup source reach?"
+options = ["NONE", "PENDING", "VALIDATED", "EXPIRED"]
+answer = 3
+explanation = "SWS_ECUStateManager 7.6.2: a detected but not validated event is PENDING; if validation fails it becomes EXPIRED and the source is stopped."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "7.6.2" }
+
+[[item]]
+id = "ar-mode-management-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which API starts the SHUTDOWN or SLEEP phase in R19-11, after the shutdown target has been selected?"
+options = ["`EcuM_GoDown`", "`EcuM_GoDownHaltPoll`", "`EcuM_Shutdown`", "`ShutdownOS`"]
+answer = 1
+explanation = "SWS_ECUStateManager 8.3.2.1: EcuM_GoDownHaltPoll acts on the previously selected target (SLEEP, RESET or OFF). EcuM_Shutdown is called later from the OS shutdown hook."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "8.3.2.1" }
+
+[[item]]
+id = "ar-mode-management-q-0004"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The five phases of the flexible EcuM and their purpose"
+back = "STARTUP: just enough init to run mode management (drivers, OS, SchM, BswM). UP: everything else under BswM control. SHUTDOWN: de-init down to OFF or RESET. SLEEP: save power, stay wakeable. OFF: powered down, startable by reset or self-powered wakeup sources."
+
+[[item]]
+id = "ar-mode-management-q-0005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three jobs of `EcuM_MainFunction` in the UP phase"
+back = "Start and follow wakeup validation; update the alarm clock (if present); arbitrate RUN and POST_RUN requests and releases (SWS_ECUStateManager 7.6)."
+
+[[item]]
+id = "ar-mode-management-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "ECU mode handling: what happens when the last RUN request is released?"
+back = "The EcuM asks the BswM for POST_RUN with `BswM_EcuM_RequestedState(POST_RUN, released)`. The BswM decides and answers with `EcuM_SetState`. A SW-C that needs after-run must request POST_RUN before releasing RUN (7.10)."
+
+[[item]]
+id = "ar-mode-management-q-0007"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does the flexible EcuM speak of 'phases' rather than 'modes', and where does it still keep control?"
+model_answer = """
+Modes in AUTOSAR are the mode machines of the RTE and SchM, which only exist once the
+scheduler and BswM run, that is in UP. The old ECU modes therefore became phases. The EcuM
+keeps control where generic mode management cannot work: the early start-up (before and
+just after StartOS), the late shutdown (OffPreOS, OffPostOS) and the part of sleep in which
+the scheduler is locked. It also validates wakeups and arbitrates RUN/POST_RUN requests.
+"""
+rubric = [
+  "Modes belong to RTE/SchM and exist only in UP",
+  "Old ECU modes renamed to phases",
+  "EcuM controls early start-up and late shutdown",
+  "EcuM controls sleep while the scheduler is locked",
+]
+
+[[item]]
+id = "ar-mode-management-q-0008"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many EcuM wakeup sources does the reference package configure?"
+answer = 7
+answer_unit = "sources"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-mode-management-q-0009"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In the reference package, which setting explains why no SW-C calls `EcuM_RequestRUN`?"
+options = ["Sleep support is set to FALSE", "ECU mode handling is switched off", "The default target is RESET", "Multicore support is switched off"]
+answer = 1
+explanation = "`ECUM_CFG_MODE_HANDLING` is `STD_OFF` in `_neoout/EcuM_Cfg.h`; system control's DRIVE and POSTDRIVE replace RUN and POST_RUN. Multicore is on and the default target is OFF."
