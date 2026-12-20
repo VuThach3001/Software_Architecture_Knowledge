@@ -869,7 +869,7 @@ fn home_page(repo: &Repo, title: &str, drafts_url: Option<&str>) -> String {
          what this device remembers.\n\n",
         plain_text(title)
     );
-    // The draft notes are on the draft preview (behind a sign-in), not here.
+    // The draft notes are on the draft preview, not here.
     let drafts = drafts_url.map_or(String::new(), |url| format!("<a href=\"{}/\">Draft notes</a>", escape_html(url)));
     page.push_str(&format!(
         "<div class=\"kb-home-links\"><a href=\"practice/index.html\">Today's practice</a><a href=\"roadmap.html\">Roadmap</a>\
