@@ -15,7 +15,7 @@ One page per workspace folder of the reference package: what writes it, what it 
 - generated_intermediates — Build intermediates: file groups, generated sources and headers, objects, linker file.
 - configuration_output — Output of the BSW configuration process: configuration code, reports, generated descriptions.
 - forwarded_values — Configuration values forwarded from one module's generator to another.
-- binaries — Final deliverables: ELF, hex, A2L, map and label lists.
+- binaries — Final deliverables: ELF, hex, four A2L variants, two debugger files and the link maps.
 - logs — Logs of the configuration process and the build.
 - ci_reports — Reports written for continuous integration.
 - build_framework_state — Action logs and state of the build framework.

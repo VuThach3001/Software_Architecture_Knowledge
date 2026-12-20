@@ -99,18 +99,22 @@ reports 607 output sections. Section names carry the target region and the OS
 application, so the MemMap section of a variable decides its memory and its partition at
 once.
 
-Linking runs in three steps — relocatable link of all objects and archives, a step that
-redirects variable references in that relocatable ELF to their message copies (the
-Green Hills tool `gvared`, driven by a generated list of references), then the absolute link with the full linker file — with `-u` forcing
-the start symbol of core 0 into the link even though no object references it. Details:
+Linking runs in three steps — relocatable link of the project archives (every compiled
+object is a member of `_prj_link_archive.a`, listed with the OS archives in
+`obj_linker_cmd_ghs_mode.lcf`), a step that redirects variable references in that
+relocatable ELF to their message copies (the Green Hills tool `gvared`, driven by a
+generated list of references), then the absolute link with the full linker file. Both links
+pass `-u rba_Main_Core0`, which marks core 0's start function as undefined from the outset
+so that the archive member defining it is pulled in. Details:
 [Compiler and Linker](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/README.md)
 and [Build stages in order](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md).
 
 > [!NOTE]
 > The build asks to *remove* the linker's delete-unused-functions and delete-unused-data
 > flags, but the link log reports that neither flag was on the command line, so the
-> request changes nothing: the link never deletes unreferenced objects. That suits
-> calibration and measurement objects that must exist even if no code reads them.
+> request changes nothing: the absolute link does not delete unreferenced functions or
+> data. That suits calibration and measurement objects that must exist even if no code
+> reads them.
 
 #### 3. Worked Example
 A self-written GNU ld script for a small Cortex-R target, with one `NO_INIT` area:

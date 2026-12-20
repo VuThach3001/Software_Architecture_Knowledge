@@ -54,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Two generator styles in the reference package"
-back = "Java classes filling FreeMarker templates (`.ftl`, e.g. NvM) and openArchitectureWare: Xpand templates `.xpt`, Xtend `.ext`, Check `.chk`, workflows `.mwe`/`.oaw` (e.g. BswM)."
+back = "Java classes filling FreeMarker templates (`.ftl`, e.g. NvM) and openArchitectureWare: Xpand templates `.xpt`, Xtend `.ext`, Check `.chk`, workflows `.mwe` (e.g. BswM)."
 
 [[item]]
 id = "ecu-architecture-overview-q-0049"
@@ -72,14 +72,15 @@ part = 3
 prompt = "Trace what changes, and what does not, when the project adds one NV block."
 model_answer = """
 A new block container is added to Conf/Mem/NvM/NvM_EcucValues.arxml, checked against the parameter definition and rules
-in NvM_EcucParamDef_confrules.arxml. In the configuration process the NvM forwarders pass the block's needs to the lower
-memory modules, and the code generator rewrites NvM_Cfg.c and related files in _out. The static NvM code (NvM_Job*.c,
+in NvM_EcucParamDef_confrules.arxml (for a software component's block, NvM_ForwardServiceNeeds creates the container
+from the component's NV block needs instead). In the configuration process the code generator rewrites NvM_Cfg.c and
+related files in _out. The static NvM code (NvM_Job*.c,
 NvM_MainFunction.c) does not change: it handles the new block through the generated tables at run time.
 """
 rubric = [
   "New container in the project values",
   "Checked against the parameter definition",
-  "Forwarding to lower modules",
+  "Component NV block needs are forwarded into NvM's configuration",
   "Regenerated configuration code in _out",
   "Static code unchanged",
 ]
