@@ -153,6 +153,7 @@ jobs:
           node site/test/search.mjs "$book"
           node site/test/study.mjs "$book"
           node site/test/practice.mjs "$book"
+          node site/test/mermaid.mjs site/test/fixture --bad site/test/mermaid-bad.md
           # And in a real browser.
           (cd "$book" && python3 -m http.server 8123 --bind 127.0.0.1 >/dev/null 2>&1 &)
           sleep 1
@@ -171,6 +172,13 @@ jobs:
             || { echo "::error::a Mermaid diagram is not drawn"; exit 1; }
           node site/test/browser.mjs "$chrome" $url/roadmap.html ".kb-roadmap" '.kb-chip[data-topic="make-cmake"]' "Make / CMake" \
             || { echo "::error::the roadmap does not show its chips"; exit 1; }
+
+      # On the site a diagram Mermaid cannot read stays code, without a word.
+      # Here every ```mermaid block of the notes is read with the site's
+      # Mermaid (parsed, and its data compiled as before drawing); one that
+      # cannot be read fails the build, named by file and line.
+      - name: Check that Mermaid can read every diagram
+        run: node site/test/mermaid.mjs .
 
       # kb build refuses to build without forbidden words to scan for.
       # KB_DRAFTS_URL: the draft notes, not on this site, are linked to their
