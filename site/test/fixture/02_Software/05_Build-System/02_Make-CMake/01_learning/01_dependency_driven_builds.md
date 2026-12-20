@@ -2,12 +2,12 @@
 id: make-cmake-n-01-dependency-driven-builds
 title: Dependency-driven builds
 kind: concept
-packages: [EbOs]
+packages: [NeoOs]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.1" }
   code:
-    - { package: EbOs, path: "EbOs/Os" }
+    - { package: NeoOs, path: "NeoOs/Os" }
 status: reviewed
 ---
 

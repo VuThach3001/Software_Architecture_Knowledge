@@ -361,14 +361,17 @@ The reference package is a real product; this repository describes it in own wor
 - Customer-specific package names are masked: the customer suffix becomes `Cust`.
 - Package, module, file and symbol names, and public tool and standard names, are fine.
 - `kb check` and `kb build` report as an **error** any word in `privacy.toml`
-  (`names = ["…"]` and the words of `[mask]`, case ignored, as whole words), and secret
+  (`names = ["…"]` and the real words of `[mask]` and `[rename]`, case ignored, as whole
+  words; `_` at either end is dropped, so `abc_` is found in `abc_Name`), and secret
   patterns (JWTs, GitHub, AWS, Slack and Google keys, private keys). A message shows only
   the word's first letter and length. `privacy.toml` is not committed; CI reads the words
   from the repo secret `KB_PRIVACY_NAMES`, one per line. The scan covers every file git
   tracks or would add, `privacy.toml` and `local.toml` excepted.
-- `[mask]` maps a word of the reference package to what stands for it here. `kb scan`
-  and the `local.toml` path checks put the word back to find the real folder; nothing
-  else ever sees it.
+- `[mask]` maps a word of the reference package to what stands for it here. `[rename]`
+  maps a real name of the reference package (a package, a prefix, a file extension) to
+  its Neo name; it is the private Neo map. `kb scan` and the `local.toml` path checks
+  put the real words back to find the real folder, and `kb scan` counts a renamed
+  extension under its Neo name; nothing else ever sees them.
 
 ```toml
 # privacy.toml (not committed)
@@ -376,6 +379,11 @@ names = ["…"]          # project identifier, customers, people, hosts
 
 [mask]
 "…" = "Cust"           # customer suffix of a package name → Cust
+
+[rename]
+"<package>" = "NeoOs"  # real package name → Neo name
+"<prefix>_" = "neo_"   # real module prefix → Neo prefix
+"<ext>" = "NEOBAM"     # real file extension → Neo name (kind "neobam" in kb scan)
 ```
 
 ## `local.toml`

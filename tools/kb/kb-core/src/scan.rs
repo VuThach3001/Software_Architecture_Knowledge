@@ -1,14 +1,15 @@
 //! `kb scan`: file counts and module folders of each package, read from the
 //! reference package on this machine (local.toml), written into
-//! architecture.toml. Only counts are written; a masked package name is
-//! looked up with its real word (privacy.toml `[mask]`), and every name
-//! printed is masked. It never runs in CI: there is no reference package
+//! architecture.toml. Only counts are written; a Neo or masked package name
+//! is looked up with its real name (privacy.toml `[rename]` and `[mask]`),
+//! and every name printed is renamed and masked. It never runs in CI: there is no reference package
 //! there.
 
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use crate::model::PrivacyFile;
 use crate::repo::{ARCHITECTURE_FILE, Repo};
 use crate::text;
 
@@ -33,9 +34,13 @@ pub struct Scan {
     pub changed: Vec<String>,
 }
 
-/// The kind of a file, by its extension.
-fn file_kind(name: &str) -> &'static str {
+/// The kind of a file, by its extension. An extension renamed in
+/// privacy.toml `[rename]` is counted under its Neo name.
+fn file_kind(name: &str, privacy: &PrivacyFile) -> String {
     let extension = name.rsplit_once('.').map(|(_, extension)| extension.to_ascii_lowercase()).unwrap_or_default();
+    if let Some(kind) = privacy.renamed_kind(&extension) {
+        return kind;
+    }
     match extension.as_str() {
         "c" => "c",
         "h" => "h",
@@ -44,17 +49,17 @@ fn file_kind(name: &str) -> &'static str {
         "s" => "asm",
         "java" => "java",
         "ftl" | "xpt" => "tpl",
-        "bamf" => "bamf",
         "inv" => "inv",
         _ => "other",
     }
+    .to_string()
 }
 
 /// Counts the files of a package folder by kind (hidden folders left out)
 /// and its module folders (the folders directly inside it).
-pub fn count(dir: &Path) -> Counts {
+pub fn count(dir: &Path, privacy: &PrivacyFile) -> Counts {
     let mut counts = Counts::default();
-    walk(dir, &mut counts.files);
+    walk(dir, privacy, &mut counts.files);
     counts.modules = fs::read_dir(dir)
         .map(|entries| {
             entries
@@ -66,39 +71,25 @@ pub fn count(dir: &Path) -> Counts {
     counts
 }
 
-fn walk(dir: &Path, files: &mut BTreeMap<String, u32>) {
+fn walk(dir: &Path, privacy: &PrivacyFile, files: &mut BTreeMap<String, u32>) {
     let Ok(entries) = fs::read_dir(dir) else { return };
     for entry in entries.filter_map(Result::ok) {
         let name = entry.file_name().to_string_lossy().into_owned();
         let path = entry.path();
         if path.is_dir() {
             if !name.starts_with('.') {
-                walk(&path, files);
+                walk(&path, privacy, files);
             }
         } else {
-            *files.entry(file_kind(&name).to_string()).or_default() += 1;
+            *files.entry(file_kind(&name, privacy)).or_default() += 1;
         }
     }
 }
 
-/// The names a package may have in the reference package: its own, and
-/// with each mask put back (`Cust` → the customer word).
-fn real_names(name: &str, mask: &BTreeMap<String, String>) -> Vec<String> {
-    let mut names = vec![name.to_string()];
-    for (word, masked) in mask {
-        if !masked.is_empty() && name.contains(masked.as_str()) {
-            names.push(name.replace(masked.as_str(), word));
-        }
-    }
-    names
-}
-
-/// A folder name as it may be shown: masked words replaced.
-fn masked(name: &str, mask: &BTreeMap<String, String>, forbidden: &[&str]) -> String {
-    let mut shown = name.to_string();
-    for (word, masked) in mask {
-        shown = shown.replace(word.as_str(), masked);
-    }
+/// A folder name as it may be shown: Neo names and masks put in, and a name
+/// that still holds a forbidden word left out.
+fn shown(name: &str, privacy: &PrivacyFile, forbidden: &[&str]) -> String {
+    let shown = privacy.shown(name);
     if forbidden.iter().any(|word| text::contains_words(&shown, word) || shown.to_lowercase().contains(&word.to_lowercase())) {
         "(a folder whose name holds a forbidden word)".to_string()
     } else {
@@ -124,10 +115,10 @@ pub fn scan(repo: &Repo) -> Result<Scan, String> {
     let mut scan = Scan::default();
     let mut real_folders = Vec::new();
     for package in &architecture.packages {
-        let folder = real_names(&package.name, &repo.privacy.mask).into_iter().find(|name| root.join(name).is_dir());
+        let folder = repo.privacy.real_candidates(&package.name).into_iter().find(|name| root.join(name).is_dir());
         match folder {
             Some(folder) => {
-                let counts = count(&root.join(&folder));
+                let counts = count(&root.join(&folder), &repo.privacy);
                 let old = Counts { files: package.files.clone().unwrap_or_default(), modules: package.modules.unwrap_or(0) };
                 if old != counts {
                     scan.changed.push(package.name.clone());
@@ -146,7 +137,7 @@ pub fn scan(repo: &Repo) -> Result<Scan, String> {
             .filter(|name| !name.starts_with(['_', '.']) && name != "workspace" && !real_folders.contains(name))
             .collect();
         names.sort();
-        scan.unlisted = names.iter().map(|name| masked(name, &repo.privacy.mask, &forbidden)).collect();
+        scan.unlisted = names.iter().map(|name| shown(name, &repo.privacy, &forbidden)).collect();
     }
     scan.updated = rewrite(&raw, &scan.found);
     Ok(scan)
@@ -223,23 +214,46 @@ mod tests {
     use super::*;
 
     #[test]
-    fn counts_and_masks() {
+    fn counts_renames_and_masks() {
+        // Invented words only: "Real…"/"abc_"/"qux" stand for names of the reference package.
+        let privacy = PrivacyFile {
+            names: vec!["ProjectQ".to_string()],
+            mask: BTreeMap::from([("Zed".to_string(), "Cust".to_string())]),
+            rename: BTreeMap::from([
+                ("RealOs".to_string(), "NeoOs".to_string()),
+                ("RealPkg".to_string(), "NeoPkg".to_string()),
+                ("abc_".to_string(), "neo_".to_string()),
+                ("qux".to_string(), "NEOQUX".to_string()),
+            ]),
+        };
         let dir = crate::testdir::TestDir::new();
         dir.write("Pkg/ModA/src/a.c", "");
         dir.write("Pkg/ModA/src/a.h", "");
         dir.write("Pkg/ModB/b.ARXML", "");
         dir.write("Pkg/ModB/x.ftl", "");
+        dir.write("Pkg/ModB/y.QUX", "");
         dir.write("Pkg/.git/config", "");
         dir.write("Pkg/readme.txt", "");
-        let counts = count(&dir.path().join("Pkg"));
+        let counts = count(&dir.path().join("Pkg"), &privacy);
         assert_eq!(counts.modules, 2, "hidden folders are no modules");
         let files: Vec<(&str, u32)> = counts.files.iter().map(|(kind, n)| (kind.as_str(), *n)).collect();
-        assert_eq!(files, [("arxml", 1), ("c", 1), ("h", 1), ("other", 1), ("tpl", 1)]);
+        assert_eq!(files, [("arxml", 1), ("c", 1), ("h", 1), ("neoqux", 1), ("other", 1), ("tpl", 1)]);
+        let plain = count(&dir.path().join("Pkg"), &PrivacyFile::default());
+        assert_eq!(plain.files.get("other"), Some(&2), "without the rename the extension is just another file");
 
-        let mask = BTreeMap::from([("Zed".to_string(), "Cust".to_string())]);
-        assert_eq!(real_names("SwSACust_Secu", &mask), ["SwSACust_Secu", "SwSAZed_Secu"]);
-        assert_eq!(masked("ComZed", &mask, &[]), "ComCust");
-        assert_eq!(masked("ProjectQ", &mask, &["projectq"]), "(a folder whose name holds a forbidden word)");
+        assert_eq!(privacy.real_candidates("NeoOs"), ["NeoOs", "RealOs"]);
+        assert!(privacy.real_candidates("NeoPkgCust_Secu").contains(&"RealPkgZed_Secu".to_string()), "a Neo name and a mask together");
+        assert!(privacy.real_candidates("NeoOs/Os/neo_OsShell").contains(&"RealOs/Os/abc_OsShell".to_string()));
+        assert_eq!(privacy.real_candidates("ComCust_Secu"), ["ComCust_Secu", "ComZed_Secu"], "a mask alone still works");
+        assert_eq!(shown("ComZed", &privacy, &[]), "ComCust");
+        assert_eq!(shown("RealPkgZed_Secu", &privacy, &[]), "NeoPkgCust_Secu");
+        assert_eq!(shown("RealOs", &privacy, &privacy.forbidden()), "NeoOs");
+        assert_eq!(shown("ProjectQ", &privacy, &privacy.forbidden()), "(a folder whose name holds a forbidden word)");
+        let forbidden = privacy.forbidden();
+        for word in ["ProjectQ", "Zed", "RealOs", "RealPkg", "abc", "qux"] {
+            assert!(forbidden.contains(&word), "{word} is forbidden: {forbidden:?}");
+        }
+        assert!(crate::text::contains_words("see abc_OsShell", "abc"), "a renamed prefix is found in a name");
     }
 
     #[test]
