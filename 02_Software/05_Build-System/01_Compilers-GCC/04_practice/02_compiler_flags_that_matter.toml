@@ -80,7 +80,7 @@ type = "card"
 status = "draft"
 part = 4
 prompt = "Green Hills spellings of common GCC flags"
-back = "`-c99` (`-std=c99`), `-cpu=cortexr52 -thumb` (`-mcpu=… -mthumb`), `-individual_function_sections` (`-ffunction-sections`), `-no_commons` (`-fno-common`), `--diag_error=<n>` (`-Werror=<name>`)."
+back = "`-c99` (`-std=c99`), `-cpu=cortexr52 -thumb` (`-mcpu=… -mthumb`), `-individual_function_sections` (`-ffunction-sections`), `--no_commons` (`-fno-common`), `--diag_error=<n>` (`-Werror=<name>`)."
 
 [[item]]
 id = "compilers-gcc-q-0018"

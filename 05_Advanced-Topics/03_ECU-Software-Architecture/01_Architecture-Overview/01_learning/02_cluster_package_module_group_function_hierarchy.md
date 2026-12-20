@@ -6,7 +6,7 @@ packages: [AirMod, Mem, BSMM, DELib, root_files]
 sources:
   spec:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Architecture - Overview of Software Layers (detailed view)" }
-    - { release: R19-11, document: TPS_BSWModuleDescriptionTemplate, section: "3.2, 3.3" }
+    - { release: R19-11, document: TPS_BSWModuleDescriptionTemplate, section: "3.1, 3.3" }
   code:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: AirMod, path: "AirMod", symbols: [AirMon, CrCsV_Mon] }
@@ -43,8 +43,8 @@ AUTOSAR nests its basic software in three steps: layers, functional groups insid
 layer ("Memory Services", "Communication Drivers") and modules inside a group
 (EXP_LayeredSoftwareArchitecture, detailed view). A module is the unit that is
 specified, configured and delivered. The BSW module description template allows one
-module to have several implementations, and calls a set of modules delivered together
-a *BSW cluster* (TPS_BSWModuleDescriptionTemplate 3.2, 3.3). Application software is
+module to have several implementations (TPS_BSWModuleDescriptionTemplate 3.3), and its
+use cases treat a set of modules delivered together as a *BSW cluster* (3.1). Application software is
 nested differently, through compositions of software components (general topic:
 [Software Components and VFB](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/)).
 
@@ -89,8 +89,11 @@ shared headers and descriptions.
 - `-B` and `-P` — a component split into two delivered parts, for example `NvM` as
   `FC-ARB-B` (code, generator, templates) and `FC-ARB-P` (parameter definition and preset
   values). The letters probably stand for base and parameter or partial part (to verify).
-- `FCC`, `GCC`, `MCC`, `FCC-AR` — entries whose versions carry a project tag; they look
-  like project-adapted copies of a component (to verify).
+- `BCC`, `MCC`, `GCC`, `FCC`, `FCC-AR` — the **project-configuration counterparts** of a
+  package, module, group or function component. All of them sit under the top-level
+  `CC : CONFIG` entry, which is the `Conf` folder: `FCC-AR : NvM` holds `NvM_EcucValues`
+  and `NvM_Cfg_SchM` (the files of `Conf/Mem/NvM`), `FCC-AR : BswM` the `BswM` values. Their
+  versions carry a project tag.
 
 ##### On disk
 The folder tree is flatter than the list. Inside a package folder there is **one folder
@@ -112,7 +115,8 @@ There are 261 such `__` folders across the workspace. `AirMod/__AirMod` holds th
 package-level headers (`airmod.h`, `airmod_pub.h`) and description, `AirMod/__AirMon`
 the module header `airmon.h`, and `BSMM/__BSMM` only the package's metadata file. Large
 basic-software modules add sub-folders of their own for generators: `Mem/NvM/nvm/` holds
-Java packages `codegen`, `forward`, `templates`, `utils`.
+the Java generator packages `arxmlgen`, `codegen`, `forward`, `templates`, `utils` and
+`validateSw`.
 
 #### 3. Worked Example
 Take `AirMod` (cluster 02, Air System) and read it at every level:

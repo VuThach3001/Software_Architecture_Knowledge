@@ -105,14 +105,17 @@ build treats such files).
 ##### 3. Project configuration
 A configurable package has a counterpart folder in `Conf`: `Conf/Mem/NvM/` holds the
 project's `NvM_EcucValues.arxml` and `NvM_Cfg_SchM.h`, the exclusive-area header the
-project fills from the template `Mem/NvM/NvM_Cfg_SchM.h_tpl`. There are 88 such folders.
+project fills from the template `Mem/NvM/NvM_Cfg_SchM.h_tpl`. Of the 88 folders in `Conf`,
+58 carry the name of a package; the others group project configuration that belongs to
+no single package, such as `OS_Shell` (the process schedule) or `Common`.
 Pure application packages like `AirMod` have none: their configuration data travels in
 `_confdata.xml` files inside the package. See
 [09 Where configuration lives](09_where_configuration_lives.md).
 
 ##### 4. Generated output
 The configuration process writes the package's generated code and reports into `_out`
-(for the memory stack 88 files: `NvM_Cfg.c`, `Fee_Cfg.h`, `MemIf_Cfg.h`, reports, …), the
+(for the memory stack 76 files named after its modules: `NvM_Cfg.c`, `Fee_Cfg.h`,
+`MemIf_Cfg.h`, reports, …), the
 software build adds RTE, MemMap and data headers in `_gen/swb`.
 
 ##### Three packages compared
@@ -125,7 +128,7 @@ software build adds RTE, MemMap and data headers in `_gen/swb`.
 | Container folders | `__AirMod`, `__AirMon` | `__BSMM` | `__Mem` |
 | `Conf` counterpart | none | `Conf/BSMM` | `Conf/Mem` |
 
-Across the 131 package folders the median size is about 74 files; the smallest has two,
+Across the 131 package folders the median size is about 75 files; the smallest has two,
 the largest are `Mcal` (about 1,700 files), `SrvLibs` (about 1,200) and `DELib` (about
 930). Size follows the kind of content: generators and many hardware variants make BSW
 packages large, one-function application packages stay small.
@@ -154,7 +157,9 @@ flowchart LR
    variants for several device families (written `rba_Fls<Device>` here).
 3. The component list shows that `NvM` is an `FC-ARB` split into a code part and a
    parameter part, with Java generator packages and FreeMarker templates as artifacts.
-4. `Conf/Mem` has one folder per configured module, each with its `_EcucValues.arxml`.
+4. `Conf/Mem` has nine folders, one per configured module. Most hold the module's
+   `_EcucValues.arxml` and its `_Cfg_SchM.h`; `rba_EepAdaptDGS` carries only configuration
+   data and the SchM header, `rba_MemEcc` only a MemMap header.
 5. `_out` shows what the generators made of it, including human-readable reports
    (`NvM_Report.txt`).
 

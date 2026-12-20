@@ -52,7 +52,9 @@ flowchart LR
 *translation unit*: a `.c` file plus everything its `#include`s pull in. Each unit
 is turned into one object file, and only the linker, at the very end, puts the
 objects together. This is why a header must declare everything a unit uses, why a
-missing declaration is a compile error but a missing definition is a link error, and
+missing declaration is reported by the compiler (since C99 there are no implicit
+declarations; GCC 14 and recent Clang make it an error) but a missing definition only by
+the linker, and
 why a build of thousands of files can run in parallel.
 
 **Step 1 — preprocessing.** The preprocessor is a text processor. It copies the
@@ -108,9 +110,12 @@ portable code talks to it:
 The reference package runs this pipeline about 6,600 times per full build (one entry
 per translation unit), with a commercial compiler for Arm (Green Hills) in C99 mode,
 maximum optimisation, Thumb code for the Cortex-R52 cores, and one section per
-function and per data object. Base types, `Compiler.h` and the MemMap templates come
-from the `CUCEL` package; the MemMap headers themselves are mostly generated
-(`_gen/swb/filegroup/includes/armemmap` and `…/rteconfgen`). The include path is not
+function and per data object (`-c99`, `-Omax`, `-thumb`, `-cpu=cortexr52`,
+`-individual_function_sections`, `-individual_data_sections` in the generated command).
+`Compiler.h`, `Platform_Types.h` and `Std_Types.h` are generated into `_out` from Xpand
+templates of the `CUCEL` package, which also holds the MemMap pragma templates; the MemMap
+headers themselves are generated (269 in `_gen/swb/filegroup/includes/armemmap`, more in
+`…/rteconfgen`). The include path is not
 hand-written: the build framework assembles it from generated file groups.
 The full story — stages, flags, file groups, archives and the three-step link — is in
 `05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline`
@@ -134,7 +139,7 @@ object now has its own section that a linker script can place or drop.
 #### 4. Elsewhere
 - **GCC / Clang (Arm):** `-std=c99`, `-mcpu=cortex-r52 -mthumb`, `-O2`/`-Os`,
   `-ffunction-sections -fdata-sections`, and `--gc-sections` at link time.
-- **Arm Compiler (armclang), IAR, TASKING, Green Hills:** the same four steps; flag
+- **Arm Compiler (armclang), IAR, TASKING, Green Hills:** the same three steps and a link; flag
   names differ, and section placement uses their own pragmas or attributes — which is
   exactly what AUTOSAR's MemMap headers hide from the module code.
 - An open AUTOSAR-style platform keeps `Compiler.h` and `MemMap.h` and only rewrites

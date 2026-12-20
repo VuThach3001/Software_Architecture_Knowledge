@@ -85,12 +85,13 @@ map next to the executable as an output of the build).
 #### 2. In the Reference Package
 One full build produces 6,575 objects in a single folder (`_gen/swb/filegroup/objects`),
 three archives in `_gen/swb/filegroup/linker/libs` — one project archive of about 157 MB,
-an OS archive and a reduced OS archive, built with `ar`-style MRI scripts — a relocatable
+an OS archive and a reduced OS archive, built by the Green Hills archiver `ax` from MRI scripts — a relocatable
 ELF of about 184 MB, the final ELF of about 121 MB (with DWARF), a map of about 68 MB, and
 an Intel HEX file. The map has an image summary (base and size of 607 output sections), a
 module summary, all symbols sorted by address and by name, a global cross reference and a
-linker section map. The hex is generated twice — through the compiler-abstraction tool and by a
-GNU `objcopy` — and the two are compared, a cheap guard against a tool error. The hex in
+linker section map. The hex is generated twice — with the Green Hills converter `gsrec`,
+called through the compiler-abstraction tool, and with a GNU `objcopy` — and the hex tool
+compares the two (`hexcompare`), a cheap guard against a tool error. The hex in
 `_bin/swb` (about 40 MB) is the result of later post-build steps that patch calibration
 data, merge hex files and add checksums. Details:
 [From sources to a flashable image](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)
@@ -122,9 +123,9 @@ sections that ended up in it.
 #### 4. Elsewhere
 | Job | GNU / LLVM | Commercial (examples) |
 |-----|-----------|------------------------|
-| Archive | `ar`, `llvm-ar` | Green Hills `ax`, armar (to verify names) |
-| Inspect ELF | `readelf`, `objdump`, `nm`, `size` | Vendor ELF dumpers (e.g. `gdump` for Green Hills, to verify) |
-| ELF → hex | `objcopy -O ihex`, `-O srec` | Vendor converters (e.g. `gsrec`, to verify) |
+| Archive | `ar`, `llvm-ar` | Green Hills `ax`; Arm `armar` (to verify) |
+| Inspect ELF | `readelf`, `objdump`, `nm`, `size` | Green Hills `gdump`, `gnm`, `gsize` |
+| ELF → hex | `objcopy -O ihex`, `-O srec` | Green Hills `gsrec` |
 | Hex merge, fill, checksum | `srec_cat` (SRecord) | Vendor or in-house hex tools |
 | Map analysis | `--print-memory-usage`, map scripts | Linker map viewers in the IDE |
 

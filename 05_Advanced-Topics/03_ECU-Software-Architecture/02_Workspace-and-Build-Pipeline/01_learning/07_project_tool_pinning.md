@@ -116,8 +116,8 @@ and Green Hills). `build_status.log` repeats the compiler path next to the build
 
 Before the build, the CI job checked the whole tool set: `tool_details.json` has 508
 records — 238 distinct tool-and-version pairs of 222 tools — and every one says
-"already available". Some tools appear in two versions because phase 1 (workbench) and
-phase 2 (build tool) bring different dependencies.
+"already available". Some tools appear in two versions, probably because phase 1
+(workbench) and phase 2 (build tool) bring different dependencies (to verify).
 
 > [!WARNING]
 > A deviation from the baseline is only a warning. If a build suddenly behaves

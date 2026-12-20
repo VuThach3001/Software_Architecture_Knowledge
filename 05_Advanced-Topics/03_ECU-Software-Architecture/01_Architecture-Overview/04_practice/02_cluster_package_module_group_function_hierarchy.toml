@@ -72,7 +72,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "AUTOSAR's own nesting of basic software"
-back = "Layer → functional group (e.g. Memory Services) → module (e.g. NvM); several modules delivered together form a BSW cluster (TPS_BSWModuleDescriptionTemplate 3.3)."
+back = "Layer → functional group (e.g. Memory Services) → module (e.g. NvM); several modules delivered together form a BSW cluster (TPS_BSWModuleDescriptionTemplate 3.1)."
 
 [[item]]
 id = "ecu-architecture-overview-q-0018"

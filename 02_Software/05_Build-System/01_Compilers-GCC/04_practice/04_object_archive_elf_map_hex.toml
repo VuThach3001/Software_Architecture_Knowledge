@@ -83,4 +83,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Why the reference package generates its hex twice"
-back = "Once through the compiler-abstraction tool, once with GNU `objcopy`; the two files are compared, a cheap guard against a tool error."
+back = "Once with Green Hills `gsrec` through the compiler-abstraction tool, once with GNU `objcopy`; the two files are compared, a cheap guard against a tool error."

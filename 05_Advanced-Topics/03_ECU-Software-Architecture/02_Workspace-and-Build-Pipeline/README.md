@@ -53,8 +53,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 - Root files: tool pinning (a tools `.ini` file and `proj_properties.txt`), component list (`ProjectComponents.json`), build log (`build.log`, about 570,000 lines).
 - Folders: `.buildframework` (action logs), `_out` (configuration output), `_fwd` (forwarded values), `_gen/swb` (build intermediates), `_bin/swb` (ELF, hex, A2L, map), `_log` (logs).
 - Deliverables: ELF (about 120 MB with debug information), hex (about 40 MB), A2L (about 95 MB).
-- Phase 1 (configuration process): about 750 actions in seven phases, 49 min; phase 2 (software build): 47 actions in twelve clusters, 57 min of wall clock (77 min of summed action time — four data actions run in parallel).
-- Output sizes after one full build: `_gen` 4.4 GB (30,604 files), `_log` 1.5 GB, `_out` 1.4 GB, `_bin` 1.4 GB.
+- Phase 1 (configuration process): about 750 actions in seven phases, 49 min; phase 2 (software build): 47 actions in twelve non-overlapping clusters (16 with the nested ones), 57 min of wall clock (77 min of summed action time — four data actions run in parallel).
+- Output sizes after one full build: `_gen` 4.4 GB (about 30,600 files), `_log` 1.5 GB, `_out` 1.4 GB, `_bin` 1.4 GB.
 - Timings: `_log/swb/performanceLog.txt`; build graph: `_log/bfw/buildgraph_bamf.gml` (58 nodes, 341 edges); used tool versions: `_log/swb/tool_vers.log`.
 - Component list: 141 components, 28,665 versioned entries; tool set: about 70 tools per build, four project pins that deviate from the build tool's baseline.
 

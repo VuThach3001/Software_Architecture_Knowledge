@@ -5,7 +5,7 @@ kind: concept
 packages: [Mem, BSMM, AirMod, DELib, CdGen, Rte, EbOs, configuration_output, generated_intermediates]
 sources:
   spec:
-    - { release: R19-11, document: TR_Methodology, section: "2.4, 2.6.3, 2.7.7" }
+    - { release: R19-11, document: TR_Methodology, section: "2.4.1.2, 2.6.3, 2.7.7" }
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Configuration - Pre-compile time" }
   code:
     - { package: AirMod, path: "AirMod/CrCsV_Mon" }
@@ -44,10 +44,11 @@ it into one ECU. A basic-software module is developed once with its code, its
 description and its configuration definition (TR_Methodology 2.6.3); in integration the
 project's configuration values are fed to generators that produce the module's
 configuration code and the RTE (2.7.7). Pre-compile-time configuration is implemented
-"via the module's configuration files" `*_Cfg.h` / `*_Cfg.c` or by code generation
-(EXP_LayeredSoftwareArchitecture, Configuration, pre-compile time). Software components
-can be written by hand or produced from behaviour models (2.4). So every ECU build mixes
-three kinds of C. The general topic is
+through the module's two configuration files `*_Cfg.h` and `*_Cfg.c`, by code generation,
+or both (EXP_LayeredSoftwareArchitecture, Configuration, pre-compile time). For software
+components the methodology leaves the method of implementation open (2.4.1.2), so their
+C code may be written by hand or generated from a behaviour model. So every ECU build
+mixes three kinds of C. The general topic is
 [Methodology and Templates](../../../../02_Software/19_AUTOSAR/02_Methodology-and-Templates/).
 
 #### 2. In the Reference Package
@@ -57,7 +58,7 @@ three kinds of C. The general topic is
 |---|---|---|---|
 | **Static, hand-written** | Package folders (`Mem/NvM/*.c`, `BSMM/BswM/*.c`, legacy application functions) | most of the 5,510 C files in package folders | Ordinary header comment; no generator banner |
 | **Model-generated, delivered as source** | Package folders, next to the description of the same function | about 650 C files with an ASCET banner; about 170 with a Simulink Coder banner (about 100 of them are `CdGen` runtime functions) | Banner naming the code generator and model version |
-| **Generated in the workspace** | `_out` (configuration process), `_gen/swb/filegroup/src_files` and `…/includes` (software build) | `_out`: 1,248 C and 1,141 headers; RTE: 99 C and about 2,700 headers; OS: about 110 C; data stage: about 1,775 `_dat.h` | Lives only in output folders; rewritten by every build |
+| **Generated in the workspace** | `_out` (configuration process), `_gen/swb/filegroup/src_files` and `…/includes` (software build) | `_out`: 1,248 C and 1,141 headers; RTE: 99 C and about 2,700 headers; OS: 102 C (not compiled, see below); data stage: about 1,775 `_dat.h` | Lives only in output folders; rewritten by every build |
 
 ##### Static code
 The basic-software modules are mostly static code delivered as source. `Mem/NvM` alone
@@ -71,8 +72,8 @@ file.
 Many application and device-encapsulation functions are designed as models and
 delivered as generated C. Two generators appear:
 - **ASCET**: its banner names the tool version and the code-generator setting.
-  About 650 C files carry it, spread over the application and device clusters
-  (`DnoxCtl` 70, `Mo` 49, `AirSnsr` 31, …). Such a function component usually ships its
+  About 650 C files carry it, spread over the application, device and customer clusters
+  (`SwSACust` 109, `DnoxCtl` 70, `Mo` 49, `AirSnsr` 31, …). Such a function component usually ships its
   `_ascet_confdata.xml` and a model-check result `_mc.ulf` beside the C file.
 - **Simulink Coder**: banners with a model version and the Real-Time
   Workshop file version. They are found in `DELib` and `DASrvLib` (about 65 files) and a
@@ -94,11 +95,11 @@ gantt
   BSW configuration process (_out), before the build :done, c0, 00:00, 1m
   section Build stages
   rtegen - RTE and MemMap headers :r1, 00:01, 7m
-  data - parameter and variable code, _dat.h :r2, after r1, 38m
+  data - parameter and variable code, _dat.h, _msg.h :r2, after r1, 17m
   corepost - OS kernel :r3, after r2, 2m
-  build.compile - all three kinds compiled :r4, after r3, 19m
+  build.compile - all three kinds compiled :r4, after r3, 20m
 ```
-*The configuration process runs as its own phase before the software build (its duration is not shown); inside the build, three stages generate code before anything is compiled. Times from the pilot note.*
+*The configuration process runs as its own phase before the software build (its duration is not shown); inside the build, three stages generate code before anything is compiled. Wall-clock times from `_log/swb/performanceLog.txt`: the data stage's actions overlap, so it takes about 17.5 minutes although its action times add up to 38.*
 
 1. **Configuration code** — each BSW module's generator reads the project's values
    and writes `<Module>_Cfg.c`, `_Cfg.h`, `_PBcfg.c` and reports into `_out`. Example:
@@ -110,9 +111,12 @@ gantt
 3. **Data code** — the data stage turns the parameter-and-variable descriptions into
    `_dat.h` headers (constants such as axis sizes and initial values) and merged
    calibration-data sources.
-4. **Message headers** — a separate stage (`mcop`) writes `_msg.h` files: the extern
-   declarations of the global messages each component reads or writes (368 of them).
-5. **OS** — the kernel is generated in `corepost`.
+4. **Message headers** — the data-code generator of `data.data` also writes the `_msg.h`
+   files into `_gen/swb/filegroup/includes/mcop`: the extern declarations of the global
+   messages each component reads or writes (368 of them).
+5. **OS** — `corepost.rtaos` writes the OS kernel sources (102 C files such as
+   `ActivateTask.c`) into `src_files/corepost`; they are on no compile list, because the
+   link uses a reduced prebuilt kernel archive instead.
 
 > [!WARNING]
 > Files in `_out` and `_gen` are rewritten by the next build. Fix the input — a value

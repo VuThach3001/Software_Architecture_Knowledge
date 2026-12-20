@@ -66,7 +66,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "The build graph export: size and edge kinds"
-back = "`_log/bfw/buildgraph_bamf.gml`: 58 nodes (47 main actions + 11 special targets), 341 edges. Dashed: from the previous action in the list (order). Solid: from an action whose files it uses (data) — own reading."
+back = "`_log/bfw/buildgraph_bamf.gml`: 58 nodes (47 main actions + 11 special targets), 341 edges. Dashed (48): from the previous action in the list (order). Solid: from an action whose files it uses (data) — own reading."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0033"
@@ -74,7 +74,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Action clusters of the software build"
-back = "configure, coreproc, rtegen (conf, codegen), data, corepost, build.config, build.preprocess, build.compile, build.link, asap2, exectarget, writeback."
+back = "16 clusters in `_log/bfw/build_configuration_report.txt`, some nested (`build`, `rtegen`, `hexmod`). The twelve that split the list: configure, coreproc, rtegen (conf, codegen), data, corepost, build.config, build.preprocess, build.compile, build.link, asap2, exectarget, writeback."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0034"

@@ -62,8 +62,8 @@ floating-point values in FPU registers. Objects built with different float ABIs 
 linked together — a classic link error after a flag change.
 
 **Optimisation.** `-O0` translates line by line (easy to debug, large and slow), `-O2`
-optimises without trading size for speed, `-O3` adds aggressive inlining and
-vectorisation, `-Os` (and `-Oz` in Clang and GCC 12+) optimise for size. Higher levels
+optimises without trading size for speed, `-O3` adds more aggressive inlining and loop
+optimisation (GCC 12 and later already vectorise cheap loops at `-O2`), `-Os` (and `-Oz` in Clang and GCC 12+) optimise for size. Higher levels
 expose undefined behaviour that "worked" at `-O0`, and they change timing — so an ECU
 fixes one level for release builds and tests exactly that.
 
@@ -98,8 +98,8 @@ the warning above.
 
 The effective command uses the vendor's spellings: `-c99`, `-cpu=cortexr52 -thumb`,
 `-Omax`, `-g -dwarf2`, one section per function and per data object
-(`-individual_function_sections`, `-individual_data_sections` and variants), `-no_commons`,
-`-no_vla`, warnings such as `-Wundef -Wshadow -Wimplicit-int`, and several diagnostics
+(`-individual_function_sections`, `-individual_data_sections` and variants), `--no_commons`,
+`--no_vla`, warnings such as `-Wundef -Wshadow -Wimplicit-int`, and several diagnostics
 raised to errors by number (`--diag_error=…`). The full story is in
 [Compiler and Linker](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/README.md);
 how the 6,551 compiles fit into the build, in
@@ -132,7 +132,7 @@ before choosing a level for release.
 | CPU | `-mcpu=cortex-r52 -mthumb` | `-cpu=cortexr52 -thumb` | `--target=arm-arm-none-eabi -mcpu=cortex-r52 -mthumb` |
 | Optimisation | `-O2`, `-Os`, `-Oz` | `-Ogeneral`, `-Omax`, size variants (to verify) | `-O2`, `-Os`, `-Oz` |
 | One section per object | `-ffunction-sections -fdata-sections` | `-individual_function_sections`, `-individual_data_sections` | sections per function by default (to verify) |
-| No common symbols | `-fno-common` | `-no_commons` | `-fno-common` |
+| No common symbols | `-fno-common` | `--no_commons` | `-fno-common` |
 | Warning → error | `-Werror=<name>` | `--diag_error=<number>` | `-Werror=<name>` |
 | Debug info | `-g` (DWARF) | `-g -dwarf2` | `-g` |
 

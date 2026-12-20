@@ -28,15 +28,15 @@ part = 2
 prompt = "How does a legacy function component read data produced by another component?"
 options = ["Through `Rte_Read` calls on its ports", "Through global messages declared in `_msg.h`", "Through `NvM_ReadBlock` on a shared block", "Through a client-server port of the RTE"]
 answer = 1
-explanation = "Legacy components exchange global messages; the `mcop` build stage generates their extern declarations."
+explanation = "Legacy components exchange global messages; the data stage (`data.data`) generates their extern declarations into `includes/mcop`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0054"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "The application clusters hold about 700 parameter-and-variable descriptions and 23 SWCDs. About what percentage of application components are AUTOSAR-style?"
-answer = 3.2
+prompt = "The application clusters hold about 710 parameter-and-variable descriptions and 23 SWCDs. About what percentage of application components are AUTOSAR-style?"
+answer = 3.1
 answer_unit = "%"
 tolerance = 0.1
 
@@ -62,7 +62,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "Parts of an AUTOSAR software component (SWC template)"
-back = "Component type with ports (3.2) · internal behaviour with runnable entities started by RTE events (7.2) · implementation linking to code (8)."
+back = "Component type with ports (3.2) · internal behaviour with runnable entities (7.2) started by RTE events (7.3) · implementation linking to code (8)."
 
 [[item]]
 id = "ecu-architecture-overview-q-0058"

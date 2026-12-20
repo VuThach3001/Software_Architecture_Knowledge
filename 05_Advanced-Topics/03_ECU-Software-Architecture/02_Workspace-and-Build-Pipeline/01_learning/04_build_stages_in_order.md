@@ -67,9 +67,12 @@ and the compile take almost all of the time.*
 
 ##### 47 actions in nine stages
 `_log/bfw/build_configuration_report.txt` lists the software build's 47 **main actions**
-in order and groups them into **action clusters** (`configure`, `coreproc`, `rtegen`,
-`data`, `corepost`, `build.config`, `build.preprocess`, `build.compile`, `build.link`,
-`asap2`, `exectarget`, `writeback`). The nine stages of
+in order and groups them into 16 **action clusters**, some of them nested (`build` holds
+`build.config`, `build.preprocess`, `build.compile` and `build.link`; `rtegen` holds
+`rtegen.conf` and `rtegen.codegen`; `hexmod` spans `exectarget` and `writeback`). Twelve
+of them split the list without overlap: `configure`, `coreproc`, `rtegen`, `data`,
+`corepost`, `build.config`, `build.preprocess`, `build.compile`, `build.link`, `asap2`,
+`exectarget`, `writeback`. The nine stages of
 [note 01](01_from_sources_to_a_flashable_image.md) merge a few small clusters. An
 action's name is `<cluster>.<action>`; its log block in `build.log` starts with
 `Execute action:` and ends with its time.
@@ -84,22 +87,25 @@ action's name is `<cluster>.<action>`; its log block in `build.log` starts with
 | data | `data.eos` (2 min 27 s, loads all descriptions), `data.msrdatavalidate` (15 min 1 s), `data.data` (9 min 9 s), `data.pavalaospgen` (17 s), `data.msra2lgen` (11 min 21 s, A2L parts) |
 | corepost | `corepost.dsmplausibility` (1 s), `corepost.rtaos` (1 min 22 s, OS kernel), `corepost.swtrace` (4 s, trace project and build-id header) |
 | compile | `build.config.header_default` (57 s), five `build.preprocess.*` actions (0 s each), `build.compile.assemble` (1 s), `.precompile` (1 s), `.compile` (18 min 41 s), `.postcompile` (2 s), `.libgen` (5 s, archives), `.discosafe_compile_compare` (0 s) |
-| link | `build.link.linkerpreproc` (15 s, linker file), `.linker.relocatable` (31 s), `.linker.vared` (5 s), `.linker.absolute` (22 s), `.hexgen` (6 s) |
+| link | `build.link.linkerpreproc` (15 s, linker file), `.linker.relocatable` (31 s), `.linker.vared` (5 s, `gvared` redirects references to message copies), `.linker.absolute` (22 s), `.hexgen` (6 s) |
 | asap2 | `asap2.ara2lgen` (21 s), `asap2.adc.greenhills` (13 s, addresses from the ELF), `asap2.a2lmerge` (1 min 4 s), `asap2.a2lext1` (18 s), `asap2.a2lext2` (20 s) |
 | exectarget | `exectarget.icecdp` (57 s, calibration data patch), `exectarget.hexmod` (10 s, hex merge and checksums), `exectarget.ehooks` (5 min 46 s, bypass-hook preparation) |
 | writeback | `writeback.write_results_initializer` (0 s), `writeback.write_build_results` (34 s) |
 
 </details>
 
-Eleven actions take no measurable time. Most of them appear to be switched off for this
-project by global build parameters — the log says so for some, e.g. the data-consistency
-step in `rtegen.conf.gfaeos` is skipped because its switch is set to `n` (to verify for
-the others) — but they stay in the list, so the order is the same for every project.
+Eleven actions take no measurable time, but they stay in the list, so the order is the
+same for every project. Three of them say in `build.log` why they do nothing:
+`rtegen.conf.gfaeos` (the global parameter `ENABLE_MM_DATA_CONSISTENCY` is `n`),
+`rtegen.conf.rips` (`ENABLE_MM_SCHEDULING` is not set) and
+`build.compile.discosafe_compile_compare` (its source list is empty). The other eight
+log only the folders they create (why they have nothing to do is to verify).
 
 ##### The build graph
 `_log/bfw/buildgraph_bamf.gml` is the framework's graph export: 58 nodes (the 47 main
-actions and 11 **special targets**) and 341 edges, drawn either solid or dashed. Every
-main action has a dashed edge from the action before it in the list; solid edges connect
+actions and 11 **special targets**) and 341 edges, 48 dashed and 293 solid. All main actions but one have a dashed edge from the
+action before them in the list (`build.link.linkerpreproc` gets its dashed edge from
+`build.compile.libgen` instead); solid edges connect
 an action to earlier actions it takes files from — `corepost.rtaos` from
 `rtegen.codegen.rtegen` and `data.data`, `asap2.a2lmerge` from both linker runs. My
 reading: dashed = sequence, solid = data dependency (to verify in the framework

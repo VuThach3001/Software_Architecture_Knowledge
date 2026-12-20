@@ -65,7 +65,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Shape of `ProjectComponents.json`"
-back = "One project-version root → 141 components (118 `BC`, 9 `BX`, 5 `CC`, 4 `CEL`, 2 `BC_MO`, `AC`, `GENC`, `IC`) → sub-components and groups → typed elements. 28,665 entries, 24,267 leaves; 137 components have a workspace folder."
+back = "One project-version root → 141 components (118 `BC`, 9 `BX`, 5 `CC`, 4 `CEL`, 2 `BC_MO`, `AC`, `GENC`, `IC`) → sub-components and groups → typed elements. 28,665 entries below the root, 24,267 leaves; 137 components have a workspace folder."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0049"
