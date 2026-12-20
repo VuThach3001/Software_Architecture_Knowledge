@@ -109,7 +109,7 @@ Knowing the background noise is half of triage.
   warning code alone (an RTE event not mapped to a task) accounts for 32,839 of them,
   each pointing at a generated description in `_out`.
 - **Linker:** cross-unit type checks (a function declared `void` in one unit and called as
-  `int` in another) and messages of the variable-reduction step about listed objects that
+  `int` in another) and messages of the reference-adaptation step about listed objects that
   are not in the relocatable ELF.
 - **Compiler-abstraction tool:** warnings for flags that are not in the project's list of
   authorised flags (see the compiler topic, note 02).

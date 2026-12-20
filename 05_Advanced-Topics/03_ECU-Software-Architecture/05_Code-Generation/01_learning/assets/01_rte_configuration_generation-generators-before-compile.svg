@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Generators that run before the compiler in the reference package build</title>
+<desc id="dsc">Six rows, one per generator action in build order: RTE configuration generation, the RTE generator, BSW memory-map header generation, the data-code generator with message copies, OS generation and trace instrumentation. Each row names the inputs, the outputs with file counts and the folder under _gen/swb/filegroup where the output lands. The rows light up one after the other, then the compile box at the bottom lights up: it reads all the generated folders through its include path, in the order shown. A footer notes that model-generated application code is not generated in the build but arrives as source in the packages.</desc>
+<style>
+text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
+.t { font-size: 13px; font-weight: 700; } .d { font-size: 11.5px; fill: #333; } .m { font-size: 11px; font-weight: 600; fill: #7a4b00; }
+.f { font-size: 11px; font-family: Consolas, Menlo, monospace; fill: #1b3d6e; } .h { font-size: 16px; font-weight: 700; } .cap { font-size: 11px; fill: #555; }
+.box { fill: #ffe4b3; stroke: #b08a3e; stroke-width: 1.2; } .svc .box { fill: #e6d9ff; stroke: #7d68b8; } .os .box { fill: #e0e0e0; stroke: #777; } .cc .box { fill: #f4f4f4; stroke: #777; }
+.fold { fill: #ffffff; stroke: #9aa8bf; stroke-width: 1; } .arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+@keyframes on { 0%, 14.19% { stroke: #c77700; stroke-width: 3.5; filter: brightness(1.04); } 14.29%, 100% { stroke-width: 1.2; } }
+@keyframes dot { 0%, 14.19% { opacity: 1; } 14.29%, 100% { opacity: 0; } }
+.s0 .box { animation: on 10.5s linear 0.0s infinite; } .s0 .dt { opacity: 0; animation: dot 10.5s linear 0.0s infinite; }
+.s1 .box { animation: on 10.5s linear 1.5s infinite; } .s1 .dt { opacity: 0; animation: dot 10.5s linear 1.5s infinite; }
+.s2 .box { animation: on 10.5s linear 3.0s infinite; } .s2 .dt { opacity: 0; animation: dot 10.5s linear 3.0s infinite; }
+.s3 .box { animation: on 10.5s linear 4.5s infinite; } .s3 .dt { opacity: 0; animation: dot 10.5s linear 4.5s infinite; }
+.s4 .box { animation: on 10.5s linear 6.0s infinite; } .s4 .dt { opacity: 0; animation: dot 10.5s linear 6.0s infinite; }
+.s5 .box { animation: on 10.5s linear 7.5s infinite; } .s5 .dt { opacity: 0; animation: dot 10.5s linear 7.5s infinite; }
+.s6 .box { animation: on 10.5s linear 9.0s infinite; } .s6 .dt { opacity: 0; animation: dot 10.5s linear 9.0s infinite; }
+@media (prefers-reduced-motion: reduce) { .box, .dt { animation: none !important; } .dt { opacity: 0; } }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+<rect x="0" y="0" width="980" height="560" fill="#ffffff"/>
+<text class="h" x="20" y="30">Everything generated before the compiler runs</text>
+<text class="cap" x="20" y="48">One row per generator action, in build order; then the compile reads every output folder. Folders are under _gen/swb/filegroup or _gen/swb.</text>
+<g class="s0"><rect class="box" x="20" y="62" width="940" height="52" rx="8"/>
+<circle class="dt" cx="34" cy="80" r="5" fill="#c77700"/>
+<text class="t" x="46" y="84">1. rtegen.conf.rteconfgen</text><text class="m" x="46" y="102">4 min 10 s</text>
+<text class="d" x="250" y="84">in: 943 ARXML files + scheduling export (_out)</text><text class="d" x="250" y="102">out: ECU extract, RTE + partition values, 1,072 SWC MemMap headers</text>
+<rect class="fold" x="764" y="69" width="188" height="38" rx="4"/>
+<text class="f" x="772" y="84">includes/rteconfgen</text>
+<text class="f" x="772" y="100">module/rtegen/rteconfgen</text>
+</g>
+<g class="s1"><rect class="box" x="20" y="122" width="940" height="52" rx="8"/>
+<circle class="dt" cx="34" cy="140" r="5" fill="#c77700"/>
+<text class="t" x="46" y="144">2. rtegen.codegen.rtegen</text><text class="m" x="46" y="162">49 s</text>
+<text class="d" x="250" y="144">in: 577 ARXML files incl. the step above</text><text class="d" x="250" y="162">out: 99 C files, 2,685 headers, MC-support and IOC needs</text>
+<rect class="fold" x="764" y="129" width="188" height="38" rx="4"/>
+<text class="f" x="772" y="144">src_files/rtegen</text>
+<text class="f" x="772" y="160">includes/rtegen</text>
+</g>
+<g class="s2"><rect class="box" x="20" y="182" width="940" height="52" rx="8"/>
+<circle class="dt" cx="34" cy="200" r="5" fill="#c77700"/>
+<text class="t" x="46" y="204">3. rtegen.codegen.armemmap</text><text class="m" x="46" y="222">1 min 34 s</text>
+<text class="d" x="250" y="204">in: 565 ARXML files + pragma templates</text><text class="d" x="250" y="222">out: 269 BSW MemMap headers</text>
+<rect class="fold" x="764" y="189" width="188" height="38" rx="4"/>
+<text class="f" x="772" y="204">includes/armemmap</text>
+</g>
+<g class="s3 svc"><rect class="box" x="20" y="242" width="940" height="52" rx="8"/>
+<circle class="dt" cx="34" cy="260" r="5" fill="#c77700"/>
+<text class="t" x="46" y="264">4. data.eos → data.data</text><text class="m" x="46" y="282">2.5 + 9 min</text>
+<text class="d" x="250" y="264">in: 1,396 PaVaSt files + defbase files</text><text class="d" x="250" y="282">out: 3 data C files, 1,794 headers; 1 copy C file, 368 _msg.h</text>
+<rect class="fold" x="764" y="249" width="188" height="38" rx="4"/>
+<text class="f" x="772" y="264">src_files/data · mcop</text>
+<text class="f" x="772" y="280">includes/data · mcop</text>
+</g>
+<g class="s4 os"><rect class="box" x="20" y="302" width="940" height="52" rx="8"/>
+<circle class="dt" cx="34" cy="320" r="5" fill="#c77700"/>
+<text class="t" x="46" y="324">5. corepost.rtaos</text><text class="m" x="46" y="342">1 min 22 s</text>
+<text class="d" x="250" y="324">in: OS export (_out) + IOC needs of the RTE</text><text class="d" x="250" y="342">out: 5 OS headers, kernel C for reading, RTAOS.a</text>
+<rect class="fold" x="764" y="309" width="188" height="38" rx="4"/>
+<text class="f" x="772" y="324">includes/corepost</text>
+<text class="f" x="772" y="340">module/corepost/libs</text>
+</g>
+<g class="s5 svc"><rect class="box" x="20" y="362" width="940" height="52" rx="8"/>
+<circle class="dt" cx="34" cy="380" r="5" fill="#c77700"/>
+<text class="t" x="46" y="384">6. corepost.swtrace</text><text class="m" x="46" y="402">4 s</text>
+<text class="d" x="250" y="384">in: 3 trace .inv files from Conf</text><text class="d" x="250" y="402">out: T1_config.h, T1_bid.h, T1_configGen.c, T1 project</text>
+<rect class="fold" x="764" y="369" width="188" height="38" rx="4"/>
+<text class="f" x="772" y="384">includes/swtrace</text>
+<text class="f" x="772" y="400">src_files/swtrace</text>
+</g>
+<path class="arrow" d="M490,416 L490,434"/>
+<g class="s6 cc"><rect class="box" x="20" y="436" width="940" height="74" rx="8"/>
+<circle class="dt" cx="34" cy="454" r="5" fill="#c77700"/>
+<text class="t" x="46" y="458">7. build.compile: 6,574 C units in two compile groups, 104 of them from _gen/swb</text>
+<text class="d" x="46" y="478">include path, searched in this order: project · corecfg · rtegen · data · mcop · corepost · armemmap · rteconfgen · swtrace</text>
+<text class="d" x="46" y="496">compiled here: 99 RTE files, 3 data files, 1 message-copy file, 1 trace file; the OS kernel is linked from its library instead</text>
+</g>
+<text class="cap" x="20" y="532">Not generated in the build: model code (ASCET, Simulink) arrives as C source in the packages, about 890 compiled units.</text>
+</svg>

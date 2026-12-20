@@ -132,7 +132,8 @@ flowchart TB
   (about 97 tasks, 80 ISRs, 14 resources, 12 OS-Applications, 6 counters, 3 schedule tables),
   hook and mode-handling configuration as hand-written C in `Conf/EbOs/rba_OsShell/`.
 - The schedule of processes per raster comes from `Conf/OS_Shell` (`.tisched`); the
-  scheduling extension forwards it as OS configuration values (`_fwd`) and writes
+  converter turns it into configuration values in `_fwd` before the configuration
+  process; the scheduling extension reads them, forwards OS configuration values and writes
   `rba_OsArSchedExtn_*` configuration C, wrapper component descriptions and an HTML report
   into `_out`.
 - In the build stage `corepost` the OS tool generates the kernel: about 110 C files (one per

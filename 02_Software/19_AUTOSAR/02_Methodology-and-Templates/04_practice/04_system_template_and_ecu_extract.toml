@@ -1,0 +1,86 @@
+note = "ar-methodology-and-templates-n-04-system-template-and-ecu-extract"
+
+[[item]]
+id = "ar-methodology-and-templates-q-0025"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which System category is the direct input to the configuration of one ECU?"
+options = ["SYSTEM_DESCRIPTION", "SYSTEM_EXTRACT", "ECU_SYSTEM_DESCRIPTION", "ECU_EXTRACT"]
+answer = 3
+explanation = "System Template Table 2.2: the ECU Extract is fully decomposed and is the basis for setting up the ECU configuration."
+source = { spec = "R19-11:TPS_SystemTemplate", section = "2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0026"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which element connects a component's data element to the network?"
+options = ["A delegation connector", "A sender-receiver-to-signal mapping", "A frame triggering", "A PDU router routing path"]
+answer = 1
+explanation = "System Template 5.2: the data mapping assigns data elements of ports to system signals; signals are then packed into PDUs and frames."
+source = { spec = "R19-11:TPS_SystemTemplate", section = "5.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0027"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "One ECU housing has two microcontrollers, each running its own AUTOSAR stack. How many ECU Extracts are needed?"
+options = ["One, shared", "One per bus", "Two", "None, one System Extract suffices"]
+answer = 2
+explanation = "An AUTOSAR ECU is one microcontroller running one AUTOSAR stack; each needs its own ECU Extract (System Template chapter 2, note on SYSTEM_EXTRACT)."
+source = { spec = "R19-11:TPS_SystemTemplate", section = "2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0028"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many data elements does the reference package's ECU Extract map to system signals?"
+answer = 3
+answer_unit = "mappings"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-methodology-and-templates-q-0029"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Describe the chain of ARXML elements from a component's data element to a frame on a CAN channel."
+model_answer = """
+The data element of a port is mapped to a system signal by a sender-receiver-to-signal mapping (system mapping). The
+system signal is instantiated on a bus as an ISignal, which is placed at a bit position in an I-PDU. The I-PDU is
+placed in a frame, and a frame triggering puts the frame on a physical channel of a CAN cluster with its identifier.
+"""
+rubric = [
+  "Data element mapped to system signal",
+  "ISignal as bus instance",
+  "ISignal in I-PDU, I-PDU in frame",
+  "Frame triggering on a physical channel",
+]
+
+[[item]]
+id = "ar-methodology-and-templates-q-0030"
+type = "card"
+status = "draft"
+part = 1
+prompt = "ECU flat view"
+back = "The top-level composition of an ECU Extract with all composition levels dissolved: a flat list of atomic component prototypes with re-drawn connectors (System Template 12.2.1)."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0031"
+type = "card"
+status = "draft"
+part = 1
+prompt = "System Extract versus ECU Extract"
+back = "System Extract: one subsystem's share, still with compositions, a requirement for the supplier. ECU Extract: one microcontroller, fully decomposed, the input of ECU configuration."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0032"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where does the reference package's bus communication matrix come from?"
+back = "Not from the ECU Extract (only three signal mappings): it arrives as ready-made configuration values, one `*_EcucValues.arxml` per bus, in `ComVeh/ComScl_NetMtrx`."

@@ -22,7 +22,7 @@ status: draft
 
 ### Cue Column
 - What does phase 1 produce, and what is the *only* way phase 2 learns about it?
-- Name the configuration phases in the order the framework runs them.
+- Do the configuration phases run one after another? What decides the order of the actions?
 - Which configuration phase has the most actions, and which takes the most time?
 - How long does each phase take in one full run, and how long is the pause between them?
 - Where does AUTOSAR put RTE generation, and where does the reference package put it?
@@ -58,31 +58,41 @@ predecessor links. The general compile-and-link part is in
 
 ```mermaid
 flowchart TB
-    subgraph PH1["Phase 1 · configuration process · about 750 actions, 49 min"]
+    subgraph PH1["Phase 1 · configuration process · about 750 actions, 49 min · phases interleave"]
         direction LR
-        R["Register<br/>44"] --> SG["SetGlobals<br/>30"] --> PR["Prepare<br/>29"] --> FW["Forward<br/>139 + 23"] --> VA["Validate<br/>59"] --> GE["Generate<br/>193"] --> EX["Export<br/>14"]
+        R["Register<br/>44"]
+        SG["SetGlobals<br/>30"]
+        PR["Prepare<br/>29"]
+        FW["Forward<br/>139 + 23"]
+        VA["Validate<br/>59"]
+        GE["Generate<br/>193"]
+        EX["Export<br/>14"]
     end
     subgraph HAND["Hand-off on disk"]
         direction LR
         O[("_out<br/>C, H, ARXML, reports")]
-        F[("_fwd<br/>forwarded values")]
     end
+    F[("_fwd<br/>record of forwarded values")]
     subgraph PH2["Phase 2 · software build · 47 actions, 57 min"]
         direction LR
         RT["rtegen"] --> DA["data"] --> CP["corepost"] --> BU["compile · link"] --> PO["asap2 · exectarget · writeback"]
     end
     PH1 --> HAND --> PH2
+    PH1 -.->|"at the end"| F
 ```
-*Numbers in the phase-1 boxes are counts of action logs per phase name. Phase 2 sees phase 1 only through the files in `_out` and `_fwd`.*
+*Numbers in the phase-1 boxes are counts of action logs per phase name; the boxes have no arrows because the phases are not run in turn. Phase 2 sees phase 1 only through the files in `_out`; `_fwd` is a record that phase 2 does not read.*
 
 ##### Phase 1: the configuration process
 Both phases run on the same build-framework kernel with different action sets (their action logs have the same format). Phase 1
 reads every module's manifest (`*.bamf`, or `<Module>_BAMF.arxml`) and runs its actions
-grouped by phase. Each action leaves one log in `.buildframework/default/actionLogging`
+in an order derived from the data each action reads and writes, not phase by phase: the
+first Generate action starts 44 s after `Setup`, and PduR's Forward action runs about 40 min
+before PduR's Prepare action (`_log/bfw/project.log`). A phase name says *what* an action
+does, not *when* it runs. Each action leaves one log in `.buildframework/default/actionLogging`
 named `<Module>_<Phase>.txt`; the framework brackets the run with `BctStart` and
 `BctEnd`. Counted from these logs:
 
-| Phase | Actions | Time | What happens (own reading) |
+| Phase name | Actions | Time | What happens (own reading) |
 |-------|--------:|-----:|----------------------------|
 | Register | 44 | 3.1 min | Modules announce themselves and what they provide |
 | SetGlobals | 30 | 0.1 min | Project-wide switches are set |
@@ -106,8 +116,11 @@ Phase 2 never calls a phase-1 generator. It reads what phase 1 left:
 
 - `_out` — configuration C and headers (compiled in phase 2), generated module and
   service-component descriptions (read in `rtegen` — its warnings point at `_out/…_SWCD.arxml` files), reports;
-- `_fwd` — the complete set of forwarded configuration values as one ARXML file (68 MB),
-  plus a second file (12 MB) produced from the process schedule.
+- not `_fwd`: phase 1 writes every forwarded value into one ARXML file there (68 MB) when it
+  ends, but the software build's inventory (`_log/swb/fileinfo.csv`) has no `_fwd` row and no
+  phase-2 file list names it — the forwarded values reach phase 2 through what the generators
+  and exporters wrote into `_out`. The second file in `_fwd` (12 MB) is the schedule
+  converter's output, written before phase 1 (see the worked example).
 
 The runs on the disk show the boundary clearly: phase 1 from 13:15 to 14:04, the project
 validation entries in `problems_bak.log` at 14:05, then phase 2 from 14:11 to 15:08
@@ -135,9 +148,11 @@ Follow the OS schedule across the boundary:
 2. **Phase 1.** The scheduling extension `EbOs/rba_OsArSchedExtn` runs about twenty
    actions: `Prepare`, `OsTaskPeriod_Forward`, `Trigger_Forward`, checks, OS and RTE
    configuration exports for several AUTOSAR schema versions, and `Generate` (85 s, one of
-   the longest generators). Its forwarded values land in the `_fwd` files (to verify which of the two).
+   the longest generators). Its forwarded values are recorded in
+   `_fwd/ecuc_configuration_values_fwd.arxml`; its exports land in `_out`
+   (`rba_OsArSchedExtn_OsConfigExport_EcucValues.arxml`, …).
 3. **Phase 2.** `rtegen.conf.rteconfgen` builds the RTE configuration from all AUTOSAR
-   files, including those values; `rtegen.codegen.rtegen` writes one C file per OS task;
+   files, including those exports in `_out`; `rtegen.codegen.rtegen` writes one C file per OS task;
    in `corepost.rtaos` the same package's post-processing script scans those task files
    before the OS generator writes the kernel.
 
@@ -147,7 +162,7 @@ One package, two phases, connected only through files.
 | | Reference package | Open toolchain |
 |---|---|---|
 | Configuration step | Phase 1, ~750 actions from per-module manifests | A Python or Jinja generator per module, run by CMake as a custom command |
-| Hand-off | `_out`, `_fwd` | Generated folder under `build/`, declared as outputs |
+| Hand-off | `_out` | Generated folder under `build/`, declared as outputs |
 | Order | Data dependencies + predecessor links (TPS_GST 10.2.1) | Build-graph dependencies (Ninja) |
 | Skip when unchanged | Separate phases, incremental phase 2 | Per-file timestamps or hashes |
 

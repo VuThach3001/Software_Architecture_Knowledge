@@ -1,0 +1,87 @@
+note = "ar-methodology-and-templates-n-03-software-component-template"
+
+[[item]]
+id = "ar-methodology-and-templates-q-0017"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which component type cannot aggregate an internal behaviour?"
+options = ["ParameterSwComponentType", "ServiceSwComponentType", "SensorActuatorSwComponentType", "ComplexDeviceDriverSwComponentType"]
+answer = 0
+explanation = "SWCT 3.2.3: ParameterSwComponentType derives from SwComponentType, not from AtomicSwComponentType, and cannot aggregate SwcInternalBehavior."
+source = { spec = "R19-11:TPS_SoftwareComponentTemplate", section = "3.2.3" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0018"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A composition shows the same door-controller type four times. What does the composition actually contain?"
+options = ["Four copies of the component type", "Four implementations of one behaviour", "Four prototypes typed by one component type", "One type with a multiplicity of four"]
+answer = 2
+explanation = "SWCT 3.3: compositions aggregate SwComponentPrototypes, each typed by a SwComponentType."
+source = { spec = "R19-11:TPS_SoftwareComponentTemplate", section = "3.3" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which level of the template says which RTE event starts which runnable?"
+options = ["The VFB level (component type)", "The internal behaviour", "The implementation", "The data type mapping set"]
+answer = 1
+explanation = "SWCT chapter 7: SwcInternalBehavior holds runnable entities and the RTE events that trigger them."
+source = { spec = "R19-11:TPS_SoftwareComponentTemplate", section = "7.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0020"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many assembly connectors does the reference package's ARXML declare (rounded to the nearest hundred)?"
+answer = 700
+answer_unit = "connectors"
+tolerance = 0.05
+
+[[item]]
+id = "ar-methodology-and-templates-q-0021"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does the template separate application data types from implementation data types, and what joins them?"
+model_answer = """
+An application data type gives the physical meaning (range, unit, computation method) and is what a function designer
+works with; an implementation data type gives the C representation (size, signedness, struct, array) that the RTE and
+compiler need. Separating them lets a component be designed physically first and mapped to C later, and lets the same
+physical type be implemented differently. A data type mapping set binds each application type to an implementation type.
+"""
+rubric = [
+  "Application type: physical meaning, unit, range",
+  "Implementation type: C representation",
+  "Design physical first, decide C later",
+  "Data type mapping set joins them",
+]
+
+[[item]]
+id = "ar-methodology-and-templates-q-0022"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Assembly versus delegation connector"
+back = "Assembly: joins a P-port and an R-port of two prototypes inside one composition. Delegation: forwards an inner prototype's port to the enclosing composition's outer port."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0023"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does ComM have an `_SWCD.arxml` as well as a BSW module description?"
+back = "BSW modules that offer AUTOSAR interfaces to applications need an atomic component type and internal behaviour so the RTE can be generated (BSWMDT 3.4, TPS_BSWMDT_04000). In the reference package `ComM_SWCD.arxml` delivers the interfaces and types; the service component type is generated per ECU into `_out/ComM_Cfg_SWCD.arxml`."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The six port interface kinds"
+back = "Sender-receiver, client-server, trigger, mode switch, parameter and NV data."

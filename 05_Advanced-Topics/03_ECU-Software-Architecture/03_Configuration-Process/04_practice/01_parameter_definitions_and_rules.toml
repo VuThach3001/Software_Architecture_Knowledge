@@ -1,0 +1,94 @@
+note = "ecu-configuration-process-n-01-parameter-definitions-and-rules"
+
+[[item]]
+id = "ecu-configuration-process-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where does the reference package keep the parameter definition of a BSW module such as NvM?"
+options = ["In the module folder, as `NvM_EcucParamDef_confrules.arxml`", "In `Conf/Mem/NvM`, next to the project values", "In `_out`, written by the NvM generator", "In `.accessors/ecucvalues/NvM.java`"]
+answer = 0
+explanation = "Each module ships its definition next to its sources (187 BSW files with exactly this name pattern). `Conf` holds values, `_out` generated output, `.accessors` the typed Java view of the values."
+
+[[item]]
+id = "ecu-configuration-process-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How does a vendor-specific module definition point to the standardized definition it is based on?"
+options = ["With a `refinedModuleDef` reference", "With a `supportedConfigVariant` entry", "Through the short name of its ARXML package", "Through a `BswModuleDependency` element"]
+answer = 0
+explanation = "TPS_ECUConfiguration 2.3.2 and 4.1: the vendor-specific definition (category VENDOR_SPECIFIC_MODULE_DEFINITION) references the standardized one via `refinedModuleDef`."
+
+[[item]]
+id = "ecu-configuration-process-q-0003"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where are the cross-parameter consistency rules of the reference package's modules expressed?"
+options = ["In validator code: Java classes, `.chk` rules and Perl checks", "In AUTOSAR validation conditions inside the definitions", "In the `.policy` files next to each definition", "In the build action manifests' special data"]
+answer = 0
+explanation = "No definition uses `ECUC-VALIDATION-COND`; the checks are code run by Validate actions. Policies only group parameters for the editor."
+
+[[item]]
+id = "ecu-configuration-process-q-0004"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Of the 187 parameter-definition files, 71 carry an explicit reference to a standardized definition. How many do not?"
+answer = 116
+answer_unit = "files"
+abs_tolerance = 0
+explanation = "187 − 71 = 116."
+
+[[item]]
+id = "ecu-configuration-process-q-0005"
+type = "written"
+status = "draft"
+part = 3
+prompt = "All configuration-class entries in the NvM definition say pre-compile. What does that tell you about how a change of an NvM block's length reaches the ECU?"
+model_answer = """
+Pre-compile means the value is fixed before the module is compiled: it is turned into generated C
+(`NvM_Cfg.c`/`NvM_Cfg.h`) by the NvM generator in the configuration process. A changed length therefore
+needs the configuration process to regenerate NvM's configuration code and the software build to recompile
+it (and every unit that includes the changed header) and relink. It cannot be changed in a separate
+post-build data set or by patching the image.
+"""
+rubric = [
+  "Pre-compile = fixed before compilation",
+  "Value becomes generated C via the NvM generator",
+  "Needs regeneration plus recompile and relink",
+  "No post-build update possible",
+]
+
+[[item]]
+id = "ecu-configuration-process-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Origin tag of a definition element"
+back = "Says where the element comes from: the AUTOSAR standard, or the supplier's own mark with the module version and date it was added. In NvM 95 elements are standard, the rest supplier extensions (e.g. `NvMRb…`)."
+
+[[item]]
+id = "ecu-configuration-process-q-0007"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`<Module>_EcucParamDef.policy`"
+back = "A small text file (43 with exactly this name, 48 policy files in all) that groups a module's parameters for the configuration editor, e.g. general features, queue sizes, notifications. Presentation, not validity."
+
+[[item]]
+id = "ecu-configuration-process-q-0008"
+type = "card"
+status = "draft"
+part = 1
+prompt = "EcucValidationCondition (TPS_ECUConfiguration 2.3.9)"
+back = "A formula over queries into the ECU configuration, attached to a definition element; the element's configuration is valid only if all its conditions evaluate to true."
+
+[[item]]
+id = "ecu-configuration-process-q-0009"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three kinds of validator code in the reference package"
+back = "Java validator classes (e.g. `ComMValidator.java`), openArchitectureWare Check rules (127 `.chk` files, e.g. per container kind in Com) and Perl checks in the older core configuration scripts."

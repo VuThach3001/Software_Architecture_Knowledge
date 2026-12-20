@@ -1,0 +1,88 @@
+note = "ar-ecu-configuration-n-03-vendor-specific-module-definitions"
+
+[[item]]
+id = "ar-ecu-configuration-q-0017"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The StMD gives a container multiplicity 0..*. Which multiplicity may a VSMD give it?"
+options = ["1..*", "0..* only, unchanged", "Any, as long as the short name is kept", "2..* only if the StMD allows it"]
+answer = 0
+explanation = "TPS_ECUC_06008: in the VSMD the lower multiplicity may rise and the upper may fall, never wider than the StMD; 1..* lies inside 0..*."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "4.1" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0018"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A vendor does not support a standardized parameter. What does the VSMD do with it?"
+options = ["Deletes it", "Renames it with a vendor prefix", "Keeps it, with upper multiplicity 0", "Moves it to /AUTOSAR/EcucDefs"]
+answer = 2
+explanation = "TPS_ECUC_06007: elements of the StMD shall be present in the VSMD and not omitted, even when their upper multiplicity is set to 0."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "4.1" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which attribute links a vendor-specific module definition to the standardized one it refines?"
+options = ["vendorSpecificModuleDef", "refinedModuleDef", "definition", "relatedTraceItem"]
+answer = 1
+explanation = "TPS_ECUC_02095/06076: the VSMD references the StMD via refinedModuleDef; vendorSpecificModuleDef is the BswImplementation's link to the VSMD."
+source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.2" }
+
+[[item]]
+id = "ar-ecu-configuration-q-0020"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many of the reference package's 371 module definitions refine a standardized module with refinedModuleDef?"
+answer = 94
+answer_unit = "module definitions"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-ecu-configuration-q-0021"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A CanIf from vendor X must reference a Can driver from vendor Y. Which paths appear where, and why does this work?"
+model_answer = """
+Each module's values point with DEFINITION-REF to their own vendor's VSMD, and each vendor's tool works only on module
+configurations whose definition equals its BswImplementation's vendorSpecificModuleDef. Across modules, the CanIf VSMD
+keeps the standardized destination path (/AUTOSAR/EcucDefs/Can/...) for its reference to the Can controller, because that
+reference has an StMD counterpart. Since vendor Y's Can VSMD refines the same StMD, the reference resolves whichever
+vendor supplies the driver.
+"""
+rubric = [
+  "Values point to their own VSMD",
+  "Tools pick configurations by vendorSpecificModuleDef",
+  "Cross-module destination keeps the standard path",
+  "Works because both refine the same StMD",
+]
+
+[[item]]
+id = "ar-ecu-configuration-q-0022"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The two allowed categories of EcucModuleDef"
+back = "STANDARDIZED_MODULE_DEFINITION and VENDOR_SPECIFIC_MODULE_DEFINITION — no others (TPS_ECUC_06043, constr_3022)."
+
+[[item]]
+id = "ar-ecu-configuration-q-0023"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What may a VSMD change in a standard parameter, and what not?"
+back = "May: narrow min/max and multiplicity, change or add the default, restrict the configuration variants. Not: short name, origin, or drop the element."
+
+[[item]]
+id = "ar-ecu-configuration-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does CanIf_EcucParamdef.policy next to CanIf's definition do?"
+back = "Groups CanIf's parameters into supported standard, vendor-specific and unsupported standard ones for the configuration tool."

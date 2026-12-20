@@ -16,7 +16,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "What does the link of the reference package take from the OS generator?"
-options = ["Only the assembler files", "The library `RTAOS.a`", "Only `Os_Cfg.c`", "All 109 C files, compiled in the data stage"]
+options = ["Only the assembler files", "The library `RTAOS.a`", "Only `Os_Cfg.c`", "All 102 C files, compiled in the data stage"]
 answer = 1
 explanation = "The corepost link list names only the library; the OS tool compiles the kernel itself."
 
@@ -36,7 +36,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Outputs of the OS generation in `corepost`"
-back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `rba_OsShell_Cfg.h` from the post-process) in `includes/corepost`; 109 C and 7 assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_log`."
+back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `rba_OsShell_Cfg.h` from the post-process) in `includes/corepost`; 102 C and 7 assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_log`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0021"
