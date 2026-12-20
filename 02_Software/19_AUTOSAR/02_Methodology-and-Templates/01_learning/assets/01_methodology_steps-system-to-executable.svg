@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+  <title id="t">AUTOSAR methodology: from system description to ECU executable</title>
+  <desc id="d">Eight numbered steps in two rows, read like a snake. Top row, system level, left to right: 1 VFB system description with all components and connectors; 2 system design adds ECU topology, networks and the communication matrix; 3 the System Extract is the part handed to one supplier; 4 the ECU Extract is fully decomposed for one ECU. Bottom row, ECU integration, right to left: 5 prepare ECU configuration builds base values from the ECU Extract and the BSW module bundles; 6 configure BSW and RTE edits the ECU Configuration Values; 7 generate BSW and RTE turns values into C code; 8 build compiles and links the ECU executable. Each step is outlined in orange in turn, about 1.25 seconds per step, then the cycle repeats.</desc>
+  <style>
+    .box { stroke: #555; stroke-width: 1.5; rx: 10; }
+    .sys { fill: #cfe8ff; }
+    .ecu { fill: #e6d9ff; }
+    .bld { fill: #e0e0e0; }
+    .num { font: bold 15px sans-serif; fill: #333; }
+    .lbl { font: 14px sans-serif; fill: #111; }
+    .sub { font: 11.5px sans-serif; fill: #333; }
+    .row { font: italic 12px sans-serif; fill: #555; }
+    .arr { stroke: #444; stroke-width: 2; fill: none; marker-end: url(#a); }
+    .hl  { fill: none; stroke: #e07b00; stroke-width: 5; rx: 12; opacity: 0;
+           animation: lit 10s infinite; }
+    @keyframes lit { 0% { opacity: 1; } 11.5% { opacity: 1; } 12.5% { opacity: 0; } 100% { opacity: 0; } }
+    #h1 { animation-delay: 0s; }    #h2 { animation-delay: 1.25s; } #h3 { animation-delay: 2.5s; }
+    #h4 { animation-delay: 3.75s; } #h5 { animation-delay: 5s; }    #h6 { animation-delay: 6.25s; }
+    #h7 { animation-delay: 7.5s; }  #h8 { animation-delay: 8.75s; }
+    @media (prefers-reduced-motion: reduce) { .hl { animation: none; opacity: 0; } }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <text class="row" x="20" y="18">System level (OEM, then supplier)</text>
+  <text class="row" x="20" y="348">ECU integration (one microcontroller)</text>
+
+  <!-- top row: left to right -->
+  <rect class="box sys" x="20"  y="30" width="200" height="110"/>
+  <text class="num" x="32" y="54">1</text><text class="lbl" x="52" y="54">VFB system</text>
+  <text class="sub" x="32" y="80">all components, ports</text>
+  <text class="sub" x="32" y="98">and connectors,</text>
+  <text class="sub" x="32" y="116">no ECUs yet</text>
+
+  <rect class="box sys" x="260" y="30" width="200" height="110"/>
+  <text class="num" x="272" y="54">2</text><text class="lbl" x="292" y="54">System design</text>
+  <text class="sub" x="272" y="80">ECU topology, buses,</text>
+  <text class="sub" x="272" y="98">component-to-ECU mapping,</text>
+  <text class="sub" x="272" y="116">communication matrix</text>
+
+  <rect class="box sys" x="500" y="30" width="200" height="110"/>
+  <text class="num" x="512" y="54">3</text><text class="lbl" x="532" y="54">System Extract</text>
+  <text class="sub" x="512" y="80">one supplier's part,</text>
+  <text class="sub" x="512" y="98">still with compositions</text>
+  <text class="sub" x="512" y="116">category SYSTEM_EXTRACT</text>
+
+  <rect class="box sys" x="740" y="30" width="200" height="110"/>
+  <text class="num" x="752" y="54">4</text><text class="lbl" x="772" y="54">ECU Extract</text>
+  <text class="sub" x="752" y="80">one ECU, fully</text>
+  <text class="sub" x="752" y="98">decomposed: atomic</text>
+  <text class="sub" x="752" y="116">components only</text>
+
+  <!-- bottom row: right to left -->
+  <rect class="box ecu" x="740" y="210" width="200" height="110"/>
+  <text class="num" x="752" y="234">5</text><text class="lbl" x="772" y="234">Prepare config</text>
+  <text class="sub" x="752" y="260">ECU Extract + BSW</text>
+  <text class="sub" x="752" y="278">module bundles give</text>
+  <text class="sub" x="752" y="296">base ECUC values</text>
+
+  <rect class="box ecu" x="500" y="210" width="200" height="110"/>
+  <text class="num" x="512" y="234">6</text><text class="lbl" x="532" y="234">Configure BSW, RTE</text>
+  <text class="sub" x="512" y="260">edit ECU Configuration</text>
+  <text class="sub" x="512" y="278">Values, iterate,</text>
+  <text class="sub" x="512" y="296">map runnables to tasks</text>
+
+  <rect class="box ecu" x="260" y="210" width="200" height="110"/>
+  <text class="num" x="272" y="234">7</text><text class="lbl" x="292" y="234">Generate BSW, RTE</text>
+  <text class="sub" x="272" y="260">generators read their</text>
+  <text class="sub" x="272" y="278">subset and write C:</text>
+  <text class="sub" x="272" y="296">Cfg, PBcfg, Rte, Os</text>
+
+  <rect class="box bld" x="20"  y="210" width="200" height="110"/>
+  <text class="num" x="32" y="234">8</text><text class="lbl" x="52" y="234">Build executable</text>
+  <text class="sub" x="32" y="260">compile and link all</text>
+  <text class="sub" x="32" y="278">sources, libraries and</text>
+  <text class="sub" x="32" y="296">object code</text>
+
+  <!-- arrows -->
+  <path class="arr" d="M220,85 L258,85"/>
+  <path class="arr" d="M460,85 L498,85"/>
+  <path class="arr" d="M700,85 L738,85"/>
+  <path class="arr" d="M840,140 L840,208"/>
+  <path class="arr" d="M740,265 L702,265"/>
+  <path class="arr" d="M500,265 L462,265"/>
+  <path class="arr" d="M260,265 L222,265"/>
+
+  <!-- highlight frames, one per step -->
+  <rect id="h1" class="hl" x="15"  y="25"  width="210" height="120"/>
+  <rect id="h2" class="hl" x="255" y="25"  width="210" height="120"/>
+  <rect id="h3" class="hl" x="495" y="25"  width="210" height="120"/>
+  <rect id="h4" class="hl" x="735" y="25"  width="210" height="120"/>
+  <rect id="h5" class="hl" x="735" y="205" width="210" height="120"/>
+  <rect id="h6" class="hl" x="495" y="205" width="210" height="120"/>
+  <rect id="h7" class="hl" x="255" y="205" width="210" height="120"/>
+  <rect id="h8" class="hl" x="15"  y="205" width="210" height="120"/>
+</svg>
