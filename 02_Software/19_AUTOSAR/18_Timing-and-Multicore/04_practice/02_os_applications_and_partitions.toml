@@ -1,0 +1,96 @@
+note = "ar-timing-and-multicore-n-02-os-applications-and-partitions"
+
+[[item]]
+id = "ar-timing-and-multicore-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "An alarm owned by an OS-Application on core 2 should be driven by a counter owned by an OS-Application on core 0. What happens?"
+options = ["It works, but each expiry is slower", "The OS generator rejects the setup", "The alarm moves to core 0 at startup", "It works if both are trusted"]
+answer = 1
+explanation = "An alarm may only be driven by a counter on the same core (SWS_Os_00631); the generator must stop with an error (SWS_Os_00663)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.30" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Two tasks on different cores must protect one shared buffer. Which OS mechanism is meant for this?"
+options = ["An OS resource with priority ceiling", "A spinlock", "SuspendOSInterrupts on both cores", "A schedule table with offsets"]
+answer = 1
+explanation = "Priorities are local to a core, so the ceiling protocol of resources cannot protect across cores (7.9.22); spinlocks are the cross-core mutual exclusion (7.9.29)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.29" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0012"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A task on core 0 calls ActivateTask for a task on core 3. When does the call return?"
+options = ["At once; core 3 activates later", "After the activation on core 3 or an error", "When the activated task has finished", "At the next tick of core 3's counter"]
+answer = 1
+explanation = "Cross-core ActivateTask is synchronous: it returns after the task was activated or an error was detected (SWS_Os_00598). ActivateTaskAsyn is the asynchronous variant."
+source = { spec = "R19-11:SWS_OS", section = "7.9.11" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0013"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Trusted versus non-trusted OS-Application"
+back = "Trusted: may run privileged, unrestricted memory and API access, timing not enforced. Non-trusted: unprivileged, restricted memory and API, timing enforced. Trusted applications may export trusted functions, called with CallTrustedFunction()."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0014"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why are OS-Applications mandatory on a multicore AUTOSAR OS?"
+back = "The OS-Application is the locatable entity: it is bound to a core with OsApplicationCoreRef and all its tasks and ISRs run there. Every task must run on some core, so every task needs an OS-Application — also in SC1 and SC2 (7.9.3)."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0015"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three states of an OS-Application"
+back = "APPLICATION_ACCESSIBLE (default after StartOS), APPLICATION_RESTARTING (terminated with restart, until it calls AllowAccess) and APPLICATION_TERMINATED (final). Calls into a non-accessible application return E_OS_ACCESS."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0016"
+type = "card"
+status = "draft"
+part = 1
+prompt = "IOC: communication kinds and semantics"
+back = "Sender-receiver only; 1:1, N:1 and unqueued N:M. Queued (IocSend/IocReceive, event semantics) or unqueued (IocWrite/IocRead, last-is-best). Each transfer is atomic; an optional callback notifies the receiver. Normal client: the RTE."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0017"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many OS-Applications does the reference package configure per core?"
+answer = 2
+answer_unit = "OS-Applications"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-timing-and-multicore-q-0018"
+type = "written"
+status = "draft"
+part = 3
+prompt = "A schedule table on core 1 activates tasks on all six cores. List the OS rules that make this legal and the one rule that limits where the table may live."
+model_answer = """
+The table is processed on the core of its OS-Application (SWS_Os_00643). Its expiry points may activate tasks and set events
+on other cores (SWS_Os_00641, 00642), provided the target tasks grant access to the table's OS-Application. Each remote
+activation needs a scheduling decision on the target core, so it costs cross-core work. The limit: a schedule table may only be
+driven by a counter on its own core (SWS_Os_00630); a counter on another core makes the OS generator stop with an error
+(SWS_Os_00665).
+"""
+rubric = [
+  "Processed on its own core",
+  "May activate tasks on other cores",
+  "Access rights must be granted",
+  "Counter must be on the same core, checked by the generator",
+]

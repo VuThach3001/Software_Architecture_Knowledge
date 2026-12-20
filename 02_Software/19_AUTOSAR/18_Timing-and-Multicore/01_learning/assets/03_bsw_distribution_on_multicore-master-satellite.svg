@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Master/satellite: one service request crossing from core 5 to core 1 and back</title>
+<desc id="d">Two BSW partitions on two cores with the OS's IOC between them. Step 1: an application on core 5 calls a BSW service through its normal API. Step 2: the module's satellite on core 5 accepts the call and sends the request with SchM_Send. Step 3: the IOC copies the request atomically to core 1. Step 4: the module's master picks the request up in its next main-function run. Step 5: the master uses the driver, which exists on core 1 only. Step 6: the result goes back through the IOC. Step 7: the satellite reports the result to the application. A token walks the seven steps; the active box is outlined in orange. Generic illustration of the pattern in the AUTOSAR BSW distribution guide, not a trace of a real module.</desc>
+<style>
+.lbl{font-size:12px;fill:#222}.sm{font-size:10.5px;fill:#444}.ttl{font-size:14px;font-weight:600;fill:#222}.num{font-size:12px;font-weight:700;fill:#fff}
+.bx{stroke:#333;stroke-width:1}
+.s{animation:hl 10.5s infinite}
+@keyframes hl{0%{stroke:#d9480f;stroke-width:4}13.5%{stroke:#d9480f;stroke-width:4}14.3%{stroke:#333;stroke-width:1}100%{stroke:#333;stroke-width:1}}
+.s2{animation-delay:1.5s}.s3{animation-delay:3s}.s4{animation-delay:4.5s}.s5{animation-delay:6s}.s6{animation-delay:7.5s}.s7{animation-delay:9s}
+.tok{animation:walk 10.5s infinite}
+@keyframes walk{
+0%{transform:translate(255px,105px)}9%{transform:translate(255px,105px)}
+14.3%{transform:translate(255px,195px)}23.3%{transform:translate(255px,195px)}
+28.6%{transform:translate(390px,160px)}37.6%{transform:translate(390px,160px)}
+42.9%{transform:translate(525px,195px)}51.9%{transform:translate(525px,195px)}
+57.1%{transform:translate(525px,285px)}66.1%{transform:translate(525px,285px)}
+71.4%{transform:translate(390px,320px)}80.4%{transform:translate(390px,320px)}
+85.7%{transform:translate(255px,285px)}94.7%{transform:translate(255px,285px)}
+100%{transform:translate(255px,105px)}}
+@media (prefers-reduced-motion: reduce){.s,.tok{animation:none}}
+</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#555"/></marker></defs>
+<rect width="780" height="400" fill="#fff"/>
+<text x="16" y="24" class="ttl">Master/satellite: a service request crossing from core 5 to core 1 and back</text>
+<!-- panels -->
+<rect x="16" y="40" width="262" height="300" rx="8" fill="#f7f7f7" stroke="#999"/>
+<text x="28" y="58" class="lbl" font-weight="600">Core 5 · satellite's BSW partition</text>
+<rect x="300" y="40" width="180" height="300" rx="8" fill="#f2f2f2" stroke="#999" stroke-dasharray="5 4"/>
+<text x="312" y="58" class="lbl" font-weight="600">OS · IOC (7.10)</text>
+<rect x="502" y="40" width="262" height="300" rx="8" fill="#f7f7f7" stroke="#999"/>
+<text x="514" y="58" class="lbl" font-weight="600">Core 1 · master's BSW partition</text>
+<!-- boxes -->
+<rect class="bx s s1" x="36" y="78" width="220" height="54" rx="6" fill="#cfe8ff"/>
+<text x="66" y="100" class="lbl">Application calls the service</text>
+<text x="66" y="118" class="sm">same API as on a single core</text>
+<rect class="bx s s2" x="36" y="168" width="220" height="54" rx="6" fill="#e6d9ff"/>
+<text x="66" y="190" class="lbl">Satellite accepts the call</text>
+<text x="66" y="208" class="sm">forwards it with SchM_Send</text>
+<rect class="bx s s3" x="320" y="133" width="140" height="54" rx="6" fill="#e0e0e0"/>
+<text x="348" y="155" class="lbl">IOC channel</text>
+<text x="348" y="173" class="sm">atomic copy, notify</text>
+<rect class="bx s s4" x="524" y="168" width="220" height="54" rx="6" fill="#e6d9ff"/>
+<text x="554" y="190" class="lbl">Master main function</text>
+<text x="554" y="208" class="sm">takes it in its next period</text>
+<rect class="bx s s5" x="524" y="258" width="220" height="54" rx="6" fill="#ffd6d6"/>
+<text x="554" y="280" class="lbl">Driver kernel, core 1 only</text>
+<text x="554" y="298" class="sm">the hardware access itself</text>
+<rect class="bx s s6" x="320" y="293" width="140" height="44" rx="6" fill="#e0e0e0"/>
+<text x="348" y="312" class="lbl">IOC channel back</text>
+<text x="348" y="328" class="sm">result or status</text>
+<rect class="bx s s7" x="36" y="258" width="220" height="54" rx="6" fill="#e6d9ff"/>
+<text x="66" y="280" class="lbl">Satellite reports the result</text>
+<text x="66" y="298" class="sm">status or callback to the caller</text>
+<!-- step numbers -->
+<g><circle cx="50" cy="105" r="10" fill="#555"/><text x="50" y="109" class="num" text-anchor="middle">1</text></g>
+<g><circle cx="50" cy="195" r="10" fill="#555"/><text x="50" y="199" class="num" text-anchor="middle">2</text></g>
+<g><circle cx="334" cy="160" r="10" fill="#555"/><text x="334" y="164" class="num" text-anchor="middle">3</text></g>
+<g><circle cx="538" cy="195" r="10" fill="#555"/><text x="538" y="199" class="num" text-anchor="middle">4</text></g>
+<g><circle cx="538" cy="285" r="10" fill="#555"/><text x="538" y="289" class="num" text-anchor="middle">5</text></g>
+<g><circle cx="334" cy="315" r="10" fill="#555"/><text x="334" y="319" class="num" text-anchor="middle">6</text></g>
+<g><circle cx="50" cy="285" r="10" fill="#555"/><text x="50" y="289" class="num" text-anchor="middle">7</text></g>
+<!-- arrows -->
+<line x1="146" y1="132" x2="146" y2="166" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="256" y1="190" x2="318" y2="165" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="460" y1="165" x2="522" y2="190" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="634" y1="222" x2="634" y2="256" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="524" y1="290" x2="462" y2="312" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="320" y1="312" x2="258" y2="290" stroke="#555" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M30,285 C6,285 6,105 34,105" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<!-- token -->
+<g class="tok" transform="translate(255,105)"><circle r="9" fill="#d9480f" stroke="#fff" stroke-width="2"/></g>
+<text x="16" y="364" class="sm">Delay seen by the caller ≈ IOC copy + wait for the master's next run + driver time + copy back + satellite's report.</text>
+<text x="16" y="382" class="sm">Generic pattern from AUTOSAR EXP_BSWDistributionGuide 2.2.2 and 2.2.3 (R19-11); illustrative, not a trace of a real module.</text>
+</svg>
