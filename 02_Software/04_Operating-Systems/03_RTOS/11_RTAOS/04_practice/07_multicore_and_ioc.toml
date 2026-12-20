@@ -1,0 +1,91 @@
+note = "rtaos-n-07-multicore-and-ioc"
+
+[[item]]
+id = "rtaos-q-0049"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Core 0 calls StartOS with OS_MODE_A, core 1 with DONOTCARE. Which mode does core 1 run in?"
+options = ["OS_MODE_A, taken from core 0", "OSDEFAULTAPPMODE, the fallback", "No mode: StartOS loops forever", "Each core keeps its own mode"]
+answer = 0
+explanation = "SWS_Os_00609: a core passing DONOTCARE uses the mode of the other cores; at least one core must give a real mode (00610)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.15" }
+
+[[item]]
+id = "rtaos-q-0050"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why can an OSEK resource not protect data shared by tasks on two cores?"
+options = ["Ceiling priorities only act on the local core", "Resources need extended tasks to work", "The IOC already locks every shared variable", "GetResource disables interrupts on all cores"]
+answer = 0
+explanation = "Raising a task to the ceiling only blocks tasks of its own core; tasks on other cores keep running in parallel (SWS_OS 7.9.22). Spinlocks are used instead."
+source = { spec = "R19-11:SWS_OS", section = "7.9.22" }
+
+[[item]]
+id = "rtaos-q-0051"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which communication pattern does the IOC NOT support?"
+options = ["Client-server calls between applications", "Queued 1:1 sender-receiver", "Unqueued N:1 sender-receiver", "Unqueued N:M sender-receiver"]
+answer = 0
+explanation = "The IOC offers sender-receiver only (1:1, N:1, and N:M unqueued); the RTE translates client-server into sender-receiver (SWS_OS 7.10.3.1)."
+source = { spec = "R19-11:SWS_OS", section = "7.10.3" }
+
+[[item]]
+id = "rtaos-q-0052"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "How many times does StartOS synchronise all AUTOSAR cores during start-up?"
+answer = 2
+answer_unit = "sync points"
+abs_tolerance = 0
+explanation = "Once before the global StartupHook and once after the OS-Application startup hooks, before scheduling starts (SWS_Os_00579, 00580)."
+source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
+
+[[item]]
+id = "rtaos-q-0053"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Describe the two spinlock deadlocks SWS_OS 7.9.29 warns about and the measures the OS provides against each."
+model_answer = """
+Interference: a task holds a spinlock, a higher-priority task or ISR on the same core preempts it and tries the
+same lock; it spins forever because the holder never runs again. The OS returns an error when a task or ISR2
+tries a spinlock already held on its own core (SWS_Os_00658, 00659), and OsSpinlockLockMethod can lock interrupts
+or use RES_SCHEDULER while the lock is held. Nesting: two cores take two spinlocks in opposite order and wait for
+each other. The OS lets the integrator configure a unique successor order (OsSpinlockSuccessor) and returns an
+error when a lock is taken out of that order (00660, 00661); locks are released in LIFO order.
+"""
+rubric = [
+  "Interference deadlock on one core explained",
+  "Error for same-core occupation; lock method option",
+  "Nesting deadlock across cores explained",
+  "Configured successor order, error when violated",
+]
+
+[[item]]
+id = "rtaos-q-0054"
+type = "card"
+status = "draft"
+part = 1
+prompt = "ActivateTask across cores versus ActivateTaskAsyn"
+back = "ActivateTask to another core is synchronous: it returns only after the remote core activated the task or found an error, and errors go to the caller's core. ActivateTaskAsyn returns at once and reports errors only to the global error hook (SWS_Os_00598, 00599, 00816)."
+
+[[item]]
+id = "rtaos-q-0055"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Unqueued versus queued IOC communication"
+back = "Unqueued: last-is-best data semantics, IocWrite_/IocRead_. Queued: FIFO event semantics with a configured queue length, IocSend_/IocReceive_. Each operation is atomic; functions are generated per channel and are not reentrant."
+
+[[item]]
+id = "rtaos-q-0056"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does Os_StartCoreGate do in the reference package?"
+back = "It is a macro for the RTA-OS service Os_AwaitStartup: core 0 passes at once, the other cores wait until core 0's StartCore releases them. A gate, not a barrier where all cores meet; the real meetings are inside StartOS."

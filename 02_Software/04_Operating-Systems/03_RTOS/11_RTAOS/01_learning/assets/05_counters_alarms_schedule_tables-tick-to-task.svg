@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">From a timer tick to a running task: counter, schedule table, activation, dispatch</title>
+<desc id="d">Six numbered steps of a time-driven task activation in an AUTOSAR OS, drawn as boxes joined by arrows. 1: a hardware timer compare match raises an interrupt. 2: the OS advances the counter that the schedule table runs on. 3: the schedule table finds that its expiry point at offset 2 ms is due. 4: the expiry point activates its task, which moves from suspended to ready (task activations are processed before event settings). 5: the scheduler compares priorities and the new task preempts the running lower-priority task. 6: the activated task runs and terminates, the preempted task resumes and the table waits for its next expiry point. A timeline below shows a repeating 10 ms schedule table with illustrative expiry points at 0, 2, 2.5 and 5 ms and a cursor at 2 ms. The steps light up one after the other, about 1.5 s each, and the loop repeats. Task names, priorities and offsets are illustrative.</desc>
+<style>
+.lbl{font-size:13px;fill:#222}.sm{font-size:11px;fill:#444}.ttl{font-size:15px;font-weight:600;fill:#222}.num{font-size:13px;font-weight:700;fill:#fff}
+.box{stroke:#555;stroke-width:1.2}
+.hw{fill:#ffd6d6}.os{fill:#e0e0e0}.tk{fill:#cfe8ff}
+.hl{fill:#fff3b0;stroke:#a89120;stroke-width:3;opacity:0}
+.s1{animation:step 9s infinite}.s2{animation:step 9s infinite 1.5s}.s3{animation:step 9s infinite 3s}
+.s4{animation:step 9s infinite 4.5s}.s5{animation:step 9s infinite 6s}.s6{animation:step 9s infinite 7.5s}
+@keyframes step{0%{opacity:.85}15%{opacity:.85}17%{opacity:0}100%{opacity:0}}
+.cur{animation:blink 1.5s infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.s1,.s2,.s3,.s4,.s5,.s6,.cur{animation:none}}
+</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#555"/></marker></defs>
+<rect width="800" height="400" fill="#fff"/>
+<text x="16" y="26" class="ttl">Time-driven activation in an AUTOSAR OS: one tick, six steps</text>
+
+<rect x="20" y="50" width="220" height="90" rx="8" class="box hw"/>
+<rect x="20" y="50" width="220" height="90" rx="8" class="hl s1"/>
+<circle cx="40" cy="70" r="11" fill="#555"/><text x="40" y="74" class="num" text-anchor="middle">1</text>
+<text x="58" y="75" class="lbl">Timer compare match</text>
+<text x="34" y="98" class="sm">hardware timer reaches the value</text>
+<text x="34" y="114" class="sm">the OS programmed; interrupt to</text>
+<text x="34" y="130" class="sm">the OS (category 2 level)</text>
+
+<rect x="290" y="50" width="220" height="90" rx="8" class="box os"/>
+<rect x="290" y="50" width="220" height="90" rx="8" class="hl s2"/>
+<circle cx="310" cy="70" r="11" fill="#555"/><text x="310" y="74" class="num" text-anchor="middle">2</text>
+<text x="328" y="75" class="lbl">Counter advances</text>
+<text x="304" y="98" class="sm">hardware counter: read the timer;</text>
+<text x="304" y="114" class="sm">software counter: IncrementCounter</text>
+<text x="304" y="130" class="sm">now = 2 ms after table start</text>
+
+<rect x="560" y="50" width="220" height="90" rx="8" class="box os"/>
+<rect x="560" y="50" width="220" height="90" rx="8" class="hl s3"/>
+<circle cx="580" cy="70" r="11" fill="#555"/><text x="580" y="74" class="num" text-anchor="middle">3</text>
+<text x="598" y="75" class="lbl">Expiry point due</text>
+<text x="574" y="98" class="sm">schedule table on this counter:</text>
+<text x="574" y="114" class="sm">offset 2 ms reached; next one</text>
+<text x="574" y="130" class="sm">at 2.5 ms is armed</text>
+
+<rect x="560" y="180" width="220" height="90" rx="8" class="box tk"/>
+<rect x="560" y="180" width="220" height="90" rx="8" class="hl s4"/>
+<circle cx="580" cy="200" r="11" fill="#555"/><text x="580" y="204" class="num" text-anchor="middle">4</text>
+<text x="598" y="205" class="lbl">Activate T_2ms</text>
+<text x="574" y="228" class="sm">SUSPENDED to READY; all task</text>
+<text x="574" y="244" class="sm">activations of the point first,</text>
+<text x="574" y="260" class="sm">then its event settings</text>
+
+<rect x="290" y="180" width="220" height="90" rx="8" class="box os"/>
+<rect x="290" y="180" width="220" height="90" rx="8" class="hl s5"/>
+<circle cx="310" cy="200" r="11" fill="#555"/><text x="310" y="204" class="num" text-anchor="middle">5</text>
+<text x="328" y="205" class="lbl">Scheduler decides</text>
+<text x="304" y="228" class="sm">on ISR exit: T_2ms (prio 9) is</text>
+<text x="304" y="244" class="sm">above running T_10ms (prio 5),</text>
+<text x="304" y="260" class="sm">so T_10ms is preempted</text>
+
+<rect x="20" y="180" width="220" height="90" rx="8" class="box tk"/>
+<rect x="20" y="180" width="220" height="90" rx="8" class="hl s6"/>
+<circle cx="40" cy="200" r="11" fill="#555"/><text x="40" y="204" class="num" text-anchor="middle">6</text>
+<text x="58" y="205" class="lbl">T_2ms runs, ends</text>
+<text x="34" y="228" class="sm">TerminateTask: back to</text>
+<text x="34" y="244" class="sm">SUSPENDED; T_10ms resumes;</text>
+<text x="34" y="260" class="sm">table waits for 2.5 ms</text>
+
+<line x1="240" y1="95" x2="288" y2="95" stroke="#555" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="510" y1="95" x2="558" y2="95" stroke="#555" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="670" y1="140" x2="670" y2="178" stroke="#555" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="560" y1="225" x2="512" y2="225" stroke="#555" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="290" y1="225" x2="242" y2="225" stroke="#555" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<text x="16" y="312" class="lbl">Repeating schedule table, duration 10 ms (illustrative expiry points)</text>
+<line x1="60" y1="350" x2="740" y2="350" stroke="#555" stroke-width="1.5"/>
+<g class="sm" text-anchor="middle">
+<line x1="60" y1="344" x2="60" y2="356" stroke="#555"/><text x="60" y="372">0</text>
+<line x1="196" y1="344" x2="196" y2="356" stroke="#555"/><text x="196" y="372">2</text>
+<line x1="230" y1="344" x2="230" y2="356" stroke="#555"/><text x="230" y="372">2.5</text>
+<line x1="400" y1="344" x2="400" y2="356" stroke="#555"/><text x="400" y="372">5</text>
+<line x1="740" y1="344" x2="740" y2="356" stroke="#555"/><text x="740" y="372">10 ms = 0</text>
+</g>
+<circle cx="60" cy="350" r="6" fill="#e0e0e0" stroke="#555"/>
+<circle cx="196" cy="350" r="6" fill="#fff3b0" stroke="#a89120" stroke-width="2"/>
+<circle cx="230" cy="350" r="6" fill="#e0e0e0" stroke="#555"/>
+<circle cx="400" cy="350" r="6" fill="#e0e0e0" stroke="#555"/>
+<path d="M190,326 L202,326 L196,338 Z" fill="#a89120" class="cur"/>
+<text x="210" y="334" class="sm">now</text>
+<text x="400" y="392" class="sm" text-anchor="middle">Steps 1 to 6 happen at every expiry point; the table loops after Final Delay plus Initial Offset.</text>
+</svg>

@@ -1,0 +1,94 @@
+note = "rtaos-n-05-counters-alarms-schedule-tables"
+
+[[item]]
+id = "rtaos-q-0033"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "An expiry point both activates task T and sets an event for T. In which order does the OS process them?"
+options = ["All task activations first, then the events", "All events first, then the task activations", "In the order they appear in the configuration", "The order is left to the implementation"]
+answer = 0
+explanation = "SWS_Os_00412 fixes the order so that activating a suspended task and then setting its event always works."
+source = { spec = "R19-11:SWS_OS", section = "7.3.2.3" }
+
+[[item]]
+id = "rtaos-q-0034"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In which scalability class are alarm callbacks allowed?"
+options = ["SC1 only", "SC1 and SC2", "SC3 and SC4", "All four classes"]
+answer = 0
+explanation = "SWS_Os_00242: timing and memory protection of alarm callbacks would be too costly, so they exist only in SC1."
+source = { spec = "R19-11:SWS_OS", section = "7.1.2.1" }
+
+[[item]]
+id = "rtaos-q-0035"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What must hold for a schedule table that is implicitly synchronised?"
+options = ["Its duration equals the counter modulus", "It is started relative to the current tick", "It reports drift with SyncScheduleTable", "It runs on a counter of another core"]
+answer = 0
+explanation = "SWS_Os_00429 and 00430: duration = OsCounterMaxAllowedValue + 1, and the table may only be started at an absolute value."
+source = { spec = "R19-11:SWS_OS", section = "7.4.2.1" }
+
+[[item]]
+id = "rtaos-q-0036"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A hardware counter counts 1 ns ticks with OsCounterMaxAllowedValue = 4,294,967,295. After how many seconds does it wrap?"
+answer = 4.295
+answer_unit = "s"
+tolerance = 0.01
+explanation = "Modulus 2^32 ticks × 1 ns ≈ 4.295 s."
+
+[[item]]
+id = "rtaos-q-0037"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "A repeating table has Initial Offset 4 ticks, final expiry point at 40 and duration 50 ticks. How many ticks after the final point is the initial point processed again?"
+answer = 14
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "Final Delay = 50 − 40 = 10; the next initial point comes after Final Delay plus Initial Offset = 10 + 4 = 14 ticks (SWS_Os_00194)."
+source = { spec = "R19-11:SWS_OS", section = "7.3.2.4" }
+
+[[item]]
+id = "rtaos-q-0038"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why did AUTOSAR add schedule tables when OSEK alarms can already activate tasks periodically?"
+model_answer = """
+A set of autostarted alarms on one counter can give a static activation pattern, but changing one alarm at run
+time can break the relative timing between them unless counter interrupts are blocked while modifying. A schedule
+table bundles all expiry points with fixed offsets in one object driven by one counter, so they stay in step;
+it can be started at an absolute or relative count, switched with NextScheduleTable at its end, and synchronised
+to an external time (angle or global time). The order of actions inside one point is also defined.
+"""
+rubric = [
+  "Alarm sets lose relative synchronisation when modified",
+  "Table = fixed expiry points with offsets on one counter",
+  "Start absolute or relative, switch at the end",
+  "Synchronisation to an external time base",
+]
+source = { spec = "R19-11:SWS_OS", section = "7.3.1" }
+
+[[item]]
+id = "rtaos-q-0039"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Four possible actions of an expiring alarm"
+back = "Activate a task, set an event, call an alarm callback (SC1 only), increment a software counter (SWS_OS 10.2.4–10.2.8, SWS_Os_00242, 00301)."
+
+[[item]]
+id = "rtaos-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Counters and schedule tables of the reference package"
+back = "Two hardware counters at 1 ns (SystemTimer, AlarmTimer) and two 1 ms software counters for the RTE; three repeating 10 ms tables on SystemTimer (drive, calibration wake-up, shutdown) with no synchronisation; one alarm on AlarmTimer for a monitoring task."

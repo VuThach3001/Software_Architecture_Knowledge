@@ -1,0 +1,90 @@
+note = "rtaos-n-01-osek-and-autosar-os-standard"
+
+[[item]]
+id = "rtaos-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which ISO standard does SWS_OS name as the basis of the AUTOSAR OS?"
+options = ["ISO 17356-3 (OSEK/VDX OS)", "ISO 26262-6 (software level)", "ISO 17356-6 (OSEK OIL)", "ISO/IEC 9945 (POSIX)"]
+answer = 0
+explanation = "SWS_OS chapter 1 uses ISO 17356-3, the OSEK/VDX OS, as its basis and describes extensions to and restrictions of it; ISO 17356-6 is the OIL configuration language."
+source = { spec = "R19-11:SWS_OS", section = "1" }
+
+[[item]]
+id = "rtaos-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In which scalability classes is timing protection available?"
+options = ["SC2 and SC4", "SC3 and SC4", "Only SC4", "SC2, SC3 and SC4"]
+answer = 0
+explanation = "Table 4 of SWS_OS 7.11 marks timing protection (and global-time synchronisation) for SC2 and SC4; memory protection and OS-Applications for SC3 and SC4."
+source = { spec = "R19-11:SWS_OS", section = "7.11" }
+
+[[item]]
+id = "rtaos-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What must the OS do if `ShutdownOS` is called and `ShutdownHook` returns?"
+options = ["Disable all interrupts and loop forever", "Restart the OS in the default mode", "Return E_OS_STATE to the caller", "Call the ProtectionHook with E_OS_CORE"]
+answer = 0
+explanation = "SWS_Os_00425 turns this OSEK-undefined case into a defined one: interrupts off, endless loop."
+source = { spec = "R19-11:SWS_OS", section = "7.1.2.2" }
+
+[[item]]
+id = "rtaos-q-0004"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "Table 5 of SWS_OS 7.11: how many OS-Applications must an SC3 implementation support at least?"
+answer = 2
+answer_unit = "OS-Applications"
+abs_tolerance = 0
+source = { spec = "R19-11:SWS_OS", section = "7.11" }
+
+[[item]]
+id = "rtaos-q-0005"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does SWS_OS require extended status in SC3 and SC4, and what does extended status change compared with standard status?"
+model_answer = """
+In extended status every OS service checks its arguments (object ids, ranges, calling context, pointers) and
+returns an error code, so a wrong call cannot corrupt the kernel's data. SC3 and SC4 add protection between
+OS-Applications; that protection is meaningless if a non-trusted caller could damage the kernel through a bad
+handle, so SWS_Os_00327 makes extended status mandatory there. Standard status reports only the few errors
+OSEK requires and is faster and smaller.
+"""
+rubric = [
+  "Extended status: full argument and context checks with error codes",
+  "Protection would be bypassed by unchecked service calls",
+  "SWS_Os_00327 makes it mandatory in SC3 and SC4",
+  "Standard status: fewer checks, faster, smaller",
+]
+source = { spec = "R19-11:SWS_OS", section = "7.11" }
+
+[[item]]
+id = "rtaos-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Five properties SWS_OS uses to classify the AUTOSAR OS"
+back = "Statically configured and scaled; amenable to real-time analysis; priority-based scheduling; run-time protection (memory, timing); runs on low-end controllers without external resources (SWS_OS 1)."
+
+[[item]]
+id = "rtaos-q-0007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Two gaps of OSEK OS that SWS_OS 4.1 names as reasons for AUTOSAR extensions"
+back = "No run-time isolation of software components from different suppliers, and too little run-time support for showing in a safety case that faults do not propagate."
+
+[[item]]
+id = "rtaos-q-0008"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Scalability class, status and core count of the reference package's OS"
+back = "SC3 (memory protection and OS-Applications, no timing protection), EXTENDED status, 6 cores; set in `OsOS` of Conf/EbOs/Os/Os_EcucValues.arxml and visible as OS_SCALABILITY_CLASS_3 in the generated Os.h."
