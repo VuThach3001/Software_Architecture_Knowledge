@@ -2,18 +2,18 @@
 id: ecu-post-build-n-03-a2l-parts-and-merge
 title: A2L parts and merge
 kind: flow
-packages: [Rte, CalSup, SwSCust, TOOLCONF, generated_intermediates, binaries, logs]
+packages: [Rte, NeoCalSup, NeoSwSCust, NeoTOOLCONF, generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "3.6.1.20, 3.6.1.29" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.9.4" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/asap2" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists" }
-    - { package: CalSup, path: "Conf/CalSup/rba_BypAdapt" }
-    - { package: TOOLCONF, path: "TOOLCONF/AGI" }
-    - { package: binaries, path: "_bin/swb" }
-    - { package: logs, path: "_log/swb/module/asap2" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_lists" }
+    - { package: NeoCalSup, path: "NeoConf/NeoCalSup/neo_BypAdapt" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/AGI" }
+    - { package: binaries, path: "_bin/neobuild" }
+    - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
 ---
 
@@ -62,7 +62,7 @@ note follows the parts.
 flowchart TB
     subgraph EARLY["Written before the link"]
         TPL["A2L template of the data stage<br/>damos_msr.a2ltpl, 86 MB<br/>94,877 CHAR, 71,087 MEAS, no addresses"]
-        MCOP["measurement-copy part<br/>data/mcop/mcop.a2l"]
+        NEOMSGCP["measurement-copy part<br/>data/neomsgcp/neomsgcp.a2l"]
         AGI["interface parts per access path<br/>agi/: XCP, ETK, SVBB, bypass, dataset ext."]
     end
     subgraph POST["asap2 stage, after the link"]
@@ -72,20 +72,20 @@ flowchart TB
     end
     CUST["2 A2L snippets<br/>asap2_files.lst"]
     TPL --> M
-    MCOP --> M
+    NEOMSGCP --> M
     AGI --> M
     ARA --> M
     ADC --> M
     CUST --> M
-    M --> ORG[("_bin/swb/&lt;project&gt;_internal_org.a2l")]
-    M --> MER[("_gen/swb/module/asap2/&lt;project&gt;_merged.a2l")]
+    M --> ORG[("_bin/neobuild/&lt;project&gt;_internal_org.a2l")]
+    M --> MER[("_neogen/neobuild/module/asap2/&lt;project&gt;_merged.a2l")]
 ```
 *Three parts exist before the link, one is made right after it, two snippets come from packages; the merge turns them into one file.*
 
 ##### The parts
 1. **The A2L template of the data stage.** `data.msra2lgen` turns the parameter and
    variable descriptions of the application and many BSW packages into
-   `_gen/swb/module/asap2/damos_msr.a2ltpl` (86 MB). It is a text template: where an
+   `_neogen/neobuild/module/asap2/damos_msr.a2ltpl` (86 MB). It is a text template: where an
    address belongs, it holds a placeholder call that looks the object's name up in the
    address table. It holds 94,877 `CHARACTERISTIC` and 71,087 `MEASUREMENT` blocks.
 2. **The RTE part.** `asap2.ara2lgen` (20.5 s) loads the RTE's MC support data, writes an
@@ -94,29 +94,29 @@ flowchart TB
    `ar_a2lgen.a2l` (2.5 MB, ASAM version 1.6, German as the description language) plus
    the name mapping `ar_a2lgen_mapping.adx`. Its log has many "missing long name"
    warnings and a few errors for instances without a short name, which are skipped.
-3. **The measurement-copy part.** `_gen/swb/module/data/mcop/mcop.a2l`, listed together
-   with the RTE part in `mcop_ara2lgen_combined_files.lst`.
+3. **The measurement-copy part.** `_neogen/neobuild/module/data/neomsgcp/neomsgcp.a2l`, listed together
+   with the RTE part in `neomsgcp_ara2lgen_combined_files.lst`.
 4. **Interface parts.** Per access path the data stage copies a template from
-   `TOOLCONF/AGI` (`ASAP_XCP`, `ASAP_ETK`, `ASAP_SVBB`, `ASAP_BYPASS`, `Common`) and
-   generates address maps and parameters into `_gen/swb/module/asap2/agi` (20 files,
+   `NeoTOOLCONF/AGI` (`ASAP_XCP`, `ASAP_ETK`, `ASAP_SVBB`, `ASAP_BYPASS`, `Common`) and
+   generates address maps and parameters into `_neogen/neobuild/module/asap2/agi` (20 files,
    four per path, for XCP, ETK, service-based bypass, bypass and dataset extension). In
    the final A2L this shows as about 20,800 `IF_DATA ETK_XETK` and 20,800 `IF_DATA XCP`
    blocks, plus the service-based-bypass block.
-5. **Snippets.** `_gen/swb/filegroup/src_lists/asap2_files.lst` names two hand-written
-   A2L files: one from the customer shared software (`SwSCust/SwSCust_Common`) and one
-   bypass-adaptation snippet in `Conf/CalSup/rba_BypAdapt`.
+5. **Snippets.** `_neogen/neobuild/filegroup/src_lists/asap2_files.lst` names two hand-written
+   A2L files: one from the customer shared software (`NeoSwSCust/NeoSwSCust_Common`) and one
+   bypass-adaptation snippet in `NeoConf/NeoCalSup/neo_BypAdapt`.
 
 ##### The merge, in three parts
 `asap2.a2lmerge` takes 64 seconds; its options are in
-`_gen/swb/module/asap2/opt/a2lmerger_internal.opt` and the A2L header template lives in
-`TOOLCONF/A2LmergerTmplt`.
+`_neogen/neobuild/module/asap2/opt/a2lmerger_internal.opt` and the A2L header template lives in
+`NeoTOOLCONF/A2LmergerTmplt`.
 1. **ADX processing** builds the final address table ([note 02](02_address_calculation.md)).
 2. **Header and template rendering** fills every placeholder of the template with its
-   address and writes `_bin/swb/<project>_internal_org.a2l` (76.5 MB). Objects without
+   address and writes `_bin/neobuild/<project>_internal_org.a2l` (76.5 MB). Objects without
    an address are skipped (option "skip elements with missing address").
 3. **Merging** adds the RTE and measurement-copy parts, the interface data and the
    snippets, combines multiple `MODULE`s into one and writes
-   `_gen/swb/module/asap2/<project>_merged.a2l` (93.7 MB). The mode is "productive" and
+   `_neogen/neobuild/module/asap2/<project>_merged.a2l` (93.7 MB). The mode is "productive" and
    the ASAM version is checked.
 
 | Block | `_internal_org.a2l` | after the merge (`_internal.a2l`) |
@@ -141,7 +141,7 @@ coefficients and 1,056 functions with a different version, 6,684 in total; an op
 warnings. They are warnings, not errors. In the cases checked, the merged A2L keeps one
 copy of the measurement with the snippet's limits and the address from the ADX; whether
 that holds for every kind of duplicate is not stated in the inputs (to verify). All of it
-is in `_log/swb/module/asap2/a2lmerger.log`.
+is in `_neolog/neobuild/module/asap2/a2lmerger.log`.
 
 > [!WARNING]
 > Read a few of the limit warnings before judging them. The ones checked here are only
@@ -171,7 +171,7 @@ the RTE and measurement-copy parts and the two snippets.
 | A2L from AUTOSAR MC data | RTE part generator | Vector and ETAS RTE tools export A2L parts (to verify) |
 | Template with address placeholders | data-stage template | Generator writes `ECU_ADDRESS 0`; a later updater patches addresses |
 | Merge of parts | A2L merger with duplicate checks | Vector ASAP2 Merger, ETAS ASAP2 tools, `a2ltool --merge` (to verify) |
-| Header and `MOD_PAR` | template in `TOOLCONF` | a hand-written master A2L that includes parts with `/include` |
+| Header and `MOD_PAR` | template in `NeoTOOLCONF` | a hand-written master A2L that includes parts with `/include` |
 
 The ASAM format allows `/include` of other A2L files, which is the simplest merge;
 dedicated mergers add what `/include` cannot: duplicate detection, limit checks and

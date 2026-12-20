@@ -38,7 +38,7 @@
   <!-- legend -->
   <g class="s">
     <rect x="20" y="10" width="12" height="12" class="src box"/><text x="38" y="21">module source</text>
-    <rect x="140" y="10" width="12" height="12" class="base box"/><text x="158" y="21">base header (CUCEL)</text>
+    <rect x="140" y="10" width="12" height="12" class="base box"/><text x="158" y="21">base header (NeoCel)</text>
     <rect x="290" y="10" width="12" height="12" class="gen box"/><text x="308" y="21">generated configuration</text>
     <rect x="460" y="10" width="12" height="12" class="mm box"/><text x="478" y="21">generated memory mapping</text>
     <rect x="640" y="10" width="12" height="12" class="obj box"/><text x="658" y="21">output</text>

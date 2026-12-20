@@ -26,8 +26,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Cycle static and dynamic segments | `01_learning/01_cycle_static_and_dynamic_segments.md` | planned |
 
 ## In the Reference Package
-- `FrStack` (Fr, FrIf, FrNm, FrSM, FrTrcv) and `EbOs/rba_FrOsSync`.
-- Package pages: [FrStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [EbOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- `NeoFrStack` (Fr, FrIf, FrNm, FrSM, FrTrcv) and `NeoOs/neo_FrOsSync`.
+- Package pages: [NeoFrStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

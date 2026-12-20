@@ -2,16 +2,16 @@
 id: ar-methodology-and-templates-n-04-system-template-and-ecu-extract
 title: System template and ECU extract
 kind: concept
-packages: [Conf, ComVeh]
+packages: [NeoConf, NeoComVeh]
 sources:
   spec:
     - { release: R19-11, document: TPS_SystemTemplate, section: "1.8, 2 (Table 2.2, constr_3027), 3, 4, 5.1, 5.2, 6, 11, 12, 12.2.1, 12.6.1" }
     - { release: R19-11, document: TR_Methodology, section: "2.1.2.2, 2.5.3, 2.5.6, 2.7.2.2.1" }
   code:
-    - { package: Conf, path: "Conf/__CONFIG/config_sys_extr.arxml" }
-    - { package: Conf, path: "Conf/__CONFIG/config_ecu_extr.arxml" }
-    - { package: Conf, path: "Conf/__CONFIG/config_sys_hwtopo.arxml" }
-    - { package: ComVeh, path: "ComVeh/ComScl_NetMtrx" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_sys_extr.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_extr.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_sys_hwtopo.arxml" }
+    - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_NetMtrx" }
 status: reviewed
 ---
 
@@ -124,7 +124,7 @@ ECU configuration (TR_Methodology 2.7.2.2.1, and [note 06](06_ecu_configuration_
 > category and its content differ. Tools that read one can read the other.
 
 #### 2. In the Reference Package
-`Conf/__CONFIG` holds the extracts and a hardware topology:
+`NeoConf/__CONFIG` holds the extracts and a hardware topology:
 
 - `config_sys_extr.arxml` (SYSTEM_EXTRACT) and `config_ecu_extr.arxml` (ECU_EXTRACT),
   each with one component-to-ECU mapping, a root composition reference and many
@@ -143,7 +143,7 @@ ECU configuration (TR_Methodology 2.7.2.2.1, and [note 06](06_ecu_configuration_
   although constr_3027 asks for it in both.
 
 The ECU Extract maps only three data elements to signals. The bus communication
-matrix instead arrives as ready-made configuration values in `ComVeh/ComScl_NetMtrx`:
+matrix instead arrives as ready-made configuration values in `NeoComVeh/NeoComScl_NetMtrx`:
 one `*_EcucValues.arxml` per bus (CAN, FlexRay, LIN) with Com, PduR, interface,
 state-manager and network-management values, plus `General_*` files per stack. The
 communication part of the methodology is therefore shortcut here (to verify how those

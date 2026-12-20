@@ -2,15 +2,15 @@
 id: ecu-code-generation-n-02-rte-generator-run
 title: "The RTE generator run: inputs, outputs and who reads them"
 kind: flow
-packages: [Rte, EbOs, generated_intermediates, logs]
+packages: [Rte, NeoOs, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "3.1.1, 3.4, 3.4.2, 3.4.3, 4.2.9.4, 5.3, 6.3" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/rtegen", symbols: [RtegenOptions.txt, autosar_files_all.lst, Rte_BSWMD.arxml, Rte_McSupportData.arxml, iocNeeds.arxml, osNeeds.arxml] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: [Rte.c, Rte_Lib.c, "OS_<task>.c"] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rtegen", symbols: [Rte_Type.h, Rte_Hook.h, Rte_Cfg.h] }
-    - { package: logs, path: "_log/swb/module/rtegen/rtegen.log" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen", symbols: [RtegenOptions.txt, autosar_files_all.lst, Rte_BSWMD.arxml, Rte_McSupportData.arxml, iocNeeds.arxml, osNeeds.arxml] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [Rte.c, Rte_Lib.c, "NeoTask_<task>.c"] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen", symbols: [Rte_Type.h, Rte_Hook.h, Rte_Cfg.h] }
+    - { package: logs, path: "_neolog/neobuild/module/rtegen/rtegen.log" }
 status: reviewed
 ---
 
@@ -64,14 +64,14 @@ sequenceDiagram
     participant BF as build action rtegen.codegen.rtegen
     participant W as config_rtegen 2.24.0
     participant R as RTA-RTE 12.2.1
-    participant FS as _gen and _log
+    participant FS as _neogen and _neolog
     BF->>W: options file config_rtegen.xml
     W->>W: check parameters, write RtegenOptions.txt
     W->>R: options + 577 input files + task recurrence
     R->>FS: 99 C files to src_files/rtegen
     R->>FS: 2,685 headers to includes/rtegen
     R->>FS: BSWMD, MC-support, IOC and OS needs to module/rtegen
-    R->>FS: rtegen.log, RteErr.xml to _log
+    R->>FS: rtegen.log, RteErr.xml to _neolog
     W->>FS: IOC patch step, config_rtegen.log
     Note over BF,FS: 49 s in the recorded build
 ```
@@ -82,8 +82,8 @@ patch step runs after it.*
 The action `rtegen.codegen.rtegen` runs after the configuration generator of
 [note 01](01_rte_configuration_generation.md), with one short configuration step (`rtegen.conf.rips`) in
 between. It calls a project wrapper, `config_rtegen`
-(version 2.24.0), with `_gen/swb/module/rtegen/opt/config_rtegen.xml`. The wrapper checks
-the parameters, writes the real option file `_gen/swb/module/rtegen/RtegenOptions.txt` and
+(version 2.24.0), with `_neogen/neobuild/module/rtegen/opt/config_rtegen.xml`. The wrapper checks
+the parameters, writes the real option file `_neogen/neobuild/module/rtegen/RtegenOptions.txt` and
 starts the generator, ETAS RTA-RTE 12.2.1. Afterwards it runs an "IOC patch" script and
 reports success. Only the **generation phase** is run: the folder
 `includes/rte_contract` is created but stays empty, so contract headers play no part in
@@ -92,25 +92,25 @@ the integration build.
 Read in own words, `RtegenOptions.txt` says:
 
 - route `*.c` to `src_files/rtegen`, `*.h` to `includes/rtegen`, everything else to
-  `module/rtegen`, the error report to `_log`;
-- read the input list `_gen/swb/module/rtegen/autosar_files_all.lst` (577 files) and
+  `module/rtegen`, the error report to `_neolog`;
+- read the input list `_neogen/neobuild/module/rtegen/autosar_files_all.lst` (577 files) and
   build the RTE for one named ECU instance;
 - target RTA-OS (the OS environment), allocate implicit-communication buffers per task,
   keep exclusive-area optimisation off and the configuration check *weak*;
 - demote two named errors to warnings;
-- add the task periods from `rteconfgen_rteopts.txt` (56 tasks).
+- add the task periods from `neortecfggen_rteopts.txt` (56 tasks).
 
-Of the 577 inputs, 298 come straight from the packages and `Conf`. 274 come from `_out`,
+Of the 577 inputs, 298 come straight from the packages and `NeoConf`. 274 come from `_neoout`,
 written earlier in the same build by the configuration process: generated BSW module and
 component descriptions, type definitions and the scheduling extension's exports. The last
-five are the outputs of `rteconfgen`, written a minute before.
+five are the outputs of `neortecfggen`, written a minute before.
 
 ##### What comes out
 | Where | Files | Content (own words) |
 |---|---|---|
 | `src_files/rtegen` | `Rte.c` (2.1 MB) | Buffers, API functions, initialisation of the whole RTE |
 | | `Rte_Lib.c` (27 KB) | Library helpers the generated code shares |
-| | 97 × `OS_<task>.c` | One task body per OS task, see [Generated task bodies](../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md) |
+| | 97 × `NeoTask_<task>.c` | One task body per OS task, see [Generated task bodies](../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md) |
 | `includes/rtegen` | 1,168 `Rte_<Comp>_Type.h` and as many `Rte_<Comp>.h` | Type header and application header per component type |
 | | 169 `SchM_<Mod>.h` + 169 `SchM_<Mod>_Type.h` | Scheduler interlink headers per BSW module |
 | | `Rte.h`, `Rte_Main.h`, `Rte_Type.h` (475 KB), `Rte_Cfg.h`, `Rte_Const.h`, `Rte_Intl.h`, `Rte_Cbk.h`, `Rte_Buffers.h`, `Rte_DataHandleType.h`, `iocNeeds.h` | Fixed RTE-wide headers |
@@ -122,12 +122,12 @@ five are the outputs of `rteconfgen`, written a minute before.
 
 ##### Who reads what
 - **The compiler.** The 99 C files are 99 of the 6,551 entries of the project compile list
-  (`_gen/swb/filegroup/compiler/src_lists/_prj_c_compilegroup.lst`); `includes/rtegen` is
+  (`_neogen/neobuild/filegroup/compiler/src_lists/_prj_c_compilegroup.lst`); `includes/rtegen` is
   the third folder of the include path, after the flattened package headers and the
   configuration headers. A component includes its own `Rte_<Comp>.h`; 382 compiled C
   files include an `Rte_…` header directly, 99 of them the RTE's own C files.
 - **The OS generator** (`corepost.rtaos`, [note 04](04_os_generation.md)) reads
-  `iocNeeds.arxml` and writes `_gen/swb/module/corepost/Rte_McSupportData_updated.arxml`,
+  `iocNeeds.arxml` and writes `_neogen/neobuild/module/corepost/Rte_McSupportData_updated.arxml`,
   a copy of the RTE's MC-support data in which the symbol names of the IOC buffers are
   filled in (the RTE leaves a placeholder for each of the 12 IOC communications that are
   measured; `iocNeeds.arxml` defines 31 IOC communications in all).
@@ -139,7 +139,7 @@ five are the outputs of `rteconfgen`, written a minute before.
 
 ##### 33,727 warnings, 0 errors
 The run ends with "0 errors, 33,727 warnings and 6,489 info messages", and
-`_log/swb/module/rtegen/RteErr.xml` holds them in machine-readable form (17 MB).
+`_neolog/neobuild/module/rtegen/RteErr.xml` holds them in machine-readable form (17 MB).
 One code accounts for 32,839 of the warnings: an RTE event that no event-to-task mapping
 references. The legacy processes declare many events that the schedule never uses, so
 the warning is expected and is not a triage target. Of the other 888, the largest groups
@@ -156,23 +156,23 @@ hints.
 **From a component to its compiled RTE call.** A component type `MyComp` (invented) has a
 runnable that reads one port with implicit communication.
 
-1. `rteconfgen` mapped the runnable's timing event to a 10 ms task (note 01).
+1. `neortecfggen` mapped the runnable's timing event to a 10 ms task (note 01).
 2. RTA-RTE writes `includes/rtegen/Rte_MyComp_Type.h` (its data types) and
    `includes/rtegen/Rte_MyComp.h` (the API macros it may call), and adds the runnable call
-   with its copy-in and copy-out to that task's `OS_<task>.c`.
+   with its copy-in and copy-out to that task's `NeoTask_<task>.c`.
 3. The component's own C file only includes the application header:
 
 ```c
 #include "Rte_MyComp.h"          /* found in includes/rtegen */
 
-void MyComp_Run10ms(void)        /* runnable, called from OS_<task>.c */
+void MyComp_Run10ms(void)        /* runnable, called from NeoTask_<task>.c */
 {
     uint16 rpm = Rte_IRead_MyComp_Run10ms_EngSpd_Val();
     Rte_IWrite_MyComp_Run10ms_Load_Val(rpm / 4u);
 }
 ```
 
-4. `build.compile` compiles the component file and `OS_<task>.c` with the same include path,
+4. `build.compile` compiles the component file and `NeoTask_<task>.c` with the same include path,
    so both see the same buffer names from `Rte_MyComp.h` and `Rte.c`.
 
 If the header is missing, the component was not part of the generated RTE: look for it in

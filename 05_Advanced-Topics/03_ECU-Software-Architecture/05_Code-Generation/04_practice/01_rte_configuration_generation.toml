@@ -6,16 +6,16 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where does the RTE configuration generator get the runnable-to-task decisions from?"
-options = ["The scheduling extension's export in `_out`", "A hand-edited `Rte_EcucValues.arxml` in `Conf`", "The task bodies of the previous build", "The OS generator's report in `_log`"]
+options = ["The scheduling extension's export in `_neoout`", "A hand-edited `Rte_EcucValues.arxml` in `NeoConf`", "The task bodies of the previous build", "The OS generator's report in `_neolog`"]
 answer = 0
-explanation = "It reads `_out/rba_OsArSchedExtn_OsOverallConf.xml`, written by the configuration process from the schedule specification, and maps it onto RTE elements."
+explanation = "It reads `_neoout/neo_OsArSchedExtn_OsOverallConf.xml`, written by the configuration process from the schedule specification, and maps it onto RTE elements."
 
 [[item]]
 id = "ecu-code-generation-q-0002"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which phase takes most of the 4 min 10 s of `rtegen.conf.rteconfgen`?"
+prompt = "Which phase takes most of the 4 min 10 s of `rtegen.conf.neortecfggen`?"
 options = ["Writing the RTE values file", "Loading and merging the 943 input files", "Writing the 1,072 MemMap headers", "Writing the ECU extract and flat view"]
 answer = 1
 explanation = "About 2 min 20 s go to loading the AUTOSAR model; the MemMap headers take about 2 s."
@@ -37,7 +37,7 @@ status = "reviewed"
 part = 3
 prompt = "A runnable runs in the wrong task. In which order do you check the artefacts, and why not start with the task body?"
 model_answer = """
-Schedule specification, then the scheduling export in _out, then RTEConfGen_Rte_EcucValues.arxml, then
+Schedule specification, then the scheduling export in _neoout, then NeoRteCfgGen_Rte_EcucValues.arxml, then
 the generated task body. Each artefact is generated from the one before it, so the first place where the
 runnable is wrong is the place to fix; the task body is only the last copy and editing it would be
 overwritten by the next build.
@@ -54,7 +54,7 @@ id = "ecu-code-generation-q-0005"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "The five ARXML outputs of `rteconfgen`"
+prompt = "The five ARXML outputs of `neortecfggen`"
 back = "ECU extract, flat view (flattened composition), flat map, RTE values (`Rte` module: instances, event-to-task mapping, task chains), EcuC partition values (one partition per OS-Application). All go to the RTE generator."
 
 [[item]]
@@ -62,7 +62,7 @@ id = "ecu-code-generation-q-0006"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "`rteconfgen_rteopts.txt`"
+prompt = "`neortecfggen_rteopts.txt`"
 back = "A generated `--task-recurrence` option listing the period of 56 tasks in seconds; it is appended to the RTE generator's command line."
 
 [[item]]
@@ -78,7 +78,7 @@ id = "ecu-code-generation-q-0008"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which output of `rteconfgen` is not read by the RTE generator?"
+prompt = "Which output of `neortecfggen` is not read by the RTE generator?"
 options = ["The EcuC partition values", "The flat view", "The component MemMap headers", "The task recurrence file"]
 answer = 2
-explanation = "The 1,072 `<Component>_MemMap.h` headers go straight to the compiler through `includes/rteconfgen`."
+explanation = "The 1,072 `<Component>_MemMap.h` headers go straight to the compiler through `includes/neortecfggen`."

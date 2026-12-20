@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Why does the configuration contain no `OsEvent` at all?"
-options = ["Events are added by the RTE export", "All tasks are basic tasks that never wait", "Events are configured in `rba_OsShell`", "Events are not allowed in multicore systems"]
+options = ["Events are added by the RTE export", "All tasks are basic tasks that never wait", "Events are configured in `neo_OsShell`", "Events are not allowed in multicore systems"]
 answer = 1
 explanation = "Without events no task can call WaitEvent; the generated header also counts 0 events."
 
@@ -68,7 +68,7 @@ id = "ecu-os-and-scheduling-q-0016"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "What do the internal resources `OS_RES_COOP_ASW0` and `OS_RES_COOP_ASW5` change in the behaviour of the slow tasks?"
+prompt = "What do the internal resources `NeoRes_COOP_ASW0` and `NeoRes_COOP_ASW5` change in the behaviour of the slow tasks?"
 model_answer = """
 An internal resource is taken automatically when a task of its group starts and released when it ends, so the
 task runs at the resource's ceiling priority. The slow application tasks of core 0 (or core 5) therefore do not

@@ -15,7 +15,7 @@ id = "ecu-startup-and-shutdown-q-0034"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What happens when `rba_Reset` detects a reset loop?"
+prompt = "What happens when `neo_Reset` detects a reset loop?"
 options = ["The ECU opens the main relay and switches off", "The loop is only logged and start-up continues", "The software stays in the customer bootloader", "RAM initialisation is skipped on the next start"]
 answer = 2
 explanation = "The configuration switches to the boot-stage table and the ECU stays in the bootloader, where it can still be reprogrammed."
@@ -50,7 +50,7 @@ prompt = "Why does a software reset store its id together with the bitwise compl
 model_answer = """
 The id lives in RAM that must survive the reset. Storing the complement lets the next start check that the value was
 written on purpose and not damaged or left over: id XOR complement must give all ones. If they do not match, the reset
-cannot be trusted as a planned software reset, so rba_Reset treats it like a trap (or destructive reset) and clears
+cannot be trusted as a planned software reset, so neo_Reset treats it like a trap (or destructive reset) and clears
 more RAM.
 """
 rubric = ["Id is kept in reset-surviving RAM", "Complement check detects corrupt or stale data", "Mismatch is treated like a trap or destructive reset", "Consequence: more RAM is cleared"]
@@ -60,7 +60,7 @@ id = "ecu-startup-and-shutdown-q-0038"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Loop condition fields in `rba_Reset`"
+prompt = "Loop condition fields in `neo_Reset`"
 back = "A minimum cycle time and the maximum number of software resets allowed within it (e.g. 8 within 6,000,000 µs, that is 6 s). Per-id special condition first, then the default."
 
 [[item]]
@@ -68,8 +68,8 @@ id = "ecu-startup-and-shutdown-q-0039"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Services of `rba_Reset` for applications"
-back = "`rba_ResetRequest(id, userValue)`, `rba_Reset_GetResetReason`, `rba_Reset_GetResetClassification`, `rba_Reset_GetResetCounter`, `rba_Reset_SoftResetDetected`, `rba_Reset_isSystemRecoveryRst`."
+prompt = "Services of `neo_Reset` for applications"
+back = "`neo_ResetRequest(id, userValue)`, `neo_Reset_GetResetReason`, `neo_Reset_GetResetClassification`, `neo_Reset_GetResetCounter`, `neo_Reset_SoftResetDetected`, `neo_Reset_isSystemRecoveryRst`."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0040"
@@ -77,4 +77,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where do the hardware, boot-stage and trap reset lists come from?"
-back = "From JSON files written by boot control generation for the selected device; the `rba_Reset` generator reads them so both stages share one numbering."
+back = "From JSON files written by boot control generation for the selected device; the `neo_Reset` generator reads them so both stages share one numbering."

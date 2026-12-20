@@ -12,25 +12,25 @@ One package page per package of the Simulation Support cluster: purpose, positio
 - 🔗 Links:
 
 ## Key Concepts
-- SIL_Tools — Scripts that build and patch a virtual ECU.
-- VecuSup — Support code for running the software as a virtual ECU.
-- vBSW — Stubs of basic-software modules for software-in-the-loop.
+- NeoSIL_Tools — Scripts that build and patch a virtual ECU.
+- NeoVecuSup — Support code for running the software as a virtual ECU.
+- NeoVBsw — Stubs of basic-software modules for software-in-the-loop.
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | SIL_Tools | `01_learning/01_SIL_Tools.md` | planned |
-| 02 | VecuSup | `01_learning/02_VecuSup.md` | planned |
-| 03 | vBSW | `01_learning/03_vBSW.md` | planned |
+| 01 | NeoSIL_Tools | `01_learning/01_NeoSIL_Tools.md` | planned |
+| 02 | NeoVecuSup | `01_learning/02_NeoVecuSup.md` | planned |
+| 03 | NeoVBsw | `01_learning/03_NeoVBsw.md` | planned |
 
 ## In the Reference Package
 - Layer: simulation.
-- `SIL_Tools`: 1 module folders; folder of the workspace.
-- `VecuSup`: 9 module folders; 1 arxml, 5 c, 14 h, 1 java, 2 tpl.
-- `vBSW`: 78 module folders; 229 c, 164 h, 67 java, 2 tpl, 12 xml.
-- Package pages: [SIL_Tools](./), [VecuSup](./), [vBSW](./)
+- `NeoSIL_Tools`: 1 module folders; folder of the workspace.
+- `NeoVecuSup`: 9 module folders; 1 arxml, 5 c, 14 h, 1 java, 2 tpl.
+- `NeoVBsw`: 78 module folders; 229 c, 164 h, 67 java, 2 tpl, 12 xml.
+- Package pages: [NeoSIL_Tools](./), [NeoVecuSup](./), [NeoVBsw](./)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

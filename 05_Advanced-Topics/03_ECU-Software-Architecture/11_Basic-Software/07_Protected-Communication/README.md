@@ -30,8 +30,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 03 | Secure onboard communication | `01_learning/03_secure_onboard_communication.md` | planned |
 
 ## In the Reference Package
-- `E2EServices` (Crc, E2E, E2EXf, wrapper), `SecServices/SecOC`.
-- Package pages: [E2EServices](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [SecServices](../../18_Package-Atlas/17_AUTOSAR-Libraries/)
+- `NeoE2EServices` (Crc, E2E, E2EXf, wrapper), `NeoSecServices/SecOC`.
+- Package pages: [NeoE2EServices](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoSecServices](../../18_Package-Atlas/17_AUTOSAR-Libraries/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

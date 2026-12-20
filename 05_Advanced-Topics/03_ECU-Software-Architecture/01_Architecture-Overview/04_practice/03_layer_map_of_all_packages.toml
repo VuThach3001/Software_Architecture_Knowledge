@@ -25,7 +25,7 @@ id = "ecu-architecture-overview-q-0021"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Why is `Epm` (engine position management) a complex driver?"
+prompt = "Why is `NeoEpm` (engine position management) a complex driver?"
 options = ["It is customer software delivered by the vehicle maker", "It needs tight timing on crank and cam signals", "It is generated from a model and has no hand-written code", "It only runs in the virtual ECU used for simulation"]
 answer = 1
 explanation = "AUTOSAR names special-purpose devices with very high timing constraints as a reason for complex drivers."
@@ -54,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "What the `Mcal` package contains"
-back = "The AUTOSAR drivers Adc, Dio, Gpt, Icu, Mcu, Port, Pwm, Spi, Wdg plus about 20 vendor `rba_` modules (timer module, DMA, MPU, register access, ...): all microcontroller-dependent code in one package."
+back = "The AUTOSAR drivers Adc, Dio, Gpt, Icu, Mcu, Port, Pwm, Spi, Wdg plus about 20 vendor `neo_` modules (timer module, DMA, MPU, register access, ...): all microcontroller-dependent code in one package."
 
 [[item]]
 id = "ecu-architecture-overview-q-0025"
@@ -71,9 +71,9 @@ status = "reviewed"
 part = 1
 prompt = "State three rules of AUTOSAR's layer interaction and give one example of each from the reference package."
 model_answer = """
-A layer may use the interfaces of the layers below it (device encapsulation such as AirSnsr calls IO services in IoSrv,
-which calls Mcal). The MCAL may not be bypassed (IoSrv does not touch registers itself). All layers may use system
-services (any package reports faults to DSMBas or is scheduled by EbOs). Some interactions upward are only allowed as
+A layer may use the interfaces of the layers below it (device encapsulation such as NeoAirSnsr calls IO services in NeoIoSrv,
+which calls Mcal). The MCAL may not be bypassed (NeoIoSrv does not touch registers itself). All layers may use system
+services (any package reports faults to NeoDSMBas or is scheduled by NeoOs). Some interactions upward are only allowed as
 callbacks, e.g. lower communication modules notify upper ones.
 """
 rubric = [

@@ -66,7 +66,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The three link steps with their linker files and outputs"
-back = "1 relocatable: `rel_linker_cmd.lcf` + 11 archives → `relocatable.elf`. 2 reference edit: `gvared` + `mcop_adaptrefs.txt` → `reloc_vared.elf`. 3 absolute: `prj_linker_cmd.lcf` + that one ELF → final ELF + map."
+back = "1 relocatable: `rel_linker_cmd.lcf` + 11 archives → `relocatable.elf`. 2 reference edit: `gvared` + `neomsgcp_adaptrefs.txt` → `reloc_vared.elf`. 3 absolute: `prj_linker_cmd.lcf` + that one ELF → final ELF + map."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0071"

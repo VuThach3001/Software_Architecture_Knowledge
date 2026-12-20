@@ -2,15 +2,15 @@
 id: ecu-architecture-overview-n-01-what-the-reference-package-is
 title: What the reference package is
 kind: concept
-packages: [Conf, GConf, Rte, EbOs, Mcal, AirMod, root_files]
+packages: [NeoConf, NeoGConf, Rte, NeoOs, Mcal, NeoAirMod, root_files]
 sources:
   spec:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Architecture - Overview of Software Layers; Introduction - Scope and Extensibility" }
     - { release: R19-11, document: TR_Methodology, section: "2.6, 2.7" }
   code:
     - { package: root_files, path: "ProjectComponents.json" }
-    - { package: Conf, path: "Conf" }
-    - { package: AirMod, path: "AirMod" }
+    - { package: NeoConf, path: "NeoConf" }
+    - { package: NeoAirMod, path: "NeoAirMod" }
 status: reviewed
 ---
 
@@ -66,16 +66,16 @@ system. The general topic is `02_Software/19_AUTOSAR`; start with
 ```mermaid
 flowchart LR
   subgraph ROOT["Workspace root"]
-    PK["~130 package folders: AirMod, Mem, EbOs, Rte ..."]
-    CF["Conf and GConf: project configuration"]
+    PK["~130 package folders: NeoAirMod, Mem, NeoOs, Rte ..."]
+    CF["NeoConf and NeoGConf: project configuration"]
     RF["Root files: ProjectComponents.json, tool pinning, build.log"]
   end
   subgraph BUILD["Build folders"]
-    OUT["_out: generated configuration code"]
-    FWD["_fwd: forwarded values"]
-    GEN["_gen: build intermediates"]
+    OUT["_neoout: generated configuration code"]
+    FWD["_neofwd: forwarded values"]
+    GEN["_neogen: build intermediates"]
     BIN["_bin: ELF, hex, A2L"]
-    LOG["_log: logs"]
+    LOG["_neolog: logs"]
   end
   PK --> OUT
   CF --> OUT
@@ -89,32 +89,32 @@ flowchart LR
 ##### What it is
 The reference package is the complete software workspace of a production
 **engine-control ECU**. The package names point to a diesel engine with exhaust
-after-treatment: there are packages for glow plugs (`GlwSys`), the particulate filter
-(`PFlt`), SCR urea dosing (`SCRCtl`, `DosCpt`) and a NOx storage catalyst (`NSC`)
+after-treatment: there are packages for glow plugs (`NeoGlwSys`), the particulate filter
+(`NeoPFlt`), SCR urea dosing (`NeoSCRCtl`, `NeoDosCpt`) and a NOx storage catalyst (`NeoNSC`)
 (diesel inferred from these names). The basic software follows AUTOSAR Classic: an
-AUTOSAR OS (`EbOs`), an RTE (`Rte`), MCAL drivers (`Mcal`), memory, communication,
+AUTOSAR OS (`NeoOs`), an RTE (`Rte`), MCAL drivers (`Mcal`), memory, communication,
 diagnostic and mode-management stacks. The microcontroller is multi-core: the OS
-configuration `Conf/EbOs/Os/Os_EcucValues.arxml` sets `OsNumberOfCores` to 6, and the
-task files under `_gen/swb/filegroup/src_files/rtegen` carry core numbers 0 to 5 in their
+configuration `NeoConf/NeoOs/Os/Os_EcucValues.arxml` sets `OsNumberOfCores` to 6, and the
+task files under `_neogen/neobuild/filegroup/src_files/rtegen` carry core numbers 0 to 5 in their
 names (details in [09 OS and Scheduling](../../09_OS-and-Scheduling/)).
 
 ##### Size
 | Measure | Value |
 |---|---|
 | Package folders at the workspace root | about 130 |
-| Top-level entries in `ProjectComponents.json` | 141 (118 of class `BC`) |
+| Top-level entries in `ProjectComponents.json` | 141 (118 of class `NeoBC`) |
 | Files inside package folders | about 22,700 |
 | C sources / headers / ARXML in package folders | 5,510 / 4,914 / 1,203 |
-| Files in `_out` after the configuration process | about 7,250 |
+| Files in `_neoout` after the configuration process | about 7,250 |
 | Clusters / packages in this knowledge base (`architecture.toml`) | 21 / 131 (+ 10 workspace-folder entries) |
 
 ##### What it adds to AUTOSAR
-- **Vendor modules** with the prefix `rba_` sit next to the standard modules, inside
-  the same packages (`Mem` holds `NvM`, `MemIf`, `Fee`, `Fls` and twelve `rba_…` modules).
+- **Vendor modules** with the prefix `neo_` sit next to the standard modules, inside
+  the same packages (`Mem` holds `NvM`, `MemIf`, `Fee`, `Fls` and twelve `neo_…` modules).
   See [10 Naming and prefixes](10_naming_and_prefixes.md).
 - **A legacy application.** Most function software is organised as *processes*
   described by parameter-and-variable files, not as AUTOSAR software components:
-  the application clusters hold about 710 `*_pavast.xml` descriptions but only 23
+  the application clusters hold about 710 `*_neoparvar.xml` descriptions but only 23
   software-component descriptions (`*_SWCD.arxml`). See
   [07 Anatomy of an application component](07_anatomy_of_an_application_component.md).
 - **A device-encapsulation layer** between IO services and the application (cluster 08).
@@ -123,7 +123,7 @@ names (details in [09 OS and Scheduling](../../09_OS-and-Scheduling/)).
   and data generation step before the compiler runs. See
   [04 Three kinds of code](04_three_kinds_of_code.md).
 - **Tooling** in the workspace: Java generators, templates, tool configuration
-  (`TOOLCONF`), simulation support (`SIL_Tools`, `VecuSup`, `vBSW`).
+  (`NeoTOOLCONF`), simulation support (`NeoSIL_Tools`, `NeoVecuSup`, `NeoVBsw`).
 
 ##### The table of contents
 `ProjectComponents.json` at the root lists every component: project → packages →
@@ -187,10 +187,10 @@ pressure measured by an analogue sensor.
 ```mermaid
 sequenceDiagram
   participant MC as Mcal (Adc)
-  participant IO as IoSrv (IO services)
-  participant DE as AirSnsr (device encapsulation)
-  participant AP as AirMod / BstCtl (application)
-  participant FM as DSMBas (fault management)
+  participant IO as NeoIoSrv (IO services)
+  participant DE as NeoAirSnsr (device encapsulation)
+  participant AP as NeoAirMod / NeoBstCtl (application)
+  participant FM as NeoDSMBas (fault management)
   MC->>IO: raw conversion result
   IO->>DE: voltage with IO diagnosis status
   DE->>AP: physical pressure with signal quality
@@ -208,7 +208,7 @@ controllers. Every hop is a different cluster, and each one has its own page in 
 #### 4. Elsewhere
 | Aspect | Reference package | A small open AUTOSAR-like project |
 |---|---|---|
-| Basic software | Supplier stack plus `rba_` extensions | A handful of hand-written drivers and services |
+| Basic software | Supplier stack plus `neo_` extensions | A handful of hand-written drivers and services |
 | Application | Legacy processes, some SWCs, model-generated code | A few hand-written components |
 | Configuration | ARXML values, generators, about 7,000 generated files | Header files edited by hand |
 | Build | Two phases: configuration about 49 min, software build about 57 min | One `make` or CMake run |

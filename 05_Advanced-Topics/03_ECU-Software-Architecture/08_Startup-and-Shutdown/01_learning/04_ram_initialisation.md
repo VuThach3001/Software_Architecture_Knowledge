@@ -2,14 +2,14 @@
 id: ecu-startup-and-shutdown-n-04-ram-initialisation
 title: RAM initialisation
 kind: concept
-packages: [BswLib, Conf]
+packages: [NeoBswLib, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3.1" }
   code:
-    - { package: BswLib, path: "BswLib/rba_MemLay/rba_MemLay_RamInit.h", symbols: [rba_MemLay_RamInit_Allways_Core0, rba_MemLay_RamInit_Core0, rba_MemLay_RamInitSync] }
-    - { package: BswLib, path: "BswLib/rba_Reset", symbols: [rba_Reset_RAMInitInfo, rba_Reset_ResetTypeForRamInit_te] }
-    - { package: Conf, path: "Conf/BswLib/rba_MemLay" }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_MemLay/neo_MemLay_RamInit.h", symbols: [neo_MemLay_RamInit_Allways_Core0, neo_MemLay_RamInit_Core0, neo_MemLay_RamInitSync] }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [neo_Reset_RAMInitInfo, neo_Reset_ResetTypeForRamInit_te] }
+    - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay" }
 status: reviewed
 ---
 
@@ -59,7 +59,7 @@ memory-mapping side (`START_SEC_VAR_<class>` sections) is the general topic
 
 ```mermaid
 flowchart TD
-  A["Every reset: clear EachReset, copy SwReset init values"] --> B["rba_Reset_RAMInitInfo"]
+  A["Every reset: clear EachReset, copy SwReset init values"] --> B["neo_Reset_RAMInitInfo"]
   B --> C{"Reset type"}
   C -->|"software reset"| S["clear SwReset only: TrapRst and PoRst kept"]
   C -->|"trap or destructive"| T["clear SwReset and TrapRst, copy TrapRst"]
@@ -69,24 +69,24 @@ flowchart TD
   T --> Z
   P --> Z
   Q --> Z
-  Z --> Y["rba_MemLay_RamInitSync: wait for all cores, clear reset info"]
+  Z --> Y["neo_MemLay_RamInitSync: wait for all cores, clear reset info"]
 ```
 *One decision per core: the reset type picks which classes are cleared or reloaded; everything not touched keeps its old value.*
 
 ##### Who does the work
-There is no generic crt0 copy loop. The memory-layout module `rba_MemLay`
-(`BswLib/rba_MemLay`, configured in `Conf/BswLib/rba_MemLay`) generates **init tables per
+There is no generic crt0 copy loop. The memory-layout module `neo_MemLay`
+(`NeoBswLib/neo_MemLay`, configured in `NeoConf/NeoBswLib/neo_MemLay`) generates **init tables per
 core and per class**: "set" tables (address ranges to fill with zero) and "copy" tables
-(ranges to copy from flash), named like `rba_MemLay_RamSet_Core0_TrapRst_cas` or
-`rba_MemLay_RamCopy_Core0_PoRst_cas` in the generated `_out/rba_MemLay_RamInit_Cfg.c`. The
-inline functions in `BswLib/rba_MemLay/rba_MemLay_RamInit.h` walk these tables. Each
-core calls them itself from its `rba_Main_Core<n>` (note 03), in two steps:
+(ranges to copy from flash), named like `neo_MemLay_RamSet_Core0_TrapRst_cas` or
+`neo_MemLay_RamCopy_Core0_PoRst_cas` in the generated `_neoout/neo_MemLay_RamInit_Cfg.c`. The
+inline functions in `NeoBswLib/neo_MemLay/neo_MemLay_RamInit.h` walk these tables. Each
+core calls them itself from its `neo_Main_Core<n>` (note 03), in two steps:
 
-1. `rba_MemLay_RamInit_Allways_Core<n>` very early, before reset handling: clears the
+1. `neo_MemLay_RamInit_Allways_Core<n>` very early, before reset handling: clears the
    "each reset" class and copies the init values of the "software reset" class. Its
    comment says that the core's TCM-B and TCM-C are always initialised.
-2. `rba_MemLay_RamInit_Core<n>` after the reset information exists: asks
-   `rba_Reset_RAMInitInfo()` for the RAM-init type and applies the class rules below.
+2. `neo_MemLay_RamInit_Core<n>` after the reset information exists: asks
+   `neo_Reset_RAMInitInfo()` for the RAM-init type and applies the class rules below.
 
 ##### The classes
 | Class | Cleared after | Init values copied after | Survives |
@@ -103,7 +103,7 @@ application (to verify). A **simulated power-on** is a software reset that behav
 a power-on, so it must clear those classes explicitly.
 
 ##### How the reset type is chosen
-`rba_Reset` decides the RAM-init type from the hardware reset flags and the reset
+`neo_Reset` decides the RAM-init type from the hardware reset flags and the reset
 environment saved before the reset: power-on, a hardware reset and an *unknown* reset
 all count as power-on; a functional trap gives "trap reset"; a normal software reset gives
 "software reset"; any destructive variant gives "destructive"; and if a software reset
@@ -113,7 +113,7 @@ enumeration has the values `RAMINIT_DONE`, `SWRESET`, `TRAPRST`, `PORST`,
 
 > [!NOTE]
 > The reset information is shared by all cores but cleared only in
-> `rba_MemLay_RamInitSync`, after every core has set its "RAM init done" flag. Clearing
+> `neo_MemLay_RamInitSync`, after every core has set its "RAM init done" flag. Clearing
 > it earlier would let a slow core misread the reset type and clear RAM it should keep.
 
 ##### Special RAM before the classes
@@ -127,12 +127,12 @@ enumeration has the values `RAMINIT_DONE`, `SWRESET`, `TRAPRST`, `PORST`,
 Modules declare variables in classes through their MemMap sections. In the startup and
 shutdown modules seen here the kinds are `VAR_CLEARED`, `VAR_INIT`,
 `VAR_POWER_ON_CLEARED` and `VAR_SAVED_ZONE`. The generated MemMap headers
-(`_gen/swb/filegroup/includes/armemmap/`) map them to linker sections:
+(`_neogen/neobuild/filegroup/includes/armemmap/`) map them to linker sections:
 - `VAR_POWER_ON_CLEARED` goes to `.bss.PORST.*`, the PoRst class.
-- `VAR_SAVED_ZONE` (EcuM, the trap log mirror, `rba_Reset`) goes to `.bss.TRAPRST.*`, the
+- `VAR_SAVED_ZONE` (EcuM, the trap log mirror, `neo_Reset`) goes to `.bss.TRAPRST.*`, the
   TrapRst class: it survives software resets but is cleared after a trap, destructive or
   simulated power-on reset.
-- `rba_Reset`'s early RAM goes to a SYSRAM0 software-reset section.
+- `neo_Reset`'s early RAM goes to a SYSRAM0 software-reset section.
 - `VAR_CLEARED` and `VAR_INIT` of EcuM use the compiler's default sections; which class
   those end up in is not settled here (to verify in the linker file).
 

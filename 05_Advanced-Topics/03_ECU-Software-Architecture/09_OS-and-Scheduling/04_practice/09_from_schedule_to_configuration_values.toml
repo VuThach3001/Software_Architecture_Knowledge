@@ -6,7 +6,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which file does the OS generator actually build the kernel from?"
-options = ["The hand-edited OS values in `Conf/EbOs/Os`", "The schedule specification file", "The overall schedule XML", "The OS export written by the scheduling extension"]
+options = ["The hand-edited OS values in `NeoConf/NeoOs/Os`", "The schedule specification file", "The overall schedule XML", "The OS export written by the scheduling extension"]
 answer = 3
 explanation = "The export adds `OsTaskPeriod` and RTE counters and alarms to the hand-edited values."
 
@@ -18,7 +18,7 @@ part = 2
 prompt = "What does an `OsTaskMapping` entry in the extension's own values do?"
 options = ["Maps a runnable to a task position", "Maps a task to a core", "Maps a real task to a core-free virtual task", "Maps a task to a schedule table"]
 answer = 2
-explanation = "97 mappings such as `OS_1Q1_1ms_Task` → `OS_1ms_Task`; virtual task settings then apply per raster."
+explanation = "97 mappings such as `NeoTask_C1_Q1_1ms` → `NeoTask_1ms`; virtual task settings then apply per raster."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0066"
@@ -46,7 +46,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Chain from schedule text to task body"
-back = "Schedule file → converter → forward ECUC values → extension (prepare, check, generate) → OS export + RTE export + overall schedule XML + C config → OS generator (kernel) and RTE generator (`OS_<…>_Task.c`)."
+back = "Schedule file → converter → forward ECUC values → extension (prepare, check, generate) → OS export + RTE export + overall schedule XML + C config → OS generator (kernel) and RTE generator (`NeoTask_<…>.c`)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0069"
@@ -54,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Why the kernel has 6 counters but the OS values only 4"
-back = "The scheduling extension's OS export adds two RTE time-out counters and two alarms (owned by `OsApp_2_Q_1`), plus `OsTaskPeriod`, to the four counters of the OS values (`SystemTimer`, `AlarmTimer` and two RTE counters)."
+back = "The scheduling extension's OS export adds two RTE time-out counters and two alarms (owned by `NeoApp_2_Q_1`), plus `OsTaskPeriod`, to the four counters of the OS values (`SystemTimer`, `AlarmTimer` and two RTE counters)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0070"

@@ -32,8 +32,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | PID and governors in engine control | `01_learning/01_pid_and_governors_in_engine_control.md` | planned |
 
 ## In the Reference Package
-- `BstCtl` (boost pressure), `FlSply` (rail pressure), `SpdCtl` (speed governor).
-- Package pages: [BstCtl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/), [FlSply](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/), [SpdCtl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/)
+- `NeoBstCtl` (boost pressure), `NeoFlSply` (rail pressure), `NeoSpdCtl` (speed governor).
+- Package pages: [NeoBstCtl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/), [NeoFlSply](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/), [NeoSpdCtl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

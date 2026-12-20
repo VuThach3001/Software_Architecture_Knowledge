@@ -37,8 +37,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Watchdog interface | `01_learning/02_watchdog_interface.md` | planned |
 
 ## In the Reference Package
-- `WdgS` (WdgM, WdgIf), `WdgSApl`, `Mcal/Wdg`.
-- Package pages: [WdgS](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [WdgSApl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- `NeoWdgS` (WdgM, WdgIf), `NeoWdgSApl`, `Mcal/Wdg`.
+- Package pages: [NeoWdgS](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoWdgSApl](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

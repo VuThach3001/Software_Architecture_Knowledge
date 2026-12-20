@@ -2,16 +2,16 @@
 id: ecu-post-build-n-02-address-calculation
 title: Address calculation
 kind: flow
-packages: [generated_intermediates, configuration_output, SwSCust, logs]
+packages: [generated_intermediates, configuration_output, NeoSwSCust, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "3.6.1.29" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.9.4" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/asap2" }
-    - { package: generated_intermediates, path: "_gen/swb/module/asap2/opt" }
-    - { package: configuration_output, path: "_out" }
-    - { package: logs, path: "_log/swb/module/asap2" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2/opt" }
+    - { package: configuration_output, path: "_neoout" }
+    - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
 ---
 
@@ -69,7 +69,7 @@ note follows only the steps.
 
 ```mermaid
 flowchart LR
-    ELF["_bin/swb/&lt;project&gt;.elf"] --> ADC["asap2.adc.greenhills<br/>address calculator, 13 s"]
+    ELF["_bin/neobuild/&lt;project&gt;.elf"] --> ADC["asap2.adc.greenhills<br/>address calculator, 13 s"]
     ADC --> A1[("&lt;project&gt;_adc.adx<br/>1,081,344 elements")]
     A1 --> MRG["ADX processing<br/>first part of asap2.a2lmerge"]
     MAP["mapping ADX files<br/>adlcal_mapadl.lst"] --> MRG
@@ -82,8 +82,8 @@ flowchart LR
 
 ##### Step 1: from the ELF (`asap2.adc.greenhills`)
 The action runs the compiler-suite layer's `addresscalc` task, configured in
-`_gen/swb/module/asap2/opt/…_addresscal.opt`: input `_bin/swb/<project>.elf`, output
-`_gen/swb/module/asap2/<project>_adc.adx`, log `_log/swb/module/asap2/address_calculator.log`.
+`_neogen/neobuild/module/asap2/opt/…_addresscal.opt`: input `_bin/neobuild/<project>.elf`, output
+`_neogen/neobuild/module/asap2/<project>_adc.adx`, log `_neolog/neobuild/module/asap2/address_calculator.log`.
 It takes about 13 seconds and writes an XML file of 448 MB with **1,081,344** memory
 elements. Each element carries a label name, a category, an absolute address and a
 size; most also carry the compilation unit and its folder and an offset from their root
@@ -108,16 +108,16 @@ width, functions often a stack consumption (15,760 of them).
 
 ##### Step 2: merge (`asap2.a2lmerge`, first part)
 The A2L merge action starts with "ADX processing" (options in
-`_gen/swb/module/asap2/opt/a2lmerger_internal.opt`, switch `--enable_adc`). It reads:
+`_neogen/neobuild/module/asap2/opt/a2lmerger_internal.opt`, switch `--enable_adc`). It reads:
 - the ELF-derived ADX above;
 - the **mapping ADX files** listed in `adlcal_mapadl.lst`: one from the RTE's A2L part
   generator (`ar_a2lgen_mapping.adx`, 463 name mappings) and two from the data stage;
 - **16 extra ADX files** listed in `customer_adl.lst`: one address-offset file from the
-  customer shared software (`SwSCust/SwSCust_Common`) and 15 generated into `_out` by the
+  customer shared software (`NeoSwSCust/NeoSwSCust_Common`) and 15 generated into `_neoout` by the
   fault-management and diagnostic configuration;
 - the list of core configuration exports, used to shift the addresses of affected elements.
 
-It writes `_gen/swb/module/asap2/<project>.adx`: 474 MB and **1,164,077** elements, of
+It writes `_neogen/neobuild/module/asap2/<project>.adx`: 474 MB and **1,164,077** elements, of
 which 221,357 carry a mapping label name next to their ELF label name, and 13 have the
 category "unknown". The log line order shows the inputs: ADX, optimised labels, mapping
 list, customer ignore list, customer ADX list, core list, then sorting and writing.

@@ -248,7 +248,7 @@ priority = "required"
 link = true
 added = false
 planned = ["01_cortex_r_multicore_basics", "02_memory_protection_unit", "03_exception_levels_and_modes", "04_caches_and_tightly_coupled_memory", "05_hardware_security_module_core"]
-packages = ["Mcal", "BswLib", "EbOs", "SftyHw", "SecuMgr"]
+packages = ["Mcal", "NeoBswLib", "NeoOs", "NeoSftyHw", "NeoSecuMgr"]
 
 [[topic]]
 id = "multimeter"
@@ -341,7 +341,7 @@ link = true
 added = false
 planned = ["01_fixed_width_and_platform_types", "02_volatile_const_and_qualifiers", "03_sections_and_pragmas", "04_macro_layers_and_compiler_abstraction", "05_header_roles_and_include_hubs", "06_fixed_point_arithmetic", "07_inline_and_static_functions", "08_c99_subset_and_coding_rules"]
 spec = ["R19-11:SWS_PlatformTypes", "R19-11:SWS_StandardTypes", "R19-11:SWS_CompilerAbstraction", "R19-11:SWS_MemoryMapping"]
-packages = ["CUCEL", "CdGen", "SrvLibs"]
+packages = ["NeoCel", "NeoCdGen", "NeoSrvLibs"]
 
 [[topic]]
 id = "cpp"
@@ -363,7 +363,7 @@ priority = "recommended"
 link = true
 added = false
 planned = ["01_build_and_sil_helper_scripts"]
-packages = ["SIL_Tools"]
+packages = ["NeoSIL_Tools"]
 
 [[topic]]
 id = "assembly"
@@ -375,7 +375,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_reset_and_startup_assembly", "02_reading_disassembly_and_map"]
-packages = ["BswLib", "EbOs"]
+packages = ["NeoBswLib", "NeoOs"]
 
 [[topic]]
 id = "rust"
@@ -428,7 +428,7 @@ link = true
 added = false
 planned = ["01_queues_and_ring_buffers_in_bsw", "02_lookup_tables_curves_and_maps", "03_crc_and_checksums"]
 spec = ["R19-11:SWS_IFXLibrary", "R19-11:SWS_IFLLibrary", "R19-11:SWS_CRCLibrary"]
-packages = ["PartnMgr", "SrvLibs", "SrvPT", "E2EServices"]
+packages = ["NeoPartnMgr", "NeoSrvLibs", "NeoSrvPT", "NeoE2EServices"]
 
 [[topic]]
 id = "design-patterns"
@@ -441,7 +441,7 @@ link = true
 added = false
 planned = ["01_layering_and_abstraction", "02_callbacks_and_callouts", "03_adapter_and_wrapper", "04_generated_configuration_tables", "05_port_and_interface_pattern"]
 spec = ["R19-11:EXP_LayeredSoftwareArchitecture"]
-packages = ["DSMBas", "SysA", "Conf", "Rte"]
+packages = ["NeoDSMBas", "NeoSysA", "NeoConf", "Rte"]
 
 [[topic]]
 id = "state-machines"
@@ -454,7 +454,7 @@ link = true
 added = false
 planned = ["01_state_machine_basics", "02_ecu_state_machine", "03_bus_state_machines", "04_rule_based_mode_arbitration"]
 spec = ["R19-11:SWS_ECUStateManager", "R19-11:SWS_BSWModeManager", "R19-11:SWS_CANStateManager"]
-packages = ["ESM", "BSMM", "CanStack", "SysB"]
+packages = ["NeoESM", "NeoBSMM", "NeoCanStack", "NeoSysB"]
 
 [[topic]]
 id = "memory-management"
@@ -467,7 +467,7 @@ link = true
 added = false
 planned = ["01_static_allocation_only", "02_sections_init_classes_and_startup_copy", "03_stack_per_task_and_core", "04_memory_protection_regions"]
 spec = ["R19-11:SWS_MemoryMapping", "R19-11:SWS_OS"]
-packages = ["BswLib", "CUCEL", "SftyHw", "EbOs"]
+packages = ["NeoBswLib", "NeoCel", "NeoSftyHw", "NeoOs"]
 
 [[topic]]
 id = "gpio"
@@ -493,7 +493,7 @@ link = true
 added = false
 planned = ["01_adc_groups_and_triggers", "02_adc_driver_in_the_package"]
 spec = ["R19-11:SWS_ADCDriver"]
-packages = ["Mcal", "IoSrv"]
+packages = ["Mcal", "NeoIoSrv"]
 
 [[topic]]
 id = "timers-counters"
@@ -506,7 +506,7 @@ link = true
 added = false
 planned = ["01_general_purpose_timers", "02_input_capture", "03_generic_timer_module"]
 spec = ["R19-11:SWS_GPTDriver", "R19-11:SWS_ICUDriver"]
-packages = ["Mcal", "Epm", "CDShdG"]
+packages = ["Mcal", "NeoEpm", "NeoCDShdG"]
 
 [[topic]]
 id = "pwm"
@@ -519,7 +519,7 @@ link = true
 added = false
 planned = ["01_pwm_generation", "02_pwm_driver_in_the_package"]
 spec = ["R19-11:SWS_PWMDriver"]
-packages = ["Mcal", "IoSrv"]
+packages = ["Mcal", "NeoIoSrv"]
 
 [[topic]]
 id = "watchdog"
@@ -532,7 +532,7 @@ link = true
 added = false
 planned = ["01_internal_and_external_watchdogs", "02_watchdog_supervision_chain"]
 spec = ["R19-11:SWS_WatchdogDriver", "R19-11:SWS_WatchdogInterface", "R19-11:SWS_WatchdogManager"]
-packages = ["Mcal", "WdgS", "WdgSApl", "SftyHw"]
+packages = ["Mcal", "NeoWdgS", "NeoWdgSApl", "NeoSftyHw"]
 
 [[topic]]
 id = "interrupts"
@@ -545,7 +545,7 @@ link = true
 added = false
 planned = ["01_interrupt_controller_and_priorities", "02_category_1_and_2_interrupts", "03_interrupt_configuration_in_the_package"]
 spec = ["R19-11:SWS_OS", "R19-11:EXP_InterruptHandlingExplanation"]
-packages = ["EbOs", "Mcal"]
+packages = ["NeoOs", "Mcal"]
 
 [[topic]]
 id = "dma"
@@ -570,7 +570,7 @@ link = true
 added = false
 planned = ["01_clock_tree_and_pll", "02_mcu_driver_clock_init"]
 spec = ["R19-11:SWS_MCUDriver"]
-packages = ["Mcal", "ESM"]
+packages = ["Mcal", "NeoESM"]
 
 [[topic]]
 id = "power-management"
@@ -583,7 +583,7 @@ link = true
 added = false
 planned = ["01_power_modes_and_wakeup", "02_main_relay_terminal_15_and_after_run"]
 spec = ["R19-11:SWS_ECUStateManager"]
-packages = ["SysB", "ESM"]
+packages = ["NeoSysB", "NeoESM"]
 
 [[topic]]
 id = "bootloader-dfu"
@@ -596,7 +596,7 @@ link = true
 added = false
 planned = ["01_boot_stages", "02_boot_control_blocks", "03_reprogramming_over_diagnostics"]
 spec = ["R19-11:SWS_DiagnosticCommunicationManager"]
-packages = ["BootCtrl", "SecuMgr", "ComDia"]
+packages = ["NeoBootCtrl", "NeoSecuMgr", "NeoComDia"]
 
 [[topic]]
 id = "rtc"
@@ -608,7 +608,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_real_time_clock_use"]
-packages = ["SysB"]
+packages = ["NeoSysB"]
 
 [[topic]]
 id = "os-fundamentals"
@@ -621,7 +621,7 @@ link = true
 added = false
 planned = ["01_tasks_scheduling_and_preemption", "02_priority_inversion_and_ceiling", "03_static_vs_dynamic_os"]
 spec = ["R19-11:SWS_OS"]
-packages = ["EbOs"]
+packages = ["NeoOs"]
 
 [[topic]]
 id = "linux-kernel"
@@ -714,7 +714,7 @@ link = true
 added = false
 planned = ["01_rtos_objects", "02_rate_monotonic_and_rasters", "03_timing_and_response_time"]
 spec = ["R19-11:SWS_OS"]
-packages = ["EbOs"]
+packages = ["NeoOs"]
 
 [[topic]]
 id = "freertos"
@@ -817,7 +817,7 @@ link = true
 added = false
 planned = ["01_osek_and_autosar_os_standard", "02_configuration_objects", "03_generator_and_generated_kernel", "04_tasks_isrs_resources", "05_counters_alarms_schedule_tables", "06_os_applications_and_protection", "07_multicore_and_ioc", "08_hooks_and_error_handling"]
 spec = ["R19-11:SWS_OS", "R19-11:SRS_OS"]
-packages = ["EbOs"]
+packages = ["NeoOs"]
 
 [[topic]]
 id = "compilers-gcc"
@@ -882,7 +882,7 @@ priority = "required"
 link = true
 added = false
 planned = ["01_debug_port_and_emulation_interface"]
-packages = ["CalSup"]
+packages = ["NeoCalSup"]
 
 [[topic]]
 id = "gdb"
@@ -977,7 +977,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_sil_hil_concepts", "02_virtual_ecu_and_virtual_bsw"]
-packages = ["vBSW", "VecuSup", "SIL_Tools"]
+packages = ["NeoVBsw", "NeoVecuSup", "NeoSIL_Tools"]
 
 [[topic]]
 id = "standards-and-certifications"
@@ -990,7 +990,7 @@ link = true
 added = false
 planned = ["01_iso_26262_overview", "02_misra_c", "03_autosar_as_a_standard", "04_iso_14229_and_obd_regulations"]
 spec = ["R19-11:EXP_FunctionalSafetyMeasures"]
-packages = ["Mo", "SftyHw", "ComDia", "DiaBas"]
+packages = ["NeoMo", "NeoSftyHw", "NeoComDia", "NeoDiaBas"]
 
 [[topic]]
 id = "nor-nand"
@@ -1048,7 +1048,7 @@ priority = "recommended"
 link = true
 added = false
 planned = ["01_ram_classes_and_reset_safe_ram"]
-packages = ["BswLib"]
+packages = ["NeoBswLib"]
 
 [[topic]]
 id = "file-systems"
@@ -1092,7 +1092,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_sensor_signal_chain_and_plausibility", "02_sensor_types_in_an_engine_ecu"]
-packages = ["AirSnsr", "TDev", "IoSrv", "DELib"]
+packages = ["NeoAirSnsr", "NeoTDev", "NeoIoSrv", "NeoDELib"]
 
 [[topic]]
 id = "actuators"
@@ -1104,7 +1104,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_actuator_drive_and_diagnosis", "02_power_stages_and_external_drivers"]
-packages = ["IoExtDev", "InjVlv", "DELib"]
+packages = ["NeoIoExtDev", "NeoInjVlv", "NeoDELib"]
 
 [[topic]]
 id = "dsp-basics-and-filter-design"
@@ -1116,7 +1116,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_discrete_filters_in_service_libraries"]
-packages = ["SrvPT", "SrvLibs"]
+packages = ["NeoSrvPT", "NeoSrvLibs"]
 
 [[topic]]
 id = "discrete-fourier-transform-fft"
@@ -1138,7 +1138,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_pid_and_governors_in_engine_control"]
-packages = ["BstCtl", "FlSply", "SpdCtl"]
+packages = ["NeoBstCtl", "NeoFlSply", "NeoSpdCtl"]
 
 [[topic]]
 id = "matlab-simulink"
@@ -1150,7 +1150,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_model_based_development_and_code_generation"]
-packages = ["CdGen"]
+packages = ["NeoCdGen"]
 
 [[topic]]
 id = "hardware-hacking"
@@ -1173,7 +1173,7 @@ link = true
 added = false
 planned = ["01_symmetric_asymmetric_hash_mac"]
 spec = ["R19-11:SWS_CryptoServiceManager"]
-packages = ["SecServices"]
+packages = ["NeoSecServices"]
 
 [[topic]]
 id = "secure-boot-and-firmware-update"
@@ -1185,7 +1185,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_chain_of_trust", "02_hardware_security_module"]
-packages = ["SecuMgr"]
+packages = ["NeoSecuMgr"]
 
 [[topic]]
 id = "embedded-gui"
@@ -1217,7 +1217,7 @@ priority = "optional"
 link = true
 added = false
 planned = ["01_ml_inference_library_on_an_ecu"]
-packages = ["MLLib"]
+packages = ["NeoMLLib"]
 
 [[topic]]
 id = "tensorflow-lite"
@@ -1323,7 +1323,7 @@ link = true
 added = true
 planned = ["01_ecu_state_manager", "02_bsw_mode_manager", "03_communication_manager", "04_startup_and_shutdown_sequence"]
 spec = ["R19-11:SWS_ECUStateManager", "R19-11:SWS_BSWModeManager", "R19-11:SWS_COMManager", "R19-11:EXP_ModeManagementGuide"]
-packages = ["ESM", "BSMM", "ComServices"]
+packages = ["NeoESM", "NeoBSMM", "NeoComServices"]
 
 [[topic]]
 id = "ar-communication-stack"
@@ -1336,7 +1336,7 @@ link = true
 added = true
 planned = ["01_pdu_concept_and_stack_overview", "02_com", "03_pdu_router", "04_can_interface", "05_can_driver_and_transceiver", "06_can_state_manager", "07_network_management", "08_can_transport_layer", "09_ipdu_multiplexer_and_large_data_com", "10_lin_stack", "11_flexray_stack"]
 spec = ["R19-11:SWS_COM", "R19-11:SWS_PDURouter", "R19-11:SWS_CANInterface", "R19-11:SWS_CANDriver", "R19-11:SWS_CANStateManager", "R19-11:SWS_CANNetworkManagement", "R19-11:SWS_CANTransportLayer", "R19-11:SWS_IPDUMultiplexer", "R19-11:SWS_LINInterface", "R19-11:SWS_FlexRayInterface"]
-packages = ["ComServices", "CanStack", "ComPtc", "LinStack", "FrStack"]
+packages = ["NeoComServices", "NeoCanStack", "NeoComPtc", "NeoLinStack", "NeoFrStack"]
 
 [[topic]]
 id = "ar-memory-stack"
@@ -1362,7 +1362,7 @@ link = true
 added = true
 planned = ["01_diagnostic_stack_overview", "02_dcm", "03_dem", "04_fim", "05_default_error_tracer"]
 spec = ["R19-11:SWS_DiagnosticCommunicationManager", "R19-11:SWS_DiagnosticEventManager", "R19-11:SWS_FunctionInhibitionManager", "R19-11:SWS_DefaultErrorTracer"]
-packages = ["ComDia", "DSMBas", "DiaBas"]
+packages = ["NeoComDia", "NeoDSMBas", "NeoDiaBas"]
 
 [[topic]]
 id = "ar-mcal"
@@ -1388,7 +1388,7 @@ link = true
 added = true
 planned = ["01_io_hardware_abstraction", "02_complex_driver_rules"]
 spec = ["R19-11:SWS_IOHardwareAbstraction", "R19-11:EXP_CDDDesignAndIntegrationGuideline"]
-packages = ["IoSrv", "Epm", "InjVlv"]
+packages = ["NeoIoSrv", "NeoEpm", "NeoInjVlv"]
 
 [[topic]]
 id = "ar-watchdog-stack"
@@ -1401,7 +1401,7 @@ link = true
 added = true
 planned = ["01_watchdog_manager_supervision_types", "02_watchdog_interface"]
 spec = ["R19-11:SWS_WatchdogManager", "R19-11:SWS_WatchdogInterface"]
-packages = ["WdgS", "WdgSApl"]
+packages = ["NeoWdgS", "NeoWdgSApl"]
 
 [[topic]]
 id = "ar-crypto-stack"
@@ -1414,7 +1414,7 @@ link = true
 added = true
 planned = ["01_csm_cryif_crypto_driver", "02_secure_onboard_communication", "03_key_manager", "04_intrusion_detection"]
 spec = ["R19-11:SWS_CryptoServiceManager", "R19-11:SWS_CryptoInterface", "R19-11:SWS_CryptoDriver", "R19-11:SWS_SecureOnboardCommunication", "R19-11:SWS_KeyManager", "R20-11:SWS_IntrusionDetectionSystemManager"]
-packages = ["SecServices"]
+packages = ["NeoSecServices"]
 
 [[topic]]
 id = "ar-end-to-end-protection"
@@ -1427,7 +1427,7 @@ link = true
 added = true
 planned = ["01_crc_library", "02_e2e_profiles_and_state_machine", "03_e2e_transformer"]
 spec = ["R19-11:SWS_CRCLibrary", "R19-11:SWS_E2ELibrary", "R19-11:SWS_E2ETransformer"]
-packages = ["E2EServices"]
+packages = ["NeoE2EServices"]
 
 [[topic]]
 id = "ar-libraries"
@@ -1440,7 +1440,7 @@ link = true
 added = true
 planned = ["01_fixed_and_float_math", "02_interpolation", "03_bit_handling"]
 spec = ["R19-11:SWS_MFXLibrary", "R19-11:SWS_MFLLibrary", "R19-11:SWS_IFXLibrary", "R19-11:SWS_IFLLibrary", "R19-11:SWS_BFXLibrary", "R19-11:SWS_EFXLibrary"]
-packages = ["SrvLibs"]
+packages = ["NeoSrvLibs"]
 
 [[topic]]
 id = "ar-measurement-and-calibration"
@@ -1453,7 +1453,7 @@ link = true
 added = true
 planned = ["01_xcp_module", "02_calibration_parameters_in_components", "03_a2l_generation_from_descriptions"]
 spec = ["R19-11:SWS_XCP", "R19-11:TR_AIMeasurementCalibrationDiagnostics"]
-packages = ["ComPtc", "CalSup"]
+packages = ["NeoComPtc", "NeoCalSup"]
 
 [[topic]]
 id = "ar-timing-and-multicore"
@@ -1466,7 +1466,7 @@ link = true
 added = true
 planned = ["01_timing_extensions", "02_os_applications_and_partitions", "03_bsw_distribution_on_multicore"]
 spec = ["R19-11:TPS_TimingExtensions", "R19-11:EXP_BSWDistributionGuide", "R19-11:SWS_OS"]
-packages = ["EbOs"]
+packages = ["NeoOs"]
 
 [[topic]]
 id = "uart"
@@ -1478,7 +1478,7 @@ priority = "required"
 link = true
 added = false
 planned = ["01_uart_frame_and_lin_physical_basis"]
-packages = ["LinStack"]
+packages = ["NeoLinStack"]
 
 [[topic]]
 id = "i2c"
@@ -1503,7 +1503,7 @@ link = true
 added = false
 planned = ["01_spi_sequences_jobs_channels", "02_spi_to_external_chips"]
 spec = ["R19-11:SWS_SPIHandlerDriver"]
-packages = ["Mcal", "IoExtDev"]
+packages = ["Mcal", "NeoIoExtDev"]
 
 [[topic]]
 id = "sdio"
@@ -1706,7 +1706,7 @@ link = true
 added = false
 planned = ["01_frame_arbitration_errors", "02_can_fd", "03_bus_off_and_recovery", "04_network_management_basics", "05_transport_protocol_iso_15765"]
 spec = ["R19-11:SWS_CANDriver", "R19-11:SWS_CANInterface", "R19-11:SWS_CANStateManager", "R19-11:SWS_CANNetworkManagement", "R19-11:SWS_CANTransportLayer"]
-packages = ["CanStack", "ComPtc", "ComServices"]
+packages = ["NeoCanStack", "NeoComPtc", "NeoComServices"]
 
 [[topic]]
 id = "lin"
@@ -1719,7 +1719,7 @@ link = true
 added = false
 planned = ["01_lin_frame_and_schedule"]
 spec = ["R19-11:SWS_LINInterface"]
-packages = ["LinStack"]
+packages = ["NeoLinStack"]
 
 [[topic]]
 id = "most"
@@ -1742,7 +1742,7 @@ link = true
 added = false
 planned = ["01_cycle_static_and_dynamic_segments"]
 spec = ["R19-11:SWS_FlexRayInterface"]
-packages = ["FrStack", "EbOs"]
+packages = ["NeoFrStack", "NeoOs"]
 
 [[topic]]
 id = "sent"
@@ -1754,7 +1754,7 @@ priority = "optional"
 link = true
 added = true
 planned = ["01_sent_frame_and_nibbles"]
-packages = ["SentStack"]
+packages = ["NeoSentStack"]
 
 [[topic]]
 id = "xcp"
@@ -1767,7 +1767,7 @@ link = true
 added = true
 planned = ["01_commands_daq_and_stim"]
 spec = ["R19-11:SWS_XCP"]
-packages = ["ComPtc"]
+packages = ["NeoComPtc"]
 
 [[topic]]
 id = "uds-and-obd"
@@ -1780,7 +1780,7 @@ link = true
 added = true
 planned = ["01_uds_services_and_sessions", "02_obd_modes_and_readiness"]
 spec = ["R19-11:SWS_DiagnosticCommunicationManager"]
-packages = ["ComDia", "DiaBas"]
+packages = ["NeoComDia", "NeoDiaBas"]
 
 [[topic]]
 id = "tcp-ip"
@@ -1982,7 +1982,7 @@ priority = "required"
 link = true
 added = false
 planned = ["01_engine_control_basics", "02_torque_structure", "03_exhaust_aftertreatment_basics", "04_ecu_interfaces_and_calibration_access", "05_functional_safety_monitoring_concept", "06_obd_legislation_basics"]
-packages = ["CoEng", "TCE", "Mo", "DiaBas"]
+packages = ["NeoCoEng", "NeoTCE", "NeoMo", "NeoDiaBas"]
 
 [[topic]]
 id = "ecu-architecture-overview"
@@ -2114,7 +2114,7 @@ link = true
 added = true
 planned = ["01_mode_manager_package", "02_mode_rules_and_reports", "03_communication_manager_channels", "04_partition_manager"]
 spec = ["R19-11:SWS_BSWModeManager", "R19-11:SWS_COMManager"]
-packages = ["BSMM", "ComServices", "PartnMgr"]
+packages = ["NeoBSMM", "NeoComServices", "NeoPartnMgr"]
 
 [[topic]]
 id = "ecu-bsw-memory-stack"
@@ -2140,7 +2140,7 @@ link = true
 added = true
 planned = ["01_can_package_tour", "02_can_driver", "03_can_interface", "04_can_state_manager_and_bus_off", "05_can_network_management", "06_can_transceiver", "07_configuration_generators"]
 spec = ["R19-11:SWS_CANDriver", "R19-11:SWS_CANInterface", "R19-11:SWS_CANStateManager", "R19-11:SWS_CANNetworkManagement", "R19-11:SWS_CANTransceiverDriver"]
-packages = ["CanStack"]
+packages = ["NeoCanStack"]
 
 [[topic]]
 id = "ecu-bsw-com-services"
@@ -2153,7 +2153,7 @@ link = true
 added = true
 planned = ["01_com_services_package_tour", "02_com", "03_pdu_router", "04_network_management_interface", "05_ipdu_multiplexer_and_large_data_com", "06_network_matrix_to_configuration", "07_vehicle_communication_layers", "08_communication_coordinator"]
 spec = ["R19-11:SWS_COM", "R19-11:SWS_PDURouter", "R19-11:SWS_NetworkManagementInterface", "R19-11:SWS_IPDUMultiplexer", "R19-11:SWS_LargeDataCOM"]
-packages = ["ComServices", "ComVeh", "ComCo"]
+packages = ["NeoComServices", "NeoComVeh", "NeoComCo"]
 
 [[topic]]
 id = "ecu-bsw-transport-and-measurement-protocols"
@@ -2166,7 +2166,7 @@ link = true
 added = true
 planned = ["01_can_transport_layer", "02_flexray_transport_layer", "03_xcp_module", "04_diagnostic_adaptation"]
 spec = ["R19-11:SWS_CANTransportLayer", "R19-11:SWS_FlexRayARTransportLayer", "R19-11:SWS_XCP"]
-packages = ["ComPtc"]
+packages = ["NeoComPtc"]
 
 [[topic]]
 id = "ecu-bsw-other-buses"
@@ -2179,7 +2179,7 @@ link = true
 added = true
 planned = ["01_lin_stack", "02_flexray_stack", "03_flexray_os_synchronisation", "04_sent_stack", "05_serial_links_to_companion_chips"]
 spec = ["R19-11:SWS_LINInterface", "R19-11:SWS_FlexRayInterface"]
-packages = ["LinStack", "FrStack", "SentStack", "Mcal"]
+packages = ["NeoLinStack", "NeoFrStack", "NeoSentStack", "Mcal"]
 
 [[topic]]
 id = "ecu-bsw-protected-communication"
@@ -2192,7 +2192,7 @@ link = true
 added = true
 planned = ["01_crc_and_e2e_services", "02_e2e_transformer_and_wrapper", "03_secure_onboard_communication"]
 spec = ["R19-11:SWS_E2ELibrary", "R19-11:SWS_E2ETransformer", "R19-11:SWS_SecureOnboardCommunication"]
-packages = ["E2EServices", "SecServices"]
+packages = ["NeoE2EServices", "NeoSecServices"]
 
 [[topic]]
 id = "ecu-bsw-diagnostic-communication"
@@ -2205,7 +2205,7 @@ link = true
 added = true
 planned = ["01_package_tour", "02_session_and_service_dispatch", "03_uds_services", "04_obd_modes", "05_diagnostic_application_layer", "06_end_of_line_services", "07_diagnostic_data_description"]
 spec = ["R19-11:SWS_DiagnosticCommunicationManager"]
-packages = ["ComDia", "ComEOL"]
+packages = ["NeoComDia", "NeoComEOL"]
 
 [[topic]]
 id = "ecu-bsw-fault-management"
@@ -2218,7 +2218,7 @@ link = true
 added = true
 planned = ["01_fault_management_architecture", "02_fault_checks", "03_debouncing", "04_event_memory_and_freeze_frames", "05_inhibition", "06_ratio_monitoring", "07_autosar_adapter_for_dem_and_fim", "08_default_error_tracer", "09_obd_base_services"]
 spec = ["R19-11:SWS_DiagnosticEventManager", "R19-11:SWS_FunctionInhibitionManager", "R19-11:SWS_DefaultErrorTracer"]
-packages = ["DSMBas", "DSMApl", "DiaBas"]
+packages = ["NeoDSMBas", "NeoDSMApl", "NeoDiaBas"]
 
 [[topic]]
 id = "ecu-bsw-mcal"
@@ -2244,7 +2244,7 @@ link = true
 added = true
 planned = ["01_io_signal_services", "02_io_diagnosis_services", "03_external_io_chips", "04_device_diagnosis"]
 spec = ["R19-11:SWS_IOHardwareAbstraction"]
-packages = ["IoSrv", "IoExtDev", "DEDia"]
+packages = ["NeoIoSrv", "NeoIoExtDev", "NeoDEDia"]
 
 [[topic]]
 id = "ecu-bsw-complex-drivers"
@@ -2257,7 +2257,7 @@ link = true
 added = true
 planned = ["01_engine_position_management", "02_engine_synchronous_control", "03_injector_valve_driver", "04_dosing_components", "05_solenoid_valve_adaptation", "06_timer_module_helper_library"]
 spec = ["R19-11:EXP_CDDDesignAndIntegrationGuideline"]
-packages = ["Epm", "ESC", "InjVlv", "DosCpt", "ESVlv", "CDShdG"]
+packages = ["NeoEpm", "NeoESC", "NeoInjVlv", "NeoDosCpt", "NeoESVlv", "NeoCDShdG"]
 
 [[topic]]
 id = "ecu-bsw-safety"
@@ -2270,7 +2270,7 @@ link = true
 added = true
 planned = ["01_three_level_monitoring_in_the_package", "02_function_monitoring", "03_controller_monitoring", "04_watchdog_manager_and_interface", "05_hardware_safety_tests", "06_mpu_context_wrapper", "07_program_flow_check", "08_shut_off_paths"]
 spec = ["R19-11:SWS_WatchdogManager", "R19-11:EXP_FunctionalSafetyMeasures"]
-packages = ["Mo", "WdgS", "WdgSApl", "SftyHw"]
+packages = ["NeoMo", "NeoWdgS", "NeoWdgSApl", "NeoSftyHw"]
 
 [[topic]]
 id = "ecu-bsw-security"
@@ -2283,7 +2283,7 @@ link = true
 added = true
 planned = ["01_security_packages_tour", "02_hsm_firmware_and_driver", "03_crypto_services", "04_key_manager", "05_secure_boot", "06_secure_debug_and_feature_activation", "07_software_update", "08_intrusion_detection", "09_immobiliser_and_access"]
 spec = ["R19-11:SWS_CryptoServiceManager", "R19-11:SWS_KeyManager", "R20-11:SWS_IntrusionDetectionSystemManager"]
-packages = ["SecServices", "SecuMgr", "SIA"]
+packages = ["NeoSecServices", "NeoSecuMgr", "NeoSIA"]
 
 [[topic]]
 id = "ecu-bsw-calibration-and-measurement"
@@ -2296,7 +2296,7 @@ link = true
 added = true
 planned = ["01_calibration_support_package_tour", "02_parameters_curves_maps", "03_emulation_interface", "04_overlay_ram_and_data_sets", "05_service_based_bypass", "06_hooks_based_bypass", "07_calibration_wake_up"]
 spec = ["R19-11:TR_AIMeasurementCalibrationDiagnostics", "R19-11:SWS_XCP"]
-packages = ["CalSup"]
+packages = ["NeoCalSup"]
 
 [[topic]]
 id = "ecu-bsw-libraries"
@@ -2309,7 +2309,7 @@ link = true
 added = true
 planned = ["01_math_libraries", "02_powertrain_service_libraries", "03_platform_service_library", "04_code_generator_runtime", "05_conversion_and_element_libraries", "06_machine_learning_library", "07_signal_quality"]
 spec = ["R19-11:SWS_MFXLibrary", "R19-11:SWS_IFXLibrary", "R19-11:SWS_BFXLibrary"]
-packages = ["SrvLibs", "SrvPT", "BswLib", "CdGen", "MLLib", "SigQly"]
+packages = ["NeoSrvLibs", "NeoSrvPT", "NeoBswLib", "NeoCdGen", "NeoMLLib", "NeoSigQly"]
 
 [[topic]]
 id = "ecu-asw-application-architecture"
@@ -2321,7 +2321,7 @@ priority = "required"
 link = true
 added = true
 planned = ["01_domain_structure", "02_coordinators_and_torque_path", "03_device_encapsulation_layer", "04_application_supervisor", "05_customer_shared_software_mechanism", "06_system_variability_switches"]
-packages = ["CoEng", "TCE", "DELib", "SysVar"]
+packages = ["NeoCoEng", "NeoTCE", "NeoDELib", "NeoSysVar"]
 
 [[topic]]
 id = "ecu-asw-air-system"
@@ -2333,7 +2333,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_air_model", "02_boost_control", "03_boost_setpoint", "04_air_sensors"]
-packages = ["AirMod", "BstCtl", "BstSet", "AirSnsr"]
+packages = ["NeoAirMod", "NeoBstCtl", "NeoBstSet", "NeoAirSnsr"]
 
 [[topic]]
 id = "ecu-asw-fuel-and-injection"
@@ -2345,7 +2345,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_injection_system_pulses", "02_injection_setpoints", "03_injection_corrections", "04_injection_hydraulics", "05_fuel_supply_and_rail_pressure", "06_fuel_devices"]
-packages = ["InjSys", "InjSet", "InjCor", "InjHyd", "FlSply", "FlDev"]
+packages = ["NeoInjSys", "NeoInjSet", "NeoInjCor", "NeoInjHyd", "NeoFlSply", "NeoFlDev"]
 
 [[topic]]
 id = "ecu-asw-combustion"
@@ -2357,7 +2357,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_combustion_control", "02_combustion_estimation", "03_glow_system", "04_misfire_detection", "05_torque_correction", "06_lambda_adaptation"]
-packages = ["CmbCtl", "CmbEst", "GlwSys", "MisfDet", "TWCor", "LamAd"]
+packages = ["NeoCmbCtl", "NeoCmbEst", "NeoGlwSys", "NeoMisfDet", "NeoTWCor", "NeoLamAd"]
 
 [[topic]]
 id = "ecu-asw-exhaust-aftertreatment"
@@ -2369,7 +2369,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_exhaust_model", "02_exhaust_temperature_management", "03_exhaust_devices", "04_oxidation_catalyst", "05_particulate_filter", "06_nox_storage_catalyst", "07_scr_catalyst_and_control", "08_dosing_control", "09_exhaust_gas_sensors", "10_inducement", "11_tampering_detection"]
-packages = ["ExhMod", "PFlt", "SCRCtl", "DnoxCtl"]
+packages = ["NeoExhMod", "NeoPFlt", "NeoSCRCtl", "NeoDnoxCtl"]
 
 [[topic]]
 id = "ecu-asw-engine-coordination"
@@ -2381,7 +2381,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_engine_coordinator", "02_engine_demand", "03_torque_coordination", "04_torque_model", "05_engine_start", "06_engine_mechanics_and_oil", "07_engine_timers"]
-packages = ["CoEng", "EngDem", "TCE", "TME", "EngStrt"]
+packages = ["NeoCoEng", "NeoEngDem", "NeoTCE", "NeoTME", "NeoEngStrt"]
 
 [[topic]]
 id = "ecu-asw-vehicle-and-powertrain"
@@ -2393,7 +2393,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_powertrain_coordination", "02_vehicle_coordinator", "03_vehicle_devices", "04_vehicle_motion", "05_speed_control", "06_driver_assistance_interface", "07_electrical_supply", "08_thermal_system", "09_temperature_devices", "10_field_data_management"]
-packages = ["PwrTrn", "VehC", "SpdCtl", "FieDataMngt"]
+packages = ["NeoPwrTrn", "NeoVehC", "NeoSpdCtl", "NeoFieDataMngt"]
 
 [[topic]]
 id = "ecu-asw-system-diagnosis"
@@ -2405,7 +2405,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_system_observer", "02_diagnostic_application", "03_fault_management_application_side"]
-packages = ["SysCo", "DiaApl", "DSMApl"]
+packages = ["NeoSysCo", "NeoDiaApl", "NeoDSMApl"]
 
 [[topic]]
 id = "ecu-end-to-end-flows"
@@ -2429,7 +2429,7 @@ link = true
 added = true
 planned = ["01_core_allocation", "02_partitions_and_trust_levels", "03_cross_core_data_and_spinlocks", "04_system_constants", "05_software_switches", "06_device_variants", "07_customer_replacement_switches"]
 spec = ["R19-11:SWS_OS", "R19-11:EXP_BSWDistributionGuide"]
-packages = ["EbOs", "GConf", "SysVar"]
+packages = ["NeoOs", "NeoGConf", "NeoSysVar"]
 
 [[topic]]
 id = "ecu-integration-recipes"
@@ -2463,7 +2463,7 @@ priority = "recommended"
 link = true
 added = true
 planned = ["01_virtual_ecu", "02_virtual_bsw_stubs", "03_sil_build_scripts", "04_ci_reports", "05_timing_model_export"]
-packages = ["vBSW", "VecuSup", "SIL_Tools"]
+packages = ["NeoVBsw", "NeoVecuSup", "NeoSIL_Tools"]
 
 [[topic]]
 id = "atlas-application-supervisor"
@@ -2474,8 +2474,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_ESC", "02_HESrv", "03_Mo", "04_SIA", "05_SysVar"]
-packages = ["ESC", "HESrv", "Mo", "SIA", "SysVar"]
+planned = ["01_NeoESC", "02_NeoHESrv", "03_NeoMo", "04_NeoSIA", "05_NeoSysVar"]
+packages = ["NeoESC", "NeoHESrv", "NeoMo", "NeoSIA", "NeoSysVar"]
 
 [[topic]]
 id = "atlas-air-system"
@@ -2486,8 +2486,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_AirMod", "02_BstCtl", "03_BstSet"]
-packages = ["AirMod", "BstCtl", "BstSet"]
+planned = ["01_NeoAirMod", "02_NeoBstCtl", "03_NeoBstSet"]
+packages = ["NeoAirMod", "NeoBstCtl", "NeoBstSet"]
 
 [[topic]]
 id = "atlas-combustion-system"
@@ -2498,8 +2498,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_CmbCtl", "02_CmbEst", "03_GlwSys", "04_LamAd", "05_MisfDet", "06_TWCor"]
-packages = ["CmbCtl", "CmbEst", "GlwSys", "LamAd", "MisfDet", "TWCor"]
+planned = ["01_NeoCmbCtl", "02_NeoCmbEst", "03_NeoGlwSys", "04_NeoLamAd", "05_NeoMisfDet", "06_NeoTWCor"]
+packages = ["NeoCmbCtl", "NeoCmbEst", "NeoGlwSys", "NeoLamAd", "NeoMisfDet", "NeoTWCor"]
 
 [[topic]]
 id = "atlas-exhaust-system"
@@ -2510,8 +2510,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_DnoxCtl", "02_EGSPM", "03_EGSPrepn", "04_EGTaDet", "05_ExhMgT", "06_ExhMod", "07_IndcMngt", "08_NSC", "09_OxiCat", "10_PFlt", "11_SCRCat", "12_SCRCtl"]
-packages = ["DnoxCtl", "EGSPM", "EGSPrepn", "EGTaDet", "ExhMgT", "ExhMod", "IndcMngt", "NSC", "OxiCat", "PFlt", "SCRCat", "SCRCtl"]
+planned = ["01_NeoDnoxCtl", "02_NeoEGSPM", "03_NeoEGSPrepn", "04_NeoEGTaDet", "05_NeoExhMgT", "06_NeoExhMod", "07_NeoIndcMngt", "08_NeoNSC", "09_NeoOxiCat", "10_NeoPFlt", "11_NeoSCRCat", "12_NeoSCRCtl"]
+packages = ["NeoDnoxCtl", "NeoEGSPM", "NeoEGSPrepn", "NeoEGTaDet", "NeoExhMgT", "NeoExhMod", "NeoIndcMngt", "NeoNSC", "NeoOxiCat", "NeoPFlt", "NeoSCRCat", "NeoSCRCtl"]
 
 [[topic]]
 id = "atlas-engine-and-torque"
@@ -2522,8 +2522,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_CoEng", "02_EngDem", "03_EngM", "04_EngStrt", "05_EngTmr", "06_SysCo", "07_TCE", "08_TME"]
-packages = ["CoEng", "EngDem", "EngM", "EngStrt", "EngTmr", "SysCo", "TCE", "TME"]
+planned = ["01_NeoCoEng", "02_NeoEngDem", "03_NeoEngM", "04_NeoEngStrt", "05_NeoEngTmr", "06_NeoSysCo", "07_NeoTCE", "08_NeoTME"]
+packages = ["NeoCoEng", "NeoEngDem", "NeoEngM", "NeoEngStrt", "NeoEngTmr", "NeoSysCo", "NeoTCE", "NeoTME"]
 
 [[topic]]
 id = "atlas-fuel-system"
@@ -2534,8 +2534,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_FlSply", "02_InjCor", "03_InjHyd", "04_InjSet", "05_InjSys"]
-packages = ["FlSply", "InjCor", "InjHyd", "InjSet", "InjSys"]
+planned = ["01_NeoFlSply", "02_NeoInjCor", "03_NeoInjHyd", "04_NeoInjSet", "05_NeoInjSys"]
+packages = ["NeoFlSply", "NeoInjCor", "NeoInjHyd", "NeoInjSet", "NeoInjSys"]
 
 [[topic]]
 id = "atlas-powertrain-and-vehicle"
@@ -2546,8 +2546,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_DrAs", "02_ElSS", "03_FieDataMngt", "04_PwrTrn", "05_SpdCtl", "06_ThS", "07_VehC", "08_VehM"]
-packages = ["DrAs", "ElSS", "FieDataMngt", "PwrTrn", "SpdCtl", "ThS", "VehC", "VehM"]
+planned = ["01_NeoDrAs", "02_NeoElSS", "03_NeoFieDataMngt", "04_NeoPwrTrn", "05_NeoSpdCtl", "06_NeoThS", "07_NeoVehC", "08_NeoVehM"]
+packages = ["NeoDrAs", "NeoElSS", "NeoFieDataMngt", "NeoPwrTrn", "NeoSpdCtl", "NeoThS", "NeoVehC", "NeoVehM"]
 
 [[topic]]
 id = "atlas-device-encapsulation"
@@ -2558,8 +2558,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_AirSnsr", "02_DALibEnhd", "03_DASrvLib", "04_DELib", "05_EGSDia", "06_ElDev", "07_ExhDvP", "08_ExhDvT", "09_FlDev", "10_HEGN", "11_Oil", "12_PtDev", "13_SCRDev", "14_TDev", "15_ThDev", "16_VehDev"]
-packages = ["AirSnsr", "DALibEnhd", "DASrvLib", "DELib", "EGSDia", "ElDev", "ExhDvP", "ExhDvT", "FlDev", "HEGN", "Oil", "PtDev", "SCRDev", "TDev", "ThDev", "VehDev"]
+planned = ["01_NeoAirSnsr", "02_NeoDALibEnhd", "03_NeoDASrvLib", "04_NeoDELib", "05_NeoEGSDia", "06_NeoElDev", "07_NeoExhDvP", "08_NeoExhDvT", "09_NeoFlDev", "10_NeoHEGN", "11_NeoOil", "12_NeoPtDev", "13_NeoSCRDev", "14_NeoTDev", "15_NeoThDev", "16_NeoVehDev"]
+packages = ["NeoAirSnsr", "NeoDALibEnhd", "NeoDASrvLib", "NeoDELib", "NeoEGSDia", "NeoElDev", "NeoExhDvP", "NeoExhDvT", "NeoFlDev", "NeoHEGN", "NeoOil", "NeoPtDev", "NeoSCRDev", "NeoTDev", "NeoThDev", "NeoVehDev"]
 
 [[topic]]
 id = "atlas-mcal"
@@ -2582,8 +2582,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_CDShdG", "02_DosCpt", "03_Epm", "04_ESVlv", "05_InjVlv"]
-packages = ["CDShdG", "DosCpt", "Epm", "ESVlv", "InjVlv"]
+planned = ["01_NeoCDShdG", "02_NeoDosCpt", "03_NeoEpm", "04_NeoESVlv", "05_NeoInjVlv"]
+packages = ["NeoCDShdG", "NeoDosCpt", "NeoEpm", "NeoESVlv", "NeoInjVlv"]
 
 [[topic]]
 id = "atlas-communication-stack"
@@ -2594,8 +2594,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_CanStack", "02_ComCo", "03_ComDia", "04_ComEOL", "05_ComPtc", "06_ComServices", "07_ComVeh", "08_FrStack", "09_LinStack", "10_SentStack"]
-packages = ["CanStack", "ComCo", "ComDia", "ComEOL", "ComPtc", "ComServices", "ComVeh", "FrStack", "LinStack", "SentStack"]
+planned = ["01_NeoCanStack", "02_NeoComCo", "03_NeoComDia", "04_NeoComEOL", "05_NeoComPtc", "06_NeoComServices", "07_NeoComVeh", "08_NeoFrStack", "09_NeoLinStack", "10_NeoSentStack"]
+packages = ["NeoCanStack", "NeoComCo", "NeoComDia", "NeoComEOL", "NeoComPtc", "NeoComServices", "NeoComVeh", "NeoFrStack", "NeoLinStack", "NeoSentStack"]
 
 [[topic]]
 id = "atlas-infrastructure"
@@ -2606,8 +2606,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_BootCtrl", "02_BswLib", "03_CalSup", "04_CB", "05_CUCEL", "06_PartnMgr", "07_SecuMgr", "08_SftyHw"]
-packages = ["BootCtrl", "BswLib", "CalSup", "CB", "CUCEL", "PartnMgr", "SecuMgr", "SftyHw"]
+planned = ["01_NeoBootCtrl", "02_NeoBswLib", "03_NeoCalSup", "04_NeoCB", "05_NeoCel", "06_NeoPartnMgr", "07_NeoSecuMgr", "08_NeoSftyHw"]
+packages = ["NeoBootCtrl", "NeoBswLib", "NeoCalSup", "NeoCB", "NeoCel", "NeoPartnMgr", "NeoSecuMgr", "NeoSftyHw"]
 
 [[topic]]
 id = "atlas-io-services"
@@ -2618,8 +2618,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_DEDia", "02_IoExtDev", "03_IoSrv"]
-packages = ["DEDia", "IoExtDev", "IoSrv"]
+planned = ["01_NeoDEDia", "02_NeoIoExtDev", "03_NeoIoSrv"]
+packages = ["NeoDEDia", "NeoIoExtDev", "NeoIoSrv"]
 
 [[topic]]
 id = "atlas-memory-stack"
@@ -2642,8 +2642,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_BSMM", "02_DiaApl", "03_DiaBas", "04_DiaSrv", "05_DSMApl", "06_DSMBas", "07_EbOs", "08_ESM", "09_SigQly", "10_SysA", "11_SysB", "12_WdgS", "13_WdgSApl"]
-packages = ["BSMM", "DiaApl", "DiaBas", "DiaSrv", "DSMApl", "DSMBas", "EbOs", "ESM", "SigQly", "SysA", "SysB", "WdgS", "WdgSApl"]
+planned = ["01_NeoBSMM", "02_NeoDiaApl", "03_NeoDiaBas", "04_NeoDiaSrv", "05_NeoDSMApl", "06_NeoDSMBas", "07_NeoOs", "08_NeoESM", "09_NeoSigQly", "10_NeoSysA", "11_NeoSysB", "12_NeoWdgS", "13_NeoWdgSApl"]
+packages = ["NeoBSMM", "NeoDiaApl", "NeoDiaBas", "NeoDiaSrv", "NeoDSMApl", "NeoDSMBas", "NeoOs", "NeoESM", "NeoSigQly", "NeoSysA", "NeoSysB", "NeoWdgS", "NeoWdgSApl"]
 
 [[topic]]
 id = "atlas-rte"
@@ -2666,8 +2666,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_E2EServices", "02_SecServices", "03_SrvLibs", "04_SrvPT"]
-packages = ["E2EServices", "SecServices", "SrvLibs", "SrvPT"]
+planned = ["01_NeoE2EServices", "02_NeoSecServices", "03_NeoSrvLibs", "04_NeoSrvPT"]
+packages = ["NeoE2EServices", "NeoSecServices", "NeoSrvLibs", "NeoSrvPT"]
 
 [[topic]]
 id = "atlas-software-and-tool-configuration"
@@ -2678,8 +2678,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_CdGen", "02_CEL", "03_CELLCY", "04_CELPrj", "05_Conf", "06_GConf", "07_MEDC", "08_MLLib", "09_TOOLCONF"]
-packages = ["CdGen", "CEL", "CELLCY", "CELPrj", "Conf", "GConf", "MEDC", "MLLib", "TOOLCONF"]
+planned = ["01_NeoCdGen", "02_NeoCEL", "03_NeoCELLCY", "04_NeoCELPrj", "05_NeoConf", "06_NeoGConf", "07_NeoPrjFrame", "08_NeoMLLib", "09_NeoTOOLCONF"]
+packages = ["NeoCdGen", "NeoCEL", "NeoCELLCY", "NeoCELPrj", "NeoConf", "NeoGConf", "NeoPrjFrame", "NeoMLLib", "NeoTOOLCONF"]
 
 [[topic]]
 id = "atlas-customer-shared-software"
@@ -2690,8 +2690,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_SwSACust", "02_SwSACust_Secu", "03_SwSComVeh_Cust", "04_SwSEBCust", "05_SwSITKCust", "06_SwSVectorCust", "07_SwSCust", "08_SwSCust_SIL", "09_CmbEstCust", "10_DevExlCust"]
-packages = ["SwSACust", "SwSACust_Secu", "SwSComVeh_Cust", "SwSEBCust", "SwSITKCust", "SwSVectorCust", "SwSCust", "SwSCust_SIL", "CmbEstCust", "DevExlCust"]
+planned = ["01_NeoSwSACust", "02_NeoSwSACust_Secu", "03_NeoSwSComVeh_Cust", "04_NeoSwSEBCust", "05_NeoSwSITKCust", "06_NeoSwSVectorCust", "07_NeoSwSCust", "08_NeoSwSCust_SIL", "09_NeoCmbEstCust", "10_NeoDevExlCust"]
+packages = ["NeoSwSACust", "NeoSwSACust_Secu", "NeoSwSComVeh_Cust", "NeoSwSEBCust", "NeoSwSITKCust", "NeoSwSVectorCust", "NeoSwSCust", "NeoSwSCust_SIL", "NeoCmbEstCust", "NeoDevExlCust"]
 
 [[topic]]
 id = "atlas-simulation-support"
@@ -2702,8 +2702,8 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["01_SIL_Tools", "02_VecuSup", "03_vBSW"]
-packages = ["SIL_Tools", "VecuSup", "vBSW"]
+planned = ["01_NeoSIL_Tools", "02_NeoVecuSup", "03_NeoVBsw"]
+packages = ["NeoSIL_Tools", "NeoVecuSup", "NeoVBsw"]
 
 [[topic]]
 id = "atlas-workspace-folders"

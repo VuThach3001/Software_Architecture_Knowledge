@@ -2,15 +2,15 @@
 id: ar-methodology-and-templates-n-05-bsw-module-description-template
 title: BSW module description template
 kind: concept
-packages: [CanStack, ComServices, BswLib]
+packages: [NeoCanStack, NeoComServices, NeoBswLib]
 sources:
   spec:
     - { release: R19-11, document: TPS_BSWModuleDescriptionTemplate, section: "3.2, 3.3, 3.4, 4, 5.1, 5.4, 6.2, 6.5, 6.7, 7.1, 7.2, 8.9" }
     - { release: R19-11, document: TR_Methodology, section: "2.6, 2.7.3" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_BSWMD.arxml" }
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EOC.arxml" }
-    - { package: BswLib, path: "BswLib/rba_Main/rba_Main_BSWMD.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_BSWMD.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EOC.arxml" }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_Main/neo_Main_BSWMD.arxml" }
 status: reviewed
 ---
 
@@ -128,16 +128,16 @@ and 80 implementations, with 1,327 module entries, 272 called and 38 schedulable
 9 timing events and 8 interrupt entities. The implementations state their AUTOSAR base:
 50 say 4.2.2, 12 say 4.5.0 (that is R19-11), 16 other 4.x releases from 4.0.2 to 4.3.0,
 and two give none. 27 BSWMDs
-refer to a vendor-specific module definition, for example `BswLib/rba_Main/rba_Main_BSWMD.arxml`.
+refer to a vendor-specific module definition, for example `NeoBswLib/neo_Main/neo_Main_BSWMD.arxml`.
 
-- `CanStack/CanIf/CanIf_BSWMD.arxml` — 39 module entries but no implementation part.
+- `NeoCanStack/CanIf/CanIf_BSWMD.arxml` — 39 module entries but no implementation part.
   The template beside it (`CanIf_BSWMD_Create.ext`) is executed by the code generator
   during the build (the BSW generation log names `templates::BSWMD::CanIf_BSWMD_Create`)
-  and writes `_out/CanIf_Cfg_BSWMD.arxml` with the `BswImplementation`
-  (`arReleaseVersion` 4.5.0); `_out` holds 93 such `*_Cfg_BSWMD.arxml` files.
-- `CanStack/CanIf/CanIf_EOC.arxml` — a small BSW module timing with one execution-order
+  and writes `_neoout/CanIf_Cfg_BSWMD.arxml` with the `BswImplementation`
+  (`arReleaseVersion` 4.5.0); `_neoout` holds 93 such `*_Cfg_BSWMD.arxml` files.
+- `NeoCanStack/CanIf/CanIf_EOC.arxml` — a small BSW module timing with one execution-order
   constraint for CanIf's entities.
-- Build action manifests (`*.bamf`, `*_BAMF.arxml`) drive the configuration framework:
+- Build action manifests (`*.neobam`, `*_NEOBAM.arxml`) drive the configuration framework:
   [Build action manifests](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/03_build_action_manifests.md),
   and module metadata in
   [Templates and module metadata](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/04_Description-Formats/01_learning/07_templates_and_module_metadata.md).

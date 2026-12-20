@@ -46,8 +46,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 05 | Transport protocol ISO 15765 | `01_learning/05_transport_protocol_iso_15765.md` | planned |
 
 ## In the Reference Package
-- `CanStack` (`rba_Can` for the M_CAN controller, CanIf, CanSM, CanNm, CanTrcv), `ComPtc` (CanTp), `ComServices` (Com, PduR, Nm).
-- Package pages: [CanStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [ComPtc](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [ComServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
+- `NeoCanStack` (`neo_Can` for the M_CAN controller, CanIf, CanSM, CanNm, CanTrcv), `NeoComPtc` (CanTp), `NeoComServices` (Com, PduR, Nm).
+- Package pages: [NeoCanStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoComPtc](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoComServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

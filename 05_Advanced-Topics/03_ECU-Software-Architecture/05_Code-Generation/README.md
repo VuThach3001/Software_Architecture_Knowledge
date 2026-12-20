@@ -22,7 +22,7 @@ Everything generated before compilation: RTE configuration and code, memory-map 
 - OS generation in post-processing (reads the RTE's IOC needs, fills the IOC symbols into a copy of the MC-support data, kernel linked from a library)
 - Trace instrumentation (empty VFB hooks; generated configuration of the timing tracer)
 - Data code from parameter/variable descriptions (`_merged_dat.c`, `<unit>_dat.h`, pointer tables for calibration)
-- Message headers and message copies (`*_msg.h`, `mcop_copy.c`)
+- Message headers and message copies (`*_msg.h`, `neomsgcp_copy.c`)
 - Model-generated application code (delivered as source; sidecar data and configuration files)
 
 ## Map
@@ -57,11 +57,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | 08 | [Model-generated application code: generated before the build, compiled like hand code](01_learning/08_model_generated_application_code.md) · [practice](04_practice/08_model_generated_application_code.toml) | `01_learning/08_model_generated_application_code.md` | reviewed |
 
 ## In the Reference Package
-- Order of the generators: `rtegen.conf.rteconfgen` (4 min) → `rtegen.codegen.rtegen` (RTA-RTE, 49 s) → `rtegen.codegen.armemmap` (1.5 min) → data stage (about 38 min) → `corepost.rtaos` (1.4 min) → `corepost.swtrace` (4 s) → `build.compile`.
-- RTE: 99 C files (`Rte.c`, `Rte_Lib.c`, 97 task bodies) and 2,685 headers in `_gen/swb/filegroup/{src_files,includes}/rtegen`; description outputs in `_gen/swb/module/rtegen`.
-- MemMap: 269 headers in `includes/armemmap` and 1,072 in `includes/rteconfgen`; only 69 BSW headers name a non-default section.
-- Data and messages: `_merged_dat.c` (22 MB), 1,775 `*_dat.h` in `includes/data`, 368 `*_msg.h` in `includes/mcop`, `mcop_copy.c` called from the task bodies.
-- Compile: 6,574 C units in two compile groups, 104 of them from `_gen/swb`; include order `project`, `corecfg`, `rtegen`, `data`, `mcop`, `corepost`, `armemmap`, `rteconfgen`, `swtrace`. The kernel sources in `src_files/corepost` are in neither compile list; the kernel is linked from `_reduced_rtaos.a`, a copy of `RTAOS.a` without eight objects.
+- Order of the generators: `rtegen.conf.neortecfggen` (4 min) → `rtegen.codegen.rtegen` (RTA-RTE, 49 s) → `rtegen.codegen.armemmap` (1.5 min) → data stage (about 38 min) → `corepost.rtaos` (1.4 min) → `corepost.swtrace` (4 s) → `build.compile`.
+- RTE: 99 C files (`Rte.c`, `Rte_Lib.c`, 97 task bodies) and 2,685 headers in `_neogen/neobuild/filegroup/{src_files,includes}/rtegen`; description outputs in `_neogen/neobuild/module/rtegen`.
+- MemMap: 269 headers in `includes/armemmap` and 1,072 in `includes/neortecfggen`; only 69 BSW headers name a non-default section.
+- Data and messages: `_merged_dat.c` (22 MB), 1,775 `*_dat.h` in `includes/data`, 368 `*_msg.h` in `includes/neomsgcp`, `neomsgcp_copy.c` called from the task bodies.
+- Compile: 6,574 C units in two compile groups, 104 of them from `_neogen/neobuild`; include order `project`, `corecfg`, `rtegen`, `data`, `neomsgcp`, `corepost`, `armemmap`, `neortecfggen`, `swtrace`. The kernel sources in `src_files/corepost` are in neither compile list; the kernel is linked from `_reduced_rtaos.a`, a copy of `RTAOS.a` without eight objects.
 - Model code: 744 ASCET and 148 Simulink files in the compile list, all generated before the build.
 
 ## Practice

@@ -2,14 +2,14 @@
 id: ecu-architecture-overview-n-03-layer-map-of-all-packages
 title: Layer map of all packages
 kind: concept
-packages: [Mcal, IoSrv, AirSnsr, DELib, Epm, InjVlv, CanStack, Mem, EbOs, Rte, CUCEL, SrvLibs, Conf]
+packages: [Mcal, NeoIoSrv, NeoAirSnsr, NeoDELib, NeoEpm, NeoInjVlv, NeoCanStack, Mem, NeoOs, Rte, NeoCel, NeoSrvLibs, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Architecture - Overview of Software Layers; Content of Software Layers - Sensor/Actuator Software Components; Interfaces - General Rules" }
   code:
     - { package: Mcal, path: "Mcal" }
-    - { package: IoSrv, path: "IoSrv" }
-    - { package: AirSnsr, path: "AirSnsr" }
+    - { package: NeoIoSrv, path: "NeoIoSrv" }
+    - { package: NeoAirSnsr, path: "NeoAirSnsr" }
 status: reviewed
 ---
 
@@ -77,7 +77,7 @@ flowchart TB
     S1["11 Communication Stack: 10"]:::svc
     S2["12 Infrastructure: 8"]:::svc
     S3["14 Memory Stack: Mem"]:::svc
-    S4["15 System Services: 13, incl. EbOs"]:::os
+    S4["15 System Services: 13, incl. NeoOs"]:::os
   end
   E1["13 IO Services: 3"]:::ecua
   M1["09 MCAL: Mcal"]:::mcal
@@ -119,11 +119,11 @@ What stands out:
   `Spi`, `Wdg` and about 20 vendor modules (timer module, DMA, MPU, register access). All
   microcontroller-dependent code is in one place, which makes a target change a
   one-package question (to verify in [11 Basic Software / MCAL](../../11_Basic-Software/10_MCAL/)).
-- **Complex drivers for engine timing.** Crank and cam processing (`Epm`) and injector
-  power stages (`InjVlv`) have timing needs no standard driver covers — exactly the case
+- **Complex drivers for engine timing.** Crank and cam processing (`NeoEpm`) and injector
+  power stages (`NeoInjVlv`) have timing needs no standard driver covers — exactly the case
   AUTOSAR gives for complex drivers.
 - **Infrastructure is a mixed bag.** Cluster 12 holds base types and compiler abstraction
-  (`CUCEL`), boot control, calibration support, security and hardware safety. We file it
+  (`NeoCel`), boot control, calibration support, security and hardware safety. We file it
   under services; several of its packages cut across layers.
 
 ##### Outside the layer stack
@@ -141,10 +141,10 @@ flowchart LR
 ```
 *Four clusters are not layers at all: they configure, extend, simulate or result from the layered software.*
 
-Configuration (`Conf`, `GConf`, `TOOLCONF`, the element libraries, `CdGen`) is data and
+Configuration (`NeoConf`, `NeoGConf`, `NeoTOOLCONF`, the element libraries, `NeoCdGen`) is data and
 tooling for the build. Customer-shared software is delivered by the vehicle maker and
 plugged into the stack (its names are masked here). Simulation support turns the software
-into a virtual ECU. The workspace folders (`_out`, `_gen`, `_bin`, …) are listed as pseudo
+into a virtual ECU. The workspace folders (`_neoout`, `_neogen`, `_bin`, …) are listed as pseudo
 packages so that every folder at the root has an atlas page.
 
 <details><summary>All 21 clusters with layer and atlas page</summary>
@@ -180,13 +180,13 @@ Place three packages by asking three questions: *does it touch hardware register
 *does it model or control a physical quantity of the engine?*, *does another module
 call it as a service?*
 
-1. `IoSrv` — no registers (it calls `Mcal`), no engine physics, offers IO signals and
+1. `NeoIoSrv` — no registers (it calls `Mcal`), no engine physics, offers IO signals and
    IO diagnosis to device encapsulation: **ECU abstraction** (its AUTOSAR module is
    `IoHwAb`).
-2. `AirSnsr` — no registers, turns voltages from `IoSrv` into pressures and
-   temperatures, used by `AirMod`: **device encapsulation**, the sensor/actuator
+2. `NeoAirSnsr` — no registers, turns voltages from `NeoIoSrv` into pressures and
+   temperatures, used by `NeoAirMod`: **device encapsulation**, the sensor/actuator
    component of AUTOSAR.
-3. `Epm` — reads crank and cam edges through timer hardware with tight timing and
+3. `NeoEpm` — reads crank and cam edges through timer hardware with tight timing and
    offers engine position to the application: **complex driver**.
 
 The same three questions place almost every package; the exceptions are the
@@ -196,9 +196,9 @@ infrastructure packages of cluster 12, which you place module by module.
 | Concept | AUTOSAR Classic | Reference package | A typical bare-metal project |
 |---|---|---|---|
 | Hardware access | MCAL only | `Mcal` package | HAL from the chip vendor |
-| Board independence | ECU abstraction | `IoSrv`, `IoExtDev` | Board support package |
+| Board independence | ECU abstraction | `NeoIoSrv`, `NeoIoExtDev` | Board support package |
 | Sensor physics | Sensor/actuator SWCs | Device-encapsulation cluster | Mixed into the application |
-| Special timing | Complex drivers | `Epm`, `InjVlv`, `DosCpt` | Interrupt handlers in the application |
+| Special timing | Complex drivers | `NeoEpm`, `NeoInjVlv`, `NeoDosCpt` | Interrupt handlers in the application |
 
 **Related**
 - General: [Layered Architecture](../../../../02_Software/19_AUTOSAR/01_Layered-Architecture/), [IO Hardware Abstraction and CDD](../../../../02_Software/19_AUTOSAR/12_IO-Hardware-Abstraction-and-CDD/), [MCAL](../../../../02_Software/19_AUTOSAR/11_MCAL/)
