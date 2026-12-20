@@ -42,7 +42,6 @@ prompt = "How many trusted functions does the reference package's generated Os_C
 answer = 13
 answer_unit = "trusted functions"
 abs_tolerance = 0
-source = { code = "_gen/swb/filegroup/includes/corepost/Os_Cfg.h" }
 
 [[item]]
 id = "rtaos-q-0045"

@@ -42,7 +42,6 @@ prompt = "How many kernel C files does the OS tool write to `_gen/swb/filegroup/
 answer = 102
 answer_unit = "files"
 abs_tolerance = 0
-source = { code = "_gen/swb/filegroup/src_files/corepost" }
 
 [[item]]
 id = "rtaos-q-0021"
