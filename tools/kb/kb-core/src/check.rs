@@ -950,10 +950,11 @@ fn check_files(repo: &Repo, report: &mut Report) {
         .collect();
     for path in repo::committed_files(&repo.root) {
         let Some(raw) = repo::read_if_text(&repo.root, &path) else { continue };
-        for word in &forbidden {
-            for line in text::name_lines(&raw, word) {
-                report.error(&path, format!("line {line}: contains {}, a word listed in privacy.toml or KB_PRIVACY_NAMES", redacted(word)));
-            }
+        for (word, line) in text::names_in_lines(&raw, &forbidden) {
+            report.error(
+                &path,
+                format!("line {line}: contains {}, a word listed in privacy.toml or KB_PRIVACY_NAMES", redacted(forbidden[word])),
+            );
         }
         for (line, what) in text::secrets(&raw) {
             report.error(&path, format!("line {line}: looks like {what}; secrets never go into the repository"));
