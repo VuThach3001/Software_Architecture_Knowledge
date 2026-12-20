@@ -65,7 +65,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "The two phases of the reference package build"
-back = "1. BSW configuration process (definitions + values + build-action manifests → configuration code in `_out`, forwarded values in `_fwd`). 2. Software build (RTE, data, OS, compile, link, post-build → `_gen/swb`, `_bin/swb`)."
+back = "1. BSW configuration process (definitions + values + build-action manifests → configuration code in `_out`; a record of the forwarded values in `_fwd`, which phase 2 does not read). 2. Software build (RTE, data, OS, compile, link, post-build → `_gen/swb`, `_bin/swb`)."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0007"

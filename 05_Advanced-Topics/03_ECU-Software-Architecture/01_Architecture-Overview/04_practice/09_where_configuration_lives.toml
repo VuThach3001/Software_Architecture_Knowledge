@@ -81,13 +81,14 @@ status = "draft"
 part = 2
 prompt = "Explain the roles of `_fwd` and `_out` and why you never edit either."
 model_answer = """
-During the configuration process each module's generator reads the project values; some generators compute values for
-other modules and write them to _fwd (forwarded values), which later generators read. All generated configuration code,
+During the configuration process each module's generator reads the project values; forwarders compute values for
+other modules and write them into those modules' configuration inside the framework; at the end, a record of all
+forwarded values is written to _fwd, which no later step reads. All generated configuration code,
 generated descriptions and reports go to _out. Both folders are rewritten on every run from their inputs (Conf, GConf,
 package definitions and presets), so edits there are lost; the input must be changed instead.
 """
 rubric = [
-  "_fwd carries values between module generators",
+  "_fwd holds a record of the forwarded values (plus the converted schedule), not a hand-off",
   "_out holds generated code, descriptions and reports",
   "Both are regenerated on every run",
   "Change the inputs in Conf, GConf or packages",
