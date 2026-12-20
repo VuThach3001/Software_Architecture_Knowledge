@@ -1,0 +1,98 @@
+note = "ar-mode-management-n-03-communication-manager"
+
+[[item]]
+id = "ar-mode-management-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "User A requests FULL and user B requests NO communication on the same channel. What is the channel's target mode?"
+options = ["NO_COMMUNICATION", "SILENT_COMMUNICATION", "FULL_COMMUNICATION", "The mode of the last caller"]
+answer = 2
+explanation = "SWS_ComM_00686, highest wins: one FULL request is enough; requests are not queued, but different users are combined."
+source = { spec = "R19-11:SWS_COMManager", section = "7" }
+
+[[item]]
+id = "ar-mode-management-q-0020"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In which sub-state does a ComM channel read its `CommunicationAllowed` flag?"
+options = ["NO_COM, no pending request", "NO_COM, request pending", "FULL_COM, network requested", "FULL_COM, ready sleep"]
+answer = 1
+explanation = "SWS_ComM_00895/00896: only in COMM_NO_COM_REQUEST_PENDING; when the flag is TRUE the channel enters FULL_COMMUNICATION."
+source = { spec = "R19-11:SWS_COMManager", section = "7.2.2" }
+
+[[item]]
+id = "ar-mode-management-q-0021"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which NM variant lets the ECU keep the bus awake and synchronises the shutdown with AUTOSAR NM?"
+options = ["PASSIVE", "LIGHT", "FULL", "LINSLAVE"]
+answer = 2
+explanation = "SWS_COMManager 7.5, table 3: FULL may keep the bus awake; PASSIVE also uses NM but may not keep it awake; LIGHT uses a timeout."
+source = { spec = "R19-11:SWS_COMManager", section = "7.5" }
+
+[[item]]
+id = "ar-mode-management-q-0022"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three ComM modes: transmit, receive, and who may request them"
+back = "FULL: Tx on, Rx on, user may request. SILENT: Tx off, Rx on, only for NM shutdown synchronisation, not requestable. NO: Tx off, Rx off, user may request (SWS_ComM_00151, 00868)."
+
+[[item]]
+id = "ar-mode-management-q-0023"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Wake-up inhibition versus limit to NO communication"
+back = "Wake-up inhibition: FULL requests are ignored while the channel is in NO or SILENT, so a faulty local source cannot wake the network; passive wakeups still work. Limit to NO: an actively requested channel is forced to ready sleep and new FULL requests are ignored. Both pause during active diagnostics."
+
+[[item]]
+id = "ar-mode-management-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does FULL_COMMUNICATION have a 'ready sleep' sub-state and why does SILENT exist?"
+back = "So that a channel can stop requesting the network but keep communicating until the whole cluster agrees via NM; SILENT (Rx only) is the short step before bus-sleep. Otherwise other nodes would log missing-message errors when one ECU suddenly stops sending."
+
+[[item]]
+id = "ar-mode-management-q-0025"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Trace one CAN channel (NM variant FULL) from a single user's FULL request to bus sleep after the user releases it. Name the states and the main calls."
+model_answer = """
+NO_COM (no pending) → request → NO_COM (request pending); CommunicationAllowed is TRUE →
+FULL_COM (network requested): CanSM_RequestComMode(FULL), Nm_NetworkRequest. The user requests
+NO → FULL_COM (ready sleep): Nm_NetworkRelease, the ECU still communicates. When the cluster
+agrees, NM indicates prepare bus-sleep → SILENT_COM (Rx only, CanSM asked for SILENT), then
+bus-sleep → NO_COM, CanSM asked for NO.
+"""
+rubric = [
+  "Request pending and CommunicationAllowed gate",
+  "Network requested with Nm_NetworkRequest",
+  "Ready sleep with Nm_NetworkRelease",
+  "SILENT on prepare bus-sleep, NO on bus-sleep",
+]
+
+[[item]]
+id = "ar-mode-management-q-0026"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many ComM channels does the reference package configure?"
+answer = 3
+answer_unit = "channels"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-mode-management-q-0027"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In the reference package, who sets `ComM_CommunicationAllowed` to TRUE?"
+options = ["A BswM action list", "The EcuM after StartOS", "An NM application init process", "`ComM_Init` itself"]
+answer = 2
+explanation = "`NmAppl_Std_Proc_Ini` in `_out/nmappl_std_comm_lcfg.c` sets it TRUE for all channels; the BswM has no ComM actions."

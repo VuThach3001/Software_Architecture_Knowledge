@@ -1,0 +1,97 @@
+note = "ar-mode-management-n-04-startup-and-shutdown-sequence"
+
+[[item]]
+id = "ar-mode-management-q-0028"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`StartOS` never returns. How does the EcuM get control back to run StartPostOS?"
+options = ["The OS calls `EcuM_StartupTwo` from its idle loop", "An autostart task calls `EcuM_StartupTwo` first", "The BswM main function calls it", "`EcuM_MainFunction` polls the OS state"]
+answer = 1
+explanation = "SWS_ECUStateManager 7.3: the integrator implements an automatically started OS task that calls EcuM_StartupTwo as its first action."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3" }
+
+[[item]]
+id = "ar-mode-management-q-0029"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which sequence is StartPostOS in the standard?"
+options = ["BswM_Init, SchM_Init, SchM_Start, Rte_Start", "SchM_Start, BswM_Init, SchM_Init, SchM_StartTiming", "SchM_Init, BswM_Init, NvM_ReadAll, Rte_Start", "BswM_Init, SchM_Start, SchM_StartTiming, Com_Init"]
+answer = 1
+explanation = "SWS_ECUStateManager 7.3.3, table 2: start the BSW scheduler, initialise the BswM, initialise the scheduler, start scheduler timing."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.3" }
+
+[[item]]
+id = "ar-mode-management-q-0030"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In OffPreOS the EcuM finds pending wakeup events. What does it do?"
+options = ["Aborts the shutdown and returns to UP", "Sets the target to RESET, then calls ShutdownOS", "Switches to the SLEEP phase", "Ignores them; they are lost"]
+answer = 1
+explanation = "SWS_ECUStateManager 7.4.1 and SWS_EcuM_02756: the shutdown is completed with target RESET so the ECU restarts immediately."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "7.4.1" }
+
+[[item]]
+id = "ar-mode-management-q-0031"
+type = "card"
+status = "draft"
+part = 1
+prompt = "StartPreOS in order"
+back = "Interrupt priorities (callout) → init block 0 (no post-build data, DET first) → determine post-build configuration and check it → init block I → reset reason mapped to a wakeup source → default shutdown target → loop detection (optional) → StartOS (7.3.2)."
+
+[[item]]
+id = "ar-mode-management-q-0032"
+type = "card"
+status = "draft"
+part = 1
+prompt = "OffPreOS and OffPostOS"
+back = "OffPreOS (OS running): EcuM_OnGoOffOne, BswM_Deinit, SchM_Deinit, check pending wakeups (→ RESET), ShutdownOS. OffPostOS (from the shutdown hook via EcuM_Shutdown): EcuM_OnGoOffTwo, then EcuM_AL_Reset or EcuM_AL_SwitchOff."
+
+[[item]]
+id = "ar-mode-management-q-0033"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why should StartPreOS be short, and which interrupts may it use?"
+back = "No OS services exist yet, and every extra driver delays the start of mode management; drivers belong in UP where possible. Only category I interrupts (no OS) may be used (7.3.2)."
+
+[[item]]
+id = "ar-mode-management-q-0034"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Describe the UP-phase start-up the standard expects: who initialises the remaining BSW, in which order, and why NvM comes first."
+model_answer = """
+After StartPostOS the BswM drives the rest, through EcuMDriverInitListBswM or its own rules.
+First the memory drivers and NvM are initialised and NvM_ReadAll is started. When NvM reports
+that ReadAll is done, a second rule initialises Com, Dem, FiM, the communication stacks, Dcm
+and ComM, and then starts the RTE. NvM comes first because these modules and the SW-Cs need
+their non-volatile data, and ComM expects NvM to be ready at init.
+"""
+rubric = [
+  "BswM rules or the BswM init list drive the UP start-up",
+  "NvM_Init and NvM_ReadAll first",
+  "Com, Dem, FiM, comm stacks after ReadAll finishes",
+  "RTE started last",
+  "Reason: modules need NV data",
+]
+
+[[item]]
+id = "ar-mode-management-q-0035"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where does the reference package call `NvM_WriteAll` at shutdown?"
+options = ["In a BswM action list", "In `EcuM_OnGoOffTwo`", "In the OS `ShutdownHook`", "In `EcuM_OnGoOffOne`"]
+answer = 1
+explanation = "`_out/EcuM_Cfg_Shutdown.c` contains the EcuM_OnGoOffTwo list with NvM_WriteAll; the standard places it in UP under BswM control."
+
+[[item]]
+id = "ar-mode-management-q-0036"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three ways the reference package's start-up differs from the standard"
+back = "NvM_ReadAll and the comm stacks run pre-OS in the EcuM list; EcuM_StartupTwo calls only BswM_Init and SchM_Init (no SchM_Start / StartTiming); Rte_Start is an init-task process, not a BswM action."

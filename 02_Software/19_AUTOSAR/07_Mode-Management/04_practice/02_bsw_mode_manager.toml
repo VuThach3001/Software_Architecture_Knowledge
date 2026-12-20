@@ -1,0 +1,100 @@
+note = "ar-mode-management-n-02-bsw-mode-manager"
+
+[[item]]
+id = "ar-mode-management-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A request port is configured `BSWM_IMMEDIATE`. When are the rules that use it evaluated?"
+options = ["In the next BswM main function", "In the caller's context, at once", "In the RTE task after a mode switch", "Only after `BswM_Init` returns"]
+answer = 1
+explanation = "SWS_BSWModeManager 7.1.3.1: immediate requests are processed in the context of the caller; only the rules using that condition are evaluated (SWS_BswM_00059)."
+source = { spec = "R19-11:SWS_BSWModeManager", section = "7.1.3.1" }
+
+[[item]]
+id = "ar-mode-management-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A rule's true action list is configured as *triggered*. When does it run?"
+options = ["Every time the rule is true", "Only when the rule changes to true", "Once per BswM main function", "Only on the first evaluation"]
+answer = 1
+explanation = "SWS_BswM_00011: a triggered true list runs only when the result changes from false to true; a conditional list runs every time (SWS_BswM_00115)."
+source = { spec = "R19-11:SWS_BSWModeManager", section = "7.2.3" }
+
+[[item]]
+id = "ar-mode-management-q-0012"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which input is a BswM rule *not* allowed to use in its logical expression?"
+options = ["A mode indication of a bus state manager", "An event request port in SET state", "The result of another rule", "A BswM timer in EXPIRED mode"]
+answer = 2
+explanation = "SWS_BswM_00117 forbids using results of previous rule evaluations as inputs; rules are nested by putting them into action lists instead."
+source = { spec = "R19-11:SWS_BSWModeManager", section = "7.1.3" }
+
+[[item]]
+id = "ar-mode-management-q-0013"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "How many hierarchic levels may cascaded BswM action lists have at most?"
+answer = 7
+answer_unit = "levels"
+abs_tolerance = 0
+source = { spec = "R19-11:SWS_BSWModeManager", section = "7.2.2" }
+
+[[item]]
+id = "ar-mode-management-q-0014"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Mode request, mode indication, mode switch"
+back = "Request: a user asks a mode manager for a mode (no guarantee). Indication: a BSW module reports its current state to the BswM. Switch: the mode manager announces a transition to all mode users. The BswM treats requests and indications the same way."
+
+[[item]]
+id = "ar-mode-management-q-0015"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What may an item of a BswM action list be?"
+back = "A concrete action (predefined or a user callout), a reference to another action list, or a rule that is evaluated in place. Items run in increasing index order."
+
+[[item]]
+id = "ar-mode-management-q-0016"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What happens to a rule after `BswM_Init` if one of its request ports has no initial value?"
+back = "The condition is undefined, and the rule is not arbitrated until that port receives its first request (SWS_BswM_00064, 00241)."
+
+[[item]]
+id = "ar-mode-management-q-0017"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Compare immediate and deferred BswM request processing: where the rules run, which rules run, latency, and the main risk."
+model_answer = """
+Immediate: the rules that use the changed condition are evaluated at once in the caller's
+context and their action lists run before the call returns; latency is minimal, but the
+actions may run in an interrupt or in a foreign task. Deferred: the request is only stored;
+all rules with a deferred condition are evaluated in the next BswM main function, which adds
+up to one period of latency but keeps execution in the BswM's own task. Requests arriving
+while the BswM is busy are postponed.
+"""
+rubric = [
+  "Immediate runs in the caller's context",
+  "Deferred runs in BswM_MainFunction",
+  "Latency difference of up to one period",
+  "Risk of running actions in an ISR for immediate",
+]
+
+[[item]]
+id = "ar-mode-management-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which kind of action does the reference package's BswM configure most often?"
+options = ["EcuM shutdown target", "I-PDU group switch", "RTE start and stop", "ComM allow communication"]
+answer = 1
+explanation = "`_out/BswM_Cfg_AC.h`: 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch and 9 user callouts; EcuM, RTE and ComM actions are all 0."
