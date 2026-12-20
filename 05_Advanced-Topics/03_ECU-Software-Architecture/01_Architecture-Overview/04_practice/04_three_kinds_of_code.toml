@@ -54,7 +54,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Code generated inside the software build, by stage"
-back = "rtegen: RTE task files, `Rte.c`, about 2,700 RTE and MemMap headers · data: `_dat.h` constants and merged calibration data · mcop: `_msg.h` message declarations · corepost: OS kernel."
+back = "rtegen: RTE task files, `Rte.c`, about 2,700 RTE headers and 269 MemMap headers · data: `_dat.h` constants, merged calibration data and the `_msg.h` message declarations (folder `includes/mcop`) · corepost: OS kernel sources (not compiled; the link uses a prebuilt kernel archive)."
 
 [[item]]
 id = "ecu-architecture-overview-q-0033"

@@ -5,7 +5,7 @@ kind: concept
 packages: [root_files, AirMod, Mem, BSMM, generated_intermediates]
 sources:
   spec:
-    - { release: R19-11, document: TR_Methodology, section: "3.5.2.9, 3.5.2.10, 3.5.2.16, 3.5.2.19, 3.5.2.21, 3.5.2.22" }
+    - { release: R19-11, document: TR_Methodology, section: "3.5.2.9, 3.5.2.10, 3.5.2.13, 3.5.2.16, 3.5.2.19, 3.5.2.21, 3.5.2.22" }
   code:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: AirMod, path: "AirMod/CrCsV_Mon" }
@@ -93,7 +93,7 @@ counted is to verify).
 | `TDATA-ARA` | 171 | `_SWCD.arxml` | AUTOSAR application component description |
 | `TDATA-ARB` | 125 | `_BSWMD.arxml` | BSW module description |
 | `TDATA-EOC` | 46 | `_EOC.arxml` | Execution-order constraints between events |
-| `CTDATA`, `BTDATA` | 69 | various | Conversion and global definitions, code-syntax data (to verify) |
+| `CTDATA`, `BTDATA` | 69 | various | `CTDATA`: conversion methods, global definitions and axis points of application packages (`afs_vd_compu`, `coeng_glbdef`); `BTDATA`: build-tool data such as code syntaxes, MemMap pragma settings and A2L merger templates |
 
 <details><summary>Configuration and generator classes (about 8,760 artifacts)</summary>
 
@@ -133,7 +133,7 @@ counted is to verify).
 
 ##### How the build uses the classes
 The build reads the component list and collects artifacts by class into file lists under
-`_gen/swb/filegroup/src_lists` (38 lists). `pavast_files.lst`, for example, lists 1,395
+`_gen/swb/filegroup/src_lists` (37 lists). `pavast_files.lst`, for example, lists 1,396
 parameter-and-variable descriptions for the data stage; other lists collect AUTOSAR
 descriptions, A2L parts and OS headers. Sources and headers feed the compile stage;
 configuration classes are used by the configuration process, never compiled directly
@@ -157,8 +157,9 @@ flowchart LR
 From the classes alone you can tell that this is model-generated application code
 (`_ascet_confdata` and a model-check result), that it has calibration data and variables
 (`TDATA`), that it reports faults (`XDIDATA`), and that it has no header of its own: the C file
-includes ASCET service headers and the generated `crcsv_mon_dat.h` and `crcsv_msg.h`
-(where its process prototype is declared is to verify). Compare
+includes ASCET service headers and the generated `crcsv_mon_dat.h` and `crcsv_msg.h`,
+and declares its two processes `CrCsV_Mon_Proc` and `CrCsV_Mon_Proc_Ini` itself; the
+generated `Rte_CrCsV_Mon.h` declares them once more for the task code. Compare
 `NvM`: its `FC-ARB-B` part has `SWSRC`, `SWHDR`, `BAMF`, `CONFPATH`, `JAVAPAC` with `JAVA` and
 `CONFTPL` children, `METAINFO` and `SPEC`; its `FC-ARB-P` part has `CONFDATA`, `CONFPROPS` and
 `CONFRULES` — the module and its configuration definition, delivered as two parts.

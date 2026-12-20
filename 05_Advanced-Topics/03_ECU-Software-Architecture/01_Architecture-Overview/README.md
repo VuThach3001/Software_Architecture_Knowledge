@@ -69,8 +69,8 @@ flowchart TB
 - The component list `ProjectComponents.json` nests project → 141 top-level entries (118 packages of class `BC`) → 142 modules (`MC`) and 223 groups (`GC`) → about 1,300 plain function components (`FC`) plus about 390 BSW modules (`FC-ARB`) and 75 AUTOSAR application parts (`FC-ARA`) → about 24,300 typed artifacts in 119 class codes.
 - On disk the hierarchy is flat: one folder per function component inside the package folder; module and package files sit in 261 `__<Name>` container folders.
 - Package folders hold about 22,700 files: 5,510 C sources, 4,914 headers, 1,203 ARXML, 1,731 Java generator classes. About 650 C files are ASCET-generated and about 170 Simulink Coder-generated; `CdGen` is the runtime of model code.
-- The application is mostly legacy: about 700 `_pavast.xml` descriptions against 23 software-component descriptions; processes are scheduled by `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched` (100 tasks).
-- Configuration: `Conf` (88 package folders, 142 `*_EcucValues.arxml`), `GConf` (about 3,970 system constants), `TOOLCONF`, presets and definitions inside packages; the configuration process writes about 7,250 files to `_out`.
+- The application is mostly legacy: the application clusters hold about 710 `_pavast.xml` descriptions against 23 software-component descriptions; processes are scheduled by `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched` (100 tasks).
+- Configuration: `Conf` (88 folders, 58 of them named after a package; 142 `*_EcucValues.arxml`), `GConf` (about 3,970 system constants), `TOOLCONF`, presets and definitions inside packages; the configuration process writes about 7,250 files to `_out`.
 - Vendor prefixes: about 150 `rba_` module folders, 31 `rbf_` (all in `SftyHw`), one `rbm_` (`BswLib/rbm_RstExtn`).
 
 ## Practice

@@ -101,7 +101,7 @@ exception here (an `#elif` branch of the guard).
 | `Rte_<swc>.h`, `Rte_<swc>_Type.h` | same folder (about 2,350 `Rte_*` headers) | RTE generator |
 | `<x>_MemMap.h` | `…/includes/armemmap` (269) | MemMap generation in `rtegen` |
 | `<fc>_dat.h` | `…/includes/data` (about 1,775) | data stage, from `_pavast.xml` |
-| `<module>_msg.h` | `…/includes/mcop` (368) | message stage |
+| `<module>_msg.h` | `…/includes/mcop` (368) | data stage (`data.data`) |
 
 > [!TIP]
 > Five-second rule: lower-case with `_pub/_inf/_prot/_priv` → legacy application;
@@ -119,7 +119,7 @@ flowchart TB
   C --> PRIV["egrclglp_mon_priv.h (x5)"]
   INF --> SRV["service headers: srvb.h, dsm.h ..."]
   INF --> OWN["egrclglp.h"] --> PUB["egrclglp_mon_pub.h"]
-  INF --> MSG["egrclglp_msg.h (generated, mcop)"]
+  INF --> MSG["egrclglp_msg.h (generated, data.data)"]
   INF --> DAT["egrclglp_mon_dat.h (generated, data)"]
   INF --> PROT["egrclglp_mon_prot.h"]
 ```

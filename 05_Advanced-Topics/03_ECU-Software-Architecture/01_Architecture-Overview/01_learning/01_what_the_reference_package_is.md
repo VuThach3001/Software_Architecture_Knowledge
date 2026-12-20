@@ -93,9 +93,10 @@ after-treatment: there are packages for glow plugs (`GlwSys`), the particulate f
 (`PFlt`), SCR urea dosing (`SCRCtl`, `DosCpt`) and a NOx storage catalyst (`NSC`)
 (diesel inferred from these names). The basic software follows AUTOSAR Classic: an
 AUTOSAR OS (`EbOs`), an RTE (`Rte`), MCAL drivers (`Mcal`), memory, communication,
-diagnostic and mode-management stacks. The microcontroller is multi-core; the per-core
-task files under `_gen/swb/filegroup/src_files/rtegen` suggest six cores (to verify in
-[09 OS and Scheduling](../../09_OS-and-Scheduling/)).
+diagnostic and mode-management stacks. The microcontroller is multi-core: the OS
+configuration `Conf/EbOs/Os/Os_EcucValues.arxml` sets `OsNumberOfCores` to 6, and the
+task files under `_gen/swb/filegroup/src_files/rtegen` carry core numbers 0 to 5 in their
+names (details in [09 OS and Scheduling](../../09_OS-and-Scheduling/)).
 
 ##### Size
 | Measure | Value |
@@ -210,7 +211,7 @@ controllers. Every hop is a different cluster, and each one has its own page in 
 | Basic software | Supplier stack plus `rba_` extensions | A handful of hand-written drivers and services |
 | Application | Legacy processes, some SWCs, model-generated code | A few hand-written components |
 | Configuration | ARXML values, generators, about 7,000 generated files | Header files edited by hand |
-| Build | Two phases, about 77 minutes | One `make` or CMake run |
+| Build | Two phases: configuration about 49 min, software build about 57 min | One `make` or CMake run |
 
 The layering is the same; the difference is scale and how much is generated. An
 open toolchain that wants to rebuild such an ECU is discussed in
