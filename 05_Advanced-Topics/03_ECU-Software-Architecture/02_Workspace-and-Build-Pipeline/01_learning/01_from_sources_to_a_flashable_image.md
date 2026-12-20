@@ -80,7 +80,7 @@ flowchart LR
 | 3 | `data` | Validate parameter/variable descriptions, generate calibration and measurement data code and the A2L parts | 38 min |
 | 4 | `corepost` | Plausibility of fault-management data, **generate the OS kernel** from the OS configuration, insert trace instrumentation | 1.4 min |
 | 5 | `build.compile` | Assemble, compile about 6,600 units, archive libraries | 19 min |
-| 6 | `build.link` | Linker file from the memory layout, link relocatable → reduce variables → link absolute, generate hex | 1.2 min |
+| 6 | `build.link` | Linker file from the memory layout, link relocatable → redirect references to message copies (`gvared`) → link absolute, generate hex | 1.2 min |
 | 7 | `asap2` | Compute addresses, merge and extend the A2L | 2.2 min |
 | 8 | `exectarget` | Patch calibration data into the hex, merge hex files and add checksums, prepare bypass hooks | 7 min |
 | 9 | `writeback` | Copy results to `_bin/swb` | < 1 min |
@@ -123,7 +123,7 @@ gantt
 
 ##### Where things land
 - `_gen/swb/filegroup/src_files/<stage>` and `…/includes/<stage>`: generated sources and
-  headers per stage (`rtegen`, `armemmap`, `rteconfgen`, `mcop`, `data`, `corepost`).
+  headers per generator folder (`rtegen`, `armemmap`, `rteconfgen`, `mcop`, `data`, `corepost`; `mcop` is filled by the message-copy step inside the `data` stage).
 - `_gen/swb/module/build`: the generated linker file.
 - `_bin/swb`: ELF (~120 MB with debug information), hex (~40 MB), A2L (~95 MB) and a
   variant of the A2L without bypass hooks, plus label lists.

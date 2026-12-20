@@ -80,7 +80,7 @@ the component list have a folder of the same name; see note 06). Each holds the 
 sources and headers, parameter definitions and one build-action manifest per module.
 Three more input folders matter for the build:
 
-- `Conf` — 88 sub-folders, one per package, with the project's configuration values
+- `Conf` — 88 sub-folders, 58 of them named after a package, with the project's configuration values
   (`Conf/<Package>/<Module>/<Module>_EcucValues.arxml`) and a few hand-written
   configuration headers.
 - `TOOLCONF` — settings of the tools themselves: compile groups and the list of

@@ -83,7 +83,7 @@ flowchart TB
 ##### The places, one by one
 | Place | Content | Size |
 |---|---|---|
-| `Conf/<Package>/<Module>/` | Project values per configurable module (`NvM_EcucValues.arxml`), project-filled templates (`NvM_Cfg_SchM.h`), project hooks | 88 package folders, 771 files, 142 `*_EcucValues.arxml` |
+| `Conf/<Package>/<Module>/` | Project values per configurable module (`NvM_EcucValues.arxml`), project-filled templates (`NvM_Cfg_SchM.h`), project hooks | 88 folders (58 named after a package), 771 files, 142 `*_EcucValues.arxml` |
 | `Conf/__CONFIG/` | ECU-level inputs: ECU configuration values, ECU extract, flat map and flat views, the top-level composition, RTE connection inputs | 21 files |
 | `Conf/OS_Shell/` | The process schedule `rba_osarschedextn_schedcfg.tisched`: 100 tasks, their bodies and processes | 1 file |
 | `Conf/BswLib/rba_MemLay` | The memory layout from which the linker file is generated | see [06 Compiler and Linker](../../06_Compiler-and-Linker/) |
