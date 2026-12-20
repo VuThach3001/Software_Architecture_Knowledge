@@ -1,0 +1,87 @@
+note = "ar-methodology-and-templates-n-05-bsw-module-description-template"
+
+[[item]]
+id = "ar-methodology-and-templates-q-0033"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which layer of a BSW module description lists the main functions and the events that start them?"
+options = ["BswModuleDescription", "BswInternalBehavior", "BswImplementation", "The vendor-specific module definition"]
+answer = 1
+explanation = "BSWMDT 3.2 and chapter 6: the internal behaviour models scheduling — module entities and BSW events — for OS and BSW scheduler configuration."
+source = { spec = "R19-11:TPS_BSWModuleDescriptionTemplate", section = "6.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0034"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Two CAN driver implementations from different vendors must run on one ECU. What keeps their global symbols apart?"
+options = ["A separate BSW module entry per driver", "A different arReleaseVersion per driver", "A vendorApiInfix in each BswImplementation", "Placing each driver in its own OS task"]
+answer = 2
+explanation = "BSWMDT 7.1 (TPS_BSWMDT_04031, constr_4099): each implementation gets a vendor API infix that is inserted into its global names."
+source = { spec = "R19-11:TPS_BSWModuleDescriptionTemplate", section = "7.1" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0035"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How does a BSW delivery tell the configuration tool which parameters its implementation understands?"
+options = ["BswImplementation refers to its vendor-specific EcucModuleDef", "The module entries list every parameter", "The build action manifest declares parameters", "The standardized definition is always used unchanged"]
+answer = 0
+explanation = "BSWMDT 7.2 (TPS_BSWMDT_04033): the BswImplementation references the vendor-specific configuration parameter definition."
+source = { spec = "R19-11:TPS_BSWModuleDescriptionTemplate", section = "7.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0036"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many BswImplementation elements do the reference package's BSWMD files declare?"
+answer = 80
+answer_unit = "implementations"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-methodology-and-templates-q-0037"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Name the two main consumers of a BSWMD during integration and what each takes from it."
+model_answer = """
+Prepare ECU Configuration takes the implementation layer: the vendor-specific module definition and the preconfigured or
+recommended values, from which it creates the base ECU configuration values of the module. The RTE / BSW scheduler
+generator takes the internal behaviour: schedulable entities, BSW events such as timing events, and exclusive areas,
+from which it generates the SchM APIs and maps main functions to OS tasks with their periods and locks.
+"""
+rubric = [
+  "Configuration preparation uses the implementation layer",
+  "VSMD plus preconfigured/recommended values",
+  "RTE/SchM generator uses the internal behaviour",
+  "Entities, events, exclusive areas give SchM API and task mapping",
+]
+
+[[item]]
+id = "ar-methodology-and-templates-q-0038"
+type = "card"
+status = "draft"
+part = 1
+prompt = "BSW module entry versus BSW module entity"
+back = "Entry: a C function's signature as seen from outside (in BswModuleDescription). Entity: the called, schedulable or interrupt unit in the internal behaviour that implements entries."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0039"
+type = "card"
+status = "draft"
+part = 1
+prompt = "BSW Module Delivered Bundle"
+back = "Methodology deliverable: code plus BSWMD, vendor-specific parameter definition and preconfigured/recommended values; input of Prepare ECU Configuration."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which AUTOSAR base release do most BSW implementations of the reference package declare?"
+back = "4.2.2 (50 of 80 implementations); 12 declare 4.5.0, the internal number of R19-11; the rest other 4.x releases (4.0.2 to 4.3.0) or none."

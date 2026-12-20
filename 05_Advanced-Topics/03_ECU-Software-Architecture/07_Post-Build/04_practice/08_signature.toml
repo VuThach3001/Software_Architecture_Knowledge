@@ -1,0 +1,85 @@
+note = "ecu-post-build-n-08-signature"
+
+[[item]]
+id = "ecu-post-build-q-0058"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does a signature prove that a CRC cannot?"
+options = ["That the holder of the private key released the bytes", "That no bit flipped during programming", "That the image fits into the flash", "That the A2L matches the image"]
+answer = 0
+explanation = "A CRC can be re-computed by anyone after a change; only the private-key holder can make a signature that the public key verifies."
+
+[[item]]
+id = "ecu-post-build-q-0059"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What do the signature and certificate fields of the boot epilogue hold in the delivered hex?"
+options = ["A repeating placeholder pattern", "A valid RSA signature and certificate", "Zeros, filled by the hex merge", "The CRC-32 of each block"]
+answer = 0
+explanation = "The epilogue generator fills both fields with a four-byte placeholder pattern; the image leaves the build unsigned."
+
+[[item]]
+id = "ecu-post-build-q-0060"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why must signing be the last change to an image?"
+options = ["Any later byte change invalidates the signature", "Signing tools cannot read merged hex files", "The checksum must be computed over the signature", "Signed images can no longer be converted to hex"]
+answer = 0
+explanation = "The signature covers a hash of the bytes; a calibration patch or checksum update after signing breaks it."
+
+[[item]]
+id = "ecu-post-build-q-0061"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Epilogue layout: 8 + 8 + 4 + 4 bytes of fields, a 256-byte signature, a 1,024-byte certificate, 4 + 4 bytes of check values. Total size in bytes?"
+answer = 1312
+answer_unit = "bytes"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0062"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Give the evidence that the reference package's build does not sign its image, and say what it does instead."
+model_answer = """
+None of the 47 build actions signs, no signing tool appears in the build log and the workspace holds no key or
+certificate for the image. Instead the build reserves room: the boot epilogue has a 256-byte signature and a
+1,024-byte certificate field, still filled with a placeholder pattern in the final hex, and each block ends in a
+480-byte trailer that is mostly the same pattern. The flash configuration enables HSM signature verification in the
+programming sequence. Signing happens after the build (to verify).
+"""
+rubric = [
+  "No signing action, tool or key in the build",
+  "Epilogue signature and certificate fields",
+  "Placeholders still in the final hex",
+  "Verifier configured in the flash configuration",
+]
+
+[[item]]
+id = "ecu-post-build-q-0063"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Checksum vs. MAC vs. signature"
+back = "Checksum/CRC: detects damage, anyone can re-compute. MAC (e.g. CMAC): needs a shared secret key, verifier must keep it secret. Signature: private key signs, public key verifies; the verifier holds nothing secret."
+
+[[item]]
+id = "ecu-post-build-q-0064"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Signature options of the flash configuration (`CB/FlashConfig`)"
+back = "HSM signature verification in the flash sequence (default on, needs the HSM security software), customer signature support, verification type: CMAC plus signature with a certificate or with a key identifier."
+
+[[item]]
+id = "ecu-post-build-q-0065"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Signed tool inputs in the build"
+back = "The severity lists in `TOOLCONF/ToolConfig/DamSev` are verified against a public key before use; reports `msra2l_…` and `pavalaosp_signature_verify_severity_list_report.log` in `_log/swb/module/asap2`."

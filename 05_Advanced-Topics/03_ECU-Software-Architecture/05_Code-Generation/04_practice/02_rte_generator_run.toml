@@ -1,0 +1,85 @@
+note = "ecu-code-generation-n-02-rte-generator-run"
+
+[[item]]
+id = "ecu-code-generation-q-0009"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which RTE generator phase does the integration build of the reference package run?"
+options = ["Contract phase only", "Generation phase only", "Contract, then generation", "Pre-build data set phase only"]
+answer = 1
+explanation = "Only the generation phase runs; the `includes/rte_contract` folder is created but stays empty."
+
+[[item]]
+id = "ecu-code-generation-q-0010"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The RTE generator writes 99 C files: `Rte.c`, `Rte_Lib.c` and one body per OS task. How many task bodies is that?"
+answer = 97
+answer_unit = "files"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-code-generation-q-0011"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which generated file does the OS generator read from `module/rtegen`?"
+options = ["`osNeeds.arxml`", "`iocNeeds.arxml`", "`Rte_BSWMD.arxml`", "`rte_measurable.xml`"]
+answer = 1
+explanation = "`corepost.rtaos` reads `iocNeeds.arxml` and fills the IOC buffer symbols into its copy of the MC-support data; `osNeeds.arxml` is not used."
+
+[[item]]
+id = "ecu-code-generation-q-0012"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Almost all of the 33,727 RTE warnings have one code. What does it say?"
+options = ["A port is connected to nothing", "An RTE event has no task mapping", "A component type has no ports", "A data item lacks MC-support"]
+answer = 1
+explanation = "32,839 warnings report RTE events that no event-to-task mapping references; legacy processes declare many events the schedule never uses."
+
+[[item]]
+id = "ecu-code-generation-q-0013"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three descriptions the RTE generator must write in the generation phase (SWS_RTE 3.4)"
+back = "A BSW module description of the generated RTE, an MC-support (measurement and calibration) description, and the IOC configuration when the IOC is used."
+
+[[item]]
+id = "ecu-code-generation-q-0014"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Header pairs written per component type and per BSW module"
+back = "Component: `Rte_<Comp>.h` (application header) and `Rte_<Comp>_Type.h` (types), 1,168 each. BSW module: `SchM_<Mod>.h` and `SchM_<Mod>_Type.h`, 169 each."
+
+[[item]]
+id = "ecu-code-generation-q-0015"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who reads `Rte_McSupportData.arxml` and its updated copy?"
+back = "The OS generator fills the IOC buffer symbols into a copy, `Rte_McSupportData_updated.arxml`; the A2L generator reads the updated file, the bypass-hook preparation reads the original."
+
+[[item]]
+id = "ecu-code-generation-q-0016"
+type = "written"
+status = "draft"
+part = 3
+prompt = "A component's build fails because `Rte_MyComp.h` cannot be found. Explain where you look and why."
+model_answer = """
+The header is written by the RTE generator into includes/rtegen only if the component type is part of
+the generated RTE. So first check that the component is an instance in the flat view and the generated
+RTE values of rteconfgen, then that the RTE generator read its description (input list
+autosar_files_all.lst). The include path is fixed and already contains includes/rtegen, so the path is
+rarely the cause.
+"""
+rubric = [
+  "Header comes from the RTE generator into includes/rtegen",
+  "Checks the component instance in flat view / RTE values",
+  "Checks the generator's input list",
+  "Include path is not the usual cause",
+]

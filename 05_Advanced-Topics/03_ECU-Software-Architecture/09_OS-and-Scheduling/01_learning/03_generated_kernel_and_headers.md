@@ -98,7 +98,7 @@ asks for source output for debugging.
 | `includes/corepost/Os_Cfg.h` (~130 KB) | Object counts, ids, tick conversion macros per counter |
 | `includes/corepost/Os_ConfigInterrupts.h` | Interrupt vector and priority set-up |
 | `includes/corepost/Ioc.h` | IOC read/write and send/receive functions for the configured channels |
-| `src_files/corepost/*.c` | 109 files, ~13.8 MB in total |
+| `src_files/corepost/*.c` | 102 files, ~13.8 MB in total |
 | `src_files/corepost/*.s` | 7 assembler files of the port: vectors, IRQ/FIQ entry, core init, set-jump, test-and-set, exception trap |
 | `module/corepost/libs/RTAOS.a` | The compiled kernel (~1.6 MB) with a signature file |
 | `_log/.../Configuration Summary.html` | The OS tool's own configuration report |
@@ -117,8 +117,11 @@ the ISR wrapper, core start, interrupt initialisation, the cross-core driver
 The file list for the link (`_gen/swb/module/corepost/filelist_corepost_gen_lib.lst`)
 names only `libs/rtaos.a`, and the assembler list is empty. The OS tool compiles the
 kernel itself with the Green Hills compiler (version 2023.1.4 in the log), so the link
-takes the library; the C sources appear to be there for debugging and review (to verify
-that `build.compile` does not compile them a second time). This also explains the
+takes the library; the C sources are there for debugging and review. `build.compile` does
+not compile them a second time: neither compile list (`_prj_c_compilegroup.lst`,
+`_ebos_c_compilegroup.lst`) contains a file from `src_files/corepost`. Strictly, the link
+takes `_reduced_rtaos.a`, a copy of the library made in `build.compile.libgen` without
+eight objects (see [OS generation](../../05_Code-Generation/01_learning/04_os_generation.md)). This also explains the
 generated banner that recommends always using the generator for production code.
 
 > [!WARNING]

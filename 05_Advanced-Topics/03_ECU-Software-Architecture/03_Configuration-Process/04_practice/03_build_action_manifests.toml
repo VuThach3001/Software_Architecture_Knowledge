@@ -1,0 +1,95 @@
+note = "ecu-configuration-process-n-03-build-action-manifests"
+
+[[item]]
+id = "ecu-configuration-process-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "According to TPS_GenericStructureTemplate 10.2, how is the order of the dynamic actions of a build action manifest determined?"
+options = ["By input/output relations and predecessor or follow-up links", "By the order in which the actions appear in the manifest file", "By the alphabetical order of the action short names", "By the category of each action, generators last"]
+answer = 0
+explanation = "TPS_GST_00294: start actions first, tear-down last; dynamic actions follow input/output relations and predecessor/follow-up links; otherwise results must be order-independent."
+
+[[item]]
+id = "ecu-configuration-process-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In a reference-package manifest, what does an I/O element of category `AR_OBJECT` name?"
+options = ["An ECUC definition path: module, container or parameter", "A Java class that executes the action", "A generated C or header file pattern", "The build action environment to use"]
+answer = 0
+explanation = "`AR_OBJECT` elements point at ECUC definitions; files (generator classes, templates, generated sources) are `ARTIFACT` elements; the environment is a separate reference."
+
+[[item]]
+id = "ecu-configuration-process-q-0021"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which manifest category is the most frequent in the reference package?"
+options = ["FORWARDER", "GENERATOR", "VALIDATOR", "ALL_IN_ONE"]
+answer = 0
+explanation = "324 FORWARDER (plus one spelled `Forwarder`), 292 GENERATOR, 79 VALIDATOR, 58 ALL_IN_ONE, 25 EXPORTER actions."
+
+[[item]]
+id = "ecu-configuration-process-q-0022"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The workspace has 179 `.bamf` manifests and 72 `_BAMF.arxml` manifests with 781 actions in all. How many actions does a manifest have on average (one decimal)?"
+answer = 3.1
+answer_unit = "actions"
+tolerance = 0.04
+explanation = "781 / 251 ≈ 3.11."
+
+[[item]]
+id = "ecu-configuration-process-q-0023"
+type = "written"
+status = "draft"
+part = 2
+prompt = "What does a build action manifest add to an ordinary file-based build graph? Use one NvM or ComM action as an example."
+model_answer = """
+Its inputs and outputs can be parts of the configuration model, not only files: an AR_OBJECT element
+names a module, container or single parameter definition. The framework can therefore order an action
+after whichever action creates the parameter it reads. Example: ComMForwarder declares that it creates
+NvM's block-length and RAM-address parameters; NvM's code generator reads the NvM module, so it runs
+after ComM's forwarder. Files are still declared as ARTIFACT elements (generator class, templates,
+generated C), and explicit predecessors cover the rest (NvM_Export after NvM_GenerateCode).
+"""
+rubric = [
+  "Inputs/outputs can be ECUC definition elements (AR_OBJECT)",
+  "Ordering by who creates what another reads",
+  "Concrete example from NvM or ComM",
+  "Files and predecessor links as complement",
+]
+
+[[item]]
+id = "ecu-configuration-process-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`USED_ACTION_ROLE` special data"
+back = "Marks the role of an input or output: `PROCESSOR` (the program, e.g. the Java generator class), `PROCESSOR_LIB` (its helper classes), `DEFAULT_IN`, `DEFAULT_OUT`. Not standardized (TPS_GST 10.2.5)."
+
+[[item]]
+id = "ecu-configuration-process-q-0025"
+type = "card"
+status = "draft"
+part = 2
+prompt = "NvM's five manifest actions in run order"
+back = "`NvM_ForwardServiceNeeds`, `NvM_ForwardWriteMon` (FORWARDER) → `NvM_GenerateArxml`, `NvM_GenerateCode` (ALL_IN_ONE) → `NvM_Export` (EXPORTER, explicit predecessor `NvM_GenerateCode`)."
+
+[[item]]
+id = "ecu-configuration-process-q-0026"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Execution environments of the configuration actions"
+back = "openArchitectureWare workflows (270 actions), Java actions (242), Perl process steps of the core scripts (207), model exports (24) and 36 actions of a separate processor tool."
+
+[[item]]
+id = "ecu-configuration-process-q-0027"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three action groups of a BuildActionManifest"
+back = "startAction (first, in order), dynamicAction (the build, ordered by data and predecessor/follow-up links), tearDownAction (last, in order). TPS_GenericStructureTemplate 10.2."

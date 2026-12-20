@@ -1,0 +1,87 @@
+note = "ecu-post-build-n-03-a2l-parts-and-merge"
+
+[[item]]
+id = "ecu-post-build-q-0017"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why does the data stage's A2L template contain no real addresses?"
+options = ["It is written before the link, so it holds placeholders", "Its objects all live in RAM and need none", "Addresses are added by hand after the build", "The calibration tool computes them at run time"]
+answer = 0
+explanation = "`damos_msr.a2ltpl` is written in the data stage; each address is a placeholder call that the merge fills from the ADX."
+
+[[item]]
+id = "ecu-post-build-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does `asap2.ara2lgen` turn into an A2L part?"
+options = ["The RTE's measurement and calibration support data", "The customer's hand-written A2L snippets", "The linker map of the absolute link", "The memory-layout inventory files"]
+answer = 0
+explanation = "It loads `Rte_McSupportData.arxml`, validates it and writes `ar_a2lgen.a2l` plus a name-mapping ADX."
+
+[[item]]
+id = "ecu-post-build-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which input is NOT listed for AUTOSAR's task \"Generate A2L\"?"
+options = ["The C source files of the components", "The map of the ECU executable", "The RTE measurement and calibration support data", "The flat map and alias names"]
+answer = 0
+explanation = "TR_Methodology 3.6.1.29 takes support data, the map, the flat map and alias names; C sources are not an input."
+
+[[item]]
+id = "ecu-post-build-q-0020"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The template holds 94,877 characteristics; the merged internal A2L 118,262. How many characteristics come from the other parts?"
+answer = 23385
+answer_unit = "characteristics"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-post-build-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "List the A2L parts of the reference package and the three things `asap2.a2lmerge` does with them."
+model_answer = """
+Parts: the data-stage template `damos_msr.a2ltpl` (most characteristics and measurements, address placeholders),
+the RTE part `ar_a2lgen.a2l` from `asap2.ara2lgen`, the measurement-copy part `mcop.a2l`, interface parts per
+access path in `asap2/agi` (XCP, ETK, service-based bypass, bypass, dataset extension), and two snippets from
+`asap2_files.lst` (customer shared software, bypass adaptation). The merge (1) builds the final ADX, (2) renders the
+header and template with addresses into `_internal_org.a2l`, (3) merges the other parts and snippets into one
+module in `_merged.a2l`, warning on duplicates that differ.
+"""
+rubric = [
+  "Template from the data stage with placeholders",
+  "RTE part from MC support data",
+  "Interface parts and snippets",
+  "ADX processing, template rendering, merging",
+  "Duplicate warnings",
+]
+
+[[item]]
+id = "ecu-post-build-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Merge duplicates in the reference package: kinds and counts"
+back = "Objects in both platform and customer A2L that differ: 4,560 upper limits, 758 lower limits, 310 conversion coefficients (measurements), 1,056 function versions. Warnings, not errors; log `a2lmerger.log`."
+
+[[item]]
+id = "ecu-post-build-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`_internal_org.a2l` vs `_merged.a2l`"
+back = "`_bin/swb/<project>_internal_org.a2l`: header + data-stage template with addresses (94,877 CHAR, 71,087 MEAS). `_gen/swb/module/asap2/<project>_merged.a2l`: after adding RTE, measurement-copy and interface parts and the snippets (118,262 CHAR, 78,964 MEAS)."
+
+[[item]]
+id = "ecu-post-build-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What can a dedicated A2L merger do that ASAM `/include` cannot?"
+back = "Detect duplicates and compare their limits, conversions and versions; build one consistent MODULE; fill addresses; skip objects without an address."

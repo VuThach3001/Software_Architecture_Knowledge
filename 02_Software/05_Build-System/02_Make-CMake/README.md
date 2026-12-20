@@ -23,17 +23,31 @@ Dependency-driven builds and the generated file lists and option files that repl
 - Targets, prerequisites and recipes
 - Incremental builds from dependency files
 - Generated file lists and option files
+- Compiler-written dependency files (`-MMD -MP`) and order-only prerequisites
+- Configure/generate (CMake) versus execute (Make, Ninja)
+- Response and option files, compile groups
+
+## Map
+```mermaid
+flowchart LR
+    N01["Dependency driven builds"] --> N02["Generated file lists and option files"]
+    N02 -.->|"specific"| W["Workspace and Build Pipeline"]
+    N01 -.->|"specific"| W
+```
+*Note 01 explains why and when a step reruns; note 02 how large builds decide what goes into each step.*
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Dependency driven builds | `01_learning/01_dependency_driven_builds.md` | planned |
-| 02 | Generated file lists and option files | `01_learning/02_generated_file_lists_and_option_files.md` | planned |
+| 01 | [Dependency driven builds](01_learning/01_dependency_driven_builds.md) · [practice](04_practice/01_dependency_driven_builds.toml) | `01_learning/01_dependency_driven_builds.md` | draft |
+| 02 | [Generated file lists and option files](01_learning/02_generated_file_lists_and_option_files.md) · [practice](04_practice/02_generated_file_lists_and_option_files.toml) | `01_learning/02_generated_file_lists_and_option_files.md` | draft |
 
 ## In the Reference Package
 - The build framework keeps file groups (sources, includes, objects, dependencies) and option files under `_gen/swb/filegroup` instead of makefiles.
+- One Make-format dependency file per object (`_gen/swb/filegroup/depends`, 6,577 files); 75 % of the objects list the generated `NvM_Cfg.h`.
+- File inventory `_log/swb/fileinfo.csv` (15,494 files with class and list), exclusions in `ignoreinfo.csv`; three compile groups, each a source list plus an option file; every tool call in `_log/swb/All_Commands.log`.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

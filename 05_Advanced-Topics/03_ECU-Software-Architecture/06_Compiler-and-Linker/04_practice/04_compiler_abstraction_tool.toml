@@ -1,0 +1,85 @@
+note = "ecu-compiler-and-linker-n-04-compiler-abstraction-tool"
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0025"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Where does AUTOSAR's compiler abstraction take effect, compared with the reference package's compiler-abstraction tool?"
+options = ["In the C sources via macros; the tool builds the command", "In the linker file; the tool rewrites the source code", "In the build system; the tool generates `Compiler.h`", "Both sit in the C sources but for different modules"]
+answer = 0
+explanation = "`Compiler.h` macros work inside the code (SWS_CompilerAbstraction 7.1); the tool turns generic options into vendor command lines."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0026"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which file holds the exact command used to compile one particular source file?"
+options = ["`_log/swb/module/build/build_cmds.log`", "`_gen/swb/filegroup/compiler/opt/_prj_c_compilegroup.opt`", "`_log/swb/parameter.log`", "`TOOLCONF/ToolConfig/CompileGroups/flags_authorization_list.xml`"]
+answer = 0
+explanation = "The `.opt` file has generic keys only; `build_cmds.log` logs every real command with its per-file paths."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0027"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does the precompile action check before the first C file is compiled?"
+options = ["Tool interface version and saturation instructions in prebuilt libraries", "Free space in every memory region of the linker file", "That every source file has a matching MemMap header", "That the compiler licence server can be reached"]
+answer = 0
+explanation = "`versioncheck` (interface version 20) and `ppc_sat_instruction_check` over the eight prebuilt archives."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0028"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The tool runs \"2 thread per core, 8 threads in total\". How many CPU cores does the build machine have?"
+answer = 4
+answer_unit = "cores"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0029"
+type = "written"
+status = "draft"
+part = 3
+prompt = "If the platform changed the compiler suite, which inputs would the abstraction tool shield from the change, and which project files would still have to change?"
+model_answer = """
+Shielded: the compile groups' generic options (`--c_standard`, `--debug`, `--incl_dirs`, `--cpu_type`), the source
+lists and the build actions — the tool would map them to the new vendor's flags with a new device profile.
+Still to change: project add flags with vendor spellings, the linker inventories (linker-file syntax), every
+MemMap pragma, the OS target port and any prebuilt libraries compiled for the old suite. The command line moves
+out of the project, but placement and libraries stay compiler-specific.
+"""
+rubric = [
+  "Generic options and source lists stay",
+  "Tool needs a new profile and key mappings",
+  "Linker inventories and MemMap pragmas change",
+  "OS port and prebuilt libraries change",
+]
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0030"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three arguments of every `csal.cmd` call"
+back = "`--optionsfile <task>.opt`, a compatibility mode, and `--cs_home <selector>` naming which installed compiler to use."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0031"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What `createhex` runs, in order"
+back = "The Green Hills converter (`gsrec`) on the ELF, GNU `objcopy -O ihex` on the same ELF, then a compare of the two hex files that must report them equal."
+
+[[item]]
+id = "ecu-compiler-and-linker-q-0032"
+type = "card"
+status = "draft"
+part = 4
+prompt = "Open-source counterpart of `build_cmds.log`"
+back = "`compile_commands.json` (CMake `CMAKE_EXPORT_COMPILE_COMMANDS`, or `ninja -t compdb`); `ninja -t commands` lists all commands."
