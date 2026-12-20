@@ -3,7 +3,7 @@ note = "compilers-gcc-n-04-object-archive-elf-map-hex"
 [[item]]
 id = "compilers-gcc-q-0027"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which part of an executable ELF do loaders and flash tools use to know what to put where?"
 options = ["Program headers (segments)", "Section headers", "The symbol table", "The DWARF line table"]
@@ -13,7 +13,7 @@ explanation = "Segments say \"load these bytes at this address\"; sections are t
 [[item]]
 id = "compilers-gcc-q-0028"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does an Intel HEX record of type `04` do?"
 options = ["Sets the upper 16 bits of the address for the following data records", "Marks the end of the file, so no further records may follow it", "Holds the data bytes for a 16-bit offset from the current base", "Gives the 32-bit start address where the program begins to run"]
@@ -23,7 +23,7 @@ explanation = "Type 04 is the extended linear address record; 00 is data, 01 end
 [[item]]
 id = "compilers-gcc-q-0029"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is the A2L file generated only after the final link?"
 options = ["It needs the final addresses of variables and parameters from the ELF", "It needs the hex checksums", "The compiler cannot run while the A2L tool runs", "It is part of the linker script"]
@@ -33,7 +33,7 @@ explanation = "An A2L describes measurable and adjustable objects by address; ad
 [[item]]
 id = "compilers-gcc-q-0030"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "An Intel HEX record has the bytes 03 00 20 00 AA BB CC before its checksum. What is the checksum byte, in decimal?"
 answer = 172
@@ -44,7 +44,7 @@ explanation = "Sum = 0x03+0x00+0x20+0x00+0xAA+0xBB+0xCC = 0x254; low byte 0x54; 
 [[item]]
 id = "compilers-gcc-q-0031"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain what a map file is good for, with two concrete questions it answers faster than the ELF."
 model_answer = """
@@ -64,7 +64,7 @@ rubric = [
 [[item]]
 id = "compilers-gcc-q-0032"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Object file vs archive vs executable ELF"
 back = "`.o`: relocatable ELF of one unit, no final addresses. `.a`: objects + symbol index; members pulled in only to resolve undefined symbols. `.elf`: linked, final addresses, usually with DWARF."
@@ -72,7 +72,7 @@ back = "`.o`: relocatable ELF of one unit, no final addresses. `.a`: objects + s
 [[item]]
 id = "compilers-gcc-q-0033"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Intel HEX record layout"
 back = "`:LLAAAATT<data>CC` — byte count, 16-bit address, type (00 data, 01 EOF, 04 extended linear address), data, checksum so that all bytes sum to 0 mod 256."
@@ -80,7 +80,7 @@ back = "`:LLAAAATT<data>CC` — byte count, 16-bit address, type (00 data, 01 EO
 [[item]]
 id = "compilers-gcc-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why the reference package generates its hex twice"
 back = "Once with Green Hills `gsrec` through the compiler-abstraction tool, once with GNU `objcopy`; the two files are compared, a cheap guard against a tool error."

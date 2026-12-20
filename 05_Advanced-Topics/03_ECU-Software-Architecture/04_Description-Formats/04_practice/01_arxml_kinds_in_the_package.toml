@@ -3,7 +3,7 @@ note = "ecu-description-formats-n-01-arxml-kinds-in-the-package"
 [[item]]
 id = "ecu-description-formats-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In an ECU configuration value file, what links a parameter value to the parameter it sets?"
 options = ["Its `DEFINITION-REF` path", "Its position in the file", "A matching `SHORT-NAME`", "The `UUID` attribute"]
@@ -13,7 +13,7 @@ explanation = "Every container and value carries a `DEFINITION-REF` to its defin
 [[item]]
 id = "ecu-description-formats-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You need the exact number of parameter-definition files in the package. What is the reliable way to count them?"
 options = ["Count files containing `<ECUC-MODULE-DEF`", "Count files named `*_EcucParamDef_confrules.arxml`", "Count files named `*_confrules.arxml`", "Count the module folders under `Conf`"]
@@ -23,7 +23,7 @@ explanation = "Suffixes vary in case and form (371 `_confrules.arxml`, 187 with 
 [[item]]
 id = "ecu-description-formats-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does `_out` contain BSWMD, SWCD and EOC files?"
 options = ["Configured modules get their descriptions generated with their code", "They are copies kept for the build log", "The RTE generator writes them back after rtegen", "They are templates that the next build fills"]
@@ -33,7 +33,7 @@ explanation = "A generated module only knows its runnables, ports and entities a
 [[item]]
 id = "ecu-description-formats-q-0004"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Outside `_gen` and `_log` there are 1,203 ARXML files in the packages, 413 in `_out` and 2 in `_fwd`. How many in total?"
 answer = 1618
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-description-formats-q-0005"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name the ARXML files that `rtegen.conf.rteconfgen` writes under `_gen/swb` and say what each is for."
 model_answer = """
@@ -58,7 +58,7 @@ rubric = ["ECU extract", "Flat view / flat map of instances", "RTE configuration
 [[item]]
 id = "ecu-description-formats-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Five ARXML element families that matter for integration"
 back = "Parameter definitions (`ECUC-MODULE-DEF`) and values; BSW module descriptions; software-component descriptions; the ECU extract; execution-order constraints and build-action manifests."
@@ -66,7 +66,7 @@ back = "Parameter definitions (`ECUC-MODULE-DEF`) and values; BSW module descrip
 [[item]]
 id = "ecu-description-formats-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "ARXML file-name suffixes in the reference package"
 back = "`_EcucParamDef_confrules` (definition), `_EcucValues` (values), `_BSWMD`, `_SWCD`/`_swcd`, `_EOC`, `_BAMF`, `_SwSystemconsts`, `_PredefinedVariants`. A convention only: case and spelling vary."
@@ -74,7 +74,7 @@ back = "`_EcucParamDef_confrules` (definition), `_EcucValues` (values), `_BSWMD`
 [[item]]
 id = "ecu-description-formats-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The project's ECU extract"
 back = "`Conf/__CONFIG/config_ecu_extr.arxml`: 68 component-to-implementation mappings and three sender-receiver-to-signal mappings; `config_sys_extr.arxml` holds the system side."

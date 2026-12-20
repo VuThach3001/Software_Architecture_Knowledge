@@ -13,7 +13,7 @@ sources:
     - { package: logs, path: "_log/problems_bak.log" }
     - { package: Mem, path: "Mem/NvM/NvM_BAMF.arxml" }
     - { package: ComServices, path: "ComServices/ComM/ComM.bamf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

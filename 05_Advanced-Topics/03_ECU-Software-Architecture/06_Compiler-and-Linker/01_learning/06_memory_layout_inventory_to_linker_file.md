@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_out/rba_MemLay_Report.txt" }
     - { package: generated_intermediates, path: "_gen/swb/module/build/opt/preprocessor_absolute_inv.opt" }
     - { package: logs, path: "_log/swb/module/build/preprocessor_relocatable_inv.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

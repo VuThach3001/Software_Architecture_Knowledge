@@ -3,7 +3,7 @@ note = "ar-methodology-and-templates-n-01-methodology-steps"
 [[item]]
 id = "ar-methodology-and-templates-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the difference between the ECU Extract and the System Extract?"
 options = ["The ECU Extract holds only atomic components of one ECU", "The ECU Extract adds the BSW module configuration", "The System Extract covers one microcontroller only", "The System Extract is written after ECU configuration"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:TR_Methodology", section = "2.1.2.2" }
 [[item]]
 id = "ar-methodology-and-templates-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which pair of inputs must exist before ECU configuration can start?"
 options = ["The A2L file and the linker script", "The ECU Extract and the BSW module descriptions", "The RTE code and the OS configuration", "The VFB view and the abstract system"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:TR_Methodology", section = "2.7.2.2.1" }
 [[item]]
 id = "ar-methodology-and-templates-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The AUTOSAR methodology is built from SPEM elements. Which statement is true?"
 options = ["It fixes the order and dates of all tasks", "It replaces a project's process model", "It defines tasks, roles and work products, not a schedule", "It applies only to the OEM side"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:TR_Methodology", section = "1.5.1.1" }
 [[item]]
 id = "ar-methodology-and-templates-q-0004"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How many main activities does 'Integrate Software for ECU' have, not counting the optional timing model?"
 answer = 4
@@ -46,7 +46,7 @@ abs_tolerance = 0
 [[item]]
 id = "ar-methodology-and-templates-q-0005"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why software components and BSW modules can be developed in parallel with the system design, and where the three streams meet."
 model_answer = """
@@ -65,7 +65,7 @@ rubric = [
 [[item]]
 id = "ar-methodology-and-templates-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The four main activities of Integrate Software for ECU"
 back = "Prepare ECU configuration → Configure BSW and RTE → Generate BSW and RTE → Build executable (TR_Methodology 2.7.2.2). Model ECU Timing is optional."
@@ -73,7 +73,7 @@ back = "Prepare ECU configuration → Configure BSW and RTE → Generate BSW and
 [[item]]
 id = "ar-methodology-and-templates-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Two-phase development (OEM and supplier)"
 back = "The OEM designs the overall system and hands each supplier a System Extract; the supplier designs its subsystem (possibly as ECU System Descriptions) and derives one ECU Extract per microcontroller."
@@ -81,7 +81,7 @@ back = "The OEM designs the overall system and hands each supplier a System Extr
 [[item]]
 id = "ar-methodology-and-templates-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are the system-level work products of the reference package?"
 back = "`Conf/__CONFIG`: `config_sys_extr.arxml` (category SYSTEM_EXTRACT) and `config_ecu_extr.arxml` (ECU_EXTRACT), plus top-level compositions."

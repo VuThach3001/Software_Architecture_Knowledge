@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-11-artifact-classes-in-the-component-list"
 [[item]]
 id = "ecu-architecture-overview-q-0084"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which artifact class marks a BSW module description (`_BSWMD.arxml`)?"
 options = ["`TDATA`", "`TDATA-ARA`", "`TDATA-ARB`", "`CONFRULES`"]
@@ -13,7 +13,7 @@ explanation = "`-ARB` marks AUTOSAR basic software, `-ARA` AUTOSAR application (
 [[item]]
 id = "ecu-architecture-overview-q-0085"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does an `XDIDATA` artifact such as `crcsv_mon_xdidata.xml` contain?"
 options = ["Calibration values of the function", "Fault checks declared for fault management", "A model-check result of the ASCET model", "Linker settings for the function's sections"]
@@ -23,7 +23,7 @@ explanation = "`XDIDATA` declares fault checks (with their properties) for fault
 [[item]]
 id = "ecu-architecture-overview-q-0086"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which family is the second largest among the about 24,300 artifacts?"
 options = ["Descriptions", "Configuration and generators", "Documentation and diagnosis data", "Tools"]
@@ -33,7 +33,7 @@ explanation = "Code has about 10,450 artifacts, configuration and generators abo
 [[item]]
 id = "ecu-architecture-overview-q-0087"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Code artifacts number 10,453 of 24,267. What percentage of all artifacts is code?"
 answer = 43.1
@@ -43,7 +43,7 @@ tolerance = 0.02
 [[item]]
 id = "ecu-architecture-overview-q-0088"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Five artifact families with their main classes"
 back = "Code: `SWSRC`, `SWHDR` · descriptions: `TDATA`, `TDATA-ARA`, `TDATA-ARB`, `TDATA-EOC` · configuration and generators: `CONFDATA`, `CONFRULES`, `JAVA`, `CONFGEN`, `CONFTPL*`, `BAMF` · documentation and diagnosis: `SPEC`, `XDIDATA`, `XDIDOC`, `MDLCHKRES` · tools: `TOOL*`, `MW*`."
@@ -51,7 +51,7 @@ back = "Code: `SWSRC`, `SWHDR` · descriptions: `TDATA`, `TDATA-ARA`, `TDATA-ARB
 [[item]]
 id = "ecu-architecture-overview-q-0089"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Generator-related artifact classes and their files"
 back = "`JAVA` `.java` + `CONFTPL`/`FREEMTPL` `.ftl` (Java/FreeMarker) · `CONFGEN` `.xpt`, `CONFLIB` `.ext`, `CONFWF` `.oaw`/`.mwe`, `CONFCHK` `.chk` (Xpand family) · `CONFPATH` `.javapath` · `BAMF` build action manifest."
@@ -59,7 +59,7 @@ back = "`JAVA` `.java` + `CONFTPL`/`FREEMTPL` `.ftl` (Java/FreeMarker) · `CONFG
 [[item]]
 id = "ecu-architecture-overview-q-0090"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How an artifact is written in `ProjectComponents.json`"
 back = "`CLASS : name / version;revision`, as a leaf under its function component (or shared container); the class tells the purpose, not the file extension."
@@ -67,7 +67,7 @@ back = "`CLASS : name / version;revision`, as a leaf under its function componen
 [[item]]
 id = "ecu-architecture-overview-q-0091"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "From the artifact classes of `CrCsV_Mon` alone, what can you conclude about the function, and why?"
 model_answer = """

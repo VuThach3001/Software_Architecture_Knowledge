@@ -13,7 +13,7 @@ sources:
     - { package: TOOLCONF, path: "TOOLCONF/MakeWare/swbuild_config.xml" }
     - { package: binaries, path: "_bin/swb" }
     - { package: logs, path: "_log/swb/module/ehooks" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -60,16 +60,16 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Compiler suite and target options](01_learning/01_compiler_suite_and_target_options.md) · [practice](04_practice/01_compiler_suite_and_target_options.toml) | `01_learning/01_compiler_suite_and_target_options.md` | draft |
-| 02 | [Compiler flags explained](01_learning/02_compiler_flags_explained.md) · [practice](04_practice/02_compiler_flags_explained.toml) | `01_learning/02_compiler_flags_explained.md` | draft |
-| 03 | [Compile groups and flag authorisation](01_learning/03_compile_groups_and_flag_authorisation.md) · [practice](04_practice/03_compile_groups_and_flag_authorisation.toml) | `01_learning/03_compile_groups_and_flag_authorisation.md` | draft |
-| 04 | [Compiler abstraction tool](01_learning/04_compiler_abstraction_tool.md) · [practice](04_practice/04_compiler_abstraction_tool.toml) | `01_learning/04_compiler_abstraction_tool.md` | draft |
-| 05 | [Assemble, compile, archive](01_learning/05_assemble_compile_archive.md) · [practice](04_practice/05_assemble_compile_archive.toml) | `01_learning/05_assemble_compile_archive.md` | draft |
-| 06 | [Memory layout inventory to linker file](01_learning/06_memory_layout_inventory_to_linker_file.md) · [practice](04_practice/06_memory_layout_inventory_to_linker_file.toml) | `01_learning/06_memory_layout_inventory_to_linker_file.md` | draft |
-| 07 | [Linker file anatomy](01_learning/07_linker_file_anatomy.md) · [practice](04_practice/07_linker_file_anatomy.toml) | `01_learning/07_linker_file_anatomy.md` | draft |
-| 08 | [Section naming: core, partition, init class](01_learning/08_section_naming_core_partition_init_class.md) · [practice](04_practice/08_section_naming_core_partition_init_class.toml) | `01_learning/08_section_naming_core_partition_init_class.md` | draft |
-| 09 | [Three-step link](01_learning/09_three_step_link.md) · [practice](04_practice/09_three_step_link.toml) | `01_learning/09_three_step_link.md` | draft |
-| 10 | [Reading the map file](01_learning/10_reading_the_map_file.md) · [practice](04_practice/10_reading_the_map_file.toml) | `01_learning/10_reading_the_map_file.md` | draft |
+| 01 | [Compiler suite and target options](01_learning/01_compiler_suite_and_target_options.md) · [practice](04_practice/01_compiler_suite_and_target_options.toml) | `01_learning/01_compiler_suite_and_target_options.md` | reviewed |
+| 02 | [Compiler flags explained](01_learning/02_compiler_flags_explained.md) · [practice](04_practice/02_compiler_flags_explained.toml) | `01_learning/02_compiler_flags_explained.md` | reviewed |
+| 03 | [Compile groups and flag authorisation](01_learning/03_compile_groups_and_flag_authorisation.md) · [practice](04_practice/03_compile_groups_and_flag_authorisation.toml) | `01_learning/03_compile_groups_and_flag_authorisation.md` | reviewed |
+| 04 | [Compiler abstraction tool](01_learning/04_compiler_abstraction_tool.md) · [practice](04_practice/04_compiler_abstraction_tool.toml) | `01_learning/04_compiler_abstraction_tool.md` | reviewed |
+| 05 | [Assemble, compile, archive](01_learning/05_assemble_compile_archive.md) · [practice](04_practice/05_assemble_compile_archive.toml) | `01_learning/05_assemble_compile_archive.md` | reviewed |
+| 06 | [Memory layout inventory to linker file](01_learning/06_memory_layout_inventory_to_linker_file.md) · [practice](04_practice/06_memory_layout_inventory_to_linker_file.toml) | `01_learning/06_memory_layout_inventory_to_linker_file.md` | reviewed |
+| 07 | [Linker file anatomy](01_learning/07_linker_file_anatomy.md) · [practice](04_practice/07_linker_file_anatomy.toml) | `01_learning/07_linker_file_anatomy.md` | reviewed |
+| 08 | [Section naming: core, partition, init class](01_learning/08_section_naming_core_partition_init_class.md) · [practice](04_practice/08_section_naming_core_partition_init_class.toml) | `01_learning/08_section_naming_core_partition_init_class.md` | reviewed |
+| 09 | [Three-step link](01_learning/09_three_step_link.md) · [practice](04_practice/09_three_step_link.toml) | `01_learning/09_three_step_link.md` | reviewed |
+| 10 | [Reading the map file](01_learning/10_reading_the_map_file.md) · [practice](04_practice/10_reading_the_map_file.toml) | `01_learning/10_reading_the_map_file.md` | reviewed |
 
 ## In the Reference Package
 - About 6,600 compile entries; the compile stage takes about 19 minutes in a full build.

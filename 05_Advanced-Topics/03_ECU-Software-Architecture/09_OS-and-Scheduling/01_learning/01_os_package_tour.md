@@ -10,7 +10,7 @@ sources:
     - { package: EbOs, path: "EbOs", symbols: [StartOS] }
     - { package: Conf, path: "Conf/EbOs" }
     - { package: Conf, path: "Conf/OS_Shell" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

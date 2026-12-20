@@ -12,7 +12,7 @@ sources:
     - { package: CUCEL, path: "CUCEL/Compiler", symbols: [Compiler_h.xpt, Compiler_Cfg.h_tpl] }
     - { package: configuration_output, path: "_out", symbols: [Compiler.h, FUNC, P2VAR, LOCAL_INLINE] }
     - { package: Conf, path: "Conf/CUCEL_Conf", symbols: [compiler_cfg.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

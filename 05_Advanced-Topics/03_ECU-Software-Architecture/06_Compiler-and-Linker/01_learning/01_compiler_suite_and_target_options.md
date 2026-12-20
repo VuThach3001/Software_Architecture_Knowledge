@@ -13,7 +13,7 @@ sources:
     - { package: logs, path: "_log/swb/module/build/build_cmds.log" }
     - { package: logs, path: "_log/swb/tool_vers.log" }
     - { package: EbOs, path: "EbOs/Os" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

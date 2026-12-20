@@ -11,7 +11,7 @@ sources:
     - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
     - { package: Conf, path: "Conf/EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_EcucValues.arxml", symbols: [OsTaskMapping, VirtualTaskSetting, OsTaskChain] }
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

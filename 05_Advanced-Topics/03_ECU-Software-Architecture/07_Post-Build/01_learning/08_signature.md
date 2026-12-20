@@ -13,7 +13,7 @@ sources:
     - { package: SecuMgr, path: "SecuMgr" }
     - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/DamSev" }
     - { package: logs, path: "_log/swb/module/asap2" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

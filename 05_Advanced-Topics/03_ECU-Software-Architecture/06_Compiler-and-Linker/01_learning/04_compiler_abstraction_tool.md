@@ -13,7 +13,7 @@ sources:
     - { package: logs, path: "_log/swb/module/build/csal_saturation_check.log" }
     - { package: logs, path: "_log/swb/module/build/build_cmds.log" }
     - { package: CUCEL, path: "CUCEL/Compiler" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

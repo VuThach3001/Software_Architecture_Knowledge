@@ -3,7 +3,7 @@ note = "ecu-post-build-n-07-hooks-preparation"
 [[item]]
 id = "ecu-post-build-q-0050"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In an internal bypass, where does the prototype algorithm run?"
 options = ["Inside the same ECU as the original software", "On an external rapid-prototyping unit", "In the calibration tool on the PC", "In a second ECU on the same bus"]
@@ -13,7 +13,7 @@ explanation = "Internal bypass runs the prototype in the original ECU; external 
 [[item]]
 id = "ecu-post-build-q-0051"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the final A2L differ from `_no_ehooks.a2l` in the reference package?"
 options = ["One more IF_DATA block for the hook tools, same objects", "Fewer characteristics after hook filtering", "New addresses for every hookable variable", "One FUNCTION group per hookable process"]
@@ -23,7 +23,7 @@ explanation = "Object counts are equal; the hooks preparation adds one ECU-inter
 [[item]]
 id = "ecu-post-build-q-0052"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "31,584 of 46,504 ECU processes are available for hooking. What share is that, in percent?"
 answer = 67.9
@@ -33,7 +33,7 @@ tolerance = 0.01
 [[item]]
 id = "ecu-post-build-q-0053"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The hooks preparation takes 346 s of 588 s of post-link actions. What share is that, in percent?"
 answer = 59
@@ -43,7 +43,7 @@ tolerance = 0.02
 [[item]]
 id = "ecu-post-build-q-0054"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why must a build prepare the software for binary hook insertion, and what does the preparation provide?"
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0055"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Switches of the hooks preparation"
 back = "`ENABLE_EHOOKS_PROCESSING`, `ENABLE_FINAL_EHOOKS_A2L`, `EHOOKS_BYPASS_MODE` (service-based flavour), `ENABLE_CLEANED_HEX_FOR_EHOOKS = n`; rules in `TOOLCONF/MakeWare/ehooks_preperations.ini`."
@@ -71,7 +71,7 @@ back = "`ENABLE_EHOOKS_PROCESSING`, `ENABLE_FINAL_EHOOKS_A2L`, `EHOOKS_BYPASS_MO
 [[item]]
 id = "ecu-post-build-q-0056"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do ECU processes drop out of hooking?"
 back = "Size 0 (removed), task cycle not a whole number of ms (ignored), not patchable (no dispatch point). Partial limits: more than ten arguments (no on-target bypass), not void-void (no post dispatch)."
@@ -79,7 +79,7 @@ back = "Size 0 (removed), task cycle not a whole number of ms (ignored), not pat
 [[item]]
 id = "ecu-post-build-q-0057"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Supported bypass kinds of the prepared software"
 back = "Internal bypass; external bypass over the ETK only; service-based bypass. Hook-based XCP bypass is not configured (hook table symbol missing)."

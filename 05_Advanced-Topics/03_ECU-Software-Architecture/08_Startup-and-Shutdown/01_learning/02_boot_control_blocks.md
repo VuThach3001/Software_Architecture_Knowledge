@@ -10,7 +10,7 @@ sources:
     - { package: BootCtrl, path: "BootCtrl/rba_BootCtrl" }
     - { package: Conf, path: "Conf/BootCtrl/rba_BootCtrl" }
     - { package: BswLib, path: "BswLib/rba_Reset", symbols: [RbaResetHWResets, RbaResetSBResets] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/build/prj_linker_cmd.lcf" }
     - { package: Conf, path: "Conf/BswLib/rba_MemLay/locate.inv" }
     - { package: configuration_output, path: "_out/rba_MemLay_Report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

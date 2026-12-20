@@ -48,14 +48,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [BSW module structure and file names](01_learning/01_bsw_module_structure_and_file_names.md) · [practice](04_practice/01_bsw_module_structure_and_file_names.toml) | `01_learning/01_bsw_module_structure_and_file_names.md` | draft |
-| 02 | [Standard and platform types](01_learning/02_standard_and_platform_types.md) · [practice](04_practice/02_standard_and_platform_types.toml) | `01_learning/02_standard_and_platform_types.md` | draft |
-| 03 | [Compiler abstraction](01_learning/03_compiler_abstraction.md) · [practice](04_practice/03_compiler_abstraction.toml) | `01_learning/03_compiler_abstraction.md` | draft |
-| 04 | [Memory mapping](01_learning/04_memory_mapping.md) · [practice](04_practice/04_memory_mapping.toml) | `01_learning/04_memory_mapping.md` | draft |
-| 05 | [Main functions and init](01_learning/05_main_functions_and_init.md) · [practice](04_practice/05_main_functions_and_init.toml) | `01_learning/05_main_functions_and_init.md` | draft |
-| 06 | [Development and production errors](01_learning/06_development_and_production_errors.md) · [practice](04_practice/06_development_and_production_errors.toml) | `01_learning/06_development_and_production_errors.md` | draft |
-| 07 | [Version checks](01_learning/07_version_checks.md) · [practice](04_practice/07_version_checks.toml) | `01_learning/07_version_checks.md` | draft |
-| 08 | [Configuration classes - pre-compile, link time, post-build](01_learning/08_config_classes_precompile_link_postbuild.md) · [practice](04_practice/08_config_classes_precompile_link_postbuild.toml) | `01_learning/08_config_classes_precompile_link_postbuild.md` | draft |
+| 01 | [BSW module structure and file names](01_learning/01_bsw_module_structure_and_file_names.md) · [practice](04_practice/01_bsw_module_structure_and_file_names.toml) | `01_learning/01_bsw_module_structure_and_file_names.md` | reviewed |
+| 02 | [Standard and platform types](01_learning/02_standard_and_platform_types.md) · [practice](04_practice/02_standard_and_platform_types.toml) | `01_learning/02_standard_and_platform_types.md` | reviewed |
+| 03 | [Compiler abstraction](01_learning/03_compiler_abstraction.md) · [practice](04_practice/03_compiler_abstraction.toml) | `01_learning/03_compiler_abstraction.md` | reviewed |
+| 04 | [Memory mapping](01_learning/04_memory_mapping.md) · [practice](04_practice/04_memory_mapping.toml) | `01_learning/04_memory_mapping.md` | reviewed |
+| 05 | [Main functions and init](01_learning/05_main_functions_and_init.md) · [practice](04_practice/05_main_functions_and_init.toml) | `01_learning/05_main_functions_and_init.md` | reviewed |
+| 06 | [Development and production errors](01_learning/06_development_and_production_errors.md) · [practice](04_practice/06_development_and_production_errors.toml) | `01_learning/06_development_and_production_errors.md` | reviewed |
+| 07 | [Version checks](01_learning/07_version_checks.md) · [practice](04_practice/07_version_checks.toml) | `01_learning/07_version_checks.md` | reviewed |
+| 08 | [Configuration classes - pre-compile, link time, post-build](01_learning/08_config_classes_precompile_link_postbuild.md) · [practice](04_practice/08_config_classes_precompile_link_postbuild.toml) | `01_learning/08_config_classes_precompile_link_postbuild.md` | reviewed |
 
 ## Map
 ```mermaid

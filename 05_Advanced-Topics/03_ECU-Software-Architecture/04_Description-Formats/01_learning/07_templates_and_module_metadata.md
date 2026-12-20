@@ -14,7 +14,7 @@ sources:
     - { package: BootCtrl, path: "BootCtrl/rba_BootCtrl" }
     - { package: logs, path: "_log/bsw" }
     - { package: generated_intermediates, path: "_gen/swb/module/data" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

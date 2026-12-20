@@ -3,7 +3,7 @@ note = "ecu-post-build-n-05-calibration-data-patching"
 [[item]]
 id = "ecu-post-build-q-0033"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which A2L information does a patcher NOT need to write one calibration value into a hex?"
 options = ["The C source file that defines the parameter", "The address of the parameter", "The record layout and data type", "The conversion method and limits"]
@@ -13,7 +13,7 @@ explanation = "Patching works on the image with A2L facts only: address, layout,
 [[item]]
 id = "ecu-post-build-q-0034"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What did `exectarget.icecdp` change in the hex of the analysed build?"
 options = ["Nothing; it acted as a consistency check", "It patched the two DCM files of `TOOLCONF`", "It wrote 504 corrected limit values", "It rewrote all axes to rise strictly"]
@@ -23,7 +23,7 @@ explanation = "No dataset was passed; the linker hex kept its time stamp and con
 [[item]]
 id = "ecu-post-build-q-0035"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A `uint16` parameter uses phys = raw / 16384. Which raw value (decimal) stores the physical value 0.75?"
 answer = 12288
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0036"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The A2L has 118,484 calibration parameters, of which 114,659 are valid in the hex. How many are not?"
 answer = 3825
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0037"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "You patch one value into a data block of the final hex by hand. List every follow-up that the image needs before it can be flashed."
 model_answer = """
@@ -62,7 +62,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0038"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Inputs and mode of `exectarget.icecdp`"
 back = "`_bin/swb/<project>_internal.a2l` + `_gen/swb/module/build/<project>_linker.hex`, mode \"DCM to hex\", a signed severity list from `TOOLCONF/ToolConfig/DamSev`; options in `_gen/swb/module/asap2/opt/iceara2l_cdp.opt`."
@@ -70,7 +70,7 @@ back = "`_bin/swb/<project>_internal.a2l` + `_gen/swb/module/build/<project>_lin
 [[item]]
 id = "ecu-post-build-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do the 32,076 and 504 messages of the calibration check mean?"
 back = "32,076: axis points that are not strictly increasing (one message per point). 504: hex initial values outside the A2L limits, reported as \"not written\". Both are error-level messages, yet the tool ends with error level 0; the severity list has no rule for them, so why they do not stop the build is open (to verify)."
@@ -78,7 +78,7 @@ back = "32,076: axis points that are not strictly increasing (one message per po
 [[item]]
 id = "ecu-post-build-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Dataset formats for calibration values"
 back = "DCM (public text format of calibration values), ASAM CDF (XML), vendor formats such as PaCo or PAR. A patcher writes them into a hex using A2L addresses, layouts and conversions."

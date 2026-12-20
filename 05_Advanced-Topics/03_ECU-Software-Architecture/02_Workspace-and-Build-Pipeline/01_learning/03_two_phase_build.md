@@ -13,7 +13,7 @@ sources:
     - { package: logs, path: "_log/swb/performanceLog.txt" }
     - { package: forwarded_values, path: "_fwd" }
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

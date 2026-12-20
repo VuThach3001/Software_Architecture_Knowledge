@@ -12,7 +12,7 @@ sources:
     - { package: AirMod, path: "AirMod/EGRClgLP_Mon", symbols: [EGRClgLP_Mon_Proc] }
     - { package: Mem, path: "Mem/NvM" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

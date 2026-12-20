@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_out/NvM_EcucValuesPro.arxml" }
     - { package: logs, path: "_log/problems_bak.log" }
     - { package: logs, path: "_log/swb/fileinfo.csv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

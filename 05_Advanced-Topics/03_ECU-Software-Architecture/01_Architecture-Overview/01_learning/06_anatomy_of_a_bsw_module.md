@@ -12,7 +12,7 @@ sources:
     - { package: Mem, path: "Mem/NvM", symbols: [NvM_MainFunction] }
     - { package: BSMM, path: "BSMM/BswM" }
     - { package: Conf, path: "Conf/Mem/NvM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

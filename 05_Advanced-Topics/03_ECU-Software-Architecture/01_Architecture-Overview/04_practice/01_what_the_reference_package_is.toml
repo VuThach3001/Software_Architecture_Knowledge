@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-01-what-the-reference-package-is"
 [[item]]
 id = "ecu-architecture-overview-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "According to the AUTOSAR layered architecture, how is non-standard functionality integrated into the basic software?"
 options = ["As a new layer between RTE and services", "As a complex driver", "Inside the MCAL", "As an RTE plug-in"]
@@ -13,7 +13,7 @@ explanation = "Standard modules may be extended, non-standard modules enter as c
 [[item]]
 id = "ecu-architecture-overview-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which root file of the reference package lists every component with its version, from project down to typed artifacts?"
 options = ["`build.log`", "`ProjectComponents.json`", "`proj_properties.txt`", "`architecture.toml`"]
@@ -23,7 +23,7 @@ explanation = "`ProjectComponents.json` is the component list; `architecture.tom
 [[item]]
 id = "ecu-architecture-overview-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the application clusters, which description kind dominates?"
 options = ["Software-component descriptions (`*_SWCD.arxml`)", "Parameter-and-variable descriptions (`*_pavast.xml`)", "BSW module descriptions (`*_BSWMD.arxml`)", "A2L fragments"]
@@ -33,7 +33,7 @@ explanation = "About 710 `*_pavast.xml` files against 23 `*_SWCD.arxml`: most ap
 [[item]]
 id = "ecu-architecture-overview-q-0004"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The package folders hold about 5,510 C sources and 4,914 headers. How many C and header files is that together?"
 answer = 10424
@@ -43,7 +43,7 @@ tolerance = 0.01
 [[item]]
 id = "ecu-architecture-overview-q-0005"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name four things the reference package contains beyond what the AUTOSAR layered architecture defines, with one example each."
 model_answer = """
@@ -62,7 +62,7 @@ rubric = [
 [[item]]
 id = "ecu-architecture-overview-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The five build folders at the workspace root"
 back = "`_out` generated configuration code and reports · `_fwd` forwarded configuration values · `_gen` build intermediates · `_bin` deliverables (ELF, hex, A2L) · `_log` logs."
@@ -70,7 +70,7 @@ back = "`_out` generated configuration code and reports · `_fwd` forwarded conf
 [[item]]
 id = "ecu-architecture-overview-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The reference package in one sentence"
 back = "The complete workspace of a production multi-core diesel engine-control ECU: AUTOSAR Classic basic software with vendor extensions, a large legacy and model-generated application, project configuration, generators and build tooling."
@@ -78,7 +78,7 @@ back = "The complete workspace of a production multi-core diesel engine-control 
 [[item]]
 id = "ecu-architecture-overview-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Size of the reference package workspace"
 back = "About 130 package folders, 141 top-level components, about 22,700 files in package folders (5,510 .c, 4,914 .h, 1,203 .arxml) and about 7,250 generated files in `_out`."
@@ -86,7 +86,7 @@ back = "About 130 package folders, 141 top-level components, about 22,700 files 
 [[item]]
 id = "ecu-architecture-overview-q-0009"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Layer path of an analogue sensor value"
 back = "Mcal (Adc) → IoSrv (IO services, electrical diagnosis) → device encapsulation (e.g. AirSnsr: physical value, plausibility, faults to DSMBas) → application (e.g. AirMod, BstCtl)."

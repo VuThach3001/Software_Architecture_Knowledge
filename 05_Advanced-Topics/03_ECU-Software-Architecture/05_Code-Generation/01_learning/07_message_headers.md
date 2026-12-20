@@ -12,7 +12,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/data", symbols: [mcop] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: ["OS_<task>.c"] }
     - { package: logs, path: "build.log", symbols: [data.data] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

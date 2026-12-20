@@ -3,7 +3,7 @@ note = "ecu-post-build-n-01-hex-generation-and-cross-check"
 [[item]]
 id = "ecu-post-build-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does an Intel HEX record of type `04` do?"
 options = ["Sets the upper 16 address bits for the following data records", "Carries data bytes for the current address window", "Marks the end of the hex file", "Gives the program's start address for the debugger"]
@@ -13,7 +13,7 @@ explanation = "Type 04 is the extended linear address record: it sets the upper 
 [[item]]
 id = "ecu-post-build-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The linker hex and the compare hex of the reference package differ in size and line count. Why does the cross-check still pass?"
 options = ["It compares the bytes per address, not the text", "It only compares the first and last record", "It ignores everything outside the boot block", "It compares the file checksums written by both tools"]
@@ -23,7 +23,7 @@ explanation = "The hex compare sorts addresses, checks the ranges and compares c
 [[item]]
 id = "ecu-post-build-q-0003"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Intel HEX record `:04001000DEADBEEF??` — compute the checksum byte and give it in decimal."
 answer = 180
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0004"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "About 10.3 MB of application data are written in 32-byte records. Roughly how many thousand data records is that?"
 answer = 322
@@ -43,7 +43,7 @@ tolerance = 0.03
 [[item]]
 id = "ecu-post-build-q-0005"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why the reference package converts its ELF to hex twice, and what the cross-check can and cannot catch."
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Linker hex of the reference package: name, tool, record size"
 back = "`_gen/swb/module/build/<project>_linker.hex`, written by Green Hills `gsrec` with 32-byte Intel HEX records, RAM sections skipped; about 10.3 MB of data in 19 ranges."
@@ -71,7 +71,7 @@ back = "`_gen/swb/module/build/<project>_linker.hex`, written by Green Hills `gs
 [[item]]
 id = "ecu-post-build-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you read that the hex cross-check passed?"
 back = "`_log/swb/module/build/hexcomparereport.log` (verdict: both input hex files are the same); messages in `createhex.log`, commands in `build_cmds.log`."
@@ -79,7 +79,7 @@ back = "`_log/swb/module/build/hexcomparereport.log` (verdict: both input hex fi
 [[item]]
 id = "ecu-post-build-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who reads the linker hex after `build.link.hexgen`?"
 back = "The calibration check (`exectarget.icecdp`) compares it with the A2L; the hex merge (`exectarget.hexmod`) copies it to `_src.hex` and builds the final image around it. It is never shipped as it is."

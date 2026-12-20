@@ -10,7 +10,7 @@ sources:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: root_files, path: "rev.txt" }
     - { package: EbOs, path: "EbOs" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "ecu-startup-and-shutdown-n-11-shutdown-and-after-run"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0081"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In the AUTOSAR OffPreOS sequence, what is the last step?"
 options = ["`EcuM_OnGoOffTwo` (OffPostOS callout)", "`ShutdownOS` (or `ShutdownAllCores`)", "`EcuM_AL_SwitchOff` (power-off callout)", "`NvM_WriteAll` (store all RAM blocks)"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.4.1" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0082"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does `EcuM_OnGoOffTwo` run in the reference package?"
 options = ["After `ShutdownOS`, from the ShutdownHook", "In the idle hook of every core", "Directly from the OS shell on core 0", "In the 10 ms task during DRIVE"]
@@ -24,7 +24,7 @@ explanation = "The OS is never shut down; `rba_OsShell_switch2ShutdownExit` star
 [[item]]
 id = "ecu-startup-and-shutdown-q-0083"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the ECU finally switch off after `EcuM_AL_SwitchOff` opens the main relay?"
 options = ["`Mcu_PerformReset` is called", "The OS calls ShutdownAllCores", "It enters a low-power sleep mode", "`rba_SyC_PowerOff` loops until the supply fails"]
@@ -34,7 +34,7 @@ explanation = "rba_SyC_PowerOff is an endless loop. If power stays (for example 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0084"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What watchdog timeout (in seconds) is set during shutdown on the core that runs `OS_0Q1_Shutdown_10ms_Task`?"
 answer = 10.7
@@ -44,7 +44,7 @@ abs_tolerance = 0.1
 [[item]]
 id = "ecu-startup-and-shutdown-q-0085"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe the path from terminal 15 off to the main relay opening in the reference package."
 model_answer = """
@@ -60,7 +60,7 @@ rubric = ["POSTDRIVE after-run with prolongers", "WAIT and PREPARE_SHUTDOWN with
 [[item]]
 id = "ecu-startup-and-shutdown-q-0086"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "POSTDRIVE sub-states in order"
 back = "Init → DiagnosisBegin → StorageBegin → Prolong → Network → DiagnosisEnd → StorageEnd → Delay → Finished."
@@ -68,7 +68,7 @@ back = "Init → DiagnosisBegin → StorageBegin → Prolong → Network → Dia
 [[item]]
 id = "ecu-startup-and-shutdown-q-0087"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "AUTOSAR shutdown targets"
 back = "OFF (`EcuM_AL_SwitchOff`), RESET (`EcuM_AL_Reset`, with reset modes) and SLEEP (SWS_ECUStateManager 7.7)."
@@ -76,7 +76,7 @@ back = "OFF (`EcuM_AL_SwitchOff`), RESET (`EcuM_AL_Reset`, with reset modes) and
 [[item]]
 id = "ecu-startup-and-shutdown-q-0088"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do the cores keep their watchdogs active during shutdown?"
 back = "Core 0 sets 10.7 s and never serves it again, so the power must drop before it expires, or the watchdog resets the ECU. The other cores set 1 s and serve it in their endless loop."

@@ -12,7 +12,7 @@ sources:
     - { package: GConf, path: "GConf/GConf_AR/gconf_sy_ar_val.arxml" }
     - { package: Conf, path: "Conf/__CONFIG/config_ecucpartition_ecucvalues.arxml" }
     - { package: ComVeh, path: "ComVeh/ComScl_NetMtrx/comscl_netmtrx_signal_mapping_ecucvalues.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

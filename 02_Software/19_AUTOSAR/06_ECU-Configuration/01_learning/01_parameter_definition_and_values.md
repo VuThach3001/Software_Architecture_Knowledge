@@ -10,7 +10,7 @@ sources:
   code:
     - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
     - { package: Conf, path: "Conf/CanStack/CanIf/canif_ecucvalues.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

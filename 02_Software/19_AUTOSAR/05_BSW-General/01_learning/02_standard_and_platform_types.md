@@ -14,7 +14,7 @@ sources:
     - { package: CUCEL, path: "CUCEL/Standard", symbols: [Std_Types_h.xpt] }
     - { package: configuration_output, path: "_out", symbols: [Std_Types.h, Platform_Types.h, CPU_TYPE, CPU_BYTE_ORDER] }
     - { package: Conf, path: "Conf/CUCEL_Conf", symbols: [platform_types_cfg.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

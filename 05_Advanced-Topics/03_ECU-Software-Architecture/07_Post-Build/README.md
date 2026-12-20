@@ -46,16 +46,16 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Hex generation and cross-check](01_learning/01_hex_generation_and_cross_check.md) · [practice](04_practice/01_hex_generation_and_cross_check.toml) | `01_learning/01_hex_generation_and_cross_check.md` | draft |
-| 02 | [Address calculation](01_learning/02_address_calculation.md) · [practice](04_practice/02_address_calculation.toml) | `01_learning/02_address_calculation.md` | draft |
-| 03 | [A2L parts and merge](01_learning/03_a2l_parts_and_merge.md) · [practice](04_practice/03_a2l_parts_and_merge.toml) | `01_learning/03_a2l_parts_and_merge.md` | draft |
-| 04 | [A2L extension](01_learning/04_a2l_extension.md) · [practice](04_practice/04_a2l_extension.toml) | `01_learning/04_a2l_extension.md` | draft |
-| 05 | [Calibration data patching](01_learning/05_calibration_data_patching.md) · [practice](04_practice/05_calibration_data_patching.toml) | `01_learning/05_calibration_data_patching.md` | draft |
-| 06 | [Hex merge and checksums](01_learning/06_hex_merge_and_checksums.md) · [practice](04_practice/06_hex_merge_and_checksums.toml) | `01_learning/06_hex_merge_and_checksums.md` | draft |
-| 07 | [Hooks preparation](01_learning/07_hooks_preparation.md) · [practice](04_practice/07_hooks_preparation.toml) | `01_learning/07_hooks_preparation.md` | draft |
-| 08 | [Signature](01_learning/08_signature.md) · [practice](04_practice/08_signature.toml) | `01_learning/08_signature.md` | draft |
-| 09 | [Final deliverables](01_learning/09_final_deliverables.md) · [practice](04_practice/09_final_deliverables.toml) | `01_learning/09_final_deliverables.md` | draft |
-| 10 | [Resource model](01_learning/10_resource_model.md) · [practice](04_practice/10_resource_model.toml) | `01_learning/10_resource_model.md` | draft |
+| 01 | [Hex generation and cross-check](01_learning/01_hex_generation_and_cross_check.md) · [practice](04_practice/01_hex_generation_and_cross_check.toml) | `01_learning/01_hex_generation_and_cross_check.md` | reviewed |
+| 02 | [Address calculation](01_learning/02_address_calculation.md) · [practice](04_practice/02_address_calculation.toml) | `01_learning/02_address_calculation.md` | reviewed |
+| 03 | [A2L parts and merge](01_learning/03_a2l_parts_and_merge.md) · [practice](04_practice/03_a2l_parts_and_merge.toml) | `01_learning/03_a2l_parts_and_merge.md` | reviewed |
+| 04 | [A2L extension](01_learning/04_a2l_extension.md) · [practice](04_practice/04_a2l_extension.toml) | `01_learning/04_a2l_extension.md` | reviewed |
+| 05 | [Calibration data patching](01_learning/05_calibration_data_patching.md) · [practice](04_practice/05_calibration_data_patching.toml) | `01_learning/05_calibration_data_patching.md` | reviewed |
+| 06 | [Hex merge and checksums](01_learning/06_hex_merge_and_checksums.md) · [practice](04_practice/06_hex_merge_and_checksums.toml) | `01_learning/06_hex_merge_and_checksums.md` | reviewed |
+| 07 | [Hooks preparation](01_learning/07_hooks_preparation.md) · [practice](04_practice/07_hooks_preparation.toml) | `01_learning/07_hooks_preparation.md` | reviewed |
+| 08 | [Signature](01_learning/08_signature.md) · [practice](04_practice/08_signature.toml) | `01_learning/08_signature.md` | reviewed |
+| 09 | [Final deliverables](01_learning/09_final_deliverables.md) · [practice](04_practice/09_final_deliverables.toml) | `01_learning/09_final_deliverables.md` | reviewed |
+| 10 | [Resource model](01_learning/10_resource_model.md) · [practice](04_practice/10_resource_model.toml) | `01_learning/10_resource_model.md` | reviewed |
 
 ## In the Reference Package
 - Post-link stages `build.link.hexgen`, `asap2` (5 actions) and `exectarget` (3 actions), then `writeback`: about 9.8 minutes, more than half of it the hooks preparation.

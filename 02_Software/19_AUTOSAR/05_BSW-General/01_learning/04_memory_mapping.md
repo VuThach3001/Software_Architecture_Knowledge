@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rteconfgen", symbols: ["<Component>_MemMap.h"] }
     - { package: CUCEL, path: "CUCEL/MemMap", symbols: [MemMap_ArTemplate.xpt, "MemMap_ArPragmaPf_<Device>.xpt"] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Transmit.c] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

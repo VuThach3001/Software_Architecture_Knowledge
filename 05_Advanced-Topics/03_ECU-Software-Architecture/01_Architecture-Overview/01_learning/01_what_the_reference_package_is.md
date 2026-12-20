@@ -11,7 +11,7 @@ sources:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: Conf, path: "Conf" }
     - { package: AirMod, path: "AirMod" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

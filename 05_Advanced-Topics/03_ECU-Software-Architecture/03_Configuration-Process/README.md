@@ -47,14 +47,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Parameter definitions and rules](01_learning/01_parameter_definitions_and_rules.md) · [practice](04_practice/01_parameter_definitions_and_rules.toml) | `01_learning/01_parameter_definitions_and_rules.md` | draft |
-| 02 | [Project values per module](01_learning/02_project_values_per_module.md) · [practice](04_practice/02_project_values_per_module.toml) | `01_learning/02_project_values_per_module.md` | draft |
-| 03 | [Build action manifests](01_learning/03_build_action_manifests.md) · [practice](04_practice/03_build_action_manifests.toml) | `01_learning/03_build_action_manifests.md` | draft |
-| 04 | [Action phases register to generate](01_learning/04_action_phases_register_to_generate.md) · [practice](04_practice/04_action_phases_register_to_generate.toml) | `01_learning/04_action_phases_register_to_generate.md` | draft |
-| 05 | [Forwarding values between modules](01_learning/05_forwarding_values_between_modules.md) · [practice](04_practice/05_forwarding_values_between_modules.toml) | `01_learning/05_forwarding_values_between_modules.md` | draft |
-| 06 | [Generators and templates](01_learning/06_generators_and_templates.md) · [practice](04_practice/06_generators_and_templates.toml) | `01_learning/06_generators_and_templates.md` | draft |
-| 07 | [Typed accessors](01_learning/07_typed_accessors.md) · [practice](04_practice/07_typed_accessors.toml) | `01_learning/07_typed_accessors.md` | draft |
-| 08 | [Generated configuration code and reports](01_learning/08_generated_configuration_code_and_reports.md) · [practice](04_practice/08_generated_configuration_code_and_reports.toml) | `01_learning/08_generated_configuration_code_and_reports.md` | draft |
+| 01 | [Parameter definitions and rules](01_learning/01_parameter_definitions_and_rules.md) · [practice](04_practice/01_parameter_definitions_and_rules.toml) | `01_learning/01_parameter_definitions_and_rules.md` | reviewed |
+| 02 | [Project values per module](01_learning/02_project_values_per_module.md) · [practice](04_practice/02_project_values_per_module.toml) | `01_learning/02_project_values_per_module.md` | reviewed |
+| 03 | [Build action manifests](01_learning/03_build_action_manifests.md) · [practice](04_practice/03_build_action_manifests.toml) | `01_learning/03_build_action_manifests.md` | reviewed |
+| 04 | [Action phases register to generate](01_learning/04_action_phases_register_to_generate.md) · [practice](04_practice/04_action_phases_register_to_generate.toml) | `01_learning/04_action_phases_register_to_generate.md` | reviewed |
+| 05 | [Forwarding values between modules](01_learning/05_forwarding_values_between_modules.md) · [practice](04_practice/05_forwarding_values_between_modules.toml) | `01_learning/05_forwarding_values_between_modules.md` | reviewed |
+| 06 | [Generators and templates](01_learning/06_generators_and_templates.md) · [practice](04_practice/06_generators_and_templates.toml) | `01_learning/06_generators_and_templates.md` | reviewed |
+| 07 | [Typed accessors](01_learning/07_typed_accessors.md) · [practice](04_practice/07_typed_accessors.toml) | `01_learning/07_typed_accessors.md` | reviewed |
+| 08 | [Generated configuration code and reports](01_learning/08_generated_configuration_code_and_reports.md) · [practice](04_practice/08_generated_configuration_code_and_reports.toml) | `01_learning/08_generated_configuration_code_and_reports.md` | reviewed |
 
 ## In the Reference Package
 - One run logs about 750 actions (193 generate, 139 forward, 59 validate, 44 register and others).

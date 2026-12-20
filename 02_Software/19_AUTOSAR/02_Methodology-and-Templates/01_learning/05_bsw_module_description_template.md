@@ -11,7 +11,7 @@ sources:
     - { package: CanStack, path: "CanStack/CanIf/CanIf_BSWMD.arxml" }
     - { package: CanStack, path: "CanStack/CanIf/CanIf_EOC.arxml" }
     - { package: BswLib, path: "BswLib/rba_Main/rba_Main_BSWMD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

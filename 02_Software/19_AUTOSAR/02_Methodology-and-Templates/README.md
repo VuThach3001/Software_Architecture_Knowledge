@@ -41,13 +41,13 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Methodology steps - from system design to ECU executable](01_learning/01_methodology_steps.md) · [practice](04_practice/01_methodology_steps.toml) | `01_learning/01_methodology_steps.md` | draft |
-| 02 | [ARXML and the meta-model](01_learning/02_arxml_and_meta_model.md) · [practice](04_practice/02_arxml_and_meta_model.toml) | `01_learning/02_arxml_and_meta_model.md` | draft |
-| 03 | [Software component template](01_learning/03_software_component_template.md) · [practice](04_practice/03_software_component_template.toml) | `01_learning/03_software_component_template.md` | draft |
-| 04 | [System template and ECU extract](01_learning/04_system_template_and_ecu_extract.md) · [practice](04_practice/04_system_template_and_ecu_extract.toml) | `01_learning/04_system_template_and_ecu_extract.md` | draft |
-| 05 | [BSW module description template](01_learning/05_bsw_module_description_template.md) · [practice](04_practice/05_bsw_module_description_template.toml) | `01_learning/05_bsw_module_description_template.md` | draft |
-| 06 | [ECU configuration template](01_learning/06_ecu_configuration_template.md) · [practice](04_practice/06_ecu_configuration_template.toml) | `01_learning/06_ecu_configuration_template.md` | draft |
-| 07 | [Release history from 4.0 to R25-11](01_learning/07_release_history_4_0_to_r25.md) · [practice](04_practice/07_release_history_4_0_to_r25.toml) | `01_learning/07_release_history_4_0_to_r25.md` | draft |
+| 01 | [Methodology steps - from system design to ECU executable](01_learning/01_methodology_steps.md) · [practice](04_practice/01_methodology_steps.toml) | `01_learning/01_methodology_steps.md` | reviewed |
+| 02 | [ARXML and the meta-model](01_learning/02_arxml_and_meta_model.md) · [practice](04_practice/02_arxml_and_meta_model.toml) | `01_learning/02_arxml_and_meta_model.md` | reviewed |
+| 03 | [Software component template](01_learning/03_software_component_template.md) · [practice](04_practice/03_software_component_template.toml) | `01_learning/03_software_component_template.md` | reviewed |
+| 04 | [System template and ECU extract](01_learning/04_system_template_and_ecu_extract.md) · [practice](04_practice/04_system_template_and_ecu_extract.toml) | `01_learning/04_system_template_and_ecu_extract.md` | reviewed |
+| 05 | [BSW module description template](01_learning/05_bsw_module_description_template.md) · [practice](04_practice/05_bsw_module_description_template.toml) | `01_learning/05_bsw_module_description_template.md` | reviewed |
+| 06 | [ECU configuration template](01_learning/06_ecu_configuration_template.md) · [practice](04_practice/06_ecu_configuration_template.toml) | `01_learning/06_ecu_configuration_template.md` | reviewed |
+| 07 | [Release history from 4.0 to R25-11](01_learning/07_release_history_4_0_to_r25.md) · [practice](04_practice/07_release_history_4_0_to_r25.toml) | `01_learning/07_release_history_4_0_to_r25.md` | reviewed |
 
 ## Map
 ```mermaid

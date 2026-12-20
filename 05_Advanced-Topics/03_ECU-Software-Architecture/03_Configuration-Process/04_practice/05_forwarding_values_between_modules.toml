@@ -3,7 +3,7 @@ note = "ecu-configuration-process-n-05-forwarding-values-between-modules"
 [[item]]
 id = "ecu-configuration-process-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `_fwd/ecuc_configuration_values_fwd.arxml` contain?"
 options = ["Only the values written by forwarder actions", "A copy of every values file in `Conf`, merged", "The parameter definitions of all modules", "The generated C configuration code as ARXML"]
@@ -13,7 +13,7 @@ explanation = "It holds forwarded values only (132 module configurations), each 
 [[item]]
 id = "ecu-configuration-process-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A forwarded NvM block has a wrong CRC setting. What is the right fix?"
 options = ["Change the source of the forwarding action, then rerun", "Edit the block in `_fwd/ecuc_configuration_values_fwd.arxml`", "Edit `_out/NvM_Cfg.c` and rebuild phase 2 only", "Add the block a second time in `Conf/Mem/NvM`"]
@@ -23,7 +23,7 @@ explanation = "`_fwd` and `_out` are regenerated on every run; the forwarder der
 [[item]]
 id = "ecu-configuration-process-q-0039"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which AUTOSAR concept lets a parameter's value be computed from other values by a formula?"
 options = ["Derived parameters with a calculation formula", "Splitable module configuration values", "Symbolic name references", "Post-build selectable variants"]
@@ -33,7 +33,7 @@ explanation = "TPS_ECUConfiguration 2.3.7 (derived parameter specification). Spl
 [[item]]
 id = "ecu-configuration-process-q-0040"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The trap logger contributes one NvM block per core and kind of record, plus one common block per kind, for three kinds. With six cores, how many blocks is that?"
 answer = 21
@@ -44,7 +44,7 @@ explanation = "3 kinds × (6 + 1) = 21 (registers, context, call stack); three m
 [[item]]
 id = "ecu-configuration-process-q-0041"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe what `NvM_ForwardServiceNeeds` does, step by step, and why it keeps an error check for duplicate names."
 model_answer = """
@@ -66,7 +66,7 @@ rubric = [
 [[item]]
 id = "ecu-configuration-process-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does ComM's forwarder write into other modules?"
 back = "Declared: into NvM the block length and RAM address of ComM's own block (only when ComM references one; not in this project), into Com a notification and the user callback header, into the description generator module entries and data types. In this run: 124 description-generator entries and Com's callback header."
@@ -74,7 +74,7 @@ back = "Declared: into NvM the block length and RAM address of ComM's own block 
 [[item]]
 id = "ecu-configuration-process-q-0043"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`ForwardDevInfo`"
 back = "A forward variant of external I/O device drivers: the driver registers itself in the I/O signal services, e.g. as a diagnostic device, as an external DIO/PWM/timer device, or as a power-monitoring device."
@@ -82,7 +82,7 @@ back = "A forward variant of external I/O device drivers: the driver registers i
 [[item]]
 id = "ecu-configuration-process-q-0044"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`FWD-STATE=DELETED`"
 back = "An administrative mark on a container in the forwarded file (61 times): a forwarder removed a container that a values file had contributed, e.g. five sensor-gradient NvM blocks of `DELib_StdSens`, removed by the device-encapsulation component action; they are missing from the generated NvM configuration."
@@ -90,7 +90,7 @@ back = "An administrative mark on a container in the forwarded file (61 times): 
 [[item]]
 id = "ecu-configuration-process-q-0045"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "TR_METH_01088: Prepare ECU Configuration"
 back = "The ECU extract is extended by implementing the service needs of SWCs and BSW modules and by including their pre-configured or recommended configurations; the result is the base ECU configuration (TR_Methodology 2.7.3)."

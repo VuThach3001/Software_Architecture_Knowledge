@@ -11,7 +11,7 @@ sources:
     - { package: EbOs, path: "_out/rba_OsArSchedExtn_Report.html" }
     - { package: EbOs, path: "_out/rba_OsArSchedExtn_TISched_Reduced.txt" }
     - { package: EbOs, path: "_out/rba_OsMeasmt_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

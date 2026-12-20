@@ -47,14 +47,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [RTE configuration generation: from the schedule export to RTE values](01_learning/01_rte_configuration_generation.md) · [practice](04_practice/01_rte_configuration_generation.toml) | `01_learning/01_rte_configuration_generation.md` | draft |
-| 02 | [The RTE generator run: inputs, outputs and who reads them](01_learning/02_rte_generator_run.md) · [practice](04_practice/02_rte_generator_run.toml) | `01_learning/02_rte_generator_run.md` | draft |
-| 03 | [Memory map header generation: two generators, 1,341 headers](01_learning/03_memory_map_header_generation.md) · [practice](04_practice/03_memory_map_header_generation.toml) | `01_learning/03_memory_map_header_generation.md` | draft |
-| 04 | [OS generation: where the kernel generator sits in the chain](01_learning/04_os_generation.md) · [practice](04_practice/04_os_generation.toml) | `01_learning/04_os_generation.md` | draft |
-| 05 | [Trace instrumentation: VFB hooks and the timing tracer's generated configuration](01_learning/05_trace_instrumentation.md) · [practice](04_practice/05_trace_instrumentation.toml) | `01_learning/05_trace_instrumentation.md` | draft |
-| 06 | [Calibration and measurement data code: the data stage](01_learning/06_calibration_and_measurement_data_code.md) · [practice](04_practice/06_calibration_and_measurement_data_code.toml) | `01_learning/06_calibration_and_measurement_data_code.md` | draft |
-| 07 | [Message headers and message copies for legacy processes](01_learning/07_message_headers.md) · [practice](04_practice/07_message_headers.toml) | `01_learning/07_message_headers.md` | draft |
-| 08 | [Model-generated application code: generated before the build, compiled like hand code](01_learning/08_model_generated_application_code.md) · [practice](04_practice/08_model_generated_application_code.toml) | `01_learning/08_model_generated_application_code.md` | draft |
+| 01 | [RTE configuration generation: from the schedule export to RTE values](01_learning/01_rte_configuration_generation.md) · [practice](04_practice/01_rte_configuration_generation.toml) | `01_learning/01_rte_configuration_generation.md` | reviewed |
+| 02 | [The RTE generator run: inputs, outputs and who reads them](01_learning/02_rte_generator_run.md) · [practice](04_practice/02_rte_generator_run.toml) | `01_learning/02_rte_generator_run.md` | reviewed |
+| 03 | [Memory map header generation: two generators, 1,341 headers](01_learning/03_memory_map_header_generation.md) · [practice](04_practice/03_memory_map_header_generation.toml) | `01_learning/03_memory_map_header_generation.md` | reviewed |
+| 04 | [OS generation: where the kernel generator sits in the chain](01_learning/04_os_generation.md) · [practice](04_practice/04_os_generation.toml) | `01_learning/04_os_generation.md` | reviewed |
+| 05 | [Trace instrumentation: VFB hooks and the timing tracer's generated configuration](01_learning/05_trace_instrumentation.md) · [practice](04_practice/05_trace_instrumentation.toml) | `01_learning/05_trace_instrumentation.md` | reviewed |
+| 06 | [Calibration and measurement data code: the data stage](01_learning/06_calibration_and_measurement_data_code.md) · [practice](04_practice/06_calibration_and_measurement_data_code.toml) | `01_learning/06_calibration_and_measurement_data_code.md` | reviewed |
+| 07 | [Message headers and message copies for legacy processes](01_learning/07_message_headers.md) · [practice](04_practice/07_message_headers.toml) | `01_learning/07_message_headers.md` | reviewed |
+| 08 | [Model-generated application code: generated before the build, compiled like hand code](01_learning/08_model_generated_application_code.md) · [practice](04_practice/08_model_generated_application_code.toml) | `01_learning/08_model_generated_application_code.md` | reviewed |
 
 ## In the Reference Package
 - Order of the generators: `rtegen.conf.rteconfgen` (4 min) → `rtegen.codegen.rtegen` (RTA-RTE, 49 s) → `rtegen.codegen.armemmap` (1.5 min) → data stage (about 38 min) → `corepost.rtaos` (1.4 min) → `corepost.swtrace` (4 s) → `build.compile`.

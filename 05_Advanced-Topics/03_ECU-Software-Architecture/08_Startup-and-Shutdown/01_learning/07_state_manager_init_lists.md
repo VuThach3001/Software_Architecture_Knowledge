@@ -9,7 +9,7 @@ sources:
   code:
     - { package: ESM, path: "ESM/EcuM", symbols: [EcuM_Init, EcuM_Prv_StartSlaveCores, EcuM_Prv_StartOS] }
     - { package: Conf, path: "Conf/ESM/EcuM/EcuM_Callout_Stubs.c", symbols: [EcuM_AL_SetProgrammableInterrupts, EcuM_SwitchOsAppMode] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

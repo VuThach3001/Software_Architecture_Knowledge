@@ -3,7 +3,7 @@ note = "ecu-startup-and-shutdown-n-10-system-control-power-and-terminal-15"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0073"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does an engine ECU hold a main relay instead of being supplied by terminal 15 directly?"
 options = ["To reduce conducted emissions on the ignition line", "To keep running for an after-run once the ignition is off", "To allow a faster start-up when the key is turned", "Because terminal 15 is only available as a bus signal"]
@@ -13,7 +13,7 @@ explanation = "The relay connects the ECU to the battery so it can store data an
 [[item]]
 id = "ecu-startup-and-shutdown-q-0074"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `rba_T15` assume when communication with the driver chip that reads terminal 15 fails?"
 options = ["T15 is off", "The last value, frozen", "T15 is on", "A reset is requested"]
@@ -23,7 +23,7 @@ explanation = "Substitution keeps a driving vehicle running; a broken path must 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0075"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which `rba_SyC_States` state is the hub that the ECU enters after init and after the after-run?"
 options = ["PREPARE_DRIVE", "POSTDRIVE", "PREPARE_SHUTDOWN", "WAIT"]
@@ -33,7 +33,7 @@ explanation = "From WAIT the ECU goes either to PREPARE_DRIVE (drive requested) 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0076"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many users (prolongers) are configured in `rba_SyC_States` in this project?"
 answer = 35
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0077"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Compare how the AUTOSAR EcuM-Flex and the reference package keep the ECU awake after the ignition is switched off."
 model_answer = """
@@ -58,7 +58,7 @@ rubric = ["EcuM-Flex: RUN/POST_RUN requests", "Reference: rba_SyC_States DRIVE t
 [[item]]
 id = "ecu-startup-and-shutdown-q-0078"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Terminal 30 and terminal 15"
 back = "Terminal 30: permanent battery positive. Terminal 15: ignition on (DIN 72552)."
@@ -66,7 +66,7 @@ back = "Terminal 30: permanent battery positive. Terminal 15: ignition on (DIN 7
 [[item]]
 id = "ecu-startup-and-shutdown-q-0079"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What happens on entering PREPARE_SHUTDOWN and on leaving it to SHUTDOWN?"
 back = "Entering: `Rte_Stop()`. Leaving to SHUTDOWN: `EcuM_OnGoOffOne()` and switch to the shutdown OS task list."
@@ -74,7 +74,7 @@ back = "Entering: `Rte_Stop()`. Leaving to SHUTDOWN: `EcuM_OnGoOffOne()` and swi
 [[item]]
 id = "ecu-startup-and-shutdown-q-0080"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Main relay configuration in this project"
 back = "`rba_MRly` AlwaysOn: closed in all states, opened only in `EcuM_AL_SwitchOff` with T15 off; the stuck-relay diagnosis runs in the shutdown phase."

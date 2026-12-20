@@ -13,7 +13,7 @@ sources:
     - { package: BSMM, path: "BSMM/BswM", symbols: [BswM.c, BswM_CanSM.h] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf.h, CANIF_AR_RELEASE_MAJOR_VERSION] }
     - { package: configuration_output, path: "_out", symbols: [Compiler.h, COMPILER_AR_RELEASE_MINOR_VERSION] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

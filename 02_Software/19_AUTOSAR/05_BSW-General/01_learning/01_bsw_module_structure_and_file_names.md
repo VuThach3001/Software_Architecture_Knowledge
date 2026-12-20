@@ -12,7 +12,7 @@ sources:
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf.h, CanIf_Cbk.h, CanIf_Prv.h, CanIf_Transmit.c] }
     - { package: configuration_output, path: "_out", symbols: [CanIf_Cfg.h, CanIf_PBcfg.c, CanIf_PBcfg.h] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

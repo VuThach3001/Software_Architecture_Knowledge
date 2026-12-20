@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/data", symbols: [mapping_d.adx, mapping_h_c.adx, data_c_files.lst, data_header_files.lst] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists/pavast_files.lst" }
     - { package: logs, path: "build.log", symbols: [data.eos, data.msrdatavalidate, data.data, data.pavalaospgen, data.msra2lgen] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

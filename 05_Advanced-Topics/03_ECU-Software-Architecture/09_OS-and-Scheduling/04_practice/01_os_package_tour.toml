@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-01-os-package-tour"
 [[item]]
 id = "ecu-os-and-scheduling-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is the C source of the OS kernel of the reference package kept between builds?"
 options = ["In `EbOs/Os` as static C files shipped with the tool", "In `Conf/EbOs/Os` next to the hand-edited OS values", "Nowhere: the OS tool regenerates it in `corepost` each build", "In the RTE package as a prebuilt object library"]
@@ -13,7 +13,7 @@ explanation = "The package only pins the tool and port versions; the kernel is g
 [[item]]
 id = "ecu-os-and-scheduling-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which module reads the schedule specification and merges it with the OS values?"
 options = ["`rba_OsShell`", "`rba_OsArSchedExtn`", "`rba_OsMeasmt`", "`Os`"]
@@ -23,7 +23,7 @@ explanation = "The scheduling extension reads the schedule file, merges it with 
 [[item]]
 id = "ecu-os-and-scheduling-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which build stage writes the task bodies `OS_<...>_Task.c`?"
 options = ["`rtegen`", "`corepost`", "`build.compile`", "`data`"]
@@ -33,7 +33,7 @@ explanation = "Task bodies are written by the RTE generator in `rtegen`; the ker
 [[item]]
 id = "ecu-os-and-scheduling-q-0004"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The three places of OS material"
 back = "`EbOs/` (shipped definitions, generators, shell and measurement C, tool scripts) · `Conf/EbOs/<Module>/` and `Conf/OS_Shell/` (project values, hook and mode C, schedule file) · `_fwd`, `_out`, `_gen/swb/filegroup/...` (generated exports, reports, task bodies, kernel)."
@@ -41,7 +41,7 @@ back = "`EbOs/` (shipped definitions, generators, shell and measurement C, tool 
 [[item]]
 id = "ecu-os-and-scheduling-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Pinned OS tool and port versions"
 back = "RTA-OS 12.3.0 (`Os/RTAOSTool_12_3_0.bat`), Cortex-R52 port 5.0.7, Cortex-M4 port 2.0.4; task bodies by RTA-RTE 12.2.1."
@@ -49,7 +49,7 @@ back = "RTA-OS 12.3.0 (`Os/RTAOSTool_12_3_0.bat`), Cortex-R52 port 5.0.7, Cortex
 [[item]]
 id = "ecu-os-and-scheduling-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Hand-written OS files of the project"
 back = "`Conf/EbOs/Os/Os_EcucValues.arxml`, `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`, `rba_OsShell_Hooks_Cfg.c` and `rba_OsShell_ModeM_Cfg.c` (with headers) in `Conf/EbOs/rba_OsShell`."
@@ -57,7 +57,7 @@ back = "`Conf/EbOs/Os/Os_EcucValues.arxml`, `Conf/OS_Shell/rba_osarschedextn_sch
 [[item]]
 id = "ecu-os-and-scheduling-q-0007"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why can an AUTOSAR OS kernel be regenerated in every build instead of being kept as source?"
 model_answer = """
@@ -76,7 +76,7 @@ rubric = [
 [[item]]
 id = "ecu-os-and-scheduling-q-0008"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What period, in milliseconds, does the scheduling extension export for `OS_1Q1_2x5ms_Task`?"
 answer = 2.5

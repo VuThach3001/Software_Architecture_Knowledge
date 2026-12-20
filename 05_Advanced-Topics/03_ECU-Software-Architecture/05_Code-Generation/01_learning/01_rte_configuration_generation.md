@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_out/rba_OsArSchedExtn_OsOverallConf.xml" }
     - { package: logs, path: "_log/swb/module/rtegen/rteconfgen/rteconfgen.log" }
     - { package: logs, path: "build.log", symbols: [rtegen.conf.rteconfgen] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

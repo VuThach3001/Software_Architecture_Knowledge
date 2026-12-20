@@ -3,7 +3,7 @@ note = "ecu-startup-and-shutdown-n-01-reset-vector-to-boot-control"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the ECU State Manager assume has already happened when `EcuM_Init` is called?"
 options = ["The OS kernel is already running on all cores", "A stack exists and C variables are initialised", "Every driver in Init Block I is initialised", "NvM_ReadAll has restored all RAM blocks"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.1" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Boot control starts the next block by a memory-layout block id and a function id. Which function id does the application's info table use for the jump table?"
 options = ["`0x50`", "`0xA5`", "`0x0B`", "`0x01`"]
@@ -24,7 +24,7 @@ explanation = "The info table entry with tag 0xB points to `rba_Main_JumpTable_c
 [[item]]
 id = "ecu-startup-and-shutdown-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does every `rba_Main_Core<n>` clear its core's TCM-A early in start-up?"
 options = ["The OS needs zeroed stacks only", "The linker forgets to place .bss there", "The debugger requires it", "Boot control leaves that RAM non-zero after each reset"]
@@ -34,7 +34,7 @@ explanation = "The boot control report says it clears, writes and leaves those T
 [[item]]
 id = "ecu-startup-and-shutdown-q-0004"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Boot control enables three core clusters with the bitfield 0x03 each. How many cores run the application?"
 answer = 6
@@ -44,7 +44,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0005"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is an ECU's software split into a boot stage, a bootloader and an application instead of one image?"
 model_answer = """
@@ -58,7 +58,7 @@ rubric = ["Separate flashing and protection", "Validity check before starting th
 [[item]]
 id = "ecu-startup-and-shutdown-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Chain of stages from reset to the application in the reference package"
 back = "Device boot ROM → boot header → BootCtrl (clocks, cores, system chip) → customer bootloader block (id 80) → application info table entry 0xB → jump table → `rba_Main_Core<n>` → `EcuM_Init`."
@@ -66,7 +66,7 @@ back = "Device boot ROM → boot header → BootCtrl (clocks, cores, system chip
 [[item]]
 id = "ecu-startup-and-shutdown-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What happens if `EcuM_Init` returns in `rba_Main_Core<n>`?"
 back = "The OS has returned, which must never happen: the entry function requests a reset with reason `RBA_MAIN_OS_RETURN_E`."
@@ -74,7 +74,7 @@ back = "The OS has returned, which must never happen: the entry function request
 [[item]]
 id = "ecu-startup-and-shutdown-q-0008"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How does an application ask to start the bootloader in AUTOSAR?"
 back = "It selects a boot target with `EcuM_SelectBootTarget` and then resets; the boot menu reads the target after reset (SWS_ECUStateManager 7.11.1)."

@@ -12,7 +12,7 @@ sources:
     - { package: Conf, path: "Conf/__CONFIG/config_ecu_extr.arxml" }
     - { package: Conf, path: "Conf/__CONFIG/config_sys_hwtopo.arxml" }
     - { package: ComVeh, path: "ComVeh/ComScl_NetMtrx" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

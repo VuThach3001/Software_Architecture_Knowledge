@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/data" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/data" }
     - { package: logs, path: "_log/swb/performanceLog.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

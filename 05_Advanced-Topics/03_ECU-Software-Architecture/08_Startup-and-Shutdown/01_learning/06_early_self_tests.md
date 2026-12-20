@@ -11,7 +11,7 @@ sources:
     - { package: SftyHw, path: "SftyHw/rbf_SftyHw_HwLogicTest", symbols: [rbf_SftyHw_HwLogicTest_TriggerNBIST, rbf_SftyHw_HwLogicTest_TriggerABIST, rbf_SftyHw_HwLogicTest_Init] }
     - { package: SftyHw, path: "SftyHw/rbf_SftyHw_MemTestNvm", symbols: [rbf_SftyHw_MemTestNvm_StrtUp_Hndlr] }
     - { package: SftyHw, path: "SftyHw/rbf_SftyHw_CfgChk" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

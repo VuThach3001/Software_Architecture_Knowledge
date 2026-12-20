@@ -15,7 +15,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/swtrace/T1_configGen.c" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rtegen/Rte_Hook.h" }
     - { package: logs, path: "_log/swb/module/corepost/swtrace/rba_OsMeasmt_PostProcess.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

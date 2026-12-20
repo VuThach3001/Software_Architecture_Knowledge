@@ -13,7 +13,7 @@ sources:
     - { package: SftyHw, path: "SftyHw" }
     - { package: Mcal, path: "Mcal/Wdg" }
     - { package: AirMod, path: "AirMod/EGRClgLP_Mon" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

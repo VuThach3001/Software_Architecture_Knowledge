@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_out" }
     - { package: binaries, path: "_bin/swb" }
     - { package: logs, path: "_log/swb/module/asap2" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

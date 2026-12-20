@@ -13,7 +13,7 @@ sources:
     - { package: Conf, path: "Conf/__CONFIG" }
     - { package: GConf, path: "GConf/GConf_AR" }
     - { package: EbOs, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

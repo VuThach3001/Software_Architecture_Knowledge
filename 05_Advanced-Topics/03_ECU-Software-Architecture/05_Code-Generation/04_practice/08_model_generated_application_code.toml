@@ -3,7 +3,7 @@ note = "ecu-code-generation-n-08-model-generated-application-code"
 [[item]]
 id = "ecu-code-generation-q-0053"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which build action runs the ASCET or Simulink code generators?"
 options = ["`data.data`, in a model strategy", "`build.compile.precompile`, per unit", "None; the code is delivered as source", "`rtegen.codegen.rtegen`, per runnable"]
@@ -13,7 +13,7 @@ explanation = "Function developers generate the code at release time; the ECU bu
 [[item]]
 id = "ecu-code-generation-q-0054"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "744 compiled C files carry an ASCET banner and 148 a Simulink banner, out of 6,551 in the project compile list. What percentage is model-generated (one decimal)?"
 answer = 13.6
@@ -23,7 +23,7 @@ abs_tolerance = 0.1
 [[item]]
 id = "ecu-code-generation-q-0055"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which sidecar file of a model unit does the data stage read?"
 options = ["`<unit>_xdidoc.xml`", "`<unit>_pavast.xml`", "`<unit>_types.h`", "`<unit>_ascet_confdata.xml`"]
@@ -33,7 +33,7 @@ explanation = "The PaVaSt file is the unit's data description and one of the 1,3
 [[item]]
 id = "ecu-code-generation-q-0056"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Package `CdGen`"
 back = "Generator runtime for model code: `CodeGen` (ASCET service macros), `CodeGen_Simulink` (Simulink utility functions), `DfpCl` (class library), `__CdGen` (common headers). Compiled as ordinary source."
@@ -41,7 +41,7 @@ back = "Generator runtime for model code: `CodeGen` (ASCET service macros), `Cod
 [[item]]
 id = "ecu-code-generation-q-0057"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where most Simulink-generated C files in the image come from"
 back = "Infrastructure, not functions: 102 of 148 belong to the generator runtime in `CdGen`, 31 to a diagnosis service library, only about six to application packages."
@@ -49,7 +49,7 @@ back = "Infrastructure, not functions: 102 of 148 belong to the generator runtim
 [[item]]
 id = "ecu-code-generation-q-0058"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Model code in the AUTOSAR methodology"
 back = "Part of *Develop an atomic software component* (TR_Methodology 2.4.1): the code is an implementation artefact delivered with the component's description."
@@ -57,7 +57,7 @@ back = "Part of *Develop an atomic software component* (TR_Methodology 2.4.1): t
 [[item]]
 id = "ecu-code-generation-q-0059"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Someone replaces only `myfeat.c` with a newly generated version. Explain why the build may fail and what should have been delivered."
 model_answer = """

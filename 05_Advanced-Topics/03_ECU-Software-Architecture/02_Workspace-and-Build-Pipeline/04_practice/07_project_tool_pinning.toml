@@ -3,7 +3,7 @@ note = "ecu-workspace-and-build-pipeline-n-07-project-tool-pinning"
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0051"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A `CUSTOM_TOOL` pin in the tools `.ini` differs from the build tool's baseline. What does the build do?"
 options = ["Warns in pre-processing and goes on; the build stays productive", "Stops in pre-processing with an error until the pin matches the baseline", "Silently ignores the pin and uses the baseline version instead", "Continues but marks the build non-productive so it cannot be released"]
@@ -13,7 +13,7 @@ explanation = "In the studied run four deviations were reported as warnings, eac
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0052"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you see the folder each tool was really taken from in a build?"
 options = ["`_log/swb/tool_vers.log`", "`proj_properties.txt`", "`ProjectComponents.json`", "`_log/swb/performanceLog.txt`"]
@@ -23,7 +23,7 @@ explanation = "`tool_vers.log` lists about 70 tools with their resolved `<tool>\
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0053"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In the AUTOSAR build action manifest, what lets an action name the tool environment it needs?"
 options = ["BuildActionEnvironment", "BuildActionIoElement", "EcucModuleConfigurationValues", "SwAddrMethod"]
@@ -33,7 +33,7 @@ explanation = "TPS_GenericStructureTemplate 10.2.3: a build action refers to its
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0054"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`tool_details.json` lists 238 distinct tool-and-version pairs for 222 distinct tools. How many extra versions (beyond one per tool) are present?"
 answer = 16
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0055"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why must an ECU project pin the versions of its compiler and post-build tools, and record what it used?"
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0056"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What the tools `.ini` pins (four groups)"
 back = "Build tool, workbench and BSW tool set versions; project-specific `CUSTOM_TOOL` pins (compiler, hex tool, A2L tools); selectors for OS port/compiler and compile groups; simulation tool version and tool-chain `.bamf`."
@@ -71,7 +71,7 @@ back = "Build tool, workbench and BSW tool set versions; project-specific `CUSTO
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0057"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three moments at which tool versions are checked"
 back = "Before the build: CI checks that every pinned version is installed (`tool_details.json`). At the start: pre-processing compares pins with the baseline; `configure.configure` checks versions. Afterwards: `tool_vers.log` records the folders used."
@@ -79,7 +79,7 @@ back = "Before the build: CI checks that every pinned version is installed (`too
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0058"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Open-source ways to pin a tool set"
 back = "Docker image by digest, `rust-toolchain.toml`, asdf `.tool-versions`, Nix flakes with `flake.lock`, a CMake toolchain file for compiler and flags."

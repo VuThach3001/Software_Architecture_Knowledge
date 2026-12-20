@@ -15,7 +15,7 @@ sources:
     - { package: TOOLCONF, path: "TOOLCONF/MakeWare/calib_readonly_prj.dcm" }
     - { package: binaries, path: "_bin/swb" }
     - { package: root_files, path: "build.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

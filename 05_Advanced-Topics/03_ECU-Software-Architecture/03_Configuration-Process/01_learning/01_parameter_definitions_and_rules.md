@@ -12,7 +12,7 @@ sources:
     - { package: Mem, path: "Mem/NvM/NvM_EcucParamDef.policy" }
     - { package: ComServices, path: "ComServices/ComM/ComM_EcucParamDef_confrules.arxml" }
     - { package: ComServices, path: "ComServices/Com" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

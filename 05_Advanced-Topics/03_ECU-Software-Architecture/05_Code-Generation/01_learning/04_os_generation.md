@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/src_lists", symbols: [_prj_c_compilegroup.lst, _ebos_c_compilegroup.lst] }
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl" }
     - { package: logs, path: "build.log", symbols: [corepost.rtaos] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

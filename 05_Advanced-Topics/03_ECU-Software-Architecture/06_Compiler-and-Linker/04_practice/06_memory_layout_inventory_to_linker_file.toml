@@ -3,7 +3,7 @@ note = "ecu-compiler-and-linker-n-06-memory-layout-inventory-to-linker-file"
 [[item]]
 id = "ecu-compiler-and-linker-q-0041"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which inventory becomes the linker file of the absolute link?"
 options = ["`locate.inv` → `prj_linker_cmd.lcf`", "`group.inv` → `prj_linker_cmd.lcf`", "`group.inv` → `rel_linker_cmd.lcf`", "`locate.inv` → `rel_linker_cmd.lcf`"]
@@ -13,7 +13,7 @@ explanation = "`locate.inv` holds the MEMORY block and places groups into region
 [[item]]
 id = "ecu-compiler-and-linker-q-0042"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How can `rba_MemLay_Linker_Cfg.h` serve both the C code and the linker file?"
 options = ["Its address macro adds `uL` only when `LINK_RUN` is not defined", "It is copied twice, once per consumer, with different content", "The linker ignores every line that contains a C suffix", "The C code never includes it; only the linker file does"]
@@ -23,7 +23,7 @@ explanation = "Both inventories define `LINK_RUN` first, so addresses come out a
 [[item]]
 id = "ecu-compiler-and-linker-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is `empty_defines.h` for?"
 options = ["Empty fallbacks for placement-list macros that no header defines", "Placeholders for memory regions that the device does not have", "Macros that switch off the linker's unused-section removal", "A list of objects the optimiser could not place anywhere"]
@@ -33,7 +33,7 @@ explanation = "Its 15,573 guarded empty definitions let every template expand ev
 [[item]]
 id = "ecu-compiler-and-linker-q-0044"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`prj_linker_cmd.lcf` has 105,849 lines, of which about 2,750 carry text. What fraction carries no text, in percent (whole number)?"
 answer = 97
@@ -43,7 +43,7 @@ abs_tolerance = 1
 [[item]]
 id = "ecu-compiler-and-linker-q-0045"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does a product line generate its linker file from a configuration and templates instead of keeping a hand-written one?"
 model_answer = """
@@ -65,7 +65,7 @@ rubric = [
 [[item]]
 id = "ecu-compiler-and-linker-q-0046"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Five relocation headers of `Conf/BswLib/rba_MemLay` and what each lists"
 back = "`…_Relocation.h` project-wide, `…_Fix.h` fixed placements, `…_LoCoMo.h` ~112,000 objects by accesses per second, `…_OEM.h` customer software, `…_Sfty.h` safety software."
@@ -73,7 +73,7 @@ back = "`…_Relocation.h` project-wide, `…_Fix.h` fixed placements, `…_LoCo
 [[item]]
 id = "ecu-compiler-and-linker-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How an inventory becomes a linker file"
 back = "`build.link.linkerpreproc` runs the compiler driver as a preprocessor (C language, keep comments, no predefined macros, linker-directive mode, `-D__ghs__`) over `group.inv` and `locate.inv`, with the nine generated include folders."
@@ -81,7 +81,7 @@ back = "`build.link.linkerpreproc` runs the compiler driver as a preprocessor (C
 [[item]]
 id = "ecu-compiler-and-linker-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "How GNU projects usually template a linker script"
 back = "A `.ld.S` file run through `cpp -P` (or CMake `configure_file`); Zephyr generates its linker script from devicetree memory nodes and templates."

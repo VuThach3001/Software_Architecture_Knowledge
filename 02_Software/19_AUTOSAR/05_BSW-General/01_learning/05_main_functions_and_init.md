@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_out", symbols: [EcuM_Cfg_Startup.c, EcuM_AL_DriverInitOne, "rbf_SftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c"] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: ["OS_<Core>_<Period>_Task.c", NvM_MainFunction, CanSM_MainFunction] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Init.c] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

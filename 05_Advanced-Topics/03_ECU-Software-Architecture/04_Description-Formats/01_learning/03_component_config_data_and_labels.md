@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_out/dsm_auto_cal_del_characteristics.txt" }
     - { package: TOOLCONF, path: "TOOLCONF/MakeWare" }
     - { package: logs, path: "_log/bfw/project.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "ecu-workspace-and-build-pipeline-n-06-component-list-and-versions"
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In an entry `FC : MyFunction / 2.4.0;1` of the component list, what is `;1`?"
 options = ["A revision of version 2.4.0", "The number of files in the sub-component", "The level in the tree", "The core the function runs on"]
@@ -13,7 +13,7 @@ explanation = "Identifiers have the form `<kind> : <name> / <version>;<revision>
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which element type is the most frequent among the 24,267 leaves of the component list?"
 options = ["C sources (`SWSRC`)", "Headers (`SWHDR`)", "Configuration data (`CONFDATA`)", "Build-action manifests (`BAMF`)"]
@@ -23,7 +23,7 @@ explanation = "5,510 sources, 4,912 headers, 1,744 configuration data files, 253
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0045"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the component list NOT tell you?"
 options = ["Which tool versions build the workspace", "Which version of a package is used", "Which files a sub-component consists of", "Which components exist without a folder"]
@@ -33,7 +33,7 @@ explanation = "Tools are pinned separately (tools `.ini`, project properties); t
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0046"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "25,846 of 28,665 entries use a plain `major.minor.patch` version. What percentage is that?"
 answer = 90
@@ -43,7 +43,7 @@ tolerance = 0.02
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0047"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "How would you find the change scope between two deliveries of the reference package without reading source code?"
 model_answer = """
@@ -62,7 +62,7 @@ rubric = [
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Shape of `ProjectComponents.json`"
 back = "One project-version root → 141 components (118 `BC`, 9 `BX`, 5 `CC`, 4 `CEL`, 2 `BC_MO`, `AC`, `GENC`, `IC`) → sub-components and groups → typed elements. 28,665 entries below the root, 24,267 leaves; 137 components have a workspace folder."
@@ -70,7 +70,7 @@ back = "One project-version root → 141 components (118 `BC`, 9 `BX`, 5 `CC`, 4
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What a version suffix signals"
 back = "A plain `major.minor.patch` is the normal case (about 90 %); a suffix (second dotted number, project or customer marker) means the item was branched for a project or customer."
@@ -78,7 +78,7 @@ back = "A plain `major.minor.patch` is the normal case (about 90 %); a suffix (s
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0050"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Open equivalents of a component list"
 back = "Zephyr `west.yml`, Yocto layer revisions, git submodules, lock files; standard SBOM formats SPDX and CycloneDX. Identity of a build: commit hash plus lock files."

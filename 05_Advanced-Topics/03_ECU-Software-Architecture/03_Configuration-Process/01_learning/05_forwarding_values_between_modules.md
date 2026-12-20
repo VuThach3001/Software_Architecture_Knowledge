@@ -12,7 +12,7 @@ sources:
     - { package: Mem, path: "Mem/NvM/nvm/forward/NvMForwardServiceNeeds.java" }
     - { package: ComServices, path: "ComServices/ComM/ComM.bamf", symbols: [ComMForwarder] }
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

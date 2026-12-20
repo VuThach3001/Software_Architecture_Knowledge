@@ -48,11 +48,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [The compile pipeline, from preprocessor to object file](01_learning/01_compile_pipeline_preprocess_to_object.md) · [practice](04_practice/01_compile_pipeline_preprocess_to_object.toml) | `01_learning/01_compile_pipeline_preprocess_to_object.md` | draft |
-| 02 | [Compiler flags that matter](01_learning/02_compiler_flags_that_matter.md) · [practice](04_practice/02_compiler_flags_that_matter.toml) | `01_learning/02_compiler_flags_that_matter.md` | draft |
-| 03 | [Linker and linker scripts](01_learning/03_linker_and_linker_scripts.md) · [practice](04_practice/03_linker_and_linker_scripts.toml) | `01_learning/03_linker_and_linker_scripts.md` | draft |
-| 04 | [Object, archive, ELF, map, hex](01_learning/04_object_archive_elf_map_hex.md) · [practice](04_practice/04_object_archive_elf_map_hex.toml) | `01_learning/04_object_archive_elf_map_hex.md` | draft |
-| 05 | [Commercial vs GCC LLVM compilers](01_learning/05_commercial_vs_gcc_llvm_compilers.md) · [practice](04_practice/05_commercial_vs_gcc_llvm_compilers.toml) | `01_learning/05_commercial_vs_gcc_llvm_compilers.md` | draft |
+| 01 | [The compile pipeline, from preprocessor to object file](01_learning/01_compile_pipeline_preprocess_to_object.md) · [practice](04_practice/01_compile_pipeline_preprocess_to_object.toml) | `01_learning/01_compile_pipeline_preprocess_to_object.md` | reviewed |
+| 02 | [Compiler flags that matter](01_learning/02_compiler_flags_that_matter.md) · [practice](04_practice/02_compiler_flags_that_matter.toml) | `01_learning/02_compiler_flags_that_matter.md` | reviewed |
+| 03 | [Linker and linker scripts](01_learning/03_linker_and_linker_scripts.md) · [practice](04_practice/03_linker_and_linker_scripts.toml) | `01_learning/03_linker_and_linker_scripts.md` | reviewed |
+| 04 | [Object, archive, ELF, map, hex](01_learning/04_object_archive_elf_map_hex.md) · [practice](04_practice/04_object_archive_elf_map_hex.toml) | `01_learning/04_object_archive_elf_map_hex.md` | reviewed |
+| 05 | [Commercial vs GCC LLVM compilers](01_learning/05_commercial_vs_gcc_llvm_compilers.md) · [practice](04_practice/05_commercial_vs_gcc_llvm_compilers.toml) | `01_learning/05_commercial_vs_gcc_llvm_compilers.md` | reviewed |
 
 ## In the Reference Package
 - A commercial Green Hills compiler for Arm (C99, `-Omax`, one section per function and per data object) is called through a compiler-abstraction tool.

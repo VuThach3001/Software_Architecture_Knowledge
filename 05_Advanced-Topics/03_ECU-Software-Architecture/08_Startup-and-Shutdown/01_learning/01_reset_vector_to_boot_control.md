@@ -10,7 +10,7 @@ sources:
     - { package: BootCtrl, path: "BootCtrl/rba_BootCtrl" }
     - { package: Conf, path: "Conf/BswLib/rba_Main", symbols: [rba_Main_JumpTable_cau32, rba_Main_Core0] }
     - { package: Conf, path: "Conf/BswLib/rba_MemLay", symbols: [rba_Main_JumpTable_cau32] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

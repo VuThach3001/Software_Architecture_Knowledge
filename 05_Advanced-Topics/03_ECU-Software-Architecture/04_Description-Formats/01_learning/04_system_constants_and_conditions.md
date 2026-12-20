@@ -14,7 +14,7 @@ sources:
     - { package: DELib, path: "DELib/__DASwCpt/daswcpt_systemconstantvalueset.arxml" }
     - { package: FieDataMngt, path: "FieDataMngt/__FieDataMngt" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/data" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

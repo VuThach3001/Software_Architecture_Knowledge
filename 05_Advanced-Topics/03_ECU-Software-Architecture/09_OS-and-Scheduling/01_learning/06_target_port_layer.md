@@ -10,7 +10,7 @@ sources:
     - { package: EbOs, path: "EbOs/Os", symbols: [OsRTATarget] }
     - { package: EbOs, path: "EbOs/rba_OsShell/rba_OsShell_Driver_Arm.c", symbols: [Os_Cbk_Set_SystemTimer, Os_Cbk_Now_SystemTimer, Os_AdvanceCounter_SystemTimer] }
     - { package: EbOs, path: "EbOs/rba_OsShell/rba_OsShell_Cdrv.c", symbols: [rba_OsShell_Cdrv_Isr_Proc] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

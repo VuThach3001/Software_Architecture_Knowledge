@@ -10,7 +10,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/build" }
     - { package: generated_intermediates, path: "_gen/swb/module/build/relocatable.map" }
     - { package: binaries, path: "_bin/swb" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

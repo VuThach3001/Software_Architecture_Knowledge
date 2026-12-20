@@ -3,7 +3,7 @@ note = "ecu-configuration-process-n-08-generated-configuration-code-and-reports"
 [[item]]
 id = "ecu-configuration-process-q-0063"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A module's configuration data must be replaceable after the ECU software has been built. Which configuration class and file suffix fit?"
 options = ["Post-build, `<Mod>_PBcfg.c`", "Pre-compile, `<Mod>_Cfg.h`", "Link time, `<Mod>_Lcfg.c`", "Pre-compile, `<Mod>_Cfg.c`"]
@@ -13,7 +13,7 @@ explanation = "TR_METH_01104/01105: post-build data sits at a known location and
 [[item]]
 id = "ecu-configuration-process-q-0064"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What characterises link-time configuration (TR_METH_01098–01103)?"
 options = ["A separate configuration object resolved by external references at link time", "Values fixed in a header before compiling the module", "Data loaded from flash after the ECU has started", "Values chosen by the RTE generator at run time"]
@@ -23,7 +23,7 @@ explanation = "Configuration data is compiled into its own object; the module's 
 [[item]]
 id = "ecu-configuration-process-q-0065"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you look first to see which value NvM actually used for one block's length?"
 options = ["`_out/NvM_Report.txt` or the completed `NvM_EcucValuesPro.arxml`", "Only `Conf/Mem/NvM/NvM_EcucValues.arxml`", "The NvM parameter definition file", "The compile command log of the software build"]
@@ -33,7 +33,7 @@ explanation = "Sources hold only what someone set; the report and the completed 
 [[item]]
 id = "ecu-configuration-process-q-0066"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`_out` holds 105 `_Cfg.c`, 3 `_Lcfg.c` and 72 `_PBcfg.c` files. What share of these configuration sources is post-build (percent, rounded)?"
 answer = 40
@@ -44,7 +44,7 @@ explanation = "72 / (105 + 3 + 72) = 72 / 180 = 0.40."
 [[item]]
 id = "ecu-configuration-process-q-0067"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why application code uses `NvMConf_NvMBlockDescriptor_<name>` instead of a block number, and what happens in the build when a forwarder adds a block."
 model_answer = """
@@ -64,7 +64,7 @@ rubric = [
 [[item]]
 id = "ecu-configuration-process-q-0068"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`_EcucValuesPro.arxml`"
 back = "Completed values written by a module's export action (9 modules, e.g. NvM, Dem, Fee, MemIf), defaults filled in. NvM: 79 blocks with 18 to 38 parameter values each, where the project file may set only one. File class `PJTECUCVPRO`."
@@ -72,7 +72,7 @@ back = "Completed values written by a module's export action (9 modules, e.g. Nv
 [[item]]
 id = "ecu-configuration-process-q-0069"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Non-code outputs of a module generator"
 back = "`_BSWMD.arxml` (module description), `_SWCD.arxml` (ports and interfaces), `_EOC.arxml`, completed values, reports (`.txt`, `.csv`; BswM also `.dot`/`.svg` rule diagrams)."
@@ -80,7 +80,7 @@ back = "`_BSWMD.arxml` (module description), `_SWCD.arxml` (ports and interfaces
 [[item]]
 id = "ecu-configuration-process-q-0070"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "How generated files reach the compiler"
 back = "The software build classifies every file (`_log/swb/fileinfo.csv`): `NvM_Cfg.c` → folder `_out`, class `PJTSRC`, list `CORECFG_EBOS_SRC_FILES`; the class names match the manifests' artifact categories."

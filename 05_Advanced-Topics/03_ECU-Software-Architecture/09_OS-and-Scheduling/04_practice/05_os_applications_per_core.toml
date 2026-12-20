@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-05-os-applications-per-core"
 [[item]]
 id = "ecu-os-and-scheduling-q-0033"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which OS-Application owns `SystemTimer` and the three schedule tables?"
 options = ["`OsApp_0_Q_1`", "`OsApp_0_C_1`", "`OsApp_1_Q_1`", "`OsApp_2_Q_1`"]
@@ -13,7 +13,7 @@ explanation = "The system timer, its ISR and all schedule tables are on core 1 i
 [[item]]
 id = "ecu-os-and-scheduling-q-0034"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "For which OS-Applications is `OsTrustedApplicationWithProtection` set to true?"
 options = ["The six safety applications", "The six QM applications", "All twelve", "None"]
@@ -23,7 +23,7 @@ explanation = "All are trusted; the QM ones run with memory-protection limits, t
 [[item]]
 id = "ecu-os-and-scheduling-q-0035"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which core runs the most interrupt service routines?"
 options = ["Core 3", "Core 0", "Core 1", "Core 5"]
@@ -33,7 +33,7 @@ explanation = "`OsApp_3_Q_1` owns 24 ISRs (timers, DMA, ADC, SENT, MSC) but only
 [[item]]
 id = "ecu-os-and-scheduling-q-0036"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many trusted functions does the generated kernel declare?"
 answer = 13
@@ -44,7 +44,7 @@ explanation = "One MPU-context wrapper per OS-Application (12) plus one IOC rece
 [[item]]
 id = "ecu-os-and-scheduling-q-0037"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "OS-Applications of the reference package"
 back = "12, two per core: `OsApp_<n>_Q_1` (QM) and `OsApp_<n>_C_1` (cores 0–3) or `OsApp_<n>_A_1` (cores 4–5); all trusted, QM ones with protection; partitions not restartable."
@@ -52,7 +52,7 @@ back = "12, two per core: `OsApp_<n>_Q_1` (QM) and `OsApp_<n>_C_1` (cores 0–3)
 [[item]]
 id = "ecu-os-and-scheduling-q-0038"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Work split per core"
 back = "Core 0: slow application rasters, engine-synchronous tasks, safety monitoring. Core 1: fast rasters, system timer, schedule tables. Core 2: communication, slow-raster trigger. Cores 3–4: peripheral and crank/cam interrupts. Core 5: second application group."
@@ -60,7 +60,7 @@ back = "Core 0: slow application rasters, engine-synchronous tasks, safety monit
 [[item]]
 id = "ecu-os-and-scheduling-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Trusted vs protected"
 back = "Trusted = privileged mode (SWS_OS 7.6). Protected trusted = still privileged, but memory writes fenced by the MPU (`OsTrustedApplicationWithProtection`)."
@@ -68,7 +68,7 @@ back = "Trusted = privileged mode (SWS_OS 7.6). Protected trusted = still privil
 [[item]]
 id = "ecu-os-and-scheduling-q-0040"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Every task lists all twelve OS-Applications as accessing applications. What does this enable, and what does it cost?"
 model_answer = """

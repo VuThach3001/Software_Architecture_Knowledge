@@ -12,7 +12,7 @@ sources:
     - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/DamSev" }
     - { package: TOOLCONF, path: "TOOLCONF/MakeWare" }
     - { package: logs, path: "_log/swb/module/asap2" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

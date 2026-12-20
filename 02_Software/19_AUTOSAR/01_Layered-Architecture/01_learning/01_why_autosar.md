@@ -13,7 +13,7 @@ sources:
     - { package: Mcal, path: "Mcal" }
     - { package: IoSrv, path: "IoSrv" }
     - { package: CUCEL, path: "CUCEL/Standard" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

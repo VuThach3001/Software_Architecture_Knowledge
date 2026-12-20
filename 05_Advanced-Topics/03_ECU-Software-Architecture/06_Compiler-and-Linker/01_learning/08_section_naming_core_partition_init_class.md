@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/module/build/relocatable.map" }
     - { package: Conf, path: "Conf/BswLib/rba_MemLay/rba_MemLay_Cfg_Relocation_LoCoMo.h" }
     - { package: EbOs, path: "Conf/EbOs/Os/Os_EcucValues.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -53,21 +53,21 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [OS package tour: where the scheduler's parts live](01_learning/01_os_package_tour.md) · [practice](04_practice/01_os_package_tour.toml) | `01_learning/01_os_package_tour.md` | draft |
-| 02 | [OS configuration values: what Os_EcucValues declares](01_learning/02_os_configuration_values.md) · [practice](04_practice/02_os_configuration_values.toml) | `01_learning/02_os_configuration_values.md` | draft |
-| 03 | [The generated kernel and its headers](01_learning/03_generated_kernel_and_headers.md) · [practice](04_practice/03_generated_kernel_and_headers.toml) | `01_learning/03_generated_kernel_and_headers.md` | draft |
-| 04 | [Task naming: core, partition, raster](01_learning/04_task_naming_core_partition_raster.md) · [practice](04_practice/04_task_naming_core_partition_raster.toml) | `01_learning/04_task_naming_core_partition_raster.md` | draft |
-| 05 | [OS-Applications per core](01_learning/05_os_applications_per_core.md) · [practice](04_practice/05_os_applications_per_core.toml) | `01_learning/05_os_applications_per_core.md` | draft |
-| 06 | [Target port layer: tool scripts, hardware counters and interrupts](01_learning/06_target_port_layer.md) · [practice](04_practice/06_target_port_layer.toml) | `01_learning/06_target_port_layer.md` | draft |
-| 07 | [Processes and rasters: how periodic work is laid out](01_learning/07_processes_and_rasters.md) · [practice](04_practice/07_processes_and_rasters.toml) | `01_learning/07_processes_and_rasters.md` | draft |
-| 08 | [The schedule specification file](01_learning/08_schedule_specification_file.md) · [practice](04_practice/08_schedule_specification_file.toml) | `01_learning/08_schedule_specification_file.md` | draft |
-| 09 | [From schedule specification to configuration values](01_learning/09_from_schedule_to_configuration_values.md) · [practice](04_practice/09_from_schedule_to_configuration_values.toml) | `01_learning/09_from_schedule_to_configuration_values.md` | draft |
-| 10 | [Generated task bodies: what runs inside a task](01_learning/10_generated_task_bodies.md) · [practice](04_practice/10_generated_task_bodies.toml) | `01_learning/10_generated_task_bodies.md` | draft |
-| 11 | [Rate division inside a task](01_learning/11_rate_division_inside_a_task.md) · [practice](04_practice/11_rate_division_inside_a_task.toml) | `01_learning/11_rate_division_inside_a_task.md` | draft |
-| 12 | [Engine-synchronous tasks](01_learning/12_engine_synchronous_tasks.md) · [practice](04_practice/12_engine_synchronous_tasks.toml) | `01_learning/12_engine_synchronous_tasks.md` | draft |
-| 13 | [Init, shutdown and special tasks](01_learning/13_init_shutdown_and_special_tasks.md) · [practice](04_practice/13_init_shutdown_and_special_tasks.toml) | `01_learning/13_init_shutdown_and_special_tasks.md` | draft |
-| 14 | [Runtime and stack measurement](01_learning/14_runtime_and_stack_measurement.md) · [practice](04_practice/14_runtime_and_stack_measurement.toml) | `01_learning/14_runtime_and_stack_measurement.md` | draft |
-| 15 | [Reading the schedule report](01_learning/15_reading_the_schedule_report.md) · [practice](04_practice/15_reading_the_schedule_report.toml) | `01_learning/15_reading_the_schedule_report.md` | draft |
+| 01 | [OS package tour: where the scheduler's parts live](01_learning/01_os_package_tour.md) · [practice](04_practice/01_os_package_tour.toml) | `01_learning/01_os_package_tour.md` | reviewed |
+| 02 | [OS configuration values: what Os_EcucValues declares](01_learning/02_os_configuration_values.md) · [practice](04_practice/02_os_configuration_values.toml) | `01_learning/02_os_configuration_values.md` | reviewed |
+| 03 | [The generated kernel and its headers](01_learning/03_generated_kernel_and_headers.md) · [practice](04_practice/03_generated_kernel_and_headers.toml) | `01_learning/03_generated_kernel_and_headers.md` | reviewed |
+| 04 | [Task naming: core, partition, raster](01_learning/04_task_naming_core_partition_raster.md) · [practice](04_practice/04_task_naming_core_partition_raster.toml) | `01_learning/04_task_naming_core_partition_raster.md` | reviewed |
+| 05 | [OS-Applications per core](01_learning/05_os_applications_per_core.md) · [practice](04_practice/05_os_applications_per_core.toml) | `01_learning/05_os_applications_per_core.md` | reviewed |
+| 06 | [Target port layer: tool scripts, hardware counters and interrupts](01_learning/06_target_port_layer.md) · [practice](04_practice/06_target_port_layer.toml) | `01_learning/06_target_port_layer.md` | reviewed |
+| 07 | [Processes and rasters: how periodic work is laid out](01_learning/07_processes_and_rasters.md) · [practice](04_practice/07_processes_and_rasters.toml) | `01_learning/07_processes_and_rasters.md` | reviewed |
+| 08 | [The schedule specification file](01_learning/08_schedule_specification_file.md) · [practice](04_practice/08_schedule_specification_file.toml) | `01_learning/08_schedule_specification_file.md` | reviewed |
+| 09 | [From schedule specification to configuration values](01_learning/09_from_schedule_to_configuration_values.md) · [practice](04_practice/09_from_schedule_to_configuration_values.toml) | `01_learning/09_from_schedule_to_configuration_values.md` | reviewed |
+| 10 | [Generated task bodies: what runs inside a task](01_learning/10_generated_task_bodies.md) · [practice](04_practice/10_generated_task_bodies.toml) | `01_learning/10_generated_task_bodies.md` | reviewed |
+| 11 | [Rate division inside a task](01_learning/11_rate_division_inside_a_task.md) · [practice](04_practice/11_rate_division_inside_a_task.toml) | `01_learning/11_rate_division_inside_a_task.md` | reviewed |
+| 12 | [Engine-synchronous tasks](01_learning/12_engine_synchronous_tasks.md) · [practice](04_practice/12_engine_synchronous_tasks.toml) | `01_learning/12_engine_synchronous_tasks.md` | reviewed |
+| 13 | [Init, shutdown and special tasks](01_learning/13_init_shutdown_and_special_tasks.md) · [practice](04_practice/13_init_shutdown_and_special_tasks.toml) | `01_learning/13_init_shutdown_and_special_tasks.md` | reviewed |
+| 14 | [Runtime and stack measurement](01_learning/14_runtime_and_stack_measurement.md) · [practice](04_practice/14_runtime_and_stack_measurement.toml) | `01_learning/14_runtime_and_stack_measurement.md` | reviewed |
+| 15 | [Reading the schedule report](01_learning/15_reading_the_schedule_report.md) · [practice](04_practice/15_reading_the_schedule_report.toml) | `01_learning/15_reading_the_schedule_report.md` | reviewed |
 
 ## In the Reference Package
 - The schedule specification is a `.tisched` file under `Conf/OS_Shell`; forwarded values go to `_fwd`; readable reports are `_out/rba_OsArSchedExtn_Report.html` and `_out/rba_OsArSchedExtn_TISched_Reduced.txt`.

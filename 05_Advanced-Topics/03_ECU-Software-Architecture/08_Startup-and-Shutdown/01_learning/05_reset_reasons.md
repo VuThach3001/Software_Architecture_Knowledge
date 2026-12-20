@@ -9,7 +9,7 @@ sources:
   code:
     - { package: BswLib, path: "BswLib/rba_Reset", symbols: [rba_ResetRequest, rba_Reset_GetResetReason, rba_Reset_GetResetClassification, rba_Reset_GetResetCounter] }
     - { package: BswLib, path: "BswLib/rba_Reset/rba_Reset_LoopHndl.c", symbols: [Reset_CheckForLoop] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

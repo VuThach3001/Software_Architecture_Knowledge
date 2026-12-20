@@ -13,7 +13,7 @@ sources:
     - { package: Mem, path: "Mem/NvM/NvM_Prot_EcucValues.arxml" }
     - { package: ComVeh, path: "ComVeh/ComScl_NetMtrx" }
     - { package: configuration_output, path: "_out/NvM_EcucValuesPro.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

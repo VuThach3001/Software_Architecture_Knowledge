@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler" }
     - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/CompileGroups" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

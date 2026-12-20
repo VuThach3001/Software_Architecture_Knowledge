@@ -3,7 +3,7 @@ note = "ecu-code-generation-n-06-calibration-and-measurement-data-code"
 [[item]]
 id = "ecu-code-generation-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which data-stage action takes the longest in the recorded build?"
 options = ["`data.eos`", "`data.msrdatavalidate`", "`data.data`", "`data.pavalaospgen`"]
@@ -13,7 +13,7 @@ explanation = "Validation of the data model took about 15 minutes; code generati
 [[item]]
 id = "ecu-code-generation-q-0039"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does a `<unit>_dat.h` do with a system constant that several units define?"
 options = ["Defines it only in the first header", "Defines it if absent, else stops on a different value", "Undefines and redefines it each time", "Leaves it to the merged C file"]
@@ -23,7 +23,7 @@ explanation = "Each constant is guarded: define if absent, otherwise compare and
 [[item]]
 id = "ecu-code-generation-q-0040"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does a feature's calibration parameter block and its pointer live in `_merged_dat.c`?"
 options = ["Both in `.bss.envram`", "Block in `.pta_data…`, pointer in `.data.pta_vect…`", "Block in default `.data`, pointer in `.rodata`", "Both in `.caldata_epk`"]
@@ -33,7 +33,7 @@ explanation = "1,351 pairs: the parameter structure in a read-only `.pta_data` s
 [[item]]
 id = "ecu-code-generation-q-0041"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The data stage's five actions took 147 s, 901 s, 549 s, 17 s and 681 s. How many minutes is that in total (one decimal)?"
 answer = 38.3
@@ -43,7 +43,7 @@ abs_tolerance = 0.1
 [[item]]
 id = "ecu-code-generation-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three C files written by the data stage"
 back = "`_merged_dat.c` (all definitions and initial values, 22 MB), `pta_vect.c` (pointer-table type blocks), `_epk.c` (data-set identifier string, read only via the A2L)."
@@ -51,7 +51,7 @@ back = "`_merged_dat.c` (all definitions and initial values, 22 MB), `pta_vect.c
 [[item]]
 id = "ecu-code-generation-q-0043"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Calibration support of the RTE (SWS_RTE 4.2.9)"
 back = "The RTE generator emits MC-support data for measurement and calibration (4.2.9.4); calibration parameters can be accessed in ROM, through RAM copies or other methods (4.2.9.3)."
@@ -59,7 +59,7 @@ back = "The RTE generator emits MC-support data for measurement and calibration 
 [[item]]
 id = "ecu-code-generation-q-0044"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Inputs of `data.eos`"
 back = "1,396 PaVaSt data descriptions, PaVaSt from the configuration and RTE generators, platform and customer definition bases, calibration adjustment list, codeword and variant-coding data; built into one data model."
@@ -67,7 +67,7 @@ back = "1,396 PaVaSt data descriptions, PaVaSt from the configuration and RTE ge
 [[item]]
 id = "ecu-code-generation-q-0045"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A colleague changed a default value directly in `_merged_dat.c` and it 'worked' on the bench. Explain the two problems."
 model_answer = """

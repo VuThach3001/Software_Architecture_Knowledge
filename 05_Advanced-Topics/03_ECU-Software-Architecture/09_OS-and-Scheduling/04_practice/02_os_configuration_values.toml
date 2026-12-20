@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-02-os-configuration-values"
 [[item]]
 id = "ecu-os-and-scheduling-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which scalability class does the project configure?"
 options = ["SC1", "SC2", "SC3", "SC4"]
@@ -13,7 +13,7 @@ explanation = "SC3: memory protection and OS-Applications without timing protect
 [[item]]
 id = "ecu-os-and-scheduling-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the configuration contain no `OsEvent` at all?"
 options = ["Events are added by the RTE export", "All tasks are basic tasks that never wait", "Events are configured in `rba_OsShell`", "Events are not allowed in multicore systems"]
@@ -23,7 +23,7 @@ explanation = "Without events no task can call WaitEvent; the generated header a
 [[item]]
 id = "ecu-os-and-scheduling-q-0011"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A schedule-table expiry point has an offset of 7,500,000 ticks on `SystemTimer` (1 ns per tick). At how many milliseconds does it fire?"
 answer = 7.5
@@ -32,7 +32,7 @@ answer_unit = "ms"
 [[item]]
 id = "ecu-os-and-scheduling-q-0012"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many of the 80 configured ISRs are category 2?"
 answer = 55
@@ -42,7 +42,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-os-and-scheduling-q-0013"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Object counts in `Os_EcucValues.arxml`"
 back = "97 tasks, 80 ISRs (55 cat 2, 25 cat 1), 14 resources (12 standard, 2 internal), 12 OS-Applications, 4 counters, 1 alarm, 3 schedule tables (18 expiry points, 65 activations), 3 application modes."
@@ -50,7 +50,7 @@ back = "97 tasks, 80 ISRs (55 cat 2, 25 cat 1), 14 resources (12 standard, 2 int
 [[item]]
 id = "ecu-os-and-scheduling-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What the export adds to the OS values"
 back = "`OsTaskPeriod` for every cyclic task, plus RTE time-out counters and alarms: the kernel ends with 6 counters and 3 alarms."
@@ -58,7 +58,7 @@ back = "`OsTaskPeriod` for every cyclic task, plus RTE time-out counters and ala
 [[item]]
 id = "ecu-os-and-scheduling-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Hooks switched on"
 back = "Global: StartupHook, ShutdownHook, ErrorHook (Pre/PostTaskHook and ProtectionHook off). Per OS-Application: start-up and shutdown hooks on, error hook off."
@@ -66,7 +66,7 @@ back = "Global: StartupHook, ShutdownHook, ErrorHook (Pre/PostTaskHook and Prote
 [[item]]
 id = "ecu-os-and-scheduling-q-0016"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do the internal resources `OS_RES_COOP_ASW0` and `OS_RES_COOP_ASW5` change in the behaviour of the slow tasks?"
 model_answer = """

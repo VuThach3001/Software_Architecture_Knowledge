@@ -3,7 +3,7 @@ note = "ar-bsw-general-n-08-config-classes-precompile-link-postbuild"
 [[item]]
 id = "ar-bsw-general-q-0056"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A supplier delivers a driver as object code only, and the integrator must set its channel table without recompiling the driver. Which classes are possible?"
 options = ["Only pre-compile", "Link time or post-build", "Only post-build", "None — object code cannot be configured"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_BSWGeneral", section = "10.2.4" }
 [[item]]
 id = "ar-bsw-general-q-0057"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which way of testing a pre-compile switch is required?"
 options = ["`#ifdef CANIF_FEATURE`", "`#if defined(CANIF_FEATURE)`", "`#if (CANIF_FEATURE == STD_ON)`", "`if (CANIF_FEATURE) { … }` at run time"]
@@ -25,7 +25,7 @@ source = { spec = "R19-11:SWS_BSWGeneral", section = "7.1.5" }
 [[item]]
 id = "ar-bsw-general-q-0058"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Who selects the post-build configuration variant at startup?"
 options = ["The RTE via `Rte_Start()` at task start", "Each module itself, inside its `<Mip>_Init`", "EcuM via EcuM_DeterminePbConfiguration()", "The bootloader before starting the app"]
@@ -36,7 +36,7 @@ source = { spec = "R19-11:SWS_BSWGeneral", section = "10.2.6" }
 [[item]]
 id = "ar-bsw-general-q-0059"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Compare the three configuration classes in terms of when values are fixed, what must be rebuilt for a change, and run-time cost."
 model_answer = """
@@ -56,7 +56,7 @@ rubric = [
 [[item]]
 id = "ar-bsw-general-q-0060"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Configuration class versus configuration variant"
 back = "Class: when a parameter value is fixed (pre-compile, link, post-build). Variant: one of several complete configurations for different ECU roles; its variation points can be bound at any of the three times."
@@ -64,7 +64,7 @@ back = "Class: when a parameter value is fixed (pre-compile, link, post-build). 
 [[item]]
 id = "ar-bsw-general-q-0061"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Who passes post-build configuration pointers to modules?"
 back = "EcuM for post-build modules that must start before BswM; BswM for the rest (SWS_BSW_00158). The pointer is a const parameter of `<Mip>_Init` (SWS_BSW_00160)."
@@ -72,7 +72,7 @@ back = "EcuM for post-build modules that must start before BswM; BswM for the re
 [[item]]
 id = "ar-bsw-general-q-0062"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you recognise a module's configuration class from its generated files?"
 back = "Only as a hint: `_Cfg.h` alone → pre-compile; `_Lcfg.c` → link time; `_PBcfg.c` → post-build. Check the variant switch: CanIf has a `CanIf_PBcfg.c` but `CANIF_CONFIGURATION_VARIANT` is pre-compile, and `CanIf_Init` ignores its pointer."
@@ -80,7 +80,7 @@ back = "Only as a hint: `_Cfg.h` alone → pre-compile; `_Lcfg.c` → link time;
 [[item]]
 id = "ar-bsw-general-q-0063"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How many `*_Lcfg.c` files does the reference package's `_out` folder contain?"
 answer = 3

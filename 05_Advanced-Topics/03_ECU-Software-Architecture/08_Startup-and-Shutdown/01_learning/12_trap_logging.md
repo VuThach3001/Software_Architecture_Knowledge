@@ -9,7 +9,7 @@ sources:
   code:
     - { package: BswLib, path: "BswLib/rba_TrapLog", symbols: [rba_TrapLog_Handler, rba_TrapLog_Update_RamMirror_Ini, rba_TrapLog_Proc, rba_TrapLog_Write_NvM, rba_TrapLog_ClrLog] }
     - { package: BswLib, path: "BswLib/rba_Reset", symbols: [rba_Reset_Callback_Cfg] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

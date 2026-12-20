@@ -41,13 +41,13 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [From sources to a flashable image](01_learning/01_from_sources_to_a_flashable_image.md) · [practice](04_practice/01_from_sources_to_a_flashable_image.toml) | `01_learning/01_from_sources_to_a_flashable_image.md` | draft |
-| 02 | [Workspace folders](01_learning/02_workspace_folders.md) · [practice](04_practice/02_workspace_folders.toml) | `01_learning/02_workspace_folders.md` | draft |
-| 03 | [Two phase build](01_learning/03_two_phase_build.md) · [practice](04_practice/03_two_phase_build.toml) | `01_learning/03_two_phase_build.md` | draft |
-| 04 | [Build stages in order](01_learning/04_build_stages_in_order.md) · [practice](04_practice/04_build_stages_in_order.toml) | `01_learning/04_build_stages_in_order.md` | draft |
-| 05 | [Build logs and failure triage](01_learning/05_build_logs_and_failure_triage.md) · [practice](04_practice/05_build_logs_and_failure_triage.toml) | `01_learning/05_build_logs_and_failure_triage.md` | draft |
-| 06 | [Component list and versions](01_learning/06_component_list_and_versions.md) · [practice](04_practice/06_component_list_and_versions.toml) | `01_learning/06_component_list_and_versions.md` | draft |
-| 07 | [Project tool pinning](01_learning/07_project_tool_pinning.md) · [practice](04_practice/07_project_tool_pinning.toml) | `01_learning/07_project_tool_pinning.md` | draft |
+| 01 | [From sources to a flashable image](01_learning/01_from_sources_to_a_flashable_image.md) · [practice](04_practice/01_from_sources_to_a_flashable_image.toml) | `01_learning/01_from_sources_to_a_flashable_image.md` | reviewed |
+| 02 | [Workspace folders](01_learning/02_workspace_folders.md) · [practice](04_practice/02_workspace_folders.toml) | `01_learning/02_workspace_folders.md` | reviewed |
+| 03 | [Two phase build](01_learning/03_two_phase_build.md) · [practice](04_practice/03_two_phase_build.toml) | `01_learning/03_two_phase_build.md` | reviewed |
+| 04 | [Build stages in order](01_learning/04_build_stages_in_order.md) · [practice](04_practice/04_build_stages_in_order.toml) | `01_learning/04_build_stages_in_order.md` | reviewed |
+| 05 | [Build logs and failure triage](01_learning/05_build_logs_and_failure_triage.md) · [practice](04_practice/05_build_logs_and_failure_triage.toml) | `01_learning/05_build_logs_and_failure_triage.md` | reviewed |
+| 06 | [Component list and versions](01_learning/06_component_list_and_versions.md) · [practice](04_practice/06_component_list_and_versions.toml) | `01_learning/06_component_list_and_versions.md` | reviewed |
+| 07 | [Project tool pinning](01_learning/07_project_tool_pinning.md) · [practice](04_practice/07_project_tool_pinning.toml) | `01_learning/07_project_tool_pinning.md` | reviewed |
 
 ## In the Reference Package
 - Root files: tool pinning (a tools `.ini` file and `proj_properties.txt`), component list (`ProjectComponents.json`), build log (`build.log`, about 570,000 lines).

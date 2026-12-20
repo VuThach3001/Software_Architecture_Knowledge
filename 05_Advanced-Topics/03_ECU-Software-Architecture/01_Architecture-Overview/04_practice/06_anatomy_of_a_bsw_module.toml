@@ -3,7 +3,7 @@ note = "ecu-architecture-overview-n-06-anatomy-of-a-bsw-module"
 [[item]]
 id = "ecu-architecture-overview-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which layer of the BSW module description models scheduling-relevant behaviour such as schedulable entities and exclusive areas?"
 options = ["BswModuleDescription", "BswInternalBehavior", "BswImplementation", "EcucModuleDef"]
@@ -13,7 +13,7 @@ explanation = "TPS_BSWModuleDescriptionTemplate 3.2: the internal behavior defin
 [[item]]
 id = "ecu-architecture-overview-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file in `Mem/NvM` tells the configuration framework which generator actions the module has?"
 options = ["`NvM_EcucParamDef_confrules.arxml`", "`NvM_BAMF.arxml`", "`NvM_MetaInfo.yaml`", "`NvM_Cfg_SchM.h_tpl`"]
@@ -23,7 +23,7 @@ explanation = "The build action manifest declares forwarders, ARXML and code gen
 [[item]]
 id = "ecu-architecture-overview-q-0045"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the project's version of `NvM_Cfg_SchM.h` live?"
 options = ["`Mem/NvM/NvM_Cfg_SchM.h`", "`_out/NvM_Cfg_SchM.h`", "`Conf/Mem/NvM/NvM_Cfg_SchM.h`", "`_gen/swb/filegroup/includes/rtegen`"]
@@ -33,7 +33,7 @@ explanation = "The module ships `NvM_Cfg_SchM.h_tpl`; the project copies and com
 [[item]]
 id = "ecu-architecture-overview-q-0046"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`Mem/NvM` has 85 C files and 61 headers out of 198 files. How many of its files are not C or headers?"
 answer = 52
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-architecture-overview-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Four kinds of content in a BSW module folder (example `Mem/NvM`)"
 back = "Static code (`*.c`, `NvM.h`, `NvM_Cbk.h`, `NvM_Prv*.h`) · configuration definition (`_EcucParamDef_confrules.arxml`, `.policy`, `_Prot_EcucValues.arxml`) · generator (`_BAMF.arxml`, Java classes, `.ftl` templates) · templates for the project (`*_tpl`); plus `NvM_MetaInfo.yaml`."
@@ -51,7 +51,7 @@ back = "Static code (`*.c`, `NvM.h`, `NvM_Cbk.h`, `NvM_Prv*.h`) · configuration
 [[item]]
 id = "ecu-architecture-overview-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two generator styles in the reference package"
 back = "Java classes filling FreeMarker templates (`.ftl`, e.g. NvM) and openArchitectureWare: Xpand templates `.xpt`, Xtend `.ext`, Check `.chk`, workflows `.mwe`/`.oaw` (e.g. BswM)."
@@ -59,7 +59,7 @@ back = "Java classes filling FreeMarker templates (`.ftl`, e.g. NvM) and openArc
 [[item]]
 id = "ecu-architecture-overview-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What NvM leaves in `_out`"
 back = "17 files: configuration C and headers (`NvM_Cfg.c`, `NvM_Cfg_Init.c`, ...), generated `NvM_Cfg_BSWMD.arxml` and `NvM_Static_Cfg_BSWMD.arxml`, the service description `NvM_Cfg_SWCD.arxml`, and `NvM_Report.txt`."
@@ -67,7 +67,7 @@ back = "17 files: configuration C and headers (`NvM_Cfg.c`, `NvM_Cfg_Init.c`, ..
 [[item]]
 id = "ecu-architecture-overview-q-0050"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Trace what changes, and what does not, when the project adds one NV block."
 model_answer = """

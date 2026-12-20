@@ -20,7 +20,7 @@ sources:
   code:
     - { package: CanStack, path: "CanStack/CanIf/CanIf_BSWMD.arxml" }
     - { package: Conf, path: "Conf/__CONFIG/config_ecu_extr.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

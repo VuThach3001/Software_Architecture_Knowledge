@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/src_lists/_prj_c_compilegroup.lst" }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_lists/pavast_files.lst" }
     - { package: generated_intermediates, path: "_gen/swb/module/coreproc/merged_corecfg_export.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

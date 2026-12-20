@@ -10,7 +10,7 @@ sources:
     - { package: BswLib, path: "BswLib/rba_MemLay/rba_MemLay_RamInit.h", symbols: [rba_MemLay_RamInit_Allways_Core0, rba_MemLay_RamInit_Core0, rba_MemLay_RamInitSync] }
     - { package: BswLib, path: "BswLib/rba_Reset", symbols: [rba_Reset_RAMInitInfo, rba_Reset_ResetTypeForRamInit_te] }
     - { package: Conf, path: "Conf/BswLib/rba_MemLay" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

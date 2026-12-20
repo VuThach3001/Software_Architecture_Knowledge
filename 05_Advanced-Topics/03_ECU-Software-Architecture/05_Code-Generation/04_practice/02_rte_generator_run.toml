@@ -3,7 +3,7 @@ note = "ecu-code-generation-n-02-rte-generator-run"
 [[item]]
 id = "ecu-code-generation-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which RTE generator phase does the integration build of the reference package run?"
 options = ["Contract phase only", "Generation phase only", "Contract, then generation", "Pre-build data set phase only"]
@@ -13,7 +13,7 @@ explanation = "Only the generation phase runs; the `includes/rte_contract` folde
 [[item]]
 id = "ecu-code-generation-q-0010"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The RTE generator writes 99 C files: `Rte.c`, `Rte_Lib.c` and one body per OS task. How many task bodies is that?"
 answer = 97
@@ -23,7 +23,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-code-generation-q-0011"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which generated file does the OS generator read from `module/rtegen`?"
 options = ["`osNeeds.arxml`", "`iocNeeds.arxml`", "`Rte_BSWMD.arxml`", "`rte_measurable.xml`"]
@@ -33,7 +33,7 @@ explanation = "`corepost.rtaos` reads `iocNeeds.arxml` and fills the IOC buffer 
 [[item]]
 id = "ecu-code-generation-q-0012"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Almost all of the 33,727 RTE warnings have one code. What does it say?"
 options = ["A port is connected to nothing", "An RTE event has no task mapping", "A component type has no ports", "A data item lacks MC-support"]
@@ -43,7 +43,7 @@ explanation = "32,839 warnings report RTE events that no event-to-task mapping r
 [[item]]
 id = "ecu-code-generation-q-0013"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Three descriptions the RTE generator must write in the generation phase (SWS_RTE 3.4)"
 back = "A BSW module description of the generated RTE, an MC-support (measurement and calibration) description, and the IOC configuration when the IOC is used."
@@ -51,7 +51,7 @@ back = "A BSW module description of the generated RTE, an MC-support (measuremen
 [[item]]
 id = "ecu-code-generation-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Header pairs written per component type and per BSW module"
 back = "Component: `Rte_<Comp>.h` (application header) and `Rte_<Comp>_Type.h` (types), 1,168 each. BSW module: `SchM_<Mod>.h` and `SchM_<Mod>_Type.h`, 169 each."
@@ -59,7 +59,7 @@ back = "Component: `Rte_<Comp>.h` (application header) and `Rte_<Comp>_Type.h` (
 [[item]]
 id = "ecu-code-generation-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who reads `Rte_McSupportData.arxml` and its updated copy?"
 back = "The OS generator fills the IOC buffer symbols into a copy, `Rte_McSupportData_updated.arxml`; the A2L generator reads the updated file, the bypass-hook preparation reads the original."
@@ -67,7 +67,7 @@ back = "The OS generator fills the IOC buffer symbols into a copy, `Rte_McSuppor
 [[item]]
 id = "ecu-code-generation-q-0016"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A component's build fails because `Rte_MyComp.h` cannot be found. Explain where you look and why."
 model_answer = """

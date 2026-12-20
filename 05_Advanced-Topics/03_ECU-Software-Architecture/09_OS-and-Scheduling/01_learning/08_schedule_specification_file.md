@@ -10,7 +10,7 @@ sources:
   code:
     - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
     - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
