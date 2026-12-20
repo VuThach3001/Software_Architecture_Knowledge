@@ -89,9 +89,9 @@ AUTOSAR adds four scalability classes (SWS_OS 7.11, Table 4):
 | Timing protection, global time synchronisation | | ✓ | | ✓ |
 | Memory protection, OS-Applications, service protection, trusted functions | | | ✓ | ✓ |
 
-The hardware a class needs follows from it: a high-priority timer for timing protection, an MPU
-for memory protection, privileged and non-privileged CPU modes for trusted functions
-(SWS_OS 7.11, 4.6.1). Classes 3 and 4 always run with
+The hardware a class needs follows from it: timers with a high-priority interrupt for timing
+protection, a global time source for synchronisation, an MPU for memory protection, privileged
+and non-privileged CPU modes for trusted functions (SWS_OS 7.11, 4.6.1). Classes 3 and 4 always run with
 extended error checking (SWS_Os_00327).
 
 > [!NOTE]
@@ -106,7 +106,8 @@ extended error checking (SWS_Os_00327).
   example `OS_NUM_TASKS` 97, `OS_NUM_RESOURCES` 12, `OS_NUM_EVENTS` 0, `OS_NUM_SPINLOCKS` 0 and
   `OS_NUM_CORES` 6. The two internal resources do not appear among these 12.
 - The generated `_gen/swb/filegroup/src_files/corepost/Os_Cfg.c` holds the task and resource
-  tables as constant arrays (`Os_const_tasks`, `Os_const_resources`), so they can live in flash.
+  tables as constant arrays (`Os_const_tasks`, `Os_const_resources`) whose sizes are the macros
+  above: nothing is built at run time.
 - Changing a task means editing the configuration and rebuilding: the OS tool compiles its own
   kernel into a library during the build.
 
@@ -142,7 +143,8 @@ build error. The cost is flexibility: a new task needs a new build.
 
 SWS_OS itself expects infotainment systems to keep proprietary OSes and offers an *OS
 Abstraction Layer* with the AUTOSAR OS interface for running AUTOSAR components on them
-(SWS_OS 1, 4.4); its own domain is body, chassis and powertrain (SWS_OS 4.7). Many dynamic RTOS
+(SWS_OS 1, 4.4); its immediate domain is body, chassis and powertrain, though nothing stops its use for
+infotainment (SWS_OS 4.7). Many dynamic RTOS
 projects get close to static behaviour by discipline: create everything at initialisation, never
 delete, and allocate statically. MISRA C:2012 Rule 21.3, which bans the standard library's
 allocation functions, pushes in the same direction (to verify the rule text).

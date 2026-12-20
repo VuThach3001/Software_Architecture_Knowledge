@@ -19,7 +19,7 @@ part = 1
 prompt = "Two tasks of the same priority become ready on the same core. Which runs first?"
 options = ["The one activated first", "The one with the shorter period", "Both, by time slicing", "The one with the lower task id"]
 answer = 0
-explanation = "Tasks of equal priority on one core run in the order of activation, without time slicing (SWS_OS 7.9.2)."
+explanation = "Tasks of equal priority on one core run in the order of activation (SWS_OS 7.9.2); OSEK OS has no time slicing."
 source = { spec = "R19-11:SWS_OS", section = "7.9.2" }
 
 [[item]]
@@ -93,4 +93,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Task model of the reference package in numbers"
-back = "97 tasks, all basic (no OsEvent); 92 FULL and 5 NON; priorities 0 to 22; most allow one activation, a few event-driven tasks allow more (9, 40)."
+back = "97 tasks, all basic (no OsEvent); 92 FULL and 5 NON; priorities 0 to 22; 87 allow one activation, 8 allow two, OS_Event_Task_SFD allows 9 and OS_5Q1_OI_Task 40."

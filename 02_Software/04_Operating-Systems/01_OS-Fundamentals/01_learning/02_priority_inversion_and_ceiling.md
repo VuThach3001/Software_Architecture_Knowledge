@@ -58,7 +58,7 @@ to verify for the immediate variant in a textbook such as Burns and Wellings).
 
 **OSEK and AUTOSAR use the immediate ceiling.** `GetResource` raises the calling task to the
 resource's *ceiling*: the highest priority of all tasks (and category 2 ISRs) configured to use
-it. The ceiling protocol temporarily changes the task's priority (SWS_OS 7.9.22). Because the
+it (OSEK OS, ISO 17356-3). The ceiling protocol temporarily changes the task's priority (SWS_OS 7.9.22). Because the
 set of users is configuration (`OsTaskResourceRef`), the generator computes every ceiling
 offline; nothing is decided at run time. Locks must be released in strict last-in-first-out
 order; a wrong order makes `ReleaseResource` return `E_OS_NOFUNC` (SWS_Os_00801).
@@ -80,7 +80,8 @@ sequenceDiagram
 
 **Kinds of resource** (`OsResourceProperty`, SWS_OS 10.2.22): `STANDARD` is the explicit lock
 above; `LINKED` is a second name for an existing resource; `INTERNAL` is taken automatically when
-the task starts and released when it terminates or calls `Schedule()`. Tasks sharing an internal
+the task starts and released when it terminates, waits or calls `Schedule()` (OSEK OS,
+ISO 17356-3). Tasks sharing an internal
 resource form a *cooperative group*: inside the group nobody preempts anybody, while tasks above
 the group's ceiling still preempt it. A `NON` task may not have internal resources
 (SWS_OS 10.2.31). OSEK's built-in `RES_SCHEDULER`, always present at the top task priority, is
@@ -116,15 +117,16 @@ bounds it with a configured *lock budget* (scalability classes 2 and 4).
 
 - **14 resources** in `Conf/EbOs/Os/Os_EcucValues.arxml`: twelve `STANDARD` ones, one per
   OS-Application (`RTE_RESOURCE_OS_APP_<OsApplication>`), and two `INTERNAL` ones,
-  `OS_RES_COOP_ASW0` (seven slow tasks of core 0, priorities 0 to 5) and `OS_RES_COOP_ASW5` (the
+  `OS_RES_COOP_ASW0` (seven tasks of core 0, priorities 0 to 5: the 20, 50, 100, 200 and
+  1000 ms tasks and two DSM tasks) and `OS_RES_COOP_ASW5` (the
   20, 100 and 1000 ms tasks of core 5). `OsUseResScheduler` is false.
 - **Rescheduling points.** The generated bodies of the group members below the group's ceiling
   call `Schedule()` between runnables: 87 times in `OS_0Q1_1000ms_Task.c`, 595 times in
   `OS_0Q1_100ms_Task.c` (in `_gen/swb/filegroup/src_files/rtegen`). The 20 ms tasks, which carry
   the group's top priority, have none, since no group member could use the gap.
 - **The RTE mostly avoids the OS resource.** `Conf/Rte/Rte/Rte_UserCfg.h` maps the RTE's
-  protection to a core-local interrupt lock. Only queue writes whose notification goes to a task
-  take the OS-Application's resource (`Rte_WriteQueue_GetProtection` in `Rte_Lib.c`), and a
+  protection to a core-local interrupt lock. Only queue writes whose notification activates a
+  task or sets an event take the OS-Application's resource (`Rte_WriteQueue_GetProtection` in `Rte_Lib.c`), and a
   nesting counter makes sure `GetResource` is called only for the outermost lock.
 - **No OS spinlocks** are configured. BSW exclusive areas use library locks instead: for example
   the CanTp exclusive area in `Conf/ComPtc/CanTp/CanTp_Cfg_SchM.h` enters and leaves the common

@@ -53,8 +53,8 @@ model_answer = """
 Advantages: no heap and no run-time creation, so memory use is known and cannot run out; the generator checks the
 configuration before the build (cross-core resources, counter assignment, spinlock order), so errors appear at build
 time rather than in the field; with every task, priority and lock user known, ceilings, stack depth and response
-times can be computed and kept in constant tables in flash. Cost: any change to the task set needs a configuration
-change and a rebuild; worst-case sizing may waste memory.
+times can be computed, and the tables are constant arrays sized at build time. Cost: any change to the task set
+needs a configuration change and a rebuild.
 """
 rubric = [
   "Known memory, no heap exhaustion",

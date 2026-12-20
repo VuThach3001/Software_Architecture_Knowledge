@@ -43,12 +43,13 @@ stateDiagram-v2
 
 **Process, thread, task.** In a general-purpose OS such as Linux, a *process* owns an address
 space and resources, and *threads* are the units of execution inside it that share that space.
-An embedded OS of the OSEK family has neither: it has **tasks**, units of execution that the OS
-switches between, all linked into one program (SWS_OS 2.1). What a task owns is a *context*: the
+An embedded OS of the OSEK family has neither: it has **tasks**, objects that execute code and
+that the OS switches between (SWS_OS 2.1), all linked into one program image. What a task owns is a *context*: the
 CPU registers, the program counter and a stack. Memory separation, where it exists, comes later
 and per group of tasks (OS-Applications and memory protection, scalability classes 3 and 4;
 see [note 03](03_static_vs_dynamic_os.md)). In AUTOSAR, application code never forms a task by
-itself: the RTE maps *runnables* of software components into task bodies (SWS_OS 4.3).
+itself: the system configuration maps the *runnables* of software components to tasks, and a
+component runs only as runnables inside task bodies (SWS_OS 4.3).
 
 **Basic and extended tasks.** SWS_OS 2.1 defines a *basic task* as one that cannot block by
 itself and an *extended task* as one that may wait for OS events. A basic task therefore runs
@@ -69,9 +70,10 @@ priority (rate-monotonic, Liu and Layland, 1973) — is the subject of
 [RTOS basics](../../03_RTOS/01_RTOS-Basics/README.md).
 
 Two tie rules matter in practice. Tasks of the same priority on the same core run in the order
-in which they were activated: first in, first out, with no time slicing. And on a multicore ECU
-each core schedules on its own: tasks are bound to a core, never migrate, and a low-priority
-task on one core may run at the same time as a high-priority task on another (SWS_OS 7.9.2).
+in which they were activated (SWS_OS 7.9.2): first in, first out, with no time slicing (OSEK OS
+has none). And on a multicore ECU each core schedules on its own: tasks are bound to a core,
+never migrate, and a low-priority task on one core may run at the same time as a high-priority
+task on another (SWS_OS 7.9.2).
 
 **Preemption.** `OsTaskSchedule` makes a task `FULL` (preemptable) or `NON` (not preemptable)
 (SWS_OS 10.2.31). A full-preemptive task loses the CPU as soon as a higher-priority task becomes
