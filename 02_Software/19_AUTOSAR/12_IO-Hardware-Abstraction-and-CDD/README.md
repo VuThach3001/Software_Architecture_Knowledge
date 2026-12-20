@@ -36,8 +36,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Complex driver rules | `01_learning/02_complex_driver_rules.md` | planned |
 
 ## In the Reference Package
-- IO hardware abstraction is replaced by IO services (`IoSrv`) and device encapsulation; complex drivers include `Epm`, `InjVlv`, `DosCpt`, `ESC`.
-- Package pages: [IoSrv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/), [Epm](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/), [InjVlv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/)
+- IO hardware abstraction is replaced by IO services (`NeoIoSrv`) and device encapsulation; complex drivers include `NeoEpm`, `NeoInjVlv`, `NeoDosCpt`, `NeoESC`.
+- Package pages: [NeoIoSrv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/), [NeoEpm](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/), [NeoInjVlv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

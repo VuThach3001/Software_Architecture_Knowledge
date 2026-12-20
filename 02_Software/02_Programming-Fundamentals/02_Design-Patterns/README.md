@@ -40,10 +40,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - Layering MCAL → ECU abstraction → services → RTE → application is mirrored by the package clusters.
-- Adapters: the fault manager in `DSMBas` is exposed through AUTOSAR Dem/FiM headers; legacy adapters live in `SysA`.
+- Adapters: the fault manager in `NeoDSMBas` is exposed through AUTOSAR Dem/FiM headers; legacy adapters live in `NeoSysA`.
 - Every configurable module gets generated `*_Cfg.c/h`, `*_PBcfg.c` or `*_Lcfg.c` tables from the configuration process.
-- Project callouts and scheduler headers are written by hand under `Conf/<Package>/<Module>/`.
-- Package pages: [DSMBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [SysA](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [Conf](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/), [Rte](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE/)
+- Project callouts and scheduler headers are written by hand under `NeoConf/<Package>/<Module>/`.
+- Package pages: [NeoDSMBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoSysA](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoConf](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/), [Rte](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

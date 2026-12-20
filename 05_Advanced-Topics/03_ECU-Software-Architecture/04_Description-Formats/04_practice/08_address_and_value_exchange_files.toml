@@ -49,7 +49,7 @@ part = 2
 prompt = "Explain how the address of an A2L label is found in the reference package and name two reasons why a label can end up without an address."
 model_answer = """
 Generators write label maps (`.adx` with `LABEL-NAME` → `MAP-LABEL-NAME`): the diagnostic generators into
-`_out`, the data stage `mapping_h_c.adx`, the AUTOSAR side `ar_a2lgen_mapping.adx`; a customer file maps
+`_neoout`, the data stage `mapping_h_c.adx`, the AUTOSAR side `ar_a2lgen_mapping.adx`; a customer file maps
 labels to a root symbol plus offset. After the link `asap2.adc.greenhills` writes an ADX with every ELF
 symbol's absolute address, size and category, and `asap2.a2lmerge` joins label → symbol → address.
 A label has no address if its symbol was removed by the linker (unused, variable reduction) or if a

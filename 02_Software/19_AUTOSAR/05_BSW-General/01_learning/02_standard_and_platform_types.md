@@ -2,7 +2,7 @@
 id: ar-bsw-general-n-02-standard-and-platform-types
 title: Standard and platform types
 kind: concept
-packages: [CUCEL, configuration_output, Conf]
+packages: [NeoCel, configuration_output, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.1.18.1, 7.1.18.2, 7.1.18.2.1" }
@@ -10,10 +10,10 @@ sources:
     - { release: R19-11, document: SWS_StandardTypes, section: "5.2, 7.1, 8.1.1, 8.1.2, 8.2" }
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.2.3.4.1, 5.2.3.6.3" }
   code:
-    - { package: CUCEL, path: "CUCEL/Platform", symbols: [Platform_AddOn_Types.h, Platform_Types_h.xpt] }
-    - { package: CUCEL, path: "CUCEL/Standard", symbols: [Std_Types_h.xpt] }
-    - { package: configuration_output, path: "_out", symbols: [Std_Types.h, Platform_Types.h, CPU_TYPE, CPU_BYTE_ORDER] }
-    - { package: Conf, path: "Conf/CUCEL_Conf", symbols: [platform_types_cfg.h] }
+    - { package: NeoCel, path: "NeoCel/Platform", symbols: [Platform_AddOn_Types.h, Platform_Types_h.xpt] }
+    - { package: NeoCel, path: "NeoCel/Standard", symbols: [Std_Types_h.xpt] }
+    - { package: configuration_output, path: "_neoout", symbols: [Std_Types.h, Platform_Types.h, CPU_TYPE, CPU_BYTE_ORDER] }
+    - { package: NeoConf, path: "NeoConf/NeoCel_NeoConf", symbols: [platform_types_cfg.h] }
 status: reviewed
 ---
 
@@ -115,9 +115,9 @@ One cross-reference is stale in R19-11: SWS_PlatformTypes 7.4 points to "7.1.19.
 general BSW specification, but the integer-type section is numbered 7.1.18.2.1 there.
 
 #### 2. In the Reference Package
-- The base headers are generated from the `CUCEL` package (templates in `CUCEL/Standard` and
-  `CUCEL/Platform`) into `_out`. The generated `Std_Types.h` declares AUTOSAR release 4.5.0.
-- `_out/Platform_Types.h` describes a 32-bit little-endian target: `CPU_TYPE` is
+- The base headers are generated from the `NeoCel` package (templates in `NeoCel/Standard` and
+  `NeoCel/Platform`) into `_neoout`. The generated `Std_Types.h` declares AUTOSAR release 4.5.0.
+- `_neoout/Platform_Types.h` describes a 32-bit little-endian target: `CPU_TYPE` is
   `CPU_TYPE_32`, `CPU_BIT_ORDER` is `LSB_FIRST`, `CPU_BYTE_ORDER` is `LOW_BYTE_FIRST`. `uint32`
   is `unsigned long`, the 64-bit types are `long long`, and every `_least` type is a 32-bit
   `long` — exactly the "fastest type" freedom the specification allows.
@@ -125,12 +125,12 @@ general BSW specification, but the integer-type section is numbered 7.1.18.2.1 t
   and SIL builds and for C versus C++: `_Bool`, `unsigned char` or C++ `bool`. `TRUE` and
   `FALSE` are defined as `(1 != 0)` and `(0 != 0)`, unless a project header defined them first.
 - Two extension points exist that the standard headers do not foresee: `Platform_Types.h`
-  includes a project header `Platform_Types_Cfg.h` (on disk `Conf/CUCEL_Conf/platform_types_cfg.h`;
+  includes a project header `Platform_Types_Cfg.h` (on disk `NeoConf/NeoCel_NeoConf/platform_types_cfg.h`;
   its comment says it lets a project override defaults such as `TRUE`/`FALSE`), and
-  `Std_Types.h` includes `Platform_AddOn_Types.h` from `CUCEL/Platform`, which adds a
-  pointer-sized integer type `rba_uintptr_tuo`. Both go beyond SWS_Platform_00002 and
+  `Std_Types.h` includes `Platform_AddOn_Types.h` from `NeoCel/Platform`, which adds a
+  pointer-sized integer type `neo_uintptr_tuo`. Both go beyond SWS_Platform_00002 and
   SWS_Std_00004, which allow no extension of these headers.
-- The package page: planned note [CUCEL](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_CUCEL.md).
+- The package page: planned note [NeoCel](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_NeoCel.md).
 
 #### 4. Elsewhere
 
@@ -150,7 +150,7 @@ size-indicating typedefs, which both families satisfy.
 - [01 BSW module structure and file names](01_bsw_module_structure_and_file_names.md) ·
   [03 Compiler abstraction](03_compiler_abstraction.md) · [07 Version checks](07_version_checks.md)
 - C language basics: [Programming languages](../../../01_Programming-Languages/README.md)
-- Specific side: [CUCEL package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_CUCEL.md)
+- Specific side: [NeoCel package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_NeoCel.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

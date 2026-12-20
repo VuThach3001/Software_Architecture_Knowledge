@@ -2,15 +2,15 @@
 id: ar-methodology-and-templates-n-06-ecu-configuration-template
 title: ECU configuration template
 kind: concept
-packages: [CanStack, Conf]
+packages: [NeoCanStack, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.1, 2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.2.1, 4.2, 4.3, 4.5, A.1.1, A.1.2" }
     - { release: R19-11, document: TR_Methodology, section: "2.7.2.2.2, 2.7.3, 2.7.4, 2.7.7" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_Prot_EcucValues.arxml" }
-    - { package: Conf, path: "Conf/CanStack/CanIf/canif_ecucvalues.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_Prot_EcucValues.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml" }
 status: reviewed
 ---
 
@@ -140,9 +140,9 @@ sequenceDiagram
   none is a standardized definition — the StMDs are not part of the package.
 - 419 value files hold 788 module configurations; 58 files also carry an
   `EcucValueCollection` that lists their module configurations.
-- CanIf shows the split: definition `CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`,
-  vendor-delivered values for a helper module in `CanStack/CanIf/CanIf_Prot_EcucValues.arxml`,
-  and the project's one-parameter file `Conf/CanStack/CanIf/canif_ecucvalues.arxml`.
+- CanIf shows the split: definition `NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`,
+  vendor-delivered values for a helper module in `NeoCanStack/CanIf/CanIf_Prot_EcucValues.arxml`,
+  and the project's one-parameter file `NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml`.
 
 How definitions, rules and values flow through the build is described in
 [Parameter definitions and rules](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/01_parameter_definitions_and_rules.md)

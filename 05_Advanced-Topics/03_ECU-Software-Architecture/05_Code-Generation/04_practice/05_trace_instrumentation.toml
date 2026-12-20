@@ -18,7 +18,7 @@ part = 2
 prompt = "Which output of `corepost.swtrace` never reaches the ECU image?"
 options = ["`T1_config.h`", "`T1_bid.h`", "`T1_configGen.c`", "`T1_project.t1p`"]
 answer = 3
-explanation = "The `.t1p` project file stays in `_gen/swb/module/corepost/swtrace` and is opened by the PC tool."
+explanation = "The `.t1p` project file stays in `_neogen/neobuild/module/corepost/swtrace` and is opened by the PC tool."
 
 [[item]]
 id = "ecu-code-generation-q-0033"
@@ -36,7 +36,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Inputs of `corepost.swtrace`"
-back = "Three inventory files in `Conf/EbOs/rba_SwTrace` (`T1_UserCfg.inv`, `T1_OsCfg.inv`, `T1_Cfg_CAN.inv`) and a script list (`rba_OsMeasmt_T1PostProcess.pl`, `T1_projGen.pl`, `T1_RtaOs.pm`), driven by `rba_OsMeasmt_PostProcess.pl`."
+back = "Three inventory files in `NeoConf/NeoOs/neo_SwTrace` (`T1_UserCfg.inv`, `T1_OsCfg.inv`, `T1_Cfg_CAN.inv`) and a script list (`neo_OsMeasmt_T1PostProcess.pl`, `T1_projGen.pl`, `T1_RtaOs.pm`), driven by `neo_OsMeasmt_PostProcess.pl`."
 
 [[item]]
 id = "ecu-code-generation-q-0035"
@@ -44,7 +44,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "How the tracer gets into the image"
-back = "`T1_configGen.c` compiled in the EbOs compile group; `T1_config.h` and `T1_bid.h` via `includes/swtrace` (last include folder); six prebuilt T1 archives in the link library list."
+back = "`T1_configGen.c` compiled in the NeoOs compile group; `T1_config.h` and `T1_bid.h` via `includes/swtrace` (last include folder); six prebuilt T1 archives in the link library list."
 
 [[item]]
 id = "ecu-code-generation-q-0036"
@@ -61,8 +61,8 @@ status = "reviewed"
 part = 3
 prompt = "A developer needs one more stopwatch on core 2. Describe the change and what the next build regenerates."
 model_answer = """
-Raise the number of user stopwatches in the tracer's inventory file in Conf/EbOs/rba_SwTrace (not in
-_gen) and bracket the function with the stopwatch macros. In the next build corepost.swtrace rewrites
+Raise the number of user stopwatches in the tracer's inventory file in NeoConf/NeoOs/neo_SwTrace (not in
+_neogen) and bracket the function with the stopwatch macros. In the next build corepost.swtrace rewrites
 T1_config.h with the new count, resizes the arrays in T1_configGen.c, adds the stopwatch name to
 T1_project.t1p and writes a new build id; compile and link pick the files up, and the PC tool must be
 opened with the new project file.

@@ -29,8 +29,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Model based development and code generation | `01_learning/01_model_based_development_and_code_generation.md` | planned |
 
 ## In the Reference Package
-- Most application packages ship model-generated C (ASCET and Simulink/Embedded Coder); `CdGen` provides the generator runtime macros.
-- Package pages: [CdGen](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/)
+- Most application packages ship model-generated C (ASCET and Simulink/Embedded Coder); `NeoCdGen` provides the generator runtime macros.
+- Package pages: [NeoCdGen](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "What is the smallest versioned unit that also has its own folder on disk?"
-options = ["Package (`BC`), the root folder", "Module (`MC`), a sub-domain", "Group (`GC`), an optional level", "Function component (`FC`)"]
+options = ["Package (`NeoBC`), the root folder", "Module (`NeoMC`), a sub-domain", "Group (`NeoGC`), an optional level", "Function component (`NeoFC`)"]
 answer = 3
 explanation = "Each function component has a version in the component list and one folder inside its package folder; modules and groups have no folder."
 
@@ -25,27 +25,27 @@ id = "ecu-architecture-overview-q-0012"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What does the class `FC-ARB` mark?"
+prompt = "What does the class `NeoFC-ARB` mark?"
 options = ["An application function with a software-component description", "A function component that is an AUTOSAR basic-software module", "A customer-specific copy of a function", "A tool configuration entry"]
 answer = 1
-explanation = "`FC-ARB` entries are BSW modules such as `NvM`, `BswM` or `rba_MemLib`; `FC-ARA` is the application counterpart."
+explanation = "`NeoFC-ARB` entries are BSW modules such as `NvM`, `BswM` or `neo_MemLib`; `NeoFC-ARA` is the application counterpart."
 
 [[item]]
 id = "ecu-architecture-overview-q-0013"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Where does the module header `airmon.h` of module `AirMon` in package `AirMod` live on disk?"
-options = ["`AirMod/AirMon/airmon.h`", "`AirMod/__AirMon/airmon.h`", "`Conf/AirMod/airmon.h`", "`_out/airmon.h`"]
+prompt = "Where does the module header `neoairmon.h` of module `NeoAirMon` in package `NeoAirMod` live on disk?"
+options = ["`NeoAirMod/NeoAirMon/neoairmon.h`", "`NeoAirMod/__NeoAirMon/neoairmon.h`", "`NeoConf/NeoAirMod/neoairmon.h`", "`_neoout/neoairmon.h`"]
 answer = 1
-explanation = "Modules have no folder; the files of their shared container (`SC`) go into a folder with two leading underscores."
+explanation = "Modules have no folder; the files of their shared container (`NeoSC`) go into a folder with two leading underscores."
 
 [[item]]
 id = "ecu-architecture-overview-q-0014"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The component list has 1,316 plain `FC` entries and 391 `FC-ARB` entries. What share of these two together are BSW modules, in percent?"
+prompt = "The component list has 1,316 plain `NeoFC` entries and 391 `NeoFC-ARB` entries. What share of these two together are BSW modules, in percent?"
 answer = 22.9
 answer_unit = "%"
 tolerance = 0.03
@@ -56,7 +56,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Class codes of the component list, top to bottom"
-back = "Project root → `BC` package (also `BX`, `CC`, `CEL`, `BC_MO`, `GENC`, `IC`, `AC`) → `MC` module → `GC` group → `FC` function component (variants `FC-ARB`, `FC-ARA`, `-B`/`-P`) → typed artifacts; `SC` = shared container at package, module or group level."
+back = "Project root → `NeoBC` package (also `NeoBX`, `NeoCC`, `NeoCEL`, `NeoBC_MO`, `NeoGENC`, `NeoIC`, `NeoAC`) → `NeoMC` module → `NeoGC` group → `NeoFC` function component (variants `NeoFC-ARB`, `NeoFC-ARA`, `-B`/`-P`) → typed artifacts; `NeoSC` = shared container at package, module or group level."
 
 [[item]]
 id = "ecu-architecture-overview-q-0016"

@@ -8,11 +8,11 @@ sources:
     - { release: R19-11, document: TR_Methodology, section: "2.7.7, 2.7.8" }
   code:
     - { package: root_files, path: "build.log" }
-    - { package: logs, path: "_log/swb/build_status.log" }
-    - { package: logs, path: "_log/swb/performanceLog.txt" }
-    - { package: logs, path: "_log/swb/module/build/CompilerSuite.ulf" }
-    - { package: logs, path: "_log/swb/filegroup/compiler/src_files" }
-    - { package: logs, path: "_log/problems_bak.log" }
+    - { package: logs, path: "_neolog/neobuild/build_status.log" }
+    - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
+    - { package: logs, path: "_neolog/neobuild/module/build/CompilerSuite.ulf" }
+    - { package: logs, path: "_neolog/neobuild/filegroup/compiler/src_files" }
+    - { package: logs, path: "_neolog/problems_bak.log" }
 status: reviewed
 ---
 
@@ -62,10 +62,10 @@ evidence. Compiler and linker diagnostics are described in general in
 
 ```mermaid
 flowchart LR
-    ST["_log/swb/build_status.log<br/>BUILD and WRITEBACK status"] --> SUM["build.log, last 60 lines<br/>one line per action: Success?"]
+    ST["_neolog/neobuild/build_status.log<br/>BUILD and WRITEBACK status"] --> SUM["build.log, last 60 lines<br/>one line per action: Success?"]
     SUM --> BLK["build.log<br/>'Execute action: name' block"]
-    BLK --> MOD["_log/swb/module/stage/<br/>tool logs and .ulf"]
-    MOD --> ONE["_log/swb/filegroup/compiler/src_files/<br/>file.c.log + build_cmds.log"]
+    BLK --> MOD["_neolog/neobuild/module/stage/<br/>tool logs and .ulf"]
+    MOD --> ONE["_neolog/neobuild/filegroup/compiler/src_files/<br/>file.c.log + build_cmds.log"]
 ```
 *Where to look, from the widest to the narrowest log of phase 2.*
 
@@ -73,14 +73,14 @@ flowchart LR
 | Log | What it holds | Size in one full build |
 |-----|---------------|------------------------|
 | `build.log` (root) | Everything phase 2 printed: configuration, full clean, pre-processing, one block per action, post-processing, summary | 571,818 lines, 49 MB |
-| `_log/swb/build_status.log` | Build status, write-back status, compiler type and path | 7 lines |
-| `_log/swb/performanceLog.txt` | Start time and duration per action (note 04) | 47 lines |
-| `_log/swb/tool_vers.log` | Every tool and the folder of the version actually used (note 07) | 80 lines |
-| `_log/swb/<build tool>_status.ulf` | Messages of the build tool itself, XML | 2 warnings |
-| `_log/swb/module/<stage>/` | Per-stage tool logs, e.g. `asap2/` with the A2L merger and address calculator, `build/` with `CompilerSuite.ulf`, `build_cmds.log`, `createhex.log` | — |
-| `_log/swb/filegroup/compiler/src_files/<file>.c.log` | One log per compiled unit | 6,575 files |
-| `_log/problems_bak.log` / `.ulf` | Phase-1 project validation: time, severity, tool, code, message | 1,843 ERROR, 7,667 WARN |
-| `_log/bsw/ConfProcessLog.txt` | Phase-1 core generators, per module and phase | 109,746 lines |
+| `_neolog/neobuild/build_status.log` | Build status, write-back status, compiler type and path | 7 lines |
+| `_neolog/neobuild/performanceLog.txt` | Start time and duration per action (note 04) | 47 lines |
+| `_neolog/neobuild/tool_vers.log` | Every tool and the folder of the version actually used (note 07) | 80 lines |
+| `_neolog/neobuild/<build tool>_status.ulf` | Messages of the build tool itself, XML | 2 warnings |
+| `_neolog/neobuild/module/<stage>/` | Per-stage tool logs, e.g. `asap2/` with the A2L merger and address calculator, `build/` with `CompilerSuite.ulf`, `build_cmds.log`, `createhex.log` | — |
+| `_neolog/neobuild/filegroup/compiler/src_files/<file>.c.log` | One log per compiled unit | 6,575 files |
+| `_neolog/problems_bak.log` / `.ulf` | Phase-1 project validation: time, severity, tool, code, message | 1,843 ERROR, 7,667 WARN |
+| `_neolog/bsw/ConfProcessLog.txt` | Phase-1 core generators, per module and phase | 109,746 lines |
 
 `.ulf` files are XML logs with one `LOG-ENTRY` per message and a `CATEGORY` (INFO, WARN,
 ERROR, SYSTEM, DEBUG); they can be filtered by category without parsing free text.
@@ -109,7 +109,7 @@ Knowing the background noise is half of triage.
   every unit that includes them — the `In file included from` lines show the chain.
 - **RTE generator:** about 40,000 lines with message codes `Wnnnnnn` / `Innnnnn`; one
   warning code alone (an RTE event not mapped to a task) accounts for 32,839 of them;
-  all but about 170 point at a generated description in `_out`.
+  all but about 170 point at a generated description in `_neoout`.
 - **Linker:** cross-unit type checks (a function declared `void` in one unit and called as
   `int` in another). The reference-adaptation step (`gvared`) adds about 3,300 warning
   lines: mostly a listed variable with no reference in the listed function, and about
@@ -134,11 +134,11 @@ not know.
    `build.compile.compile`; all actions before it succeeded.
 3. In its block, the line `# Compiling source file [<Package>/<Module>/x.c] (n/6551)` is
    followed by the error. The progress counter tells how far the compile got.
-4. `_log/swb/filegroup/compiler/src_files/x.c.log` has the full diagnostic: a typical
+4. `_neolog/neobuild/filegroup/compiler/src_files/x.c.log` has the full diagnostic: a typical
    MemMap header ends with an `#error` for an unknown section name — all 269 headers in
-   `_gen/swb/filegroup/includes/armemmap` do; in `NvM_MemMap.h` it reports a wrong pragma command — so
+   `_neogen/neobuild/filegroup/includes/armemmap` do; in `NvM_MemMap.h` it reports a wrong pragma command — so
    the message names the module's header in that folder.
-5. `_log/swb/module/build/build_cmds.log` has the exact command line; the special target
+5. `_neolog/neobuild/module/build/build_cmds.log` has the exact command line; the special target
    `build.c_to_temps` keeps the preprocessed file, which shows which section macro reached
    the header.
 6. Fix the section name (or the MemMap configuration in phase 1), rebuild.
@@ -147,7 +147,7 @@ not know.
 | Need | Reference package | Open toolchain |
 |------|------------------|----------------|
 | Overall status | `build_status.log`, summary of `build.log` | Exit code of `ninja`/`make`, CI job status |
-| One action's output | Block in `build.log`, `_log/swb/module/<stage>` | Ninja prints the failed edge with its command |
+| One action's output | Block in `build.log`, `_neolog/neobuild/module/<stage>` | Ninja prints the failed edge with its command |
 | One file's command | `build_cmds.log` | `compile_commands.json` (CMake `CMAKE_EXPORT_COMPILE_COMMANDS`) |
 | Machine-readable messages | `.ulf` (XML) | SARIF output of recent GCC and Clang (option names differ by version, to verify) |
 | Noise budget | — | Treat new warnings as errors only for new code (`-Werror` per target) |

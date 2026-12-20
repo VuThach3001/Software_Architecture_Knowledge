@@ -40,8 +40,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 03 | E2E transformer | `01_learning/03_e2e_transformer.md` | planned |
 
 ## In the Reference Package
-- `E2EServices` (Crc, E2E, E2EXf, wrapper).
-- Package pages: [E2EServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
+- `NeoE2EServices` (Crc, E2E, E2EXf, wrapper).
+- Package pages: [NeoE2EServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

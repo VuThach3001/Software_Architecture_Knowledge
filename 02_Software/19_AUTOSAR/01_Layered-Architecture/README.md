@@ -57,8 +57,8 @@ flowchart LR
 
 ## In the Reference Package
 - Package clusters of the reference package follow these layers; see `05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview`.
-- Packages cut the layers by stack: `CanStack` holds the CAN driver `rba_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction) and `CanSM`/`CanNm` (services).
-- Service modules have both faces: C APIs in their packages and RTE headers (`Rte_NvM.h`, `Rte_Dem.h`, `Rte_Det.h` …) in `_gen/swb/filegroup/includes/rtegen`.
+- Packages cut the layers by stack: `NeoCanStack` holds the CAN driver `neo_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction) and `CanSM`/`CanNm` (services).
+- Service modules have both faces: C APIs in their packages and RTE headers (`Rte_NvM.h`, `Rte_Dem.h`, `Rte_Det.h` …) in `_neogen/neobuild/filegroup/includes/rtegen`.
 - Classic only: static OS, generated RTE, signal-based CAN, FlexRay, LIN and SENT; Ethernet only in simulation stubs (XCP on Ethernet is switched off).
 
 ## Practice

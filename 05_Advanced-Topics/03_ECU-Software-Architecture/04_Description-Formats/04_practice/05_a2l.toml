@@ -45,14 +45,14 @@ id = "ecu-description-formats-q-0037"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Describe how the delivered A2L of the reference package is assembled, from the descriptions to `_bin/swb`."
+prompt = "Describe how the delivered A2L of the reference package is assembled, from the descriptions to `_bin/neobuild`."
 model_answer = """
 In the data stage `data.msra2lgen` writes A2L parts from the MSR descriptions. After the link, the
 `asap2` stage converts the RTE's McSupportData into `ar_a2lgen.a2l`, computes symbol addresses from the
 ELF (`adc.greenhills`), and the merge joins them with the `.adx` label maps and merges all parts and two
 A2L snippets into one merged A2L (the interface parts come from the phase-1 exports and the `.aml` files
-in `TOOLCONF/AGI`). Two extension steps apply add and delete lists and write the internal A2L and the
-`_no_ehooks` file into `_bin/swb`; `exectarget.ehooks` writes the delivered A2L from the latter.
+in `NeoTOOLCONF/AGI`). Two extension steps apply add and delete lists and write the internal A2L and the
+`_no_ehooks` file into `_bin/neobuild`; `exectarget.ehooks` writes the delivered A2L from the latter.
 """
 rubric = ["MSR parts from the data stage", "AUTOSAR part from McSupportData", "Addresses from the ELF, joined with label maps in the merge", "Interface parts / A2ML", "Extension: add and delete lists, then ehooks"]
 
@@ -69,7 +69,7 @@ id = "ecu-description-formats-q-0039"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "The four A2L files in `_bin/swb`"
+prompt = "The four A2L files in `_bin/neobuild`"
 back = "`<project>.a2l` (delivered), `_internal.a2l` (nothing hidden, 118,262 characteristics), `_no_ehooks.a2l` (output of `a2lext2`, input of the ehooks step), `_internal_org.a2l` (intermediate of the merge, before the snippets)."
 
 [[item]]
@@ -78,4 +78,4 @@ type = "card"
 status = "reviewed"
 part = 1
 prompt = "`IF_DATA` and `.aml`"
-back = "`IF_DATA` blocks carry tool- or interface-specific data (XCP, emulator probe, bypass); an A2ML (`.aml`) definition types them. In the package: `TOOLCONF/AGI/ASAP_XCP`, `ASAP_ETK`, `ASAP_BYPASS`, `ASAP_SVBB`."
+back = "`IF_DATA` blocks carry tool- or interface-specific data (XCP, emulator probe, bypass); an A2ML (`.aml`) definition types them. In the package: `NeoTOOLCONF/AGI/ASAP_XCP`, `ASAP_ETK`, `ASAP_BYPASS`, `ASAP_SVBB`."

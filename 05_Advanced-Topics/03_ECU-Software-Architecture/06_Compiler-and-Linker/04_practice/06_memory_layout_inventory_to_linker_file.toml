@@ -15,7 +15,7 @@ id = "ecu-compiler-and-linker-q-0042"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "How can `rba_MemLay_Linker_Cfg.h` serve both the C code and the linker file?"
+prompt = "How can `neo_MemLay_Linker_Cfg.h` serve both the C code and the linker file?"
 options = ["Its address macro adds `uL` only when `LINK_RUN` is not defined", "It is copied twice, once per consumer, with different content", "The linker ignores every line that contains a C suffix", "The C code never includes it; only the linker file does"]
 answer = 0
 explanation = "Both inventories define `LINK_RUN` first, so addresses come out as plain numbers for the linker and as `unsigned long` constants in C."
@@ -67,7 +67,7 @@ id = "ecu-compiler-and-linker-q-0046"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Five relocation headers of `Conf/BswLib/rba_MemLay` and what each lists"
+prompt = "Five relocation headers of `NeoConf/NeoBswLib/neo_MemLay` and what each lists"
 back = "`…_Relocation.h` project-wide, `…_Fix.h` fixed placements, `…_LoCoMo.h` ~112,000 objects by accesses per second, `…_OEM.h` customer software, `…_Sfty.h` safety software."
 
 [[item]]

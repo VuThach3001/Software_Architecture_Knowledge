@@ -2,17 +2,17 @@
 id: ecu-configuration-process-n-04-action-phases-register-to-generate
 title: Action phases register to generate
 kind: flow
-packages: [Mem, ComServices, build_framework_state, logs]
+packages: [Mem, NeoComServices, build_framework_state, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.3, 2.7.4, 2.7.7" }
     - { release: R19-11, document: TPS_GenericStructureTemplate, section: "10.2" }
   code:
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
-    - { package: logs, path: "_log/bsw/ConfProcessLog.txt" }
-    - { package: logs, path: "_log/problems_bak.log" }
-    - { package: Mem, path: "Mem/NvM/NvM_BAMF.arxml" }
-    - { package: ComServices, path: "ComServices/ComM/ComM.bamf" }
+    - { package: logs, path: "_neolog/bsw/ConfProcessLog.txt" }
+    - { package: logs, path: "_neolog/problems_bak.log" }
+    - { package: Mem, path: "Mem/NvM/NvM_NEOBAM.arxml" }
+    - { package: NeoComServices, path: "NeoComServices/ComM/ComM.neobam" }
 status: reviewed
 ---
 
@@ -61,14 +61,14 @@ stages; the chain shows the order that the data imposes.*
 
 ##### The phase names
 Action names end in a phase, and the older Perl core scripts log the same names per module
-in `_log/bsw/ConfProcessLog.txt` (109,746 lines; "Register phase for module …"):
+in `_neolog/bsw/ConfProcessLog.txt` (109,746 lines; "Register phase for module …"):
 
 | Phase | What an action of this kind does (own reading) | Example |
 |---|---|---|
-| Register | announces a module and what it provides | `Dem_Register`, `CoEng_Register` |
+| Register | announces a module and what it provides | `Dem_Register`, `NeoCoEng_Register` |
 | SetGlobals | sets project-wide switches | core scripts, 30 modules |
 | Prepare | collects and pre-processes inputs, assigns ids | `ComMPreparator` (channel and user ids) |
-| Forward (DevInfo, PresetData, ToMcal) | writes values into its own or another module's configuration | `ComMForwarder`, `rba_IoExt…_ForwardDevInfo` |
+| Forward (DevInfo, PresetData, ToMcal) | writes values into its own or another module's configuration | `ComMForwarder`, `neo_IoExt…_ForwardDevInfo` |
 | Validate | checks values, reports errors and warnings | `Com_Validate`, `ComMValidator` |
 | Generate | writes C, headers, descriptions, reports | `NvM_GenerateCode`, `ComMGenerator` |
 | Export | hands finished values to later tools | `NvM_Export`, `Com_Export` |
@@ -97,7 +97,7 @@ logs show, the order comes from the data declared in the manifests
 ([note 03](03_build_action_manifests.md)): an action starts once every action that creates
 something it reads has finished, as TPS_GST 10.2 prescribes. In the log,
 actions that became ready together appear in alphabetical order (13:17:11 to 13:17:34:
-`BasSvr…`, `Bfx…`, `CB_Check…`, `CanTp…`, `ComMPreparator`, …), which suggests the framework
+`BasSvr…`, `Bfx…`, `NeoCB_Check…`, `CanTp…`, `ComMPreparator`, …), which suggests the framework
 runs one "wave" of ready actions at a time (to verify).
 
 ##### Where the phase order still holds
@@ -111,7 +111,7 @@ its own preparator writes, so nothing holds it back. Com even exports before it 
 
 ##### The brackets
 `Setup` (13:16:33) and `BctStart` open the run; `BctEnd` (14:04:03, 50 s) closes it with a
-validation of the whole project. Its findings go to `_log/problems_bak.log` — 12,975 lines in
+validation of the whole project. Its findings go to `_neolog/problems_bak.log` — 12,975 lines in
 this run, with 1,843 entries marked as errors and 7,667 as warnings. The largest warning groups
 are one project-validation code (3,127), the openArchitectureWare checks (2,522) and the Java
 validators (1,025); most errors carry the configuration tool's own codes (two codes alone
@@ -145,7 +145,7 @@ gantt
 Read it from the logs: `.buildframework/default/actionLogging/ComMForwarder.txt` shows the
 start; the NvM forwarders follow 13 minutes later. Matching the manifests explains the wait:
 nine actions declare outputs that overlap what `NvM_ForwardServiceNeeds` reads, and the last
-of them, `rba_NvmAdpr_Forward`, starts at 13:56:19, two seconds before it. The NvM code is
+of them, `neo_NvmAdpr_Forward`, starts at 13:56:19, two seconds before it. The NvM code is
 generated at 13:56:31, ten seconds after the first NvM forwarder; 20 actions in all (NvM's
 own two forwarders included) declare that they write into NvM's configuration, and `NvM_Export` waits for the generator by an
 explicit predecessor link. A late NvM generator is therefore not slow (5 s); it is **last in

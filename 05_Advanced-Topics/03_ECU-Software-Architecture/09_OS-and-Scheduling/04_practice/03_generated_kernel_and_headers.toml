@@ -6,9 +6,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which file does the OS generator read as its configuration input?"
-options = ["`Conf/EbOs/Os/Os_EcucValues.arxml` as edited by hand", "The schedule specification file `.tisched` directly", "The scheduling extension's OS export, copied to `os_postproc`", "`Os_Cfg.h` left over from the previous build"]
+options = ["`NeoConf/NeoOs/Os/Os_EcucValues.arxml` as edited by hand", "The schedule specification file `.neosched` directly", "The scheduling extension's OS export, copied to `os_postproc`", "`Os_Cfg.h` left over from the previous build"]
 answer = 2
-explanation = "The post-process script copies `rba_OsArSchedExtn_OsConfigExport_EcucValues.arxml` (and the EcuC export) into the generator's project folder."
+explanation = "The post-process script copies `neo_OsArSchedExtn_OsConfigExport_EcucValues.arxml` (and the EcuC export) into the generator's project folder."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0018"
@@ -36,22 +36,22 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Outputs of the OS generation in `corepost`"
-back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `rba_OsShell_Cfg.h` from the post-process) in `includes/corepost`; 102 C and 7 assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_log`."
+back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `neo_OsShell_Cfg.h` from the post-process) in `includes/corepost`; 102 C and 7 assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_neolog`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0021"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Steps of `rba_OsArSchedExtn_PostProcess.pl`"
-back = "Read the AutoConf post-process data → write `rba_OsShell_Cfg.h` → copy OS and EcuC exports to `os_postproc` → write the options file → call `rtaosgen`."
+prompt = "Steps of `neo_OsArSchedExtn_PostProcess.pl`"
+back = "Read the AutoConf post-process data → write `neo_OsShell_Cfg.h` → copy OS and EcuC exports to `os_postproc` → write the options file → call `rtaosgen`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0022"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "`OS_NUM_*` values in `Os_Cfg.h`"
+prompt = "`NEO_NUM_*` values in `Os_Cfg.h`"
 back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks, 13 trusted functions."
 
 [[item]]

@@ -29,9 +29,17 @@ reference package**. These rules apply to every change, by me or by an AI.
   tokens and company documents never appear in the repo: not in files, commit
   messages, branch names, issues or pull requests.
 - Customer-specific package names are masked: the customer suffix becomes `Cust`.
-- Package, module, file and symbol names, folder layouts, file counts, own-words
-  descriptions and self-written snippets are fine. Public tool, vendor and standard
-  names are fine.
+- Names specific to the reference package are written as neutral **Neo names** that
+  keep the idea: packages get a `Neo` prefix (`NeoAirMod`, `NeoOs`), vendor module
+  prefixes become `neo_` / `neof_` / `neom_`, OS objects follow `NeoTask_C<core>_<partition><instance>_<raster>`,
+  `NeoIsr_…`, `NeoTable_…`, `NeoApp_<core>_<partition>_<instance>`, component classes
+  `NeoBC`, `NeoMC`, `NeoFC` …, tool and format names get a Neo name of what they do
+  (`NeoParVar`, `NEOBAM`), and the workspace folders are `_neogen`, `_neoout`,
+  `_neolog`, `_neofwd`, `NeoConf`. Names that AUTOSAR or a public tool defines stay as
+  they are (`Platform_Types.h`, `EcuM`, `Rte_*`, `RTA-OS`). The map from Neo names to
+  the real ones is kept outside the repo and is never committed.
+- Folder layouts, file counts, own-words descriptions and self-written snippets are
+  fine. Public tool, vendor and standard names are fine.
 - No verbatim source code, configuration or specification text. A code fence longer
   than 15 lines is a warning; examples are short and self-written.
 - No company files: spreadsheets, PDFs and exports of the reference package stay
@@ -52,7 +60,8 @@ reference package**. These rules apply to every change, by me or by an AI.
   not support. Uncertain facts are marked "(to verify)".
 - AUTOSAR is cited from R19-11 unless a note says otherwise (R4.2.2 as fallback;
   newer releases when a module only exists there).
-- Ids are stable and never reused. Nothing is deleted: an unwanted note gets
+- Ids are stable and never reused (one exception: the Neo renaming changed the atlas
+  note id `…-n-07-<os package>` to `atlas-system-services-n-07-neoos`). Nothing is deleted: an unwanted note gets
   `status: retired`, an item `status = "retired"`.
 - Every note has a practice file with quiz items and flashcards.
 

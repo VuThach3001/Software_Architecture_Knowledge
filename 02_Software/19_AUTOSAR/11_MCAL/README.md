@@ -53,7 +53,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Flash and other drivers | `01_learning/07_flash_and_other_drivers.md` | planned |
 
 ## In the Reference Package
-- `Mcal` (standard drivers plus vendor extensions `rba_*`).
+- `Mcal` (standard drivers plus vendor extensions `neo_*`).
 - Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/)
 
 ## Practice

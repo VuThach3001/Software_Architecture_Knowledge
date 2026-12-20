@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which file holds the exact command used to compile one particular source file?"
-options = ["`_log/swb/module/build/build_cmds.log`", "`_gen/swb/filegroup/compiler/opt/_prj_c_compilegroup.opt`", "`_log/swb/parameter.log`", "`TOOLCONF/ToolConfig/CompileGroups/flags_authorization_list.xml`"]
+options = ["`_neolog/neobuild/module/build/build_cmds.log`", "`_neogen/neobuild/filegroup/compiler/opt/_prj_c_compilegroup.opt`", "`_neolog/neobuild/parameter.log`", "`NeoTOOLCONF/ToolConfig/CompileGroups/flags_authorization_list.xml`"]
 answer = 0
 explanation = "The `.opt` file has generic keys only; `build_cmds.log` logs every real command with its per-file paths."
 
@@ -65,7 +65,7 @@ id = "ecu-compiler-and-linker-q-0030"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Three arguments of every `csal.cmd` call"
+prompt = "Three arguments of every `neocompabs.cmd` call"
 back = "`--optionsfile <task>.opt`, a compatibility mode, and `--cs_home <selector>` naming which installed compiler to use."
 
 [[item]]

@@ -50,7 +50,7 @@ model_answer = """
 `asap2.adc.greenhills` runs the address calculator on the absolute ELF and writes `<project>_adc.adx`
 (1,081,344 elements with label, category, address, size, compilation unit, root offset, array and bit-field data).
 The first part of `asap2.a2lmerge` merges it with the mapping ADX files (RTE part and data stage), 16 extra ADX
-files (one from the customer shared software, 15 generated into `_out`) and the core export list into
+files (one from the customer shared software, 15 generated into `_neoout`) and the core export list into
 `<project>.adx` (1,164,077 elements, 221,357 with a mapping name). The A2L template, the hex merge, the hooks
 preparation and the resource analysis read it.
 """
@@ -83,4 +83,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "An A2L object has no address. Where do you look first?"
-back = "In the final `_gen/swb/module/asap2/<project>.adx`: if its name is missing there, it is a mapping or naming problem. The merge skips elements with a missing address, so they vanish silently."
+back = "In the final `_neogen/neobuild/module/asap2/<project>.adx`: if its name is missing there, it is a mapping or naming problem. The merge skips elements with a missing address, so they vanish silently."

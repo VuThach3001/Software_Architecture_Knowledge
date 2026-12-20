@@ -2,14 +2,14 @@
 id: ar-ecu-configuration-n-01-parameter-definition-and-values
 title: Parameter definitions and parameter values
 kind: concept
-packages: [CanStack, Conf]
+packages: [NeoCanStack, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.3.4.2, 2.3.4.3.1, 2.3.4.3.2, 2.3.5, 2.3.5.1, 2.3.5.2, 2.3.5.3, 2.3.5.4, 2.3.5.5, 2.3.5.6, 2.3.5.7, 2.3.5.9, 2.3.7, 2.3.9, 2.4.4, 2.4.4.1, 2.4.4.2, 2.4.5.2" }
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.2.7.2" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
-    - { package: Conf, path: "Conf/CanStack/CanIf/canif_ecucvalues.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml" }
 status: reviewed
 ---
 
@@ -97,7 +97,7 @@ owns it. The generator of the owning module then publishes a C symbol named afte
 container's short name with the assigned number (TPS_ECUC_03037), and assigned values
 must be written back into the values file (TPS_ECUC_02107). This is where
 `#define`s such as `ComConf_ComIPdu_<name>` come from: SWS BSW General names them
-`<Module>Conf_<container definition>_<short name>` (SWS_BSW_00200, 7.2.7.2).
+`<Module>NeoConf_<container definition>_<short name>` (SWS_BSW_00200, 7.2.7.2).
 
 **Derived parameters and validation** (2.3.7, 2.3.9). A definition can say how a value
 is *calculated* from other values or from other templates — a derived parameter with a
@@ -118,9 +118,9 @@ entries are mostly `PRE-COMPILE` (25,527), then `POST-BUILD` (3,073), `LINK` (1,
 symbolic-name values.
 
 On the value side, textual values (about 123,000) far outnumber numerical ones (about
-30,000). CanIf's definition `CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml` mixes 159
+30,000). CanIf's definition `NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml` mixes 159
 `AUTOSAR_ECUC` elements with 39 vendor-tagged ones; the project file
-`Conf/CanStack/CanIf/canif_ecucvalues.arxml` sets a single boolean in `CanIfPublicCfg` and
+`NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml` sets a single boolean in `CanIfPublicCfg` and
 selects `VARIANT-PRE-COMPILE`. How the remaining CanIf values are produced is the topic of
 [Project values per module](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/02_project_values_per_module.md).
 

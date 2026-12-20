@@ -2,15 +2,15 @@
 id: ar-layered-architecture-n-03-standardized-vs-abstract-interfaces
 title: Standardized versus abstract interfaces
 kind: concept
-packages: [Rte, Mem, DSMBas, CanStack, generated_intermediates]
+packages: [Rte, Mem, NeoDSMBas, NeoCanStack, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "1.6.1 (tz76a, 94ju5, a6ztr, 11122, 11123, q1123)" }
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1.7.1 (SWS_BSW_00023), 5.1.7.2, 7.1.14, 8.4" }
     - { release: R19-11, document: RS_Features, section: "4.1.9, 4.1.14" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rtegen", symbols: [Rte_NvM.h, Rte_NvM_Type.h, Rte_Det.h] }
-    - { package: CanStack, path: "CanStack/CanIf", symbols: [PduR_CanIf.h, CanIf_Cbk.h] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen", symbols: [Rte_NvM.h, Rte_NvM_Type.h, Rte_Det.h] }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [PduR_CanIf.h, CanIf_Cbk.h] }
 status: reviewed
 ---
 
@@ -141,8 +141,8 @@ or a satellite (page q1123).
 - The RTE generation writes one application header and one application types header per
   component *and per service module*: `Rte_NvM.h`, `Rte_NvM_Type.h`, `Rte_Dem.h`,
   `Rte_Det.h`, `Rte_EcuM.h`, `Rte_WdgM.h` and others sit in
-  `_gen/swb/filegroup/includes/rtegen`. That is the service face of each module.
-- The C face lives in the package sources: `CanStack/CanIf/CanIf_Prv.h` includes
+  `_neogen/neobuild/filegroup/includes/rtegen`. That is the service face of each module.
+- The C face lives in the package sources: `NeoCanStack/CanIf/CanIf_Prv.h` includes
   `PduR_CanIf.h` (the bus-specific part of the PduR API) and the callback headers
   `CanNm_Cbk.h`, `CanTp_Cbk.h`, each under a switch that is on only when the upper module is
   configured — standardized interfaces, compiled into the same image.

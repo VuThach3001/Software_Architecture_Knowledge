@@ -28,8 +28,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | OBD modes and readiness | `01_learning/02_obd_modes_and_readiness.md` | planned |
 
 ## In the Reference Package
-- `ComDia` (Dcm with UDS and OBD service handlers), `DiaBas` (OBD services 1 to 9 per ISO 15031).
-- Package pages: [ComDia](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [DiaBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- `NeoComDia` (Dcm with UDS and OBD service handlers), `NeoDiaBas` (OBD services 1 to 9 per ISO 15031).
+- Package pages: [NeoComDia](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoDiaBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

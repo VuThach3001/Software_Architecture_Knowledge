@@ -41,10 +41,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Rule based mode arbitration | `01_learning/04_rule_based_mode_arbitration.md` | planned |
 
 ## In the Reference Package
-- `ESM` contains EcuM; `BSMM` contains BswM with its mode rules.
-- `CanStack/CanSM` handles CAN bus states and bus-off recovery; `LinStack` and `FrStack` have their own state managers.
-- `SysB` handles main relay and terminal 15 states.
-- Package pages: [ESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [BSMM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [CanStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [SysB](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- `NeoESM` contains EcuM; `NeoBSMM` contains BswM with its mode rules.
+- `NeoCanStack/CanSM` handles CAN bus states and bus-off recovery; `NeoLinStack` and `NeoFrStack` have their own state managers.
+- `NeoSysB` handles main relay and terminal 15 states.
+- Package pages: [NeoESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoBSMM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoCanStack](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoSysB](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

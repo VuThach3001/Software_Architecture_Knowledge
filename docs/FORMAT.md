@@ -83,7 +83,7 @@ link = true                    # linked to the reference package
 added = false                  # true when the folder is not part of the original roadmap
 planned = ["01_compile_pipeline_preprocess_to_object", "02_compiler_flags_that_matter"]
 spec = ["R19-11:SWS_CompilerAbstraction", "R19-11:SWS_MemoryMapping"]
-packages = ["CUCEL"]
+packages = ["NeoCel"]
 ```
 
 | Table | Required | Optional |
@@ -117,11 +117,11 @@ layer = "services"   # application | device-encapsulation | services | ecu-abstr
 atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services"
 
 [[package]]
-name = "EbOs"
+name = "NeoOs"
 cluster = 15
 title = "Operating System"
 purpose = "AUTOSAR OS with its shell, scheduling extension and target port."
-page = "…/18_Package-Atlas/15_System-Services/01_learning/07_EbOs.md"
+page = "…/18_Package-Atlas/15_System-Services/01_learning/07_NeoOs.md"
 autosar = ["Os"]
 files = { arxml = 12, c = 40, h = 90 }   # written by kb scan
 modules = 6                              # written by kb scan
@@ -153,7 +153,7 @@ case ignored, and its card id is unique (**error**); `topic` is a topic id (**er
 
 The file name is two digits, `_`, then lower-case words joined by `_`
 (`01_compile_pipeline_preprocess_to_object.md`); a package page uses the package name
-(`07_EbOs.md`). `NN` is the order inside the topic. The layout is the NeoLearning Cornell
+(`07_NeoOs.md`). `NN` is the order inside the topic. The layout is the NeoLearning Cornell
 note, question first, with fixed parts:
 
 ```markdown
@@ -161,12 +161,12 @@ note, question first, with fixed parts:
 id: compilers-gcc-n-01-compile-pipeline-preprocess-to-object
 title: The compile pipeline, from preprocessor to object file
 kind: concept
-packages: [CUCEL]
+packages: [NeoCel]
 sources:
   spec:
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1" }
   code:
-    - { package: CUCEL, path: "CUCEL/<module folder>", symbols: [FUNC, P2VAR] }
+    - { package: NeoCel, path: "NeoCel/<module folder>", symbols: [FUNC, P2VAR] }
 status: draft
 ---
 
@@ -223,7 +223,7 @@ What an alternative toolchain uses for the same job.
 - More than about 1,500 words is a **warning**. Words are counted outside code, math and
   front matter.
 - A `reviewed` note whose Summary Section is empty or still the placeholder is a **warning**.
-- `kb new <topic id> <NN_stem> [--title …] [--kind …] [--spec R19-11:SWS_OS:7.3]… [--code EbOs/<path>]…`
+- `kb new <topic id> <NN_stem> [--title …] [--kind …] [--spec R19-11:SWS_OS:7.3]… [--code NeoOs/<path>]…`
   writes a draft note and its practice file; without `--spec` and `--code` it cites the
   topic's `spec` and `packages`.
 
@@ -336,7 +336,7 @@ a practice file without its note is an **error**); a note without a practice fil
 **warning**. Every item has `id` (`<topic id>-q-<anything>`), `type`, `status` (`draft`, `reviewed`,
 `flagged`, `retired`) and `prompt`; it may have `part` (1 to 4: the note part it practises),
 `explanation`, `hint`, `source` (`{ spec = "R19-11:SWS_OS", section = "7.3" }` or
-`{ code = "EbOs/<path>" }`) and `tags`.
+`{ code = "NeoOs/<path>" }`) and `tags`.
 
 | Type | Required | Optional | How it is checked |
 | --- | --- | --- | --- |

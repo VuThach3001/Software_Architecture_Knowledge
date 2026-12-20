@@ -52,10 +52,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - Compiled as C99 (`-c99`) with strict warnings (`-Wundef`, `-Wshadow`) and unknown pragmas treated as errors.
-- Base types, compiler abstraction and MemMap templates come from the `CUCEL` package.
+- Base types, compiler abstraction and MemMap templates come from the `NeoCel` package.
 - Application components use header suffix roles: `_pub.h` (process prototypes), `_inf.h` (include hub), `_prot.h` (protected constants), `_priv.h` (private data); generated `_msg.h` and `_dat.h` are added by the build.
-- Model-generated C relies on runtime macros from `CdGen` and math from `SrvLibs`.
-- Package pages: [CUCEL](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [CdGen](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/), [SrvLibs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
+- Model-generated C relies on runtime macros from `NeoCdGen` and math from `NeoSrvLibs`.
+- Package pages: [NeoCel](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoCdGen](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/), [NeoSrvLibs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

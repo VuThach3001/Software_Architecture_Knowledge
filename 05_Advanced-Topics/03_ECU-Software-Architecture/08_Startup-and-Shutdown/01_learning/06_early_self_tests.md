@@ -2,15 +2,15 @@
 id: ecu-startup-and-shutdown-n-06-early-self-tests
 title: Early self-tests
 kind: concept
-packages: [SftyHw, BootCtrl, Conf, ESM]
+packages: [NeoSftyHw, NeoBootCtrl, NeoConf, NeoESM]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3.2, 7.11.3" }
   code:
-    - { package: SftyHw, path: "SftyHw/rbf_SftyHw_MemTestRam", symbols: [rbf_SftyHw_MemTestRam_Strtup, rbf_SftyHw_MemTestRam_ChkGtmVblRam, rbf_SftyHw_MemTestRam_TrigErrReactn] }
-    - { package: SftyHw, path: "SftyHw/rbf_SftyHw_HwLogicTest", symbols: [rbf_SftyHw_HwLogicTest_TriggerNBIST, rbf_SftyHw_HwLogicTest_TriggerABIST, rbf_SftyHw_HwLogicTest_Init] }
-    - { package: SftyHw, path: "SftyHw/rbf_SftyHw_MemTestNvm", symbols: [rbf_SftyHw_MemTestNvm_StrtUp_Hndlr] }
-    - { package: SftyHw, path: "SftyHw/rbf_SftyHw_CfgChk" }
+    - { package: NeoSftyHw, path: "NeoSftyHw/neof_SftyHw_MemTestRam", symbols: [neof_SftyHw_MemTestRam_Strtup, neof_SftyHw_MemTestRam_ChkGtmVblRam, neof_SftyHw_MemTestRam_TrigErrReactn] }
+    - { package: NeoSftyHw, path: "NeoSftyHw/neof_SftyHw_HwLogicTest", symbols: [neof_SftyHw_HwLogicTest_TriggerNBIST, neof_SftyHw_HwLogicTest_TriggerABIST, neof_SftyHw_HwLogicTest_Init] }
+    - { package: NeoSftyHw, path: "NeoSftyHw/neof_SftyHw_MemTestNvm", symbols: [neof_SftyHw_MemTestNvm_StrtUp_Hndlr] }
+    - { package: NeoSftyHw, path: "NeoSftyHw/neof_SftyHw_CfgChk" }
 status: reviewed
 ---
 
@@ -70,7 +70,7 @@ flowchart LR
     BM["Offline MBIST results saved in fixed RAM"]
     BL["LBIST option: off in this build"]
   end
-  subgraph Main["rba_Main_Core0"]
+  subgraph Main["neo_Main_Core0"]
     N["Trigger NBIST"]
     CK["MPU and firewall config check"]
     MR["Check MBIST results"]
@@ -96,50 +96,50 @@ flowchart LR
   class N,CK,MR,NV,AB lib
   class GT,EH,TE,HL,CE svc
 ```
-*Read the arrows between columns: tests are started in the boot stage or in `rba_Main_Core0`, and their results are judged in the EcuM init list once error handling exists.*
+*Read the arrows between columns: tests are started in the boot stage or in `neo_Main_Core0`, and their results are judged in the EcuM init list once error handling exists.*
 
-All tests live in the safety hardware package `SftyHw` (functional components named
-`rbf_SftyHw_<Name>`). The order is fixed by two places: the per-core entry
-`Conf/BswLib/rba_Main/rba_Main_Cfg_<Device>.c` (note 03) and the EcuM init list
-`_out/EcuM_Cfg_Startup.c` (note 07).
+All tests live in the safety hardware package `NeoSftyHw` (functional components named
+`neof_SftyHw_<Name>`). The order is fixed by two places: the per-core entry
+`NeoConf/NeoBswLib/neo_Main/neo_Main_Cfg_<Device>.c` (note 03) and the EcuM init list
+`_neoout/EcuM_Cfg_Startup.c` (note 07).
 
 ##### In the boot stage
 Boot control can run a logic BIST at start-up; this build configures it off, and the
 option to skip it with a debugger attached is on. The hardware's offline memory BISTs
 run before software. Their results would be overwritten when the boot stage runs its
 own online BISTs, so boot control **copies them to fixed RAM first**; the application
-later restores them from there (comment in `rbf_SftyHw_MemTestRam`).
+later restores them from there (comment in `neof_SftyHw_MemTestRam`).
 
-##### In `rba_Main_Core0`
-1. `rbf_SftyHw_HwLogicTest_TriggerNBIST` right after the first core barrier: starts a
+##### In `neo_Main_Core0`
+1. `neof_SftyHw_HwLogicTest_TriggerNBIST` right after the first core barrier: starts a
    short hardware test (the source allows about 15 µs for it).
-2. After setting up the hypervisor MPU and the firewall, `rbf_SftyHw_CfgChk_HypCoreMPU_Init`
+2. After setting up the hypervisor MPU and the firewall, `neof_SftyHw_CfgChk_HypCoreMPU_Init`
    and `…_Firewall_Init` check the configuration at once. On a mismatch they request the
-   reset `RBA_RESET_RBF_SFTYHW_CFGCHK_FAILED` (if that reaction is configured); either
+   reset `NEO_RESET_NEOF_SFTYHW_CFGCHK_FAILED` (if that reaction is configured); either
    way they mark the check as executed.
-3. After RAM init: `rbf_SftyHw_MemTestRam_Strtup` checks the offline MBIST results —
+3. After RAM init: `neof_SftyHw_MemTestRam_Strtup` checks the offline MBIST results —
    end flags and status per memory, the self-test controller's error status, the
    memory error unit's entries for system and peripheral RAM, and generic status
    registers. Some memories are deliberately excluded because of documented silicon
    errata.
-4. `rbf_SftyHw_MemTestNvm_StrtUp_Hndlr`: looks at flash ECC errors already reported and
+4. `neof_SftyHw_MemTestNvm_StrtUp_Hndlr`: looks at flash ECC errors already reported and
    finds, through an extra link chain in the application's info table, the checksum
    blocks that the cyclic flash test will check later.
-5. Before `EcuM_Init`: `rbf_SftyHw_HwLogicTest_TriggerABIST` (the source allows about
+5. Before `EcuM_Init`: `neof_SftyHw_HwLogicTest_TriggerABIST` (the source allows about
    3.5 ms for completion) and a second `HwLogicTest` function that checks the alarm path
    from the error collection logic to the fault collection unit.
 
 ##### In the EcuM init list (core 0)
-- Around `rba_Gtm_Init` (the timer module): `rbf_SftyHw_MemTestRam_ChkGtmVblRam`
+- Around `neo_Gtm_Init` (the timer module): `neof_SftyHw_MemTestRam_ChkGtmVblRam`
   writes and reads patterns in its variable RAM before init; `…_ChkGtmCodRam` compares
   its code RAM with the flash copy after init.
-- `rbf_SftyHw_ErrMngtModlSw_Init`, `rbf_SftyHw_ErrHndlg_Init`: error handling becomes
+- `neof_SftyHw_ErrMngtModlSw_Init`, `neof_SftyHw_ErrHndlg_Init`: error handling becomes
   available.
-- `rbf_SftyHw_MemTestRam_TrigErrReactn`: the **deferred reaction** to anything the RAM
+- `neof_SftyHw_MemTestRam_TrigErrReactn`: the **deferred reaction** to anything the RAM
   test found earlier; its description calls it the start-up error reaction and says it
   belongs in the EcuM driver init list.
-- `rbf_SftyHw_HwLogicTest_Init`: evaluates the BIST results.
-- `rbf_SftyHw_CfgChk_EcuM_Init` and `rbf_SftyHw_ErrHndlgSrv_PwrOnRst_Hdl`.
+- `neof_SftyHw_HwLogicTest_Init`: evaluates the BIST results.
+- `neof_SftyHw_CfgChk_EcuM_Init` and `neof_SftyHw_ErrHndlgSrv_PwrOnRst_Hdl`.
 
 > [!NOTE]
 > Trigger early, evaluate late. A hardware test runs in parallel with start-up, and an
@@ -147,28 +147,28 @@ later restores them from there (comment in `rbf_SftyHw_MemTestRam`).
 > package starts tests as early as possible and judges them in the init list.
 
 ##### Reaction to a failure
-`rbf_SftyHw_HwLogicTest_Init` (`SftyHw/rbf_SftyHw_HwLogicTest`) works like this:
+`neof_SftyHw_HwLogicTest_Init` (`NeoSftyHw/neof_SftyHw_HwLogicTest`) works like this:
 1. It clears its error status (a power-on-cleared variable) at every start, so the
    evaluation is fail-safe.
 2. It copies a destructive-reset request from temperature monitoring into that status
    and then clears the request, to **avoid continuous destructive resets**.
 3. If a BIST failed, it asks the error-handling service for a power-on reset
-   (`rbf_SftyHw_ErrHndlgSrv_ReqPwrOnRst`).
+   (`neof_SftyHw_ErrHndlgSrv_ReqPwrOnRst`).
 4. It releases the error pin and marks itself as executed.
 
 The execution flags live in a section commented as "not cleared for any reset". The
-cyclic `rbf_SftyHw_HwLogicTest_Proc` (10 ms) later checks that the init functions ran in
+cyclic `neof_SftyHw_HwLogicTest_Proc` (10 ms) later checks that the init functions ran in
 order; if not, it activates the error pin and requests the reset
-`RBA_RESET_RBF_SFTYHW_HWLOGICTEST_INIORDER`.
+`NEO_RESET_NEOF_SFTYHW_HWLOGICTEST_INIORDER`.
 
 #### 3. Worked Example
 A RAM cell fails the offline MBIST after a power-on:
 1. The hardware runs the offline MBIST; boot control saves its results to fixed RAM and
    runs its own steps.
-2. `rbf_SftyHw_MemTestRam_Strtup` restores the results and finds the failing memory's
+2. `neof_SftyHw_MemTestRam_Strtup` restores the results and finds the failing memory's
    end flag wrong; it stores the failure information and continues start-up.
 3. In `EcuM_AL_DriverInitOne`, once error handling is initialised,
-   `rbf_SftyHw_MemTestRam_TrigErrReactn` triggers the configured reaction.
+   `neof_SftyHw_MemTestRam_TrigErrReactn` triggers the configured reaction.
 4. The configured reaction runs with error handling available, instead of a silent hang
    in the middle of RAM init.
 
@@ -176,7 +176,7 @@ A RAM cell fails the offline MBIST after a power-on:
 
 | Approach | Where tests run | Notes |
 |---|---|---|
-| Reference package | Boot stage + `rba_Main_Core0` + init list | Tests split by when results and reactions are possible |
+| Reference package | Boot stage + `neo_Main_Core0` + init list | Tests split by when results and reactions are possible |
 | Vendor safety libraries | Called from startup code or a dedicated init task | Often a fixed list per device, with a safety manual |
 | Small MCU without BIST hardware | Software March tests on RAM, CRC over flash | Runtime cost is large, so often only at power-on |
 | AUTOSAR | Not standardised; `EcuM_AL_DriverInitZero/One` callouts | Errors handled by the modules themselves |
@@ -184,7 +184,7 @@ A RAM cell fails the offline MBIST after a power-on:
 **Related**
 - [Watchdog stack (general)](../../../../02_Software/19_AUTOSAR/13_Watchdog-Stack/README.md), [Watchdog (MCU basics)](../../../../02_Software/03_Microcontrollers/05_Watchdog/README.md)
 - [03 Jump table and per-core entry](03_jump_table_and_per_core_entry.md), [07 State manager init lists](07_state_manager_init_lists.md)
-- Package pages: [Infrastructure atlas (SftyHw)](../../18_Package-Atlas/12_Infrastructure/README.md)
+- Package pages: [Infrastructure atlas (NeoSftyHw)](../../18_Package-Atlas/12_Infrastructure/README.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

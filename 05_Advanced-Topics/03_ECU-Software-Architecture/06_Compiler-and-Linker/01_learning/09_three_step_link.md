@@ -2,20 +2,20 @@
 id: ecu-compiler-and-linker-n-09-three-step-link
 title: Three-step link
 kind: flow
-packages: [Conf, generated_intermediates, binaries, logs]
+packages: [NeoConf, generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.8" }
     - { release: R19-11, document: SWS_OS, section: "7.9" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/build/opt/linker_gen_relocatable_elf.opt" }
-    - { package: generated_intermediates, path: "_gen/swb/module/build/opt/msgcopy.opt" }
-    - { package: generated_intermediates, path: "_gen/swb/module/build/opt/linker_gen_absolute_elf.opt" }
-    - { package: generated_intermediates, path: "_gen/swb/module/data/mcop/mcop_adaptrefs.txt" }
-    - { package: logs, path: "_log/swb/module/build/msgcopy.log" }
-    - { package: logs, path: "_log/swb/module/build/linker_gen_relocatable_elf.log" }
-    - { package: logs, path: "_log/swb/performanceLog.txt" }
-    - { package: binaries, path: "_bin/swb" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt/linker_gen_relocatable_elf.opt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt/msgcopy.opt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt/linker_gen_absolute_elf.opt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
+    - { package: logs, path: "_neolog/neobuild/module/build/msgcopy.log" }
+    - { package: logs, path: "_neolog/neobuild/module/build/linker_gen_relocatable_elf.log" }
+    - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
+    - { package: binaries, path: "_bin/neobuild" }
 status: reviewed
 ---
 
@@ -73,11 +73,11 @@ sequenceDiagram
     L->>R: rel_linker_cmd.lcf
     Note over R: 11 archives, -relobj, 31 s
     R->>V: relocatable.elf (184 MB)
-    Note over V: gvared + mcop_adaptrefs.txt, 4.5 s
+    Note over V: gvared + neomsgcp_adaptrefs.txt, 4.5 s
     V->>A: reloc_vared.elf (187 MB)
     L->>A: prj_linker_cmd.lcf
     Note over A: one input, 22 s
-    A->>H: final ELF in _bin/swb (122 MB) + map
+    A->>H: final ELF in _bin/neobuild (122 MB) + map
 ```
 *The four link actions of one build and the files they hand on; start times 14:56:48 to 14:58:01 in the performance log.*
 
@@ -86,9 +86,9 @@ sequenceDiagram
 compile (minus `-c`), plus:
 
 - `-relobj` — produce a relocatable object, not an executable;
-- `-T _gen/swb/module/build/rel_linker_cmd.lcf` — the grouping rules from `group.inv`;
+- `-T _neogen/neobuild/module/build/rel_linker_cmd.lcf` — the grouping rules from `group.inv`;
 - `@…/obj_linker_cmd_ghs_mode.lcf` — the eleven archives ([note 05](05_assemble_compile_archive.md));
-- `-u rba_Main_Core0` — make the core-0 entry the root of the archive search;
+- `-u neo_Main_Core0` — make the core-0 entry the root of the archive search;
 - `-map=…/relocatable.map` — a 204 MB map of 1.6 million lines, the only one that still names
   the archive member of every input section.
 
@@ -106,14 +106,14 @@ reference editor:
 | Input | Role |
 |---|---|
 | `relocatable.elf` | The merged object |
-| `_gen/swb/module/data/mcop/mcop_adaptrefs.txt` | Instructions, generated in the data stage: 16,015 lines (after a comment header) of the form "in function F, replace variable V by V's copy `V__C<n>_<m>`" for 2,779 functions |
+| `_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt` | Instructions, generated in the data stage: 16,015 lines (after a comment header) of the form "in function F, replace variable V by V's copy `V__C<n>_<m>`" for 2,779 functions |
 | `reloc_vared.elf` | Output; it carries the instruction file as an extra section `.VarEd_Info` (exactly 1,432,607 bytes, the file's size) |
 
 The idea: data written by one task and read by another (possibly on another core) must not
 change in the middle of the reader's run. The message-copy mechanism gives each reading
 context its own **copy**, refreshed at defined points by generated copy processes; atomic
 send and receive groups keep related signals consistent (switches
-`ENABLE_MCOP_ATOMIC_SEND_GROUP`, `…_RECEIVE_GROUP` in `parameter.log`;
+`ENABLE_NEOMSGCP_ATOMIC_SEND_GROUP`, `…_RECEIVE_GROUP` in `parameter.log`;
 `coherency_report.xml` lists the groups). Instead of recompiling every reader to use its copy,
 the build **rewrites the readers' relocations** in the merged object. The copy suffix
 `__C<n>_<m>` most likely names a copy set per task context (to verify); the most frequent,
@@ -136,7 +136,7 @@ instruction file is more general than this build.
 ##### Step 3: absolute link
 `build.link.linker.absolute` links a **single** input, `reloc_vared.elf`, with
 `-T prj_linker_cmd.lcf` (regions and placement from `locate.inv`), the same `-u` root and
-map options, and writes `_bin/swb/<project>.elf` (122 MB with DWARF) and the map
+map options, and writes `_bin/neobuild/<project>.elf` (122 MB with DWARF) and the map
 ([note 10](10_reading_the_map_file.md)). The build asks to remove `-delete` and `-data_delete`
 (unused-code and unused-data removal); they are not on the command line, so the tool only
 warns that it could not remove them. Four warnings "bad argument types for function" come from

@@ -50,7 +50,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 10 | Port pin maps | `01_learning/10_port_pin_maps.md` | planned |
 
 ## In the Reference Package
-- `Mcal`: Adc, Dio, Gpt, Icu, Mcu, Port, Pwm, Spi, Wdg plus `rba_Gtm`, `rba_Dma`, `rba_Mpu`, `rba_Emm`, `rba_Msc`, `rba_C2c`, `rba_I2C`, `rba_Reg`; code for two microcontroller families.
+- `Mcal`: Adc, Dio, Gpt, Icu, Mcu, Port, Pwm, Spi, Wdg plus `neo_Gtm`, `neo_Dma`, `neo_Mpu`, `neo_Emm`, `neo_Msc`, `neo_C2c`, `neo_I2C`, `neo_Reg`; code for two microcontroller families.
 - Package pages: [Mcal](../../18_Package-Atlas/09_MCAL/)
 
 ## Practice

@@ -2,14 +2,14 @@
 id: ecu-workspace-and-build-pipeline-n-06-component-list-and-versions
 title: Component list and versions
 kind: concept
-packages: [root_files, EbOs, CUCEL, TOOLCONF, GConf]
+packages: [root_files, NeoOs, NeoCel, NeoTOOLCONF, NeoGConf]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.6.3, 2.7.8" }
   code:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: root_files, path: "rev.txt" }
-    - { package: EbOs, path: "EbOs" }
+    - { package: NeoOs, path: "NeoOs" }
 status: reviewed
 ---
 
@@ -58,7 +58,7 @@ side as the map file
 `ProjectComponents.json` (5.2 MB, in the workspace root) is an export of the project's
 component tree: nested objects with an `id` and a list of `items`. Every `id` has the
 form `<kind> : <name> / <version>;<revision>` — for a made-up example,
-`FC : MyFunction / 2.4.0;1`. The `;n` part is a revision of the same version; the root entry
+`NeoFC : MyFunction / 2.4.0;1`. The `;n` part is a revision of the same version; the root entry
 is the project version itself. A one-line `rev.txt` repeats the project version with two
 time stamps (to verify their meaning).
 
@@ -71,13 +71,13 @@ time stamps (to verify their meaning).
 | 3 – 8 | Further sub-components and **elements** (typed files) | about 27,400 |
 | — | All entries below the root / leaves (elements) | 28,665 / 24,267 |
 
-Kinds on level 1 (own reading of the codes, to verify): 118 base components `BC` — the
-ordinary packages such as `EbOs`; 2 `BC_MO` for the monitoring and safety-hardware
-packages; 9 `BX` entries: the software shared with the customer (masked as `…Cust` in this
-repository; two of its packages are listed twice, with different versions) and `SIL_Tools`;
-5 `CC` configuration containers; 4 `CEL` element libraries (`CEL`, `CELLCY`,
-`CELPrj`, `CUCEL`); and one each of `AC` (the project frame), `GENC` (global configuration,
-`GConf`) and `IC` (tool configuration, `TOOLCONF`). 137 of the 141 have a folder of the same
+Kinds on level 1 (own reading of the codes, to verify): 118 base components `NeoBC` — the
+ordinary packages such as `NeoOs`; 2 `NeoBC_MO` for the monitoring and safety-hardware
+packages; 9 `NeoBX` entries: the software shared with the customer (masked as `…Cust` in this
+repository; two of its packages are listed twice, with different versions) and `NeoSIL_Tools`;
+5 `NeoCC` configuration containers; 4 `NeoCEL` element libraries (`NeoCEL`, `NeoCELLCY`,
+`NeoCELPrj`, `NeoCel`); and one each of `NeoAC` (the project frame), `NeoGENC` (global configuration,
+`NeoGConf`) and `NeoIC` (tool configuration, `NeoTOOLCONF`). 137 of the 141 have a folder of the same
 name in the workspace root; the four without one are configuration containers.
 
 ##### What the leaves say about the workspace
@@ -95,16 +95,16 @@ pie showData
 *Sources and headers are less than half of all elements; configuration data, generators, specifications, descriptions and the many smaller types make up the rest.*
 
 Other frequent types are generator code and templates (`CONFGEN` 932, `CONFLIB` 762,
-`CONFTPL` 669, `CONFRULES` 436), description data and documents (`XDIDATA` 515,
-`XDIDOC` 512) and 253 build-action manifests (`BAMF`). `TDATA` is not test data: its
-artifacts are the `_pavast.xml` parameter-and-variable descriptions of the legacy functions
+`CONFTPL` 669, `CONFRULES` 436), description data and documents (`NEOSPECDATA` 515,
+`NEOSPECDOC` 512) and 253 build-action manifests (`NEOBAM`). `TDATA` is not test data: its
+artifacts are the `_neoparvar.xml` parameter-and-variable descriptions of the legacy functions
 (see [Artifact classes](../../01_Architecture-Overview/01_learning/11_artifact_classes_in_the_component_list.md)).
 
 ##### One component from the inside
-`BC : EbOs` has eight children: five `FC-ARB` sub-components (`rba_FrOsSync`,
-`rba_MultiStackTrace`, `rba_OsArSchedExtn`, `rba_OsMeasmt`, `rba_OsShell`), two `GC` groups
-(`Os_STC`, `rba_SwTrace_STC`) and one `SC` entry. A simple sub-component such as
-`rba_FrOsSync` lists its elements directly — a manifest, rules, templates, a spec,
+`NeoBC : NeoOs` has eight children: five `NeoFC-ARB` sub-components (`neo_FrOsSync`,
+`neo_MultiStackTrace`, `neo_OsArSchedExtn`, `neo_OsMeasmt`, `neo_OsShell`), two `NeoGC` groups
+(`Os_STC`, `neo_SwTrace_STC`) and one `NeoSC` entry. A simple sub-component such as
+`neo_FrOsSync` lists its elements directly — a manifest, rules, templates, a spec,
 headers, a source — while the larger ones split into `-B` and `-P` halves (likely a base
 part and a project part, to verify). Every level carries its own version, so a change in
 one header shows up as a new version of that element, of its sub-component and of the

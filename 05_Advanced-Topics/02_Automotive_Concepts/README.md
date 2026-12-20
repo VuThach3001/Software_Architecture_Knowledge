@@ -33,7 +33,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - Application packages under the combustion-engine and after-treatment clusters; see `03_ECU-Software-Architecture/12_Application-Software` and the Package Atlas.
-- Package pages: [CoEng](../03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/), [TCE](../03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/), [Mo](../03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/), [DiaBas](../03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- Package pages: [NeoCoEng](../03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/), [NeoTCE](../03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/), [NeoMo](../03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/), [NeoDiaBas](../03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../docs/FORMAT.md).

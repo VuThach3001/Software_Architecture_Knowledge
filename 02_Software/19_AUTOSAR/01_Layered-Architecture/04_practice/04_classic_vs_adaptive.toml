@@ -66,7 +66,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where does Ethernet appear in the reference package?"
-back = "Only in simulation: Ethernet stubs in `vBSW` for the virtual ECU. XCP on Ethernet is off in `_out/Xcp_Cfg.h` (XCP runs on FlexRay); there is no socket adaptor, TCP/IP or SOME/IP module."
+back = "Only in simulation: Ethernet stubs in `NeoVBsw` for the virtual ECU. XCP on Ethernet is off in `_neoout/Xcp_Cfg.h` (XCP runs on FlexRay); there is no socket adaptor, TCP/IP or SOME/IP module."
 
 [[item]]
 id = "ar-layered-architecture-q-0031"

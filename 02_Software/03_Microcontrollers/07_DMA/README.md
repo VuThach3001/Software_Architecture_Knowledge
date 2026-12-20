@@ -33,7 +33,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | DMA driver in the package | `01_learning/02_dma_driver_in_the_package.md` | planned |
 
 ## In the Reference Package
-- `rba_Dma` in `Mcal`, initialised early in the driver init list.
+- `neo_Dma` in `Mcal`, initialised early in the driver init list.
 - Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/)
 
 ## Practice

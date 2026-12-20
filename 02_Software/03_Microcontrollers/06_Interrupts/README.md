@@ -37,8 +37,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 03 | Interrupt configuration in the package | `01_learning/03_interrupt_configuration_in_the_package.md` | planned |
 
 ## In the Reference Package
-- About 80 ISRs are defined in the OS configuration (`Conf/EbOs/Os`); the interrupt configuration header is generated with the OS.
-- Package pages: [EbOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/)
+- About 80 ISRs are defined in the OS configuration (`NeoConf/NeoOs/Os`); the interrupt configuration header is generated with the OS.
+- Package pages: [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

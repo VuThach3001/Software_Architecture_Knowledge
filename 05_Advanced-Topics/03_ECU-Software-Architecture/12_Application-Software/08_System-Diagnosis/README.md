@@ -26,8 +26,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 03 | Fault management application side | `01_learning/03_fault_management_application_side.md` | planned |
 
 ## In the Reference Package
-- `SysCo`, `DiaApl`, `DSMApl`.
-- Package pages: [SysCo](../../18_Package-Atlas/05_Engine-and-Torque/), [DiaApl](../../18_Package-Atlas/15_System-Services/), [DSMApl](../../18_Package-Atlas/15_System-Services/)
+- `NeoSysCo`, `NeoDiaApl`, `NeoDSMApl`.
+- Package pages: [NeoSysCo](../../18_Package-Atlas/05_Engine-and-Torque/), [NeoDiaApl](../../18_Package-Atlas/15_System-Services/), [NeoDSMApl](../../18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).
