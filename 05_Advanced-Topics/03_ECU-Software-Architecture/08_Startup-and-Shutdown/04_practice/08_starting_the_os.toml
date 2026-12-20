@@ -36,9 +36,9 @@ id = "ecu-startup-and-shutdown-q-0060"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "By how many 10 ms slots is the start of the 1000 ms raster delayed at the end of the init chain?"
+prompt = "Which start counter does `rba_OsShell_LastIniTaskProc` set for the 1000 ms raster?"
 answer = 8
-answer_unit = "slots"
+answer_unit = "raster ticks"
 abs_tolerance = 0
 
 [[item]]
@@ -77,4 +77,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Why stagger the start of the slow rasters?"
-back = "So 20, 40, 50, 100, 200 and 1000 ms tasks do not all fire in the same 10 ms slot after init; `rba_OsShell_LastIniTaskProc` sets offsets of 1 to 8 slots."
+back = "So 20, 40, 50, 100, 200 and 1000 ms tasks do not all fire in the same 10 ms slot after init; `rba_OsShell_LastIniTaskProc` sets their start counters to values from 1 to 8."

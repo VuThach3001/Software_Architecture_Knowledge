@@ -77,4 +77,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Main relay configuration in this project"
-back = "`rba_MRly` AlwaysOn: closed in all states, opened only in `EcuM_AL_SwitchOff` with T15 off; stuck relay reaction is shut down."
+back = "`rba_MRly` AlwaysOn: closed in all states, opened only in `EcuM_AL_SwitchOff` with T15 off; the stuck-relay diagnosis runs in the shutdown phase."

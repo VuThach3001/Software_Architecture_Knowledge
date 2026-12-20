@@ -61,7 +61,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "The `EcuM_Init` sequence in the reference package"
-back = "Interrupts and DriverInitZero (empty stubs) → DeterminePbConfiguration + check → start slave cores → DriverInitOne on every core → reset reason to wakeup source → SwitchOsAppMode (stub) → StartOS(default app mode)."
+back = "Phase START_PREOS (programmable interrupts not set: `ECUM_INTERRUPTS_ENABLE` is FALSE) → DriverInitZero (generated empty) → DeterminePbConfiguration + check → `StartCore` for all OS cores → DriverInitOne on every core → reset reason to wakeup source, default shutdown target → SwitchOsAppMode (stub) → StartOS(default app mode)."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0055"

@@ -78,8 +78,9 @@ generator's, and the BSW main functions are mapped as processes into OS tasks (n
 `StartOS`, before the first task (note 08).
 
 ##### Where the RTE starts
-`Rte_Start` is called by `Rte_Start_Proc` (in `Conf/SWAdp/swadp.c`), the sixth process
-of the first init task `OS_1Q1_Ini_Task`. So the RTE is started by the task
+`Rte_Start` is called by `Rte_Start_Proc` (in `Conf/SWAdp/swadp.c`), an early process of
+the first init task `OS_1Q1_Ini_Task`, right after `Dem_Init` and two driver processes
+(`_out/rba_OsArSchedExtn_TISched_Reduced.txt`). So the RTE is started by the task
 configuration, not by a BswM action. It is stopped by system control when the ECU
 prepares to shut down (note 11).
 
@@ -95,8 +96,11 @@ one graph per rule) has 7 mode request ports and 13 rules, all about **communica
 | Diagnostic comm mode (3 buses) | enable or disable Rx/Tx | Enable or disable transmission |
 | Diagnostic generic request (sub-bus) | start / stop Tx | Enable or disable bus transmission |
 
-Two ports are deferred, one is immediate. `BswM_MainFunction` runs every 10 ms. Some
-actions are user callouts into the project's communication layer.
+All 7 ports are processed **immediately** (`BSWM_IMMEDIATE` in `_out/BswM_PBcfg.c`; the
+number of deferred requests is 0). `BswM_MainFunction` still runs every 10 ms, in
+`OS_2Q1_10ms_Task`. The actions are 9 user callouts into the project's communication
+layer, 16 PDU-group switches, 4 network-management controls and 1 LIN schedule switch
+(`_out/BswM_Cfg_AC.h`).
 
 What the BswM does **not** do here:
 - no EcuM mode indications, run requests or wakeup sources are configured;
@@ -122,10 +126,10 @@ standard, while the ECU life cycle uses a proven, platform-wide state machine
 
 #### 3. Worked Example
 The CAN state manager reports "bus-off" on the sub-bus:
-1. It calls the BswM's request interface for its port; the port is deferred, so the
-   request is stored.
-2. In the next `BswM_MainFunction` (at most 10 ms later) the rules that use this port
-   are evaluated; the bus-off rule becomes true.
+1. It calls the BswM's request interface for its port. The port is immediate (initial
+   value "no communication"), so the BswM evaluates the 5 rules that use this port at
+   once, in the CAN state manager's context (SWS_BSWModeManager 7.1.3.1).
+2. The bus-off rule becomes true.
 3. Its action list disables the related PDU groups and calls the project's bus-off
    callout.
 4. When the indication returns to "full communication", the full-com rule turns true

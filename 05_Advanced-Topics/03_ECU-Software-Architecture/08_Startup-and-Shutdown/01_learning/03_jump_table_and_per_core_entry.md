@@ -78,11 +78,13 @@ sequenceDiagram
   C0->>C0: RAM self-test, flash self-test
   C0->>C0: core MPU, vector table, timers
   Cn->>Cn: core MPU, vector table, timers
-  C0-->>Cn: barrier 3 Os_StartCoreGate
+  C0->>C0: Os_StartCoreGate passes at once
+  Cn->>Cn: Os_StartCoreGate: wait for release
   C0->>C0: EcuM_Init
+  C0-->>Cn: StartCore for each core (inside EcuM_Init)
   Cn->>Cn: EcuM_Init
 ```
-*Look at the three dashed barriers: reset information, RAM initialisation and the OS core gate are global facts every core must agree on before it continues.*
+*Two dashed barriers make every core agree on reset information and RAM initialisation; the OS core gate is no barrier but a one-way release from the master.*
 
 ##### The jump table
 `Conf/BswLib/rba_Main/rba_Main_Cfg_<Device>.c` defines `rba_Main_JumpTable_cau32`: one 32-bit
@@ -101,7 +103,7 @@ declared `noreturn` and 32-byte aligned.
 ##### What every core does
 | # | Step | Why here |
 |---|---|---|
-| 1 | Stop a core-local software watchdog that only the hypervisor level could serve | It would bite once the core leaves that level |
+| 1 | `rba_Main_DeactivateCorexySwt0`: clear the enable bit of the core-local software watchdog SWT0 | Early, before the long start-up work (the source gives no further reason) |
 | 2 | Clear the core's TCM-A with a 64-bit memset | Boot control leaves it non-zero; avoids ECC errors in gaps |
 | 3 | `rba_MemLay_RamInit_Allways_Core<n>` | RAM cleared or reloaded on every reset, before reset handling |
 | 4 | `RBA_MAIN_STACK_INIT(n)` | Stacks for every processor mode (undefined, abort, IRQ, FIQ, supervisor, hypervisor) |
@@ -113,7 +115,7 @@ declared `noreturn` and 32-byte aligned.
 | 10 | `Os_CacheCoreID`, stack-trace init, core MPU, ECC init | `GetCoreID` works only after caching |
 | 11 | `Os_InitializeVectorTable` | Vector base and interrupt controller per core |
 | 12 | OS timer init on the core that owns the counter, runtime measurement init | Counters must tick when the OS starts |
-| 13 | `Os_StartCoreGate` (barrier 3) | Master and slaves enter start-up together |
+| 13 | `Os_StartCoreGate` (defined as the OS function `Os_AwaitStartup`) | Core 0 passes at once; each other core waits here until the master starts it with `StartCore` |
 | 14 | `EcuM_Init` | Then `StartOS` inside it; never returns |
 | 15 | `rba_ResetRequest(RBA_MAIN_OS_RETURN_E, 0)` | Only reached if the OS returned |
 
@@ -124,15 +126,26 @@ set-up, a clear of a shared cluster RAM area, `rba_Reset_Init` and `rba_Reset_Ad
 self-test, the firewall and its check, the RAM self-test result check and the flash
 self-test (note 06), first inits of the calibration-support modules `rba_Etks` and `rba_Dme`,
 the alarm timer init, a second hardware self-test trigger and an error-path check, and
-the early RAM part of a calibration bypass module. Most of these calls go through the
-MPU context wrapper of `SftyHw` (`…_rbf_SftyHw_MpuCntxtWrpr_Wrapped`), which runs the
-call in the right protection context.
+the early RAM part of a calibration bypass module. Only two calls in the entry functions
+go through the MPU context wrapper of `SftyHw` (`…_rbf_SftyHw_MpuCntxtWrpr_Wrapped`), which
+runs the call in the right protection context: `rba_Eec_CoreX_Init` on every core and
+the bypass module's RAM init on core 0.
+
+##### The OS core gate
+`Os_StartCoreGate` is a macro for `Os_AwaitStartup` in the generated OS header
+(`_gen/swb/filegroup/includes/corepost/Os.h`); the OS source shown in
+`_gen/swb/filegroup/src_files/corepost/Os_StartCores.c` implements it. Core 0 returns at
+once. Every other core spins until its start word is set to a magic value, which happens
+when the master calls `StartCore` for it. The master does that in `EcuM_Init`
+(`EcuM_Prv_StartSlaveCores`, note 07). This is the master–slave emulation that SWS_OS
+7.9.4 asks for on hardware that starts all cores at once (`SWS_Os_00578`).
 
 ##### How a barrier works
 `rba_Main_SyncAllCores` (in the private header for the core architecture) uses a 64-bit
-word with one byte per core. Each core writes `1` into its own byte, waits a few no-ops
-to keep bus load low and reads the word again, until it equals the mask of all active
-cores. A second word repeats the same handshake, so two barriers can be used back to
+word with one byte per core. Each core first sets the whole word to zero, then writes `1`
+into its own byte, waits 16 no-ops to keep bus load low and reads the word again; it
+writes its byte again whenever a later core's zeroing has wiped it, until the word equals
+the mask of all active cores. A second word repeats the same handshake, so two barriers can be used back to
 back without a fast core racing into the next one while a slow core still reads the
 first. Memory barriers order the writes. Both words live in an "early RAM, cleared"
 section so they are valid before the normal RAM init.
@@ -147,8 +160,8 @@ Core 3 after a power-on: the boot chain jumps through entry 3 to `rba_Main_Core3
 clears its TCM-A, runs its always-RAM init and stack init, then spins at barrier 1
 until core 0 has finished `rba_Reset_Init`. It sets up its hypervisor MPU, drops to EL1,
 initialises its RAM by reset type and waits at barrier 2 for all cores. After caching
-its core id it sets up the core MPU, ECC and its vector table, passes the OS core gate
-and calls `EcuM_Init`, where it runs its short part of the init list (note 07) and
+its core id it sets up the core MPU, ECC and its vector table, then waits in the OS core
+gate until core 0's `EcuM_Init` starts it with `StartCore`. It then calls `EcuM_Init`, where it runs its short part of the init list (note 07) and
 finally `StartOS`.
 
 #### 4. Elsewhere
@@ -157,7 +170,7 @@ finally `StartOS`.
 |---|---|---|
 | AUTOSAR OS example (SWS_OS 7.9.4) | One `main` with `switch (GetCoreID())` | `StartCore` from the master |
 | Typical multicore MCU SDK | Vendor startup file per core, then `main` | Master writes a core's boot address register |
-| Reference package | `rba_Main_Core<n>` via jump table | Boot stage releases the configured cores (to verify); barriers emulate master–slave |
+| Reference package | `rba_Main_Core<n>` via jump table | All cores run up to `Os_StartCoreGate`; the master's `StartCore` (inside `EcuM_Init`) releases each one |
 | SMP Linux | One kernel entry | Secondary CPUs started by firmware calls (e.g. PSCI) |
 
 **Related**

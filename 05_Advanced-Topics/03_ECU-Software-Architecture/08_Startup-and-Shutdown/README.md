@@ -81,15 +81,15 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 ## In the Reference Package
 - Per-core entry functions `rba_Main_Core0` … `rba_Main_Core5` (configured in `Conf/BswLib/rba_Main`) initialise RAM, reset handling and the MPU, run self-tests and call `EcuM_Init`.
-- Driver init order is generated into `EcuM_Cfg_Startup.c`: watchdog, error tracer, system control, timer module, watchdog interface, DMA, SPI, ADC, MCU, port, DIO, watchdog manager, flash, PWM, ICU, flash emulation, NvM and more.
-- Each init call is wrapped by the MPU context wrapper of `SftyHw`.
+- Driver init order is generated into `_out/EcuM_Cfg_Startup.c`: error tracer, system control (first init), timer module, watchdog, watchdog interface, DMA, serial link, SPI, ADC, MCU, port, DIO, watchdog manager, flash, PWM, ICU, … flash emulation, NvM and more (123 calls on core 0).
+- Most of these init calls go through the MPU context wrapper of `SftyHw` (`…_rbf_SftyHw_MpuCntxtWrpr_Wrapped`).
 - Boot control (`BootCtrl/rba_BootCtrl`) ships prebuilt hex parts per device plus a generated configuration block; it starts the customer bootloader block by memory-layout block id and function id, and the application's info table points to `rba_Main_JumpTable_cau32`.
 - RAM is initialised per core from generated set/copy tables in four classes (each reset, software reset, trap reset, power-on), chosen by the reset type from `rba_Reset`.
 - `rba_Reset` numbers resets in five groups (hardware, boot stage, traps, application soft and software resets), stores software reset ids with a complement, and detects reset loops.
 - `EcuM_Init` starts the slave cores before the driver init lists; `NvM_ReadAll` and the communication stacks run before `StartOS`; `EcuM_StartupTwo` is called from the OS `StartupHook`.
 - The ECU life cycle is system control's `rba_SyC_States` (BOOT … DRIVE, POSTDRIVE, SHUTDOWN); the BswM handles only communication modes.
-- The OS is never shut down: `EcuM_OnGoOffTwo` and `EcuM_AL_SwitchOff` run in a shutdown task, the main relay opens and the software waits for the supply to fail.
-- Traps are logged by `rba_TrapLog_Handler` into saved-zone RAM and written to NvM from a 50 ms task after the next start.
+- The OS is never shut down: after the cores meet in the shutdown syncs, the OS shell on core 0 calls `EcuM_OnGoOffTwo` and `EcuM_AL_SwitchOff`; the main relay opens (only with terminal 15 off) and the software waits for the supply to fail.
+- Traps are logged by `rba_TrapLog_Handler` into power-on-cleared RAM (which a trap reset does not clear), copied into a saved-zone RAM mirror during the next start, and written to NvM from a 50 ms task.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).
