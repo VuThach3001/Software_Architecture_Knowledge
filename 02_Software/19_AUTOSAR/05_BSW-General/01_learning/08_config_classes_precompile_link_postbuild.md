@@ -9,8 +9,8 @@ sources:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "9000a, 9000b, 9000e, y000h, y000m, y000n, axcvb" }
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.1.1.22, 5.1.1.23, 5.1.1.26" }
   code:
-    - { package: configuration_output, path: "_out", symbols: [CanIf_Cfg.h, CanIf_PBcfg.c, EcuM_PBcfg.c, EcuM_Lcfg.c, E2EXf_Lcfg.c] }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [CANIF_START_SEC_CONFIG_DATA_POSTBUILD_32] }
+    - { package: configuration_output, path: "_out", symbols: [CanIf_Cfg.h, CANIF_CONFIGURATION_VARIANT, CanIf_PBcfg.c, EcuM_PBcfg.c, EcuM_Lcfg.c, E2EXf_Lcfg.c] }
+    - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Init.c] }
 status: draft
 ---
@@ -56,29 +56,31 @@ allowed (SWS_BSWGeneral 10.1.5). The layered-architecture document explains the 
 | Class | Fixed | Lives in | Strength | Cost |
 |---|---|---|---|---|
 | Pre-compile time | Before compilation | `<Mip>_Cfg.h` (and `<Mip>_Cfg.c`) as `#define`s | Smallest, fastest code; unused features removed | Recompile the module for each change; source code needed |
-| Link time | After compilation, before linking | `<Mip>_Lcfg.c` constants, read through a pointer | Module delivered as object code; configuration compiled separately | Rebuild and relink the image; data in ROM |
+| Link time | After compilation, before linking | `<Mip>_Lcfg.c` constants, read directly or through a pointer | Module delivered as object code; configuration compiled separately | Rebuild and relink the image; data in ROM |
 | Post-build | After linking, even after flashing | `<Mip>_PBcfg.c` structures in their own segment | Change or select data without rebuilding the code | Indirection at run time; fixed data layout; more ROM |
 
 **Pre-compile time.** Values are set at source level and seen by the preprocessor
 (SWS_BSW_00183, from SRS_BSW_00397). Optional functionality is switched on or off by a
 pre-compile parameter with `STD_ON`/`STD_OFF` (SWS_BSW_00029), so disabled code never reaches
 the object file. A switch is always *compared* — `#if (XXX_FEATURE == STD_ON)` — and never
-tested with `#ifdef` (SWS_BSW_00123): a misspelled or missing switch then produces a warning
-or an error instead of silently compiling the wrong branch.
+tested with `#ifdef` (SWS_BSW_00123): with `#ifdef`, a switch defined as `STD_OFF` would still
+enable the code.
 
-**Link time.** Used when a module is delivered as object code — common for drivers. The
-configuration is compiled on its own into `<Mip>_Lcfg.c` and linked with the module
-(SWS_BSW_00184, from SRS_BSW_00398). The module reads it through a read-only reference to an
-external configuration instance (SWS_BSW_00056). Link time has the drawbacks of both
-neighbours — a full relink and still a pointer — so it is the least used.
+**Link time.** Used when a module is available only as object code, for example for IP
+protection or warranty reasons (EXP page 9000e). The configuration is compiled on its own into
+`<Mip>_Lcfg.c` and linked with the module (SWS_BSW_00184, from SRS_BSW_00398). The module reads
+it through a read-only reference to an external configuration instance (SWS_BSW_00056); with a
+single set the layered-architecture document also allows direct access to the external
+constants. A change still needs a relink of the whole image.
 
 **Post-build.** Configuration data is collected in one structure per module, the post-build
 configuration data structure (SWS_BSW_00057), defined in `<Mip>_PBcfg.c` and located in its
 own memory segment so that it can be loaded independently of the code — the classic example
 is a loadable CAN configuration (10.2.5). The module receives a const pointer to it through
 `<Mip>_Init` (SWS_BSW_00160). Only EcuM holds pointers for modules that must start before
-BswM; BswM initialises the rest (SWS_BSW_00158). Because the code is not rebuilt, the layout of
-the structure is frozen: it must be known and stable to load new data (EXP pages y000n, axcvb).
+BswM; BswM initialises the rest (SWS_BSW_00158). Because the code is not rebuilt, the layout
+must be agreed in advance: an index known to EcuM gives each module's start address, and each
+module alone knows the layout of its own data (EXP pages y000n, axcvb).
 
 ```mermaid
 flowchart LR
@@ -100,25 +102,33 @@ their variation points can be bound at pre-compile, link or post-build time (SWS
 If they are bound post-build, one set per variant is generated and flashed, and the variant is
 chosen without reprogramming (SWS_BSW_00227): EcuM calls `EcuM_DeterminePbConfiguration()` at
 startup and passes each module the pointer into the chosen set (SWS_BSW_00228). This is the
-case where the init pointer must not be `NULL` (note 05).
+case where the init pointer must not be `NULL` (note 05). Do not confuse these with the
+implementation variants VARIANT-PRE-COMPILE, VARIANT-LINK-TIME and VARIANT-POST-BUILD (EXP page
+y000m): those state which classes a module implementation allows for its parameters.
 
 > [!TIP]
-> Reading a module's generated files tells you its class: only a `_Cfg.h` means pre-compile;
-> an `_Lcfg.c` means link time; a `_PBcfg.c` with a `<Mip>_ConfigType` structure and an
-> init pointer means post-build.
+> A module's generated files hint at its class: only a `_Cfg.h` suggests pre-compile, an
+> `_Lcfg.c` link time, a `_PBcfg.c` post-build. The file name is not proof — check the module's
+> variant switch and whether `<Mip>_Init` actually uses its pointer (CanIf below).
 
 #### 2. In the Reference Package
 - `_out` holds 194 `*_Cfg.h`, 105 `*_Cfg.c`, 72 `*_PBcfg.c`, 58 `*_PBcfg.h` and only three
   `*_Lcfg.c` (`EcuM_Lcfg.c`, `E2EXf_Lcfg.c` and one gateway router) — link time is as rare as
   the theory predicts.
-- CanIf is post-build: `_out/CanIf_PBcfg.c` holds its configuration structure, placed by
-  the section keyword `CANIF_START_SEC_CONFIG_DATA_POSTBUILD_32`, and `CanIf_Init` receives
-  its pointer from EcuM's post-build table (note 05). Its optional features are pre-compile
-  switches in `_out/CanIf_Cfg.h`.
+- CanIf has a `_out/CanIf_PBcfg.c` with its `CanIf_Config` structure, but it is configured as
+  pre-compile: `CANIF_CONFIGURATION_VARIANT` is `CANIF_CFG_VAR_PC` in `_out/CanIf_Cfg.h`, so
+  `CanIf_Init` ignores its parameter and uses `&CanIf_Config`, and EcuM's table passes
+  `NULL_PTR` for CanIf (note 05). The structure sits in `CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED`;
+  `CanIf_MemMap.h` also offers `..._CONFIG_DATA_POSTBUILD_*` keywords, but no CanIf source uses
+  them. Its optional features are pre-compile switches in `_out/CanIf_Cfg.h`.
 - There is one EcuM configuration set: the array of sets in `_out/EcuM_PBcfg.c` has a single
-  entry. Hardware and vehicle variants are handled elsewhere — see the planned note
+  entry (`ECUM_NO_OF_ECUMCONFIGSETS` is 1). Hardware and vehicle variants are handled
+  elsewhere — see the planned note
   [Device variants](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/14_Multicore-and-Variants/01_learning/06_device_variants.md).
-  Whether the post-build segment is ever flashed separately is to verify.
+- No separate post-build segment exists in this build: 34 `*_PBcfg.c` files use
+  `..._CONFIG_DATA_POSTBUILD_*` or `..._VAR_CLEARED_POSTBUILD_*` keywords, but every
+  post-build branch in the generated memory-mapping headers selects the default read-only
+  section, so the data is linked with the ordinary constants.
 - Where generated files come from: planned notes
   [Where configuration lives](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/09_where_configuration_lives.md)
   and [Generated configuration code and reports](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/08_generated_configuration_code_and_reports.md).

@@ -38,7 +38,7 @@ flowchart LR
         CH["Compiler.h: how each macro expands for this compiler"]
         CFG["Compiler_Cfg.h: value of each memory and pointer class"]
     end
-    OUT1["Banked 16-bit target: … uint8 @far * buf"]
+    OUT1["Banked 16-bit target: … @far uint8 * buf"]
     OUT2["Flat 32-bit target: … uint8 * buf"]
     SRC --> CH
     CH --> CFG
@@ -114,12 +114,16 @@ settings decide *where* each section is placed.
   32-bit target with one flat address space the macros are neutral: `FUNC(rettype, memclass)`
   becomes `rettype`, `P2VAR(ptrtype, memclass, ptrclass)` becomes `ptrtype *`, `AUTOMATIC`
   is empty. `INLINE` is `inline`; `LOCAL_INLINE` is a forced static inline, or plain `static`
-  when `SIL_BUILD_ENABLED` is set for the virtual ECU.
-- The project's `Compiler_Cfg.h` is `Conf/CUCEL_Conf/compiler_cfg.h` (about 190 lines). It
-  defines no per-module memory classes at all — they would expand to nothing — but helper
-  macros: an unused-parameter macro, compile-time asserts, `NULL` mapped to `NULL_PTR`.
-- No `_<COMPILERNAME>_C_<PLATFORMNAME>_` symbol is defined in `_out/Compiler.h` or the project
-  configuration (SWS_COMPILER_00010; to verify whether the build passes one on the command line).
+  when `SIL_BUILD_ENABLED` is set. `NULL_PTR` is not in `Compiler.h` here but in `Std_Types.h`.
+- The project's `Compiler_Cfg.h` is `Conf/CUCEL_Conf/compiler_cfg.h` (193 lines). Apart from
+  four empty classes (`OS_APPL_CODE`, `OS_CONST`, `RTE_DATA`, `REGSPACE`) it defines no memory
+  or pointer classes — the macros drop them anyway — only helper macros: an unused-parameter
+  macro, compile-time asserts, `NULL` mapped to `NULL_PTR`.
+- No `_<COMPILERNAME>_C_<PLATFORMNAME>_` symbol (SWS_COMPILER_00010) is defined in
+  `_out/Compiler.h`, in the project configuration, or on the compiler command line (the
+  compile commands in `_log/swb/All_Commands.log` pass other `-D` symbols only). Nor does
+  `Compiler.h` name the C compiler and its version (SWS_COMPILER_00030); it carries only its
+  own module vendor id and version numbers.
 - Placement therefore rests entirely on memory mapping and the linker file (note 04).
 
 > [!NOTE]
@@ -134,8 +138,9 @@ One self-written declaration, preprocessed for two targets:
 /* Source, identical for every target */
 FUNC(Std_ReturnType, MYMOD_CODE) MyMod_Read(P2VAR(uint8, AUTOMATIC, MYMOD_APPL_DATA) dst);
 
-/* Banked 16-bit target: Compiler_Cfg.h has  #define MYMOD_APPL_DATA  @far      */
-Std_ReturnType MyMod_Read(uint8 @far * dst);
+/* Banked 16-bit target: P2VAR puts ptrclass first, Compiler_Cfg.h has
+   #define MYMOD_APPL_DATA  @far                                              */
+Std_ReturnType MyMod_Read(@far uint8 * dst);
 
 /* Flat 32-bit target (like the reference package): all classes empty */
 Std_ReturnType MyMod_Read(uint8 * dst);

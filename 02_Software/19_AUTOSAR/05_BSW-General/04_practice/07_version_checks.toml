@@ -85,4 +85,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "State of version checks in the reference package"
-back = "Most modules declare AR 4.5, about 14 still 4.2; of 116 files with AR-release comparisons about 108 checks are commented out (e.g. the CanSM check in `BswM_CanSM.h`); `BswM.c` keeps active `#error` checks."
+back = "Most modules declare AR 4.5, about 14 still 4.2; of 183 files with AR-release comparisons, 88 have all of them commented out (e.g. the CanSM check in `BswM_CanSM.h`). `BswM_Init` checks at run time that the post-build configuration carries BswM's own ids and SW major/minor version."

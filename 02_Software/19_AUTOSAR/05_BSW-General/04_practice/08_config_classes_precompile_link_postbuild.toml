@@ -42,7 +42,7 @@ prompt = "Compare the three configuration classes in terms of when values are fi
 model_answer = """
 Pre-compile: fixed before compilation in _Cfg.h; a change needs recompiling the module; no run-time cost and unused
 features are removed. Link time: fixed after compilation in _Lcfg.c constants; a change needs recompiling the
-configuration and relinking; access through a pointer. Post-build: fixed after linking in a _PBcfg structure in its own
+configuration and relinking; access directly or through a pointer. Post-build: fixed after linking in a _PBcfg structure in its own
 segment; a change can be flashed or selected without rebuilding the code; access through the init pointer and a frozen
 data layout, more ROM.
 """
@@ -75,7 +75,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "How do you recognise a module's configuration class from its generated files?"
-back = "Only `_Cfg.h` → pre-compile; `_Lcfg.c` → link time; `_PBcfg.c` with a ConfigType structure and an init pointer → post-build."
+back = "Only as a hint: `_Cfg.h` alone → pre-compile; `_Lcfg.c` → link time; `_PBcfg.c` → post-build. Check the variant switch: CanIf has a `CanIf_PBcfg.c` but `CANIF_CONFIGURATION_VARIANT` is pre-compile, and `CanIf_Init` ignores its pointer."
 
 [[item]]
 id = "ar-bsw-general-q-0063"
