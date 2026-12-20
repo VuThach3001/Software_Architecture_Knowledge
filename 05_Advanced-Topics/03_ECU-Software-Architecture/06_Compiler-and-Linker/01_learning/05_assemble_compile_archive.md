@@ -2,17 +2,17 @@
 id: ecu-compiler-and-linker-n-05-assemble-compile-archive
 title: "Assemble, compile, archive"
 kind: flow
-packages: [EbOs, SwSCust, generated_intermediates, logs]
+packages: [NeoOs, NeoSwSCust, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.8" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/objects" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/linker/cmd" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/linker/libs" }
-    - { package: generated_intermediates, path: "_gen/swb/module/corepost/libs" }
-    - { package: generated_intermediates, path: "_gen/swb/module/build/obj_linker_cmd.lcf" }
-    - { package: logs, path: "_log/swb/performanceLog.txt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/linker/cmd" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/linker/libs" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/corepost/libs" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/obj_linker_cmd.lcf" }
+    - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
     - { package: logs, path: "build.log" }
 status: reviewed
 ---
@@ -72,7 +72,7 @@ gantt
 
 ##### Six actions
 1. **`build.compile.assemble`** — the assembly group: one file, the reset vectors
-   `_out/rba_Reset_vectors.s`, assembled in 0.7 s.
+   `_neoout/neo_Reset_vectors.s`, assembled in 0.7 s.
 2. **`build.compile.precompile`** — tool-interface version check and the saturation-instruction
    check of the prebuilt libraries ([note 04](04_compiler_abstraction_tool.md)).
 3. **`build.compile.compile`** — the main C group, 6,551 files in 1,100.7 s of tool time,
@@ -80,28 +80,28 @@ gantt
    second, or 1.3 s of one thread per file.
 4. **`build.compile.postcompile`** — 2.4 s of bookkeeping (directories, lists).
 5. **`build.compile.libgen`** — three archives in 5.1 s.
-6. **`build.compile.discosafe_compile_compare`** — an optional recompile-and-compare of
+6. **`build.compile.neosafe_compile_compare`** — an optional recompile-and-compare of
    selected files; its source list is empty here, so it exits at once ("No Compile and compare
    verification Run"). The tool's user guide describes the matching task as a comparison
    of objects compiled on a distributed build cluster with the same objects compiled
    locally.
 
 ##### Objects
-All 6,575 objects (6,551 + 23 + 1) land in **one flat folder**, `_gen/swb/filegroup/objects`
-(160 MB), next to 6,577 dependency makefiles in `_gen/swb/filegroup/depends` (one per
+All 6,575 objects (6,551 + 23 + 1) land in **one flat folder**, `_neogen/neobuild/filegroup/objects`
+(160 MB), next to 6,577 dependency makefiles in `_neogen/neobuild/filegroup/depends` (one per
 object, plus two for the linker files). A flat folder needs unique base names across all
 packages; the empty `lib_filenames_check.log` and `header_filenames_check.log` in
-`_log/swb/module/build` suggest that the build checks for clashes (to verify).
+`_neolog/neobuild/module/build` suggest that the build checks for clashes (to verify).
 
 ##### Three archives
-`libgen` writes `ar`-style **MRI scripts** to `_gen/swb/filegroup/linker/cmd` and lets the
+`libgen` writes `ar`-style **MRI scripts** to `_neogen/neobuild/filegroup/linker/cmd` and lets the
 abstraction tool execute them; for the two project archives it translates the script into a
 list file and one `ccarm -update_archive` call.
 
-| Archive in `_gen/swb/filegroup/linker/libs` | Built from | Size |
+| Archive in `_neogen/neobuild/filegroup/linker/libs` | Built from | Size |
 |---|---|---|
 | `_prj_link_archive.a` | 6,552 objects: main C group + reset vectors | 157.5 MB |
-| `_prj_ebos.a` | 23 objects of the OS-extension group | 1.5 MB |
+| `_prj_neoos.a` | 23 objects of the OS-extension group | 1.5 MB |
 | `_reduced_rtaos.a` | `RTAOS.a` from `corepost`, minus eight members | 1.5 MB |
 
 The reduced OS archive is made in two MRI steps: copy the whole RTA-OS library into a
@@ -113,11 +113,11 @@ symbol table, so the project provides these services differently, probably as in
 the OS shell or the port layer (to verify).
 
 ##### Prebuilt libraries
-`_gen/swb/module/build/obj_linker_cmd.lcf` wraps the link inputs in one `GROUP( … )` of
+`_neogen/neobuild/module/build/obj_linker_cmd.lcf` wraps the link inputs in one `GROUP( … )` of
 eleven archives: the three above, six GLIWA T1 timing libraries delivered in
-`EbOs/rba_SwTrace<Device>R52GHS/` (`libt1base.a`, `libt1cont.a`, `libt1delay.a`,
+`NeoOs/neo_SwTrace<Device>R52GHS/` (`libt1base.a`, `libt1cont.a`, `libt1delay.a`,
 `libt1flex.a`, `libt1mod.a`, `libt1scope.a`), and two prebuilt customer-shared libraries in
-`SwSCust`. A `GROUP` lets the linker search the archives repeatedly until no new symbol is
+`NeoSwSCust`. A `GROUP` lets the linker search the archives repeatedly until no new symbol is
 resolved, so their order does not matter.
 
 ##### What the link really takes
@@ -127,7 +127,7 @@ came from. Counting distinct members:
 | Archive | Members linked |
 |---|---|
 | `_prj_link_archive.a` | 4,135 of 6,552 |
-| `_prj_ebos.a` | 20 of 23 |
+| `_prj_neoos.a` | 20 of 23 |
 | `_reduced_rtaos.a` | 57 |
 | Two prebuilt customer-shared libraries | 2,309 and 10 |
 | Six timing libraries | 38 together |
@@ -155,7 +155,7 @@ So one function's origin crosses three stages: generation, archiving and the lin
 | Archive script | MRI script → `ccarm -update_archive` | `ar -M < script.mri` or `ar rcs lib.a *.o` |
 | Delete members | `ax -d lib.a a.o b.o` | `ar d lib.a a.o b.o` |
 | Repeated search | `GROUP( … )` in a linker command file | `--start-group … --end-group` |
-| Force a root | `-u rba_Main_Core0` | `-u symbol` or `KEEP()` in the script |
+| Force a root | `-u neo_Main_Core0` | `-u symbol` or `KEEP()` in the script |
 
 > [!TIP]
 > To find which objects of an archive were linked, read the module summary of a *map that

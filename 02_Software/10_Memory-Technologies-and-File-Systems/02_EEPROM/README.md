@@ -29,7 +29,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Eeprom emulation on flash | `01_learning/01_eeprom_emulation_on_flash.md` | planned |
 
 ## In the Reference Package
-- `Mem/rba_FeeFs*` emulates EEPROM on data flash below `NvM`.
+- `Mem/neo_FeeFs*` emulates EEPROM on data flash below `NvM`.
 - Package pages: [Mem](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack/)
 
 ## Practice

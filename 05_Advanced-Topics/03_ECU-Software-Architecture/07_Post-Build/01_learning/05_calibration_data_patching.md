@@ -2,16 +2,16 @@
 id: ecu-post-build-n-05-calibration-data-patching
 title: Calibration data patching
 kind: flow
-packages: [TOOLCONF, generated_intermediates, binaries, logs]
+packages: [NeoTOOLCONF, generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.9, 3.6.1.29" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.9.3" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/asap2/opt" }
-    - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/DamSev" }
-    - { package: TOOLCONF, path: "TOOLCONF/MakeWare" }
-    - { package: logs, path: "_log/swb/module/asap2" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2/opt" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/DamSev" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake" }
+    - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
 ---
 
@@ -81,14 +81,14 @@ sequenceDiagram
 
 ##### The action
 `exectarget.icecdp` is the first action of the `exectarget` stage and takes 57 seconds.
-Its options are in `_gen/swb/module/asap2/opt/iceara2l_cdp.opt`:
-- the A2L `_bin/swb/<project>_internal.a2l`, which still contains every object
+Its options are in `_neogen/neobuild/module/asap2/opt/neoara2l_cdp.opt`:
+- the A2L `_bin/neobuild/<project>_internal.a2l`, which still contains every object
   ([note 04](04_a2l_extension.md));
-- the hex `_gen/swb/module/build/<project>_linker.hex` ([note 01](01_hex_generation_and_cross_check.md));
+- the hex `_neogen/neobuild/module/build/<project>_linker.hex` ([note 01](01_hex_generation_and_cross_check.md));
 - the mode **"DCM to hex"**;
-- a severity list from `TOOLCONF/ToolConfig/DamSev` that decides which message is an
+- a severity list from `NeoTOOLCONF/ToolConfig/DamSev` that decides which message is an
   error and which a warning. The same list is signed, and its signature is verified
-  when the data stage uses it (reports in `_log/swb/module/asap2`, see
+  when the data stage uses it (reports in `_neolog/neobuild/module/asap2`, see
   [note 08](08_signature.md));
 - several features switched off: variant coding, dependent characteristics, patching in
   column direction for maps, project consistency validation.
@@ -106,9 +106,9 @@ The tool reports the axis and limit messages with error severity, yet it ends wi
 level 0 and the build continues. The severity list is not what lets them pass: it has a
 rule for only one other message of this tool, none for these two. Why the tool does not
 turn them into a failing error level is not visible in the inputs (to verify). The
-messages are in `_log/swb/module/asap2/iceara2l_cdp_tool.log` and `iceara2l_cdp_user.log`
+messages are in `_neolog/neobuild/module/asap2/neoara2l_cdp_tool.log` and `neoara2l_cdp_user.log`
 (about 32,600 lines each); the counts and timings above are printed only to the build's
-console log, `_log/silent_stdout.log`.
+console log, `_neolog/silent_stdout.log`.
 
 ##### Was anything patched?
 No dataset is passed to the tool in this build (the options name no DCM file), and the
@@ -120,9 +120,9 @@ evidence says the hex did not change:
   that the hex merge writes ([note 06](06_hex_merge_and_checksums.md)).
 
 So in this project the step works as a **consistency check of the compiled initial
-values against the A2L**. Two small DCM files lie in `TOOLCONF/MakeWare` (8 values and
+values against the A2L**. Two small DCM files lie in `NeoTOOLCONF/NeoMake` (8 values and
 1 value), but the build log never names them. The 8-value file is read by a helper
-script in `TOOLCONF/ToolConfig/PVERTools` that runs after the build: it does not patch
+script in `NeoTOOLCONF/ToolConfig/NeoSwVerTools` that runs after the build: it does not patch
 the hex but marks these parameters `READ_ONLY` in the final A2L, keeping a backup of the
 unmarked file (no backup exists, so it was not run on this build). What uses the
 1-value file is not visible (to verify). The build switch `GEN_DATA_HEX_FILE` is off as well, so no separate

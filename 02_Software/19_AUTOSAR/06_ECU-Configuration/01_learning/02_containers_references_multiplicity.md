@@ -2,13 +2,13 @@
 id: ar-ecu-configuration-n-02-containers-references-multiplicity
 title: Containers, references and multiplicity
 kind: concept
-packages: [CanStack]
+packages: [NeoCanStack]
 sources:
   spec:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.3.3, 2.3.3.1, 2.3.4.2, 2.3.4.3.2, 2.3.6, 2.3.6.1, 2.3.6.2, 2.3.6.3, 2.3.6.4, 2.3.6.5, 2.3.6.6, 2.3.8, 2.4.3, 2.4.3.1, 2.4.5, 4.2, 4.3" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_Prot_EcucValues.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_Prot_EcucValues.arxml" }
 status: reviewed
 ---
 
@@ -124,10 +124,10 @@ Across its 371 module definitions the package declares 3,632 parameter container
 references. The values contain about 84,000 container values and 29,000 reference
 values.
 
-CanIf's vendor definition (`CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`) shows the
+CanIf's vendor definition (`NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`) shows the
 pattern: `CanIfCtrlDrvCfg 1..*` with `CanIfCtrlCfg 1..*` inside, `CanIfInitCfg 1..1` with
 `CanIfRxPduCfg 0..*` and `CanIfTxPduCfg 0..*`, and the time-triggered containers kept at
-`0..0`. The helper values in `CanStack/CanIf/CanIf_Prot_EcucValues.arxml` use foreign
+`0..0`. The helper values in `NeoCanStack/CanIf/CanIf_Prot_EcucValues.arxml` use foreign
 references to data types, units and computation methods.
 
 #### 4. Elsewhere

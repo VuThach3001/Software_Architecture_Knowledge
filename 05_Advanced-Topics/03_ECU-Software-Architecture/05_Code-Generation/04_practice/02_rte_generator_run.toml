@@ -73,7 +73,7 @@ prompt = "A component's build fails because `Rte_MyComp.h` cannot be found. Expl
 model_answer = """
 The header is written by the RTE generator into includes/rtegen only if the component type is part of
 the generated RTE. So first check that the component is an instance in the flat view and the generated
-RTE values of rteconfgen, then that the RTE generator read its description (input list
+RTE values of neortecfggen, then that the RTE generator read its description (input list
 autosar_files_all.lst). The include path is fixed and already contains includes/rtegen, so the path is
 rarely the cause.
 """

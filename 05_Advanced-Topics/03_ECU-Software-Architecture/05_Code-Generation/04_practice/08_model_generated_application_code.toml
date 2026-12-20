@@ -26,17 +26,17 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which sidecar file of a model unit does the data stage read?"
-options = ["`<unit>_xdidoc.xml`", "`<unit>_pavast.xml`", "`<unit>_types.h`", "`<unit>_ascet_confdata.xml`"]
+options = ["`<unit>_neospecdoc.xml`", "`<unit>_neoparvar.xml`", "`<unit>_types.h`", "`<unit>_ascet_confdata.xml`"]
 answer = 1
-explanation = "The PaVaSt file is the unit's data description and one of the 1,396 entries of `pavast_files.lst`; confdata goes to the configuration stage."
+explanation = "The NeoParVar file is the unit's data description and one of the 1,396 entries of `neoparvar_files.lst`; confdata goes to the configuration stage."
 
 [[item]]
 id = "ecu-code-generation-q-0056"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Package `CdGen`"
-back = "Generator runtime for model code: `CodeGen` (ASCET service macros), `CodeGen_Simulink` (Simulink utility functions), `DfpCl` (class library), `__CdGen` (common headers). Compiled as ordinary source."
+prompt = "Package `NeoCdGen`"
+back = "Generator runtime for model code: `CodeGen` (ASCET service macros), `CodeGen_Simulink` (Simulink utility functions), `NeoDfpCl` (class library), `__NeoCdGen` (common headers). Compiled as ordinary source."
 
 [[item]]
 id = "ecu-code-generation-q-0057"
@@ -44,7 +44,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where most Simulink-generated C files in the image come from"
-back = "Infrastructure, not functions: 102 of 148 belong to the generator runtime in `CdGen`, 31 to a diagnosis service library, only about six to application packages."
+back = "Infrastructure, not functions: 102 of 148 belong to the generator runtime in `NeoCdGen`, 31 to a diagnosis service library, only about six to application packages."
 
 [[item]]
 id = "ecu-code-generation-q-0058"
@@ -62,14 +62,14 @@ part = 3
 prompt = "Someone replaces only `myfeat.c` with a newly generated version. Explain why the build may fail and what should have been delivered."
 model_answer = """
 The generated C file does not declare its own data: it includes myfeat_dat.h, which the data stage writes
-from myfeat_pavast.xml. If the model gained a parameter or message, the new C file uses a name the old data
+from myfeat_neoparvar.xml. If the model gained a parameter or message, the new C file uses a name the old data
 description does not contain, so the declaration is missing and the compile fails. All files of the unit
-from the same generator run (C, header, types, PaVaSt, confdata) belong together and must be delivered
+from the same generator run (C, header, types, NeoParVar, confdata) belong together and must be delivered
 together.
 """
 rubric = [
   "C file depends on the data-stage header",
-  "Data header comes from the PaVaSt sidecar",
+  "Data header comes from the NeoParVar sidecar",
   "New names in the code are missing from the old description",
   "Deliver all files of one generator run together",
 ]

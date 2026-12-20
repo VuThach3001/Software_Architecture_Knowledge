@@ -2,15 +2,15 @@
 id: ecu-architecture-overview-n-04-three-kinds-of-code
 title: Three kinds of code
 kind: concept
-packages: [Mem, BSMM, AirMod, DELib, CdGen, Rte, EbOs, configuration_output, generated_intermediates]
+packages: [Mem, NeoBSMM, NeoAirMod, NeoDELib, NeoCdGen, Rte, NeoOs, configuration_output, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.4.1.2, 2.6.3, 2.7.7" }
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Configuration - Pre-compile time" }
   code:
-    - { package: AirMod, path: "AirMod/CrCsV_Mon" }
-    - { package: DELib, path: "DELib/DASwCpt_ActrClng" }
-    - { package: CdGen, path: "CdGen/CodeGen" }
+    - { package: NeoAirMod, path: "NeoAirMod/NeoCrCsV_Mon" }
+    - { package: NeoDELib, path: "NeoDELib/NeoDASwCpt_ActrClng" }
+    - { package: NeoCdGen, path: "NeoCdGen/CodeGen" }
     - { package: Mem, path: "Mem/NvM" }
 status: reviewed
 ---
@@ -22,10 +22,10 @@ status: reviewed
 ### Cue Column
 - What are the three kinds of C code in the reference package, and who produces each?
 - Which two modelling tools generated application code, and roughly how many files each?
-- What is `CdGen` for, if it is not an application package?
+- What is `NeoCdGen` for, if it is not an application package?
 - Where does configuration-generated code land, and in which build stage is the RTE, the OS and the data code generated?
 - How do you tell the three kinds apart by looking at a file?
-- Why must you never edit a file in `_out` or `_gen`?
+- Why must you never edit a file in `_neoout` or `_neogen`?
 
 ### Notes Section
 
@@ -56,15 +56,15 @@ mixes three kinds of C. The general topic is
 ##### The three kinds, measured
 | Kind | Where it lives | How much | Marker |
 |---|---|---|---|
-| **Static, hand-written** | Package folders (`Mem/NvM/*.c`, `BSMM/BswM/*.c`, legacy application functions) | most of the 5,510 C files in package folders | Ordinary header comment; no generator banner |
-| **Model-generated, delivered as source** | Package folders, next to the description of the same function | about 650 C files with an ASCET banner; about 170 with a Simulink Coder banner (about 100 of them are `CdGen` runtime functions) | Banner naming the code generator and model version |
-| **Generated in the workspace** | `_out` (configuration process), `_gen/swb/filegroup/src_files` and `…/includes` (software build) | `_out`: 1,248 C and 1,141 headers; RTE: 99 C and about 2,700 headers; OS: 102 C (not compiled, see below); data stage: about 1,775 `_dat.h` | Lives only in output folders; rewritten by every build |
+| **Static, hand-written** | Package folders (`Mem/NvM/*.c`, `NeoBSMM/BswM/*.c`, legacy application functions) | most of the 5,510 C files in package folders | Ordinary header comment; no generator banner |
+| **Model-generated, delivered as source** | Package folders, next to the description of the same function | about 650 C files with an ASCET banner; about 170 with a Simulink Coder banner (about 100 of them are `NeoCdGen` runtime functions) | Banner naming the code generator and model version |
+| **Generated in the workspace** | `_neoout` (configuration process), `_neogen/neobuild/filegroup/src_files` and `…/includes` (software build) | `_neoout`: 1,248 C and 1,141 headers; RTE: 99 C and about 2,700 headers; OS: 102 C (not compiled, see below); data stage: about 1,775 `_dat.h` | Lives only in output folders; rewritten by every build |
 
 ##### Static code
 The basic-software modules are mostly static code delivered as source. `Mem/NvM` alone
 has 85 C files and 61 headers that never change from project to project; only its
 configuration does. Much of the legacy application is also hand-written C: the
-function component `EGRClgLP_Mon` (low-pressure EGR cooler monitoring) is one C file and
+function component `NeoEGRClgLP_Mon` (low-pressure EGR cooler monitoring) is one C file and
 five headers written by a developer, with its data described in a parameter-and-variable
 file.
 
@@ -73,14 +73,14 @@ Many application and device-encapsulation functions are designed as models and
 delivered as generated C. Two generators appear:
 - **ASCET**: its banner names the tool version and the code-generator setting.
   About 650 C files carry it, spread over the application, device and customer clusters
-  (`SwSACust` 109, `DnoxCtl` 70, `Mo` 49, `AirSnsr` 31, …). Such a function component usually ships its
+  (`NeoSwSACust` 109, `NeoDnoxCtl` 70, `NeoMo` 49, `NeoAirSnsr` 31, …). Such a function component usually ships its
   `_ascet_confdata.xml` and a model-check result `_mc.ulf` beside the C file.
 - **Simulink Coder**: banners with a model version and the Real-Time
-  Workshop file version. They are found in `DELib` and `DASrvLib` (about 65 files) and a
+  Workshop file version. They are found in `NeoDELib` and `NeoDASrvLib` (about 65 files) and a
   few single components.
 
-`CdGen` (cluster 18) is not a function: it is the **runtime** that model code calls —
-headers like `codegen_srv_add_limit.h` and, in `CdGen/CodeGen_Simulink`, about 100 small C
+`NeoCdGen` (cluster 18) is not a function: it is the **runtime** that model code calls —
+headers like `codegen_srv_add_limit.h` and, in `NeoCdGen/CodeGen_Simulink`, about 100 small C
 functions with their headers for saturated arithmetic and similar helpers. Model code from
 both tools therefore compiles against one shared library.
 
@@ -92,17 +92,17 @@ gantt
   dateFormat HH:mm
   axisFormat %H:%M
   section Configuration code
-  BSW configuration process (_out), before the build :done, c0, 00:00, 1m
+  BSW configuration process (_neoout), before the build :done, c0, 00:00, 1m
   section Build stages
   rtegen - RTE and MemMap headers :r1, 00:01, 7m
   data - parameter and variable code, _dat.h, _msg.h :r2, after r1, 17m
   corepost - OS kernel :r3, after r2, 2m
   build.compile - all three kinds compiled :r4, after r3, 20m
 ```
-*The configuration process runs as its own phase before the software build (its duration is not shown); inside the build, three stages generate code before anything is compiled. Wall-clock times from `_log/swb/performanceLog.txt`: the data stage's actions overlap, so it takes about 17.5 minutes although its action times add up to 38.*
+*The configuration process runs as its own phase before the software build (its duration is not shown); inside the build, three stages generate code before anything is compiled. Wall-clock times from `_neolog/neobuild/performanceLog.txt`: the data stage's actions overlap, so it takes about 17.5 minutes although its action times add up to 38.*
 
 1. **Configuration code** — each BSW module's generator reads the project's values
-   and writes `<Module>_Cfg.c`, `_Cfg.h`, `_PBcfg.c` and reports into `_out`. Example:
+   and writes `<Module>_Cfg.c`, `_Cfg.h`, `_PBcfg.c` and reports into `_neoout`. Example:
    `NvM_Cfg.c`, `NvM_Cfg_Init.c`, `NvM_Cfg_BlockSplit.c` and fourteen more files for `NvM`.
    See [09 Where configuration lives](09_where_configuration_lives.md) and
    [03 Configuration Process](../../03_Configuration-Process/).
@@ -112,15 +112,15 @@ gantt
    `_dat.h` headers (constants such as axis sizes and initial values) and merged
    calibration-data sources.
 4. **Message headers** — the data-code generator of `data.data` also writes the `_msg.h`
-   files into `_gen/swb/filegroup/includes/mcop`: the extern declarations of the global
+   files into `_neogen/neobuild/filegroup/includes/neomsgcp`: the extern declarations of the global
    messages each component reads or writes (368 of them).
 5. **OS** — `corepost.rtaos` writes the OS kernel sources (102 C files such as
    `ActivateTask.c`) into `src_files/corepost`; they are on no compile list, because the
    link uses a reduced prebuilt kernel archive instead.
 
 > [!WARNING]
-> Files in `_out` and `_gen` are rewritten by the next build. Fix the input — a value
-> in `Conf`, a description, a model — never the generated file. Model-generated C in a
+> Files in `_neoout` and `_neogen` are rewritten by the next build. Fix the input — a value
+> in `NeoConf`, a description, a model — never the generated file. Model-generated C in a
 > package folder is also an output: change the model and regenerate.
 
 #### 3. Worked Example
@@ -128,9 +128,9 @@ Three files compiled into the same image, one of each kind:
 
 | File | Kind | Produced by | Changed by |
 |---|---|---|---|
-| `AirMod/EGRClgLP_Mon/egrclglp_mon.c` | static | a developer | editing the C |
-| `AirMod/CrCsV_Mon/crcsv_mon.c` | model-generated | ASCET, before delivery | editing the model, regenerating |
-| `_out/NvM_Cfg.c` | workspace-generated | the NvM generator in the configuration process | changing `Conf/Mem/NvM/NvM_EcucValues.arxml` |
+| `NeoAirMod/NeoEGRClgLP_Mon/neoegrclglp_mon.c` | static | a developer | editing the C |
+| `NeoAirMod/NeoCrCsV_Mon/neocrcsv_mon.c` | model-generated | ASCET, before delivery | editing the model, regenerating |
+| `_neoout/NvM_Cfg.c` | workspace-generated | the NvM generator in the configuration process | changing `NeoConf/Mem/NvM/NvM_EcucValues.arxml` |
 
 Open each and read the first screen: the hand-written file starts with an ordinary
 header and includes its own `_inf.h` and `_priv.h`; the ASCET file starts with a banner
@@ -143,7 +143,7 @@ usually enough to classify any C file.
 | Kind | Reference package | Common alternatives |
 |---|---|---|
 | Static | Supplier BSW sources, legacy C | Vendor HALs, open stacks |
-| Model-generated | ASCET, Simulink Coder (with `CdGen` runtime) | Embedded Coder, TargetLink, SCADE |
+| Model-generated | ASCET, Simulink Coder (with `NeoCdGen` runtime) | Embedded Coder, TargetLink, SCADE |
 | Configuration-generated | Java, Xpand and FreeMarker generators; RTE and OS generators | Python with Jinja templates, Zephyr devicetree and Kconfig generators |
 
 The split is the same everywhere; what matters is that generated files are reproducible

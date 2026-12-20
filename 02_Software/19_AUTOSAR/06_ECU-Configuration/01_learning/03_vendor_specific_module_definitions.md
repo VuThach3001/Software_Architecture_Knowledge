@@ -2,14 +2,14 @@
 id: ar-ecu-configuration-n-03-vendor-specific-module-definitions
 title: Vendor-specific module definitions
 kind: concept
-packages: [CanStack]
+packages: [NeoCanStack]
 sources:
   spec:
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.3.1, 2.3.2, 2.3.4.3.1, 4.1, 4.4" }
     - { release: R19-11, document: TPS_BSWModuleDescriptionTemplate, section: "7.2" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EcucParamdef.policy" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml" }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EcucParamdef.policy" }
 status: reviewed
 ---
 
@@ -109,7 +109,7 @@ multiplicity of 0, 432 of them with the standard origin. Element origins: about 
 `AUTOSAR_ECUC` against roughly 24,100 with the vendor's tag (name, version and date);
 a few hundred carry the tags of the RTE and OS suppliers.
 
-CanIf's definition (`CanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`) lives in its own
+CanIf's definition (`NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`) lives in its own
 `AUTOSAR_CanIf/EcucModuleDefs` package, refines `/AUTOSAR/EcucDefs/CanIf`, keeps the
 time-triggered containers at `0..0`, and adds a vendor container for multicore
 operation. Next to it, `CanIf_EcucParamdef.policy` groups CanIf's parameters into

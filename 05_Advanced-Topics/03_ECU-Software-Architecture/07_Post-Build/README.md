@@ -59,10 +59,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - Post-link stages `build.link.hexgen`, `asap2` (5 actions) and `exectarget` (3 actions), then `writeback`: about 9.8 minutes, more than half of it the hooks preparation.
-- Intermediates in `_gen/swb/module/build`, `asap2`, `hexmod` and `ehooks`; logs in `_log/swb/module/<same names>`; switches in `TOOLCONF/MakeWare/swbuild_config.xml`.
-- Final outputs in `_bin/swb`: ELF, final hex (application, boot pieces, HSM firmware, common base, block checksums), four A2L stages (final with hook information, without hooks, internal, internal before merge), Green Hills debugger files; `filegroup/` holds the link intermediates and a cleaned hex.
+- Intermediates in `_neogen/neobuild/module/build`, `asap2`, `hexmod` and `ehooks`; logs in `_neolog/neobuild/module/<same names>`; switches in `NeoTOOLCONF/NeoMake/swbuild_config.xml`.
+- Final outputs in `_bin/neobuild`: ELF, final hex (application, boot pieces, HSM firmware, common base, block checksums), four A2L stages (final with hook information, without hooks, internal, internal before merge), Green Hills debugger files; `filegroup/` holds the link intermediates and a cleaned hex.
 - The image leaves the build unsigned: signature and certificate fields hold placeholders.
-- After the build: an AMALTHEA model (`_bin/mtp/e2a`, zipped XMI) for access and allocation checks, and an ECU resource model (`ECURPModel.xmi`, zipped) with architecture, ELF, OS, memory and NV parts.
+- After the build: an AMALTHEA model (`_bin/mtp/e2a`, zipped XMI) for access and allocation checks, and an ECU resource model (`NeoEcuResModel.xmi`, zipped) with architecture, ELF, OS, memory and NV parts.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

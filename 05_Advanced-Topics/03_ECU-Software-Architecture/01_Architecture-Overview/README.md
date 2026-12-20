@@ -21,8 +21,8 @@ The map before the journey: what the reference package is, how its packages are 
 - Three kinds of code: static, generated from configuration, generated from models
 - Anatomy of a package, a BSW module and an application component
 - Header suffix roles
-- Where configuration lives (`Conf`, `GConf`, `_out`, `_gen`)
-- Naming and prefixes (`rba_`, `rbf_`, `rbm_`)
+- Where configuration lives (`NeoConf`, `NeoGConf`, `_neoout`, `_neogen`)
+- Naming and prefixes (`neo_`, `neof_`, `neom_`)
 - Legacy processes versus AUTOSAR software components
 - Artifact classes in the component list
 
@@ -65,13 +65,13 @@ flowchart TB
 *Start at 01; 02–04 give the big picture, 05–07 open one package, module and component, 08–11 are the reading keys for names, headers, configuration and the component list.*
 
 ## In the Reference Package
-- The workspace root holds one folder per package plus build folders (`_gen`, `_out`, `_bin`, `_fwd`, `_log`).
-- The component list `ProjectComponents.json` nests project → 141 top-level entries (118 packages of class `BC`) → 142 modules (`MC`) and 223 groups (`GC`) → about 1,300 plain function components (`FC`) plus about 390 BSW modules (`FC-ARB`) and 75 AUTOSAR application parts (`FC-ARA`) → about 24,300 typed artifacts in 119 class codes.
+- The workspace root holds one folder per package plus build folders (`_neogen`, `_neoout`, `_bin`, `_neofwd`, `_neolog`).
+- The component list `ProjectComponents.json` nests project → 141 top-level entries (118 packages of class `NeoBC`) → 142 modules (`NeoMC`) and 223 groups (`NeoGC`) → about 1,300 plain function components (`NeoFC`) plus about 390 BSW modules (`NeoFC-ARB`) and 75 AUTOSAR application parts (`NeoFC-ARA`) → about 24,300 typed artifacts in 119 class codes.
 - On disk the hierarchy is flat: one folder per function component inside the package folder; module and package files sit in 261 `__<Name>` container folders.
-- Package folders hold about 22,700 files: 5,510 C sources, 4,914 headers, 1,203 ARXML, 1,731 Java generator classes. About 650 C files are ASCET-generated and about 170 Simulink Coder-generated; `CdGen` is the runtime of model code.
-- The application is mostly legacy: the application clusters hold about 710 `_pavast.xml` descriptions against 23 software-component descriptions; processes are scheduled by `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched` (100 tasks).
-- Configuration: `Conf` (88 folders, 58 of them named after a package; 142 `*_EcucValues.arxml`), `GConf` (about 3,970 system constants), `TOOLCONF`, presets and definitions inside packages; the configuration process writes about 7,250 files to `_out`.
-- Vendor prefixes: about 150 `rba_` module folders, 31 `rbf_` (all in `SftyHw`), one `rbm_` (`BswLib/rbm_RstExtn`).
+- Package folders hold about 22,700 files: 5,510 C sources, 4,914 headers, 1,203 ARXML, 1,731 Java generator classes. About 650 C files are ASCET-generated and about 170 Simulink Coder-generated; `NeoCdGen` is the runtime of model code.
+- The application is mostly legacy: the application clusters hold about 710 `_neoparvar.xml` descriptions against 23 software-component descriptions; processes are scheduled by `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched` (100 tasks).
+- Configuration: `NeoConf` (88 folders, 58 of them named after a package; 142 `*_EcucValues.arxml`), `NeoGConf` (about 3,970 system constants), `NeoTOOLCONF`, presets and definitions inside packages; the configuration process writes about 7,250 files to `_neoout`.
+- Vendor prefixes: about 150 `neo_` module folders, 31 `neof_` (all in `NeoSftyHw`), one `neom_` (`NeoBswLib/neom_RstExtn`).
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

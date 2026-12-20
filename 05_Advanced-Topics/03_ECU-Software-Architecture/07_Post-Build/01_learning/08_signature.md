@@ -2,17 +2,17 @@
 id: ecu-post-build-n-08-signature
 title: Signature
 kind: concept
-packages: [BootCtrl, CB, SecuMgr, TOOLCONF, binaries, logs]
+packages: [NeoBootCtrl, NeoCB, NeoSecuMgr, NeoTOOLCONF, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_CryptoServiceManager, section: "8.3.6" }
     - { release: R19-11, document: SWS_CRCLibrary, section: "7.2.3" }
   code:
-    - { package: BootCtrl, path: "BootCtrl/rba_BootCtrl/rbabootctrl/hexgen" }
-    - { package: CB, path: "CB/FlashConfig" }
-    - { package: SecuMgr, path: "SecuMgr" }
-    - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/DamSev" }
-    - { package: logs, path: "_log/swb/module/asap2" }
+    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_BootCtrl/neobootctrl/hexgen" }
+    - { package: NeoCB, path: "NeoCB/FlashConfig" }
+    - { package: NeoSecuMgr, path: "NeoSecuMgr" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/DamSev" }
+    - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
 ---
 
@@ -79,7 +79,7 @@ flowchart LR
     end
     HEX --> SIGN["signing<br/>outside the workspace (to verify)"]
     SIGN --> ECU["ECU: HSM verifies<br/>during programming"]
-    FC["CB/FlashConfig<br/>signature support options"] -.-> ECU
+    FC["NeoCB/FlashConfig<br/>signature support options"] -.-> ECU
 ```
 *The build prepares space and configuration; the signature itself is added later, by a process the workspace does not contain.*
 
@@ -89,8 +89,8 @@ and the workspace holds no key or certificate files for the image. What the buil
 **reserve room** and **configure the verifier**.
 
 ##### Reserved room: the boot epilogue
-The boot-control package generates a small hex piece, `rba_BootCtrl_Epilogue.hex`, with
-a generator class in `BootCtrl/rba_BootCtrl/rbabootctrl/hexgen`. In own words, its
+The boot-control package generates a small hex piece, `neo_BootCtrl_Epilogue.hex`, with
+a generator class in `NeoBootCtrl/neo_BootCtrl/neobootctrl/hexgen`. In own words, its
 1,312 bytes hold, in order: a reserved word, a component identifier, the signature length
 (256), the certificate length (1,024), a 256-byte **signature field**, a 1,024-byte
 **certificate field**, a check value and a CRC-32 over the epilogue (8 + 8 + 4 + 4 + 256 +
@@ -99,7 +99,7 @@ repeating four-byte placeholder pattern. The hex merge places the epilogue at th
 the boot block and names its address in the first link of the info block chain
 ([note 06](06_hex_merge_and_checksums.md)).
 
-In the final hex (`_bin/swb/<project>.hex`) those 1,280 bytes still hold the placeholder:
+In the final hex (`_bin/neobuild/<project>.hex`) those 1,280 bytes still hold the placeholder:
 **the delivered image is unsigned.** A 256-byte signature matches an RSA-2048 signature;
 an ECDSA P-256 signature would need only 64 bytes (the algorithm is not visible in the
 workspace, to verify).
@@ -109,21 +109,21 @@ placeholder pattern, with 16 bytes set by the hex merge; it probably reserves ro
 per-block signature too (to verify).
 
 ##### The verifier's configuration
-The flash configuration in `CB/FlashConfig` defines the programming sequence's options:
+The flash configuration in `NeoCB/FlashConfig` defines the programming sequence's options:
 signature verification by the HSM in the flash sequence (on by default, valid only with
 the HSM security software), support for a customer signature, and the verification type
 (CMAC plus signature, with a certificate or with a key identifier). The security package
-`SecuMgr` brings the HSM driver, secure boot, secure flash and software update parts;
+`NeoSecuMgr` brings the HSM driver, secure boot, secure flash and software update parts;
 its HSM interface has signature generate and verify services. In the RTE, the crypto
 service manager provides signature-verify jobs that secure diagnostics use; the
 generated `Csm_Signature.c` is one of the 6,551 files of the project's main C compile group.
 
 ##### A second use: signed tool inputs
 Signatures also protect the build itself. The severity lists that decide which data and
-A2L messages are errors (`TOOLCONF/ToolConfig/DamSev`) are verified against a public key
+A2L messages are errors (`NeoTOOLCONF/ToolConfig/DamSev`) are verified against a public key
 of the tool installation before use; the reports
-`_log/swb/module/asap2/msra2l_signature_verify_severity_list_report.log` and
-`pavalaosp_…_report.log` (written by two data-stage actions) both report a successful
+`_neolog/neobuild/module/asap2/msra2l_signature_verify_severity_list_report.log` and
+`neoparvalosp_…_report.log` (written by two data-stage actions) both report a successful
 verification of the same list. Editing the list to silence an error would break that check.
 
 > [!WARNING]
@@ -155,7 +155,7 @@ again, and the signing step must come after the last post-treatment.
 
 **Related**
 - [Hex merge and checksums](06_hex_merge_and_checksums.md) · [Final deliverables](09_final_deliverables.md)
-- [Security](../../11_Basic-Software/14_Security/README.md) · [Infrastructure packages](../../18_Package-Atlas/12_Infrastructure/README.md) (`BootCtrl`, `CB`, `SecuMgr`) · [Startup and Shutdown](../../08_Startup-and-Shutdown/README.md)
+- [Security](../../11_Basic-Software/14_Security/README.md) · [Infrastructure packages](../../18_Package-Atlas/12_Infrastructure/README.md) (`NeoBootCtrl`, `NeoCB`, `NeoSecuMgr`) · [Startup and Shutdown](../../08_Startup-and-Shutdown/README.md)
 - General: [Cryptography](../../../../02_Software/15_Embedded-Security/02_Cryptography/README.md) · [Secure boot and firmware update](../../../../02_Software/15_Embedded-Security/03_Secure-Boot-and-Firmware-Update/README.md)
 
 ### Summary Section

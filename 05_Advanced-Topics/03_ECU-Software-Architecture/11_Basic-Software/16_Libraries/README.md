@@ -38,8 +38,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Signal quality | `01_learning/07_signal_quality.md` | planned |
 
 ## In the Reference Package
-- `SrvLibs` (Bfx, Efx, Ifl, Ifx, Mfl, Mfx; about 1,000 C files), `SrvPT`, `BswLib/rba_BswSrv`, `CdGen`, `CEL`, `CELLCY`, `CELPrj`, `MLLib`, `SigQly`.
-- Package pages: [SrvLibs](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [SrvPT](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [BswLib](../../18_Package-Atlas/12_Infrastructure/), [CdGen](../../18_Package-Atlas/18_Software-and-Tool-Configuration/), [MLLib](../../18_Package-Atlas/18_Software-and-Tool-Configuration/), [SigQly](../../18_Package-Atlas/15_System-Services/)
+- `NeoSrvLibs` (Bfx, Efx, Ifl, Ifx, Mfl, Mfx; about 1,000 C files), `NeoSrvPT`, `NeoBswLib/neo_BswSrv`, `NeoCdGen`, `NeoCEL`, `NeoCELLCY`, `NeoCELPrj`, `NeoMLLib`, `NeoSigQly`.
+- Package pages: [NeoSrvLibs](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoSrvPT](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoBswLib](../../18_Package-Atlas/12_Infrastructure/), [NeoCdGen](../../18_Package-Atlas/18_Software-and-Tool-Configuration/), [NeoMLLib](../../18_Package-Atlas/18_Software-and-Tool-Configuration/), [NeoSigQly](../../18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

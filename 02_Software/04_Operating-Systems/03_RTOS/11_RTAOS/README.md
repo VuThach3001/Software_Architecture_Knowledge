@@ -46,10 +46,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 08 | Hooks and error handling | `01_learning/08_hooks_and_error_handling.md` | planned |
 
 ## In the Reference Package
-- `EbOs` wraps the kernel: `Os` (parameter definitions, error-hook templates), `rba_OsShell` (hooks, mode handling, core start), `rba_OsArSchedExtn` (scheduling extension), a Cortex-R52 target port.
-- Configuration in `Conf/EbOs`: about 97 tasks, 80 ISRs, 14 resources, 12 OS applications, 6 counters, 3 schedule tables.
-- The kernel is generated in the build's post-processing stage into `_gen/swb/filegroup/{includes,src_files}/corepost`.
-- Package pages: [EbOs](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- `NeoOs` wraps the kernel: `Os` (parameter definitions, error-hook templates), `neo_OsShell` (hooks, mode handling, core start), `neo_OsArSchedExtn` (scheduling extension), a Cortex-R52 target port.
+- Configuration in `NeoConf/NeoOs`: about 97 tasks, 80 ISRs, 14 resources, 12 OS applications, 6 counters, 3 schedule tables.
+- The kernel is generated in the build's post-processing stage into `_neogen/neobuild/filegroup/{includes,src_files}/corepost`.
+- Package pages: [NeoOs](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

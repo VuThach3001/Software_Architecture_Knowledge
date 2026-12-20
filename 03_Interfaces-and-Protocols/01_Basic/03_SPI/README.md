@@ -33,8 +33,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | SPI to external chips | `01_learning/02_spi_to_external_chips.md` | planned |
 
 ## In the Reference Package
-- `Mcal/Spi`; external power-stage and supervisor chips are driven over SPI from `IoExtDev`.
-- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [IoExtDev](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/)
+- `Mcal/Spi`; external power-stage and supervisor chips are driven over SPI from `NeoIoExtDev`.
+- Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [NeoIoExtDev](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

@@ -2,16 +2,16 @@
 id: ar-bsw-general-n-03-compiler-abstraction
 title: Compiler abstraction
 kind: concept
-packages: [CUCEL, Conf, configuration_output]
+packages: [NeoCel, NeoConf, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.1.4 (SWS_BSW_00119, 00121, 00178)" }
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "5.1, 7.1.1, 7.1.2, 7.1.3, 7.1.4, 7.1.5, 8.2" }
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.2.3.4.3, 5.2.3.5.5, 5.2.3.6.5" }
   code:
-    - { package: CUCEL, path: "CUCEL/Compiler", symbols: [Compiler_h.xpt, Compiler_Cfg.h_tpl] }
-    - { package: configuration_output, path: "_out", symbols: [Compiler.h, FUNC, P2VAR, LOCAL_INLINE] }
-    - { package: Conf, path: "Conf/CUCEL_Conf", symbols: [compiler_cfg.h] }
+    - { package: NeoCel, path: "NeoCel/Compiler", symbols: [Compiler_h.xpt, Compiler_Cfg.h_tpl] }
+    - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, FUNC, P2VAR, LOCAL_INLINE] }
+    - { package: NeoConf, path: "NeoConf/NeoCel_NeoConf", symbols: [compiler_cfg.h] }
 status: reviewed
 ---
 
@@ -110,18 +110,18 @@ memory mapping controls the *sectioning* (which section an element goes to), and
 settings decide *where* each section is placed.
 
 #### 2. In the Reference Package
-- `_out/Compiler.h` is generated from `CUCEL/Compiler` (template `Compiler_h.xpt`). On this
+- `_neoout/Compiler.h` is generated from `NeoCel/Compiler` (template `Compiler_h.xpt`). On this
   32-bit target with one flat address space the macros are neutral: `FUNC(rettype, memclass)`
   becomes `rettype`, `P2VAR(ptrtype, memclass, ptrclass)` becomes `ptrtype *`, `AUTOMATIC`
   is empty. `INLINE` is `inline`; `LOCAL_INLINE` is a forced static inline, or plain `static`
   when `SIL_BUILD_ENABLED` is set. `NULL_PTR` is not in `Compiler.h` here but in `Std_Types.h`.
-- The project's `Compiler_Cfg.h` is `Conf/CUCEL_Conf/compiler_cfg.h` (193 lines). Apart from
+- The project's `Compiler_Cfg.h` is `NeoConf/NeoCel_NeoConf/compiler_cfg.h` (193 lines). Apart from
   four empty classes (`OS_APPL_CODE`, `OS_CONST`, `RTE_DATA`, `REGSPACE`) it defines no memory
   or pointer classes — the macros drop them anyway — only helper macros: an unused-parameter
   macro, compile-time asserts, `NULL` mapped to `NULL_PTR`.
 - No `_<COMPILERNAME>_C_<PLATFORMNAME>_` symbol (SWS_COMPILER_00010) is defined in
-  `_out/Compiler.h`, in the project configuration, or on the compiler command line (the
-  compile commands in `_log/swb/All_Commands.log` pass other `-D` symbols only). Nor does
+  `_neoout/Compiler.h`, in the project configuration, or on the compiler command line (the
+  compile commands in `_neolog/neobuild/All_Commands.log` pass other `-D` symbols only). Nor does
   `Compiler.h` name the C compiler and its version (SWS_COMPILER_00030); it carries only its
   own module vendor id and version numbers.
 - Placement therefore rests entirely on memory mapping and the linker file (note 04).
@@ -167,7 +167,7 @@ All of them solve the same problem with macros; none needs pointer classes, beca
 - [01 BSW module structure and file names](01_bsw_module_structure_and_file_names.md) ·
   [02 Standard and platform types](02_standard_and_platform_types.md) · [04 Memory mapping](04_memory_mapping.md)
 - Compiler side: [The compile pipeline](../../../05_Build-System/01_Compilers-GCC/01_learning/01_compile_pipeline_preprocess_to_object.md)
-- Specific side: [CUCEL package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_CUCEL.md)
+- Specific side: [NeoCel package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_NeoCel.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

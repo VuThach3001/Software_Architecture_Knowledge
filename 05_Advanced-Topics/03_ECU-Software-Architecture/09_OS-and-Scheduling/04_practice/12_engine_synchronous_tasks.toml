@@ -5,17 +5,17 @@ id = "ecu-os-and-scheduling-q-0089"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "How does the crank path on core 4 get `OS_SyncPre_Task` started on core 0?"
+prompt = "How does the crank path on core 4 get `NeoTask_SyncPre` started on core 0?"
 options = ["It calls `ActivateTask` from the crank ISR", "It sets an OS event that the pre-task waits for", "It raises a priority-1 software interrupt on core 0", "It starts a schedule table synchronised to angle"]
 answer = 2
-explanation = "`CE_ESC_ActivateSyncPre` raises `OS_ESC_SyncPreSwActv_Task_ISR`; that ISR activates the pre-task."
+explanation = "`CE_NeoESC_ActivateSyncPre` raises `NeoIsr_NeoESC_SyncPreSwActv`; that ISR activates the pre-task."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0090"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What happens if the scheduler wants to start `OS_SyncS0_Task` but it is not suspended?"
+prompt = "What happens if the scheduler wants to start `NeoTask_SyncS0` but it is not suspended?"
 options = ["The OS queues a second activation of the task", "The error number is stored and the request dropped", "The request waits in the FIFO until the next event", "The ECU resets through the safety path"]
 answer = 1
 explanation = "`GetTaskState` must return `SUSPENDED`; otherwise the task link records the error number per core."
@@ -25,10 +25,10 @@ id = "ecu-os-and-scheduling-q-0091"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which task finds the next pending sync task after `OS_SyncS1_Task` ends?"
-options = ["`OS_0Q1_Mo_SyncS1_Task`, reached by `ChainTask`", "`OS_SyncPre_Task`, activated again by the crank ISR", "The 1 ms task on core 0", "The OS idle callback"]
+prompt = "Which task finds the next pending sync task after `NeoTask_SyncS1` ends?"
+options = ["`NeoTask_C0_Q1_NeoMo_SyncS1`, reached by `ChainTask`", "`NeoTask_SyncPre`, activated again by the crank ISR", "The 1 ms task on core 0", "The OS idle callback"]
 answer = 0
-explanation = "Each sync task chains to its monitoring twin, which calls `RE_ESC_Schedule_Proc`."
+explanation = "Each sync task chains to its monitoring twin, which calls `RE_NeoESC_Schedule_Proc`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0092"
@@ -47,7 +47,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Sync task set"
-back = "SyncPre (every angle event, decides) · SyncS0/SyncS1 (segment types) · SyncFirst (first segment) · SyncIni (position re-init) · EpmNoSync (not synchronised, measurement) · Mo_Sync* (chained, runs scheduler). All core 0, priority 11."
+back = "SyncPre (every angle event, decides) · SyncS0/SyncS1 (segment types) · SyncFirst (first segment) · SyncIni (position re-init) · NeoEpmNoSync (not synchronised, measurement) · NeoMo_Sync* (chained, runs scheduler). All core 0, priority 11."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0094"
@@ -55,15 +55,15 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Sample-time stack"
-back = "32 of the 97 task bodies push their time step at start and pop it at end (`ESC/ESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
+back = "32 of the 97 task bodies push their time step at start and pop it at end (`NeoESC/NeoESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0095"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Inputs of `RE_ESC_Proc`"
-back = "Type of the last engine-position interrupt, system sub-state (drive/post-drive), time since drive start → enqueue EpmNoSync, SyncIni, SyncFirst, SyncS0 or SyncS1."
+prompt = "Inputs of `RE_NeoESC_Proc`"
+back = "Type of the last engine-position interrupt, system sub-state (drive/post-drive), time since drive start → enqueue NeoEpmNoSync, SyncIni, SyncFirst, SyncS0 or SyncS1."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0096"

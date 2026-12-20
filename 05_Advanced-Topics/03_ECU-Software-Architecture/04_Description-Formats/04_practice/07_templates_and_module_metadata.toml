@@ -25,10 +25,10 @@ id = "ecu-description-formats-q-0051"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "You edit `CanStack/CanIf/CanIf_Integn.c_tpl` and rebuild. What changes in the image?"
+prompt = "You edit `NeoCanStack/CanIf/CanIf_Integn.c_tpl` and rebuild. What changes in the image?"
 options = ["Probably nothing: it is a skeleton to copy", "The CAN interface code is regenerated", "The RTE adds the new integration calls", "The build fails until the template is approved"]
 answer = 0
-explanation = "Most `.c_tpl` files are integration skeletons; only 8 of 141 have a same-named `.c` under `Conf` or `_out`."
+explanation = "Most `.c_tpl` files are integration skeletons; only 8 of 141 have a same-named `.c` under `NeoConf` or `_neoout`."
 
 [[item]]
 id = "ecu-description-formats-q-0052"
@@ -50,11 +50,11 @@ model_answer = """
 First identify the module from the file name and look in its package folder for templates: `.ftl`
 means a Java/FreeMarker generator, `.xpt`/`.ext` with `.oaw`/`.mwe` an oAW workflow, `.pm` a Perl
 generator. The module's build-action manifest names the generator and phase. Then read the log of
-that family in `_log/bsw` (`…_Generator_FTL.log`, `oaw.log`, `perl.log`) for the run that wrote the
+that family in `_neolog/bsw` (`…_Generator_FTL.log`, `oaw.log`, `perl.log`) for the run that wrote the
 file, and only then compare template, input values and output. Check that the template is really
 used: `_tpl` skeletons are not.
 """
-rubric = ["Module from the file name", "Template extension gives the engine", "Build-action manifest names generator and phase", "Family log in `_log/bsw`", "Skeleton templates are not used"]
+rubric = ["Module from the file name", "Template extension gives the engine", "Build-action manifest names generator and phase", "Family log in `_neolog/bsw`", "Skeleton templates are not used"]
 
 [[item]]
 id = "ecu-description-formats-q-0054"
@@ -78,4 +78,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "`.hxt`, `.xt`, `.arxml_tpl`"
-back = "`.hxt`: Intel HEX templates (BootCtrl, SecuMgr). `.xt`: templates of MSR-SW descriptions. `.arxml_tpl` / `.arxmlt`: ARXML skeletons that a generator completes."
+back = "`.hxt`: Intel HEX templates (NeoBootCtrl, NeoSecuMgr). `.xt`: templates of MSR-SW descriptions. `.arxml_tpl` / `.arxmlt`: ARXML skeletons that a generator completes."

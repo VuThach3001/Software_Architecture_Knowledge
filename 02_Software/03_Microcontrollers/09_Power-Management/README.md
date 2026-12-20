@@ -32,9 +32,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Main relay terminal 15 and after run | `01_learning/02_main_relay_terminal_15_and_after_run.md` | planned |
 
 ## In the Reference Package
-- `SysB` (system control: main relay, terminal 15, power, real-time clock).
-- `ESM` (EcuM) drives the shutdown sequence.
-- Package pages: [SysB](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [ESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- `NeoSysB` (system control: main relay, terminal 15, power, real-time clock).
+- `NeoESM` (EcuM) drives the shutdown sequence.
+- Package pages: [NeoSysB](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

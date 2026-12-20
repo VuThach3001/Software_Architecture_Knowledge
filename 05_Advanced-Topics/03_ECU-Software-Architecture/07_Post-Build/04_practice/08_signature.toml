@@ -73,7 +73,7 @@ id = "ecu-post-build-q-0064"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Signature options of the flash configuration (`CB/FlashConfig`)"
+prompt = "Signature options of the flash configuration (`NeoCB/FlashConfig`)"
 back = "HSM signature verification in the flash sequence (default on, needs the HSM security software), customer signature support, verification type: CMAC plus signature with a certificate or with a key identifier."
 
 [[item]]
@@ -82,4 +82,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Signed tool inputs in the build"
-back = "The severity lists in `TOOLCONF/ToolConfig/DamSev` are verified against a public key before use; reports `msra2l_…` and `pavalaosp_signature_verify_severity_list_report.log` in `_log/swb/module/asap2`."
+back = "The severity lists in `NeoTOOLCONF/ToolConfig/DamSev` are verified against a public key before use; reports `msra2l_…` and `neoparvalosp_signature_verify_severity_list_report.log` in `_neolog/neobuild/module/asap2`."

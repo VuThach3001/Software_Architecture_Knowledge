@@ -2,14 +2,14 @@
 id: compilers-gcc-n-02-compiler-flags-that-matter
 title: Compiler flags that matter
 kind: concept
-packages: [CUCEL, TOOLCONF, generated_intermediates]
+packages: [NeoCel, NeoTOOLCONF, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1.3, 7.1.4" }
     - { release: R19-11, document: SWS_MemoryMapping, section: "7.1" }
   code:
-    - { package: TOOLCONF, path: "TOOLCONF/ToolConfig/CompileGroups" }
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/opt" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/CompileGroups" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/opt" }
 status: reviewed
 ---
 
@@ -89,10 +89,10 @@ a worst-case stack analysis.
 #### 2. In the Reference Package
 The reference package uses a commercial Green Hills compiler for Arm and never writes a
 compiler command by hand. Each **compile group** — project C, OS C, assembly — has an
-options file in `_gen/swb/filegroup/compiler/opt/` with *generic* keys (language standard
+options file in `_neogen/neobuild/filegroup/compiler/opt/` with *generic* keys (language standard
 `c99`, debug on, CPU type, stack-usage output on, include folders, extra and removed flags);
 a compiler-abstraction tool turns them into the real command. Extra flags are checked
-against an authorisation list in `TOOLCONF/ToolConfig/CompileGroups`; a flag that is not
+against an authorisation list in `NeoTOOLCONF/ToolConfig/CompileGroups`; a flag that is not
 on it is reported (`not found in authorized add flag list`) — a project-level guard for
 the warning above.
 

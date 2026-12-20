@@ -2,13 +2,13 @@
 id: ecu-os-and-scheduling-n-03-generated-kernel-and-headers
 title: "The generated kernel and its headers"
 kind: flow
-packages: [EbOs, Rte]
+packages: [NeoOs, Rte]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "5.1, 7.1, 7.10, 8.4" }
   code:
-    - { package: EbOs, path: "EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl" }
-    - { package: EbOs, path: "EbOs/Os/Os_SetupOSTool.bat" }
+    - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl" }
+    - { package: NeoOs, path: "NeoOs/Os/Os_SetupOSTool.bat" }
 status: reviewed
 ---
 
@@ -56,13 +56,13 @@ planned note *Generator and generated kernel*).
 
 ```mermaid
 sequenceDiagram
-    participant PP as rba_OsArSchedExtn_PostProcess.pl
-    participant OUT as _out exports
+    participant PP as neo_OsArSchedExtn_PostProcess.pl
+    participant OUT as _neoout exports
     participant GEN as rtaosgen 12.3.0
     participant GH as Green Hills compiler
-    participant FS as _gen and _log
+    participant FS as _neogen and _neolog
     PP->>OUT: read AutoConf post-process data
-    PP->>FS: write rba_OsShell_Cfg.h
+    PP->>FS: write neo_OsShell_Cfg.h
     PP->>FS: copy OS and EcuC exports to os_postproc
     PP->>GEN: call with options file
     GEN->>FS: headers to includes/corepost
@@ -70,27 +70,27 @@ sequenceDiagram
     GEN->>GH: compile kernel
     GH-->>GEN: objects
     GEN->>FS: RTAOS.a to module/corepost/libs
-    GEN->>FS: Configuration Summary.html to _log
+    GEN->>FS: Configuration Summary.html to _neolog
 ```
 *One Perl post-process step drives the whole kernel generation in `corepost`; the OS tool even calls the compiler itself.*
 
 ##### Who calls the generator
 The OS is generated in the build stage `corepost` by the post-process script of the
-scheduling extension (`rba_OsArSchedExtn_PostProcess.pl`, "second part" of the OS
-configuration). Its log, `_log/swb/module/corepost/os_postproc/rba_OsArSchedExtn_PostProcess.log`,
+scheduling extension (`neo_OsArSchedExtn_PostProcess.pl`, "second part" of the OS
+configuration). Its log, `_neolog/neobuild/module/corepost/os_postproc/neo_OsArSchedExtn_PostProcess.log`,
 tells the story in order:
 
 1. Read the post-process data that the configuration step left in
-   `_out/rba_OsArSchedExtn_AutoConf_Postprocess.bin`, and the data-consistency
+   `_neoout/neo_OsArSchedExtn_AutoConf_Postprocess.bin`, and the data-consistency
    configuration of the legacy message concept.
-2. Write `rba_OsShell_Cfg.h` (about 170 KB) into `includes/corepost`.
-3. Copy the two exports — OS values and EcuC values — from `_out` to
-   `_gen/swb/module/corepost/os_postproc`, the generator's project folder.
-4. Write an options file `rba_OsShell_RTAOS.opt` and call `rtaosgen.exe` with it.
+2. Write `neo_OsShell_Cfg.h` (about 170 KB) into `includes/corepost`.
+3. Copy the two exports — OS values and EcuC values — from `_neoout` to
+   `_neogen/neobuild/module/corepost/os_postproc`, the generator's project folder.
+4. Write an options file `neo_OsShell_RTAOS.opt` and call `rtaosgen.exe` with it.
 
 The options file lists the include folders of earlier stages (`rtegen`, `armemmap`,
-`rteconfgen` and others), sends `*.h` to `includes/corepost`, `*.c` and `*.s` to
-`src_files/corepost`, libraries to `module/corepost/libs` and the report to `_log`, and
+`neortecfggen` and others), sends `*.h` to `includes/corepost`, `*.c` and `*.s` to
+`src_files/corepost`, libraries to `module/corepost/libs` and the report to `_neolog`, and
 asks for source output for debugging.
 
 ##### What comes out
@@ -103,7 +103,7 @@ asks for source output for debugging.
 | `src_files/corepost/*.c` | 102 files, ~13.8 MB in total |
 | `src_files/corepost/*.s` | 7 assembler files of the port: vectors, IRQ/FIQ entry, core init, set-jump, test-and-set, exception trap |
 | `module/corepost/libs/RTAOS.a` | The compiled kernel (~1.6 MB) with a signature file |
-| `_log/.../Configuration Summary.html` | The OS tool's own configuration report |
+| `_neolog/.../Configuration Summary.html` | The OS tool's own configuration report |
 
 The C files fall into four groups. About 80 carry **one service each** —
 `ActivateTask.c`, `ChainTask.c`, `StartScheduleTableRel.c`, `TerminateTask.c`,
@@ -116,12 +116,12 @@ the ISR wrapper, core start, interrupt initialisation, the cross-core driver
 (about five per file), which makes it readable on its own in a debugger.
 
 ##### Library, not sources
-The file list for the link (`_gen/swb/module/corepost/filelist_corepost_gen_lib.lst`)
+The file list for the link (`_neogen/neobuild/module/corepost/filelist_corepost_gen_lib.lst`)
 names only `libs/rtaos.a`, and the assembler list is empty. The OS tool compiles the
 kernel itself with the Green Hills compiler (version 2023.1.4 in the log), so the link
 takes the library; the C sources are there for debugging and review. `build.compile` does
 not compile them a second time: neither compile list (`_prj_c_compilegroup.lst`,
-`_ebos_c_compilegroup.lst`) contains a file from `src_files/corepost`. Strictly, the link
+`_neoos_c_compilegroup.lst`) contains a file from `src_files/corepost`. Strictly, the link
 takes `_reduced_rtaos.a`, a copy of the library made in `build.compile.libgen` without
 eight objects (see [OS generation](../../05_Code-Generation/01_learning/04_os_generation.md)):
 the OS's own interrupt enable/disable and suspend/resume services, `Idle` and
@@ -134,7 +134,7 @@ generated banner that recommends always using the generator for production code.
 > configuration and rebuild.
 
 ##### Quick checks in `Os_Cfg.h`
-The `OS_NUM_*` macros are a cheap way to confirm the configuration:
+The `NEO_NUM_*` macros are a cheap way to confirm the configuration:
 97 tasks, 55 ISRs (category 2 only), 12 resources (standard only), 6 counters,
 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks,
 13 trusted functions. Each counter also gets `OSTICKDURATION_<Counter>` and

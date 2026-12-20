@@ -6,7 +6,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which data-stage action takes the longest in the recorded build?"
-options = ["`data.eos`", "`data.msrdatavalidate`", "`data.data`", "`data.pavalaospgen`"]
+options = ["`data.eos`", "`data.msrdatavalidate`", "`data.data`", "`data.neoparvalospgen`"]
 answer = 1
 explanation = "Validation of the data model took about 15 minutes; code generation in `data.data` took about 9."
 
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Inputs of `data.eos`"
-back = "1,396 PaVaSt data descriptions, PaVaSt from the configuration and RTE generators, platform and customer definition bases, calibration adjustment list, codeword and variant-coding data; built into one data model."
+back = "1,396 NeoParVar data descriptions, NeoParVar from the configuration and RTE generators, platform and customer definition bases, calibration adjustment list, codeword and variant-coding data; built into one data model."
 
 [[item]]
 id = "ecu-code-generation-q-0045"

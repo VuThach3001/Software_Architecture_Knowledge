@@ -26,7 +26,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which part of the image is not compiled through the build's own compile groups?"
-options = ["The RTA-OS kernel, built into `RTAOS.a` during `corepost`", "The reset vectors in `_out/rba_Reset_vectors.s`", "The RTE in `Rte.c`", "The OS scheduling extension in `EbOs/rba_OsArSchedExtn`"]
+options = ["The RTA-OS kernel, built into `RTAOS.a` during `corepost`", "The reset vectors in `_neoout/neo_Reset_vectors.s`", "The RTE in `Rte.c`", "The OS scheduling extension in `NeoOs/neo_OsArSchedExtn`"]
 answer = 0
 explanation = "The OS generator builds its 109 C files into `RTAOS.a` itself; the build only trims and links that archive."
 
