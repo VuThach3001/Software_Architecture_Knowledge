@@ -1,0 +1,96 @@
+note = "ar-timing-and-multicore-n-03-bsw-distribution-on-multicore"
+
+[[item]]
+id = "ar-timing-and-multicore-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A BSW module function is called directly by another BSW module, with no event mapped to a task. On which core does it run?"
+options = ["Always on the master core", "On the core of the calling code", "On the core of the module's main function", "On the core chosen by the IOC"]
+answer = 1
+explanation = "Calls between BSW entities are not mapped to a partition; they run where they are called, so they may run on several cores at once (EXP_BSWDistributionGuide 2.1.3.3)."
+source = { spec = "R19-11:EXP_BSWDistributionGuide", section = "2.1.3.3" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0020"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why do distributed BSW modules exchange requests with SchM_Send instead of RTE calls?"
+options = ["The RTE cannot cross cores", "The RTE may not run yet during startup", "SchM_Send avoids all data copies", "The IOC refuses calls from the RTE"]
+answer = 1
+explanation = "BSW sits below the RTE and must communicate before the RTE is available; the BSW scheduler offers SchM_Call/Result/Send/Receive and uses the IOC (2.2.3, 2.3)."
+source = { spec = "R19-11:EXP_BSWDistributionGuide", section = "2.3" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0021"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which MCAL multicore type offers its API on every core but runs one kernel on one core and serialises requests (the classic master/satellite)?"
+options = ["Type I", "Type II", "Type III", "Type IV"]
+answer = 3
+explanation = "Type IV: API on all cores, kernel on one core, requests serialised; examples ADC, PWM, ICU, OCU (2.5.6.4)."
+source = { spec = "R19-11:EXP_BSWDistributionGuide", section = "2.5.6" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0022"
+type = "card"
+status = "draft"
+part = 1
+prompt = "BSW functional cluster versus BSW partition"
+back = "Cluster: functionally coherent modules reaching a bus, memory, I/O or watchdog, ideally a whole stack. BSW partition: a partition with EcucPartitionBswModuleExecution set, allowed to run BSW. A cluster type exists at most once per partition; at most one QM BSW partition per core."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0023"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three reentrancy levels of the BSW distribution guide"
+back = "Multi-core reentrant: any concurrent use, including parallel cores (locks or no shared state). Single-core reentrant: safe under preemption on one core only. Non-reentrant: no concurrent use; the callers must prevent it."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How many BswM and EcuM instances does a distributed AUTOSAR system have?"
+back = "One BswM per BSW partition, configured by its own BswMConfig with a partition reference; one EcuM per core. The master EcuM on the master core starts the other cores with their satellite EcuMs."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0025"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does the reference package implement BSW exclusive areas across cores?"
+back = "Not with OS spinlocks: no exclusive area uses OS_SPINLOCK. The integrator headers *_Cfg_SchM.h map SchM_Enter_<Module> mostly to locks of the rba_BswSrv library (a common lock, per-object non-nesting locks) or to core-local interrupt suspension."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0026"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "In how many tasks of the reference package is EcuM_MainFunction called (one per core)?"
+answer = 6
+answer_unit = "tasks"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-timing-and-multicore-q-0027"
+type = "written"
+status = "draft"
+part = 3
+prompt = "An application on core 5 uses a memory service whose flash driver lives only on core 1. Describe the path of a write request with a master/satellite module and name the parts of the delay."
+model_answer = """
+The application calls the normal service API; the satellite on core 5 accepts the request. It sends it to the master
+with SchM_Send, which the BSW scheduler implements with an IOC send: an atomic copy across cores. The master on core 1
+takes the request in its next main-function run, which can be up to one main-function period later, and lets the driver
+access the flash. The result returns through the IOC and the satellite reports it to the caller. Delay: IOC copy, wait
+for the master's next run, driver time, copy back. Placing the user on core 1 removes the copies but not the wait.
+"""
+rubric = [
+  "Satellite offers the same API on core 5",
+  "SchM_Send over the IOC to the master",
+  "Master's main-function period adds waiting time",
+  "Driver only on core 1, result returns the same way",
+]

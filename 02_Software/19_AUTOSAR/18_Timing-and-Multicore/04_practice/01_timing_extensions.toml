@@ -1,0 +1,99 @@
+note = "ar-timing-and-multicore-n-01-timing-extensions"
+
+[[item]]
+id = "ar-timing-and-multicore-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A control engineer needs the sensor value behind each actuator output to be at most 10 ms old; samples may be overwritten on the way. Which latency semantics fits?"
+options = ["Reaction latency", "Age latency", "Offset constraint", "Execution-time constraint"]
+answer = 1
+explanation = "Age looks back from a response to the latest stimulus that still influenced it, accepting that values are overwritten (TPS_TimingExtensions 7.2). Reaction measures to the first response."
+source = { spec = "R19-11:TPS_TimingExtensions", section = "7.2" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which timing view may use every kind of timing description event and sees the configured basic software?"
+options = ["VfbTiming", "SwcTiming", "SystemTiming", "EcuTiming"]
+answer = 3
+explanation = "EcuTiming is scoped by the EcucValueCollection and is allowed to use all events derived from TimingDescriptionEvent (3.6)."
+source = { spec = "R19-11:TPS_TimingExtensions", section = "3.6" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "An ExecutionTimeConstraint of type gross limits the time an entity needs ..."
+options = ["including preemption by other tasks", "without interruptions, with its external calls", "without interruptions and without external calls", "from activation until the next activation"]
+answer = 1
+explanation = "Gross includes external calls but no interruptions; net excludes both. Time with preemption is response time, expressed with an event chain and a latency constraint (7.8)."
+source = { spec = "R19-11:TPS_TimingExtensions", section = "7.8" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0004"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three building blocks of the AUTOSAR timing extensions"
+back = "Events (observable points, TD-prefixed classes), event chains (stimulus to response, split into segments) and timing constraints on events, chains or executable entities — organised in timing views."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Logical Execution Time (LET) in TIMEX"
+back = "Inputs are read at the release point and outputs written at the terminate point, even if the code finished earlier, so I/O timing does not depend on load. Applies only to implicit sender-receiver communication (4.6)."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "When is an AgeConstraint used instead of an event chain with a latency constraint?"
+back = "When the receiver's data age matters but the sender is not yet known. Its scope is the receiving data event; later it is refined into an event chain with a LatencyTimingConstraint (7.3)."
+
+[[item]]
+id = "ar-timing-and-multicore-q-0007"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A chain has three unsynchronised periodic stages: 5 ms period with 1 ms response time, 10 ms with 3 ms, 5 ms with 1 ms. Using the bound sum of (period + response time), what is the worst-case reaction latency?"
+answer = 25
+answer_unit = "ms"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-timing-and-multicore-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which kind of timing constraint do the reference package's `*_EOC.arxml` files contain?"
+options = ["Latency constraints on event chains", "Only execution-order constraints", "Periodic event triggering per task", "Execution-time budgets per runnable"]
+answer = 1
+explanation = "All 495 constraints in the 137 EOC files are execution-order constraints; no other constraint type appears in the package's ARXML."
+source = { code = "CanStack/CanIf/CanIf_EOC.arxml" }
+
+[[item]]
+id = "ar-timing-and-multicore-q-0009"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Express the requirement 'when the pedal moves, the throttle is actuated within 30 ms' with the timing extensions, and say how you would check a design against it."
+model_answer = """
+Define a stimulus event where the pedal sensor component writes its output and a response event where the throttle
+actuator component reads its input (VFB events). Link them with an event chain, split into segments per component.
+Attach a LatencyTimingConstraint of type reaction with a maximum of 30 ms to the chain. To check a design, bound each
+segment: with unsynchronised periodic tasks each stage may add up to its period plus its response time, plus any
+cross-core copy; the sum must stay below 30 ms. Measurement on the target then confirms the margin.
+"""
+rubric = [
+  "Stimulus and response events named",
+  "Event chain with segments",
+  "Latency constraint, reaction type, 30 ms maximum",
+  "Check by summing per-stage period and response time, then measuring",
+]
