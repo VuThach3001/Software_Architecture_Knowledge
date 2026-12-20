@@ -1,19 +1,19 @@
 ---
-id: atlas-system-services-n-07-ebos
-title: EbOs — the operating system package
+id: atlas-system-services-n-07-neoos
+title: NeoOs — the operating system package
 kind: package
-packages: [EbOs]
+packages: [NeoOs]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.1" }
   code:
-    - { package: EbOs, path: "EbOs" }
+    - { package: NeoOs, path: "NeoOs" }
 status: reviewed
 ---
 
 # Cornell Notes
 
-## Topic: EbOs — the operating system package
+## Topic: NeoOs — the operating system package
 
 ### Cue Column
 - Where does the kernel's code come from?

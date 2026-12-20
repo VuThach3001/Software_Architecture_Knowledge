@@ -32,13 +32,13 @@ status: reviewed
 
 ```mermaid
 sequenceDiagram
-    participant EPM as Crank ISR (core 4, cat 2)
+    participant CRK as Crank ISR (core 4, cat 2)
     participant SWI as SyncPre SW interrupt (core 0, cat 2)
     participant PRE as NeoTask_SyncPre
     participant Q as Pending FIFO
     participant S0 as NeoTask_SyncS0
     participant MO as NeoTask_C0_Q1_NeoMo_SyncS0
-    EPM->>SWI: CE_NeoESC_ActivateSyncPre, raise SW interrupt
+    CRK->>SWI: CE_NeoESC_ActivateSyncPre, raise SW interrupt
     SWI->>PRE: activate pre-task
     PRE->>PRE: RE_NeoESC_Proc reads segment type and engine state
     PRE->>Q: enqueue SyncS0

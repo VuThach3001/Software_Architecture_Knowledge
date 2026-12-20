@@ -116,9 +116,9 @@ assert.ok(image, "the note's image");
 assert.ok(fs.existsSync(path.join(book, path.dirname(make.page), image[1])), "the image is copied beside the page");
 
 // The package page: nine #### headings inside part 2, no part 3.
-const ebos = data.notes["atlas-system-services-n-07-ebos"];
-assert.ok(ebos, "the package page is in questions.json");
-const pkg = note(ebos.page, "atlas-system-services-n-07-ebos", "atlas-system-services", ["1. Essence", "2. In the Reference Package", "4. Elsewhere"]);
+const neoos = data.notes["atlas-system-services-n-07-neoos"];
+assert.ok(neoos, "the package page is in questions.json");
+const pkg = note(neoos.page, "atlas-system-services-n-07-neoos", "atlas-system-services", ["1. Essence", "2. In the Reference Package", "4. Elsewhere"]);
 assert.equal(pkg.plan.steps[2].blocks.filter((index) => pkg.top[index].tag === "H4").length, 9);
 
 // The draft note: only in a --drafts build, marked in its title and with
@@ -167,7 +167,7 @@ const atlasChip = roadmap.match(/class="kb-chip ([^"]*)" data-topic="atlas-syste
 assert.ok(atlasChip.includes("kb-recommended"), "the atlas topic is recommended");
 
 // The atlas and the glossary.
-assert.match(read("atlas.html"), /<table class="kb-atlas">[\s\S]*EbOs/);
+assert.match(read("atlas.html"), /<table class="kb-atlas">[\s\S]*NeoOs/);
 const glossary = read("glossary.html");
 assert.match(glossary, /<table class="kb-glossary">/);
 for (const term of ["OS", "BSW", "Operating System", "Basic Software"]) assert.ok(text(glossary).includes(term), `the glossary has ${term}`);

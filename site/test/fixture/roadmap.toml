@@ -43,7 +43,7 @@ link = true
 added = false
 planned = ["01_dependency_driven_builds", "02_generated_file_lists", "03_toolchain_files"]
 spec = ["R19-11:SWS_BSWGeneral"]
-packages = ["EbOs"]
+packages = ["NeoOs"]
 
 [[topic]]
 id = "cmake"
@@ -64,5 +64,5 @@ zone = "advanced"
 priority = "recommended"
 link = true
 added = true
-planned = ["07_EbOs"]
-packages = ["EbOs"]
+planned = ["07_NeoOs"]
+packages = ["NeoOs"]
