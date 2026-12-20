@@ -36,7 +36,7 @@ stateDiagram-v2
     PreDrive --> Drive: OS_2Q1_IniDrv_Task with application off
     Drive --> PostDrive: flag change only
     PostDrive --> PreDrive: flag change only
-    PostDrive --> Drive: OS_2Q1_ReIni_Task with application off
+    PostDrive --> Drive: OS_2Q1_ReIni_Task, then OS_2Q1_IniDrv_Task, application off
     PreDrive --> Shutdown: shutdown tasks on every core
     Drive --> Shutdown
     PostDrive --> Shutdown
@@ -96,25 +96,28 @@ process compares the requested mode with the current one:
 - pre-drive → drive: switch the application part off, wait until no core is inside an
   application section (per-core flags set by `Asw_Enter`, note 10), run the
   non-preemptive `OS_2Q1_IniDrv_Task` and wait for it, switch the application on;
-- post-drive → drive: the same with `OS_2Q1_ReIni_Task`;
-- drive ↔ post-drive and post-drive → pre-drive: only the state and a hook.
+- post-drive → drive: the same, but `OS_2Q1_ReIni_Task` runs first, then
+  `OS_2Q1_IniDrv_Task`;
+- drive → post-drive and post-drive → pre-drive: only the state and a hook.
 
 ##### Shutdown without `ShutdownOS`
 `ShutdownHook` exists only so that the kernel links; a comment states that neither
 `ShutdownOS` nor `ShutdownAllCores` is used. Instead:
 
 1. The mode manager activates `OS_<n>Q1_Shutdown_Task` (priority 20) on each core.
-2. On every core the shutdown task runs `rba_OsShell_Sync1Shutdown`: stop
-   `OS_Drv_Timetable`, activate the other cores' shutdown tasks, wait for all cores.
+2. The shutdown task runs `rba_OsShell_Sync1Shutdown`. On the core where shutdown
+   begins (the core of `OS_ReIniModeM_Task`) it stops `OS_Drv_Timetable` and activates
+   the other cores' shutdown tasks; every core then waits for all the others.
    Because priority 20 is above every raster, all lower work on that core stalls.
 3. `rba_OsShell_Sync2Shutdown`: the core that owns `OS_0Q1_Shutdown_10ms_Task` (core 0)
    waits 1 ms for a last drive-table interrupt, starts `OS_Shutdown_Timetable`, and hands
    over to the ECU state manager to switch off. The other cores loop, serving the
    watchdog every 10 ms, until power is gone.
 
-The shutdown table then drives `OS_0Q1_Shutdown_Seq_Task` (21) and
-`OS_0Q1_Shutdown_10ms_Task` (22) on core 0 (to verify which one the single expiry
-point activates).
+The shutdown table's single expiry point activates `OS_0Q1_Shutdown_10ms_Task` (22)
+on core 0 every 10 ms. `OS_0Q1_Shutdown_Seq_Task` (21) lists the same two state-manager
+switch-off calls that `rba_OsShell_Sync2Shutdown` already makes directly; no C source
+in the package activates it.
 
 > [!WARNING]
 > Shutdown stalls lower-priority tasks mid-way instead of terminating them. Code that
@@ -130,7 +133,7 @@ restarts at most once per millisecond and never piles up.
 | Task | Priority, activations | Activated by |
 |------|----------------------|--------------|
 | `OS_Event_Task_SFD` | 7, 9, non-preemptive | RTE mode switches (state manager and secure diagnostics modes) |
-| `OS_5Q1_OI_Task` | 9, 40 | RTE writes of 23 data elements (data-received events) |
+| `OS_5Q1_OI_Task` | 9, 40 | 52 RTE events: 4 data-received events, the rest operation-invoked events of crypto, authentication and key-management components |
 | `OS_DSM_Clear_Task`, `OS_DSM_Reini_Task` | 1 and 0; 1 and 2 | diagnostic management code (clear fault memory, re-init) |
 | `OS_FrSyncnJob1..3_Task` | 9, 2 | FlexRay synchronised jobs |
 | `OS_RailP_AdcSync_Task` | 13, 1 | rail-pressure sampling |

@@ -61,7 +61,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Loop condition fields in `rba_Reset`"
-back = "A minimum cycle time and the maximum number of software resets allowed within it (e.g. 8 within 6,000,000 time units, likely µs). Per-id special condition first, then the default."
+back = "A minimum cycle time and the maximum number of software resets allowed within it (e.g. 8 within 6,000,000 µs, that is 6 s). Per-id special condition first, then the default."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0039"

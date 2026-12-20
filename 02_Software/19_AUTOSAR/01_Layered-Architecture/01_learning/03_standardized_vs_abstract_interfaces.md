@@ -90,7 +90,7 @@ abstractly, to be organised later by the configuration (4.1.14).
 **Where each kind appears.** The components-and-interfaces view (page 94ju5) puts AUTOSAR
 Interfaces on every port of an application or sensor/actuator component, Standardized AUTOSAR
 Interfaces between the RTE and the AUTOSAR Services, AUTOSAR Interfaces towards the ECU
-abstraction and complex drivers (their signals depend on the ECU), and Standardized Interfaces
+abstraction and complex drivers, and Standardized Interfaces
 inside the BSW and between the RTE and the OS or communication services. The picture is
 explicitly incomplete: interfaces between BSW modules that AUTOSAR does not specify may exist.
 
@@ -144,7 +144,8 @@ or a satellite (page q1123).
   `_gen/swb/filegroup/includes/rtegen`. That is the service face of each module.
 - The C face lives in the package sources: `CanStack/CanIf/CanIf_Prv.h` includes
   `PduR_CanIf.h` (the bus-specific part of the PduR API) and the callback headers
-  `CanNm_Cbk.h`, `CanTp_Cbk.h` — standardized interfaces, compiled into the same image.
+  `CanNm_Cbk.h`, `CanTp_Cbk.h`, each under a switch that is on only when the upper module is
+  configured — standardized interfaces, compiled into the same image.
 - Large parts of the application exchange data through the legacy *message* mechanism rather
   than ports; how the two worlds meet is in the planned notes
   [Message based data exchange](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes/01_learning/07_message_based_data_exchange.md)

@@ -56,8 +56,8 @@ three files in `_out`.
 #### 2. In the Reference Package
 
 ##### The HTML report at a glance
-`_out/rba_OsArSchedExtn_Report.html` (about 730 KB, with a style sheet) has four parts
-and 17 tables in four parts:
+`_out/rba_OsArSchedExtn_Report.html` (about 730 KB, with a style sheet next to it) has
+17 tables in four parts:
 
 | Part | Tables | Answers |
 |------|--------|---------|
@@ -95,8 +95,11 @@ task-link trigger — so a task with event type `ETO` but no trigger row would n
 
 ##### Where a process runs
 "MSR processes used in one or more tasks or ISRs" lists 4,312 legacy processes with
-how many tasks call them and which. Most (4,070) run in exactly one task; 98 run in two,
-32 in three, 110 in four and 2 in six. A process in several tasks is either code shared
+`n times` (how often the process is scheduled) and the tasks or ISRs that call it.
+4,070 are scheduled once; 98 twice, 32 three times, 110 four times and 2 six times. A
+repeat can be in the same task: counted by distinct tasks and ISRs, 4,112 processes run
+in one, 196 in two, one each in three and four, and two in six (the cross-core ISR
+process on all six cores and a memory-protection self-test process in six tasks). A process in several tasks is either code shared
 between operating modes (normal and calibration wake-up, drive and init) or a candidate
 for a mistake — compare its rasters.
 
@@ -106,7 +109,7 @@ for a mistake — compare its rasters.
 | processes configured but not required | 897 | names in the schedule file with no software description requiring them: dead lines or missing components |
 | undefined AUTOSAR events | 27 | events named in the schedule file that no component defines: renamed or removed runnables |
 | processes in both AUTOSAR and legacy form | 5 | possible double call |
-| bypassed processes | short list | processes replaced by a bypass for rapid prototyping |
+| bypassed processes | 0 (empty in this build) | processes replaced by a bypass for rapid prototyping |
 
 > [!TIP]
 > After a merge of the schedule file, diff these four tables against the previous
@@ -120,9 +123,11 @@ events instead of 5,529 and 556. It is the best answer to "in what order does ta
 really call things in this build", without reading generated C.
 
 ##### The measurement report
-`_out/rba_OsMeasmt_report.txt` lists the 96 tasks and 55 ISRs that the measurement
-module monitors, each with priority, category and core — a quick cross-check that a new
-task is covered by response-time monitoring.
+`_out/rba_OsMeasmt_report.txt` lists the 96 tasks (priority, activation limit, core)
+and 55 ISRs (priority, category, core) that the measurement module monitors — a quick
+cross-check that a new task is covered by response-time monitoring. The only task
+missing is a dummy sync-init task of `OsApp_2_Q_1`, the one row of the task list with
+response-time monitoring `false`.
 
 #### 3. Worked Example
 Read two real rows side by side. `OS_0Q1_100ms_Task`: priority 3, `OsApp_0_Q_1`, event

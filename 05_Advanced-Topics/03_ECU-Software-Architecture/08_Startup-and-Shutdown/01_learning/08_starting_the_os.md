@@ -98,11 +98,13 @@ post-build data (`_out/EcuM_PBcfg.c`): `OS_POWERTRAIN_OPERATION`. The OS configu
 | Application mode | Autostart task | Use |
 |---|---|---|
 | `OS_POWERTRAIN_OPERATION` | `OS_1Q1_Ini_Task` | Normal operation (default) |
-| `OS_CALIBRATION_WAKEUP` | `OS_0Q1_CalWup_Ini_Task` | Calibration access with the ECU woken by the tool (to verify) |
+| `OS_CALIBRATION_WAKEUP` | `OS_0Q1_CalWup_Ini_Task` | Calibration wake-up, started by `rba_CalWup` (use with the ECU woken by the tool: to verify) |
 | `OSDEFAULTAPPMODE` | — | Required by the standard |
 
-The hook to choose another mode is `EcuM_SwitchOsAppMode`, called just before
-`StartOS`; in this project it is an empty stub.
+The EcuM hook to choose another mode is `EcuM_SwitchOsAppMode`, called just before
+`StartOS`; in this project it is an empty stub. The calibration wake-up mode is entered
+elsewhere: `rba_CalWup_StartOS` (`Conf/CalSup/rba_CalWup/rba_CalWup_Cfg_Cbk.h`) calls the
+OS core gate itself (when so configured) and then `StartOS(OS_CALIBRATION_WAKEUP)`.
 
 ##### Where `EcuM_StartupTwo` runs
 `Conf/EbOs/rba_OsShell/rba_OsShell_Hooks_Cfg.c` defines the global `StartupHook` with
@@ -120,7 +122,8 @@ schedule manager are initialised on every core before *any* task can run (note 0
 
 ##### The first task and the init chain
 `OS_1Q1_Ini_Task` is the only autostart task in normal mode. Its type is an *init* task
-and it carries 666 processes (functions configured into it). It runs the application's
+and it carries 666 processes (functions configured into it; counts from
+`_out/rba_OsArSchedExtn_TISched_Reduced.txt`). It runs the application's
 init processes and then activates the next task, forming a chain across cores:
 
 ```mermaid
@@ -129,21 +132,21 @@ flowchart LR
   B --> C["OS_2Q1_Ini_Task (2)"]
   C --> D["OS_0C1_Ini_Task"]
   D --> E["OS_5Q1_Ini_Task"]
-  E --> F["OS_1Q1_IniEnd_Task (669)"]
+  E --> F["OS_1Q1_IniEnd_Task (670)"]
   F --> G["OS_0C1_IniEnd_Task"]
   G --> H["Cyclic rasters start"]
   classDef os fill:#e0e0e0
   class A,B,C,D,E,F,G,H os
 ```
-*Init work is chained task by task (process counts in brackets), so only one init step is active at a time and the cyclic rasters start only after the chain ends.*
+*Init work is chained task by task (process counts in brackets; the two unmarked tasks run only events), so only one init step is active at a time and the cyclic rasters start only after the chain ends.*
 
-An engine-synchronous init task (`OS_SyncIni_Task`, 42 processes) follows its own chain.
+An engine-synchronous init task (`OS_SyncIni_Task`, 41 processes) follows its own chain.
 
 ##### Starting the rasters without a load peak
-`rba_OsShell_LastIniTaskProc` runs at the end of the init chain and sets the start
-counters of the slow rasters so they do not all fire in the same 10 ms slot: the 20 ms
-and 50 ms rasters start one slot late, 40 ms and 100 ms two, 200 ms four and 1000 ms
-eight. The idle hook `Os_Cbk_Idle` returns `FALSE`, so an idle core simply loops in the
+`rba_OsShell_LastIniTaskProc` runs as an event of `OS_5Q1_Ini_Task`, the last `Ini` task
+of the chain, and sets the start counters of the slow rasters so they do not all fire in
+the same 10 ms slot: 1 for the 20 ms and 50 ms rasters, 2 for 40 ms and 100 ms, 4 for
+200 ms and 8 for 1000 ms. The idle hook `Os_Cbk_Idle` returns `FALSE`, so an idle core simply loops in the
 OS's idle mechanism (no sleep).
 
 #### 3. Worked Example

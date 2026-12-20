@@ -53,8 +53,8 @@ id = "ecu-os-and-scheduling-q-0069"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Why the kernel has 6 counters but the OS values only 2"
-back = "The scheduling extension's OS export adds RTE counters and alarms (and `OsTaskPeriod`) to `SystemTimer` and `AlarmTimer`."
+prompt = "Why the kernel has 6 counters but the OS values only 4"
+back = "The scheduling extension's OS export adds two RTE time-out counters and two alarms (owned by `OsApp_2_Q_1`), plus `OsTaskPeriod`, to the four counters of the OS values (`SystemTimer`, `AlarmTimer` and two RTE counters)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0070"
@@ -62,7 +62,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Validator actions of the scheduling extension"
-back = "`OsConfigCheck` and `TISchedCheck`: stop the build when tasks, events or ISRs in the schedule file and OS values do not fit."
+back = "`OsConfigCheck` and `TISchedCheck`: check that tasks, events and ISRs in the schedule file fit the OS values."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0071"

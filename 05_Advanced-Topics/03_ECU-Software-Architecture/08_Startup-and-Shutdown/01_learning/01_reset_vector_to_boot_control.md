@@ -108,8 +108,8 @@ The report lists the RAM that boot control uses and that the application must re
   writes and **leaves non-zero** after every reset;
 - a small TCM-C area handed to the security module as shared RAM.
 
-This explains the first lines of every `rba_Main_Core<n>`: they clear the core's TCM-A
-with a 64-bit memset before anything else, so that stale boot data and ECC gaps cannot
+This explains one of the first steps of every `rba_Main_Core<n>`: right after a few
+register set-ups it clears the core's TCM-A with a 64-bit memset, so that stale boot data and ECC gaps cannot
 cause errors later (note 04).
 
 ##### Boot control's other decisions

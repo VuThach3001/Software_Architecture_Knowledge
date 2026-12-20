@@ -65,22 +65,23 @@ sequenceDiagram
   participant CPU as Core with trap
   participant RR as rba_Reset exception handling
   participant TL as rba_TrapLog_Handler
-  participant SZ as Saved-zone RAM
+  participant PR as Power-on-cleared RAM
   participant INI as DriverInitOne
+  participant MR as RAM mirror (saved zone)
   participant T50 as OS_0Q1_50ms_Task
   participant NV as NvM
   CPU->>RR: exception vector
   RR->>TL: log callback
-  TL->>SZ: registers, context, call stack, time
+  TL->>PR: registers, context, call stack, time
   TL->>RR: return
   RR->>CPU: trap reset (boot chain runs again)
-  INI->>INI: NvM_ReadAll
-  INI->>SZ: rba_TrapLog_Update_RamMirror_Ini
-  SZ-->>INI: shift ring buffer, newest trap at index 0
+  INI->>INI: NvM_ReadAll, Dcm_Init
+  INI->>MR: rba_TrapLog_Update_RamMirror_Ini
+  PR-->>MR: shift ring buffer, newest trap at index 0
   T50->>NV: rba_TrapLog_Proc writes 24 blocks step by step
-  T50->>SZ: clear saved-zone log when all written
+  T50->>PR: clear power-on-cleared log when all written
 ```
-*Read top to bottom: the trap is logged in the exception context, survives a trap reset in saved-zone RAM, and reaches NvM from a 50 ms task on the next drive.*
+*Read top to bottom: the trap is logged in the exception context, survives the trap reset in power-on-cleared RAM, is copied into the RAM mirror during the next start and reaches NvM from a 50 ms task.*
 
 ##### Who calls the logger
 The reset module owns the exception vectors. Its exception handling structure in
@@ -94,48 +95,57 @@ whole chain of notes 01 to 03 runs again.
 In order (`BswLib/rba_TrapLog/rba_TrapLog_<Device>.c`):
 1. If an over-the-air update is in progress, check first whether the exception belongs
    to it.
-2. Take the logger semaphore, set this core's "active" bit and an NvM flag.
-3. **Main core registers**: system registers, exception type from the processor mode,
-   stack pointer and link register (also of the hypervisor level), plus extra
-   registers: interconnect error and firewall error registers.
-4. System time and component id.
-5. **Context** of the last function and the **call stack** (depth 4).
-6. A configured callback.
-7. The **dynamic additional info**: addresses set by calibration whose current values
-   are copied into the log.
-8. Per-core registers for multicore logging, then clear the active bit and wait for
-   traps being logged on other cores.
+2. Take the logger semaphore and set this core's "active" bit.
+3. If no earlier trap is waiting for NvM (the NvM flag says "no core"), set the flag and
+   write the full log:
+   - **main core registers**: exception type and core id, fault status and address
+     registers (also of the hypervisor level), stack pointer and link register of several
+     processor modes, plus interconnect and firewall error registers;
+   - system time and component ids;
+   - **context** of the last function and the **call stack** (depth 4);
+   - a configured callback;
+   - the **dynamic additional info**: addresses set by calibration whose current values
+     are copied into the log, then the calibration page.
+4. Otherwise log only this core's context and call stack into per-core variables.
+5. Clear the active bit and wait, for a bounded number of loops, for traps being logged
+   on other cores.
 
-The data lands in "PORST RAM": sections of the saved-zone and power-on-cleared kinds
-(`VAR_SAVED_ZONE`, `VAR_POWER_ON_CLEARED`) that a trap reset does not clear.
+The log lands in temporary variables of the `VAR_POWER_ON_CLEARED` kind
+(`_out/rba_TrapLog_Cfg.c`), which the code calls "PORST RAM". That RAM class is cleared
+only by a power-on or a simulated power-on (note 04), so a trap reset keeps it.
 
 > [!TIP]
-> Steps 7 and the last register reads are placed at the end on purpose: reading a
-> calibrated, possibly invalid address can itself trap. Everything important is already
-> saved by then.
+> Own reading: the calibrated addresses are read last, after everything important is
+> saved; a calibrated address that is invalid could itself cause a fault.
 
 ##### First trap wins
-If a trap is already registered in the saved-zone RAM, the handler does **not**
-overwrite it: the first trap is the root cause, later ones are often consequences. A
-calibration switch selects "log with reset" or "log without reset".
+If a trap is already registered and not yet written to NvM, the handler does **not**
+overwrite the main log: the first trap is the root cause, later ones are often
+consequences.
 
 ##### From RAM to NvM
-- In `EcuM_AL_DriverInitOne`, right after `NvM_ReadAll`,
+- In `EcuM_AL_DriverInitOne`, after `NvM_ReadAll` and `Dcm_Init`,
   `rba_TrapLog_Update_RamMirror_Ini` treats the NvM data as a **ring buffer of 4 trap
-  instances** (`RBA_TRAPLOG_INSTANCE_NB`): it shifts older entries by one and copies the
-  new trap from saved-zone RAM to index 0 of the RAM mirror.
-- `rba_TrapLog_Proc` in `OS_0Q1_50ms_Task` calls `rba_TrapLog_Write_NvM`, which writes
-  the mirror into 24 NvM blocks one step at a time, waiting for each block to finish.
-  Up to 3 write errors are tolerated; then it reports a development error.
-- When all blocks are written, the saved-zone log is cleared, ready for the next trap.
-- Services: `rba_TrapLog_ClrLog`, `…_ClrLog_PORST_RAM`, `…_st_invalidateLog`, and a
-  handler for the fault collection unit.
+  instances** (`RBA_TRAPLOG_INSTANCE_NB`). If a new trap is waiting, it shifts older
+  entries by one and copies the new trap from the temporary variables to index 0 of the
+  RAM mirror. The mirror arrays are `VAR_SAVED_ZONE` (the TrapRst class).
+- `rba_TrapLog_Proc` in `OS_0Q1_50ms_Task` first checks the NvM flag against its
+  complement (a mismatch requests the reset `RBA_TRAPLOG_COMPCHK`). If a trap is waiting
+  and no handler is active, it calls `rba_TrapLog_Write_NvM`. That function writes the
+  mirror into 24 NvM blocks, one block per call and only when that block is not still
+  pending. After more than 3 failed write requests it moves on to the next block; no
+  error is reported.
+- When all blocks are written, the NvM flag goes back to "no core",
+  `rba_TrapLog_ClrLog_PORST_RAM` clears the temporary log, and the next trap can be logged.
+- The calibration value `rba_TrapLog_ResetLog_C` clears the whole log once
+  (`rba_TrapLog_ClrLog`) when set to "reset"; setting it back to "no reset" re-arms it.
+- Other services: `…_st_invalidateLog` and a handler for the fault collection unit.
 
 #### 3. Worked Example
 A null pointer is dereferenced on core 2 in a 10 ms task: the data abort enters
 `rba_Reset`, `rba_TrapLog_Handler` logs core 2's registers, the faulting function's
 context and 4 call-stack entries, and the trap reset follows. RAM init after a trap
-clears the SwReset and TrapRst classes but keeps the log's sections. In the next
+clears the SwReset and TrapRst classes but keeps the PoRst class that holds the log. In the next
 `DriverInitOne`, the mirror is updated; within the first seconds of the next drive the
 50 ms task writes the log to NvM. A developer reads the 24 blocks with a diagnostic or
 calibration tool and resolves the stored return addresses against the map file.
@@ -144,7 +154,7 @@ calibration tool and resolves the stored return addresses against the map file.
 
 | Platform | Capture | Survives reset in | Persisted by |
 |---|---|---|---|
-| Reference package | `rba_Reset` → `rba_TrapLog_Handler` | Saved-zone RAM | Ring buffer, 24 NvM blocks, 50 ms task |
+| Reference package | `rba_Reset` → `rba_TrapLog_Handler` | Power-on-cleared RAM, then a saved-zone mirror | Ring buffer, 24 NvM blocks, 50 ms task |
 | Cortex-M (typical) | HardFault handler stacks registers | `.noinit` RAM | Flash write after reboot |
 | Zephyr | `k_sys_fatal_error_handler`, coredump | Retained memory | Coredump backend (flash, UART) |
 | Linux | Kernel oops/panic | pstore / ramoops | pstore filesystem |

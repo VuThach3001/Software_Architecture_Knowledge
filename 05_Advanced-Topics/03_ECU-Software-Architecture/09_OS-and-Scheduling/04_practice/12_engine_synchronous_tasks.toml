@@ -55,7 +55,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Sample-time stack"
-back = "Every task pushes its time step at start and pops it at end (`ESC/ESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
+back = "32 of the 97 task bodies push their time step at start and pop it at end (`ESC/ESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0095"

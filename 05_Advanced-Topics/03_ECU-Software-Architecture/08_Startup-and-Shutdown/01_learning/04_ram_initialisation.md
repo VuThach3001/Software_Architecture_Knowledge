@@ -78,7 +78,7 @@ There is no generic crt0 copy loop. The memory-layout module `rba_MemLay`
 (`BswLib/rba_MemLay`, configured in `Conf/BswLib/rba_MemLay`) generates **init tables per
 core and per class**: "set" tables (address ranges to fill with zero) and "copy" tables
 (ranges to copy from flash), named like `rba_MemLay_RamSet_Core0_TrapRst_cas` or
-`rba_MemLay_RamCopy_Core0_PoRst_cas` in the generated `rba_memlay_raminit_cfg`. The
+`rba_MemLay_RamCopy_Core0_PoRst_cas` in the generated `_out/rba_MemLay_RamInit_Cfg.c`. The
 inline functions in `BswLib/rba_MemLay/rba_MemLay_RamInit.h` walk these tables. Each
 core calls them itself from its `rba_Main_Core<n>` (note 03), in two steps:
 
@@ -126,10 +126,18 @@ enumeration has the values `RAMINIT_DONE`, `SWRESET`, `TRAPRST`, `PORST`,
 ##### How sections map to classes
 Modules declare variables in classes through their MemMap sections. In the startup and
 shutdown modules seen here the kinds are `VAR_CLEARED`, `VAR_INIT`,
-`VAR_POWER_ON_CLEARED`, `VAR_POWER_ON_INIT` and `VAR_SAVED_ZONE` (the trap log). The
-likely mapping is: cleared/init sections to the reset-cleared classes, power-on sections
-to PoRst, saved zone to RAM that keeps its content until power-on (to verify in the
-memory-layout configuration).
+`VAR_POWER_ON_CLEARED` and `VAR_SAVED_ZONE`. The generated MemMap headers
+(`_gen/swb/filegroup/includes/armemmap/`) map them to linker sections:
+- `VAR_POWER_ON_CLEARED` goes to `.bss.PORST.*`, the PoRst class.
+- `VAR_SAVED_ZONE` (EcuM, the trap log mirror, `rba_Reset`) goes to `.bss.TRAPRST.*`, the
+  TrapRst class: it survives software resets but is cleared after a trap, destructive or
+  simulated power-on reset.
+- `rba_Reset`'s early RAM goes to a SYSRAM0 software-reset section.
+- `VAR_CLEARED` and `VAR_INIT` of EcuM use the compiler's default sections; which class
+  those end up in is not settled here (to verify in the linker file).
+
+One safety module even keeps its execution checks in a custom section commented as "not
+cleared for any reset".
 
 #### 3. Worked Example
 A counter of software resets since power-on: declare it in a power-on-cleared section.

@@ -63,7 +63,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Event-activated tasks"
-back = "`OS_Event_Task_SFD` (RTE mode switches, prio 7, non-preemptive) · `OS_5Q1_OI_Task` (RTE data writes, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
+back = "`OS_Event_Task_SFD` (RTE mode switches, prio 7, non-preemptive) · `OS_5Q1_OI_Task` (mostly RTE operation-invoked events, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0104"

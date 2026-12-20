@@ -75,7 +75,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Three places where the files of one module (CanIf) live in the reference package"
-back = "Package folder `CanStack/CanIf` (delivered sources, BSWMD, templates); `_out` (generated `CanIf_Cfg.h`, `CanIf_PBcfg.c/.h`); `_gen/swb/filegroup/includes/armemmap` (`CanIf_MemMap.h`)."
+back = "Package folder `CanStack/CanIf` (delivered sources, BSWMD, templates); `_out` (generated `CanIf_Cfg.h`, `CanIf_cfg.c`, `CanIf_PBcfg.c/.h`); `_gen/swb/filegroup/includes/armemmap` (`CanIf_MemMap.h`, written during the build)."
 
 [[item]]
 id = "ar-bsw-general-q-0008"

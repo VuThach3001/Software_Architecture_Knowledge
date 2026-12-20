@@ -77,8 +77,9 @@ slower rasters, below the 2 ms tasks:
 
 ##### From hardware to the pre-task
 The engine-position package (`Epm`) owns the crank and cam interrupts on core 4:
-category 2 timer and PLL interrupts at priorities 19 to 28. At a sync point the crank
-path calls `CE_ESC_ActivateSyncPre`. That function does not activate a task itself; it
+category 2 timer and PLL interrupts at priorities 19 to 28. At a sync point the event
+handler of the engine-position sequencer (`EpmSeq_Activate` in `Epm/EpmSeq_EveHndlr`)
+calls `CE_ESC_ActivateSyncPre` through a small adapter in `Conf/ConfAr/ESC_Ladp`. That function does not activate a task itself; it
 raises a **software interrupt**, `OS_ESC_SyncPreSwActv_Task_ISR`, a category 2 ISR on
 core 0 with priority 1. This moves the work from core 4 to core 0 and from the highest
 interrupt levels down to the lowest, so the crank ISR stays short. (A code comment
@@ -90,9 +91,10 @@ the task link's ISR entity.
 ##### The task link decides
 `RE_ESC_Proc`, the first entry of the pre-task, reads three inputs through the RTE:
 the type of the latest engine-position interrupt, the system state and the time since
-drive started. Before synchronisation and during init it queues `EpmNoSync` (and
-`SyncIni`). In drive or post-drive it queues `SyncS0` or `SyncS1` by segment type, or
-`SyncFirst` for the first segment. The queue is a small FIFO of pending sync tasks.
+drive started. For an event internal to engine-position management it queues
+`EpmNoSync`; for a (re-)synchronisation event it queues `EpmNoSync` and `SyncIni`. In
+drive (once drive time is above zero) or post-drive it queues `SyncS0` or `SyncS1` by
+segment type, or `SyncFirst` for the first segment. The queue is a small FIFO of pending sync tasks.
 
 `RE_ESC_Schedule_Proc` takes the next entry. It checks the target task's state with
 `GetTaskState`: only a `SUSPENDED` task is started, by calling the RTE trigger of that
@@ -116,8 +118,8 @@ or, if nothing is pending, re-arm the pre-task path. So at most one sync chain r
 time, and requests that arrive meanwhile are served in order.
 
 ##### Sample time and supervision
-Every task — raster or sync — starts with a sample-time *push* and ends with a *pop*
-from `ESC/ESC_Stack` (note 10). Processes that integrate or differentiate read the time
+32 of the 97 task bodies — raster and sync tasks alike — start with a sample-time
+*push* and end with a *pop* from `ESC/ESC_Stack` (note 10). Processes that integrate or differentiate read the time
 step from the top of this stack, so the same code works in a 10 ms task and in a
 segment task with a speed-dependent interval. The sync tasks push several segment and
 part-segment times. Supervision runnables in the sync tasks measure their runtime
@@ -130,8 +132,9 @@ reactions).
 
 #### 3. Worked Example
 Take a four-cylinder engine as an example: at 6,000 rpm it has a segment every 5 ms (180° at 100 rev/s). With
-priority 11, SyncS0 competes with the 2 ms and 1 ms tasks (10 and 13) above it, so its
-response time includes their load. If its chain takes longer than one segment, the next
+priority 11, SyncS0 has the core-0 tasks `OS_0C1_2ms_Task` (12), `OS_0C1_Mo_Task` and
+`OS_RailP_AdcSync_Task` (13) and `OS_0C1_1ms_Task` (14) above it, so its response time
+includes their load. If its chain takes longer than one segment, the next
 segment's request is counted and served late; if a task is still not suspended when its
 turn comes, that segment is dropped and recorded.
 

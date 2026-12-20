@@ -15,18 +15,18 @@ id = "ecu-startup-and-shutdown-q-0090"
 type = "mcq"
 status = "draft"
 part = 2
-prompt = "What does the trap logger do if a trap is already stored in the saved-zone RAM?"
-options = ["Overwrites it with the newest trap", "Writes both to NvM at once", "Keeps the first trap and skips logging the new one", "Clears it and resets"]
+prompt = "What does the trap logger do if an earlier trap is still waiting to be written to NvM?"
+options = ["Overwrites it with the newest trap", "Writes both traps to NvM at once", "Keeps the first log; adds only per-core data", "Clears the old log and resets"]
 answer = 2
-explanation = "The first trap is usually the root cause; the handler bypasses logging when a trap is already registered."
+explanation = "The first trap is usually the root cause; with the NvM flag set, the handler skips the main log and only fills the per-core variables."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0091"
 type = "mcq"
 status = "draft"
 part = 2
-prompt = "When is the trap log copied from saved-zone RAM into the RAM mirror?"
-options = ["Inside the trap handler, before the reset", "In `EcuM_OnGoOffTwo`, during the shutdown", "In the boot stage, before the application runs", "In DriverInitOne, right after `NvM_ReadAll`"]
+prompt = "When is the trap log copied from power-on-cleared RAM into the RAM mirror?"
+options = ["Inside the trap handler, before the reset", "In `EcuM_OnGoOffTwo`, during the shutdown", "In the boot stage, before the application runs", "In DriverInitOne, after `NvM_ReadAll` and `Dcm_Init`"]
 answer = 3
 explanation = "`rba_TrapLog_Update_RamMirror_Ini` needs the NvM data (the ring buffer) first, so it follows NvM_ReadAll."
 
@@ -60,15 +60,15 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "What does `rba_TrapLog_Handler` save?"
-back = "Main-core system registers, exception type, SP/LR (also hypervisor), interconnect and firewall error registers, system time, component id, last function context, call stack (depth 4), calibrated additional addresses, per-core registers."
+back = "Exception type and core id, fault status and address registers (also hypervisor level), SP/LR of several modes, interconnect and firewall error registers, system time, component ids, last function context, call stack (depth 4), a callback, calibrated additional addresses and values, calibration page. For a later trap: only this core's context and call stack."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0095"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Why are the calibrated additional addresses read last?"
-back = "An invalid calibrated address can trap again; by then all important data is already saved."
+prompt = "What does the trap handler read near the end of its main log, and what is a plausible reason?"
+back = "The calibrated additional addresses and their values (then the calibration page). Plausible reason, not stated in the source: an invalid calibrated address could fault again, and by then the important data is saved."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0096"
@@ -76,4 +76,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How is the trap log written to NvM?"
-back = "`rba_TrapLog_Proc` in `OS_0Q1_50ms_Task` writes 24 blocks step by step (max 3 errors), then clears the saved-zone log."
+back = "`rba_TrapLog_Proc` in `OS_0Q1_50ms_Task` calls `rba_TrapLog_Write_NvM`: one of 24 blocks per call, skipping to the next block after more than 3 failed requests (no error reported). Then the NvM flag returns to 'no core' and the power-on-cleared log is cleared."

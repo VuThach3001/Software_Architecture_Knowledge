@@ -85,4 +85,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How does the reference package's Platform_Types.h describe its target?"
-back = "32-bit, little endian (`CPU_TYPE_32`, `LSB_FIRST`, `LOW_BYTE_FIRST`); `uint32` = `unsigned long`; all `_least` types are 32-bit `long`. It includes a project hook `platform_types_cfg.h`, and Std_Types.h includes `Platform_AddOn_Types.h` — both beyond the standard."
+back = "32-bit, little endian (`CPU_TYPE_32`, `LSB_FIRST`, `LOW_BYTE_FIRST`); `uint32` = `unsigned long`; all `_least` types are 32-bit `long`. It includes a project hook `Platform_Types_Cfg.h`, and Std_Types.h includes `Platform_AddOn_Types.h` (a pointer-sized integer type) — both beyond the standard."

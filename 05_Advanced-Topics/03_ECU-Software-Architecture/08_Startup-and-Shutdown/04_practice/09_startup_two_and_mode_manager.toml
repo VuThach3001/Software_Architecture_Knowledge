@@ -29,7 +29,7 @@ part = 2
 prompt = "Who starts the RTE in this project?"
 options = ["An action list of the BswM rules", "`EcuM_StartupTwo` on the master", "`EcuM_Init` right before StartOS", "A process in the first init task"]
 answer = 3
-explanation = "`Rte_Start_Proc` is the sixth process of `OS_1Q1_Ini_Task`; the BswM has no RTE-start action configured."
+explanation = "`Rte_Start_Proc` is an early process of `OS_1Q1_Ini_Task`, right after `Dem_Init` and two driver processes; the BswM has no RTE-start action configured."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0068"

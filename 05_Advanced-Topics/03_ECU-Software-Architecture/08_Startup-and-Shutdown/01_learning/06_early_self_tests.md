@@ -72,7 +72,7 @@ flowchart LR
   end
   subgraph Main["rba_Main_Core0"]
     N["Trigger NBIST"]
-    CK["MPU and firewall read-back"]
+    CK["MPU and firewall config check"]
     MR["Check MBIST results"]
     NV["Flash test start-up"]
     AB["Trigger ABIST, error-path check"]
@@ -113,8 +113,10 @@ later restores them from there (comment in `rbf_SftyHw_MemTestRam`).
 ##### In `rba_Main_Core0`
 1. `rbf_SftyHw_HwLogicTest_TriggerNBIST` right after the first core barrier: starts a
    short hardware test (the source allows about 15 µs for it).
-2. After setting up the hypervisor MPU and the firewall, `rbf_SftyHw_CfgChk_…_Init`
-   functions read the configuration back and keep a reference for later checks.
+2. After setting up the hypervisor MPU and the firewall, `rbf_SftyHw_CfgChk_HypCoreMPU_Init`
+   and `…_Firewall_Init` check the configuration at once. On a mismatch they request the
+   reset `RBA_RESET_RBF_SFTYHW_CFGCHK_FAILED` (if that reaction is configured); either
+   way they mark the check as executed.
 3. After RAM init: `rbf_SftyHw_MemTestRam_Strtup` checks the offline MBIST results —
    end flags and status per memory, the self-test controller's error status, the
    memory error unit's entries for system and peripheral RAM, and generic status
@@ -134,8 +136,9 @@ later restores them from there (comment in `rbf_SftyHw_MemTestRam`).
 - `rbf_SftyHw_ErrMngtModlSw_Init`, `rbf_SftyHw_ErrHndlg_Init`: error handling becomes
   available.
 - `rbf_SftyHw_MemTestRam_TrigErrReactn`: the **deferred reaction** to anything the RAM
-  test found earlier — "startup error reaction; to be integrated in DriverInitOne".
-- `rbf_SftyHw_HwLogicTest_Init`: waits for and evaluates all BIST results.
+  test found earlier; its description calls it the start-up error reaction and says it
+  belongs in the EcuM driver init list.
+- `rbf_SftyHw_HwLogicTest_Init`: evaluates the BIST results.
 - `rbf_SftyHw_CfgChk_EcuM_Init` and `rbf_SftyHw_ErrHndlgSrv_PwrOnRst_Hdl`.
 
 > [!NOTE]
@@ -144,12 +147,19 @@ later restores them from there (comment in `rbf_SftyHw_MemTestRam`).
 > package starts tests as early as possible and judges them in the init list.
 
 ##### Reaction to a failure
-If a BIST or start-up check fails, `rbf_SftyHw_HwLogicTest_Init` activates the error pin
-as a fail-safe and triggers a reset. Its status variable lives in a RAM section that is
-"not cleared for any reset" and is cleared at every start before the tests, so the
-evaluation is fail-safe; and the reset request is cleared again to **avoid continuous
-destructive resets**. If a fault stays, the reset module's loop detection (note 05)
-ends in the bootloader.
+`rbf_SftyHw_HwLogicTest_Init` (`SftyHw/rbf_SftyHw_HwLogicTest`) works like this:
+1. It clears its error status (a power-on-cleared variable) at every start, so the
+   evaluation is fail-safe.
+2. It copies a destructive-reset request from temperature monitoring into that status
+   and then clears the request, to **avoid continuous destructive resets**.
+3. If a BIST failed, it asks the error-handling service for a power-on reset
+   (`rbf_SftyHw_ErrHndlgSrv_ReqPwrOnRst`).
+4. It releases the error pin and marks itself as executed.
+
+The execution flags live in a section commented as "not cleared for any reset". The
+cyclic `rbf_SftyHw_HwLogicTest_Proc` (10 ms) later checks that the init functions ran in
+order; if not, it activates the error pin and requests the reset
+`RBA_RESET_RBF_SFTYHW_HWLOGICTEST_INIORDER`.
 
 #### 3. Worked Example
 A RAM cell fails the offline MBIST after a power-on:
@@ -159,8 +169,8 @@ A RAM cell fails the offline MBIST after a power-on:
    end flag wrong; it stores the failure information and continues start-up.
 3. In `EcuM_AL_DriverInitOne`, once error handling is initialised,
    `rbf_SftyHw_MemTestRam_TrigErrReactn` triggers the configured reaction.
-4. The reaction (for example a reset with an error pin) happens with full diagnostics,
-   instead of a silent hang in the middle of RAM init.
+4. The configured reaction runs with error handling available, instead of a silent hang
+   in the middle of RAM init.
 
 #### 4. Elsewhere
 

@@ -73,7 +73,7 @@ definitions every module shares (7.1.18.1, SWS_BSW_00024).
 | `uint8`, `uint16`, `uint32`, `uint64` | Exact | 0 … 2^n − 1 | Everything, including APIs |
 | `sint8`, `sint16`, `sint32`, `sint64` | Exact, two's complement | −2^(n−1) … 2^(n−1) − 1 | Everything, including APIs |
 | `uint8_least` … `sint32_least` | *At least* n bits; the platform picks the fastest | At least the n-bit range | Module-internal only, e.g. loop counters |
-| `float32`, `float64` | IEEE 754 binary32 and binary64 (8.2.16, 8.2.17) | — | Libraries, application |
+| `float32`, `float64` | IEEE 754 binary32 and binary64 (8.2.16, 8.2.17) | — | Floating-point values |
 | `boolean` | Shortest native unsigned integer, usually 8 bits | `FALSE` 0, `TRUE` 1 | Flags |
 
 The `_least` types may be compiled as 32 bits on a 32-bit CPU even for `uint8_least`, which is
@@ -121,13 +121,15 @@ general BSW specification, but the integer-type section is numbered 7.1.18.2.1 t
   `CPU_TYPE_32`, `CPU_BIT_ORDER` is `LSB_FIRST`, `CPU_BYTE_ORDER` is `LOW_BYTE_FIRST`. `uint32`
   is `unsigned long`, the 64-bit types are `long long`, and every `_least` type is a 32-bit
   `long` — exactly the "fastest type" freedom the specification allows.
-- `boolean` is defined in several variants, chosen by preprocessor conditions on the compiler
-  and C standard (`_Bool` or `unsigned char`).
+- `boolean` is defined in several variants, chosen by preprocessor switches for the virtual-ECU
+  and SIL builds and for C versus C++: `_Bool`, `unsigned char` or C++ `bool`. `TRUE` and
+  `FALSE` are defined as `(1 != 0)` and `(0 != 0)`, unless a project header defined them first.
 - Two extension points exist that the standard headers do not foresee: `Platform_Types.h`
-  includes a project header `platform_types_cfg.h` (in `Conf/CUCEL_Conf`, documented as a hook to
-  redefine `TRUE`/`FALSE`), and `Std_Types.h` includes `Platform_AddOn_Types.h` from
-  `CUCEL/Platform`. Both are deviations from SWS_Platform_00002 and SWS_Std_00004 (how the
-  package documents them: to verify).
+  includes a project header `Platform_Types_Cfg.h` (on disk `Conf/CUCEL_Conf/platform_types_cfg.h`;
+  its comment says it lets a project override defaults such as `TRUE`/`FALSE`), and
+  `Std_Types.h` includes `Platform_AddOn_Types.h` from `CUCEL/Platform`, which adds a
+  pointer-sized integer type `rba_uintptr_tuo`. Both go beyond SWS_Platform_00002 and
+  SWS_Std_00004, which allow no extension of these headers.
 - The package page: planned note [CUCEL](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_CUCEL.md).
 
 #### 4. Elsewhere
