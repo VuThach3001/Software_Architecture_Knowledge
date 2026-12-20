@@ -65,11 +65,13 @@ gives the same plan as the native build (`kb-sched/test/wasm.mjs` against
 `kb build` turns the repo into a static site with [mdBook](https://rust-lang.github.io/mdBook/)
 and mdbook-katex. CI ([site.yml](../../.github/workflows/site.yml)) uploads it as the
 workflow artifact `site` (and `site-drafts` with the drafts), to download and open
-locally. From `main` it also publishes both to Cloudflare Pages: the **public** site
-`https://kb-study-notes.pages.dev`, which anyone with the address can read, and the
-draft preview `https://drafts.kb-study-notes.pages.dev`, behind the Pages project's
-"Preview access" sign-in. CI builds the public site with `KB_DRAFTS_URL` set to the
-preview, so a draft note is linked there from its topic page and the home page.
+locally. From `main` it also publishes both to Cloudflare Pages, as **public** sites
+that anyone with the address can read: `https://kb-study-notes.pages.dev` and the
+draft preview `https://drafts.kb-study-notes.pages.dev`. The draft preview is a
+preview deployment, so it is public only while the Pages project's "Preview access"
+(Settings > General) is off; with it on, it asks for a Cloudflare sign-in. CI builds
+the main site with `KB_DRAFTS_URL` set to the preview, so a draft note is linked there
+from its topic page and the home page.
 
 1. The Pages project `kb-study-notes` exists (`npx wrangler pages project create
    kb-study-notes --production-branch main`; a first run on `main` creates it too).
