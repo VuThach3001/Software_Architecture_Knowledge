@@ -108,7 +108,7 @@ recorded build it ran for 4 min 10 s, the longest action of the `rtegen` stage:
 
 Loading the model dominates. The extract and the values are cheap once the model is in
 memory, which is why the merged-element and proxy lists it writes to the log folder
-(`RteConfgen_MergedElements.txt`, `RteConfgen_ProxyURIList.txt`) are the first place to
+(`NeoRteCfgGen_MergedElements.txt`, `NeoRteCfgGen_ProxyURIList.txt`) are the first place to
 look when it gets slower.
 
 ##### What comes out

@@ -72,7 +72,7 @@ flowchart TD
 | AUTOSAR abbreviation | dozens | `NvM`, `MemIf`, `BswM`, `Adc`, `CanTp` | Standard module; prefix equals abbreviation |
 | `<Ma>_<vi>_<ai>` | 1 seen | `Wdg_<vi>_CoreSys` in `Mcal/Wdg` | Vendor ID and API infix: the MCAL watchdog driver is named this way, as AUTOSAR allows for drivers that may exist in several implementations (reason to verify) |
 | `neo_` | about 150 module folders, about 5,500 files | `neo_MemLib`, `neo_BswSrv`, `neo_OsArSchedExtn`, `neo_BswM_ConfigTools` | The supplier's own BSW modules: extensions, adapters, platform services, generators |
-| `neof_` | 31 module folders, all in `NeoSftyHw` | `neof_SftyHw_ExtWdg`, `neof_SftyHw_MemTestRam` | Hardware-safety functions (prefix meaning to verify) |
+| `neof_` | 31 module folders, all in `NeoSftyHw` | `neof_NeoSftyHw_ExtWdg`, `neof_NeoSftyHw_MemTestRam` | Hardware-safety functions (prefix meaning to verify) |
 | `neom_` | 1 | `NeoBswLib/neom_RstExtn` | A reset extension (prefix meaning to verify) |
 
 The vendor prefix behaves like an AUTOSAR module abbreviation: `neo_MemLib` names its
@@ -125,7 +125,7 @@ Decode four names you meet in one search result:
    `NeoConf/Mem/neo_MemLib`.
 2. `Mcal/Wdg/Wdg_<vi>_CoreSys_Prv.h` — MCAL watchdog driver with vendor ID and infix
    `CoreSys`, private header.
-3. `NeoSftyHw/neof_SftyHw_MemTestRam` — a safety-hardware function module testing RAM.
+3. `NeoSftyHw/neof_NeoSftyHw_MemTestRam` — a safety-hardware function module testing RAM.
 4. `NeoAirMod/__NeoAirMon/neoairmon.h` — container folder of module `NeoAirMon` in package `NeoAirMod`, its
    aggregate header.
 

@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "1, 4.4, 4.5.3, 4.6.1, 4.6.3, 4.7, 7.9.2, 7.9.30, 7.11, 8.4" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsScalabilityClass, OsStatus] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [NEO_NUM_TASKS, OS_NUM_EVENTS, OS_NUM_SPINLOCKS, NEO_NUM_RESOURCES] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_TASKS, OS_NUM_EVENTS, OS_NUM_SPINLOCKS, OS_NUM_RESOURCES] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c", symbols: [Os_const_tasks, Os_const_resources] }
 status: draft
 ---
@@ -103,8 +103,8 @@ extended error checking (SWS_Os_00327).
 - The OS values in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` select scalability class `SC3` with status
   `EXTENDED`: memory protection and OS-Applications, but no timing protection.
 - The generated `_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h` freezes the counts as macros, for
-  example `NEO_NUM_TASKS` 97, `NEO_NUM_RESOURCES` 12, `OS_NUM_EVENTS` 0, `OS_NUM_SPINLOCKS` 0 and
-  `NEO_NUM_CORES` 6. The two internal resources do not appear among these 12.
+  example `OS_NUM_TASKS` 97, `OS_NUM_RESOURCES` 12, `OS_NUM_EVENTS` 0, `OS_NUM_SPINLOCKS` 0 and
+  `OS_NUM_CORES` 6. The two internal resources do not appear among these 12.
 - The generated `_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c` holds the task and resource
   tables as constant arrays (`Os_const_tasks`, `Os_const_resources`) whose sizes are the macros
   above: nothing is built at run time.

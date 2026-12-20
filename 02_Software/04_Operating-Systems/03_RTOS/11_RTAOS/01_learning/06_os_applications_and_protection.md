@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsTrusted, OsTrustedApplicationWithProtection, OsProtectionHook] }
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [Os_Cbk_CheckMemoryAccess] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [NEO_NUM_TRUSTED_FUNCTIONS] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_TRUSTED_FUNCTIONS] }
 status: draft
 ---
 
@@ -128,7 +128,7 @@ SC2, SC3 and SC4 (00542).
 | The 6 QM ones have `OsTrustedApplicationWithProtection = true`, the 6 safety ones `false` | same file |
 | Class SC3: memory protection, no timing protection | `OsOS` (note 01) |
 | `OsProtectionHook = false`, so by SWS_Os_00107 a protection error shuts the OS down (what RTA-OS does exactly is to verify) | `OsHooks` in the same file |
-| 13 trusted functions: one MPU-context wrapper per OS-Application plus one IOC receiver callback. The project values declare none; they come from the extended export the generator reads | `NEO_NUM_TRUSTED_FUNCTIONS` in `Os_Cfg.h` |
+| 13 trusted functions: one MPU-context wrapper per OS-Application plus one IOC receiver callback. The project values declare none; they come from the extended export the generator reads | `OS_NUM_TRUSTED_FUNCTIONS` in `Os_Cfg.h` |
 | The shell supplies the vendor callback `Os_Cbk_CheckMemoryAccess`; it grants read, write and execute access for every query | `NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` |
 
 So the design fences QM code away from safety data while keeping all code privileged. Which

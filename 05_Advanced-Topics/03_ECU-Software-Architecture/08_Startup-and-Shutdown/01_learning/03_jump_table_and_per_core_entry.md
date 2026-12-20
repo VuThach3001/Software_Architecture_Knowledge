@@ -127,7 +127,7 @@ self-test, the firewall and its check, the RAM self-test result check and the fl
 self-test (note 06), first inits of the calibration-support modules `neo_Etks` and `neo_Dme`,
 the alarm timer init, a second hardware self-test trigger and an error-path check, and
 the early RAM part of a calibration bypass module. Only two calls in the entry functions
-go through the MPU context wrapper of `NeoSftyHw` (`…_neof_SftyHw_MpuCntxtWrpr_Wrapped`), which
+go through the MPU context wrapper of `NeoSftyHw` (`…_neof_NeoSftyHw_MpuCntxtWrpr_Wrapped`), which
 runs the call in the right protection context: `neo_Eec_CoreX_Init` on every core and
 the bypass module's RAM init on core 0.
 

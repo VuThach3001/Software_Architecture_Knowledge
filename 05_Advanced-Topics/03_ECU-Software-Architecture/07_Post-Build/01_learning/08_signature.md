@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_CryptoServiceManager, section: "8.3.6" }
     - { release: R19-11, document: SWS_CRCLibrary, section: "7.2.3" }
   code:
-    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_BootCtrl/neobootctrl/hexgen" }
+    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_NeoBootCtrl/neobootctrl/hexgen" }
     - { package: NeoCB, path: "NeoCB/FlashConfig" }
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/DamSev" }
@@ -89,8 +89,8 @@ and the workspace holds no key or certificate files for the image. What the buil
 **reserve room** and **configure the verifier**.
 
 ##### Reserved room: the boot epilogue
-The boot-control package generates a small hex piece, `neo_BootCtrl_Epilogue.hex`, with
-a generator class in `NeoBootCtrl/neo_BootCtrl/neobootctrl/hexgen`. In own words, its
+The boot-control package generates a small hex piece, `neo_NeoBootCtrl_Epilogue.hex`, with
+a generator class in `NeoBootCtrl/neo_NeoBootCtrl/neobootctrl/hexgen`. In own words, its
 1,312 bytes hold, in order: a reserved word, a component identifier, the signature length
 (256), the certificate length (1,024), a 256-byte **signature field**, a 1,024-byte
 **certificate field**, a check value and a CRC-32 over the epilogue (8 + 8 + 4 + 4 + 256 +

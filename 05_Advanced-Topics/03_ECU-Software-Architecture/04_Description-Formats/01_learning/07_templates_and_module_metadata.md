@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoBSMM, path: "NeoBSMM/BswM" }
     - { package: NeoCanStack, path: "NeoCanStack/CanIf" }
-    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_BootCtrl" }
+    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_NeoBootCtrl" }
     - { package: logs, path: "_neolog/bsw" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data" }
 status: reviewed

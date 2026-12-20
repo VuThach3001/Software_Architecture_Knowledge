@@ -95,7 +95,7 @@ OS specification itself expects BSW modules not to call the IOC directly (SWS_OS
 **Reentrancy.** The guide names three levels (2.2.6): *multi-core reentrant* — any concurrency,
 by locks or by having no shared state; *single-core reentrant* — safe under preemption on one
 core only; *non-reentrant*. Cross-core exclusive areas are *protected spinlocks*: an exclusive
-area whose implementation mechanism is `NEO_SPINLOCK`, handled by the BSW scheduler (2.2.4).
+area whose implementation mechanism is `OS_SPINLOCK`, handled by the BSW scheduler (2.2.4).
 
 > [!WARNING]
 > Two spinlocks taken in opposite order on two cores deadlock. The OS forbids nesting unless a
@@ -133,7 +133,7 @@ whole stacks per partition and fewer IOC copies (3.2.9).
   `EcucPartitionBswModuleExecution`, yet BSW main functions run on all six cores (to verify how
   the tools use the flag).
 - **Locks without OS spinlocks.** The RTE values in `NeoConf/__CONFIG` give 6 exclusive areas
-  `NEO_RESOURCE` and 2 `NONE`, none `NEO_SPINLOCK`. Of 74 integrator headers `*_Cfg_SchM.h` under
+  `OS_RESOURCE` and 2 `NONE`, none `OS_SPINLOCK`. Of 74 integrator headers `*_Cfg_SchM.h` under
   `NeoConf`, 38 map `SchM_Enter_<Module>` to the common lock of `NeoBswLib/neo_BswSrv` (8 of them also
   use core-local interrupt suspension), 10 to per-object non-nesting locks and 6 only to
   core-local interrupt suspension; the other 20 call none of these library functions. The
@@ -142,7 +142,7 @@ whole stacks per partition and fewer IOC copies (3.2.9).
 - **No `_LOCAL` keywords.** None of the 269 memory-mapping headers in
   `_neogen/neobuild/filegroup/includes/armemmap` uses the suffix. 43 of them offer sections named after
   the safety OS-Applications (`BSW_NEOAPP_0_C_1_…`): 25 safety-hardware modules
-  (`neof_SftyHw_…`), 8 libraries such as `Crc` and `E2E`, and 10 others such as EcuM and the
+  (`neof_NeoSftyHw_…`), 8 libraries such as `Crc` and `E2E`, and 10 others such as EcuM and the
   RTE. `neo_Mpu_MemMap.h` has one code section per core.
 
 Deeper: [OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md),

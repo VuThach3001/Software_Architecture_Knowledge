@@ -62,7 +62,7 @@ the **scheduling extension**, `NeoOs/neo_OsArSchedExtn`.
 
 ##### Step 1: text to ECUC values
 A converter reads the schedule file and writes
-`_neofwd/…_tischedToEcucvalues_fwd.arxml`: 100 task call lists with 5,959 entries
+`_neofwd/…_neoschedToEcucvalues_fwd.arxml`: 100 task call lists with 5,959 entries
 (5,403 processes and 556 RTE events, each event with an instance parameter), 100
 end-hook lists with 21 entries, 100 start-hook lists (all empty), 96 ISRs with 106 ISR
 entities and the 8 BSW module instances. It runs in about five seconds and logs to `_neolog/NeoSchedToAutosar_Converter/`. The output is a
@@ -87,7 +87,7 @@ other modules' actions, ordered by data dependencies (`_neolog/neofw/project.log
 | Action | Kind | Result |
 |--------|------|--------|
 | Prepare | forwarder | collects values from OS, RTE and the forward file |
-| OsConfigCheck, TISchedCheck | validator | check tasks, events and ISRs of the schedule file against the OS values |
+| OsConfigCheck, NeoSchedCheck | validator | check tasks, events and ISRs of the schedule file against the OS values |
 | OsConfigExport, EcucExport, RteConfigExport (each for AUTOSAR 4.5, 4.6 and 4.7) | exporter | the three export files |
 | Generate | generator | C sources, report |
 | Trigger_Generate / Trigger_Forward | generator / forwarder | trigger-source files for event-driven tasks |
@@ -106,7 +106,7 @@ In `_neoout` the main files are:
 | `…_OsOverallConf.xml` | 1.1 MB | read as schedule input by the RTE configuration step, the data, A2L and `coreproc` steps |
 | `…_Component_SWCD.arxml`, `…_Composition_SWCD.arxml` | 5.7 / 1.0 MB | RTE: a generated component per process group |
 | `…_Cfg.c/.h`, `…_Isr_Cfg.c`, `…_RasterCnt_Cfg.c/.h` | small | compiled into the image |
-| `…_Report.html`, `…_TISched_Reduced.txt` | 730 / 264 KB | people (note 15) |
+| `…_Report.html`, `…_NeoSched_Reduced.txt` | 730 / 264 KB | people (note 15) |
 
 The OS export is the one the kernel is built from, not the hand-written OS values. It
 adds `OsTaskPeriod` (SWS_OS 10.2.31: information for the RTE, e.g. 0.001 s for 1 ms

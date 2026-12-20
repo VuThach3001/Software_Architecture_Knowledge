@@ -63,7 +63,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How does the reference package implement BSW exclusive areas across cores?"
-back = "Not with OS spinlocks: no exclusive area uses NEO_SPINLOCK. The integrator headers *_Cfg_SchM.h map SchM_Enter_<Module> mostly to locks of the neo_BswSrv library (a common lock, per-object non-nesting locks) or to core-local interrupt suspension."
+back = "Not with OS spinlocks: no exclusive area uses OS_SPINLOCK. The integrator headers *_Cfg_SchM.h map SchM_Enter_<Module> mostly to locks of the neo_BswSrv library (a common lock, per-object non-nesting locks) or to core-local interrupt suspension."
 
 [[item]]
 id = "ar-timing-and-multicore-q-0026"

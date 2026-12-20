@@ -134,7 +134,7 @@ generated banner that recommends always using the generator for production code.
 > configuration and rebuild.
 
 ##### Quick checks in `Os_Cfg.h`
-The `NEO_NUM_*` macros are a cheap way to confirm the configuration:
+The `OS_NUM_*` macros are a cheap way to confirm the configuration:
 97 tasks, 55 ISRs (category 2 only), 12 resources (standard only), 6 counters,
 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks,
 13 trusted functions. Each counter also gets `OSTICKDURATION_<Counter>` and

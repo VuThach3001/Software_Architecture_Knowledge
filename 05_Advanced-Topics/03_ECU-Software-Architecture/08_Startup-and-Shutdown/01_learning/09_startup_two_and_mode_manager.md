@@ -80,7 +80,7 @@ generator's, and the BSW main functions are mapped as processes into OS tasks (n
 ##### Where the RTE starts
 `Rte_Start` is called by `Rte_Start_Proc` (in `NeoConf/SWAdp/swadp.c`), an early process of
 the first init task `NeoTask_C1_Q1_Ini`, right after `Dem_Init` and two driver processes
-(`_neoout/neo_OsArSchedExtn_TISched_Reduced.txt`). So the RTE is started by the task
+(`_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`). So the RTE is started by the task
 configuration, not by a BswM action. It is stopped by system control when the ECU
 prepares to shut down (note 11).
 
