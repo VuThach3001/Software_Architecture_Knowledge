@@ -36,8 +36,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | Diagnostic data description | `01_learning/07_diagnostic_data_description.md` | planned |
 
 ## In the Reference Package
-- `ComDia` (Dcm core, dispatch, UDS handlers `DcmDspUDS_*`, OBD handlers `DcmDspOBD_Mode*`), `ComEOL` (end-of-line and service routines).
-- Package pages: [ComDia](../../18_Package-Atlas/11_Communication-Stack/), [ComEOL](../../18_Package-Atlas/11_Communication-Stack/)
+- `NeoComDia` (Dcm core, dispatch, UDS handlers `DcmDspUDS_*`, OBD handlers `DcmDspOBD_Mode*`), `NeoComEOL` (end-of-line and service routines).
+- Package pages: [NeoComDia](../../18_Package-Atlas/11_Communication-Stack/), [NeoComEOL](../../18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

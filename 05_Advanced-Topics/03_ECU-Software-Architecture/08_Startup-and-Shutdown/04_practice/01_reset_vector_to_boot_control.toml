@@ -19,14 +19,14 @@ part = 2
 prompt = "Boot control starts the next block by a memory-layout block id and a function id. Which function id does the application's info table use for the jump table?"
 options = ["`0x50`", "`0xA5`", "`0x0B`", "`0x01`"]
 answer = 2
-explanation = "The info table entry with tag 0xB points to `rba_Main_JumpTable_cau32`; 0x50 is the block id of the bootloader block."
+explanation = "The info table entry with tag 0xB points to `neo_Main_JumpTable_cau32`; 0x50 is the block id of the bootloader block."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0003"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Why does every `rba_Main_Core<n>` clear its core's TCM-A early in start-up?"
+prompt = "Why does every `neo_Main_Core<n>` clear its core's TCM-A early in start-up?"
 options = ["The OS needs zeroed stacks only", "The linker forgets to place .bss there", "The debugger requires it", "Boot control leaves that RAM non-zero after each reset"]
 answer = 3
 explanation = "The boot control report says it clears, writes and leaves those TCMs non-zero; the application clears them to avoid stale data and ECC gaps."
@@ -61,15 +61,15 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Chain of stages from reset to the application in the reference package"
-back = "Device boot ROM → boot header → BootCtrl (clocks, cores, system chip) → customer bootloader block (id 80) → application info table entry 0xB → jump table → `rba_Main_Core<n>` → `EcuM_Init`."
+back = "Device boot ROM → boot header → NeoBootCtrl (clocks, cores, system chip) → customer bootloader block (id 80) → application info table entry 0xB → jump table → `neo_Main_Core<n>` → `EcuM_Init`."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0007"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "What happens if `EcuM_Init` returns in `rba_Main_Core<n>`?"
-back = "The OS has returned, which must never happen: the entry function requests a reset with reason `RBA_MAIN_OS_RETURN_E`."
+prompt = "What happens if `EcuM_Init` returns in `neo_Main_Core<n>`?"
+back = "The OS has returned, which must never happen: the entry function requests a reset with reason `NEO_MAIN_OS_RETURN_E`."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0008"

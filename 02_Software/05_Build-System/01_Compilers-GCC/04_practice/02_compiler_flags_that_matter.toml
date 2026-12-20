@@ -72,7 +72,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "How the reference package passes flags to its compiler"
-back = "Generic keys per compile group (project C, OS C, assembly) in `_gen/swb/filegroup/compiler/opt/*.opt`; a compiler-abstraction tool builds the real command; extra flags are checked against an authorisation list in `TOOLCONF/ToolConfig/CompileGroups`."
+back = "Generic keys per compile group (project C, OS C, assembly) in `_neogen/neobuild/filegroup/compiler/opt/*.opt`; a compiler-abstraction tool builds the real command; extra flags are checked against an authorisation list in `NeoTOOLCONF/ToolConfig/CompileGroups`."
 
 [[item]]
 id = "compilers-gcc-q-0017"

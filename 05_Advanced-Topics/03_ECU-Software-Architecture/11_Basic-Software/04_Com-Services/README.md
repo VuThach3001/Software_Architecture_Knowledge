@@ -41,8 +41,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 08 | Communication coordinator | `01_learning/08_communication_coordinator.md` | planned |
 
 ## In the Reference Package
-- `ComServices` (Com, ComM, PduR, Nm, LdCom, IpduM), `ComVeh` (interface layer, signal layer, network matrix), `ComCo` (network-management application adapters).
-- Package pages: [ComServices](../../18_Package-Atlas/11_Communication-Stack/), [ComVeh](../../18_Package-Atlas/11_Communication-Stack/), [ComCo](../../18_Package-Atlas/11_Communication-Stack/)
+- `NeoComServices` (Com, ComM, PduR, Nm, LdCom, IpduM), `NeoComVeh` (interface layer, signal layer, network matrix), `NeoComCo` (network-management application adapters).
+- Package pages: [NeoComServices](../../18_Package-Atlas/11_Communication-Stack/), [NeoComVeh](../../18_Package-Atlas/11_Communication-Stack/), [NeoComCo](../../18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

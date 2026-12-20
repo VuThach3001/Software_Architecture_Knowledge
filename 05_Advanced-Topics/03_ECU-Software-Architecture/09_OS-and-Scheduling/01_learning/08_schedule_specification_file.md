@@ -2,14 +2,14 @@
 id: ecu-os-and-scheduling-n-08-schedule-specification-file
 title: "The schedule specification file"
 kind: concept
-packages: [Conf, EbOs]
+packages: [NeoConf, NeoOs]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.6, 8.5.1" }
     - { release: R19-11, document: SWS_OS, section: "7.1, 10.2.31" }
   code:
-    - { package: Conf, path: "Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched" }
-    - { package: EbOs, path: "EbOs/rba_OsArSchedExtn" }
+    - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
+    - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn" }
 status: reviewed
 ---
 
@@ -51,7 +51,7 @@ flowchart TB
 
 In a pure AUTOSAR flow the RTE configuration maps each runnable's event to a task and a
 position (SWS_RTE 4.2.2.6, 8.5.1). The reference package keeps that order in a **text
-file** instead, one per project: `Conf/OS_Shell/rba_osarschedextn_schedcfg.tisched`.
+file** instead, one per project: `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched`.
 It names every task and ISR and lists, in run order, what each one calls. Tools of the
 scheduling extension turn it into AUTOSAR configuration (note 09). Only the timing
 skeleton — which tasks exist, priorities, schedule tables — stays in the OS values
@@ -103,15 +103,15 @@ link component.
 ##### Big and small tasks
 | Task | Processes | Events |
 |------|-----------|--------|
-| `OS_1Q1_2ms_Task` | 29 | 3 |
-| `OS_1Q1_1ms_Task` | 93 | 7 |
-| `OS_SyncS0_Task` | 249 | 22 |
-| `OS_0Q1_100ms_Task` | 713 | 6 |
-| `OS_2Q1_10ms_Task` | 824 | 57 |
+| `NeoTask_C1_Q1_2ms` | 29 | 3 |
+| `NeoTask_C1_Q1_1ms` | 93 | 7 |
+| `NeoTask_SyncS0` | 249 | 22 |
+| `NeoTask_C0_Q1_100ms` | 713 | 6 |
+| `NeoTask_C2_Q1_10ms` | 824 | 57 |
 
 The file also contains task blocks that the OS does not configure (a calibration
 wake-up background task and two CAN ISR blocks). They are carried into the reduced
-schedule listing in `_out` and go no further: no OS or RTE export, no task body and no
+schedule listing in `_neoout` and go no further: no OS or RTE export, no task body and no
 line in the converter or generator log mentions them. Conversely, the file has no priorities, periods or cores — those
 belong to the OS values.
 
@@ -124,7 +124,7 @@ belong to the OS values.
 A self-written miniature in the same style (names invented, end hook folded onto one line):
 
 ```text
-Task OS_1Q1_5ms_Task
+Task NeoTask_C1_Q1_5ms
 {
     TaskBody
     {

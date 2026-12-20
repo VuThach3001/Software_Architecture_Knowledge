@@ -8,10 +8,10 @@ sources:
     - { release: R19-11, document: SWS_MemoryMapping, section: "7.2.1.3" }
     - { release: R19-11, document: SWS_CompilerAbstraction, section: "7.1" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-    - { package: logs, path: "_log/swb/module/build/build_cmds.log" }
-    - { package: logs, path: "_log/swb/filegroup/compiler/groups/_prj_c_compilegroup.log" }
-    - { package: logs, path: "_log/swb/parameter.log" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
+    - { package: logs, path: "_neolog/neobuild/module/build/build_cmds.log" }
+    - { package: logs, path: "_neolog/neobuild/filegroup/compiler/groups/_prj_c_compilegroup.log" }
+    - { package: logs, path: "_neolog/neobuild/parameter.log" }
 status: reviewed
 ---
 
@@ -57,8 +57,8 @@ lens; the target options are in [note 01](01_compiler_suite_and_target_options.m
 Every C file is compiled with the same command, 88 words long — 70 flags plus the driver,
 ten include-folder words (`-I-` and nine folders) and seven words for paths (source,
 object, dependency file, object folder and the path mapping of `-remap_dwarf_path`). It is written once per compile group into
-`_gen/swb/filegroup/compiler/mak/<group>_tool_cmd.mak` and every call is logged in
-`_log/swb/module/build/build_cmds.log`. Sorted:
+`_neogen/neobuild/filegroup/compiler/mak/<group>_tool_cmd.mak` and every call is logged in
+`_neolog/neobuild/module/build/build_cmds.log`. Sorted:
 
 ```mermaid
 pie showData
@@ -124,7 +124,7 @@ Green Hills build manual and its supplement in the compiler's `manuals` folder.
 
 ##### Project flags
 Only five words come from the project's build parameters (`COMPILER_ADD_FLAGS` in
-`_log/swb/parameter.log`): four `-D` macros that redirect a few legacy header names to
+`_neolog/neobuild/parameter.log`): four `-D` macros that redirect a few legacy header names to
 `system.h` and `dsm.h`, and `-fNaN_cmp_unordered` (C comparisons with a NaN operand
 handled as unordered, at some cost in speed; off by default), which the fixed profile also
 contains, so it appears twice. Everything else is the tooling's fixed profile

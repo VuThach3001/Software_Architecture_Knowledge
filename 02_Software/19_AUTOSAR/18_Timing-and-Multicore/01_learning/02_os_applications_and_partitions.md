@@ -2,15 +2,15 @@
 id: ar-timing-and-multicore-n-02-os-applications-and-partitions
 title: OS applications and partitions
 kind: concept
-packages: [EbOs, Conf, Rte]
+packages: [NeoOs, NeoConf, Rte]
 sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.6.1, 7.6.2, 7.7.5, 7.9.1, 7.9.2, 7.9.3, 7.9.11, 7.9.22, 7.7.2, 7.9.25, 7.9.27, 7.9.28, 7.9.29, 7.9.30, 7.10.1, 7.10.2, 7.10.3, 8.4.4, 8.5.4.1, 10.2.9" }
     - { release: R19-11, document: EXP_BSWDistributionGuide, section: "3.2.2" }
   code:
-    - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, EcucPartition, OsNumberOfCores, OsScalabilityClass] }
-    - { package: EbOs, path: "EbOs/rba_OsArSchedExtn/rba_OsArSchedExtn_PostProcess.pl", symbols: [GetSpinlock.c] }
-    - { package: Rte, path: "_gen/swb/module/rtegen/iocNeeds.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, EcucPartition, OsNumberOfCores, OsScalabilityClass] }
+    - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl", symbols: [GetSpinlock.c] }
+    - { package: Rte, path: "_neogen/neobuild/module/rtegen/iocNeeds.arxml" }
 status: draft
 ---
 
@@ -116,14 +116,14 @@ Its normal client is the RTE; inside one OS-Application the RTE alone is cheaper
 
 #### 2. In the Reference Package
 
-| Item | Value in `Conf/EbOs/Os/Os_EcucValues.arxml` |
+| Item | Value in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
 |---|---|
 | Cores, class | `OsNumberOfCores` 6, `OsScalabilityClass` SC3 |
 | OS-Applications | 12, two per core (one QM, one safety), all `OsTrusted`; the 6 QM ones set `OsTrustedApplicationWithProtection` |
 | Partitions | 12 `EcucPartition`, all `PartitionCanBeRestarted` false; no `OsRestartTask` |
 | Counters, alarm, tables | 4 counters; the one alarm uses `AlarmTimer`, the three schedule tables `SystemTimer` — each owned by the same OS-Application as its user |
 | Spinlocks | no `OsSpinlock` container; the OS post-process script deletes the generated `GetSpinlock.c` |
-| IOC | no `OsIoc` values; the RTE generator's `_gen/swb/module/rtegen/iocNeeds.arxml` requests 31 IOC communications, all last-is-best (unqueued); 12 of them carry a measurement reference |
+| IOC | no `OsIoc` values; the RTE generator's `_neogen/neobuild/module/rtegen/iocNeeds.arxml` requests 31 IOC communications, all last-is-best (unqueued); 12 of them carry a measurement reference |
 
 The layout per core, the access lists and the trusted functions are in
 [OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md);
@@ -132,7 +132,7 @@ how the cores start before `StartOS` is in
 
 #### 3. Worked Example
 The three schedule tables of the reference package belong to the QM application of core 1, yet
-the drive table `OS_Drv_Timetable` alone activates 23 different tasks on all six cores (58
+the drive table `NeoTable_Drv` alone activates 23 different tasks on all six cores (58
 activations over its 12 expiry points). Is that legal? Check the rules one by one:
 
 1. Counter: the tables are driven by `SystemTimer`, owned by the same OS-Application, so the

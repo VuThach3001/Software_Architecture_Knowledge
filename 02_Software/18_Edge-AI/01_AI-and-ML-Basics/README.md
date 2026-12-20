@@ -29,8 +29,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | ML inference library on an ECU | `01_learning/01_ml_inference_library_on_an_ecu.md` | planned |
 
 ## In the Reference Package
-- `MLLib` machine-learning library.
-- Package pages: [MLLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/)
+- `NeoMLLib` machine-learning library.
+- Package pages: [NeoMLLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

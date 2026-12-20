@@ -32,8 +32,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 06 | Fuel devices | `01_learning/06_fuel_devices.md` | planned |
 
 ## In the Reference Package
-- `InjSys`, `InjSet`, `InjCor`, `InjHyd`, `FlSply`, `FlDev`.
-- Package pages: [InjSys](../../18_Package-Atlas/06_Fuel-System/), [InjSet](../../18_Package-Atlas/06_Fuel-System/), [InjCor](../../18_Package-Atlas/06_Fuel-System/), [InjHyd](../../18_Package-Atlas/06_Fuel-System/), [FlSply](../../18_Package-Atlas/06_Fuel-System/), [FlDev](../../18_Package-Atlas/08_Device-Encapsulation/)
+- `NeoInjSys`, `NeoInjSet`, `NeoInjCor`, `NeoInjHyd`, `NeoFlSply`, `NeoFlDev`.
+- Package pages: [NeoInjSys](../../18_Package-Atlas/06_Fuel-System/), [NeoInjSet](../../18_Package-Atlas/06_Fuel-System/), [NeoInjCor](../../18_Package-Atlas/06_Fuel-System/), [NeoInjHyd](../../18_Package-Atlas/06_Fuel-System/), [NeoFlSply](../../18_Package-Atlas/06_Fuel-System/), [NeoFlDev](../../18_Package-Atlas/08_Device-Encapsulation/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

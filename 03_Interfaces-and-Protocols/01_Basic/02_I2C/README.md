@@ -29,7 +29,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | I2C basics and driver pointer | `01_learning/01_i2c_basics_and_driver_pointer.md` | planned |
 
 ## In the Reference Package
-- An I2C driver is among the MCAL extensions (`rba_I2C` in `Mcal`).
+- An I2C driver is among the MCAL extensions (`neo_I2C` in `Mcal`).
 - Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/)
 
 ## Practice

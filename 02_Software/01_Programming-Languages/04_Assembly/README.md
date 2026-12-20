@@ -35,9 +35,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - Assembler sources (`.s`) are assembled in the compile stage; the reset vector is placed at the start of flash by the linker file.
-- Per-core entry functions in `BswLib/rba_Main` are the first C code after reset.
+- Per-core entry functions in `NeoBswLib/neo_Main` are the first C code after reset.
 - The build exports a disassembly for timing analysis.
-- Package pages: [BswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [EbOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- Package pages: [NeoBswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

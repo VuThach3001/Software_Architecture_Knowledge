@@ -6,19 +6,19 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which build action writes the 269 BSW module MemMap headers?"
-options = ["`rtegen.conf.rteconfgen`", "`rtegen.codegen.armemmap`", "`rtegen.codegen.rtegen`", "`build.config.header_default`"]
+options = ["`rtegen.conf.neortecfggen`", "`rtegen.codegen.armemmap`", "`rtegen.codegen.rtegen`", "`build.config.header_default`"]
 answer = 1
-explanation = "`armemmap` runs its templates (profiles from `CUCEL/MemMap` plus platform and customer pragma configurations) over the BSW module descriptions; `rteconfgen` writes the 1,072 component headers."
+explanation = "`armemmap` runs its templates (profiles from `NeoCel/MemMap` plus platform and customer pragma configurations) over the BSW module descriptions; `neortecfggen` writes the 1,072 component headers."
 
 [[item]]
 id = "ecu-code-generation-q-0018"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What does a generated component MemMap header in `includes/rteconfgen` do with the component's code keyword?"
+prompt = "What does a generated component MemMap header in `includes/neortecfggen` do with the component's code keyword?"
 options = ["Emits a Green Hills section pragma for the code", "Renames it by OS-Application for a central header", "Maps it to a fixed `.text.app` output section", "Leaves it undefined for the linker file to decide"]
 answer = 1
-explanation = "The keyword becomes `RTECONFGEN_START_SEC_OsApp_…_CODE` and `RTEConfGen_MemMap.h` handles it; its branches are empty in this project."
+explanation = "The keyword becomes `NEORTECFGGEN_START_SEC_NeoApp_…_CODE` and `NeoRteCfgGen_MemMap.h` handles it; its branches are empty in this project."
 
 [[item]]
 id = "ecu-code-generation-q-0019"
@@ -54,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Include path order of the project compile group"
-back = "project · corecfg · rtegen · data · mcop · corepost · armemmap · rteconfgen · swtrace."
+back = "project · corecfg · rtegen · data · neomsgcp · corepost · armemmap · neortecfggen · swtrace."
 
 [[item]]
 id = "ecu-code-generation-q-0023"
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where do the compiler pragmas of the BSW MemMap headers come from?"
-back = "From 14 templates collected in `_gen/swb/module/rtegen/iceara2ltemplates`: six from `CUCEL/MemMap` (generic template, utilities, pragma profiles per device family), plus platform and customer pragma configurations (Green Hills and HighTec) and an updater template set."
+back = "From 14 templates collected in `_neogen/neobuild/module/rtegen/neoara2ltemplates`: six from `NeoCel/MemMap` (generic template, utilities, pragma profiles per device family), plus platform and customer pragma configurations (Green Hills and HighTec) and an updater template set."
 
 [[item]]
 id = "ecu-code-generation-q-0024"
@@ -72,7 +72,7 @@ part = 2
 prompt = "Why do the component MemMap headers carry the OS-Application in the keyword although the central header places nothing yet?"
 model_answer = """
 The keyword records, per component, which OS-Applications (partitions) run its code. With all branches
-of RTEConfGen_MemMap.h empty, the code goes to the default section today; but if code had to be separated
+of NeoRteCfgGen_MemMap.h empty, the code goes to the default section today; but if code had to be separated
 by partition (memory protection, per-core placement), only the one central header would need pragmas,
 and the 1,072 generated headers could stay as they are.
 """

@@ -35,8 +35,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 02 | Power stages and external drivers | `01_learning/02_power_stages_and_external_drivers.md` | planned |
 
 ## In the Reference Package
-- Actuator devices are in device encapsulation; power stages are driven by external IO chips (`IoExtDev`) and complex drivers such as `InjVlv`.
-- Package pages: [IoExtDev](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/), [InjVlv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/), [DELib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/)
+- Actuator devices are in device encapsulation; power stages are driven by external IO chips (`NeoIoExtDev`) and complex drivers such as `NeoInjVlv`.
+- Package pages: [NeoIoExtDev](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/), [NeoInjVlv](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/), [NeoDELib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

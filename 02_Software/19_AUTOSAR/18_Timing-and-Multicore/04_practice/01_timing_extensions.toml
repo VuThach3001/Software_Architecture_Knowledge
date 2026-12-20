@@ -76,7 +76,7 @@ prompt = "Which kind of timing constraint do the reference package's `*_EOC.arxm
 options = ["Latency constraints on event chains", "Only execution-order constraints", "Periodic event triggering per task", "Execution-time budgets per runnable"]
 answer = 1
 explanation = "All 495 constraints in the 137 EOC files are execution-order constraints; no other constraint type appears in the package's ARXML."
-source = { code = "CanStack/CanIf/CanIf_EOC.arxml" }
+source = { code = "NeoCanStack/CanIf/CanIf_EOC.arxml" }
 
 [[item]]
 id = "ar-timing-and-multicore-q-0009"

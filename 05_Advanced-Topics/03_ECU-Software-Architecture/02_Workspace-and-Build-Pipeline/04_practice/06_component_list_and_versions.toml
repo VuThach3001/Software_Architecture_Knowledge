@@ -5,7 +5,7 @@ id = "ecu-workspace-and-build-pipeline-q-0043"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "In an entry `FC : MyFunction / 2.4.0;1` of the component list, what is `;1`?"
+prompt = "In an entry `NeoFC : MyFunction / 2.4.0;1` of the component list, what is `;1`?"
 options = ["A revision of version 2.4.0", "The number of files in the sub-component", "The level in the tree", "The core the function runs on"]
 answer = 0
 explanation = "Identifiers have the form `<kind> : <name> / <version>;<revision>`."
@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Which element type is the most frequent among the 24,267 leaves of the component list?"
-options = ["C sources (`SWSRC`)", "Headers (`SWHDR`)", "Configuration data (`CONFDATA`)", "Build-action manifests (`BAMF`)"]
+options = ["C sources (`SWSRC`)", "Headers (`SWHDR`)", "Configuration data (`CONFDATA`)", "Build-action manifests (`NEOBAM`)"]
 answer = 0
 explanation = "5,510 sources, 4,912 headers, 1,744 configuration data files, 253 manifests."
 
@@ -65,7 +65,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Shape of `ProjectComponents.json`"
-back = "One project-version root → 141 components (118 `BC`, 9 `BX`, 5 `CC`, 4 `CEL`, 2 `BC_MO`, `AC`, `GENC`, `IC`) → sub-components and groups → typed elements. 28,665 entries below the root, 24,267 leaves; 137 components have a workspace folder."
+back = "One project-version root → 141 components (118 `NeoBC`, 9 `NeoBX`, 5 `NeoCC`, 4 `NeoCEL`, 2 `NeoBC_MO`, `NeoAC`, `NeoGENC`, `NeoIC`) → sub-components and groups → typed elements. 28,665 entries below the root, 24,267 leaves; 137 components have a workspace folder."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0049"

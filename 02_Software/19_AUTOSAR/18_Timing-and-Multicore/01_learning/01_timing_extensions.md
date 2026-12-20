@@ -2,15 +2,15 @@
 id: ar-timing-and-multicore-n-01-timing-extensions
 title: Timing extensions
 kind: concept
-packages: [CanStack, configuration_output, DELib, Rte]
+packages: [NeoCanStack, configuration_output, NeoDELib, Rte]
 sources:
   spec:
     - { release: R19-11, document: TPS_TimingExtensions, section: "2, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 4.1, 4.6, 5, 5.6.1, 6, 6.1, 6.2, 7, 7.1, 7.1.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 8.2.1, 8.2.2, 8.2.3.1" }
   code:
-    - { package: CanStack, path: "CanStack/CanIf/CanIf_EOC.arxml", symbols: [BSW-MODULE-TIMING, EXECUTION-ORDER-CONSTRAINT] }
-    - { package: configuration_output, path: "_out/Com_EOC.arxml", symbols: [Com_BswModuleTiming, EOC_T_xxms] }
-    - { package: DELib, path: "DELib", symbols: [ECU-TIMING] }
-    - { package: Rte, path: "_gen/swb/filegroup/src_files/rtegen", symbols: [OS_2Q1_10ms_Task] }
+    - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EOC.arxml", symbols: [BSW-MODULE-TIMING, EXECUTION-ORDER-CONSTRAINT] }
+    - { package: configuration_output, path: "_neoout/Com_EOC.arxml", symbols: [Com_BswModuleTiming, EOC_T_xxms] }
+    - { package: NeoDELib, path: "NeoDELib", symbols: [ECU-TIMING] }
+    - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [NeoTask_C2_Q1_10ms] }
 status: draft
 ---
 
@@ -114,7 +114,7 @@ implicit sender-receiver communication (constr_4558). LET goes back to the Giott
 ```mermaid
 flowchart TB
     PK["46 EOC files in package folders"] --> CP["configuration process"]
-    CP --> OUT["91 EOC files written to _out"]
+    CP --> OUT["91 EOC files written to _neoout"]
     PK --> V["26 BswModuleTiming, 8 SwcTiming, 93 EcuTiming"]
     OUT --> V
     V --> C["495 execution-order constraints, no other constraint type"]
@@ -126,23 +126,23 @@ flowchart TB
 ```
 *The reference package uses exactly one part of TIMEX: execution order. Deadlines and latencies live elsewhere.*
 
-- 137 files end in `_EOC.arxml`: 46 in package folders and 91 written to `_out` by the
-  configuration process (the BSW generation log `_log/bsw/oaw.log` names templates such as
+- 137 files end in `_EOC.arxml`: 46 in package folders and 91 written to `_neoout` by the
+  configuration process (the BSW generation log `_neolog/bsw/oaw.log` names templates such as
   `Com_EOC_arxml`). 127 hold one timing view each; 10 generated ones are empty shells.
-- Views: 26 `BswModuleTiming` (for example `CanStack/CanIf/CanIf_EOC.arxml`, one constraint on
-  CanIf's init entity), 8 `SwcTiming` (four adapter components under `Conf/ConfAr`, two in
-  `ESC`, two in `FieDataMngt`) and 93 `EcuTiming` (23 in the device-encapsulation library `DELib`, 66 generated into
-  `_out`, the rest in `SysB` and `EbOs`).
-- 126 of the 127 views hold the 495 `EXECUTION-ORDER-CONSTRAINT`s (one view in `SentStack` is
+- Views: 26 `BswModuleTiming` (for example `NeoCanStack/CanIf/CanIf_EOC.arxml`, one constraint on
+  CanIf's init entity), 8 `SwcTiming` (four adapter components under `NeoConf/ConfAr`, two in
+  `NeoESC`, two in `NeoFieDataMngt`) and 93 `EcuTiming` (23 in the device-encapsulation library `NeoDELib`, 66 generated into
+  `_neoout`, the rest in `NeoSysB` and `NeoOs`).
+- 126 of the 127 views hold the 495 `EXECUTION-ORDER-CONSTRAINT`s (one view in `NeoSentStack` is
   empty). No ARXML file in the package uses a latency, age, synchronization, offset,
   execution-time or event-triggering constraint. Of the 180 constraints that state `IS-EVENT`,
   128 order *events* and 52 *executable entities*. 47 files put variation points on constraints,
   conditions on system constants: 39 files bind them at pre-compile time, 9 at code-generation
   time (one file uses both).
-- `_out/Com_EOC.arxml` orders three receive main functions before three transmit main functions,
+- `_neoout/Com_EOC.arxml` orders three receive main functions before three transmit main functions,
   one pair per bus. The generated task bodies place the pairs in different tasks (a 10 ms task on
   core 2, a 5 ms task on core 5, and for FlexRay two separate job tasks on core 2); inside
-  `OS_2Q1_10ms_Task` the receive call does come before the transmit call. Which tool reads the
+  `NeoTask_C2_Q1_10ms` the receive call does come before the transmit call. Which tool reads the
   EOC files is not visible in the build lists (to verify).
 - Deadlines are checked at run time by measurement instead:
   [Runtime and stack measurement](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/14_runtime_and_stack_measurement.md).

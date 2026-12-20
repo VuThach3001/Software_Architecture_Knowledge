@@ -29,7 +29,7 @@ part = 2
 prompt = "Who starts the RTE in this project?"
 options = ["An action list of the BswM rules", "`EcuM_StartupTwo` on the master", "`EcuM_Init` right before StartOS", "A process in the first init task"]
 answer = 3
-explanation = "`Rte_Start_Proc` is an early process of `OS_1Q1_Ini_Task`, right after `Dem_Init` and two driver processes; the BswM has no RTE-start action configured."
+explanation = "`Rte_Start_Proc` is an early process of `NeoTask_C1_Q1_Ini`, right after `Dem_Init` and two driver processes; the BswM has no RTE-start action configured."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0068"
@@ -78,4 +78,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where to look for \"go to drive / after-run / shutdown\" decisions in the reference package"
-back = "Not in the BswM: in system control's state machine `rba_SyC_States` (SysB)."
+back = "Not in the BswM: in system control's state machine `neo_SyC_States` (NeoSysB)."

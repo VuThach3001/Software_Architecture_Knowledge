@@ -7,9 +7,9 @@ sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "3.6.1.27" }
   code:
-    - { package: generated_intermediates, path: "_gen/swb/module/build/opt" }
-    - { package: generated_intermediates, path: "_gen/swb/module/build" }
-    - { package: logs, path: "_log/swb/module/build" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/build" }
+    - { package: logs, path: "_neolog/neobuild/module/build" }
 status: reviewed
 ---
 
@@ -71,7 +71,7 @@ the reference package's link itself is in
 
 ```mermaid
 flowchart LR
-    ELF["_bin/swb/&lt;project&gt;.elf"] --> GS["Green Hills gsrec<br/>32 bytes per record,<br/>RAM sections skipped"]
+    ELF["_bin/neobuild/&lt;project&gt;.elf"] --> GS["Green Hills gsrec<br/>32 bytes per record,<br/>RAM sections skipped"]
     ELF --> OC["GNU objcopy -O ihex<br/>16 bytes per record"]
     GS --> LH[("&lt;project&gt;_linker.hex")]
     OC --> MH[("mingwCompareHexFile.hex")]
@@ -86,16 +86,16 @@ flowchart LR
 Hex generation is the last action of the link stage, `build.link.hexgen`. It runs right
 after `build.link.linker.absolute` and takes about 5.6 seconds. The build framework's
 compiler-suite layer reads its task from
-`_gen/swb/module/build/opt/createhex.opt`: the absolute ELF, the two output names, the
+`_neogen/neobuild/module/build/opt/createhex.opt`: the absolute ELF, the two output names, the
 report file and the tool roots. The exact commands land in
-`_log/swb/module/build/build_cmds.log`, the step's messages in `createhex.log`.
+`_neolog/neobuild/module/build/build_cmds.log`, the step's messages in `createhex.log`.
 
 ##### Two converters
-1. **Green Hills `gsrec`** writes `_gen/swb/module/build/<project>_linker.hex` in Intel
+1. **Green Hills `gsrec`** writes `_neogen/neobuild/module/build/<project>_linker.hex` in Intel
    HEX with 32-byte records. Its options skip the RAM sections by name, so only flash
    content is written.
 2. **GNU `objcopy -O ihex`** from a MinGW binutils installation writes
-   `_gen/swb/module/build/mingwCompareHexFile.hex` with the default 16-byte records.
+   `_neogen/neobuild/module/build/mingwCompareHexFile.hex` with the default 16-byte records.
 
 | | Linker hex (`gsrec`) | Compare hex (`objcopy`) |
 |---|---|---|
@@ -108,7 +108,7 @@ report file and the tool roots. The exact commands land in
 The files differ as text: record length, line count and record order. Their
 **content** is the same. The hex tool's `hexcompare` command reads both, sorts the
 addresses, validates the address ranges and compares byte by byte. Its report,
-`_log/swb/module/build/hexcomparereport.log`, names both inputs and ends with the verdict
+`_neolog/neobuild/module/build/hexcomparereport.log`, names both inputs and ends with the verdict
 that the two files are the same (the tool prints the same verdict into `createhex.log`).
 The action then analyses this report before it counts as passed.
 
@@ -124,7 +124,7 @@ itself; that is the linker's and the tests' job.
 The linker hex is **not** a deliverable. It is the input of two later steps:
 - the calibration check of `exectarget.icecdp` reads it against the A2L
   ([note 05](05_calibration_data_patching.md));
-- the hex merge copies it to `_gen/swb/module/hexmod/<project>_src.hex` and builds the
+- the hex merge copies it to `_neogen/neobuild/module/hexmod/<project>_src.hex` and builds the
   final image around it ([note 06](06_hex_merge_and_checksums.md)).
 
 It holds only the application: about 10.3 MB of the final image's 16.5 MB. The boot
@@ -132,7 +132,7 @@ pieces, the HSM firmware and the common-base block are added later.
 
 > [!NOTE]
 > `<project>` stands for the reference package's project name, which is masked here.
-> Every deliverable in `_bin/swb` uses it as its file stem.
+> Every deliverable in `_bin/neobuild` uses it as its file stem.
 
 #### 3. Worked Example
 **Read one record.** Take the self-made record `:04001000DEADBEEFB4`.

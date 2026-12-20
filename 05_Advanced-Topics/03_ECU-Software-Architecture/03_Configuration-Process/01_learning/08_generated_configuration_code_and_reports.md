@@ -2,17 +2,17 @@
 id: ecu-configuration-process-n-08-generated-configuration-code-and-reports
 title: Generated configuration code and reports
 kind: concept
-packages: [configuration_output, logs, Mem, ComServices]
+packages: [configuration_output, logs, Mem, NeoComServices]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.7.9.1, 2.7.9.2, 2.7.9.3" }
     - { release: R19-11, document: TPS_ECUConfiguration, section: "2.4.5.2" }
   code:
-    - { package: configuration_output, path: "_out" }
-    - { package: configuration_output, path: "_out/NvM_Cfg.h" }
-    - { package: configuration_output, path: "_out/NvM_EcucValuesPro.arxml" }
-    - { package: logs, path: "_log/problems_bak.log" }
-    - { package: logs, path: "_log/swb/fileinfo.csv" }
+    - { package: configuration_output, path: "_neoout" }
+    - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
+    - { package: configuration_output, path: "_neoout/NvM_EcucValuesPro.arxml" }
+    - { package: logs, path: "_neolog/problems_bak.log" }
+    - { package: logs, path: "_neolog/neobuild/fileinfo.csv" }
 status: reviewed
 ---
 
@@ -60,10 +60,10 @@ value (TPS_ECUConfiguration 2.4.5.2, TPS_ECUC_03037). Values that a generator as
 are to be stored back in the configuration (TPS_ECUC_02107).
 
 #### 2. In the Reference Package
-`_out` is almost flat: 7,249 files from all generators of the configuration process, only three
+`_neoout` is almost flat: 7,249 files from all generators of the configuration process, only three
 of them in sub-folders.
 
-| Kind | Files in `_out` | Example |
+| Kind | Files in `_neoout` | Example |
 |---|---:|---|
 | pre-compile code | 105 `*_Cfg.c`, 194 `*_Cfg.h` | `NvM_Cfg.c` (300 KB), `ComM_Cfg.c` |
 | link-time code | 3 `*_Lcfg.c`, 2 `*_Lcfg.h` | `EcuM_Lcfg.c`, `E2EXf_Lcfg.c`, a PDU router complex-gateway part |
@@ -71,7 +71,7 @@ of them in sub-folders.
 | all C sources and headers | 1,249 `.c`, 1,141 `.h` | including `Init`, `Partition`, `Main` parts |
 | descriptions for the RTE and integration | 171 `*_BSWMD.arxml`, 73 `*_SWCD.arxml`, 91 `*_EOC.arxml` | `NvM_Cfg_BSWMD.arxml` |
 | completed values | 9 `*_EcucValuesPro.arxml` | NvM, Dem, Fee, MemIf, Fls, FiM, … |
-| reports and diagrams | 177 files named `*_Report*` (120 `.txt`), 1,367 `.dot` + 1,367 `.svg` | `NvM_Report.txt`; 1,345 network-documentation diagrams of `rba_Nds`, 22 BswM rule diagrams |
+| reports and diagrams | 177 files named `*_Report*` (120 `.txt`), 1,367 `.dot` + 1,367 `.svg` | `NvM_Report.txt`; 1,345 network-documentation diagrams of `neo_Nds`, 22 BswM rule diagrams |
 
 *Own tally of one run. Post-build code is generated mostly for communication, I/O and driver modules; link-time code is rare.*
 
@@ -107,24 +107,24 @@ A report is a readable dump of what the generator saw. `NvM_Report.txt` (267 KB)
 module, vendor and version identification, then lists every container and parameter with its
 value; a CSV twin can be generated from a second template when a switch enables it (not in
 this run). It is the fastest way to answer "what
-value did NvM actually use for block X?" — faster than merging `Conf`, `_fwd` and defaults in
-your head. Problems of the whole run are collected in `_log/problems_bak.log` (12,975 lines:
+value did NvM actually use for block X?" — faster than merging `NeoConf`, `_neofwd` and defaults in
+your head. Problems of the whole run are collected in `_neolog/problems_bak.log` (12,975 lines:
 1,843 errors, 7,667 warnings in this run) — see
 [Build logs and failure triage](../../02_Workspace-and-Build-Pipeline/01_learning/05_build_logs_and_failure_triage.md).
 
 #### 3. Worked Example
-**From `_out` to the compiler.** How does `NvM_Cfg.c` get compiled? Nobody lists it by hand.
-The software build scans the generated folders and classifies every file; `_log/swb/fileinfo.csv`
+**From `_neoout` to the compiler.** How does `NvM_Cfg.c` get compiled? Nobody lists it by hand.
+The software build scans the generated folders and classifies every file; `_neolog/neobuild/fileinfo.csv`
 has one row per file (15,494 rows):
 
 | Column | Value for `NvM_Cfg.c` |
 |---|---|
-| folder | `_out` |
+| folder | `_neoout` |
 | file class | `PJTSRC` (generated project source) |
-| list | `CORECFG_EBOS_SRC_FILES` |
+| list | `CORECFG_NEOOS_SRC_FILES` |
 
 The list has 1,238 `PJTSRC` and 1,140 `PJTHDR` rows; 1,234 of the 6,551 sources of the main C
-compile group come from `_out`. The same class names appear in the manifests as artifact categories
+compile group come from `_neoout`. The same class names appear in the manifests as artifact categories
 ([note 03](03_build_action_manifests.md)): an action declares that it creates a `PJTSRC`
 artifact, and the build later compiles every `PJTSRC` it finds. The file lists, option files
 and compile groups are explained in
@@ -141,7 +141,7 @@ and compile groups are explained in
 **Related**
 - [Generators and templates](06_generators_and_templates.md) · [Action phases register to generate](04_action_phases_register_to_generate.md)
 - General: [Variants in configuration](../../../../02_Software/19_AUTOSAR/06_ECU-Configuration/01_learning/04_variants_in_configuration.md)
-- [Two phase build](../../02_Workspace-and-Build-Pipeline/01_learning/03_two_phase_build.md) — where `_out` is consumed
+- [Two phase build](../../02_Workspace-and-Build-Pipeline/01_learning/03_two_phase_build.md) — where `_neoout` is consumed
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

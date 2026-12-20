@@ -41,10 +41,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | Memory protection regions | `01_learning/04_memory_protection_regions.md` | planned |
 
 ## In the Reference Package
-- Output section names encode OS application, core and init class; the linker file is generated from the memory-layout inventory (`rba_MemLay`).
-- RAM is initialised per core by `rba_Main` using `rba_MemLay` tables.
-- `SftyHw` wraps initialisation calls in an MPU context so each runs with the right access rights.
-- Package pages: [BswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [CUCEL](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [SftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [EbOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
+- Output section names encode OS application, core and init class; the linker file is generated from the memory-layout inventory (`neo_MemLay`).
+- RAM is initialised per core by `neo_Main` using `neo_MemLay` tables.
+- `NeoSftyHw` wraps initialisation calls in an MPU context so each runs with the right access rights.
+- Package pages: [NeoBswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoCel](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoSftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

@@ -33,8 +33,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 05 | Serial links to companion chips | `01_learning/05_serial_links_to_companion_chips.md` | planned |
 
 ## In the Reference Package
-- `LinStack`, `FrStack`, `EbOs/rba_FrOsSync`, `SentStack`, chip-to-chip and microsecond-bus drivers (`rba_C2c`, `rba_Msc`) in `Mcal`.
-- Package pages: [LinStack](../../18_Package-Atlas/11_Communication-Stack/), [FrStack](../../18_Package-Atlas/11_Communication-Stack/), [SentStack](../../18_Package-Atlas/11_Communication-Stack/), [Mcal](../../18_Package-Atlas/09_MCAL/)
+- `NeoLinStack`, `NeoFrStack`, `NeoOs/neo_FrOsSync`, `NeoSentStack`, chip-to-chip and microsecond-bus drivers (`neo_C2c`, `neo_Msc`) in `Mcal`.
+- Package pages: [NeoLinStack](../../18_Package-Atlas/11_Communication-Stack/), [NeoFrStack](../../18_Package-Atlas/11_Communication-Stack/), [NeoSentStack](../../18_Package-Atlas/11_Communication-Stack/), [Mcal](../../18_Package-Atlas/09_MCAL/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

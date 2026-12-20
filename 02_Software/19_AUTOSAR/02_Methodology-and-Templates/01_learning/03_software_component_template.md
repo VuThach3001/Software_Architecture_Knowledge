@@ -2,15 +2,15 @@
 id: ar-methodology-and-templates-n-03-software-component-template
 title: Software component template
 kind: concept
-packages: [Conf, ComServices, ComPtc]
+packages: [NeoConf, NeoComServices, NeoComPtc]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "1.3, 1.4, 3.2.3, 3.3, 3.3.3, 4.2.2, 4.2.3, 4.2.4, 4.2.5, 4.2.6, 4.3, 5.2.2, 5.2.4, 5.2.5, 6.1, 7.2, 7.3, 8" }
     - { release: R19-11, document: TPS_BSWModuleDescriptionTemplate, section: "3.4" }
   code:
-    - { package: ComServices, path: "ComServices/ComM/ComM_SWCD.arxml" }
-    - { package: ComPtc, path: "ComPtc/rba_DiagLib/rba_DiagLib_Cfg_SWCD.arxml" }
-    - { package: Conf, path: "Conf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
+    - { package: NeoComServices, path: "NeoComServices/ComM/ComM_SWCD.arxml" }
+    - { package: NeoComPtc, path: "NeoComPtc/neo_DiagLib/neo_DiagLib_Cfg_SWCD.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
 status: reviewed
 ---
 
@@ -128,20 +128,20 @@ description, because the RTE generator needs ports and runnables
 
 #### 2. In the Reference Package
 Outside its `_`-prefixed build folders the reference package's ARXML declares 68
-application (43 of them in `DELib`), 21 complex-driver and 15 service component types,
+application (43 of them in `NeoDELib`), 21 complex-driver and 15 service component types,
 26 compositions and 85 component implementations; 403 sender-receiver and 163
 client-server interfaces; 500 runnable entities; 704 assembly and 197 delegation
 connectors. Some names occur in more than one file. Examples:
 
-- `ComServices/ComM/ComM_SWCD.arxml` — ComM's delivered AUTOSAR interfaces: four
+- `NeoComServices/ComM/ComM_SWCD.arxml` — ComM's delivered AUTOSAR interfaces: four
   client-server interfaces, a mode-switch interface, the mode declaration group and data
   types, but no component type. The `ServiceSwComponentType` itself is generated per ECU
-  during the build into `_out/ComM_Cfg_SWCD.arxml`, exactly as BSWMDT 3.4 expects for
+  during the build into `_neoout/ComM_Cfg_SWCD.arxml`, exactly as BSWMDT 3.4 expects for
   services whose ports depend on the ECU configuration.
-- `ComPtc/rba_DiagLib/rba_DiagLib_Cfg_SWCD.arxml` — a service component with its
+- `NeoComPtc/neo_DiagLib/neo_DiagLib_Cfg_SWCD.arxml` — a service component with its
   internal behaviour and implementation: vendor id, code descriptor, memory section and
   resource consumption.
-- `Conf/__CONFIG/config_toplvlcomposition_swcd.arxml` — the top-level composition that
+- `NeoConf/__CONFIG/config_toplvlcomposition_swcd.arxml` — the top-level composition that
   the System Extract uses as its root; the ECU Extract uses the flat view instead
   ([note 04](04_system_template_and_ecu_extract.md)).
 

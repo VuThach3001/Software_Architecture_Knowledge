@@ -34,7 +34,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 ## In the Reference Package
 - Domains follow the reference architecture: combustion engine (air, combustion, exhaust, fuel, torque), powertrain, vehicle, device encapsulation.
 - Customer replacements are selected per package by system constants in the shared-software packages (`SwS*`).
-- Package pages: [CoEng](../../18_Package-Atlas/05_Engine-and-Torque/), [TCE](../../18_Package-Atlas/05_Engine-and-Torque/), [DELib](../../18_Package-Atlas/08_Device-Encapsulation/), [SysVar](../../18_Package-Atlas/01_Application-Supervisor/)
+- Package pages: [NeoCoEng](../../18_Package-Atlas/05_Engine-and-Torque/), [NeoTCE](../../18_Package-Atlas/05_Engine-and-Torque/), [NeoDELib](../../18_Package-Atlas/08_Device-Encapsulation/), [NeoSysVar](../../18_Package-Atlas/01_Application-Supervisor/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

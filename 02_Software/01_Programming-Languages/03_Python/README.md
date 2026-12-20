@@ -30,8 +30,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Build and SIL helper scripts | `01_learning/01_build_and_sil_helper_scripts.md` | planned |
 
 ## In the Reference Package
-- `SIL_Tools/Common_SIL` holds Python scripts that create a virtual ECU, patch its A2L and run post-configuration steps.
-- Package pages: [SIL_Tools](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/)
+- `NeoSIL_Tools/Common_SIL` holds Python scripts that create a virtual ECU, patch its A2L and run post-configuration steps.
+- Package pages: [NeoSIL_Tools](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).
