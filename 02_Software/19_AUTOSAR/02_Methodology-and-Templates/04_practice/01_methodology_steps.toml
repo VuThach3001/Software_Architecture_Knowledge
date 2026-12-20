@@ -1,0 +1,87 @@
+note = "ar-methodology-and-templates-n-01-methodology-steps"
+
+[[item]]
+id = "ar-methodology-and-templates-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What is the difference between the ECU Extract and the System Extract?"
+options = ["The ECU Extract holds only atomic components of one ECU", "The ECU Extract adds the BSW module configuration", "The System Extract covers one microcontroller only", "The System Extract is written after ECU configuration"]
+answer = 0
+explanation = "TR_Methodology 2.1.2.2: the ECU Extract is fully decomposed and contains atomic software components only; the System Extract still has compositions and covers a subsystem."
+source = { spec = "R19-11:TR_Methodology", section = "2.1.2.2" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which pair of inputs must exist before ECU configuration can start?"
+options = ["The A2L file and the linker script", "The ECU Extract and the BSW module descriptions", "The RTE code and the OS configuration", "The VFB view and the abstract system"]
+answer = 1
+explanation = "2.7.2.2.1: ECU configuration has two input sources, the system configuration (as ECU Extract) and the BSW module descriptions in the delivered bundles."
+source = { spec = "R19-11:TR_Methodology", section = "2.7.2.2.1" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The AUTOSAR methodology is built from SPEM elements. Which statement is true?"
+options = ["It fixes the order and dates of all tasks", "It replaces a project's process model", "It defines tasks, roles and work products, not a schedule", "It applies only to the OEM side"]
+answer = 2
+explanation = "1.5: the methodology defines reusable method content (tasks, roles, work products, tools); a task description is independent of when the work is done."
+source = { spec = "R19-11:TR_Methodology", section = "1.5.1.1" }
+
+[[item]]
+id = "ar-methodology-and-templates-q-0004"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "How many main activities does 'Integrate Software for ECU' have, not counting the optional timing model?"
+answer = 4
+answer_unit = "activities"
+abs_tolerance = 0
+
+[[item]]
+id = "ar-methodology-and-templates-q-0005"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain why software components and BSW modules can be developed in parallel with the system design, and where the three streams meet."
+model_answer = """
+Components are developed against the interfaces of the VFB (or a subsystem VFB): ports and interfaces are known
+early, and their implementation is largely independent of how the ECU is configured. BSW modules do not depend
+on the VFB at all and can be built at any time before integration. The streams meet in 'Integrate Software for
+ECU', which starts once the ECU Extract, the BSW module delivered bundles and all component implementations exist.
+"""
+rubric = [
+  "Components depend only on VFB interfaces",
+  "Component code independent of ECU configuration",
+  "BSW independent of the VFB",
+  "Meeting point is ECU integration with three named inputs",
+]
+
+[[item]]
+id = "ar-methodology-and-templates-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The four main activities of Integrate Software for ECU"
+back = "Prepare ECU configuration → Configure BSW and RTE → Generate BSW and RTE → Build executable (TR_Methodology 2.7.2.2). Model ECU Timing is optional."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Two-phase development (OEM and supplier)"
+back = "The OEM designs the overall system and hands each supplier a System Extract; the supplier designs its subsystem (possibly as ECU System Descriptions) and derives one ECU Extract per microcontroller."
+
+[[item]]
+id = "ar-methodology-and-templates-q-0008"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where are the system-level work products of the reference package?"
+back = "`Conf/__CONFIG`: `config_sys_extr.arxml` (category SYSTEM_EXTRACT) and `config_ecu_extr.arxml` (ECU_EXTRACT), plus top-level compositions."

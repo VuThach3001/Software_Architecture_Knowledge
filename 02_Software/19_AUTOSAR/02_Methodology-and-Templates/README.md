@@ -37,20 +37,46 @@ How AUTOSAR systems are described and built: the methodology steps, ARXML and th
 - Release history 4.0 → R25-11
 
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Methodology steps | `01_learning/01_methodology_steps.md` | planned |
-| 02 | ARXML and meta model | `01_learning/02_arxml_and_meta_model.md` | planned |
-| 03 | Software component template | `01_learning/03_software_component_template.md` | planned |
-| 04 | System template and ECU extract | `01_learning/04_system_template_and_ecu_extract.md` | planned |
-| 05 | BSW module description template | `01_learning/05_bsw_module_description_template.md` | planned |
-| 06 | ECU configuration template | `01_learning/06_ecu_configuration_template.md` | planned |
-| 07 | Release history 4 0 to r25 | `01_learning/07_release_history_4_0_to_r25.md` | planned |
+| 01 | [Methodology steps - from system design to ECU executable](01_learning/01_methodology_steps.md) · [practice](04_practice/01_methodology_steps.toml) | `01_learning/01_methodology_steps.md` | draft |
+| 02 | [ARXML and the meta-model](01_learning/02_arxml_and_meta_model.md) · [practice](04_practice/02_arxml_and_meta_model.toml) | `01_learning/02_arxml_and_meta_model.md` | draft |
+| 03 | [Software component template](01_learning/03_software_component_template.md) · [practice](04_practice/03_software_component_template.toml) | `01_learning/03_software_component_template.md` | draft |
+| 04 | [System template and ECU extract](01_learning/04_system_template_and_ecu_extract.md) · [practice](04_practice/04_system_template_and_ecu_extract.toml) | `01_learning/04_system_template_and_ecu_extract.md` | draft |
+| 05 | [BSW module description template](01_learning/05_bsw_module_description_template.md) · [practice](04_practice/05_bsw_module_description_template.toml) | `01_learning/05_bsw_module_description_template.md` | draft |
+| 06 | [ECU configuration template](01_learning/06_ecu_configuration_template.md) · [practice](04_practice/06_ecu_configuration_template.toml) | `01_learning/06_ecu_configuration_template.md` | draft |
+| 07 | [Release history from 4.0 to R25-11](01_learning/07_release_history_4_0_to_r25.md) · [practice](04_practice/07_release_history_4_0_to_r25.toml) | `01_learning/07_release_history_4_0_to_r25.md` | draft |
+
+## Map
+```mermaid
+flowchart LR
+    N1["Methodology steps - from system design to ECU executable"] --> N2["ARXML and the meta-model"]
+    N2 --> N3["Software component template"]
+    N2 --> N4["System template and ECU extract"]
+    N2 --> N5["BSW module description template"]
+    N3 --> N4
+    N4 --> N6["ECU configuration template"]
+    N5 --> N6
+    N2 --> N7["Release history from 4.0 to R25-11"]
+    classDef app fill:#cfe8ff,stroke:#4a7db5
+    classDef srv fill:#e6d9ff,stroke:#7d5fb2
+    classDef gen fill:#fff3b0,stroke:#a89120
+    classDef base fill:#e0e0e0,stroke:#666
+    class N1,N2 base
+    class N3,N4 app
+    class N5 srv
+    class N6 gen
+    class N7 base
+```
+*Start with the steps and the file format; the three description templates feed the ECU configuration; the release history explains the version mix you meet in real files.*
 
 ## In the Reference Package
-- The reference package holds component descriptions (`*_SWCD.arxml`), BSW module descriptions (`*_BSWMD.arxml`), parameter definitions and ECU configuration values; its ARXML uses schemas from 4.2.2 to R19-11.
+- The reference package holds component descriptions (`*_SWCD.arxml`), BSW module descriptions (`*_BSWMD.arxml`), parameter definitions and ECU configuration values; its 1,203 ARXML files outside the `_`-prefixed build folders name 19 schema files from `AUTOSAR_4-0-1.xsd` to `AUTOSAR_00052.xsd`, most of them 4.2.2.
+- System and ECU extracts are in `Conf/__CONFIG` (`config_sys_extr.arxml`, `config_ecu_extr.arxml`); the ECU Extract maps only three signals, the bus matrix arrives as configuration values per bus in `ComVeh/ComScl_NetMtrx`.
+- 120 BSWMD files declare 98 module descriptions and 80 implementations (50 based on 4.2.2, 12 on 4.5.0 = R19-11).
+- 371 module definitions, none of them a standardized definition; 788 module configurations in 419 value files.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

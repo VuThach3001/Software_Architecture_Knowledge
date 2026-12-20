@@ -1,0 +1,80 @@
+note = "ecu-description-formats-n-02-parameter-variable-description"
+
+[[item]]
+id = "ecu-description-formats-q-0009"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which AUTOSAR class carries base type, compu method, unit, limits and calibration access of a data object?"
+options = ["`SwDataDefProps`", "`EcucParameterDef`", "`BswModuleEntry`", "`PortInterface`"]
+answer = 0
+explanation = "TPS_SoftwareComponentTemplate 5.4.1; the class lives in the meta-model package `MSR::DataDictionary`, inherited from MSR-SW."
+
+[[item]]
+id = "ecu-description-formats-q-0010"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which data-stage action is on the critical path of the software build?"
+options = ["`data.msrdatavalidate`", "`data.msra2lgen`", "`data.data`", "`data.eos`"]
+answer = 0
+explanation = "The validation of all descriptions takes about 15 minutes; `corepost` starts when it ends."
+
+[[item]]
+id = "ecu-description-formats-q-0011"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which element declares a calibration parameter in a `*_pavast.xml`?"
+options = ["`SW-CALPRM`", "`SW-VARIABLE`", "`SW-SYSTEMCONST`", "`SW-SERVICE`"]
+answer = 0
+explanation = "`SW-VARIABLE` is a measured variable, `SW-SYSTEMCONST` a variant selector, `SW-SERVICE` a library service."
+
+[[item]]
+id = "ecu-description-formats-q-0012"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A variable has a compu method of 0.1 °C per bit and offset 0. The raw value read from RAM is 853. What is the physical value?"
+answer = 85.3
+answer_unit = "°C"
+tolerance = 0.001
+
+[[item]]
+id = "ecu-description-formats-q-0013"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Follow one calibration curve declared in a `*_pavast.xml` through the data stage. Which files does it end up in, and what is still missing at that point?"
+model_answer = """
+`data.eos` loads it with all other descriptions and `data.msrdatavalidate` checks its references,
+types and limits. `data.data` writes an extern declaration into the component's `_dat.h` and the
+definition with its initial values into the merged data C file. `data.msra2lgen` writes an A2L
+`CHARACTERISTIC` of type `CURVE` with its axis description, conversion and limits. The address is
+still missing: it is known only after the link, when the `asap2` stage fills it in.
+"""
+rubric = ["Loaded and validated first", "Declaration in `_dat.h`", "Definition with initial values in the data C file", "A2L part with axis and conversion", "Address only after the link"]
+
+[[item]]
+id = "ecu-description-formats-q-0014"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`*_pavast.xml`: how many, which dialect, what root?"
+back = "1,555 files in 98 packages; MSR-SW DTD 2.2.2 with a vendor extension; root `MSRSW`. One or more per component."
+
+[[item]]
+id = "ecu-description-formats-q-0015"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`_out/*_pavast.xml` and `_out/*_pavala.xml`"
+back = "Written by the configuration process: 525 descriptions of data owned by generated modules, which `data.eos` loads, and 535 lists of configuration items, which `data.pavalaospgen` reads (listed with the project's global one for the A2L step in `msr_pavala_files.lst`)."
+
+[[item]]
+id = "ecu-description-formats-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What `data.data` writes"
+back = "One `<component>_dat.h` per component (1,775 headers in `includes/data`) and one merged data C file (about 535,000 lines) with definitions and initial values."

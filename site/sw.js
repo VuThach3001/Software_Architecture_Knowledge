@@ -21,14 +21,25 @@ async function plain(response) {
   return new Response(await response.blob(), { status: response.status, statusText: response.statusText, headers: response.headers });
 }
 
+// Files fetched at once on install. One by one, a site of a few hundred files
+// (most of them answered with a redirect first, see above) took minutes, and a
+// tab closed before the end left the site without its offline copy.
+const PARALLEL = 8;
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then(async (cache) => {
-      for (const file of FILES) {
-        const url = new URL(file, ROOT).href;
-        const response = await fetch(url, { cache: "no-cache" });
-        if (response.ok) await cache.put(url, await plain(response));
+      let next = 0;
+      async function worker() {
+        while (next < FILES.length) {
+          const url = new URL(FILES[next++], ROOT).href;
+          const response = await fetch(url, { cache: "no-cache" });
+          if (response.ok) await cache.put(url, await plain(response));
+        }
       }
+      // A file that cannot be fetched fails the install, as before: the
+      // browser tries again on a later visit.
+      await Promise.all(Array.from({ length: PARALLEL }, worker));
     }).then(() => self.skipWaiting()),
   );
 });
