@@ -148,9 +148,9 @@ and external memory, with an EEPROM emulated on flash where needed (page wwwaa).
 
 | Type | What it does | Changes data? | Usual layer |
 |---|---|---|---|
-| Driver | Controls a device; *internal* driver for on-chip, *external* driver for on-board devices | No | MCAL (internal), ECU abstraction (external) |
+| Driver | Controls a device; *internal* driver for on-chip, *external* driver for on-board devices | Not stated | MCAL (internal), ECU abstraction (external) |
 | Interface | Generic API for one kind of device, independent of number and location | No | ECU abstraction |
-| Handler | Interface that arbitrates concurrent clients: buffers, queues, multiplexes | No | Often merged into a driver (SPI handler/driver) |
+| Handler | Interface that arbitrates concurrent clients: buffers, queues, multiplexes | No | Often merged into a driver or interface (SPI handler/driver, ADC driver) |
 | Manager | Services for several clients beyond a handler | Yes, may evaluate and adapt | Services |
 | Library | Re-entrant functions without state, run in the caller's context | n/a | Callable from all layers |
 
@@ -162,8 +162,9 @@ external devices are the exception and sit in the MCAL (page 94juq).
 
 - A layer may use all interfaces of the layer below; skipping one layer should be avoided,
   skipping two or more is not allowed, and the MCAL may never be skipped.
-- Horizontal calls are allowed in the services layer (Dem stores data through NvM) and in the
-  ECU abstraction; in the MCAL they are not, except configurable notifications.
+- Horizontal calls are allowed in the services layer (the error manager stores fault data
+  through NvM) and in the ECU abstraction; in the MCAL they are not, except configurable
+  notifications. A complex driver may use selected other BSW modules.
 - A module may use a lower module of another group (SPI for an external device), and every
   layer may use system services.
 
@@ -173,7 +174,7 @@ external devices are the exception and sit in the MCAL (page 94juq).
 
 ![A duty-cycle request travels from a software component down the layers to a pin](assets/02_layers_and_module_groups-signal-down-the-layers.svg)
 
-*Six steps: component, RTE, I/O hardware abstraction, PWM driver, timer, pin. Only the two MCAL and hardware hops change when the microcontroller changes.*
+*Six steps: component, RTE, I/O hardware abstraction, PWM driver, timer, pin. Only steps 5 and 6 — the PWM driver's register access and the timer hardware — change when the microcontroller changes; the call in step 4 uses the standardised driver API.*
 
 #### 2. In the Reference Package
 The reference package groups its packages into clusters, and each cluster carries a layer
@@ -188,10 +189,12 @@ The reference package groups its packages into clusters, and each cluster carrie
 | MCAL | `Mcal` |
 | Complex drivers | `Epm` (crank and cam), `InjVlv` (injectors), `DosCpt`, `ESVlv` |
 
-So `CanStack` holds the CAN driver (MCAL), `CanIf` (ECU abstraction) and `CanSM`/`CanNm`
-(services) in one package: a package is one column of the stack picture, not one band of the
-layer picture. Device encapsulation is application software that plays the role of sensor and
-actuator components (to verify against the component descriptions). The complete mapping is
+So `CanStack` holds the CAN driver `rba_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction)
+and `CanSM`/`CanNm` (services) in one package: a package is one column of the stack picture, not one band of the
+layer picture. Device encapsulation is application software in the role the standard gives to
+sensor/actuator components, but not of that type: the generated component descriptions in
+`_out` (`rba_OsArSchedExtn_Component_SWCD.arxml`) declare its modules as ordinary application
+component types, and no sensor/actuator component type occurs anywhere in the package. The complete mapping is
 in the planned note [03 Layer map of all packages](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/03_layer_map_of_all_packages.md);
 the drivers in [MCAL package tour](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/10_MCAL/01_learning/01_mcal_package_tour.md)
 and the complex drivers in [Engine position management](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/12_Complex-Drivers/01_learning/01_engine_position_management.md).

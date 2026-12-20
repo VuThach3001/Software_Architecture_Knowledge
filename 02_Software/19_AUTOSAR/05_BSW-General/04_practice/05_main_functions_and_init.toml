@@ -57,8 +57,8 @@ id = "ar-bsw-general-q-0036"
 type = "card"
 status = "draft"
 part = 1
-prompt = "When may the configuration pointer passed to `<Mip>_Init` be NULL?"
-back = "With pre-compile or link-time configuration and only one configuration set (SWS_BSW_00050). With post-build configuration it must point to the selected set."
+prompt = "When must the configuration pointer passed to `<Mip>_Init` be NULL_PTR?"
+back = "With pre-compile or link-time configuration and only one configuration set it must be NULL_PTR (SWS_BSW_00050). With post-build configuration or several sets it must point to the selected set."
 
 [[item]]
 id = "ar-bsw-general-q-0037"
@@ -82,4 +82,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Where are init and main functions called in the reference package?"
-back = "Inits: `EcuM_AL_DriverInitOne` in `_out/EcuM_Cfg_Startup.c`, each through an MPU context wrapper, post-build pointers from the EcuM configuration. Main functions: generated task bodies `_gen/swb/filegroup/src_files/rtegen/OS_<Core>_<Period>_Task.c`."
+back = "Inits: `EcuM_AL_DriverInitOne` in `_out/EcuM_Cfg_Startup.c`, 86 of them through an MPU context wrapper, configuration pointers (or NULL_PTR, e.g. for CanIf) from `ModuleInitPtrPB` in the EcuM configuration. Main functions: generated task bodies `_gen/swb/filegroup/src_files/rtegen/OS_<Core>_<Period>_Task.c`."

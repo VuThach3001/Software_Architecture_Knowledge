@@ -86,7 +86,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Why does the `CanStack` package of the reference package span three layers?"
-back = "Packages follow stacks (columns), not layers (bands): `CanStack` holds the CAN driver (MCAL), `CanIf` and `CanTrcv` (ECU abstraction) and `CanSM`/`CanNm` (services)."
+back = "Packages follow stacks (columns), not layers (bands): `CanStack` holds the CAN driver `rba_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction) and `CanSM`/`CanNm` (services)."
 
 [[item]]
 id = "ar-layered-architecture-q-0017"

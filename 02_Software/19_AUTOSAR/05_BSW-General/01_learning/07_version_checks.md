@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_BSWGeneral, section: "5.1.8, 8.3.4, 10.3" }
     - { release: R19-11, document: SWS_StandardTypes, section: "8.1.2" }
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.1.6.7" }
-    - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.3.1, 1.3.5" }
+    - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.3.1, 1.3.2, 1.3.5" }
   code:
     - { package: BSMM, path: "BSMM/BswM", symbols: [BswM.c, BswM_CanSM.h] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf.h, CANIF_AR_RELEASE_MAJOR_VERSION] }
@@ -67,7 +67,7 @@ double definition (SWS_BSW_00059, SWS_BSWGeneral 10.3):
 | Define | Type | Meaning |
 |---|---|---|
 | `<MIP>_VENDOR_ID` | uint16 | Vendor id from the AUTOSAR vendor list |
-| `<MIP>_MODULE_ID` | uint8 | Module id from the AUTOSAR list of BSW modules |
+| `<MIP>_MODULE_ID` | uint16 | Module id from the AUTOSAR list of BSW modules |
 | `<MIP>_AR_RELEASE_MAJOR_VERSION` | uint8 | AUTOSAR release the implementation is based on: major … |
 | `<MIP>_AR_RELEASE_MINOR_VERSION` | uint8 | … minor … |
 | `<MIP>_AR_RELEASE_REVISION_VERSION` | uint8 | … revision |
@@ -82,15 +82,17 @@ a digit resets the less significant ones.
 
 **Which release numbers?** Since 2019 AUTOSAR names releases by year and month, `Ryy-mm`,
 but the modules still carry the old three-part numbers: R19-11 corresponds to 4.5.0
-(TR_ClassicPlatformReleaseOverview 1.3.1, 1.3.5). A module written against R19-11 therefore
+(TR_ClassicPlatformReleaseOverview 1.3.1, 1.3.2, 1.3.5). A module written against R19-11 therefore
 publishes AR release 4.5.0.
 
 **The inter-module check.** Mixing headers of different AUTOSAR releases can compile and
 still be wrong — a renamed type, a changed parameter. So every module checks, for each header
 it includes that belongs to *another* module, that the major and minor AUTOSAR release
 numbers are exactly the ones it expects, and fails the build otherwise (SWS_BSW_00036,
-SWS_BSWGeneral 5.1.8; from SRS_BSW_00004). The revision and the vendor's SW numbers are not
-part of the required check: they say nothing about interface compatibility between vendors.
+SWS_BSWGeneral 5.1.8; from SRS_BSW_00004). The revision is left out because AUTOSAR intends
+revisions of one major/minor release to stay compatible (note to SWS_BSW_00036); the vendor's
+SW numbers are each vendor's own counting. Section 5.1.8 adds a second line of defence: a
+configuration tool checks that all integrated modules belong to the same major/minor release.
 
 ```c
 /* In a self-written MyMod.c, after #include "Det.h" */
@@ -125,10 +127,15 @@ one source of truth per module.
   FlexRay state-manager configuration headers, `Conf/BswPfAdp/SchM.h` and several supplier
   `rba_*` libraries), two declare 0. The generated base headers `Std_Types.h` and `Compiler.h`
   both declare 4.5.0.
-- 116 files contain an AUTOSAR-release comparison, but about 108 checks are commented out —
-  for example the check of the CanSM header inside `BSMM/BswM/BswM_CanSM.h`. `BswM.c` still has
-  active checks that end in `#error`. Mixed minor versions are why so many checks are disabled
+- 183 C sources and headers in the package folders contain an AUTOSAR-release comparison; in
+  88 of them every such check is commented out — for example the CanSM check in
+  `BSMM/BswM/BswM_CanSM.h`, the Det check in `BSMM/BswM/BswM.c` and the checks for the upper
+  modules in `CanStack/CanIf/CanIf_Prv.h`. The mixed minor versions above are a likely reason
   (to verify against the package's integration documentation).
+- `BswM_Init` (in `BswM.c`) makes a different check at run time: it accepts the post-build
+  configuration only if the module id, vendor id and SW major/minor version stored in it match
+  BswM's own published information — a guard against configuration data generated for
+  another BswM version.
 - The Det configuration switches `GetVersionInfo` off (`_out/Det_Cfg.h`), in line with the default.
 - Related planned notes: [Anatomy of a BSW module](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/06_anatomy_of_a_bsw_module.md),
   [Project values per module](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/02_project_values_per_module.md).

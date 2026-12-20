@@ -107,7 +107,7 @@
     <text class="step s3" x="20" y="465">3 · I/O hardware abstraction converts 40 % into a raw value and picks the channel of this ECU.</text>
     <text class="step s4" x="20" y="465">4 · It calls the PWM driver's standard C API with channel and duty cycle.</text>
     <text class="step s5" x="20" y="465">5 · The PWM driver writes the timer registers of this microcontroller.</text>
-    <text class="step s6" x="20" y="465">6 · The timer drives the pin; the valve opens. Only steps 4-5 change with a new chip.</text>
-    <text class="static small" x="20" y="465">Path 1-6: SWC → RTE → I/O hardware abstraction → PWM driver → timer → pin. Only the MCAL hop changes with a new chip.</text>
+    <text class="step s6" x="20" y="465">6 · The timer drives the pin; the valve opens. Only steps 5-6 change with a new chip.</text>
+    <text class="static small" x="20" y="465">Path 1-6: SWC → RTE → I/O hardware abstraction → PWM driver → timer → pin. Only the driver and hardware hops change with a new chip.</text>
   </g>
 </svg>

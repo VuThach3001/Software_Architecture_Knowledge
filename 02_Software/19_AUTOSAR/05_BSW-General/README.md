@@ -82,10 +82,10 @@ flowchart LR
 - Every BSW module of the reference package follows this file pattern; generated configuration files land in `_out`.
 - A module's files sit in three places: the package folder (e.g. `CanStack/CanIf`, one source file per function group), generated configuration in `_out`, and generated memory-mapping headers in `_gen/swb/filegroup/includes/armemmap` (269 BSW, 1,072 component headers in `rteconfgen`).
 - Base headers come from the `CUCEL` package: a 32-bit little-endian `Platform_Types.h`, a `Compiler.h` whose memory classes expand to nothing, and two project extension headers the standard does not foresee.
-- Module inits are called from `EcuM_AL_DriverInitOne` in `_out/EcuM_Cfg_Startup.c` through memory-protection wrappers; main functions from 97 generated OS task bodies.
-- Det keeps a 10-entry error buffer and does not halt on development errors; most development-error switches are on.
-- Most modules publish AUTOSAR 4.5, some still 4.2, and most inter-module version checks are commented out.
-- Configuration is mostly pre-compile and post-build: 72 `*_PBcfg.c`, only 3 `*_Lcfg.c`, one EcuM configuration set.
+- Module inits are called from `EcuM_AL_DriverInitOne` in `_out/EcuM_Cfg_Startup.c`, most through memory-protection wrappers; main functions from 97 generated OS task bodies.
+- Det keeps a 10-entry error buffer and does not halt on development errors (its one hook only records them); most development-error switches are on.
+- Most modules publish AUTOSAR 4.5, some still 4.2; in about half of the files with inter-module version checks (88 of 183) every check is commented out.
+- Configuration is mostly pre-compile and post-build: 72 `*_PBcfg.c`, only 3 `*_Lcfg.c`, one EcuM configuration set. A `_PBcfg.c` is no proof of post-build — CanIf has one but is configured as pre-compile — and all post-build data lands in the default read-only section.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

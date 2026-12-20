@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Introduction (pages 94jt2, 94jt1); 1.1 (94qu9, 94ju3); 1.5 (9dfc8, 92jc9, 94t21, 94p21)" }
     - { release: R19-11, document: RS_Features, section: "1, 4.1.1-4.1.4, 4.1.9" }
     - { release: R19-11, document: TR_Methodology, section: "1.1, 1.3, 2.1" }
-    - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.2.3, 1.3.1, 1.3.5" }
+    - { release: R19-11, document: TR_ClassicPlatformReleaseOverview, section: "1.3.1, 1.3.2, 1.3.5" }
   code:
     - { package: Mcal, path: "Mcal" }
     - { package: IoSrv, path: "IoSrv" }
@@ -90,25 +90,27 @@ the layers are in note 02.
 **The methodology** is the second half of the promise. The methodology report describes how
 the parts of AUTOSAR come together, from the definition of the virtual functional bus to the
 generation of an ECU executable (TR_Methodology 1.1). It is deliberately a *work-product flow*,
-not a process: it says which activity needs which inputs, not when to do it (1.3). The system is
-first designed on the virtual functional bus, independent of ECUs and networks, then mapped onto
-a topology of ECUs (2.1). Because the descriptions are standard XML (ARXML), an RTE generator
-from one vendor can read component descriptions written with another vendor's tool.
+not a process: it says which activity needs which inputs, not when to do it, and it gives tool
+vendors a common language and a common expectation of what their tools must support (1.3). The
+system is first designed on the virtual functional bus, independent of ECUs and networks, then
+refined into a technical system with a topology of ECUs (2.1).
 
 **Conformance classes** say how much of the inner structure must be standard. An ICC3 basic
-software has the individual modules of the standard; ICC2 groups modules into clusters, for
-example a whole CAN stack behind one interface; ICC1 is a proprietary block under a standard
-RTE (pages 9dfc8, 92jc9, 94t21). All three must behave to the outside — towards buses, boot
+software has the individual modules of the standard; ICC2 groups modules into clusters (the
+document's example is one CAN cluster from the CAN driver up to the CAN state manager, and it
+says AUTOSAR does not fix which clusters are allowed); ICC1 is a proprietary block with no
+required modules or clusters, under a standard RTE (pages 9dfc8, 92jc9, 94t21). All three must behave to the outside — towards buses, boot
 loaders and applications — as the ICC3 module specifications say (page 94p21).
 
 **Extending without leaving the standard.** Standard modules may be extended and stay
-compliant, as long as their configuration is still handled by the BSW configuration process;
-functionality the standard does not cover is integrated as a complex driver (page 94jt1).
+compliant, as long as their configuration is still handled by the automatic BSW configuration
+process; functionality the standard does not cover is integrated as a complex driver; new
+layers cannot be added (page 94jt1).
 
 > [!NOTE]
 > Release names: R19-11 is the November 2019 release; its *internal* release number, the one
 > written into module headers as `AR_RELEASE_MAJOR/MINOR/REVISION`, is 4.5.0
-> (TR_ClassicPlatformReleaseOverview 1.3.1 and 1.3.5). R4.2.2 is an older release with the old
+> (TR_ClassicPlatformReleaseOverview 1.3.1, 1.3.2 and 1.3.5). R4.2.2 is an older release with the old
 > naming. RS_Features itself is marked obsolete in R19-11 (its section 1), but still the
 > clearest list of the architecture goals.
 
@@ -118,11 +120,13 @@ functionality the standard does not cover is integrated as a complex driver (pag
   RTE, services, IO services (ECU abstraction), MCAL, complex drivers and libraries. The full
   map is in `05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview` (planned
   note [03 Layer map of all packages](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/03_layer_map_of_all_packages.md)).
-- The base headers of every module come from `CUCEL`; the generated `Std_Types.h` in `_out`
-  declares AUTOSAR release 4.5.0, the internal number of R19-11.
+- The base headers of every module come from `CUCEL` (`CUCEL/Standard` holds the template
+  `Std_Types_h.xpt`); the generated `Std_Types.h` in `_out` declares AUTOSAR release 4.5.0
+  (`STD_AR_RELEASE_MAJOR/MINOR/REVISION_VERSION` = 4, 5, 0), the internal number of R19-11.
 - Extension in practice: the `Mcal` package holds the standard drivers (`Adc`, `Dio`, `Gpt`,
   `Icu`, `Mcu`, `Port`, `Pwm`, `Spi`, `Wdg`) next to vendor modules with an `rba_` prefix, and
-  `IoSrv` adds signal services between MCAL and the application. That is the "extend, stay
+  `IoSrv` adds IO signal and IO diagnosis services between the MCAL and the device
+  encapsulation. That is the "extend, stay
   compliant, configure through the same process" rule from page 94jt1.
 - Overview of the package itself: planned note [01 What the reference package is](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/01_what_the_reference_package_is.md).
 

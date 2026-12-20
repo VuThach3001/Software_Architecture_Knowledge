@@ -85,4 +85,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How does the reference package's Det handle a development error?"
-back = "Returns if uninitialised; calls configured hooks; stores the first 10 distinct reports in a RAM buffer (duplicates filtered); returns E_OK without halting — a deviation from SWS_Det_00026 unless a hook halts."
+back = "Returns if uninitialised; calls its one hook `Det_ErrorSaver` (counts, keeps first and last report); stores the first 10 distinct reports in a RAM buffer (duplicates filtered); returns E_OK without halting — a deviation from SWS_Det_00026."

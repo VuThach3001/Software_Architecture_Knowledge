@@ -11,7 +11,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CODE] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/includes/rteconfgen", symbols: ["<Component>_MemMap.h"] }
-    - { package: CUCEL, path: "CUCEL/MemMap", symbols: [MemMap_ArTemplate.xpt, "MemMap_ArPragmaPf_<Device>_Ghs.rtatext"] }
+    - { package: CUCEL, path: "CUCEL/MemMap", symbols: [MemMap_ArTemplate.xpt, "MemMap_ArPragmaPf_<Device>.xpt"] }
     - { package: CanStack, path: "CanStack/CanIf", symbols: [CanIf_Transmit.c] }
 status: draft
 ---
@@ -51,10 +51,11 @@ flowchart TB
 ```
 *The five steps of SWS_MemMap_00003 for one code block. The module only defines abstract keywords; the header turns them into whatever its compiler needs.*
 
-**The problem.** Where an object lives matters: some RAM must survive a reset, some code
-must run from fast memory, calibration data must sit where a tool can change it, a bootloader
-wants to share code with the application, and memory protection or partitioning needs each
-owner's data in its own region (SWS_MemoryMapping 1). Placement is done with
+**The problem.** Where an object lives matters: variables of mixed sizes leave alignment gaps
+unless they are grouped by size, some RAM must not be initialised after a reset, bit-addressable
+RAM makes bit access cheaper, often-called code belongs in fast internal flash, a bootloader
+wants to reuse a module's code, and memory protection or partitioning needs each owner's data
+in its own region (SWS_MemoryMapping 1). Placement is done with
 compiler-specific pragmas or attributes — but platform-independent modules may not contain
 those (note 03). Memory mapping solves this with one indirection: the module names a
 *section*, and a per-module header that the integrator controls translates that name into
@@ -112,8 +113,9 @@ flowchart LR
 *Inside a MemMap header: one `#if … #elif` chain maps each module section to a project section and emits one pragma; anything unknown stops the build.*
 
 It selects a section when it sees a start keyword (SWS_MemMap_00005, 00015), deselects on a
-stop keyword so that stray objects land in a default section that provokes linker errors
-(SWS_MemMap_00006), checks the sequence — no START after START, no STOP without START
+stop keyword so that stray objects land in a section that collects unhandled objects, usually
+set up to provoke linker errors (SWS_MemMap_00006; a module may not rely on default sections,
+application hint to 00003), checks the sequence — no START after START, no STOP without START
 (SWS_MemMap_00007) —, undefines the keyword (SWS_MemMap_00011) and uses an if-else chain to
 keep preprocessing cheap (SWS_MemMap_00013). One selection changes only one of code,
 variables or constants (SWS_MemMap_00016). A compiler that needs no pragmas may leave the
@@ -124,14 +126,20 @@ include guard (SWS_BSW_00249).
 #### 2. In the Reference Package
 - There are 1,383 `*_MemMap.h` files: 1,072 for components in
   `_gen/swb/filegroup/includes/rteconfgen` and 269 for BSW modules in
-  `_gen/swb/filegroup/includes/armemmap`. They are generated during the build from templates in
-  `CUCEL/MemMap` and a pragma profile per device and compiler, written here as
-  `MemMap_ArPragmaPf_<Device>_Ghs.rtatext`.
-- `armemmap/CanIf_MemMap.h` (122 lines) handles 34 start keywords — code, fast code,
-  post-build configuration, constants and cleared variables by alignment — in one
-  `#if defined … #elif` chain. Each branch emits a Green Hills `#pragma ghs section`
-  (text, rodata or bss) and undefines the keyword; the last branch is an `#error`. No include
-  guard, as required.
+  `_gen/swb/filegroup/includes/armemmap`, both sets generated during the build; the other 42
+  are 14 headers each in the `project` and `rtaos` include folders and 14 in package folders. The component
+  headers come from the RTE configuration generator (build action `rtegen.conf.rteconfgen`).
+  The module headers come from the build action `rtegen.codegen.armemmap`, which uses the
+  `CUCEL/MemMap` templates (`MemMap_ArTemplate.xpt` and a pragma profile per device such as
+  `MemMap_ArPragmaPf_ST.xpt`) plus platform and project pragma configurations.
+- `armemmap/CanIf_MemMap.h` (122 lines) handles 17 start and 17 stop keywords — code, fast
+  code, post-build configuration, constants and cleared variables by alignment — in one
+  `#if defined … #elif` chain. Each branch emits a Green Hills `#pragma ghs section` and
+  undefines the keyword; the last branch is an `#error`. No include guard, as required.
+- Every CanIf branch selects the compiler's *default* section (`text=default`,
+  `rodata=default`, `bss=default`): the integrator maps CanIf into the ordinary sections, so
+  the wrapping costs nothing here. 200 of the 269 module headers in `armemmap` select only
+  default sections; the others name dedicated sections.
 - Section names seen across the headers carry the reset class and the alignment, for example
   `.bss.PORST.a1`, `.bss.TRAPRST.a4` or `.rodata.caldata.a1`; the init-policy idea is mapped to
   reset classes of the target (to verify how each class is initialised in the startup code).

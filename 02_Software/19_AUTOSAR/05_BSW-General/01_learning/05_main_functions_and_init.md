@@ -8,6 +8,7 @@ sources:
     - { release: R19-11, document: SWS_BSWGeneral, section: "7.1.11, 7.1.12, 8.3.2, 8.3.3, 8.5" }
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.1.4.11, 5.2.3.2.8" }
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "y331a, y331b, y331c" }
+    - { release: R19-11, document: SWS_RTE, section: "6.5.1, 6.5.2, 8.5.3" }
   code:
     - { package: configuration_output, path: "_out", symbols: [EcuM_Cfg_Startup.c, EcuM_AL_DriverInitOne, "rbf_SftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c"] }
     - { package: generated_intermediates, path: "_gen/swb/filegroup/src_files/rtegen", symbols: ["OS_<Core>_<Period>_Task.c", NvM_MainFunction, CanSM_MainFunction] }
@@ -61,8 +62,10 @@ report `<MIP>_E_UNINIT` as a development error (note 06).
 
 **The configuration pointer.** The argument selects one of several configuration sets
 (variants) that were compiled into the image. With pre-compile or link-time configuration and
-only one set, the pointer is not needed and may be `NULL`; with post-build configuration it
-must point to the selected set (SWS_BSW_00050; note 08). The mode manager gets it from the ECU
+only one set, the init function does not use it and the caller passes `NULL_PTR`; with
+post-build configuration or several sets it must point to the selected set. When parameter
+checking is on, a violation is reported to Det as an invalid configuration set selection
+(SWS_BSW_00050; note 08). The mode manager gets it from the ECU
 State Manager, which chose the set at startup.
 
 **De-init** mirrors init: only EcuM and BswM call it (SWS_BSW_00152), only after init
@@ -82,8 +85,8 @@ stateDiagram-v2
 **Scheduled functions.** Periodic work runs in *scheduled functions*, called main
 processing functions: `<Mip>_MainFunction`, or `<Mip>_MainFunction_<Sd>` when a module has
 several, such as a receive and a transmit part (SWS_BSW_00153). They take no parameters and
-return nothing (SWS_BSW_00154), because the caller is a generated scheduler that knows
-nothing about them except their name and period. No module may call a scheduled function —
+return nothing (SWS_BSW_00154), and they never enter a wait state, so that they can run in a
+basic task (SWS_BSW_00156). No module may call a scheduled function —
 not even its own (SWS_BSW_00133, from SRS_BSW_00433). The BSW scheduler, part of the RTE and
 mapped onto OS tasks, calls them in the configured order and period, which keeps timing in
 one place and visible in the configuration (EXP_LayeredSoftwareArchitecture y331a–y331c).
@@ -102,10 +105,10 @@ then never causes false alarms.
 **Exclusive areas.** Main functions, APIs, callbacks and interrupt routines of one module
 can pre-empt each other. A module declares *exclusive areas* in its module description
 (SWS_BSWGeneral 7.1.12, SWS_BSW_00038); the BSW scheduler header `SchM_<Mip>.h` then offers
-enter and exit calls for each area, and the integrator decides how they are implemented —
-interrupt lock, OS resource or nothing at all (the call names come from the RTE
-specification; to verify). An exclusive area may
-only protect data inside the module (SWS_BSW_00134).
+`SchM_Enter_<Mip>_<Area>` and `SchM_Exit_<Mip>_<Area>` for each area (SWS_RTE 6.5.1, 6.5.2),
+and the integrator picks the mechanism per area — interrupt blocking, OS resource, OS
+spinlock, an RTE plug-in or nothing (`RteExclusiveAreaImplMechanism`, SWS_RTE 8.5.3). An
+exclusive area may only protect data inside the module (SWS_BSW_00134).
 
 > [!TIP]
 > When a module "does nothing", check two things first: was its init called (look for
@@ -115,7 +118,7 @@ only protect data inside the module (SWS_BSW_00134).
 ```mermaid
 flowchart LR
     ECUM["EcuM_AL_DriverInitOne in _out/EcuM_Cfg_Startup.c"] --> W["MPU context wrapper per module"]
-    W --> INI["Det_Init, Mcu_Init, … CanIf_Init(post-build pointer)"]
+    W --> INI["Det_Init, Mcu_Init(&Mcu_Config), … CanIf_Init(NULL_PTR)"]
     TASK["generated OS task body, one per core and period"] --> MF["NvM_MainFunction, CanSM_MainFunction, Com_MainFunctionRx …"]
     classDef srv fill:#e6d9ff,stroke:#7d5fb2
     classDef os fill:#e0e0e0,stroke:#666
@@ -125,16 +128,20 @@ flowchart LR
 *Init and scheduling are both generated: one list in EcuM's startup file, one function per OS task.*
 
 - Module inits are called from `EcuM_AL_DriverInitOne` in the generated `_out/EcuM_Cfg_Startup.c`
-  — 86 distinct init functions, standard and supplier-specific modules alike, with `Det_Init`
-  before `Mcu_Init` and the communication stacks. Each call
-  goes through a generated memory-protection wrapper
-  (`_out/rbf_SftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`), and post-build modules receive
-  their pointer from the EcuM configuration, e.g. the CanIf entry of `ModuleInitPtrPB`.
+  — standard and supplier-specific modules alike, with `Det_Init` before `Mcu_Init` and the
+  communication stacks. 86 distinct init functions are called through a generated
+  memory-protection wrapper (`_out/rbf_SftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`); 14 more,
+  such as `rba_Gtm_Init`, `rba_Emm_Init` and the repeated `rba_Dme_CoreX_Init`, are called directly. Each init receives its entry of
+  `ModuleInitPtrPB` in `_out/EcuM_PBcfg.c`: about 50 entries point to a configuration
+  structure (`&Mcu_Config`, `&Port_Config` …), 36 are `NULL_PTR` — among them CanIf and the
+  rest of the CAN and LIN stacks, which are configured as pre-compile (note 08).
   `EcuM_AL_DriverInitZero` is empty in this configuration.
-- Main functions are called from 97 generated task bodies
-  `_gen/swb/filegroup/src_files/rtegen/OS_<Core>_<Period>_Task.c`, wrapped in RTE runnable
-  start/return hooks. `NvM_MainFunction` runs in a background task, `CanSM_MainFunction` in a
-  5 ms task, `BswM_MainFunction` in a 10 ms task, `Com_MainFunctionRx`/`Tx` per bus timing.
+- Main functions are called from 97 generated task-body files in
+  `_gen/swb/filegroup/src_files/rtegen`, named `OS_<Core>_<Period>_Task.c` (e.g.
+  `OS_5Q1_5ms_Task.c`) or after an event, each call framed by RTE runnable hooks such as
+  `Rte_Runnable_CanSM_SE_MainFunction_Start`/`_Return`. `NvM_MainFunction` runs in a background task, `CanSM_MainFunction` in a
+  5 ms task, `BswM_MainFunction` in a 10 ms task, and `Com_MainFunctionRx`/`Tx` once per bus
+  (`_MAIN_BUS`, `_Motor_SUBCAN`, `_Motor_LIN`).
 - Details: planned notes [State manager init lists](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md)
   and [Generated task bodies](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md).
 
