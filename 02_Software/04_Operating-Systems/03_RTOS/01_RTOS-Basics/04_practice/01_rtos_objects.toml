@@ -81,7 +81,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "Category 1 versus category 2 ISR"
-back = "Category 2: framed by the OS, may call OS services (e.g. ActivateTask), can be supervised. Category 1: bypasses the OS, which is not aware it runs; no OS services, no protection. All ISRs have higher priority than all tasks."
+back = "Category 2: framed by the OS, may call OS services (e.g. ActivateTask), can be supervised. Category 1: bypasses the OS, which is not aware it runs; it may not call services such as ActivateTask and cannot be protected or supervised. All ISRs have higher priority than all tasks."
 
 [[item]]
 id = "rtos-basics-q-0008"

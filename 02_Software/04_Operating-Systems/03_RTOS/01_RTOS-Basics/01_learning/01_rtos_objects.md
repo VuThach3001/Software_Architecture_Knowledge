@@ -5,7 +5,7 @@ kind: concept
 packages: [EbOs, Conf]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "2.1, 7.1.1, 7.1.2, 7.3.1, 7.9.22, 7.9.27, 10.2.14, 10.2.17, 10.2.22, 10.2.31" }
+    - { release: R19-11, document: SWS_OS, section: "2.1, 7.1.1, 7.1.2, 7.3.1, 7.7, 7.9.22, 7.9.27, 7.9.29, 10.2.14, 10.2.17, 10.2.22, 10.2.31" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.1" }
   code:
     - { package: Conf, path: "Conf/EbOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, OS_RES_COOP_ASW0, OS_Mo_Alarm] }
@@ -82,8 +82,8 @@ waits for it, and a set event moves the owner from WAITING to READY (SWS_OS 2.1;
 sequence, hardware, or the scheduler itself (`OsResource`, SWS_OS 10.2.22). `GetResource`
 uses the priority ceiling protocol: while the resource is held, the holder runs at the
 ceiling priority of all users, so no other user can start (SWS_OS 7.9.22). The protocol
-works only on one core, because priorities are local to a core; across cores a spinlock is
-needed (SWS_OS 7.9.22). `OsResourceProperty` has three values: `STANDARD`, `INTERNAL`
+works only on one core, because priorities are local to a core (SWS_OS 7.9.22); across
+cores a spinlock is needed (SWS_OS 7.9.29). `OsResourceProperty` has three values: `STANDARD`, `INTERNAL`
 (taken automatically while a task runs, so a group of tasks cannot preempt each other) and
 `LINKED` (a second name for an existing resource). Why ceilings matter — priority
 inversion — is the subject of [OS fundamentals](../../../01_OS-Fundamentals/README.md).
@@ -108,7 +108,7 @@ flowchart LR
 hardware counter is advanced by a peripheral, a software counter by `IncrementCounter`
 (SWS_OS 2.1). An *alarm* is bound to a counter and on expiry activates a task, sets an
 event, increments another counter or calls a callback; callbacks are allowed only in
-scalability class 1 (SWS_OS 7.9.27, SWS_Os_00242). A *schedule table* packs a fixed set of
+scalability class 1 (SWS_OS 7.9.27; SWS_Os_00242 in 7.1.2.1). A *schedule table* packs a fixed set of
 expiry points, each with an offset and actions, into one object driven by a counter. It
 exists because keeping many separate alarms in step is hard (SWS_OS 7.3.1).
 

@@ -80,10 +80,10 @@ $$R_i = C_i + B_i + \sum_{j \in hp(i)} \left\lceil \frac{R_i}{T_j} \right\rceil 
 
 $R_i$ appears on both sides, so it is solved by iteration: start with
 $R_i = C_i + B_i + \sum C_j$, put the result back in, and stop when it no longer changes
-(schedulable if $R_i \le D_i$) or exceeds the deadline (not schedulable). Audsley, Burns,
-Richardson, Tindell and Wellings (1993) added the blocking term and release jitter:
-with jitter $J_j$, the ceiling becomes $\lceil (R_i + J_j)/T_j \rceil$ (to verify the
-exact form in the paper).
+(schedulable if $R_i \le D_i$) or exceeds the deadline (not schedulable). The extended form
+with blocking and release jitter is usually cited from Audsley, Burns, Richardson, Tindell
+and Wellings (1993): with jitter $J_j$, the ceiling becomes $\lceil (R_i + J_j)/T_j \rceil$
+(to verify the exact form in the paper).
 
 **Blocking.** With the priority ceiling of OSEK resources a task can be blocked at most
 once per job, for the longest critical section of a lower-priority task that uses a

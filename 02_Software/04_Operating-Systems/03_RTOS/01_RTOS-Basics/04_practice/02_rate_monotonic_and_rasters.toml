@@ -72,13 +72,14 @@ prompt = "The reference package mostly follows rate monotonic. Name its deviatio
 model_answer = """
 On core 1 the 2 ms and the 2.5 ms task share priority 10, so they do not preempt each other and run in activation
 order. The engine-synchronous tasks (priority 11) have no period; they sit between the 2 ms and 10 ms rasters of core
-0, placed by their segment deadline rather than a period. Shutdown tasks take the top priorities (20 to 22), and
+0, which suggests placement by their crank-segment deadline rather than a period (design intent not confirmed
+in the sources). Shutdown tasks take the top priorities (20 to 22), and
 background tasks priority 0. The slow core-0 rasters share an internal resource, so among themselves they do not
 preempt each other, while faster rasters still preempt them.
 """
 rubric = [
   "Equal priority for 2 ms and 2.5 ms on core 1",
-  "Event-driven sync tasks placed by deadline, not period",
+  "Engine-synchronous tasks (priority 11) have no period; placement suggests a deadline order",
   "Shutdown at the top, background at 0",
   "Internal resource makes slow rasters non-preemptive among themselves",
 ]
@@ -97,7 +98,7 @@ type = "card"
 status = "draft"
 part = 1
 prompt = "Raster"
-back = "A standard period (1, 2, 5, 10, 100 ms …) shared by many functions; all runnables of that period run in one task. The RTE rejects a TimingEvent whose period is not an integer multiple of the task's OsTaskPeriod (SWS_RTE 4.2.2.8)."
+back = "A standard period (1, 2, 5, 10, 100 ms …) shared by many functions; all runnables of that period run in one task. The RTE generator rejects a TimingEvent whose period is not an integer multiple of the task's OsTaskPeriod, when the task has one (SWS_RTE 4.2.2.8)."
 
 [[item]]
 id = "rtos-basics-q-0019"

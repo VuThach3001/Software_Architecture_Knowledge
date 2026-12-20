@@ -59,7 +59,7 @@ uses a short list of standard periods — *rasters* — and puts every function 
 period into one task. In AUTOSAR the function is a runnable with a `TimingEvent`. The RTE
 generator writes the task bodies from the runnable-to-task mapping (SWS_RTE 4.2.2.1). It
 must reject a `TimingEvent` whose period is not an integer multiple of the task's
-`OsTaskPeriod` (SWS_RTE 4.2.2.8, SWS_Rte_CONSTR_09123). `OsTaskPeriod` is information for
+`OsTaskPeriod`, when the task has one (SWS_RTE 4.2.2.8, SWS_Rte_CONSTR_09123). `OsTaskPeriod` is information for
 the RTE only; the OS does not use it (SWS_OS 10.2.31). A raster task set is RM by
 construction when priorities fall as periods grow.
 
