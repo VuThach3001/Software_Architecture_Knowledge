@@ -1,0 +1,89 @@
+note = "rtaos-n-03-generator-and-generated-kernel"
+
+[[item]]
+id = "rtaos-q-0017"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which header file does SWS_OS 5.1 name explicitly?"
+options = ["`Ioc.h`, written by the IOC generator", "`Os_Cfg.h`, written by the OS generator", "`Os_Types.h`, written by the vendor", "`Rte_Os.h`, written by the RTE generator"]
+answer = 0
+explanation = "SWS_OS 5.1.1 leaves the code file structure open; 5.1.2 only states that the IOC generator writes Ioc.h and that its users include it."
+source = { spec = "R19-11:SWS_OS", section = "5.1" }
+
+[[item]]
+id = "rtaos-q-0018"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What must the OS generator do if a resource is assigned to tasks on two different cores?"
+options = ["Stop the generation with an error", "Turn the resource into a spinlock", "Generate a warning and lock all interrupts", "Duplicate the resource on each core"]
+answer = 0
+explanation = "SWS_OS 7.9.30: resources cannot be shared across cores, so the generator must check this offline and stop."
+source = { spec = "R19-11:SWS_OS", section = "7.9.30" }
+
+[[item]]
+id = "rtaos-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "In which order does SWS_OS 7.10.6 generate the communication code?"
+options = ["ECU configuration, then RTE, then IOC", "IOC first, then RTE, then ECU configuration", "RTE and IOC in one step, then the OS", "OS generator first, then the RTE reads Ioc.h"]
+answer = 0
+explanation = "Map SWCs to OS-Applications and cores, generate the RTE (which writes the IOC configuration description), then generate the IOC code and Ioc.h."
+source = { spec = "R19-11:SWS_OS", section = "7.10.6" }
+
+[[item]]
+id = "rtaos-q-0020"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many kernel C files does the OS tool write to `_neogen/neobuild/filegroup/src_files/corepost` in the reference package?"
+answer = 102
+answer_unit = "files"
+abs_tolerance = 0
+
+[[item]]
+id = "rtaos-q-0021"
+type = "written"
+status = "draft"
+part = 1
+prompt = "List four things a static-OS generator can do that a general, run-time-configured kernel cannot, and say why each is possible."
+model_answer = """
+Because all objects are known before the build, the generator can (1) emit constant, exactly sized tables for
+tasks, ISRs, counters and schedule tables; (2) specialise code paths, e.g. drop event waiting when no extended
+task exists or cross-core paths on one core; (3) leave out services nobody calls, often one service per file so
+the linker keeps only what is used; (4) check the whole system offline, e.g. reject resources shared across cores
+or a bad spinlock order; and it can generate vectors and per-channel IOC functions.
+"""
+rubric = [
+  "Constant, exactly sized object tables",
+  "Specialised code paths for the configured features",
+  "Unused services removed",
+  "Offline whole-system checks",
+  "Reason: the complete object set is known at build time",
+]
+
+[[item]]
+id = "rtaos-q-0022"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why are IOC functions generated per data element and not offered as one generic API?"
+back = "Specific functions can be inlined or replaced by macros and optimised at generation time instead of at run time (SWS_OS 7.10.4); each communication gets its own unique send/receive API."
+
+[[item]]
+id = "rtaos-q-0023"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Four kinds of output of an AUTOSAR OS generator"
+back = "Public headers for callers (Os.h, Ioc.h); configuration C with constant object tables; kernel code or a prebuilt kernel library; port code (vectors, interrupt entry, context switch, core start)."
+
+[[item]]
+id = "rtaos-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who runs the OS generator in the reference package, in which stage, and what does the link use?"
+back = "The scheduling extension's post-process script calls rtaosgen (RTA-OS 12.3.0) in the corepost stage; the tool compiles the kernel itself into RTAOS.a, and the link uses a reduced copy of that library, not the 102 generated C files."

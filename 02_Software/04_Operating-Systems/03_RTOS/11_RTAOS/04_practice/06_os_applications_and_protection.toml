@@ -1,0 +1,90 @@
+note = "rtaos-n-06-os-applications-and-protection"
+
+[[item]]
+id = "rtaos-q-0041"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does AUTOSAR OS not use deadline monitoring for timing protection?"
+options = ["The task missing a deadline may be a victim, not the culprit", "Deadlines cannot be configured in the ARXML values", "Deadline checks would need a second hardware timer", "Deadlines only exist in event-triggered systems"]
+answer = 0
+explanation = "SWS_OS 7.7.2.1: a missed deadline is often caused by another task that ran or blocked too long, so the OS enforces execution budgets, arrival rates and lock times instead."
+source = { spec = "R19-11:SWS_OS", section = "7.7.2" }
+
+[[item]]
+id = "rtaos-q-0042"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "For which error may the ProtectionHook return PRO_IGNORE?"
+options = ["E_OS_PROTECTION_ARRIVAL", "E_OS_PROTECTION_MEMORY", "E_OS_PROTECTION_TIME", "E_OS_PROTECTION_LOCKED"]
+answer = 0
+explanation = "PRO_IGNORE is allowed only for arrival-rate errors (SWS_Os_00106, 00506); for other errors it leads to ShutdownOS (00475)."
+source = { spec = "R19-11:SWS_OS", section = "7.8.2" }
+
+[[item]]
+id = "rtaos-q-0043"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `OsTrustedApplicationWithProtection = true` change for a trusted OS-Application?"
+options = ["Its writes are restricted like a non-trusted one", "It loses privileged mode and runs in user mode", "It gets execution budgets on all its tasks", "It may no longer export trusted functions"]
+answer = 0
+explanation = "SWS_Os_00795: the OS can restrict write access of trusted OS-Applications in the same way as for non-trusted ones; the application stays trusted."
+source = { spec = "R19-11:SWS_OS", section = "7.7.1.2" }
+
+[[item]]
+id = "rtaos-q-0044"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many trusted functions does the reference package's generated Os_Cfg.h count?"
+answer = 13
+answer_unit = "trusted functions"
+abs_tolerance = 0
+
+[[item]]
+id = "rtaos-q-0045"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A non-trusted OS-Application causes a memory violation. Describe what the OS does, the options of the ProtectionHook, and what happens without a hook."
+model_answer = """
+The MPU traps the access and the OS calls ProtectionHook(E_OS_PROTECTION_MEMORY), running with OS rights. The hook
+returns PRO_TERMINATETASKISR (kill the faulty task or ISR, release its resources, re-enable interrupts),
+PRO_TERMINATEAPPL (kill all tasks and ISRs of the application, disable its interrupts, stop its alarms and tables),
+PRO_TERMINATEAPPL_RESTART (the same, then activate its OsRestartTask; shutdown if none is configured) or
+PRO_SHUTDOWN. PRO_IGNORE is not allowed for memory errors and leads to shutdown. Without a ProtectionHook the OS
+calls ShutdownOS (SWS_Os_00107).
+"""
+rubric = [
+  "ProtectionHook called with E_OS_PROTECTION_MEMORY",
+  "Terminate task/ISR, terminate application, restart, shutdown",
+  "PRO_IGNORE only for arrival errors",
+  "Restart needs an OsRestartTask",
+  "No hook: ShutdownOS",
+]
+
+[[item]]
+id = "rtaos-q-0046"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three kinds of OS protection and their scalability classes"
+back = "Memory protection (MPU, SC3/SC4), timing protection (execution budget, time frame, lock budgets; SC2/SC4), service protection (extended-status and context checks, access rights; SC3/SC4)."
+
+[[item]]
+id = "rtaos-q-0047"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three states of an OS-Application"
+back = "APPLICATION_ACCESSIBLE (default after StartOS), APPLICATION_RESTARTING (terminated with restart, until it calls AllowAccess), APPLICATION_TERMINATED (final). Foreign calls to a non-accessible application return E_OS_ACCESS."
+
+[[item]]
+id = "rtaos-q-0048"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Trust settings of the reference package's OS-Applications"
+back = "All 12 are trusted; the 6 QM applications are 'trusted with protection' (writes fenced by the MPU), the 6 safety applications are not. Class SC3 means no timing protection, and no ProtectionHook is configured."

@@ -1,0 +1,89 @@
+note = "rtaos-n-08-hooks-and-error-handling"
+
+[[item]]
+id = "rtaos-q-0057"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Both a system ErrorHook and ErrorHook_App are configured. What happens on an error in App?"
+options = ["The system hook runs first, then ErrorHook_App", "ErrorHook_App runs first, then the system hook", "Only ErrorHook_App runs, the system hook is skipped", "Only the system hook runs, ErrorHook_App is skipped"]
+answer = 0
+explanation = "SWS_Os_00246: the application-specific error hook is called after the system-specific one."
+source = { spec = "R19-11:SWS_OS", section = "7.12.2" }
+
+[[item]]
+id = "rtaos-q-0058"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Where does the AUTOSAR OS report its errors?"
+options = ["Through StatusType and its hooks, not to Det or Dem", "To Det in development and Dem in production", "To Dem only, as production errors", "To the ECU state manager error hook"]
+answer = 0
+explanation = "SWS_OS 7.15: the OS handles errors in the OSEK way and does not report to Det/Dem; the ErrorHook may do so if the project wants."
+source = { spec = "R19-11:SWS_OS", section = "7.15" }
+
+[[item]]
+id = "rtaos-q-0059"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "With whose access rights does StartupHook_App run?"
+options = ["Those of its OS-Application", "Those of the OS kernel itself", "Those of the calling core's master", "Those of the system StartupHook"]
+answer = 0
+explanation = "Application-specific hooks run with the rights of their OS-Application (SWS_Os_00226, 00225, 00085); only the ProtectionHook runs with OS rights."
+source = { spec = "R19-11:SWS_OS", section = "7.12.2" }
+
+[[item]]
+id = "rtaos-q-0060"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "In the reference package's generated Os.h, what is the numeric value of E_OS_LIMIT?"
+answer = 4
+answer_unit = "StatusType value"
+abs_tolerance = 0
+
+[[item]]
+id = "rtaos-q-0061"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Give the order of hooks during a multicore start-up and a ShutdownAllCores, and say on which cores each runs."
+model_answer = """
+Start-up: every core calls StartOS; at the first synchronisation the modes are checked, then the global
+StartupHook runs on every core, then each OS-Application's StartupHook_<App> runs on the core the application is
+bound to; a second synchronisation follows before scheduling and autostart. Shutdown with ShutdownAllCores: each
+core runs the ShutdownHook_<App> of its own OS-Applications, all cores synchronise, then the global ShutdownHook
+runs on all cores in parallel.
+"""
+rubric = [
+  "Global StartupHook on every core after sync 1",
+  "Application startup hooks only on their own core",
+  "Second sync before scheduling",
+  "Shutdown: application hooks, sync, global hook on all cores",
+]
+source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
+
+[[item]]
+id = "rtaos-q-0062"
+type = "card"
+status = "draft"
+part = 1
+prompt = "OSEK error macros in the ErrorHook"
+back = "OSErrorGetServiceId() returns the id of the failed service; OSError_<Service>_<Param>() returns its arguments, e.g. OSError_ActivateTask_TaskID(). Required by SWS_Os_00439, switched by OsUseGetServiceId and OsUseParameterAccess."
+
+[[item]]
+id = "rtaos-q-0063"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which OS services do not raise the error hook?"
+back = "Services that do not return a StatusType, except ActivateTaskAsyn and SetEventAsyn, which have no return value but still report errors to the error hook (SWS_Os_00367)."
+
+[[item]]
+id = "rtaos-q-0064"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Hooks configured in the reference package"
+back = "System StartupHook, ShutdownHook and ErrorHook on; PreTaskHook, PostTaskHook and ProtectionHook off; every OS-Application has startup and shutdown hooks but no error hook. ErrorHook forwards to neo_OsShell_ErrorHook, which counts errors per code and E_OS_LIMIT per task."

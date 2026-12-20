@@ -1,0 +1,89 @@
+note = "rtaos-n-02-configuration-objects"
+
+[[item]]
+id = "rtaos-q-0009"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which two kinds of AUTOSAR OS object run code of their own?"
+options = ["Tasks and ISRs", "Tasks and alarms", "ISRs and counters", "Alarms and schedule tables"]
+answer = 0
+explanation = "Only tasks and ISRs execute code; counters, alarms, schedule tables, resources and events decide when they run or what they may lock."
+source = { spec = "R19-11:SWS_OS", section = "10.2" }
+
+[[item]]
+id = "rtaos-q-0010"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Where is the owner of an OS task recorded in an AUTOSAR configuration?"
+options = ["In OsAppTaskRef of the OsApplication", "In OsTaskOwnerRef of the OsTask", "In the OsOS container of the core", "In the OsAppMode that autostarts it"]
+answer = 0
+explanation = "The OS-Application lists the objects it owns (OsAppTaskRef, OsAppIsrRef …); the task container has no owner reference."
+source = { spec = "R19-11:SWS_OS", section = "10.2.9" }
+
+[[item]]
+id = "rtaos-q-0011"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`OsTaskPriority` is 0 for task A and 7 for task B. What does that tell you?"
+options = ["B has the higher priority; the values only order tasks", "A has the higher priority, as 0 is the most urgent", "B runs seven times more often than task A", "A and B are on different cores of the ECU"]
+answer = 0
+explanation = "ISO 17356-3 defines 0 as the lowest priority and larger values as higher; the numbers are only relative (SWS_OS 10.2.31)."
+source = { spec = "R19-11:SWS_OS", section = "10.2.31" }
+
+[[item]]
+id = "rtaos-q-0012"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "How many OsTask containers does the reference package's Os_EcucValues.arxml declare?"
+answer = 97
+answer_unit = "tasks"
+abs_tolerance = 0
+source = { code = "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
+
+[[item]]
+id = "rtaos-q-0013"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain what it buys a project that task priority, preemptability and ISR category are pre-compile parameters, and what it costs."
+model_answer = """
+Because these parameters are fixed before compilation, the generator knows the complete object set and its
+properties: it can size arrays exactly, emit constant tables, leave out services nobody uses and check the
+whole configuration offline (for example that no resource is shared across cores). Nothing is created or
+changed while the ECU runs, which makes timing analysable. The cost is flexibility: any change to a task or
+ISR needs a new generation and build; there is no run-time creation of tasks.
+"""
+rubric = [
+  "Generator knows the full object set at build time",
+  "Constant tables, exact sizing, unused services dropped",
+  "Offline consistency checks",
+  "Cost: every change needs regeneration and rebuild",
+]
+
+[[item]]
+id = "rtaos-q-0014"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three values of `OsResourceProperty`"
+back = "STANDARD (a normal ceiling-priority lock), LINKED (an alias that refers to another resource) and INTERNAL (taken automatically while the task runs, used to form cooperative groups) — SWS_OS 10.2.22."
+
+[[item]]
+id = "rtaos-q-0015"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which application mode must every AUTOSAR OS configuration contain?"
+back = "`OSDEFAULTAPPMODE`, for ISO 17356 compatibility (SWS_OS 10.2.1). Application modes select which tasks, alarms and schedule tables autostart in StartOS."
+
+[[item]]
+id = "rtaos-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which OS object kinds does the reference package leave empty?"
+back = "OsEvent, OsSpinlock and OsIoc: 0 each in NeoConf/NeoOs/Os/Os_EcucValues.arxml. All tasks are basic, cores lock with platform services, and IOC channels come from the RTE side."

@@ -1,0 +1,90 @@
+note = "rtaos-n-04-tasks-isrs-resources"
+
+[[item]]
+id = "rtaos-q-0025"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which task state exists only for extended tasks?"
+options = ["WAITING", "READY", "SUSPENDED", "RUNNING"]
+answer = 0
+explanation = "Only an extended task can call WaitEvent and sleep in the waiting state until an event is set; basic tasks move between suspended, ready and running."
+
+[[item]]
+id = "rtaos-q-0026"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A task returns from its entry function without calling TerminateTask. What does the AUTOSAR OS do?"
+options = ["Terminates it and reports E_OS_MISSINGEND", "Restarts the same task from its entry", "Ignores the return and keeps it running", "Shuts down the whole OS with E_OS_STATE"]
+answer = 0
+explanation = "SWS_Os_00052 and 00069: the OS terminates the task (releasing resources, enabling interrupts) and calls the ErrorHook with E_OS_MISSINGEND."
+source = { spec = "R19-11:SWS_OS", section = "7.7.3.3" }
+
+[[item]]
+id = "rtaos-q-0027"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why may a category 1 ISR not activate a task?"
+options = ["The OS does not frame it, so it cannot reschedule on exit", "Its priority is always lower than that of every task", "It runs in user mode and cannot reach kernel data", "It belongs to no core and has no ready queue of its own"]
+answer = 0
+explanation = "The OS is not aware of category 1 ISRs (SWS_OS 7.7); without the OS wrapper there is no rescheduling point on exit, so only the interrupt enable/disable services are allowed."
+source = { spec = "R19-11:SWS_OS", section = "7.7" }
+
+[[item]]
+id = "rtaos-q-0028"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "Resource R is used by tasks with priorities 3, 6 and 9 and by no ISR. What is its ceiling priority?"
+answer = 9
+answer_unit = "priority"
+abs_tolerance = 0
+explanation = "The ceiling is the highest priority of any user of the resource."
+
+[[item]]
+id = "rtaos-q-0029"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain how the immediate priority ceiling protocol of OSEK bounds priority inversion and prevents deadlock between two resources on one core."
+model_answer = """
+Each resource has a ceiling equal to the highest priority among its users. GetResource raises the caller to that
+ceiling at once. While the resource is held, no other user can even start, because none has a priority above the
+ceiling; so nobody ever waits on a held resource. A high task can be delayed by at most one critical section of
+one lower task (bounded inversion), and medium tasks below the ceiling cannot slip in. Deadlock needs two tasks
+each holding one resource and waiting for the other; since the holder already runs above every competitor, the
+second task cannot start to take the other resource.
+"""
+rubric = [
+  "Ceiling = highest priority of all users",
+  "Caller raised immediately on GetResource",
+  "Inversion bounded to one critical section",
+  "No waiting, hence no deadlock between resources",
+  "Works only within one core",
+]
+
+[[item]]
+id = "rtaos-q-0030"
+type = "card"
+status = "draft"
+part = 1
+prompt = "OSEK conformance classes BCC1, BCC2, ECC1, ECC2"
+back = "BCC1: basic tasks, one activation, one task per priority. BCC2: adds queued activations and several tasks per priority. ECC1/ECC2: the same with extended tasks (events)."
+
+[[item]]
+id = "rtaos-q-0031"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Internal resource"
+back = "A resource taken automatically while a task runs (OsResourceProperty = INTERNAL). Tasks sharing it cannot preempt each other: a cooperative group inside a preemptive system."
+
+[[item]]
+id = "rtaos-q-0032"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Task, ISR and resource figures of the reference package"
+back = "97 basic tasks (no events), 5 non-preemptive; priorities 0 to 22; 80 ISRs (55 category 2, 25 category 1); 14 resources: 12 standard RTE resources (one per OS-Application) and 2 internal cooperative-group resources."
