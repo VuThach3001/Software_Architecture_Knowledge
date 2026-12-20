@@ -81,8 +81,9 @@ carry the 5 ms tasks; and the 10 ms tasks are **spread** across the cycle:
 
 Spreading keeps the peak load low and puts the infrastructure work (communication,
 diagnostics) in slots where the fast rasters have finished. In total the table makes
-65 activations per cycle. Two smaller tables exist: `OS_CalWup_Timetable` (five points,
-calibration wake-up) and `OS_Shutdown_Timetable` (one point).
+58 activations per cycle. Two smaller tables exist: `OS_CalWup_Timetable` (five points,
+six activations, calibration wake-up) and `OS_Shutdown_Timetable` (one point, one
+activation); all three together make 65.
 
 ##### Slow rasters come from a counter
 Rasters of 20 ms and above are not in any table. Near the end of `OS_2Q1_10ms_Task`'s
