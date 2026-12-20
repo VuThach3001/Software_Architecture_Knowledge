@@ -54,7 +54,7 @@ flowchart LR
         direction TB
         P["Mem/NvM/NvM_Prot_EcucValues.arxml<br/>supplier: 2 internal blocks"]
         C["Conf/Mem/NvM/NvM_EcucValues.arxml<br/>project: common settings, 3 blocks"]
-        A["About 20 more values files<br/>in other packages: their own blocks"]
+        A["15 more values files<br/>in other packages: their own blocks"]
     end
     F["Forwarders<br/>(note 05)"]
     SRC --> M["Merged NvM configuration<br/>in the configuration tool"]
@@ -68,14 +68,14 @@ The project's values sit in `Conf`, one sub-folder per package and one per modul
 `Conf/<Package>/<Module>/<Module>_EcucValues.arxml` — for example
 `Conf/Mem/NvM/NvM_EcucValues.arxml`, `Conf/EbOs/Os/Os_EcucValues.arxml`,
 `Conf/ComServices/PduR/PduR_EcucValues.arxml`. `Conf` has 88 package folders and 186
-values files. Across the whole workspace (generated folders excluded) there are 399 files
-with *EcucValues* in their name; the other two groups are:
+values files. Across the whole workspace (generated folders excluded) there are 399 ARXML
+files with *EcucValues* in their name; the other two groups are:
 
 | Where | How many | What they hold |
 |---|---:|---|
 | `Conf/<Package>/<Module>/` | 186 | The project's choices per module |
-| Module folders, `*_Prot_EcucValues.arxml` | 91 | Values shipped with the module, e.g. its internal NvM blocks or its own generator settings (to verify the meaning of "Prot", probably *protected*) |
-| Application and service packages | ~120 | Contributions of a function to *another* module: its NvM blocks, diagnostic events, RTE settings |
+| Module folders, `*_Prot_EcucValues.arxml` | 75 | Values shipped with the module, e.g. its internal NvM blocks or its own generator settings (17 more `_Prot_` files sit in `Conf`; to verify the meaning of "Prot", probably *protected*) |
+| Application, communication and service packages | 138 | Network-derived values (`ComVeh`, 32) and contributions of a function to *another* module: its NvM blocks, diagnostic events, RTE settings |
 
 `Conf/__CONFIG` holds the ECU-wide files: the ECU extract, a flat map and the RTE's
 configuration values. Network-derived values have their own home: `ComVeh/ComScl_NetMtrx`
@@ -111,17 +111,20 @@ and 1: `NvM_Cfg.h` defines the symbolic names `NvMConf_NvMBlockDescriptor_NvM_Mu
 |---|---:|
 | `Mem/NvM/NvM_Prot_EcucValues.arxml` (supplier) | 2 |
 | `Conf/Mem/NvM/NvM_EcucValues.arxml` (project; 2 of them extend the supplier's) | 3 |
-| About 20 other values files in application, diagnostic, safety and system packages | 1–8 each |
+| 15 other values files in application, diagnostic, safety and system packages | 1–8 each, 31 in all |
 | Forwarded into `_fwd/ecuc_configuration_values_fwd.arxml` | 55 |
 | **Generated NvM configuration** (`_out/NvM_EcucValuesPro.arxml`, `NvM_Cfg.h`) | **79** |
 
-The rows do not simply add up: containers with the same name merge, and some files may
-belong to variants or packages not used in this project (to verify which). The lesson
-stands anyway: fewer than one in ten of the ECU's NvM blocks is written in NvM's own
-project file. Most come from the functions that need them — as values files of their own,
-or derived from their software-component descriptions by a forwarder
-([note 05](05_forwarding_values_between_modules.md)). To see the complete set, read the
-merged output, not `Conf`.
+The rows do not simply add up. The values files name 34 different blocks (two names
+appear twice), the forwarded file 54; 12 names are in both, because a forwarder extended or
+removed a block that a file started. Five blocks of the union are marked deleted by a
+forwarder, and one more (`EpmCrS_EngRev`) is not in the result either (to verify why). Nine
+blocks of the result come from ARXML files without *EcucValues* in their name, for example a
+diagnostic package's `DiaApl/EcuDiagAppl_DID/ecudiagappl_did_nvm.arxml`. The lesson stands:
+fewer than one in ten of the ECU's NvM blocks is written in NvM's own project file. Most come
+from the packages that need them — as values files of their own, or written by those
+packages' actions during the run ([note 05](05_forwarding_values_between_modules.md)). To see
+the complete set, read the merged output, not `Conf`.
 
 #### 4. Elsewhere
 | Question | Reference package | Typical open setup |

@@ -42,8 +42,8 @@ flowchart LR
 
 AUTOSAR's methodology has the integrator prepare a base ECU configuration (TR_Methodology
 2.7.3), then configure BSW and RTE in steps whose order is **not prescribed**: one
-configuration activity may produce values another reads, e.g. the DEM configuration
-influences the NvM configuration (2.7.4, TR_METH_01089). Generation follows: each generator
+configuration activity may produce a description another reads, e.g. configuring the RTE
+produces a description that configuring Com reads (2.7.4, TR_METH_01089). Generation follows: each generator
 reads its parameters, checks them for errors, consistency and completeness, and writes code
 (2.7.7, TR_METH_01092). The build action manifest makes the order computable: start actions,
 then dynamic actions ordered by their data, then tear-down actions (TPS_GenericStructureTemplate
@@ -112,14 +112,18 @@ its own preparator writes, so nothing holds it back. Com even exports before it 
 ##### The brackets
 `Setup` (13:16:33) and `BctStart` open the run; `BctEnd` (14:04:03, 50 s) closes it with a
 validation of the whole project. Its findings go to `_log/problems_bak.log` — 12,975 lines in
-this run, with 1,843 entries marked as errors and 7,667 as warnings, most of them from the
-openArchitectureWare and Java validators. The run nevertheless completed and phase 2
+this run, with 1,843 entries marked as errors and 7,667 as warnings. The largest warning groups
+are one project-validation code (3,127), the openArchitectureWare checks (2,522) and the Java
+validators (1,025); most errors carry the configuration tool's own codes (two codes alone
+account for 1,135). The run nevertheless completed and phase 2
 started; which findings would stop the build is not visible in the log (to verify).
 
 #### 3. Worked Example
-**The ComM → NvM chain.** ComM needs an NvM block for its own data. Its forwarder writes that
-block's length and RAM address into NvM's configuration, so every NvM action that reads NvM's
-block descriptors must wait for it.
+**The ComM → NvM chain.** ComM's manifest declares that its forwarder creates the length and
+RAM address of an NvM block (ComM's own block, when ComM references one). NvM's code generator
+reads the whole NvM module, so the framework must run it after `ComMForwarder` — the
+declaration alone sets the order. In this project ComM references no NvM block: the forwarder's
+action log shows it reaching the NvM step and writing nothing there.
 
 ```mermaid
 gantt
@@ -136,14 +140,17 @@ gantt
     ComMGenerator           :g3, 13:56:51, 2s
     NvM_Export              :e, 13:57:01, 1s
 ```
-*Each action takes seconds; the waiting between them is for other modules' actions that create what they read. The two red bars are the ComM write into NvM and the NvM code generation that depends on it.*
+*Each action takes seconds; the waiting between them is for other modules' actions that create what they read. The two red bars are the declared ComM write into NvM and the NvM code generation that must follow it.*
 
 Read it from the logs: `.buildframework/default/actionLogging/ComMForwarder.txt` shows the
-start; the NvM forwarders follow 13 minutes later, presumably once the other actions that
-write into NvM's configuration have run (to verify). The NvM code is generated at 13:56:31, ten
-seconds after the last NvM forwarder; `NvM_Export` waits for it by an explicit predecessor
-link. A late NvM generator is therefore not slow; it is **last in line** because so many
-modules contribute blocks ([note 05](05_forwarding_values_between_modules.md)).
+start; the NvM forwarders follow 13 minutes later. Matching the manifests explains the wait:
+nine actions declare outputs that overlap what `NvM_ForwardServiceNeeds` reads, and the last
+of them, `rba_NvmAdpr_Forward`, starts at 13:56:19, two seconds before it. The NvM code is
+generated at 13:56:31, ten seconds after the first NvM forwarder; 20 actions in all (NvM's
+own two forwarders included) declare that they write into NvM's configuration, and `NvM_Export` waits for the generator by an
+explicit predecessor link. A late NvM generator is therefore not slow (5 s); it is **last in
+line** because so many modules contribute blocks
+([note 05](05_forwarding_values_between_modules.md)).
 
 #### 4. Elsewhere
 | | Phase-named actions (reference package) | Strict stages | Plain build graph |

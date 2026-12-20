@@ -48,10 +48,10 @@ status = "draft"
 part = 3
 prompt = "You need to know every NvM block the generator used. Why is `Conf/Mem/NvM/NvM_EcucValues.arxml` the wrong place to look, and where do you look instead?"
 model_answer = """
-NvM's project file holds only a few blocks. Blocks also come from the supplier's Prot file, from about twenty
-values files in other packages (functions bring their own blocks) and from forwarders that derive blocks
-from software-component descriptions into `_fwd`. The configuration tool merges all of these by container
-name. The complete set is in the merged output: `_out/NvM_EcucValuesPro.arxml` (79 blocks, all parameters
+NvM's project file holds only a few blocks. Blocks also come from the supplier's Prot file, from 15
+values files and a few other ARXML files in other packages (functions bring their own blocks) and from
+other modules' actions that write blocks into NvM's configuration during the run (recorded in `_fwd`).
+The configuration tool merges all of these by container name. The complete set is in the merged output: `_out/NvM_EcucValuesPro.arxml` (79 blocks, all parameters
 filled), the symbolic names in `_out/NvM_Cfg.h` or `_out/NvM_Report.txt`.
 """
 rubric = [
@@ -67,7 +67,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "`*_Prot_EcucValues.arxml`"
-back = "Values shipped with a module in its own folder (91 files), e.g. NvM's two internal blocks `NvM_MultiBlock` and `NvM_ConfigId`; the project extends them in `Conf` by using the same container names."
+back = "Values shipped with a module in its own folder (75 files outside `Conf`), e.g. NvM's two internal blocks `NvM_MultiBlock` and `NvM_ConfigId`; the project extends them in `Conf` by using the same container names."
 
 [[item]]
 id = "ecu-configuration-process-q-0016"
@@ -91,4 +91,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Three groups of values files (399 in total)"
-back = "186 project files in `Conf/<Package>/<Module>`, 91 supplier `*_Prot_EcucValues.arxml` in module folders, about 120 contributions of application and service packages to other modules."
+back = "186 project files in `Conf/<Package>/<Module>`, 75 supplier `*_Prot_EcucValues.arxml` in module folders, 138 in application, communication and service packages (network-derived values and contributions to other modules)."

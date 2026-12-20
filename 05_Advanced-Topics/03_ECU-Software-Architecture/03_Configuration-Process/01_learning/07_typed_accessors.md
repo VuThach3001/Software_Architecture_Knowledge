@@ -53,10 +53,11 @@ collection, however many files it came from (4.4, TPS_ECUC_06040), and variant h
 decides which elements are visible in a given variant (2.4.7).
 
 #### 2. In the Reference Package
-`.accessors/ecucvalues` holds **218 Java source files** (about 659,000 lines), one per module
-definition — `NvM.java`, `ComM.java`, `Os.java`, `rba_OsShell.java`, … — and a root class
-`EcucValues.java`. The folder is present before the build; it appears to be generated from the
-parameter definitions by the configuration tool (to verify when it is regenerated).
+`.accessors/ecucvalues` holds **218 Java source files** (about 659,000 lines): 217, one per
+module definition — `NvM.java`, `ComM.java`, `Os.java`, `rba_OsShell.java`, … — and the root
+class `EcucValues.java`. All 218 carry the same time stamp, 13:14 on the day of the run: just
+after the schedule converter (13:13) and before the configuration process starts, so they are
+regenerated from the parameter definitions for each run (to verify which tool step writes them).
 
 ```mermaid
 flowchart TB
@@ -83,8 +84,8 @@ and navigation (own description, no code copied):
 
 The parameter getters return **typed parameter objects** (integer, boolean, string,
 enumeration, reference interfaces), not raw values: in `NvM.java` alone, public method
-signatures mention the boolean parameter type 438 times, integer 352, reference 183, string 181
-and enumeration 63 (own count of getters and creators). The `create…` methods are
+signatures mention the boolean parameter type 438 times, integer 352, reference 183, string 181,
+enumeration 54 and float 6 (own count of getters and creators). The `create…` methods are
 what forwarders use to add values ([note 05](05_forwarding_values_between_modules.md)), with
 an optional variation point when the value applies only in some variants.
 
@@ -102,7 +103,7 @@ before generation, post-build selectable variants coexist in the generated data
 
 ##### Who uses them
 828 of the 1,731 Java files in module folders import accessor classes; the most common import
-is the root `EcucValues` (417 files). The generators of the description generator module
+is the root `EcucValues` (418 files). The generators of the description generator module
 (`rba_ArxmlGen`), the ADC and port drivers are frequent users of deeper container classes.
 Generic access survives next to it: `NvMForwardServiceNeeds.java` takes the root object but
 then looks up the NvM module and its common container through a shared memory-stack helper by
@@ -128,8 +129,8 @@ for (NvM.NvMBlockDescriptor b : nvm.getNvMBlockDescriptors()) {
 The typed version cannot misspell a parameter without failing to compile, and the IDE can
 list every parameter of a container. Its price: when a definition changes, the accessor
 classes and every generator that uses them must be regenerated and recompiled — which is why
-the reference package keeps them, with the compiled generators in `.bin`, outside the normal
-build ([Generators and templates](06_generators_and_templates.md)).
+the reference package writes them, like the compiled generators in `.bin`, outside the steps
+of the two build phases ([Generators and templates](06_generators_and_templates.md)).
 
 #### 4. Elsewhere
 | | Generic access | Typed accessors |

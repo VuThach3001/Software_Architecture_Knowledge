@@ -113,9 +113,10 @@ list it, then the link. As a still picture: the grey object is the one that is r
 The reference package does not use hand-written makefiles, but it keeps the same
 evidence a dependency-driven build needs. For each of the 6,575 objects in
 `_gen/swb/filegroup/objects` there is a Make-format dependency file in
-`_gen/swb/filegroup/depends` (`<unit>_depend.mak`, 6,577 files), written during the
-compile: one rule per object listing the source and every header it read, by its path in
-the per-stage include folders (`includes/project`, `includes/corecfg`, `includes/rtegen`,
+`_gen/swb/filegroup/depends` (`<unit>_depend.mak`, 6,577 files), written by the compiler
+itself during the compile (`-MD -MF <file>` on every command line in `_log/swb/All_Commands.log`):
+one rule per object listing the source and every header it read, by its path in the
+per-stage include folders (`includes/project`, `includes/corecfg`, `includes/rtegen`,
 …). A configuration unit such as `_out/Adc_PBcfg.c` already depends on more than a
 hundred headers this way.
 
@@ -123,8 +124,9 @@ At the level of whole actions, the build framework keeps a second graph:
 `_log/bfw/buildgraph_bamf.gml` (58 nodes, 341 edges) orders the 47 actions of the
 software build, and AUTOSAR's build action manifest defines the same idea — actions
 ordered by the data they read and create (TPS_GenericStructureTemplate 10.2). How the
-framework uses the dependency files to skip unchanged units is not visible in the logs; its
-run after the full clean is called an *incremental build* (to verify). The stages and the
+framework uses the dependency files to skip unchanged units is not visible in the logs. The
+run studied here is a rebuild from scratch: `build.log` first runs a *Full Clean* of every
+action, then an *Incremental Build* over the emptied folders. The stages and the
 graph are explained in
 [Build stages in order](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md).
 

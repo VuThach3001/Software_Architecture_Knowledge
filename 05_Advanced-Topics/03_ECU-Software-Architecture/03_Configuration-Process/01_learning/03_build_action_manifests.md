@@ -29,8 +29,8 @@ status: draft
 ### Notes Section
 
 #### 1. Essence
-A **build action manifest** describes the steps that turn models into an executable, so
-that a framework can run steps from many suppliers without knowing them in advance
+A **build action manifest** describes the actions that build artifacts from other
+artifacts — generate, compile, link — and is delivered as part of the basic software
 (TR_Methodology 3.5.2.19). Its structure is defined in TPS_GenericStructureTemplate 10.2:
 
 - **Start actions** run first, in the given order; **tear-down actions** run last; the
@@ -74,23 +74,26 @@ Each module ships its manifest in its folder: 179 files named `<Module>.bamf` (a
 format of the tool supplier with its own namespace, but the same element names as
 AUTOSAR) and 72 files named `<Module>_BAMF.arxml` (AUTOSAR R4 format). Together: **251
 manifests with 781 build actions**. The configuration process wraps them between a
-`Setup` start action and a tear-down action, the two singletons among the categories:
+`Setup` start action and a tear-down action, the two singletons among the categories
+(category values as written in the manifests):
 
 | Category | Actions | Meaning (own reading) |
 |---|---:|---|
 | FORWARDER | 324 | writes values into a module's configuration — its own or another's |
-| GENERATOR | 252 | writes code, descriptions or reports |
+| GENERATOR | 292 | writes code, descriptions or reports |
 | VALIDATOR | 79 | checks values, writes errors and warnings |
 | ALL_IN_ONE | 58 | validates and generates in one go |
-| EXPORTER | 16 | exports finished values for later tools |
+| EXPORTER | 25 | exports finished values for later tools |
 | SETUP / TEARDOWN | 1 / 1 | framework start and end |
+| `Forwarder` (lower case) | 1 | one manifest spells FORWARDER this way |
 
 The category says *what kind* of work an action does; its name usually says the phase
 (`NvM_ForwardServiceNeeds`, `Com_Validate`). How names, categories and phases fit together
 in a run is the subject of [note 04](04_action_phases_register_to_generate.md).
 
 ##### Inputs and outputs
-Two I/O categories dominate, as in the standard:
+Two I/O categories dominate, as in the standard; a third, `MSR_OBJECT` (475 entries), names
+data in the older MSR format:
 
 - `AR_OBJECT` (3,724 entries) names an ECUC definition path — a whole module, a container
   or a single parameter. NvM's forwarder, for example, declares that it *creates* the
@@ -99,7 +102,7 @@ Two I/O categories dominate, as in the standard:
   framework what a file *is*: `JAVA` (the generator class), `CONFTPL` (a template),
   `CONFWF` (an openArchitectureWare workflow), `PJTSRC` and `PJTHDR` (generated C and
   headers), `PJTREP` (a report), `PJTBSWMD` and `PJTSWCD` (generated descriptions),
-  `PJTECUCVPRO` (exported values), `MSR_OBJECT` (older-format data).
+  `PJTECUCVPRO` (exported values).
 
 The same file classes reappear in the software build's inventory, which is how a
 generated `NvM_Cfg.c` is put into the right compile list
@@ -112,7 +115,8 @@ input is the program and which files are its libraries; `STOP_ON_ERROR`,
 `ACTION_ATTRIBUTE_singleExecutable` and five `INPUT_VALIDATION` switches control
 execution; `STEP_NAME` gives the phase of a Perl core step; `SUPPLIER` names the delivering
 team. The environments are few: openArchitectureWare workflows (270 actions), Java actions
-(241), Perl process steps (207), model exports (24) and a handful of tool calls.
+(242), Perl process steps (207), model exports (24), 36 actions of a separate processor tool
+(batch, register and transformation steps) and the setup and tear-down actions.
 
 ##### Predecessors
 Explicit predecessor links are rare (229 in all manifests): the data relations do most of

@@ -79,7 +79,8 @@ is the action's entry point: it takes the configuration model from the framework
 builds the block list (with defaults, sizes and ordering), puts it and a helper object into a
 data map, and makes 16 template calls, each turning one template into one output file
 (`NvM_Cfg_c.ftl` → `NvM_Cfg.c`, `NvM_Cfg_h.ftl` → `NvM_Cfg.h`, …, two report templates →
-`NvM_Report.txt` and a CSV). The description files come from four calls in `arxmlgen`; error
+`NvM_Report.txt` and, when a switch enables it, a CSV — not written in this run). Some calls
+depend on configuration switches, so a run may make fewer. The description files come from four calls in `arxmlgen`; error
 texts and shared macros have templates of their own (`NvM_Errors.ftl`, `NvM_Lib.ftl`). ComM follows the same pattern with eight classes (preparator, forwarder,
 validator, generator and helpers) and ten templates, one per output file.
 
@@ -92,13 +93,16 @@ run the templates. The action log of `Com_Validate` records just that: the workf
 prepared, run and ended (11.8 s).
 
 **Perl.** The oldest family: core scripts run per module and per phase by a central
-configuration script, which writes `_log/bsw/ConfProcessLog.txt`. They also convert data
-between the core's own formats and AUTOSAR (e.g. diagnostic and fault data).
+configuration script (`conf_process.pm`), which writes `_log/bsw/ConfProcessLog.txt` with
+every file each step reads.
 
 ##### Compiled generators and logs
-The Java generators are not compiled during the build: `.bin` holds 1,960 `.class` files in
-151 folders, one per generator package (`.bin/comm`, `.bin/nvm/codegen`, …), next to compiled
-model validators. The logs of a run sit in `_log/bsw`: one file per Java generator that asks
+`.bin` holds the compiled Java generators: 1,960 `.class` files in 253 folders under 124
+generator packages (`.bin/comm`, `.bin/nvm/codegen`, …), next to compiled model validators.
+Neither run log shows a Java compile step, and all these files carry the time stamp 15:19,
+eleven minutes after the software build ended, together with the workspace's `.classpath`:
+`.bin` is written by the workspace tooling, not by the build (to verify how the configuration
+framework loads the generator classes during the run). The logs of a run sit in `_log/bsw`: one file per Java generator that asks
 for it (`NvM_CodeGen_LogFile.txt`, 212 KB), `oaw.log` (27,432 lines) for all openArchitectureWare
 workflows, `perl.log` (29,570 lines) for the core scripts.
 

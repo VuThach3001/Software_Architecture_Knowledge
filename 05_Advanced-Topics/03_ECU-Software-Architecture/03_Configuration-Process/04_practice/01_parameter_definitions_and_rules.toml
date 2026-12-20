@@ -8,7 +8,7 @@ part = 2
 prompt = "Where does the reference package keep the parameter definition of a BSW module such as NvM?"
 options = ["In the module folder, as `NvM_EcucParamDef_confrules.arxml`", "In `Conf/Mem/NvM`, next to the project values", "In `_out`, written by the NvM generator", "In `.accessors/ecucvalues/NvM.java`"]
 answer = 0
-explanation = "Each module ships its definition next to its sources (187 such files). `Conf` holds values, `_out` generated output, `.accessors` the typed Java view of the values."
+explanation = "Each module ships its definition next to its sources (187 BSW files with exactly this name pattern). `Conf` holds values, `_out` generated output, `.accessors` the typed Java view of the values."
 
 [[item]]
 id = "ecu-configuration-process-q-0002"
@@ -75,7 +75,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "`<Module>_EcucParamDef.policy`"
-back = "A small text file (48 modules) that groups a module's parameters for the configuration editor, e.g. general features, queue sizes, notifications. Presentation, not validity."
+back = "A small text file (43 with exactly this name, 48 policy files in all) that groups a module's parameters for the configuration editor, e.g. general features, queue sizes, notifications. Presentation, not validity."
 
 [[item]]
 id = "ecu-configuration-process-q-0008"

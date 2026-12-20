@@ -28,7 +28,7 @@ part = 1
 prompt = "What does TR_Methodology 2.7.4 say about the order of BSW configuration steps?"
 options = ["It is not prescribed; activities may read what others wrote", "COM must always be configured before the OS", "The RTE is configured last, after every BSW module", "All modules are configured in parallel, never in sequence"]
 answer = 0
-explanation = "TR_METH_01089: the methodology does not prescribe an order; one activity's output can be another's input (e.g. DEM influencing NvM)."
+explanation = "TR_METH_01089: the methodology does not prescribe an order; one activity's output can be another's input (e.g. configuring the RTE produces a description that configuring Com reads)."
 
 [[item]]
 id = "ecu-configuration-process-q-0031"
@@ -84,7 +84,7 @@ type = "card"
 status = "draft"
 part = 3
 prompt = "Why is NvM's code generated so late in the run?"
-back = "Many modules write into NvM's configuration (ComM's forwarder, other packages' blocks, NvM's own forwarders); NvM's generator reads all of it, so it is last in line, not slow (5 s)."
+back = "Twenty actions declare that they write into NvM's configuration (trap logger, OS measurement, system control, ComM's forwarder, NvM's own forwarders, …); NvM's generator reads all of it, so it is last in line, not slow (5 s)."
 
 [[item]]
 id = "ecu-configuration-process-q-0036"

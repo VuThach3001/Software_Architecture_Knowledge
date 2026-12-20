@@ -67,7 +67,7 @@ flowchart TB
         POL["NvM_EcucParamDef.policy<br/>editor grouping"]
         CHK["Validator code<br/>Java class or .chk rules"]
     end
-    DEF --> TOOL["Configuration tool loads all<br/>187 definition files"]
+    DEF --> TOOL["Configuration tool loads<br/>the definitions"]
     POL --> TOOL
     TOOL --> VAL["Project values in Conf/…"]
     CHK -->|"Validate action"| VAL
@@ -76,11 +76,15 @@ flowchart TB
 
 ##### The definition files
 Every BSW module folder holds one definition named
-`<Module>_EcucParamDef_confrules.arxml` — 187 of them in the workspace, next to the C
+`<Module>_EcucParamDef_confrules.arxml` — 187 files with exactly this spelling, next to the C
 sources (for example `Mem/NvM`, `ComServices/ComM`, `CanStack/CanNm`). A few modules use a
 slightly different spelling (`CanIf_EcucParamdef_confrules.arxml`) or ship a template
-from which the definition is produced (`Can_EcucParamDef.arxml_tpl`). 181 files declare
-their module as vendor-specific; 71 carry an explicit reference to the standardized
+from which the definition is produced (`Can_EcucParamDef.arxml_tpl`). Other spellings add
+171 more — a few BSW modules, but mostly application-side packages in lower case
+(`<package>_<item>_ecucparamdef_confrules.arxml`, 125 of them in `DELib`) — so the workspace
+holds 358 definition files in all. Of the 187 BSW
+files, 179 declare their module as vendor-specific (181 module definitions: one file,
+`rba_BswLibAdapt`, defines three); 71 carry an explicit reference to the standardized
 definition they refine. Each element has an **origin** tag: either the AUTOSAR standard, or
 the supplier's own mark with the module version and date in which the element was added —
 a quick way to tell a standard parameter from an extension.
@@ -90,7 +94,7 @@ a quick way to tell a standard parameter from an extension.
 | Lines | 6,152 | 2,038 |
 | Containers (+ choice) | 18 (+1) | 8 |
 | Boolean / integer / enum | 73 / 44 / 9 | 21 / 4 / 5 |
-| Function-name / string / float | 32 / 9 / 1 | 0 / 0 / 6 |
+| Function-name / string / float | 32 / 9 / 1 | 0 / 1 / 6 |
 | References (symbolic-name / plain) | 22 / 0 | 0 / 10 |
 | Supported variant | pre-compile | pre-compile |
 
@@ -103,11 +107,13 @@ configuration-class entries in the NvM definition say **pre-compile**: every NvM
 ends up in generated C that is compiled with the module. ComM's definition also lists
 classes for a post-build variant (6 post-build and 2 link-time entries) although it declares
 only pre-compile as supported; its generator still writes a `ComM_PBcfg.c`
-([note 08](08_generated_configuration_code_and_reports.md); to verify what it holds).
+([note 08](08_generated_configuration_code_and_reports.md)): constant tables of channels,
+users and partial-network clusters and a root `ComM_Config` structure, the last one placed
+in a post-build data section.
 
 ##### Where the rules are
 No definition file in the workspace uses AUTOSAR's validation conditions (no
-`ECUC-VALIDATION-COND` element in any of the 187). The rules beyond structure are
+`ECUC-VALIDATION-COND` element in any of the 358). The rules beyond structure are
 **code**, run as `Validate` actions of the configuration process
 ([note 04](04_action_phases_register_to_generate.md)):
 
@@ -123,13 +129,16 @@ definition supplies the static ones (type, range, multiplicity, class), the vali
 the cross-parameter and cross-module ones.
 
 ##### Two companions
-- **Policies.** 48 modules ship a `<Module>_EcucParamDef.policy`, a small text file that
+- **Policies.** 48 modules ship a policy file (43 named `<Module>_EcucParamDef.policy`, the
+  rest with lower-case or slightly different names), a small text file that
   groups parameters for the editor ("general features", "queue sizes", "notifications" in
   NvM; mandatory versus optional partial-networking parameters in CanNm). It changes
   presentation, not validity (own reading).
 - **Legacy rule files.** 65 `*_confrules.xml` files in an older MSR format describe the
-  configuration of application-software packages; they predate the ARXML definitions and
-  are still read by the older tool chain (to verify which actions read them).
+  configuration of application-software packages; they predate the ARXML definitions. In
+  this run the Perl core log `_log/bsw/ConfProcessLog.txt` shows only three of them being
+  read, all by the device-encapsulation library's scripts (`DELib_StdSens`, `DELib_ElecActr`,
+  `DELib_StdActr`).
 
 #### 3. Worked Example
 **Reading one parameter.** In `NvM_EcucParamDef_confrules.arxml`, the block length
@@ -139,10 +148,11 @@ the pre-compile variant. From this alone you can predict four things before open
 values file: the editor offers it once per block, may leave it empty, rejects values outside
 the range, and a change to it requires regenerating and recompiling NvM's configuration
 code. Whether an empty value is acceptable is decided later, by code: another module's
-forwarder may fill it — ComM's forwarder writes the length of ComM's own NvM block
-([note 05](05_forwarding_values_between_modules.md)) — and the NvM generator's error
-templates mention the block length, so a missing one is reported at generation (to verify
-the exact check). The upper limit in the definition is 65,407 bytes.
+forwarder may fill it — ComM's forwarder writes the length of ComM's NvM block when ComM
+references one ([note 05](05_forwarding_values_between_modules.md)) — and the NvM code
+generator (`Mem/NvM/nvm/codegen/NvMBlock.java`) reports a block that still has no length
+as an error (`NVM_BLK_VERIFY_NVBLOCKLENGTH_MISSING`, text in `NvM_Errors.ftl`). The range in
+the definition is 1 to 65,407 bytes.
 
 #### 4. Elsewhere
 | Rule kind | AUTOSAR mechanism | Reference package | Open alternative |

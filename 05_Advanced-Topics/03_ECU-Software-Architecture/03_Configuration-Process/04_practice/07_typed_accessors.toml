@@ -83,4 +83,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "`.accessors/ecucvalues` in numbers"
-back = "218 Java source files (about 659,000 lines), one per module definition, plus the root `EcucValues`; 3,576 nested container classes; `NvM.java` alone 291 KB."
+back = "218 Java source files (about 659,000 lines): 217 module classes, one per module definition, plus the root `EcucValues`; 3,576 nested container classes; `NvM.java` alone 291 KB."

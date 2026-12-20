@@ -60,35 +60,40 @@ value (TPS_ECUConfiguration 2.4.5.2, TPS_ECUC_03037). Values that a generator as
 are to be stored back in the configuration (TPS_ECUC_02107).
 
 #### 2. In the Reference Package
-`_out` is flat: 7,249 files from all generators of the configuration process.
+`_out` is almost flat: 7,249 files from all generators of the configuration process, only three
+of them in sub-folders.
 
 | Kind | Files in `_out` | Example |
 |---|---:|---|
 | pre-compile code | 105 `*_Cfg.c`, 194 `*_Cfg.h` | `NvM_Cfg.c` (300 KB), `ComM_Cfg.c` |
 | link-time code | 3 `*_Lcfg.c`, 2 `*_Lcfg.h` | `EcuM_Lcfg.c`, `E2EXf_Lcfg.c`, a PDU router complex-gateway part |
 | post-build code | 72 `*_PBcfg.c`, 58 `*_PBcfg.h` | `Com_PBcfg.c`, `PduR_PBcfg.c`, `ComM_PBcfg.c` |
-| all C sources and headers | 1,248 `.c`, 1,141 `.h` | including `Init`, `Partition`, `Main` parts |
+| all C sources and headers | 1,249 `.c`, 1,141 `.h` | including `Init`, `Partition`, `Main` parts |
 | descriptions for the RTE and integration | 171 `*_BSWMD.arxml`, 73 `*_SWCD.arxml`, 91 `*_EOC.arxml` | `NvM_Cfg_BSWMD.arxml` |
 | completed values | 9 `*_EcucValuesPro.arxml` | NvM, Dem, Fee, MemIf, Fls, FiM, … |
-| reports | 147 report files (93 `.txt`), 1,367 `.dot` + 1,367 `.svg` | `NvM_Report.txt`, BswM rule diagrams |
+| reports and diagrams | 177 files named `*_Report*` (120 `.txt`), 1,367 `.dot` + 1,367 `.svg` | `NvM_Report.txt`; 1,345 network-documentation diagrams of `rba_Nds`, 22 BswM rule diagrams |
 
 *Own tally of one run. Post-build code is generated mostly for communication, I/O and driver modules; link-time code is rare.*
 
 Pre-compile clearly dominates. Post-build files are concentrated where AUTOSAR allows
 post-build loadable or selectable configurations — communication stacks, drivers, I/O. ComM
 has a `_PBcfg` even though its definition lists only pre-compile as supported variant
-([note 01](01_parameter_definitions_and_rules.md)); what goes into it is to verify.
+([note 01](01_parameter_definitions_and_rules.md)): constant tables of channels, users and
+partial-network clusters, and a root `ComM_Config` structure in a post-build data section.
 
 ##### Descriptions and completed values
 Generators also describe what they generated: a BSW module description (`_BSWMD`) with the
 module's entities and memory sections, an SWC description (`_SWCD`) of its ports and
-interfaces, and `_EOC` files (91) that appear to hold execution-order constraints for the
-RTE and OS generation of phase 2 (to verify). The 9 `_EcucValuesPro` files are the
-**completed** values of memory and fault-management modules: `NvM_EcucValuesPro.arxml`
-(674 KB) holds all 79 NvM blocks with every mandatory parameter filled — 17 parameters in each
-block, defaults included — whereas the sources (`Conf` and `_fwd`) contain only what someone
-set. The software-build file list classifies these files as `PJTECUCVPRO`; which phase-2 tool
-reads them is to verify.
+interfaces, and `_EOC` files (91) that hold AUTOSAR execution-order constraints (ordered
+references to the module's events). Neither RTE input list of phase 2 nor the software build's
+inventory names the `_EOC` files (to verify who reads them). The 9 `_EcucValuesPro` files,
+written by the modules' export actions, are the **completed** values of memory and
+fault-management modules: `NvM_EcucValuesPro.arxml` (674 KB) holds all 79 NvM blocks with
+defaults filled in — 18 to 38 parameter values per block, 22 for most — whereas the sources
+contain only what someone set: the project file sets one parameter of `ECUM_CFG_NVM_BLOCK`,
+the completed file has 24. The software-build inventory classifies these files as
+`PJTECUCVPRO` in an AUTOSAR file list, but neither RTE generator's input list contains them
+(to verify which phase-2 tool reads them).
 
 ##### Symbolic names
 `NvM_Cfg.h` defines one symbolic name per block, `NvMConf_NvMBlockDescriptor_<name>`, with the
@@ -100,7 +105,8 @@ breaks no code. Every unit that includes `NvM_Cfg.h` must be recompiled when an 
 ##### Reports and the problems log
 A report is a readable dump of what the generator saw. `NvM_Report.txt` (267 KB) starts with
 module, vendor and version identification, then lists every container and parameter with its
-value; a CSV twin is generated from a second template. It is the fastest way to answer "what
+value; a CSV twin can be generated from a second template when a switch enables it (not in
+this run). It is the fastest way to answer "what
 value did NvM actually use for block X?" — faster than merging `Conf`, `_fwd` and defaults in
 your head. Problems of the whole run are collected in `_log/problems_bak.log` (12,975 lines:
 1,843 errors, 7,667 warnings in this run) — see
@@ -117,7 +123,7 @@ has one row per file (15,494 rows):
 | file class | `PJTSRC` (generated project source) |
 | list | `CORECFG_EBOS_SRC_FILES` |
 
-The list has 1,238 `PJTSRC` and 1,140 `PJTHDR` rows; 1,234 of the 6,550 sources of the main C
+The list has 1,238 `PJTSRC` and 1,140 `PJTHDR` rows; 1,234 of the 6,551 sources of the main C
 compile group come from `_out`. The same class names appear in the manifests as artifact categories
 ([note 03](03_build_action_manifests.md)): an action declares that it creates a `PJTSRC`
 artifact, and the build later compiles every `PJTSRC` it finds. The file lists, option files

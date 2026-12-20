@@ -68,7 +68,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Where are the compiled Java generators, and are they built during the build?"
-back = "In `.bin`: 1,960 `.class` files in 151 folders, one per generator package (e.g. `.bin/nvm/codegen`). They are present before the build, not compiled by it."
+back = "In `.bin`: 1,960 `.class` files in 253 folders under 124 generator packages (e.g. `.bin/nvm/codegen`). No Java compile step appears in the build logs; the files are written by the workspace tooling (time stamp after the software build ended)."
 
 [[item]]
 id = "ecu-configuration-process-q-0052"

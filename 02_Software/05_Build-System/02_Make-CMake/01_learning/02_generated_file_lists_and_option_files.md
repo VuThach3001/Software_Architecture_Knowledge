@@ -63,7 +63,7 @@ file lists from an inventory of the workspace. Two approaches are common:
 **Generated sources must be declared.** A file that a generator writes during the build
 does not exist when the lists are first made. It has to be announced as a *product* of the
 generator step — in CMake as the `OUTPUT` of `add_custom_command`, in AUTOSAR's build
-action manifest as the created data of an action (TPS_GenericStructureTemplate 10.2.2) —
+action manifest as the created data of an action (TPS_GenericStructureTemplate 10.2.1, 10.2.2) —
 so that the list can contain it and the compiler waits for it.
 
 **Option files.** Command lines become long: hundreds of include folders, dozens of
@@ -116,13 +116,14 @@ The software build writes no makefiles by hand; it generates lists and option fi
   `_log/swb/ignoreinfo.csv` records the 144 files a rule excluded, with the rule.
 - **Lists.** `filegroup/src_lists` holds 37 `.lst` files by kind (AUTOSAR descriptions,
   data descriptions, OS headers, …), 163 `.lst` files in `_gen/swb` overall.
-- **Compile groups.** `filegroup/compiler` has three: project C (6,550 sources, of which
-  1,234 come from `_out` and 103 from `_gen`), a small OS-related C group (22 sources, with
-  an extra trace option) and an assembler group (empty in this project). Each has a source
-  list, an option file (`opt/*.opt`, about 30 lines: task, source list, the include
-  folders in order, C standard, flags to add and remove, a check against the list of
-  authorised flags in `TOOLCONF/ToolConfig/CompileGroups`, object and dependency folders),
-  a resolved tool command (`mak/*_tool_cmd.mak`) and an object list.
+- **Compile groups.** `filegroup/compiler` has three: project C (6,551 sources, of which
+  1,234 come from `_out` and 103 from `_gen`), a small OS-related C group (23 sources, with
+  an extra trace option) and an assembler group with a single source, the reset vectors
+  `_out/rba_Reset_vectors.s`. Each has a source list, an option file (`opt/*.opt`, 20 to 32
+  lines: task, source list, the include folders in order, C standard, flags to add and
+  remove, a check against the list of authorised flags in `TOOLCONF/ToolConfig/CompileGroups`,
+  object and dependency folders) and an object list; the two C groups also write a resolved
+  tool command (`mak/*_tool_cmd.mak`). Together the three object lists name all 6,575 objects.
 - **Linker.** `filegroup/linker` holds option files and archiver scripts per library.
 - **The record.** `_log/swb/All_Commands.log` logs every tool call of the software build
   (about 6,600 commented commands); 25 of them pass an `--optionsfile`.

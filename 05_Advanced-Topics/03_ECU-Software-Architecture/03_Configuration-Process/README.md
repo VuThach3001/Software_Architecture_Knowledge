@@ -59,11 +59,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 ## In the Reference Package
 - One run logs about 750 actions (193 generate, 139 forward, 59 validate, 44 register and others).
 - Compiled generators in `.bin`, typed value accessors in `.accessors/ecucvalues`, main log `_log/bsw/ConfProcessLog.txt`.
-- 187 parameter definition files (181 vendor-specific); 399 values files, 186 of them under `Conf`.
-- 251 manifests (179 `.bamf`, 72 `*_BAMF.arxml`) declaring 781 actions; categories: 324 forwarder, 252 generator, 79 validator, 58 all-in-one, 16 exporter.
-- `_fwd/ecuc_configuration_values_fwd.arxml` (68 MB): 126 forwarded module configurations; NvM gets 55 blocks there, 79 in the end.
+- 187 BSW parameter definition files (179 of them vendor-specific; 358 definition files in all); 399 values files, 186 of them under `Conf`.
+- 251 manifests (179 `.bamf`, 72 `*_BAMF.arxml`) declaring 781 actions; categories: 324 forwarder, 292 generator, 79 validator, 58 all-in-one, 25 exporter.
+- `_fwd/ecuc_configuration_values_fwd.arxml` (68 MB): 132 forwarded module configurations, each container marked with the action that wrote it; NvM gets 55 blocks there, 79 in the end. Written at the end of phase 1 as a record; phase 2 does not read it.
 - `.accessors/ecucvalues`: 218 Java files, one per module, about 659,000 lines; 1,960 compiled generator classes in `.bin`.
-- `_out`: 7,249 files, among them 105 `_Cfg.c`, 72 `_PBcfg.c`, 3 `_Lcfg.c`, 147 reports, 9 `_EcucValuesPro.arxml`.
+- `_out`: 7,249 files, among them 105 `_Cfg.c`, 72 `_PBcfg.c`, 3 `_Lcfg.c`, 177 report files, 9 `_EcucValuesPro.arxml`.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

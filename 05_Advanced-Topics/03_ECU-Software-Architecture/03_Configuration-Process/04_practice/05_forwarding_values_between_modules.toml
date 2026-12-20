@@ -8,7 +8,7 @@ part = 2
 prompt = "What does `_fwd/ecuc_configuration_values_fwd.arxml` contain?"
 options = ["Only the values written by forwarder actions", "A copy of every values file in `Conf`, merged", "The parameter definitions of all modules", "The generated C configuration code as ARXML"]
 answer = 0
-explanation = "It holds forwarded values only (126 module configurations); hand-written values such as NvM's common container stay in `Conf` and are not copied."
+explanation = "It holds forwarded values only (132 module configurations), each container marked with the action that wrote it; hand-written values such as NvM's common container stay in `Conf` and are not copied. It is written at the end of phase 1 as a record; phase 2 does not read it."
 
 [[item]]
 id = "ecu-configuration-process-q-0038"
@@ -16,9 +16,9 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "A forwarded NvM block has a wrong CRC setting. What is the right fix?"
-options = ["Change its source, e.g. the component's NV block needs, then rerun", "Edit the block in `_fwd/ecuc_configuration_values_fwd.arxml`", "Edit `_out/NvM_Cfg.c` and rebuild phase 2 only", "Add the block a second time in `Conf/Mem/NvM`"]
+options = ["Change the source of the forwarding action, then rerun", "Edit the block in `_fwd/ecuc_configuration_values_fwd.arxml`", "Edit `_out/NvM_Cfg.c` and rebuild phase 2 only", "Add the block a second time in `Conf/Mem/NvM`"]
 answer = 0
-explanation = "`_fwd` and `_out` are regenerated on every run; the forwarder derives the block from its source, so the source must change."
+explanation = "`_fwd` and `_out` are regenerated on every run; the forwarder derives the block from its source (its `FWD_INFO` mark in `_fwd` names the action), so the source must change."
 
 [[item]]
 id = "ecu-configuration-process-q-0039"
@@ -39,7 +39,7 @@ prompt = "The trap logger contributes one NvM block per core and kind of record,
 answer = 21
 answer_unit = "blocks"
 abs_tolerance = 0
-explanation = "3 kinds × (6 + 1) = 21 (registers, context, call stack); a few more trap-log blocks of other kinds bring the prefix total to 24."
+explanation = "3 kinds × (6 + 1) = 21 (registers, context, call stack); three more trap-log blocks of other kinds bring the trap logger's total to 24, all written by `rba_TrapLog_Generate`."
 
 [[item]]
 id = "ecu-configuration-process-q-0041"
@@ -54,7 +54,7 @@ software-component descriptions, creates one NvM block descriptor per need (name
 service dependency), and fills its parameters from the needs: management type, CRC use, write protection,
 auto-validation and so on. If a second need would create a block with a name already created, it reports an
 error instead of overwriting, because two sources silently merging into one block (by container name) would
-corrupt one of them.
+corrupt one of them. (In the reference package's project the switch is off, so the action creates no block.)
 """
 rubric = [
   "Enabled by a switch in NvM's common container",
@@ -69,7 +69,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "What does ComM's forwarder write into other modules?"
-back = "Into NvM: block length and RAM address of ComM's own block; into Com: a notification and the user callback header; into the description generator: module entries and data types."
+back = "Declared: into NvM the block length and RAM address of ComM's own block (only when ComM references one; not in this project), into Com a notification and the user callback header, into the description generator module entries and data types. In this run: 124 description-generator entries and Com's callback header."
 
 [[item]]
 id = "ecu-configuration-process-q-0043"
@@ -85,7 +85,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "`FWD-STATE=DELETED`"
-back = "An administrative mark on a container in the forwarded file (61 times): a forwarder removed a container that a values file had contributed, e.g. five NvM blocks of a sensor-diagnosis package."
+back = "An administrative mark on a container in the forwarded file (61 times): a forwarder removed a container that a values file had contributed, e.g. five sensor-gradient NvM blocks of `DELib_StdSens`, removed by the device-encapsulation component action; they are missing from the generated NvM configuration."
 
 [[item]]
 id = "ecu-configuration-process-q-0045"
