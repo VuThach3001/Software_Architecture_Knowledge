@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-09-processes-wrapped-as-runnables"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which field gives the C entry point for the modeled runnable?"
@@ -12,7 +12,7 @@ explanation = "The task calls the symbol associated with the runnable. The model
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0050"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "How many complete 0.1 second periods fit in one second?"
@@ -23,7 +23,7 @@ explanation = "Divide the observation interval by the nominal period. This numbe
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0051"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Can positions 404 and 240 establish that this initialization runs after the cyclic process?"
@@ -32,7 +32,7 @@ rubric = ["Identify the two tasks", "Explain the scope of position", "Give an in
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which event activates the initialization process of this wrapper?"
@@ -40,7 +40,7 @@ back = "An external trigger event targets the initialization runnable in this pa
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the generated task place between runnable start and return hooks?"
@@ -48,7 +48,7 @@ back = "A direct call to the original process symbol."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0054"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does START-ON-EVENT-REF identify?"

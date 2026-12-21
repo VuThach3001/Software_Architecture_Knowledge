@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-06-process-concept"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which file shows the periodic call of the monitor in the integrated build?"
@@ -12,7 +12,7 @@ explanation = "The 100 ms task contains the call between the generated runnable 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "At one invocation per 100 ms period, how many invocations fit into two complete steady-state seconds?"
@@ -23,7 +23,7 @@ explanation = "Two seconds contain 2,000 ms. Dividing by 100 ms gives 20 periods
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Why might a breakpoint fire only at startup, and where would you check next?"
@@ -32,7 +32,7 @@ rubric = ["Identify the initialization function", "Distinguish the cyclic entry"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a process in this schedule?"
@@ -40,7 +40,7 @@ back = "A named function that a task calls as one unit of work."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0035"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the same private header occur inside three functions?"
@@ -48,7 +48,7 @@ back = "The section selector chooses different portions of the header for each f
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the public prototype leave unspecified?"

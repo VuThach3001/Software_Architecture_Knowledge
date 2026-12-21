@@ -15,7 +15,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_FlatView_swcd.arxml" }
     - { package: logs, path: "_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/autosar_files_all.lst" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

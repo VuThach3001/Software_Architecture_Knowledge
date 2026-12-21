@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-07-message-based-data-exchange"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which artifact identifies the copy selected for a particular function?"
@@ -12,7 +12,7 @@ explanation = "The records associate a function and base variable with a particu
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0038"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "How many nominal 10 ms writer periods fit into one 100 ms reader period?"
@@ -23,7 +23,7 @@ explanation = "Divide 100 by 10. The result describes periods and does not guara
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0039"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "How can the debugger show 41 while the monitor still reads 40?"
@@ -32,7 +32,7 @@ rubric = ["Identify the sampling step", "Explain the intervening send", "Disting
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What information can a latest-value sample lose?"
@@ -40,7 +40,7 @@ back = "Intermediate publications between consecutive samples."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does gvared change in this build?"
@@ -48,7 +48,7 @@ back = "It redirects variable references for selected functions in the relocatab
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do you identify the task associated with a copy suffix?"

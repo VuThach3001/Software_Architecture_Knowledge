@@ -20,7 +20,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rips" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

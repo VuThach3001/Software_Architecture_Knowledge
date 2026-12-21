@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c" }
     - { package: logs, path: "_neolog/neobuild/module/rtegen/rtegen.log" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
