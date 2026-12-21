@@ -18,7 +18,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt/msgcopy.opt" }
     - { package: logs, path: "_neolog/neobuild/module/build/msgcopy.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

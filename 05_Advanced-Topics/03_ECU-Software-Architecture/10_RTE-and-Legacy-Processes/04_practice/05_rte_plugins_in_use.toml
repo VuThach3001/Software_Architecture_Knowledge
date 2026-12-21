@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-05-rte-plugins-in-use"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0025"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which evidence establishes that a generated write delegates to SRCom?"
@@ -12,7 +12,7 @@ explanation = "The generated caller connects the application-facing operation to
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "How many FreeMarker templates are present across the two families with 11 and 15 templates?"
@@ -23,7 +23,7 @@ explanation = "Sum the two family inventories. This counts available templates."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0027"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "How would you trace a failed explicit write without confusing it with feedback?"
@@ -32,7 +32,7 @@ rubric = ["Resolve the correct API", "Inspect the plugin result", "Distinguish f
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the status of the plugin requirements in the cited R19-11 chapter?"
@@ -40,7 +40,7 @@ back = "Chapter 7 marks them as draft."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the selected SRCom configuration say about implicit read and write support?"
@@ -48,7 +48,7 @@ back = "That capability is disabled in this configuration."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which runtime file contains the SRCom lifecycle calls?"

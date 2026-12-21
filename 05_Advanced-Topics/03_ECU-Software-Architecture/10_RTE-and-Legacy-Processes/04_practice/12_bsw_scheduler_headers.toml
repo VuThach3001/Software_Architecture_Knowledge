@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-12-bsw-scheduler-headers"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0067"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which artifact identifies the task assigned to the NvM background event?"
@@ -12,7 +12,7 @@ explanation = "Follow RteBswMappedToTaskRef in the same mapping as the NvM event
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0068"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "How many interlink header pairs are there if 338 files form complete pairs?"
@@ -23,7 +23,7 @@ explanation = "Each pair contains one interlink header and one types header."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0069"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "How could the outer NvM call be observed without the internal worker running?"
@@ -32,7 +32,7 @@ rubric = ["Find the task call", "Identify the lock condition", "Check worker ent
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0070"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does a module interlink types header provide?"
@@ -40,7 +40,7 @@ back = "The type information associated with the module's scheduler interface."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0071"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which NvM entity does EV_MainFunction start?"
@@ -48,7 +48,7 @@ back = "SE_MainFunction, whose implemented entry is NvM_MainFunction."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0072"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What should you inspect before claiming that SchM_Enter disables interrupts?"

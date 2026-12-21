@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-08-export-import-declarations"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which record tells you whether a named service reads or writes a variable?"
@@ -12,7 +12,7 @@ explanation = "The usage field ties a specific operation to a variable under a n
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A monitor imports 12 variables. Exactly one appears among this adapter's exports. How many still need a provider search?"
@@ -23,7 +23,7 @@ explanation = "Subtract the one matching variable from the twelve imported varia
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "How would you investigate an import removed while the cyclic read remains?"
@@ -32,7 +32,7 @@ rubric = ["Check the interface intersection", "Verify the read in the service an
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0046"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can both sides have the same external declaration?"
@@ -40,7 +40,7 @@ back = "Both can refer to an object of the same type. Direction comes from the i
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can the first export in the adapter file lead to the wrong conclusion?"
@@ -48,7 +48,7 @@ back = "It contains no variable references. A second export in the same file con
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Does one exported name imply one function writes it?"

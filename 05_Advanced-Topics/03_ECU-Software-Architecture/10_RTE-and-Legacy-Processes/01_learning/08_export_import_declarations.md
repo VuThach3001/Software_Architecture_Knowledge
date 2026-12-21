@@ -16,7 +16,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neocoeng_msg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

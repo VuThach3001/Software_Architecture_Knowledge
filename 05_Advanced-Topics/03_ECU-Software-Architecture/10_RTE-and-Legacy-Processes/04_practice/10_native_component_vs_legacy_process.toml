@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-10-native-component-vs-legacy-process"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which observation best identifies the data interface used by a particular function?"
@@ -12,7 +12,7 @@ explanation = "Both component types have generated headers. Trace the access in 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Of 24 required ports, 16 use trigger interfaces and 2 use client-server interfaces. How many are sender-receiver ports in this source SWCD?"
@@ -23,7 +23,7 @@ explanation = "Subtract 16 and 2 from 24. This counts declarations before evalua
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0057"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Why could a breakpoint in the native initialization task miss the monitor's initialization process?"
@@ -32,7 +32,7 @@ rubric = ["Identify the native event and task", "Identify the monitor trigger an
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0058"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can a legacy process have an RTE application header?"
@@ -40,7 +40,7 @@ back = "The scheduling extension generates a component description for it, givin
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0059"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which header connects the native source to its RTE application header?"
@@ -48,7 +48,7 @@ back = "neoesc_stack_inf.h includes Rte_neoesc_stack.h."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0060"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do the two required ports of the monitor wrapper carry?"
