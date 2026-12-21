@@ -1,0 +1,71 @@
+note = "ar-measurement-and-calibration-n-02-calibration-parameters-in-components"
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0008"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The left and right fan controllers are instances of one component type. Each needs its own threshold. Which kind of parameter fits?"
+options = ["sharedParameter", "constantMemory", "A fixed parameter", "perInstanceParameter"]
+answer = 3
+explanation = "Only a per-instance parameter gives each instance its own memory location. The other kinds hold one value for the type."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: 12 parameter groups of 400 bytes, pointers of 4 bytes, single pointered method. How many bytes of RAM are needed for the table plus the replacement of two groups?"
+answer = 848
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "The table needs 12 × 4 = 48 bytes. Two replaced groups need 2 × 400 = 800 bytes. Together 848 bytes."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0010"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The RTE calibration support of the reference package is set to NONE. Explain how a parameter can still be changed while the engine runs."
+model_answer = "Rte_CData reads the constant directly from its flash address. A calibration module in the package copies the affected block to RAM and programs the overlay hardware, so the same address now returns the RAM value. This is active only on the working page. The RTE does not notice it. The constant is volatile, so the compiler must really read the memory."
+rubric = ["Direct access without a pointer table", "Block is copied to RAM", "Overlay hardware redirects the address", "Working page, not reference page", "volatile forces a real read"]
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0011"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Rte_CData or Rte_Prm: when do you use which?"
+back = "Rte_CData reads a parameter defined inside the component. Rte_Prm reads a parameter of a parameter component through a port."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the default of swCalibrationAccess, and what does it mean?"
+back = "notAccessible: measurement and calibration tools cannot reach the element, and it does not appear in the A2L file."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is lost when a parameter is described as constantMemory?"
+back = "The RTE does not allocate it. So it cannot redirect it for calibration and does not list it in McSupportData."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0022"
+status = "draft"
+part = 2
+type = "card"
+prompt = "A parameter is described in the input files but missing in Rte.c. Name two reasons found in the reference package."
+back = "Its component type has no instance in the ECU, or a variation point switches the parameter off when the code is generated."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "A tool writes a value to the working page that equals the value in flash. No RAM block covers this address yet. What does the package do?"
+back = "It compares first, finds no difference and finishes. No RAM block is used."

@@ -1,0 +1,63 @@
+note = "ar-measurement-and-calibration-n-01-xcp-module"
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Two signals must come from the same calculation cycle. Which method gives this?"
+options = ["Two read commands in a row", "One DAQ list on a task event", "A faster bus", "A larger command packet"]
+answer = 1
+explanation = "All entries of a DAQ list are copied at one event. Two commands are answered at two different times, so the task may run between them."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a DAQ list has 4 ODTs, its event comes every 5 ms and the prescaler is 10. How many frames per second does the list send?"
+answer = 80
+answer_unit = "frames/s"
+abs_tolerance = 0
+explanation = "One sample every 5 × 10 = 50 ms gives 20 samples per second. Each sample needs 4 frames, so 20 × 4 = 80."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0003"
+status = "draft"
+part = 2
+type = "written"
+prompt = "An engineer starts two DAQ lists on the 10 ms event of the reference package. What happens, how could the tool know it before, and what is the better setup?"
+model_answer = "The event function samples the first running list of the event and stops, so the second list sends nothing. The generated A2L part announces a maximum of one DAQ list per event. The standard makes this maximum configurable. The better setup is one list for the event that contains all signals, with more ODTs."
+rubric = ["Only the first running list is sampled", "The second list stays silent", "The limit of one is in the A2L part", "Put all signals into one list"]
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "ODT entry, ODT, DAQ list: what is the difference?"
+back = "An ODT entry is one address and length. An ODT is the set of entries that fills one frame. A DAQ list is a group of ODTs sampled together."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why must an XCP time stamp belong to the event and not to the arrival of the frame?"
+back = "Sampling and sending are separate. A frame can wait in the queue, so the arrival time does not show when the value was read."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where in a 10 ms task does the reference package take its XCP sample?"
+back = "In the end hook, after the task body. The sample shows the results of the finished cycle."
+
+[[item]]
+id = "ar-measurement-and-calibration-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "The DAQ queue has space for two frames and a sample needs three. What does the package store?"
+back = "Nothing. The write position moves only after all ODTs fit, so the whole sample is dropped and an overload can be reported."
