@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-01-rte-package-tour"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Where will you find the actual generated task bodies?"
@@ -12,7 +12,7 @@ explanation = "The generated source group contains separate task C files."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "How many ARXML files do the two plugin families contribute together if each supplies three?"
@@ -23,7 +23,7 @@ explanation = "Count SRCom and CSSafety once each and exclude their common suppo
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "How would you trace an unexpected call order back to its owner?"
@@ -32,7 +32,7 @@ rubric = ["Find both calls", "Check mapping and guards", "Locate the schedule in
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What can a contract header tell a component author?"
@@ -40,7 +40,7 @@ back = "Which API the component can compile against."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does autosar_files_all.lst establish?"
@@ -48,7 +48,7 @@ back = "Which descriptions appear in the generation input list for this build."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the existence of a template establish?"
