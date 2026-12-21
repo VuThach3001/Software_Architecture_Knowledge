@@ -2,7 +2,7 @@ note = "ar-rte-n-02-rte-api"
 
 [[item]]
 id = "ar-rte-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which API consumes the next available event from a queued input?"
@@ -12,7 +12,7 @@ explanation = "Rte_Receive consumes a queued event. The read APIs in the options
 
 [[item]]
 id = "ar-rte-q-0008"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A nonblocking receiver polls three times with two events initially queued and no arrivals. How many events does it receive?"
@@ -23,7 +23,7 @@ explanation = "Two polls deliver events. The third reports an empty queue."
 
 [[item]]
 id = "ar-rte-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "How would you trace a direct API call that has no C function definition with the same spelling?"
@@ -32,7 +32,7 @@ rubric = ["Locate the right application header", "Check the mapping", "Follow th
 
 [[item]]
 id = "ar-rte-q-0010"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How does a simple Rte_Read differ from Rte_DRead?"
@@ -40,7 +40,7 @@ back = "Rte_Read returns status and fills an output argument. Rte_DRead returns 
 
 [[item]]
 id = "ar-rte-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does the extra runnable name in an Rte_IRead accessor identify?"
@@ -48,7 +48,7 @@ back = "The runnable whose implicit access is described for that input."
 
 [[item]]
 id = "ar-rte-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How can an asynchronous client collect its result when a result point is configured?"
