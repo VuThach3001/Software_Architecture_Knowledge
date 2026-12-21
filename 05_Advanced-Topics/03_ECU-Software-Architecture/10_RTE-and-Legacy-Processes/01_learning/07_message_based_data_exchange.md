@@ -18,6 +18,9 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt/msgcopy.opt" }
     - { package: logs, path: "_neolog/neobuild/module/build/msgcopy.log" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_20ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_50ms.c" }
+    - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StAdpr/neocoeng_stadpr.c" }
 status: draft
 ---
 
@@ -26,7 +29,7 @@ status: draft
 ## Topic: Message-based data exchange
 
 ### Cue Column
-- Which artifact identifies the copy selected for a particular function?
+- Can a later function change the writer copy before the send step?
 - When does the reader sample a message relative to its calculation?
 - How can the debugger show 41 while the monitor still reads 40?
 
@@ -107,20 +110,37 @@ writer and reader use these steps in their respective task bodies.
 
 1. `NeoTask_C2_Q1_10ms` calls its receive routine before the writer process. The receive code loads the writer copy from the base object.
 2. The writer process runs. Its adaptation record directs accesses to the writer copy.
-3. The send routine later in that task contains the transfer from the writer copy to the base object.
-4. In `NeoTask_C0_Q1_100ms`, the receive routine loads the reader copy from the base object before the monitor process runs.
+3. The same task then calls the adapter's restart process. When its guards allow, that process can call a helper that writes the same copy.
+4. The send routine transfers the current writer copy to the base object.
+5. In `NeoTask_C0_Q1_100ms`, the receive routine loads the reader copy from the base object before the monitor process runs.
 
 The two tasks have independent execution timelines. The order of steps within a task follows its C file.
-Step 4 can fall on either side of step 3 for a particular publication. Determining the observed order on
+Step 5 can fall on either side of step 4 for a particular publication. Determining the observed order on
 a running ECU requires timing evidence.
 
 There are two more copies of this variable in the receive code. The 20 ms task on core 0 loads `__C5_0`
 and the 50 ms task on that core loads `__C4_0`. Use the actual assignments to identify the task behind
 each suffix. For instance, the `3` in `__C3_0` would be a poor guess for the monitor's core number.
 
+##### Find the last write before publication
+
+In `neocoeng_stadpr.c`, follow the restart path into its helper. Match the cyclic function, the
+restart function and the helper separately in the adaptation records. All three select `__C8_2` for
+this variable. To see which assignments can execute, check both the compile-time selection and the
+runtime branch in the adapter.
+
+| Observation | What it establishes |
+|---|---|
+| Cyclic process returns | The copy holds a candidate for publication |
+| Restart path reaches the helper assignment | The helper writes that copy again, possibly with the same value |
+| Send step reads the copy | This is the value the task publishes to the base |
+
+A watch that stops only when the value changes can miss a repeated assignment. Trace the
+assignment sites as well as the send if you need to identify the last writer.
+
 #### 3. Worked Example
 
-Imagine the base holds 40 when the 100 ms receiver samples it. The writer then publishes 41 before the
+Imagine the base holds 40 when the 100 ms receiver samples it. The writer task then publishes 41 before the
 monitor reaches its calculation. Assuming no intervening write to the reader copy, the monitor still sees
 40. A watch on the base now shows 41. Both observations are consistent.
 
@@ -148,6 +168,7 @@ guarantee either one. In a port-based design, investigate the configured communi
 generated accessors before applying this example to another signal.
 
 **Related**
+- [Implicit and explicit communication](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/03_implicit_and_explicit_communication.md)
 - [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
 - [06 · Process concept](06_process_concept.md)
 - [08 · Export and import declarations](08_export_import_declarations.md)

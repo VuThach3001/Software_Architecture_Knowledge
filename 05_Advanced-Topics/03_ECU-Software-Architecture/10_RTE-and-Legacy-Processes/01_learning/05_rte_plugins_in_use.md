@@ -20,6 +20,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rips" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
 status: draft
 ---
 
@@ -96,6 +97,18 @@ write is enabled. The capability for implicit read and write is disabled. This g
 and a useful boundary. Look for an explicit access in the RTE source. Investigate an implicit access
 separately instead of assuming it follows the same route.
 
+##### Follow the selection back to a port
+
+Start with the two plugin descriptors in [the flat map](03_ecu_extract_and_flat_map.md). For each
+one, compare `ASSOCIATED-RTE-PLUGIN-REF` with the configuration target just resolved. Both point
+to the selected SRCom configuration.
+
+Now follow each descriptor's ECU-side port context into `config_ecu_flatview_swcd.arxml`.
+One matches a provided outer port and the other a required outer port. Look up their
+`OUTER-PORT-REF` values on the delegation connectors. Both inner contexts lead to the same component
+prototype. This checks the association in the model. To establish what happens when code executes,
+follow the generated calls next.
+
 ##### Inspect what the generated code requests
 
 | Evidence under `_neogen/neobuild/filegroup/` | What it establishes |
@@ -104,7 +117,8 @@ separately instead of assuming it follows the same route.
 | `src_files/rtegen/Rte_Lib.c` | Startup and shutdown invoke the SRCom lifecycle functions |
 | `objects/` | `Rte_Rips_SRCom.o`, `Rte_Rips_SRCom_Cbk.o` and `Rte_Rips_SRCom_Timers.o` are present |
 
-A CSSafety setting also appears in `config_ecu_rte_ecucvalues.arxml`. Neither of the two runtime C files
+In `config_ecu_rte_ecucvalues.arxml`, CSSafety has `RtePluginSupportsInterCoreWithoutTimeout`
+set to false. That setting answers a question about one capability. Neither of the two runtime C files
 above contains a CSSafety reference. The defensible conclusion is limited to these paths. There is direct
 evidence for SRCom here. Establishing a CSSafety call elsewhere would require its own caller or another
 resolved implementation path.
@@ -123,10 +137,33 @@ build identity with your observations.
 
 #### 3. Worked Example
 
-A developer sees an explicit write return a failure and wants to know where to instrument it. Find the
-generated `Rte_Write_` body that returns the result of an SRCom write. Record the status where that call
-returns and compare it with the status received by the caller. Then find the distinct feedback operation.
-Observing the return from a write alone cannot tell you whether anyone subsequently requested feedback.
+A developer sees the write return hook fire and concludes that SRCom accepted the value. Check the
+order in `Rte.c` for the wrapper that delegates the explicit write to SRCom.
+
+```mermaid
+sequenceDiagram
+  participant A as Caller
+  participant R as RTE
+  participant P as SRCom
+  A->>R: Explicit write
+  Note over R: Start hook, then return hook
+  R->>P: Request the write
+  P-->>R: Write result
+  R-->>A: Forward result
+  opt Caller later requests feedback
+    A->>R: Feedback for the same access
+    R->>P: Request feedback
+    P-->>R: Feedback result
+    R-->>A: Return feedback
+  end
+```
+*The write wrapper reaches both hook sites before calling the plugin. Feedback has its own entry point.*
+
+In this wrapper the return expression calls the plugin. Both hook sites occur before that expression.
+A trace at the return hook can therefore precede even the start of the plugin write. To capture the
+outcome, observe the plugin result or stop back in the caller after the write returns. Match the suffix
+of the `Rte_Write_` operation to the corresponding `Rte_Feedback_` operation to trace any later
+feedback request separately.
 
 Repeat the exercise with an implicit access. The capability setting just examined gives a reason to
 follow the generated expansion from scratch. Setting a breakpoint inside the explicit write path could
@@ -145,6 +182,7 @@ implementation together. To establish presence in a particular executable, add a
 establish execution on a particular run, use a trace.
 
 **Related**
+- [RTE implementation plugins](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/07_rte_implementation_plugins.md)
 - [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
 - [01 · RTE package tour](01_rte_package_tour.md)
 - [04 · Generated RTE files](04_generated_rte_files.md)

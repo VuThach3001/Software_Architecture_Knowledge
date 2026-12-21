@@ -39,7 +39,8 @@ sequenceDiagram
   opt Successful receive
     A->>I: IocWrite_Rte_Rx_000000
   end
-  Note over I,B: A later read samples the latest value
+  Note over I,B: The pull callback can request activation
+  Note over B: The runnable reads later in its own context
   B->>I: IocRead_Rte_Rx_000000_0
   I-->>B: Status and data
 ```
@@ -115,6 +116,17 @@ name can therefore miss this route entirely. Start at the macro expansion and it
 > [!TIP]
 > Check the OS application references even when an access expands to a simple assignment. This second route goes from core 2 to core 5.
 
+##### Check whether a callback exists
+
+Look for `OsIocReceiverPullCB` under each of the 13 cross-core objects in `iocNeeds.arxml`.
+Only `Rte_Rx_000000` selects one. Its target is `Rte_ReceiverPullCB_Rte_Rx_000000_0` in
+`Rte.c`. For `Rte_Rx_000048`, a breakpoint on a receiver pull callback would miss a working
+transfer. Trace the macro at the receiving call site instead.
+
+R19-11 SWS_RTE §4.3.4.1 (`SWS_Rte_02736`) keeps runnable execution outside an IOC callback.
+Here the callback requests activation. To measure how long the consumer waits, record the request
+time and the actual start of the receiving runnable separately.
+
 #### 3. Worked Example
 
 Suppose a receiving runnable keeps seeing the previous sample on the route from core 0 to core 2.
@@ -127,11 +139,12 @@ Two successful writes of 17 and then 23 before a single successful read illustra
 intervening write, the expected sample is 23. Missing 17 in that read is consistent with the configured
 semantics.
 
-A second experiment separates a route problem from a sampling problem. Observe the write, the activation
-request and the read independently. If two writes succeed before the first read, the single sample can
-legitimately skip an update. If no write occurs despite the callback running, inspect the receive status.
-If the write succeeds and the expected read never occurs, turn to the activation and task path. Each
-observation narrows the next search to a different stage.
+| Observation on `Rte_Rx_000000` | Next check |
+|---|---|
+| Com callback runs, IOC write is skipped | Inspect the receive status and the guard |
+| Write succeeds, no read follows | Check the activation request and whether the task reaches the consumer |
+| Two writes succeed before one read | Compare the sample with the second write |
+| Read succeeds, value still looks old | Compare the write and read timestamps for the same object |
 
 #### 4. Elsewhere
 
@@ -141,6 +154,7 @@ handling and the maximum gap between reads. For a legacy process using generated
 the transfer points described in note 07. The IOC inventory covers only one mechanism.
 
 **Related**
+- [Multicore RTE and IOC](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/06_multicore_rte_and_ioc.md)
 - [AUTOSAR Timing and Multicore](../../../../02_Software/19_AUTOSAR/18_Timing-and-Multicore/README.md)
 - [04 · Generated RTE files](04_generated_rte_files.md)
 - [07 · Message-based data exchange](07_message_based_data_exchange.md)

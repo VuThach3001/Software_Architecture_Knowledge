@@ -71,7 +71,9 @@ invoke? A successful build alone cannot answer the second question.
 In `_neogen/neobuild/filegroup/includes/rtegen`, the pattern `SchM_*.h` matches 338 files. Separate the
 names ending in `_Type.h` before counting module interfaces. There are 169 such files and 169
 corresponding interlink headers. Checking each basename against its companion confirms the pairing. This
-inventory counts generated interfaces. Task counts come from the OS configuration.
+inventory counts generated interfaces. R19-11 SWS_RTE sections 6.3.1 and 6.3.2 associate each pair
+with a `BswSchedulerNamePrefix`. Compare the set of prefixes after removing the two suffixes. Two equal
+file counts could otherwise hide a missing companion for one prefix and an extra file for another.
 
 | File | What to follow |
 |---|---|
@@ -129,14 +131,22 @@ sequenceDiagram
 *The outer call can return without entering the worker. Place a trace on the decision as well as on the task call.*
 
 In `NvM_MainFunction.c`, the result of `NvM_Prv_TryToGetLock` guards the internal call and the subsequent
-release. Compare entry counts at the outer function and at the worker along this path. If the task calls
-the outer function four times and the lock succeeds three times, this path enters the worker three times.
+release. Before counting worker entries, search for every call to `NvM_Prv_MainFunctionIntern`
+in that file. There are two call sites. Filter the trace by the return address or caller so that only
+entries from `NvM_MainFunction` count toward this comparison.
+
+If the task calls the outer function four times and the lock succeeds three times, this path enters the worker three times.
 The fourth call still reached NvM. Changing the event mapping would address a different problem.
 
-Compare that trace with a run in which the background task reaches NvM only three times and the worker
-runs on every visit. Both runs show three worker entries. Counting the worker alone hides whether time
-was lost before entering the module or at its internal lock. The number of outer calls distinguishes the
-two runs, and the lock result tests the proposed explanation.
+| Example trace | Outer calls | Successful lock attempts | Worker entries from this caller |
+|---|---:|---:|---:|
+| One failed lock attempt | 4 | 3 | 3 |
+| One fewer task visit | 3 | 3 | 3 |
+
+The same worker count fits both runs. Now suppose the second call site also enters the worker once
+during the first run. A global counter would read four, exactly matching the four outer calls and
+hiding the failed lock attempt. Compare the filtered count with the lock results to distinguish the
+two explanations.
 
 For a separate compilation failure, start at the opposite end of the chain. Check the preprocessed main
 function source for the declaration supplied through the scheduler header. If the declaration is missing,
@@ -150,6 +160,7 @@ Look for the caller and the event source in each case. The distinction between a
 and a successful unit of work remains useful even with a handwritten scheduler.
 
 **Related**
+- [Basic Software Scheduler](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/05_bsw_scheduler.md)
 - [AUTOSAR BSW General](../../../../02_Software/19_AUTOSAR/05_BSW-General/README.md)
 - [04 · Generated RTE files](04_generated_rte_files.md)
 - [05 · RTE plugins in use](05_rte_plugins_in_use.md)

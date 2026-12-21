@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0049"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which field gives the C entry point for the modeled runnable?"
+prompt = "The generated hooks contain a runnable name beginning with RE_. Which field identifies the function to break on?"
 options = ["The runnable's SYMBOL", "The event's SHORT-NAME", "The mapping's RtePositionInTask", "The task's activation offset"]
 answer = 0
-explanation = "The task calls the symbol associated with the runnable. The model name also appears in hook names."
+explanation = "Read SYMBOL on the selected runnable and check the direct call between the hooks. The model name can differ from the C name."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0050"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "How many complete 0.1 second periods fit in one second?"
+prompt = "The monitor event has a 0.1 second period and task position 240. How many complete nominal periods span one second?"
 answer = 10
 answer_unit = "periods"
 abs_tolerance = 0
-explanation = "Divide the observation interval by the nominal period. This number alone says nothing about actual start delays."
+explanation = "One second divided by 0.1 seconds gives ten intervals. Position 240 orders work within the task and contributes no time."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0051"
 status = "draft"
 part = 3
 type = "written"
-prompt = "Can positions 404 and 240 establish that this initialization runs after the cyclic process?"
-model_answer = "No. Position 404 belongs to the initialization-end task and 240 to the cyclic task. Check task activation order and a runtime trace for actual order."
-rubric = ["Identify the two tasks", "Explain the scope of position", "Give an independent ordering check"]
+prompt = "The monitor has initialization position 404 and cyclic position 240. Can those numbers determine which call executes first?"
+model_answer = "No. Position 404 is local to NeoTask_C1_Q1_IniEnd and 240 to NeoTask_C0_Q1_100ms. Resolve each task activation and compare the actual calls on a common time base."
+rubric = ["Name both tasks", "Explain the local scope of position", "Use an independent timing observation"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0052"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which event activates the initialization process of this wrapper?"
-back = "An external trigger event targets the initialization runnable in this particular wrapper."
+prompt = "A prefix search finds an InitEvent and an external trigger. Which one initializes NeoEGRClgLP_Mon?"
+back = "The external trigger targets the monitor initialization in NeoTask_C1_Q1_IniEnd. The similar NeoEGRClgLP_MonEta component has the InitEvent."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0053"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does the generated task place between runnable start and return hooks?"
-back = "A direct call to the original process symbol."
+prompt = "How do you confirm the mapping to position 240 after finding two similar calls in the 100 ms task?"
+back = "Match the exact event and symbol for NeoEGRClgLP_Mon_Proc. Its call appears between its hooks after the other component's cyclic call at 239."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0054"
 status = "draft"
 part = 1
 type = "card"
-prompt = "What does START-ON-EVENT-REF identify?"
-back = "The runnable that responds to the event within the internal behavior."
+prompt = "How do you get from a timing event to a C entry point?"
+back = "Follow START-ON-EVENT-REF to the runnable in its internal behavior, then read the runnable's SYMBOL."

@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0061"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What establishes that an IOC route crosses cores?"
+prompt = "A communication object names two OS applications. Which evidence establishes that this particular route crosses cores?"
 options = ["The numeric suffix on the read API", "A separate receiver callback in RTE code", "The OS core references of both endpoints", "A write macro in the OS header"]
 answer = 2
-explanation = "Resolve the sender and receiver applications and compare their assigned cores."
+explanation = "Follow each OS application to OsApplicationCoreRef. Different application names alone do not establish different cores."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0062"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "Of 31 configured objects, 18 stay on core 5 and all others cross cores. How many cross cores?"
+prompt = "A route inventory contains 31 IOC objects. Eighteen stay on core 5, and all others have different sending and receiving cores. How many are cross-core objects?"
 answer = 13
 answer_unit = "objects"
 abs_tolerance = 0
-explanation = "Subtract the 18 same-core entries from the inventory of 31."
+explanation = "31 - 18 = 13. Count each communication container once, even though it has two endpoints."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0063"
 status = "draft"
 part = 3
 type = "written"
-prompt = "How would you investigate an old sample on the route from core 0 to core 2?"
-model_answer = "Check the Com receive result and the guarded IOC write, distinguish the activation request from execution, then compare the IOC read status and sample against the last successful write."
-rubric = ["Check the receive and write", "Separate activation from execution", "Compare read and write observations"]
+prompt = "A consumer on core 2 sees an old value on Rte_Rx_000000. How would you separate a skipped write from a late read?"
+model_answer = "Check Com_ReceiveSignal and the guard on the IOC write. Verify storage because the caller discards the write result. Time the activation request and actual read separately. Compare the read status and value with the latest completed write."
+rubric = ["Verify reception and storage", "Separate the pull callback from execution", "Compare read and write observations on one clock"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0064"
 status = "draft"
 part = 1
 type = "card"
-prompt = "What does last-is-best communication preserve?"
-back = "The latest value available to a reader. Earlier writes may have been overwritten."
+prompt = "What history can an unqueued IOC receiver reconstruct from a single successful read?"
+back = "It can obtain the latest available sample. Earlier values may already have been overwritten."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0065"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why might a breakpoint on an IOC function miss the transfer for Rte_Rx_000048?"
-back = "The generated header implements its accesses as macros. Inspect the expansion at the caller."
+prompt = "Why would breakpoints on a pull callback and an IOC function both miss Rte_Rx_000048?"
+back = "This object has no receiver pull callback. Its IOC accesses expand as macros, so inspect the receiving call site and the underlying variable."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0066"
 status = "draft"
 part = 3
 type = "card"
-prompt = "Which value should a successful read see after completed writes of 17 and 23 with no later write on this channel?"
-back = "23, because the channel is unqueued."
+prompt = "Two writes of 17 and 23 succeed in that order on Rte_Rx_000000. No other write occurs. What should the next successful read return?"
+back = "23. Last-is-best communication retains the later value, even if nobody read 17."

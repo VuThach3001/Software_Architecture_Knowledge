@@ -13,6 +13,9 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c" }
     - { package: logs, path: "_neolog/neobuild/module/rtegen/rtegen.log" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_neoesc_stack.h" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_Hook.h" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
 status: draft
 ---
 
@@ -103,15 +106,17 @@ their execution order. This separates a missing write from a read that happened 
 
 ##### Test a header search
 
-For a concrete example, inspect the generated application header for `NeoESC_Stack`. It defines two
-`Rte_DRead_` macros. Compare their complete names to the data reads in the component source. If a source
-access has no match, first check whether the preprocessor kept that branch. Looking through the whole
-source before applying the selection can add calls the compiler never sees. Note 10 works through this
-difference for the same component.
+Trace either of the two `Rte_DRead_` macros in `Rte_neoesc_stack.h`. Start at the spelling the
+application uses, then take the function name from the macro expansion. The same header declares
+that second name. Its definition in `Rte.c` reaches the start hook site, reads the value, reaches
+the return hook site and returns the result. A breakpoint on the expanded function tests both
+the name resolution and whether execution reaches that read.
 
-For a scheduling question, compare the entry and return hooks around the process in the generated 100 ms
-task with the corresponding definitions in `Rte_Hook.h`. A hook name in source establishes an
-instrumentation point. Its expansion determines what the compiler actually receives.
+For a scheduling question, choose the task by its full name. Four generated task filenames contain
+`100ms`. Open `NeoTask_C0_Q1_100ms.c` for `NeoEGRClgLP_Mon_Proc`. Compare the hooks on either
+side of the call with their definitions in `Rte_Hook.h`. Inspect the expansion to see what the
+compiler actually receives. Note 05 shows why even the order of a hook and the operation it names
+deserves a check.
 
 #### 3. Worked Example
 
@@ -139,6 +144,7 @@ configured macro expansion, then follow the symbols in that build. Reusing an ol
 that `Rte_Lib.c` always owns lifecycle code can send a search in the wrong direction.
 
 **Related**
+- [RTE API and generated accessors](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/02_rte_api.md)
 - [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
 - [01 · RTE package tour](01_rte_package_tour.md)
 - [05 · RTE plugins in use](05_rte_plugins_in_use.md)

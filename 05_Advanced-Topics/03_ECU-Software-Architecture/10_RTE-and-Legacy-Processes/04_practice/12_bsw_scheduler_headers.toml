@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0067"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which artifact identifies the task assigned to the NvM background event?"
+prompt = "SchM_NvM.h declares the main function. Which artifact tells you that the NvM background event goes to NeoTask_C1_Q1_Bg?"
 options = ["The module interlink types header", "The RTE event-to-task mapping", "The NvM function prototype", "The NvM memory section markers"]
 answer = 1
-explanation = "Follow RteBswMappedToTaskRef in the same mapping as the NvM event."
+explanation = "Follow RteBswMappedToTaskRef in the mapping for the NvM event. Check the generated task for the call."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0068"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "How many interlink header pairs are there if 338 files form complete pairs?"
+prompt = "A scan finds 338 SchM headers. After checking that every prefix has one interlink header and one type header, how many pairs can you report?"
 answer = 169
 answer_unit = "pairs"
 abs_tolerance = 0
-explanation = "Each pair contains one interlink header and one types header."
+explanation = "338 divided by two gives 169 pairs. Compare the prefix sets before dividing because matching totals alone can conceal a missing companion."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0069"
 status = "draft"
 part = 3
 type = "written"
-prompt = "How could the outer NvM call be observed without the internal worker running?"
-model_answer = "The background task calls the main function, which tries to acquire a lock. If acquisition fails, the worker is skipped. Trace the lock result and worker entry separately."
-rubric = ["Find the task call", "Identify the lock condition", "Check worker entry independently"]
+prompt = "A trace shows four calls to NvM_MainFunction and four worker entries. Could one lock attempt still have failed? How would you test it?"
+model_answer = "Yes. Three successful locks could give three worker entries from NvM_MainFunction and the second call site could add one more. Filter worker entries by caller and compare the filtered count with the lock results."
+rubric = ["Identify the lock guard", "Account for the second call site", "Compare filtered worker entries with lock results"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0070"
 status = "draft"
 part = 1
 type = "card"
-prompt = "What does a module interlink types header provide?"
-back = "The type information associated with the module's scheduler interface."
+prompt = "Which header supplies the types associated with SchM_NvM.h?"
+back = "SchM_NvM_Type.h is its companion. In this build it includes Rte_Type.h for shared types."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0071"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which NvM entity does EV_MainFunction start?"
-back = "SE_MainFunction, whose implemented entry is NvM_MainFunction."
+prompt = "How does the NvM description connect EV_MainFunction to a C function?"
+back = "The event targets SE_MainFunction. That schedulable entity names NvM_MainFunction as its implemented entry."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0072"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What should you inspect before claiming that SchM_Enter disables interrupts?"
-back = "Inspect the expansion for that area and follow its hooks or underlying protection primitive in the selected configuration."
+prompt = "Can a SchM_Enter call alone establish that interrupts are disabled?"
+back = "No. Expand the macro for that area and follow its hooks. The SRCom definitions in this build lead to start and return hooks."

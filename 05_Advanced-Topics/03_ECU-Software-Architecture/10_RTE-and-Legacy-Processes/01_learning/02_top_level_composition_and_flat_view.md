@@ -2,7 +2,7 @@
 id: ecu-rte-and-legacy-processes-n-02-top-level-composition-and-flat-view
 title: Top-level composition and flat view
 kind: concept
-packages: [NeoConf, generated_intermediates]
+packages: [NeoConf, generated_intermediates, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "3.3.2, 3.3.3" }
@@ -13,6 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_FlatView_swcd.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/autosar_files_all.lst" }
+    - { package: configuration_output, path: "_neoout/neodaswcpt_toplevelcomposition_SWCD.arxml" }
 status: draft
 ---
 
@@ -100,18 +101,32 @@ simple test case before attempting the generated view.
 
 ##### Keep the surrounding composition in the lookup
 
-Try the same lookup on the top-level file with just its own prototypes loaded. Of 200 provider contexts,
-199 resolve against its own full paths. On the requester side the corresponding count is 183. Retain the
-remaining references for investigation in the wider input set. A matching last segment in a different
-composition can produce a false positive if you discard the path. In particular, matching only the short
-names would make a diagnostic about missing context much harder to interpret.
+The top-level file gives a useful test of a viewer that loads one file at a time. Start with
+`config_toplvlcomposition_swcd.arxml`. For each of its 200 assembly connectors, look up the full
+provider and requester context paths. Add the other inputs from `autosar_files_all.lst` one at a time.
+
+| Prototype declarations loaded so far | Provider contexts still missing | Requester contexts still missing |
+|---|---:|---:|
+| Top-level file alone | 1 | 17 |
+| Add the configured ECU flat view | 0 | 16 |
+| Add `_neoout/neodaswcpt_toplevelcomposition_SWCD.arxml` | 0 | 0 |
+
+The last file contributes to the same top-level composition path. Its ten referenced prototypes
+are themselves instances of compositions. Several connectors can address one prototype, so a report
+of 16 unresolved requester references calls for ten distinct path lookups here. Resolving a context
+still leaves the port and its interface to check.
 
 #### 3. Worked Example
 
 Suppose a viewer reports 817 missing providers when it loads the generated flat view. That file contains
 1,077 application prototypes. It is tempting to conclude that generation lost a group of components.
 
-Load the configured flat view into the same index and repeat the lookup. All 817 provider contexts match
+Compare the full paths of the two flat-view composition types. They match. The two files contribute
+disjoint sets of prototypes to that path, so a viewer that replaces the first contribution with the
+second will lose valid endpoints. Index both sets together, keeping the source file for each of the
+1,168 distinct prototype paths.
+
+Repeat the lookup. All 817 provider contexts match
 paths there. On the requester side, 810 match the generated view and seven match the configured view.
 Those seven connectors have both contexts outside the file that stores the connector. The provider total
 and requester total now agree.
@@ -128,6 +143,7 @@ either case. Record the full path of each endpoint and the source of its declara
 exports.
 
 **Related**
+- [Compositions and connectors](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/01_learning/08_compositions_and_connectors.md)
 - [AUTOSAR Software Components and VFB](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/README.md)
 - [03 · ECU extract and flat map](03_ecu_extract_and_flat_map.md)
 - [09 · Processes wrapped as runnables](09_processes_wrapped_as_runnables.md)

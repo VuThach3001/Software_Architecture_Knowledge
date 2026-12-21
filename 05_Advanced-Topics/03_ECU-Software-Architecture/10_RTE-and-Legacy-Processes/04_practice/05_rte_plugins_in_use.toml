@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0025"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which evidence establishes that a generated write delegates to SRCom?"
+prompt = "Both plugin families appear in the generation log. What shows that a particular explicit write uses SRCom?"
 options = ["A call inside the generated write path", "The presence of the Java action class", "A template in the package directory", "A mention in the generator input list"]
 answer = 0
-explanation = "The generated caller connects the application-facing operation to its implementation."
+explanation = "Follow the write body in Rte.c to the SRCom call. A generator input can be present without supplying that operation."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0026"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "How many FreeMarker templates are present across the two families with 11 and 15 templates?"
+prompt = "SRCom supplies 11 FreeMarker templates and CSSafety supplies 15. How many templates would an inventory of both families count before selection?"
 answer = 26
 answer_unit = "templates"
 abs_tolerance = 0
-explanation = "Sum the two family inventories. This counts available templates."
+explanation = "There are 26 available templates. To identify a selected implementation, follow the configuration reference and generated calls."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0027"
 status = "draft"
 part = 3
 type = "written"
-prompt = "How would you trace a failed explicit write without confusing it with feedback?"
-model_answer = "Resolve the generated write, observe the SRCom return value at that boundary and locate the separate feedback operation."
-rubric = ["Resolve the correct API", "Inspect the plugin result", "Distinguish feedback"]
+prompt = "A trace reaches the return hook of the explicit write wrapper. Has SRCom finished the write? How would you check the outcome and any feedback?"
+model_answer = "Both write hooks precede the SRCom call in this wrapper. Inspect the plugin result or stop in the caller after the write returns. Match the access suffix to the separate Rte_Feedback operation and trace it independently."
+rubric = ["Identify the hook order", "Observe the result after the plugin call", "Distinguish the feedback entry point"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0028"
 status = "draft"
 part = 1
 type = "card"
-prompt = "What is the status of the plugin requirements in the cited R19-11 chapter?"
-back = "Chapter 7 marks them as draft."
+prompt = "Why should a design review record the AUTOSAR release when citing RTE plugin requirements?"
+back = "R19-11 marks the plugin requirements in SWS_RTE chapter 7 as draft. Check the status in the release used by the integration."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0029"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does the selected SRCom configuration say about implicit read and write support?"
-back = "That capability is disabled in this configuration."
+prompt = "Can a confirmed SRCom explicit write establish that an implicit write uses the same path?"
+back = "No. The selected configuration enables explicit read and write support and disables implicit support. Follow the generated implicit access separately."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0030"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which runtime file contains the SRCom lifecycle calls?"
-back = "Rte_Lib.c contains the startup and shutdown calls."
+prompt = "Where can you distinguish an SRCom lifecycle call from an SRCom transfer?"
+back = "Inspect Rte_Lib.c for startup and shutdown. Follow the individual communication operations in Rte.c."

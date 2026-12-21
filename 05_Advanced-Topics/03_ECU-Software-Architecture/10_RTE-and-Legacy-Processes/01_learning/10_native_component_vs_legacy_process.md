@@ -121,20 +121,24 @@ code that invokes the process.
 
 #### 3. Worked Example
 
-Compare two initialization breakpoints. Both functions have `_Proc_Ini` in their names, so their spelling
-suggests the same job. Start with the native component's `INIT-EVENT`. Its start reference resolves to
-`RE_neoesc_stack_Proc_Ini`. Here the symbol matches the runnable name. The RTE mapping leads to
-`NeoTask_C1_Q1_Ini`, whose generated body calls that symbol.
+Compare two initialization breakpoints. Both functions end in `_Proc_Ini`. In each internal
+behavior, follow the start reference from the event to the runnable and read its `SYMBOL`.
+Then take the event reference to the task mapping and check the exact call in the generated C file.
 
-Now inspect the wrapper for the monitor. Its initialization runnable starts on an external trigger, and
-its symbol is `NeoEGRClgLP_Mon_Proc_Ini`. The call appears in `NeoTask_C1_Q1_IniEnd.c`. A breakpoint
-confined to the first task misses this second initialization. This comparison also explains why stripping
-`RE_` from every runnable name works for one example and fails for the other. Read the symbol field each
-time.
+Use case-sensitive searches. The native source filename `neoesc_stack.c` uses lower case, while the
+symbol preserves the capitals in `NeoESC_Stack`. Copying the spelling from the filename would miss
+the definition even in the right translation unit.
 
-A useful first step when comparing the breakpoints is to write down the pair of event kind and task for
-each function. You can then change the breakpoint location without guessing whether a similar name
-implies similar activation.
+| Evidence | Native initialization | Monitor initialization |
+|---|---|---|
+| Event kind | `INIT-EVENT` | External trigger |
+| Runnable | `RE_NeoESC_Stack_Proc_Ini` | `RE_NeoEGRClgLP_Mon_Proc_Ini` |
+| C symbol to break on | `RE_NeoESC_Stack_Proc_Ini` | `NeoEGRClgLP_Mon_Proc_Ini` |
+| Caller | `NeoTask_C1_Q1_Ini` | `NeoTask_C1_Q1_IniEnd` |
+
+A breakpoint in `NeoTask_C1_Q1_Ini` misses the monitor's setup. Stripping `RE_` happens to give
+the monitor's process symbol, but doing the same for the native runnable loses part of its C name.
+The symbol field settles both cases.
 
 #### 4. Elsewhere
 
@@ -145,6 +149,7 @@ their periods differ. Seeing a new runnable in a generated task would settle onl
 question.
 
 **Related**
+- [Component types](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/01_learning/02_component_types.md)
 - [AUTOSAR Software Components and VFB](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/README.md)
 - [09 · Processes wrapped as runnables](09_processes_wrapped_as_runnables.md)
 - [07 · Message-based data exchange](07_message_based_data_exchange.md)
