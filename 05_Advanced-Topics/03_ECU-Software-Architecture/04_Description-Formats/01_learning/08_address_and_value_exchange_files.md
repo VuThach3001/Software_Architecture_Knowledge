@@ -72,8 +72,8 @@ sequenceDiagram
 All `.adx` files have the root `ADDRESS-CALCULATOR`; the content differs:
 
 - **Label → symbol** (`LABEL-NAME`, `MAP-LABEL-NAME`): which linker symbol holds an A2L label.
-  The diagnostic generators write 15 of them into `_neoout` (for example `dfc_auto.adx`, 4,197
-  entries; `dinh_fidview_auto.adx`, 69,494 entries; two are empty); the data stage writes
+  The diagnostic generators write 15 of them into `_neoout` (for example `neodfc_auto.adx`, 4,197
+  entries; `neodinh_fidview_auto.adx`, 69,494 entries; two are empty); the data stage writes
   `_neogen/neobuild/module/data/mapping_h_c.adx` (93,155 entries); the AUTOSAR side
   `_neogen/neobuild/module/asap2/ar_a2lgen_mapping.adx` (463). The A2L step's list `customer_adl.lst`
   names 16 such files.

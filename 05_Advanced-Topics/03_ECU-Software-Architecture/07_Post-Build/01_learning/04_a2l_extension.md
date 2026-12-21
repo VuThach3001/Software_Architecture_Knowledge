@@ -118,7 +118,7 @@ The other lines are comment headers, so every listed name was found and deleted.
 The generated deletion list is written by the fault-management (`dsm`) scripts from the
 module definition files; its header says it lists labels to be removed from the external
 A2L. Its 4,722 names are pairs: for each of 2,361 diagnostic fault checks, one
-`DINH_FId.…` and one `DINH_Lim.…` parameter of the fault inhibition. The lists do not
+`NeoDINH_FId.…` and one `NeoDINH_Lim.…` parameter of the fault inhibition. The lists do not
 say why these are hidden.
 
 > [!NOTE]

@@ -106,7 +106,7 @@ individual monitors.
 - **DSM and NEOSPEC items.** The diagnostic generators of phase 1 read them; `_neolog/bsw/ConfProcessLog.txt`
   shows the largest inputs are under `NeoConf/NeoDSMApl` (fault-inhibition data, thousands of log
   lines each). They write C code, **15 label-to-symbol files** `_neoout/*.adx` (for example
-  `dfc_auto.adx` with 4,197 entries; see [note 08](08_address_and_value_exchange_files.md)) and
+  `neodfc_auto.adx` with 4,197 entries; see [note 08](08_address_and_value_exchange_files.md)) and
   a list of labels to remove from the delivered A2L.
 
 ##### Labels in and out of the A2L
