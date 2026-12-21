@@ -1,0 +1,66 @@
+note = "ar-end-to-end-protection-n-01-crc-library"
+
+[[item]]
+id = "ar-end-to-end-protection-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A second ECU computes CRC-8 with polynomial 0x1D over the same bytes, but its results never match yours. What is the best first test?"
+options = ["Compare the two software versions", "Run both routines over the ASCII text 123456789", "Send the message a second time", "Make the message one byte longer"]
+answer = 1
+explanation = "The check value over 123456789 shows whether the start value, reflection or XOR value differs. The polynomial alone does not define a CRC."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Crc_CalculateCRC8 (XOR value 0xFF) returned 0xD9 for the first part of the data. You pass 0xD9 with Crc_IsFirstCall = FALSE. Which register value does the routine continue with? Answer in decimal."
+answer = 38
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "0xD9 XOR 0xFF = 0x26 = 38. The routine first undoes the final XOR of the earlier call."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0003"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A project keeps only the CRC-8, CRC-16 and CRC-64 table routines with 256 entries each. How many bytes do the three tables take?"
+answer = 2816
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "256 × 1 + 256 × 2 + 256 × 8 = 256 + 512 + 2,048 = 2,816 bytes."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0004"
+status = "draft"
+part = 1
+type = "written"
+prompt = "The data to protect lies in two separate buffers. Explain how to get one CRC over both with the AUTOSAR routine, and why the caller may pass the intermediate result unchanged."
+model_answer = "Call the routine for the first buffer with Crc_IsFirstCall = TRUE. Call it again for the second buffer with the first result as start value and Crc_IsFirstCall = FALSE. The second call removes the final XOR of the first call before it continues, so the result equals one call over both buffers."
+rubric = ["First call with TRUE", "Second call with the earlier result and FALSE", "The routine undoes the final XOR itself"]
+
+[[item]]
+id = "ar-end-to-end-protection-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which five parameters must match before two CRC routines give the same result?"
+back = "Polynomial, start value, input reflection, result reflection and XOR value."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Who reports damaged data when a CRC does not match?"
+back = "The caller. The CRC library only returns a number and has no error reporting."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "CRC-64 is in the linked image of the reference package. Does that prove that something uses it?"
+back = "No. Its only user would be E2E profile 7, and those functions are not in the image. CRC-32P4 is unused for the same reason."

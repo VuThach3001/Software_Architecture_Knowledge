@@ -30,14 +30,27 @@ Protecting safety-related data on its way between components and ECUs: CRC libra
 - E2E state machine
 - E2E transformer
 
+## Map
+```mermaid
+flowchart LR
+  A["01 · CRC library<br/>Are the bytes unchanged?"] --> B["02 · E2E profiles<br/>Right message, right order?"]
+  B --> C["02 · State machine<br/>Can I trust the communication?"]
+  C --> D["03 · E2E transformer<br/>Who calls all this?"]
+  classDef lib fill:#e6d9ff,color:#302448
+  classDef rte fill:#ffe4b3,color:#4a3208
+  class A,B,C lib
+  class D rte
+```
+*Each step answers a wider question. The CRC looks at bytes, the profile at one message, the state machine at several messages.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | CRC library | `01_learning/01_crc_library.md` | planned |
-| 02 | E2E profiles and state machine | `01_learning/02_e2e_profiles_and_state_machine.md` | planned |
-| 03 | E2E transformer | `01_learning/03_e2e_transformer.md` | planned |
+| 01 | [CRC library](01_learning/01_crc_library.md) · [practice](04_practice/01_crc_library.toml) | `01_learning/01_crc_library.md` | draft |
+| 02 | [E2E profiles and state machine](01_learning/02_e2e_profiles_and_state_machine.md) · [practice](04_practice/02_e2e_profiles_and_state_machine.toml) | `01_learning/02_e2e_profiles_and_state_machine.md` | draft |
+| 03 | [E2E transformer](01_learning/03_e2e_transformer.md) · [practice](04_practice/03_e2e_transformer.toml) | `01_learning/03_e2e_transformer.md` | draft |
 
 ## In the Reference Package
 - `NeoE2EServices` (Crc, E2E, E2EXf, wrapper).
