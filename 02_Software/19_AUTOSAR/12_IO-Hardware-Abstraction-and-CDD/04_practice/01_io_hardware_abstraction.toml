@@ -1,0 +1,63 @@
+note = "ar-io-hardware-abstraction-and-cdd-n-01-io-hardware-abstraction"
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does AUTOSAR not standardize the ports of the IO hardware abstraction?"
+options = ["They would make the RTE too slow", "The MCAL drivers already offer the same ports", "They depend on the signal chain of one ECU", "Only complex drivers may have standardized ports"]
+answer = 2
+explanation = "IoHwAb is integration code for one circuit. Its interfaces depend on how each signal is acquired, so it offers AUTOSAR interfaces that are not standardized."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The analog signal service of the reference package receives the ratio 8194. The full scale is 32768, the reference is 5 V and one digit is 0.2 mV, so 25000 digits are 5 V. What is the voltage at the pin? Drop the remainder of the digits."
+answer = 1.2502
+answer_unit = "V"
+abs_tolerance = 0.0005
+explanation = "8194 * 25000 / 32768 = 6251.5, which gives 6251 digits. 6251 * 0.2 mV = 1.2502 V."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0003"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The battery voltage drops suddenly. Explain why the application in the reference package may see it only after about 116 ms, and which part of the chain adds the most."
+model_answer = "The device driver takes the fifth largest of ten samples. Six samples must be low before this value is low, which takes up to 6 ms with one sample per millisecond. The value then waits up to 10 ms for the filter task and up to 100 ms for the application task. The sum is 116 ms. The 100 ms task of the reader adds the most. The ADC trigger period and the run times come on top."
+rubric = ["Six of ten samples must be low, up to 6 ms", "Up to 10 ms for the filter task", "Up to 100 ms for the application task", "Names the reading task as the largest part"]
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is an ECU signal?"
+back = "The software representation of one electrical signal at the pins of the ECU. It hides the driver, the channel and the raw units."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does the age attribute of an ECU signal limit?"
+back = "For an input, how old the value may be. For an output, the delay until the pin really changes."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does software in the reference package read an analog signal, although the signal service has 43 described ports?"
+back = "With a direct C call. No connector uses the ports, so the RTE generator creates no call for them."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the compatibility layer for analog signals return after an error, and why is this a risk?"
+back = "It ignores the error code, so the caller gets 0. The caller cannot tell it from a real voltage of 0 V and needs its own check, such as a range check."

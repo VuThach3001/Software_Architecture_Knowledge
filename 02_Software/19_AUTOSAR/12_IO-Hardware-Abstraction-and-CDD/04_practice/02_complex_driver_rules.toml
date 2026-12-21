@@ -1,0 +1,63 @@
+note = "ar-io-hardware-abstraction-and-cdd-n-02-complex-driver-rules"
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0008"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A complex driver must store data in the standard memory stack. What does the guideline ask for?"
+options = ["Call the flash driver directly", "Use the functions of NvM", "Ask EcuM to write the data", "Use the memory interface below NvM"]
+answer = 1
+explanation = "NvM is the only way to the standard memory stack. Direct access is possible only for memory that the complex driver manages alone."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An engine runs at 3000 rpm. An interrupt reads the clock 50 µs after the camshaft edge. How large is the angle error of the crankshaft?"
+answer = 0.9
+answer_unit = "°"
+abs_tolerance = 0.01
+explanation = "3000 * 360 / 60000 ms = 18° per ms. 50 µs are 0.05 ms, so the error is 18 * 0.05 = 0.9°."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0010"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Name two points where the complex drivers of the reference package differ from the guideline. Explain for one of them why this can be a problem."
+model_answer = "The driver packages have no component with the complex driver type. NeoEpm reaches the RTE through an adapter component of the type application, and most readers use global messages. These dependencies are not visible in the component model. A second point is the startup. Before the OS runs, NeoEpm itself calls the main functions of NvM and of the memory interface below it, although only the BSW Scheduler should call main functions. A change of the memory stack can then break the driver."
+rubric = ["Names one real difference", "Names a second real difference", "Explains a consequence, such as a hidden dependency"]
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0011"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which three reasons justify a complex driver?"
+back = "Special function or timing needs, new technology without a standard module, and migration of older software."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "When may a complex driver access the hardware directly instead of using the MCAL?"
+back = "When no MCAL module manages the resource, or when a special need such as real time speaks against the MCAL module."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "In which two ways does engine position data leave NeoEpm?"
+back = "As global messages for most readers, and through an adapter component with six ports that is connected to NeoESC."
+
+[[item]]
+id = "ar-io-hardware-abstraction-and-cdd-q-0014"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why can the camshaft interrupt start late without making the measured position wrong?"
+back = "The timer hardware stores time and angle at the edge. The interrupt only reads the stored values."
