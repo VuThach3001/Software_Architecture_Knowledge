@@ -1,0 +1,55 @@
+note = "ar-memory-stack-n-05-flash-driver"
+
+[[item]]
+id = "ar-memory-stack-q-0025"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "The flash driver reports MEMIF_IDLE. Which observation specifically establishes the outcome of that job before the next request?"
+options = ["The selected page size", "The result from Fls_GetJobResult", "The number of configured sectors", "The active processing mode"]
+answer = 1
+explanation = "Idle reports the current activity. The job result records the outcome of the accepted operation."
+
+[[item]]
+id = "ar-memory-stack-q-0026"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A 32-byte range begins at byte offset 4,080 in a region with 4,096-byte sectors and a sector-aligned base. How many bytes are in the smallest whole-sector range covering it?"
+answer = 8192
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "The range includes bytes on both sides of offset 4,096. Two sectors contain 8,192 bytes."
+
+[[item]]
+id = "ar-memory-stack-q-0027"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "The start and exclusive end of a proposed flash write are page aligned. What else would you check before concluding that the logical update is safe and complete?"
+model_answer = "Check the full range against the configured region and inspect how Fee protects other live records during any erase. Preserve the source while the job runs. Verify the driver result and the higher-level completion for the logical block."
+rubric = ["Check range and preservation of other records", "Maintain the source while pending", "Verify driver and upper-layer outcomes"]
+
+[[item]]
+id = "ar-memory-stack-q-0028"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why use the exclusive end when checking page alignment?"
+back = "It is the first byte after the range. A complete final page ends immediately before a page boundary."
+
+[[item]]
+id = "ar-memory-stack-q-0029"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How many 16-byte pages fit in one 4,096-byte sector?"
+back = "256 pages."
+
+[[item]]
+id = "ar-memory-stack-q-0030"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does switching from normal to fast mode change the configured read and write byte limits in this Fee path?"
+back = "Both modes use 1,024 bytes for each limit. These limits alone cannot predict completion time."

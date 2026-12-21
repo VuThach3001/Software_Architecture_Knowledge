@@ -2,7 +2,7 @@ note = "ar-rte-n-08-measurement-and-calibration-support"
 
 [[item]]
 id = "ar-rte-q-0043"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which artifact carries RTE measurement and calibration descriptions to downstream tools?"
@@ -12,7 +12,7 @@ explanation = "The generated description links model data with its implementatio
 
 [[item]]
 id = "ar-rte-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "How many direct entries are there across the 128 parameter and 1,163 variable instances?"
@@ -23,7 +23,7 @@ explanation = "Add the two top-level counts. Recursive counting also includes ne
 
 [[item]]
 id = "ar-rte-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Why might the cooling request remain unchanged after lowering the threshold?"
@@ -32,7 +32,7 @@ rubric = ["Check the active parameter instance", "Locate the actual sample", "Co
 
 [[item]]
 id = "ar-rte-q-0046"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What can an application do through Rte_CData?"
@@ -40,7 +40,7 @@ back = "Read an internal calibration parameter. The API does not provide a sette
 
 [[item]]
 id = "ar-rte-q-0047"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can a measurement request increase RAM use?"
@@ -48,7 +48,7 @@ back = "An asynchronous observer may need a stable location that would otherwise
 
 [[item]]
 id = "ar-rte-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which change is visible in the updated measurement description after OS processing?"

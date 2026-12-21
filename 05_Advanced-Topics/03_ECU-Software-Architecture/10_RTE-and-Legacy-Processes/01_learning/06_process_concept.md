@@ -16,7 +16,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_DSM_Clear.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data/neoegrclglp_mon_dat.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -22,7 +22,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rips" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

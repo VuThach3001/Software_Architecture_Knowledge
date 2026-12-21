@@ -12,7 +12,7 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_neoesc_stack.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

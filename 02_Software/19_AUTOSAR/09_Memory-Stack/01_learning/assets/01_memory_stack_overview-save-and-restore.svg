@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">A shutdown value across a reset</title>
+  <desc id="description">An illustrative duration changes from 40 to 46 milliseconds. NvM block 11 is marked changed. Its eight bytes go to Fee block 321 on device zero. After startup, check the individual read result before comparing the value in RAM. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 18px }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">A shutdown value across a reset</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">8-BYTE BLOCK</text>
+
+  <path d="M32 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="126" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="142" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">SHUTDOWN</text>
+  <text class="small" x="754" y="90">NEXT START</text>
+  <path d="M730 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Update RAM</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M41 117V75H80V117Z M121 117V69H160V117Z"/>
+      <path d="M47 111V87H74V111Z" fill="#8bbbe7" stroke="none"/>
+      <path d="M127 111V76H154V111Z" fill="#1674ae" stroke="none"/>
+      <path d="M89 95H111M104 88L111 95L104 102"/>
+    </g>
+    <text class="key" x="17" y="177">40 → 46 ms</text>
+    <text class="body" x="17" y="210">One field changes</text>
+    <text class="body" x="17" y="233">in the working copy.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Request save</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <rect x="49" y="74" width="81" height="43" rx="6" fill="#fff"/>
+      <path d="M61 87H112 M61 96H103 M61 105H90"/>
+      <circle cx="137" cy="104" r="18" fill="#c2a9fa"/>
+      <path d="M137 93V104L145 109"/>
+    </g>
+    <text class="key" x="17" y="177">NvM ID 11</text>
+    <text class="body" x="17" y="210">Mark it changed.</text>
+    <text class="body" x="17" y="233">Request WriteAll.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Store in flash</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <rect x="57" y="72" width="92" height="48" rx="7" fill="#fff"/>
+      <path d="M68 65V72 M82 65V72 M96 65V72 M110 65V72 M124 65V72 M138 65V72
+               M68 120V127 M82 120V127 M96 120V127 M110 120V127 M124 120V127 M138 120V127"/>
+      <path d="M68 86H137 M68 96H137 M68 106H137" stroke="#77a696" stroke-width="6"/>
+      <path d="M68 96H137" stroke="#00796b" stroke-width="6"/>
+    </g>
+    <text class="key" x="17" y="177">Fee 321</text>
+    <text class="body" x="17" y="210">Device 0. Check</text>
+    <text class="body" x="17" y="233">the write result.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Restore RAM</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M84 79A28 28 0 1 1 79 99 M82 64L83 81L100 80"/>
+      <path d="M95 97L104 106L120 87" stroke="#00796b" stroke-width="5"/>
+    </g>
+    <text class="key" x="17" y="177">46 ms?</text>
+    <text class="body" x="17" y="210">Check the ReadAll</text>
+    <text class="body" x="17" y="233">result for block 11.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Compare the restored field with the saved value only after checking how the read finished.</text>
+</svg>

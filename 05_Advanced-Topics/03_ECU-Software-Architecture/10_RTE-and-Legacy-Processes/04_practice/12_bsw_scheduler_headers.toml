@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-12-bsw-scheduler-headers"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0067"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "SchM_NvM.h declares the main function. Which artifact tells you that the NvM background event goes to NeoTask_C1_Q1_Bg?"
@@ -12,7 +12,7 @@ explanation = "Follow RteBswMappedToTaskRef in the mapping for the NvM event. Ch
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0068"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A scan finds 338 SchM headers. After checking that every prefix has one interlink header and one type header, how many pairs can you report?"
@@ -23,7 +23,7 @@ explanation = "338 divided by two gives 169 pairs. Compare the prefix sets befor
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0069"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A trace shows four calls to NvM_MainFunction and four worker entries. Could one of the four calls have found the busy flag set? How would you test it?"
@@ -32,7 +32,7 @@ rubric = ["Distinguish the SchM lock from the busy flag", "Account for the secon
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0070"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which header supplies the types associated with SchM_NvM.h?"
@@ -40,7 +40,7 @@ back = "SchM_NvM_Type.h is its companion. In this build it includes Rte_Type.h f
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0071"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the NvM description connect EV_MainFunction to a C function?"
@@ -48,7 +48,7 @@ back = "The event targets SE_MainFunction. That schedulable entity names NvM_Mai
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0072"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Can a SchM_Enter call alone establish that interrupts are disabled?"

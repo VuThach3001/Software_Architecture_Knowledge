@@ -1,0 +1,55 @@
+note = "ar-memory-stack-n-01-memory-stack-overview"
+
+[[item]]
+id = "ar-memory-stack-q-0001"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "NvM_WriteBlock returned E_OK just before a reset. Which conclusion does that return support?"
+options = ["The next startup will restore the new data.", "NvM accepted the write request.", "Fee marked the new record complete.", "The flash driver finished programming."]
+answer = 1
+explanation = "The immediate return reports admission. Follow the block request result to learn how it finished."
+
+[[item]]
+id = "ar-memory-stack-q-0002"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A test changes a shutdown duration from 40 ms to 46 ms. How much does a field measured in microseconds increase? Enter microseconds."
+answer = 6000
+answer_unit = "µs"
+abs_tolerance = 0
+explanation = "The difference is six milliseconds. Each millisecond contains 1,000 microseconds."
+
+[[item]]
+id = "ar-memory-stack-q-0003"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "The next startup shows an older shutdown time. Describe three checks that separate a missed save from a recovery during startup."
+model_answer = "Compare the expected value with the RAM snapshot before shutdown. Confirm that block 11 participated in WriteAll and check its individual result. On the next boot inspect the block read result and compare the restored field with the snapshot, accounting for recovery."
+rubric = ["Check the RAM value at shutdown", "Check participation and the write result for block 11", "Check startup read result and restored value"]
+
+[[item]]
+id = "ar-memory-stack-q-0004"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which three identifiers locate the shutdown block across NvM and MemIf in the reference package?"
+back = "NvM ID 11 maps to device 0 and Fee block 321."
+
+[[item]]
+id = "ar-memory-stack-q-0005"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What does the administrative block help NvM remember?"
+back = "Management state such as the RAM status and the result of a block request."
+
+[[item]]
+id = "ar-memory-stack-q-0006"
+status = "reviewed"
+part = 4
+type = "card"
+prompt = "Which two layers can replace Fee and Fls on a dedicated EEPROM path?"
+back = "EEPROM Abstraction (Ea) and the EEPROM driver."

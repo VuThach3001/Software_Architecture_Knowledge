@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-07-message-based-data-exchange"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Two functions name the same variable in C. What identifies the copy selected for each function in this build?"
@@ -12,7 +12,7 @@ explanation = "Match the complete function and base variable in the adaptation r
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0038"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A writer task has a 10 ms period and the monitor task a 100 ms period. How many nominal writer periods fit between consecutive on-time monitor samples?"
@@ -23,7 +23,7 @@ explanation = "100 divided by 10 gives ten periods. A sample can miss intermedia
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0039"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The monitor reads 40 while a watch on the base shows 41. Which sequence explains this, and where would you sample to test it?"
@@ -32,7 +32,7 @@ rubric = ["Place activation before the send", "Explain how the receive samples 4
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "If three different values are published between samples, which ones can the next latest-value sample recover?"
@@ -40,7 +40,7 @@ back = "It can recover the last published value. The sample contains no history 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can a search for a copy suffix fail in the original C even when the process uses that copy?"
@@ -48,7 +48,7 @@ back = "The build runs gvared on the relocatable image. It redirects selected va
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Is a watch at the end of the cyclic writer enough to identify what the 10 ms task publishes?"

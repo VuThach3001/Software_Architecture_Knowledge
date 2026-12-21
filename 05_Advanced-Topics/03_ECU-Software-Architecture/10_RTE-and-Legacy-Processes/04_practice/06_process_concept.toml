@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-06-process-concept"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A breakpoint in the monitor hits only once, at the end of startup. Which file shows the separate periodic call to inspect next?"
@@ -12,7 +12,7 @@ explanation = "The cyclic entry sits between runnable hooks in NeoTask_C0_Q1_100
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A two-second trace on core 0 starts just after a cyclic call and includes one diagnostic clear. If cyclic calls are exactly 100 ms apart, how many hits belong to the cyclic process alone?"
@@ -23,7 +23,7 @@ explanation = "The preceding call is outside the window. The next 20 calls fall 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A trace contains only NeoEGRClgLP_Mon_Proc_Ini. How would you distinguish a misplaced breakpoint from a missing cyclic call?"
@@ -32,7 +32,7 @@ rubric = ["Identify the one-time caller", "Locate the cyclic symbol and core", "
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Does a process entry in the schedule have its own OS task?"
@@ -40,7 +40,7 @@ back = "The entry names a function that a task calls. Several such functions can
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0035"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the monitor use one private header for three different process bodies?"
@@ -48,7 +48,7 @@ back = "CODE_SECTION selects the part to include. Section 2 initializes, section
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "The diagnostic clear prototype has no arguments. How would you establish which core calls it?"

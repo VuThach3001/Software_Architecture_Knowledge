@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-02-top-level-composition-and-flat-view"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Two sensors share the same type and port name. Which part of the assembly connector selects the inlet sensor?"
@@ -12,7 +12,7 @@ explanation = "CONTEXT-COMPONENT-REF selects the prototype. The port reference t
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "The configured flat view contains 292 assembly connectors and three delegation connectors. How many connector elements should an unfiltered XML count return?"
@@ -23,7 +23,7 @@ explanation = "Count each connector once, including those with variation points.
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A viewer reports 817 missing provider contexts in the generated flat view. What would you load, and how would you check the result?"
@@ -32,7 +32,7 @@ rubric = ["Index both contributions by full path", "Resolve 817 provider context
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0010"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Two sensor prototypes use one component type. Which part of their identity differs?"
@@ -40,7 +40,7 @@ back = "Their instance paths. The two prototypes can share the design and port n
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which two endpoints would you follow to trace an outer port into a composition?"
@@ -48,7 +48,7 @@ back = "Follow the delegation connector from its outer port to the inner prototy
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0012"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why can a generated connector have both endpoints outside its own file?"

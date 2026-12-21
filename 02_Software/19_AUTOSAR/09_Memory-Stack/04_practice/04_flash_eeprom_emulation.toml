@@ -1,0 +1,55 @@
+note = "ar-memory-stack-n-04-flash-eeprom-emulation"
+
+[[item]]
+id = "ar-memory-stack-q-0019"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A client explicitly invalidates a Fee block and the invalidation completes successfully. Which later read result reflects this deliberate action?"
+options = ["MEMIF_JOB_PENDING", "MEMIF_BLOCK_INCONSISTENT", "MEMIF_BLOCK_INVALID", "MEMIF_JOB_CANCELED"]
+answer = 2
+explanation = "Invalidation records a deliberate decision. Inconsistency describes a problem with the stored representation."
+
+[[item]]
+id = "ar-memory-stack-q-0020"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A 37-byte block occupies whole 16-byte virtual pages in a training layout. How many bytes of the last page remain unused by the payload?"
+answer = 11
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "Three pages hold 48 bytes. Subtract the 37 payload bytes."
+
+[[item]]
+id = "ar-memory-stack-q-0021"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "Power failed while a replacement record was being written. The first bytes match the new value. What would you check before accepting it?"
+model_answer = "Identify the previous complete record and the candidate replacement. Check the completion and consistency information used during recovery. Confirm which record the implementation chose and compare the reported read result and full returned data."
+rubric = ["Identify both record candidates", "Inspect completion and recovery criteria", "Verify result and complete contents"]
+
+[[item]]
+id = "ar-memory-stack-q-0022"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why can the same Fee block number identify different flash locations over time?"
+back = "The logical identifier stays stable while Fee manages physical placement and can move records as it spreads writes."
+
+[[item]]
+id = "ar-memory-stack-q-0023"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why might immediate data require prepared space before an urgent request arrives?"
+back = "An erase takes time. Preparing the destination in advance can remove that delay from the start of the write."
+
+[[item]]
+id = "ar-memory-stack-q-0024"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does the difference between 1,024 physical and 992 logical bytes per row establish?"
+back = "It establishes a 32-byte difference per row. More layout information is needed to determine usable application capacity."

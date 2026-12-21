@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-03-ecu-extract-and-flat-map"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A component has a selected implementation. Which element would you inspect next to find the ECU hosting its instance?"
@@ -12,7 +12,7 @@ explanation = "SWC-TO-ECU-MAPPING groups instance references under a deployment 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A reverse lookup keeps only the 37 of 134 parameter descriptors with an upstream reference. How many valid ECU-side descriptors would the filter drop?"
@@ -23,7 +23,7 @@ explanation = "The other 97 still have ECU-side targets. A missing upstream link
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0015"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A viewer shows an empty flat map after loading the generated file. How would you test whether the original descriptors were lost?"
@@ -32,7 +32,7 @@ rubric = ["Check input list and map paths", "Reconcile the 587, zero and two des
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Two branches each contain a sensor called Inlet. What must a flat-map lookup preserve?"
@@ -40,7 +40,7 @@ back = "Keep the complete context of the instance reference so the identical loc
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Do the 68 configured implementation mappings imply 68 distinct instances or competing implementations?"
@@ -48,7 +48,7 @@ back = "They name 62 target paths. The three repeated targets each retain the sa
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0018"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do you count just the component descriptors on the ECU side of a flat map?"

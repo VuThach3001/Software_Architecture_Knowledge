@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-04-generated-rte-files"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Rte_Main.h gives the declaration of Rte_Start. Which file contains the body to inspect for plugin startup?"
@@ -12,7 +12,7 @@ explanation = "In this build Rte_Lib.c defines Rte_Start and calls the SRCom lif
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "The rtegen group has 99 C files. Two are Rte.c and Rte_Lib.c. How many individual task source files should you expect?"
@@ -23,7 +23,7 @@ explanation = "Each of the other 97 files contains one TASK definition. Count de
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0021"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "SRCom starts successfully, yet the signal stays stale. Where would you put separate breakpoints for startup and an explicit write?"
@@ -32,7 +32,7 @@ rubric = ["Resolve the declaration to the lifecycle body", "Identify the startup
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "A breakpoint on an application-facing Rte_DRead name never binds. Which name should you try next?"
@@ -40,7 +40,7 @@ back = "Expand the macro in the component header. Both reads in Rte_neoesc_stack
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0023"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which generated header would you check for a Rte_SysCon_ macro before comparing two build selections?"
@@ -48,7 +48,7 @@ back = "Rte_Cfg.h. Check the value visible to the translation unit whose conditi
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0024"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Four generated task filenames contain 100ms. How do you find the monitor's actual caller?"

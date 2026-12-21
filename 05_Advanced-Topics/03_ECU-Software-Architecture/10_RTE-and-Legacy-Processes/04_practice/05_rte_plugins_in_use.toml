@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-05-rte-plugins-in-use"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0025"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Both plugin families appear in the generation log. What shows that a particular explicit write uses SRCom?"
@@ -12,7 +12,7 @@ explanation = "Follow the write body in Rte.c to the SRCom call. A generator inp
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "SRCom supplies 11 FreeMarker templates and CSSafety supplies 15. How many templates would an inventory of both families count before selection?"
@@ -23,7 +23,7 @@ explanation = "There are 26 available templates. To identify a selected implemen
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0027"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A trace reaches the return hook of the explicit write wrapper. Has SRCom finished the write? How would you check the outcome and any feedback?"
@@ -32,7 +32,7 @@ rubric = ["Identify the write hook order", "Observe the result after the plugin 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why should a design review record the AUTOSAR release when citing RTE plugin requirements?"
@@ -40,7 +40,7 @@ back = "R19-11 marks the plugin requirements in SWS_RTE chapter 7 as draft. Chec
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Can a confirmed SRCom explicit write establish that an implicit write uses the same path?"
@@ -48,7 +48,7 @@ back = "No. The selected configuration enables explicit read and write support a
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where can you distinguish an SRCom lifecycle call from an SRCom transfer?"

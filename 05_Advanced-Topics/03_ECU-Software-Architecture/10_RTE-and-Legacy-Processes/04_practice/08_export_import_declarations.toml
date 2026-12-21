@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-08-export-import-declarations"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The adapter and monitor both declare the same external variable. Where would you check whether the monitor's cyclic service reads it?"
@@ -12,7 +12,7 @@ explanation = "Within the named service, match the exact variable reference and 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Of 33 imported references, 11 are services, eight are system constants and two are calibration parameters. One remaining variable matches the adapter. How many variables still need a provider search?"
@@ -23,7 +23,7 @@ explanation = "There are 33 - 11 - 8 - 2 = 12 variable references. Removing the 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "An import disappears from the monitor description. The old header still compiles and the cyclic read remains. How do you test the edited description?"
@@ -32,7 +32,7 @@ rubric = ["Compare the edited interface lists", "Check the service and active co
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0046"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can two external declarations agree even when the consumer's import list is stale?"
@@ -40,7 +40,7 @@ back = "The declarations describe a name and type. Check the current import and 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does stopping at the first export interface miss NeoCoEng_tiNormal?"
@@ -48,7 +48,7 @@ back = "The first export has no variable references. The second has 17, includin
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do three adapter functions selecting __C8_2 give a different count from the two declared WRITE services?"

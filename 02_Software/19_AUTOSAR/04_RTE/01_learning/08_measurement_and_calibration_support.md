@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/corepost/Rte_McSupportData_updated.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_neoesc_tasklink.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-10-native-component-vs-legacy-process"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A native component and a legacy wrapper both have generated RTE headers. What tells you how a specific function gets its data?"
@@ -12,7 +12,7 @@ explanation = "Trace the call that survives preprocessing and follow the include
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "NeoESC_Stack declares 24 required ports. Sixteen use trigger interfaces, two use client-server interfaces and the rest use sender-receiver interfaces. How many belong to the last group?"
@@ -23,7 +23,7 @@ explanation = "24 - 16 - 2 = 6 declared sender-receiver ports. Check variation p
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0057"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A breakpoint in NeoTask_C1_Q1_Ini catches native initialization but misses monitor setup. Which two event-to-symbol paths explain this?"
@@ -32,7 +32,7 @@ rubric = ["Match the native event, symbol and task", "Match the monitor trigger,
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0058"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How can a legacy monitor get an RTE application header while still reading legacy messages?"
@@ -40,7 +40,7 @@ back = "The scheduling extension supplies a component description for dispatch. 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0059"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A search for a direct RTE include in neoesc_stack.c finds nothing. Where should you look next?"
@@ -48,7 +48,7 @@ back = "Open neoesc_stack_inf.h. It includes Rte_neoesc_stack.h, which supplies 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0060"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does searching the two required ports of the monitor wrapper fail to locate a message input?"

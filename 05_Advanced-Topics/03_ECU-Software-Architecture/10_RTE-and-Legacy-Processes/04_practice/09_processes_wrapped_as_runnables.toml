@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-09-processes-wrapped-as-runnables"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The generated hooks contain a runnable name beginning with RE_. Which field identifies the function to break on?"
@@ -12,7 +12,7 @@ explanation = "Read SYMBOL on the selected runnable and check the direct call be
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0050"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The monitor event has a 0.1 second period and task position 240. How many complete nominal periods span one second?"
@@ -23,7 +23,7 @@ explanation = "One second divided by 0.1 seconds gives ten intervals. Position 2
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0051"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The monitor has initialization position 404 and cyclic position 240. Can those numbers determine which call executes first?"
@@ -32,7 +32,7 @@ rubric = ["Name both tasks", "Explain the local scope of position", "Use an inde
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A prefix search finds an InitEvent and an external trigger. Which one initializes NeoEGRClgLP_Mon?"
@@ -40,7 +40,7 @@ back = "The external trigger targets the monitor initialization in NeoTask_C1_Q1
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do you confirm the mapping to position 240 after finding two similar calls in the 100 ms task?"
@@ -48,7 +48,7 @@ back = "Match the exact event and symbol for NeoEGRClgLP_Mon_Proc. Its call appe
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0054"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How do you get from a timing event to a C entry point?"

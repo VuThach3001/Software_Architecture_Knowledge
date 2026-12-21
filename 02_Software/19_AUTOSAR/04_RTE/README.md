@@ -58,18 +58,18 @@ flowchart TB
 *Start with generation. Follow an API to see when data becomes visible, or follow an event to see which task runs the code.*
 
 ## Notes
-Each draft has three exercises and three flashcards in `04_practice/`.
+Each note has three exercises and three flashcards in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [RTE role and generation phases](01_learning/01_rte_role_and_generation_phases.md) · [practice](04_practice/01_rte_role_and_generation_phases.toml) | `01_learning/01_rte_role_and_generation_phases.md` | draft |
-| 02 | [RTE API](01_learning/02_rte_api.md) · [practice](04_practice/02_rte_api.toml) | `01_learning/02_rte_api.md` | draft |
-| 03 | [Implicit and explicit communication](01_learning/03_implicit_and_explicit_communication.md) · [practice](04_practice/03_implicit_and_explicit_communication.toml) | `01_learning/03_implicit_and_explicit_communication.md` | draft |
-| 04 | [Task mapping of runnables](01_learning/04_task_mapping_of_runnables.md) · [practice](04_practice/04_task_mapping_of_runnables.toml) | `01_learning/04_task_mapping_of_runnables.md` | draft |
-| 05 | [BSW scheduler](01_learning/05_bsw_scheduler.md) · [practice](04_practice/05_bsw_scheduler.toml) | `01_learning/05_bsw_scheduler.md` | draft |
-| 06 | [Multicore RTE and IOC](01_learning/06_multicore_rte_and_ioc.md) · [practice](04_practice/06_multicore_rte_and_ioc.toml) | `01_learning/06_multicore_rte_and_ioc.md` | draft |
-| 07 | [RTE implementation plugins](01_learning/07_rte_implementation_plugins.md) · [practice](04_practice/07_rte_implementation_plugins.toml) | `01_learning/07_rte_implementation_plugins.md` | draft |
-| 08 | [Measurement and calibration support](01_learning/08_measurement_and_calibration_support.md) · [practice](04_practice/08_measurement_and_calibration_support.toml) | `01_learning/08_measurement_and_calibration_support.md` | draft |
+| 01 | [RTE role and generation phases](01_learning/01_rte_role_and_generation_phases.md) · [practice](04_practice/01_rte_role_and_generation_phases.toml) | `01_learning/01_rte_role_and_generation_phases.md` | reviewed |
+| 02 | [RTE API](01_learning/02_rte_api.md) · [practice](04_practice/02_rte_api.toml) | `01_learning/02_rte_api.md` | reviewed |
+| 03 | [Implicit and explicit communication](01_learning/03_implicit_and_explicit_communication.md) · [practice](04_practice/03_implicit_and_explicit_communication.toml) | `01_learning/03_implicit_and_explicit_communication.md` | reviewed |
+| 04 | [Task mapping of runnables](01_learning/04_task_mapping_of_runnables.md) · [practice](04_practice/04_task_mapping_of_runnables.toml) | `01_learning/04_task_mapping_of_runnables.md` | reviewed |
+| 05 | [BSW scheduler](01_learning/05_bsw_scheduler.md) · [practice](04_practice/05_bsw_scheduler.toml) | `01_learning/05_bsw_scheduler.md` | reviewed |
+| 06 | [Multicore RTE and IOC](01_learning/06_multicore_rte_and_ioc.md) · [practice](04_practice/06_multicore_rte_and_ioc.toml) | `01_learning/06_multicore_rte_and_ioc.md` | reviewed |
+| 07 | [RTE implementation plugins](01_learning/07_rte_implementation_plugins.md) · [practice](04_practice/07_rte_implementation_plugins.toml) | `01_learning/07_rte_implementation_plugins.md` | reviewed |
+| 08 | [Measurement and calibration support](01_learning/08_measurement_and_calibration_support.md) · [practice](04_practice/08_measurement_and_calibration_support.toml) | `01_learning/08_measurement_and_calibration_support.md` | reviewed |
 
 ## In the Reference Package
 - The RTE generator produces `Rte.c`, 97 task source files and 2,685 headers in the RTE file groups. For the task bodies, message transfers and scheduler headers, see [RTE and legacy processes](../../../05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes/README.md).

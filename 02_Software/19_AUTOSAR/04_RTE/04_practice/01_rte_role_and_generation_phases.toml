@@ -2,7 +2,7 @@ note = "ar-rte-n-01-rte-role-and-generation-phases"
 
 [[item]]
 id = "ar-rte-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which artifact lets a component developer check the modeled access before task allocation?"
@@ -12,7 +12,7 @@ explanation = "The contract phase generates the application API from the compone
 
 [[item]]
 id = "ar-rte-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "How many 10 ms controller periods fit in one 20 ms publication interval?"
@@ -23,7 +23,7 @@ explanation = "Divide the publication interval by the controller period. This do
 
 [[item]]
 id = "ar-rte-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A provider moves to another ECU and the receiving component still compiles. What would you check next?"
@@ -32,7 +32,7 @@ rubric = ["Verify the contract", "Trace the deployment", "Check reception timing
 
 [[item]]
 id = "ar-rte-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does the VFB let a designer describe before deployment?"
@@ -40,7 +40,7 @@ back = "The communication relationships between components through ports and int
 
 [[item]]
 id = "ar-rte-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can a valid XML input still fail integration?"
@@ -48,7 +48,7 @@ back = "Its references can disagree with other selected inputs or point to absen
 
 [[item]]
 id = "ar-rte-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does an object-code delivery constrain API mapping?"

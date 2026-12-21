@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-11-cross-core-communication"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0061"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A communication object names two OS applications. Which evidence establishes that this particular route crosses cores?"
@@ -12,7 +12,7 @@ explanation = "Follow each OS application to OsApplicationCoreRef. Different app
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0062"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A route inventory contains 31 IOC objects. Eighteen stay on core 5, and all others have different sending and receiving cores. How many are cross-core objects?"
@@ -23,7 +23,7 @@ explanation = "31 - 18 = 13. Count each communication container once, even thoug
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0063"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A consumer on core 2 sees an old value on Rte_Rx_000000. How would you separate a skipped write from a late read?"
@@ -32,7 +32,7 @@ rubric = ["Verify reception and storage", "Separate the pull callback from execu
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0064"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What history can an unqueued IOC receiver reconstruct from a single successful read?"
@@ -40,7 +40,7 @@ back = "It can obtain the latest available sample. Earlier values may already ha
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0065"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why would breakpoints on a pull callback and an IOC function both miss Rte_Rx_000048?"
@@ -48,7 +48,7 @@ back = "This object has no receiver pull callback. Its IOC accesses expand as ma
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0066"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Two writes of 17 and 23 succeed in that order on Rte_Rx_000000. No other write occurs. What should the next successful read return?"
