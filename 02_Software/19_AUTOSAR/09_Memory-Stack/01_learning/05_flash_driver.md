@@ -20,7 +20,7 @@ sources:
     - { package: Mem, path: "Mem/Fls/Fls_GetJobResult.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Medium.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Prv_Lib.h" }
-    - { package: Mem, path: "Mem/Fls/Fls_Rb_Det.c" }
+    - { package: Mem, path: "Mem/Fls" }
     - { package: Mem, path: "Mem/neo_FeeFs3/neo_FeeFs3_Row.c" }
     - { package: configuration_output, path: "_neoout/neo_FeeFs3_Prv_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Fee_Prv_Cfg.h" }

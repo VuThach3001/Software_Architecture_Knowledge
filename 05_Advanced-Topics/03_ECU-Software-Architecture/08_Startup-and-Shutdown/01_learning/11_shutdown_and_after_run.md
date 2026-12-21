@@ -146,7 +146,7 @@ that activates it was found (to verify).
 | System control | `neo_SyC_ShutDownFirst`, `…Mid`, `…Last` |
 | Devices | system chip, power signal module, RTC |
 | Watchdog | watchdog service between long steps, `neo_Reset_SetWdogMarker` |
-| Memory | EEPROM shutdown init, **`NvM_WriteAll`**, EEPROM shutdown, memory diagnosis, `Fee_Rb_WritePersistentData` |
+| Memory | EEPROM shutdown init, **`NvM_WriteAll`**, EEPROM shutdown, memory diagnosis, a last Fee call that writes its persistent data |
 | Security | SecOC, Csm and crypto deinit |
 
 `EcuM_AL_SwitchOff` then shuts down calibration data management, prepares the relay

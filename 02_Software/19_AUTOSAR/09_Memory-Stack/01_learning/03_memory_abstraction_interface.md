@@ -15,7 +15,6 @@ sources:
     - { package: Mem, path: "Mem/MemIf/MemIf.h" }
     - { package: Mem, path: "Mem/MemIf/MemIf_Inl.h" }
     - { package: Mem, path: "Mem/MemIf/MemIf_MainFunction.c" }
-    - { package: Mem, path: "Mem/MemIf/MemIf_Rb_MainFunction.c" }
     - { package: configuration_output, path: "_neoout/MemIf_Cfg.h" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.c" }
