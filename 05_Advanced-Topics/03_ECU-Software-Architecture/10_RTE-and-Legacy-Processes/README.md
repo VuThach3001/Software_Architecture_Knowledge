@@ -62,18 +62,18 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same stem).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [RTE package tour](01_learning/01_rte_package_tour.md) · [practice](04_practice/01_rte_package_tour.toml) | `01_learning/01_rte_package_tour.md` | draft |
-| 02 | [Top-level composition and flat view](01_learning/02_top_level_composition_and_flat_view.md) · [practice](04_practice/02_top_level_composition_and_flat_view.toml) | `01_learning/02_top_level_composition_and_flat_view.md` | draft |
-| 03 | [ECU extract and flat map](01_learning/03_ecu_extract_and_flat_map.md) · [practice](04_practice/03_ecu_extract_and_flat_map.toml) | `01_learning/03_ecu_extract_and_flat_map.md` | draft |
-| 04 | [Generated RTE files](01_learning/04_generated_rte_files.md) · [practice](04_practice/04_generated_rte_files.toml) | `01_learning/04_generated_rte_files.md` | draft |
-| 05 | [RTE plugins in use](01_learning/05_rte_plugins_in_use.md) · [practice](04_practice/05_rte_plugins_in_use.toml) | `01_learning/05_rte_plugins_in_use.md` | draft |
-| 06 | [Process concept](01_learning/06_process_concept.md) · [practice](04_practice/06_process_concept.toml) | `01_learning/06_process_concept.md` | draft |
-| 07 | [Message-based data exchange](01_learning/07_message_based_data_exchange.md) · [practice](04_practice/07_message_based_data_exchange.toml) | `01_learning/07_message_based_data_exchange.md` | draft |
-| 08 | [Export and import declarations](01_learning/08_export_import_declarations.md) · [practice](04_practice/08_export_import_declarations.toml) | `01_learning/08_export_import_declarations.md` | draft |
-| 09 | [Processes wrapped as runnables](01_learning/09_processes_wrapped_as_runnables.md) · [practice](04_practice/09_processes_wrapped_as_runnables.toml) | `01_learning/09_processes_wrapped_as_runnables.md` | draft |
-| 10 | [Native component vs legacy process](01_learning/10_native_component_vs_legacy_process.md) · [practice](04_practice/10_native_component_vs_legacy_process.toml) | `01_learning/10_native_component_vs_legacy_process.md` | draft |
-| 11 | [Cross-core communication](01_learning/11_cross_core_communication.md) · [practice](04_practice/11_cross_core_communication.toml) | `01_learning/11_cross_core_communication.md` | draft |
-| 12 | [BSW scheduler headers](01_learning/12_bsw_scheduler_headers.md) · [practice](04_practice/12_bsw_scheduler_headers.toml) | `01_learning/12_bsw_scheduler_headers.md` | draft |
+| 01 | [RTE package tour](01_learning/01_rte_package_tour.md) · [practice](04_practice/01_rte_package_tour.toml) | `01_learning/01_rte_package_tour.md` | reviewed |
+| 02 | [Top-level composition and flat view](01_learning/02_top_level_composition_and_flat_view.md) · [practice](04_practice/02_top_level_composition_and_flat_view.toml) | `01_learning/02_top_level_composition_and_flat_view.md` | reviewed |
+| 03 | [ECU extract and flat map](01_learning/03_ecu_extract_and_flat_map.md) · [practice](04_practice/03_ecu_extract_and_flat_map.toml) | `01_learning/03_ecu_extract_and_flat_map.md` | reviewed |
+| 04 | [Generated RTE files](01_learning/04_generated_rte_files.md) · [practice](04_practice/04_generated_rte_files.toml) | `01_learning/04_generated_rte_files.md` | reviewed |
+| 05 | [RTE plugins in use](01_learning/05_rte_plugins_in_use.md) · [practice](04_practice/05_rte_plugins_in_use.toml) | `01_learning/05_rte_plugins_in_use.md` | reviewed |
+| 06 | [Process concept](01_learning/06_process_concept.md) · [practice](04_practice/06_process_concept.toml) | `01_learning/06_process_concept.md` | reviewed |
+| 07 | [Message-based data exchange](01_learning/07_message_based_data_exchange.md) · [practice](04_practice/07_message_based_data_exchange.toml) | `01_learning/07_message_based_data_exchange.md` | reviewed |
+| 08 | [Export and import declarations](01_learning/08_export_import_declarations.md) · [practice](04_practice/08_export_import_declarations.toml) | `01_learning/08_export_import_declarations.md` | reviewed |
+| 09 | [Processes wrapped as runnables](01_learning/09_processes_wrapped_as_runnables.md) · [practice](04_practice/09_processes_wrapped_as_runnables.toml) | `01_learning/09_processes_wrapped_as_runnables.md` | reviewed |
+| 10 | [Native component vs legacy process](01_learning/10_native_component_vs_legacy_process.md) · [practice](04_practice/10_native_component_vs_legacy_process.toml) | `01_learning/10_native_component_vs_legacy_process.md` | reviewed |
+| 11 | [Cross-core communication](01_learning/11_cross_core_communication.md) · [practice](04_practice/11_cross_core_communication.toml) | `01_learning/11_cross_core_communication.md` | reviewed |
+| 12 | [BSW scheduler headers](01_learning/12_bsw_scheduler_headers.md) · [practice](04_practice/12_bsw_scheduler_headers.toml) | `01_learning/12_bsw_scheduler_headers.md` | reviewed |
 
 ## In the Reference Package
 - In `NeoConf/__CONFIG`, the top-level composition has 63 prototypes and 200 assembly connectors. The configured ECU flat view has 91 prototypes, 292 assembly connectors and three delegation connectors.
