@@ -66,8 +66,8 @@ change when a signal is missing?
 
 Here, **native** describes a component that supplies its own AUTOSAR software component description
 (SWCD) and uses the resulting component API. **Legacy** describes a process whose scheduling information
-enters the RTE through a generated wrapper. These are local descriptions of how the software is
-integrated. Both examples use the runnable concept from the Virtual Functional Bus.
+enters the RTE through a generated wrapper. “Native” and “legacy” are this note's labels.
+Neither is an AUTOSAR term. Both examples use the runnable concept from the Virtual Functional Bus.
 
 Look for two independent kinds of evidence. First establish where the model came from. Then trace the
 data access from application C. An application header is associated with a component type. Its existence
@@ -131,7 +131,7 @@ the definition even in the right translation unit.
 
 | Evidence | Native initialization | Monitor initialization |
 |---|---|---|
-| Event kind | `INIT-EVENT` | External trigger |
+| Event kind | Init event | External trigger event |
 | Runnable | `RE_NeoESC_Stack_Proc_Ini` | `RE_NeoEGRClgLP_Mon_Proc_Ini` |
 | C symbol to break on | `RE_NeoESC_Stack_Proc_Ini` | `NeoEGRClgLP_Mon_Proc_Ini` |
 | Caller | `NeoTask_C1_Q1_Ini` | `NeoTask_C1_Q1_IniEnd` |
@@ -142,11 +142,10 @@ The symbol field settles both cases.
 
 #### 4. Elsewhere
 
-For a new component, an integrator could model only the scheduling of existing functions first, retaining
-their current data exchange. Moving a message to an RTE port would be a separate change. Its acceptance
-test should trace how the producer publishes, when the consumer reads and which value it observes if
-their periods differ. Seeing a new runnable in a generated task would settle only the scheduling
-question.
+When migrating an existing process, an integrator can model its scheduling first and keep its
+current data exchange. Moving a message to an RTE port is a separate change. Its acceptance test
+should trace how the producer publishes, when the consumer reads and which value it observes if
+their periods differ. Seeing a new runnable in a generated task settles only the scheduling question.
 
 **Related**
 - [Component types](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/01_learning/02_component_types.md)

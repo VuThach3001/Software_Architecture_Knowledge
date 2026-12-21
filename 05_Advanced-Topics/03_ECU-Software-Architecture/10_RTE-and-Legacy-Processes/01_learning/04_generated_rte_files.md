@@ -83,9 +83,10 @@ include `Rte_Call_` macros for operations, `Rte_DRead_` macros for data access a
 macros for inter-runnable variables. Keep the entire suffix from the call. A search for the prefix alone
 can mix different ports or even different mechanisms.
 
-The header count also includes 338 files beginning with `SchM_`. Of these, 169 end in `_Type.h`. A BSW
-module typically starts its search in this family. Counting every header as an application component
-would therefore introduce a large error before even considering common RTE headers.
+To find a BSW module's scheduler API, start with the `SchM_` family. Of the 338 headers in this
+family, 169 end in `_Type.h`. Check the matching interlink header for main function declarations and
+exclusive areas. [Note 12](12_bsw_scheduler_headers.md) shows where NvM supplies its separate
+exclusive area configuration.
 
 ##### Choose the right translation unit
 
@@ -129,12 +130,8 @@ also appears in this file. For individual read and write operations, move to `Rt
 corresponding APIs call plugin functions. A lifecycle breakpoint and a communication breakpoint therefore
 belong in different translation units. Neither one by itself establishes how often a task runs.
 
-Suppose a debugger shows that the write worked on the first attempt but the target value looks stale.
-Verify the destination after macro expansion before moving the breakpoint. If the expression updates a
-temporary copy, watching a separate backing object at that instant can give a misleading result. Identify
-the code that transfers the copy, then stop on either side of the transfer. The legacy example in note 07
-gives a concrete case in which two watches on the same logical quantity legitimately show different
-values.
+For a stale value in a legacy process, [note 07](07_message_based_data_exchange.md) traces the
+writer copy, the base and the reader copy across two tasks.
 
 #### 4. Elsewhere
 

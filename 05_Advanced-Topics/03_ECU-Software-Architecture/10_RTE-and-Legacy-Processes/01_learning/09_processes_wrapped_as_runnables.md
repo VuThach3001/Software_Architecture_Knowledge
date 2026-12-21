@@ -61,8 +61,8 @@ separate lets an integrator describe existing C code without renaming its public
 
 For a task-based invocation, follow the event to the ECU configuration. The mapping associates the event
 with an OS task. The configured position helps order work within that task. It carries no unit of time.
-For a conditional invocation, reaching a particular place in the task can mean evaluating a condition
-before deciding whether to call the runnable.
+To find out what triggers the call, check whether the task evaluates a condition at that position
+or calls the runnable every time the task reaches it.
 
 #### 2. In the Reference Package
 
@@ -97,6 +97,12 @@ The initialization suffix describes the purpose of the function. Reading the eve
 starts it. In this wrapper both external triggers have required ports with trigger interfaces. The cyclic
 event gets its cadence from the period field. Inferring an `InitEvent` from the spelling of the second
 function would send a search to the wrong event class.
+
+In this build, activation of the corresponding task supplies each external trigger. Open
+`NeoTask_C1_Q1_IniEnd.c` for initialization and `NeoTask_DSM_Clear.c` for diagnostic clearing.
+Both task bodies call the monitor process unconditionally between its runnable hooks. Neither
+contains an `if` that tests the trigger again. To investigate a missing call, first trace the
+activation of the task that owns it.
 
 Across this single wrapper file, 1,078 application component types contain 4,191 runnable entities.
 Counting events separately gives 2,474 timing events, 1,441 external trigger events, 706 initialization

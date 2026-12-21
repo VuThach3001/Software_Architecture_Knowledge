@@ -2,7 +2,7 @@
 id: ecu-rte-and-legacy-processes-n-12-bsw-scheduler-headers
 title: BSW scheduler headers
 kind: concept
-packages: [generated_intermediates, Mem, configuration_output]
+packages: [generated_intermediates, Mem, NeoConf, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "6.3.1, 6.3.2, 6.5.1, 6.5.2" }
@@ -15,6 +15,8 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_Hook.h" }
     - { package: Mem, path: "Mem/NvM/NvM_Prv_HideRteApi.h" }
     - { package: Mem, path: "Mem/NvM/NvM_MainFunction.c" }
+    - { package: NeoConf, path: "NeoConf/Mem/NvM/NvM_Cfg_SchM.h", symbols: [SchM_Enter_NvM_Main, SchM_Exit_NvM_Main] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/project/NvM_Cfg_SchM.h" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg_BSWMD.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_Rte_EcucValues.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Bg.c" }
@@ -29,6 +31,7 @@ status: draft
 ### Cue Column
 - Which header provides the scheduler interface, and where do its types come from?
 - Which artifact identifies the task assigned to the NvM background event?
+- What does the NvM exclusive area protect, and when does the worker run?
 - How could the outer call run without reaching the internal worker?
 
 ### Notes Section
@@ -94,20 +97,28 @@ Work through three files in order. Each resolves a different reference.
 
 1. In `_neoout/NvM_Cfg_BSWMD.arxml`, the background event `EV_MainFunction` starts the schedulable entity `SE_MainFunction`. Its implemented entry is `NvM_MainFunction`. Search for the event within the NvM description because other modules can use similar short names.
 2. In `NeoRteCfgGen_Rte_EcucValues.arxml`, find the NvM event reference and read the `RteBswMappedToTaskRef` in the same mapping. Its target is `NeoTask_C1_Q1_Bg`.
-3. Open `src_files/rtegen/NeoTask_C1_Q1_Bg.c` under the file group. There is a local declaration near the beginning and a call between the start and return hooks for the NvM schedulable entity. The generated `Rte.c` includes `SchM_NvM.h`. The task file itself can be traced through its local declaration.
+3. Open `src_files/rtegen/NeoTask_C1_Q1_Bg.c` under the file group. This task file does not include `SchM_NvM.h`. It declares `NvM_MainFunction` near the top and calls it between the start and return hooks for the NvM schedulable entity. The generated `Rte.c` includes `SchM_NvM.h`.
 
 This mapping identifies a background event. None of these declarations promises a fixed interval between
 invocations. For an actual interval, measure successive entries under representative load.
 
 ##### Check exclusive areas independently
 
-`SchM_Enter` and `SchM_Exit` delimit access to an exclusive area. The generated mechanism depends on the
-area and configuration. Searching the interlink headers here for `SchM_Enter_` finds definitions in
-`SchM_Rte_Rips_SRCom.h`. It supplies two enter macros and two matching exits. The expansions invoke start
-and return hooks. Follow those hook definitions in `Rte_Hook.h` before inferring any execution cost.
+`NvM_MainFunction.c` also includes `NvM_Cfg_SchM.h`. The hand-maintained configuration header at
+`NeoConf/Mem/NvM/NvM_Cfg_SchM.h` has an identical copy in
+`_neogen/neobuild/filegroup/includes/project/`. It defines two inline functions.
+`SchM_Enter_NvM_Main` takes a non-nesting lock from the BSW service library and
+`SchM_Exit_NvM_Main` releases it. A search confined to `SchM_NvM.h` misses this exclusive area.
 
-> [!WARNING]
-> A scheduler header can contain a main function declaration without any exclusive area macros. An enter macro's name alone also cannot establish that interrupts are disabled.
+The header sets the protection switch to `TRUE`. For any setting other than `FALSE`,
+`NvM_Prv_TryToGetLock` uses both inline functions around its test and update of the busy flag.
+The helper leaves the exclusive area before returning its decision. If it claimed the flag, the
+worker runs with the flag set. After the worker returns, `NvM_Prv_ReleaseLock` clears the flag.
+
+Compare `SchM_Rte_Rips_SRCom.h`. Each of its two enter macros expands only to the `_Start` and
+`_Return` calls of the corresponding `Rte_EnterHook`. Each matching exit macro does the same with
+`Rte_ExitHook`. None of the four expansions calls an OS lock or interrupt service. Inspect
+`Rte_Hook.h` to see what the hooks themselves do.
 
 #### 3. Worked Example
 
@@ -118,35 +129,38 @@ should the next observation go?
 sequenceDiagram
   participant T as Background task
   participant N as NvM main function
+  participant S as NvM exclusive area
   participant W as Internal worker
   T->>N: NvM_MainFunction
-  N->>N: Try to acquire lock
-  opt Lock acquired
+  N->>S: SchM_Enter_NvM_Main
+  N->>N: Test the busy flag and set it if free
+  N->>S: SchM_Exit_NvM_Main
+  opt This call claimed the flag
     N->>W: NvM_Prv_MainFunctionIntern
     W-->>N: Return
-    N->>N: Release lock
+    N->>N: Clear the busy flag
   end
   N-->>T: Return
 ```
-*The outer call can return without entering the worker. Place a trace on the decision as well as on the task call.*
+*With protection enabled, the SchM lock covers the flag check and update. The worker starts after the exit call and only if this invocation claimed the flag.*
 
-In `NvM_MainFunction.c`, the result of `NvM_Prv_TryToGetLock` guards the internal call and the subsequent
-release. Before counting worker entries, search for every call to `NvM_Prv_MainFunctionIntern`
-in that file. There are two call sites. Filter the trace by the return address or caller so that only
-entries from `NvM_MainFunction` count toward this comparison.
+Trace the return value of `NvM_Prv_TryToGetLock`. Even a call that finds the flag busy enters
+and leaves the exclusive area. Counting SchM calls alone cannot tell you whether the worker ran.
+There are two calls to `NvM_Prv_MainFunctionIntern` in `NvM_MainFunction.c`. Filter the trace by
+return address or caller to count only entries from `NvM_MainFunction`.
 
-If the task calls the outer function four times and the lock succeeds three times, this path enters the worker three times.
-The fourth call still reached NvM. Changing the event mapping would address a different problem.
+If the task calls the outer function four times and finds the flag busy once, this path enters the
+worker three times. All four calls reached NvM.
 
-| Example trace | Outer calls | Successful lock attempts | Worker entries from this caller |
+| Example trace | Outer calls | Successful flag claims | Worker entries from this caller |
 |---|---:|---:|---:|
-| One failed lock attempt | 4 | 3 | 3 |
+| Flag already busy once | 4 | 3 | 3 |
 | One fewer task visit | 3 | 3 | 3 |
 
 The same worker count fits both runs. Now suppose the second call site also enters the worker once
 during the first run. A global counter would read four, exactly matching the four outer calls and
-hiding the failed lock attempt. Compare the filtered count with the lock results to distinguish the
-two explanations.
+hiding the skipped invocation. Compare the filtered count with the helper's return values to
+distinguish the two explanations.
 
 For a separate compilation failure, start at the opposite end of the chain. Check the preprocessed main
 function source for the declaration supplied through the scheduler header. If the declaration is missing,

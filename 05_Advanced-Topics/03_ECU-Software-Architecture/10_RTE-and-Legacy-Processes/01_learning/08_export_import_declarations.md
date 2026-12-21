@@ -87,10 +87,10 @@ of `SW-VARIABLE-REF` entries. The two sets of 17 and 12 names have one name in c
 `NeoCoEng_tiNormal`. That intersection identifies the particular exchange to test. The other eleven
 monitor inputs require separate searches for their providers.
 
-A report lists 33 imported references for the monitor. Is the table missing 21 inputs? Group the
-references inside the import branch by kind. There are 12 variables, 11 services, eight system constants
-and two calibration parameters. Only the 12 variable references belong in the comparison above. A second
-filter, the intersection with this adapter's exports, reduces the search to one variable.
+The `IMPORT` branch of `neoegrclglp_mon_neoparvar.xml` contains 33 references. Group them by kind
+to see why the table lists only 12. The branch references 12 variables, 11 services, eight system
+constants and two calibration parameters. Of those 12 variables, just one also appears in this
+adapter's exports.
 
 ##### Find the access in a named service
 

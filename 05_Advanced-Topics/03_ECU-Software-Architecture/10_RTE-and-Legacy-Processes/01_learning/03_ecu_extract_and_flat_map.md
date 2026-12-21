@@ -116,12 +116,14 @@ the name of the file you checked.
 A build investigation starts with a surprising observation. The generated `NeoRteCfgGen_FlatMap.arxml`
 has a named `FLAT-MAP` and zero descriptors. Did all 587 entries disappear?
 
-Check `autosar_files_all.lst` under the RTE generation directory. Both the configured and generated maps
-appear there. In `_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log`, the generator reports an
-existing flat-map target while preparing the output. The configured file still supplies its descriptors.
-Compare the full paths of the two `FLAT-MAP` elements. They identify the same map. A viewer that
-keeps only the last file for each map path can therefore display an empty map even when its input
-list includes all 587 descriptors.
+Check `autosar_files_all.lst` under the RTE generation directory. Both the configured and generated
+maps appear there. In `_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log`, a `WARN` entry
+reports that the inputs already contain a flat-map entry for one component prototype from the OS
+scheduling extension. The next `INFO` entry names the map path the generator uses. It matches the
+full path of the `FLAT-MAP` in `config_ecu_flatmap.arxml`.
+
+The warning concerns one prototype. The configured file still supplies all 587 of its descriptors.
+A viewer that keeps only the last file for each map path can therefore display an empty map.
 
 There is one more contribution. Search the ARXML files in that list for
 `ASSOCIATED-RTE-PLUGIN-REF` under `FLAT-INSTANCE-DESCRIPTOR`. A third file supplies two additional

@@ -27,8 +27,8 @@ status = "draft"
 part = 3
 type = "written"
 prompt = "A trace reaches the return hook of the explicit write wrapper. Has SRCom finished the write? How would you check the outcome and any feedback?"
-model_answer = "Both write hooks precede the SRCom call in this wrapper. Inspect the plugin result or stop in the caller after the write returns. Match the access suffix to the separate Rte_Feedback operation and trace it independently."
-rubric = ["Identify the hook order", "Observe the result after the plugin call", "Distinguish the feedback entry point"]
+model_answer = "Both write hooks precede the SRCom call. Inspect the result after the write returns. Match the access suffix to the separate Rte_Feedback operation and trace its entry and result at the caller. Its return hook follows the return statement and cannot run."
+rubric = ["Identify the write hook order", "Observe the result after the plugin call", "Trace feedback without relying on its unreachable return hook"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0028"

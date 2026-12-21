@@ -11,12 +11,12 @@ Learn how to trace a component from the ECU model to a generated task, then foll
 - 📝 Articles:
 - 🔗 Links:
 - 📄 AUTOSAR specifications:
-  - `AUTOSAR_SWS_RTE.pdf` — RTE (R19-11)
-  - `AUTOSAR_EXP_VFB.pdf` — General (R19-11)
-  - `AUTOSAR_TPS_SoftwareComponentTemplate.pdf` — MethodologyAndTemplates (R19-11)
-  - `AUTOSAR_TPS_SystemTemplate.pdf` — ECU extract and mappings (R19-11)
-  - `AUTOSAR_SWS_OS.pdf` — IOC and OS applications (R19-11)
-  - `AUTOSAR_SWS_BSWGeneral.pdf` — BSW module headers (R19-11)
+  - `AUTOSAR_SWS_RTE.pdf` — RTE generation, runnable dispatch, implementation plugins and the BSW scheduler (R19-11)
+  - `AUTOSAR_EXP_VFB.pdf` — Virtual Functional Bus and communication between software components (R19-11)
+  - `AUTOSAR_TPS_SoftwareComponentTemplate.pdf` — Component types, ports, connectors, runnables and events (R19-11)
+  - `AUTOSAR_TPS_SystemTemplate.pdf` — ECU extracts, deployment mappings and flat instance descriptors (R19-11)
+  - `AUTOSAR_SWS_OS.pdf` — OS application placement and IOC sender and receiver APIs (R19-11)
+  - `AUTOSAR_SWS_BSWGeneral.pdf` — BSW module headers and scheduler interface includes (R19-11)
 
 ## Key Concepts
 - Top-level composition and flat view
@@ -52,7 +52,7 @@ flowchart TB
   N04 --> N09
   N09 --> N10
   N08 --> N10
-  N07 --> N11
+  N04 --> N11
   N04 --> N12
 ```
 *Follow the model through notes 01–05 or start with a process in note 06. The two paths meet in the generated task in note 09.*

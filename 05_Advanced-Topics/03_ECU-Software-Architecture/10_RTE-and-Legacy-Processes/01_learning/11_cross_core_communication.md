@@ -6,7 +6,7 @@ packages: [generated_intermediates, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "3.4.2, 4.3.4.1" }
-    - { release: R19-11, document: SWS_OS, section: "7.10.1, 7.10.3.1, 7.10.6" }
+    - { release: R19-11, document: SWS_OS, section: "7.10.1, 7.10.3.1, 7.10.6, 8.5.4.3" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/iocNeeds.arxml" }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
@@ -105,9 +105,13 @@ Under `_neogen/neobuild/filegroup`, compare `includes/corepost/Ioc.h` with `src_
 header exposes OS accessors. The C file tells us which accesses the RTE actually requests and under which
 conditions.
 
-For `Rte_Rx_000000`, the header declares separate write and read functions, with the write assigned to
-`NeoApp_0_Q_1` and the read to `NeoApp_2_Q_1`. The trailing zero in `IocRead_Rte_Rx_000000_0` clearly
-cannot identify its CPU. The OS references put that reader on core 2.
+R19-11 SWS_OS §8.5.4.3 specifies a separate `IocRead` function for each receiver. For
+`Rte_Rx_000000`, `iocNeeds.arxml` sets `OsIocReceiverId` to 0. In this build that receiver ID
+appears as the final `_0` in `IocRead_Rte_Rx_000000_0`.
+
+To find the core, read the comments beside the declarations in `Ioc.h`. They identify
+`NeoApp_0_Q_1` as the writer and `NeoApp_2_Q_1` as the reader. Follow the reader's
+`OsApplicationCoreRef` in `Os_EcucValues.arxml` to confirm that receiver 0 runs on core 2.
 
 Compare `Rte_Rx_000048`. Its write macro assigns an eight-bit value to an IOC variable and its read macro
 obtains the value from that variable. A search for a distinct function body or a breakpoint on a function

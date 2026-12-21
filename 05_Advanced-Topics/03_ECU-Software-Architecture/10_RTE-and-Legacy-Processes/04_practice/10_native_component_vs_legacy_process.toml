@@ -8,7 +8,7 @@ type = "mcq"
 prompt = "A native component and a legacy wrapper both have generated RTE headers. What tells you how a specific function gets its data?"
 options = ["The presence of an RTE type header", "The number of entries in a task file", "The suffix on an initialization symbol", "Its data accesses and include chain"]
 answer = 3
-explanation = "Trace the active expression and follow the included headers. In the monitor the input comes through a message header, even though its task includes a generated component header."
+explanation = "Trace the call that survives preprocessing and follow the included headers. In the monitor the input comes through a message header, even though its task includes a generated component header."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0056"

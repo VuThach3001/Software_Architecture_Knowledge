@@ -2,13 +2,13 @@
 id: ecu-rte-and-legacy-processes-n-06-process-concept
 title: Process concept
 kind: concept
-packages: [NeoOs, NeoAirMod, NeoConf, generated_intermediates]
+packages: [NeoConf, NeoAirMod, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "7.2, 7.2.3" }
     - { release: R19-11, document: SWS_RTE, section: "8.5.1" }
   code:
-    - { package: NeoOs, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_IniEnd.c" }
@@ -137,9 +137,10 @@ calculation.
 The nominal period gives ten opportunities per second in steady operation. That arithmetic assumes every
 period is serviced. A count of actual executions needs a trace over a defined time window.
 
-For example, a two-second trace with 20 cyclic entries and one diagnostic clear has 21 entries into
-the component on core 0. Only 20 belong in the cyclic count. Filter on the exact caller and symbol
-before treating the extra hit as a scheduling fault.
+Start a two-second trace just after a cyclic call. With calls exactly 100 ms apart, the trace
+contains the next 20 cyclic entries. One diagnostic clear brings the total to 21 entries into
+the component on core 0. Filter on the exact caller and symbol before treating the extra hit as
+a scheduling fault.
 
 #### 4. Elsewhere
 

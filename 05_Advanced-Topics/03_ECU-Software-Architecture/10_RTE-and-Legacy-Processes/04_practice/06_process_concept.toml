@@ -5,7 +5,7 @@ id = "ecu-rte-and-legacy-processes-q-0031"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "The monitor stops once at the end of startup. Which file shows the separate periodic call to inspect next?"
+prompt = "A breakpoint in the monitor hits only once, at the end of startup. Which file shows the separate periodic call to inspect next?"
 options = ["The public process declaration header", "The generated message declaration header", "The generated end-of-initialization task source", "The generated core 0 100 ms task source"]
 answer = 3
 explanation = "The cyclic entry sits between runnable hooks in NeoTask_C0_Q1_100ms.c. The initialization function has a different caller on core 1."
@@ -15,11 +15,11 @@ id = "ecu-rte-and-legacy-processes-q-0032"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A two-second steady-state trace on core 0 includes one diagnostic clear. At one cyclic invocation per 100 ms period, how many hits belong to the cyclic process alone?"
+prompt = "A two-second trace on core 0 starts just after a cyclic call and includes one diagnostic clear. If cyclic calls are exactly 100 ms apart, how many hits belong to the cyclic process alone?"
 answer = 20
 answer_unit = "invocations"
 abs_tolerance = 0
-explanation = "There are 20 complete periods. The clear request uses another task, bringing the combined count to 21."
+explanation = "The preceding call is outside the window. The next 20 calls fall inside it, at 100 ms intervals. The diagnostic clear adds one hit in a different task."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0033"

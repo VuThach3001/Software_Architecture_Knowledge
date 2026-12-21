@@ -9,6 +9,7 @@ sources:
   code:
     - { package: Rte, path: "Rte/Rte_Rips" }
     - { package: Rte, path: "Rte/Rte_Rips_SRCom" }
+    - { package: Rte, path: "Rte/Rte_Rips_SRCom/rteripssrcom/RteRipsSRComAction.java" }
     - { package: Rte, path: "Rte/Rte_Rips_CSSafety" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_Rte_Rips_Cfg.arxml" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_Rte_Rips_EcucValues.arxml" }
@@ -76,10 +77,14 @@ descriptions, Java sources and FreeMarker templates.
 | `Rte_Rips_SRCom` | 21 | 11 | SRCom generator action |
 | `Rte_Rips_CSSafety` | 22 | 15 | CSSafety generator action |
 
-Follow the SRCom action to its template names. There are separate inputs for C implementation, callbacks
-and timers. These explain why several related translation units can belong to one extension. The CSSafety
-action also refers to templates, including invocation handlers and IOC needs. A template describes
-generator behavior, so its existence is only the first step of the investigation.
+Open `Rte_Rips_SRCom/rteripssrcom/RteRipsSRComAction.java` and look for the loop over component
+instances. In addition to the main implementation, callbacks and timers, the action processes a
+pair of templates once per participating instance. `Rte_Rips_SRCom_SWCI_c.ftl` produces the
+instance source and `Rte_Rips_SRCom_SWCI_h.ftl` its header. A template inventory counts that pair
+once regardless of how many instances the generator visits.
+
+The CSSafety action also refers to templates, including invocation handlers and IOC needs. To
+establish which plugin handles a particular access, follow the configuration and generated callers.
 
 Both families occur in `autosar_files_all.lst` and the RTE generation log. A text search across the log
 thus gives two candidates. To tell which candidate answers a specific question, follow the configuration
@@ -115,7 +120,8 @@ follow the generated calls next.
 |---|---|
 | `src_files/rtegen/Rte.c` | A read, a write and a feedback path call the corresponding `Rte_Rips_SRCom_` functions |
 | `src_files/rtegen/Rte_Lib.c` | Startup and shutdown invoke the SRCom lifecycle functions |
-| `objects/` | `Rte_Rips_SRCom.o`, `Rte_Rips_SRCom_Cbk.o` and `Rte_Rips_SRCom_Timers.o` are present |
+| `objects/` | Four SRCom objects cover the main implementation (`Rte_Rips_SRCom.o`), callbacks (`Rte_Rips_SRCom_Cbk.o`), timers (`Rte_Rips_SRCom_Timers.o`) and the component instance that owns both ports |
+| `objects/Rte_Rips_MemCpy.o` | The common plugin support supplies this additional object |
 
 In `config_ecu_rte_ecucvalues.arxml`, CSSafety has `RtePluginSupportsInterCoreWithoutTimeout`
 set to false. That setting answers a question about one capability. Neither of the two runtime C files
@@ -125,11 +131,13 @@ resolved implementation path.
 
 ##### Decide what a missing file means
 
-The SRCom action names separate templates for the main source, callback source and timer source. Check
-the three corresponding object names in the table before concluding that a search for a single C file
-covered the extension. In this snapshot the `src_files/rips` directory is empty even though those objects
-are present. Directory contents alone cannot explain when or how an object was produced. To reconstruct
-that step, inspect the build’s dependency records and compilation commands for the object in question.
+Both port paths lead to one prototype, so the instance loop accounts for one additional object in
+this build. Match the suffix of that fourth SRCom object to the prototype reached through the two
+delegation connectors. Counting the ports separately would predict an extra object.
+
+In this snapshot `src_files/rips` is empty even though all four SRCom objects and the common
+support object are present. To determine when and how each object was produced, inspect its
+dependency records and compilation command.
 
 The reverse error is also possible. Finding an old object can suggest that a feature is still active
 after a configuration change. Require a matching call in the generated path under review and keep the
@@ -161,9 +169,12 @@ sequenceDiagram
 
 In this wrapper the return expression calls the plugin. Both hook sites occur before that expression.
 A trace at the return hook can therefore precede even the start of the plugin write. To capture the
-outcome, observe the plugin result or stop back in the caller after the write returns. Match the suffix
-of the `Rte_Write_` operation to the corresponding `Rte_Feedback_` operation to trace any later
-feedback request separately.
+outcome, observe the plugin result or stop back in the caller after the write returns.
+
+Match the suffix of the `Rte_Write_` operation to the corresponding `Rte_Feedback_` operation.
+The feedback wrapper returns the plugin result directly. Its `_Return` hook follows that return
+statement and is unreachable. A missing hook hit here tells you nothing about whether feedback
+was requested. Trace the wrapper entry and inspect the result at its caller.
 
 Repeat the exercise with an implicit access. The capability setting just examined gives a reason to
 follow the generated expansion from scratch. Setting a breakpoint inside the explicit write path could

@@ -60,8 +60,9 @@ outer port and an inner endpoint. In a hierarchical design, finding the final co
 steps through boundaries. An ECU flat view brings instances to a common level so that an integrator can
 work with the endpoints on this ECU. Even a flat view can have ports on its outer boundary.
 
-The file that contains a connector and the file that declares a prototype can differ. The decisive
-evidence is the full reference path. That becomes particularly useful in the reference package.
+The configured and generated ECU flat views in the reference package declare prototypes under the
+same composition path in two different files. Follow the full reference path to resolve a connector
+whose endpoint lives in the other file.
 
 #### 2. In the Reference Package
 
@@ -82,10 +83,10 @@ These are counts of XML elements in individual files. For example, 19 top-level 
 a connection when deciding whether it applies to a particular build. A count of all connector elements
 alone cannot tell you how many paths execute.
 
-Compare the `DEST` attributes of the prototypes’ `TYPE-TREF` elements. The top-level file has 16
-application, 22 service, 13 complex driver and 12 ECU abstraction prototypes. The configured flat view
-has 35, 22, 22 and 12 respectively. The difference of 28 comes from two categories. A simple subtraction
-tells you nothing about which individual instances correspond. Use the flat map for that question.
+Group the prototypes by the `DEST` attribute of each `TYPE-TREF`. The configured flat view has 28
+more prototypes than the top-level file. It has 19 more application prototypes (35 versus 16) and
+nine more complex-driver prototypes (22 versus 13). Both files have 22 service and 12 ECU-abstraction
+prototypes. Use the flat map to match individual instances between views.
 
 ##### Resolve one connection
 

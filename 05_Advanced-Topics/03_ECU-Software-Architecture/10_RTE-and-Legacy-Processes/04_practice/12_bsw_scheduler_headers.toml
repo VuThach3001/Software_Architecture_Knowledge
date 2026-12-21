@@ -26,9 +26,9 @@ id = "ecu-rte-and-legacy-processes-q-0069"
 status = "draft"
 part = 3
 type = "written"
-prompt = "A trace shows four calls to NvM_MainFunction and four worker entries. Could one lock attempt still have failed? How would you test it?"
-model_answer = "Yes. Three successful locks could give three worker entries from NvM_MainFunction and the second call site could add one more. Filter worker entries by caller and compare the filtered count with the lock results."
-rubric = ["Identify the lock guard", "Account for the second call site", "Compare filtered worker entries with lock results"]
+prompt = "A trace shows four calls to NvM_MainFunction and four worker entries. Could one of the four calls have found the busy flag set? How would you test it?"
+model_answer = "Yes. The flag test could have succeeded three times, with the second call site adding one worker entry. Filter worker entries by caller and compare them with the results of NvM_Prv_TryToGetLock. A call that finds the flag busy also enters and exits the exclusive area."
+rubric = ["Distinguish the SchM lock from the busy flag", "Account for the second call site", "Compare filtered worker entries with the helper results"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0070"
@@ -52,4 +52,4 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "Can a SchM_Enter call alone establish that interrupts are disabled?"
-back = "No. Expand the macro for that area and follow its hooks. The SRCom definitions in this build lead to start and return hooks."
+back = "No. The SRCom macros call only start and return hooks. The inline functions in NvM_Cfg_SchM.h take and release a non-nesting BSW service lock around the busy flag check and update."
