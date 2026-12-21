@@ -1,0 +1,65 @@
+note = "ar-diagnostic-stack-n-01-diagnostic-stack-overview"
+
+[[item]]
+id = "ar-diagnostic-stack-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A module is called with a null pointer. Which part of the diagnostic stack should receive this report?"
+options = ["Dem, as a failed event", "FiM, as an inhibited function", "Det, as a development error", "Dcm, as a negative response"]
+answer = 2
+explanation = "A null pointer is a programming mistake. Det collects such reports for the developer."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "How are Dem and FiM built in the reference package?"
+options = ["As adapters on a native fault manager", "As complete standard modules", "As empty modules that nobody calls", "As parts of the Dcm module"]
+answer = 0
+explanation = "Their init and main functions are empty. The calls that matter are translated for the native fault manager in NeoDSMBas."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A tester asks with 19 02 for DTCs by status mask, and three DTCs match. How many bytes does the positive response have, from 59 to the last status byte?"
+answer = 15
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "There are 3 bytes at the start and 4 bytes per DTC: 3 + 4 · 3 = 15."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Someone reads the Dem configuration of the reference package, sees 168 events and concludes that the software has 168 fault checks. Explain what is wrong."
+model_answer = "The 168 events are only those configured in the AUTOSAR format. The generated list contains 1,834 fault checks. Each AUTOSAR event becomes one of them, and the others come from the package's own configuration format. So the AUTOSAR file shows only about 9 percent."
+rubric = ["The AUTOSAR file covers only part of the fault checks", "The generated list has 1,834 entries", "The other checks come from the native format"]
+
+[[item]]
+id = "ar-diagnostic-stack-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Event, DTC, FID: what does each one identify?"
+back = "An event is the result of one diagnostic test. A DTC is the fault number a tester shows. A FID names functionality that a fault can switch off."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a pre-failed report mean?"
+back = "One more bad sample, but not yet a verdict. Debouncing decides when the event becomes failed."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does Dcm work with the native event memory of the reference package?"
+back = "An interface module offers the standard Dem functions for Dcm and implements them on top of the native memory."

@@ -1,0 +1,65 @@
+note = "ar-diagnostic-stack-n-04-fim"
+
+[[item]]
+id = "ar-diagnostic-stack-q-0022"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A monitor should run only once per cycle and then stop itself. Which inhibition mask on its own event does this?"
+options = ["FIM_LAST_FAILED", "FIM_TESTED", "FIM_NOT_TESTED", "FIM_TESTED_AND_FAILED"]
+answer = 1
+explanation = "As soon as the event has a result in this cycle, the FID of the monitor is inhibited."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The native inhibition counter of a FID starts at 4096 (1000 hex) and now shows 4091. How many reasons to stop are active?"
+answer = 5
+answer_unit = "reasons"
+abs_tolerance = 0
+explanation = "Each active reason subtracts 1, so 4096 − 4091 = 5. Bit 12 is 0 and the function is inhibited."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0024"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the reference package, a caller asks for the permission of a FID that does not exist. What is the result?"
+options = ["The output is set to FALSE and Det is informed.", "The output is set to TRUE and E_OK is returned.", "The ECU is reset by the fault manager.", "The output is unchanged and E_NOT_OK is returned."]
+answer = 3
+explanation = "The adapter checks the range, but it writes the output only for a valid FID. Set the variable to FALSE before the call."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0025"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Two faults inhibit the same function. Explain why one shared 'inhibited' flag gives a wrong result when the first fault heals."
+model_answer = "Both faults set the same flag. When the first fault heals, it clears the flag, although the second fault is still active. The function would run with a known fault. A counter goes from 2 to 1, so the function stays inhibited until the last reason is gone."
+rubric = ["The first pass clears the shared flag", "The second fault is still active", "A counter remembers the number of reasons"]
+
+[[item]]
+id = "ar-diagnostic-stack-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the start order of Dem and FiM in the standard?"
+back = "Dem_PreInit, restored NvM data, FiM_Init, then Dem_Init, which calls FiM_DemInit."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the native query of the reference package need no comparison with zero?"
+back = "The counter starts at 1000 hex and counts down. Bit 12 is 1 only while no reason is active, so one bit test is enough."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0028"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What is the difference between FiM and the enable conditions of Dem?"
+back = "FiM uses faults to stop functions. Enable conditions use system states to stop fault reports."

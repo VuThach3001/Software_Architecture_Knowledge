@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One fault from the first bad sample to the tester</title>
+  <desc id="description">Four steps with training values. First, a monitor sends three pre-failed reports and a counter rises 2, 4, 6. Second, the counter reaches the threshold of 6 and the event is failed. Third, the fault gets a memory entry and a dependent function loses its permission. Fourth, a tester reads the fault code with service 19 and receives status byte 2F. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .mark { font-size: 16px; font-weight: 700 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One fault from the first bad sample to the tester</text>
+
+  <path d="M32 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="112" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="128" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">DRIVING</text>
+  <text class="small" x="754" y="90">WORKSHOP</text>
+  <path d="M730 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Report</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M37 121H169"/>
+      <rect x="49" y="103" width="24" height="18" fill="#8bbbe7"/>
+      <rect x="91" y="86" width="24" height="35" fill="#4a97cc"/>
+      <rect x="133" y="69" width="24" height="52" fill="#1674ae"/>
+    </g>
+    <text class="key" x="17" y="177">2 → 4 → 6</text>
+    <text class="body" x="17" y="210">Three pre-failed</text>
+    <text class="body" x="17" y="233">reports, step 2.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Decide</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <path d="M35 74H171" stroke-dasharray="5 7"/>
+      <path d="M40 120H66V104H92V89H118V74H164" stroke="#6a3fc0" stroke-width="4"/>
+    </g>
+    <text class="key" x="17" y="177">Failed</text>
+    <text class="body" x="17" y="210">The counter is at</text>
+    <text class="body" x="17" y="233">its threshold, 6.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Store and react</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <rect x="36" y="72" width="60" height="48" rx="6" fill="#fff"/>
+      <path d="M46 84H86 M46 96H86 M46 108H72"/>
+      <circle cx="142" cy="96" r="24" fill="#fff"/>
+      <path d="M125 113L159 79" stroke="#b3261e" stroke-width="5"/>
+    </g>
+    <text class="key" x="17" y="177">Entry + stop</text>
+    <text class="body" x="17" y="210">Memory entry made,</text>
+    <text class="body" x="17" y="233">function inhibited.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Read by a tester</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <rect x="37" y="70" width="140" height="22" rx="6" fill="#fff"/>
+      <rect x="37" y="101" width="140" height="22" rx="6" fill="#fff"/>
+    </g>
+    <text class="mark" x="47" y="87">19 02 08</text>
+    <text class="mark" x="47" y="118">59 02 FF …</text>
+    <text class="key" x="17" y="177">Status 2F</text>
+    <text class="body" x="17" y="210">Failed, pending and</text>
+    <text class="body" x="17" y="233">confirmed are set.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Steps 1 to 3 take 20 ms with a 10 ms monitor. Step 4 can happen weeks later.</text>
+</svg>

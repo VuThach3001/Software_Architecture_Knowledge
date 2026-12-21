@@ -1,0 +1,65 @@
+note = "ar-diagnostic-stack-n-05-default-error-tracer"
+
+[[item]]
+id = "ar-diagnostic-stack-q-0029"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which report function shall not return, according to R19-11?"
+options = ["Det_ReportRuntimeError", "Det_ReportTransientFault", "Det_ReportError", "Dem_SetEventStatus"]
+answer = 2
+explanation = "A development error stops the execution. The other Det functions return to the caller."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0030"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "In the reference package, Det receives these reports after init: A, B, A, A, C, B. Each letter is a different set of four numbers. How many buffer entries are used?"
+answer = 3
+answer_unit = "entries"
+abs_tolerance = 0
+explanation = "The filter stores A, B and C once each. The hook still counts all six reports."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0031"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What remains in RAM after Det_ReportRuntimeError in the reference package?"
+options = ["Nothing, because there is no callout and no buffer entry", "One entry in the error buffer", "Only the first and the last runtime error", "A message for the log and trace module"]
+answer = 0
+explanation = "Only Det_ReportError fills the buffer and calls the hook. No callout is configured for runtime errors, and forwarding is off."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0032"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A Det buffer entry of the reference package shows module 54, instance 0, api 0, error 20 hex. Describe how you find the cause."
+model_answer = "Module 54 is Dem, and 20 hex is DEM_E_UNINIT in its header. The api number 0 comes from the adapter and does not name the called function, so I search for the error code in the adapter source. It is used in Dem_SetEventStatus. Calls before Dem_PreInit cannot appear, because Det was not initialized then. So I look for a caller after Dem_Shutdown, with a breakpoint in the error hook."
+rubric = ["Translate module and error number with the header", "Do not trust the api number 0", "Exclude the time before Det_Init", "Find the caller with a breakpoint in the hook"]
+
+[[item]]
+id = "ar-diagnostic-stack-q-0033"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which four numbers does a Det report carry?"
+back = "Module id, instance id, api id and error id."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What happens to a report that reaches Det before Det_Init?"
+back = "It is lost. The report function returns without any action."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0035"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What does the Linux macro WARN_ON_ONCE show that a Det buffer entry does not?"
+back = "A call stack, so the caller is visible."
