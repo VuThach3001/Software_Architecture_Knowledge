@@ -2,7 +2,7 @@ note = "ar-rte-n-07-rte-implementation-plugins"
 
 [[item]]
 id = "ar-rte-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What confirms that an explicit write uses SRCom in the generated implementation?"
@@ -12,7 +12,7 @@ explanation = "The generated operation identifies the implementation selected fo
 
 [[item]]
 id = "ar-rte-q-0038"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Protection starts at 12 microseconds and ends at 15 microseconds. How long is the protected interval?"
@@ -23,7 +23,7 @@ explanation = "Subtract the protection timestamps. The outer tracing interval al
 
 [[item]]
 id = "ar-rte-q-0039"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "How would you check a proposal to save a buffer because two tasks run in different modes?"
@@ -32,7 +32,7 @@ rubric = ["Identify the graph", "Check transitions and overlap", "Verify read co
 
 [[item]]
 id = "ar-rte-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Where does an implementation plugin sit in the AUTOSAR layers?"
@@ -40,7 +40,7 @@ back = "It contributes to the RTE together with the core implementation."
 
 [[item]]
 id = "ar-rte-q-0041"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What must happen before the participating plugins' RTE start calls in the R19-11 startup sequence?"
@@ -48,7 +48,7 @@ back = "The RTE initializes its variables. The plugin start calls then precede r
 
 [[item]]
 id = "ar-rte-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does this SRCom configuration establish about implicit read and write support?"

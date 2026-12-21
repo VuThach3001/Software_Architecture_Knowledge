@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_Rte_Rips_SRCom_Prot_EcucValues_4Rte.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
