@@ -3,18 +3,75 @@ name: Review merged content
 # The owner's merge is the sign-off. Inspect the actual PR delta, independent
 # of labels, branch names and the first 300 files seen by Actions path filters.
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 permissions: {}
 
 jobs:
+  # Resolve the pushed commit on the base repository. Direct pushes and
+  # unrelated PRs must never authorize a review, even with a merge-like title.
+  identify:
+    if: ${{ !github.event.deleted && !github.event.created && !github.event.forced }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: read
+    outputs:
+      number: ${{ steps.lookup.outputs.number }}
+      head: ${{ steps.lookup.outputs.head }}
+    steps:
+      - name: Verify the exact merge and the owner's identity
+        id: lookup
+        env:
+          TOKEN: ${{ github.token }}
+          OWNER_ID: ${{ github.event.repository.owner.id }}
+        run: |
+          python3 -I - <<'PY'
+          import json
+          import os
+          import time
+          from urllib.request import Request, urlopen
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          api = f'{os.environ["GITHUB_API_URL"]}/repos/{repo}'
+          sha = os.environ["GITHUB_SHA"]
+
+          def get(path):
+              request = Request(api + path, headers={"Authorization": "Bearer " + os.environ["TOKEN"]})
+              with urlopen(request, timeout=15) as response:
+                  return json.load(response)
+
+          # GitHub can deliver the push before the merge is indexed.
+          for delay in (0, 3, 10):
+              time.sleep(delay)
+              links = get(f"/commits/{sha}/pulls?per_page=100")
+              matches = [p for p in links if p.get("merge_commit_sha") == sha and p.get("merged_at")]
+              if matches:
+                  break
+          if not matches:
+              print("No PR merged at this commit. Nothing to review.")
+              raise SystemExit(0)
+          if len(matches) != 1:
+              raise ValueError("Ambiguous merge. No review authorized.")
+
+          # The commit association omits merged_by. Check the full PR record.
+          number = int(matches[0]["number"])
+          pr = get(f"/pulls/{number}")
+          if (pr["merged"] and pr["merge_commit_sha"] == sha
+                  and pr["base"]["repo"]["full_name"] == repo and pr["base"]["ref"] == "main"
+                  and pr["merged_by"] and pr["merged_by"]["id"] == int(os.environ["OWNER_ID"])):
+              print(f"Verified the owner's merge of PR #{number}.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print(f"number={number}", file=out)
+                  print("head=" + pr["head"]["sha"], file=out)
+          else:
+              print("This commit is not an owner merge into main. Nothing to review.")
+          PY
+
   review:
-    if: >-
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.merged_by.id != null &&
-      github.event.pull_request.merged_by.id == github.event.repository.owner.id
+    needs: identify
+    if: needs.identify.outputs.number != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -31,19 +88,19 @@ jobs:
       - name: Promote the drafts approved in this merge
         id: review
         env:
+          PR_NUMBER: ${{ needs.identify.outputs.number }}
+          PR_HEAD: ${{ needs.identify.outputs.head }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           python3 -I - <<'PY'
-          import json
           import os
           import re
           import subprocess
           import tomllib
           from functools import cache
-          from pathlib import Path
 
           def git(*args, data=None):
               return subprocess.check_output(["git", *args], input=data).decode("utf-8")
@@ -60,10 +117,9 @@ jobs:
           def read(oid):
               return git("cat-file", "blob", oid)
 
-          pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]
-          number = int(pr["number"])
-          merge = pr["merge_commit_sha"]
-          head = pr["head"]["sha"]
+          number = int(os.environ["PR_NUMBER"])
+          merge = os.environ["GITHUB_SHA"]
+          head = os.environ["PR_HEAD"]
           # Squash and rebase can leave the original PR head outside main's history.
           if subprocess.call(["git", "cat-file", "-e", head]):
               git("fetch", "--no-tags", "origin", f"refs/pull/{number}/head")
