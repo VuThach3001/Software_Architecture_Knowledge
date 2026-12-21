@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-06-mode-parameter-nv-trigger-interfaces"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0031"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which interface carries the manager's actual mode switch to another local component?"
+options = ["ParameterInterface", "TriggerInterface", "NvDataInterface", "ModeSwitchInterface"]
+answer = 3
+explanation = "The manager communicates the selected mode through a mode switch interface. A request can travel separately."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0032"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Three pending triggers lead to three reads of the unchanged latest position of 17 mm. How many distinct positions are observed?"
+answer = 1
+answer_unit = "position"
+abs_tolerance = 0
+explanation = "The three occurrences share one latest value by the time the handler starts."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0033"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you preserve all three positions if the controller starts after the last update?"
+model_answer = "Buffer each position in order, provide space for at least three outstanding samples in this example and consume each sample once in order."
+rubric = ["Preserve the values", "Size for the burst", "Define consumption order"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a parameter connector establish for the consumer?"
+back = "Access to a setting exposed through a compatible parameter interface."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0035"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Where can an unconnected required NV port obtain an initial value?"
+back = "An NvRequireComSpec on the port can define an initial value."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why do six shared parameter prototypes alone fail to establish a parameter port?"
+back = "They describe internal shared parameters. Check a port's interface reference to establish port-based access."

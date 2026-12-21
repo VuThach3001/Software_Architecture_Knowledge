@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-05-client-server"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0025"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which model element connects an incoming server operation to its handling runnable?"
+options = ["OperationInvokedEvent", "SynchronousServerCallPoint", "AsynchronousServerCallResultPoint", "ClientServerInterface"]
+answer = 0
+explanation = "The event references the invoked operation and identifies the runnable to start on the server."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0026"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A panel starts at 40 percent. Two increases of ten percentage points both take effect. What is the resulting level?"
+answer = 60
+answer_unit = "percent"
+abs_tolerance = 0
+explanation = "The server applies both increments even though the client lost the first reply."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0027"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why is retrying SetLevel easier to reason about than retrying IncreaseBy after a lost reply?"
+model_answer = "The server may already have applied the first request. Repeating an increment can apply the change twice. With no competing writers or side effects, setting the same target again leaves the same state."
+rubric = ["Recognize an uncertain outcome", "Explain duplicate increments", "State the assumptions for an idempotent retry"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0028"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Who owns the required port in a typical client-server call?"
+back = "The client uses its required port to request an operation from the provider."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0029"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does an INOUT argument carry?"
+back = "The client provides an initial value and receives the resulting value on success."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0030"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a server queue length of one mean while a request is executing?"
+back = "An additional request arriving during processing is rejected."

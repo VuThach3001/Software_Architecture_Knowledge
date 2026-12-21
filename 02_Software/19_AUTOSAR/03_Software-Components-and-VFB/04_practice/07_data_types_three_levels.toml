@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-07-data-types-three-levels"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0037"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which model element pairs an application type with its implementation type?"
+options = ["SwBaseType", "ApplicationRecordDataType", "DataTypeMap", "ModeDeclarationGroup"]
+answer = 2
+explanation = "The mapping refers to both types within a mapping set."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0038"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "How many distinct travel values are needed from 0 through 300 mm in steps of 0.1 mm, including both endpoints?"
+answer = 3001
+answer_unit = "values"
+abs_tolerance = 0
+explanation = "There are 3000 intervals and one additional value for the starting point."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0039"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you assess an eight-bit unsigned encoding with a 1 mm step and zero offset for this travel range?"
+model_answer = "Calculate the maximum of 255 mm, compare it with 300 mm and check that a 1 mm step loses the required 0.1 mm resolution. Revise the encoding to preserve both properties."
+rubric = ["Compute the maximum", "Check endpoint coverage", "Check resolution"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0040"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can two application quantities use the same implementation type?"
+back = "They may share a representation while their units, conversions or permitted ranges differ."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0041"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What should you follow when the implementation category is TYPE_REFERENCE?"
+back = "Continue to the referenced implementation type and inspect its definition."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the base definition for the platform uint32 example establish?"
+back = "It establishes a width of 32 bits. Follow the application data properties to interpret a particular value."

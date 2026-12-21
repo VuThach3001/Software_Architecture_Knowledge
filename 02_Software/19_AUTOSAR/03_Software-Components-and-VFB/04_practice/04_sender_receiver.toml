@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-04-sender-receiver"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0019"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which behavior applies when a new event reaches a full receiver queue under the VFB rules?"
+options = ["Replace the oldest event", "Drop the incoming event", "Clear all waiting events", "Merge repeated event values"]
+answer = 1
+explanation = "The accepted entries stay in order. The new arrival cannot enter a full queue."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0020"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An empty queue holds three entries. Four events arrive before the first execution removes two. How many entries remain?"
+answer = 1
+answer_unit = "entry"
+abs_tolerance = 0
+explanation = "The fourth arrival is discarded. Removing two of the three accepted events leaves one."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0021"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you test that a receiver preserves two identical button presses?"
+model_answer = "Start with an empty queue of capacity at least two. Send two identical presses before any receive. Check that two receives return events and a third nonblocking receive reports an empty queue."
+rubric = ["Control initial occupancy and capacity", "Send identical events before reading", "Check two consumptions and the empty state"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0022"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Can two identical nonqueued reads prove that the sender published twice?"
+back = "No. A read leaves the current value available for another read."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0023"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a zero aliveTimeout mean for a nonqueued receiver?"
+back = "Timeout monitoring through that setting is disabled."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0024"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Does one interface guarantee the order of updates to its different elements?"
+back = "No. The ordering guarantee for an individual element does not establish ordering across elements."

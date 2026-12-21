@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-02-component-types"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0007"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which component type can group other components and expose their ports without adding its own runnable behavior?"
+options = ["Sensor/actuator component", "Application component", "Service component", "Composition component"]
+answer = 3
+explanation = "A composition groups prototypes and connects ports. The other choices are atomic specializations."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0008"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An assembly uses three readers of one type and one decision component of another type. How many distinct child types does it use?"
+answer = 2
+answer_unit = "types"
+abs_tolerance = 0
+explanation = "The three readers share one type. The decision component uses a second type."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0009"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The inlet sensor changes but its electrical interface stays the same. What would you check before retaining the fan decision logic?"
+model_answer = "Review the sensor conversion and whether it is configurable per instance. Confirm the new reader still delivers the expected units, range and failure behavior. Test the inlet while checking that the outlet retains its own curve."
+rubric = ["Locate the sensor conversion", "Check the application contract", "Test channel independence"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0010"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What makes an atomic software component atomic?"
+back = "It has no child software components. Its internal behavior can still describe many runnables."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0011"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a software component prototype add to a type?"
+back = "It identifies one use of that type in a composition, so connections can select that particular role."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the NeoESC_Stack example demonstrate about runnable counts?"
+back = "One application component type can contain many runnable declarations. Their count is independent of the number of child components."
