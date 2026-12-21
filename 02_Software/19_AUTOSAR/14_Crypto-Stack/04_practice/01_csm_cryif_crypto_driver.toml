@@ -1,0 +1,63 @@
+note = "ar-crypto-stack-n-01-csm-cryif-crypto-driver"
+
+[[item]]
+id = "ar-crypto-stack-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A synchronous job is requested while its driver object is busy with another job. What does the caller see?"
+options = ["CRYPTO_E_BUSY at once", "E_OK, then a callback", "The running job is aborted", "The call blocks until it is free"]
+answer = 0
+explanation = "Only asynchronous jobs may wait in the Csm queue. A synchronous job has no callback, so it is refused and the caller tries again."
+
+[[item]]
+id = "ar-crypto-stack-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: Csm_MainFunction runs at 0, 10, 20 ms and so on. A job takes 3 ms in the driver. An asynchronous job arrives at 4 ms, is the only waiting job and finds the driver busy until 6 ms. How many milliseconds after its request does its callback come?"
+answer = 9
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The job stays in the queue until the main function at 10 ms. It ends at 13 ms, which is 9 ms after the request at 4 ms."
+
+[[item]]
+id = "ar-crypto-stack-q-0003"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Highest waiting priority is 5. A synchronous job with priority 5 is requested and the driver object is idle. Compare what R19-11 says with what the reference package does."
+model_answer = "R19-11 refuses the job only if its priority is lower than the highest waiting one, so an equal priority is not refused by that rule. The package requires a strictly higher priority. It returns CRYPTO_E_BUSY even though the driver object is idle. The user needs a higher priority or a later retry."
+rubric = ["Standard: refused when lower", "Package: refused when lower or equal", "Return value CRYPTO_E_BUSY", "The idle driver does not help"]
+
+[[item]]
+id = "ar-crypto-stack-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a channel in the crypto stack?"
+back = "The path from one Csm queue through CryIf to one driver object."
+
+[[item]]
+id = "ar-crypto-stack-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Csm_MacVerify returned E_OK for a synchronous job. Is the MAC correct?"
+back = "Not known yet. E_OK says that the job ran. The separate verify result says whether the MAC matched."
+
+[[item]]
+id = "ar-crypto-stack-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "The hardware driver has two extra cyclic functions for asynchronous jobs. What does each one do?"
+back = "The first starts the registered jobs. The second polls for results and calls CryIf_CallbackNotification."
+
+[[item]]
+id = "ar-crypto-stack-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does the UPDATE step of an active job skip the Csm queue?"
+back = "The driver object is already reserved for that job since START. Csm passes the step straight to CryIf."

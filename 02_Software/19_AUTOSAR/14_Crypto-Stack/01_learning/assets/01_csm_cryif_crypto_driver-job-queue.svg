@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">Three jobs, one driver object</title>
+  <desc id="description">Invented example. Job A with priority 2 starts at 0 milliseconds and ends at 3. Job B with priority 5 and job C with priority 3 arrive while A runs and wait in the Csm queue. The Csm main function at 10 milliseconds starts B, which ends at 13. The main function at 20 milliseconds starts C, which ends at 23. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .tag { font-size: 15px; font-weight: 700 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .job { stroke: #223f56; stroke-width: 2 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">Three jobs, one driver object</text>
+  <text class="small" x="966" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+  <text class="body" x="34" y="84">Purple: waiting in the Csm queue. Red: running in the driver. A larger number is more urgent.</text>
+
+  <g transform="translate(32 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">1. Idle driver</text>
+    <rect x="17" y="54" width="86" height="90" rx="12" fill="#e6d9ff"/>
+    <rect x="113" y="54" width="86" height="90" rx="12" fill="#ffd6d6"/>
+    <text class="tag" x="60" y="105" text-anchor="middle">empty</text>
+    <rect class="job" x="125" y="80" width="62" height="36" rx="7" fill="#fff"/>
+    <text class="tag" x="156" y="103" text-anchor="middle">A · 2</text>
+    <text class="key" x="17" y="183">0 ms</text>
+    <text class="body" x="17" y="214">A starts at once</text>
+    <text class="body" x="17" y="237">and ends at 3 ms.</text>
+  </g>
+
+  <g transform="translate(272 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active second" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">2. Busy driver</text>
+    <rect x="17" y="54" width="86" height="90" rx="12" fill="#e6d9ff"/>
+    <rect x="113" y="54" width="86" height="90" rx="12" fill="#ffd6d6"/>
+    <rect class="job" x="29" y="62" width="62" height="34" rx="7" fill="#fff"/>
+    <text class="tag" x="60" y="84" text-anchor="middle">B · 5</text>
+    <rect class="job" x="29" y="102" width="62" height="34" rx="7" fill="#fff"/>
+    <text class="tag" x="60" y="124" text-anchor="middle">C · 3</text>
+    <rect class="job" x="125" y="80" width="62" height="36" rx="7" fill="#fff"/>
+    <text class="tag" x="156" y="103" text-anchor="middle">A · 2</text>
+    <text class="key" x="17" y="183">1 and 2 ms</text>
+    <text class="body" x="17" y="214">B and C must wait.</text>
+    <text class="body" x="17" y="237">A is not stopped.</text>
+  </g>
+
+  <g transform="translate(512 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active third" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">3. Main function</text>
+    <rect x="17" y="54" width="86" height="90" rx="12" fill="#e6d9ff"/>
+    <rect x="113" y="54" width="86" height="90" rx="12" fill="#ffd6d6"/>
+    <rect class="job" x="29" y="80" width="62" height="36" rx="7" fill="#fff"/>
+    <text class="tag" x="60" y="103" text-anchor="middle">C · 3</text>
+    <rect class="job" x="125" y="80" width="62" height="36" rx="7" fill="#fff"/>
+    <text class="tag" x="156" y="103" text-anchor="middle">B · 5</text>
+    <text class="key" x="17" y="183">10 ms</text>
+    <text class="body" x="17" y="214">B goes first and</text>
+    <text class="body" x="17" y="237">ends at 13 ms.</text>
+  </g>
+
+  <g transform="translate(752 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active fourth" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">4. Next cycle</text>
+    <rect x="17" y="54" width="86" height="90" rx="12" fill="#e6d9ff"/>
+    <rect x="113" y="54" width="86" height="90" rx="12" fill="#ffd6d6"/>
+    <text class="tag" x="60" y="105" text-anchor="middle">empty</text>
+    <rect class="job" x="125" y="80" width="62" height="36" rx="7" fill="#fff"/>
+    <text class="tag" x="156" y="103" text-anchor="middle">C · 3</text>
+    <text class="key" x="17" y="183">20 ms</text>
+    <text class="body" x="17" y="214">C starts and ends</text>
+    <text class="body" x="17" y="237">at 23 ms.</text>
+  </g>
+
+  <path d="M140 398H860" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="140" cy="398" r="6"/><circle cx="380" cy="398" r="6"/>
+    <circle cx="620" cy="398" r="6"/><circle cx="860" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="140" cy="398" r="9"/>
+  <circle class="dot second" cx="380" cy="398" r="9"/>
+  <circle class="dot third" cx="620" cy="398" r="9"/>
+  <circle class="dot fourth" cx="860" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">C asked at 2 ms and got its callback at 23 ms: 3 ms of computing and 18 ms of waiting.</text>
+</svg>
