@@ -5,7 +5,7 @@ kind: concept
 packages: [Mem, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.3, 7.1.4, 7.1.5, 7.2.2.1, 7.2.2.2, 7.2.2.5, 7.2.2.10, 7.2.2.11, 7.2.2.12, 7.2.2.14, 7.2.2.15.1, 7.2.2.15.5, 7.2.2.17, 8.1.3.1.1, 8.1.3.1.5, 8.1.3.1.7, 8.1.3.2.2, 8.1.3.3.1, 8.1.3.3.2, 8.1.3.5" }
+    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.3, 7.1.4, 7.1.5, 7.2.2.1, 7.2.2.2, 7.2.2.5, 7.2.2.7, 7.2.2.10, 7.2.2.11, 7.2.2.12, 7.2.2.14, 7.2.2.15.1, 7.2.2.15.5, 7.2.2.17, 8.1.3.1.1, 8.1.3.1.5, 8.1.3.1.7, 8.1.3.2.2, 8.1.3.3.1, 8.1.3.3.2, 8.1.3.5" }
   code:
     - { package: configuration_output, path: "_neoout/NvM_Cfg_RequestQueue_Types.h" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg_RequestQueue.h" }
@@ -34,6 +34,7 @@ status: reviewed
 - Which information stays in RAM even though the block represents persistent data?
 - When may the caller reuse a write buffer?
 - Which two results should you inspect after a multi-block request?
+- Who runs the NvM jobs while the operating system is not running?
 
 ### Notes Section
 
@@ -69,12 +70,12 @@ when power disappears.
 |---|---|
 | RAM block | Holds working data for the current execution. |
 | NV block | Keeps a persistent representation in the storage device. |
-| ROM block, if configured | Supplies default content for recovery. |
+| ROM block, if configured | Supplies default content for recovery. An initialization callback can do the same job. |
 | Administrative block | Tracks management information such as the request result and RAM state. |
 
 A **native** block uses one NV block. A **redundant** block uses two NV copies for recovery.
 A **dataset** block lets a client select an entry by index, for example one of several parameter
-sets. Choosing redundancy to store two independent user profiles would give the copies the wrong
+sets. `NvM_ReadAll` does not load dataset blocks, because it cannot know which entry to use. Choosing redundancy to store two independent user profiles would give the copies the wrong
 meaning. They represent the same logical data.
 
 ##### Follow a request to its result
@@ -86,10 +87,21 @@ the rejection before waiting for a completion that belongs to a different reques
 
 `NvM_GetErrorStatus` has two outputs to reason about. Its return code tells you whether
 the query succeeded. On a successful query, inspect the result delivered through the output
-parameter. `NVM_REQ_PENDING` means work remains. For a multi-block request, use reserved ID **0**
-for the aggregate and the individual block ID to investigate one participant.
+parameter. For a multi-block request, use reserved ID **0** for the aggregate and the individual
+block ID to investigate one participant.
 
-`NvM_ReadAll` applies the startup selection and recovery rules. `NvM_WriteAll` considers configured
+| Block result | Meaning |
+|---|---|
+| `NVM_REQ_PENDING` | Work remains. |
+| `NVM_REQ_OK` | The request finished successfully. |
+| `NVM_REQ_NOT_OK` | The request failed. |
+| `NVM_REQ_BLOCK_SKIPPED` | A multi-block request left this block out. |
+| `NVM_REQ_INTEGRITY_FAILED` | The stored data is missing or damaged. |
+| `NVM_REQ_NV_INVALIDATED` | The block was invalidated on purpose. |
+| `NVM_REQ_RESTORED_FROM_ROM` | The data is a default and not the saved value. |
+
+`NvM_ReadAll` processes the blocks selected for startup. When a read fails, it loads defaults if a
+ROM block or an initialization callback provides them (`SWS_NvM_00572`). `NvM_WriteAll` considers configured
 participants and checks their state. Under the ordinary changed-block policy, a valid, modified,
 writable block is a candidate. An unchanged or protected block can be skipped. Check for
 `NVM_REQ_BLOCK_SKIPPED` before treating a missing write as a driver failure.
@@ -98,17 +110,34 @@ writable block is a candidate. An unchanged or protected block can be skipped. C
 
 The reference package makes the startup and shutdown requests from EcuM hooks. Here
 `_neoout/NvM_Cfg.c` selects the eight-byte native shutdown block for
-both multi-block operations. Its descriptor has no ROM block. The shutdown path in
+both multi-block operations. Its descriptor has neither a ROM block nor an initialization callback,
+so a failed read stays a failure. Its single-block callback moves the restored data into EcuM
+(note 01). The shutdown path in
 `_neoout/EcuM_Cfg_Shutdown.c` updates its RAM and calls `NvM_SetRamBlockStatus` before
 `NvM_WriteAll`. The mark records a change. The subsequent request gives NvM the opportunity to save it.
 
-Follow the configured service entry through the adapter in `Mem/neo_NvmAdpr`. For the base
-processing path, separate request insertion in `NvM_Service.c` from arbitration in
+##### The adapter changes who waits
+
+The public services first enter the adapter in `Mem/neo_NvmAdpr`. What it does depends on the phase:
+
+| Phase | What the adapter does | Effect on the caller |
+|---|---|---|
+| Initialization | It calls the NvM and MemIf main functions in a loop until NvM is idle. | `NvM_ReadAll` returns after the restore has finished. |
+| Normal run | It adds no loop. | A request stays asynchronous and scheduled main functions finish it. |
+| Shutdown | It runs the same loop until NvM and MemIf are no longer busy, with a longer watchdog timeout. | `NvM_WriteAll` returns after the save has finished. |
+
+This differs from the sequence in part 1, where the caller waits while scheduled work runs. Do not
+search for a task that completes the shutdown save. The work happens inside the call. During
+initialization the adapter also rejects a single-block write with `E_NOT_OK`, unless writing has
+been allowed for that phase.
+
+For the base processing path, separate request insertion in `NvM_Service.c` from arbitration in
 `NvM_MainFunctionArbitrate.c` and job handling in `NvM_Job.c` and `NvM_JobQueue.c`.
 `_neoout/NvM_Cfg.h` enables polling and allows one active job. The generated request queue
-headers reserve eight standard slots and one multi-block slot. Several requests may be waiting
-while that one job runs. The adapter can also drive processing during shutdown, so include its
-calling context when measuring latency.
+headers reserve eight standard slots. The single multi-block slot is a rule of the standard
+(`SWS_NvM_00380`). Several requests may be waiting while that one job runs. Two options are switched
+off here. Without job prioritization, requests are served in the order they arrive. NvM's own block
+CRC is also off, and the layer below protects the stored data (note 04).
 
 #### 3. Worked Example
 
@@ -122,9 +151,10 @@ changed-block selection, with no maintenance writes or retries.
 | B | Protected | 0 bytes |
 | C | Unchanged | 0 bytes |
 
-Only eight payload bytes qualify. If the real shutdown block 11 behaves like B, inspect its
-individual result and protection first. A breakpoint in the flash driver cannot explain why
-NvM excluded a block before calling the lower layer.
+Only eight payload bytes qualify. If B's new value is missing after the next startup, inspect its
+individual result and its protection first. A breakpoint in the flash driver cannot explain why
+NvM excluded a block before calling the lower layer. The real shutdown block 11 is not configured
+as protected.
 
 #### 4. Elsewhere
 

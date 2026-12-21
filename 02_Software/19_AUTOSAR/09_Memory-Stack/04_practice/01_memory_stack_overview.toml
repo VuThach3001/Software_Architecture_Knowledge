@@ -26,9 +26,9 @@ id = "ar-memory-stack-q-0003"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "The next startup shows an older shutdown time. Describe three checks that separate a missed save from a recovery during startup."
-model_answer = "Compare the expected value with the RAM snapshot before shutdown. Confirm that block 11 participated in WriteAll and check its individual result. On the next boot inspect the block read result and compare the restored field with the snapshot, accounting for recovery."
-rubric = ["Check the RAM value at shutdown", "Check participation and the write result for block 11", "Check startup read result and restored value"]
+prompt = "After the next startup, EcuM reports an older shutdown time than the one you saw being measured. Describe three checks that find out where the new value was lost."
+model_answer = "First compare the RAM block with the measured time before NvM_WriteAll. Then capture the individual result of block 11 before power-off, because NvM_Init resets it on the next boot. After startup, check the read result of block 11 and look at EcuM's private copy, since the callback has refilled the RAM block. A good read can still deliver the older copy from Fee."
+rubric = ["Check the RAM value before the save", "Capture the write result of block 11 before power-off", "Check the startup read result and EcuM's private copy"]
 
 [[item]]
 id = "ar-memory-stack-q-0004"
@@ -53,3 +53,13 @@ part = 4
 type = "card"
 prompt = "Which two layers can replace Fee and Fls on a dedicated EEPROM path?"
 back = "EEPROM Abstraction (Ea) and the EEPROM driver."
+
+[[item]]
+id = "ar-memory-stack-q-0031"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the reference package, NvM_ReadAll has just read shutdown block 11 successfully. Where is the saved shutdown time now?"
+options = ["In the ROM block", "Only in the permanent RAM block", "In a private EcuM variable", "Only in flash, until a task copies it"]
+answer = 2
+explanation = "The block callback copies the restored bytes to a private EcuM variable. It then refills the RAM block, whose time field becomes zero."
