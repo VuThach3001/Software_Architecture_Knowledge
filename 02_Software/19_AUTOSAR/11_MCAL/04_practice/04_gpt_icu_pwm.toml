@@ -1,0 +1,65 @@
+note = "ar-mcal-n-04-gpt-icu-pwm"
+
+[[item]]
+id = "ar-mcal-q-0022"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "You need the speed of a shaft from a sensor that sends pulses. Which driver measures the time between edges?"
+options = ["Icu", "Pwm", "Gpt", "Dio"]
+answer = 0
+explanation = "Icu measures edges on an input. Pwm creates pulses, Gpt waits for a time and Dio only reads a level."
+
+[[item]]
+id = "ar-mcal-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A channel has a 320 ns clock and needs a period of 2,000 µs. How many ticks is that?"
+answer = 6250
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "2,000,000 ns / 320 ns = 6,250 ticks."
+
+[[item]]
+id = "ar-mcal-q-0024"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does one Icu channel of the reference package run in time-stamp mode although nobody reads the time?"
+options = ["The time stamp is needed for a later release", "The buffer is used as a counter of all edges", "The software only wants the notification", "The gearbox speed is calculated from it"]
+answer = 2
+explanation = "The channel works as an interrupt pin. Edge detection is switched off in this driver, so time-stamp mode delivers the notification."
+
+[[item]]
+id = "ar-mcal-q-0025"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A colleague says: 'The ECU does not use timers, because Gpt is not configured.' Correct this statement."
+model_answer = "Gpt is only one user of the timers. In the reference package the vendor driver neo_Gtm owns the timer module. Pwm uses it for 23 channels and Icu for two inputs. Other inputs, such as engine position, use neo_Gtm without Icu. The operating system has its own timing."
+rubric = ["neo_Gtm owns the timer module", "Pwm and Icu run on that hardware", "Operating system or other users have timers without Gpt"]
+
+[[item]]
+id = "ar-mcal-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which Pwm API value means a duty of 50 %?"
+back = "0x4000. The value 0x8000 means 100 %."
+
+[[item]]
+id = "ar-mcal-q-0027"
+status = "draft"
+part = 1
+type = "card"
+prompt = "A Gpt channel runs in continuous mode with target value 999. How long is one period?"
+back = "1,000 ticks. In continuous mode the period is the target value plus one."
+
+[[item]]
+id = "ar-mcal-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do you lose when you choose a slower clock for a 16-bit PWM channel?"
+back = "Resolution. One tick becomes longer, so duty and period change in larger steps. You gain a longer maximum period."

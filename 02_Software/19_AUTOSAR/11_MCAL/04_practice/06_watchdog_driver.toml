@@ -1,0 +1,65 @@
+note = "ar-mcal-n-06-watchdog-driver"
+
+[[item]]
+id = "ar-mcal-q-0036"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What does Wdg_SetTriggerCondition(100) tell the watchdog driver?"
+options = ["Reset the chip after exactly 100 ms", "Service the hardware 100 times and stop", "Change the hardware timeout to 100 ms", "Keep servicing for the next 100 ms"]
+answer = 3
+explanation = "The trigger condition is a permission with a time limit. The driver services the hardware until it has run out."
+
+[[item]]
+id = "ar-mcal-q-0037"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A driver counts in steps of one third of its 30 ms timeout. The manager gives a trigger condition of 45 ms. How many services does this allow with integer division?"
+answer = 4
+answer_unit = "services"
+abs_tolerance = 0
+explanation = "30 / 3 = 10 ms per step. 45 / 10 = 4 with integer division."
+
+[[item]]
+id = "ar-mcal-q-0038"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which core gives the permission for all six watchdogs in the reference package?"
+options = ["Core 0, after its driver init", "Core 2, in its 10 ms task", "Each core, for its own device", "The external supply chip"]
+answer = 1
+explanation = "WdgM_MainFunction runs in the 10 ms task of core 2 and sets the trigger condition of all six devices."
+
+[[item]]
+id = "ar-mcal-q-0039"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The standard ignores a new trigger condition when the counter is already 0. Why would this rule break the reference package with its 19 ms condition?"
+model_answer = "The driver counts in 10 ms steps, so 19 ms gives a counter of 1. The first service brings it to 0. Under the standard's rule the next condition would be ignored, so the driver would stop servicing and the chip would reset. The package therefore refills the counter from 0."
+rubric = ["19 / 10 gives a counter of 1", "The counter is 0 after one service", "Ignoring the next condition would end in a reset"]
+
+[[item]]
+id = "ar-mcal-q-0040"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Core 2 hangs in the reference package. Why does healthy core 0 lose its watchdog too?"
+back = "The manager on core 2 gives the permission for every core. Without a new permission the counter of core 0 reaches 0 and the service stops."
+
+[[item]]
+id = "ar-mcal-q-0041"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the job of WdgIf?"
+back = "It passes each call to the right watchdog driver, selected by a device number."
+
+[[item]]
+id = "ar-mcal-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What happens at the first and at the second expiry of the watchdog hardware in the reference package?"
+back = "The first expiry raises an alarm. The error module interrupts the cores, and the handler stores the reason and resets the chip. The second expiry is the backstop: the error module resets the chip without software."
