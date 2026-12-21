@@ -18,7 +18,7 @@ part = 2
 prompt = "What does an `Event <component> :: <event>` line stand for?"
 options = ["An OS event that the task waits for with `WaitEvent`", "A diagnostic event reported to the Dem module", "An RTE event whose runnable is called at that position", "An expiry point of a schedule table in the OS values"]
 answer = 2
-explanation = "The generator resolves the RTE event to its runnable and emits an RTE-wrapped call; OS events are not used (0 events configured)."
+explanation = "An `Event` entry selects a runnable through its RTE event. A `Process` entry names a function directly. In the 100 ms task, both examples produce a direct C call between runnable hooks followed by `Schedule()`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0058"

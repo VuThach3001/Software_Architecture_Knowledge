@@ -118,9 +118,12 @@ wake-up 10 ms sequence, the engine-synchronous chains and `NeoTask_C0_C1_1ms` â†
 `NeoTask_C5_Q1_1ms` (note 13).
 
 ##### Reading a body while debugging
-Three habits make the generated files useful. First, search the `rtegen` folder for a
-runnable or process name to find every task that calls it and its position; a name
-found in two files runs in two rasters. Second, the box comment names the component
+Three habits make the generated files useful. First, search the `rtegen` task bodies
+for the exact call. Match the whole function name followed by an opening parenthesis.
+A prefix search for `NeoEGRClgLP_Mon_Proc` also finds `NeoEGRClgLP_Mon_Proc_Ini` in
+`NeoTask_C1_Q1_IniEnd.c`. Only `NeoTask_C0_Q1_100ms.c` calls the cyclic function.
+If two task files for different rasters contain the exact call, the function runs in
+both rasters. Second, the box comment names the component
 instance (an anonymous instance number for application components, the module name
 for BSW), which links a call back to the RTE configuration. Third, the fixed frame gives
 natural breakpoints: a breakpoint on `neo_OsArSchedExtn_Asw_Enter` stops at the start of
