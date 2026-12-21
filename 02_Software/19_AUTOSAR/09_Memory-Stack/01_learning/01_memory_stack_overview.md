@@ -23,7 +23,7 @@ sources:
     - { package: Mem, path: "Mem/MemIf/MemIf_Inl.h" }
     - { package: Mem, path: "Mem/Fee/Fee_Medium.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Prv_Lib.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -24,7 +24,7 @@ sources:
     - { package: Mem, path: "Mem/Fee/Fee_Medium.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Prv_Lib.h" }
     - { package: configuration_output, path: "_neoout/Fls.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

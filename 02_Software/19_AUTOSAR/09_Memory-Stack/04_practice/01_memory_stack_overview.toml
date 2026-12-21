@@ -2,7 +2,7 @@ note = "ar-memory-stack-n-01-memory-stack-overview"
 
 [[item]]
 id = "ar-memory-stack-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "NvM_WriteBlock returned E_OK just before a reset. Which conclusion does that return support?"
@@ -12,7 +12,7 @@ explanation = "The immediate return reports admission. Follow the block request 
 
 [[item]]
 id = "ar-memory-stack-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A test changes a shutdown duration from 40 ms to 46 ms. How much does a field measured in microseconds increase? Enter microseconds."
@@ -23,7 +23,7 @@ explanation = "The difference is six milliseconds. Each millisecond contains 1,0
 
 [[item]]
 id = "ar-memory-stack-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The next startup shows an older shutdown time. Describe three checks that separate a missed save from a recovery during startup."
@@ -32,7 +32,7 @@ rubric = ["Check the RAM value at shutdown", "Check participation and the write 
 
 [[item]]
 id = "ar-memory-stack-q-0004"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three identifiers locate the shutdown block across NvM and MemIf in the reference package?"
@@ -40,7 +40,7 @@ back = "NvM ID 11 maps to device 0 and Fee block 321."
 
 [[item]]
 id = "ar-memory-stack-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does the administrative block help NvM remember?"
@@ -48,7 +48,7 @@ back = "Management state such as the RAM status and the result of a block reques
 
 [[item]]
 id = "ar-memory-stack-q-0006"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Which two layers can replace Fee and Fls on a dedicated EEPROM path?"

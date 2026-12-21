@@ -2,7 +2,7 @@ note = "ar-memory-stack-n-05-flash-driver"
 
 [[item]]
 id = "ar-memory-stack-q-0025"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The flash driver reports MEMIF_IDLE. Which observation specifically establishes the outcome of that job before the next request?"
@@ -12,7 +12,7 @@ explanation = "Idle reports the current activity. The job result records the out
 
 [[item]]
 id = "ar-memory-stack-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A 32-byte range begins at byte offset 4,080 in a region with 4,096-byte sectors and a sector-aligned base. How many bytes are in the smallest whole-sector range covering it?"
@@ -23,7 +23,7 @@ explanation = "The range includes bytes on both sides of offset 4,096. Two secto
 
 [[item]]
 id = "ar-memory-stack-q-0027"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The start and exclusive end of a proposed flash write are page aligned. What else would you check before concluding that the logical update is safe and complete?"
@@ -32,7 +32,7 @@ rubric = ["Check range and preservation of other records", "Maintain the source 
 
 [[item]]
 id = "ar-memory-stack-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why use the exclusive end when checking page alignment?"
@@ -40,7 +40,7 @@ back = "It is the first byte after the range. A complete final page ends immedia
 
 [[item]]
 id = "ar-memory-stack-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How many 16-byte pages fit in one 4,096-byte sector?"
@@ -48,7 +48,7 @@ back = "256 pages."
 
 [[item]]
 id = "ar-memory-stack-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does switching from normal to fast mode change the configured read and write byte limits in this Fee path?"

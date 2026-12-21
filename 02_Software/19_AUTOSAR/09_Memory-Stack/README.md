@@ -54,11 +54,11 @@ Each note has three exercises and three flashcards in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Memory stack overview](01_learning/01_memory_stack_overview.md) · [practice](04_practice/01_memory_stack_overview.toml) | `01_learning/01_memory_stack_overview.md` | draft |
-| 02 | [NVRAM manager](01_learning/02_nvram_manager.md) · [practice](04_practice/02_nvram_manager.toml) | `01_learning/02_nvram_manager.md` | draft |
-| 03 | [Memory abstraction interface](01_learning/03_memory_abstraction_interface.md) · [practice](04_practice/03_memory_abstraction_interface.toml) | `01_learning/03_memory_abstraction_interface.md` | draft |
-| 04 | [Flash EEPROM emulation](01_learning/04_flash_eeprom_emulation.md) · [practice](04_practice/04_flash_eeprom_emulation.toml) | `01_learning/04_flash_eeprom_emulation.md` | draft |
-| 05 | [Flash driver](01_learning/05_flash_driver.md) · [practice](04_practice/05_flash_driver.toml) | `01_learning/05_flash_driver.md` | draft |
+| 01 | [Memory stack overview](01_learning/01_memory_stack_overview.md) · [practice](04_practice/01_memory_stack_overview.toml) | `01_learning/01_memory_stack_overview.md` | reviewed |
+| 02 | [NVRAM manager](01_learning/02_nvram_manager.md) · [practice](04_practice/02_nvram_manager.toml) | `01_learning/02_nvram_manager.md` | reviewed |
+| 03 | [Memory abstraction interface](01_learning/03_memory_abstraction_interface.md) · [practice](04_practice/03_memory_abstraction_interface.toml) | `01_learning/03_memory_abstraction_interface.md` | reviewed |
+| 04 | [Flash EEPROM emulation](01_learning/04_flash_eeprom_emulation.md) · [practice](04_practice/04_flash_eeprom_emulation.toml) | `01_learning/04_flash_eeprom_emulation.md` | reviewed |
+| 05 | [Flash driver](01_learning/05_flash_driver.md) · [practice](04_practice/05_flash_driver.toml) | `01_learning/05_flash_driver.md` | reviewed |
 
 ## In the Reference Package
 - `Mem` (NvM, MemIf, `neo_FeeFs*`, `neo_Fls*`).

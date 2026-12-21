@@ -23,7 +23,7 @@ sources:
     - { package: configuration_output, path: "_neoout/EcuM_Cfg.h" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Shutdown.c" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

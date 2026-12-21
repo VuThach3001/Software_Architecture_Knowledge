@@ -2,7 +2,7 @@ note = "ar-memory-stack-n-02-nvram-manager"
 
 [[item]]
 id = "ar-memory-stack-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A successful NvM_GetErrorStatus query writes NVM_REQ_PENDING into the output parameter. What succeeded?"
@@ -12,7 +12,7 @@ explanation = "The query read the current request result. The request being obse
 
 [[item]]
 id = "ar-memory-stack-q-0008"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A, B and C are selected native blocks with eight bytes each. A is valid, changed and writable, B is changed but protected, C is unchanged. With ordinary changed-block selection and no other writes, how many payload bytes qualify?"
@@ -23,7 +23,7 @@ explanation = "Only A qualifies. Physical programming may require additional byt
 
 [[item]]
 id = "ar-memory-stack-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "A developer passes a scratch buffer to an asynchronous single-block write with implicit synchronization. When is it safe to reuse the buffer? Explain both return paths."
@@ -32,7 +32,7 @@ rubric = ["Separate acceptance from rejection", "Keep accepted data stable while
 
 [[item]]
 id = "ar-memory-stack-q-0010"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which ID gives the aggregate outcome of NvM_ReadAll or NvM_WriteAll?"
@@ -40,7 +40,7 @@ back = "Reserved block ID 0. Query an individual block ID for that block’s out
 
 [[item]]
 id = "ar-memory-stack-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How do redundant and dataset blocks differ in purpose?"
@@ -48,7 +48,7 @@ back = "Redundancy keeps two NV copies of one logical value for recovery. A data
 
 [[item]]
 id = "ar-memory-stack-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Does a single configured parallel job imply that only one request can wait?"

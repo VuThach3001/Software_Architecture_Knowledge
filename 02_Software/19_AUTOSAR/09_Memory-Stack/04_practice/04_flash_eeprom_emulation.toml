@@ -2,7 +2,7 @@ note = "ar-memory-stack-n-04-flash-eeprom-emulation"
 
 [[item]]
 id = "ar-memory-stack-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A client explicitly invalidates a Fee block and the invalidation completes successfully. Which later read result reflects this deliberate action?"
@@ -12,7 +12,7 @@ explanation = "Invalidation records a deliberate decision. Inconsistency describ
 
 [[item]]
 id = "ar-memory-stack-q-0020"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A 37-byte block occupies whole 16-byte virtual pages in a training layout. How many bytes of the last page remain unused by the payload?"
@@ -23,7 +23,7 @@ explanation = "Three pages hold 48 bytes. Subtract the 37 payload bytes."
 
 [[item]]
 id = "ar-memory-stack-q-0021"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Power failed while a replacement record was being written. The first bytes match the new value. What would you check before accepting it?"
@@ -32,7 +32,7 @@ rubric = ["Identify both record candidates", "Inspect completion and recovery cr
 
 [[item]]
 id = "ar-memory-stack-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can the same Fee block number identify different flash locations over time?"
@@ -40,7 +40,7 @@ back = "The logical identifier stays stable while Fee manages physical placement
 
 [[item]]
 id = "ar-memory-stack-q-0023"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why might immediate data require prepared space before an urgent request arrives?"
@@ -48,7 +48,7 @@ back = "An erase takes time. Preparing the destination in advance can remove tha
 
 [[item]]
 id = "ar-memory-stack-q-0024"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the difference between 1,024 physical and 992 logical bytes per row establish?"

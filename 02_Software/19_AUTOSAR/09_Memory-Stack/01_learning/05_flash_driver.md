@@ -20,7 +20,7 @@ sources:
     - { package: Mem, path: "Mem/Fls/Fls_GetJobResult.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Medium.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Prv_Lib.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

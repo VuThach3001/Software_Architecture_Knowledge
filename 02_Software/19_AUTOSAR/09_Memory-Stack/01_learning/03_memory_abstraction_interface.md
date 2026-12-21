@@ -20,7 +20,7 @@ sources:
     - { package: configuration_output, path: "_neoout/NvM_Cfg.c" }
     - { package: configuration_output, path: "_neoout/Fee_Cfg_BlockDefines.h" }
     - { package: configuration_output, path: "_neoout/Fee.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

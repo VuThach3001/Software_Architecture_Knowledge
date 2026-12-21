@@ -2,7 +2,7 @@ note = "ar-memory-stack-n-03-memory-abstraction-interface"
 
 [[item]]
 id = "ar-memory-stack-q-0013"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "mcq"
 prompt = "Three devices report MEMIF_IDLE, MEMIF_BUSY_INTERNAL and MEMIF_BUSY. What does a broadcast MemIf_GetStatus return?"
@@ -12,7 +12,7 @@ explanation = "Busy takes precedence over internal work and idle. An uninitializ
 
 [[item]]
 id = "ar-memory-stack-q-0014"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A block has base number 20 and two dataset-selection bits. Which decimal lower block number selects index 2?"
@@ -23,7 +23,7 @@ explanation = "Shift the base left twice to obtain 80, then add index 2."
 
 [[item]]
 id = "ar-memory-stack-q-0015"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A breakpoint on MemIf_Write in MemIf_MainFunction.c never fires, yet Fee receives the write. How would you trace the active route?"
@@ -32,7 +32,7 @@ rubric = ["Use the generated configuration", "Find the active inline implementat
 
 [[item]]
 id = "ar-memory-stack-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How can a synchronous MemIf_Write return before programming finishes?"
@@ -40,7 +40,7 @@ back = "It synchronously forwards the request and its return code. The underlyin
 
 [[item]]
 id = "ar-memory-stack-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "For an eight-byte block, what is the largest read length at byte offset 5?"
@@ -48,7 +48,7 @@ back = "Three bytes, covering offsets 5, 6 and 7."
 
 [[item]]
 id = "ar-memory-stack-q-0018"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which two queries separate a device’s current activity from its last job outcome?"
