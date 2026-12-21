@@ -3,7 +3,7 @@
 > 🟨 Required · Zone: Advanced Topics · 🔗 Linked to the reference package · Added to the roadmap
 
 ## Overview
-How components talk: the RTE package, the top-level composition, the ECU extract, generated RTE files and plugins, and the legacy process concept with message-based data exchange wrapped as runnables.
+Learn how to trace a component from the ECU model to a generated task, then follow a value from a writer to a reader. The monitor in notes 06–10 shows why scheduling a legacy process as a runnable can leave its existing message interface in place.
 
 ## Learning Resources
 - 📘 Books:
@@ -14,6 +14,9 @@ How components talk: the RTE package, the top-level composition, the ECU extract
   - `AUTOSAR_SWS_RTE.pdf` — RTE (R19-11)
   - `AUTOSAR_EXP_VFB.pdf` — General (R19-11)
   - `AUTOSAR_TPS_SoftwareComponentTemplate.pdf` — MethodologyAndTemplates (R19-11)
+  - `AUTOSAR_TPS_SystemTemplate.pdf` — ECU extract and mappings (R19-11)
+  - `AUTOSAR_SWS_OS.pdf` — IOC and OS applications (R19-11)
+  - `AUTOSAR_SWS_BSWGeneral.pdf` — BSW module headers (R19-11)
 
 ## Key Concepts
 - Top-level composition and flat view
@@ -27,30 +30,58 @@ How components talk: the RTE package, the top-level composition, the ECU extract
 - Cross-core communication
 - BSW scheduler headers
 
+## Map
+```mermaid
+flowchart TB
+  N01["01 · RTE package tour"]
+  N02["02 · Top-level composition and flat view"]
+  N03["03 · ECU extract and flat map"]
+  N04["04 · Generated RTE files"]
+  N05["05 · RTE plugins in use"]
+  N06["06 · Process concept"]
+  N07["07 · Message-based data exchange"]
+  N08["08 · Export and import declarations"]
+  N09["09 · Processes wrapped as runnables"]
+  N10["10 · Native component vs legacy process"]
+  N11["11 · Cross-core communication"]
+  N12["12 · BSW scheduler headers"]
+  N01 --> N02 --> N03 --> N04
+  N01 --> N06 --> N07 --> N08
+  N06 --> N09
+  N04 --> N05
+  N04 --> N09
+  N09 --> N10
+  N08 --> N10
+  N07 --> N11
+  N04 --> N12
+```
+*Follow the model through notes 01–05 or start with a process in note 06. The two paths meet in the generated task in note 09.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Cornell notes in `01_learning/`, practice in `04_practice/` (same stem).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | RTE package tour | `01_learning/01_rte_package_tour.md` | planned |
-| 02 | Top level composition and flat view | `01_learning/02_top_level_composition_and_flat_view.md` | planned |
-| 03 | ECU extract and flat map | `01_learning/03_ecu_extract_and_flat_map.md` | planned |
-| 04 | Generated RTE files | `01_learning/04_generated_rte_files.md` | planned |
-| 05 | RTE plugins in use | `01_learning/05_rte_plugins_in_use.md` | planned |
-| 06 | Process concept | `01_learning/06_process_concept.md` | planned |
-| 07 | Message based data exchange | `01_learning/07_message_based_data_exchange.md` | planned |
-| 08 | Export import declarations | `01_learning/08_export_import_declarations.md` | planned |
-| 09 | Processes wrapped as runnables | `01_learning/09_processes_wrapped_as_runnables.md` | planned |
-| 10 | Native component vs legacy process | `01_learning/10_native_component_vs_legacy_process.md` | planned |
-| 11 | Cross core communication | `01_learning/11_cross_core_communication.md` | planned |
-| 12 | BSW scheduler headers | `01_learning/12_bsw_scheduler_headers.md` | planned |
+| 01 | [RTE package tour](01_learning/01_rte_package_tour.md) · [practice](04_practice/01_rte_package_tour.toml) | `01_learning/01_rte_package_tour.md` | draft |
+| 02 | [Top-level composition and flat view](01_learning/02_top_level_composition_and_flat_view.md) · [practice](04_practice/02_top_level_composition_and_flat_view.toml) | `01_learning/02_top_level_composition_and_flat_view.md` | draft |
+| 03 | [ECU extract and flat map](01_learning/03_ecu_extract_and_flat_map.md) · [practice](04_practice/03_ecu_extract_and_flat_map.toml) | `01_learning/03_ecu_extract_and_flat_map.md` | draft |
+| 04 | [Generated RTE files](01_learning/04_generated_rte_files.md) · [practice](04_practice/04_generated_rte_files.toml) | `01_learning/04_generated_rte_files.md` | draft |
+| 05 | [RTE plugins in use](01_learning/05_rte_plugins_in_use.md) · [practice](04_practice/05_rte_plugins_in_use.toml) | `01_learning/05_rte_plugins_in_use.md` | draft |
+| 06 | [Process concept](01_learning/06_process_concept.md) · [practice](04_practice/06_process_concept.toml) | `01_learning/06_process_concept.md` | draft |
+| 07 | [Message-based data exchange](01_learning/07_message_based_data_exchange.md) · [practice](04_practice/07_message_based_data_exchange.toml) | `01_learning/07_message_based_data_exchange.md` | draft |
+| 08 | [Export and import declarations](01_learning/08_export_import_declarations.md) · [practice](04_practice/08_export_import_declarations.toml) | `01_learning/08_export_import_declarations.md` | draft |
+| 09 | [Processes wrapped as runnables](01_learning/09_processes_wrapped_as_runnables.md) · [practice](04_practice/09_processes_wrapped_as_runnables.toml) | `01_learning/09_processes_wrapped_as_runnables.md` | draft |
+| 10 | [Native component vs legacy process](01_learning/10_native_component_vs_legacy_process.md) · [practice](04_practice/10_native_component_vs_legacy_process.toml) | `01_learning/10_native_component_vs_legacy_process.md` | draft |
+| 11 | [Cross-core communication](01_learning/11_cross_core_communication.md) · [practice](04_practice/11_cross_core_communication.toml) | `01_learning/11_cross_core_communication.md` | draft |
+| 12 | [BSW scheduler headers](01_learning/12_bsw_scheduler_headers.md) · [practice](04_practice/12_bsw_scheduler_headers.toml) | `01_learning/12_bsw_scheduler_headers.md` | draft |
 
 ## In the Reference Package
-- `NeoConf/__CONFIG`: top-level composition (about 63 component prototypes, 200 connectors), ECU flat view (about 91 prototypes, 290 connectors), ECU and system extracts.
-- About 1,080 wrapper component types are generated (`_neoout/neo_OsArSchedExtn_Component_SWCD.arxml`): each process `X_Proc` becomes runnable `RE_X_Proc` with a timing event on its task.
+- In `NeoConf/__CONFIG`, the top-level composition has 63 prototypes and 200 assembly connectors. The configured ECU flat view has 91 prototypes, 292 assembly connectors and three delegation connectors.
+- `_neoout/neo_OsArSchedExtn_Component_SWCD.arxml` describes 1,078 application component types and 4,191 runnable entities. Timing, external trigger, initialization and background events all occur in this file.
+- Of the 31 communication objects in `iocNeeds.arxml`, 13 have endpoints on different cores. Note 11 shows how to verify both endpoints.
 
 ## Practice
-Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).
+Each practice link above leads to three exercises and three flashcards in `04_practice/`. See [the practice format](../../../docs/FORMAT.md).
 
 ## Code Examples
 <!-- Links or inline examples: self-written code in 02_example/ -->

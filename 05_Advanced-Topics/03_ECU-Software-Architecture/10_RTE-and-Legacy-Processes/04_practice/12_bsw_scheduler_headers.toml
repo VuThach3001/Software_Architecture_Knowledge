@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-12-bsw-scheduler-headers"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0067"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which artifact identifies the task assigned to the NvM background event?"
+options = ["The module interlink types header", "The RTE event-to-task mapping", "The NvM function prototype", "The NvM memory section markers"]
+answer = 1
+explanation = "Follow RteBswMappedToTaskRef in the same mapping as the NvM event."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0068"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "How many interlink header pairs are there if 338 files form complete pairs?"
+answer = 169
+answer_unit = "pairs"
+abs_tolerance = 0
+explanation = "Each pair contains one interlink header and one types header."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0069"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How could the outer NvM call be observed without the internal worker running?"
+model_answer = "The background task calls the main function, which tries to acquire a lock. If acquisition fails, the worker is skipped. Trace the lock result and worker entry separately."
+rubric = ["Find the task call", "Identify the lock condition", "Check worker entry independently"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0070"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a module interlink types header provide?"
+back = "The type information associated with the module's scheduler interface."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0071"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which NvM entity does EV_MainFunction start?"
+back = "SE_MainFunction, whose implemented entry is NvM_MainFunction."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0072"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What should you inspect before claiming that SchM_Enter disables interrupts?"
+back = "Inspect the expansion for that area and follow its hooks or underlying protection primitive in the selected configuration."

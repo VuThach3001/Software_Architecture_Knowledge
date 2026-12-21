@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-06-process-concept"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0031"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which file shows the periodic call of the monitor in the integrated build?"
+options = ["The public process declaration header", "The generated message declaration header", "The generated end-of-initialization task source", "The generated core 0 100 ms task source"]
+answer = 3
+explanation = "The 100 ms task contains the call between the generated runnable hooks."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0032"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "At one invocation per 100 ms period, how many invocations fit into two complete steady-state seconds?"
+answer = 20
+answer_unit = "invocations"
+abs_tolerance = 0
+explanation = "Two seconds contain 2,000 ms. Dividing by 100 ms gives 20 periods."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0033"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why might a breakpoint fire only at startup, and where would you check next?"
+model_answer = "A breakpoint on the initialization function catches its call from the core 1 initialization task. Locate the separate cyclic entry in the schedule and trace its call from the core 0 100 ms task."
+rubric = ["Identify the initialization function", "Distinguish the cyclic entry", "Check the correct task and core"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a process in this schedule?"
+back = "A named function that a task calls as one unit of work."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0035"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the same private header occur inside three functions?"
+back = "The section selector chooses different portions of the header for each function body."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the public prototype leave unspecified?"
+back = "The caller, activation conditions and timing of the process."

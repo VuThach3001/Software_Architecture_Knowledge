@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-07-message-based-data-exchange"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which artifact identifies the copy selected for a particular function?"
+options = ["The public process prototypes", "The original variable declaration", "The variable adaptation records", "The task activation period"]
+answer = 2
+explanation = "The records associate a function and base variable with a particular copy."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0038"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "How many nominal 10 ms writer periods fit into one 100 ms reader period?"
+answer = 10
+answer_unit = "periods"
+abs_tolerance = 0
+explanation = "Divide 100 by 10. The result describes periods and does not guarantee ten observed changes."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0039"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How can the debugger show 41 while the monitor still reads 40?"
+model_answer = "The receive step took a copy when the base held 40. The writer later published 41 to the base. The monitor continued to read its own earlier sample."
+rubric = ["Identify the sampling step", "Explain the intervening send", "Distinguish the two storage locations"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0040"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What information can a latest-value sample lose?"
+back = "Intermediate publications between consecutive samples."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does gvared change in this build?"
+back = "It redirects variable references for selected functions in the relocatable image."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How do you identify the task associated with a copy suffix?"
+back = "Find the assignment in the generated copy routine and locate that routine in its task body."

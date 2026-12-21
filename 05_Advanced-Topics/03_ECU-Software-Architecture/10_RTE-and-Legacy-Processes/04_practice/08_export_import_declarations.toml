@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-08-export-import-declarations"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0043"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which record tells you whether a named service reads or writes a variable?"
+options = ["The variable's data dictionary entry", "The service's variable usage record", "The generated external declaration", "The enclosing feature's short name"]
+answer = 1
+explanation = "The usage field ties a specific operation to a variable under a named service."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0044"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A monitor imports 12 variables. Exactly one appears among this adapter's exports. How many still need a provider search?"
+answer = 11
+answer_unit = "variables"
+abs_tolerance = 0
+explanation = "Subtract the one matching variable from the twelve imported variables."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0045"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you investigate an import removed while the cyclic read remains?"
+model_answer = "Compare the edited imports with the provider's exports, locate the service read and C use, then regenerate and inspect the new headers after resolving the mismatch."
+rubric = ["Check the interface intersection", "Verify the read in the service and C", "Regenerate before checking the header"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0046"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can both sides have the same external declaration?"
+back = "Both can refer to an object of the same type. Direction comes from the interface and access records."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0047"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can the first export in the adapter file lead to the wrong conclusion?"
+back = "It contains no variable references. A second export in the same file contains the relevant list."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0048"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Does one exported name imply one function writes it?"
+back = "No. The traced adapter declares two service writers for the same variable."

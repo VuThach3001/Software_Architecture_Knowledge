@@ -1,0 +1,136 @@
+---
+id: ecu-rte-and-legacy-processes-n-02-top-level-composition-and-flat-view
+title: Top-level composition and flat view
+kind: concept
+packages: [NeoConf, generated_intermediates]
+sources:
+  spec:
+    - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "3.3.2, 3.3.3" }
+    - { release: R19-11, document: EXP_VFB, section: "3.4, 3.5" }
+    - { release: R19-11, document: TPS_SystemTemplate, section: "12.2, 12.2.1" }
+  code:
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_FlatView_swcd.arxml" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/autosar_files_all.lst" }
+status: draft
+---
+
+# Cornell Notes
+
+## Topic: Top-level composition and flat view
+
+### Cue Column
+- Why does a port name alone leave the endpoint ambiguous?
+- How do assembly and delegation connectors differ?
+- Where do the providers of the generated connectors live?
+
+### Notes Section
+
+#### 1. Essence
+
+```mermaid
+flowchart LR
+  subgraph C["Configured ECU flat view"]
+    P["Provider prototype"]
+    R["Requester prototype"]
+  end
+  subgraph G["Generated flat view"]
+    A["Assembly connector"]
+    B["Assembly connector"]
+    Q["Requester prototype"]
+  end
+  A -->|provider| P
+  A -->|requester| Q
+  B -->|provider| P
+  B -->|requester| R
+  classDef app fill:#cfe8ff
+  class P,R,Q app
+```
+*Two patterns from the generated file. The arrows follow model references, and a connector can identify both endpoints in a different file.*
+
+A component type describes a reusable design. A prototype gives that design a particular place in a
+composition. Imagine two temperature sensors built from the same type. Each offers a port called
+`Reading`. To connect the cooler inlet to a controller, you need both the port and the identity of the
+inlet sensor. The type and port alone leave two candidates.
+
+An assembly connector pairs endpoints inside a composition. A delegation connector reaches between an
+outer port and an inner endpoint. In a hierarchical design, finding the final consumer can take several
+steps through boundaries. An ECU flat view brings instances to a common level so that an integrator can
+work with the endpoints on this ECU. Even a flat view can have ports on its outer boundary.
+
+The file that contains a connector and the file that declares a prototype can differ. The decisive
+evidence is the full reference path. That becomes particularly useful in the reference package.
+
+#### 2. In the Reference Package
+
+##### Identify which view you opened
+
+Start with the three entries in `_neogen/neobuild/module/rtegen/autosar_files_all.lst` below. The first
+two live under `NeoConf/__CONFIG/`. The third comes from `neortecfggen/` beside the input list. Each file
+contains one `COMPOSITION-SW-COMPONENT-TYPE`. Count its child prototypes and connectors separately.
+
+| File | Prototypes | Assembly | Delegation |
+|---|---:|---:|---:|
+| `config_toplvlcomposition_swcd.arxml` | 63 | 200 | 0 |
+| `config_ecu_flatview_swcd.arxml` | 91 | 292 | 3 |
+| `NeoRteCfgGen_FlatView_swcd.arxml` | 1,077 | 817 | 0 |
+
+These are counts of XML elements in individual files. For example, 19 top-level assembly connectors and
+33 configured flat-view assembly connectors carry a direct `VARIATION-POINT`. Keep those conditions with
+a connection when deciding whether it applies to a particular build. A count of all connector elements
+alone cannot tell you how many paths execute.
+
+Compare the `DEST` attributes of the prototypes’ `TYPE-TREF` elements. The top-level file has 16
+application, 22 service, 13 complex driver and 12 ECU abstraction prototypes. The configured flat view
+has 35, 22, 22 and 12 respectively. The difference of 28 comes from two categories. A simple subtraction
+tells you nothing about which individual instances correspond. Use the flat map for that question.
+
+##### Resolve one connection
+
+1. Read the connector’s `PROVIDER-IREF`. Its `CONTEXT-COMPONENT-REF` selects a prototype. Its `TARGET-P-PORT-REF` selects the provided port.
+2. Follow the context to the prototype and its type reference. Use the type to check which port the connector names.
+3. Repeat on the `REQUESTER-IREF` side with `TARGET-R-PORT-REF`. Keep the two contexts separate even when their port names look alike.
+4. For a delegation connector, inspect the outer port as well. In the configured flat view two outer references point to required ports and one points to a provided port.
+
+A useful check is to build an index of full prototype paths from the named ARXML ancestors and the
+prototype’s short name. Compare each endpoint context with this index. All 292 provider contexts and all
+292 requester contexts of the configured assembly connectors resolve within that file. This gives a
+simple test case before attempting the generated view.
+
+##### Keep the surrounding composition in the lookup
+
+Try the same lookup on the top-level file with just its own prototypes loaded. Of 200 provider contexts,
+199 resolve against its own full paths. On the requester side the corresponding count is 183. Retain the
+remaining references for investigation in the wider input set. A matching last segment in a different
+composition can produce a false positive if you discard the path. In particular, matching only the short
+names would make a diagnostic about missing context much harder to interpret.
+
+#### 3. Worked Example
+
+Suppose a viewer reports 817 missing providers when it loads the generated flat view. That file contains
+1,077 application prototypes. It is tempting to conclude that generation lost a group of components.
+
+Load the configured flat view into the same index and repeat the lookup. All 817 provider contexts match
+paths there. On the requester side, 810 match the generated view and seven match the configured view.
+Those seven connectors have both contexts outside the file that stores the connector. The provider total
+and requester total now agree.
+
+This checks the component part of each endpoint. A full connection check still has to resolve the ports,
+compare their interfaces and evaluate applicable variation points. If a viewer continues to flag a port,
+keep the resolved context and inspect the port target next.
+
+#### 4. Elsewhere
+
+A tool that exports a single self-contained model may hide this file boundary. A tool that displays
+several partial contributions together may also make them look like one tree. The same test works in
+either case. Record the full path of each endpoint and the source of its declaration before comparing two
+exports.
+
+**Related**
+- [AUTOSAR Software Components and VFB](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/README.md)
+- [03 · ECU extract and flat map](03_ecu_extract_and_flat_map.md)
+- [09 · Processes wrapped as runnables](09_processes_wrapped_as_runnables.md)
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->
