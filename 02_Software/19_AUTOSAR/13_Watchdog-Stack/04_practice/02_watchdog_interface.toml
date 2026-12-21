@@ -1,0 +1,63 @@
+note = "ar-watchdog-stack-n-02-watchdog-interface"
+
+[[item]]
+id = "ar-watchdog-stack-q-0008"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which task belongs to the Watchdog Interface in the standard?"
+options = ["Pass a call to the driver chosen by the device index", "Decide if the software is still healthy", "Service the hardware at exact points in time", "Hide the differences between the watchdogs"]
+answer = 0
+explanation = "WdgIf only selects the driver. WdgM decides, the driver handles the timing, and WdgIf does not hide driver properties."
+
+[[item]]
+id = "ar-watchdog-stack-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A watchdog driver services its hardware every 10 ms. WdgM sets a trigger condition of 45 ms once and then hangs. How many more times does the driver service the hardware? Use the division of the reference package."
+answer = 4
+answer_unit = "services"
+abs_tolerance = 0
+explanation = "45 / 10 = 4.5, and the driver drops the remainder. The counter starts at 4 and allows four services."
+
+[[item]]
+id = "ar-watchdog-stack-q-0010"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Compare two faults in the reference package: WdgM hangs after a normal call, and WdgM reports STOPPED. In which case does the hardware run out earlier, and why?"
+model_answer = "It runs out earlier with STOPPED. WdgM then sets the condition to 0, so the last service was up to 10 ms before this call, and the 30 ms end 20 to 30 ms after it. When WdgM hangs after a normal call, the counter is still 1. The driver services the hardware once more, up to 10 ms after the call, so the time runs out after 30 to 40 ms."
+rubric = ["STOPPED runs out earlier", "STOPPED sets the counter to 0 at once", "A hanging WdgM leaves one service", "Gives 20 to 30 ms and 30 to 40 ms"]
+
+[[item]]
+id = "ar-watchdog-stack-q-0011"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which watchdogs does WdgM trigger in the reference package?"
+back = "Six internal watchdogs, one per core, with the device indexes 0 to 5."
+
+[[item]]
+id = "ar-watchdog-stack-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How is the external watchdog of the reference package served?"
+back = "As a query and answer watchdog. The controller monitoring in NeoSftyHw sends the answers through extra WdgIf functions. It has no entry in the device table, so WdgM does not control it."
+
+[[item]]
+id = "ar-watchdog-stack-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the trigger condition of a watchdog driver?"
+back = "A permission to service the hardware for a limited time. The driver keeps it as a counter and stops at 0."
+
+[[item]]
+id = "ar-watchdog-stack-q-0014"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why is a trigger condition of 9 ms dangerous for a driver with a 10 ms period?"
+back = "The driver divides 9 by 10 and drops the remainder. The counter is 0, so the hardware is never serviced."

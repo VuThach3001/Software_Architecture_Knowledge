@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From a blocked task to the hardware timeout</title>
+  <desc id="description">Four steps on a timeline. At 0 milliseconds the 1 ms task reports its last checkpoint and then blocks. At 4 milliseconds the main function measures 4 ms against a limit of 1.9 ms and sets the global status to STOPPED. At 12 milliseconds the drivers find a counter of 0 and do not service the hardware. At 32 milliseconds the 30 ms hardware timeout, last restarted at 2 milliseconds, runs out. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 25px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">From a blocked task to the hardware timeout</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">EXAMPLE TIMES</text>
+
+  <g transform="translate(32 84)">
+    <rect class="step" width="216" height="268" rx="16"/>
+    <rect class="active" width="216" height="268" rx="16"/>
+    <text class="phase" x="17" y="34">1. Task blocks</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#e0e0e0"/>
+    <g class="icon">
+      <path d="M35 113H181"/>
+      <path d="M51 113V84 M69 113V84 M87 113V84"/>
+      <path d="M119 82L143 106 M143 82L119 106" stroke="#b3261e" stroke-width="5"/>
+    </g>
+    <text class="key" x="17" y="177">1 ms task</text>
+    <text class="body" x="17" y="210">Its last checkpoint</text>
+    <text class="body" x="17" y="233">was at 0 ms.</text>
+  </g>
+
+  <g transform="translate(272 84)">
+    <rect class="step" width="216" height="268" rx="16"/>
+    <rect class="active second" width="216" height="268" rx="16"/>
+    <text class="phase" x="17" y="34">2. WdgM checks</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <circle cx="108" cy="96" r="29" fill="#fff"/>
+      <path d="M108 79V96L121 104"/>
+      <path d="M101 61H115"/>
+    </g>
+    <text class="key" x="17" y="177">4 &gt; 1.9 ms</text>
+    <text class="body" x="17" y="210">Global status:</text>
+    <text class="body" x="17" y="233">STOPPED</text>
+  </g>
+
+  <g transform="translate(512 84)">
+    <rect class="step" width="216" height="268" rx="16"/>
+    <rect class="active third" width="216" height="268" rx="16"/>
+    <text class="phase" x="17" y="34">3. Drivers stay silent</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <rect x="29" y="82" width="20" height="28" rx="4" fill="#fff"/>
+      <rect x="57" y="82" width="20" height="28" rx="4" fill="#fff"/>
+      <rect x="85" y="82" width="20" height="28" rx="4" fill="#fff"/>
+      <rect x="113" y="82" width="20" height="28" rx="4" fill="#fff"/>
+      <rect x="141" y="82" width="20" height="28" rx="4" fill="#fff"/>
+      <rect x="169" y="82" width="20" height="28" rx="4" fill="#fff"/>
+    </g>
+    <text class="key" x="17" y="177">6 × counter 0</text>
+    <text class="body" x="17" y="210">No service on</text>
+    <text class="body" x="17" y="233">any of six cores.</text>
+  </g>
+
+  <g transform="translate(752 84)">
+    <rect class="step" width="216" height="268" rx="16"/>
+    <rect class="active fourth" width="216" height="268" rx="16"/>
+    <text class="phase" x="17" y="34">4. Time runs out</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <rect x="35" y="84" width="146" height="24" rx="6" fill="#fff"/>
+      <path d="M41 96H175" stroke="#b3261e" stroke-width="10"/>
+    </g>
+    <text class="key" x="17" y="177">2 + 30 ms</text>
+    <text class="body" x="17" y="210">Last service: 2 ms.</text>
+    <text class="body" x="17" y="233">Then the timeout.</text>
+  </g>
+
+  <path d="M140 384H860" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="140" cy="384" r="6"/><circle cx="380" cy="384" r="6"/>
+    <circle cx="620" cy="384" r="6"/><circle cx="860" cy="384" r="6"/>
+  </g>
+  <circle class="dot" cx="140" cy="384" r="9"/>
+  <circle class="dot second" cx="380" cy="384" r="9"/>
+  <circle class="dot third" cx="620" cy="384" r="9"/>
+  <circle class="dot fourth" cx="860" cy="384" r="9"/>
+  <g class="phase" text-anchor="middle">
+    <text x="140" y="417">0 ms</text><text x="380" y="417">4 ms</text>
+    <text x="620" y="417">12 ms</text><text x="860" y="417">32 ms</text>
+  </g>
+  <text x="500" y="454" class="body" text-anchor="middle">One late task on core 1 is enough to stop the service on all six cores.</text>
+</svg>
