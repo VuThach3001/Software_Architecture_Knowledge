@@ -17,7 +17,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/autosar_files_all.lst" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
