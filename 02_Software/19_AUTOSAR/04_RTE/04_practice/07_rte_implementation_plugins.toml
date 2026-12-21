@@ -1,0 +1,55 @@
+note = "ar-rte-n-07-rte-implementation-plugins"
+
+[[item]]
+id = "ar-rte-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What confirms that an explicit write uses SRCom in the generated implementation?"
+options = ["The startup path initializes SRCom", "The plugin directory contains templates", "The write path returns the SRCom result", "An application header declares a write"]
+answer = 2
+explanation = "The generated operation identifies the implementation selected for this access."
+
+[[item]]
+id = "ar-rte-q-0038"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Protection starts at 12 microseconds and ends at 15 microseconds. How long is the protected interval?"
+answer = 3
+answer_unit = "microseconds"
+abs_tolerance = 0
+explanation = "Subtract the protection timestamps. The outer tracing interval also includes work outside protection."
+
+[[item]]
+id = "ar-rte-q-0039"
+status = "draft"
+part = 1
+type = "written"
+prompt = "How would you check a proposal to save a buffer because two tasks run in different modes?"
+model_answer = "Identify the graph and its accesses, verify that the tasks cannot overlap even during a mode change, then check how the chosen implementation keeps each read consistent."
+rubric = ["Identify the graph", "Check transitions and overlap", "Verify read consistency"]
+
+[[item]]
+id = "ar-rte-q-0040"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Where does an implementation plugin sit in the AUTOSAR layers?"
+back = "It contributes to the RTE together with the core implementation."
+
+[[item]]
+id = "ar-rte-q-0041"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What must happen before the participating plugins' RTE start calls in the R19-11 startup sequence?"
+back = "The RTE initializes its variables. The plugin start calls then precede runnable execution in that sequence."
+
+[[item]]
+id = "ar-rte-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does this SRCom configuration establish about implicit read and write support?"
+back = "It disables that capability. Trace an implicit access separately to identify its implementation."

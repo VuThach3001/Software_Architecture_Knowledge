@@ -1,0 +1,55 @@
+note = "ar-rte-n-04-task-mapping-of-runnables"
+
+[[item]]
+id = "ar-rte-q-0019"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which reference identifies the activation source in an event-to-task mapping?"
+options = ["RteMappedToTaskRef", "RteEventRef", "RtePositionInTask", "RteActivationOffset"]
+answer = 1
+explanation = "The event reference selects the activation. The task reference selects the execution context."
+
+[[item]]
+id = "ar-rte-q-0020"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "How many releases of the 20 ms Report runnable are due from 0 ms inclusive to 100 ms exclusive if the first is at 0 ms?"
+answer = 5
+answer_unit = "releases"
+abs_tolerance = 0
+explanation = "The releases are at 0, 20, 40, 60 and 80 ms. The interval ends just before the sixth release."
+
+[[item]]
+id = "ar-rte-q-0021"
+status = "draft"
+part = 1
+type = "written"
+prompt = "A 12 ms event is assigned to a task with a configured 5 ms period. Why does generation reject it and what could you change?"
+model_answer = "The ratio is 2.4, and the configured task period must divide the effective event period exactly. Verify the instance period, then choose a compatible task such as a 4 ms task and check its load."
+rubric = ["Check the effective period", "Explain the integer multiple requirement", "Propose a compatible mapping"]
+
+[[item]]
+id = "ar-rte-q-0022"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What can a position mean for event-driven work?"
+back = "The order in which the task evaluates whether to invoke the runnable."
+
+[[item]]
+id = "ar-rte-q-0023"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a directly invoked server have a mapping without a task reference?"
+back = "The mapping records the activation decision and the server executes in the caller's context."
+
+[[item]]
+id = "ar-rte-q-0024"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What connects the monitor's model runnable to the actual C call?"
+back = "The runnable's symbol field identifies the process function that the generated task calls."

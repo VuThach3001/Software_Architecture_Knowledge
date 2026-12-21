@@ -1,0 +1,55 @@
+note = "ar-rte-n-03-implicit-and-explicit-communication"
+
+[[item]]
+id = "ar-rte-q-0013"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which access supplies a stable input for one invocation of a read-only receiver?"
+options = ["dataReceivePointByValue", "dataReceivePointByArgument", "dataReadAccess", "dataSendPoint"]
+answer = 2
+explanation = "The RTE preserves the input associated with the runnable's implicit read access during that invocation."
+
+[[item]]
+id = "ar-rte-q-0014"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The input starts at 40 km/h and updates to 44 km/h between reads. By how much does the second explicit sample exceed the second implicit one?"
+answer = 4
+answer_unit = "km/h"
+abs_tolerance = 0
+explanation = "The explicit receiver samples 44 and the implicit receiver retains 40 for this invocation."
+
+[[item]]
+id = "ar-rte-q-0015"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How could a threshold decision and its log disagree, and how would you preserve the evidence?"
+model_answer = "Two explicit reads can straddle a publication. The decision used the first value while the log used the second. Retain the first successful value for both uses, or use a consistent implicit input."
+rubric = ["Identify the intervening publication", "Connect each read to its use", "Keep the decision sample"]
+
+[[item]]
+id = "ar-rte-q-0016"
+status = "draft"
+part = 1
+type = "card"
+prompt = "When can others first see a value written through implicit communication?"
+back = "At the earliest when the writing runnable finishes."
+
+[[item]]
+id = "ar-rte-q-0017"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What happens when one runnable writes 35 and then 32 implicitly to the same output in one execution?"
+back = "Only the last value, 32, is selected for that transmission."
+
+[[item]]
+id = "ar-rte-q-0018"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a stable input still be stale?"
+back = "Stability preserves the supplied sample during execution. It does not specify when the sensor acquired it."
