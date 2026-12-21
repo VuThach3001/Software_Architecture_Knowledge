@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="398" viewBox="0 0 960 398" role="img" aria-labelledby="title description">
+  <title id="title">From a periodic event to the runnable's C entry point</title>
+  <desc id="description">In this example, the event is due at 10 milliseconds. MonitorTask starts at 11 milliseconds. After one millisecond of earlier work it calls CheckTemperature at 12 milliseconds. The total delay is two milliseconds.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #152f48 }
+    .heading { font-size: 25px; font-weight: 700 }
+    .subtitle { font-size: 17px; fill: #405974 }
+    .kind { font-size: 14px; letter-spacing: 1.4px; font-weight: 700 }
+    .name { font-size: 22px; font-weight: 650 }
+    .time { font-size: 22px; font-weight: 700 }
+    .interval { font-size: 16px; font-weight: 600 }
+    .frame { fill: none; stroke: #1b6593; stroke-width: 3; opacity: 0 }
+    .mark { fill: #165379; stroke: white; stroke-width: 3 }
+    @keyframes focus {
+      0%, 32% { opacity: 1 }
+      33%, 100% { opacity: 0 }
+    }
+    .one, .two, .three { animation: focus 5.4s linear infinite }
+    .two { animation-delay: 1.8s }
+    .three { animation-delay: 3.6s }
+    @media (prefers-reduced-motion: reduce) {
+      .one, .two, .three { animation: none }
+    }
+    @media print {
+      .one, .two, .three { animation: none }
+    }
+  </style>
+  <rect x="1" y="1" width="958" height="396" rx="18" fill="#f7fafc" stroke="#bfd0de"/>
+  <text x="44" y="46" class="heading">When does CheckLimit actually run?</text>
+  <text x="44" y="75" class="subtitle">One activation of TemperatureMonitor with a 10 ms period</text>
+  <path d="M170 226H790" fill="none" stroke="#587891" stroke-width="2.5"/>
+  <path d="M170 185V226 M480 185V226 M790 185V226" stroke="#587891" stroke-width="2" stroke-dasharray="4 4"/>
+  <g text-anchor="middle">
+    <g transform="translate(170 0)">
+      <rect x="-126" y="105" width="252" height="81" rx="12" fill="#ffe4b3"/>
+      <text y="135" class="kind">EVENT DUE</text>
+      <text y="165" class="name">TimingEvent</text>
+      <circle cy="226" r="9" class="mark"/>
+      <text y="268" class="time">10 ms</text>
+      <g class="frame one"><rect x="-130" y="101" width="260" height="89" rx="15"/><circle cy="226" r="13"/></g>
+    </g>
+    <g transform="translate(480 0)">
+      <rect x="-126" y="105" width="252" height="81" rx="12" fill="#e0e0e0"/>
+      <text y="135" class="kind">TASK STARTS</text>
+      <text y="165" class="name">MonitorTask</text>
+      <circle cy="226" r="9" class="mark"/>
+      <text y="268" class="time">11 ms</text>
+      <g class="frame two"><rect x="-130" y="101" width="260" height="89" rx="15"/><circle cy="226" r="13"/></g>
+    </g>
+    <g transform="translate(790 0)">
+      <rect x="-126" y="105" width="252" height="81" rx="12" fill="#cfe8ff"/>
+      <text y="135" class="kind">FUNCTION STARTS</text>
+      <text y="165" class="name">CheckTemperature</text>
+      <circle cy="226" r="9" class="mark"/>
+      <text y="268" class="time">12 ms</text>
+      <g class="frame three"><rect x="-130" y="101" width="260" height="89" rx="15"/><circle cy="226" r="13"/></g>
+    </g>
+    <text x="325" y="217" class="interval">1 ms before task entry</text>
+    <text x="635" y="217" class="interval">1 ms of earlier work</text>
+    <path d="M170 286v13h620v-13" fill="none" stroke="#587891" stroke-width="2"/>
+    <rect x="228" y="322" width="504" height="49" rx="24" fill="#dbeef2"/>
+    <text x="480" y="354" class="time">Delay to function entry = 12 − 10 = 2 ms</text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-09-runnables-and-events"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0049"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which runnable field identifies the C entry point?"
+options = ["symbol", "shortName", "minimumStartInterval", "canBeInvokedConcurrently"]
+answer = 0
+explanation = "The symbol gives the entry point even when its spelling differs from the model name."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0050"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An event is due at 10 ms, its task starts at 11 ms and the function starts at 12 ms. What is the delay from event to function entry?"
+answer = 2
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Subtract the event time from the function entry time. Both stages of the delay count."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0051"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why could consecutive entries be 9 ms apart with a 10 ms timing event?"
+model_answer = "The events are due at 10 and 20 ms. Delays of 2 and 1 ms put the entries at 12 and 21 ms. Compare event, task and function timestamps before inferring a period change."
+rubric = ["Identify both nominal event times", "Account for unequal delays", "Compare actual entry times"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0052"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a wait point reference?"
+back = "An event that can release a blocked invocation so that it can continue."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0053"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does the minimum start interval constrain?"
+back = "The spacing between successive starts. An event must still supply an activation reason."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0054"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What activates the initialization process in the monitor wrapper?"
+back = "An external trigger event. The native stack example uses an initialization event."

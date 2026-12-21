@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-10-inter-runnable-variables-and-exclusive-areas"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0055"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which access can see an implicit IRV write before the writer returns?"
+options = ["A read by another component instance", "A fresh read by a different runnable", "A second reader's next explicit call", "A later read by that same invocation"]
+answer = 3
+explanation = "When the writer also has read access, its later reads see its own updates immediately."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0056"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "At 105 ms, how old is a sample acquired at 90 ms?"
+answer = 15
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Subtract acquisition time from the observation time. The later sample's timestamp would hide the age of the older value."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0057"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you keep a temperature and its timestamp consistent while allowing a long calculation?"
+model_answer = "Protect the complete writer update and the reader's copy with the same exclusive area. Leave the area after copying both fields, then calculate using only the local pair."
+rubric = ["Protect the writer's full update", "Copy both fields under the same protection", "Compute outside the area"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0058"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What happens if an IRV has no initial value and a reader runs before the first write?"
+back = "The read has undefined behavior. Define an initial value or guarantee a write first."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0059"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does runsInsideExclusiveArea mean?"
+back = "The entire execution of that runnable takes place under the named area's protection."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0060"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can a search for Rte_Enter in generated C be misleading?"
+back = "The match can be a comment about an inlined or omitted function. Check the generated API and the actual caller."

@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-08-compositions-and-connectors"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0043"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which connector links the provided result port of a child to the provided output port of its containing composition?"
+options = ["Assembly connector", "Delegation connector", "Pass-through connector", "Operation invocation event"]
+answer = 1
+explanation = "The two ports lie on opposite sides of one composition boundary."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0044"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A file contains 292 assembly records and 261 distinct provider endpoint pairs. How many records remain after reserving one per distinct pair?"
+answer = 31
+answer_unit = "records"
+abs_tolerance = 0
+explanation = "Reserve 261 records and subtract from 292. The remainder counts extra uses. A single provider can account for several of them."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0045"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A filter runs correctly but the display receives the raw probe reading. How would you locate a wiring error at the module boundary?"
+model_answer = "Follow the display's assembly to the expected module output. Resolve that port's delegation to its child and target port. Check that it exposes the filter result and test with inputs for which the raw and filtered values differ."
+rubric = ["Trace the parent assembly", "Resolve both parts of the inner endpoint", "Use a test that distinguishes raw and filtered data"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0046"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why keep a component context alongside a port reference?"
+back = "Several prototypes can share a type and the same port declaration. The context selects the intended use."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0047"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a pass-through connect?"
+back = "A required and a provided outer port of the same composition, with no child component in between."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0048"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which composition owns an assembly connector between two child prototypes?"
+back = "The composition that directly contains both prototypes."

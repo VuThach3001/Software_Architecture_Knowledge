@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-01-virtual-functional-bus"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which evidence establishes whether a specific speed connection crosses an ECU boundary?"
+options = ["The placement of its two endpoints", "The names of its two data elements", "The number of receiver ports", "The representation of the speed value"]
+answer = 0
+explanation = "The component instances at the ends of the connection must be located before classifying its route."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A sample taken at 40 ms reaches the display input at 47 ms. The display polls at 45 and 55 ms. How old is the sample when first read?"
+answer = 15
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The first poll after arrival is at 55 ms. Subtract the measurement time of 40 ms."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0003"
+status = "draft"
+part = 2
+type = "written"
+prompt = "How would you check whether the configured flat view covers the components placed by the ECU mapping?"
+model_answer = "Collect full target paths under the component-to-ECU mapping. Reconstruct the full prototype paths in the configured flat view and compare the two sets in both directions. Equal counts can hide different members."
+rubric = ["Collect placement targets", "Build full prototype paths", "Compare membership in both directions"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does the virtual functional bus let a component designer specify before deployment?"
+back = "Which components can interact, through which ports and with what communication contracts."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does the RTE contribute to a connection between ECUs?"
+back = "It provides local component access and connects remote exchanges to the basic software communication services on each ECU."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0006"
+status = "draft"
+part = 3
+type = "card"
+prompt = "How can a faster transfer leave the first observation time unchanged?"
+back = "If the new arrival time still falls between the same two polls, the receiver first sees the value at the same later poll."

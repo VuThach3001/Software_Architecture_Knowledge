@@ -1,0 +1,55 @@
+note = "ar-software-components-and-vfb-n-03-ports-and-interfaces"
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0013"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which model detail distinguishes the left sensor's Reading port from the right sensor's Reading port?"
+options = ["The range of the shared speed type", "The unit declared for the speed element", "The component instance in the connector", "The name of the shared port interface"]
+answer = 2
+explanation = "Both instances use one port declaration. The connector selects the instance that supplies the reading."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0014"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Of 24 required ports, six use sender-receiver interfaces and two use client-server interfaces. How many use the remaining trigger category?"
+answer = 16
+answer_unit = "ports"
+abs_tolerance = 0
+explanation = "Subtract six and two from the 24 required ports."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0015"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you test for two swapped inputs when both use the same interface?"
+model_answer = "Drive the inputs to different known values. Follow the affected display port through its connector to the provider instance. Check the other connection and repeat with the inputs reversed."
+rubric = ["Use distinct test values", "Identify the provider instance", "Verify both connections"]
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0016"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a PortPrototype declare?"
+back = "A named interaction point on a component type with a role and an interface."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0017"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How many interfaces type a combined provided and required port?"
+back = "One interface supplies the contract for both roles."
+
+[[item]]
+id = "ar-software-components-and-vfb-q-0018"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Where does a queued receiver specify its capacity?"
+back = "In the queueLength attribute of its QueuedReceiverComSpec."
