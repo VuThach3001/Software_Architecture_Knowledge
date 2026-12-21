@@ -71,10 +71,11 @@ status = "reviewed"
 part = 1
 prompt = "Explain why the reference package needs generated software-component descriptions for legacy processes."
 model_answer = """
-The RTE generator only knows runnables triggered by RTE events, mapped to tasks. Legacy processes are plain C
-functions with no component, runnable or event. To let one generator build every task body in one order, the
-scheduling extension describes each process as a runnable in a generated component, with an event and a mapping
-position. The RTE then emits legacy and AUTOSAR calls side by side in the order of the schedule file.
+A legacy C function alone gives the RTE generator no runnable or event to map to a task.
+The scheduling extension generates one application component type per legacy component.
+For example, it represents the three processes of `NeoEGRClgLP_Mon` as three runnables
+of that type. Each runnable has an event and a position in the task mapping. The RTE
+generator can then emit legacy and AUTOSAR calls in the order of the schedule file.
 """
 rubric = [
   "RTE generator works on runnables and events",

@@ -77,13 +77,19 @@ from basic-software updates, which shows that both routes are used in practice.
 ##### Calls in a task body
 A task body is an ordered list of three kinds of entries:
 
-- `Process <function>` — a legacy process: the generator emits a plain C call.
-- `Event <component> :: <event>` — an RTE event of an AUTOSAR component or BSW module,
-  for example a timing event or an init event. The generator resolves it to the
-  runnable it triggers and emits an RTE-wrapped call.
+- `Process <function>` names a legacy C function. The scheduling extension represents
+  each process as a runnable in the generated component description (see
+  [Processes wrapped as runnables](../../10_RTE-and-Legacy-Processes/01_learning/09_processes_wrapped_as_runnables.md)).
+- `Event <component> :: <event>` names an event on a software component or BSW module
+  instance. The generator follows the event to the function it triggers.
 - `Group <name> { … }` — a named range. Names follow patterns such as
   `Codesharing<raster>Section` (calls that share code with another task) and
   `FixedEndSequence<raster>` (calls that must stay last, e.g. at the end of init).
+
+The two call entries differ only in what they reference in the schedule. In
+`NeoTask_C0_Q1_100ms.c`, compare the BSW event near line 750 with the process
+`NeoEGRClgLP_Mon_Proc` near line 3005. Both sites make a direct C call between the
+`Rte_Runnable_…_Start` and `Rte_Runnable_…_Return` hooks, followed by `Schedule()`.
 
 Markers like `__Template_ASW_Start__` and `__Template_ASW_End__` frame the application
 part of a task so tools can switch it off (see "ASW disabling" in note 15). Comments

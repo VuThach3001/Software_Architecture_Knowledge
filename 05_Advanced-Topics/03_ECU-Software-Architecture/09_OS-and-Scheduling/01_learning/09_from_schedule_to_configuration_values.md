@@ -104,7 +104,7 @@ In `_neoout` the main files are:
 | `…_RteConfigExport_EcucValues.arxml` | 180 KB | RTE generator |
 | `…_EcucConfigExport_EcucValues.arxml` | 66 KB | EcuC (cores, partitions) |
 | `…_OsOverallConf.xml` | 1.1 MB | read as schedule input by the RTE configuration step, the data, A2L and `coreproc` steps |
-| `…_Component_SWCD.arxml`, `…_Composition_SWCD.arxml` | 5.7 / 1.0 MB | RTE: a generated component per process group |
+| `…_Component_SWCD.arxml`, `…_Composition_SWCD.arxml` | 5.7 / 1.0 MB | RTE generator — one application component type per legacy component |
 | `…_Cfg.c/.h`, `…_Isr_Cfg.c`, `…_RasterCnt_Cfg.c/.h` | small | compiled into the image |
 | `…_Report.html`, `…_NeoSched_Reduced.txt` | 730 / 264 KB | people (note 15) |
 
@@ -120,8 +120,10 @@ why the generated kernel has six counters while the OS values declare four.
 ##### Legacy processes become components
 To let the RTE generator call processes, the extension writes a generated software
 component description in which processes appear as runnables with events. The RTE then
-treats legacy and AUTOSAR calls the same way and keeps the order from the schedule file
-(to verify the exact mapping of processes to generated components).
+treats legacy and AUTOSAR calls the same way and keeps the order from the schedule file.
+`_neoout/neo_OsArSchedExtn_Component_SWCD.arxml` contains 1,078 application component
+types and 4,191 runnables. For example, the single type `NeoEGRClgLP_Mon` has three
+runnables, one for each of its three processes.
 
 ##### When it runs, and what it typically finds
 All of this happens in the configuration and generation stage of the build, before the
