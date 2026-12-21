@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-11-cross-core-communication"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0061"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What establishes that an IOC route crosses cores?"
+options = ["The numeric suffix on the read API", "A separate receiver callback in RTE code", "The OS core references of both endpoints", "A write macro in the OS header"]
+answer = 2
+explanation = "Resolve the sender and receiver applications and compare their assigned cores."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0062"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Of 31 configured objects, 18 stay on core 5 and all others cross cores. How many cross cores?"
+answer = 13
+answer_unit = "objects"
+abs_tolerance = 0
+explanation = "Subtract the 18 same-core entries from the inventory of 31."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0063"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you investigate an old sample on the route from core 0 to core 2?"
+model_answer = "Check the Com receive result and the guarded IOC write, distinguish the activation request from execution, then compare the IOC read status and sample against the last successful write."
+rubric = ["Check the receive and write", "Separate activation from execution", "Compare read and write observations"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0064"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does last-is-best communication preserve?"
+back = "The latest value available to a reader. Earlier writes may have been overwritten."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0065"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why might a breakpoint on an IOC function miss the transfer for Rte_Rx_000048?"
+back = "The generated header implements its accesses as macros. Inspect the expansion at the caller."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0066"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Which value should a successful read see after completed writes of 17 and 23 with no later write on this channel?"
+back = "23, because the channel is unqueued."

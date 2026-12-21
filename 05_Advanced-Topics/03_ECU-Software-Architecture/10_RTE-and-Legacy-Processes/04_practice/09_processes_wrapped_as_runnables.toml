@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-09-processes-wrapped-as-runnables"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0049"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which field gives the C entry point for the modeled runnable?"
+options = ["The runnable's SYMBOL", "The event's SHORT-NAME", "The mapping's RtePositionInTask", "The task's activation offset"]
+answer = 0
+explanation = "The task calls the symbol associated with the runnable. The model name also appears in hook names."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0050"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "How many complete 0.1 second periods fit in one second?"
+answer = 10
+answer_unit = "periods"
+abs_tolerance = 0
+explanation = "Divide the observation interval by the nominal period. This number alone says nothing about actual start delays."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0051"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Can positions 404 and 240 establish that this initialization runs after the cyclic process?"
+model_answer = "No. Position 404 belongs to the initialization-end task and 240 to the cyclic task. Check task activation order and a runtime trace for actual order."
+rubric = ["Identify the two tasks", "Explain the scope of position", "Give an independent ordering check"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0052"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which event activates the initialization process of this wrapper?"
+back = "An external trigger event targets the initialization runnable in this particular wrapper."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0053"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the generated task place between runnable start and return hooks?"
+back = "A direct call to the original process symbol."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0054"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does START-ON-EVENT-REF identify?"
+back = "The runnable that responds to the event within the internal behavior."

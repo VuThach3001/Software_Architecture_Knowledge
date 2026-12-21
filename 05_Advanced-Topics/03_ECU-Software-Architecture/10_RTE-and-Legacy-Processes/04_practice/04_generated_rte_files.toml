@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-04-generated-rte-files"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0019"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which file defines Rte_Start in this build?"
+options = ["Rte_Main.h", "Rte_Lib.c", "Rte_Hook.h", "Rte.c"]
+answer = 1
+explanation = "Rte_Main.h declares the API. Its definition in this build is in Rte_Lib.c."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0020"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Of the 99 generated C files, how many remain after excluding Rte.c and Rte_Lib.c?"
+answer = 97
+answer_unit = "files"
+abs_tolerance = 0
+explanation = "The remaining files each contain one task definition."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0021"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you distinguish plugin startup from a data transfer in the debugger?"
+model_answer = "Find the lifecycle declaration in Rte_Main.h, follow Rte_Start into Rte_Lib.c and break separately at the plugin access in Rte.c."
+rubric = ["Locate the declaration", "Trace the startup call", "Locate a separate data operation"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0022"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a visible RTE call have no function of the same name?"
+back = "A macro may expand to a data access or a differently named function."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0023"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where are the system constant macros found in this build?"
+back = "Rte_Cfg.h contains the Rte_SysCon_ family."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0024"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does a task source establish about two calls?"
+back = "Their order and conditions within that task, subject to the selected build and runtime path."

@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-03-ecu-extract-and-flat-map"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0013"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which element answers a question about placement on an ECU?"
+options = ["SWC-TO-IMPL-MAPPING", "FLAT-INSTANCE-DESCRIPTOR", "SWC-TO-ECU-MAPPING", "ASSEMBLY-SW-CONNECTOR"]
+answer = 2
+explanation = "The placement mapping groups component instance references with an ECU instance."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0014"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Of 134 parameter descriptors, 37 have upstream references. How many lack one?"
+answer = 97
+answer_unit = "descriptors"
+abs_tolerance = 0
+explanation = "Subtract 37 from 134 and retain those ECU-side targets."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0015"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you investigate a generated flat map with no descriptors?"
+model_answer = "Check the generation input list for both maps, count the configured descriptors and inspect the generator log for an existing target."
+rubric = ["Inspect both inputs", "Count the configured entries", "Consult the generation log"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0016"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why retain the context of an instance reference?"
+back = "It distinguishes uses of the same type or local name in different branches."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0017"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How many different component targets do the 68 configured implementation mappings mention?"
+back = "62 distinct target paths. Some paths appear in several records."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0018"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which attribute separates component descriptors from variable descriptors?"
+back = "DEST on the target reference inside the ECU extract side of each descriptor."

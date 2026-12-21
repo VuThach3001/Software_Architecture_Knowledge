@@ -1,0 +1,55 @@
+note = "ecu-rte-and-legacy-processes-n-02-top-level-composition-and-flat-view"
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0007"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What identifies the component instance at one end of an assembly connector?"
+options = ["The name of the XML file", "The interface category alone", "The target port name alone", "The component context reference"]
+answer = 3
+explanation = "The context selects a prototype. The port reference then identifies its port."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0008"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "How many connectors of both kinds appear in the configured flat view before evaluating conditions?"
+answer = 295
+answer_unit = "connectors"
+abs_tolerance = 0
+explanation = "Add the 292 assembly connectors and three delegation connectors."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0009"
+status = "draft"
+part = 3
+type = "written"
+prompt = "How would you investigate 817 missing providers in the generated flat view?"
+model_answer = "Index full prototype paths from both views, resolve provider contexts in the configured view, then check the target ports and conditions."
+rubric = ["Index both files", "Resolve all provider contexts", "Check ports and conditions"]
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0010"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What distinguishes a prototype from its type?"
+back = "A prototype is one named use of a type within a composition."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0011"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a delegation connector reach?"
+back = "An outer port of a composition and an inner endpoint."
+
+[[item]]
+id = "ecu-rte-and-legacy-processes-q-0012"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Where do the 817 requester contexts resolve?"
+back = "810 match the generated file and seven match the configured file."
