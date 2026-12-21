@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-01-pdu-concept-and-stack-overview"
+
+[[item]]
+id = "ar-communication-stack-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which lookup connects a PduR source handle to the handle used in CanIf_Transmit?"
+options = ["The configured routing destination", "The speed signal's bit position", "The sender's runnable symbol", "The CAN controller's bit rate"]
+answer = 0
+explanation = "PduR selects the destination module and the handle expected by that module."
+
+[[item]]
+id = "ar-communication-stack-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An eight-byte payload reserves 16 bits for speed and one bit for validity. How many bits remain unassigned if there are no other fields?"
+answer = 47
+answer_unit = "bits"
+abs_tolerance = 0
+explanation = "Eight bytes provide 64 bits. The two fields occupy 17."
+
+[[item]]
+id = "ar-communication-stack-q-0003"
+status = "draft"
+part = 2
+type = "written"
+prompt = "How would you verify that a Com transmit entry selects CanIf without assuming the handle is a CAN identifier?"
+model_answer = "Resolve the PduR source symbol from the Com entry. Follow the transmit map to the destination function and handle. Resolve the handle in CanIf and inspect its frame configuration. Use a capture to confirm actual transmission."
+rubric = ["Resolve the source handle", "Follow the routing map and function", "Resolve the CanIf destination", "Separate configuration from observation"]
+
+[[item]]
+id = "ar-communication-stack-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can one unit of data be a PDU and an SDU?"
+back = "It can be the completed unit of an upper layer and the payload accepted by a lower layer."
+
+[[item]]
+id = "ar-communication-stack-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does SduLength count in PduInfoType?"
+back = "The number of bytes in the SDU payload."
+
+[[item]]
+id = "ar-communication-stack-q-0006"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Where should the CAN identifier 0x321 appear in the wheel-speed example?"
+back = "In the frame identification on the correct CAN channel. It need not appear in the eight payload bytes."

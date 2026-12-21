@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-03-pdu-router"
+
+[[item]]
+id = "ar-communication-stack-q-0013"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A multicast request returns E_OK. What does that establish?"
+options = ["Every receiver processed the new signal", "All destination interfaces returned success", "At least one destination accepted the request", "The router queued a copy for each destination"]
+answer = 2
+explanation = "One successful lower-layer request suffices for the combined return."
+
+[[item]]
+id = "ar-communication-stack-q-0014"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An interface receives four I-PDUs on the same route. Each arrival is forwarded once to each of three enabled local recipients. How many calls reach recipients?"
+answer = 12
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "Four arrivals times three recipients gives twelve calls."
+
+[[item]]
+id = "ar-communication-stack-q-0015"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A request enters PduR with handle 5 and reaches CanIf with handle 17. How would you check whether the route is correct?"
+model_answer = "Resolve 5 in the PduR source configuration for the calling API. Follow the routing path to its destination PDU reference. Check that CanIf uses 17 for that destination in the same build."
+rubric = ["Resolve the source handle in PduR", "Follow the configured destination reference", "Verify the CanIf handle"]
+
+[[item]]
+id = "ar-communication-stack-q-0016"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Who interprets the handle passed to CanIf_Transmit?"
+back = "CanIf uses it to select a configured transmit PDU."
+
+[[item]]
+id = "ar-communication-stack-q-0017"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How does a receive indication differ from a transmit confirmation?"
+back = "A receive indication delivers incoming data. A transmit confirmation reports the result of an earlier transmission."
+
+[[item]]
+id = "ar-communication-stack-q-0018"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a routing path group affect just one branch of a multicast route?"
+back = "It groups destinations so each branch can be controlled separately."

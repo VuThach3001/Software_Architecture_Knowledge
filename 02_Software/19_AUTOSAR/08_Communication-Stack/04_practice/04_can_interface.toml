@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-04-can-interface"
+
+[[item]]
+id = "ar-communication-stack-q-0019"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which item selects the CAN driver transmit resource in a Can_Write call?"
+options = ["The upper module's receive handle", "The hardware transmit handle", "The CAN identifier in the payload description", "The byte length of the signal"]
+answer = 1
+explanation = "CanIf resolves the HTH through the transmit PDU's buffer configuration."
+
+[[item]]
+id = "ar-communication-stack-q-0020"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An enabled receive length check requires six bytes. Frames arrive with 2, 5, 6, 7 and 8 bytes. How many pass this check?"
+answer = 3
+answer_unit = "frames"
+abs_tolerance = 0
+explanation = "The six-byte frame meets the minimum and both longer frames pass it."
+
+[[item]]
+id = "ar-communication-stack-q-0021"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Software reports a transmit confirmation while a correctly connected analyzer sees no frame. How could a CanIf mode explain this and how would you test it?"
+model_answer = "Check for CANIF_TX_OFFLINE_ACTIVE. This mode can confirm immediately without calling Can_Write. Compare a trace of that driver call and the bus with the same request on a started controller in CANIF_ONLINE."
+rubric = ["Identify the simulated transmission mode", "Explain the missing driver request", "Compare driver and bus observations online"]
+
+[[item]]
+id = "ar-communication-stack-q-0022"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a zero-size CanIf buffer still matter?"
+back = "Its configuration links the transmit PDU to a hardware transmit handle."
+
+[[item]]
+id = "ar-communication-stack-q-0023"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What happens if the driver stays busy and a directly supplied PDU already waiting in the CanIf buffer is updated?"
+back = "The new data replace the buffered data for that PDU."
+
+[[item]]
+id = "ar-communication-stack-q-0024"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why might a BasicCAN receive object need software filtering?"
+back = "Its hardware filter can admit more identifiers than the upper modules should receive."

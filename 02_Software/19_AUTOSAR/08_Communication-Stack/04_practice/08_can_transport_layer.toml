@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-08-can-transport-layer"
+
+[[item]]
+id = "ar-communication-stack-q-0043"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which callback obtains the next outgoing segment from the upper layer?"
+options = ["PduR_CanTpCopyRxData", "PduR_CanTpCopyTxData", "PduR_CanTpRxIndication", "PduR_CanTpStartOfReception"]
+answer = 1
+explanation = "CanTp asks for the outgoing data as each segment is prepared."
+
+[[item]]
+id = "ar-communication-stack-q-0044"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A 24-byte message uses six bytes in the first frame and up to seven per consecutive frame. With two CFs per grant and no waits or retries, how many data and flow control frames are sent in total?"
+answer = 6
+answer_unit = "frames"
+abs_tolerance = 0
+explanation = "One FF and three CFs carry the data. Two FC grants cover those three CFs."
+
+[[item]]
+id = "ar-communication-stack-q-0045"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The sender has transmitted 20 of 24 bytes and completed a block of two consecutive frames. How would you investigate the pause?"
+model_answer = "Check the second flow control grant on the reverse path. Inspect the receiver's available buffer and whether it issued a wait or continue response. Check whether the sender received a valid grant before its N_Bs timeout."
+rubric = ["Recognize the block boundary", "Check receiver capacity and response", "Check arrival against the sender timeout"]
+
+[[item]]
+id = "ar-communication-stack-q-0046"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a nonzero block size in a flow control grant limit?"
+back = "The number of consecutive frames the sender may send under a grant before another grant is needed for remaining data."
+
+[[item]]
+id = "ar-communication-stack-q-0047"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between a frame confirmation and a transport confirmation?"
+back = "A frame confirmation concerns one CAN transfer. The transport confirmation reports the result for the full N-SDU."
+
+[[item]]
+id = "ar-communication-stack-q-0048"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What limits the frame capacity used in the reference package example?"
+back = "The generated CanTp configuration limits an N-PDU to eight bytes and has CAN FD support disabled."

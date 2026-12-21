@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-11-flexray-stack"
+
+[[item]]
+id = "ar-communication-stack-q-0061"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What does the decoupled transmit request counter retain?"
+options = ["An immutable copy of every sample", "The next available bus slot", "A count of requests awaiting service", "A count of receiving applications"]
+answer = 2
+explanation = "The upper layer supplies payload bytes when the transmission operation runs."
+
+[[item]]
+id = "ar-communication-stack-q-0062"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A sample becomes available at 2 ms, is collected at 3 ms and enters its bus slot at 4 ms. How old is it at slot start?"
+answer = 2
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Measure from the sample update at 2 ms to the slot at 4 ms."
+
+[[item]]
+id = "ar-communication-stack-q-0063"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why does the frame contain 14 degrees even though the value changed to 16 degrees before the slot?"
+model_answer = "The decoupled job collected the latest sample at 3 ms, when it was 14 degrees. The 3.5 ms update came after collection and the prepared frame was unchanged when the slot began at 4 ms."
+rubric = ["Identify the collection point", "Select the sample at collection", "Explain why the later update missed the frame"]
+
+[[item]]
+id = "ar-communication-stack-q-0064"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does immediate buffer access change?"
+back = "FrIf can pass the bytes to the driver during the request. The controller still follows the bus schedule."
+
+[[item]]
+id = "ar-communication-stack-q-0065"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a set update bit establish for a packed PDU?"
+back = "The PDU was updated. Its numeric value may be identical to the previous one."
+
+[[item]]
+id = "ar-communication-stack-q-0066"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the maximum of ten PDUs per frame establish in the inspected configuration?"
+back = "It gives a packing limit. The configured mapping determines how many PDUs occupy a particular frame."

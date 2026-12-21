@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-10-lin-stack"
+
+[[item]]
+id = "ar-communication-stack-q-0055"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why would the LIN master call Lin_SendFrame when it wants to read a switch?"
+options = ["It sends a copy of the last response", "It confirms the previous reception", "It transfers schedule ownership to the slave", "It must initiate the header so the slave can respond"]
+answer = 3
+explanation = "The master starts the frame and the direction tells the driver to receive the response."
+
+[[item]]
+id = "ar-communication-stack-q-0056"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The switch headers start at 0 and 35 ms. An update misses the first response and becomes ready at 8 ms. How long until the next switch header?"
+answer = 27
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Subtract the update time of 8 ms from the next header time of 35 ms."
+
+[[item]]
+id = "ar-communication-stack-q-0057"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why could a 5 ms main function period coexist with a 35 ms switch poll interval in this example?"
+model_answer = "The main function checks which entry is due. The three delays add to 35 ms and the switch has just one entry per repeating table. It therefore gets one poll every seven checks."
+rubric = ["Distinguish a check from a poll", "Sum all three delays", "Use one switch entry per repetition"]
+
+[[item]]
+id = "ar-communication-stack-q-0058"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What proves that a requested schedule switch has taken effect at the master interface?"
+back = "LinIf issues the schedule request confirmation after switching tables."
+
+[[item]]
+id = "ar-communication-stack-q-0059"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What schedule opportunity does a slave need to return a diagnostic reply?"
+back = "A slave response frame whose header is initiated by the master."
+
+[[item]]
+id = "ar-communication-stack-q-0060"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the call order of the two LIN main functions in the inspected generated task?"
+back = "The LinSM main function runs before the LinIf main function."

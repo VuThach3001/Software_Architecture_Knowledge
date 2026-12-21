@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-02-com"
+
+[[item]]
+id = "ar-communication-stack-q-0007"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which choice explains two successful writes followed by one outgoing speed sample?"
+options = ["Each write required a separate confirmed delivery", "The receiver changed the signal's configured width", "The speed occupied two bytes in the I-PDU", "A pending signal was updated twice in one period"]
+answer = 3
+explanation = "A pending signal can be overwritten before the periodic transmission becomes due."
+
+[[item]]
+id = "ar-communication-stack-q-0008"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "At 0.01 km/h per count with zero offset, what raw decimal count represents 46.5 km/h?"
+answer = 4650
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "Divide 46.5 by 0.01 to obtain 4650."
+
+[[item]]
+id = "ar-communication-stack-q-0009"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A complete I-PDU arrives regularly. The speed stays fixed while another field changes. How would you investigate whether the speed is fresh?"
+model_answer = "Check whether the speed has an update bit and inspect it across arrivals. Allow for deferred processing before reading the signal. Check reception deadline monitoring and whether timeout preserves the last value."
+rubric = ["Check the speed update bit", "Account for processing time", "Inspect timeout behavior"]
+
+[[item]]
+id = "ar-communication-stack-q-0010"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a successful Com_SendSignal establish for an active pending signal?"
+back = "Com accepted the update. A transmission request may come later."
+
+[[item]]
+id = "ar-communication-stack-q-0011"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What commits staged group signals to the transmit I-PDU?"
+back = "Com_SendSignalGroup copies the staged group together."
+
+[[item]]
+id = "ar-communication-stack-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Can a set update bit accompany an unchanged speed?"
+back = "Yes. A fresh measurement can have the same numeric value as the previous one."

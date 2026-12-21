@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="526" viewBox="0 0 960 526" role="img" aria-labelledby="title description">
+  <title id="title">From wheel speed to a Classic CAN frame</title>
+  <desc id="description">Com packs a speed of 72 kilometers per hour and a validity bit. PduR uses source handle 5 and forwards to CanIf handle 17. CanIf selects CAN identifier 0x321 for the driver. On successful transmission the eight data bytes on the bus start with 20, 1C and 01 in hexadecimal.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #152f48 }
+    .title { font-size: 25px; font-weight: 700 }
+    .subtitle { font-size: 17px; fill: #385571 }
+    .column { font-size: 14px; fill: #42627b; font-weight: 700; letter-spacing: 1.5px }
+    .label { font-size: 20px; font-weight: 700; text-anchor: middle }
+    .operation { font-size: 18px; font-weight: 600 }
+    .detail { font-size: 17px; fill: #385571 }
+    .mono { font-family: Consolas, monospace; font-weight: 600; font-size: 19px }
+    .active { stroke: #125c8d; fill: none; stroke-width: 3; opacity: 0 }
+    .icon { fill: #385571; stroke: #f7fafc; stroke-width: 3 }
+    @keyframes trace {
+      0%, 18% { opacity: 1 }
+      20%, 100% { opacity: 0 }
+    }
+    .step { animation: trace 7.5s ease-in-out infinite }
+    .b { animation-delay: 1.5s }
+    .c { animation-delay: 3s }
+    .d { animation-delay: 4.5s }
+    .e { animation-delay: 6s }
+    @media (prefers-reduced-motion: reduce) { .step { animation: none } }
+    @media print { .step { animation: none } }
+  </style>
+  <rect x="1" y="1" width="958" height="524" rx="18" fill="#f7fafc" stroke="#bfd0de"/>
+  <text x="34" y="44" class="title">Trace a wheel speed onto Classic CAN</text>
+  <text x="34" y="74" class="subtitle">Example with direct data provision, a fixed CAN identifier and successful transmission</text>
+  <text x="76" y="118" class="column">STAGE</text>
+  <text x="270" y="118" class="column">WHAT HAPPENS</text>
+  <text x="631" y="118" class="column">WHAT TO LOOK FOR</text>
+  <path d="M37 166V458" stroke="#839fb5" stroke-width="3" fill="none"/>
+  <path d="M31 199l6 7 6-7m-12 73 6 7 6-7m-12 73 6 7 6-7m-12 73 6 7 6-7" stroke="#385571" stroke-width="2.5" fill="none"/>
+  <g transform="translate(0 135)">
+    <circle cx="37" cy="31" r="8" class="icon"/>
+    <rect x="62" width="866" height="62" rx="10" fill="#fff" stroke="#cfdae4"/>
+    <rect x="62" width="186" height="62" rx="10" fill="#e6d9ff"/>
+    <text x="155" y="38" class="label">Com</text>
+    <text x="270" y="26" class="operation">Pack speed and validity</text>
+    <text x="270" y="49" class="detail">72 km/h gives 7200 counts</text>
+    <text x="631" y="38" class="mono">20 1C 01 00 00 00 00 00</text>
+    <rect x="62" width="866" height="62" rx="10" class="active step"/>
+  </g>
+  <g transform="translate(0 208)">
+    <circle cx="37" cy="31" r="8" class="icon"/>
+    <rect x="62" width="866" height="62" rx="10" fill="#fff" stroke="#cfdae4"/>
+    <rect x="62" width="186" height="62" rx="10" fill="#e6d9ff"/>
+    <text x="155" y="38" class="label">PduR</text>
+    <text x="270" y="26" class="operation">Select the destination</text>
+    <text x="270" y="49" class="detail">Forward the packed bytes</text>
+    <text x="631" y="38" class="operation">Source 5 → CanIf 17</text>
+    <rect x="62" width="866" height="62" rx="10" class="active step b"/>
+  </g>
+  <g transform="translate(0 281)">
+    <circle cx="37" cy="31" r="8" class="icon"/>
+    <rect x="62" width="866" height="62" rx="10" fill="#fff" stroke="#cfdae4"/>
+    <rect x="62" width="186" height="62" rx="10" fill="#d9f2d9"/>
+    <text x="155" y="38" class="label">CanIf</text>
+    <text x="270" y="26" class="operation">Resolve transmit PDU 17</text>
+    <text x="270" y="49" class="detail">Choose the hardware transmit object</text>
+    <text x="631" y="38" class="operation">CAN ID 0x321</text>
+    <rect x="62" width="866" height="62" rx="10" class="active step c"/>
+  </g>
+  <g transform="translate(0 354)">
+    <circle cx="37" cy="31" r="8" class="icon"/>
+    <rect x="62" width="866" height="62" rx="10" fill="#fff" stroke="#cfdae4"/>
+    <rect x="62" width="186" height="62" rx="10" fill="#ffd6d6"/>
+    <text x="155" y="38" class="label">CAN driver</text>
+    <text x="270" y="26" class="operation">Request transmission</text>
+    <text x="270" y="49" class="detail">The controller accepts the write</text>
+    <text x="631" y="38" class="mono">Can_Write → E_OK</text>
+    <rect x="62" width="866" height="62" rx="10" class="active step d"/>
+  </g>
+  <g transform="translate(0 427)">
+    <circle cx="37" cy="31" r="8" class="icon"/>
+    <rect x="62" width="866" height="62" rx="10" fill="#e3f0f7" stroke="#b2cfe1"/>
+    <text x="155" y="38" class="label">CAN bus</text>
+    <text x="270" y="26" class="operation">Observe frame 0x321</text>
+    <text x="270" y="49" class="detail">Eight data bytes in hexadecimal</text>
+    <text x="631" y="38" class="mono">20 1C 01 00 00 00 00 00</text>
+    <rect x="62" width="866" height="62" rx="10" class="active step e"/>
+  </g>
+</svg>
