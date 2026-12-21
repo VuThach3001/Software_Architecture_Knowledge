@@ -1,0 +1,66 @@
+note = "ar-libraries-n-03-bit-handling"
+
+[[item]]
+id = "ar-libraries-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Data is 0x93 and the mask is 0x94. Which call returns TRUE?"
+options = ["Bfx_TstBitLnMask, as one mask bit is enough", "Bfx_TstBitMask, as one mask bit is enough", "Both calls, because the masks overlap", "Neither call, because bit 2 is not set"]
+answer = 0
+explanation = "Bits 7 and 4 are set, bit 2 is not. TstBitLnMask needs one mask bit, TstBitMask needs all of them."
+
+[[item]]
+id = "ar-libraries-q-0016"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A 16-bit word holds 0x00F0. You call Bfx_PutBits_u16u8u8u16(&Word, 8, 3, 5). Which decimal value does the word hold now?"
+answer = 1520
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "The pattern 5 moves to bit 8: 0x0500. Combined with 0x00F0 this gives 0x05F0 = 1,520."
+
+[[item]]
+id = "ar-libraries-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "What does Bfx_GetBits return for data 0x3C5A, start bit 4 and length 5? Answer in decimal."
+answer = 5
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "0x3C5A shifted right by 4 is 0x03C5. The lowest five bits of 0xC5 (1100 0101) are 00101 = 5."
+
+[[item]]
+id = "ar-libraries-q-0018"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Two tasks of different priority each set their own bit in one shared word with Bfx_SetBit. Explain how a bit can get lost and name one solution."
+model_answer = "Bfx_SetBit reads the word, changes it and writes it back. If the high-priority task runs between the read and the write of the other task, its bit is overwritten by the old copy. An exclusive area around the whole operation prevents this, or each task gets its own word."
+rubric = ["Read, change and write are separate steps", "Interruption between read and write", "Old copy overwrites the new bit", "Exclusive area or separate words"]
+
+[[item]]
+id = "ar-libraries-q-0019"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between a shift and a rotation?"
+back = "A shift drops the bits that leave the word and fills with zeros. A rotation brings them back on the other side."
+
+[[item]]
+id = "ar-libraries-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does Bfx_SetBit_u8u8(&Data, 9) do in the reference package?"
+back = "Nothing visible. The mask is cut to 8 bits and becomes 0. Data stays unchanged and no error is reported."
+
+[[item]]
+id = "ar-libraries-q-0021"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the linked image of the reference package contain no Bfx function?"
+back = "All 88 configured Bfx functions are inline, so their code is placed directly at each caller."
