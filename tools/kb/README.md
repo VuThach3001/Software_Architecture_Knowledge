@@ -74,6 +74,12 @@ preview deployment, so it is public only while the Pages project's "Preview acce
 the main site with `KB_DRAFTS_URL` set to the preview, so a draft note is linked there
 from its topic page and the home page.
 
+The same main site, without the drafts, is also published to GitHub Pages at
+`https://vuthach3001.github.io/Software_Architecture_Knowledge/` (job `pages`; the repo
+is public). It needs Settings > Pages > Source: GitHub Actions. Every page links
+relative to itself, so the site works under that path; only mdBook's `404.html` gets
+its `<base>` set to the path in that job.
+
 1. The Pages project `kb-study-notes` exists (`npx wrangler pages project create
    kb-study-notes --production-branch main`; a first run on `main` creates it too).
    Another name goes in the repo variable `CLOUDFLARE_PAGES_PROJECT`; it is in the
