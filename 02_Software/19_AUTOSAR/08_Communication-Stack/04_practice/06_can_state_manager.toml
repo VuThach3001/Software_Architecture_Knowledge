@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-06-can-state-manager"
+
+[[item]]
+id = "ar-communication-stack-q-0031"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which observation establishes that CanSM has reported full communication for the requested channel?"
+options = ["An accepted full request", "A controller start request", "A normal transceiver indication", "A full indication to ComM"]
+answer = 3
+explanation = "Each earlier step can occur before the network transition finishes."
+
+[[item]]
+id = "ar-communication-stack-q-0032"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Bus-off occurs at 100 ms. A 50 ms delay applies with no extra delay. Restart completes at 130 ms. How much of the delay remains then?"
+answer = 20
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The delay runs from the fault. At 130 ms, 30 of the 50 ms have elapsed."
+
+[[item]]
+id = "ar-communication-stack-q-0033"
+status = "draft"
+part = 1
+type = "written"
+prompt = "How could you distinguish an orderly transition to silent communication from bus-off recovery in a trace?"
+model_answer = "Check the latest ComM request for the channel. Look for a controller bus-off callback and a bus-off report to BswM. A silent indication during recovery can be followed by controller restart and restored transmission."
+rubric = ["Inspect the requested mode", "Check fault evidence", "Follow the recovery sequence"]
+
+[[item]]
+id = "ar-communication-stack-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a request with a valid network handle be denied just after CanSM_Init?"
+back = "The initial transition for that network may still be in progress."
+
+[[item]]
+id = "ar-communication-stack-q-0035"
+status = "draft"
+part = 1
+type = "card"
+prompt = "When does the second bus-off delay apply?"
+back = "When the relevant recovery retry count reaches or exceeds the configured threshold."
+
+[[item]]
+id = "ar-communication-stack-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which file in the reference package shows both controller and PDU mode requests during recovery?"
+back = "CanSM_ControllerBusoff.c under NeoCanStack/CanSM."

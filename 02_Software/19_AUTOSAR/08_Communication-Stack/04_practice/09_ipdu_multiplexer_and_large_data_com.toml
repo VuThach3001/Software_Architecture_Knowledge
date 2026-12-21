@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-09-ipdu-multiplexer-and-large-data-com"
+
+[[item]]
+id = "ar-communication-stack-q-0049"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which field selects the dynamic interpretation of a multiplexed I-PDU?"
+options = ["The selector in the dynamic part", "The length of the static part", "The first byte of every container", "The transport receive buffer size"]
+answer = 0
+explanation = "The selected dynamic input carries the configured selector value."
+
+[[item]]
+id = "ar-communication-stack-q-0050"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Two payloads use five and seven bytes. With one four-byte header per entry, how many bytes do they occupy together?"
+answer = 20
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "The payloads total twelve bytes and their two headers add eight."
+
+[[item]]
+id = "ar-communication-stack-q-0051"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why does a one-byte report fail to fit when four bytes remain in a dynamic container with short headers?"
+model_answer = "Each entry needs its own four-byte header. One payload byte brings the total to five bytes, exceeding the remaining space by one byte."
+rubric = ["Count the additional header", "Add the payload", "Compare with free space"]
+
+[[item]]
+id = "ar-communication-stack-q-0052"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a successful LdCom_CopyRxData with a nonzero length indicate?"
+back = "The requested portion was copied. The final TP indication reports the transfer outcome."
+
+[[item]]
+id = "ar-communication-stack-q-0053"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What determines the start of the next entry in a dynamic container?"
+back = "Advance from the current header by its size plus the payload length it declares."
+
+[[item]]
+id = "ar-communication-stack-q-0054"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which LdCom directions are configured for TP in the inspected export?"
+back = "Both directions. One I-PDU sends and the other receives."

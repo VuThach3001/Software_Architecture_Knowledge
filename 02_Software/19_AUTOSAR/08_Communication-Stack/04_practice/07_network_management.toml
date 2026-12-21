@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-07-network-management"
+
+[[item]]
+id = "ar-communication-stack-q-0037"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "An active CAN node in Ready Sleep receives an ordinary NM PDU with communication enabled. What happens to its NM timeout timer?"
+options = ["It expires immediately", "It stops until the next local request", "It restarts from the configured duration", "It changes to the bus-sleep wait timer"]
+answer = 2
+explanation = "Successful NM reception restarts the timer in Network Mode when transmission ability is enabled."
+
+[[item]]
+id = "ar-communication-stack-q-0038"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The last NM reception at 240 ms restarts a 300 ms timeout in Ready Sleep. A timed 200 ms wait follows without interruption. At what timestamp does Bus-Sleep begin?"
+answer = 740
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The timeout ends at 540 ms. Adding the separate wait gives 740 ms."
+
+[[item]]
+id = "ar-communication-stack-q-0039"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Compare successful receipt of an NM PDU in Prepare Bus-Sleep and in Bus-Sleep."
+model_answer = "In Prepare Bus-Sleep the node returns to Network Mode, normally through Repeat Message. In Bus-Sleep it reports Nm_NetworkStartIndication and the upper layers decide whether to wake."
+rubric = ["Describe the return from preparation", "Name the start indication", "Identify who decides on wakeup"]
+
+[[item]]
+id = "ar-communication-stack-q-0040"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a node in Ready Sleep stay awake after releasing the network?"
+back = "Another participant can keep sending NM PDUs that restart the local timeout."
+
+[[item]]
+id = "ar-communication-stack-q-0041"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which state follows Repeat Message if local demand ended during the repeat interval?"
+back = "Ready Sleep once the repeat interval ends."
+
+[[item]]
+id = "ar-communication-stack-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What evidence settles whether the two channels in the reference package use the Nm coordinator?"
+back = "The generated Nm_Cfg.h disables coordinator support. The presence of CAN and FlexRay entries alone cannot establish coordination."

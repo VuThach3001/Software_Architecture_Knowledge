@@ -1,0 +1,55 @@
+note = "ar-communication-stack-n-05-can-driver-and-transceiver"
+
+[[item]]
+id = "ar-communication-stack-q-0025"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which identifier from an accepted write links a later CanIf_TxConfirmation to its software PDU?"
+options = ["The saved swPduHandle", "The hardware transmit handle", "The frame's CAN identifier", "The transceiver identifier"]
+answer = 0
+explanation = "The driver retains the software handle for the callback. The other identifiers describe the resource, frame or device."
+
+[[item]]
+id = "ar-communication-stack-q-0026"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A write succeeds at 11 ms, transmission finishes at 12 ms and polling reports it at 15 ms. How much time passed between completion and the report?"
+answer = 3
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Subtract hardware completion at 12 ms from the report time of 15 ms."
+
+[[item]]
+id = "ar-communication-stack-q-0027"
+status = "draft"
+part = 1
+type = "written"
+prompt = "A controller start was requested but no frames appear. How would you check both devices before examining the payload?"
+model_answer = "Match the start request to the controller's STARTED indication. Find the corresponding transceiver and check its NORMAL indication or a successful mode read. Then check whether the driver accepted a write."
+rubric = ["Verify the controller indication", "Check the transceiver mode", "Inspect the write result"]
+
+[[item]]
+id = "ar-communication-stack-q-0028"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What are two possible causes of CAN_BUSY?"
+back = "No available transmit buffer or a preempting write on the same handle that cannot be handled concurrently."
+
+[[item]]
+id = "ar-communication-stack-q-0029"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How does a transceiver move from NORMAL to SLEEP?"
+back = "Request and establish STANDBY first, then request SLEEP on hardware that supports it."
+
+[[item]]
+id = "ar-communication-stack-q-0030"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the counts of 25 and one describe in the reference package?"
+back = "A maximum of 25 transmit handles in the controller configuration and one configured transceiver."
