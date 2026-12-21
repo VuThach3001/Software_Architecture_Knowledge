@@ -1,0 +1,55 @@
+note = "ar-rte-n-05-bsw-scheduler"
+
+[[item]]
+id = "ar-rte-q-0025"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which reference identifies the OS task in a BSW event-to-task mapping?"
+options = ["RteBswMappedToTaskRef", "RteBswEventRef", "RteBswPositionInTask", "RteMappedToTaskRef"]
+answer = 0
+explanation = "The BSW task reference selects the execution context. RteMappedToTaskRef belongs to the application mapping."
+
+[[item]]
+id = "ar-rte-q-0026"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A job needs three steps. If one step runs per eligible call at 5, 15 and 20 ms and execution time is ignored, at what timestamp does it finish?"
+answer = 20
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The third eligible call occurs at 20 ms."
+
+[[item]]
+id = "ar-rte-q-0027"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Why can a task keep running BSW work after application scheduling has stopped?"
+model_answer = "SchM has a separate lifetime. Rte_Stop prevents further application activations on the core, but BSW scheduling can continue until SchM_Deinit. Inspect the task's eligibility checks for each kind of work."
+rubric = ["Distinguish the two lifetimes", "Explain the effect of Rte_Stop", "Identify the SchM boundary"]
+
+[[item]]
+id = "ar-rte-q-0028"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Does a BSW background event specify a fixed period?"
+back = "No. An integrator can choose a background task or a regular recurrence."
+
+[[item]]
+id = "ar-rte-q-0029"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What connects the NvM background event to the C function?"
+back = "The event starts SE_MainFunction, whose implemented entry is NvM_MainFunction."
+
+[[item]]
+id = "ar-rte-q-0030"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What determines how an exclusive area is protected?"
+back = "The integration configuration and generated implementation select the mechanism for that area."

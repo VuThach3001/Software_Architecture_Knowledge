@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc">
+  <title id="title">Two reads of speed during one runnable invocation</title>
+  <desc id="desc">The published speed changes from 40 to 44 kilometres per hour between reads. Implicit access still returns 40 on the second read. Explicit access returns 44. Both see 44 on the next invocation with no further update.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill:#152f46 }
+    .small { font-size:16px; fill:#425770 }
+    .label { font-size:16px; font-weight:700; letter-spacing:1.6px }
+    .row { font-size:21px; font-weight:650 }
+    .code { font:16px Consolas, monospace; fill:#425770 }
+    .value { font-size:25px; font-weight:700; text-anchor:middle }
+    .implicit { stroke:#136c63; fill:none; stroke-width:3 }
+    .explicit { stroke:#285c9c; fill:none; stroke-width:3 }
+    .step { stroke:#a45612; stroke-dasharray:6 6; stroke-width:2 }
+    .pulse { fill:#ffd98e; stroke:#c37e0e; stroke-width:2; opacity:0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { animation: focus 7.2s ease-in-out infinite }
+      .b { animation-delay:-5.4s }
+      .c { animation-delay:-3.6s }
+      .d { animation-delay:-1.8s }
+    }
+    @keyframes focus {
+      0%,20% {opacity:.55}
+      24%,96% {opacity:0}
+      100% {opacity:.55}
+    }
+  </style>
+  <rect x="1" y="1" width="1098" height="508" rx="18" fill="#fafcfe" stroke="#adbfce"/>
+  <text x="32" y="44" font-size="26" font-weight="700">One publication between reads</text>
+  <text x="1067" y="42" text-anchor="end" class="small">Speed in km/h</text>
+  <rect x="251" y="71" width="561" height="355" rx="14" fill="#edf3f7"/>
+  <rect x="838" y="71" width="230" height="355" rx="14" fill="#e9f4f4"/>
+  <g text-anchor="middle" class="label">
+    <text x="532" y="102">CURRENT INVOCATION</text>
+    <text x="953" y="102">NEXT INVOCATION</text>
+  </g>
+  <g>
+    <rect class="pulse a" x="276" y="118" width="145" height="290" rx="12"/>
+    <rect class="pulse b" x="453" y="118" width="158" height="290" rx="12"/>
+    <rect class="pulse c" x="642" y="118" width="145" height="290" rx="12"/>
+    <rect class="pulse d" x="881" y="118" width="145" height="290" rx="12"/>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="600">
+    <text x="348" y="149">First read</text>
+    <text x="532" y="149" style="fill:#8a4209">Publish 44</text>
+    <text x="714" y="149">Second read</text>
+    <text x="953" y="149">First read</text>
+  </g>
+  <path d="M32 236H1067M32 330H1067" stroke="#bed0dd"/>
+  <text x="32" y="197" class="row">Published speed</text>
+  <text x="32" y="277" class="row" style="fill:#136c63">Implicit</text>
+  <text x="32" y="303" class="code">Rte_IRead</text>
+  <text x="32" y="370" class="row" style="fill:#285c9c">Explicit</text>
+  <text x="32" y="396" class="code">Rte_DRead</text>
+  <path class="step" d="M532 160V412"/>
+  <path d="M274 210H532V187H1046" fill="none" stroke="#526982" stroke-width="3"/>
+  <circle cx="532" cy="187" r="6" fill="#a45612"/>
+  <g class="value">
+    <text x="348" y="199">40</text>
+    <rect x="680" y="164" width="68" height="46" rx="14" fill="#fafcfe"/>
+    <text x="714" y="196">44</text>
+    <rect x="919" y="164" width="68" height="46" rx="14" fill="#fafcfe"/>
+    <text x="953" y="196">44</text>
+  </g>
+  <path class="implicit" d="M348 283H714"/>
+  <path class="explicit" d="M348 382H532V366H714"/>
+  <g class="implicit" style="fill:#e2f6ef">
+    <rect x="306" y="257" width="84" height="52" rx="26"/>
+    <rect x="672" y="257" width="84" height="52" rx="26"/>
+    <rect x="911" y="257" width="84" height="52" rx="26"/>
+  </g>
+  <g class="explicit" style="fill:#e0edff">
+    <rect x="306" y="356" width="84" height="52" rx="11"/>
+    <rect x="672" y="340" width="84" height="52" rx="11"/>
+    <rect x="911" y="340" width="84" height="52" rx="11"/>
+  </g>
+  <g class="value">
+    <text x="348" y="292">40</text><text x="714" y="292">40</text><text x="953" y="292">44</text>
+    <text x="348" y="391">40</text><text x="714" y="375">44</text><text x="953" y="375">44</text>
+  </g>
+  <text x="32" y="465" font-size="18" font-weight="600">At a 42 km/h threshold, the second explicit read would give a different decision.</text>
+  <text x="32" y="490" class="small">Both designs use valid local data. The publication completes before the second read, with no later update.</text>
+</svg>

@@ -1,0 +1,55 @@
+note = "ar-rte-n-06-multicore-rte-and-ioc"
+
+[[item]]
+id = "ar-rte-q-0031"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What establishes that communication crosses a core boundary?"
+options = ["The number of application ports", "The receiver’s numeric API suffix", "The presence of an IOC callback", "The two endpoint core assignments"]
+answer = 3
+explanation = "Resolve each endpoint through its OS application and compare the assigned cores."
+
+[[item]]
+id = "ar-rte-q-0032"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An empty FIFO holds two events. Three sends arrive before any receive. How many sends succeed?"
+answer = 2
+answer_unit = "sends"
+abs_tolerance = 0
+explanation = "The first two fill the buffer. The third is refused."
+
+[[item]]
+id = "ar-rte-q-0033"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why could a receive indicate lost data and still deliver a valid value?"
+model_answer = "An earlier send was refused because the queue was full. The next receive reports that loss and returns the oldest accepted item. Check both the status and the delivered payload."
+rubric = ["Identify the refused send", "Explain the loss indication", "Identify the valid accepted item"]
+
+[[item]]
+id = "ar-rte-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Who supplies the hardware-specific IOC implementation?"
+back = "The OS implementation uses the communication description produced during RTE generation."
+
+[[item]]
+id = "ar-rte-q-0035"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does an IOC notification establish?"
+back = "Data is available. It cannot establish when the consumer ran."
+
+[[item]]
+id = "ar-rte-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the reader suffix on Rte_Rx_000048 fail to identify?"
+back = "Its core. The OS application mapping places this reader on core 5."

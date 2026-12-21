@@ -1,0 +1,55 @@
+note = "ar-rte-n-01-rte-role-and-generation-phases"
+
+[[item]]
+id = "ar-rte-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which artifact lets a component developer check the modeled access before task allocation?"
+options = ["The contract application header", "The final task execution trace", "The network transmission schedule", "The generated OS alarm table"]
+answer = 0
+explanation = "The contract phase generates the application API from the component description."
+
+[[item]]
+id = "ar-rte-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "How many 10 ms controller periods fit in one 20 ms publication interval?"
+answer = 2
+answer_unit = "periods"
+abs_tolerance = 0
+explanation = "Divide the publication interval by the controller period. This does not establish when the value arrived."
+
+[[item]]
+id = "ar-rte-q-0003"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A provider moves to another ECU and the receiving component still compiles. What would you check next?"
+model_answer = "Confirm that the interface and runnable access stayed compatible, trace the new communication route and compare update times with the receiver period."
+rubric = ["Verify the contract", "Trace the deployment", "Check reception timing"]
+
+[[item]]
+id = "ar-rte-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does the VFB let a designer describe before deployment?"
+back = "The communication relationships between components through ports and interfaces."
+
+[[item]]
+id = "ar-rte-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can a valid XML input still fail integration?"
+back = "Its references can disagree with other selected inputs or point to absent instances."
+
+[[item]]
+id = "ar-rte-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does an object-code delivery constrain API mapping?"
+back = "The compiled component already depends on the contract used to build it."
