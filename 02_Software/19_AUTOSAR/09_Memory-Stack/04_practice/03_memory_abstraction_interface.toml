@@ -1,0 +1,55 @@
+note = "ar-memory-stack-n-03-memory-abstraction-interface"
+
+[[item]]
+id = "ar-memory-stack-q-0013"
+status = "draft"
+part = 4
+type = "mcq"
+prompt = "Three devices report MEMIF_IDLE, MEMIF_BUSY_INTERNAL and MEMIF_BUSY. What does a broadcast MemIf_GetStatus return?"
+options = ["MEMIF_IDLE", "MEMIF_UNINIT", "MEMIF_BUSY_INTERNAL", "MEMIF_BUSY"]
+answer = 3
+explanation = "Busy takes precedence over internal work and idle. An uninitialized device would take priority over busy."
+
+[[item]]
+id = "ar-memory-stack-q-0014"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A block has base number 20 and two dataset-selection bits. Which decimal lower block number selects index 2?"
+answer = 82
+answer_unit = "block number"
+abs_tolerance = 0
+explanation = "Shift the base left twice to obtain 80, then add index 2."
+
+[[item]]
+id = "ar-memory-stack-q-0015"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A breakpoint on MemIf_Write in MemIf_MainFunction.c never fires, yet Fee receives the write. How would you trace the active route?"
+model_answer = "Check the generated MemIf device counts and the combined Fee and Ea switch. Follow MemIf.h to the single-device branch in MemIf_Inl.h. Trace the block number and pointer from NvM_MemIf.c into Fee_Write."
+rubric = ["Use the generated configuration", "Find the active inline implementation", "Track arguments at the NvM and Fee boundaries"]
+
+[[item]]
+id = "ar-memory-stack-q-0016"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How can a synchronous MemIf_Write return before programming finishes?"
+back = "It synchronously forwards the request and its return code. The underlying storage job can continue asynchronously."
+
+[[item]]
+id = "ar-memory-stack-q-0017"
+status = "draft"
+part = 3
+type = "card"
+prompt = "For an eight-byte block, what is the largest read length at byte offset 5?"
+back = "Three bytes, covering offsets 5, 6 and 7."
+
+[[item]]
+id = "ar-memory-stack-q-0018"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which two queries separate a device’s current activity from its last job outcome?"
+back = "Use MemIf_GetStatus for activity and MemIf_GetJobResult for the selected device’s last accepted job."

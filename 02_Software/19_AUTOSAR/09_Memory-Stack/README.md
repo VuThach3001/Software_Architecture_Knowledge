@@ -33,16 +33,32 @@ Non-volatile data: NvM, the memory abstraction interface, flash EEPROM emulation
 - Flash EEPROM emulation
 - Flash driver
 
+## Map
+```mermaid
+flowchart TB
+  A["01 · Memory stack overview"] --> B["02 · NvM<br/>Which block should be saved?"]
+  B --> C["03 · MemIf<br/>Which device handles it?"]
+  C --> D["04 · Fee<br/>Which record holds the data?"]
+  D --> E["05 · Fls<br/>Which flash range is accessed?"]
+  classDef svc fill:#e6d9ff,color:#302448
+  classDef ecu fill:#d9f2d9,color:#193c2c
+  classDef mcal fill:#ffd6d6,color:#512321
+  class B svc
+  class C,D ecu
+  class E mcal
+```
+*Follow the eight-byte shutdown block down to flash. At the next startup, work back up the stack to explain the value in RAM.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Each note has three exercises and three flashcards in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Memory stack overview | `01_learning/01_memory_stack_overview.md` | planned |
-| 02 | Nvram manager | `01_learning/02_nvram_manager.md` | planned |
-| 03 | Memory abstraction interface | `01_learning/03_memory_abstraction_interface.md` | planned |
-| 04 | Flash eeprom emulation | `01_learning/04_flash_eeprom_emulation.md` | planned |
-| 05 | Flash driver | `01_learning/05_flash_driver.md` | planned |
+| 01 | [Memory stack overview](01_learning/01_memory_stack_overview.md) · [practice](04_practice/01_memory_stack_overview.toml) | `01_learning/01_memory_stack_overview.md` | draft |
+| 02 | [NVRAM manager](01_learning/02_nvram_manager.md) · [practice](04_practice/02_nvram_manager.toml) | `01_learning/02_nvram_manager.md` | draft |
+| 03 | [Memory abstraction interface](01_learning/03_memory_abstraction_interface.md) · [practice](04_practice/03_memory_abstraction_interface.toml) | `01_learning/03_memory_abstraction_interface.md` | draft |
+| 04 | [Flash EEPROM emulation](01_learning/04_flash_eeprom_emulation.md) · [practice](04_practice/04_flash_eeprom_emulation.toml) | `01_learning/04_flash_eeprom_emulation.md` | draft |
+| 05 | [Flash driver](01_learning/05_flash_driver.md) · [practice](04_practice/05_flash_driver.toml) | `01_learning/05_flash_driver.md` | draft |
 
 ## In the Reference Package
 - `Mem` (NvM, MemIf, `neo_FeeFs*`, `neo_Fls*`).
