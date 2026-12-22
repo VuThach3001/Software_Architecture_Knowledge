@@ -1,0 +1,66 @@
+note = "ecu-asw-fuel-and-injection-n-02-injection-setpoints"
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does the injection coordinator run in a 20 ms task?"
+options = ["Because the crankshaft position is unknown", "To save computing time at high engine speed", "Because the driver accepts plans only every 20 ms", "To give the maps time to be loaded"]
+answer = 1
+explanation = "Most inputs of the decision change slowly. At high speed there would be little time to repeat it for each combustion."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: base pilot quantity 2 mg, correction value 5 mg, factor 0.4. What is the set point?"
+answer = 4
+answer_unit = "mg"
+abs_tolerance = 0.01
+explanation = "2 + 0.4 · 5 = 4 mg."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a factor falls in a straight line from 1 at 0 °C to 0 at 80 °C. How large is it at 60 °C?"
+answer = 0.25
+answer_unit = "-"
+abs_tolerance = 0.001
+explanation = "(80 − 60) ÷ (80 − 0) = 0.25."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0011"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Why does the software store a correction value and a separate factor instead of a full map for each temperature?"
+model_answer = "A full map for each temperature needs much memory and much time on the test bench. With the split, one base map describes the warm engine, one map gives the change at full effect, and a curve over temperature says how much of it is applied."
+rubric = ["Less memory", "Less bench time", "Value says how much, factor says how strongly"]
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the endings `Set`, `Cor` and `AddCor` mean in `NeoInjSet`?"
+back = "`Set`: base values from maps. `Cor`: correction for the environment. `AddCor`: further additions, where projects differ."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the injection pattern?"
+back = "The answer to the question which pulses exist in this cycle. It is decided before the values of the pulses are calculated."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What happens to the set points when the operating mode changes?"
+back = "The values for the present and the next mode are both calculated. `NeoInjSys` moves from one to the other with a ramp, so there is no sudden step."

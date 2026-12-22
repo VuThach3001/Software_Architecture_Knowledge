@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title description">
+  <title id="title">From a fuel demand to an injection pulse</title>
+  <desc id="description">Invented example with five steps. The demand is 40 milligrams for one combustion. It is split into a pilot of 4 milligrams and a main injection of 36 milligrams. The main start is planned at 354 degrees. Shortly before the pulse, corrections raise the main quantity to 37.8 milligrams. The rail pressure turns this into a pulse of 0.8 milliseconds. The five highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 17% { opacity: 1 }
+      20%, 97% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 10s linear infinite }
+      .second { animation-delay: -8s }
+      .third { animation-delay: -6s }
+      .fourth { animation-delay: -4s }
+      .fifth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="440" rx="20" fill="#f3f7fa"/>
+  <text x="26" y="44" font-size="27" font-weight="750">From a fuel demand to an injection pulse</text>
+  <text class="small" x="974" y="42" text-anchor="end" style="fill:#436079">INVENTED NUMBERS</text>
+
+  <path d="M26 78H592 M612 78H974" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="26" y="64" width="176" height="28" fill="#f3f7fa"/>
+  <rect x="612" y="64" width="250" height="28" fill="#f3f7fa"/>
+  <text class="small" x="26" y="84">PLANNED IN TASKS</text>
+  <text class="small" x="612" y="84">SHORTLY BEFORE THE PULSE</text>
+  <path d="M602 66V352" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(26 104)">
+    <rect class="step" width="178" height="236" rx="16"/>
+    <rect class="active" width="178" height="236" rx="16"/>
+    <text class="phase" x="15" y="32">1. Demand</text>
+    <rect x="15" y="48" width="148" height="78" rx="12" fill="#cfe8ff"/>
+    <path class="icon" d="M89 60C76 77 70 86 70 96A19 19 0 0 0 108 96C108 86 102 77 89 60Z" style="fill:#8bbbe7"/>
+    <text class="key" x="15" y="164">40 mg</text>
+    <text class="body" x="15" y="194">Fuel for one</text>
+    <text class="body" x="15" y="216">combustion</text>
+  </g>
+
+  <g transform="translate(218 104)">
+    <rect class="step" width="178" height="236" rx="16"/>
+    <rect class="active second" width="178" height="236" rx="16"/>
+    <text class="phase" x="15" y="32">2. Split</text>
+    <rect x="15" y="48" width="148" height="78" rx="12" fill="#cfe8ff"/>
+    <path class="icon" d="M28 112H46V96H56V112H92V66H128V112H150"/>
+    <text class="key" x="15" y="164">4 + 36 mg</text>
+    <text class="body" x="15" y="194">Pilot and main</text>
+    <text class="body" x="15" y="216">injection</text>
+  </g>
+
+  <g transform="translate(410 104)">
+    <rect class="step" width="178" height="236" rx="16"/>
+    <rect class="active third" width="178" height="236" rx="16"/>
+    <text class="phase" x="15" y="32">3. Plan start</text>
+    <rect x="15" y="48" width="148" height="78" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <circle cx="89" cy="87" r="29" fill="#fff"/>
+      <path d="M89 87V58 M89 87L79 60"/>
+      <path d="M89 52V46"/>
+    </g>
+    <text class="key" x="15" y="164">354°</text>
+    <text class="body" x="15" y="194">Main pulse, 6°</text>
+    <text class="body" x="15" y="216">before TDC</text>
+  </g>
+
+  <g transform="translate(616 104)">
+    <rect class="step" width="172" height="236" rx="16"/>
+    <rect class="active fourth" width="172" height="236" rx="16"/>
+    <text class="phase" x="15" y="32">4. Correct</text>
+    <rect x="15" y="48" width="142" height="78" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M50 114V76H78V114Z" fill="#fff"/>
+      <path d="M94 114V68H122V114Z" fill="#8bbbe7"/>
+      <path d="M134 78V62M126 70H142"/>
+    </g>
+    <text class="key" x="15" y="164">37.8 mg</text>
+    <text class="body" x="15" y="194">Main pulse for</text>
+    <text class="body" x="15" y="216">this cylinder</text>
+  </g>
+
+  <g transform="translate(802 104)">
+    <rect class="step" width="172" height="236" rx="16"/>
+    <rect class="active fifth" width="172" height="236" rx="16"/>
+    <text class="phase" x="15" y="32">5. Convert</text>
+    <rect x="15" y="48" width="142" height="78" rx="12" fill="#fff3b0"/>
+    <g class="icon">
+      <path d="M30 112H58V66H114V112H142"/>
+      <path d="M62 88H110M69 82L62 88L69 94M103 82L110 88L103 94"/>
+    </g>
+    <text class="key" x="15" y="164">0.8 ms</text>
+    <text class="body" x="15" y="194">Uses the latest</text>
+    <text class="body" x="15" y="216">rail pressure</text>
+  </g>
+
+  <path d="M115 368H888" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="115" cy="368" r="6"/><circle cx="307" cy="368" r="6"/><circle cx="499" cy="368" r="6"/>
+    <circle cx="702" cy="368" r="6"/><circle cx="888" cy="368" r="6"/>
+  </g>
+  <circle class="dot" cx="115" cy="368" r="9"/>
+  <circle class="dot second" cx="307" cy="368" r="9"/>
+  <circle class="dot third" cx="499" cy="368" r="9"/>
+  <circle class="dot fourth" cx="702" cy="368" r="9"/>
+  <circle class="dot fifth" cx="888" cy="368" r="9"/>
+  <text x="500" y="416" class="body" text-anchor="middle">The start is fixed early as an angle. The duration is fixed late as a time.</text>
+</svg>

@@ -1,0 +1,66 @@
+note = "ecu-asw-fuel-and-injection-n-04-injection-hydraulics"
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0022"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why is the duration of a pulse calculated a second time shortly before the pulse?"
+options = ["To check the first result for memory errors", "To convert the duration into a crank angle", "Because the driver uses another unit of time", "To use the latest measured rail pressure"]
+answer = 3
+explanation = "The task uses a filtered or predicted pressure for the plan. The interrupt has the latest measured value, so the quantity is more accurate."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: 24 mg, density 0.8 mg/mm³, flow 50 mm³ per ms, equal opening and closing delays. How long is the energising time?"
+answer = 0.6
+answer_unit = "ms"
+abs_tolerance = 0.001
+explanation = "24 ÷ 0.8 = 30 mm³. 30 ÷ 50 = 0.6 ms. Equal delays cancel."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: at 1,000 bar a pulse needs 0.64 ms. How long is it at 640 bar in the square-root model, with equal delays?"
+answer = 0.8
+answer_unit = "ms"
+abs_tolerance = 0.001
+explanation = "√(640 ÷ 1000) = 0.8. The flow falls to 80 %, so the duration is 0.64 ÷ 0.8 = 0.8 ms."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0025"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The estimate and the final duration use the same internal function. What is the advantage, and what is the cost?"
+model_answer = "Most corrections are written only once and work in both calculations, so the two results fit together. The cost is a long calculation in an interrupt, where computing time is short."
+rubric = ["Most corrections act on both results", "No second place to maintain", "Long calculation in an interrupt"]
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which steps lead from the fuel mass to the energising time?"
+back = "Mass to volume with the density, volume to injection duration with the rail pressure, then the opening delay is added and the closing delay is subtracted."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the correction for pressure waves do?"
+back = "An earlier pulse causes a pressure wave in the pipe. A second pulse gets more or less fuel, depending on the distance and the pressure. The correction removes this error."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0028"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why are small pulses the most sensitive ones?"
+back = "An error in the opening or closing delay has the same length for each pulse. For a short pulse it is a large part of the duration."

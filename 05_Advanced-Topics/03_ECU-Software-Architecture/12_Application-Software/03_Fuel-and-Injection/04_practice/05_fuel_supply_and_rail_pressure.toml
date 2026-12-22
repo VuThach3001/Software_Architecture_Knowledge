@@ -1,0 +1,66 @@
+note = "ecu-asw-fuel-and-injection-n-05-fuel-supply-and-rail-pressure"
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0029"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which actuator can lower the rail pressure quickly?"
+options = ["The metering unit before the pump", "The pre-supply pump in the tank", "The pressure control valve at the rail", "The filter in the low-pressure part"]
+answer = 2
+explanation = "The valve lets fuel out of the rail. The metering unit can only stop the supply."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0030"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: each combustion takes 45 mm³ of fuel and the leaks take 15 mm³. There are 40 combustions per second. How much must the pump deliver?"
+answer = 2400
+answer_unit = "mm³/s"
+abs_tolerance = 0.5
+explanation = "(45 + 15) · 40 = 2,400 mm³ per second."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0031"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: 1 mm³ changes the pressure by 1 bar. A controller adds 0.5 mm³ per bar of error in each step. The error is 40 bar. How large is it after two steps?"
+answer = 10
+answer_unit = "bar"
+abs_tolerance = 0.01
+explanation = "Each step removes half of the error: 40 → 20 → 10 bar."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0032"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The feed-forward value is a little too small. Why does a purely proportional controller leave a permanent error, and what solves this?"
+model_answer = "The missing fuel must come from the controller all the time. A proportional controller gives an output only if there is an error, so an error must remain. An integral part adds up the error until it delivers the missing fuel. Then the error can go to zero."
+rubric = ["Missing fuel must come from the controller", "Proportional output needs an error", "Integral part removes the error"]
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0033"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can the driver of an actuator stay the same when the control law changes?"
+back = "It receives only a demand. How the demand was calculated does not matter for it. Between both sides there are only a few values."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does the feed-forward part of the pressure loop calculate?"
+back = "The fuel that is needed anyway: the injected quantity plus the expected leaks. The controller only corrects the remaining error."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0035"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the evaluation of the rail pressure have its own task?"
+back = "The pressure pulses with the pump and the injections. The task follows the sampling of the sensor. A slow time task alone would see random points of the pulsation."
