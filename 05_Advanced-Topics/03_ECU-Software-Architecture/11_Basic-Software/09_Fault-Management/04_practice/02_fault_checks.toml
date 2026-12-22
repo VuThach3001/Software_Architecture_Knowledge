@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-02-fault-checks"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0007"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A state byte is 6F hex. What is the fault level in bits 0 and 1, as a number from 0 to 3?"
+answer = 3
+answer_unit = "level"
+abs_tolerance = 0
+explanation = "6F hex ends with the bits 1111. Bits 0 and 1 are both 1, so the level is 3, which means 100 %."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What happens to the state byte of a normal check at the next start?"
+options = ["The whole byte is cleared to 0", "The last verdict is cleared", "Only the bit tested is cleared", "Nothing in the byte changes"]
+answer = 2
+explanation = "The last verdict stays, so a fault of yesterday still counts. Only for single checks does an option also clear the verdict. The full-level bit can be tidied up after a passed check."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the report function do if another report changed the state in the meantime?"
+options = ["It calculates again from the new state", "It writes its own result anyway", "It waits in the lock for the other core", "It sends the report to a slower task"]
+answer = 0
+explanation = "The comparison under the lock fails, so the function starts again with the new state."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0010"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the difference between fault level and debounce level?"
+back = "The fault level says how bad the fault is now. The debounce level says how far the debouncing has come."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0011"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the bit debouncing active say in the state byte?"
+back = "Samples are being counted, but there is no new verdict yet. The last verdict stays valid."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0012"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why is bit 7 still set after a check has passed again?"
+back = "It means failed since the last clear. Only a clear request removes it."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0013"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A state byte is FB hex. What does it tell you about the check?"
+model_answer = "FB hex is 1111 1011. Bits 0 and 1 give level 3, so the fault level is 100 %. Bit 2 is 0, so no debouncing is running. The check was tested in this cycle and the last verdict is failed. Since the last clear it has passed at least once and failed at least once."
+rubric = ["Fault level 3, which means 100 %", "Debouncing is not active", "Tested, and the last verdict is failed", "Both passed and failed since the last clear"]

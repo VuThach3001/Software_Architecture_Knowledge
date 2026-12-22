@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-09-obd-base-services"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0056"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why do the services 03, 07 and 0A share one handler?"
+options = ["They have the same length of request as 01", "They are answered by the same signal table", "They differ only in the filter on the entries", "They are all forbidden while the engine runs"]
+answer = 2
+explanation = "All three answer with a count and two bytes per trouble code. Only the filter is different."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0057"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Service 03 finds 4 confirmed trouble codes. How many data bytes does the answer have?"
+answer = 9
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "One byte for the count and 4 × 2 bytes for the codes: 1 + 8 = 9."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0058"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The ignition is on, but OBD on UDS is the active protocol. A tester sends service 01 to all ECUs. What happens?"
+options = ["The ECU does not answer", "The ECU sends the live values", "The ECU answers on UDS", "The ECU clears its memory"]
+answer = 0
+explanation = "The mode rule closes the classic services with the code service not supported. After a request to all ECUs, the Dcm does not send this code."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0059"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Describe how service 04 works from the request to the positive answer."
+model_answer = "The first call checks the length and requests the clear. The handler then reports pending while the fault manager works. Later calls ask the event memory if the clear is finished. Then the positive answer without data goes out."
+rubric = ["The clear is requested in the first call", "The state is pending while the clear runs", "Later calls ask for the end of the clear", "The positive answer comes at the end"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0060"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where are the handlers of the nine classic OBD services?"
+back = "In NeoDiaBas. The Dcm table marks the services as external and calls a generated adapter."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0061"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How many PIDs can one request of service 01 contain?"
+back = "1 to 6. Questions about supported PIDs cannot be mixed with data PIDs."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0062"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How are the 70 configured PIDs divided?"
+back = "24 exist only in service 01. 46 can also be read from the freeze frame with service 02."

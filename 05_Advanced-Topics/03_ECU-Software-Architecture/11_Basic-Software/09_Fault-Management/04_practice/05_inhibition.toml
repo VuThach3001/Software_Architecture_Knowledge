@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-05-inhibition"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0028"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "A fault heals, but a function with a trip limit stays stopped. Why?"
+options = ["Its counter is still below 1000 hex", "The scheduler has lost the request", "The memory entry is still pending", "Its trip bit is 0 until the next trip"]
+answer = 3
+explanation = "Healing raises the counter to 1000 hex again. Bit 13 comes back only with the next trip."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0029"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The audit handles one source per call. There are 1,834 fault checks and 527 signal qualities. How many calls does this step need for them?"
+answer = 2361
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "1,834 + 527 = 2,361."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0030"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A link uses a limit without debouncing. When does the function stop?"
+options = ["At the verdict failed", "At the first bad sample", "At the next driving cycle", "At the lamp request"]
+answer = 1
+explanation = "The limit reacts to the running debouncing, so the first bad sample is enough."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0031"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Why does a function that depends on a signal quality not run directly after the start?"
+model_answer = "Every quality starts with 15, the worst value. The limits are reached, so the links are active. The function gets its permission after the producer has reported a good quality."
+rubric = ["Start value 15 is the worst", "The link is active because the limit is reached", "The first good report releases the function"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0032"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why are links stored per source and not per function?"
+back = "A change then touches only the links of this source. The search for the reason of one stopped function is the expensive direction."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0033"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the package audit its permissions in the background?"
+back = "The counters change only by differences. The audit derives from all sources which functions must stop, and corrects a word that does not fit."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0034"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do bits 12 and 13 of the status word of a function say?"
+back = "Bit 12 is 1 while no reason to stop is active. Bit 13 is the permission for the current trip. Both must be 1."

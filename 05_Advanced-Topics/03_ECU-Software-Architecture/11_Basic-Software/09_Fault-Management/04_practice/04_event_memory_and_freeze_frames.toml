@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-04-event-memory-and-freeze-frames"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0021"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The memory is full and several entries have the same low priority. Which one is replaced by a more important fault?"
+options = ["The oldest one", "The one in place 0", "The newest one", "The one that has healed"]
+answer = 2
+explanation = "The newest is replaced, so the first faults of a chain stay. The standard replaces the oldest."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0022"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What is a clean cycle for the healing counter?"
+options = ["The check passed and never failed", "The check did not run at all", "The ignition was off for a day", "The event memory was cleared"]
+answer = 0
+explanation = "A cycle without a result does not count as clean."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A class needs 2 failed cycles to confirm and 4 clean cycles to switch the lamp off. The fault is present in cycles 1 and 2 and then never again, and every cycle has a result. What is the first cycle without the lamp?"
+answer = 7
+answer_unit = "cycle number"
+abs_tolerance = 0
+explanation = "Cycles 3, 4, 5 and 6 are clean. Cycle 6 is closed at the next start, so cycle 7 is the first one without the lamp."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0024"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why is the entry of the example still pending at 1,040 ms, although the check has passed?"
+model_answer = "A passed verdict sets only the order passed. Healing is counted when a driving cycle is closed, and only for a clean cycle. The current cycle had a failure, so it is not clean."
+rubric = ["Passed does not change the entry to healed at once", "Healing is counted per driving cycle", "A cycle with a failure is not clean"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0025"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a shadow entry?"
+back = "A place reserved before the verdict, when the debounce level reaches a limit. A tester cannot see it."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0026"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How large is the normal freeze frame in the reference package?"
+back = "46 data identifiers with 157 bytes together."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which entry states stop the delete counter?"
+back = "The confirmed states with the lamp on, also while they are healing."

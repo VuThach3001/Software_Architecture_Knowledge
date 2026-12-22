@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One fault report and its consequences</title>
+  <desc id="description">An invented fault check with a 10 millisecond monitor on core 1. Step 1: a bad sample at 0 milliseconds starts the debouncing with a count of 2 of 8. Step 2: at 50 milliseconds the count passes 8, the verdict is failed and an order is placed in the event memory. Step 3: in the same call the permission counter of a function goes from 1000 to 0FFF hex. Step 4: other tasks follow, core 2 captures the freeze frame by 60 milliseconds and core 0 moves the entry to pending by 150 milliseconds. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 23px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="28" font-weight="750">One fault report and its consequences</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+
+  <path d="M32 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="264" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="138" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">IN THE REPORT CALLS, CORE 1</text>
+  <text class="small" x="754" y="90">OTHER TASKS</text>
+  <path d="M730 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Bad sample</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M33 72H173" stroke="#8aa6b8" stroke-dasharray="5 6"/>
+      <path d="M37 124V114H60V104H83V109H106V95H129V84H152V70"/>
+      <circle cx="60" cy="114" r="5" fill="#1674ae" stroke="none"/>
+    </g>
+    <text class="key" x="17" y="177">Count 2 of 8</text>
+    <text class="body" x="17" y="210">0 ms. Debouncing</text>
+    <text class="body" x="17" y="233">starts, no verdict.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Verdict, order</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <rect x="41" y="68" width="74" height="56" rx="6" fill="#fff"/>
+      <path d="M41 82H115 M41 96H115 M41 110H115"/>
+      <path d="M44 85H112V93H44Z" fill="#a98be8" stroke="none"/>
+      <path d="M166 89H128 M137 81L128 89L137 97"/>
+    </g>
+    <text class="key" x="17" y="177">Failed: 9 ≥ 8</text>
+    <text class="body" x="17" y="210">50 ms. State and</text>
+    <text class="body" x="17" y="233">order in one lock.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Stop function</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <circle cx="103" cy="96" r="30" fill="#fff"/>
+      <path d="M82 117L124 75" stroke="#b03a3a" stroke-width="6"/>
+    </g>
+    <text class="key" x="17" y="177">1000 → 0FFF</text>
+    <text class="body" x="17" y="210">Same call, just after</text>
+    <text class="body" x="17" y="233">the lock is released.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Store details</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <rect x="42" y="77" width="56" height="40" rx="6" fill="#fff"/>
+      <path d="M58 77L63 69H77L82 77"/>
+      <circle cx="70" cy="97" r="11"/>
+      <circle cx="146" cy="96" r="22" fill="#fff"/>
+      <path d="M146 83V96L156 102"/>
+    </g>
+    <text class="key" x="17" y="177">Frame, entry</text>
+    <text class="body" x="17" y="210">Core 2: by 60 ms</text>
+    <text class="body" x="17" y="233">Core 0: by 150 ms</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The function stops with the verdict. The freeze frame and the entry state follow in their own tasks.</text>
+</svg>

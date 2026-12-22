@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-08-default-error-tracer"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0049"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A journal has 16 places and its write pointer is 37. At which place is the newest record?"
+answer = 4
+answer_unit = "place"
+abs_tolerance = 0
+explanation = "(37 − 1) mod 16 = 36 − 32 = 4."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0050"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What happens to a new kind of record when each recorder is full?"
+options = ["Both recorders drop it", "Det drops it, the journal stores it", "Det stores it, the journal drops it", "Both overwrite the oldest one"]
+answer = 1
+explanation = "Det keeps its first ten kinds. The journal is a ring and overwrites the oldest record."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0051"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A module calls a function with an invalid parameter. Which recorder is made for this?"
+options = ["The event memory", "The freeze frame", "The journal", "The Det buffer"]
+answer = 3
+explanation = "Det is for wrong calls between modules. The event memory is for faults of the car or the ECU."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0052"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The Det buffer is empty after a test. A colleague says that no module was called wrongly. What do you answer?"
+model_answer = "The conclusion is not safe. In AUTOSAR, a module reports only if its development checks are part of the build. The buffer is also cleared at each start, so it shows only the time since then."
+rubric = ["Development checks are a build option of each module", "The buffer is cleared at the start", "An empty buffer is no proof"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0053"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does an application component report to Det?"
+back = "Through a service port. The port adds module and instance, the caller passes function and error."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0054"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three values has a record of the journal?"
+back = "Kind, object and parameter."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0055"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the Det validation rule about forwarding check?"
+back = "Forwarding to the log and trace module is only allowed if this module exists. Otherwise the generation stops."

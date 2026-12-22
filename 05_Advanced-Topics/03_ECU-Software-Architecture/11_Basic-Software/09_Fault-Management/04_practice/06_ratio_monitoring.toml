@@ -1,0 +1,67 @@
+note = "ecu-bsw-fault-management-n-06-ratio-monitoring"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0035"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A numerator is 30,000 and the denominator is 65,535. The next normal drive increases the denominator. What is its new value?"
+answer = 32768
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "65,535 is halved to 32,767, then the increment follows: 32,768."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0036"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A monitor finishes 20 times in one driving cycle. How much does its numerator grow?"
+options = ["By 20", "By 1", "By 8", "By 2"]
+answer = 1
+explanation = "After the first increment the numerator is locked for the rest of the cycle."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A group has the ratios 7/20, 14/40 and 9/10. Which counters does the tester get?"
+options = ["14 and 40", "7 and 20", "9 and 10", "30 and 70"]
+answer = 0
+explanation = "7/20 and 14/40 are both 0.35 and the lowest. With equal ratios the larger denominator wins."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0038"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "400 ratios are handled 8 per call, one call every 100 ms. How long do these 400 ratios take alone?"
+answer = 5
+answer_unit = "s"
+abs_tolerance = 0
+explanation = "400 / 8 = 50 calls, and 50 × 0.1 s = 5 s. The second set needs four more calls."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0039"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What stops both counters of a ratio for one cycle?"
+back = "A pending fault that blocks the FID of the monitor. The known fault must not make the ratio worse."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0040"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What do numerator and denominator of an IUMPR ratio count?"
+back = "Numerator: cycles in which the monitor could have found a fault. Denominator: cycles that fulfil a standard driving profile."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Does a normal clear of the event memory change the ratio counters?"
+back = "No. They stay in the environment RAM and keep their values."
