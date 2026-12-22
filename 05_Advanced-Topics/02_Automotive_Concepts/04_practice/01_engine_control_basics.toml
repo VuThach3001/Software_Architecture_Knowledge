@@ -1,0 +1,75 @@
+note = "automotive-concepts-n-01-engine-control-basics"
+
+[[item]]
+id = "automotive-concepts-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What mainly sets the torque of a diesel engine at a given speed?"
+options = ["The position of a throttle flap", "The fuel mass per combustion", "The angle of the ignition spark", "The temperature of the coolant"]
+answer = 1
+explanation = "The diesel gets enough or more than enough air. The fuel mass decides the torque."
+
+[[item]]
+id = "automotive-concepts-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A four-stroke engine has 4 cylinders and turns at 3,000 rpm. How many combustions happen per second?"
+answer = 100
+answer_unit = "1/s"
+abs_tolerance = 0
+explanation = "3,000 ÷ 60 = 50 turns per second. Each cylinder fires every second turn, so 50 × 4 ÷ 2 = 100."
+
+[[item]]
+id = "automotive-concepts-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "One combustion uses 30 mg of fuel. Burning it completely needs 14.5 mg of air per mg. How much air is needed for lambda 1.4?"
+answer = 609
+answer_unit = "mg"
+explanation = "30 × 14.5 × 1.4 = 609 mg."
+
+[[item]]
+id = "automotive-concepts-q-0004"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Why does the software request the air earlier than it changes the fuel?"
+model_answer = "The fuel can change from one combustion to the next. The air path has the turbocharger and pipes, which need tenths of a second or more. If the air came too late, lambda would fall and soot would form, or the fuel would have to be limited."
+rubric = ["Fuel reacts from combustion to combustion", "The turbocharger has to spin up", "Too little air means low lambda and soot, or limited fuel"]
+
+[[item]]
+id = "automotive-concepts-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does lambda mean?"
+back = "Real air mass divided by the air mass that is needed to burn all the fuel. A diesel normally runs clearly above 1."
+
+[[item]]
+id = "automotive-concepts-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why are injection tasks crank-synchronous?"
+back = "The injection must happen at a fixed piston position. So the task follows the crank angle and comes faster at higher engine speed."
+
+[[item]]
+id = "automotive-concepts-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What are pilot, main and post injection for?"
+back = "Pilot: prepares the combustion and makes it quieter. Main: produces the torque. Post: can heat the exhaust."
+
+[[item]]
+id = "automotive-concepts-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which package of the reference package converts between torque and fuel mass?"
+options = ["NeoEpm", "NeoFlSply", "NeoInjVlv", "NeoTME"]
+answer = 3
+explanation = "NeoTME is the torque model. NeoFlSply handles the rail pressure, NeoEpm the engine position, NeoInjVlv the injector power stage."

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title description">
+  <title id="title">From the pedal to the exhaust gas</title>
+  <desc id="description">Five steps of an invented diesel engine at 2,000 rpm. The pedal at 40 percent means 120 newton metres at the clutch. With auxiliaries and losses the inner torque is 160 newton metres. This needs 40 milligrams of fuel and 870 milligrams of air per combustion. With 50 combustions per second the exhaust flow is 45.5 grams per second. The highlight moves through the five steps and repeats.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .tag { font-size: 15px; font-weight: 700; letter-spacing: 1px; fill: #436079 }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow { 0%, 17% { opacity: 1 } 20%, 97% { opacity: 0 } 100% { opacity: 1 } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 10s linear infinite }
+      .s2 { animation-delay: -8s }
+      .s3 { animation-delay: -6s }
+      .s4 { animation-delay: -4s }
+      .s5 { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="430" rx="20" fill="#f3f7fa"/>
+  <text x="24" y="46" font-size="28" font-weight="750">From the pedal to the exhaust gas</text>
+  <text class="tag" x="976" y="44" text-anchor="end">INVENTED ENGINE, 2,000 RPM</text>
+  <g transform="translate(22 76)">
+    <rect class="step" width="180" height="262" rx="16"/>
+    <rect class="active" width="180" height="262" rx="16"/>
+    <text class="phase" x="15" y="33">1. Demand</text>
+    <rect x="15" y="50" width="150" height="82" rx="12" fill="#cfe8ff"/>
+    <g class="icon"><path d="M48 116H132 M60 116L112 62 M100 58L122 74"/><circle cx="60" cy="116" r="6" fill="#fff"/></g>
+    <text class="key" x="15" y="170">40 %</text>
+    <text class="body" x="15" y="200">Pedal position. It</text>
+    <text class="body" x="15" y="222">means 120 Nm at</text>
+    <text class="body" x="15" y="244">the clutch.</text>
+  </g>
+  <g transform="translate(216 76)">
+    <rect class="step" width="180" height="262" rx="16"/>
+    <rect class="active s2" width="180" height="262" rx="16"/>
+    <text class="phase" x="15" y="33">2. Torque</text>
+    <rect x="15" y="50" width="150" height="82" rx="12" fill="#cfe8ff"/>
+    <g class="icon"><circle cx="86" cy="94" r="27" fill="#fff"/><path d="M86 94L104 78 M59 94H66 M106 94H113 M86 67V74"/></g>
+    <text class="key" x="15" y="170">160 Nm</text>
+    <text class="body" x="15" y="200">Inner torque: add</text>
+    <text class="body" x="15" y="222">10 Nm auxiliaries,</text>
+    <text class="body" x="15" y="244">30 Nm losses.</text>
+  </g>
+  <g transform="translate(410 76)">
+    <rect class="step" width="180" height="262" rx="16"/>
+    <rect class="active s3" width="180" height="262" rx="16"/>
+    <text class="phase" x="15" y="33">3. Fuel</text>
+    <rect x="15" y="50" width="150" height="82" rx="12" fill="#fff3b0"/>
+    <g class="icon"><path d="M76 60H96V88L89 100H83L76 88Z" fill="#fff"/><path d="M86 106V122 M76 105L68 120 M96 105L104 120"/></g>
+    <text class="key" x="15" y="170">40 mg</text>
+    <text class="body" x="15" y="200">Per combustion, at</text>
+    <text class="body" x="15" y="222">4 Nm per mg.</text>
+    <text class="body" x="15" y="244">0.8 ms open.</text>
+  </g>
+  <g transform="translate(604 76)">
+    <rect class="step" width="180" height="262" rx="16"/>
+    <rect class="active s4" width="180" height="262" rx="16"/>
+    <text class="phase" x="15" y="33">4. Air</text>
+    <rect x="15" y="50" width="150" height="82" rx="12" fill="#d9f2d9"/>
+    <g class="icon"><circle cx="86" cy="94" r="27" fill="#fff"/><path d="M86 94C86 78 100 74 106 78 M86 94C100 98 100 112 94 118 M86 94C76 106 64 100 62 94 M86 94C72 86 74 72 82 68"/></g>
+    <text class="key" x="15" y="170">870 mg</text>
+    <text class="body" x="15" y="200">Per combustion, for</text>
+    <text class="body" x="15" y="222">lambda 1.5. Needs</text>
+    <text class="body" x="15" y="244">about 1.5 bar.</text>
+  </g>
+  <g transform="translate(798 76)">
+    <rect class="step" width="180" height="262" rx="16"/>
+    <rect class="active s5" width="180" height="262" rx="16"/>
+    <text class="phase" x="15" y="33">5. Exhaust</text>
+    <rect x="15" y="50" width="150" height="82" rx="12" fill="#ffd6d6"/>
+    <g class="icon"><path d="M40 78H78V110H40 M78 82H132 M78 106H132" /><path d="M96 94H124 M116 87L124 94L116 101"/></g>
+    <text class="key" x="15" y="170">45.5 g/s</text>
+    <text class="body" x="15" y="200">910 mg from each</text>
+    <text class="body" x="15" y="222">combustion, 50 of</text>
+    <text class="body" x="15" y="244">them per second.</text>
+  </g>
+  <path d="M112 362H888" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2"><circle cx="112" cy="362" r="6"/><circle cx="306" cy="362" r="6"/><circle cx="500" cy="362" r="6"/><circle cx="694" cy="362" r="6"/><circle cx="888" cy="362" r="6"/></g>
+  <circle class="dot" cx="112" cy="362" r="9"/>
+  <circle class="dot s2" cx="306" cy="362" r="9"/>
+  <circle class="dot s3" cx="500" cy="362" r="9"/>
+  <circle class="dot s4" cx="694" cy="362" r="9"/>
+  <circle class="dot s5" cx="888" cy="362" r="9"/>
+  <text class="body" x="500" y="405" text-anchor="middle">Fuel and air are requested together. The fuel follows at once, the air needs more time.</text>
+</svg>
