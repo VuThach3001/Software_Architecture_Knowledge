@@ -44,8 +44,8 @@ flowchart TB
 
 The **Default Error Tracer** (Det) receives errors that a developer should correct, for example a call with a
 wrong parameter. A report has four numbers: module, instance, function and error. The topic
-[Diagnostic Stack](../../../../../02_Software/19_AUTOSAR/10_Diagnostic-Stack/README.md) shows how the package
-configures Det, what its buffer keeps, and how to read an entry. This note adds two things: how Det is built,
+[Diagnostic Stack](../../../../../02_Software/19_AUTOSAR/10_Diagnostic-Stack/README.md) shows how Det is
+built into the package, what its buffer keeps, and how to read an entry. This note adds two things: how Det is built,
 and how the fault manager records its own problems.
 
 #### 2. In the Reference Package
