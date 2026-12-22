@@ -1,0 +1,55 @@
+note = "ecu-asw-exhaust-aftertreatment-n-06-nox-storage-catalyst"
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0032"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does the lambda sensor behind a storage catalyst stay near 1 for some time in the rich phase?"
+options = ["The sensor is too slow for rich gas", "The engine still runs with lean gas", "The store gives oxygen to the rich gas", "Barium sulphate absorbs all the CO"]
+answer = 2
+explanation = "Released NOx and stored oxygen react with the rich gas. When the store is empty, rich gas passes."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0033"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A storage catalyst holds 40 mmol of NOx. How much CO is needed to reduce it to nitrogen, without any stored oxygen?"
+answer = 100
+answer_unit = "mmol"
+abs_tolerance = 0.5
+explanation = "Two NOx need five CO, so 40 × 2.5 = 100 mmol."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0034"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Describe the two phases of a NOx storage catalyst and the chemistry in each."
+model_answer = "In the lean phase platinum oxidises NO to NO₂, and the NO₂ reacts with barium carbonate to barium nitrate. The store fills up and its efficiency falls. In the rich phase there is almost no oxygen. CO, hydrocarbons and hydrogen break up the nitrate and reduce the released NO to nitrogen. The store is then ready again."
+rubric = ["Lean: NO becomes NO₂", "Lean: storage as nitrate", "Rich: release of the NOx", "Rich: reduction to nitrogen"]
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0035"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does sulphur reduce the storage capacity?"
+back = "It forms barium sulphate, which is more stable than the nitrate. A normal rich phase does not remove it."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0036"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does a rich phase need coordination with the engine functions?"
+back = "Air, exhaust gas recirculation and injection change together, and the torque should stay the same."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0037"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the subject of `NeoNSC`, and where is the model of the exhaust gas?"
+back = "`NeoNSC` is about the NOx storage catalyst. The model of the exhaust gas is in `NeoExhMod`."

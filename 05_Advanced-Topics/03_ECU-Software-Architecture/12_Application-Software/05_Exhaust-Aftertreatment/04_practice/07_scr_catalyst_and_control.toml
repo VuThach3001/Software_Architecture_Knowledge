@@ -1,0 +1,66 @@
+note = "ecu-asw-exhaust-aftertreatment-n-07-scr-catalyst-and-control"
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0038"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The NOx sensor behind an SCR catalyst shows a rising value. Why is \"dose more\" not always the right answer?"
+options = ["NOx sensors work only before the catalyst", "The sensor may be reacting to ammonia slip", "More ammonia turns nitrogen back into NOx", "The fast reaction works without any ammonia"]
+answer = 1
+explanation = "Many NOx sensors also react to ammonia. The high value can mean that there is already too much of it."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0039"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The gas carries 0.6 mmol/s of NO and 0.6 mmol/s of NO₂. How much ammonia removes all of it with the fast reaction?"
+answer = 1.2
+answer_unit = "mmol/s"
+abs_tolerance = 0.01
+explanation = "NO + NO₂ + 2 NH₃: one ammonia per NOx. 0.6 + 0.6 = 1.2 mmol/s."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0040"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a catalyst holds 90 mmol of ammonia. It heats up, and its capacity falls to 75 mmol. How much ammonia no longer fits? Use 17 mg/mmol."
+answer = 255
+answer_unit = "mg"
+abs_tolerance = 1
+explanation = "90 − 75 = 15 mmol. 15 × 17 = 255 mg."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0041"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Explain the ammonia store: why does it help the control, and why does it make the control difficult?"
+model_answer = "The catalyst holds much more ammonia than it uses in a second. The store covers short errors of the dosing, and a fuller store converts better. But the usual sensors cannot measure the stored amount. A wrong amount is seen only later as NOx or ammonia behind the catalyst. When the temperature rises, the capacity falls and ammonia leaves."
+rubric = ["The store covers short errors", "A fuller store converts better", "The usual sensors cannot measure the amount", "The capacity falls with the temperature"]
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0042"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which part of the three-part SCR control uses the NOx flow and a ratio?"
+back = "The feedforward. The ratio of ammonia to NOx is called alpha."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0043"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why is more than one half NO₂ not welcome for SCR?"
+back = "The rest has to react by the NO₂ reaction, which is slower and needs 1.33 instead of 1 ammonia per NOx."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0044"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the purpose of `NeoSCRCtl`?"
+back = "Diagnostic data and support functions of the SCR system. The dosing control is in `NeoDnoxCtl`."

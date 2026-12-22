@@ -1,0 +1,63 @@
+note = "ecu-asw-exhaust-aftertreatment-n-09-exhaust-gas-sensors"
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0051"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What does the first chamber of a NOx sensor do?"
+options = ["It splits the NO into nitrogen and oxygen", "It burns the soot of the exhaust gas", "It adds ammonia as a reference gas", "It pumps the free oxygen out of the gas"]
+answer = 3
+explanation = "Free oxygen would hide the small amount from the NOx. So it is removed first, and the pump current gives the oxygen value."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0052"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented NOx sensor: offset 0.05 µA, slope 0.004 µA per ppm. It delivers 0.41 µA. What is the concentration?"
+answer = 90
+answer_unit = "ppm"
+abs_tolerance = 0.5
+explanation = "(0.41 − 0.05) ÷ 0.004 = 90 ppm."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0053"
+status = "draft"
+part = 1
+type = "written"
+prompt = "How does a resistive soot sensor work, and why does it give only one result per cycle?"
+model_answer = "Two electrodes like combs lie on a ceramic. Soot settles between them and forms conducting bridges, so after some time a current rises. The time until then depends on the soot in the gas. A heater then burns the soot away, and a new measurement starts. So there is one result for each cycle of collecting and burning."
+rubric = ["Two electrodes that do not touch", "Soot forms conducting bridges", "The time until the current rises is the result", "A heater cleans the sensor before the next cycle"]
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0054"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why is the zirconium dioxide of an exhaust-gas sensor heated?"
+back = "Oxygen ions can move through it only when it is hot, and the measurement needs a constant temperature."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0055"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why is fresh air useful for a lambda sensor?"
+back = "Dry air always contains 20.9 % oxygen. The true value is known, so an error of the sensor can be found."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0056"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does PM in `NeoEGSPM` stand for, and what is the subject of the package?"
+back = "Particulate matter. The package is about the soot sensor."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0057"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which general pattern do the packages for exhaust-gas sensors follow?"
+back = "Device, then preparation, then use. Diagnosis is a part of its own or belongs to the package of the sensor."
