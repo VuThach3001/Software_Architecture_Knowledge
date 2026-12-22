@@ -54,7 +54,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 - `NeoBSMM/BswM` is a generic rule engine. Its 13 rules and 7 ports come from the packages that own the buses (`NeoComVeh`) and the diagnostics (`NeoComDia`).
 - The rule report in `_neoout` has 22 pictures: 13 rule graphs, 7 port graphs, one overview and a logo. (The other 1,345 SVG files there show network data, not rules.)
 - `NeoComServices/ComM` runs 3 channels, 60 users and 56 partial network clusters.
-- `NeoPartnMgr` contains one queue component. Its 8 queues in this build all belong to `NeoSftyHw`.
+- `NeoPartnMgr` contains one queue component. Its user is `NeoSftyHw`.
 - Package pages: [NeoBSMM](../../18_Package-Atlas/15_System-Services/), [NeoComServices](../../18_Package-Atlas/11_Communication-Stack/), [NeoPartnMgr](../../18_Package-Atlas/12_Infrastructure/)
 
 ## Practice

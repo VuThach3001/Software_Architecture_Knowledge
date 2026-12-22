@@ -82,19 +82,8 @@ survive when one side starts again.
 
 ##### Who uses it
 
-| Queue | Writer | Reader | Elements |
-|---|---|---|---|
-| Program-flow results, 1 ms | 1 ms task, core 0 | 10 ms task, core 0 | 83 |
-| Program-flow results, 2 ms | 2 ms task, core 0 | same | 43 |
-| Program-flow results, 10 ms | 10 ms task, core 0 | same | 5 |
-| Program-flow results, 2.5 ms | 2.5 ms task, core 1 | same | 35 |
-| Program-flow results, 10 ms | 10 ms task, core 2 | same | 5 |
-| Partition check to central check | 10 ms task, core 0 | 1 ms task, core 0 | 4 |
-| Shut-off path test, two directions | 2 ms task, core 0 | 2 ms task, core 0 | 3 each |
-
-All 8 queues belong to `NeoSftyHw`, and all payloads are 4 bytes. Two of them cross a core border. A
-further queue for error handling exists in the source, but it is not compiled in a build without
-partitions. What the checks do is the subject of [Safety](../../13_Safety/README.md).
+The user of the queues is `NeoSftyHw`. It connects tasks, also across a core border. What it does with the data
+is the subject of [Safety](../../13_Safety/README.md).
 
 ##### Why no lock is needed
 The enqueue function accepts an optional critical section. In this build no queue supplies one. None is
@@ -102,33 +91,31 @@ needed, because every queue has **one** writer and **one** reader: nobody else c
 
 > [!TIP]
 > Keep this design rule when you extend it: one writer and one reader per queue. A second writer gets
-> its own queue. The five program-flow queues show this: each task has its own.
+> its own queue.
 
 #### 3. Worked Example
-**The 1 ms queue: how much time does the reader have?**
+All numbers in this example are invented.
+
+**How much time does the reader have?** A 5 ms task writes one element per run. The reader runs every 20 ms.
+Each element has 4 bytes of data.
 
 1. One element is 4 bytes header + 4 bytes data = 8 bytes.
-2. The buffer has 83 elements plus the free byte: 83 × 8 + 1 = **665 bytes**.
-3. The writer adds one element per millisecond. The check in the 10 ms task runs only in every fourth
-   cycle, so every 40 ms.
-4. A normal check finds 40 / 1 = **40 elements** = 320 bytes. The queue is about half full.
-5. One missed check: 80 elements, which still fit. After **83 ms** without a reader the queue is full,
-   and the next enqueue returns "not enough space".
+2. Between two runs of the reader the writer adds 20 / 5 = **4 elements** = 32 bytes.
+3. The designer wants room for two reader periods, plus 3 elements in reserve: 2 × 4 + 3 = **11 elements**.
+4. The buffer needs one more byte, which stays free: 11 × 8 + 1 = **89 bytes**.
+5. If the reader misses one run, 8 elements wait. They still fit. After 11 × 5 = **55 ms** without a reader the
+   queue is full, and the next enqueue returns "not enough space".
 
-The other queues follow the same plan:
+The same plan for other writers with the same reader:
 
-| Queue | Elements per 40 ms | Capacity | Buffer |
+| Writer period | Elements per 20 ms | Capacity | Buffer |
 |---|---|---|---|
-| 1 ms | 40 | 83 | 665 bytes |
-| 2 ms | 20 | 43 | 345 bytes |
-| 2.5 ms, from core 1 | 16 | 35 | 281 bytes |
+| 5 ms | 4 | 11 | 89 bytes |
+| 10 ms | 2 | 7 | 57 bytes |
+| 2.5 ms | 8 | 19 | 153 bytes |
 
-These sizes are "two checks, plus 3 in reserve": 2 × 40 + 3 = 83, 2 × 20 + 3 = 43, 2 × 16 + 3 = 35.
-
-**What happens when it is full?** The enqueue function returns "not enough space". The writer records
-an error status and goes on; it never waits. The reader compares the number and the content of the results
-with its expectation, and a difference leads to the error reaction. So the queue only transports the
-data; judging them is the task of the check behind it.
+**What happens when it is full?** The enqueue function returns "not enough space" and never waits. The writer
+must decide what to do with this result. The queue only transports the data; judging them is the task of its user.
 
 #### 4. Elsewhere
 
