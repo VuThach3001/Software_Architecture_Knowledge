@@ -73,7 +73,7 @@ Two packages share the topic. Their names suggest "mechanics" and "oil", but the
 
 `NeoEngM` has 15 component folders. Six of them are about oil: piston cooling, overfill detection, oil life
 time, oil quality and two for the service display. A search in the folder shows no component for
-friction or engine speed. The drag torque is an input of the torque path (note 04) and the speed comes from `NeoEpm`.
+friction or engine speed. The drag loss is an input of the torque path (note 04) and the speed comes from `NeoEpm`.
 Oil temperature is in neither package. It is measured and modelled in `NeoTDev`, together with the other temperatures.
 
 ##### Sensors: device driver and virtual device

@@ -16,7 +16,7 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "To which value does the package add the torque of the idle governor?"
-options = ["To the fast demand only", "To the slow demand only", "To the fuel quantity limit", "To the drag torque model"]
+options = ["To the fast demand only", "To the slow demand only", "To the fuel quantity limit", "To the drag loss model"]
 answer = 0
 explanation = "A small speed correction can be done with fuel alone. The slow demand does not contain it."
 

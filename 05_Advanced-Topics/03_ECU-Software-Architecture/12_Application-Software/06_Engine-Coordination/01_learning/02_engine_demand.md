@@ -50,11 +50,11 @@ torque. A **limit** gives the highest torque that is allowed now.
 
 Two torque terms are needed all the time:
 
-- **Crankshaft torque** is what the engine delivers to the outside. The driver and the gearbox think
-  in this quantity.
+- **Crankshaft torque** is what the engine delivers to the outside. This topic gives all requests
+  at the crankshaft. The gearbox often uses the torque at the clutch instead (`EXP_AIPowertrain` 3.4).
 - **Inner torque** is what the combustion must produce. It is higher, because the engine first has to
-  overcome its own friction, the gas exchange and its pumps. This loss is the **drag torque**, also called
-  engine losses. AUTOSAR calls the inner torque *indicated torque* (`EXP_AIPowertrain` 3.2).
+  overcome its own friction, the gas exchange and its pumps. This loss is the **drag loss**, also called
+  **engine losses**. AUTOSAR calls the inner torque *indicated torque* (`EXP_AIPowertrain` 3.2).
 
 `inner torque = crankshaft torque + drag loss`
 

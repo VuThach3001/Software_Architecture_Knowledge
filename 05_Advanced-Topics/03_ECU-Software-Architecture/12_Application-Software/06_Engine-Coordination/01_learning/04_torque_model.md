@@ -98,8 +98,8 @@ that fits the present combustion.
 ##### Backward
 
 `NeoActMod_Q2Trq` multiplies the set quantity from `NeoInjCtl_qCo` in `NeoInjSys` by the same efficiency.
-The result is the actual inner torque. `NeoActMod_TrqCalc` then takes the drag torque into account and
-publishes the crankshaft torque. The drag torque is an input of the model. "Actual" is therefore a model value.
+The result is the actual inner torque. `NeoActMod_TrqCalc` then takes the drag loss into account and
+publishes the crankshaft torque. The drag loss is an input of the model. "Actual" is therefore a model value.
 It is based on the commanded quantity, not on a measurement.
 
 ##### During the start
