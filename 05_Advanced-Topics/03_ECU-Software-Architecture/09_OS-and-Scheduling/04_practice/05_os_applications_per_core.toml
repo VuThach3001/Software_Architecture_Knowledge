@@ -33,7 +33,7 @@ explanation = "Core 3 has 24 ISRs (for example for timers, DMA, ADC and SENT) bu
 [[item]]
 id = "ecu-os-and-scheduling-q-0130"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "The reference package has 80 ISRs. 24 of them run on core 3. What share of all ISRs does core 3 serve?"
 answer = 30
@@ -44,7 +44,7 @@ explanation = "24 / 80 = 0.30."
 [[item]]
 id = "ecu-os-and-scheduling-q-0037"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "OS-Applications of the reference package"
 back = "12, two per core, named `NeoApp_<core>_<partition letter>_1`. Each one references its core (`OsApplicationCoreRef`) and its own `EcucPartition` (`OsAppEcucPartitionRef`)."

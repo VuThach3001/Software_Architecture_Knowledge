@@ -34,7 +34,7 @@ explanation = "Without supply the ECU is off. The function only has to wait unti
 [[item]]
 id = "ecu-startup-and-shutdown-q-0127"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 3
 prompt = "Invented example: the last part of a shutdown may take 1,000 ms. Bookkeeping needs 70 ms and the EEPROM shutdown 50 ms. Writing one changed block needs 40 ms. How many changed blocks can `NvM_WriteAll` write in time?"
 answer = 22
@@ -45,7 +45,7 @@ explanation = "1,000 − 70 − 50 = 880 ms are left for blocks, and 880 / 40 = 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0085"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Describe the path from terminal 15 off to the main relay opening in the reference package."
 model_answer = """

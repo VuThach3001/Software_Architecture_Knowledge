@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0021"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "List the A2L parts of the reference package and the three things `asap2.a2lmerge` does with them."
 model_answer = """

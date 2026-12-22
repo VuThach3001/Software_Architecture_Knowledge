@@ -75,7 +75,7 @@ back = "515 `*_neospecdata.xml`, 512 `*_neospecdoc.xml`, 129 `*_xdd*.xml`: diagn
 [[item]]
 id = "ecu-description-formats-q-0067"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "`mapping_h_c.adx`: what is in it?"
 back = "93,155 pairs of a linker name and an A2L label, written by the data stage. In 26,310 pairs both names are equal; in 65,783 the linker name is a member of a structure, and most of these labels are shorter."
