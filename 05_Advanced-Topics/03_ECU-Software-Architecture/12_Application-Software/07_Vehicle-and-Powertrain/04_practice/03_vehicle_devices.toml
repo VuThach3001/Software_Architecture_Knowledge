@@ -1,0 +1,65 @@
+note = "ecu-asw-vehicle-and-powertrain-n-03-vehicle-devices"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which component should a control function read?"
+options = ["The device driver", "The virtual device", "The converter result", "The raw voltage"]
+answer = 1
+explanation = "The virtual device offers the value for all functions. The levels below it depend on the source."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the longitudinal acceleration sensor show on a hill at standstill?"
+options = ["Always exactly zero", "The speed of the last trip", "The air pressure at this height", "A part of the gravity"]
+answer = 3
+explanation = "Gravity acts on the mass in the sensor like an acceleration. This is the slope part of the signal."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: speed samples come every 20 ms. The newest is 15.30 m/s, the one ten samples earlier is 15.00 m/s. What is the acceleration?"
+answer = 1.5
+answer_unit = "m/s²"
+abs_tolerance = 0.01
+explanation = "Time between the samples: 10 × 0.020 s = 0.2 s. 0.30 / 0.2 = 1.5 m/s²."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0018"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why does a larger distance between the two speed samples give a calmer acceleration, and what does it cost?"
+model_answer = "The speed has a limited resolution. Between neighbouring samples one step of the resolution looks like a large acceleration. Over a longer time the real change is larger than one step, so the error becomes small. The cost is a delay, because the result describes the average of the whole time span."
+rubric = ["Name the limited resolution", "Explain the large error for neighbouring samples", "Explain that the real change grows with time", "Name the delay"]
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0019"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the suffixes `_DD` and `_VD` mean?"
+back = "Device driver: makes a physical value from a raw value. Virtual device: offers the value that all functions use."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How can the constant error of a longitudinal acceleration sensor be learned without a reference sensor?"
+back = "Compare the height from the summed slope part with the height from the ambient air pressure. A constant drift between them shows the error."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which kind of signal shall not be used as an interface in the AUTOSAR chassis domain, and why?"
+back = "The raw signal, because it depends on the hardware."

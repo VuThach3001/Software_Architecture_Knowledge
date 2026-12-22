@@ -1,0 +1,76 @@
+note = "ecu-asw-vehicle-and-powertrain-n-10-field-data-management"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0064"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which data class shows how much time was spent in each range?"
+options = ["A counter", "A snapshot", "A histogram", "An extreme value"]
+answer = 2
+explanation = "A histogram has one counter per range. A counter only shows how often something happened."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0065"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does a counter stop at its highest value?"
+options = ["An overflow would look like \"never\"", "The memory cell would be damaged", "The histogram would lose a class", "The next counter would be too small"]
+answer = 0
+explanation = "An overflow starts again at zero. A full counter still says \"this often or more\"."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0066"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented classes: first border 10 °C, width 20 K, six classes from 0 to 5. In which class is 72 °C?"
+answer = 4
+answer_unit = "class"
+abs_tolerance = 0.01
+explanation = "(72 − 10) / 20 = 3.1 → 3, plus 1 = class 4 (70 to 90 °C)."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0067"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A histogram has eight classes with 24 bits each. How many bytes does it need?"
+answer = 24
+answer_unit = "bytes"
+abs_tolerance = 0.01
+explanation = "8 × 24 = 192 bits. 192 / 8 = 24 bytes."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0068"
+status = "draft"
+part = 2
+type = "written"
+prompt = "An empty memory contains zeros. Explain how one update rule can work for a maximum and for a minimum."
+model_answer = "For a maximum the rule keeps the larger of the stored and the new value. Zero is a good start. For a minimum zero is a bad start, because no value is smaller. The software therefore stores the inverted value. A small value becomes a large inverted value, so the same rule keeps the larger one. Reading inverts it again."
+rubric = ["Explain the maximum rule with start value zero", "Name the problem for the minimum", "Introduce the inverted value", "Conclude that the same rule works"]
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0069"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can a packed number touch five bytes?"
+back = "It can have up to 32 bits and need not start at the beginning of a byte."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0070"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Name four data classes for field data."
+back = "Counter, extreme value, histogram and snapshot."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0071"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why do thousands of updates of the statistics cost only one write to the non-volatile memory?"
+back = "The component changes only a RAM copy and marks it as changed. The NVRAM manager writes the block at shutdown."

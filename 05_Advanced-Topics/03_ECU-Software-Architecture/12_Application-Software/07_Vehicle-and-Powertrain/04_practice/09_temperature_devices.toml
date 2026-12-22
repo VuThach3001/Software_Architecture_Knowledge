@@ -1,0 +1,67 @@
+note = "ecu-asw-vehicle-and-powertrain-n-09-temperature-devices"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0057"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What happens to an NTC thermistor when it gets warmer?"
+options = ["Its resistance rises", "Its supply voltage rises", "It delivers a digital value", "Its resistance falls"]
+answer = 3
+explanation = "NTC means negative temperature coefficient: more temperature, less resistance."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0058"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the temperature field of `NeoEngDa_TEng` make possible?"
+options = ["Choosing the temperature of a map by a parameter", "Measuring without any sensor in the engine", "Storing all samples of one complete trip", "Replacing the device drivers of the sensors"]
+answer = 0
+explanation = "Each position of the array holds another temperature. A parameter selects the position, without a change of the code."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0059"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a thermistor to ground is in series with 1,000 Ω to 5 V. The voltage at the sensor is 2.5 V. What is its resistance?"
+answer = 1000
+answer_unit = "Ω"
+abs_tolerance = 0.5
+explanation = "1,000 × 2.5 / (5 − 2.5) = 1,000 Ω."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0060"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented curve: 1.60 V is 65 °C and 1.20 V is 85 °C. Which temperature does linear interpolation give at 1.50 V?"
+answer = 70
+answer_unit = "°C"
+abs_tolerance = 0.1
+explanation = "65 + 20 × (1.60 − 1.50) / (1.60 − 1.20) = 65 + 5 = 70 °C."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0061"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why does an ECU use a curve and not the Beta formula?"
+back = "A logarithm in each call costs time. Interpolation between stored points is fast and accurate enough."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0062"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How do you read a folder name in `NeoTDev`?"
+back = "The first part says where the temperature is. The second part says what the component does, for example `_DD` or `_VD`."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0063"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does a virtual temperature device publish next to the temperature?"
+back = "The quality of the value: measured, held or from a model."

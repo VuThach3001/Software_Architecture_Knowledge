@@ -1,0 +1,67 @@
+note = "ecu-asw-vehicle-and-powertrain-n-04-vehicle-motion"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0022"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which driving resistance grows with the square of the speed?"
+options = ["Rolling resistance", "Slope force", "Acceleration force", "Air resistance"]
+answer = 3
+explanation = "The air force contains v². Rolling resistance hardly depends on the speed. Slope and acceleration do not contain it."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0023"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does `NeoVMD_CalcTrqRat` provide?"
+options = ["A load value of the engine", "The ratio engine to wheel", "The slope of the road", "The desired vehicle speed"]
+answer = 0
+explanation = "The name suggests a torque ratio, but the output is a load value. The ratio is in `NeoPwrTrn`."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a force of 2,000 N is needed at the wheels. The wheel radius is 0.30 m, the total ratio 4.0 and the efficiency 100 %. Which crankshaft torque is needed?"
+answer = 150
+answer_unit = "Nm"
+abs_tolerance = 0.1
+explanation = "2,000 × 0.30 = 600 Nm at the wheels. 600 / 4.0 = 150 Nm."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0025"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the air force is 200 N at 20 m/s. How large is it at 40 m/s?"
+answer = 800
+answer_unit = "N"
+abs_tolerance = 0.1
+explanation = "Double speed gives four times the force: 200 × 4 = 800 N."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why is the torque at the wheel a good quantity for a driver request?"
+back = "It is directly connected with the push of the vehicle and does not depend on the gear."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does `NeoCoVMD_TrqDesCoord` offer?"
+back = "The desired propulsion torque at the wheels."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Two torque signals have different values. What do you check first?"
+back = "The place in the chain: wheels, clutch, crankshaft or inner torque."
