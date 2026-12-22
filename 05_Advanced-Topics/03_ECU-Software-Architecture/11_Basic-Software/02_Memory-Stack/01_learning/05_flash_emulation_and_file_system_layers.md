@@ -96,7 +96,7 @@ middle. An empty header marks the end of the list. The configured blocks need:
 | Data of all blocks, with checksum, rounded up to 16 bytes | 87,600 |
 | **Sum** | **93,168** |
 
-A section has 253,952 bytes, so all blocks together fill 36.7%. The free part is not wasted. It
+All blocks together fill clearly less than half of a section. The free part is not wasted. It
 lets a block with a new length find a place before the old data is cleaned up.
 
 ##### Normal and double storage

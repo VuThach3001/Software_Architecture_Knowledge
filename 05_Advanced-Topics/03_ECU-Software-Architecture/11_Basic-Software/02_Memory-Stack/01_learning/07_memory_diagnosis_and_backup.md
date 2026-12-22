@@ -124,18 +124,18 @@ mark that makes the copy valid is written last**.
 
 #### 3. Worked Example
 
-The specified endurance is 250,000 cycles and the device has 524,288 bytes. After 1,000 driving
+Invented numbers: the specified endurance is 100,000 cycles and the device has 400,000 bytes. After 1,000 driving
 cycles, Fee has counted 100,000,000 programmed bytes. How long will the flash last?
 
 1. Average per driving cycle: $100{,}000{,}000 / 1{,}000 = 100{,}000$ bytes.
-2. Total amount the device can take: $250{,}000 \times 524{,}288 = 131{,}072{,}000{,}000$ bytes.
-3. Predicted life: $131{,}072{,}000{,}000 / 100{,}000 = 1{,}310{,}720$ driving cycles.
+2. Total amount the device can take: $100{,}000 \times 400{,}000 = 40{,}000{,}000{,}000$ bytes.
+3. Predicted life: $40{,}000{,}000{,}000 / 100{,}000 = 400{,}000$ driving cycles.
 
-With 10 driving cycles per day this is about 359 years. Now one component has an error and saves 384
+With 10 driving cycles per day this is about 110 years. Now one component has an error and saves 384
 *changed* bytes every second in an 8-hour cycle. Each save programs 432 bytes (note 05), so
 $28{,}800 \times 432 = 12{,}441{,}600$ bytes per cycle are added. The pages of moved rows are not counted
 here. If this continues, the prediction falls towards
-$131{,}072{,}000{,}000 / 12{,}541{,}600 \approx 10{,}451$ cycles. The Fee number shows *that* something
+$40{,}000{,}000{,}000 / 12{,}541{,}600 \approx 3{,}189$ cycles. The Fee number shows *that* something
 is wrong. The write monitor, with its maximum per cycle and its last block, helps to find *who*.
 
 #### 4. Elsewhere
