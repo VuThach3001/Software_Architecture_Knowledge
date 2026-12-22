@@ -109,10 +109,10 @@ with the name of the parameter. A second macro with the ending `_Get` calls the 
 addresses. So the application writes one short call and knows nothing about the layout.
 
 A pointer between the code and the group looks like a door for calibration: change the pointer, and
-the code reads a RAM copy. The RTE specification describes such pointer methods. The note on the
-[data stage](../../../05_Code-Generation/01_learning/06_calibration_and_measurement_data_code.md)
-left open whether the package works this way. The linked image answers it. I matched the symbol names
-in the linker map with a script:
+the code reads a RAM copy. The RTE specification describes such pointer methods. The linked image shows
+that the package works in another way (short version in the note on the
+[data stage](../../../05_Code-Generation/01_learning/06_calibration_and_measurement_data_code.md)). I matched the
+symbol names in the linker map with a script:
 
 - There are 2,282 pairs of pointer and group.
 - All 2,282 pointers lie in application flash. The software cannot change them at run time.
