@@ -1,0 +1,67 @@
+note = "ecu-bsw-complex-drivers-n-01-engine-position-management"
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why is the crank wheel with one gap not enough to know the engine position?"
+options = ["The gap is too short for the timer", "One working cycle has two crank turns", "The crank wheel turns only once per cycle", "The interrupt runs on another core"]
+answer = 1
+explanation = "The gap appears twice in 720°. The camshaft turns once per cycle and tells the two turns apart."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The driver finds the absolute position while pulses are already programmed as raw angles. What does it change?"
+options = ["The raw counter, which it sets to zero", "The rate of the angle clock", "Every programmed pulse", "Only the offset between raw and absolute angle"]
+answer = 3
+explanation = "The raw counter is never reset. The absolute angle is the raw angle minus the offset, so programmed raw angles need no change."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The raw angle at an edge is 3100° and the offset is 140°. Which absolute position between 0° and 720° is this?"
+answer = 80
+answer_unit = "°"
+abs_tolerance = 0
+explanation = "3100 − 140 = 2960. 2960 − 4 · 720 = 80°."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0004"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented wheel: one increment every 12°, 100 ticks per degree. The engine turns at 1500 rpm. How many ticks must the angle clock add per millisecond?"
+answer = 900
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "1500 · 360 / 60000 = 9° per ms. 9 · 100 = 900 ticks per ms."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the angle clock?"
+back = "A digital phase-locked loop in the timer module. It fills the space between two crank edges with small angle ticks, so outputs can compare with an angle."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which work for a crank edge is done in hardware, in the interrupt and in the task?"
+back = "Hardware: store time and angle. Interrupt on core 4: filter, gap check, count, set the angle clock. Task on core 0: absolute position, next event, speed."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the gap search use a different method at low speed?"
+back = "Compression slows the engine strongly, so a normal period can also look long. The driver compares ratios of neighbouring periods with limits that depend on the operating point."

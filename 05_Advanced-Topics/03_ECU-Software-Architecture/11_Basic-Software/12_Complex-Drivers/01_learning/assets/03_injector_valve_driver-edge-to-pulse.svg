@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-labelledby="title description">
+  <title id="title">From the crank edge to the output pulse</title>
+  <desc id="description">An invented engine turns at 2000 rpm, 12 degrees per millisecond. At 0 milliseconds and 276 degrees the timer stores the crank edge. At 1 millisecond a task on core 0 stores the desired start, 354 degrees, and a wake-up is programmed for 336 degrees. At 5 milliseconds the wake-up angle is reached and an interrupt on core 4 fixes start and end as times. The output pulse is on from 6.5 to 7.3 milliseconds. A time axis below shows the four moments. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .tick { font-size: 15px; fill: #375165; text-anchor: middle }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="500" rx="20" fill="#f3f7fa"/>
+  <text x="32" y="46" font-size="28" font-weight="750">From the crank edge to the output pulse</text>
+  <text class="small" x="968" y="44" text-anchor="end" style="fill:#436079">INVENTED ENGINE, 12° PER MS</text>
+
+  <g transform="translate(32 72)">
+    <rect class="step" width="222" height="208" rx="16"/>
+    <rect class="active" width="222" height="208" rx="16"/>
+    <rect x="14" y="14" width="194" height="40" rx="10" fill="#ffd6d6"/>
+    <text class="phase" x="26" y="40">1. Crank edge</text>
+    <text class="key" x="16" y="92">276°</text>
+    <text class="body" x="16" y="124">The timer stores time</text>
+    <text class="body" x="16" y="146">and angle. An interrupt</text>
+    <text class="body" x="16" y="168">on core 4 sends the</text>
+    <text class="body" x="16" y="190">event to core 0.</text>
+  </g>
+  <g transform="translate(270 72)">
+    <rect class="step" width="222" height="208" rx="16"/>
+    <rect class="active second" width="222" height="208" rx="16"/>
+    <rect x="14" y="14" width="194" height="40" rx="10" fill="#e0e0e0"/>
+    <text class="phase" x="26" y="40">2. Plan in a task</text>
+    <text class="key" x="16" y="92">354° − 1.5 ms</text>
+    <text class="body" x="16" y="124">The task on core 0</text>
+    <text class="body" x="16" y="146">stores start and lead.</text>
+    <text class="body" x="16" y="168">Lead = 18°, so wake up</text>
+    <text class="body" x="16" y="190">at 354 − 18 = 336°.</text>
+  </g>
+  <g transform="translate(508 72)">
+    <rect class="step" width="222" height="208" rx="16"/>
+    <rect class="active third" width="222" height="208" rx="16"/>
+    <rect x="14" y="14" width="194" height="40" rx="10" fill="#fff3b0"/>
+    <text class="phase" x="26" y="40">3. Wake-up</text>
+    <text class="key" x="16" y="92">336° → 5.0 ms</text>
+    <text class="body" x="16" y="124">Core 4 changes from</text>
+    <text class="body" x="16" y="146">angle to time:</text>
+    <text class="body" x="16" y="168">start 5.0 + 1.5 = 6.5 ms</text>
+    <text class="body" x="16" y="190">end 6.5 + 0.8 = 7.3 ms</text>
+  </g>
+  <g transform="translate(746 72)">
+    <rect class="step" width="222" height="208" rx="16"/>
+    <rect class="active fourth" width="222" height="208" rx="16"/>
+    <rect x="14" y="14" width="194" height="40" rx="10" fill="#ffd6d6"/>
+    <text class="phase" x="26" y="40">4. Output pulse</text>
+    <text class="key" x="16" y="92">0.8 ms long</text>
+    <text class="body" x="16" y="124">The timer switches the</text>
+    <text class="body" x="16" y="146">output alone. Then an</text>
+    <text class="body" x="16" y="168">interrupt reads back</text>
+    <text class="body" x="16" y="190">the real edges.</text>
+  </g>
+
+  <text class="small" x="32" y="322">OUTPUT</text>
+  <path d="M100 366H750V326H830V366H940" fill="none" stroke="#223f56" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M750 366V326H830V366Z" fill="#ffd6d6" stroke="#223f56" stroke-width="3" stroke-linejoin="round"/>
+
+  <path d="M100 400H940" stroke="#a9becd" stroke-width="3"/>
+  <g stroke="#a9becd" stroke-width="2">
+    <path d="M100 392V408 M200 392V408 M300 392V408 M400 392V408 M500 392V408 M600 392V408 M700 392V408 M800 392V408 M900 392V408"/>
+  </g>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="100" cy="400" r="6"/><circle cx="200" cy="400" r="6"/>
+    <circle cx="600" cy="400" r="6"/><circle cx="750" cy="400" r="6"/>
+  </g>
+  <circle class="dot" cx="100" cy="400" r="9"/>
+  <circle class="dot second" cx="200" cy="400" r="9"/>
+  <circle class="dot third" cx="600" cy="400" r="9"/>
+  <circle class="dot fourth" cx="750" cy="400" r="9"/>
+  <g>
+    <text class="tick" x="100" y="430">0 ms</text><text class="tick" x="200" y="430">1</text>
+    <text class="tick" x="300" y="430">2</text><text class="tick" x="400" y="430">3</text>
+    <text class="tick" x="500" y="430">4</text><text class="tick" x="600" y="430">5</text>
+    <text class="tick" x="700" y="430">6</text><text class="tick" x="800" y="430">7</text>
+    <text class="tick" x="900" y="430">8 ms</text>
+    <text class="tick" x="100" y="454">276°</text><text class="tick" x="200" y="454">288°</text>
+    <text class="tick" x="600" y="454">336°</text><text class="tick" x="750" y="454">354°</text>
+    <text class="tick" x="830" y="454">363.6°</text>
+  </g>
+  <text class="body" x="500" y="484" text-anchor="middle">Up to 336° the plan follows the angle. After that, only time counts.</text>
+</svg>

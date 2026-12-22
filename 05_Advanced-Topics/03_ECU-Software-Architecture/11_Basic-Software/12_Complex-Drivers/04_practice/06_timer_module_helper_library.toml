@@ -1,0 +1,67 @@
+note = "ecu-bsw-complex-drivers-n-06-timer-module-helper-library"
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0036"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What is moved last when the CPU adds events to the ring buffer?"
+options = ["The first event word", "The write position", "The read position", "The output level"]
+answer = 1
+explanation = "The program in the timer module sees new events only when the write position changes."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which package uses its own program for the timer core and not the helper library?"
+options = ["`NeoInjVlv`", "`NeoDosCpt`", "`NeoESVlv`", "`NeoEpm`"]
+answer = 3
+explanation = "A text search finds the library in C files of the other three packages, but not in `NeoEpm`."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0038"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A 24-bit timer shows 16,770,000. A compare event must happen 10,000 ticks later. Which compare value is written?"
+answer = 2784
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "16,780,000 − 16,777,216 = 2,784."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0039"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A ring buffer has 64 events. The write index is 62, and three events are added. What is the new write index?"
+answer = 1
+answer_unit = "index"
+abs_tolerance = 0
+explanation = "(62 + 3) AND 63 = 1. The circular counter goes up by one."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0040"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the two words of an event contain?"
+back = "Each has a 24-bit value and 8 flag bits. Word 0: compare time, mode, level. Word 1: compare angle or second value, end, interrupt, store results."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does a buffer position have a circular counter?"
+back = "With the index alone, an empty and a completely full buffer look the same."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the CPU change an event that is already in the buffer?"
+back = "It asks the timer program to pause, reads the first position that is still free to change, changes the event if possible, and ends the pause."
