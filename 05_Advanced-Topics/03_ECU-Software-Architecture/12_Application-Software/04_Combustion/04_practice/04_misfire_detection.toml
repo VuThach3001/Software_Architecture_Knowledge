@@ -1,0 +1,65 @@
+note = "ecu-asw-combustion-n-04-misfire-detection"
+
+[[item]]
+id = "ecu-asw-combustion-q-0022"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does the calculation use the square of the crankshaft speed?"
+options = ["A square removes the sign of the speed", "The stored energy is proportional to the square", "A square is faster to calculate than a time", "The sensor delivers the squared speed directly"]
+answer = 1
+explanation = "E = ½ J ω². So a change of ω² is proportional to the missing work, at any speed."
+
+[[item]]
+id = "ecu-asw-combustion-q-0023"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does `NeoMisfDet_SegTiAdpn` provide?"
+options = ["The energy of one healthy combustion", "The torque that the driver asks for", "The number of combustions per trip", "The correction for errors of the wheel"]
+answer = 3
+explanation = "No toothed wheel is perfect. The correction is applied to the segment times."
+
+[[item]]
+id = "ecu-asw-combustion-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the inertia is 0.2 kg·m². ω² falls from 40,000 to 36,000 rad²/s² between two segments. How large is the energy change, as a positive number?"
+answer = 400
+answer_unit = "J"
+abs_tolerance = 0.5
+explanation = "½ × 0.2 × (36,000 − 40,000) = −400 J. The crankshaft lost 400 J."
+
+[[item]]
+id = "ecu-asw-combustion-q-0025"
+status = "draft"
+part = 3
+type = "written"
+prompt = "After one misfire the engine turns more slowly and every following segment time is longer than before. Why is only one segment suspicious?"
+model_answer = "The method looks at the change between neighbouring segments. The energy drops only once, in the segment with the missing combustion. Afterwards combustion and load are in balance again, so the change is zero although the times stay longer."
+rubric = ["Say that the change between segments is evaluated", "Say that the energy drops only once", "Explain that later segments are in balance again"]
+
+[[item]]
+id = "ecu-asw-combustion-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a segment time?"
+back = "The time for the crank angle that belongs to one combustion."
+
+[[item]]
+id = "ecu-asw-combustion-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which steps lie between the segment time and the fault management in `NeoMisfDet`?"
+back = "Engine roughness, evaluation, assignment to a cylinder, statistics and report. Two learning components correct the wheel and the cylinders."
+
+[[item]]
+id = "ecu-asw-combustion-q-0028"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which three effects disturb the detection of a misfire from the crankshaft speed?"
+back = "Errors of the toothed wheel, differences between healthy cylinders, and the acceleration of the car."

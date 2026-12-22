@@ -1,0 +1,65 @@
+note = "ecu-asw-combustion-n-01-combustion-control"
+
+[[item]]
+id = "ecu-asw-combustion-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What is the centre of combustion?"
+options = ["The crank angle of the highest pressure", "The crank angle at which the main injection starts", "The crank angle at which half of the heat is released", "The crank angle at which the piston turns"]
+answer = 2
+explanation = "It is a point on the curve of the summed heat, not on the pressure curve."
+
+[[item]]
+id = "ecu-asw-combustion-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the controller do when its output reaches the bound given by the injection functions?"
+options = ["It sets the integrator back to a matching value", "It lets the integrator grow until the next start", "It passes the full correction to another cylinder", "It changes the desired centre of combustion"]
+answer = 0
+explanation = "This is anti-windup. A growing integrator would need a long time to return."
+
+[[item]]
+id = "ecu-asw-combustion-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the summed heat is 300 J at 6° and 700 J at 10° after TDC. The total heat is 1,000 J. At which angle after TDC is the centre of combustion? Interpolate linearly."
+answer = 8
+answer_unit = "°"
+abs_tolerance = 0.05
+explanation = "Half of the heat is 500 J. 6° + 4° × (500 − 300) / 400 = 8°."
+
+[[item]]
+id = "ecu-asw-combustion-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The cylinder pressure components share one buffer for voltage, pressure and heat. Name one advantage and one consequence for the software design."
+model_answer = "The buffer saves RAM, because each step overwrites the values of the step before. The consequence is a fixed order: a component that needs the pressure must run before the heat calculation replaces it."
+rubric = ["Name the saved RAM", "Say that a step overwrites the previous content", "Conclude that the order of the components is fixed"]
+
+[[item]]
+id = "ecu-asw-combustion-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which two features does combustion control take from the cylinder pressure?"
+back = "The centre of combustion (from the heat) and the inner torque (from the work on the piston)."
+
+[[item]]
+id = "ecu-asw-combustion-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which two control loops does `NeoCmbCtl` close per cylinder?"
+back = "The centre of combustion with the injection start, and the inner torque with the main injection quantity."
+
+[[item]]
+id = "ecu-asw-combustion-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the job of the `NeoCmbSig_…` components?"
+back = "They choose the source of a feature, sensor or estimation, so that the controllers read one signal only."

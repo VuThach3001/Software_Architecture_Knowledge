@@ -1,0 +1,65 @@
+note = "ecu-asw-combustion-n-05-torque-correction"
+
+[[item]]
+id = "ecu-asw-combustion-q-0029"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the package `NeoTWCor` correct?"
+options = ["The torque demand of the driver", "The quantity of the main injection", "The angle errors of the crankshaft wheel", "The offset of the cylinder pressure sensor"]
+answer = 2
+explanation = "Its components learn and correct the toothed wheel. The torque correction itself is in `NeoCmbCtl`."
+
+[[item]]
+id = "ecu-asw-combustion-q-0030"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Where is the learned correction table applied to the tooth times?"
+options = ["In the engine position driver", "In each package that uses speed", "In the fault management", "In the torque controller"]
+answer = 0
+explanation = "`NeoTAA_Ctl` writes the table to the driver. A user asks for corrected or uncorrected times."
+
+[[item]]
+id = "ecu-asw-combustion-q-0031"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the engine turns at 1,500 rpm, which is 9° per millisecond. A tooth sits 0.045° too late. How large is the time error?"
+answer = 5
+answer_unit = "µs"
+abs_tolerance = 0.01
+explanation = "0.045 / 9 = 0.005 ms = 5 µs."
+
+[[item]]
+id = "ecu-asw-combustion-q-0032"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A recording of tooth times contains the wheel error, a slow speed change and the ripple of the combustions. How can the software isolate the wheel error?"
+model_answer = "It first removes the speed change over the recording. Then it calculates the part with the rhythm of the combustions by a Fourier transform and subtracts it. What remains is compared with the average and converted into an angle error per tooth."
+rubric = ["Remove the slow speed change", "Find the part with the rhythm of the combustions by a Fourier transform", "Subtract this part", "Convert the remaining time error into an angle error"]
+
+[[item]]
+id = "ecu-asw-combustion-q-0033"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why is an angle error stored and not a time error?"
+back = "The angle is a property of the wheel. The time error changes with the engine speed."
+
+[[item]]
+id = "ecu-asw-combustion-q-0034"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How do `NeoTAA_Ctl` and `NeoTAA_Adap` divide their work?"
+back = "`NeoTAA_Ctl` records in step with the crankshaft and hands over the correction. `NeoTAA_Adap` calculates in small portions in a 100 ms task."
+
+[[item]]
+id = "ecu-asw-combustion-q-0035"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why can the wheel error be learned at all?"
+back = "It belongs to the part and returns at the same tooth in every revolution."

@@ -1,0 +1,65 @@
+note = "ecu-asw-combustion-n-03-glow-system"
+
+[[item]]
+id = "ecu-asw-combustion-q-0015"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which component translates the voltage request for the electronics that the project chose?"
+options = ["`NeoGlwPlg_DD`", "`NeoGlwCtl_StM`", "`NeoGlwCtl_PwrCtl`", "`NeoGlwCtl_ActrCtl`"]
+answer = 0
+explanation = "The three control components stay the same. The device driver knows relay, control unit or smart unit."
+
+[[item]]
+id = "ecu-asw-combustion-q-0016"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does a low-voltage glow plug need pulse-width modulation?"
+options = ["Its resistance is too high for the battery", "It has to report its own temperature by pulses", "It is made for less voltage than the battery supplies", "It must stay cold while the starter is turning"]
+answer = 2
+explanation = "After the quick heating, the average voltage must be lower than the battery voltage."
+
+[[item]]
+id = "ecu-asw-combustion-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a glow plug shall be heated as if it had a constant 5 V. The battery has 12.5 V. Which duty cycle is needed, in percent?"
+answer = 16
+answer_unit = "%"
+abs_tolerance = 0.05
+explanation = "(5 / 12.5)² = 0.4² = 0.16 = 16 %."
+
+[[item]]
+id = "ecu-asw-combustion-q-0018"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The battery voltage drops while the starter turns. What happens to the heating power if the duty cycle stays the same, and what can the driver do?"
+model_answer = "The power falls with the square of the battery voltage, so the plug gets clearly less heat just when it is needed. The driver can include the present battery voltage and raise the duty cycle, so the power stays the same."
+rubric = ["Say that the power falls", "Name the square of the voltage", "Say that the driver can include the present battery voltage", "Say that the duty cycle rises"]
+
+[[item]]
+id = "ecu-asw-combustion-q-0019"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which phases of glowing do textbooks name?"
+back = "Pre-glow, ready, start glow, post-glow and intermediate glow."
+
+[[item]]
+id = "ecu-asw-combustion-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does `NeoGlwCtl_PwrCtl` add up the energy that went into the plug?"
+back = "The plug has no temperature sensor. The energy serves as a picture of its temperature."
+
+[[item]]
+id = "ecu-asw-combustion-q-0021"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does `NeoGlwPlg_HwDrvr` use a second timer channel?"
+back = "It starts the voltage measurement at a fixed point, once while the output is on and once while it is off."
