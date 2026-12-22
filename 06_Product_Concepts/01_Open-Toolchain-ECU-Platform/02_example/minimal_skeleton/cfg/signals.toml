@@ -1,0 +1,15 @@
+# One received CAN frame, little-endian bit numbering. All values are invented.
+[[signal]]
+name = "SpeedRaw"
+start = 0
+length = 16
+
+[[signal]]
+name = "GearAct"
+start = 16
+length = 4
+
+[[signal]]
+name = "BrakeOn"
+start = 20
+length = 1
