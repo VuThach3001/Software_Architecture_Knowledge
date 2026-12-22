@@ -1,0 +1,63 @@
+note = "ecu-bsw-security-n-01-security-packages-tour"
+
+[[item]]
+id = "ecu-bsw-security-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which statement describes the difference between safety and security best?"
+options = ["Safety is about hardware, security is about software.", "Safety applies at start-up, security applies while driving.", "Safety deals with faults, security with deliberate acts.", "Safety needs cryptography, security needs redundancy."]
+answer = 2
+explanation = "A fault is random. An attacker chooses the weakest place on purpose. This changes the design."
+
+[[item]]
+id = "ecu-bsw-security-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "In the invented TARA, a threat has damage 4 and feasibility 3. A mechanism lowers the feasibility to 1. What is the new risk?"
+answer = 4
+answer_unit = "risk points"
+abs_tolerance = 0
+explanation = "The risk is damage times feasibility: 4 × 1 = 4. The damage does not change."
+
+[[item]]
+id = "ecu-bsw-security-q-0003"
+status = "draft"
+part = 3
+type = "written"
+prompt = "After you add message authentication, the TARA is not finished. Which new asset appears, and what follows from it?"
+model_answer = "The secret key becomes an asset, because the low feasibility holds only while the key is secret. The team must assess threats to the key and choose measures, for example a protected key store. The analysis is repeated until no new asset appears."
+rubric = ["Name the key as the new asset", "Explain that the assumed feasibility depends on it", "Repeat the analysis with the new asset"]
+
+[[item]]
+id = "ecu-bsw-security-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between a security goal and a security mechanism?"
+back = "The goal says what must stay true. The mechanism is one way to reach it. Start with the goal."
+
+[[item]]
+id = "ecu-bsw-security-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does defence in depth mean?"
+back = "Mechanisms overlap, so that another one catches or at least shows the failure of the first."
+
+[[item]]
+id = "ecu-bsw-security-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What do UN R155 and UN R156 ask of a vehicle manufacturer?"
+back = "R155: a cyber security management system. R156: a software update management system."
+
+[[item]]
+id = "ecu-bsw-security-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which package stands for which subject: NeoSecServices, NeoSecuMgr, NeoSIA?"
+back = "NeoSecServices: crypto stack, SecOC, key manager, intrusion detection. NeoSecuMgr: HSM driver, secure boot, debug, feature activation, update. NeoSIA: immobiliser and access."

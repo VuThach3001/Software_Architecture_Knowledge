@@ -1,0 +1,66 @@
+note = "ecu-bsw-security-n-02-hsm-firmware-and-driver"
+
+[[item]]
+id = "ecu-bsw-security-q-0008"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "An attacker controls the host cores for one hour. The keys are in an HSM. What is the main benefit of the HSM?"
+options = ["The attacker cannot copy the keys for later.", "The attacker cannot send any request to the HSM.", "The attacker cannot read the application's data.", "The attacker cannot change the host's software."]
+answer = 0
+explanation = "The host can still request services during the attack. The key stays inside, so the misuse ends with the control of the host."
+
+[[item]]
+id = "ecu-bsw-security-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Software needs 2 µs per block. The HSM needs 40 µs per job plus 0.25 µs per block. From how many whole blocks is the HSM faster?"
+answer = 23
+answer_unit = "blocks"
+abs_tolerance = 0
+explanation = "2n > 40 + 0.25n gives n > 22.9, so 23 blocks: 46 µs against 45.75 µs."
+
+[[item]]
+id = "ecu-bsw-security-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A signature check of 40 ms starts at 0 ms and cannot be interrupted. A MAC job arrives at 1 ms. How long does it wait?"
+answer = 39
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The HSM is busy until 40 ms: 40 − 1 = 39 ms. A job divided into slices would shorten the wait."
+
+[[item]]
+id = "ecu-bsw-security-q-0011"
+status = "draft"
+part = 1
+type = "written"
+prompt = "The HSM does not answer within its time limit. Describe the rules for the reaction of the ECU."
+model_answer = "No answer counts as not verified, never as accepted. Each function has its own defined substitute behaviour. The reaction must not create a danger, for example it must not stop a moving vehicle."
+rubric = ["Never treat silence as success", "Define a reaction for each function", "Keep the vehicle safe"]
+
+[[item]]
+id = "ecu-bsw-security-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which two programs form the contract at the border of an HSM?"
+back = "The HSM firmware inside and the driver on the host. The request format between them needs a version number."
+
+[[item]]
+id = "ecu-bsw-security-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why must HSM firmware copy a value from shared memory before it checks and uses it?"
+back = "The host can change shared memory at any time. A copy makes sure that the checked value is the used value."
+
+[[item]]
+id = "ecu-bsw-security-q-0014"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How does the Secure Hardware Extension (SHE) differ from an HSM?"
+back = "SHE is a fixed function block with a few key slots and AES-128. The ECU developer cannot load own firmware into it."

@@ -1,0 +1,65 @@
+note = "ecu-bsw-security-n-09-immobiliser-and-access"
+
+[[item]]
+id = "ecu-bsw-security-q-0057"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The permission link fails while the vehicle drives at 80 km/h. What should the immobiliser function do?"
+options = ["Stop the engine within a few seconds.", "Reduce the speed until the link is back.", "Store the fault and let the engine run.", "Ask the driver to show the key again."]
+answer = 2
+explanation = "An immobiliser acts before a start. A stopped engine on the road would be a danger."
+
+[[item]]
+id = "ecu-bsw-security-q-0058"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A certificate has the role value 0110 and a service permits 1010. What is the result of the bitwise AND as a decimal number?"
+answer = 2
+answer_unit = "(decimal value)"
+abs_tolerance = 0
+explanation = "0110 AND 1010 = 0010, which is 2. The result is not zero, so the service is allowed."
+
+[[item]]
+id = "ecu-bsw-security-q-0059"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "Services permit these roles: read 1111, reset 1010, teach key 0100, write number 1000. How many can a tool with the role 0010 use?"
+options = ["One", "Two", "Three", "Four"]
+answer = 1
+explanation = "The AND is not zero only for read (1111) and reset (1010)."
+
+[[item]]
+id = "ecu-bsw-security-q-0060"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Why should the engine or drive control unit enforce the immobiliser decision and not only the vehicle access unit?"
+model_answer = "If only the access unit decided, someone could replace it or go around it. The control unit of the drive is needed for driving, so its refusal cannot be avoided by leaving it out."
+rubric = ["The access unit could be replaced or bypassed", "The drive control unit is needed for driving", "Separate the decision from its enforcement"]
+
+[[item]]
+id = "ecu-bsw-security-q-0061"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between authentication and authorisation?"
+back = "Authentication: who are you? Authorisation: what may you do?"
+
+[[item]]
+id = "ecu-bsw-security-q-0062"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does least privilege mean?"
+back = "Each role gets only the rights that its task needs. A lost tool then opens only a few functions."
+
+[[item]]
+id = "ecu-bsw-security-q-0063"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which two access models does the AUTOSAR Dcm support?"
+back = "Security levels with one active level at a time, and an authentication state for each connection with roles from a certificate."

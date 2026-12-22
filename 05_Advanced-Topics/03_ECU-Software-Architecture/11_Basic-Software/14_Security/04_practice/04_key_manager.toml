@@ -1,0 +1,65 @@
+note = "ecu-bsw-security-n-04-key-manager"
+
+[[item]]
+id = "ecu-bsw-security-q-0022"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which situation is the best test of a key management concept?"
+options = ["An ECU is replaced in a workshop.", "An ECU computes a MAC on the test bench.", "An ECU uses a longer key than before.", "An ECU sends a message with a counter."]
+answer = 0
+explanation = "The new unit does not know the secrets of the vehicle. The concept needs an authorised way to install keys late in the vehicle's life."
+
+[[item]]
+id = "ecu-bsw-security-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A vehicle has 6 ECUs. Every pair of ECUs shares its own key. How many keys does the vehicle need?"
+answer = 15
+answer_unit = "keys"
+abs_tolerance = 0
+explanation = "6 × 5 / 2 = 15. Each ECU holds 5 of them."
+
+[[item]]
+id = "ecu-bsw-security-q-0024"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "The stored counter is 9. An update with counter 6 and a right proof arrives. What does the ECU do?"
+options = ["Accept it, because the proof is right.", "Accept it and set the counter to 6.", "Reject it, because 6 is too old.", "Reject it and raise the counter to 10."]
+answer = 2
+explanation = "Both conditions must hold: a right proof and a larger counter. The stored counter stays at 9."
+
+[[item]]
+id = "ecu-bsw-security-q-0025"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why must the ECU check the proof before it stores the counter of a key update?"
+model_answer = "If it stored the counter first, a forged update with a very large counter would change the stored value although its proof is wrong. All later genuine updates would then be too old and be rejected."
+rubric = ["A forged update would change the counter", "The largest possible value blocks later updates", "Check first, then store"]
+
+[[item]]
+id = "ecu-bsw-security-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the key master, and what is its counterpart in the ECU?"
+back = "The key master is the authority outside the single ECU that controls the keys, for example a backend or a coordinating ECU. The key manager (KeyM) receives the key data in the ECU."
+
+[[item]]
+id = "ecu-bsw-security-q-0027"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What must happen to a key that is empty or damaged?"
+back = "It is marked invalid and must not be used."
+
+[[item]]
+id = "ecu-bsw-security-q-0028"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the price of certificates compared with shared keys?"
+back = "Longer calculation and messages, a trustworthy time and a plan for renewal, because certificates expire."
