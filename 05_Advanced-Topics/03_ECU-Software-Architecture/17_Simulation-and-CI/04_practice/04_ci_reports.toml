@@ -1,0 +1,65 @@
+note = "ecu-simulation-and-ci-n-04-ci-reports"
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0022"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which kind of output should a build server use for its yes-or-no decision?"
+options = ["A status", "A full log", "A trend chart", "A source comparison"]
+answer = 0
+explanation = "A status is small and clear. The other outputs are for people and for planning."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0023"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the comparison report in the _ci folder show?"
+options = ["Which tests failed since the last build", "Which commits changed a file", "Which task needs more time than before", "How far the project is from the platform"]
+answer = 3
+explanation = "It compares the project tree with the platform tree, file by file."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A new report has 9 findings. The reviewed reference has 7 findings, and 6 of them appear again. How many findings are new?"
+answer = 3
+answer_unit = "findings"
+abs_tolerance = 0
+explanation = "9 in the new report minus 6 known ones = 3. One old finding is gone."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0025"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A team uses the line number as the key to compare findings with the reference. What goes wrong, and what is a better key?"
+model_answer = "If somebody adds one line at the top of a file, all line numbers below it change. Every old finding looks new and loses its review. A better key uses things that stay the same: the names of the caller and the called function, and the call path."
+rubric = ["Line numbers move with every edit", "Old findings look new", "Use names and call path as the key"]
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between \"the script ran to its end\" and \"the check found nothing\"?"
+back = "The first is only about the tool. The second is about the result. You must know which one sets the status."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why is a text search for unused switches only a first hint?"
+back = "A tool can put a name together at build time. Such a switch is used, but the search does not find it. A person must check before deleting."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the build server learn which job comes after the build?"
+back = "A JSON hook file in the project lists the follow-up actions with their type, name and parameters."
