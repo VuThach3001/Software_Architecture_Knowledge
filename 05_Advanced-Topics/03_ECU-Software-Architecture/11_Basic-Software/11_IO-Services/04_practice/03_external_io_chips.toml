@@ -1,0 +1,65 @@
+note = "ecu-bsw-io-services-n-03-external-io-chips"
+
+[[item]]
+id = "ecu-bsw-io-services-q-0015"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A set call arrives while a test pulse runs on the same output of chip A. What does the driver do?"
+options = ["It stops the pulse and sets the new state.", "It rejects the call with E_NOT_OK.", "It stores the state and applies it after the pulse.", "It waits in the call until the pulse has ended."]
+answer = 2
+explanation = "The driver only stores the wanted state and returns E_OK. The end of the pulse applies the stored state."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does the 10 ms process first check the old read commands and then send new ones?"
+options = ["The chip needs time to answer, so results come one run later.", "The commands must not be mixed with the switching bits.", "The signal service is blocked while a command is running.", "The read commands would clear the results of the last pulse."]
+answer = 0
+explanation = "The process does not wait for the chip. It uses the answers to the requests of the last run and then asks again."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An error counter of a chip driver is 0. A bad run adds 3, a good run subtracts 1. The limits are 0 and 12 (invented numbers). The runs are: bad, bad, good, bad, bad. What is the counter now?"
+answer = 11
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "3, 6, 5, 8, 11. The limit of 12 is not reached, so the stages are not yet marked."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0018"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Explain why a fault can take almost 20 ms until the stored word of a 10 ms chip process shows it."
+model_answer = "If the fault appears just after a read, the chip process asks again only in its next run, almost 10 ms later. The answer arrives after this run has moved on, so it is evaluated one run later, after another 10 ms. Together this is almost two periods."
+rubric = ["The fault may appear just after a read", "The next read is up to one period later", "The answer is evaluated one more run later", "The sum is almost two periods"]
+
+[[item]]
+id = "ecu-bsw-io-services-q-0019"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Name the four kinds of module folders in NeoIoExtDev."
+back = "Chip drivers, sequencer modules for a chip with its own small programs, a generic output module, and helpers (shared library and empty driver)."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does a changed bit reach an output that is switched over the microsecond channel?"
+back = "The driver changes one bit in the data register. The hardware repeats the data frame all the time, so the next frame carries the new bit."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0021"
+status = "draft"
+part = 4
+type = "card"
+prompt = "Name one advantage and one new risk of a smart chip on a serial link."
+back = "Advantage: few microcontroller pins and a detailed diagnosis per output. Risk: the link itself can fail, and then all results of the chip are missing."
