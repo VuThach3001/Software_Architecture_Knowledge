@@ -1,0 +1,75 @@
+note = "ecu-end-to-end-flows-n-09-shutdown-and-after-run"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0059"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The key comes back while the ECU is in PREPARE_SHUTDOWN. What happens?"
+options = ["The ECU goes back to DRIVE", "The ECU makes a restart", "The ECU ignores the key", "The ECU goes to POSTDRIVE"]
+answer = 1
+explanation = "Parts of the software are already stopped, for example the RTE. A clean restart is simpler."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0060"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A module gives its new data to its NvM block after `NvM_WriteAll` in the shutdown list. What is the result?"
+options = ["The data are saved by the adapter", "The write job takes twice the normal time", "The data are missing at the next start", "The shutdown list starts again"]
+answer = 2
+explanation = "The call that saves the blocks is already over. Data must be handed over before it."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0061"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented: the level is read every 10 ms and must be low for 50 ms. The first low read is at 200 ms. When does the logical state change?"
+answer = 250
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "200 + 50 = 250 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0062"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented: the after-run and shutdown take 5,000 ms. A fan needs 4,000 ms of it. Which share is this?"
+answer = 80
+answer_unit = "%"
+abs_tolerance = 0
+explanation = "4,000 ÷ 5,000 = 0.8 = 80 %."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0063"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Who switches off the power of the ECU?"
+back = "The ECU itself. It opens the main relay at the end of the shutdown."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0064"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a prolonger?"
+back = "A user that keeps the ECU awake in the after-run, for example a fan that still cools."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0065"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What are the two storage moments?"
+back = "The storage steps of the after-run, for blocks of functions. Then the shutdown list, with `NvM_WriteAll` and the last adapter work."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0066"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Into which two parts does the standard split the shutdown, and what is between them?"
+back = "OffPreOS, while the OS still works, and OffPostOS after it. The call of `ShutdownOS` is between them."

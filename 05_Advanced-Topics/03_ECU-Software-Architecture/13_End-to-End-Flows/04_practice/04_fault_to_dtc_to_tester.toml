@@ -1,0 +1,76 @@
+note = "ecu-end-to-end-flows-n-04-fault-to-dtc-to-tester"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0022"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What has the monitor caused when its report call returns with the verdict \"failed\"?"
+options = ["The trouble code is stored in the flash", "The entry is confirmed in the memory", "An order waits for the fault memory", "The tester has received a message"]
+answer = 2
+explanation = "Debouncing, verdict and order happen in the call. The entry follows in two other tasks."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0023"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The tester shows the wrong trouble code for a correct fault. Where do you look first?"
+options = ["In the code parameter of the check", "In the debounce method of the check", "In the freeze-frame process on core 2", "In the receive interrupt on core 2"]
+answer = 0
+explanation = "The code is a parameter, so it is data and not C code. The check itself does not know it."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented monitor: it runs every 50 ms and needs 200 ms of a bad result. The first bad result is at 0 ms. When does the verdict fall?"
+answer = 200
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The runs are at 0, 50, 100, 150 and 200 ms. At 200 ms the time is complete."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0025"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "In a status byte only the bits 0, 1, 2 and 5 are set. What is the decimal value?"
+answer = 39
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "1 + 2 + 4 + 32 = 39, which is 27 in hex."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0026"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The live value shows 90 °C and the stored value of the fault shows 4.92 V (invented). Explain why both can be right."
+model_answer = "The voltage 4.92 V is the measured value at the moment of the fault. It points to a broken wire. After the verdict the component uses 90 °C as a substitute, and the live value shows this substitute."
+rubric = ["Stored value: measured at the moment of the fault", "Live value: substitute after the verdict", "The stored value helps to find the cause"]
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does `NeoDemDcmIf` do?"
+back = "It offers the standard Dem functions that Dcm calls, and reads the states and entries of `NeoDSMBas`. For UDS, a background process applies the filter, and Dcm gets \"pending\" until it has finished."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the report call only place an order?"
+back = "The memory work takes time. It runs in other tasks, so the monitor's task stays short."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0029"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does a standard AUTOSAR module report its fault here?"
+back = "It calls `Dem_SetEventStatus`. The adapter `NeoDSM2AUTOSAR` translates the call. From the verdict on, the way is the same."

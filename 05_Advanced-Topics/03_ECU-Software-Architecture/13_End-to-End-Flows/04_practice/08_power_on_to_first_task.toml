@@ -1,0 +1,67 @@
+note = "ecu-end-to-end-flows-n-08-power-on-to-first-task"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0052"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Where does the learned injector factor become a variable of its function?"
+options = ["In the boot stages", "In the entry function of core 0", "In the StartupHook of the OS", "In the IniEnd task"]
+answer = 3
+explanation = "The adapter fills the RAM block before the OS. The function reads it in the IniEnd task."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0053"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What starts the first cyclic task?"
+options = ["The end of the driver init list on core 0", "The schedule table after the init chain", "The jump table of the application", "The call of `EcuM_StartupTwo`"]
+answer = 1
+explanation = "The end of the init chain starts `NeoTable_Drv`. Its expiry points activate the cyclic tasks."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0054"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented times: `StartOS` at 60 ms, all init tasks together 25 ms, then 5 ms to the first 10 ms round. When does this first round start after power-on?"
+answer = 90
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "60 + 25 + 5 = 90 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0055"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The engine turns with 600 rpm. How long do 240° of crank angle take?"
+answer = 66.7
+answer_unit = "ms"
+abs_tolerance = 0.1
+explanation = "One turn takes 60,000 ÷ 600 = 100 ms. 100 × 240 ÷ 360 = 66.7 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0056"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the idea of two init tasks, Ini and IniEnd?"
+back = "In the first round each component sets its own start values. In the second round it can read what others have prepared."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0057"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the order in the driver init list express?"
+back = "The dependencies. A driver can only use what stands above it: flash driver, Fee, then NvM and the adapter."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0058"
+status = "draft"
+part = 2
+type = "card"
+prompt = "A variable is right after IniEnd, but wrong in the first round. What do you search for?"
+back = "A cyclic process that writes the same variable: the second writer."

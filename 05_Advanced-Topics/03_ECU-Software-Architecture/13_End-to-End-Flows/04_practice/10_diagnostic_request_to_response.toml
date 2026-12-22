@@ -1,0 +1,67 @@
+note = "ecu-end-to-end-flows-n-10-diagnostic-request-to-response"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0067"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which module does CanIf call for a received diagnostic frame?"
+options = ["CanTp", "PduR", "Dcm", "Com"]
+answer = 0
+explanation = "The callback table of CanIf leads directly to CanTp. PduR comes after it, with complete messages."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0068"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A trace shows `7F 22 78` and then the right answer to the same request. What does it mean?"
+options = ["The tester has sent the request twice", "The first answer was damaged on the bus", "The identifier is not known to the ECU", "The ECU needed more time for the answer"]
+answer = 3
+explanation = "The code 78 means: request received, response pending. The real answer follows."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0069"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented scaling: 1 °C per bit, offset −40. The response byte is `64` in hex. Which temperature is it?"
+answer = 60
+answer_unit = "°C"
+abs_tolerance = 0
+explanation = "64 in hex is 100. 100 − 40 = 60 °C."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0070"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented identifier needs three calls of the 5 ms main function. What is the longest time from the request in the buffer to the start of the third call?"
+answer = 15
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The first call comes after at most 5 ms, and two more periods follow: 5 + 2 × 5 = 15 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0071"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three searches lead from a request to a variable?"
+back = "The service in the service table, the DID in the DID table, and the signal in the lists of the read function."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0072"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which core does what for a request on CAN?"
+back = "Core 2 receives it in the interrupt. Core 5 works on it in the Dcm main function. Core 1 sends the answer in the CanTp main function."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0073"
+status = "draft"
+part = 2
+type = "card"
+prompt = "The answer has the right format but an old number. Where do you look?"
+back = "At the application variable itself. Dcm only reads it at this moment."

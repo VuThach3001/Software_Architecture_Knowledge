@@ -1,0 +1,67 @@
+note = "ecu-end-to-end-flows-n-05-nv-data-write-to-flash"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0030"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A breakpoint in `NvM_WriteBlock` never stops for a learned injector value. Why?"
+options = ["The value is stored in the program flash", "The compiler has removed the function", "The value uses the legacy adapter to Fee", "The background task has the wrong core"]
+answer = 2
+explanation = "The learning component stores its blocks through the legacy adapter. The adapter calls Fee directly."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0031"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which write makes a new record valid?"
+options = ["The first data page", "The header at the end", "The update of the RAM copy", "The order in the queue"]
+answer = 1
+explanation = "Fee writes the data first. Only the header makes the record valid."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0032"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented block: 20 bytes of data and a 4-byte checksum, rounded up to pages of 16 bytes, plus 2 header pages. How many bytes are programmed?"
+answer = 64
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "20 + 4 = 24, rounded up to 32 bytes = 2 pages. With 2 header pages: 4 × 16 = 64 bytes."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0033"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A factor is stored with 16,384 steps for 1.0. Which raw value belongs to 0.75?"
+answer = 12288
+answer_unit = "raw"
+abs_tolerance = 0
+explanation = "0.75 × 16,384 = 12,288."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0034"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does an accepted write request prove?"
+back = "Only that the request is in the queue. The job result comes later."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0035"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Where do the two ways to the flash join?"
+back = "At Fee. The legacy adapter calls it directly, NvM reaches it through MemIf."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which task does the work for the emulated EEPROM in normal operation?"
+back = "The background task `NeoTask_C1_Q1_Bg` on core 1, with priority 0. Its order is adapter, NvM, MemIf."

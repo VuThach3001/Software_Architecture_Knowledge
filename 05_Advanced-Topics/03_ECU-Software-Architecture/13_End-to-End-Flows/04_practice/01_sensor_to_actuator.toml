@@ -1,0 +1,66 @@
+note = "ecu-end-to-end-flows-n-01-sensor-to-actuator"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What starts the step from the ADC result buffer to `NeoCEngDsT_DD`?"
+options = ["A callback of the ADC driver", "The next run of the 100 ms task", "A change of the voltage at the pin", "The crank interrupt on core 4"]
+answer = 1
+explanation = "The interrupt only stores the result. The device component reads it when its own task runs."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: ADC scan every 1 ms, two waits for the 100 ms task, one for the 20 ms task, one combustion distance of 40 ms. What is the longest age of the temperature, without filters and run times?"
+answer = 261
+answer_unit = "ms"
+abs_tolerance = 0.5
+explanation = "1 + 100 + 100 + 20 + 40 = 261 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented curve: factor 1 at 20 °C and 0 at 100 °C. Which factor does the interpolation give at 60 °C?"
+answer = 0.5
+answer_unit = "factor"
+abs_tolerance = 0.001
+explanation = "(100 − 60) ÷ (100 − 20) = 0.5."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The coolant temperature in the global message is right, but the injection works with another temperature. Which places do you check?"
+model_answer = "First the engine temperature that `NeoEngDa_TEng` makes, because most corrections use it and not the coolant message. Then `NeoInjSys_Co`: a parameter selects one entry of the temperature field. At last the age: the value waits for the 100 ms and the 20 ms task. A few functions read the coolant message directly, so check which input the function really uses."
+rubric = ["`NeoEngDa_TEng` stands between coolant and injection", "`NeoInjSys_Co` selects the entry by a parameter", "The value may be older because of the task periods"]
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Between which cores does the coolant temperature move before the injection uses it?"
+back = "ADC interrupt on core 3, device component on core 0, valid value on core 2, engine temperature and injection on core 0. The injector driver works on core 4 or 5."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why may the temperature be 200 ms old, but the start of the pulse needs a timer?"
+back = "The coolant changes very slowly. The crank angle changes by 12° in each ms at 2,000 rpm."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Start and duration of a pulse are fixed at different moments. When?"
+back = "The start angle is planned in the engine-synchronous task. The driver normally asks for the final duration shortly before the pulse, with the newest fuel pressure."
