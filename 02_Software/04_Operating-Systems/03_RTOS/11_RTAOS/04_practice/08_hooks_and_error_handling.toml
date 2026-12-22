@@ -81,9 +81,9 @@ prompt = "Which OS services do not raise the error hook?"
 back = "Services that do not return a StatusType, except ActivateTaskAsyn and SetEventAsyn, which have no return value but still report errors to the error hook (SWS_Os_00367)."
 
 [[item]]
-id = "rtaos-q-0064"
+id = "rtaos-q-0068"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Hooks configured in the reference package"
-back = "System StartupHook, ShutdownHook and ErrorHook on; PreTaskHook, PostTaskHook and ProtectionHook off; every OS-Application has startup and shutdown hooks but no error hook. ErrorHook forwards to neo_OsShell_ErrorHook, which counts errors per code and E_OS_LIMIT per task."
+prompt = "From switch to function: which files take part when the reference package uses an OS hook?"
+back = "Os_EcucValues.arxml switches the hook on (`OsHooks`, `OsApplicationHooks`). The generated Os_Cfg.h declares the application hooks. The function itself is in the OS shell: a template in NeoOs/neo_OsShell and the project's own neo_OsShell_Hooks_Cfg.c in NeoConf."

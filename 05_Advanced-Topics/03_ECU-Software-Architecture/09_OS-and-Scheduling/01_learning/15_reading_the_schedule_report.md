@@ -34,7 +34,7 @@ status: reviewed
 flowchart LR
     G["Generate action of the scheduling extension"] --> H["Report.html: 4 parts, 17 tables"]
     G --> R["NeoSched_Reduced.txt: schedule as built"]
-    M["measurement module post-processing"] --> MR["neo_OsMeasmt_report.txt: monitored tasks and ISRs"]
+    M["measurement module post-processing"] --> MR["neo_OsMeasmt_report.txt: measured tasks and ISRs"]
     H --> Q1["Where and at what priority does a task run?"]
     H --> Q2["Where does a process run?"]
     H --> Q3["What is wrong in the schedule file?"]
@@ -79,7 +79,7 @@ task settings:
 | activation | activation limit | 1 |
 | task cycle | period in ms, or `ONCE`, `NONE`, `SYNC` | `1` |
 | measurement raster | raster under which measurement tools show the task | `1ms` |
-| response-time monitor | whether note 14's monitor runs | `true` |
+| response-time monitor | whether the task has the measurement of note 14 | `true` |
 | chain task | `ChainTask` target, if any | — |
 
 With one sorted view you can check that every raster has the intended priority on
@@ -98,8 +98,8 @@ task-link trigger — so a task with event type `ETO` but no trigger row would n
 `n times` (how often the process is scheduled) and the tasks or ISRs that call it.
 4,070 are scheduled once; 98 twice, 32 three times, 110 four times and 2 six times. A
 repeat can be in the same task: counted by distinct tasks and ISRs, 4,112 processes run
-in one, 196 in two, one each in three and four, and two in six (the cross-core ISR
-process on all six cores and a memory-protection self-test process in six tasks). A process in several tasks is either code shared
+in one, 196 in two, one each in three and four, and two in six, for example the
+cross-core ISR process on all six cores. A process in several tasks is either code shared
 between operating modes (normal and calibration wake-up, drive and init) or a candidate
 for a mistake — compare its rasters.
 
@@ -123,11 +123,9 @@ events instead of 5,529 and 556. It is the best answer to "in what order does ta
 really call things in this build", without reading generated C.
 
 ##### The measurement report
-`_neoout/neo_OsMeasmt_report.txt` lists the 96 tasks (priority, activation limit, core)
-and 55 ISRs (priority, category, core) that the measurement module monitors — a quick
-cross-check that a new task is covered by response-time monitoring. The only task
-missing is a dummy sync-init task of `NeoApp_2_Q_1`, the one row of the task list with
-response-time monitoring `false`.
+`_neoout/neo_OsMeasmt_report.txt` lists the tasks (priority, activation limit, core) and
+ISRs (priority, category, core) that the measurement module knows. After you add a task, look
+it up here: a task in this list has a measured response time (note 14).
 
 #### 3. Worked Example
 Read two real rows side by side. `NeoTask_C0_Q1_100ms`: priority 3, `NeoApp_0_Q_1`, event

@@ -82,9 +82,9 @@ prompt = "Two gaps of OSEK OS that SWS_OS 4.1 names as reasons for AUTOSAR exten
 back = "No run-time isolation of software components from different suppliers, and too little run-time support for showing in a safety case that faults do not propagate."
 
 [[item]]
-id = "rtaos-q-0008"
+id = "rtaos-q-0065"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Scalability class, status and core count of the reference package's OS"
-back = "SC3 (memory protection and OS-Applications, no timing protection), EXTENDED status, 6 cores; set in `OsOS` of NeoConf/NeoOs/Os/Os_EcucValues.arxml and visible as NEO_SCALABILITY_CLASS_3 in the generated Os.h."
+prompt = "Where does a project choose the scalability class and the status of its OS, and which generated file reflects them?"
+back = "In the container `OsOS` of the OS values (NeoConf/NeoOs/Os/Os_EcucValues.arxml), next to the number of cores and the system hooks. The generated Os.h turns both choices into macros."

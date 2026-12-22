@@ -11,14 +11,14 @@ answer = 1
 explanation = "The relay connects the ECU to the battery so it can store data and run diagnoses after terminal 15 drops."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0074"
+id = "ecu-startup-and-shutdown-q-0118"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "What does `neo_T15` assume when communication with the driver chip that reads terminal 15 fails?"
-options = ["T15 is off", "The last value, frozen", "T15 is on", "A reset is requested"]
+prompt = "Why is terminal 15 debounced before the state machine uses it?"
+options = ["The bus can carry only one ignition message per second", "The main relay needs a short pulse to close its contacts", "A short voltage dip would otherwise look like ignition off", "The after-run may start only after all data has been stored"]
 answer = 2
-explanation = "Substitution keeps a driving vehicle running; a broken path must not shut the ECU down."
+explanation = "The contact bounces and the supply dips when the starter motor turns. The filter accepts a new level only after it has been stable for some time."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0075"
@@ -43,17 +43,17 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0077"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 4
 prompt = "Compare how the AUTOSAR EcuM-Flex and the reference package keep the ECU awake after the ignition is switched off."
 model_answer = """
 In EcuM-Flex software components request RUN or POST_RUN through EcuM_RequestRUN/RequestPOST_RUN, and the BswM
 arbitrates; when no requests remain the ECU proceeds to shutdown. In the reference package the EcuM mode handling is
 off; system control's state machine goes from DRIVE to POSTDRIVE when T15 is off, and users hold the state by setting
-prolonger bits with rights (prolong, delay, shorten/ignore network). The main relay, configured AlwaysOn, opens only at
-switch-off.
+prolonger bits with rights (prolong, delay, shorten/ignore network). The main relay stays closed during this time and
+opens only when the work is finished.
 """
-rubric = ["EcuM-Flex: RUN/POST_RUN requests", "Reference: neo_SyC_States DRIVE to POSTDRIVE", "Prolonger bits with rights", "Main relay opens only at switch-off"]
+rubric = ["EcuM-Flex: RUN/POST_RUN requests", "Reference: neo_SyC_States DRIVE to POSTDRIVE", "Prolonger bits with rights", "Main relay holds the supply until the work is finished"]
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0078"
@@ -72,9 +72,9 @@ prompt = "What happens on entering PREPARE_SHUTDOWN and on leaving it to SHUTDOW
 back = "Entering: `Rte_Stop()`. Leaving to SHUTDOWN: `EcuM_OnGoOffOne()` and switch to the shutdown OS task list."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0080"
+id = "ecu-startup-and-shutdown-q-0119"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Main relay configuration in this project"
-back = "`neo_MRly` AlwaysOn: closed in all states, opened only in `EcuM_AL_SwitchOff` with T15 off; the stuck-relay diagnosis runs in the shutdown phase."
+prompt = "Which risk does every prolonger concept have, and what is the usual answer?"
+back = "One user that never releases its bit keeps the ECU awake and drains the battery. The usual answer is a time limit and a record of who held the ECU too long."

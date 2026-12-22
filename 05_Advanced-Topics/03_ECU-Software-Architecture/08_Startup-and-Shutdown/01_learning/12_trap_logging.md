@@ -2,12 +2,13 @@
 id: ecu-startup-and-shutdown-n-12-trap-logging
 title: Trap logging
 kind: flow
-packages: [NeoBswLib, Mem, NeoOs, NeoESM, NeoSftyHw]
+packages: [NeoBswLib, Mem, NeoOs, NeoESM]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.7.2" }
+    - { release: R19-11, document: SWS_OS, section: "7.7.4, 7.8" }
   code:
-    - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler, neo_TrapLog_Update_RamMirror_Ini, neo_TrapLog_Proc, neo_TrapLog_Write_NvM, neo_TrapLog_ClrLog] }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler, neo_TrapLog_Update_RamMirror_Ini, neo_TrapLog_Proc] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [neo_Reset_Callback_Cfg] }
 status: reviewed
 ---
@@ -19,10 +20,10 @@ status: reviewed
 ### Cue Column
 - What is a trap, and why log it before resetting?
 - Which RAM can hold a log across the reset, and why only that RAM?
-- What does `neo_TrapLog_Handler` save, and in which order?
-- What happens when two cores trap at the same time, or a second trap follows?
+- What does `neo_TrapLog_Handler` save, and which question does each part answer?
+- If a second trap follows the first, which one is worth more?
 - How does the log get from RAM into non-volatile memory?
-- Why is the risky part of the logging done last?
+- How do you turn a stored return address into a function name?
 
 ### Notes Section
 
@@ -54,9 +55,13 @@ can read it.
 
 The pattern has three rules: log quickly with minimal dependencies (no OS services, no
 drivers), keep the log in RAM that survives the reset (note 04), and do the slow NvM
-write later in a normal task. AUTOSAR covers only part of this: the EcuM may track time
-and cause of previous resets (SWS_ECUStateManager 7.7.2); trap logging itself is
-platform-specific.
+write later in a normal task.
+
+AUTOSAR covers only part of this. When the OS runs, it turns an instruction exception into
+a call of the protection hook, with the error `E_OS_PROTECTION_EXCEPTION` (SWS_OS 7.7.4).
+The hook chooses the reaction, from ending the faulty task to shutting down the OS (7.8).
+Before the OS runs, the behaviour is not defined (7.8). The EcuM may track time and cause of
+previous resets (SWS_ECUStateManager 7.7.2). Trap logging itself is platform-specific.
 
 #### 2. In the Reference Package
 
@@ -72,14 +77,14 @@ sequenceDiagram
   participant NV as NvM
   CPU->>RR: exception vector
   RR->>TL: log callback
-  TL->>PR: registers, context, call stack, time
+  TL->>PR: registers, call stack, time
   TL->>RR: return
   RR->>CPU: trap reset (boot chain runs again)
   INI->>INI: NvM_ReadAll, Dcm_Init
   INI->>MR: neo_TrapLog_Update_RamMirror_Ini
   PR-->>MR: shift ring buffer, newest trap at index 0
-  T50->>NV: neo_TrapLog_Proc writes 24 blocks step by step
-  T50->>PR: clear power-on-cleared log when all written
+  T50->>NV: neo_TrapLog_Proc writes the blocks step by step
+  T50->>PR: release the temporary log
 ```
 *Read top to bottom: the trap is logged in the exception context, survives the trap reset in power-on-cleared RAM, is copied into the RAM mirror during the next start and reaches NvM from a 50 ms task.*
 
@@ -87,41 +92,40 @@ sequenceDiagram
 The reset module owns the exception vectors. Its exception handling structure in
 `_neoout/neo_Reset_Cfg.c` names `neo_TrapLog_Handler` as the log callback, so every trap
 first enters `neo_Reset`, which saves a few registers itself, then calls the trap
-logger, then performs the trap reset with one of the 7 trap reset ids (note 05). After
-the reset "the boot block is executed", in the words of the handler's description: the
-whole chain of notes 01 to 03 runs again.
+logger, then performs the trap reset with one of the trap reset ids (note 05). After the
+reset the whole chain of notes 01 to 03 runs again.
 
 ##### What `neo_TrapLog_Handler` saves
-In order (`NeoBswLib/neo_TrapLog/neo_TrapLog_<Device>.c`):
-1. If an over-the-air update is in progress, check first whether the exception belongs
-   to it.
-2. Take the logger semaphore and set this core's "active" bit.
-3. If no earlier trap is waiting for NvM (the NvM flag says "no core"), set the flag and
-   write the full log:
-   - **main core registers**: exception type and core id, fault status and address
-     registers (also of the hypervisor level), stack pointer and link register of several
-     processor modes, plus interconnect and firewall error registers;
-   - system time and component ids;
-   - **context** of the last function and the **call stack** (depth 4);
-   - a configured callback;
-   - the **dynamic additional info**: addresses set by calibration whose current values
-     are copied into the log, then the calibration page.
-4. Otherwise log only this core's context and call stack into per-core variables.
-5. Clear the active bit and wait, for a bounded number of loops, for traps being logged
-   on other cores.
+The handler (`NeoBswLib/neo_TrapLog/neo_TrapLog_<Device>.c`) collects what a developer needs
+later. Each part answers one question:
+
+| Part of the log | Question |
+|---|---|
+| Exception type and core id | What happened, and where? |
+| Fault status and address registers | Which access was wrong? |
+| Stack pointer and link register | Where was the core at that moment? |
+| Context and call stack | How did it get there? |
+| System time and component ids | When, and with which software and data? |
+| Additional values that a project can configure | What was the state of my function? |
+
+The order inside such a handler follows a general rule: the most important and safest data
+first. A trap handler works in a damaged system. If it fails halfway, the part that is
+already in RAM is still useful.
 
 The log lands in temporary variables of the `VAR_POWER_ON_CLEARED` kind
 (`_neoout/neo_TrapLog_Cfg.c`), which the code calls "PORST RAM". That RAM class is cleared
 only by a power-on or a simulated power-on (note 04), so a trap reset keeps it.
 
-> [!TIP]
-> Own reading: the calibrated addresses are read last, after everything important is
-> saved; a calibrated address that is invalid could itself cause a fault.
+##### First or last trap?
+Several traps can follow each other, or two cores can trap at almost the same time. A log
+with limited space must choose:
 
-##### First trap wins
-If a trap is already registered and not yet written to NvM, the handler does **not**
-overwrite the main log: the first trap is the root cause, later ones are often
-consequences.
+- Keep the **first** trap: it is often the root cause, and later ones are consequences.
+- Keep the **last** trap: it shows the most recent state, but may hide the cause.
+- Keep **several**: needs more memory and a rule for the order.
+
+For the traps of several starts this package uses the third way, a ring buffer (see
+below).
 
 ##### From RAM to NvM
 - In `EcuM_AL_DriverInitOne`, after `NvM_ReadAll` and `Dcm_Init`,
@@ -129,32 +133,48 @@ consequences.
   instances** (`NEO_TRAPLOG_INSTANCE_NB`). If a new trap is waiting, it shifts older
   entries by one and copies the new trap from the temporary variables to index 0 of the
   RAM mirror. The mirror arrays are `VAR_SAVED_ZONE` (the TrapRst class).
-- `neo_TrapLog_Proc` in `NeoTask_C0_Q1_50ms` first checks the NvM flag against its
-  complement (a mismatch requests the reset `NEO_TRAPLOG_COMPCHK`). If a trap is waiting
-  and no handler is active, it calls `neo_TrapLog_Write_NvM`. That function writes the
-  mirror into 24 NvM blocks, one block per call and only when that block is not still
-  pending. After more than 3 failed write requests it moves on to the next block; no
-  error is reported.
-- When all blocks are written, the NvM flag goes back to "no core",
-  `neo_TrapLog_ClrLog_PORST_RAM` clears the temporary log, and the next trap can be logged.
-- The calibration value `neo_TrapLog_ResetLog_C` clears the whole log once
-  (`neo_TrapLog_ClrLog`) when set to "reset"; setting it back to "no reset" re-arms it.
-- Other services: `…_st_invalidateLog` and a handler for the fault collection unit.
+- `neo_TrapLog_Proc` in `NeoTask_C0_Q1_50ms` looks for a new entry in the mirror and writes
+  it to NvM. The log is larger than one block, so the function asks for one block per call.
+- When the log is stored, the temporary log is released.
+
+Why so slowly? The write is not urgent any more, because the mirror already holds the
+data. Small steps keep the task short and leave room in the NvM queue for other blocks.
+The remaining risk is a loss of supply before the last block is written. How the package
+handles failed writes and damaged entries is left out here on purpose.
 
 #### 3. Worked Example
-A null pointer is dereferenced on core 2 in a 10 ms task: the data abort enters
-`neo_Reset`, `neo_TrapLog_Handler` logs core 2's registers, the faulting function's
-context and 4 call-stack entries, and the trap reset follows. RAM init after a trap
-clears the SwReset and TrapRst classes but keeps the PoRst class that holds the log. In the next
-`DriverInitOne`, the mirror is updated; within the first seconds of the next drive the
-50 ms task writes the log to NvM. A developer reads the 24 blocks with a diagnostic or
-calibration tool and resolves the stored return addresses against the map file.
+A null pointer is dereferenced on core 2 in a 10 ms task. The data abort enters
+`neo_Reset`, `neo_TrapLog_Handler` writes the log, and the trap reset follows. RAM init
+after a trap keeps the PoRst class that holds the log. In the next `DriverInitOne` the
+mirror is updated, and the 50 ms task then writes it to NvM.
+
+A developer has read the log and wants function names. **The addresses are invented.** The
+map file of the same build says:
+
+| Function | Start address | Size |
+|---|---|---|
+| `Heater_Read` | `0x00402000` | `0x180` |
+| `Heater_Check` | `0x00402180` | `0x090` |
+| `Heater_Step10ms` | `0x00402210` | `0x100` |
+
+The log holds the program counter `0x004021C4` and one return address `0x00402254`.
+
+1. `0x004021C4` lies between `0x00402180` and `0x0040220F`. So the fault happened in
+   `Heater_Check`, `0x44` = 68 bytes behind its start.
+2. `0x00402254` lies in `Heater_Step10ms`, `0x44` bytes behind its start as well. This function
+   called `Heater_Check`.
+3. The fault address register contains `0x00000008`. This is no valid variable, but it is
+   typical for a null pointer: the code read a structure member with offset 8.
+
+The map file must come from exactly this build. After one more line of code in
+`Heater_Read` all later functions move, and the same address points to a wrong place. This
+is why an id of the software belongs in the log.
 
 #### 4. Elsewhere
 
 | Platform | Capture | Survives reset in | Persisted by |
 |---|---|---|---|
-| Reference package | `neo_Reset` → `neo_TrapLog_Handler` | Power-on-cleared RAM, then a saved-zone mirror | Ring buffer, 24 NvM blocks, 50 ms task |
+| Reference package | `neo_Reset` → `neo_TrapLog_Handler` | Power-on-cleared RAM, then a saved-zone mirror | Ring buffer in NvM, written from a 50 ms task |
 | Cortex-M (typical) | HardFault handler stacks registers | `.noinit` RAM | Flash write after reboot |
 | Zephyr | `k_sys_fatal_error_handler`, coredump | Retained memory | Coredump backend (flash, UART) |
 | Linux | Kernel oops/panic | pstore / ramoops | pstore filesystem |

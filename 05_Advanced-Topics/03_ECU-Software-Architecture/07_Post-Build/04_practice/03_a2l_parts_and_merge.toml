@@ -3,12 +3,12 @@ note = "ecu-post-build-n-03-a2l-parts-and-merge"
 [[item]]
 id = "ecu-post-build-q-0017"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Why does the data stage's A2L template contain no real addresses?"
 options = ["It is written before the link, so it holds placeholders", "Its objects all live in RAM and need none", "Addresses are added by hand after the build", "The calibration tool computes them at run time"]
 answer = 0
-explanation = "`damos_msr.a2ltpl` is written in the data stage; each address is a placeholder call that the merge fills from the ADX."
+explanation = "The template is written in the data stage; each address is a placeholder call that the merge fills from the ADX."
 
 [[item]]
 id = "ecu-post-build-q-0018"
@@ -43,11 +43,11 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0021"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "List the A2L parts of the reference package and the three things `asap2.a2lmerge` does with them."
 model_answer = """
-Parts: the data-stage template `damos_msr.a2ltpl` (most characteristics and measurements, address placeholders),
+Parts: the data-stage template `*.a2ltpl` (most characteristics and measurements, address placeholders),
 the RTE part `ar_a2lgen.a2l` from `asap2.ara2lgen`, the measurement-copy part `neomsgcp.a2l`, interface parts per
 access path in `asap2/agi` (XCP, ETK, service-based bypass, bypass, dataset extension), and two snippets from
 `asap2_files.lst` (customer shared software, bypass adaptation). The merge (1) builds the final ADX, (2) renders the

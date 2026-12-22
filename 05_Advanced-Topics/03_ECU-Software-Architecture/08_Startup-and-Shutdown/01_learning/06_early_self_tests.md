@@ -2,14 +2,18 @@
 id: ecu-startup-and-shutdown-n-06-early-self-tests
 title: Early self-tests
 kind: concept
-packages: [NeoSftyHw, NeoBootCtrl, NeoConf, NeoESM]
+packages: [NeoSftyHw, NeoConf, NeoESM]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3.2, 7.11.3" }
+    - { release: R19-11, document: SWS_CoreTest, section: "4.1, 7.1" }
+    - { release: R19-11, document: SWS_RAMTest, section: "4.2, 7.5, 8.3.16" }
+    - { release: R19-11, document: SWS_FlashTest, section: "7.1, 8.3.14" }
+    - { release: R19-11, document: SWS_MemoryMapping, section: "7.2.1" }
   code:
-    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_MemTestRam", symbols: [neof_NeoSftyHw_MemTestRam_Strtup, neof_NeoSftyHw_MemTestRam_ChkGtmVblRam, neof_NeoSftyHw_MemTestRam_TrigErrReactn] }
-    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_HwLogicTest", symbols: [neof_NeoSftyHw_HwLogicTest_TriggerNBIST, neof_NeoSftyHw_HwLogicTest_TriggerABIST, neof_NeoSftyHw_HwLogicTest_Init] }
-    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_MemTestNvm", symbols: [neof_NeoSftyHw_MemTestNvm_StrtUp_Hndlr] }
+    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_MemTestRam" }
+    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_HwLogicTest" }
+    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_MemTestNvm" }
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_CfgChk" }
 status: reviewed
 ---
@@ -19,12 +23,12 @@ status: reviewed
 ## Topic: Early self-tests
 
 ### Cue Column
-- Which hardware self-tests run before the OS, and which software only reads their results?
+- What is a latent fault, and why is the start a good moment to look for it?
+- Which start-up tests does the chip run itself, and which does software run?
+- Which three test modules does AUTOSAR specify, and what does each of them test?
 - Why are self-tests *triggered* early but *evaluated* later?
-- Who keeps the offline memory self-test results safe across the boot stage's own tests?
-- What does the flash test at start-up check, and what does it prepare for later?
-- Why are the timer module's RAMs tested around its own init?
-- How does a failed start-up test lead to a reset, and why not a reset loop?
+- What is the difference between a destructive and a non-destructive RAM test?
+- Why does a start-up test need a plan for a failed result?
 
 ### Notes Section
 
@@ -36,13 +40,13 @@ flowchart LR
   HB --> SW["Software start-up checks"]
   SW --> EV{"All passed?"}
   EV -->|"yes"| GO["Continue start-up"]
-  EV -->|"no"| SF["Safe state: error pin, reset"]
+  EV -->|"no"| SF["Defined reaction"]
   classDef lib fill:#d9f2d9
   classDef hw fill:#e8e8e8
   class P,HB hw
   class SW,EV,GO,SF lib
 ```
-*Latent faults in safety hardware are searched for at every start, before the hardware is trusted.*
+*The general idea: latent faults in safety hardware are searched for at the start, before the hardware is trusted.*
 
 Functional-safety standards (ISO 26262 part 5) ask that latent faults in hardware
 safety mechanisms be found, usually at every start: a fault that sits silently in a
@@ -57,129 +61,121 @@ tests itself while nothing else depends on the hardware yet. Typical start-up te
 | Flash ECC and checksum | Program and data flash | Software |
 | Configuration read-back | MPU, clocks, monitors | Software |
 
-AUTOSAR does not specify self-tests. They fit into the pre-OS part of start-up, where
-the EcuM lets the integrator add "any kind of pre-OS, low level initialisation code"
-to the init blocks (SWS_ECUStateManager 7.3.2), and the EcuM itself ignores errors
-during initialisation: each module reports and reacts on its own (7.11.3).
+AUTOSAR covers a part of this with three driver modules:
+
+| Module | Tests | Modes |
+|---|---|---|
+| Core Test | Registers, arithmetic unit, interrupts, memory protection unit, cache control (SWS_CoreTest 7.1) | Foreground, background |
+| RAM Test | RAM cells, block by block (SWS_RAMTest 7.5) | Foreground, background |
+| Flash Test | Flash blocks (SWS_FlashTest 7.1) and the ECC circuit (8.3.14) | Foreground, background |
+
+A *foreground* test runs in one call. A *background* test is cut into pieces for a cyclic
+main function. The foreground test fits the start: a full RAM test needs a moment in which
+only one core runs, for example before the master activates the others (SWS_RAMTest 4.2). A
+core test may even be limited to the start-up time (SWS_CoreTest 4.1).
+
+The standard does not say which tests an ECU must run. The EcuM offers a place, because
+its init blocks may contain "any kind of pre-OS, low level initialization code"
+(SWS_ECUStateManager 7.3.2). It does not judge the results: each module reports and
+reacts on its own (7.11.3).
 
 #### 2. In the Reference Package
 
+The hardware tests of the package live in `NeoSftyHw`. Its functional components are named
+`neof_NeoSftyHw_<Name>`, one per hardware topic:
+
+| Component | Topic |
+|---|---|
+| `neof_NeoSftyHw_HwLogicTest` | Built-in self-tests of the chip logic |
+| `neof_NeoSftyHw_MemTestRam` | RAM |
+| `neof_NeoSftyHw_MemTestNvm` | Flash memory |
+| `neof_NeoSftyHw_CfgChk` | Settings in configuration registers |
+
+These are the package's own modules, not the three AUTOSAR modules. A project configures
+them in `NeoConf/NeoSftyHw`, in folders with the same names.
+
+##### Where start-up code can call a test
+
 ```mermaid
 flowchart LR
-  subgraph Boot["Boot stage"]
-    BM["Offline MBIST results saved in fixed RAM"]
-    BL["LBIST option: off in this build"]
-  end
-  subgraph Main["neo_Main_Core0"]
-    N["Trigger NBIST"]
-    CK["MPU and firewall config check"]
-    MR["Check MBIST results"]
-    NV["Flash test start-up"]
-    AB["Trigger ABIST, error-path check"]
-  end
-  subgraph Init["EcuM DriverInitOne"]
-    GT["Timer-module RAM tests"]
-    EH["Error handling init"]
-    TE["Deferred error reaction"]
-    HL["Evaluate BIST results"]
-    CE["Config check, power-on handling"]
-  end
-  BM --> MR
-  N --> HL
-  AB --> HL
-  MR --> TE
-  Boot --> Main --> Init
-  classDef lib fill:#d9f2d9
-  classDef boot fill:#fff3b0
-  classDef svc fill:#e6d9ff
-  class BM,BL boot
-  class N,CK,MR,NV,AB lib
-  class GT,EH,TE,HL,CE svc
+  A["Boot stage"] --> B["Per-core entry<br/>neo_Main"]
+  B --> C["EcuM init list"]
+  C --> D["Cyclic tasks"]
+  T["Trigger a test"] -.-> A
+  T -.-> B
+  E["Evaluate and react"] -.-> C
+  E -.-> D
+  classDef boot fill:#fff3b0,color:#3b3000
+  classDef lib fill:#d9f2d9,color:#193c2c
+  classDef svc fill:#e6d9ff,color:#302448
+  classDef os fill:#e0e0e0,color:#222
+  class A boot
+  class B,T,E lib
+  class C svc
+  class D os
 ```
-*Read the arrows between columns: tests are started in the boot stage or in `neo_Main_Core0`, and their results are judged in the EcuM init list once error handling exists.*
+*The general pattern: tests are started as early as possible and judged where error handling exists.*
 
-All tests live in the safety hardware package `NeoSftyHw` (functional components named
-`neof_NeoSftyHw_<Name>`). The order is fixed by two places: the per-core entry
-`NeoConf/NeoBswLib/neo_Main/neo_Main_Cfg_<Device>.c` (note 03) and the EcuM init list
-`_neoout/EcuM_Cfg_Startup.c` (note 07).
+Two places in this ECU are visible in the configuration. One is the per-core entry in
+`NeoConf/NeoBswLib/neo_Main` (note 03). The other is the EcuM init list, generated into
+`_neoout/EcuM_Cfg_Startup.c` (note 07). Which test runs where, how long it may take and
+what follows a failure is left out here on purpose.
 
-##### In the boot stage
-Boot control can run a logic BIST at start-up; this build configures it off, and the
-option to skip it with a debugger attached is on. The hardware's offline memory BISTs
-run before software. Their results would be overwritten when the boot stage runs its
-own online BISTs, so boot control **copies them to fixed RAM first**; the application
-later restores them from there (comment in `neof_NeoSftyHw_MemTestRam`).
+##### Trigger early, evaluate late
+This is a common pattern, and it has two reasons.
 
-##### In `neo_Main_Core0`
-1. `neof_NeoSftyHw_HwLogicTest_TriggerNBIST` right after the first core barrier: starts a
-   short hardware test (the source allows about 15 µs for it).
-2. After setting up the hypervisor MPU and the firewall, `neof_NeoSftyHw_CfgChk_HypCoreMPU_Init`
-   and `…_Firewall_Init` check the configuration at once. On a mismatch they request the
-   reset `NEO_RESET_NEOF_NEOSFTYHW_CFGCHK_FAILED` (if that reaction is configured); either
-   way they mark the check as executed.
-3. After RAM init: `neof_NeoSftyHw_MemTestRam_Strtup` checks the offline MBIST results —
-   end flags and status per memory, the self-test controller's error status, the
-   memory error unit's entries for system and peripheral RAM, and generic status
-   registers. Some memories are deliberately excluded because of documented silicon
-   errata.
-4. `neof_NeoSftyHw_MemTestNvm_StrtUp_Hndlr`: looks at flash ECC errors already reported and
-   finds, through an extra link chain in the application's info table, the checksum
-   blocks that the cyclic flash test will check later.
-5. Before `EcuM_Init`: `neof_NeoSftyHw_HwLogicTest_TriggerABIST` (the source allows about
-   3.5 ms for completion) and a second `HwLogicTest` function that checks the alarm path
-   from the error collection logic to the fault collection unit.
+1. **Hardware works in parallel.** A built-in self-test runs without the core. The earlier
+   it starts, the less time the software waits for the result.
+2. **A reaction needs help.** To store an event, inform a monitor or request a reset in an
+   orderly way, other modules must be ready. At the very first step of a start nothing is
+   ready.
 
-##### In the EcuM init list (core 0)
-- Around `neo_Gtm_Init` (the timer module): `neof_NeoSftyHw_MemTestRam_ChkGtmVblRam`
-  writes and reads patterns in its variable RAM before init; `…_ChkGtmCodRam` compares
-  its code RAM with the flash copy after init.
-- `neof_NeoSftyHw_ErrMngtModlSw_Init`, `neof_NeoSftyHw_ErrHndlg_Init`: error handling becomes
-  available.
-- `neof_NeoSftyHw_MemTestRam_TrigErrReactn`: the **deferred reaction** to anything the RAM
-  test found earlier; its description calls it the start-up error reaction and says it
-  belongs in the EcuM driver init list.
-- `neof_NeoSftyHw_HwLogicTest_Init`: evaluates the BIST results.
-- `neof_NeoSftyHw_CfgChk_EcuM_Init` and `neof_NeoSftyHw_ErrHndlgSrv_PwrOnRst_Hdl`.
+So a check that finds something early keeps its finding and passes it on later. The price
+is a gap between finding and reacting. A designer has to argue that nothing dangerous can
+happen in this gap, for example because no output is active yet.
 
-> [!NOTE]
-> Trigger early, evaluate late. A hardware test runs in parallel with start-up, and an
-> error reaction needs error handling, NvM and sometimes an error pin. So the reference
-> package starts tests as early as possible and judges them in the init list.
+##### Side effects on memory
+A test of RAM cells writes to these cells. AUTOSAR therefore has two policies for a block
+(SWS_RAMTest 7.5): *non-destructive* restores the old content after the test, and
+*destructive* leaves a defined fill pattern.
 
-##### Reaction to a failure
-`neof_NeoSftyHw_HwLogicTest_Init` (`NeoSftyHw/neof_NeoSftyHw_HwLogicTest`) works like this:
-1. It clears its error status (a power-on-cleared variable) at every start, so the
-   evaluation is fail-safe.
-2. It copies a destructive-reset request from temperature monitoring into that status
-   and then clears the request, to **avoid continuous destructive resets**.
-3. If a BIST failed, it asks the error-handling service for a power-on reset
-   (`neof_NeoSftyHw_ErrHndlgSrv_ReqPwrOnRst`).
-4. It releases the error pin and marks itself as executed.
-
-The execution flags live in a section commented as "not cleared for any reset". The
-cyclic `neof_NeoSftyHw_HwLogicTest_Proc` (10 ms) later checks that the init functions ran in
-order; if not, it activates the error pin and requests the reset
-`NEO_RESET_NEOF_NEOSFTYHW_HWLOGICTEST_INIORDER`.
+Built-in memory tests are destructive as well. The standard warns about it: RAM that is
+tested in this way cannot hold data that shall survive a reset (SWS_MemoryMapping 7.2.1).
+So the choice of tests and the RAM init classes of note 04 belong together.
 
 #### 3. Worked Example
-A RAM cell fails the offline MBIST after a power-on:
-1. The hardware runs the offline MBIST; boot control saves its results to fixed RAM and
-   runs its own steps.
-2. `neof_NeoSftyHw_MemTestRam_Strtup` restores the results and finds the failing memory's
-   end flag wrong; it stores the failure information and continues start-up.
-3. In `EcuM_AL_DriverInitOne`, once error handling is initialised,
-   `neof_NeoSftyHw_MemTestRam_TrigErrReactn` triggers the configured reaction.
-4. The configured reaction runs with error handling available, instead of a silent hang
-   in the middle of RAM init.
+**All numbers are invented.**
+
+*Part 1: what does a pattern find?* One bit of a RAM cell is broken and always reads 0. It
+is bit 2, with the value 4.
+
+| Step | Written | Read back | Result |
+|---|---|---|---|
+| 1 | `0x00` | `0x00` | no fault visible |
+| 2 | `0xFF` | `0xFB` | **fault found** |
+
+One pattern is not enough. The fault is latent as long as the software happens to store 0
+in this bit. A test needs both values for each bit.
+
+*Part 2: how much time does "trigger early" save?* A logic self-test takes 8 ms in
+hardware. The software needs 12 ms to reach its error handling, and the evaluation takes 1
+ms.
+
+- Start the test at the end and wait: 12 + 8 + 1 = 21 ms.
+- Start the test at the beginning: it is finished after 8 ms, while the software is still
+  busy. The total is 12 + 1 = 13 ms.
+
+The early trigger saves 8 ms, the whole duration of the test. If the test took 15 ms, the
+software would have to wait 3 ms, and the total would be 15 + 1 = 16 ms.
 
 #### 4. Elsewhere
 
 | Approach | Where tests run | Notes |
 |---|---|---|
-| Reference package | Boot stage + `neo_Main_Core0` + init list | Tests split by when results and reactions are possible |
+| Reference package | Own components in `NeoSftyHw`, called from start-up code and tasks | One component per hardware topic |
 | Vendor safety libraries | Called from startup code or a dedicated init task | Often a fixed list per device, with a safety manual |
 | Small MCU without BIST hardware | Software March tests on RAM, CRC over flash | Runtime cost is large, so often only at power-on |
-| AUTOSAR | Not standardised; `EcuM_AL_DriverInitZero/One` callouts | Errors handled by the modules themselves |
+| AUTOSAR | Core Test, RAM Test, Flash Test; place in the init blocks chosen by the integrator | Errors handled by the modules themselves |
 
 **Related**
 - [Watchdog stack (general)](../../../../02_Software/19_AUTOSAR/13_Watchdog-Stack/README.md), [Watchdog (MCU basics)](../../../../02_Software/03_Microcontrollers/05_Watchdog/README.md)

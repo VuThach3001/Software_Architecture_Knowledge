@@ -26,9 +26,9 @@ status: reviewed
 - What does each generator read to know which sections a module or component has?
 - Where do the compiler-specific `#pragma` lines come from?
 - Why do component headers not contain a single `#pragma`?
-- How many BSW headers place anything outside the compiler's default sections?
+- When does a header name a section itself, and when does it leave the choice to the linker file?
 - In which order does the compiler search the MemMap folders, and can two headers collide?
-- Which warning tells you that a declared memory section will not be placed as intended?
+- What must be configured when a module declares a new kind of memory section?
 
 ### Notes Section
 
@@ -109,11 +109,9 @@ Each header is one `#if defined … #elif … #error` chain. Over all 269 files 
 2,010 start keywords and 3,948 `#pragma ghs section` lines. 3,626 of those lines select the
 compiler's *default* section: the module's code and data stay where the compiler puts
 them and the linker file decides by section name. The other 322 lines, spread over only 69
-headers, name a real section. About a third tie variables to a particular reset
-(`.bss.PORST.…`, `.bss.TRAPRST.…`, `.data.TRAPRST.…`); the rest are cluster-, core- or
-RAM-specific data (`.bss.CLSTR.…`, `.bss.CORE…`, `.bss.SYSRAM…`), buffers shared with the
-security module (`.bss.hsm…`), calibration constants, a few code sections and eight
-label-only sections. The RTE's own header `Rte_MemMap.h` is one of the 269.
+headers, name a real section. They serve data that needs a special place: variables that
+are initialised only after certain resets, data for one cluster, core or RAM
+(`.bss.CLSTR.…`, `.bss.CORE…`, `.bss.SYSRAM…`), calibration constants and some code. The RTE's own header `Rte_MemMap.h` is one of the 269.
 
 ##### Components: inside `rtegen.conf.neortecfggen`
 The RTE configuration generator of [note 01](01_rte_configuration_generation.md) writes
@@ -128,22 +126,21 @@ BSW headers in two ways:
   OS-Application combinations occur: 448 components run in one OS-Application, 501 in two,
   115 in three and eight in four to twelve.
 
-The central header lives with the package headers in `includes/project` and has 26
-branches for such keywords (one keyword appears twice), covering all 17 used ones. In this project every branch is empty, so component code lands in the
-default code section. The point is preparation: memory partitioning by OS-Application
-could be switched on by filling one file, without regenerating 1,072 headers (to verify
-whether a build option fills it; the log shows the option for OS-Application-specific
-address methods set to `n`).
+The central header lives with the package headers in `includes/project` and has one branch
+for every such keyword. A branch can select a code section for its combination of
+OS-Applications, or leave the code in the default section. This is the point of the design:
+the integrator decides about the placement of component code in one file, and the 1,072
+generated headers stay as they are.
 
 ##### Warnings worth reading
-| Code (armemmap) | Count | Meaning (own words) |
-|---|---|---|
-| `AR_MEMMAP_WARN_010` | 106 | Section has no symbol; keyword built from module and section name |
-| `AR_MEMMAP_WARN_002` | 15 | Module description has no memory sections; no header content |
-| `AR_MEMMAP_WARN_006` | 14 | No pragma configuration for a declared section (e.g. a no-init or HSM-shared section) |
+| Code (armemmap) | Meaning (own words) |
+|---|---|
+| `AR_MEMMAP_WARN_010` | Section has no symbol; keyword built from module and section name |
+| `AR_MEMMAP_WARN_002` | Module description has no memory sections; no header content |
+| `AR_MEMMAP_WARN_006` | The pragma configuration has no entry for a declared section |
 
-`AR_MEMMAP_WARN_006` is the one that matters: the section exists in the description, but
-the generated header cannot place it, so its objects silently fall into a default section.
+The last one is a task for the integrator. A module description and the pragma configuration
+are two inputs from two people, and this message says that they do not fit together yet.
 On the component side, `neortecfggen` warns five times that two descriptions produce a header
 of the same name.
 
@@ -168,17 +165,18 @@ wrong copy today. About 3,380 of the 6,551 compiled project files include a
 a new section `VAR_NO_INIT_32`, and the source wraps the buffer in
 `MYMOD_START_SEC_VAR_NO_INIT_32` / `…_STOP_…`.
 
-- Next build, `armemmap` reads the section and runs the templates. If the pragma
-  configuration has an entry for no-init 32-bit variables, the header gets a branch with a
-  named `.bss` section.
-- If not, the log prints `AR_MEMMAP_WARN_006` for that section. The header still gets a
-  branch (otherwise the `#error` branch would stop the compile), but the branch holds only
-  a comment saying the pragma configuration is missing. The buffer stays in whatever
-  section is active, normally the default one, and is then probably cleared at start-up
-  like any other variable (to verify in the start-up code).
+1. The integrator adds an entry for no-init 32-bit variables to the pragma configuration. It
+   names the section `.bss.NO_INIT_32` (an invented name).
+2. In the next build, `armemmap` reads the new section from the description and runs the
+   templates. The header `MyMod_MemMap.h` gets a branch for the start keyword with a
+   `#pragma` for `.bss.NO_INIT_32`, and one for the stop keyword that returns to the default.
+3. The linker file needs a rule for `.bss.NO_INIT_32`. The rule puts the section into a RAM
+   area that start-up code does not clear.
+4. The map file proves the result: the buffer must lie inside this area.
 
-The build stays green either way. Only the warning, or the map file, tells you the
-buffer is not where the design wants it.
+So one new section touches four places: description, source, pragma configuration and linker
+file. If one of them is missing, the other three still look right. This is why the check in
+the map file belongs to every change of a memory section.
 
 #### 4. Elsewhere
 
@@ -187,7 +185,7 @@ buffer is not where the design wants it.
 | Source of sections | Module and component descriptions | Same, plus a MemMap module configuration | Developer's list |
 | Pragma mapping | Templates per compiler and device in `NeoCel/MemMap` | Generic and section-specific mappings configured in the tool | One header with GCC `__attribute__((section(...)))` macros |
 | Component placement | Keyword renamed per OS-Application, central header | Mapped per component or per memory class | Usually not separated |
-| Unmapped section | Warning, falls back to default | Usually an error (to verify) | Compile error from the `#error` branch |
+| Section without a mapping | Message of the generator | Message of the generator (to verify) | Compile error from the `#error` branch |
 
 **Related**
 - [RTE configuration generation](01_rte_configuration_generation.md) · [RTE generator run](02_rte_generator_run.md)

@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "2.1, 7.1.1, 7.1.2, 7.3.1, 7.7, 7.9.22, 7.9.27, 7.9.29, 10.2.14, 10.2.17, 10.2.22, 10.2.31" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.1" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, NeoRes_COOP_ASW0, NeoAlarm_NeoMo] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, NeoRes_COOP_ASW0] }
 status: draft
 ---
 
@@ -128,15 +128,14 @@ Counted in the project's OS values, `NeoConf/NeoOs/Os/Os_EcucValues.arxml`:
 | ISRs | 80 | 25 category 1, 55 category 2 |
 | Resources | 14 | 12 `STANDARD`, one per OS-Application (`RTE_RESOURCE_OS_APP_<application>`); 2 `INTERNAL` (`NeoRes_COOP_ASW0`, `NeoRes_COOP_ASW5`) |
 | Counters | 4 | 2 hardware with 1 ns ticks (`SystemTimer`, `AlarmTimer`), 2 software with 1 ms ticks for the RTE |
-| Alarms | 1 | `NeoAlarm_NeoMo` on `AlarmTimer`, activates `NeoTask_C0_C1_NeoMo` |
+| Alarms | 1 | driven by the hardware counter `AlarmTimer`; its action is a task activation |
 | Schedule tables | 3 | each 10 ms long and repeating, driven by `SystemTimer` |
 
 87 tasks have an activation limit of 1. Eight tasks queue 2 (among them the
 engine-synchronous pre-task and the 1 ms task of core 5), one non-preemptable event task
 queues 9 and one core-5 task queues 40. The internal resource `NeoRes_COOP_ASW0` is shared
 by the slow core-0 rasters (20 ms to 1000 ms) and two `NEO_DSM_…` tasks, so these tasks never
-preempt each other. The OS is configured in scalability class 3 with
-extended status. Deeper: [processes and rasters](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)
+preempt each other. Deeper: [processes and rasters](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)
 and [engine-synchronous tasks](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/12_engine_synchronous_tasks.md).
 
 #### 3. Worked Example

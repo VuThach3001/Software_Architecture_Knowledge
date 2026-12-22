@@ -7,9 +7,10 @@ sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.1.2, 7.5, 7.7.3.2, 7.7.3.3, 7.9.4, 7.9.7, 7.12, 7.15, 8.7, 10.2.10, 10.2.16, 10.2.20" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook, ShutdownHook, ErrorHook, StartupHook_NeoApp_0_Q_1, Os_Cbk_Idle] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook, ErrorHook, StartupHook_NeoApp_0_Q_1] }
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_ErrorHook.c", symbols: [neo_OsShell_ErrorHook] }
-    - { package: NeoOs, path: "NeoOs/Os/Os_Errorhook_cfg.c_tpl" }
+    - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c_tpl" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [StartupHook_NeoApp_0_Q_1] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [OSErrorGetServiceId, E_OS_LIMIT] }
 status: draft
 ---
@@ -24,7 +25,7 @@ status: draft
 - With whose rights does an application-specific hook run?
 - How does an error hook find out which service failed, and with which parameters?
 - Why does the OS not report its errors to Det or Dem?
-- How does the reference package use its hooks, and which does it leave off?
+- Where does a project switch hooks on, and in which files of the reference package do the hook functions live?
 
 ### Notes Section
 
@@ -106,15 +107,27 @@ parameters (`OsUseGetServiceId`, `OsUseParameterAccess` in `OsOS`).
 > [development and production errors](../../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md).
 
 #### 2. In the Reference Package
-| Fact | Where |
+This part shows the structure and the files. The hook functions are not part of the kernel. They
+belong to the OS shell, the project's layer around it:
+
+| Step | Where |
 |---|---|
-| `StartupHook`, `ShutdownHook`, `ErrorHook` on; `PreTaskHook`, `PostTaskHook`, `ProtectionHook` off | `OsHooks` in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
-| All 12 OS-Applications: startup and shutdown hooks on, error hook off | `OsApplicationHooks`, same file |
-| `OsUseGetServiceId` and `OsUseParameterAccess` true; `Os.h` defines `OSErrorGetServiceId` and the `OSError_…` macros | OS values; `Os.h` |
-| `Os.h` numbers the status codes: `E_OK` 0, the eight OSEK codes 1–8 in the order listed above (so `E_OS_LIMIT` is 4), the SWS_OS 7.15 codes 9–23, and five vendor codes `E_OS_SYS_…` 24–28 | `_neogen/neobuild/filegroup/includes/corepost/Os.h` |
-| `ErrorHook` forwards to `neo_OsShell_ErrorHook`, which counts each error code in its own counter, counts `E_OS_LIMIT` per task (through the service id) and then calls a debug-halt macro unless that is switched off | `neo_OsShell_Hooks_Cfg.c`; `NeoOs/neo_OsShell/neo_OsShell_ErrorHook.c` |
-| A template with its own `ErrorHook` that would report OS errors to Det and Dem exists, but it is unused: no copy of it exists anywhere in the package, and the project's `ErrorHook` is the shell's | `NeoOs/Os/Os_Errorhook_cfg.c_tpl` |
-| `ShutdownHook` exists so the kernel links; a comment says neither `ShutdownOS` nor `ShutdownAllCores` is used, and the shell's per-core shutdown code calls the `ShutdownHook_<App>` functions itself | `neo_OsShell_Hooks_Cfg.c` |
+| 1. The configuration switches hooks on: system hooks in `OsHooks`, application hooks in `OsApplicationHooks` | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| 2. The generator writes one prototype per configured application hook. The name ends with the name of the OS-Application, as in `StartupHook_<App>` | `_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h` |
+| 3. The shell offers a template with the hook functions | `NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c_tpl` |
+| 4. The project keeps its own copy of this file and adapts it, for example to the names of its OS-Applications | `NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` |
+| 5. `ErrorHook` in this file forwards the error code to `neo_OsShell_ErrorHook`, which is static code of the shell | `NeoOs/neo_OsShell/neo_OsShell_ErrorHook.c` |
+
+So a configured hook needs a function with exactly the expected name. If it is missing, the linker
+reports an undefined symbol.
+
+The generated `Os.h` holds what an error hook works with:
+
+- The status codes as numbers: `E_OK` is 0, the eight OSEK codes are 1–8 in the order listed above (so
+  `E_OS_LIMIT` is 4), the codes of SWS_OS 7.15 are 9–23, and five vendor codes `E_OS_SYS_…` are 24–28.
+- The macros `OSErrorGetServiceId` and `OSError_…` from part 1.
+
+What an error hook does with a code is a decision of the project.
 
 The startup hook is where the OS hands control back to the ECU state manager, see
 [Starting the OS](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/08_starting_the_os.md);
@@ -123,8 +136,8 @@ the shutdown path is in
 and [Shutdown and after-run](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md).
 
 #### 3. Worked Example
-A 10 ms task allows one activation (`OsTaskActivation = 1`). It overruns, and the schedule table
-activates it again while it is still running.
+An invented example: a 10 ms task allows one activation (`OsTaskActivation = 1`). It overruns, and
+the schedule table activates it again while it is still running.
 
 ```mermaid
 sequenceDiagram
@@ -142,7 +155,7 @@ sequenceDiagram
 ```
 *The error hook learns both the service and the task, so a per-task overrun counter is possible.*
 
-That is exactly what the reference package's shell does with `E_OS_LIMIT`.
+A project can use this during development to find the task that overruns most often.
 
 #### 4. Elsewhere
 | System | Hooks | Error path |

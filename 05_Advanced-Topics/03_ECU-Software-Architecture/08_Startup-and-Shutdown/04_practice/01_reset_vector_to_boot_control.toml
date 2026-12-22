@@ -12,33 +12,33 @@ explanation = "SWS_ECUStateManager 7.3.1: minimal MCU init, a stack and C initia
 source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.1" }
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0002"
+id = "ecu-startup-and-shutdown-q-0097"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Boot control starts the next block by a memory-layout block id and a function id. Which function id does the application's info table use for the jump table?"
-options = ["`0x50`", "`0xA5`", "`0x0B`", "`0x01`"]
+prompt = "Boot control names the next image by a block id and an entry id instead of an address. What is the benefit?"
+options = ["The next image can be started without any reset before it", "The next image needs no header and no entry functions", "The next image can move its code without a new boot stage", "The next image can run before the clocks have been set up"]
 answer = 2
-explanation = "The info table entry with tag 0xB points to `neo_Main_JumpTable_cau32`; 0x50 is the block id of the bootloader block."
+explanation = "The addresses are looked up in the info table of the block. When the code moves, only the address in that table changes."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0003"
+id = "ecu-startup-and-shutdown-q-0098"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Why does every `neo_Main_Core<n>` clear its core's TCM-A early in start-up?"
-options = ["The OS needs zeroed stacks only", "The linker forgets to place .bss there", "The debugger requires it", "Boot control leaves that RAM non-zero after each reset"]
-answer = 3
-explanation = "The boot control report says it clears, writes and leaves those TCMs non-zero; the application clears them to avoid stale data and ECC gaps."
+prompt = "Why does the application initialise its RAM itself and not rely on the state it finds?"
+options = ["The boot stage is a separate program that used the same RAM", "The OS clears all RAM again when StartOS is called", "The jump table is copied into that RAM by the linker", "The EcuM accepts only RAM that holds a valid pattern"]
+answer = 0
+explanation = "Boot stage and application are built separately and share the RAM one after the other. Neither knows the variables of the other."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0004"
+id = "ecu-startup-and-shutdown-q-0099"
 type = "numeric"
-status = "reviewed"
-part = 2
-prompt = "Boot control enables three core clusters with the bitfield 0x03 each. How many cores run the application?"
-answer = 6
-answer_unit = "cores"
+status = "draft"
+part = 3
+prompt = "Invented example: a jump table starts at 0x00102000 and holds one 32-bit address per core. How many bytes behind the start of the table is the entry for core 5?"
+answer = 20
+answer_unit = "bytes"
 abs_tolerance = 0
 
 [[item]]
@@ -58,18 +58,18 @@ rubric = ["Separate flashing and protection", "Validity check before starting th
 [[item]]
 id = "ecu-startup-and-shutdown-q-0006"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Chain of stages from reset to the application in the reference package"
-back = "Device boot ROM → boot header → NeoBootCtrl (clocks, cores, system chip) → customer bootloader block (id 80) → application info table entry 0xB → jump table → `neo_Main_Core<n>` → `EcuM_Init`."
+back = "Device boot ROM → boot header → NeoBootCtrl (clocks, cores, system chip) → customer bootloader → info table of the application → jump table → `neo_Main_Core<n>` → `EcuM_Init`."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0007"
+id = "ecu-startup-and-shutdown-q-0100"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "What happens if `EcuM_Init` returns in `neo_Main_Core<n>`?"
-back = "The OS has returned, which must never happen: the entry function requests a reset with reason `NEO_MAIN_OS_RETURN_E`."
+prompt = "Why is there no `main()` in the reference package?"
+back = "Each core has its own first C function, `neo_Main_Core<n>`, which is reached through the jump table. It ends with `EcuM_Init`, and `StartOS` runs inside that call."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0008"

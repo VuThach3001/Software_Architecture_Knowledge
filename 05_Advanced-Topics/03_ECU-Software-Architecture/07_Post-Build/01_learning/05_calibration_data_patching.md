@@ -2,15 +2,13 @@
 id: ecu-post-build-n-05-calibration-data-patching
 title: Calibration data patching
 kind: flow
-packages: [NeoTOOLCONF, generated_intermediates, binaries, logs]
+packages: [generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.9, 3.6.1.29" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.9.3" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2/opt" }
-    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/DamSev" }
-    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake" }
     - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
 ---
@@ -23,8 +21,8 @@ status: reviewed
 - Where can a calibration value in a flash image come from, and why patch instead of recompile?
 - What does a patcher need from the A2L to write one value into a hex file?
 - What does `exectarget.icecdp` read, and in which mode is it configured?
-- What do the 32,076 and 504 messages of this step mean?
-- Did this build change any byte of the hex? How can you tell?
+- Which two properties of a value can be checked with the A2L alone?
+- How can you tell whether a step changed any byte of the hex?
 - Why must every patch be followed by a checksum update?
 
 ### Notes Section
@@ -66,88 +64,74 @@ the RTE chapter on calibration describes how the software accesses the values
 sequenceDiagram
     participant B as build (exectarget)
     participant C as calibration data processor
-    participant S as severity list
     participant A as _internal.a2l
     participant H as _linker.hex
     B->>C: start, mode "DCM to hex"
-    C->>S: load severities
     C->>A: load: 118,484 parameters, 78,964 measurements (14 s)
     C->>H: load hex (1.5 s)
     C->>C: compare hex values with A2L (8 s)
-    Note over C: 114,659 parameters valid in the hex<br/>32,076 axis messages, 504 limit messages
-    C-->>B: error level 0, 57 s in total
+    Note over C: value inside the limits?<br/>axis points in rising order?
+    C-->>B: messages in the log, 57 s in total
 ```
-*The step loads the internal A2L and the linker hex and checks every parameter's value in the hex against its A2L description.*
+*The step loads the internal A2L and the linker hex and compares the values in the hex with their A2L description.*
 
 ##### The action
 `exectarget.icecdp` is the first action of the `exectarget` stage and takes 57 seconds.
 Its options are in `_neogen/neobuild/module/asap2/opt/neoara2l_cdp.opt`:
-- the A2L `_bin/neobuild/<project>_internal.a2l`, which still contains every object
+- the A2L `_bin/neobuild/<project>_internal.a2l` from the first extension run
   ([note 04](04_a2l_extension.md));
 - the hex `_neogen/neobuild/module/build/<project>_linker.hex` ([note 01](01_hex_generation_and_cross_check.md));
 - the mode **"DCM to hex"**;
-- a severity list from `NeoTOOLCONF/ToolConfig/DamSev` that decides which message is an
-  error and which a warning. The same list is signed, and its signature is verified
-  when the data stage uses it (reports in `_neolog/neobuild/module/asap2`, see
-  [note 08](08_signature.md));
-- several features switched off: variant coding, dependent characteristics, patching in
-  column direction for maps, project consistency validation.
+- settings for special cases (such as variant coding) and a rule file that gives a weight to
+  each kind of message.
 
-##### What it found
-| Check | Result |
-|---|---|
-| A2L objects loaded | 118,484 calibration parameters, 78,964 measurements, all valid in the A2L |
-| Parameters valid in the hex | 114,659 |
-| Axis points not strictly increasing | 32,076 messages (one per axis point) |
-| Hex value outside the A2L limits, "not written" | 504 messages |
-| Parameters with adaptive access, not written | 8 warnings |
+##### Which questions the check can answer
+The A2L alone is enough for two questions about a value:
 
-The tool reports the axis and limit messages with error severity, yet it ends with error
-level 0 and the build continues. The severity list is not what lets them pass: it has a
-rule for only one other message of this tool, none for these two. Why the tool does not
-turn them into a failing error level is not visible in the inputs (to verify). The
-messages are in `_neolog/neobuild/module/asap2/neoara2l_cdp_tool.log` and `neoara2l_cdp_user.log`
-(about 32,600 lines each); the counts and timings above are printed only to the build's
-console log, `_neolog/silent_stdout.log`.
+| Question | A2L information | What a "no" usually means |
+|---|---|---|
+| Is the value inside its limits? | lower and upper limit | the C initial value and the limits come from different sources, or one was changed alone |
+| Do the axis points rise? | record layout, number of points | a placeholder axis (all points equal) was never filled, or two points were swapped |
 
-##### Was anything patched?
-No dataset is passed to the tool in this build (the options name no DCM file), and the
-evidence says the hex did not change:
+It cannot answer whether a value is *good*. A torque limit of 0 Nm is inside its limits and
+still useless. This needs a person who knows the function.
+
+Each message belongs to one of three groups: harmless (an unused placeholder), wrong
+description (correct the limits), or wrong value (correct the value). It helps to sort them at
+the source, because the same message returns with every build. The project decides which
+messages count as errors. The messages are in `_neolog/neobuild/module/asap2`.
+
+##### Is anything patched?
+The options of this build name no dataset, so there is nothing to write. The content agrees
+with this:
 - `_linker.hex` keeps the time stamp of the hex generation, more than two minutes
   before this step started;
-- the hex merge copies it unchanged to `_src.hex`;
-- the final hex differs from the linker hex only in the block header and trailer bytes
-  that the hex merge writes ([note 06](06_hex_merge_and_checksums.md)).
+- the hex merge copies it unchanged to `_src.hex`.
 
-So in this project the step works as a **consistency check of the compiled initial
-values against the A2L**. Two small DCM files lie in `NeoTOOLCONF/NeoMake` (8 values and
-1 value), but the build log never names them. The 8-value file is read by a helper
-script in `NeoTOOLCONF/ToolConfig/NeoSwVerTools` that runs after the build: it does not patch
-the hex but marks these parameters `READ_ONLY` in the final A2L, keeping a backup of the
-unmarked file (no backup exists, so it was not run on this build). What uses the
-1-value file is not visible (to verify). The build switch `GEN_DATA_HEX_FILE` is off as well, so no separate
-data-only hex is produced.
+So in this build the step works as a **consistency check of the compiled initial values
+against the A2L**. The mode name shows its other use: with a dataset, the tool writes values
+into the hex.
 
-> [!WARNING]
-> "Not written" means the hex keeps its compiled value while the A2L says that value is
-> illegal. A calibration tool will refuse to *store* that value again, and an engineer
-> who reads it from the ECU sees a value outside the limits. Each of the 504 cases is a
-> mismatch between the C initial value and the A2L limits worth fixing at the source.
+> [!TIP]
+> The time stamp is a hint, the content is the proof. A tool can rewrite a file with the same
+> bytes. Compare the bytes per address, as in [note 01](01_hex_generation_and_cross_check.md).
 
 #### 3. Worked Example
-**Patch one value by hand.** A self-made parameter `Demo_fac_C`: `uint16`, little-endian,
-at 0x2854_0410, conversion phys = raw / 16384, limits 0.0 … 1.0.
+**Patch one value by hand.** All values are invented. A parameter `Demo_fac_C`: `uint16`, little-endian,
+at 0x0004_0410, conversion phys = raw / 16384, limits 0.0 … 1.0.
 
 1. The dataset says 0.75. Raw value: 0.75 × 16384 = 12,288 = 0x3000. Within limits.
-2. Little-endian bytes: `00 30`, at 0x2854_0410 and 0x2854_0411.
-3. In the hex, the record covering 0x2854_0410 gets two new data bytes and a new record
+2. Little-endian bytes: `00 30`, at 0x0004_0410 and 0x0004_0411.
+3. In the hex, the record covering 0x0004_0410 gets two new data bytes and a new record
    checksum ([note 01](01_hex_generation_and_cross_check.md)).
 4. The block that contains the address now has a wrong block checksum: it must be
-   re-computed ([note 06](06_hex_merge_and_checksums.md)), or the boot check fails.
+   re-computed ([note 06](06_hex_merge_and_checksums.md)), or block and checksum no
+   longer match.
 
-**Reject one axis.** A curve's axis in the hex reads 0, 500, 500, 1,500. Point 2 is not
-greater than point 1, so the axis is not strictly increasing; the tool reports it (one
-message per offending point) and would not write a dataset curve onto that axis.
+**Reject one axis.** A curve's axis in the hex reads 0, 500, 500, 1,500. The third point
+is not greater than the second, so the axis is not strictly increasing. This matters at run time: the
+interpolation divides by the distance of two neighbouring points, and here the distance is 0.
+A patcher should reject such an axis as a whole, because its points only make sense together.
 
 #### 4. Elsewhere
 

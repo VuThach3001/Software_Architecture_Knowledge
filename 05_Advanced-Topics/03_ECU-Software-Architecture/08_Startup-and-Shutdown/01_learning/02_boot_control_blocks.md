@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_NeoBootCtrl" }
     - { package: NeoConf, path: "NeoConf/NeoBootCtrl/neo_NeoBootCtrl" }
-    - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [NeoResetHWResets, NeoResetSBResets] }
+    - { package: NeoBswLib, path: "NeoBswLib/neo_Reset" }
 status: reviewed
 ---
 
@@ -19,11 +19,11 @@ status: reviewed
 
 ### Cue Column
 - Why does the boot control package contain Java and hex templates, but no C files?
-- Which seven hex files does boot control generation write, and which one depends on the project's configuration?
-- What are the start and end patterns in the configuration hex for?
-- Why is the configuration split into three parts with different error reactions?
+- Which outputs does the generation of boot control write, and which one holds the project's settings?
+- What are the start and end patterns around a settings block for?
+- Which errors does a pattern not find, and what finds them?
 - How does boot control share the reset numbering with the application?
-- How much room is left in the configuration hex?
+- Why should you read the report and not the hex file?
 
 ### Notes Section
 
@@ -63,25 +63,21 @@ flowchart TB
     V["EcucValues of the project"]
   end
   subgraph Out["_neoout"]
-    H1["BootMgr.hex"]
-    H2["HwBase.hex"]
-    H3["Secu.hex"]
-    H4["SysChip.hex"]
-    H5["Tsw.hex"]
-    H6["Cfg.hex"]
-    H7["Epilogue.hex"]
+    H1["Code parts as hex"]
+    H6["Configuration as hex"]
+    H7["Epilogue as hex"]
     R["Report.txt"]
-    RJ["ResetsHw / Sb / Traps .json"]
+    RJ["Reset lists as JSON"]
   end
   V --> J
   T --> J
   D --> J
-  J --> H1 & H2 & H3 & H4 & H5 & H6 & H7 & R & RJ
+  J --> H1 & H6 & H7 & R & RJ
   RJ --> RR["neo_Reset generator"]
   classDef boot fill:#fff3b0
-  class J,T,D,V,H1,H2,H3,H4,H5,H6,H7,R,RJ boot
+  class J,T,D,V,H1,H6,H7,R,RJ boot
 ```
-*The package turns device templates plus project values into seven hex parts; only `Cfg.hex` really holds project settings, and the reset lists flow on to `neo_Reset`.*
+*The package turns device templates plus project values into hex parts; only the configuration part holds project settings, and the reset lists flow on to `neo_Reset`.*
 
 ##### Purpose
 `NeoBootCtrl` (one module, `neo_NeoBootCtrl`, 137 files) builds the first software stage of
@@ -90,77 +86,94 @@ readers, a hex generator, a linker for the parts, a memory manager, a report wri
 set of `*.hxt` hex templates per supported device, device description JSON files and
 five FreeMarker templates (three headers, the report and a hex copy script).
 
-##### The seven hex parts
-Generation writes these files to `_neoout` (sizes are the hex text sizes in this build):
+##### The hex parts
+Generation writes several hex files to `_neoout`. The main ones are:
 
-| File | Role | Size (text) |
-|---|---|---|
-| `neo_NeoBootCtrl_HwBase.hex` | Hardware base code: clocks, cores, RAM | ~76 KB |
-| `neo_NeoBootCtrl_Tsw.hex` | Plant (end-of-line) software support | ~37 KB |
-| `neo_NeoBootCtrl_Secu.hex` | Security part (secure-boot handshake) | ~26 KB |
-| `neo_NeoBootCtrl_BootMgr.hex` | Boot manager: chooses the next block | ~9 KB |
-| `neo_NeoBootCtrl_SysChip.hex` | Set-up of the system basis chip | ~4 KB |
-| `neo_NeoBootCtrl_Epilogue.hex` | Block end record for the memory layout | ~3 KB |
-| `neo_NeoBootCtrl_Cfg.hex` | Project configuration block | ~3 KB |
+| File | Role |
+|---|---|
+| `neo_NeoBootCtrl_HwBase.hex` | Hardware base code: clocks, cores, RAM |
+| `neo_NeoBootCtrl_BootMgr.hex` | Boot manager: chooses the next block |
+| `neo_NeoBootCtrl_SysChip.hex` | Set-up of the system basis chip |
+| `neo_NeoBootCtrl_Epilogue.hex` | Block end record for the memory layout |
+| `neo_NeoBootCtrl_Cfg.hex` | Project configuration block |
 
-Each code part is copied from the template for the selected device; the configuration
-hex is computed from the project's values. A `flashconfig_neobootctrl_cfg.h` header and
-`neo_NeoBootCtrl_ReProgAddresses.json` (the address ranges for reprogramming) are written
-too. The whole boot control area is configured as 96 KiB, with an **original** and a
-**copy** location, so a damaged primary copy can be replaced (to verify how the
-copy is used).
+More code parts exist for optional functions. Each code part is copied from the template
+for the selected device. The configuration hex is different: it is computed from the
+project's values.
+
+This split is the point of the design. Two projects with the same device get the same
+bytes for the code parts. A difference between them can only sit in the configuration.
 
 ##### The configuration block
-The report `_neoout/neo_NeoBootCtrl_Report.txt` prints the block as tables. It has three parts,
-each opened and closed by its own 32-bit start and end pattern:
+What does a project set? The values cover four areas:
 
-| Part | Evaluated | Typical contents |
-|---|---|---|
-| 1 | At oscillator frequency, before the PLL runs | Active cores per cluster, clock set, PLL modulation, logic self-test switches, multi-controller mode, reset-pin port set-up |
-| 2 | With the error reaction "start the plant software" | Size and addresses of boot control and boot header, boot manager type, reset-loop handling, secure-boot options, customer bootloader start, size and copy |
-| 3 | With a configurable error reaction | Next block id and function id, system-chip type and register values, programming and plant-software options, CAN settings for the plant software |
+| Area | Examples of questions |
+|---|---|
+| Start of the hardware | Which clock setting, which cores? |
+| Memory layout | Where do boot control and the next image live? |
+| Hand-over | Which block runs next, and through which entry (note 01)? |
+| Devices | Which system basis chip is fitted, and how is it set up? |
 
-The split follows *when* boot control can afford to fail. Part 1 is read before clocks
-are up, so it holds only what is needed to get there. Part 2 describes the layout of
-flash itself; the report titles it "evaluation with error reaction plant software", so an
-error there starts the plant software instead of the next block. Part 3 is everything a project
-may tune; its error reaction is configurable. After the three parts the report says
-**536 bytes remain** in the configuration hex.
+A settings block like this raises two design questions. *When* can the boot code read it?
+Some values are needed before the clocks run at full speed, others only much later. And
+*what* happens if the block is not valid? A boot stage cannot ask anybody, so the answer
+must be fixed in advance. How this package answers the second question is left out here on
+purpose.
 
 > [!TIP]
-> "Configuration status" words such as `neo_NeoBootCtrl_BuildBootMgr` hold a fixed magic
-> value when that part is built and a different one when it is not (for example the
-> programming part shows "None"). Reading the report for these words is the quickest way
-> to see which optional parts a project uses.
+> Do not start with the hex file. Generation also writes
+> `_neoout/neo_NeoBootCtrl_Report.txt`, which prints the same settings as readable tables.
+> Compare the reports of two builds to see which setting has changed.
 
 ##### Shared reset numbering
 Boot control and the application's reset module must agree on reset ids: a reset raised
 in the boot stage is reported later by the application. Generation therefore writes
-three lists, `neo_NeoBootCtrl_ResetsHw.json`, `…ResetsSb.json` and `…ResetsTraps.json`
-(hardware resets, resets of the boot stage, traps). The `neo_Reset` generator reads them
-(`NeoResetHWResets`, `NeoResetSBResets`) and turns them into its hardware, boot-stage
-and trap tables with 53, 34 and 7 entries (note 05).
+three lists as JSON files: hardware resets, resets of the boot stage, and traps. The
+`neo_Reset` generator reads them and builds its tables from them (note 05). So nobody
+maintains the same list twice.
 
-##### RAM owned by boot control
-The report's memory section lists RAM areas that are "immutable": a 2 KiB fixed area
-used only by boot control, per-core TCMs that it clears and leaves non-zero, and a
-small TCM area lent to the security module. The application's memory layout must keep
-these areas in mind (note 04).
+##### RAM that boot control needs
+Boot control runs before the application, but in the same RAM. The report has a memory
+section that lists the areas it uses. The memory layout of the application must keep them
+in mind, and the application initialises its own RAM before the first use (note 04).
 
 #### 3. Worked Example
-Answer "which block runs after boot control?" from the report alone:
-1. Find part 3 (the third start pattern in the report).
-2. Read `neo_NeoBootCtrl_StartNextBlock`: block id `0x0050` (80).
-3. The next line is the function id: `0x000B` (11).
-4. In part 2, `neo_NeoBootCtrl_CustBtldrId` is also `0x0050`: the next block is the customer
-   bootloader, 256 KiB at an original and a copy location.
-5. Function id 11 is the jump-table entry of that block's info table (note 01).
+A boot stage reads a small settings block. **Layout and all values are invented.**
+
+| Field | Size | Content |
+|---|---|---|
+| Start pattern | 4 bytes | fixed value |
+| Version | 2 bytes | 3 |
+| Length | 2 bytes | 24 |
+| Settings | 24 bytes | the project's values |
+| Checksum | 4 bytes | computed over the settings |
+| End pattern | 4 bytes | fixed value |
+
+The block takes 4 + 2 + 2 + 24 + 4 + 4 = 40 bytes. The flash area reserved for it has 128
+bytes, so 88 bytes stay free for later versions.
+
+Which field finds which error?
+
+| Situation | Start pattern | Checksum | End pattern |
+|---|---|---|---|
+| Flash was erased, nothing written | **wrong** | not read | not read |
+| Programming stopped after 20 bytes | right | **wrong** | **wrong** |
+| One bit of a setting has changed | right | **wrong** | right |
+| Older layout, version 2 | right | right | right |
+
+Take the third row with a toy checksum, the sum of the bytes modulo 256. Four settings 10,
+20, 30 and 40 give 100. One bit changes and 20 becomes 28. The sum is now 108, so the
+error is found. The two patterns alone would not have seen it.
+
+The last row shows a different problem. The block is complete and correct, but the boot
+code expects version 3. Only the version field can tell. A frame proves that a block is
+complete; it does not prove that both sides mean the same thing.
 
 #### 4. Elsewhere
 
 | Approach | Boot code | Settings | Trade-off |
 |---|---|---|---|
-| Reference package | Prebuilt binary parts per device | Generated config hex with framing patterns | Same tested binary everywhere; settings need a generator |
+| Reference package | Prebuilt binary parts per device | Generated config hex, separate from the code | Same tested binary everywhere; settings need a generator |
 | Typical open MCU project | Compiled with the application | `#define`s | Simple; every change rebuilds and re-tests boot code |
 | Vendor boot ROM headers | In silicon | Boot header fields in flash | Fixed format, few options |
 | MCUboot (open source) | Own image | Image header and trailer, TLVs | Well documented; built for update swapping |

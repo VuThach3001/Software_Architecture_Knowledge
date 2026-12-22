@@ -22,8 +22,8 @@ status: reviewed
 - How does the build select the OS tool version and the port?
 - Which kernel parts depend on the processor, and which file supplies them?
 - How does a hardware counter work: who programs the next compare match, who tells the kernel?
-- How are interrupt priorities laid out between traps, category 1 and category 2 ISRs?
-- Why does every core have a "cross-core" ISR at priority 30?
+- In which order do traps, category 1 and category 2 ISRs rank, and why?
+- Why does every core have its own "cross-core" ISR?
 
 ### Notes Section
 
@@ -72,24 +72,21 @@ reports back when it fires. General background: RTOS basics
 ```mermaid
 sequenceDiagram
     participant TMR as Timer compare channel
-    participant ISR as NeoIsr_neo_OsShell_AlarmTimer
+    participant ISR as NeoIsr_neo_OsShell_SystemTimer
     participant K as Kernel
-    participant ALM as NeoAlarm_NeoMo
-    participant T as NeoTask_C0_C1_NeoMo
-    participant WD as External watchdog driver
-    WD->>K: SetRelAlarm(NeoAlarm_NeoMo, delay)
-    K->>TMR: Os_Cbk_Set_AlarmTimer(match)
+    participant ST as NeoTable_Drv
+    participant T as NeoTask_C1_Q1_1ms
+    K->>TMR: Os_Cbk_Set_SystemTimer(match)
     TMR->>ISR: compare match interrupt
     ISR->>ISR: clear request flag
-    ISR->>K: Os_AdvanceCounter_AlarmTimer()
-    K->>ALM: alarm expired
-    ALM->>K: ActivateTask(NeoTask_C0_C1_NeoMo)
+    ISR->>K: Os_AdvanceCounter_SystemTimer()
+    K->>ST: expiry point is due
+    ST->>K: activate NeoTask_C1_Q1_1ms
+    K->>TMR: Os_Cbk_Set_SystemTimer(next match)
     ISR-->>K: return from ISR
-    K->>T: dispatch, priority 13
-    T->>WD: monitoring run
-    WD->>K: SetRelAlarm for the next run
+    K->>T: dispatch
 ```
-*An ISR, an alarm and a task in one chain on core 0: the timer interrupt advances the counter, the alarm activates the task, and the task re-arms the alarm.*
+*From the timer to a task on core 1: the interrupt advances the counter, the schedule table activates the task, and the kernel programs the next match.*
 
 ##### What the port folders hold
 The port folders contain **no C code**:
@@ -129,9 +126,9 @@ it calls four callbacks that `neo_OsShell_Driver_Arm.c` implements for each coun
 | `Os_Cbk_State_<Counter>(state)` | Report whether a match is pending and when |
 | `Os_Cbk_Cancel_<Counter>()` | Disable the compare interrupt |
 
-When the compare fires, the counter's ISR (`NeoIsr_neo_OsShell_SystemTimer` on core 1,
-`NeoIsr_neo_OsShell_AlarmTimer` on core 0, both category 2 at priority 3) clears the
-request and calls `Os_AdvanceCounter_<Counter>()`. The kernel then processes all due
+Each counter has its own category 2 ISR. When the compare of the system timer fires,
+`NeoIsr_neo_OsShell_SystemTimer` runs on core 1. It clears the request and calls
+`Os_AdvanceCounter_<Counter>()`. The kernel then processes all due
 alarms or expiry points and calls `Os_Cbk_Set_…` again with the next match. For the
 system timer the call is wrapped by a FlexRay macro of `neo_FrOsSync`, so the time base
 can be corrected to bus time. The driver also offers `Os_Cbk_GetStopwatch`, the time
@@ -139,11 +136,14 @@ source for execution-time metering (note 14). A second driver file serves anothe
 controller family; a build switch picks one.
 
 ##### Interrupt priorities and cross-core signalling
-The 80 ISRs form clear bands: category 1 trap handlers at 32 (undefined instruction,
-supervisor call, prefetch and data abort, per core), one category 1 external interrupt
-at 31, the per-core `NeoIsr_C<n>_Q1_neo_OsShell_CrossCoreIsr` (category 2) at 30, and
-category 2 device ISRs between 1 and 29. Category 1 handlers must be above category 2, because
-the OS cannot be called from them.
+The 80 ISRs form clear bands, from high to low:
+
+1. category 1 handlers, which run without the OS, for example for processor exceptions;
+2. the per-core `NeoIsr_C<n>_Q1_neo_OsShell_CrossCoreIsr`, the highest category 2 ISR;
+3. all other category 2 ISRs, which serve the devices.
+
+Category 1 handlers must be above category 2. The OS protects its own data by masking
+interrupts up to the highest category 2 level, and a category 1 handler may not call it.
 
 The cross-core ISR belongs to `neo_OsShell_Cdrv.c`: a small driver that lets one core
 raise a software interrupt on another and passes the interrupt id through a per-core

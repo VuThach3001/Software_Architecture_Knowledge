@@ -5,12 +5,13 @@ kind: concept
 packages: [NeoOs, NeoConf, generated_intermediates]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "7.6, 7.7, 7.7.1, 7.7.2, 7.7.3, 7.7.5, 7.8, 7.11, 8.7.1" }
+    - { release: R19-11, document: SWS_OS, section: "7.6, 7.7, 7.7.1, 7.7.2, 7.7.3, 7.7.5, 7.8, 7.11, 8.7.1, 10.2.9, 10.2.16, 10.2.20" }
     - { release: R19-11, document: SRS_OS, section: "4.2.2" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsTrusted, OsTrustedApplicationWithProtection, OsProtectionHook] }
-    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [Os_Cbk_CheckMemoryAccess] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_TRUSTED_FUNCTIONS] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, OsAppTaskRef, OsAppIsrRef] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook_NeoApp_0_Q_1] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_APPLICATIONS] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c", symbols: [Os_const_applications] }
 status: draft
 ---
 
@@ -25,6 +26,7 @@ status: draft
 - Why does AUTOSAR use execution budgets instead of deadline monitoring?
 - What can the ProtectionHook decide, and what happens if there is none?
 - How does a non-trusted application call privileged code?
+- In which configuration containers does a project describe its OS-Applications and their protection?
 
 ### Notes Section
 
@@ -122,22 +124,54 @@ down (SWS_Os_00107); an invalid return value counts as "no hook" (00308). The ho
 SC2, SC3 and SC4 (00542).
 
 #### 2. In the Reference Package
-| Fact | Source |
-|---|---|
-| 12 OS-Applications, all `OsTrusted = true` | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
-| The 6 QM ones have `OsTrustedApplicationWithProtection = true`, the 6 safety ones `false` | same file |
-| Class SC3: memory protection, no timing protection | `OsOS` (note 01) |
-| `OsProtectionHook = false`, so by SWS_Os_00107 a protection error shuts the OS down (what RTA-OS does exactly is to verify) | `OsHooks` in the same file |
-| 13 trusted functions: one MPU-context wrapper per OS-Application plus one IOC receiver callback. The project values declare none; they come from the extended export the generator reads | `OS_NUM_TRUSTED_FUNCTIONS` in `Os_Cfg.h` |
-| The shell supplies the vendor callback `Os_Cbk_CheckMemoryAccess`; it grants read, write and execute access for every query | `NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` |
+This part shows the structure and the files.
 
-So the design fences QM code away from safety data while keeping all code privileged. Which
-application owns what on which core, and how the partitions are set up, is in
+```mermaid
+flowchart LR
+    C["Os_EcucValues.arxml<br/>one OsApplication container each"] --> G["OS generator"]
+    G --> T["Os_Cfg.c<br/>constant table of applications"]
+    G --> H["Os_Cfg.h<br/>counts and prototypes"]
+    S["OS shell<br/>hook functions"] -->|"includes"| H
+    T -->|"read by"| K["kernel"]
+    K -->|"calls"| S
+    classDef cfg fill:#fff3b0,stroke:#a89120
+    classDef os fill:#e0e0e0,stroke:#666
+    class C cfg
+    class G,T,H,K,S os
+```
+*An OS-Application exists only in the configuration. The generator turns it into a constant table that the kernel reads.*
+
+The package has 12 OS-Applications, two per core: one for QM software and one for safety software.
+Their names follow `NeoApp_<core>_<partition>_1`. A container is mostly a list of references. All 12
+together hold:
+
+| Reference | Count | Meaning |
+|---|---|---|
+| `OsAppTaskRef` | 97 | every task has one owner |
+| `OsAppIsrRef` | 80 | every ISR has one owner |
+| `OsAppCounterRef`, `OsAppAlarmRef`, `OsAppScheduleTableRef` | 4, 1, 3 | the time objects |
+| `OsApplicationCoreRef` | 12 | the core of each application |
+| `OsAppEcucPartitionRef` | 12 | the partition that each application implements |
+
+The first three rows show the rule of SWS_OS 7.6 in practice: the counts equal the numbers of
+configured objects, and no object appears twice.
+
+The protection settings are spread over three containers of the same file. All have standard names:
+
+| Question | Where a project answers it |
+|---|---|
+| Which kinds of protection exist at all? | scalability class in `OsOS` (10.2.20) |
+| Is an application trusted, and is a trusted one fenced? | attributes of its `OsApplication` container (10.2.9) |
+| Who decides after a protection error? | `OsHooks` (10.2.16) |
+| Can an application be restarted? | `OsRestartTask` in the `OsApplication` container (10.2.9) |
+
+This note makes no statement about the protection settings of a particular build. Which application
+owns what on which core is in
 [OS-Applications per core](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md).
 
 #### 3. Worked Example
-A QM task in a non-trusted application writes through a stale pointer into the data of an
-ASIL application on the same core.
+An invented ECU, not the reference package: a QM task in a non-trusted application writes through a
+stale pointer into the data of an ASIL application on the same core.
 
 1. The MPU blocks the write and raises an exception; the OS maps it to
    `E_OS_PROTECTION_MEMORY` (SWS_Os_00044).

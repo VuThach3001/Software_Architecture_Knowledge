@@ -24,7 +24,7 @@ status: reviewed
 - How does a calibration tool know that an A2L belongs to the software in the ECU?
 - What does `writeback.write_build_results` do, and what is under `_bin/neobuild/filegroup`?
 - How long do the post-link actions take, and which one dominates?
-- What is still missing from the hex before it can go into a vehicle?
+- What must a hand-over of the files check, and who gets which file?
 
 ### Notes Section
 
@@ -77,10 +77,10 @@ at the end of `build.log` then lists all 47 actions with "Success" and the total
 
 | File | Size | What it is | Who uses it |
 |---|---|---|---|
-| `<project>.hex` | 39.7 MB | final image: application, boot, HSM, common base, checksums ([note 06](06_hex_merge_and_checksums.md)) | flash tool; calibration tool as reference |
-| `<project>.a2l` | 95.0 MB | final A2L with hook information ([note 07](07_hooks_preparation.md)) | calibration and measurement, bypass tools |
-| `<project>_no_ehooks.a2l` | 91.8 MB | same objects, without the hook block ([note 04](04_a2l_extension.md)) | tools without hook support |
-| `<project>_internal.a2l` | 93.7 MB | before deletions and grouping | the build's own checks |
+| `<project>.hex` | 39.7 MB | final image: application, separately built pieces, block checksums ([note 06](06_hex_merge_and_checksums.md)) | flash tool; calibration tool as reference |
+| `<project>.a2l` | 95.0 MB | final A2L, with an extra block for hook tools ([note 07](07_hooks_preparation.md)) | calibration and measurement, bypass tools |
+| A2L without hook data | 91.8 MB | same objects, without the extra block ([note 04](04_a2l_extension.md)) | tools without hook support |
+| `<project>_internal.a2l` | 93.7 MB | after the first extension run ([note 04](04_a2l_extension.md)) | the build's own checks |
 | `<project>_internal_org.a2l` | 76.5 MB | template with addresses, before the merge ([note 03](03_a2l_parts_and_merge.md)) | diagnosis of merge problems |
 | `<project>.elf` | 121.6 MB | absolute ELF with debug information | debugger, hooks preparation, resource models |
 | `<project>.dla`, `<project>.dnm` | 12.0 MB, 27.8 MB | debugger files of the Green Hills tools: `.dla` archives the per-object debug files, `.dnm` is the debug symbol table that tells the debugger what to load from it (Green Hills build manual for ARM, debugging information) | Green Hills debugger |
@@ -92,7 +92,7 @@ Under `_bin/neobuild/filegroup`:
   copies), the list of
   object files and the object linker command file — the link's intermediate products,
   kept for analysis (see [Compiler and Linker](../../06_Compiler-and-Linker/README.md));
-- `results/<project>_cleaned_chksum.hex`: the cleaned image variant ([note 06](06_hex_merge_and_checksums.md)).
+- `results/`: a second variant of the image ([note 06](06_hex_merge_and_checksums.md)).
 
 `_bin/neobuild/module/coreproc/merged_corecfg_export.xml` carries the merged core
 configuration export that the hex merge and the hooks preparation read. Together,
@@ -104,7 +104,7 @@ configuration export that the hex merge and the hooks preparation read. Together
   the first dataset block; a twin, `MemLay_EpkCode`, sits in the application code flash.
   The build switch `EPROM_ID` (value `epk_section`) points the same way by name, but no
   section of that name is in the map, so how it is used is open (to verify).
-- About 70 memory segments describe code, data, reserved flash and RAM; the five data
+- The A2L has 73 memory segments. They describe code, data, reserved flash and RAM; the five data
   flash segments declare XCP's CRC-32 as their checksum type.
 - The hex and the A2L of one build are a pair: patching values into the hex
   ([note 05](05_calibration_data_patching.md)) keeps the pair valid; rebuilding only
@@ -127,23 +127,23 @@ gantt
     section exectarget
     icecdp 57 s           :e1, 15:00:22, 15:01:19
     hexmod 10 s           :e2, 15:01:19, 15:01:29
-    ehooks 5.8 min        :crit, e3, 15:01:29, 15:07:15
+    hooks prep 5.8 min    :crit, e3, 15:01:29, 15:07:15
     section writeback
     write results 34 s    :w1, 15:07:15, 15:07:49
 ```
 *Strictly sequential, about 9.8 minutes; the hooks preparation alone is 59 % of it.*
 
 > [!WARNING]
-> The hex in `_bin/neobuild` is **not yet signed**: the signature and certificate fields hold
-> placeholders ([note 08](08_signature.md)). Signing, and any packaging into a flash
-> container, happen after this build (to verify).
+> The end of the build is not the end of the release. A delivery usually needs more steps, for
+> example a release test and a container for the flash tool. Which steps a project has, and in
+> which order, is part of its release process.
 
 #### 3. Worked Example
 **Hand out a delivery.** Three people ask for files of the same build:
 
 | Who | Gets | Check before handing out |
 |---|---|---|
-| Flash and vehicle team | `<project>.hex` (after signing) | signature present; block checksums correct |
+| Flash and vehicle team | `<project>.hex` | it is the released file; the block checksums are correct |
 | Calibration engineer | `<project>.a2l` + `<project>.hex` | the EPK string in the A2L equals the one at `ADDR_EPK` in the hex |
 | Developer debugging a reset | `<project>.elf` + map | same build: compare the ELF's EPK section with the hex |
 
@@ -158,7 +158,7 @@ the A2L's `EPK` string.
 | Image | Intel HEX, merged and checksummed | `objcopy` + `srec_cat`; or a raw `.bin` with an MCUboot header |
 | Description | A2L in four stages, final with hooks | A2L from `a2ltool` or a generator; one stage |
 | Debug | ELF + map + Green Hills debugger files | ELF + map; DWARF for GDB |
-| Container | (after the build, to verify) | ASAM ODX-F flash container, or a vendor-specific package |
+| Container | not covered here | ASAM ODX-F flash container, or a vendor-specific package |
 | Resource reports | separate models ([note 10](10_resource_model.md)) | `size`, map analysers, `bloaty`, `puncover` |
 
 **Related**

@@ -6,6 +6,7 @@ packages: [NeoBswLib, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3.1" }
+    - { release: R19-11, document: SWS_MemoryMapping, section: "7.2.1" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_MemLay/neo_MemLay_RamInit.h", symbols: [neo_MemLay_RamInit_Allways_Core0, neo_MemLay_RamInit_Core0, neo_MemLay_RamInitSync] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [neo_Reset_RAMInitInfo, neo_Reset_ResetTypeForRamInit_te] }
@@ -55,6 +56,10 @@ own range; start-up code decides per class, from the reset type, what to do. The
 memory-mapping side (`START_SEC_VAR_<class>` sections) is the general topic
 `02_Software/19_AUTOSAR/05_BSW-General` and `06_Compiler-and-Linker`.
 
+AUTOSAR has names for such classes, called *initialization policies*
+(SWS_MemoryMapping 7.2.1): `CLEARED` and `INIT` act after every reset,
+`POWER_ON_CLEARED` and `POWER_ON_INIT` only after a power-on reset, and `NO_INIT` never.
+
 #### 2. In the Reference Package
 
 ```mermaid
@@ -83,33 +88,39 @@ inline functions in `NeoBswLib/neo_MemLay/neo_MemLay_RamInit.h` walk these table
 core calls them itself from its `neo_Main_Core<n>` (note 03), in two steps:
 
 1. `neo_MemLay_RamInit_Allways_Core<n>` very early, before reset handling: clears the
-   "each reset" class and copies the init values of the "software reset" class. Its
-   comment says that the core's TCM-B and TCM-C are always initialised.
+   "each reset" class and copies the init values of the "software reset" class.
 2. `neo_MemLay_RamInit_Core<n>` after the reset information exists: asks
    `neo_Reset_RAMInitInfo()` for the RAM-init type and applies the class rules below.
 
 ##### The classes
-| Class | Cleared after | Init values copied after | Survives |
+| Class | Starts clean after | Init values copied after | Survives |
 |---|---|---|---|
 | EachReset | every reset | (none: zero only) | nothing |
-| SwReset | trap, destructive, simulated power-on, software reset | every reset | nothing |
-| TrapRst | trap, destructive, simulated power-on | every reset except a plain software reset | software resets |
-| PoRst | simulated power-on only | power-on, simulated power-on | everything except power-on |
+| SwReset | every reset | every reset | nothing |
+| TrapRst | every reset except a plain software reset | every reset except a plain software reset | software resets |
+| PoRst | power-on, simulated power-on | power-on, simulated power-on | everything except power-on |
 
-On a real power-on or hardware reset the "clear" steps for SwReset, TrapRst and PoRst
-are skipped. The code relies on that RAM already being zero after such a reset; who
-clears it (the hardware's RAM initialisation or the boot stage) is not visible in the
-application (to verify). A **simulated power-on** is a software reset that behaves like
-a power-on, so it must clear those classes explicitly.
+A **simulated power-on** is a software reset that shall behave like a power-on. The supply
+never went away, so the RAM still holds its old content. The start-up code must therefore
+clear those classes explicitly.
+
+A real power-on is different for a second reason. RAM with an error-correction code (ECC)
+holds random data and random check bits after the supply was missing. Reading it would
+raise an error, so it has to be written once before the first use. The standard mentions
+this (SWS_MemoryMapping 7.2.1, note on ECC): such RAM is initialised by the hardware after
+a cold power-on and cannot hold `NO_INIT` data across it.
 
 ##### How the reset type is chosen
-`neo_Reset` decides the RAM-init type from the hardware reset flags and the reset
-environment saved before the reset: power-on, a hardware reset and an *unknown* reset
-all count as power-on; a functional trap gives "trap reset"; a normal software reset gives
-"software reset"; any destructive variant gives "destructive"; and if a software reset
-id fails its stored complement check, it is treated like a trap (or destructive). The
-enumeration has the values `RAMINIT_DONE`, `SWRESET`, `TRAPRST`, `PORST`,
-`PORST_SIMU_AREA`, `DEST` and `STDBY` (the last for a standby mode some devices have).
+`neo_Reset` derives the RAM-init type from the hardware reset flags and from the
+information saved before the reset (note 05). The two clear cases are easy:
+
+- a power-on gives "start clean";
+- a planned software reset gives "keep as much as possible".
+
+The other types lie in between: trap, destructive reset, simulated power-on, and a standby
+type for devices that have such a mode. Every project also needs an answer for a reset
+whose reason is not known. This answer belongs to the safety concept and is left out here
+on purpose.
 
 > [!NOTE]
 > The reset information is shared by all cores but cleared only in
@@ -117,11 +128,12 @@ enumeration has the values `RAMINIT_DONE`, `SWRESET`, `TRAPRST`, `PORST`,
 > it earlier would let a slow core misread the reset type and clear RAM it should keep.
 
 ##### Special RAM before the classes
-- Each core first clears its TCM-A with a 64-bit memset (boot control left it non-zero).
+- Each core first initialises its core-local RAM. The stacks and the first functions need
+  it before any table can run (note 03).
 - The core-barrier words live in an "early RAM, cleared" section, so they work before
   any table runs.
-- A RAM area that is only present on some hardware variants is initialised only if
-  the error-correction module reports it available; otherwise a reset is requested.
+- Optional RAM needs care. If a memory exists only on some hardware variants, generated
+  tables must not touch it on the others.
 
 ##### How sections map to classes
 Modules declare variables in classes through their MemMap sections. In the startup and
@@ -136,13 +148,10 @@ shutdown modules seen here the kinds are `VAR_CLEARED`, `VAR_INIT`,
 - `VAR_CLEARED` and `VAR_INIT` of EcuM use the compiler's default sections; which class
   those end up in is not settled here (to verify in the linker file).
 
-One safety module even keeps its execution checks in a custom section commented as "not
-cleared for any reset".
-
 #### 3. Worked Example
 A counter of software resets since power-on: declare it in a power-on-cleared section.
-- Power-on: PoRst class zeroed by hardware or boot stage (to verify), copy tables give
-  initial values; the counter starts at 0.
+- Power-on: the PoRst class starts clean, the copy tables give initial values; the counter
+  starts at 0.
 - Software reset: PoRst is neither cleared nor copied; the counter keeps its value and
   the reset module can increment it.
 - Trap: only SwReset and TrapRst are cleared; the counter survives.

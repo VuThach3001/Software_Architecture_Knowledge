@@ -1,14 +1,14 @@
 note = "ecu-os-and-scheduling-n-02-os-configuration-values"
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0009"
+id = "ecu-os-and-scheduling-q-0123"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which scalability class does the project configure?"
+prompt = "A project needs timing protection but no memory protection. Which scalability class of the AUTOSAR OS fits?"
 options = ["SC1", "SC2", "SC3", "SC4"]
-answer = 2
-explanation = "SC3: memory protection and OS-Applications without timing protection; it also forces extended status."
+answer = 1
+explanation = "SC2 adds timing protection to the basic OS. SC3 adds memory protection and OS-Applications instead, SC4 has both (SWS_OS 7.11)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0010"
@@ -56,12 +56,12 @@ prompt = "What the export adds to the OS values"
 back = "`OsTaskPeriod` for every cyclic task, plus RTE time-out counters and alarms: the kernel ends with 6 counters and 3 alarms."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0015"
+id = "ecu-os-and-scheduling-q-0124"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Hooks switched on"
-back = "Global: StartupHook, ShutdownHook, ErrorHook (Pre/PostTaskHook and ProtectionHook off). Per OS-Application: start-up and shutdown hooks on, error hook off."
+prompt = "Which hooks of the AUTOSAR OS can also belong to one OS-Application?"
+back = "Start-up, shutdown and error hook. The task-switch hooks and the protection hook exist only once, for the whole OS (SWS_OS 7.12)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0016"

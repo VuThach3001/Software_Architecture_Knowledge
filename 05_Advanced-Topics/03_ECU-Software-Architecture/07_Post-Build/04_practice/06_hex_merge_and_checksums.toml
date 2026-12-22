@@ -3,22 +3,22 @@ note = "ecu-post-build-n-06-hex-merge-and-checksums"
 [[item]]
 id = "ecu-post-build-q-0041"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 1
 prompt = "Why does a hex merge fill the gaps inside a block with a defined value?"
 options = ["So the block checksum does not depend on the flasher", "So the image becomes smaller on the flash", "So the debugger can show the gaps as code", "So the A2L can describe the gaps as data"]
 answer = 0
-explanation = "A checksum covers every byte of the block; a gap left to the flasher could read differently, so the boot check would not be reproducible."
+explanation = "A checksum covers every byte of the block; a gap left to the flasher could read differently, so the stored and the computed value could differ."
 
 [[item]]
 id = "ecu-post-build-q-0042"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Which of these is NOT an input of the reference package's hex merge?"
-options = ["The A2L without hooks", "The boot-control epilogue hex", "The HSM firmware hex", "The common-base block hex"]
-answer = 0
-explanation = "The merge reads ten hex files (project, common base, HSM, seven boot pieces), plus the ADX and core exports; it does not read an A2L."
+options = ["The copy of the linker hex", "The address table (ADX)", "The A2L for the hook tools", "The separately built hex pieces"]
+answer = 2
+explanation = "The merge reads hex files, the address table and its XML configuration. It does not read an A2L."
 
 [[item]]
 id = "ecu-post-build-q-0043"
@@ -31,52 +31,53 @@ answer = 0
 explanation = "Anyone can re-compute a checksum after changing bytes; protection against deliberate change needs a signature."
 
 [[item]]
-id = "ecu-post-build-q-0044"
-type = "numeric"
-status = "reviewed"
+id = "ecu-post-build-q-0100"
+type = "mcq"
+status = "draft"
 part = 2
-prompt = "How many blocks does the info block chain of the reference package link?"
-answer = 14
-answer_unit = "blocks"
-abs_tolerance = 0
+prompt = "In which order must a merge work so that the block checksum is right?"
+options = ["Checksum, copy the ranges, fill gaps, write the fields", "Copy the ranges, checksum, write the fields, fill gaps", "Write the fields, checksum, copy the ranges, fill gaps", "Copy the ranges, fill gaps, write the fields, checksum"]
+answer = 3
+explanation = "The checksum must cover the final bytes, so it comes after the copied data, the fill and the descriptive fields."
 
 [[item]]
-id = "ecu-post-build-q-0045"
+id = "ecu-post-build-q-0101"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Comparing the linker hex with the final hex: how many bytes of the application did the merge change?"
-answer = 573
-answer_unit = "bytes"
-abs_tolerance = 0
+prompt = "The final hex file has 39.7 MB of text for 16.5 MB of data. How many characters per data byte is that, to one decimal?"
+answer = 2.4
+answer_unit = "characters per byte"
+tolerance = 0.02
+explanation = "39.7 / 16.5 = 2.4. Each byte needs two characters, and each line adds its address, type, length and checksum."
 
 [[item]]
 id = "ecu-post-build-q-0046"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Describe what `exectarget.hexmod` produces and how the two output hex files differ."
+prompt = "Describe what `exectarget.hexmod` does with its inputs and what it produces."
 model_answer = """
-It merges ten Intel HEX inputs (the project hex copied from the linker hex, the common-base block, the HSM
-firmware, seven boot-control pieces) over 28 copy ranges, fills the gaps, links 14 blocks into an info block chain
-with compatibility entries and writes each block's checksum. The result is `_bin/neobuild/<project>.hex` (16.5 MB of
-data). The cleaned variant in `filegroup/results` is identical except one 16 KiB block blanked and its header and
-trailer fields re-computed; the removed content is kept as `_cleaned_otp.hex`.
+It takes a copy of the linker hex and the separately built hex pieces, copies the configured address ranges into one
+image and fills the gaps with a defined value. Then it writes the descriptive fields: each block names its successor
+and the blocks it fits to. At the end it stores one checksum per block. The result is `_bin/neobuild/<project>.hex`.
+The same call writes a second, cleaned variant into `filegroup/results`, with its own computed fields. Code and data of
+the application stay as the linker wrote them.
 """
 rubric = [
-  "Ten inputs: project, common base, HSM, boot pieces",
-  "Gap fill over copy ranges",
-  "Info block chain and checksums",
-  "Cleaned variant: one 16 KiB block blanked",
+  "Linker hex plus separately built pieces",
+  "Copy ranges and gap fill",
+  "Linked blocks, then checksums",
+  "Final hex and a second variant",
 ]
 
 [[item]]
-id = "ecu-post-build-q-0047"
+id = "ecu-post-build-q-0102"
 type = "card"
-status = "reviewed"
-part = 2
-prompt = "Where in each application block does the merge write its fields?"
-back = "Three fields in the block header (22, 4 and 16 bytes, a few hundred bytes after the block start) and two 8-byte fields in the 480-byte trailer at the block end: 573 bytes in 70 short runs in total."
+status = "draft"
+part = 3
+prompt = "Blocks are linked A → B → C. C moves to another address. Which other block needs a new checksum, and why?"
+back = "Block B: its link to C changes, so its bytes change, although its code is the same."
 
 [[item]]
 id = "ecu-post-build-q-0048"

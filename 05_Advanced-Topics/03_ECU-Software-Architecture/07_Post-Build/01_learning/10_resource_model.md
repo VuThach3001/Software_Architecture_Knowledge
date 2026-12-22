@@ -72,8 +72,8 @@ flowchart TB
     end
     ELF --> E2A["ELF to AMALTHEA<br/>15:09:53 to 15:12:59"]
     E2A --> AM[("_bin/mtp/e2a/&lt;project&gt;.amxmi")]
-    AM --> ACC["three access checks<br/>last one 15:18:33"]
-    AM --> ALL["allocation check<br/>15:19:29"]
+    AM --> ACC["access checks"]
+    AM --> ALL["allocation check"]
     ELF --> RM["resource analysis<br/>from 15:23"]
     ADX --> RM
     HEX --> RM
@@ -100,20 +100,22 @@ script starts it is not visible in the inputs, to verify).
   listed in a report.
 
 The model is `_bin/mtp/e2a/<project>.amxmi`: a zip of 12.5 MB with one 515 MB XML file.
-The safeguard script runs four checks on it, each with selector and constraint files
-from `NeoTOOLCONF/ToolConfig/NeoSwVerTools`:
-- three **access checks** with different rule sets (named CTA, EcuM and Trap). Only the
-  log of the last one survives in `_neolog/mtp/acc/accesscheck.log`: 64,581 constraint
-  violations (the previous run's log, kept as `.backup`, reports 32). What each rule set
-  checks is in the selector files (to verify);
-- one **allocation check**, which also writes a selector trace report.
+The script then checks the model against rules. The rules are in selector and constraint files
+in `NeoTOOLCONF/ToolConfig/NeoSwVerTools`:
+- an **access check** follows the access links. A selector describes a group of
+  functions or variables, and a constraint denies one group the access to another. The check
+  can run several times with different rule sets;
+- an **allocation check** looks at the place of each object: is it in a memory area that its
+  owner and its use allow?
 
-Each tool writes its Excel report into `_bin/mtp/accessCheck` or `_bin/mtp/all`; the
-script then renames it, moves it to `_neolog/mtp/acc` or `_neolog/mtp/all` (which is why the
-`_bin/mtp` folders are empty), keeps an `_orig` copy and compares it with a stored
-reference report (all but the trap report). Two more checks compare generated MPU reports and two calibration-support
-headers with stored references (`_neolog/mtp/sfgd_mpu_chk.txt`: no differences;
-`sfgd_neocalsup_chk.txt`: one of the two headers differs from its reference).
+Each check writes an Excel report. The script moves the reports to `_neolog/mtp`, which is why
+the check folders under `_bin/mtp` are empty. It can also compare a report with a stored
+reference, so that a reviewer only reads what is new. The same comparison with a reference is
+used for some generated files.
+
+A report of such a tool is not a verdict. A rule can be too strict, a selector can hit too many
+functions, and a pointer access can be resolved wrongly. Somebody who knows the design must
+judge each new entry. This note does not describe the rules or the results of this package.
 
 ##### Model 2: the ECU resource model
 `NeoEcuResModel.xmi` in the workspace root is a zip of 8.1 MB holding a 112 MB XMI file. The
@@ -142,7 +144,7 @@ A results JSON in `_neolog` holds three numbers:
 | Application code area | 6,451,576 B | 9,846,784 B | 65.52 % |
 | Dataset area (calibration data) | 3,857,696 B | 6,029,312 B | 63.98 % |
 
-All three are marked "OK". The dataset figure counts the hook reservation as free.
+All three are marked "OK".
 
 #### 3. Worked Example
 **Headroom for the next release.** A new function needs 40 KiB of code, 6 KiB of RAM and

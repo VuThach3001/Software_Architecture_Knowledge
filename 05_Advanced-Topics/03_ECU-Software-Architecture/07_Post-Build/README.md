@@ -15,11 +15,11 @@ From ELF to deliverables: hex generation and cross-check, address calculation, A
 - Hex generation and cross-check: two converters (`gsrec`, `objcopy`), compared by content
 - Address calculation (`.adx`): ELF + DWARF to an address table, merged with name mappings
 - A2L parts and merge: data-stage template with placeholders, RTE part, interface parts, snippets
-- A2L extension: system constants, deletion lists, one `FUNCTION` per package
+- A2L extension: system constants, project-specific removals, one `FUNCTION` per package
 - Calibration data patched into the hex, or checked against the A2L
-- Hex merge and checksums: ten inputs, gap fill, a chain of 14 blocks with checksums
-- Bypass-hook preparation for binary hooks
-- Signature: room reserved in the boot epilogue and block trailers; signing after the build
+- Hex merge and checksums: several hex files, gap fill, linked blocks with checksums
+- Bypass-hook preparation: what a build must leave ready for hooks in a finished image
+- Signature: what it proves, why it comes last, and the signature services of the crypto stack
 - Resource model export: AMALTHEA model and ECU resource model
 
 ## Map
@@ -39,7 +39,7 @@ flowchart LR
     N08 --> N09
     N09 --> N10["Resource model"]
 ```
-*Two lanes after the link: hex (01, 05, 06) and A2L (02, 03, 04). They meet in the calibration check (05 reads the A2L), the hex merge (06 reads the address table), the hooks preparation (07) and the deliverables (09). Signature (08) and resource model (10) follow the build.*
+*Two lanes after the link: hex (01, 05, 06) and A2L (02, 03, 04). They meet in the calibration check (05 reads the A2L), the hex merge (06 reads the address table), the hooks preparation (07) and the deliverables (09). Signature (08) explains the principle of code signing. The resource model (10) is written after the build.*
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
@@ -59,9 +59,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - Post-link stages `build.link.hexgen`, `asap2` (5 actions) and `exectarget` (3 actions), then `writeback`: about 9.8 minutes, more than half of it the hooks preparation.
-- Intermediates in `_neogen/neobuild/module/build`, `asap2`, `hexmod` and `ehooks`; logs in `_neolog/neobuild/module/<same names>`; switches in `NeoTOOLCONF/NeoMake/swbuild_config.xml`.
-- Final outputs in `_bin/neobuild`: ELF, final hex (application, boot pieces, HSM firmware, common base, block checksums), four A2L stages (final with hook information, without hooks, internal, internal before merge), Green Hills debugger files; `filegroup/` holds the link intermediates and a cleaned hex.
-- The image leaves the build unsigned: signature and certificate fields hold placeholders.
+- Intermediates in one folder per stage under `_neogen/neobuild/module` (for example `build`, `asap2` and `hexmod`); logs in folders of the same names under `_neolog/neobuild/module`; switches in `NeoTOOLCONF/NeoMake/swbuild_config.xml`.
+- Final outputs in `_bin/neobuild`: ELF, final hex (the application and separately built pieces, with block checksums), the final A2L and three earlier A2L stages, Green Hills debugger files; `filegroup/` holds the link intermediates and a second hex variant.
+- Security of the image is covered in general terms in [Security](../11_Basic-Software/14_Security/README.md); this topic does not describe the protection of a particular build.
 - After the build: an AMALTHEA model (`_bin/mtp/e2a`, zipped XMI) for access and allocation checks, and an ECU resource model (`NeoEcuResModel.xmi`, zipped) with architecture, ELF, OS, memory and NV parts.
 
 ## Practice

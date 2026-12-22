@@ -11,14 +11,14 @@ answer = 2
 explanation = "It reads `Os_GetTaskActivationTime` and `Os_Cbk_GetStopwatch` at the task end, so preemption is included."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0106"
+id = "ecu-os-and-scheduling-q-0127"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 1
-prompt = "Which AUTOSAR OS feature is unavailable because the reference package uses scalability class 3?"
-options = ["Memory protection", "Timing protection", "Schedule tables", "OS-Applications"]
+prompt = "What does timing protection of the AUTOSAR OS have that a response-time measurement does not have?"
+options = ["A time base with a finer resolution", "A configured limit and a reaction", "A maximum value stored in NvM", "A separate result for every core"]
 answer = 1
-explanation = "Timing protection belongs to classes 2 and 4; SC3 adds memory protection only."
+explanation = "Protection compares with a configured limit and reacts when it is broken (SWS_OS 7.7.2). A measurement only records values."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0107"
@@ -31,23 +31,23 @@ answer = 0
 explanation = "Both monitors mark their NvM RAM block as changed when the lifetime maximum grows."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0108"
+id = "ecu-os-and-scheduling-q-0128"
 type = "numeric"
-status = "reviewed"
-part = 2
-prompt = "How many stacks does the multi-stack trace watch on this six-core ECU?"
-answer = 6
-answer_unit = "1"
+status = "draft"
+part = 3
+prompt = "Invented numbers: a stack of 6,144 bytes has markers at 25, 50 and 75 %. The marker at 50 % is overwritten, the one at 75 % is intact. How many bytes has the stack used at most?"
+answer = 4608
+answer_unit = "bytes"
 abs_tolerance = 0
-explanation = "One stack per core on this device family; the 12-stack variant (with context-save stacks) belongs to another controller family."
+explanation = "The intact marker at 75 % is the upper bound: 0.75 × 6,144 = 4,608 bytes."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0109"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Three runtime measurements"
-back = "Response time per task (end-hook monitor, NvM lifetime max) · core load per core (tracer-based, NvM lifetime max; Dem threshold switched off in this build) · stack watermarks per core (key-word markers, Dem threshold)."
+back = "Response time per task (monitor at the task end, lifetime maximum in NvM) · core load per core (from the idle time, lifetime maximum in NvM) · stack use per core (watermarks, current value and maximum)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0110"
@@ -60,26 +60,26 @@ back = "`Os_Cbk_TaskActivated`, `Os_Cbk_TaskStart`, `Os_Cbk_TaskEnd`, `Os_Cbk_IS
 [[item]]
 id = "ecu-os-and-scheduling-q-0111"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 1
 prompt = "Stack monitoring vs stack watermarks"
-back = "OS stack monitoring (SWS_OS 7.5) checks at each context switch and reacts to overflow; watermarks only show the deepest use so far and warn via Dem before overflow."
+back = "Stack monitoring by the OS (SWS_OS 7.5) checks at a context switch whether a task or ISR has used too much stack, and reports an error. Watermarks measure: they show the deepest use so far."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0112"
+id = "ecu-os-and-scheduling-q-0129"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Why is a response-time monitor at the task end not enough to detect all timing problems?"
+prompt = "The lifetime maximum of a task's response time is well below its period. Why is this not a proof that the task always meets its deadline, and what would be one?"
 model_answer = """
-It produces a sample only when the task finishes. A task that hangs, is starved by higher priorities, or whose
-activation was rejected because it was still running yields no sample, so the maximum looks fine. It must be paired
-with run counters (raster counters) or a watchdog that notices missing runs, and with core-load monitoring that shows
-overload trends before deadlines are missed.
+The maximum is only the largest value that was measured so far. A rare combination of interrupts and higher-priority
+tasks may never have occurred in the tests, so a longer response time is still possible. A proof needs an upper bound:
+timing analysis calculates the worst case from the execution times, priorities and activation patterns. The measurement
+is still useful, because it checks the assumptions of the analysis and shows trends between software versions.
 """
 rubric = [
-  "Sample only on completion",
-  "Lost activations and hangs are invisible",
-  "Pair with run counters or watchdog",
-  "Core load as trend indicator",
+  "A maximum covers only what has happened so far",
+  "Rare combinations of interrupts and tasks can be missing",
+  "Timing analysis calculates an upper bound",
+  "Measurement checks assumptions and shows trends",
 ]

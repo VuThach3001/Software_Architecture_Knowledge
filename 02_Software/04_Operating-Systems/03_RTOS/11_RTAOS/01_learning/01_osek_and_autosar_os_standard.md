@@ -9,8 +9,8 @@ sources:
     - { release: R19-11, document: SRS_OS, section: "4.2" }
   code:
     - { package: NeoOs, path: "NeoOs/Os", symbols: [RTAOSTool_12_3_0.bat, Os_SetupOSTool.bat] }
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsScalabilityClass, OsStatus, OsNumberOfCores] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [NEO_AR_RELEASE_MAJOR_VERSION, NEO_SCALABILITY_CLASS_3, DeclareTask] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsNumberOfCores] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [NEO_AR_RELEASE_MAJOR_VERSION, DeclareTask] }
 status: draft
 ---
 
@@ -24,7 +24,7 @@ status: draft
 - Name two OSEK features AUTOSAR restricts, two undefined cases it fixes, and two things it adds.
 - What do the four scalability classes add, step by step?
 - Why must SC3 and SC4 always run with extended status?
-- Which class and status does the reference package configure, and where can you see it?
+- Where does a project choose the class and the status, and which generated header reflects the choice?
 
 ### Notes Section
 
@@ -103,29 +103,34 @@ requires and is faster.
 #### 2. In the Reference Package
 | Fact | Where |
 |---|---|
-| Scalability class `SC3`, status `EXTENDED`, 6 cores | `OsOS` in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
-| The generated `Os.h` defines `NEO_SCALABILITY_CLASS_3` and `NEO_EXTENDED_STATUS` | `_neogen/neobuild/filegroup/includes/corepost/Os.h` |
+| One container, `OsOS`, holds the global settings: the number of cores (6), the scalability class, the status and the system hooks | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| The generated `Os.h` turns the chosen class and status into macros, so code can ask for them at compile time | `_neogen/neobuild/filegroup/includes/corepost/Os.h` |
 | Same header: AUTOSAR release 4.5.0, vendor software major version 12 | version macros at the top of `Os.h` |
 | `DeclareTask`, `DeclareResource`, `DeclareAlarm`, `DeclareEvent` exist as empty macros, as SWS_OS 7.1.2.1 asks | `Os.h` |
 | The OS tool, RTA-OS, is pinned to version 12.3.0 | `NeoOs/Os/RTAOSTool_12_3_0.bat` |
 
-So the reference package uses the memory-protection half of AUTOSAR OS and leaves timing
-protection out. Release 4.5.0 is the classic-platform release number behind R19-11. The
-package-level picture is in
+Release 4.5.0 is the classic-platform release number behind R19-11. The class is a decision of
+the project, not of the OS product: the same tool generates a small or a large kernel from the
+values in `OsOS`. The package-level picture is in
 [OS package tour](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/01_os_package_tour.md)
 and [OS configuration values](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md).
 
 #### 3. Worked Example
-*Which class does a project need?* An engine ECU must keep QM software from writing into
-ASIL data, but it measures run times with a trace tool instead of enforcing budgets.
+*Which class does a project need?* Three invented ECUs, none of them the reference package:
 
-1. Memory protection is needed → SC3 or SC4.
-2. Execution budgets and arrival-rate limits are not enforced by the OS → no need for SC4.
-3. SC3 it is; extended status is then mandatory (SWS_Os_00327), and the MPU and two
-   processor modes must exist (Table 4).
+| Question | Window-lift module | Climate controller | Steering controller |
+|---|---|---|---|
+| Software from several suppliers that must not write into each other's data? | no | yes | yes |
+| Must the OS stop a task that runs too long? | no | no, run times are shown by analysis | yes |
+| Class | SC1 | SC3 | SC4 |
 
-That is exactly the reference package's choice. A small body controller with one supplier
-and no MPU would stop at SC1.
+1. The first question decides about memory protection. A yes leaves SC3 and SC4.
+2. The second question decides about timing protection. A yes leaves SC2 and SC4.
+3. For SC3 and SC4, extended status is then mandatory (SWS_Os_00327), and the hardware needs an
+   MPU and two processor modes (Table 4). For SC2 and SC4 it needs a timer whose interrupt has a
+   high priority.
+
+A project with a no and a yes, in this order, would take SC2.
 
 #### 4. Elsewhere
 | OS | Configured | Scheduling | Protection |

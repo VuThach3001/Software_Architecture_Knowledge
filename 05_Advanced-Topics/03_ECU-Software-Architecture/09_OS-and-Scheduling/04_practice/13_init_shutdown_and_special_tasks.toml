@@ -23,12 +23,12 @@ explanation = "The init chain hops core 1 → 0 → 2 → 0 → 5 → 1 → 0 by
 [[item]]
 id = "ecu-os-and-scheduling-q-0099"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "How does the reference package shut the OS down?"
 options = ["Shutdown tasks on every core, sync points, then switch-off", "`ShutdownAllCores` called from the ECU state manager", "`ShutdownOS` called on each core in turn by EcuM", "Stopping the system timer so no task runs again"]
 answer = 0
-explanation = "`ShutdownHook` is only a stub; the shell runs its own sequence and starts `NeoTable_Shutdown`."
+explanation = "The OS shell brings its own shutdown tasks and the table `NeoTable_Shutdown`; the ECU state manager switches off at the end."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0100"
@@ -68,18 +68,18 @@ back = "`NeoTask_Event_SFD` (RTE mode switches, prio 7, non-preemptive) · `NeoT
 [[item]]
 id = "ecu-os-and-scheduling-q-0104"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Why does the shutdown sequence give the shutdown tasks priority 20 instead of terminating the other tasks?"
+prompt = "Why do shutdown tasks get a priority above every raster instead of terminating the other tasks, and what does this mean for unfinished work?"
 model_answer = """
-AUTOSAR OS has no service to terminate another task. Activating a task with priority above every raster stops all
-lower work on that core at its current point, so nothing new runs and no core races ahead. The cores then meet at
-synchronisation points before the schedule table is replaced. The consequence is that interrupted tasks never
-finish, so any work that must complete has to be done inside the shutdown tasks or the shutdown table.
+AUTOSAR OS has no service that ends one foreign task; it can only terminate a whole OS-Application. A task with a
+priority above every raster stops all lower work on its core at the current point, so nothing new runs there. The cores
+can then meet at synchronisation points before the schedule table is replaced. The interrupted tasks are not finished,
+so work that must be complete before power-off has to be planned as a part of the shutdown phase.
 """
 rubric = [
-  "No OS service to kill another task",
-  "Highest-priority task stalls lower work",
+  "No OS service to end one foreign task",
+  "Highest-priority task stops lower work on its core",
   "Synchronisation points across cores",
-  "Interrupted work does not complete",
+  "Work that must finish belongs in the shutdown phase",
 ]

@@ -18,9 +18,9 @@ status: reviewed
 
 ### Cue Column
 - Which containers of the AUTOSAR OS parameter definition does the project fill, and how many of each?
-- Which scalability class and status level are configured, and what do they imply?
+- Which protection features does each scalability class of the AUTOSAR OS bring?
 - How many ISRs are category 1 and how many category 2?
-- Which hooks are switched on globally and per OS-Application?
+- Which hooks does the OS know, globally and per OS-Application?
 - What does the time base of the counters (ticks per second) mean for schedule-table offsets?
 - Which values are *not* in this file but only in the exported configuration?
 
@@ -73,21 +73,28 @@ next to it.
 | Setting | Value | Meaning |
 |---------|-------|---------|
 | Number of cores | 6 | All six cores run the OS |
-| Scalability class | SC3 | Memory protection and OS-Applications, no timing protection (SWS_OS 7.11) |
-| Status | EXTENDED | Full error checking on every API call; SC3 requires it |
 | Ticks per second | 1,000,000,000 | Hardware counters count nanoseconds |
-| Stack monitoring | off | Stack use is measured by the platform instead (note 14) |
 | Default interrupt | `OS_UnusedISRHandler` | Catches unconfigured interrupt sources |
 
-The global hooks are `StartupHook`, `ShutdownHook` and `ErrorHook`; `PreTaskHook`,
-`PostTaskHook` and `ProtectionHook` are off (SWS_OS 7.12). Every OS-Application turns
-its own start-up and shutdown hooks on and its error hook off.
+`OsOS` also holds the settings that decide what the kernel checks. A project chooses each
+of them. The most far-reaching one is the **scalability class** (SWS_OS 7.11):
+
+| Class | Main addition to the basic OS with schedule tables |
+|-------|-------------------------------------------|
+| SC1 | none |
+| SC2 | timing protection |
+| SC3 | OS-Applications, memory protection, service protection, trusted functions |
+| SC4 | everything from SC2 and SC3 |
+
+The other settings of this kind are switches: the status level (standard or extended error
+checks; SC3 and SC4 always use the extended one), stack monitoring, and one switch per hook.
+The hooks exist at two levels (SWS_OS 7.12). Start-up, shutdown and error hooks can be
+global and can also belong to one OS-Application. The hooks around task switches and the
+protection hook are only global.
 
 About forty vendor options in `OsOS` and an `OsRTATarget` container tune the
-generator: memory protection stays on while timing and service protection are left
-out, execution time and elapsed time are metered, cross-core counter access is
-allowed, and stack usage is emitted. The target container names the port and its
-version 5.0.7 (note 06).
+generator, for example the metering of execution and elapsed time. The target container
+names the port and its version 5.0.7 (note 06).
 
 ##### Objects
 | Container | Count | Remark |
@@ -97,7 +104,7 @@ version 5.0.7 (note 06).
 | `OsResource` | 14 | 12 standard (one RTE resource per OS-Application), 2 internal (cooperative groups) |
 | `OsApplication` | 12 | Two per core (note 05) |
 | `OsCounter` | 4 | `SystemTimer`, `AlarmTimer` (hardware, 1 ns); `Rte_TickCounter`, `Rte_TOutCounter` (software) |
-| `OsAlarm` | 1 | `NeoAlarm_NeoMo` activates `NeoTask_C0_C1_NeoMo` |
+| `OsAlarm` | 1 | An alarm can activate a task, set an event or call a callback |
 | `OsScheduleTable` | 3 | `NeoTable_Drv`, `NeoTable_CalWup`, `NeoTable_Shutdown` |
 | `OsAppMode` | 3 | `NEO_POWERTRAIN_OPERATION`, `NEO_CALIBRATION_WAKEUP`, `OSDEFAULTAPPMODE` |
 
@@ -146,7 +153,7 @@ Reading one task container, `NeoTask_C1_Q1_1ms`, in the export:
 | `OsTaskSchedule` | FULL | Preemptive |
 | `OsTaskActivation` | 1 | A second activation while it runs is an error |
 | `OsTaskCanCallSchedule` | true | Vendor-allowed rescheduling point |
-| `OsTaskAccessingApplication` | all 12 | Every OS-Application may activate or query it |
+| `OsTaskAccessingApplication` | list of OS-Applications | Who may use this task in OS calls (note 05) |
 
 The owning OS-Application is not in the task container: it is the reverse reference
 `OsAppTaskRef` in `NeoApp_1_Q_1`.

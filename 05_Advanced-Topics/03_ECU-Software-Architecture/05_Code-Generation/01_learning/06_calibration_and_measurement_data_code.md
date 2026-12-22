@@ -21,7 +21,7 @@ status: reviewed
 ## Topic: Calibration and measurement data code: the data stage
 
 ### Cue Column
-- What does the data stage read, and why is it the longest stage of the build?
+- What does the data stage read, and which of its actions run at the same time?
 - Which three C files does it write, and what goes into each?
 - What is in a `<unit>_dat.h`, and why does it guard every constant against a second definition?
 - How are calibration parameters reached through a pointer table, and in which sections do table and pointer live?
@@ -63,17 +63,17 @@ legacy units that never pass through the RTE, so a separate data stage generates
 
 ```mermaid
 gantt
-    title Data stage in the recorded build (minutes, approximate)
+    title Data stage in the recorded build, minutes from its start
     dateFormat mm:ss
     axisFormat %M:%S
     section data
     data.eos load and model 2.5 min      :a1, 00:00, 147s
-    data.msrdatavalidate 15 min          :a2, after a1, 901s
-    data.data code generation 9 min      :a3, after a2, 549s
-    data.neoparvalospgen 17 s               :a4, after a3, 17s
-    data.msra2lgen 11 min                :a5, after a4, 681s
+    data.msrdatavalidate 15 min          :a2, 02:28, 901s
+    data.data code generation 9 min      :a3, 02:29, 549s
+    data.neoparvalospgen 17 s               :a4, 02:31, 17s
+    data.msra2lgen 11 min                :a5, 02:48, 681s
 ```
-*The data stage's five actions as a timeline; the order is from the log, gaps between actions are left out.*
+*The data stage's five actions with their real start times: after the model is loaded, the other four run side by side.*
 
 ##### Inputs
 `data.eos` gathers the descriptions: 1,396 NeoParVar files (the per-unit data
@@ -109,10 +109,12 @@ About 1,300 compiled C files include a `_dat.h` directly.
 The structure is defined once in a read-only section whose name starts with `.pta_data`, and
 a constant pointer to it is defined in an initialised-data section starting with
 `.data.pta_vect`; there are 1,351 such pairs in the merged file. Code reaches the parameters
-through the pointer. Because the pointer is a separate object in a separate section, the
-calibration system can make code see another copy of the parameters, for example a
-working page in RAM, without touching the code (the exact mechanism is the subject of the
-calibration topic; to verify there). Six actuator features also put parameter data into twelve named `.rodata.caldata…`
+through the pointer. The pointer only organises the access: it is a constant in application
+flash, so the software cannot redirect it at run time. When a calibration tool works on a
+copy of a group in RAM, **overlay hardware** does the redirection. The code still reads the
+flash address, and the hardware answers with the data from RAM. The topic
+[Calibration and measurement](../../11_Basic-Software/15_Calibration-and-Measurement/README.md)
+is about this mechanism. Six actuator features also put parameter data into twelve named `.rodata.caldata…`
 sections outside the pointer tables ("no pointer table" and internal-RAM data).
 
 **Measurement and other RAM.** The merged file holds about 21,700 section pragmas; most of
@@ -161,7 +163,7 @@ data set and the flashed software belong together.
 |---|---|---|---|
 | Source of truth | Per-unit data descriptions (NeoParVar) | Component descriptions with calibration ports | C source with attributes |
 | Code | One merged C file, header per unit | RTE buffers and calibration access in `Rte.c` | Hand-written globals |
-| Calibration access | Pointer tables per feature | ROM, RAM copy, pointer or init RAM (SWS_RTE 4.2.9.3) | Linker-section overlay |
+| Calibration access | Constant pointer per feature, redirection by overlay hardware | ROM, RAM copy, pointer or init RAM (SWS_RTE 4.2.9.3) | Linker-section overlay |
 | Description | A2L from the model plus ELF addresses | MC-support data → A2L | A2L from ELF with a generator such as `a2ltool` (to verify) |
 
 **Related**

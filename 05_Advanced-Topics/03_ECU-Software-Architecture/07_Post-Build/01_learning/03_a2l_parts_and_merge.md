@@ -61,7 +61,7 @@ note follows the parts.
 ```mermaid
 flowchart TB
     subgraph EARLY["Written before the link"]
-        TPL["A2L template of the data stage<br/>damos_msr.a2ltpl, 86 MB<br/>94,877 CHAR, 71,087 MEAS, no addresses"]
+        TPL["A2L template of the data stage<br/>text template, 86 MB<br/>94,877 CHAR, 71,087 MEAS, no addresses"]
         NEOMSGCP["measurement-copy part<br/>data/neomsgcp/neomsgcp.a2l"]
         AGI["interface parts per access path<br/>agi/: XCP, ETK, SVBB, bypass, dataset ext."]
     end
@@ -84,8 +84,8 @@ flowchart TB
 
 ##### The parts
 1. **The A2L template of the data stage.** `data.msra2lgen` turns the parameter and
-   variable descriptions of the application and many BSW packages into
-   `_neogen/neobuild/module/asap2/damos_msr.a2ltpl` (86 MB). It is a text template: where an
+   variable descriptions of the application and many BSW packages into one template file
+   (`*.a2ltpl`, 86 MB) in `_neogen/neobuild/module/asap2`. It is a text template: where an
    address belongs, it holds a placeholder call that looks the object's name up in the
    address table. It holds 94,877 `CHARACTERISTIC` and 71,087 `MEASUREMENT` blocks.
 2. **The RTE part.** `asap2.ara2lgen` (20.5 s) loads the RTE's MC support data, writes an
@@ -124,13 +124,15 @@ flowchart TB
 | `CHARACTERISTIC` | 94,877 | 118,262 |
 | `MEASUREMENT` | 71,087 | 78,964 |
 | `FUNCTION` | 2,831 | 3,068 |
-| `COMPU_METHOD` | 5,783 | 5,783 |
+| `COMPU_METHOD` | 5,783 | 6,780 |
 | `RECORD_LAYOUT` | 113 | 212 |
-| `MEMORY_SEGMENT` | 70 | 70 |
+| `MEMORY_SEGMENT` | 73 | 73 |
 
 The counts after the merge are read from `_internal.a2l`, which the next step writes
 from the merged file after adding only two system constants
-([note 04](04_a2l_extension.md)).
+([note 04](04_a2l_extension.md)). To repeat the count, search for `/begin`, then any number of
+spaces, then the block name: the parts do not all use the same spacing, and a search with exactly
+one space misses the 997 conversion methods that the other parts add.
 
 ##### Duplicates
 When an object exists in a platform part *and* in the customer snippet, the merger

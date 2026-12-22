@@ -86,7 +86,7 @@ action's name is `<cluster>.<action>`; its log block in `build.log` starts with
 | rtegen | `rtegen.conf.gfaeos` (0 s), `rtegen.conf.condc` (0 s), `rtegen.conf.neortecfggen` (4 min 11 s, RTE configuration), `rtegen.conf.rips` (0 s), `rtegen.codegen.rtegen` (49 s, RTE generator), `rtegen.codegen.armemmap` (1 min 34 s, MemMap headers) |
 | data | `data.eos` (2 min 27 s, loads all descriptions), `data.msrdatavalidate` (15 min 1 s), `data.data` (9 min 9 s), `data.neoparvalospgen` (17 s), `data.msra2lgen` (11 min 21 s, A2L parts) |
 | corepost | `corepost.dsmplausibility` (1 s), `corepost.rtaos` (1 min 22 s, OS kernel), `corepost.swtrace` (4 s, trace project and build-id header) |
-| compile | `build.config.header_default` (57 s), five `build.preprocess.*` actions (0 s each), `build.compile.assemble` (1 s), `.precompile` (1 s), `.compile` (18 min 41 s), `.postcompile` (2 s), `.libgen` (5 s, archives), `.neosafe_compile_compare` (0 s) |
+| compile | `build.config.header_default` (57 s), five `build.preprocess.*` actions (0 s each), `build.compile.assemble` (1 s), `.precompile` (1 s), `.compile` (18 min 41 s), `.postcompile` (2 s), `.libgen` (5 s, archives), `.neosafe_compile_compare` (optional comparison of objects) |
 | link | `build.link.linkerpreproc` (15 s, linker file), `.linker.relocatable` (31 s), `.linker.vared` (5 s, `gvared` redirects references to message copies), `.linker.absolute` (22 s), `.hexgen` (6 s) |
 | asap2 | `asap2.ara2lgen` (21 s), `asap2.adc.greenhills` (13 s, addresses from the ELF), `asap2.a2lmerge` (1 min 4 s), `asap2.a2lext1` (18 s), `asap2.a2lext2` (20 s) |
 | exectarget | `exectarget.icecdp` (57 s, calibration data patch), `exectarget.hexmod` (10 s, hex merge and checksums), `exectarget.ehooks` (5 min 46 s, bypass-hook preparation) |
@@ -94,12 +94,8 @@ action's name is `<cluster>.<action>`; its log block in `build.log` starts with
 
 </details>
 
-Eleven actions take no measurable time, but they stay in the list, so the order is the
-same for every project. Three of them say in `build.log` why they do nothing:
-`rtegen.conf.gfaeos` (the global parameter `ENABLE_MM_DATA_CONSISTENCY` is `n`),
-`rtegen.conf.rips` (`ENABLE_MM_SCHEDULING` is not set) and
-`build.compile.neosafe_compile_compare` (its source list is empty). The other eight
-log only the folders they create (why they have nothing to do is to verify).
+Every action stays in the list, also when a project does not need its work, so the order is
+the same for every project. Build parameters control what an action does.
 
 ##### The build graph
 `_neolog/neofw/buildgraph_neobam.gml` is the framework's graph export: 58 nodes (the 47 main
