@@ -163,7 +163,7 @@ and the unauthorised `-D__ghs__` ([note 03](03_compile_groups_and_flag_authorisa
    moves the input section into the group `.bss.SWRESET.CORE2_TCMA`.
 3. `locate.inv` places that group in the region `CORE2_TCMA`; the start-up code clears it
    after every reset because of its reset class.
-4. The map shows the variable at a `0x69…` address with memory `CORE2_TCMA`.
+4. The map shows the variable with an address in the region `CORE2_TCMA`.
 
 If the object is also in the access-frequency list for another group, the two lists compete;
 which one wins depends on the order of the templates (to verify).

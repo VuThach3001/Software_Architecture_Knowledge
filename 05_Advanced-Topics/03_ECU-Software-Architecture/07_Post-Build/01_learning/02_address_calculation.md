@@ -140,15 +140,15 @@ eight points at offset 0x0C and a status byte with a 3-bit field at bit position
 
 | Step | Source | Value |
 |---|---|---|
-| Root symbol address | symbol table | 0x6000_1000 |
+| Root symbol address | symbol table | 0x2000_1000 |
 | Member offset | DWARF member location | 0x0C |
-| Member address | root + offset | 0x6000_100C |
+| Member address | root + offset | 0x2000_100C |
 | Array element size and count | DWARF array type | 2 bytes × 8 |
-| Last element address | 0x6000_100C + 7 × 2 | 0x6000_101A |
+| Last element address | 0x2000_100C + 7 × 2 | 0x2000_101A |
 | Bit field | DWARF bit position and width | bit 2, 3 bits, mask 0x1C |
 
 An ADX entry for the curve would carry the root offset 0x0C, the element size and count;
-the A2L `CHARACTERISTIC` gets the member address 0x6000_100C, and an A2L `BIT_MASK`
+the A2L `CHARACTERISTIC` gets the member address 0x2000_100C, and an A2L `BIT_MASK`
 of 0x1C describes the bit field. If the A2L calls the curve `Demo_Curve_C` while the C
 member is `Demo_st.curve`, a mapping entry links both names.
 

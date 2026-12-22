@@ -82,7 +82,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 - `group.inv` becomes `rel_linker_cmd.lcf` (relocatable link), `locate.inv` becomes `prj_linker_cmd.lcf` (absolute link, 47 regions).
 - About 112,000 objects are placed by measured access frequency (`neo_MemLay_Cfg_Relocation_LoCoMo.h`).
 - The middle link step rewrites about 16,000 variable references in 2,779 functions to message copies (`gvared`, `neomsgcp_adaptrefs.txt`).
-- Core 0's TCM-A and system RAM 0 are full; program flash block `ASW2` is 99 % used.
+- Every memory region ends with a `_free` section, so the map shows the free space of each region directly.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

@@ -31,13 +31,13 @@ answer = 0
 explanation = "Memory protection describes a region by a start and an end address. One contiguous, aligned block per owner makes this possible, and symbols name the bounds."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0052"
+id = "ecu-compiler-and-linker-q-0084"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Each of the six cores has a 64 KiB TCM-A and a 16 KiB TCM-C. How many KiB of core-local TCM is that in total?"
-answer = 480
-answer_unit = "KiB"
+prompt = "Invented numbers: a region has 40 KiB (40,960 bytes). Shared data need 8,000 bytes and the blocks of two OS-Applications 12,000 and 16,000 bytes. How many bytes does the `_free` section get, without alignment gaps?"
+answer = 4960
+answer_unit = "bytes"
 abs_tolerance = 0
 
 [[item]]

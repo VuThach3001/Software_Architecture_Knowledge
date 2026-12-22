@@ -91,9 +91,9 @@ leaves Fee responsible for completing its record and reporting back up the stack
 #### 2. In the Reference Package
 
 For the reference package, read `_neoout/Fls_Cfg.c` alongside `Fls_Cfg_Layout.h`. The Fee
-layout has 128 sectors of 4,096 bytes and 16-byte pages. That gives 512 KiB and 256 pages per
-sector. The ECU configuration export `Fls_EcucValuesPro.arxml` describes the same total as one
-524,288-byte region.
+layout gives the number of sectors, the sector size and the page size. The number of sectors times the
+sector size is the size of the region. The ECU configuration export `Fls_EcucValuesPro.arxml` describes the
+same total as one region, so you can check one file against the other.
 
 Three things work differently from part 1:
 
@@ -101,7 +101,7 @@ Three things work differently from part 1:
 |---|---|---|
 | Address | An offset from the base address | An absolute flash address. `neo_FeeFs3` has already added the base, so do not add it again when tracing. |
 | End of a write | Must land on a page boundary | Only the start is checked. The driver fills the rest of the last page with the erased value. |
-| Erase | Needed before a sector can be reused | The Fee file system never requests one. The 4,096-byte sector matters only for a direct `Fls_Erase` call. |
+| Erase | Needed before a sector can be reused | The Fee file system never requests one. The sector size matters only for a direct `Fls_Erase` call. |
 
 The generated configuration enables status and job-result queries, disables interrupt-driven
 flash processing and leaves the two job notification pointers empty for Fee, the only configured

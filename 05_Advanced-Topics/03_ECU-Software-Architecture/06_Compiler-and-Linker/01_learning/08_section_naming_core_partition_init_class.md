@@ -59,7 +59,7 @@ flowchart LR
     C1[".bss.a4..BswM_Prv_DeferredRuleEvaluation_b<br/>compiler output"] -->|"relocatable link<br/>placement list LOCOMO"| C2[".bss.SWRESET.SHRAM0_NEOAPP_0_Q_1_BSS_DATA.LOCOMO<br/>group"]
     C2 -->|"absolute link<br/>locate.inv"| C3[".bss.SHRAM0_NEOAPP_0_Q_1_BSS_DATA_SWRESET<br/>output section in SHRAM0"]
 ```
-*One real variable, three names: the default section of the compiler, the group of the relocatable link, the output section of the final ELF at `0x6001b628` (region name simplified).*
+*One real variable, three names: the default section of the compiler, the group of the relocatable link, the output section of the final ELF (region name simplified).*
 
 ##### Three names per object
 1. **Compiler section.** Most MemMap keywords of the reference package map to the compiler's

@@ -83,14 +83,14 @@ stateDiagram-v2
   PREPARE_DRIVE --> DRIVE: prepare finished
   PREPARE_DRIVE --> WAIT: drive released
   DRIVE --> POSTDRIVE: T15 off and released
-  POSTDRIVE --> DRIVE: drive requested again
+  POSTDRIVE --> DRIVE: drive requested again (or restart)
   POSTDRIVE --> WAIT: after-run finished
   PREPARE_SHUTDOWN --> RESET: drive or wait requested
   PREPARE_SHUTDOWN --> SHUTDOWN: preparation finished
   RESET --> [*]
   SHUTDOWN --> [*]
 ```
-*Every path from DRIVE to SHUTDOWN goes through POSTDRIVE, WAIT and PREPARE_SHUTDOWN. POSTDRIVE and WAIT can still return to driving; from PREPARE_SHUTDOWN the only way back is an ECU reset.*
+*Every path from DRIVE to SHUTDOWN goes through POSTDRIVE, WAIT and PREPARE_SHUTDOWN. From POSTDRIVE and WAIT the driver can drive again, directly or after a restart, as the project configures it; from PREPARE_SHUTDOWN the only way back is an ECU reset.*
 
 `neo_SyC_States` has eight main states, numbered BOOT 0 to SHUTDOWN 7. WAIT is the hub:
 the ECU sits there after init and after the after-run, and leaves either to drive or to
@@ -174,7 +174,7 @@ before the logical state changes.
 1. The dip at 100 ms could come from the starter motor. The filter hides it.
 2. At 530 ms the after-run starts: diagnosis and storage phases, prolongers hold the ECU.
 3. At 2,020 ms the ECU is still in POSTDRIVE. The relay never opened, so the supply was
-   there all the time. The state machine leaves POSTDRIVE towards DRIVE.
+   there all the time. The state machine can leave POSTDRIVE towards DRIVE.
 
 Step 3 has two possible designs. The ECU continues where it is, or it restarts with a clean
 state. A restart costs time but avoids half finished functions. The project configures it.

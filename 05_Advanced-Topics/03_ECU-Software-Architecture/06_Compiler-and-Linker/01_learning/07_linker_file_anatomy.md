@@ -60,19 +60,19 @@ supplies the section names that make such ranges possible (SWS_MemoryMapping 7.2
 It has the three blocks `MEMORY`, `DEFAULTS` (empty) and `SECTIONS`.
 
 ##### MEMORY: 47 regions
-| Kind | Regions | Size each |
+| Kind | Regions | What it holds |
 |---|---|---|
-| Reset vector | `Reset_Vector` | 4 KiB |
-| Program flash blocks | `ASW0_Flash` … `ASW5_Flash` | 752 KiB to 3.7 MiB |
-| Data-set flash blocks | `DS0_Flash` … `DS5_Flash` (`DS5` has length 0) | 128 KiB to 2.5 MiB |
-| Flash with a fixed special purpose | a few small regions | — |
-| Overlay RAM (calibration) | several `OVLRAM…` regions | — |
-| Shared RAM | `SHRAM0`, `SHRAM1` and more (names simplified) | — |
-| Core-local TCM | `CORE<n>_TCMA` (64 KiB) and `CORE<n>_TCMC` (16 KiB) for cores 0–5 | — |
-| Shared TCM-B | `RAM_ALL_TCMB` | 16 KiB |
-| System RAM | `SYSRAM0`, `SYSRAM1` | up to 128 KiB |
-| RAM with a fixed special purpose | a few regions, each reserved for one purpose | — |
-| Trap | `must_be_empty` | 0 |
+| Reset vector | `Reset_Vector` | The first instruction addresses |
+| Program flash blocks | `ASW0_Flash` … `ASW5_Flash` | Code and constants |
+| Data-set flash blocks | `DS0_Flash` … `DS5_Flash` | Calibration data |
+| Flash with a fixed special purpose | a few small regions | One purpose each |
+| Overlay RAM | several `OVLRAM…` regions | Calibration data during development |
+| Shared RAM | `SHRAM0`, `SHRAM1` and more (names simplified) | Variables that several cores can use |
+| Core-local TCM | `CORE<n>_TCMA`, `CORE<n>_TCMC` for each core | Data that one core needs fast |
+| Shared TCM-B | `RAM_ALL_TCMB` | Fast RAM with one name for all cores |
+| System RAM | `SYSRAM0`, `SYSRAM1` | Variables, reachable from every core |
+| RAM with a fixed special purpose | a few regions | One purpose each |
+| Trap | `must_be_empty`, length 0 | Nothing; see the catch-alls below |
 
 Origins and lengths are written as expressions of the generated `NEO_MEMLAY_…` addresses,
 so the file never hard-codes a size the configuration does not know.
@@ -129,8 +129,7 @@ flowchart LR
 > [!WARNING]
 > Because every region ends in a `_free` section that takes *all* remaining space, an
 > overflow shows up as a link error for the region, not as silently overlapping data. But
-> `free = 0` in a region (core 0's TCM-A, `SYSRAM0`) means the next added variable breaks the
-> build.
+> `free = 0` in a region means that the next variable placed there breaks the build.
 
 #### 3. Worked Example
 **Self-written miniature of the same structure** (GNU syntax, 2 regions):

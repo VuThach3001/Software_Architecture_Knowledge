@@ -31,22 +31,22 @@ answer = 0
 explanation = "`.comment`, `.debug_info`, `.debug_str`, `.debug_line` and `.VarEd_Info` are not loaded and do not go into the hex."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0076"
+id = "ecu-compiler-and-linker-q-0085"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "`ASW2_Flash` is 768 KiB (786,432 bytes); its `_free` section is 7,776 bytes. What percentage of the block is used (one decimal)?"
-answer = 99.0
+prompt = "Invented numbers: a flash block has 400 KiB (409,600 bytes); its `_free` section is 26,624 bytes. What percentage of the block is used (one decimal)?"
+answer = 93.5
 answer_unit = "%"
 abs_tolerance = 0.1
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0077"
+id = "ecu-compiler-and-linker-q-0086"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 3
-prompt = "A symbol runs from `0x6001b628` to `0x6001b64b` (inclusive). What is its size in bytes?"
-answer = 36
+prompt = "Invented addresses: a symbol runs from `0x20004a10` to `0x20004a3f` (inclusive). What is its size in bytes?"
+answer = 48
 answer_unit = "bytes"
 abs_tolerance = 0
 

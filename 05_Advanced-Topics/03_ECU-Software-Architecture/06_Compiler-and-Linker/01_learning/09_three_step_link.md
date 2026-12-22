@@ -158,7 +158,7 @@ written by a 1 ms task on another core.
 | Compile | load from `Spd_v` | `R_ARM_…` → `Spd_v` |
 | Step 1 | same, now inside one merged object | → `Spd_v` |
 | Step 2 | same instruction | → `Spd_v__C5_0` (its copy) |
-| Step 3 | load from `0x6…` (copy's address in RAM) | resolved |
+| Step 3 | load from the address of the copy in RAM | resolved |
 
 The source never mentions the copy. Debugging the variable in `Flt_Proc_10ms` therefore means
 watching `Spd_v__C5_0`, not `Spd_v`; the map's cross reference shows which addresses use which.

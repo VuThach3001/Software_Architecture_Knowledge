@@ -82,24 +82,22 @@ and `-keepmap` keeps the map even when the link fails.
 
 ##### Free space in one look
 Because every region ends with a named `_free` section ([note 07](07_linker_file_anatomy.md)),
-the Image Summary lists the free space directly — search for `_free` (the names `SHRAM<n>` are
-simplified):
+the Image Summary lists the free space directly — search for `_free`. The table shows the kind of
+result. All numbers in it are invented, and the names `SHRAM<n>` are simplified:
 
 | Region | Size | Free | Free % |
 |---|---|---|---|
-| `CORE0_TCMA` | 64 KiB | 0 B | 0 |
-| `SYSRAM0` | 128 KiB | 0 B | 0 |
-| `CORE2_TCMA` | 64 KiB | 64 B | 0.1 |
-| `SHRAM2` | 128 KiB | 5,248 B | 4.0 |
-| `SHRAM0` | 256 KiB | 11,392 B | 4.3 |
-| `SHRAM1` | 256 KiB | 214,144 B | 81.7 |
-| `ASW2_Flash` | 768 KiB | 7,776 B | 1.0 |
-| `ASW0_Flash` | 3,744 KiB | 1,458,280 B | 38.0 |
-| `ASW4_Flash` | 1,024 KiB | 790,240 B | 75.4 |
+| `CORE1_TCMA` | 40 KiB | 0 B | 0 |
+| `CORE3_TCMA` | 40 KiB | 1,024 B | 2.5 |
+| `SHRAM1` | 200 KiB | 10,240 B | 5.0 |
+| `SHRAM0` | 200 KiB | 163,840 B | 80.0 |
+| `ASW3_Flash` | 500 KiB | 10,240 B | 2.0 |
+| `ASW0_Flash` | 2,000 KiB | 245,760 B | 12.0 |
+| `ASW4_Flash` | 1,000 KiB | 614,400 B | 60.0 |
 
-Core 0's fast TCM and system RAM 0 are full, core 2's TCM-A has 64 bytes left, while shared
-RAM 1 is mostly empty. The access-frequency placement list fills the fast memories first
-([note 06](06_memory_layout_inventory_to_linker_file.md)), so "full" TCM is by design — but the
+In this example the fast TCM of core 1 is full, while shared RAM 0 is mostly empty. That is
+no contradiction: the access-frequency placement list fills the fast memories first
+([note 06](06_memory_layout_inventory_to_linker_file.md)), so a full TCM can be intended. But the
 next variable placed there explicitly will not fit.
 
 ```mermaid
@@ -107,9 +105,9 @@ xychart-beta
     title "Free space per flash block, percent"
     x-axis ["ASW0", "ASW1", "ASW2", "ASW3", "ASW4", "ASW5"]
     y-axis "free %" 0 --> 100
-    bar [38.0, 28.3, 1.0, 22.9, 75.4, 37.5]
+    bar [12, 45, 30, 2, 60, 25]
 ```
-*Program flash blocks: `ASW2` is practically full, `ASW4` three quarters free. Own calculation from the `_free` sections and the region sizes.*
+*The same invented example for all program flash blocks: `ASW3` is practically full, more than half of `ASW4` is free. Free % is the `_free` section divided by the region size.*
 
 ##### What makes the files big
 The Image Summary also lists sections that are not loaded: `.comment` (30.8 MB),
@@ -120,18 +118,18 @@ every object record the compiler version and its driver options there. That is w
 (`<project>_linker.hex`, 24.8 MB), which only holds loadable bytes.
 
 #### 3. Worked Example
-**Trace `BswM_Prv_DeferredRuleEvaluation_b` from object to address.**
+**Trace `BswM_Prv_DeferredRuleEvaluation_b` from object to address.** The addresses are invented.
 
 1. **Relocatable map, Module Summary**: search the symbol. The line reads, in own words,
-   "offset `0x18b28`, size `0x24`, input section `.bss.a4..BswM_Prv_DeferredRuleEvaluation_b`
+   "offset `0x1200`, size `0x24`, input section `.bss.a4..BswM_Prv_DeferredRuleEvaluation_b`
    → group `.bss.SWRESET.SHRAM0_NEOAPP_0_Q_1_BSS_DATA.LOCOMO`, from
    `_prj_link_archive.a(bswm_cfg_rl.o)`". So: a 36-byte, 4-byte aligned, zero-initialised
    variable of the BSW mode manager's generated rule file, moved by the access-frequency list
    into the partition `NEOAPP_0_Q_1` in shared RAM 0.
-2. **Final map, symbols sorted numerically**: search the name. Start `0x6001b628`, end
-   `0x6001b64b`, size `0x24`, memory `SHRAM0`, output section
+2. **Final map, symbols sorted numerically**: search the name. Start `0x20010628`, end
+   `0x2001064b`, size `0x24`, memory `SHRAM0`, output section
    `.bss.SHRAM0_NEOAPP_0_Q_1_BSS_DATA_SWRESET`.
-3. **Check**: `0x6001b64b − 0x6001b628 + 1 = 0x24` = 36 bytes. ✓
+3. **Check**: `0x2001064b − 0x20010628 + 1 = 0x24` = 36 bytes. ✓
 4. **Meaning**: cleared on every reset, inside the address range of `NEOAPP_0_Q_1`, in a RAM that is
    not local to one core.
 
