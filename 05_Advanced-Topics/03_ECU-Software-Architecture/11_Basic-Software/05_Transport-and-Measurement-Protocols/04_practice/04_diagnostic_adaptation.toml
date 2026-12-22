@@ -1,0 +1,66 @@
+note = "ecu-bsw-transport-and-measurement-protocols-n-04-diagnostic-adaptation"
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0022"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A request has 6 data bytes and the areas overlap. Why does the adapter copy the last byte first?"
+options = ["The service reads the last byte first", "The target is two bytes above the source", "Dcm sends the response from the end", "The service id must stay at the end"]
+answer = 1
+explanation = "The target lies higher than the source. A copy from the front would overwrite request bytes that are not copied yet."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An older service is busy for three calls and finishes in the fourth. Dcm calls every 5 ms. How many milliseconds after the first call is the response ready?"
+answer = 15
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The calls take place at 0, 5, 10 and 15 ms. The fourth call is at 15 ms."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A request has 180 data bytes and the response has 40 data bytes. How many bytes does the adapter copy in total?"
+answer = 40
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "180 is greater than 150, so the service works in the request area. Only the 40 response bytes are copied after the call."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0025"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Describe the three states of the adapter and what moves it from one to the next."
+model_answer = "In the idle state, the next call is a new request, so the adapter converts the message. It then changes to the active state and passes each further call directly to the service. When the service finishes, the adapter waits for the confirmation. The confirmation moves it back to idle. The start or stop of a protocol also resets it to idle."
+rubric = ["Idle: the message is converted at the first call", "Active: further calls go directly to the service", "Waiting: the service has finished and the response is on its way", "Confirmation or a protocol change leads back to idle"]
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the job of an adapter between Dcm and an older service?"
+back = "It translates the two interfaces, so neither side has to change."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does Dcm do when a handler returns DCM_E_PENDING?"
+back = "It calls the handler again in the next main function call."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "When does a function run that an older service registered for later?"
+back = "After the positive response, or a code 78 that the service asked for, was sent successfully. The adapter then forgets it."
