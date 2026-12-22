@@ -2,7 +2,7 @@
 id: ar-end-to-end-protection-n-03-e2e-transformer
 title: E2E transformer
 kind: concept
-packages: [NeoE2EServices, NeoComServices, NeoComVeh, NeoMo, configuration_output]
+packages: [NeoE2EServices, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_E2ETransformer, section: "4.1, 5, 7.2, 7.5.2, 7.6, 7.6.1, 7.6.2, 7.6.3, 8.3.1, 8.3.2" }
@@ -10,19 +10,13 @@ sources:
     - { release: R19-11, document: SWS_E2ELibrary, section: "12.1, 12.1.1, 12.2, 12.2.1, 12.4" }
     - { release: R4.2.2, document: SWS_E2ELibrary, section: "7.5.1.2" }
   code:
+    - { package: NeoE2EServices, path: "NeoE2EServices/E2EXf" }
+    - { package: NeoE2EServices, path: "NeoE2EServices/neo_E2EProtnWrpr" }
     - { package: configuration_output, path: "_neoout/E2EXf.c" }
     - { package: configuration_output, path: "_neoout/E2EXf_Lcfg.c" }
     - { package: configuration_output, path: "_neoout/E2EXf_Generation_Report.txt" }
     - { package: configuration_output, path: "_neoout/E2EXf_Types.h" }
     - { package: configuration_output, path: "_neoout/neo_E2EWP_P02_Inl.h" }
-    - { package: configuration_output, path: "_neoout/NeoComScl_NetMtrx_TxCallout.c" }
-    - { package: configuration_output, path: "_neoout/Com_PBcfg.c" }
-    - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
-    - { package: configuration_output, path: "_neoout/neocomscl_coor_pdu_cfg.c" }
-    - { package: configuration_output, path: "_neoout/neocomscl_coor_pdu_cfg_cbk.c" }
-    - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_MonPduErr/neocomscl_monpduerr.c" }
-    - { package: NeoComServices, path: "NeoComServices/Com/Com_SendIpdu.c" }
-    - { package: NeoMo, path: "NeoMo/NeoMoXFrm_Tx/neomoxfrm_tx.c" }
 status: draft
 ---
 
@@ -111,54 +105,30 @@ A soft error does **not** stop the data. The component gets the damaged value an
 
 #### 2. In the Reference Package
 
-The transformer module is generated, but it is **empty**. The generation report lists no
-transformation. `_neoout/E2EXf.c` contains only the version, init and de-init functions, and the
-internal init function does nothing. The return code constants exist in `_neoout/E2EXf_Types.h`, but
-the linker map has no symbol of the module.
+`NeoE2EServices/E2EXf` contains the generator of the transformer module. Its templates write these files:
 
-The package uses the **COM callout route** and takes only the configuration, the state objects and
-a few functions from the wrapper module.
-
-| Point | Standard wrapper or callout | This package |
-|---|---|---|
-| What the wrapper does | Calls the E2E library and the RTE | Calls only the library and works on raw bytes |
-| Where received data is checked | Inside the COM callout | In a scheduled function after the callout |
-| How bad data is stopped | The callout returns `FALSE` | The scheduled function does not call `Com_ReceiveSignalGroup` |
-
-##### Receive path
-
-1. COM calls the receive callout. It copies the bytes to a buffer and marks new data in the check state.
-   The decision comes later, in step 4.
-2. The scheduled function in `_neoout/neocomscl_coor_pdu_cfg.c` runs next. If a message arrived or a timeout
-   expired, it calls the profile 2 check (note 02). Otherwise the status is simply "no new data".
-3. It gives the status to the error monitor and reads back the combined result.
-4. Only an error-free result leads to `Com_ReceiveSignalGroup`. Otherwise the signals in COM keep
-   their earlier values.
-5. Good or bad, the result goes to the second monitoring level and to the layer above.
-
-##### Transmit path
-
-`_neoout/NeoComScl_NetMtrx_TxCallout.c` has a callout for each of the eight messages. The COM
-configuration decides when it runs:
-
-| Messages | Who protects the message on the generated route |
+| File in `_neoout` | Content |
 |---|---|
-| Three | The callout, inside COM's send function, before `PduR_ComTransmit` |
-| One | The callout, inside `Com_TriggerTransmit`, when the bus interface fetches the data |
-| Four | A second, independent monitoring level. The callout does not run. |
+| `E2EXf.c`, `E2EXf.h` | Version, init and de-init functions |
+| `E2EXf_Lcfg.c`, `E2EXf_Lcfg.h` | The part that depends on the configuration |
+| `E2EXf_Types.h` | The return code constants |
+| `E2EXf_Prv.h` | Internal declarations |
+| `E2EXf_Generation_Report.txt` | A readable list of the configured transformers |
 
-The last four carry values that the second level must approve:
+The protection wrapper is a separate module, `NeoE2EServices/neo_E2EProtnWrpr`. The standard wrapper calls
+the E2E library and the RTE. The wrapper of this package calls only the library and works on raw bytes.
 
-1. COM skips the callout and passes the message to the PDU Router without protection.
-2. The router gives it to a module in `NeoMo`, which is connected as a complex driver. It copies the message
-   and writes its own monitored values into the copy.
-3. It sets its own counter and computes the CRC with its own code. If a consistency check fails, it
-   makes the CRC wrong, so receivers reject the message.
-4. It sends the copy through the PDU Router to the bus interface. When the bus interface fetches the data
-   later, it gets this copy and not the buffer of COM.
+##### How to find the route of a message
 
-The callouts of these four are a safety net. They protect the message and then make the CRC wrong
-**on purpose**. If the bus interface ever fetched the data from COM directly, every receiver would reject it.
+A module in the source tree does not tell you which route a project uses. Look in this order:
+
+1. **Generation report:** does it list a transformer for the data element?
+2. **Generated code:** is there an `E2EXf_<transformerId>` function for it?
+3. **COM configuration:** does the I-PDU have a callout?
+4. **Linker map:** which of these functions are in the image, and who calls them?
+
+This note makes no statement about which route a particular message takes. The build steps that create these
+files are in [Protected communication in the reference package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/07_Protected-Communication/README.md).
 
 #### 3. Worked Example
 

@@ -14,7 +14,6 @@ sources:
     - { package: configuration_output, path: "_neoout/Crc_Cfg.c" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
     - { package: configuration_output, path: "_neoout/neof_NeoSftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c" }
-    - { package: Mem, path: "Mem/NvM/NvM_Crc.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Lib.c" }
     - { package: Mem, path: "Mem/neo_FeeFs3" }
     - { package: NeoCalSup, path: "NeoCalSup/neo_Dme/neo_Dme_BgChecksum.c" }
@@ -131,9 +130,8 @@ The source shows who could call a routine. The linker map shows who does.
 | CRC-8H2F | The E2E code for profile 2 (note 02) |
 | CRC-32P4, CRC-64 | None. The E2E source uses them for profiles 4 and 44 and for profile 7, but those functions were left out. |
 
-`Mem/NvM/NvM_Crc.c` also has a path for CRC-8, CRC-16 and CRC-32. All its CRC options are off in
-`_neoout/NvM_Cfg.h`, so this code is not compiled in. "In the source", "in the binary" and "in use" are
-three different questions.
+"In the source", "in the binary" and "in use" are three different questions. The last table answers only the
+second one.
 
 #### 3. Worked Example
 

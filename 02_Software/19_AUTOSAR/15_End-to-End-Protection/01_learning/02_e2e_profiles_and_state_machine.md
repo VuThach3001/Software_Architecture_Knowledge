@@ -2,7 +2,7 @@
 id: ar-end-to-end-protection-n-02-e2e-profiles-and-state-machine
 title: E2E profiles and state machine
 kind: concept
-packages: [NeoE2EServices, NeoComVeh, configuration_output]
+packages: [NeoE2EServices, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_E2ELibrary, section: "7.1, 8.2.2.1, 8.2.2.2, 8.2.2.3, 8.2.2.4, 8.2.9.1, 8.2.9.2, 8.2.9.4, 8.3.2.1, 8.3.2.4, 8.3.2.5, 8.3.2.6, 8.3.9.1, 8.3.9.2, 11.2, 11.3" }
@@ -15,8 +15,6 @@ sources:
     - { package: configuration_output, path: "_neoout/E2E_SM.c" }
     - { package: configuration_output, path: "_neoout/neo_E2EWP_P02.c" }
     - { package: configuration_output, path: "_neoout/neo_E2EWP_P07.c" }
-    - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_MonPduErr/neocomscl_monpduerr_e2e.c" }
-    - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_MonPduErr/neocomscl_monpduerr.c" }
 status: draft
 ---
 
@@ -125,22 +123,18 @@ profile 7 is not in the image either.
 
 `_neoout/neo_E2EWP_P02.c` holds 17 configurations: nine received and eight transmitted signal groups.
 
-##### The receiver has its own check
+##### Status codes differ between releases
 
-The receive path does not call `E2E_P02Check`. A function in `NeoComVeh/NeoComScl_MonPduErr` reuses the
-library's CRC and counter helpers and adds rules of its own for the counter. The other differences are:
-
-| Point | Standard (release) | This package |
+| Status | R19-11 | This package |
 |---|---|---|
-| First counter value sent by `E2E_P02Protect` | 1 (R4.2.2) | 0, because it increments after writing |
-| Code for `REPEATED`, `OKSOMELOST`, `WRONGSEQUENCE` | `0x08`, `0x20`, `0x40` (R19-11) | `0x05`, `0x06`, `0x07` |
-| Verdict over several messages | `E2E_SMCheck` | An error monitor of the package, with debouncing |
+| `REPEATED` | `0x08` | `0x05` |
+| `OKSOMELOST` | `0x20` | `0x06` |
+| `WRONGSEQUENCE` | `0x40` | `0x07` |
 
 Because the codes differ, always compare a status with its symbolic name.
 
-`E2E_SMCheck` has no caller. The package's monitor sorts each status into *good*,
-*CRC or initial*, *counter* or *timeout*. For these nine messages it also merges the result of an independent
-second monitoring level.
+This note describes the library only. It makes no statement about how the package checks a message or how it
+reacts to a failed check.
 
 #### 3. Worked Example
 
