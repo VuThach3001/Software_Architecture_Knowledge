@@ -1,0 +1,78 @@
+note = "ecu-asw-application-architecture-n-02-coordinators-and-torque-path"
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0008"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does one torque demand become a lead value and a set value?"
+options = ["The two values are compared to find calculation errors", "One value is for the driver and one is for the gearbox", "One value is for the start and one is for normal driving", "Air reacts slowly and fuel reacts at once"]
+answer = 3
+explanation = "The lead value prepares the slow air. The set value decides the fuel of the next combustion."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented engine: the vehicle asks for 120 Nm at the crankshaft. The losses are 30 Nm, and no limit is active. What is the inner torque?"
+answer = 150
+answer_unit = "Nm"
+abs_tolerance = 0.1
+explanation = "120 + 30 = 150 Nm."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented engine: the lead quantity is 30 mg of fuel, 14.5 mg of air are needed for each milligram and the engine runs with 1.3 times this amount. What is the air set point?"
+answer = 565.5
+answer_unit = "mg"
+abs_tolerance = 0.5
+explanation = "30 × 14.5 × 1.3 = 565.5 mg."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0011"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which package converts torque into a fuel quantity and calculates the actual torque back?"
+options = ["`NeoTME`", "`NeoTCE`", "`NeoEngDem`", "`NeoCoEng`"]
+answer = 0
+explanation = "`NeoTME` holds the model of the engine. `NeoTCE` coordinates torque, `NeoEngDem` holds limits and `NeoCoEng` owns the engine state."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0012"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The steps of the torque path run in different tasks. Explain why, with one reason for the set path and one for the lead path. What is the price?"
+model_answer = """
+The fuel for the next injection must be ready at a certain crank angle, so the set path ends in an engine-synchronous task. Air is slow, so the lead path can run in a task with a fixed period. The price is that values cross tasks, so a reader can get a value that is one cycle old.
+"""
+rubric = ["Set path: engine-synchronous, ready for the next injection", "Lead path: fixed period, because air is slow", "Price: a value can be one cycle old"]
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a coordinator?"
+back = "A component that receives several demands for the same thing and gives out one result. The decision has one place and one owner."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which two packages say *when* and *how*, but not *how much*?"
+back = "`NeoCoEng` owns the engine state and the operating mode. `NeoEngStrt` gives the torque for the start."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0015"
+status = "draft"
+part = 4
+type = "card"
+prompt = "Why does an electric drive need no lead path?"
+back = "The motor reacts at once. The two paths exist only because air is slow. A coordinator is still needed when there are many demands."

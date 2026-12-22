@@ -1,0 +1,67 @@
+note = "ecu-asw-application-architecture-n-04-application-supervisor"
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0024"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does a filter function in an engine-synchronous task need the sample time?"
+options = ["The time between two runs changes with the engine speed", "The task runs on another core than the filter library", "The filter must finish before the next injection starts", "The operating system does not start such tasks regularly"]
+answer = 0
+explanation = "The task runs at certain crank angles. At a higher speed the same angle takes less time."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0025"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented engine: one segment covers 180° and the engine turns at 3,000 revolutions per minute. How long is one segment?"
+answer = 10
+answer_unit = "ms"
+abs_tolerance = 0.05
+explanation = "One revolution takes 60 s / 3,000 = 20 ms. Half of it is 10 ms."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0026"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In which order does a push write its two targets?"
+options = ["Public variable first, then the stack", "Both at the same time in one access", "Stack first, then the public variable", "Stack only, the pop writes the rest"]
+answer = 2
+explanation = "The entry is on the stack before the public variable changes. An interrupting task can then restore the right value."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0027"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A 20 ms task is interrupted by a 10 ms task on the same core. Describe the stack and the public sample time from the start of the first task to its end."
+model_answer = """
+The 20 ms task pushes 20,000 µs, and the public value is 20,000. The 10 ms task interrupts and pushes 10,000, and the public value is 10,000. When it ends, the pop removes this entry and writes 20,000 back. The 20 ms task continues with its own value and removes its entry at the end.
+"""
+rubric = ["Push of 20,000 µs", "Interrupt and push of 10,000 µs", "Pop restores 20,000 µs", "The interrupted task continues with its own value"]
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How can one C name give another sample time on every core?"
+back = "The variable lies in a memory section that exists once in the local memory of each core. The address is the same, but each core reaches its own copy."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0029"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the macros in `NeoHESrv_MacroDef` do?"
+back = "They add a bank ending to a name. One source text can then serve bank 1, bank 2 or a single bank."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0030"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which five packages form the application supervisor?"
+back = "`NeoESC` (timing), `NeoSysVar` (software switches), `NeoHESrv` (helpers for banks), `NeoMo` and `NeoSIA` (safety and security)."

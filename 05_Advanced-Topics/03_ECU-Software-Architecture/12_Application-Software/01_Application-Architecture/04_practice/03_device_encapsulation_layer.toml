@@ -1,0 +1,78 @@
+note = "ecu-asw-application-architecture-n-03-device-encapsulation-layer"
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0016"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which value should a control function read?"
+options = ["The raw value", "The consolidated value", "The estimated value", "The measured value"]
+answer = 1
+explanation = "The consolidated value is the result of the virtual device. The application can rely on its existence."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented sensor: 1.0 V is 90 °C and 2.0 V is 60 °C, with a straight line between them. Which temperature belongs to 1.8 V?"
+answer = 66
+answer_unit = "°C"
+abs_tolerance = 0.1
+explanation = "90 − 0.8 × 30 = 66 °C."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0018"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The last valid value is 70 °C, the model says 85 °C and the ramp is 3 °C per second (invented). How long does the ramp take?"
+answer = 5
+answer_unit = "s"
+abs_tolerance = 0.05
+explanation = "(85 − 70) / 3 = 5 s."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0019"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A receiver gets a temperature with the quality `MODEL`. What does it know?"
+options = ["The sensor was exchanged and needs a new learning run", "The value is measured but was limited to its range", "The value comes from a calculation instead of the sensor", "The value is old because the sensor sends no update"]
+answer = 2
+explanation = "`MODEL` marks an estimated value. The function can use it, but may skip a step that needs a real measurement."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0020"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Compare the sensor layer of the reference package with the sensor and actuator concept of AUTOSAR."
+model_answer = """
+Both use three layers: electrical access, conversion to a physical value and a virtual device. AUTOSAR uses the component type `SensorActuatorSwComponentType` with one port to the ECU abstraction and one to the application. The package uses normal application component types, and most code comes from templates that call the IO services or are called by them.
+"""
+rubric = ["Same three layers", "AUTOSAR has a special component type with two sides", "The package uses application component types", "Template code uses the IO services"]
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What are the tasks of the electrical driver, the device driver and the virtual device?"
+back = "Electrical driver: read volt or duty cycle. Device driver: convert to a physical value with the curve of the sensor. Virtual device: plausibility, substitute value and quality."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0022"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Name the four ways in which a sensor value can behave when a fault appears."
+back = "Ramp to the substitute, step to the substitute, stay at the last valid value, or pass the measured value on. The first three keep the last valid value until the fault is confirmed."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0023"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Feature constant and calibration bit: what is the difference in the sensor code?"
+back = "The feature constant removes code at build time with `#if`. The calibration bit switches existing code on or off without a new build."
