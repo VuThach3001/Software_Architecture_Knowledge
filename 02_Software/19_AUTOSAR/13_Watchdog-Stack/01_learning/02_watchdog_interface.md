@@ -2,25 +2,18 @@
 id: ar-watchdog-stack-n-02-watchdog-interface
 title: Watchdog interface
 kind: concept
-packages: [NeoWdgS, Mcal, NeoIoExtDev, NeoSftyHw, NeoIoSrv, NeoConf, configuration_output]
+packages: [NeoWdgS, Mcal, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_WatchdogInterface, section: "1, 7.1, 7.2.1, 8.2.1, 8.3, 8.3.1, 8.3.2, 8.5" }
-    - { release: R19-11, document: SWS_WatchdogDriver, section: "7.5, 7.7" }
+    - { release: R19-11, document: SWS_WatchdogDriver, section: "7.5, 7.7, 8.3.3" }
     - { release: R19-11, document: SWS_WatchdogManager, section: "1.4, 7.4.2" }
   code:
+    - { package: NeoWdgS, path: "NeoWdgS/WdgIf" }
+    - { package: Mcal, path: "Mcal/Wdg" }
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.h" }
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.c" }
     - { package: configuration_output, path: "_neoout/WdgM_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
-    - { package: NeoWdgS, path: "NeoWdgS/WdgIf" }
-    - { package: NeoWdgS, path: "NeoWdgS/WdgM/WdgM_Prv.c" }
-    - { package: Mcal, path: "Mcal/Wdg" }
-    - { package: NeoIoExtDev, path: "NeoIoExtDev" }
-    - { package: NeoSftyHw, path: "NeoSftyHw" }
-    - { package: NeoIoSrv, path: "NeoIoSrv" }
-    - { package: NeoConf, path: "NeoConf" }
-    - { package: configuration_output, path: "_neoout/EcuM_Cfg_Shutdown.c" }
 status: draft
 ---
 
@@ -30,8 +23,8 @@ status: draft
 
 ### Cue Column
 - What does the watchdog interface decide, and what does it leave to others?
-- What does a trigger condition of 19 ms mean for a driver that runs every 10 ms?
-- Which watchdog of the reference package does WdgM not control?
+- How does a call with a device index find the right driver instance?
+- How many services does a trigger condition of 120 ms allow if the driver runs every 25 ms?
 - What happens to the hardware watchdogs if WdgM itself stops running?
 
 ### Notes Section
@@ -65,7 +58,8 @@ another chip. WdgIf gives all of them the same two functions (1, 8.3):
 
 The first parameter of both is the **device index**. It starts at 0 and selects the driver. A table of function
 pointers is one suggested solution. With a single driver the index is ignored, and a macro can
-replace the whole layer (8.3).
+replace the whole layer (8.3). With several drivers and error detection switched on, a call with an unknown index is
+reported as a development error and reaches no driver (7.2.1).
 
 WdgIf must not add functions of its own, and it does not hide the properties of a driver (7.1). It
 has no cyclic function (8.5).
@@ -83,86 +77,92 @@ This separates two concerns (Wdg 7.7). The driver can service the hardware with 
 WdgM can run in a normal task. The scheme also covers a failure of WdgM itself. If WdgM stops
 running, nobody renews the permission (WdgM 1.4).
 
+The unit changes on the way. WdgM speaks in milliseconds, the driver counts services. The driver does
+the conversion itself (Wdg 8.3.3). Part 3 shows why this step deserves attention.
+
 #### 2. In the Reference Package
+
+This part shows the structure and the files of the interface.
 
 ```mermaid
 flowchart LR
-  M["WdgM"] -->|"index 0 to 5"| I["WdgIf device table"]
-  I --> D["6 internal watchdogs<br/>one per core"]
-  X["Controller monitoring<br/>in NeoSftyHw"] --> E["WdgIf extra functions"]
-  E --> S["Watchdog in the<br/>supervisor chip"]
+  M["WdgM"] -->|"device index"| T["WdgIf device table<br/>two pointers per entry"]
+  T --> D["Wdg driver instances<br/>one per core"]
+  E["WdgIf second structure<br/>pointers to extra functions"] --> X["Driver of the<br/>external watchdog"]
   classDef svc fill:#e6d9ff,color:#302448
   classDef ecu fill:#d9f2d9,color:#193c2c
   classDef mcal fill:#ffd6d6,color:#512321
   class M svc
-  class I,E,S,X ecu
+  class T,E,X ecu
   class D mcal
 ```
-*Two separate paths use WdgIf. WdgM controls only the upper one.*
+*Both parts of WdgIf use the same pattern: a constant structure of function pointers that leads to a driver.*
 
-##### Path 1: six internal watchdogs
+##### Generated instead of fixed
 
-`_neoout/WdgIf_Cfg.c` holds a table with six entries, indexes 0 to 5. Each entry has two function
-pointers, one per function of the table in part 1. They lead to six instances of the driver in
-`Mcal/Wdg`, one for each core.
+The folder `NeoWdgS/WdgIf` holds templates and a small header, but no finished C file. The generator writes the whole
+module, because its content depends on the configured drivers:
 
-| Setting | Value |
+| File in `_neoout` | Kind of data |
 |---|---|
-| Devices triggered by WdgM in mode "Run" | 6 |
-| Watchdog mode | Fast, for all six |
-| Trigger condition | 19 ms |
-| Hardware timeout in fast mode | 30 ms |
-| Driver service period | 10 ms, from a 10 ms infrastructure task on each core |
-| Time allowed after driver initialization | 500 ms |
+| `WdgIf_Cfg.h` | Includes of the configured drivers, feature switches, and a symbolic name for each device index |
+| `WdgIf_Cfg.c` | The device table, the structure for the external watchdog, and the functions that use them |
+| `WdgM_Cfg.c` | The other side: one trigger entry per watchdog, which names its device index |
 
-In the mode "Initial" WdgM triggers no watchdog. The 500 ms bridge the time until the mode "Run".
+##### The device table
 
-Two phases bypass the counter and service the hardware directly: the tasks of a calibration wake-up mode, and
-some steps and waiting loops during shutdown.
+The table is an array of entries. Its index is the device index. Each entry has two function pointers, one per
+function of the table in part 1. They lead to one instance of the driver in `Mcal/Wdg`, and there is one instance per
+core. A call then takes three steps:
 
-An index above 5 is rejected: WdgIf reports a development error and calls no driver, as the
-standard asks (7.2.1).
+1. WdgM reads the symbolic device name from its trigger entry and passes it as the index.
+2. WdgIf takes the entry at this index and calls the pointer.
+3. The function of the driver instance runs. It passes the data of its own instance to code that all
+   instances share.
 
-##### Path 2: the external watchdog
+WdgM contains no driver name. A new driver instance needs new configuration and a new generation run, but no
+change in the code of WdgM.
 
-The external watchdog sits in a supervisor chip `<Device>`, whose driver is in `NeoIoExtDev`. It is a
-query and answer watchdog. The chip asks a question, and the software must send the right answer in
-time. This tests more than a simple service, because the answer has to be computed.
+##### The structure for the external watchdog
 
-The device table has no entry for it. WdgIf has a second structure with 34 function pointers for this
-kind of chip, and 26 of them are filled here. The main user is the controller monitoring in `NeoSftyHw`. It runs in
-a monitoring task on core 0 and sends the answers. Some shutdown loops, for example in `NeoIoSrv`, also serve the chip.
-**WdgM neither triggers nor stops the external watchdog.**
+The ECU also has an external watchdog. Its driver has functions of its own. WdgIf holds them in a second structure of
+function pointers. The pattern is the same: the caller includes only WdgIf, and the generated pointers lead to the driver.
 
-##### Differences from the standard
-
-| Topic | R19-11 | Reference package |
-|---|---|---|
-| Scope of WdgIf | No added functions (7.1) | Many extra functions, for example to service a watchdog during shutdown |
-| Choice of the driver | By device index (8.3) | Standard functions by index. Some extra functions use the number of the running core |
-| External watchdog | A driver with the same functions as an internal one (Wdg 7.5) | Its own set of functions, outside the device table |
+This note makes no statement about the supervision settings of a particular build.
 
 #### 3. Worked Example
 
-How long does the hardware survive after the last useful call of WdgM? The driver first converts
-the trigger condition into a counter. It divides by its own period and drops the remainder:
+> [!NOTE]
+> All values in this example are invented. They are the same as in note 01 and do not come from the reference package.
 
-$$\text{counter} = \lfloor 19 / 10 \rfloor = 1$$
+| Setting | Invented value |
+|---|---|
+| Trigger condition | 120 ms |
+| Service period of the driver | 25 ms |
+| Period of the WdgM main function | 50 ms |
+| Hardware timeout | 80 ms |
 
-One WdgM call therefore pays for **one** service, although 19 ms sounds like almost two. Both run
-every 10 ms, so the counter goes 1, 0, 1, 0 in normal operation.
+How long does the hardware survive after the last useful call of WdgM? Assume a driver that converts the
+trigger condition into a counter. It divides by its own period and drops the remainder:
+
+$$\text{counter} = \lfloor 120 / 25 \rfloor = 4$$
+
+One WdgM call therefore pays for **four** services. They cover 100 ms, not 120 ms. In normal operation the driver runs twice
+between two WdgM calls. The counter goes 4, 3, 2 and is then set to 4 again, so it never reaches 0.
 
 ```mermaid
 sequenceDiagram
   participant M as WdgM
-  participant D as Wdg driver, core 0
-  participant H as Hardware, 30 ms
-  M->>D: 19 ms, counter becomes 1
-  D->>H: service, counter becomes 0
+  participant D as Wdg driver
+  participant H as Hardware, 80 ms
+  M->>D: 120 ms, counter becomes 4
   Note over M: WdgM hangs from here on
+  D->>H: service, counter becomes 3
+  D->>H: service, counter becomes 2
+  D->>H: service, counter becomes 1
+  D->>H: service, counter becomes 0
   D-->>D: counter is 0, no service
-  D-->>D: counter is 0, no service
-  Note over H: 30 ms after the last service the time runs out
+  Note over H: 80 ms after the last service the time runs out
 ```
 *A hanging WdgM. The driver uses up the last permission and then stays silent.*
 
@@ -170,25 +170,33 @@ Now compare two faults. T is the time of the last call that WdgM makes.
 
 | Fault | Call at T | Last service | Hardware runs out |
 |---|---|---|---|
-| WdgM hangs after T | 19 ms, counter 1 | Up to 10 ms **after** T | 30 to 40 ms after T |
-| WdgM reports STOPPED at T | 0 ms, counter 0 | Up to 10 ms **before** T | 20 to 30 ms after T |
+| WdgM hangs after T | 120 ms, counter 4 | 75 to 100 ms **after** T | 155 to 180 ms after T |
+| WdgM reports STOPPED at T | 0 ms, counter 0 | Up to 25 ms **before** T | 55 to 80 ms after T |
 
-The numbers assume that both functions keep their 10 ms period. The same division gives the start value:
-500 / 10 = 50 services after driver initialization. WdgM must take over before they are used up.
+The first service after T comes within 25 ms, and three more follow. This gives the 75 to 100 ms. The
+numbers assume that both functions keep their periods.
 
-It also shows a trap. A trigger condition of 9 ms would give 9 / 10 = 0. The driver would never
-service the hardware, although WdgM reports that all is well.
+**The general lesson about integer division:** only whole periods count.
+
+| Trigger condition | Division | Counter | Effect |
+|---|---|---|---|
+| 125 ms | 125 / 25 = 5 | 5 | 5 ms more than 120 ms buy a whole service |
+| 120 ms | 120 / 25 = 4.8 | 4 | 20 ms of the condition are lost |
+| 20 ms | 20 / 25 = 0.8 | 0 | The driver never services the hardware, although WdgM reports that all is well |
+
+So choose the condition as a multiple of the service period, and check the counter, not the milliseconds.
 
 #### 4. Elsewhere
 
 A small ECU with one internal watchdog needs no table. There, `WdgIf_SetTriggerCondition` can be a
-macro for the driver function. In other projects the external watchdog has a normal watchdog driver, which
-uses SPI. WdgM then controls it with one more device index and one more trigger entry.
+macro for the driver function. For an external watchdog, the standard describes a driver with the same functions as
+an internal one, which reaches its chip over SPI or DIO (Wdg 7.5). Such a driver is simply one more entry in the
+device table.
 
 **Related**
 - [01 · Watchdog manager supervision types](01_watchdog_manager_supervision_types.md)
 - [Memory abstraction interface](../../09_Memory-Stack/01_learning/03_memory_abstraction_interface.md), the same idea of a device index for memory
-- [Shutdown and after-run](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md), where the watchdog gets a long timeout
+- [Shutdown and after-run](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/11_shutdown_and_after_run.md)
 - [Reference package · Safety](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/13_Safety/README.md)
 
 ### Summary Section

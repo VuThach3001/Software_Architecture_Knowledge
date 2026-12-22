@@ -2,25 +2,18 @@
 id: ar-watchdog-stack-n-01-watchdog-manager-supervision-types
 title: Watchdog manager supervision types
 kind: concept
-packages: [NeoWdgS, NeoWdgSApl, Mcal, NeoBswLib, NeoConf, configuration_output]
+packages: [NeoWdgS, NeoWdgSApl, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_WatchdogManager, section: "1.1, 4.1, 7.1.1, 7.1.2, 7.1.3, 7.2.1, 7.2.2.2, 7.2.3, 7.4.2, 8.5.1" }
+    - { release: R19-11, document: SWS_WatchdogManager, section: "1.1, 7.1.1, 7.1.2, 7.1.3, 7.2.1, 7.2.2, 7.2.2.2, 7.2.3, 7.3.1, 7.3.2, 7.3.5, 7.4.2, 8.5.1" }
   code:
+    - { package: NeoWdgS, path: "NeoWdgS/WdgM" }
+    - { package: NeoWdgSApl, path: "NeoWdgSApl" }
     - { package: configuration_output, path: "_neoout/WdgM_Cfg.c" }
     - { package: configuration_output, path: "_neoout/WdgM_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/neo_WdgDeadline_Cfg.c" }
+    - { package: configuration_output, path: "_neoout/WdgM_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_WdgAlv_Report.txt" }
-    - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
-    - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-    - { package: configuration_output, path: "_neoout/neo_Emm_Cfg.c" }
-    - { package: NeoConf, path: "NeoConf/NeoSftyHw/neof_NeoSftyHw_ErrHndlgSrv" }
-    - { package: Mcal, path: "Mcal/Wdg" }
-    - { package: Mcal, path: "Mcal/neo_Emm" }
-    - { package: NeoBswLib, path: "NeoBswLib/neo_Reset" }
-    - { package: NeoWdgS, path: "NeoWdgS/WdgM/WdgM.c" }
-    - { package: NeoWdgS, path: "NeoWdgS/WdgM/WdgM_Prv.c" }
-    - { package: NeoWdgS, path: "NeoWdgS/WdgM/WdgM_Prv.h" }
+    - { package: configuration_output, path: "_neoout/neo_WdgDeadline_Report.txt" }
 status: draft
 ---
 
@@ -31,8 +24,8 @@ status: draft
 ### Cue Column
 - Which question does each of the three supervision types answer?
 - Which supervision type can tolerate a few errors before it expires?
-- How can one checkpoint be both the start and the end of a deadline?
-- What happens to all cores when one supervised task comes too late?
+- Which generated file tells you what is supervised?
+- How long can it take from a blocked function to the hardware timeout?
 
 ### Notes Section
 
@@ -75,109 +68,123 @@ Two terms are needed first (1.1):
 The rows follow 7.1.1, 7.2.1, 7.2.2.2 and 7.2.3. The timeout check matters: without it, an end checkpoint that never
 arrives would never be measured. It is an optional setting (7.2.2.2).
 
+`WdgM_MainFunction` runs once per **supervision cycle**. The standard wants it in a task of its own,
+separate from the supervised code (8.5.1). Otherwise a hanging task could also stop the check.
+
 ##### From one bad result to a reset
 
 1. A bad result changes the local status of the entity. Only alive supervision can be given a
    tolerance. It then goes to FAILED first and can recover. A bad deadline or logical result
    leads to EXPIRED at once (7.1.2).
 2. The main function derives one global status from all local ones. An expired entity leads to EXPIRED for a
-   configurable number of cycles, or directly to STOPPED if that number is 0 (7.1.3).
+   configurable number of cycles, or directly to STOPPED if that number is 0 (7.1.3). This delay
+   leaves time to clean up, for example to store the cause of the error.
 3. STOPPED is final. WdgM sets the trigger condition of the watchdogs to 0, and the hardware
    resets the controller (7.4.2).
 
 #### 2. In the Reference Package
 
-The generated file `_neoout/WdgM_Cfg.c` shows that only one of the three types is used. The numbers are for the mode "Run":
+This part shows the structure and the files.
 
-| Item | Configured |
+```mermaid
+flowchart LR
+  C["Configuration<br/>entities, checkpoints, tasks"] --> G["Generators"]
+  G --> T["WdgM_Cfg.h, WdgM_Cfg.c<br/>names and tables"]
+  G --> F["Checkpoint functions<br/>one per configured task"]
+  O["OS task"] -->|"calls"| F
+  F -->|"WdgM_CheckpointReached"| M["WdgM<br/>fixed code"]
+  T -->|"read by"| M
+  classDef app fill:#cfe8ff,color:#152f43
+  classDef svc fill:#e6d9ff,color:#302448
+  class O app
+  class C,G,T,F,M svc
+```
+*The code of WdgM is the same for every project. The tables and the checkpoint functions are generated.*
+
+##### Two packages
+
+| Package | Content |
 |---|---|
-| Supervised entities | 1, for the basic software |
-| Checkpoints | 8 |
-| Alive supervisions | **0** |
-| Deadline supervisions | **8** |
-| Logical supervisions | **0** (no internal and no external graph) |
-| Tolerated cycles in EXPIRED | 0 |
+| `NeoWdgS` | The standard modules: `WdgM` with fixed code and templates, `WdgIf` with templates (note 02) |
+| `NeoWdgSApl` | Adapters between OS tasks and WdgM: `neo_WdgAlv` for alive supervision and `neo_WdgDeadline` for deadline supervision. A third part passes configuration data on to the other modules |
 
-The eight deadlines cover six cores. They watch operating system tasks, not single software components.
+##### Which generated file holds what
 
-| Checkpoint in | Cores | Maximum time |
-|---|---|---|
-| Background task | 0 to 5, one each | 300 ms |
-| 1 ms task | 1 | 1.9 ms |
-| 10 ms task | 2 | 19 ms |
+| File in `_neoout` | Kind of data |
+|---|---|
+| `WdgM_Cfg.h` | Switches for optional features, the sizes of the tables, and a symbolic name for each entity and checkpoint |
+| `WdgM_Cfg.c` | The tables: entities, supervisions with their limits, the settings of each WdgM mode, and one trigger entry per watchdog |
+| `WdgM_Report.txt` | A summary of the general settings as readable text |
+| `neo_WdgAlv_Report.txt`, `neo_WdgDeadline_Report.txt` | For each adapter, a table that maps a task to its generated function and checkpoint |
 
-##### One checkpoint, used as start and end
+To find out what a build supervises, start with the adapter reports. Then look up the limits in `WdgM_Cfg.c`. A
+limit there is a plain number. Check its unit first: the configuration uses seconds, the table a smaller unit.
 
-In all eight cases the start checkpoint and the end checkpoint are the same, and the minimum is 0.
-Each call closes the last measurement and starts the next one. The deadline therefore limits the
-**time between two runs of the same task**. This does the job that alive supervision usually has, but
-with a time measurement instead of a counter. The WdgM code has a special branch for equal checkpoints. The
-standard only describes that the end checkpoint clears the time stamp (7.2.2.2). An adapter for alive supervision, `neo_WdgAlv`,
-is present, but no task is configured in it.
+##### How a checkpoint function is made
 
-##### Who calls the checkpoints
+1. The configuration of an adapter lists tasks. Each entry refers to one checkpoint of WdgM.
+2. The generator runs through the list and writes one small C function per entry.
+3. The function calls `WdgM_CheckpointReached` with two symbolic names, one for the entity and one for the
+   checkpoint.
+4. The integrator places the function in the matching OS task. The report helps with this step.
 
-The module `neo_WdgDeadline` is generated with one small function per checkpoint. The function in
-the 10 ms task has two extra jobs:
+Nobody types an id by hand. If a new checkpoint moves the numbers, the next generation run updates `WdgM_Cfg.h`.
 
-1. It switches WdgM from the mode "Initial", which has no supervision, to the mode "Run".
-2. On its first active pass it also reports the six background checkpoints. The time measurement
-   then runs even for a background task that never starts.
-
-##### Differences from the standard
-
-| Topic | R19-11 | Reference package |
-|---|---|---|
-| Task of `WdgM_MainFunction` | Separate from all tasks that report checkpoints (8.5.1) | `NeoTask_C2_Q1_10ms` calls the checkpoint function and directly after it the main function |
-| Cores per supervised entity | One (4.1) | One entity collects checkpoints from six cores |
-| `WdgM_Init` | After the OS has started (4.1) | In the driver init list, before the OS starts |
-| Time source for deadlines | An OS counter (7.2.2.2) | The system timer of the microcontroller |
-
-The first row has a consequence, which 8.5.1 gives as the reason for its rule. If this 10 ms task hangs, the
-main function hangs with it. The timeout check then stops for all eight deadlines, and the global status no longer changes.
-The hardware watchdogs still catch the fault: nobody renews their
-trigger condition. Note 02 follows that case.
+This note makes no statement about the supervision settings of a particular build.
 
 #### 3. Worked Example
 
-![A blocked 1 ms task leads to an expired deadline, a stopped global status and a hardware timeout](assets/01_watchdog_manager_supervision_types-missed-deadline.svg)
-*One late task on core 1 stops the service on all six cores. The times belong to the example below.*
+> [!NOTE]
+> All values in this example are invented. They do not come from the reference package.
 
-The 1 ms task on core 1 blocks right after a checkpoint at t = 0. Assume that the main function
-runs at 4 ms, 14 ms and so on, and that the watchdog drivers run at 2 ms, 12 ms and so on.
+![A blocked function leads to an expired deadline, a stopped global status and a hardware timeout](assets/01_watchdog_manager_supervision_types-missed-deadline.svg)
+*One blocked function ends the service of every watchdog that WdgM controls. The times belong to the example below.*
+
+An invented ECU has two cores and one watchdog per core. A function has a start and an end checkpoint.
+
+| Setting | Invented value |
+|---|---|
+| Deadline between the two checkpoints | 5 to 35 ms |
+| Period of the main function | 50 ms |
+| Tolerated cycles in EXPIRED | 1 |
+| Trigger condition | 120 ms |
+| Service period of the drivers | 25 ms |
+| Hardware timeout | 80 ms |
+
+The function reports its start checkpoint at t = 0 and then blocks. The drivers run at 15 ms, 40 ms
+and so on, the main function at 25 ms, 75 ms and so on.
 
 | Time | What happens |
 |---|---|
-| 0 ms | Last checkpoint of the 1 ms task. Its time stamp stays stored. |
-| 2 ms | The drivers service the hardware as usual. |
-| 4 ms | The main function measures 4 ms. The limit is 1.9 ms, so the entity becomes EXPIRED. The tolerance is 0, so the global status becomes STOPPED in the same call. All six trigger conditions are set to 0. |
-| 12 ms | The drivers find a count of 0 and do nothing. |
-| 32 ms | The 30 ms hardware timeouts, last restarted at 2 ms, run out. |
+| 0 ms | The start checkpoint stores its time stamp. |
+| 25 ms | The main function measures 25 ms. This is below 35 ms, so all is well. |
+| 75 ms | It measures 75 ms. The entity and the global status become EXPIRED. The one tolerated cycle begins, and WdgM still renews the trigger conditions. |
+| 115 ms | The drivers service the hardware for the last time. |
+| 125 ms | The tolerance is used up. The global status becomes STOPPED, and both trigger conditions are set to 0. |
+| 140 ms | The drivers find a count of 0 and do nothing. |
+| 195 ms | The hardware timeouts, last restarted at 115 ms, run out: 115 + 80. |
 
-**What happens at 32 ms?** The first timeout does not reset the controller directly:
+**How late can it be?** Add the worst case of each step:
 
-1. The watchdog reports the timeout to the error management hardware of the microcontroller. This hardware
-   raises an error exception on all six cores and signals the fault on the error pins.
-2. The exception handler saves the error flags. On core 0 it calls a configured function, which asks for a
-   full system reset.
-3. The handler stores the reset reason and triggers the reset by software.
+1. The main function runs just before the limit, at 35 ms, and sees no error. The next run finds it
+   at 35 + 50 = 85 ms.
+2. One tolerated cycle follows: 85 + 50 = 135 ms until STOPPED.
+3. The last service can come just before that. The hardware runs out at 135 + 80 = 215 ms at the latest.
 
-If this software does not react, a second timeout remains as a fallback. It is configured to reset
-the controller by hardware. WdgM itself could reset at once or report to Dem, but both options are off here.
+The general rule: **limit + main function period × (1 + tolerated cycles) + hardware timeout**. The sum must be
+shorter than the time in which the fault becomes dangerous.
 
-**How late can the detection be?** Suppose the main function runs just before the limit, at
-1.9 ms. It sees no error yet. The next run comes 10 ms later, at 11.9 ms. So a blocked task is found
-at most about 11.9 ms after its last checkpoint, if the main function keeps its period.
-
-If the task is only late and returns after 3 ms, the checkpoint call itself measures 3 ms and marks
-the entity as expired. The late return does not save the system.
+If the function is only late and reaches its end checkpoint after 48 ms, the checkpoint call itself measures 48 ms and
+records a bad result. The main function at 75 ms then sets the entity to EXPIRED. The late return does
+not save the system.
 
 #### 4. Elsewhere
 
-A project with safety-related control flow would add **logical supervision**: a checkpoint at each
-step and a graph of allowed transitions. It finds skipped steps, which a deadline around one task
-cannot see. For cyclic tasks, **alive supervision** with a tolerance is the common choice when
-single missed cycles are acceptable.
+The standard leaves the mix of supervision types to the project, and one entity can use more than one type.
+WdgM can also react in other ways than with the trigger condition. It can tell software components through an RTE mode
+(7.3.1), report an event to Dem (7.3.2) or reset the microcontroller at once (7.3.5). A small ECU without WdgM
+often services its watchdog from one cyclic task. That finds a complete hang, but not a single
+blocked function.
 
 **Related**
 - [02 · Watchdog interface](02_watchdog_interface.md)

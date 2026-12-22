@@ -15,36 +15,36 @@ id = "ar-watchdog-stack-q-0002"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A supervised task runs every 5 ms and has a maximum deadline of 9 ms. The main function of WdgM runs every 10 ms. The task blocks right after a checkpoint. After how many milliseconds, at the latest, does the main function find the fault?"
-answer = 19
+prompt = "Invented example: a deadline supervision has a maximum of 90 ms. The main function of WdgM runs every 40 ms. The code blocks right after the start checkpoint. After how many milliseconds, at the latest, does the main function find the fault?"
+answer = 130
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "In the worst case a main function run at 9 ms just misses the fault. The next run is 10 ms later: 9 + 10 = 19 ms."
+explanation = "In the worst case a main function run at 90 ms just misses the fault. The next run is 40 ms later: 90 + 40 = 130 ms."
 
 [[item]]
 id = "ar-watchdog-stack-q-0003"
 status = "draft"
-part = 2
+part = 1
 type = "written"
-prompt = "In the reference package the checkpoint function of the 10 ms task and WdgM_MainFunction run in the same task. Explain what the standard asks for, what happens when this task hangs, and why the ECU is still protected."
-model_answer = "R19-11 asks for a main function task that is separate from every task that reports checkpoints. If the 10 ms task hangs here, the main function hangs too, so the timeout check stops for all deadlines, including the one of this task. The protection comes from the trigger condition. WdgM no longer renews it, the drivers use up the last permission, and the hardware watchdogs run out."
-rubric = ["The standard asks for separate tasks", "The hanging task also stops the timeout check of the deadlines", "The trigger condition is no longer renewed", "The hardware watchdogs run out"]
+prompt = "The standard wants WdgM_MainFunction in a task that is separate from the supervised code. Explain why, and explain what still protects an ECU when the main function itself stops running."
+model_answer = "If the main function shares a task with supervised code and this code hangs, the main function no longer runs. Then nobody checks for timeouts, and the global status is not updated. The trigger condition is the protection behind it. It is a permission that runs out. If the main function stops, nobody renews it, the drivers use up the rest, and the hardware watchdogs run out."
+rubric = ["A hanging task would also stop the main function", "Without the main function there is no timeout check", "The trigger condition is no longer renewed", "The hardware watchdogs run out"]
 
 [[item]]
 id = "ar-watchdog-stack-q-0004"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How many alive, deadline and logical supervisions does the reference package configure?"
-back = "0 alive, 8 deadline and 0 logical supervisions, all for one supervised entity."
+prompt = "Which kind of data is in `WdgM_Cfg.h`, and which in `WdgM_Cfg.c`?"
+back = "The header has the feature switches, the table sizes and the symbolic names of entities and checkpoints. The C file has the tables: entities, supervisions with limits, mode settings and trigger entries."
 
 [[item]]
 id = "ar-watchdog-stack-q-0005"
 status = "draft"
 part = 2
 type = "card"
-prompt = "A deadline uses the same checkpoint as start and end. What does it measure?"
-back = "The time between two calls of this checkpoint, so the time between two runs of the task."
+prompt = "How does a generated checkpoint function reach WdgM, and who calls the function?"
+back = "It calls `WdgM_CheckpointReached` with the symbolic names of one entity and one checkpoint. The integrator places the function in the matching OS task."
 
 [[item]]
 id = "ar-watchdog-stack-q-0006"
@@ -59,7 +59,7 @@ id = "ar-watchdog-stack-q-0007"
 status = "draft"
 part = 3
 type = "mcq"
-prompt = "In the reference package the 1 ms task is late once: 3 ms between two checkpoints. Then it runs normally again. What is the result?"
-options = ["Nothing, because the task has recovered", "The local status is FAILED for one cycle", "Only the watchdog of core 1 is stopped", "The global status is STOPPED for good"]
+prompt = "In the invented example, the function reaches its end checkpoint once after 48 ms. The maximum is 35 ms. Then it runs normally again. What is the final result?"
+options = ["Nothing, because the function has recovered", "The local status is FAILED for one cycle", "Only the watchdog of one core is stopped", "The global status is STOPPED for good"]
 answer = 3
-explanation = "3 ms is above the limit of 1.9 ms, so the entity expires. The tolerance is 0, so the global status becomes STOPPED, which is final. It affects all six watchdogs."
+explanation = "48 ms is above the limit, so the entity expires. The global status is EXPIRED for the one tolerated cycle and then STOPPED, which is final. It affects every watchdog that WdgM controls."

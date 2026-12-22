@@ -15,36 +15,36 @@ id = "ar-watchdog-stack-q-0009"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A watchdog driver services its hardware every 10 ms. WdgM sets a trigger condition of 45 ms once and then hangs. How many more times does the driver service the hardware? Use the division of the reference package."
-answer = 4
+prompt = "Invented example: a watchdog driver services its hardware every 40 ms. WdgM sets a trigger condition of 230 ms once and then hangs. How many more times does the driver service the hardware, if it divides the condition by its period and drops the remainder?"
+answer = 5
 answer_unit = "services"
 abs_tolerance = 0
-explanation = "45 / 10 = 4.5, and the driver drops the remainder. The counter starts at 4 and allows four services."
+explanation = "230 / 40 = 5.75, and the driver drops the remainder. The counter starts at 5 and allows five services."
 
 [[item]]
 id = "ar-watchdog-stack-q-0010"
 status = "draft"
 part = 3
 type = "written"
-prompt = "Compare two faults in the reference package: WdgM hangs after a normal call, and WdgM reports STOPPED. In which case does the hardware run out earlier, and why?"
-model_answer = "It runs out earlier with STOPPED. WdgM then sets the condition to 0, so the last service was up to 10 ms before this call, and the 30 ms end 20 to 30 ms after it. When WdgM hangs after a normal call, the counter is still 1. The driver services the hardware once more, up to 10 ms after the call, so the time runs out after 30 to 40 ms."
-rubric = ["STOPPED runs out earlier", "STOPPED sets the counter to 0 at once", "A hanging WdgM leaves one service", "Gives 20 to 30 ms and 30 to 40 ms"]
+prompt = "Compare two faults in the invented example: WdgM hangs after a normal call, and WdgM reports STOPPED. In which case does the hardware run out earlier, and why?"
+model_answer = "It runs out earlier with STOPPED. WdgM then sets the condition to 0, so the last service was up to 25 ms before this call, and the 80 ms end 55 to 80 ms after it. When WdgM hangs after a normal call, the counter is still 4. The driver services the hardware four more times. The last service comes 75 to 100 ms after the call, so the time runs out after 155 to 180 ms."
+rubric = ["STOPPED runs out earlier", "STOPPED sets the counter to 0 at once", "A hanging WdgM leaves four services", "Gives 55 to 80 ms and 155 to 180 ms"]
 
 [[item]]
 id = "ar-watchdog-stack-q-0011"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which watchdogs does WdgM trigger in the reference package?"
-back = "Six internal watchdogs, one per core, with the device indexes 0 to 5."
+prompt = "What does one entry of the WdgIf device table hold?"
+back = "Two function pointers of one driver instance: one to set the mode and one to set the trigger condition. The position in the table is the device index."
 
 [[item]]
 id = "ar-watchdog-stack-q-0012"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How is the external watchdog of the reference package served?"
-back = "As a query and answer watchdog. The controller monitoring in NeoSftyHw sends the answers through extra WdgIf functions. It has no entry in the device table, so WdgM does not control it."
+prompt = "Why does the generated WdgIf file contain a second structure of function pointers?"
+back = "The external watchdog has functions of its own that do not fit the two standard ones. The structure uses the same pattern: the caller sees only WdgIf, and the generated pointers lead to the driver."
 
 [[item]]
 id = "ar-watchdog-stack-q-0013"
@@ -59,5 +59,5 @@ id = "ar-watchdog-stack-q-0014"
 status = "draft"
 part = 3
 type = "card"
-prompt = "Why is a trigger condition of 9 ms dangerous for a driver with a 10 ms period?"
-back = "The driver divides 9 by 10 and drops the remainder. The counter is 0, so the hardware is never serviced."
+prompt = "Why is a trigger condition of 20 ms dangerous for a driver that divides by its 25 ms period?"
+back = "The driver divides 20 by 25 and drops the remainder. The counter is 0, so the hardware is never serviced."
