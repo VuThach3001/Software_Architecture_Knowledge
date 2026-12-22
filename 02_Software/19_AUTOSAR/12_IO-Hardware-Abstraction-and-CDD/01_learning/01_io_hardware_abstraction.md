@@ -132,9 +132,8 @@ Three more files, in `NeoIoExtDev`, contain the call too, but no device is confi
 - The service finds the driver through a table with three entries. Two are variants of the microcontroller
   ADC. The third is an empty device for signals that are not fitted: it always answers 0 V and "OK". The table
   could also hold an external chip, but none is configured for analog signals.
-- All 64 files read through a small compatibility layer, `neo_IoSigIfAdapt`. It ignores the error code of
-  the service. After an error the caller receives 0, which looks like a real 0 V. Each reader needs
-  its own check, such as the range check in part 3.
+- All 64 files read through a small compatibility layer, `neo_IoSigIfAdapt`. It returns
+  only the value. The reader should therefore judge the value itself, for example with the range check in part 3.
 
 #### 3. Worked Example
 
