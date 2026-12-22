@@ -1,0 +1,68 @@
+note = "ecu-bsw-safety-n-08-shut-off-paths"
+
+[[item]]
+id = "ecu-bsw-safety-q-0051"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is a positive test needed beside the negative tests?"
+options = ["It is faster than a negative test", "It shows which path is broken", "It warms up the output stage", "It detects an always-off output"]
+answer = 3
+explanation = "Negative tests expect 'off'. A broken wire also gives 'off', so only the positive test shows it."
+
+[[item]]
+id = "ecu-bsw-safety-q-0052"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which module leads the shut-off path test?"
+options = ["`…ShtOffPahCen`", "`…ShtOffPahPwrStg`", "`…ShtOffPahDiag`", "`…ShtOffPahCfgGenr`"]
+answer = 0
+explanation = "The central part is the state machine. The other parts command outputs, report or generate the table."
+
+[[item]]
+id = "ecu-bsw-safety-q-0053"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Invented test: one positive case, and one negative case for each of 2 paths, with 4 outputs read back in every case. How many readings are needed?"
+answer = 12
+answer_unit = "readings"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-bsw-safety-q-0054"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does a negative test take away only one permission at a time?"
+model_answer = """
+The output is off as soon as one permission is missing. If both were taken away together, a healthy path would switch the
+output off and hide the fault of the broken path. With one permission at a time the feedback shows whether this single path
+works, and a failed case names the broken path.
+"""
+rubric = ["Each path alone must switch off", "A healthy path hides a broken one", "A failed case names the path"]
+
+[[item]]
+id = "ecu-bsw-safety-q-0055"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is a shut-off path?"
+back = "A way to switch an output off without the software that normally controls it."
+
+[[item]]
+id = "ecu-bsw-safety-q-0056"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why are there two central source files for the shut-off path test?"
+back = "An ECU can contain more than one microcontroller. One file is for the main controller, one for a dependent controller."
+
+[[item]]
+id = "ecu-bsw-safety-q-0057"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why can a safety concept put a bus transceiver behind a shut-off path?"
+back = "A message is an output too: another ECU acts on it. An untrusted controller should not move other actuators over the bus."

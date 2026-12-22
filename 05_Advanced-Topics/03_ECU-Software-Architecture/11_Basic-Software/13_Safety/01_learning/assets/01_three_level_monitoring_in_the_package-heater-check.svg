@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title description">
+  <title id="title">One heater value, three levels</title>
+  <desc id="description">An invented heater example with invented numbers. Step 1: level 1 should compute 1,200 watts from a 60 percent demand, but a software fault makes it 1,900 watts. Step 2: level 2 reads the demand on its own path as 61 percent and computes 1,370 watts as the permissible power. Step 3: level 2 compares; 1,900 is more than 1,370, so the value is not plausible. Step 4: level 3 checks that the controller really ran the level 2 steps in the right order. A highlight moves through the four steps and repeats.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 25px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .line { stroke: #a9becd; stroke-width: 3; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 10s linear infinite }
+      .second { animation-delay: -7.5s }
+      .third { animation-delay: -5s }
+      .fourth { animation-delay: -2.5s }
+    }
+  </style>
+  <rect width="1000" height="470" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="48" font-size="28" font-weight="750">One heater value, three levels</text>
+  <text class="small" x="966" y="46" text-anchor="end" style="fill:#436079">ALL NUMBERS INVENTED</text>
+
+  <g transform="translate(32 84)">
+    <rect class="step" width="214" height="276" rx="16"/>
+    <rect class="active" width="214" height="276" rx="16"/>
+    <rect x="17" y="17" width="180" height="34" rx="9" fill="#cfe8ff"/>
+    <text class="small" x="107" y="40" text-anchor="middle">LEVEL 1</text>
+    <text class="phase" x="17" y="84">1. Compute</text>
+    <text class="body" x="17" y="114">Demand 60 %</text>
+    <text class="body" x="17" y="138">Correct: 1,200 W</text>
+    <text class="key" x="17" y="184">1,900 W</text>
+    <text class="body" x="17" y="220">A software fault</text>
+    <text class="body" x="17" y="243">makes it too high.</text>
+  </g>
+
+  <g transform="translate(272 84)">
+    <rect class="step" width="214" height="276" rx="16"/>
+    <rect class="active second" width="214" height="276" rx="16"/>
+    <rect x="17" y="17" width="180" height="34" rx="9" fill="#fff3b0"/>
+    <text class="small" x="107" y="40" text-anchor="middle">LEVEL 2</text>
+    <text class="phase" x="17" y="84">2. Compute again</text>
+    <text class="body" x="17" y="114">Own reading 61 %</text>
+    <text class="body" x="17" y="138">1,220 W + 150 W</text>
+    <text class="key" x="17" y="184">1,370 W</text>
+    <text class="body" x="17" y="220">Own inputs, own code:</text>
+    <text class="body" x="17" y="243">the permissible power.</text>
+  </g>
+
+  <g transform="translate(512 84)">
+    <rect class="step" width="214" height="276" rx="16"/>
+    <rect class="active third" width="214" height="276" rx="16"/>
+    <rect x="17" y="17" width="180" height="34" rx="9" fill="#fff3b0"/>
+    <text class="small" x="107" y="40" text-anchor="middle">LEVEL 2</text>
+    <text class="phase" x="17" y="84">3. Compare</text>
+    <text class="body" x="17" y="114">Actual against</text>
+    <text class="body" x="17" y="138">permissible</text>
+    <text class="key" x="17" y="184">1,900 &gt; 1,370</text>
+    <text class="body" x="17" y="220">Not plausible:</text>
+    <text class="body" x="17" y="243">ask for a reaction.</text>
+  </g>
+
+  <g transform="translate(752 84)">
+    <rect class="step" width="214" height="276" rx="16"/>
+    <rect class="active fourth" width="214" height="276" rx="16"/>
+    <rect x="17" y="17" width="180" height="34" rx="9" fill="#d9f2d9"/>
+    <text class="small" x="107" y="40" text-anchor="middle">LEVEL 3</text>
+    <text class="phase" x="17" y="84">4. Check the checker</text>
+    <text class="body" x="17" y="114">Did step 2 and 3</text>
+    <text class="body" x="17" y="138">run, in this order?</text>
+    <text class="key" x="17" y="184">2 → 3</text>
+    <text class="body" x="17" y="220">Only then can the</text>
+    <text class="body" x="17" y="243">comparison be trusted.</text>
+  </g>
+
+  <path class="line" d="M139 390H859"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="139" cy="390" r="6"/><circle cx="379" cy="390" r="6"/>
+    <circle cx="619" cy="390" r="6"/><circle cx="859" cy="390" r="6"/>
+  </g>
+  <circle class="dot" cx="139" cy="390" r="9"/>
+  <circle class="dot second" cx="379" cy="390" r="9"/>
+  <circle class="dot third" cx="619" cy="390" r="9"/>
+  <circle class="dot fourth" cx="859" cy="390" r="9"/>
+  <text x="500" y="440" class="body" text-anchor="middle">Level 1 does the job. Level 2 judges the result. Level 3 judges the controller that runs level 2.</text>
+</svg>

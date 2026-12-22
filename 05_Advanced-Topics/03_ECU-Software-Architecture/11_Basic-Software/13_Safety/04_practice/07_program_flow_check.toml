@@ -1,0 +1,68 @@
+note = "ecu-bsw-safety-n-07-program-flow-check"
+
+[[item]]
+id = "ecu-bsw-safety-q-0044"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which error can a simple step counter not find?"
+options = ["A skipped step", "Two swapped steps", "A repeated step", "A missing last step"]
+answer = 1
+explanation = "The number of steps stays the same when two of them change places. A signature that depends on the order finds it."
+
+[[item]]
+id = "ecu-bsw-safety-q-0045"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What is the right order of the stages in the reference package?"
+options = ["Partition, task, controller", "Controller, partition, task", "Task, partition, controller", "Task, controller, partition"]
+answer = 2
+explanation = "ProgFlowChk works per task, ProgFlowPartn per partition, ProgFlowCen for the whole controller."
+
+[[item]]
+id = "ecu-bsw-safety-q-0046"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "Toy signature: new = (old × 3 + id) mod 256, start value 1. What is the result for the identifiers 5, 9, 2 in this order?"
+answer = 101
+answer_unit = "(signature value)"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-bsw-safety-q-0047"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why should an integrator not call a monitoring process by hand from another place?"
+model_answer = """
+The process leaves program-flow marks. The expected flow is computed at build time from the task and process
+configuration, so the build does not know the extra call. The signature at run time no longer fits. The right way is to add
+the process to the configuration and generate the dispatcher and the expected flow again.
+"""
+rubric = ["The process leaves marks", "Expected flow comes from the build", "An extra call is unknown to the build", "Change the configuration and generate again"]
+
+[[item]]
+id = "ecu-bsw-safety-q-0048"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why does a process mark its start and its end?"
+back = "A process that starts but never reaches its end then leaves an incomplete signature."
+
+[[item]]
+id = "ecu-bsw-safety-q-0049"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is the limit of a program-flow check inside the controller?"
+back = "It cannot judge a controller that stands still. That needs a watchdog with its own clock."
+
+[[item]]
+id = "ecu-bsw-safety-q-0050"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does a checkpoint graph tell you that a signature does not?"
+back = "Which step was wrong. A signature only says that something in the sequence was wrong."
