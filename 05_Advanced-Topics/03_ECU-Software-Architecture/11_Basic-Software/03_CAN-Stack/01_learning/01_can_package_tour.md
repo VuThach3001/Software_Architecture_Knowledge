@@ -119,8 +119,8 @@ Follow one received frame. The id 0x321 is invented. The payload is 8 bytes.
 Steps 5 and 6 are split because all PDUs that Com receives from bus A are configured as **deferred**. For
 an immediate PDU, Com would unpack the signals inside the interrupt.
 
-PduR has 107 rows for frames from CAN: 93 go to Com, 6 to its gateway, 4 to SecOC, 3 to IpduM and 1 to
-a measurement module. Every one of these calls starts in interrupt context.
+PduR has 107 rows for frames from CAN: 93 go to Com, 6 to its gateway and 8 to
+other modules. Every one of these calls starts in interrupt context.
 
 **How old is the signal?** A frame with an 11-bit id and 8 bytes has 111 bits, counting the gap
 after it and no stuff bits. At 500 kbit/s that is 222 µs on the wire. The interrupt follows. The unpacking waits for the
