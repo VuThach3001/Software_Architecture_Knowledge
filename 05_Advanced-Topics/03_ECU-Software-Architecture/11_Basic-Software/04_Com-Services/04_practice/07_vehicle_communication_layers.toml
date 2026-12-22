@@ -1,0 +1,68 @@
+note = "ecu-bsw-com-services-n-07-vehicle-communication-layers"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0044"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "How are the conversion functions of the signal layer divided?"
+options = ["One function per signal", "One function per network", "One function per task", "One function per PDU"]
+answer = 3
+explanation = "There are 135 receive and 33 send conversions, one per PDU, each in its own generated file."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0045"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The signal mapping gives a factor of 0.5 and an offset of -40. The raw value is 200. What does the conversion write?"
+answer = 60
+answer_unit = "units"
+abs_tolerance = 0
+explanation = "200 x 0.5 - 40 = 60."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0046"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The transfer counter has 4 bits. After how many receptions does it show the same number again?"
+answer = 16
+answer_unit = "receptions"
+abs_tolerance = 0
+explanation = "4 bits give 2^4 = 16 values. The reader compares only for equal or different."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0047"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the copy step do if the transfer counter has moved during the copy?"
+options = ["It copies the whole PDU once more", "It takes a lock and waits for core 2", "It drops the PDU and keeps the old one", "It asks Com for the transmission again"]
+answer = 0
+explanation = "The step reads the counter before and after the copy and repeats at most once."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0048"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The FlexRay clock is lost. How does the coordinator keep communication processing alive, and what does it do when the clock returns?"
+model_answer = "A 1 ms process on core 1 notices that the timer interrupts are missing. After a waiting time it starts the same three job tasks every 5 ms, so the main functions keep running. When the clock is back, the interrupts start the jobs again, and the coordinator sets Com's period counters so that sending fits the bus cycles."
+rubric = ["Missing interrupts are detected", "Jobs are started every 5 ms by software", "Main functions go on", "Period counters are aligned afterwards"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0049"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between the signal layer and the interface layer?"
+back = "The signal layer copies and converts each signal. The interface layer switches PDUs on and off and adapts values for the application."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0050"
+status = "draft"
+part = 3
+type = "card"
+prompt = "An application value looks wrong. Which two variables do you compare in the conversion function, and what follows?"
+back = "The raw variable and the application variable. If the raw value is right and the result is not, check factor and offset in the signal mapping."

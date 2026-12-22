@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One received signal, from the bus to its reader</title>
+  <desc id="description">Four steps in order. First, a job task on core 2 copies the received PDU into the Com PDU buffer. Second, the Com receive main function in the same task unpacks it into the signal buffer. Third, the 5 millisecond task on core 5 copies the raw value and converts it to the application value. Fourth, a 10 millisecond task on core 2 takes its own copy at its start and reads that copy. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One received signal, from the bus to its reader</text>
+
+  <path d="M32 85H472 M500 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="196" height="26" fill="#f3f7fa"/>
+  <rect x="498" y="70" width="176" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="186" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">CORE 2 · JOB TASK</text>
+  <text class="small" x="500" y="90">CORE 5 · 5 MS</text>
+  <text class="small" x="754" y="90">CORE 2 · 10 MS</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Receive</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <path d="M31 95H67 M58 86L67 95L58 104"/>
+      <rect x="80" y="76" width="90" height="38" rx="5" fill="#fff"/>
+      <path d="M98 76V114 M116 76V114 M134 76V114 M152 76V114"/>
+      <path d="M118 78H132V112H118Z" fill="#77a696" stroke="none"/>
+    </g>
+    <text class="key" x="17" y="177">PDU buffer</text>
+    <text class="body" x="17" y="210">Com copies bytes</text>
+    <text class="body" x="17" y="233">and sets a flag.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Unpack</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <rect x="30" y="76" width="60" height="38" rx="5" fill="#fff"/>
+      <path d="M50 76V114 M70 76V114"/>
+      <path d="M52 78H68V112H52Z" fill="#a98be0" stroke="none"/>
+      <path d="M98 95H122 M113 86L122 95L113 104"/>
+      <rect x="132" y="80" width="42" height="30" rx="5" fill="#a98be0"/>
+    </g>
+    <text class="key" x="17" y="177">Signal buffer</text>
+    <text class="body" x="17" y="210">Com main function</text>
+    <text class="body" x="17" y="233">extracts the bits.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Convert</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#fff3b0"/>
+    <g class="icon">
+      <rect x="30" y="80" width="42" height="30" rx="5" fill="#fff"/>
+      <path d="M80 95H94 M112 95H126"/>
+      <circle cx="103" cy="95" r="9" fill="#e6c94f"/>
+      <rect x="132" y="80" width="42" height="30" rx="5" fill="#8bbbe7"/>
+    </g>
+    <text class="key" x="17" y="177">Raw → value</text>
+    <text class="body" x="17" y="210">Vehicle layer scales</text>
+    <text class="body" x="17" y="233">the raw number.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Read</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <rect x="34" y="80" width="42" height="30" rx="5" fill="#8bbbe7"/>
+      <path d="M86 95H122 M113 86L122 95L113 104"/>
+      <rect x="132" y="80" width="42" height="30" rx="5" fill="#fff"/>
+      <path d="M143 95L150 102L163 87" stroke="#00796b" stroke-width="4"/>
+    </g>
+    <text class="key" x="17" y="177">Own copy</text>
+    <text class="body" x="17" y="210">Taken at task start,</text>
+    <text class="body" x="17" y="233">stable until the end.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Two core changes, three tasks. Every arrow is a copy, so every arrow is a place to look for an old value.</text>
+</svg>

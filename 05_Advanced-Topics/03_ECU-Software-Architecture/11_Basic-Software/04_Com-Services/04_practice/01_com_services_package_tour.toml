@@ -1,0 +1,66 @@
+note = "ecu-bsw-com-services-n-01-com-services-package-tour"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which route carries almost all received Com signals to the application in the reference package?"
+options = ["The RTE, through Rte_Read", "The generated vehicle layer", "LdCom, through callbacks", "The mode manager's rules"]
+answer = 1
+explanation = "The vehicle layer reads 1,144 signals by name. The RTE file contains one Com_ReceiveSignal call."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0002"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The vehicle layer reads 1,068 single signals and 76 group signals. The configuration has 1,387 receive signals. How many are not read by name in the vehicle layer?"
+answer = 243
+answer_unit = "signals"
+abs_tolerance = 0
+explanation = "1,387 - (1,068 + 76) = 243. Four of them have a read call elsewhere, one of these in the RTE."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A value waits at most 5 ms for the converting task and at most 10 ms for the reading task. The tasks are independent. What is the largest total waiting time, without run time?"
+answer = 15
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Both waits can be at their maximum in the same transfer: 5 + 10 = 15 ms."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0004"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A 10 ms function reads an old value, but the Com signal buffer already holds the new one. Where do you look next, and in which order?"
+model_answer = "Compare the raw value, the global message and the reader's own copy, in this order. An old raw value points to the copy step in the 5 ms task. An old global with a new raw value points to the conversion or to the send step at the end of that task. An old reader's copy with a new global means that the reading task has not started again since the update."
+rubric = ["Raw value first", "Then the global message", "Then the reader's own copy", "Each stage is linked to its task"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which package holds Com, PduR, IpduM, LdCom, Nm and ComM?"
+back = "NeoComServices. NeoComVeh holds the vehicle layer, and NeoComCo holds the network demand and the network-management adapters."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0006"
+status = "draft"
+part = 3
+type = "card"
+prompt = "What does the ending `__C8_2` on a message copy mean?"
+back = "The copy belongs to the task with priority 8 on core 2. That task fills it at its start and reads it until its end."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0007"
+status = "draft"
+part = 4
+type = "card"
+prompt = "How do you find out quickly whether a project moves its signals through the RTE?"
+back = "Count the Com_ReceiveSignal and Com_SendSignal calls in the generated Rte.c, then compare with the same calls in other generated files."

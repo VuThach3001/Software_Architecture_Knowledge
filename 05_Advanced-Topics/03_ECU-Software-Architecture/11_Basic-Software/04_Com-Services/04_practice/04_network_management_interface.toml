@@ -1,0 +1,65 @@
+note = "ecu-bsw-com-services-n-04-network-management-interface"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0023"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does no task call `Nm_MainFunction` in the reference package?"
+options = ["ComM calls it from its own task", "The coordinator is switched off", "CanNm calls it in the interrupt", "The RTE maps it to an event"]
+answer = 1
+explanation = "The body exists only with the coordinator. The bus modules run their own timers."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0024"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Nm has one function table per bus type with 16 entries, and two bus types are configured. How many entries does it hold in total?"
+answer = 32
+answer_unit = "entries"
+abs_tolerance = 0
+explanation = "2 x 16 = 32. Services that a bus module does not offer point to a dummy that returns E_NOT_OK."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0025"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the generated user callback do when the FlexRay network leaves bus sleep?"
+options = ["It starts the CAN controller", "It resets the timer of FrNm", "It sends the wake-up frame", "It sets a communication demand"]
+answer = 3
+explanation = "The passive start becomes a demand, as if an application had asked for the bus."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0026"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A bus should sleep but stays awake. How does the Nm state tell you whether this ECU or another node is the cause?"
+model_answer = "Read the state with Nm_GetState. In normal operation this ECU still requests the network, so look at its own demands. In ready sleep this ECU has released the network, and another node keeps it awake."
+rubric = ["Read the Nm state", "Normal operation points to this ECU", "Ready sleep points to another node"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0027"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the main job of the Nm module?"
+back = "It takes network requests from ComM and passes them to the network-management module of the right bus type. Events go back the same way."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does user data via Com mean?"
+back = "The free bytes of the network-management message are a normal Com PDU. Com packs the signals, and the bus module gets the bytes through PduR."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0029"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Which two messages reach ComM when another node starts the FlexRay bus?"
+back = "A user request from the demand logic, which is a wish, and ComM_Nm_NetworkMode, which reports the fact that the network runs."

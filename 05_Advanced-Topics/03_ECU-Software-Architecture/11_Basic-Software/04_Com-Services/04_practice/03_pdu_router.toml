@@ -1,0 +1,76 @@
+note = "ecu-bsw-com-services-n-03-pdu-router"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What does PduR use to choose the next module for a PDU?"
+options = ["The PDU id", "The signal value", "The CAN identifier", "The task priority"]
+answer = 0
+explanation = "The id selects a table row. PduR does not look at the data."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0016"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The gateway list has 52 destinations. 23 go to Com, 10 to frame-watching drivers, 2 to the complex router, 1 to the coordinator and 1 to IpduM. How many put a PDU on another bus?"
+answer = 15
+answer_unit = "destinations"
+abs_tolerance = 0
+explanation = "52 - (23 + 10 + 2 + 1 + 1) = 15: ten from FlexRay to CAN and five from CAN to FlexRay."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0017"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why do the CAN-to-FlexRay routes need a buffer in PduR?"
+options = ["CAN frames are longer than FlexRay slots", "PduR must change the byte order first", "Com needs the PDU a second time later", "FrIf fetches the bytes later than the request"]
+answer = 3
+explanation = "FlexRay sends in fixed slots. By then the CAN receive buffer may hold other data."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0018"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "PDU A reaches the route buffer at 0 ms and B at 10 ms. FrIf fetches at 15 ms. The buffer stores no new PDU while it is in progress. How old is the data that leaves?"
+answer = 15
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "B is not stored, so A leaves. 15 - 0 = 15 ms. A buffer that keeps the newest PDU would send B with an age of 5 ms."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0019"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A PDU should be routed from CAN to FlexRay, but it does not appear there. Com receives it. Which checks do you make in the PduR configuration and at run time?"
+model_answer = "Find the source row and check that it calls the gateway function. Follow the list index to the destinations and check that FrIf is one of them. Check the routing path group: if one is assigned, find out whether it is enabled. At run time, check the state of the route buffer and whether FrIf fetches the bytes."
+rubric = ["Source row uses the gateway", "Destination list contains FrIf", "Routing path group is enabled", "Buffer state and fetch by FrIf"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a routing path group?"
+back = "A set of routes that can be switched on and off together. Here only diagnostic code switches them, and the gateway routes belong to no group."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0021"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the job of the complex router above PduR?"
+back = "It serves routes that need more than forwarding, such as another cycle time or bits taken from several PDUs."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0022"
+status = "draft"
+part = 4
+type = "card"
+prompt = "Which three questions describe any PDU gateway?"
+back = "Does it copy or queue? What happens when the buffer is full? Who may switch the route off?"
