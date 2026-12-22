@@ -1,24 +1,25 @@
 note = "ecu-startup-and-shutdown-n-05-reset-reasons"
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0033"
+id = "ecu-startup-and-shutdown-q-0107"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "A reset id has the value `0x3002`. Which group does it belong to?"
-options = ["Hardware resets", "Traps", "Boot-stage resets", "Application software resets"]
+prompt = "Boot stage and application use one common numbering for all resets. What is the benefit?"
+options = ["The boot stage no longer needs its own reset status registers", "A reset raised in the boot stage can be reported by the application", "The application can prevent resets that the boot stage requests", "The hardware can store the reset id in its own status registers"]
 answer = 1
-explanation = "Offsets: hardware 0x0000, boot stage 0x1000, traps 0x3000, application soft resets 0x5000, application software resets 0x6000."
+explanation = "Both sides use the same lists, so one service of the application can report every reset, whoever raised it."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0034"
+id = "ecu-startup-and-shutdown-q-0108"
 type = "mcq"
-status = "reviewed"
-part = 2
-prompt = "What happens when `neo_Reset` detects a reset loop?"
-options = ["The ECU opens the main relay and switches off", "The loop is only logged and start-up continues", "The software stays in the customer bootloader", "RAM initialisation is skipped on the next start"]
+status = "draft"
+part = 1
+prompt = "Who decides in AUTOSAR what counts as a reset loop?"
+options = ["The MCU driver, from the raw reset value", "The Watchdog Manager, from its global status", "The integrator, in the callout `EcuM_LoopDetection`", "The OS, from the number of `StartOS` calls"]
 answer = 2
-explanation = "The configuration switches to the boot-stage table and the ECU stays in the bootloader, where it can still be reprogrammed."
+explanation = "The EcuM only calls the callout on every start-up when loop detection is configured. The content is integration code."
+source = { spec = "R19-11:SWS_ECUStateManager", section = "8.6.2.5" }
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0035"
@@ -32,44 +33,44 @@ explanation = "SWS_ECUStateManager 7.3.2 and 7.6.6: the reset reason is mapped v
 source = { spec = "R19-11:SWS_ECUStateManager", section = "7.6.6" }
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0036"
+id = "ecu-startup-and-shutdown-q-0109"
 type = "numeric"
-status = "reviewed"
-part = 2
-prompt = "How many reset ids does the application software reset group (offset 0x6000) configure in this build?"
-answer = 141
-answer_unit = "ids"
+status = "draft"
+part = 3
+prompt = "Invented example: resets happen at 0, 7, 12, 14 and 16 s. How many of them lie in the 10 s window that ends at the last reset?"
+answer = 4
+answer_unit = "resets"
 abs_tolerance = 0
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0037"
+id = "ecu-startup-and-shutdown-q-0110"
 type = "written"
-status = "reviewed"
-part = 2
-prompt = "Why does a software reset store its id together with the bitwise complement, and what happens if they do not match?"
+status = "draft"
+part = 3
+prompt = "Why should a reset reason that is kept in RAM be stored twice, and why is the second copy inverted?"
 model_answer = """
-The id lives in RAM that must survive the reset. Storing the complement lets the next start check that the value was
-written on purpose and not damaged or left over: id XOR complement must give all ones. If they do not match, the reset
-cannot be trusted as a planned software reset, so neo_Reset treats it like a trap (or destructive reset) and clears
-more RAM.
+The reason must survive the reset, so it is kept in RAM. This RAM may hold random data after a power-on, may have been
+cleared, or may contain an old value. With a second copy the next start can check that the value was written completely
+and on purpose. The second copy is inverted because two equal copies can also appear by accident: in a cleared RAM both
+would be zero and look like a valid id. With an inverted copy, id XOR complement must give all ones.
 """
-rubric = ["Id is kept in reset-surviving RAM", "Complement check detects corrupt or stale data", "Mismatch is treated like a trap or destructive reset", "Consequence: more RAM is cleared"]
+rubric = ["RAM content after a reset cannot be trusted blindly", "Second copy makes the value checkable", "Equal copies can appear by accident, for example in cleared RAM", "XOR of id and complement gives all ones"]
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0038"
+id = "ecu-startup-and-shutdown-q-0111"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Loop condition fields in `neo_Reset`"
-back = "A minimum cycle time and the maximum number of software resets allowed within it (e.g. 8 within 6,000,000 µs, that is 6 s). Per-id special condition first, then the default."
+prompt = "Strict or generous limit for reset loops: what is the trade-off?"
+back = "A strict limit reacts quickly but may hit a driver who turns the key several times. A generous limit avoids that, but a real loop runs longer."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0039"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Services of `neo_Reset` for applications"
-back = "`neo_ResetRequest(id, userValue)`, `neo_Reset_GetResetReason`, `neo_Reset_GetResetClassification`, `neo_Reset_GetResetCounter`, `neo_Reset_SoftResetDetected`, `neo_Reset_isSystemRecoveryRst`."
+back = "`neo_ResetRequest(id, userValue)`, `neo_Reset_GetResetReason`, `neo_Reset_GetResetClassification`, `neo_Reset_GetResetCounter`, `neo_Reset_SoftResetDetected`."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0040"

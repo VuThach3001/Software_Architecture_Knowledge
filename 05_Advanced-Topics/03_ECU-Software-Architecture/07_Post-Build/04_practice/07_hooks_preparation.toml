@@ -11,30 +11,31 @@ answer = 0
 explanation = "Internal bypass runs the prototype in the original ECU; external bypass moves it to a rapid-prototyping unit (SWS_RTE 4.9)."
 
 [[item]]
-id = "ecu-post-build-q-0051"
+id = "ecu-post-build-q-0087"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How does the final A2L differ from `_no_ehooks.a2l` in the reference package?"
-options = ["One more IF_DATA block for the hook tools, same objects", "Fewer characteristics after hook filtering", "New addresses for every hookable variable", "One FUNCTION group per hookable process"]
-answer = 0
-explanation = "Object counts are equal; the hooks preparation adds one ECU-internals IF_DATA block for the hook tools (95.0 MB vs 91.8 MB)."
+prompt = "Why is the hooks preparation the last action of the `exectarget` stage?"
+options = ["It must run after the write-back of the results", "It writes the checksums that the hex merge reads", "It needs the extended A2L and the merged hex", "It compiles the prototype with the application"]
+answer = 2
+explanation = "The step reads the A2L after the extension and the hex after the merge. Only the write-back of the results follows it."
 
 [[item]]
-id = "ecu-post-build-q-0052"
+id = "ecu-post-build-q-0088"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 3
-prompt = "31,584 of 46,504 ECU processes are available for hooking. What share is that, in percent?"
-answer = 67.9
+prompt = "Invented numbers: 8 KiB of flash are free for hooks. A prototype needs 3 hooks of 48 bytes each and 5,000 bytes of code and constants. What share of the free flash does it use, in percent?"
+answer = 62.8
 answer_unit = "%"
 tolerance = 0.01
+explanation = "3 x 48 + 5,000 = 5,144 bytes. 5,144 / 8,192 = 62.8 %."
 
 [[item]]
 id = "ecu-post-build-q-0053"
 type = "numeric"
-status = "reviewed"
-part = 2
+status = "draft"
+part = 3
 prompt = "The hooks preparation takes 346 s of 588 s of post-link actions. What share is that, in percent?"
 answer = 59
 answer_unit = "%"
@@ -43,43 +44,43 @@ tolerance = 0.02
 [[item]]
 id = "ecu-post-build-q-0054"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 1
 prompt = "Why must a build prepare the software for binary hook insertion, and what does the preparation provide?"
 model_answer = """
-A binary hook tool changes the finished image without a rebuild: it redirects writes to chosen variables and adds
-its own code and data. It therefore needs facts only the build knows: which variables and processes may be hooked
-(A2L, ELF and DWARF), free RAM and flash for hook code and data, the OS schedule and rasters, memory protection
-ranges and the addresses to patch after a hook build. The preparation collects these into a project for the hook
-tool and an extended A2L.
+A hook tool changes the finished image without a new build: it redirects write accesses to chosen variables and adds
+its own code and data. It cannot invent free memory or guess what is safe to change. It needs facts that only the build
+knows: variables with address and type (A2L, ELF with debug information), processes with their rasters (OS
+configuration), free flash and RAM, and places in the schedule for new calls. The preparation collects these facts
+into a project for the hook tool and an extended A2L.
 """
 rubric = [
-  "Hooks added to the finished binary",
-  "Hookable variables and processes from A2L, ELF, DWARF",
+  "Hooks added to the finished binary, no new build",
+  "Variables and processes from A2L, ELF and OS configuration",
   "Free memory for hook code and data",
-  "OS schedule and post-build patch information",
+  "Places in the schedule for new calls",
 ]
 
 [[item]]
-id = "ecu-post-build-q-0055"
+id = "ecu-post-build-q-0089"
 type = "card"
-status = "reviewed"
-part = 2
-prompt = "Switches of the hooks preparation"
-back = "`ENABLE_EHOOKS_PROCESSING`, `ENABLE_FINAL_EHOOKS_A2L`, `EHOOKS_BYPASS_MODE` (service-based flavour), `ENABLE_CLEANED_HEX_FOR_EHOOKS = n`; rules in `NeoTOOLCONF/NeoMake/ehooks_preperations.ini`."
+status = "draft"
+part = 1
+prompt = "What does the RTE do on rapid-prototyping preparation level 1, and why?"
+back = "It writes a value to a global buffer and reads it back (SWS_RTE 4.9.4.2). This creates one clear write access that a hook tool can patch in the finished image (4.9.4.3)."
 
 [[item]]
-id = "ecu-post-build-q-0056"
+id = "ecu-post-build-q-0090"
 type = "card"
-status = "reviewed"
-part = 2
-prompt = "Why do ECU processes drop out of hooking?"
-back = "Size 0 (removed), task cycle not a whole number of ms (ignored), not patchable (no dispatch point). Partial limits: more than ten arguments (no on-target bypass), not void-void (no post dispatch)."
+status = "draft"
+part = 3
+prompt = "A variable is written at three places, but only two of them get a hook. What happens?"
+back = "At the third place the original value comes through. The variable then jumps between the value of the prototype and the original value. A hook tool must find every write access in the machine code."
 
 [[item]]
-id = "ecu-post-build-q-0057"
+id = "ecu-post-build-q-0091"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Supported bypass kinds of the prepared software"
-back = "Internal bypass; external bypass over the ETK only; service-based bypass. Hook-based XCP bypass is not configured (hook table symbol missing)."
+prompt = "Final A2L and A2L without hook data: what is the same, what differs?"
+back = "Both describe the same measurements and calibration parameters. The final A2L has an additional block that only hook tools read. The other file stays available for tools that cannot handle this block."

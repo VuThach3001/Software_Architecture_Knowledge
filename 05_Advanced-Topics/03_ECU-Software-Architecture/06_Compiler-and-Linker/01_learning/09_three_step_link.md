@@ -29,7 +29,7 @@ status: reviewed
 - What exactly does the middle step change, and where do its instructions come from?
 - Why are thousands of variable references redirected to `…__C<n>_<m>` copies?
 - How does the absolute link get by with a single input file?
-- Which warnings does each step print, and which ones deserve attention?
+- What can the logs of the link steps tell you, and where do you check the copies themselves?
 
 ### Notes Section
 
@@ -124,14 +124,15 @@ describes `gvared` as replacing, per function, references to an original symbol 
 references to an alias, read from a control file; `-efull` copies that file into
 `.VarEd_Info`.
 
-The log has two kinds of warning: 110 "function not found" (instructions for functions that
-do not exist in this variant) and about 3,190 "no references to variable … found in function"
-(a listed reader that does not actually read that variable after optimisation). Both mean the
-instruction file is more general than this build.
+One instruction file serves more than one software variant. So the log also names
+instructions that found nothing to change, for example because a function is not part of this
+variant or because the compiler has optimised a read away.
 
-> [!WARNING]
-> A reader that *should* use a copy but is missing from the instruction file produces no
-> warning at all: it simply reads the live variable. The warnings only report the opposite case.
+> [!NOTE]
+> The editor does what its instruction file says. Whether a reader works on a copy is
+> therefore decided earlier, when the data stage generates this file. Check it there: the
+> coherency report lists the groups, and the cross reference in the map file shows which
+> function uses which symbol.
 
 ##### Step 3: absolute link
 `build.link.linker.absolute` links a **single** input, `reloc_vared.elf`, with
@@ -139,10 +140,10 @@ instruction file is more general than this build.
 map options, and writes `_bin/neobuild/<project>.elf` (122 MB with DWARF) and the map
 ([note 10](10_reading_the_map_file.md)). The build asks to remove `-delete` and `-data_delete`
 (unused-code and unused-data removal); they are not on the command line, so the tool only
-warns that it could not remove them. Four warnings "bad argument types for function" come from
-the cross-module checks of [note 02](02_compiler_flags_explained.md): the definition and a
-call disagree on the return type (`void` versus `int`, both ways round) or on one argument
-type — real findings worth a ticket.
+warns that it could not remove them. This is also the step where the linker can compare the
+modules with each other. With the cross-module checks of
+[note 02](02_compiler_flags_explained.md) it reports a function whose definition and call do
+not have the same types. A compiler that sees one file at a time cannot find this.
 
 Then `build.link.hexgen` writes the hex file twice and compares it
 ([note 01](01_compiler_suite_and_target_options.md)); everything after that belongs to

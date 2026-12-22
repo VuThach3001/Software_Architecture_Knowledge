@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoDSMApl" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
     - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn" }
-    - { package: configuration_output, path: "_neoout/dsm_auto_cal_del_characteristics.txt" }
+    - { package: configuration_output, path: "_neoout" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake" }
     - { package: logs, path: "_neolog/neofw/project.log" }
 status: reviewed
@@ -62,7 +62,7 @@ flowchart LR
     SE --> OSV[("OS values in _neofwd")]
     DSM --> DG["diagnostic generators<br/>phase 1"]
     DG --> ADX[("_neoout/*_auto.adx<br/>label → symbol")]
-    DG --> DEL[("_neoout/dsm_auto_cal_del_characteristics.txt")]
+    DG --> DEL[("generated label list<br/>in _neoout")]
     ADX --> A2L["asap2 stage"]
     DEL --> A2L
 ```
@@ -106,13 +106,13 @@ individual monitors.
 - **DSM and NEOSPEC items.** The diagnostic generators of phase 1 read them; `_neolog/bsw/ConfProcessLog.txt`
   shows the largest inputs are under `NeoConf/NeoDSMApl` (fault-inhibition data, thousands of log
   lines each). They write C code, **15 label-to-symbol files** `_neoout/*.adx` (for example
-  `dfc_auto.adx` with 4,197 entries; see [note 08](08_address_and_value_exchange_files.md)) and
+  `neodfc_auto.adx` with 4,197 entries; see [note 08](08_address_and_value_exchange_files.md)) and
   a list of labels to remove from the delivered A2L.
 
 ##### Labels in and out of the A2L
 The `asap2` stage builds two A2L files from the same data: an internal one and the delivered
 one ([note 05](05_a2l.md)). Three plain-text **deletion lists** decide the difference:
-`_neoout/dsm_auto_cal_del_characteristics.txt` (4,722 labels, generated) and two project lists in
+a generated list in `_neoout` (4,722 labels) and two project lists in
 `NeoTOOLCONF/NeoMake` (6 characteristics, 20 measurements, written by hand). Together they are
 exactly the 4,728 characteristics and 20 measurements that only the internal A2L has.
 

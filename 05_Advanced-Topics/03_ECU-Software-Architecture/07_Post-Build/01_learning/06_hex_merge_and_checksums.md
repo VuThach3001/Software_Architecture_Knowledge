@@ -2,17 +2,14 @@
 id: ecu-post-build-n-06-hex-merge-and-checksums
 title: Hex merge and checksums
 kind: flow
-packages: [NeoBootCtrl, NeoCB, NeoSecuMgr, NeoTOOLCONF, configuration_output, generated_intermediates, binaries, logs]
+packages: [NeoTOOLCONF, generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_CRCLibrary, section: "7.2.3, 8.3.3" }
     - { release: R19-11, document: TR_Methodology, section: "3.6.1.27" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/hexmod" }
-    - { package: configuration_output, path: "_neoout" }
-    - { package: NeoCB, path: "NeoCB/NEOCBGEN" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/swbuild_config.xml" }
-    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools" }
     - { package: binaries, path: "_bin/neobuild" }
     - { package: logs, path: "_neolog/neobuild/module/hexmod" }
 status: reviewed
@@ -25,9 +22,9 @@ status: reviewed
 ### Cue Column
 - Which pieces besides the application make up the final flash image?
 - Why are gaps filled, and with what kind of value?
-- What is an info block chain, and what does each link record?
-- Which bytes of the linker hex does the merge change, and how many?
-- What is the "cleaned" hex, and how does it differ from the final hex?
+- What is a chain of linked blocks, and what does each link record?
+- Which kinds of bytes does the merge write, and which must it leave alone?
+- How do you find out what a post-build step really changed?
 - Who re-computes the block checksums after a calibration change?
 
 ### Notes Section
@@ -38,26 +35,26 @@ status: reviewed
 flowchart LR
     APP["Application hex<br/>(linker output)"] --> M["Merge<br/>copy ranges, fill gaps"]
     BOOT["Boot pieces"] --> M
-    HSM["HSM firmware"] --> M
-    OTH["Other blocks"] --> M
-    M --> IB["Per block: header and trailer<br/>length, links, compatibility"]
+    OTH["Other separately<br/>built pieces"] --> M
+    M --> IB["Per block: descriptive fields<br/>length, links, compatibility"]
     IB --> CS["Per block: checksum<br/>over the filled range"]
     CS --> FIN[("Flashable image")]
 ```
 *A flash image is assembled from several independently built pieces; each logical block then gets its descriptive fields and a checksum over its exact range.*
 
 The linker produces the application, but the flash of an ECU holds more: boot code,
-boot configuration, the firmware of a hardware security module (HSM), and blocks built
-elsewhere. A **merge** step copies each piece into the image at its address range and
-fills the gaps with a defined value, so that every byte of a block is known and a
-checksum over the block is reproducible (an erased flash cell reads as a fixed value,
-and a gap filled with anything else would make the checksum depend on the flasher).
+boot configuration, firmware for other cores of the chip, and blocks built elsewhere. A
+**merge** step copies each piece into the image at its address range and fills the gaps with
+a defined value. Then every byte of a block is known, and a checksum over the block is
+reproducible. The fill value should be the value of an erased flash cell. Then it makes no
+difference whether the flash tool programs a gap or skips it.
 
 The flash is divided into **logical blocks** that can be programmed and validated on
 their own. Each block carries fields that the boot software reads: where it starts,
 which block follows, which other block it is compatible with, and a **checksum** over its
-content. At start-up or after reprogramming, the boot software re-computes the checksum
-and only jumps into a block that is complete and consistent. A CRC is the usual choice:
+content. With these fields the boot software can find out whether a block is complete and
+fits the others. When it does this and how it reacts is a design decision of each project
+([Startup and Shutdown](../../08_Startup-and-Shutdown/README.md)). A CRC is the usual choice:
 AUTOSAR's CRC library specifies, for example, the 32-bit CRC of IEEE 802.3
 (SWS_CRCLibrary 7.2.3) and its API (8.3.3). A checksum protects against incomplete or
 corrupted programming, not against deliberate change; that is the job of a signature
@@ -67,15 +64,15 @@ corrupted programming, not against deliberate change; that is the job of a signa
 
 ```mermaid
 flowchart LR
-    SRC["&lt;project&gt;_src.hex<br/>copy of the linker hex, 10.3 MB data"] --> MERGE
-    CBH["common-base block hex<br/>NeoCB/NEOCBGEN, 252 KiB"] --> MERGE
-    HSMH["HSM firmware hex<br/>_neoout, 256 KiB"] --> MERGE
-    BC["7 boot-control pieces<br/>_neoout/neo_NeoBootCtrl_*.hex, 64 KiB"] --> MERGE
-    MERGE["exectarget.hexmod, 9.7 s<br/>28 copy ranges, gap fill,<br/>14 linked blocks, checksums set"] --> TMP[("_tmp.hex")]
-    TMP --> FINAL[("_bin/neobuild/&lt;project&gt;.hex<br/>16.5 MB data")]
-    MERGE --> CLEAN[("filegroup/results/<br/>&lt;project&gt;_cleaned_chksum.hex")]
+    SRC["&lt;project&gt;_src.hex<br/>copy of the linker hex"] --> MERGE
+    OTH["separately built<br/>hex pieces"] --> MERGE
+    ADX["address table<br/>(note 02)"] --> MERGE
+    TPL["XML configuration<br/>written from templates"] --> MERGE
+    MERGE["exectarget.hexmod, 9.7 s<br/>copy ranges, fill gaps,<br/>link blocks, set checksums"] --> TMP[("_tmp.hex")]
+    TMP --> FINAL[("_bin/neobuild/&lt;project&gt;.hex")]
+    MERGE --> CLEAN[("second variant in<br/>filegroup/results")]
 ```
-*Ten input hex files, one merge, two outputs: the final image and a cleaned variant.*
+*Several input hex files, one merge, two outputs: the final image and a second variant.*
 
 ##### The action
 `exectarget.hexmod` runs after the calibration check and takes 9.7 seconds. The build
@@ -88,58 +85,57 @@ the final ADX ([note 02](02_address_calculation.md)) and the core configuration 
 The log is `_neolog/neobuild/module/hexmod/hexmod_merge.log`.
 
 ##### Inputs
-`all_hex_files.lst` lists nine hex files; with the project hex that makes ten, all in
-Intel HEX, little-endian, later inputs allowed to overwrite earlier ones:
+The linker hex comes first ([note 01](01_hex_generation_and_cross_check.md)). The build copies it
+to `<project>_src.hex`, so the original stays untouched. A list file, `all_hex_files.lst`, names
+the other hex files. They come from packages that build or deliver their part on their own,
+for example the boot control and the common base. All files are Intel HEX.
 
-| Input | From | Data |
-|---|---|---|
-| `<project>_src.hex` | the linker hex ([note 01](01_hex_generation_and_cross_check.md)) | 10.3 MB in 19 ranges |
-| common-base block | `NeoCB/NEOCBGEN` | 252 KiB |
-| HSM firmware `ecy_hsm.hex` | `_neoout`, written by the `Ecy_HSM` part of `NeoSecuMgr` (its build-action manifest declares the hex) | 256 KiB, in the HSM's own address range |
-| `neo_NeoBootCtrl_HwBase`, `_BootMgr`, `_Cfg`, `_Secu`, `_SysChip`, `_Tsw`, `_Epilogue` | `_neoout`, generated by `NeoBootCtrl` | 31.7, 3.5, 1.3, 10.6, 1.6, 15.4 and 1.3 KB |
+The input configuration names the address ranges to copy and the value that fills the gaps
+inside them. Two properties of a merge deserve attention:
+- **Order.** Every merge tool needs a rule for two pieces that overlap: stop with an error, or let
+  one of them win. With the second kind of rule the order of the inputs decides the result.
+- **Ranges.** A piece outside the copied ranges does not reach the image. After a change of the
+  memory layout, the ranges must change too.
 
-The input configuration copies **28 address ranges** and fills every gap inside them with
-a fixed fill byte. The output is written with 32-byte records (layout option `0x20`).
+##### Linked blocks and checksums
+The info block configuration describes the logical blocks as a chain. Each entry names the
+start of a block and the start of the next one. The last entry has no successor. Other
+entries record which blocks fit together. When all fields are written, a checksum function
+stores one value per block. The positions and sizes of these fields are project data and are
+left out here.
 
-##### Info blocks and checksums
-The info block configuration links **14 blocks** into a chain: each entry names a block's
-start and the start of the next one; the first link starts in the boot block and also
-names the address of the boot epilogue, the last link points to 0 (end). A checksum
-function "set" writes each block's checksum, and 11 **compatibility** entries record for
-each block which other block it depends on. The algorithm of the block checksum is not
-visible in the configuration (to verify; the boot epilogue's own check value is a CRC-32).
+The order of the work matters: copy, fill, write the descriptive fields, then compute the
+checksum. A checksum that is computed too early does not cover the final bytes.
 
-Comparing the linker hex with the final hex shows exactly what was written into the
-application: **573 bytes in 70 short runs**. Per block, three fields in the block header
-(22, 4 and 16 bytes, a few hundred bytes after the block start) and two 8-byte fields in
-a 480-byte trailer at the block end. Everything else of the application is unchanged;
-the other 6.2 MB of the final image are boot pieces, HSM firmware, the common-base block
-and gap fill.
+##### What the merge changes in the application
+The merge writes only into fields that are reserved for it. Code, constants and calibration
+data of the application stay as the linker wrote them. The image grows because of the other
+pieces and the filled gaps:
 
 | | Linker hex | Final hex |
 |---|---|---|
 | File | 24.8 MB | 39.7 MB |
-| Data | 10.3 MB in 19 ranges | 16.5 MB in 7 filled regions + 64 bytes |
+| Data | 10.3 MB in many separate ranges | 16.5 MB in a few filled regions |
 | Data records | 322,334 | 516,098 |
 
-##### The cleaned variant
-The same call writes `_bin/neobuild/filegroup/results/<project>_cleaned_chksum.hex`. It equals
-the final hex except for one 16 KiB block whose content is blanked (15,458 bytes differ,
-including that block's re-computed header and trailer fields); the removed content is
-kept apart as `_neogen/neobuild/module/hexmod/<project>_cleaned_otp.hex`. The name suggests data
-that is programmed once and must not be overwritten by a normal reflash (to verify). A
-helper script in `NeoTOOLCONF/ToolConfig/NeoSwVerTools` can produce a cleaned hex by hand,
-filling the HSM range with the erased value instead (not run in this build).
+A hex file is about 2.4 times as large as its data, because each byte needs two
+characters and each line carries its address and a checksum.
+
+##### The second variant
+The same call writes a second hex file into `_bin/neobuild/filegroup/results`. It is a cleaned
+copy of the final image: a part that is not needed for every use is blanked, and the
+descriptive fields are computed again. The lesson is general: a variant made after the merge
+is a new image. It needs its own checksums, and it must never be confused with the final hex.
 
 > [!TIP]
 > To see what a post-build step changed, compare *content*, not files: load both hex
 > files into address-to-byte maps and list the differing runs. A few dozen lines of
-> Python gave every byte count in this note.
+> Python are enough.
 
 #### 3. Worked Example
-**A block checksum, reproducibly.** A self-made 4 KiB block at 0x0001_0000 holds 3,000
-bytes of code; the rest is a gap. Filled with 0xFF, its CRC-32 (IEEE 802.3, the
-parameters of SWS_CRCLibrary 7.2.3.1) is well defined:
+**A block checksum, reproducibly.** All values are invented. A block has 8 bytes. The code
+fills four of them, `DE AD BE EF`; the rest is a gap. The checksum is a CRC-32 with the
+parameters of SWS_CRCLibrary 7.2.3.1:
 
 ```python
 import zlib
@@ -148,24 +144,37 @@ def block_crc(mem, start, length, fill=0xFF):
     return zlib.crc32(data) & 0xFFFFFFFF
 ```
 
-If a flasher left the gap as 0x00 instead, the same code would give a different CRC and
-the boot check would fail. That is why the merge fills gaps, and why a calibration tool
-that writes a new value must re-compute the checksum: the A2L of this project carries
-two system constants that name a hex post-treatment module for exactly that
-([note 04](04_a2l_extension.md)).
+| Gap filled with | Bytes under the checksum | CRC-32 |
+|---|---|---|
+| 0xFF | `DE AD BE EF FF FF FF FF` | 0x04360B01 |
+| 0x00 | `DE AD BE EF 00 00 00 00` | 0xDA8D2BE2 |
+
+The code is the same, the checksum is not. If the build assumes 0xFF and a flash tool writes
+0x00 into the gap, the stored and the computed value differ although nothing is broken. That
+is why the merge fills the gaps itself.
+
+**A chain of three blocks.** Block A starts at 0x0001_0000, B at 0x0002_0000 and C at
+0x0004_0000. The links are A → B, B → C, C → end, and
+the checksum of a block covers its link. Software that knows only the start of A
+finds all three. Now C moves to 0x0005_0000. The link inside B changes, so the checksum of B
+changes too, although no line of code in B is different. A tool that updates only C leaves a
+wrong checksum in B.
+
+The same holds for calibration: a tool that writes a new value must compute the checksum of
+this block again ([note 05](05_calibration_data_patching.md)).
 
 #### 4. Elsewhere
 
 | Task | Reference package | Open alternatives |
 |---|---|---|
 | Merge, fill, crop | hex tool with XML configuration | `srec_cat a.hex -intel b.hex -intel -fill 0xFF 0x0 0x40000 -o out.hex -intel` |
-| Checksum into the image | info block "set" | `srec_cat … -crc32-l-e <addr>`; `objcopy --gap-fill`; IAR `ielftool --checksum` |
-| Linked block descriptors | info block chain | MCUboot image header and trailer; own linker-placed structs filled by a script |
+| Checksum into the image | checksum function of the hex tool | `srec_cat … -crc32-l-e <addr>`; `objcopy --gap-fill`; IAR `ielftool --checksum` |
+| Linked block descriptors | info block configuration | MCUboot image header and trailer; own linker-placed structs filled by a script |
 | Commercial | | Vector HexView (merge, fill, checksum, signature hooks) |
 
 **Related**
 - [Hex generation and cross-check](01_hex_generation_and_cross_check.md) · [Signature](08_signature.md) · [Final deliverables](09_final_deliverables.md)
-- [Startup and Shutdown](../../08_Startup-and-Shutdown/README.md) (who checks the blocks) · [Infrastructure packages](../../18_Package-Atlas/12_Infrastructure/README.md) (`NeoBootCtrl`, `NeoCB`, `NeoSecuMgr`)
+- [Startup and Shutdown](../../08_Startup-and-Shutdown/README.md) (what happens before the application runs) · [Infrastructure packages](../../18_Package-Atlas/12_Infrastructure/README.md) (`NeoBootCtrl`, `NeoCB`)
 - General: [Secure boot and firmware update](../../../../02_Software/15_Embedded-Security/03_Secure-Boot-and-Firmware-Update/README.md)
 
 ### Summary Section

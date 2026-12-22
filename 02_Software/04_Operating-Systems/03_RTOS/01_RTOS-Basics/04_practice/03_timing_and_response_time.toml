@@ -92,9 +92,9 @@ prompt = "Release jitter versus response jitter"
 back = "Release jitter: activations do not arrive exactly one period apart (timer granularity, activation by another task or ISR). Response jitter: completion times vary from job to job (varying preemption, varying execution paths)."
 
 [[item]]
-id = "rtos-basics-q-0028"
+id = "rtos-basics-q-0029"
 type = "card"
 status = "draft"
 part = 2
-prompt = "How does the reference package watch task timing, given scalability class 3?"
-back = "No kernel timing protection. At each task end, neo_OsMeasmt_TaskRespTime_Mon computes stopwatch minus activation time (Os_GetTaskActivationTime), after the RTE copies; it keeps current and maximum values. Core load is computed per core, its Dem threshold check is off."
+prompt = "How does the reference package measure the response time of a task and the load of a core?"
+back = "Response time: at the task end, neo_OsMeasmt_TaskRespTime_Mon computes stopwatch minus activation time (Os_GetTaskActivationTime), after the RTE copies. Core load: per core, from the time the core spends idle in the measuring window."

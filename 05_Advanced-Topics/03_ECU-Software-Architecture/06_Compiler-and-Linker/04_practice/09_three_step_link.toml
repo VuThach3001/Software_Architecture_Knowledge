@@ -41,23 +41,22 @@ answer_unit = "s"
 abs_tolerance = 0.2
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0069"
+id = "ecu-compiler-and-linker-q-0082"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The reference editor prints about 3,190 \"no references to variable found in function\" warnings and none for a reader that is missing from its instruction file. What does this mean for someone checking data consistency?"
+prompt = "You want to know whether a function reads a shared variable directly or through its message copy. Where do you look, and why not in the C source?"
 model_answer = """
-The warnings only show over-specification: the instruction file lists a reader that, after optimisation or in this
-variant, does not read the variable, so nothing is rewritten. They are noise for consistency. The dangerous case — a
-function that reads a shared variable but is not listed — is silent: it keeps reading the live variable while other
-readers use copies. Consistency must therefore be checked from the generator side (coherency report, copy
-configuration) or by searching the map's cross reference for direct uses, not from the warning count.
+The C source shows only the original variable name. The build changes the reference later, in the merged object, so the
+source is the same for both cases. The instruction file of the data stage says which function gets which copy, and the
+coherency report lists the groups that belong together. The final result is visible in the map file: its cross reference
+shows which function uses the original symbol and which one uses a copy with the ending `__C<n>_<m>`.
 """
 rubric = [
-  "Warnings report listed readers without references",
-  "Missing readers produce no warning",
-  "Unlisted reader keeps using the live variable",
-  "Check via generator reports or cross reference",
+  "The source shows only the original name",
+  "The reference is changed in the merged object",
+  "Instruction file and coherency report describe the intention",
+  "The map's cross reference shows the result",
 ]
 
 [[item]]

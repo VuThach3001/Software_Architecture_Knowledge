@@ -66,7 +66,7 @@ general reasoning for controlled flags is in
 
 The OS extensions get their own group because they are built with the GLIWA T1 timing
 instrumentation switched on (`ENABLE_GLIWA_T1 = productive` in the build parameters), which
-the rest of the code does not need; the extra macro, `-DRBA_SWTRACE_SHAREDBUILD_GLIWAON`,
+the rest of the code does not need; the extra macro, `-DNEO_SWTRACE_SHAREDBUILD_GLIWAON`,
 by its name selects a "shared build" variant of the trace integration with the timing tool on
 (to verify in the trace sources). Otherwise both C groups use identical flags. The OS kernel is not in any
 group — it arrives as a finished archive ([note 05](05_assemble_compile_archive.md)).

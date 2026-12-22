@@ -11,14 +11,15 @@ answer = 1
 explanation = "TrapRst is neither cleared nor reloaded after a plain software reset; a trap clears and reloads it."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0026"
+id = "ecu-startup-and-shutdown-q-0106"
 type = "mcq"
-status = "reviewed"
-part = 2
-prompt = "How does `neo_Reset` classify an unknown reset for RAM initialisation?"
-options = ["As a software reset", "As a trap", "As a power-on", "It skips RAM init"]
+status = "draft"
+part = 1
+prompt = "Which AUTOSAR initialization policy fits a counter that shall count resets until the next power-on?"
+options = ["`CLEARED`, because the counter must begin at zero", "`INIT`, because the counter needs a start value", "`POWER_ON_CLEARED`, because only a power-on clears it", "`NO_INIT`, because the counter must never be cleared"]
 answer = 2
-explanation = "An undefined event is treated as a power-on reset (RAM-init type PORST)."
+explanation = "CLEARED and INIT act after every reset, so the counter would never get beyond the first reset. NO_INIT would leave a random value after a power-on."
+source = { spec = "R19-11:SWS_MemoryMapping", section = "7.2.1" }
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0027"

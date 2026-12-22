@@ -66,9 +66,8 @@ gantt
     compile 18 min 41 s          :crit, a3, 14:37:58, 14:56:40
     postcompile 2 s              :a4, 14:56:41, 14:56:43
     libgen 5 s                   :a5, 14:56:43, 14:56:48
-    compile-compare 0 s          :milestone, a6, 14:56:48, 0m
 ```
-*Six actions; only the compile takes measurable time. The link stage starts at 14:56:48.*
+*Start times and durations in the compile stage: almost all of the time goes into the compile action. The link stage starts at 14:56:48.*
 
 ##### Six actions
 1. **`build.compile.assemble`** — the assembly group: one file, the reset vectors
@@ -80,11 +79,10 @@ gantt
    second, or 1.3 s of one thread per file.
 4. **`build.compile.postcompile`** — 2.4 s of bookkeeping (directories, lists).
 5. **`build.compile.libgen`** — three archives in 5.1 s.
-6. **`build.compile.neosafe_compile_compare`** — an optional recompile-and-compare of
-   selected files; its source list is empty here, so it exits at once ("No Compile and compare
-   verification Run"). The tool's user guide describes the matching task as a comparison
-   of objects compiled on a distributed build cluster with the same objects compiled
-   locally.
+6. **`build.compile.neosafe_compile_compare`** — an optional check of the tool
+   chain. The tool's user guide describes the matching task: it compiles selected files
+   again on the local machine and compares the objects with those from a distributed build
+   cluster. A project configures which files take part.
 
 ##### Objects
 All 6,575 objects (6,551 + 23 + 1) land in **one flat folder**, `_neogen/neobuild/filegroup/objects`

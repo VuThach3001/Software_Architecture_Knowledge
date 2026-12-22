@@ -11,14 +11,15 @@ answer = 1
 explanation = "neo_Reset owns the exception vectors; its exception handling structure names neo_TrapLog_Handler as the log callback."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0090"
+id = "ecu-startup-and-shutdown-q-0122"
 type = "mcq"
-status = "reviewed"
-part = 2
-prompt = "What does the trap logger do if an earlier trap is still waiting to be written to NvM?"
-options = ["Overwrites it with the newest trap", "Writes both traps to NvM at once", "Keeps the first log; adds only per-core data", "Clears the old log and resets"]
+status = "draft"
+part = 1
+prompt = "The OS is running and a task causes an instruction exception. What does AUTOSAR require from the OS?"
+options = ["It restarts the task and ignores the first exception", "It writes the registers of the core to an NvM block", "It calls the protection hook with an exception error", "It resets the controller without calling any hook"]
 answer = 2
-explanation = "The first trap is usually the root cause; with the NvM flag set, the handler skips the main log and only fills the per-core variables."
+explanation = "The OS calls the protection hook with E_OS_PROTECTION_EXCEPTION. The hook then chooses the reaction."
+source = { spec = "R19-11:SWS_OS", section = "7.7.4" }
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0091"
@@ -55,25 +56,35 @@ working memory stack; the log is then kept across power cycles for later analysi
 rubric = ["Minimal dependencies in the handler", "Reset-surviving RAM", "Deferred NvM write in a normal task", "Reasons given for each rule"]
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0094"
+id = "ecu-startup-and-shutdown-q-0123"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "What does `neo_TrapLog_Handler` save?"
-back = "Exception type and core id, fault status and address registers (also hypervisor level), SP/LR of several modes, interconnect and firewall error registers, system time, component ids, last function context, call stack (depth 4), a callback, calibrated additional addresses and values, calibration page. For a later trap: only this core's context and call stack."
+prompt = "Which parts of a trap log answer \"which access was wrong?\" and \"how did the core get there?\""
+back = "The fault status and address registers show the wrong access. The context and the call stack show the way to it."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0095"
+id = "ecu-startup-and-shutdown-q-0124"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "What does the trap handler read near the end of its main log, and what is a plausible reason?"
-back = "The calibrated additional addresses and their values (then the calibration page). Plausible reason, not stated in the source: an invalid calibrated address could fault again, and by then the important data is saved."
+prompt = "Keep the first or the last trap: what does each choice give you?"
+back = "The first trap is often the root cause; later ones are consequences. The last trap shows the most recent state but may hide the cause."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0096"
+id = "ecu-startup-and-shutdown-q-0125"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How is the trap log written to NvM?"
-back = "`neo_TrapLog_Proc` in `NeoTask_C0_Q1_50ms` calls `neo_TrapLog_Write_NvM`: one of 24 blocks per call, skipping to the next block after more than 3 failed requests (no error reported). Then the NvM flag returns to 'no core' and the power-on-cleared log is cleared."
+prompt = "Why does the trap log go to NvM in small steps from a cyclic task?"
+back = "The data is already safe in the RAM mirror, so the write is not urgent. One block per call keeps the task short and leaves room in the NvM queue."
+
+[[item]]
+id = "ecu-startup-and-shutdown-q-0126"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Invented example: a function starts at 0x00402180, and a trap log holds the program counter 0x004021C4. How many bytes behind the start of the function did the trap happen (decimal)?"
+answer = 68
+answer_unit = "bytes"
+abs_tolerance = 0

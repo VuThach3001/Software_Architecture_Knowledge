@@ -2,7 +2,7 @@
 id: ecu-startup-and-shutdown-n-07-state-manager-init-lists
 title: State manager init lists
 kind: flow
-packages: [NeoESM, NeoConf, NeoSftyHw, Mem, NeoSysB]
+packages: [NeoESM, NeoConf, Mem, NeoSysB]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.1.2, 7.3.2, 7.3.5, 7.3.6, 7.3.7, 7.9.5, 7.11.3, 8.3.2.2" }
@@ -21,7 +21,7 @@ status: reviewed
 - What are Init Block 0 and Init Block I in the standard, and what fills them here?
 - Why are the slave cores started *before* the driver init lists?
 - How do the cores wait for each other inside the init lists?
-- Why does this project read all NvM blocks before the OS starts, against the standard's advice?
+- Where does the standard place `NvM_ReadAll`, and where does this project place it?
 - How is the duration of each init phase measured?
 
 ### Notes Section
@@ -68,8 +68,8 @@ gantt
   Bootloader hand-over           :a2, after a1, 1s
   section neo_Main (all cores)
   RAM init and stacks            :b1, after a2, 2s
-  Reset info and self-tests      :b2, after b1, 2s
-  MPU, vector tables, core gate  :b3, after b2, 1s
+  Reset info and early checks    :b2, after b1, 2s
+  Vector tables, core gate       :b3, after b2, 1s
   section EcuM_Init (pre-OS)
   PB config and slave start      :c1, after b3, 1s
   DriverInitOne core 0           :c2, after c1, 8s
@@ -90,7 +90,7 @@ cores, start-up core 0, and the option to start slave cores early. The sequence:
    only if `ECUM_INTERRUPTS_ENABLE` is set; it is `FALSE` here, so the stub in
    `NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c` is not called.
 2. Every core: `EcuM_AL_DriverInitZero`, generated empty in `_neoout/EcuM_Cfg_Startup.c`.
-3. Master: `EcuM_DeterminePbConfiguration`, then the post-build consistency check.
+3. Master: `EcuM_DeterminePbConfiguration` and the post-build steps of the standard.
 4. Master: `EcuM_Prv_StartSlaveCores` (`NeoESM/EcuM/EcuM_Prv.c`) loops over all OS core ids
    0 to 5, calls `StartCore` for each and calls `EcuM_ErrorHook` if one fails. This is
    *before* driver init, unlike the standard's order, because the slave cores carry part
@@ -102,28 +102,27 @@ cores, start-up core 0, and the option to start slave cores early. The sequence:
    wake-up, note 08), then `EcuM_Prv_StartOS`: `StartOS` with the default application
    mode of the post-build configuration.
 
-Return values of the init calls are cast to `void`, in line with 7.11.3. With
-"startup duration" on, the EcuM measures `DriverInitZero`, `DeterminePbConfiguration`
-and `DriverInitOne` per core with `EcuM_GetTicks` and keeps them in microseconds.
+The standard leaves init errors to the modules: each one reports and reacts on its own, and
+the EcuM ignores the results (7.11.3). With "startup duration" on, the EcuM measures
+`DriverInitZero`, `DeterminePbConfiguration` and `DriverInitOne` per core with
+`EcuM_GetTicks` and keeps them in microseconds.
 
 ##### What the init lists contain
 The list is generated into `_neoout/EcuM_Cfg_Startup.c`. Core 0 has 123 calls, core 1
-has 31 and cores 2 to 5 have 6 each. Most calls go through the `NeoSftyHw` MPU
-context wrapper. In order, core 0 runs roughly:
+has 31 and cores 2 to 5 have 6 each. The table shows the rough order on core 0. It leaves
+out the safety and security modules, which have their own places in the list:
 
 | Block | Examples |
 |---|---|
-| Base | `Det_Init`, system-control first init, timer module with RAM checks, watchdog, DMA, serial link, SPI, ADC, MCU, port |
-| Safety | error management, MPU process init |
+| Base | `Det_Init`, system-control first init, timer module, DMA, serial link, SPI, ADC, MCU, port |
 | I/O | DIO, PWM, ICU, power-signal, under-voltage |
 | — | **set wait point 1** |
-| Memory and security | security start, `Fee_Init`, `NvM_Init`, EEPROM, security end |
-| Safety evaluation | error handling, RAM-test reaction, BIST evaluation (note 06) |
-| I/O diagnosis | ADC signals, power diagnosis, reset monitor, RTC |
+| Memory | `Fee_Init`, `NvM_Init`, EEPROM |
+| I/O diagnosis | ADC signals, power diagnosis, RTC |
 | — | **wait for point 2** |
 | System | power manager, `neo_T15_Init`, measurement and calibration, main relay |
 | Communication | CAN, LIN, FlexRay stacks, network management, ComM, PduR, Com, FiM |
-| Data | **`NvM_ReadAll`**, Dcm, trap-log mirror (note 12), SecOC and crypto |
+| Data | **`NvM_ReadAll`**, Dcm, trap-log mirror (note 12) |
 | End | system-control last init, **set wait point 3**, synch point, `EcuM_Ini_done` |
 
 ##### How cores wait for each other
@@ -133,13 +132,13 @@ sequenceDiagram
   participant C1 as Core 1
   participant C2 as Cores 2..5
   C0->>C0: base drivers incl. SPI, DMA
-  C1->>C1: watchdog
+  C1->>C1: start of its own list
   C1-->>C0: wait point 1
   C0->>C1: set 1 (SPI ready)
   C1->>C1: external power, injector stage chips
-  C0->>C0: NvM_Init, safety evaluation
+  C0->>C0: NvM_Init, I/O diagnosis
   C1->>C0: set 2 (chips ready)
-  C2->>C2: watchdog, calibration and data-management core init
+  C2->>C2: calibration and data-management core init
   C1->>C1: calibration and data-management core init
   C0->>C0: T15, comm stacks, NvM_ReadAll
   C0->>C1: set 3
@@ -153,11 +152,11 @@ peripheral bus that core 0 initialises. Core 0 waits for point 2 because termina
 the power functions need those chips. All other cores wait for point 3, then
 `EcuM_Synch_Point_01` lets everybody continue to `StartOS` together.
 
-> [!WARNING]
-> `NvM_ReadAll` and the communication stacks run *pre-OS* here, and the BswM's init
-> list is empty. The standard places them in the UP phase (7.1.2, 7.3.7). The likely
-> reason is that application data and calibration must be valid before the first task
-> (to verify). The cost is a long pre-OS phase without OS services.
+> [!NOTE]
+> `NvM_ReadAll` and the communication stacks run *before the OS* here, and the BswM's init
+> list is empty. The standard places them in the UP phase (7.1.2, 7.3.7). With the early
+> place, stored data is ready before the first task runs. In return, all this code must do
+> without OS services: it cannot wait for an event, and it cannot use a task or an alarm.
 
 #### 3. Worked Example
 Adding a new driver that needs NvM data: put its init after `NvM_ReadAll` in core 0's
@@ -174,7 +173,6 @@ does not need it before `wait_2`.
 | Slave start | After Init Block I | Before Init Block I |
 | `NvM_ReadAll`, comm stacks | UP phase, through BswM | Pre-OS, in Init Block I |
 | BswM driver init list | Recommended | Not used (0 entries) |
-| Errors | Ignored by EcuM (7.11.3) | `(void)` casts |
 
 **Related**
 - [AUTOSAR mode management (general)](../../../../02_Software/19_AUTOSAR/07_Mode-Management/README.md)

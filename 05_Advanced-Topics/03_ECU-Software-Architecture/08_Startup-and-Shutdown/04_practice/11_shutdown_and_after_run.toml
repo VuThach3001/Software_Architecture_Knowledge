@@ -24,38 +24,37 @@ explanation = "The OS is never shut down; `neo_OsShell_switch2ShutdownExit` star
 [[item]]
 id = "ecu-startup-and-shutdown-q-0083"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "How does the ECU finally switch off after `EcuM_AL_SwitchOff` opens the main relay?"
-options = ["`Mcu_PerformReset` is called", "The OS calls ShutdownAllCores", "It enters a low-power sleep mode", "`neo_SyC_PowerOff` loops until the supply fails"]
+options = ["`Mcu_PerformReset` restarts the core a last time", "The OS stops all cores with ShutdownAllCores", "The EcuM puts the ECU into a deep sleep mode", "`neo_SyC_PowerOff` waits for the supply to fail"]
 answer = 3
-explanation = "neo_SyC_PowerOff is an endless loop. If power stays (for example a stuck relay), the 10.7 s shutdown watchdog resets the ECU; if T15 comes back, the shutdown 10 ms task requests a reset first."
+explanation = "Without supply the ECU is off. The function only has to wait until this happens; there is no sleep mode and no OS shutdown in this path."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0084"
+id = "ecu-startup-and-shutdown-q-0120"
 type = "numeric"
-status = "reviewed"
-part = 2
-prompt = "What watchdog timeout (in seconds) is set during shutdown on the core that runs `NeoTask_C0_Q1_Shutdown_10ms`?"
-answer = 10.7
-answer_unit = "s"
-abs_tolerance = 0.1
+status = "draft"
+part = 3
+prompt = "Invented example: after the last watchdog service a shutdown needs 50 ms for bookkeeping, 26 blocks of 30 ms each, 60 ms for the memory shutdown and 140 ms until the supply is gone. How long must the final watchdog timeout be at least?"
+answer = 1030
+answer_unit = "ms"
+abs_tolerance = 0
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0085"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Describe the path from terminal 15 off to the main relay opening in the reference package."
 model_answer = """
 DRIVE goes to POSTDRIVE when logical T15 is off; the after-run runs its sub-states (diagnosis, storage, prolong,
 network, delay) while users hold it with prolonger bits. Then WAIT and PREPARE_SHUTDOWN follow; entering PREPARE_SHUTDOWN
-calls Rte_Stop. On SHUTDOWN, EcuM_OnGoOffOne is called and the shutdown task list is switched in; cores stop interrupts,
-set their shutdown watchdog and meet in two syncs. The other cores then loop and serve their watchdog, while core 0
-starts the shutdown schedule table and calls EcuM_OnGoOffTwo (NvM_WriteAll, EEPROM, crypto deinit) and
-EcuM_AL_SwitchOff, which opens the main relay (T15 off) and calls neo_SyC_PowerOff.
+calls Rte_Stop. On SHUTDOWN, EcuM_OnGoOffOne is called and the shutdown task list is switched in; the cores run their
+shutdown process and meet in two syncs. Core 0 starts the shutdown schedule table and calls EcuM_OnGoOffTwo
+(NvM_WriteAll, EEPROM, crypto deinit) and EcuM_AL_SwitchOff, which opens the main relay and calls neo_SyC_PowerOff.
 """
-rubric = ["POSTDRIVE after-run with prolongers", "WAIT and PREPARE_SHUTDOWN with Rte_Stop", "OnGoOffOne and shutdown task list", "OnGoOffTwo with NvM_WriteAll while the OS still runs", "AL_SwitchOff opens the relay and PowerOff loops"]
+rubric = ["POSTDRIVE after-run with prolongers", "WAIT and PREPARE_SHUTDOWN with Rte_Stop", "OnGoOffOne and shutdown task list", "OnGoOffTwo with NvM_WriteAll while the OS still runs", "AL_SwitchOff opens the relay, then PowerOff waits"]
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0086"
@@ -74,9 +73,9 @@ prompt = "AUTOSAR shutdown targets"
 back = "OFF (`EcuM_AL_SwitchOff`), RESET (`EcuM_AL_Reset`, with reset modes) and SLEEP (SWS_ECUStateManager 7.7)."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0088"
+id = "ecu-startup-and-shutdown-q-0121"
 type = "card"
-status = "reviewed"
-part = 2
-prompt = "Why do the cores keep their watchdogs active during shutdown?"
-back = "Core 0 sets 10.7 s and never serves it again, so the power must drop before it expires, or the watchdog resets the ECU. The other cores set 1 s and serve it in their endless loop."
+status = "draft"
+part = 1
+prompt = "The Watchdog Manager is de-initialised before the OS shutdown. How can the hardware watchdog be covered until power-off?"
+back = "Two ways: a final timeout that is long enough for the rest of the shutdown, or integration code in the EcuM callouts that services the watchdog (SWS_WatchdogManager 4.1)."

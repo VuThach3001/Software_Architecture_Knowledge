@@ -2,7 +2,7 @@
 id: ecu-post-build-n-04-a2l-extension
 title: A2L extension
 kind: flow
-packages: [NeoTOOLCONF, configuration_output, generated_intermediates, binaries, logs]
+packages: [NeoTOOLCONF, generated_intermediates, binaries, logs]
 sources:
   spec:
     - { release: R19-11, document: TR_Methodology, section: "2.9, 3.6.1.29" }
@@ -10,7 +10,6 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/swbuild_config.xml" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake" }
-    - { package: configuration_output, path: "_neoout" }
     - { package: binaries, path: "_bin/neobuild" }
     - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
@@ -23,10 +22,10 @@ status: reviewed
 ### Cue Column
 - Why edit a generated A2L by script, inside the build, instead of by hand?
 - What do the two extension runs `asap2.a2lext1` and `asap2.a2lext2` do, and which file does each write?
-- Which two system constants are added, and who reads them?
-- How many objects are deleted, from which lists, and why might they be hidden?
+- What is a `SYSTEM_CONSTANT` in an A2L, and who reads it?
+- Where can the names for a deletion list come from?
 - What are the 101 new `FUNCTION` groups?
-- How do the block counts prove what each run did?
+- How do block counts show whether a run did what its command file says?
 
 ### Notes Section
 
@@ -39,8 +38,8 @@ flowchart LR
     E1 --> I[("internal A2L")]
     I --> E2["Run 2: delete and group"]
     C2["command file<br/>delete lists, add functions"] --> E2
-    L1["deletion lists<br/>project + generated"] --> E2
-    E2 --> N[("A2L without hooks")]
+    L1["lists of names<br/>by hand or generated"] --> E2
+    E2 --> N[("extended A2L")]
 ```
 *An extender applies command files to an A2L object model and writes a new file; each run is repeatable and leaves its input untouched.*
 
@@ -48,8 +47,8 @@ A merged A2L is complete but not yet what the calibration engineer should get. T
 kinds of edits are typical:
 - **Add** project facts that no generator knows, e.g. system constants that configure the
   calibration tool.
-- **Remove** objects that must not be visible or writable for this delivery: internal
-  tuning values, test switches, objects owned by another party.
+- **Remove** objects that a delivery does not need, for example test signals or objects of a
+  function that is not part of this variant.
 - **Group** objects into `FUNCTION` blocks, so the tool shows a tree (per package or per
   function) instead of 100,000 flat names.
 
@@ -63,14 +62,14 @@ project's own rules are applied to them.
 
 ```mermaid
 flowchart LR
-    MER[("_merged.a2l<br/>118,262 CHAR")] --> X1["asap2.a2lext1, 18 s<br/>+2 SYSTEM_CONSTANT"]
-    X1 --> INT[("_bin/neobuild/&lt;project&gt;_internal.a2l<br/>118,262 CHAR · 78,964 MEAS · 3,068 FUNC")]
-    INT --> X2["asap2.a2lext2, 20 s<br/>104 commands"]
-    X2 --> NOE[("_bin/neobuild/&lt;project&gt;_no_ehooks.a2l<br/>113,534 CHAR · 78,944 MEAS · 3,169 FUNC")]
+    MER[("_merged.a2l")] --> X1["asap2.a2lext1, 18 s<br/>+2 SYSTEM_CONSTANT"]
+    X1 --> INT[("internal A2L<br/>3,068 FUNCTION")]
+    INT --> X2["asap2.a2lext2, 20 s<br/>remove and group"]
+    X2 --> NOE[("extended A2L<br/>3,169 FUNCTION")]
     INT --> CDP["calibration check (note 05)"]
     NOE --> EH["hooks preparation (note 07)"]
 ```
-*Two runs of one A2L extender. The internal A2L feeds the calibration check; the A2L without hooks feeds the hooks preparation.*
+*Two runs of one A2L extender. The internal A2L feeds the calibration check; the extended A2L feeds the hooks preparation.*
 
 Both runs use the same A2L extender (a vendor tool, version 2.25 in this build), called
 with an ini file that names a command file; every command file is generated into
@@ -81,80 +80,83 @@ with an ini file that names a command file; every command file is generated into
   `a2lextd_add_const.xml`: three commands in total.
 - Reads `_neogen/neobuild/module/asap2/<project>_merged.a2l`, builds the object model (with a few
   warnings about measurements whose model is not found), and adds two
-  `SYSTEM_CONSTANT`s: **"external hex file post treatment name"** and **"… parameter"**.
-  Their values name a hex post-treatment module and its start-block parameter; the keys
-  and values come from the build switches `INCA_ASAP2_SYSCONST1_KEY/VAL` and
-  `…2_KEY/VAL`.
+  `SYSTEM_CONSTANT`s. Their names and values come from build switches.
 - Writes `_bin/neobuild/<project>_internal.a2l` (93.7 MB) and a list of labels without a long
   name, `_neolog/neobuild/module/asap2/miss_long_names.txt` (2.4 MB).
 
-The two constants are meant for the calibration tool (the switch names point at ETAS
-INCA). The first names a post-treatment library of the hex tool, the second a block
-start address (`BLK_START=`), which is also the start of the first linked block of the
-hex merge ([note 06](06_hex_merge_and_checksums.md)). The likely purpose: when an
-engineer saves a calibrated hex, the tool runs that library so that the block checksums
-written by the hex merge are re-computed; the inputs do not show the tool side
-(to verify).
+A `SYSTEM_CONSTANT` is a pair of a name and a value in the module parameters of the A2L
+(`MOD_PAR`). Most of them record how the software was built, for example the value of a
+variant switch. The ECU never reads this entry. A few are messages from the build to the tool
+that opens the file: the tool looks for a name that it knows and changes its behaviour. The
+two constants of run 1 are of this kind. Judging by their names, they tell the calibration tool
+which follow-up step a saved hex file needs (to verify). Without such a hint, each engineer
+would have to set up the tool by hand.
 
 ##### Run 2: `asap2.a2lext2` (20 s)
-- Ini `a2lextd_ini_del.xml`, commands `a2lextd_main_del.xml` (101 KB): **104 commands**.
-- Three delete commands, each reading a list file:
-
-| List | Where | Names (lines) | Deleted |
-|---|---|---|---|
-| Characteristics, project list | `NeoTOOLCONF/NeoMake/…_cal_del_characteristics.txt` | 6 (52) | 6 `CHARACTERISTIC` |
-| Characteristics, generated | `_neoout/dsm_auto_cal_del_characteristics.txt` | 4,722 (4,730) | 4,722 `CHARACTERISTIC` |
-| Measurements, project list | `NeoTOOLCONF/NeoMake/…_cal_del_measurements.txt` | 20 (21) | 20 `MEASUREMENT` |
-
-The other lines are comment headers, so every listed name was found and deleted.
-
+- Ini `a2lextd_ini_del.xml`, commands `a2lextd_main_del.xml`. The file has two kinds of
+  commands: delete and add.
+- **Delete commands** name a block type and a list file. The list holds one object name
+  per line. A list can be written by hand for the project, or generated by an earlier build
+  step from the module descriptions.
 - **101 add-function commands**: 100 add one `FUNCTION` per package, named after the
   package (`NeoOs`, `NeoCanStack`, `NeoOxiCat`, `NeoFieDataMngt`, …), with a long name, a version
   and the package's existing functions as sub-functions; the 101st, `Unknown_BC`,
   collects functions without a package. The calibration tool can then show the
   functions as a tree by package.
-- Writes `_bin/neobuild/<project>_no_ehooks.a2l` (91.8 MB).
+- Writes the extended A2L into `_bin/neobuild` (91.8 MB). It has no data for hook tools yet.
 
-The generated deletion list is written by the fault-management (`dsm`) scripts from the
-module definition files; its header says it lists labels to be removed from the external
-A2L. Its 4,722 names are pairs: for each of 2,361 diagnostic fault checks, one
-`DINH_FId.…` and one `DINH_Lim.…` parameter of the fault inhibition. The lists do not
-say why these are hidden.
+The two sources of a list have different strengths:
+
+| | List by hand | Generated list |
+|---|---|---|
+| Good for | a few special cases | a whole class of objects |
+| Changes when | somebody edits it | the module descriptions change |
+| Typical fault | a name stays in the list after the object was renamed | a wrong rule hits too many objects |
+| Review | read the list | read the rule, and compare the list with the last build |
 
 > [!NOTE]
-> `_internal.a2l` keeps the deleted objects. It is the file the build's own checks use
-> (the calibration check reads it), while the customer-facing A2L is derived from
-> `_no_ehooks.a2l`.
+> Which objects a project removes, and for which receiver, is a decision of the project. This
+> note shows only the mechanism.
 
 #### 3. Worked Example
-**Prove each run from the block counts** (counted with a text search for `/begin <block>`):
+**Check a run from the block counts.** All numbers are invented. An A2L goes through one
+extension run. The command file deletes the names of one list and adds groups for 24
+packages, plus one group for functions without a package. The list has 15 lines: 3 comment
+lines and 12 names. A text search for `/begin <block>` gives:
 
-| Block | `_internal.a2l` | `_no_ehooks.a2l` | Difference | Explained by |
-|---|---|---|---|---|
-| `CHARACTERISTIC` | 118,262 | 113,534 | −4,728 | 6 + 4,722 deleted |
-| `MEASUREMENT` | 78,964 | 78,944 | −20 | 20 deleted |
-| `FUNCTION` | 3,068 | 3,169 | +101 | 100 package groups + `Unknown_BC` |
-| `SYSTEM_CONSTANT` | +2 vs. merged | same | 0 | added in run 1 |
+| Block | Before | After | Difference | Expected |
+|---|---:|---:|---:|---:|
+| `CHARACTERISTIC` | 1,000 | 989 | −11 | −12 |
+| `MEASUREMENT` | 600 | 600 | 0 | 0 |
+| `FUNCTION` | 40 | 65 | +25 | +25 |
 
-Run 2 has 104 commands = 3 delete commands + 101 add-function commands. Every number of
-the log adds up, which is a quick way to check that a change in a list really reached the
-deliverable.
+The groups are right: 24 + 1 = 25. But one characteristic too few is gone. The extender did not
+find one of the 12 names. The usual reason: a developer renamed the parameter and nobody
+changed the list. The object is still in the A2L under its new name.
+
+Two habits follow from this:
+- **Count real names, not lines.** With 15 lines you would look for 4 missing names.
+- **Let the build count.** A small check after the run compares the difference with the length of
+  the list. A silent miss then becomes a visible message.
+
+The same method works on the real file: 3,169 − 3,068 = 101 `FUNCTION` blocks, exactly the
+number of add-function commands of run 2.
 
 #### 4. Elsewhere
 
 | Edit | Reference package | Alternatives |
 |---|---|---|
 | Add constants, groups | A2L extender command files | ASAP2 editor scripting (ETAS, Vector), `a2ltool` options (to verify), Python with an A2L parser such as `pya2l` |
-| Hide objects | deletion lists | Mark `READ_ONLY` instead of deleting; separate A2L per audience |
+| Reduce what a user sees | delete commands with lists | Mark `READ_ONLY` instead of deleting; separate A2L per audience |
 | Where it runs | build action after the merge | a post-build script, or the merger's own rules |
 
-Deleting is the strongest form of hiding: the object is gone from the tool. A softer
-option is to keep it and mark it `READ_ONLY`, so it can still be measured. The rule that
-counts everywhere: edits live in versioned command files and run in every build.
+Deleting an entry changes only the description, never the ECU software. A softer option is to
+keep the entry and mark it `READ_ONLY`, so it can still be displayed. The rule that counts
+everywhere: edits live in versioned command files and run in every build.
 
 **Related**
 - [A2L parts and merge](03_a2l_parts_and_merge.md) · [Calibration data patching](05_calibration_data_patching.md) · [Hooks preparation](07_hooks_preparation.md)
-- [Fault Management](../../11_Basic-Software/09_Fault-Management/README.md) (where the generated deletion list comes from) · [Description Formats](../../04_Description-Formats/README.md)
+- [Description Formats](../../04_Description-Formats/README.md)
 - General: [AUTOSAR measurement and calibration](../../../../02_Software/19_AUTOSAR/17_Measurement-and-Calibration/README.md)
 
 ### Summary Section

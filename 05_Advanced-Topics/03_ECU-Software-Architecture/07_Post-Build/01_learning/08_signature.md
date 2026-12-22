@@ -2,17 +2,15 @@
 id: ecu-post-build-n-08-signature
 title: Signature
 kind: concept
-packages: [NeoBootCtrl, NeoCB, NeoSecuMgr, NeoTOOLCONF, binaries, logs]
+packages: [NeoSecServices, NeoSecuMgr]
 sources:
   spec:
-    - { release: R19-11, document: SWS_CryptoServiceManager, section: "8.3.6" }
+    - { release: R19-11, document: SWS_CryptoServiceManager, section: "8.3.6, 8.3.6.1, 8.3.6.2" }
     - { release: R19-11, document: SWS_CRCLibrary, section: "7.2.3" }
+    - { release: R19-11, document: EXP_FirmwareOverTheAir, section: "3.3.4" }
   code:
-    - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_NeoBootCtrl/neobootctrl/hexgen" }
-    - { package: NeoCB, path: "NeoCB/FlashConfig" }
+    - { package: NeoSecServices, path: "NeoSecServices/Csm" }
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
-    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/DamSev" }
-    - { package: logs, path: "_neolog/neobuild/module/asap2" }
 status: reviewed
 ---
 
@@ -24,9 +22,9 @@ status: reviewed
 - What does a signature prove that a checksum cannot?
 - Who holds the private key, and who holds the public key, in code signing for an ECU?
 - Why must signing be the very last change to an image?
-- Does the reference package's build sign anything? What evidence answers that?
-- Which fields does the boot epilogue reserve, and what do they contain after the build?
-- Where else do signatures appear in the build, besides the image?
+- What must a build and a release process agree on before an image can be signed?
+- Why does the caller of a signature check have to read two results?
+- What does one signature per block cost, and what does it bring?
 
 ### Notes Section
 
@@ -35,128 +33,151 @@ status: reviewed
 ```mermaid
 sequenceDiagram
     participant B as build
-    participant S as signing service (private key in an HSM)
+    participant S as signing service (private key)
     participant T as flash tool
-    participant E as ECU boot and HSM (public key)
-    B->>S: unsigned image (or its hash)
+    participant E as ECU (public key)
+    B->>S: finished image (or its hash)
     S->>S: hash, sign with the private key
     S-->>B: signature (+ certificate)
     B->>T: signed image
     T->>E: program blocks, then signature
     E->>E: hash the blocks, verify the signature
-    Note over E: valid: mark blocks valid, start<br/>invalid: stay in the bootloader
 ```
-*Only the signing service ever sees the private key; the ECU needs only the public key to tell genuine software from anything else.*
+*General pattern: only the signing service ever sees the private key; the ECU needs only the public key to tell genuine software from anything else.*
 
-A **checksum** (or CRC) tells whether bytes were damaged: anyone who changes the bytes can
-also re-compute it ([note 06](06_hex_merge_and_checksums.md)). A **signature** tells who
-released the bytes: it is made with a private key that only the releasing party holds,
-and checked with the matching public key. The usual pattern: hash the image (or each
-block) with SHA-256, sign the hash with RSA or ECDSA, store the signature and often a
-**certificate** that binds the public key to the signer. The ECU verifies before it marks
-a block valid (secure flashing) or before it jumps into it (secure boot). A symmetric
-MAC such as CMAC is a cheaper alternative when the verifier can keep a secret key, for
-example inside an HSM. In AUTOSAR the software side is the crypto service manager's
-signature interface, with signature generation and verification jobs
-(SWS_CryptoServiceManager 8.3.6).
+A **checksum** (or CRC, SWS_CRCLibrary 7.2.3) tells whether bytes were damaged. Anyone who
+changes the bytes can also re-compute it ([note 06](06_hex_merge_and_checksums.md)). A
+**signature** tells who released the bytes: it is made with a private key that only the
+releasing party holds, and checked with the matching public key.
+
+The usual steps are:
+1. Hash the image, or each block, for example with SHA-256.
+2. Sign the hash with RSA or an elliptic-curve method such as ECDSA.
+3. Store the signature beside the data. Often a **certificate** goes with it, which binds
+   the public key to the signer.
+4. The receiver computes the hash again and checks the signature with the public key.
+
+A symmetric MAC such as CMAC is a faster alternative when the verifier can keep a secret
+key, for example inside a hardware security module (HSM).
 
 Two rules follow:
 - **Sign last.** Every later change of a byte, including a calibration patch or a
   checksum update, invalidates the signature. Changed calibration data means re-signing.
-- **Keep keys out of builds.** The private key lives in a signing server or HSM, never in
-  a workspace; a build only reserves room for what the signer will add.
+- **Keep keys out of builds.** The private key lives in a signing server or an HSM, never
+  in a workspace. Many people and machines can read a workspace; few may sign.
 
-Background: [Cryptography](../../../../02_Software/15_Embedded-Security/02_Cryptography/README.md)
-and [Secure boot and firmware update](../../../../02_Software/15_Embedded-Security/03_Secure-Boot-and-Firmware-Update/README.md).
+##### What the build and the release process must agree on
+
+| Question | Typical answers |
+|---|---|
+| What is signed? | the whole image; each block; a list with the hash of each block |
+| Where does the signature go? | beside the image in a container; in a field that the memory layout keeps free |
+| Which bytes are covered? | everything except the signature field itself |
+| Who signs? | a separate service with its own access control and a record of each request |
+| How is a test release told apart? | another key, so that a test signature is worthless in series |
+
+The third row is easy to get wrong. A signature cannot cover its own bytes, because they
+are not known before it is computed. Signer and verifier must leave out exactly the same
+range, or a genuine image fails the check.
 
 #### 2. In the Reference Package
 
 ```mermaid
 flowchart LR
-    subgraph BUILD["inside the build"]
-        EPI["boot epilogue generator<br/>reserves signature and<br/>certificate fields"] --> HEX["final hex<br/>placeholders in place"]
-        TRL["480-byte trailer per block<br/>mostly placeholder pattern"] --> HEX
-    end
-    HEX --> SIGN["signing<br/>outside the workspace (to verify)"]
-    SIGN --> ECU["ECU: HSM verifies<br/>during programming"]
-    FC["NeoCB/FlashConfig<br/>signature support options"] -.-> ECU
+    CALL["caller<br/>data, signature, job id"] --> CSM["Csm<br/>signature interface"]
+    CSM --> CIF["CryIf<br/>selects the driver"]
+    CIF --> DRV["Crypto driver<br/>software or HSM"]
+    DRV -->|"match or no match"| CALL
 ```
-*The build prepares space and configuration; the signature itself is added later, by a process the workspace does not contain.*
+*AUTOSAR's path for a signature check. The caller names a job and never touches the key.*
 
-##### The build does not sign
-None of the 47 build actions signs the image, no signing tool appears in the build log,
-and the workspace holds no key or certificate files for the image. What the build does is
-**reserve room** and **configure the verifier**.
+##### Where the subject lives
+- `NeoSecServices` holds the AUTOSAR crypto stack: the crypto service manager (`Csm`), the
+  crypto interface (`CryIf`), the crypto driver and the key manager.
+- `NeoSecuMgr` groups the security subjects around it, such as the HSM driver and
+  software update.
+- The generator templates in `NeoSecServices/Csm` contain a file of their own for the
+  signature services. The project's configuration decides which jobs are generated from it.
 
-##### Reserved room: the boot epilogue
-The boot-control package generates a small hex piece, `neo_NeoBootCtrl_Epilogue.hex`, with
-a generator class in `NeoBootCtrl/neo_NeoBootCtrl/neobootctrl/hexgen`. In own words, its
-1,312 bytes hold, in order: a reserved word, a component identifier, the signature length
-(256), the certificate length (1,024), a 256-byte **signature field**, a 1,024-byte
-**certificate field**, a check value and a CRC-32 over the epilogue (8 + 8 + 4 + 4 + 256 +
-1,024 + 4 + 4 = 1,312). The generator fills the signature and certificate fields with a
-repeating four-byte placeholder pattern. The hex merge places the epilogue at the end of
-the boot block and names its address in the first link of the info block chain
-([note 06](06_hex_merge_and_checksums.md)).
+##### The signature interface of the standard
+AUTOSAR does not say how an image is signed after a build. It only defines the services
+for software that runs in the ECU:
 
-In the final hex (`_bin/neobuild/<project>.hex`) those 1,280 bytes still hold the placeholder:
-**the delivered image is unsigned.** A 256-byte signature matches an RSA-2048 signature;
-an ECDSA P-256 signature would need only 64 bytes (the algorithm is not visible in the
-workspace, to verify).
+| | `Csm_SignatureGenerate` (8.3.6.1) | `Csm_SignatureVerify` (8.3.6.2) |
+|---|---|---|
+| Goes in | job id, mode, data and its length | job id, mode, data, signature, both lengths |
+| Comes out | the signature and its length | the result of the check |
+| Key needed | private | public |
+| Timing | set by the job: at once, or later | set by the job: at once, or later |
 
-The application and data blocks end in a 480-byte trailer that is mostly the same
-placeholder pattern, with 16 bytes set by the hex merge; it probably reserves room for a
-per-block signature too (to verify).
+Two properties matter for the caller:
+- **The job hides the key and the algorithm.** The caller passes a job id. A project can
+  change the algorithm in the configuration, and the calling code stays the same.
+- **There are two results.** The return value says whether the *request* worked. The
+  result of the *check* is written to a separate variable. `E_OK` together with
+  "no match" is a normal outcome, so a caller must read both.
 
-##### The verifier's configuration
-The flash configuration in `NeoCB/FlashConfig` defines the programming sequence's options:
-signature verification by the HSM in the flash sequence (on by default, valid only with
-the HSM security software), support for a customer signature, and the verification type
-(CMAC plus signature, with a certificate or with a key identifier). The security package
-`NeoSecuMgr` brings the HSM driver, secure boot, secure flash and software update parts;
-its HSM interface has signature generate and verify services. In the RTE, the crypto
-service manager provides signature-verify jobs that secure diagnostics use; the
-generated `Csm_Signature.c` is one of the 6,551 files of the project's main C compile group.
+##### Checks during an update
+The AUTOSAR document on firmware over the air calls the check of new software
+**verification** and leaves its implementation to the project (EXP_FirmwareOverTheAir
+3.3.4). It places the first check of integrity and authenticity in the update master of
+the vehicle. The ECU can repeat it. The topic
+[Security](../../11_Basic-Software/14_Security/README.md) covers the design of updates and
+of secure boot.
 
-##### A second use: signed tool inputs
-Signatures also protect the build itself. The severity lists that decide which data and
-A2L messages are errors (`NeoTOOLCONF/ToolConfig/DamSev`) are verified against a public key
-of the tool installation before use; the reports
-`_neolog/neobuild/module/asap2/msra2l_signature_verify_severity_list_report.log` and
-`neoparvalosp_…_report.log` (written by two data-stage actions) both report a successful
-verification of the same list. Editing the list to silence an error would break that check.
+> [!NOTE]
+> This note explains the mechanism. How images of this package are signed or checked is
+> left out on purpose. The same care belongs in your own notes: never copy keys,
+> certificates or passwords into notes, issues or logs that you share.
 
-> [!WARNING]
-> Never copy keys, certificates or passwords into notes, issues or logs you share. The
-> workspace contains tool configuration with such values; a note only says that a
-> signing or encryption step exists.
+##### Signatures inside a tool chain
+A signature can also protect the *inputs* of a build. A rule file that decides which
+messages count as errors is a good example: if anybody can edit it, a red build turns green
+without a fix. Signed tool packages and signed commits follow the same idea.
 
 #### 3. Worked Example
-**What breaks a signature?** The image is signed per block. Afterwards:
+All values are invented.
+
+**What breaks a signature?** An image has five blocks. Each block has its own signature,
+which covers the whole block including its checksum. Afterwards somebody makes a change:
 
 | Change | Signature still valid? | Why |
 |---|---|---|
-| A flasher re-orders hex records | yes | the bytes per address are the same |
-| Calibration engineer writes a new value into a data block | no (that block) | one byte differs, the hash differs |
-| Calibration tool re-computes the block checksum | no | checksum bytes are inside the signed range (to verify for this layout) |
-| Another block is replaced | that block's signature fails; compatibility check may fail | blocks are signed separately |
+| A tool re-orders the hex records | yes | the bytes per address are the same |
+| A calibration engineer writes a new value into the data block | no, for this block | one byte differs, so the hash differs |
+| The tool then re-computes the block checksum | no | the checksum bytes are signed too |
+| Another block is replaced by an older, correctly signed one | yes | an old signature does not expire by itself; a version check must find this |
 
-So a calibrated dataset that goes to production must pass through the signing service
-again, and the signing step must come after the last post-treatment.
+So a calibrated data set for production must go through the signing service again. The
+signing step comes after the last post-treatment.
+
+**What does it cost?** With RSA-3072 a signature has 384 bytes, with ECDSA on the curve
+P-256 it has 64 bytes.
+- Five blocks with RSA-3072: 5 × 384 = 1,920 bytes.
+- Five blocks with ECDSA P-256: 5 × 64 = 320 bytes.
+- One signed list for all blocks (five SHA-256 hashes of 32 bytes, one ECDSA signature):
+  5 × 32 + 64 = 224 bytes.
+
+With one signature per block, a new data block can be signed and flashed alone. With the
+signed list, one change needs a new list, but the list also proves that the five blocks
+belong together.
 
 #### 4. Elsewhere
 
-| Need | Reference package | Common alternatives |
-|---|---|---|
-| Room for signature | epilogue and block trailers with placeholders | MCUboot TLV trailer; ODX-F flash container holding the signature |
-| Signing | outside the workspace (to verify) | signing server with HSM; `openssl dgst -sha256 -sign`; MCUboot `imgtool sign` |
-| Verify on the ECU | HSM in the flash sequence, secure boot | MCUboot in the bootloader; ROM secure boot of the microcontroller |
-| Protocol | UDS programming sequence (to verify) | ISO 14229 RequestDownload / TransferData / RoutineControl "check memory" |
+| Need | Common solutions |
+|---|---|
+| Room for the signature | MCUboot adds a trailer with typed entries behind the image; an ODX-F flash container carries it beside the data |
+| Signing | signing server with an HSM; `openssl dgst -sha256 -sign`; MCUboot `imgtool sign` |
+| Verifying | MCUboot in the bootloader; ROM code of many microcontrollers; UEFI Secure Boot on a PC |
+| Protocol to the ECU | ISO 14229 (UDS): RequestDownload, TransferData, then a check started by RoutineControl |
+
+Linux distributions sign their packages in the same way: the repository holds the
+signature, and the package manager holds the public key.
 
 **Related**
-- [Hex merge and checksums](06_hex_merge_and_checksums.md) · [Final deliverables](09_final_deliverables.md)
-- [Security](../../11_Basic-Software/14_Security/README.md) · [Infrastructure packages](../../18_Package-Atlas/12_Infrastructure/README.md) (`NeoBootCtrl`, `NeoCB`, `NeoSecuMgr`) · [Startup and Shutdown](../../08_Startup-and-Shutdown/README.md)
-- General: [Cryptography](../../../../02_Software/15_Embedded-Security/02_Cryptography/README.md) · [Secure boot and firmware update](../../../../02_Software/15_Embedded-Security/03_Secure-Boot-and-Firmware-Update/README.md)
+- [Hex merge and checksums](06_hex_merge_and_checksums.md) · [Calibration data patching](05_calibration_data_patching.md) · [Final deliverables](09_final_deliverables.md)
+- [Security](../../11_Basic-Software/14_Security/README.md) · [Infrastructure packages](../../18_Package-Atlas/12_Infrastructure/README.md) (`NeoSecuMgr`)
+- General: [Crypto stack](../../../../02_Software/19_AUTOSAR/14_Crypto-Stack/README.md) · [Cryptography](../../../../02_Software/15_Embedded-Security/02_Cryptography/README.md) · [Secure boot and firmware update](../../../../02_Software/15_Embedded-Security/03_Secure-Boot-and-Firmware-Update/README.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

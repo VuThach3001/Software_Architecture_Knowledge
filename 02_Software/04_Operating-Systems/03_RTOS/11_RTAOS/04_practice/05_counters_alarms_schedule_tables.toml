@@ -91,4 +91,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Counters and schedule tables of the reference package"
-back = "Two hardware counters at 1 ns (SystemTimer, AlarmTimer) and two 1 ms software counters for the RTE; three repeating 10 ms tables on SystemTimer (drive, calibration wake-up, shutdown) with no synchronisation; one alarm on AlarmTimer for a monitoring task."
+back = "Two hardware counters at 1 ns (SystemTimer, AlarmTimer) and two 1 ms software counters for the RTE; three repeating 10 ms tables on SystemTimer (drive, calibration wake-up, shutdown) with no synchronisation."

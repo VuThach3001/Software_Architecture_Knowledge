@@ -5,8 +5,8 @@ kind: concept
 packages: [NeoESM, NeoBSMM, Rte, NeoConf, NeoOs]
 sources:
   spec:
-    - { release: R19-11, document: SWS_ECUStateManager, section: "5.2, 7.1.2, 7.3.3, 7.3.7, 8.3.2.3" }
-    - { release: R19-11, document: SWS_BSWModeManager, section: "7.1, 7.1.3.1, 7.1.4, 7.2.3, 7.2.4, 7.2.5, 8.3.15" }
+    - { release: R19-11, document: SWS_ECUStateManager, section: "7.1.2, 7.3.3, 7.3.7, 8.3.2.3" }
+    - { release: R19-11, document: SWS_BSWModeManager, section: "5.2, 7.1, 7.1.3.1, 7.1.4, 7.2.3, 7.2.4, 7.2.5, 8.3.15" }
   code:
     - { package: NeoESM, path: "NeoESM/EcuM/EcuM_Startup.c", symbols: [EcuM_StartupTwo] }
     - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_Init, BswM_MainFunction] }
@@ -61,8 +61,10 @@ The BswM itself is a rule engine with two halves, arbitration and control (SWS_B
 Requests are **immediate** (rules evaluated in the caller's context) or **deferred**
 (evaluated in the next `BswM_MainFunction`) (7.1.3.1). Action lists can be *triggered*
 (run only when the rule result changes) or *conditional* (run every time) (7.2.3).
-After `BswM_Init`, rules depend on initial mode values until requests arrive (7.1.4,
-7.2.5). The general topic is `02_Software/19_AUTOSAR/07_Mode-Management`.
+After `BswM_Init`, a port with a configured initial value can be used at once. A port
+without one is undefined until its first request, and rules that use it wait (7.1.4). The
+first result of a rule is handled in a special way (7.2.5). The general topic is
+`02_Software/19_AUTOSAR/07_Mode-Management`.
 
 #### 2. In the Reference Package
 
@@ -126,14 +128,20 @@ standard, while the ECU life cycle uses a proven, platform-wide state machine
 
 #### 3. Worked Example
 The CAN state manager reports "bus-off" on the sub-bus:
-1. It calls the BswM's request interface for its port. The port is immediate (initial
-   value "no communication"), so the BswM evaluates the 5 rules that use this port at
-   once, in the CAN state manager's context (SWS_BSWModeManager 7.1.3.1).
+1. It calls the BswM's request interface for its port. The port is immediate, so the BswM
+   looks at the 5 rules that use this port at once, in the CAN state manager's context
+   (SWS_BSWModeManager 7.1.3.1). The port has no initial value: before its first report
+   these rules are not evaluated (7.1.4).
 2. The bus-off rule becomes true.
-3. Its action list disables the related PDU groups and calls the project's bus-off
-   callout.
-4. When the indication returns to "full communication", the full-com rule turns true
-   and its action list enables the PDU groups again.
+3. Its action list calls the project's bus-off callout, stops the two transmit groups
+   (application and network management), disables network management and ends with a callout
+   that disables bus transmission.
+4. When the indication returns to "full communication", the full-com rule turns true. Its
+   action list starts only the receive group and the network-management transmit group,
+   and enables network management. A second rule starts the application transmit group
+   and enables bus transmission again. It needs "full communication" and a stored
+   "start Tx" request. After a bus-off this request is normally still stored, so both
+   rules become true in the same call.
 
 #### 4. Elsewhere
 

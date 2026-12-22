@@ -7,7 +7,7 @@ sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "1, 4.4, 4.5.3, 4.6.1, 4.6.3, 4.7, 7.9.2, 7.9.30, 7.11, 8.4" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsScalabilityClass, OsStatus] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsNumberOfCores] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_TASKS, OS_NUM_EVENTS, OS_NUM_SPINLOCKS, OS_NUM_RESOURCES] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c", symbols: [Os_const_tasks, Os_const_resources] }
 status: draft
@@ -100,8 +100,9 @@ extended error checking (SWS_Os_00327).
 
 #### 2. In the Reference Package
 
-- The OS values in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` select scalability class `SC3` with status
-  `EXTENDED`: memory protection and OS-Applications, but no timing protection.
+- The OS values in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` hold the complete list of objects, one
+  container per task, ISR or resource. One more container, `OsOS`, holds the global choices, such as
+  the number of cores and the scalability class.
 - The generated `_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h` freezes the counts as macros, for
   example `OS_NUM_TASKS` 97, `OS_NUM_RESOURCES` 12, `OS_NUM_EVENTS` 0, `OS_NUM_SPINLOCKS` 0 and
   `OS_NUM_CORES` 6. The two internal resources do not appear among these 12.

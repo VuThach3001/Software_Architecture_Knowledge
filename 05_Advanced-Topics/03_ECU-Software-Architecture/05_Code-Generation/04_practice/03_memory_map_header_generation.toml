@@ -13,12 +13,12 @@ explanation = "`armemmap` runs its templates (profiles from `NeoCel/MemMap` plus
 [[item]]
 id = "ecu-code-generation-q-0018"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does a generated component MemMap header in `includes/neortecfggen` do with the component's code keyword?"
 options = ["Emits a Green Hills section pragma for the code", "Renames it by OS-Application for a central header", "Maps it to a fixed `.text.app` output section", "Leaves it undefined for the linker file to decide"]
 answer = 1
-explanation = "The keyword becomes `NEORTECFGGEN_START_SEC_NeoApp_…_CODE` and `NeoRteCfgGen_MemMap.h` handles it; its branches are empty in this project."
+explanation = "The keyword becomes `NEORTECFGGEN_START_SEC_NeoApp_…_CODE` and the central header `NeoRteCfgGen_MemMap.h` decides about the placement."
 
 [[item]]
 id = "ecu-code-generation-q-0019"
@@ -31,14 +31,14 @@ answer_unit = "%"
 tolerance = 0.05
 
 [[item]]
-id = "ecu-code-generation-q-0020"
+id = "ecu-code-generation-q-0060"
 type = "mcq"
-status = "reviewed"
-part = 2
-prompt = "Which `armemmap` warning means a declared section will not be placed as intended?"
-options = ["`AR_MEMMAP_WARN_010`, symbol missing", "`AR_MEMMAP_WARN_002`, no sections", "`AR_MEMMAP_WARN_006`, no pragma configuration", "`ARA2L_ARTOP_WARN_002`, schema"]
+status = "draft"
+part = 3
+prompt = "A module description declares a new kind of memory section. What must the integrator add so that the generated header can select a section for it?"
+options = ["An `#include` of the header in the linker file", "A second start keyword in the module's source", "An entry in the pragma configuration", "A rule in the RTE configuration generator"]
 answer = 2
-explanation = "Without a pragma configuration the branch only holds a comment, so the objects stay in the active (default) section."
+explanation = "The templates build each branch of the header from the declared section and from its entry in the pragma configuration. The linker file then needs a rule for the named section."
 
 [[item]]
 id = "ecu-code-generation-q-0021"
@@ -67,18 +67,18 @@ back = "From 14 templates collected in `_neogen/neobuild/module/rtegen/neoara2lt
 [[item]]
 id = "ecu-code-generation-q-0024"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Why do the component MemMap headers carry the OS-Application in the keyword although the central header places nothing yet?"
+prompt = "Why do the component MemMap headers carry the OS-Application in the keyword instead of a pragma?"
 model_answer = """
-The keyword records, per component, which OS-Applications (partitions) run its code. With all branches
-of NeoRteCfgGen_MemMap.h empty, the code goes to the default section today; but if code had to be separated
-by partition (memory protection, per-core placement), only the one central header would need pragmas,
-and the 1,072 generated headers could stay as they are.
+The keyword records, per component, which OS-Applications (partitions) run its code. The generated header only renames
+the keyword and includes the central header NeoRteCfgGen_MemMap.h, and this one decides about the placement. So the
+integrator can place the code of each combination of OS-Applications in one file, for example per core or per
+partition, and the 1,072 generated headers stay as they are.
 """
 rubric = [
   "Keyword names the OS-Applications running the component",
-  "Central header branches are empty, so default section today",
-  "Partition-specific placement needs only the central header",
-  "No need to regenerate or edit the 1,072 headers",
+  "Generated header only renames the keyword",
+  "Central header decides about the placement",
+  "No need to change the 1,072 headers",
 ]

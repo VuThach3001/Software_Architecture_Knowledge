@@ -75,7 +75,7 @@ back = "Only after caching does `GetCoreID()` work, and later start-up code (OS 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0024"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does the jump table decouple?"
-back = "The boot chain only needs the table's address (from the info table, tag 0xB); it never needs the entry functions' names or addresses."
+back = "The boot chain only needs the table's address (from the info table of the application); it never needs the entry functions' names or addresses."

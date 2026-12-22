@@ -11,64 +11,64 @@ answer = 1
 explanation = "The package has no C files: Java generators copy `*.hxt` templates for the selected device and generate the configuration hex."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0010"
+id = "ecu-startup-and-shutdown-q-0101"
 type = "mcq"
-status = "reviewed"
-part = 2
-prompt = "Which configuration part of boot control is evaluated before the PLL runs?"
-options = ["Part 2 (error reaction: plant software)", "Part 3 (configurable error reaction)", "Part 1 (at oscillator frequency)", "The epilogue"]
-answer = 2
-explanation = "Part 1 holds what is needed to bring up clocks and cores; it is read at oscillator frequency."
+status = "draft"
+part = 3
+prompt = "A settings block has a start pattern, a checksum over the settings and an end pattern. One bit of a setting changes in flash. What finds it?"
+options = ["The start pattern, because it is read first", "The end pattern, because it is read last", "Both patterns together, but only as a pair", "The checksum, because it covers the settings"]
+answer = 3
+explanation = "The patterns show that the block is there and complete. They say nothing about the bytes between them."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0011"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which generator reads `neo_NeoBootCtrl_ResetsHw.json`, `…ResetsSb.json` and `…ResetsTraps.json`?"
+prompt = "Which generator reads the reset lists that boot control writes as JSON files?"
 options = ["The OS generator", "The EcuM generator", "The memory-layout generator", "The `neo_Reset` generator"]
 answer = 3
-explanation = "`NeoResetHWResets` and `NeoResetSBResets` read the lists so boot stage and application share reset ids."
+explanation = "It builds its tables from the lists, so boot stage and application share reset ids."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0012"
+id = "ecu-startup-and-shutdown-q-0102"
 type = "numeric"
-status = "reviewed"
-part = 2
-prompt = "How many bytes remain free in the boot control configuration hex of this build?"
-answer = 536
+status = "draft"
+part = 3
+prompt = "Invented example: a settings block has a 4-byte start pattern, 2 bytes version, 2 bytes length, 24 bytes of settings, a 4-byte checksum and a 4-byte end pattern. The reserved area has 128 bytes. How many bytes stay free?"
+answer = 88
 answer_unit = "bytes"
 abs_tolerance = 0
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0013"
+id = "ecu-startup-and-shutdown-q-0103"
 type = "written"
-status = "reviewed"
-part = 2
-prompt = "Why is the boot control configuration framed by start and end patterns and split into three parts?"
+status = "draft"
+part = 1
+prompt = "Why does a boot stage need a frame around its settings block, and why is a frame of two patterns not enough?"
 model_answer = """
-The patterns let the boot code recognise a complete, valid block and reject erased or corrupt flash. The parts are
-split by when and how boot control may react to an error: part 1 is read at oscillator frequency and only brings up
-clocks and cores; part 2 describes the flash layout, and an error there starts the plant software; part 3 holds the project-tunable
-settings (next block, system chip, plant software) with a configurable error reaction.
+The boot code reads the settings at a fixed place before any other software runs. The flash there may be erased or only
+half programmed. A start and an end pattern show that a complete block is present. They do not look at the content: a
+changed bit between them needs a checksum, and a block with an older layout needs a version field. The boot code must
+also know in advance what it does with a block that is not valid, because it cannot ask anybody.
 """
-rubric = ["Patterns detect a valid versus erased or corrupt block", "Part 1 read before the PLL", "Part 2 layout, error reaction starts the plant software", "Part 3 project settings with configurable reaction"]
+rubric = ["Block may be erased or incomplete", "Patterns show that a complete block is present", "Checksum for changed content", "Version for a different layout"]
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0014"
+id = "ecu-startup-and-shutdown-q-0104"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The seven boot control hex parts"
-back = "HwBase, BootMgr, Secu, SysChip, Tsw (plant software), Cfg (project configuration), Epilogue (block end record)."
+prompt = "Which hex part of boot control differs between two projects with the same device?"
+back = "Only the configuration part. The code parts are copied unchanged from the device templates."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0015"
+id = "ecu-startup-and-shutdown-q-0105"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Next block after boot control in this build"
-back = "Block id 0x50 (80) = the customer bootloader block (256 KiB, original and copy), function id 0x0B (11) = its jump-table info entry."
+prompt = "Where do you look up the settings of boot control in readable form?"
+back = "In the generated report `_neoout/neo_NeoBootCtrl_Report.txt`. It prints the configuration as tables, so nobody has to read the hex file."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0016"

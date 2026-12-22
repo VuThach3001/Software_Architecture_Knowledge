@@ -23,7 +23,7 @@ status: reviewed
 - How many memory regions does it declare, and of which kinds?
 - What does one RAM region contain, from its start marker to its end?
 - Where does the initial value of an initialised variable live, and who copies it?
-- Which symbols tell the MPU where an OS-Application's data begins and ends?
+- Why does the data of each OS-Application form one block with a start and an end symbol?
 - What is `must_be_empty`, and why is its length zero?
 
 ### Notes Section
@@ -65,21 +65,21 @@ It has the three blocks `MEMORY`, `DEFAULTS` (empty) and `SECTIONS`.
 | Reset vector | `Reset_Vector` | 4 KiB |
 | Program flash blocks | `ASW0_Flash` … `ASW5_Flash` | 752 KiB to 3.7 MiB |
 | Data-set flash blocks | `DS0_Flash` … `DS5_Flash` (`DS5` has length 0) | 128 KiB to 2.5 MiB |
-| Protected flash, flash configuration | `CTPROT0_Flash`, `flashConfigArea` | 16 KiB, about 4 KiB |
+| Flash with a fixed special purpose | a few small regions | — |
 | Overlay RAM (calibration) | `OVLRAM00`, `01`, `10`, `11`, `20`, `21` | 1 MiB or 512 KiB |
 | Cluster RAM | `CLSTR00_RAM` … `CLSTR21_RAM` (two per cluster) | 256 or 128 KiB |
 | Core-local TCM | `CORE<n>_TCMA` (64 KiB) and `CORE<n>_TCMC` (16 KiB) for cores 0–5 | — |
 | Shared TCM-B | `RAM_ALL_TCMB` | 16 KiB |
-| System RAM | `SYSRAM0`, `SYSRAM1` (minus a security-manager share) | 128 KiB, ~113 KiB |
-| Special RAM | `NEOSECUMGR_SHRDRAM`, `NeoCB_FIXRAM`, `DFA_RAM`, `CALIBRATION_RAM` (length 0) | 12 KiB, 1 KiB, 4 MiB, 0 |
+| System RAM | `SYSRAM0`, `SYSRAM1` | up to 128 KiB |
+| RAM with a fixed special purpose | a few regions, each reserved for one purpose | — |
 | Trap | `must_be_empty` | 0 |
 
 Origins and lengths are written as expressions of the generated `NEO_MEMLAY_…` addresses,
 so the file never hard-codes a size the configuration does not know.
 
 ##### SECTIONS, top to bottom
-1. **Symbols.** A `start` address, then about 290 peripheral base addresses (CAN, firewalls,
-   clock monitors per cluster and core) as plain linker symbols, from the register-address
+1. **Symbols.** A `start` address, then about 290 base addresses of on-chip peripherals
+   as plain linker symbols, from the register-address
    headers — C code can reference them as `extern` objects without a cast from an integer.
 2. **Flash prologs.** A 512-byte `.asw<n>_prolog` / `.ds<n>_prolog` at the start of each flash
    block, with `__ASW<n>_START` and `__ASW<n>_DATASTART` symbols — header space that later
@@ -93,8 +93,8 @@ so the file never hard-codes a size the configuration does not know.
    `.bss*`, `.data*`, `.rodata*` or `.text*` section that no earlier rule matched, and place it in
    `must_be_empty` — a region of length 0. One forgotten section therefore makes the link
    fail with an overflow instead of landing somewhere random.
-8. **Project and customer parts**: epilog and checksum configuration, an MPU region-address
-   check, and two customer-shared linker fragments, all included at the end.
+8. **Project and customer parts**, included at the end, among them two customer-shared linker
+   fragments.
 
 The file defines about 3,000 distinct symbols. The map's Image Summary later lists 607 output
 sections: 590 come from this file, the other 17 are debug and tool sections the linker adds
@@ -106,25 +106,23 @@ sections: 590 come from this file, the other 17 are debug and tool sections the 
 flowchart LR
     S[".CORE2_TCMA_start<br/>__CORE2_TCMA_START"] --> B[".bss.CORE2_TCMA_SWRESET<br/>NOLOAD"]
     B --> D[".data.CORE2_TCMA_SWRESET<br/>load copy in ASW0_Flash"]
-    D --> PS[".…NEOAPP_2_Q_1…_start<br/>64-byte aligned<br/>__CORE_PROTECTION_…_START"]
+    D --> PS[".…NEOAPP_2_Q_1…_start<br/>aligned, start symbol"]
     PS --> PB["bss + data of<br/>NeoApp_2_Q_1"]
-    PB --> PE[".…NEOAPP_2_Q_1…_end<br/>__CORE_PROTECTION_…_END"]
+    PB --> PE[".…NEOAPP_2_Q_1…_end<br/>aligned, end symbol"]
     PE --> F[".bss.CORE2_TCMA_free<br/>rest of the region"]
 ```
-*Shared data first, then one protected block per OS-Application, then the unused rest as a named section.*
+*Shared data first, then one block per OS-Application, then the unused rest as a named section.*
 
 - **Zero-initialised data** is `NOLOAD` (97 such sections): nothing in flash, cleared by start-up
   code according to its reset class ([RAM initialisation](../../08_Startup-and-Shutdown/01_learning/04_ram_initialisation.md)).
 - **Initialised data** has a `ROM(…)` twin — the load image — and all 77 such twins are placed
   in `ASW0_Flash`, with `…_DATA_FLASHSTART` and `…_FLASHEND` symbols for the copy loop.
-- **Protection blocks**: an OS-Application's data is bracketed by `_start`/`_end` sections
-  aligned to 64 bytes, with `__CORE_PROTECTION_<osapp>_<kind>_<region>_START/END` (102 pairs,
-  63 of them also with `_SIZE` and `_NEXT`) and `__XBAR_PROTECTION_…` (63 sets), plus MPU
-  padding symbols between regions. The generated configuration of the MPU module
-  (`_neoout/neo_Mpu_Cfg_CoreMpu.c`, `…_CoreMpuSfgd.c`, `…_Firewall.c`) takes its region bounds
-  from the `__CORE_PROTECTION_…` symbols, and a safety-hardware configuration check reads them
-  too; no generated C file reads the `XBAR` symbols, which by name belong to the bus
-  crossbar's protection (to verify).
+- **Blocks per OS-Application**: the data of each OS-Application lies between a `_start` and
+  an `_end` section, and both define symbols. Memory protection needs exactly this. An MPU
+  describes a region by two addresses, and both must fit its alignment. So the linker file
+  collects the data of one owner in one place, aligns both ends and gives them names. Generated
+  C code can then take the bounds from the symbols instead of fixed numbers. When a variable
+  is added, the symbols move with the block, and nobody has to edit an address.
 - **Free space**: `.bss.<region>_free` fills the rest and defines `__<REGION>_FREE_START`,
   `_FREE_END` — the map then shows free space directly ([note 10](10_reading_the_map_file.md)).
 

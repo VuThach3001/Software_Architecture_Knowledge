@@ -11,14 +11,14 @@ answer = 2
 explanation = "The system timer, its ISR and all schedule tables are on core 1 in `NeoApp_1_Q_1`."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0034"
+id = "ecu-os-and-scheduling-q-0125"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "For which OS-Applications is `OsTrustedApplicationWithProtection` set to true?"
-options = ["The six safety applications", "The six QM applications", "All twelve", "None"]
+prompt = "What does the parameter `OsTrustedApplicationWithProtection` add to a trusted OS-Application?"
+options = ["It moves its tasks from privileged to user mode", "It limits its write accesses, as for a non-trusted one", "It allows other cores to call its trusted functions", "It gives every task of the application a time budget"]
 answer = 1
-explanation = "All are trusted; the QM ones run with memory-protection limits, the safety ones without."
+explanation = "The application keeps privileged mode, but its writes are restricted in the same way as those of a non-trusted application (SWS_OS 7.7.1.2)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0035"
@@ -31,31 +31,31 @@ answer = 0
 explanation = "`NeoApp_3_Q_1` owns 24 ISRs (timers, DMA, ADC, SENT, MSC) but only 4 tasks."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0036"
+id = "ecu-os-and-scheduling-q-0130"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How many trusted functions does the generated kernel declare?"
-answer = 13
-answer_unit = "1"
-abs_tolerance = 0
-explanation = "One MPU-context wrapper per OS-Application (12) plus one IOC receiver callback."
+prompt = "The reference package has 80 ISRs. 24 of them belong to `NeoApp_3_Q_1`. What share of all ISRs does core 3 serve?"
+answer = 30
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "The safety application of core 3 has no ISR, so core 3 serves 24 of 80: 24 / 80 = 0.30."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0037"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "OS-Applications of the reference package"
-back = "12, two per core: `NeoApp_<n>_Q_1` (QM) and `NeoApp_<n>_C_1` (cores 0–3) or `NeoApp_<n>_A_1` (cores 4–5); all trusted, QM ones with protection; partitions not restartable."
+back = "12, two per core: `NeoApp_<n>_Q_1` (QM) and a small safety one, `NeoApp_<n>_C_1` (cores 0–3) or `NeoApp_<n>_A_1` (cores 4–5). Each belongs to one core and one `EcucPartition`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0038"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Work split per core"
-back = "Core 0: slow application rasters, engine-synchronous tasks, safety monitoring. Core 1: fast rasters, system timer, schedule tables. Core 2: communication, slow-raster trigger. Cores 3–4: peripheral and crank/cam interrupts. Core 5: second application group."
+back = "Core 0: slow application rasters, engine-synchronous tasks. Core 1: fast rasters, system timer, schedule tables. Core 2: communication, slow-raster trigger. Cores 3–4: peripheral and crank/cam interrupts. Core 5: second application group."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0039"
@@ -66,20 +66,21 @@ prompt = "Trusted vs protected"
 back = "Trusted = privileged mode (SWS_OS 7.6). Protected trusted = still privileged, but memory writes fenced by the MPU (`OsTrustedApplicationWithProtection`)."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0040"
+id = "ecu-os-and-scheduling-q-0126"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Every task lists all twelve OS-Applications as accessing applications. What does this enable, and what does it cost?"
+prompt = "Each task has a list of accessing applications. Compare a long list with a short one: what does each make easier, and what does it cost?"
 model_answer = """
-It lets any OS-Application, on any core, activate, chain or query any task: the schedule table on core 1 can
-activate tasks on all cores, and init or calibration-wake-up tasks can chain to tasks in other applications and
-on other cores. The cost is weaker service protection: the OS cannot reject an activation from an unintended
-application, so freedom from interference for activations must be argued elsewhere (reviews, design rules).
+The list says which OS-Applications may use the task in OS calls, for example to activate it. A long list makes
+cross-core scheduling simple: a schedule table on one core can activate tasks everywhere, and tasks can chain across
+cores. But the OS then rejects fewer wrong calls, so other measures such as reviews and design rules must cover them.
+A short list documents the intended callers and lets the OS reject all others. It must be maintained whenever the
+schedule changes.
 """
 rubric = [
-  "Any application may activate or chain any task",
-  "Needed for the core-1 schedule table and cross-core chains",
-  "Service protection becomes weaker",
-  "Freedom from interference must be argued by other means",
+  "The list controls who may use the task in OS calls",
+  "Long list: easy cross-core activation and chaining",
+  "Long list: service protection rejects fewer wrong calls",
+  "Short list: stricter, but more maintenance",
 ]

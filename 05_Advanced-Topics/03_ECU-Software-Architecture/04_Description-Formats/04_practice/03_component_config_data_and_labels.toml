@@ -43,14 +43,14 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-description-formats-q-0021"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Explain what a label is and trace how a diagnostic label can end up missing from the delivered A2L while its data is still flashed."
 model_answer = """
 A label is the name under which a calibration parameter or measurement appears in the A2L, as the
 calibration tool sees it. Diagnostic configuration items (`DSM`, NEOSPEC) are read by the diagnostic
 generators in phase 1; besides C code and label-to-symbol files they write
-`_neoout/dsm_auto_cal_del_characteristics.txt`. The asap2 stage builds an internal A2L and removes every
+a list of labels into `_neoout`. The asap2 stage builds an internal A2L and removes every
 name on that list (and on the project lists) from the delivered one. The data object is still compiled,
 linked and in the hex; only the tool can no longer see it.
 """
@@ -75,7 +75,7 @@ back = "515 `*_neospecdata.xml`, 512 `*_neospecdoc.xml`, 129 `*_xdd*.xml`: diagn
 [[item]]
 id = "ecu-description-formats-q-0024"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "The three A2L deletion lists"
-back = "`_neoout/dsm_auto_cal_del_characteristics.txt` (4,722 labels, generated) and two hand-written project lists in `NeoTOOLCONF/NeoMake` (6 characteristics, 20 measurements)."
+back = "A generated list in `_neoout` (4,722 labels) and two hand-written project lists in `NeoTOOLCONF/NeoMake` (6 characteristics, 20 measurements)."

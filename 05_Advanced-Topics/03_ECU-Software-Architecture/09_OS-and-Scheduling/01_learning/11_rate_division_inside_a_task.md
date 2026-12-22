@@ -71,7 +71,7 @@ the task to smooth the load (SWS_RTE 4.2.3.2).
 | `…_NeoTask_C1_Q1_5ms_divby2_0` | 5 ms | 2 | 10 ms | hardware security module request and result |
 | `…_NeoTask_C2_Q1_10ms_divby10_0` | 10 ms | 10 | 100 ms | coolant-heater plausibility check and its adapter |
 | `…_NeoTask_C2_Q1_10ms_divby100_0` | 10 ms | 100 | 1 s | field-data protocol main function |
-| `…_NeoTask_C5_Q1_5ms_divby20_0` | 5 ms | 20 | 100 ms | `Ivd_MainFunction` |
+| `…_NeoTask_C5_Q1_5ms_divby20_0` | 5 ms | 20 | 100 ms | main function of a device component |
 | `…_NeoTask_C5_Q1_Infra_10ms_divby10_0` | 10 ms | 10 | 100 ms | field-data configuration time-out check and data handling |
 
 Only a handful of runnables use dividers; nearly everything else sits in a task of its

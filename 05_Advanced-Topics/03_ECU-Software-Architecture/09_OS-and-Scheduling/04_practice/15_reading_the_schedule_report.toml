@@ -59,15 +59,15 @@ back = "`I` init · `T` timed · `BG` background · `ETO` external trigger occur
 [[item]]
 id = "ecu-os-and-scheduling-q-0119"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Three scheduling reports per build"
-back = "`_neoout/neo_OsArSchedExtn_Report.html`, `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`, `_neoout/neo_OsMeasmt_report.txt` (monitored tasks and ISRs)."
+back = "`_neoout/neo_OsArSchedExtn_Report.html`, `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`, `_neoout/neo_OsMeasmt_report.txt` (measured tasks and ISRs)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0120"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Describe a short review routine, using the reports, after someone changed the schedule file."
 model_answer = """
@@ -75,12 +75,12 @@ Build, then compare the new report with the previous one: check the undefined-ev
 duplicate and bypass tables for new entries; look up every changed process in the process-use table to confirm the
 task count and rasters; verify priorities, cycles and chains of any touched task in the task list; read the reduced
 schedule for the changed task to confirm the order; and confirm the task is in the measurement report so its
-response time is monitored.
+response time is measured.
 """
 rubric = [
   "Diff the problem tables",
   "Check process use and rasters",
   "Check task list attributes",
   "Confirm order in reduced schedule",
-  "Confirm monitoring coverage",
+  "Look the task up in the measurement report",
 ]

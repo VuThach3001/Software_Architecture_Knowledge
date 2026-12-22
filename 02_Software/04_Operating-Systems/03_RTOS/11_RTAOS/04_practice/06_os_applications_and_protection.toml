@@ -34,14 +34,16 @@ explanation = "SWS_Os_00795: the OS can restrict write access of trusted OS-Appl
 source = { spec = "R19-11:SWS_OS", section = "7.7.1.2" }
 
 [[item]]
-id = "rtaos-q-0044"
+id = "rtaos-q-0066"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "How many trusted functions does the reference package's generated Os_Cfg.h count?"
-answer = 13
-answer_unit = "trusted functions"
+prompt = "The reference package configures 97 tasks and 80 ISRs in 12 OS-Applications. How many task and ISR references do the 12 containers hold together?"
+answer = 177
+answer_unit = "references"
 abs_tolerance = 0
+explanation = "Every task and every ISR belongs to exactly one OS-Application (SWS_OS 7.6), so each appears once: 97 + 80 = 177."
+source = { spec = "R19-11:SWS_OS", section = "7.6" }
 
 [[item]]
 id = "rtaos-q-0045"
@@ -82,9 +84,9 @@ prompt = "The three states of an OS-Application"
 back = "APPLICATION_ACCESSIBLE (default after StartOS), APPLICATION_RESTARTING (terminated with restart, until it calls AllowAccess), APPLICATION_TERMINATED (final). Foreign calls to a non-accessible application return E_OS_ACCESS."
 
 [[item]]
-id = "rtaos-q-0048"
+id = "rtaos-q-0067"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Trust settings of the reference package's OS-Applications"
-back = "All 12 are trusted; the 6 QM applications are 'trusted with protection' (writes fenced by the MPU), the 6 safety applications are not. Class SC3 means no timing protection, and no ProtectionHook is configured."
+prompt = "In which containers of the OS configuration does a project describe the protection of its OS-Applications?"
+back = "`OsOS`: the scalability class, which decides the kinds of protection. `OsApplication`: trust, fencing of trusted applications, core, partition and an optional restart task. `OsHooks`: the ProtectionHook. (SWS_OS 10.2.9, 10.2.16, 10.2.20)"

@@ -41,18 +41,18 @@ back = "`Os_Cbk_Set_<C>` (program next match), `Os_Cbk_Now_<C>` (read timer), `O
 [[item]]
 id = "ecu-os-and-scheduling-q-0045"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Interrupt priority bands"
-back = "32: category 1 trap handlers per core · 31: one category 1 external interrupt · 30: per-core cross-core ISR · 1–29: category 2 device ISRs (timer ISRs at 3)."
+prompt = "Interrupt priority bands, from high to low"
+back = "Category 1 handlers (they run without the OS) · the per-core cross-core ISR (highest category 2 ISR) · all other category 2 device ISRs."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0046"
+id = "ecu-os-and-scheduling-q-0122"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Chain of the monitoring alarm"
-back = "External watchdog driver → SetRelAlarm(`NeoAlarm_NeoMo`) → AlarmTimer compare → `NeoIsr_neo_OsShell_AlarmTimer` → `Os_AdvanceCounter_AlarmTimer` → alarm activates `NeoTask_C0_C1_NeoMo` (prio 13) → task re-arms the alarm."
+prompt = "Chain from the system timer to the 1 ms task of core 1"
+back = "Compare match → `NeoIsr_neo_OsShell_SystemTimer` → `Os_AdvanceCounter_SystemTimer()` → expiry point of `NeoTable_Drv` is due → `NeoTask_C1_Q1_1ms` is activated → `Os_Cbk_Set_SystemTimer()` programs the next match → dispatch after the ISR."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0047"

@@ -5,10 +5,10 @@ kind: concept
 packages: [NeoOs, NeoConf, Rte]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "7.6, 7.7.1, 7.7.5, 7.9, 7.10" }
+    - { release: R19-11, document: SWS_OS, section: "7.6, 7.7.1, 7.7.3, 7.7.5, 7.9, 7.10" }
+    - { release: R19-11, document: TPS_ECUConfiguration, section: "3.3.2" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, EcucPartition, EcucCoreDefinition] }
-    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c" }
 status: reviewed
 ---
 
@@ -18,10 +18,10 @@ status: reviewed
 
 ### Cue Column
 - How many OS-Applications run on each core, and what separates the two?
-- Which OS-Applications are "trusted with protection", and what does that flag change?
-- Where are the counters, the alarm and the three schedule tables owned?
-- Why does every task list all twelve OS-Applications as "accessing applications"?
-- What are the thirteen trusted functions?
+- Which configuration parameters decide what an OS-Application may do?
+- Where are the counters and the three schedule tables owned?
+- What does the list of "accessing applications" of a task control?
+- What does a trusted function do, and what does the IOC do?
 - How do OS-Applications on different cores exchange data?
 
 ### Notes Section
@@ -67,8 +67,8 @@ or *non-trusted*; with memory protection the OS restricts which memory a domain 
 write (SWS_OS 7.7.1). Trusted functions are the controlled door between domains
 (SWS_OS 7.7.5). On a multicore ECU every OS-Application lives on exactly one core
 (SWS_OS 7.9), and data between OS-Applications goes through the IOC (SWS_OS 7.10).
-The general concepts are planned in the RTA-OS topic, note *OS applications and
-protection* ([11_RTAOS](../../../../02_Software/04_Operating-Systems/03_RTOS/11_RTAOS/README.md)).
+The general concepts are in the RTA-OS topic, note
+[OS-Applications and protection](../../../../02_Software/04_Operating-Systems/03_RTOS/11_RTAOS/01_learning/06_os_applications_and_protection.md).
 
 #### 2. In the Reference Package
 
@@ -82,7 +82,7 @@ OS-Application is the QM partition (`Q`) and one is a safety partition (`C` on c
 | OS-Application | Tasks | ISRs | Also owns |
 |----------------|-------|------|-----------|
 | `NeoApp_0_Q_1` | 29 | 10 | `Rte_TickCounter`, `Rte_TOutCounter` |
-| `NeoApp_0_C_1` | 10 | 2 | `AlarmTimer`, `NeoAlarm_NeoMo` |
+| `NeoApp_0_C_1` | 10 | 2 | `AlarmTimer` |
 | `NeoApp_1_Q_1` | 11 | 6 | `SystemTimer`, all three schedule tables |
 | `NeoApp_1_C_1` | 3 | 0 | — |
 | `NeoApp_2_Q_1` | 15 | 12 | — |
@@ -97,67 +97,72 @@ OS-Application is the QM partition (`Q`) and one is a safety partition (`C` on c
 The scheduling extension's OS export adds two RTE time-out counters and two alarms,
 all owned by `NeoApp_2_Q_1` (note 09).
 
-The table shows the work split: core 0 carries application rasters, engine-synchronous
-tasks and safety monitoring; core 1 runs the fast rasters and owns the system timer
+The table shows the work split: core 0 carries application rasters and engine-synchronous
+tasks; core 1 runs the fast rasters and owns the system timer
 with the schedule tables; core 2 hosts communication (FlexRay and CAN interrupts, the
 10 ms task that triggers the slow rasters); cores 3 and 4 serve the timer, DMA, ADC,
 SENT and crank/cam interrupts; core 5 runs the second group of application rasters.
 The safety partitions are deliberately small: a 10 ms task and a calibration-wake-up
 10 ms task on cores 1–5 (core 1 adds one background task), and on core 0 a full set of
-1, 2, 10 and 100 ms rasters, init tasks and the alarm-driven monitoring task.
+rasters and init tasks.
 
-##### Trust and protection
-All twelve OS-Applications are **trusted**. They differ in
-`OsTrustedApplicationWithProtection`: it is `true` for the six QM applications and
-`false` for the six safety ones. A trusted application *with* protection still runs
-privileged but under memory-protection limits, so QM code cannot overwrite safety
-data; the safety applications run without those limits (to verify which regions the
-MPU set-up grants). The scalability class SC3 provides exactly this — memory
-protection without timing protection (note 02).
+##### Parameters that decide the rights
+The configuration container of an OS-Application and of its partition holds the switches
+for protection. AUTOSAR defines them, and a project sets each one from its safety concept:
+
+| Parameter | Question it answers | Source |
+|-----------|---------------------|--------|
+| `OsTrusted` | Does the code run in privileged mode? | SWS_OS 7.6 |
+| `OsTrustedApplicationWithProtection` | Are the writes of a *trusted* application limited as well? | SWS_OS 7.7.1.2 |
+| `OsTaskAccessingApplication` and its counterparts for other objects | Which OS-Applications may use this object in OS calls? | SWS_OS 7.7.3 |
+| `PartitionCanBeRestarted` | Is the software of the partition able to handle a restart? | TPS_ECUConfiguration 3.3.2 |
 
 > [!NOTE]
-> "Trusted" and "protected" are two different switches. A protected trusted
-> application keeps privileged mode (for fast OS calls and peripheral access) but has
-> its writes fenced.
+> "Trusted" and "protected" are two different switches. A trusted application *with*
+> protection keeps privileged mode, but its writes are limited like those of a non-trusted one.
 
-##### Partitions behind the applications
-Each `EcucPartition` has `PartitionCanBeRestarted = false`: there is no
-restart of a single partition, any fatal error escalates to the whole ECU. Only the
-partition of `NeoApp_0_Q_1` has `EcucPartitionBswModuleExecution = true`, i.e. is
-declared as the one that runs basic-software modules (to verify how the BSW of other
-cores is accounted for).
+How the reference package sets these parameters belongs to its safety concept and is left
+out here on purpose.
 
-##### Access lists
-Each task lists all twelve OS-Applications as `OsTaskAccessingApplication`, and so do
-the three schedule tables and `AlarmTimer`; `SystemTimer` and the two RTE counters of
-the OS values are open to the six QM applications only. This allows any core to activate
-any task — for example chain tasks across cores (note 13) — at the cost of weaker
-service protection. Per-application hooks: start-up and shutdown hooks are on for all
-twelve (`StartupHook_NeoApp_<…>` and `ShutdownHook_NeoApp_<…>` in
-`NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c`), error hooks are off.
+##### Who may use which object
+OS-Applications do not only share data, they also share OS objects. The schedule table on
+core 1 activates tasks on all cores, and chain tasks hand over from one core to the next
+(note 13). Each of these calls needs the permission of the target object. A task without
+the caller in its list is out of reach, and the OS answers the call with an error.
+
+The lists are a trade-off:
+- **Long lists** make cross-core scheduling easy. A wrong call from a foreign partition is
+  then less likely to be rejected.
+- **Short lists** document the intended callers and let the OS reject all others. They must
+  be maintained with every change of the schedule.
 
 ##### Trusted functions and IOC
-The kernel has 13 trusted functions: one MPU-context wrapper per OS-Application from
-the hardware-safety package, plus one IOC receiver callback generated for the RTE.
-Cross-application data uses the IOC functions in `Ioc.h`, generated from channels that
-the RTE defines (no `OsIoc` container exists in the project values). The generator log
-even notes channels whose sender and receiver turn out to be in the same
-OS-Application.
+AUTOSAR has two standard ways across the border between OS-Applications. They carry
+different things:
+- A **trusted function** carries a *call*. A trusted OS-Application offers a service, and
+  others call it with `CallTrustedFunction`, an index and a pointer to the parameters
+  (SWS_OS 7.7.5).
+- The **IOC** carries *data* (SWS_OS 7.10). In the reference package its functions are in
+  `Ioc.h`. They are generated from channels that the RTE defines, so the project values
+  hold no `OsIoc` container.
 
 #### 3. Worked Example
 Where can `NeoIsr_neo_OsShell_SystemTimer` run, and who may touch the schedule tables?
 The ISR belongs to `NeoApp_1_Q_1`, so it runs on core 1. The schedule tables are owned by
 the same application and driven by `SystemTimer`, also owned there. When the table
-activates `NeoTask_C5_Q1_10ms`, the activation crosses from core 1 to core 5 — allowed
-because every task accepts all twelve applications, and carried out by the kernel's
-cross-core mechanism (SWS_OS 7.9.11).
+activates `NeoTask_C5_Q1_10ms`, the activation crosses from core 1 to core 5. The
+configuration has to permit it, and the kernel's cross-core mechanism carries it out
+(SWS_OS 7.9.11).
 
 #### 4. Elsewhere
-| Choice | Reference package | Alternative |
-|--------|-------------------|-------------|
-| Partitions per core | 2 (QM + one safety level) | 1 per core (no mixed criticality) or 3 (QM, B, D) |
-| Trust | all trusted, QM fenced | non-trusted QM applications in user mode (stronger, slower) |
-| Restart | none | restartable QM partition (needs restart tasks and clean-up) |
+The reference package has two partitions per core: QM and one safety level. Other designs are
+possible:
+
+| Choice | One option | Another option |
+|--------|------------|----------------|
+| Partitions per core | one (no mixed criticality) | three, for example QM, B and D |
+| Trust | trusted: fast access to peripherals and OS | non-trusted: user mode, stronger separation, slower calls |
+| Restart | the whole ECU restarts | one partition restarts (needs restart tasks and clean-up) |
 
 **Related**
 - [04 Task naming](04_task_naming_core_partition_raster.md) · [06 Target port layer](06_target_port_layer.md) · [13 Init, shutdown and special tasks](13_init_shutdown_and_special_tasks.md)

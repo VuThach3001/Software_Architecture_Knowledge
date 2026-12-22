@@ -6,9 +6,9 @@ packages: [NeoBswLib, NeoBootCtrl, NeoESM, NeoSysB]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3.2, 7.6.6, 7.7.2, 8.6.2.5" }
+    - { release: R19-11, document: SWS_MCUDriver, section: "8.2.4" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [neo_ResetRequest, neo_Reset_GetResetReason, neo_Reset_GetResetClassification, neo_Reset_GetResetCounter] }
-    - { package: NeoBswLib, path: "NeoBswLib/neo_Reset/neo_Reset_LoopHndl.c", symbols: [Reset_CheckForLoop] }
 status: reviewed
 ---
 
@@ -20,9 +20,9 @@ status: reviewed
 - Into which five groups are reset ids split, and where does each group's list come from?
 - How does a software reset carry its reason across the reset?
 - What is a reset class, and who reads it?
-- What is a reset loop, how is it detected, and what is the reaction?
+- What is a reset loop, and how can software recognise one?
 - How does the reset reason reach the ECU State Manager?
-- Why does a software reset store its id together with a complement?
+- Why should a reason that is kept in RAM be stored in a form that can be checked?
 
 ### Notes Section
 
@@ -52,7 +52,9 @@ EcuM reads `Mcu_GetResetReason` and maps it through the configured wakeup source
 targets, because a reset can be done by the MCU, the watchdog manager or an I/O pin, and
 it can track time and cause of previous resets (7.7.2). A callout
 `EcuM_LoopDetection` is called on every start-up when loop detection is enabled
-(8.6.2.5) — but what counts as a loop is left to the integrator. The general topic is
+(8.6.2.5) — but what counts as a loop is left to the integrator. The driver's own list of
+reasons is short: power-on, watchdog, software, undefined, plus values that a device may
+add (SWS_MCUDriver 8.2.4). The general topic is
 `02_Software/19_AUTOSAR/07_Mode-Management`.
 
 #### 2. In the Reference Package
@@ -71,70 +73,64 @@ flowchart LR
   RR --> RI["Reset id, class, counter, history"]
   RI --> LD{"Loop condition met?"}
   LD -->|"no"| GO["Start the application"]
-  LD -->|"yes"| CB["Stay in the bootloader"]
+  LD -->|"yes"| CB["Reaction chosen by the project"]
   RI --> RAM["RAM init type (note 04)"]
   RI --> EC["EcuM wakeup source from reset reason"]
 ```
 *Five id groups feed one evaluation at start-up; its result drives RAM init, EcuM and the loop check.*
 
 ##### One numbering, five groups
-`neo_Reset` (`NeoBswLib/neo_Reset`) owns all reset ids. Each id carries its group in the
-upper digits of a 16-bit value:
+`neo_Reset` (`NeoBswLib/neo_Reset`) owns all reset ids. Each id is a 16-bit value, and its
+upper digits name the group:
 
-| Group | Id offset | Entries | Source of the list |
-|---|---|---|---|
-| Hardware resets | `0x0000` | 53 | Boot control JSON for the device |
-| Boot-stage resets ("SB") | `0x1000` | 34 | Boot control JSON plus common list |
-| Traps | `0x3000` | 7 | Boot control JSON |
-| Application soft resets | `0x5000` | 6 | Project configuration |
-| Application software resets | `0x6000` | 141 | Project configuration |
+| Group | Source of the list |
+|---|---|
+| Hardware resets | Boot control JSON for the device |
+| Boot-stage resets ("SB") | Boot control JSON plus common list |
+| Traps | Boot control JSON |
+| Application soft resets | Project configuration |
+| Application software resets | Project configuration |
 
-The boot-stage group shows what can go wrong *before* the application: reprogramming
-resets, an illegal path in programming, exit of the plant software, a trap inside the
-boot stage, PLL loss of lock before safety monitoring is active, and the reset after a
-diagnostic "ECU reset" service. The trap group has entries for data abort, prefetch
-(program fetch) abort, undefined instruction, supervisor call, NMI, a user-mode trap
-and an unknown trap (note 12). Application ids include `NEO_MAIN_OS_RETURN_E` (the OS
-returned to `neo_Main_Core<n>`) and resets that system control requests (note 10).
+One numbering for all has a practical benefit. A tester reads a single number and knows at
+once which part of the system to ask. A reset raised in the boot stage, before the
+application existed, is reported with the same service as a reset that the application
+requested itself. The trap group has entries for the exception types of the core, such as
+a data abort or an undefined instruction (note 12).
 
 ##### Asking for a reset
 Code calls `neo_ResetRequest(id, userValue)`, or the adapter
 `neo_Reset_Request(group, id, userValue)` from `NeoBswLib/neo_BswLibAdapt/reset.h`; the 32-bit
-user value is stored with the id for later analysis. Before resetting, `neo_Reset` saves an **environment** in RAM
-that survives the reset: the id, its bitwise **complement** and the user value. At the
-next start `neo_Reset_Init` reads the hardware flags in a fixed order — power-on first,
-then destructive, then functional events — and, for a software reset, checks that id
-and complement match. A mismatch means the RAM was corrupt or the reset came
-unexpectedly; it is then handled like a trap (note 04).
+user value is stored with the id for later analysis. Before resetting, `neo_Reset` saves this
+**environment** in RAM that survives the reset. At the next start `neo_Reset_Init` reads the
+hardware flags and combines them with the saved environment.
+
+Any such design must solve one problem. RAM is not a safe messenger: after a power-on it
+holds random data, and a write can be interrupted. So a stored reason needs redundancy. A
+common method is to store the value twice, the second time with all bits inverted
+(section 3). What happens when a stored reason cannot be trusted is decided by the project
+and left out here on purpose.
 
 ##### Classes and per-id configuration
-Each id has a 16-bit configuration word in its group's table (`_neoout/neo_Reset_Cfg.c`).
-It packs a **loop condition** index (bits 0–4), a **reset class** 0, 1 or 2 (bits 5–6),
-history-buffer visibility (bit 7) and a destructive flag (bit 8)
-(`NeoBswLib/neo_Reset/neo_Reset_DefinesPrv.h`; the report prints the same four fields per id). In this build 180 entries are class 0, 35 class 1 and
-26 class 2; all boot-stage entries are class 1. Applications read the class through
-`neo_Reset_GetResetClassification()`; what each class means for the reaction is
-project policy (to verify).
+Each id has a small configuration record in its group's table (`_neoout/neo_Reset_Cfg.c`):
+a reset **class**, the link to a loop condition, and settings for the history. Applications
+read the class through `neo_Reset_GetResetClassification()`. A class lets the application
+react to a group of resets without knowing every single id. What each class means for the
+reaction is project policy.
 
-Other services: `neo_Reset_GetResetReason()` (current id), `neo_Reset_GetResetCounter()`,
-`neo_Reset_SoftResetDetected()`, `neo_Reset_isSystemRecoveryRst()`, and a reset
-monitor started in the init list (`neo_Reset_Monitor_Ini`) and stopped at shutdown.
+Other services are `neo_Reset_GetResetReason()` (current id), `neo_Reset_GetResetCounter()`
+and `neo_Reset_SoftResetDetected()`.
 
 ##### Reset loops
-A software fault that hits early in every start would reset the ECU forever, and a
-looping ECU cannot be reprogrammed. `Reset_CheckForLoop` (`neo_Reset_LoopHndl.c`) keeps
-a history buffer of recent reset ids with the time between them. It counts equal and
-different ids against a **loop condition**: a minimum cycle time and a maximum number of
-software resets within it. The table in this build has five conditions, for example
-"8 resets within 6,000,000 µs" (the default) and "3 within 2,000,000 µs" (special), that is
-6 s and 2 s (`_neoout/neo_Reset_Report.txt`). A per-id special condition is checked first,
-then the default.
+A software fault that hits early in every start would reset the ECU forever. Such an ECU
+is of no use to the driver, and a workshop may not even be able to reprogram it. To
+recognise the situation, software needs a memory of earlier starts: a history of recent
+reset ids and the time between them. `neo_Reset` keeps such a history and compares it with
+configurable **loop conditions** of the form "so many resets within so much time".
 
-> [!WARNING]
-> When a loop is detected, the reset configuration is switched to the boot-stage table
-> and the software **stays in the customer bootloader**, so the ECU can still be
-> reprogrammed. The comment in the loop handler explains why the switch matters: after
-> reprogramming, the old application's callbacks no longer exist and calling them would trap.
+Two limits pull in opposite directions. A strict limit reacts quickly but may also hit a
+driver who turns the key several times. A generous limit avoids that and lets a real loop
+run longer. Common reactions in the industry are to wait before the next start, to start
+with fewer functions, or to stay in a small program that can receive new software.
 
 ##### Hand-over to EcuM
 After `EcuM_AL_DriverInitOne`, the EcuM gets the MCU reset reason and, if it maps to a
@@ -144,18 +140,35 @@ is small; the reference package's own reset logic lives in `neo_Reset`, not in
 `EcuM_LoopDetection`. The EcuM still has 4 reset modes and 4 shutdown causes configured.
 
 #### 3. Worked Example
-Terminal 15 comes back during after-run. This project sets the system-control option
-`…AFTERRUN_SOFTWARERESET_ON_T15`, so leaving POSTDRIVE with T15 on restarts the ECU
-(`NeoSysB/neo_SyC_States/neo_SyC_States.c`, the leave-POSTDRIVE hook):
-1. System control calls `neo_SyC_PrepareEcuReset()`, which enters the EEPROM adapter's
-   exclusive area so that no EEPROM RAM write is in progress, then
-   `neo_Reset_Request(NEO_SYC, NEO_SYC_RESET_T15, 42)`.
-2. `neo_Reset` stores id `0x6000`, its complement and 42, then resets.
-3. On restart the flags say "software reset"; id and complement match. The id is not
-   destructive, so the RAM-init type is "software reset" and TrapRst and PoRst RAM survive.
-4. The id goes into the history; its loop condition is `NEO_RESET_NO_LOOPCOND` and its
-   class is 0 (`_neoout/neo_Reset_Report.txt`).
-5. Later, diagnostics read the reason and the user value.
+**All ids, times and limits are invented.**
+
+*Part 1: is the stored reason valid?* Software requests a reset with id `0x1234`. It stores
+the id and its complement `0xEDCB`. At the next start the code combines both with
+exclusive-or:
+
+| Stored id | Stored complement | id XOR complement | Result |
+|---|---|---|---|
+| `0x1234` | `0xEDCB` | `0xFFFF` | valid |
+| `0x1235` (one bit changed) | `0xEDCB` | `0xFFFE` | not valid |
+| `0x0000` (RAM was cleared) | `0x0000` | `0x0000` | not valid |
+
+The last row shows why the second copy is inverted. Two equal copies of a cleared RAM
+would look like a valid id 0.
+
+*Part 2: is it a loop?* The loop condition is "4 resets within 10 s". The history holds
+these times:
+
+| Reset | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Time in s | 0 | 7 | 12 | 14 | 16 |
+
+- At reset 4 (14 s) the window reaches back to 4 s. It contains resets 2, 3 and 4. That is
+  3 resets, so no loop yet.
+- At reset 5 (16 s) the window reaches back to 6 s. It contains resets 2, 3, 4 and 5. That
+  is 4 resets, so the condition is met.
+
+Reset 1 does not count in either case, because it is too old. A plain counter without the
+time could not make this difference.
 
 #### 4. Elsewhere
 
@@ -163,7 +176,7 @@ Terminal 15 comes back during after-run. This project sets the system-control op
 |---|---|---|
 | AUTOSAR (standard) | `Mcu_GetResetReason`, mapped to wakeup sources | `EcuM_LoopDetection` callout, integrator-defined |
 | Typical MCU SDK | Read and clear the reset status register in startup code | Usually none, or a no-init counter |
-| Reference package | Five id groups, complement-checked environment, classes, history | Time-window loop conditions; stay in bootloader |
+| Reference package | Five id groups, saved environment, classes, history | Configurable loop conditions over a time window |
 | Linux | `last_reset` from firmware, pstore for crash logs | Boot counters in the bootloader (bootcount) |
 
 **Related**

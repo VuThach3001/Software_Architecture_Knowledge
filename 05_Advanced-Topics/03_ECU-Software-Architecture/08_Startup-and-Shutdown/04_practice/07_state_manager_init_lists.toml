@@ -44,24 +44,24 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0053"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 4
 prompt = "Compare where `NvM_ReadAll` and the communication stacks are initialised in the AUTOSAR standard and in the reference package, and name one benefit and one cost."
 model_answer = """
 The standard places them in the UP phase after StartOS, driven by the BswM (driver init list or rules), and keeps
 the pre-OS phase short. The reference package runs them in EcuM_AL_DriverInitOne before StartOS; the BswM init list is
-empty. Benefit: all data, calibration and communication are ready before the first task runs. Cost: a long pre-OS
-phase without OS services, protection by tasks or timing supervision, and a deviation from the standard's structure.
+empty. Benefit: stored data and communication are ready before the first task runs. Cost: the code in this phase cannot
+use OS services such as events, tasks or alarms, and the structure differs from the standard, which makes comparison harder.
 """
-rubric = ["Standard: UP phase via BswM", "Reference package: pre-OS in DriverInitOne", "Benefit: data ready before first task", "Cost: long phase without OS services"]
+rubric = ["Standard: UP phase via BswM", "Reference package: pre-OS in DriverInitOne", "Benefit: data ready before first task", "Cost: no OS services in this phase"]
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0054"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "The `EcuM_Init` sequence in the reference package"
-back = "Phase START_PREOS (programmable interrupts not set: `ECUM_INTERRUPTS_ENABLE` is FALSE) → DriverInitZero (generated empty) → DeterminePbConfiguration + check → `StartCore` for all OS cores → DriverInitOne on every core → reset reason to wakeup source, default shutdown target → SwitchOsAppMode (stub) → StartOS(default app mode)."
+back = "Phase START_PREOS → DriverInitZero (generated empty) → DeterminePbConfiguration and post-build steps → `StartCore` for all OS cores → DriverInitOne on every core → reset reason to wakeup source, default shutdown target → SwitchOsAppMode (stub) → StartOS(default app mode)."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0055"

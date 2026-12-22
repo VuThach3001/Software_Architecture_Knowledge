@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_States", symbols: [neo_SyC_States] }
     - { package: NeoSysB, path: "NeoSysB/neo_T15", symbols: [neo_T15_Init] }
-    - { package: NeoSysB, path: "NeoSysB/neo_MRly", symbols: [neo_MRly_Init, neo_MRly_Ctrl_OpenShDwn] }
+    - { package: NeoSysB, path: "NeoSysB/neo_MRly", symbols: [neo_MRly_Init] }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_Power", symbols: [neo_SyC_PowerOff] }
     - { package: NeoSysA, path: "NeoSysA", symbols: [T15_Vld2Lcy, MRly_Vld2Lcy, SyC_Vld2Lcy, SyC_AftRunDiag] }
 status: reviewed
@@ -20,7 +20,7 @@ status: reviewed
 ## Topic: System control, power and terminal 15
 
 ### Cue Column
-- What is terminal 15, and why is it debounced and substituted?
+- What is terminal 15, and why is it debounced?
 - What is the main relay, and when may it open?
 - Which states does system control's state machine have, and what moves it between them?
 - What is a "prolonger", and who uses it?
@@ -65,8 +65,8 @@ The EcuM's RUN/POST_RUN handling is switched off in this project. The life cycle
 | Module | Job |
 |---|---|
 | `neo_SyC_States` | Main state machine of the ECU, prolongers and delays |
-| `neo_T15` | Terminal 15: raw signal, debounce, substitution |
-| `neo_MRly` | Main relay control and its stuck diagnosis |
+| `neo_T15` | Terminal 15: from the raw signal to a logical state |
+| `neo_MRly` | Main relay control and diagnosis |
 | `neo_SyC_Power` | Switch-on reasons, power-fail and wakeup information, power-off |
 | `neo_SyC_PowerUnderVoltage` | Under-voltage handling |
 | `neo_SyC_ShutdownServices` | Wakeup checks while shutting down |
@@ -99,11 +99,10 @@ init, prolong, network, delay and finished; POSTDRIVE through init, diagnosis be
 storage begin, prolong, network, diagnosis end, storage end, delay and finished (note 11);
 PREPARE_SHUTDOWN through init, main relay, diagnosis, storage, delay and finished.
 
-A drive or wait request in PREPARE_SHUTDOWN does not switch state. With the project's
-reset callouts enabled (`NeoConf/NeoSysB/neo_SyC/neo_SyC_Environment_Cfg.h`), the project file
-`NeoConf/NeoSysB/neo_SyC_States/neo_SyC_States_Cfg_Project.c` requests a reset instead:
-`NEO_SYC_RESET_T15` for a drive request, `NEO_SYC_RESET_RESTART` for a wait request
-(user values `0xA0` and `0xA1`; `0xA2` and `0xA3` for the same requests in SHUTDOWN).
+A drive or wait request in PREPARE_SHUTDOWN does not switch back. By then the ECU has
+stopped parts of its software, for example the RTE. A clean restart is simpler than
+starting each part again in the middle of a shutdown. A project configures this in
+`NeoConf/NeoSysB/neo_SyC_States`.
 
 ##### Prolongers
 Functions that need the ECU awake longer register as **users** with rights. This
@@ -112,27 +111,37 @@ the NeoSysA adapter …), each a bit in a 5-byte bitfield. Rights are *prolong* 
 current state), *delay* and *shorten or ignore network* (the user may end the wait for
 network management). Here 12 users have *prolong* only and 23 have *prolong* and
 *shorten*; none has *delay*. Each state with prolongers (WAIT, POSTDRIVE, PREPARE_SHUTDOWN)
-has its own bitfield, plus scope bitfields; all are visible as measurement points
-(`_neoout/neo_SyC_States_Report.txt`). A timeout history in NvM records who prolonged too
-long.
+has its own bitfield.
+
+The design has a weak point that every prolonger concept shares: one user that never
+releases its bit would keep the ECU awake until the battery is empty. So such a concept
+needs a time limit and a record of who held the ECU too long.
 
 ##### Terminal 15
-`neo_T15` turns the raw input into a logical T15:
-1. read the raw level and its validity from the power I/O signal;
-2. debounce with two calibratable times (high-to-low and low-to-high, 0–100 ms);
-3. **substitute**: if communication with the driver chip fails, T15 is assumed on, so
-   a driving vehicle is never shut down by a broken path;
-4. publish the logical state, which drives the transitions above.
+`neo_T15` turns the raw input into a logical state:
 
-A T15 state from the vehicle network also exists (a FlexRay signal) for plausibility
-(how it is combined is to verify).
+1. read the raw level and its validity from the power I/O signal;
+2. debounce it, with separate times for switching on and switching off;
+3. publish the logical state, which drives the transitions above.
+
+**Why debounce?** The contact bounces, and the supply drops for a moment when the starter
+motor turns. Without a filter each short dip would look like "ignition off". The times are
+calibratable, because they depend on the vehicle. Section 3 shows the effect with invented
+numbers.
+
+**What if the level cannot be read?** The state machine still needs an answer. "Off" may
+stop an ECU that is needed; "on" may keep an ECU awake that should sleep. A project decides
+this in its safety concept, and the decision is left out here on purpose.
+
+In many vehicles the ignition state is also sent over the vehicle network. A second,
+independent source allows a plausibility check.
 
 ##### Main relay
-`neo_MRly` is configured as **AlwaysOn**: the relay stays closed in every state and
-opens only at the very end, in `EcuM_AL_SwitchOff` (`neo_MRly_Ctrl_OpenShDwn`), and only
-with T15 off. Other options would open it in WAIT, in PREPARE_SHUTDOWN or by a callout.
-A stuck relay (does not open) is diagnosed; this diagnosis is configured to run in the
-shutdown phase (the other choices are "off" or once per drive cycle in the up phase).
+`neo_MRly` offers several moments for opening the relay, and a project picks one in the
+configuration. The rule behind the choice is simple: whoever still needs supply must be
+finished first. So the relay is the last thing to open, after the memory writes (note 11).
+
+A relay is a mechanical part and wears out, so its function is usually monitored.
 
 ##### Effects on the OS and the RTE
 - Every main-state change can switch the **OS task list** through
@@ -148,15 +157,27 @@ shutdown phase (the other choices are "off" or once per drive cycle in the up ph
 > after-run timeouts and writes them to EEPROM at shutdown.
 
 #### 3. Worked Example
-The driver turns the key off and on again within a few seconds:
-1. Logical T15 goes low after the debounce time; DRIVE → POSTDRIVE; post-drive task list.
-2. The after-run starts: diagnosis and storage phases, prolongers hold it.
-3. T15 comes back high and the state machine leaves POSTDRIVE towards DRIVE. This
-   project sets `…AFTERRUN_SOFTWARERESET_ON_T15`, so the leave-POSTDRIVE hook calls
-   `neo_SyC_PrepareEcuReset` and requests the reset `NEO_SYC_RESET_T15` (note 05).
-   Without that option the ECU would go back to DRIVE without a restart.
-4. The main relay never opened, because it opens only at switch-off, so the ECU restarts
-   with its supply held.
+**All times are invented.** Terminal 15 is read every 10 ms. The debounce time for
+switching off is 30 ms, for switching on 20 ms. A new level must be stable for this time
+before the logical state changes.
+
+| Time | Raw level | Logical T15 | What happens |
+|---|---|---|---|
+| 0 ms | high | on | the ECU is in DRIVE |
+| 100 ms | drops to low | on | the off timer starts |
+| 120 ms | back to high | on | the dip lasted 20 ms, less than 30 ms: ignored |
+| 500 ms | drops to low | on | the off timer starts again |
+| 530 ms | still low | **off** | DRIVE → POSTDRIVE, post-drive task list |
+| 2,000 ms | back to high | off | the on timer starts |
+| 2,020 ms | still high | **on** | the driver wants to drive again |
+
+1. The dip at 100 ms could come from the starter motor. The filter hides it.
+2. At 530 ms the after-run starts: diagnosis and storage phases, prolongers hold the ECU.
+3. At 2,020 ms the ECU is still in POSTDRIVE. The relay never opened, so the supply was
+   there all the time. The state machine leaves POSTDRIVE towards DRIVE.
+
+Step 3 has two possible designs. The ECU continues where it is, or it restarts with a clean
+state. A restart costs time but avoids half finished functions. The project configures it.
 
 #### 4. Elsewhere
 
@@ -164,8 +185,8 @@ The driver turns the key off and on again within a few seconds:
 |---|---|---|
 | Drive / after-run | RUN and POST_RUN with run requests via BswM | DRIVE and POSTDRIVE in `neo_SyC_States` |
 | Keeping awake | `EcuM_RequestRUN` / `EcuM_RequestPOST_RUN` | Prolonger bits per user |
-| Ignition | A wakeup source / I/O signal | `neo_T15` with debounce and substitution |
-| Power hold | Integrator code | `neo_MRly` with options and stuck diagnosis |
+| Ignition | A wakeup source / I/O signal | `neo_T15` with debounce |
+| Power hold | Integrator code | `neo_MRly` with configurable opening |
 | Phase-dependent tasks | Not specified | OS task-list switch |
 
 **Related**

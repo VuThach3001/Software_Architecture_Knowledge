@@ -2,10 +2,10 @@
 id: ecu-startup-and-shutdown-n-03-jump-table-and-per-core-entry
 title: Jump table and per-core entry
 kind: flow
-packages: [NeoBswLib, NeoConf, NeoOs, NeoESM, NeoSftyHw]
+packages: [NeoBswLib, NeoConf, NeoOs, NeoESM]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "7.9.4" }
+    - { release: R19-11, document: SWS_OS, section: "7.7.4, 7.9.4" }
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3.1, 7.9.1" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_Main/neo_Main_Cfg_<Device>.c", symbols: [neo_Main_JumpTable_cau32, neo_Main_Core0, neo_Main_Core1] }
@@ -20,10 +20,10 @@ status: reviewed
 ### Cue Column
 - What is in `neo_Main_JumpTable_cau32`, and who reads it?
 - Which steps does every core run before `EcuM_Init`, and which only the master core?
-- Why do the cores meet at three barriers before the OS starts?
+- Why do the cores meet at two barriers, and what is different about the OS core gate?
 - How does `neo_Main_SyncAllCores` work, and why does it use two variables?
 - Why are the entry functions in their own code section and marked `noreturn`?
-- What happens on a core whose `EcuM_Init` returns?
+- Why must the privilege level be set before the OS starts?
 
 ### Notes Section
 
@@ -68,16 +68,15 @@ sequenceDiagram
   participant Cn as Cores 1..5
   B->>C0: jump via table entry 0
   B->>Cn: jump via table entries 1..5
-  C0->>C0: TCM clear, always-RAM init, stack init
-  Cn->>Cn: TCM clear, always-RAM init, stack init
-  C0->>C0: neo_Reset_Init, neo_Reset_Adapter
+  C0->>C0: early RAM, stacks, exception vectors
+  Cn->>Cn: early RAM, stacks, exception vectors
+  C0->>C0: evaluate the reset information
   C0-->>Cn: barrier 1 neo_Main_SyncAllCores
-  C0->>C0: hypervisor MPU, firewall, switch to EL1
-  Cn->>Cn: hypervisor MPU, switch to EL1
+  C0->>C0: OS privilege level, RAM by reset type
+  Cn->>Cn: OS privilege level, RAM by reset type
   C0-->>Cn: barrier 2 neo_MemLay_RamInitSync
-  C0->>C0: RAM self-test, flash self-test
-  C0->>C0: core MPU, vector table, timers
-  Cn->>Cn: core MPU, vector table, timers
+  C0->>C0: core id, vector table, timers
+  Cn->>Cn: core id, vector table, timers
   C0->>C0: Os_StartCoreGate passes at once
   Cn->>Cn: Os_StartCoreGate: wait for release
   C0->>C0: EcuM_Init
@@ -90,8 +89,8 @@ sequenceDiagram
 `NeoConf/NeoBswLib/neo_Main/neo_Main_Cfg_<Device>.c` defines `neo_Main_JumpTable_cau32`: one 32-bit
 address per available core, from `neo_Main_Core0` up to `neo_Main_Core5`, the size set
 by the number of available cores (6 here, so 24 bytes). The memory layout publishes the
-table in the application block's info table with tag `0xB` (note 01), and places it like
-any other constant. The header `NeoBswLib/neo_Main/neo_Main.h` also declares
+table in the info table of the application block (note 01), and places it like any other
+constant. The header `NeoBswLib/neo_Main/neo_Main.h` also declares
 `neo_Main_EarlyCore<n>` and `neo_Main_AfterBootCore<n>` functions; this project's
 configuration defines only the `neo_Main_Core<n>` entries (the others look like hooks for
 other boot concepts, to verify).
@@ -101,44 +100,44 @@ compiler section pragma), so the linker can place them deliberately. Cores 1 to 
 declared `noreturn` and 32-byte aligned.
 
 ##### What every core does
-| # | Step | Why here |
+The table groups the steps in their rough order. Self-tests and protection checks also
+belong to this phase (note 06); which ones run at which step is left out here on purpose.
+
+| Group | What happens | Why here |
 |---|---|---|
-| 1 | `neo_Main_DeactivateCorexySwt0`: clear the enable bit of the core-local software watchdog SWT0 | Early, before the long start-up work (the source gives no further reason) |
-| 2 | Clear the core's TCM-A with a 64-bit memset | Boot control leaves it non-zero; avoids ECC errors in gaps |
-| 3 | `neo_MemLay_RamInit_Allways_Core<n>` | RAM cleared or reloaded on every reset, before reset handling |
-| 4 | `NEO_MAIN_STACK_INIT(n)` | Stacks for every processor mode (undefined, abort, IRQ, FIQ, supervisor, hypervisor) |
-| 5 | Set the hypervisor-level vector table | Traps must be catchable from now on (note 12) |
-| 6 | Barrier 1 | Wait until the master has initialised the reset information |
-| 7 | Hypervisor-level MPU and its configuration check | Protection before leaving the privileged level |
-| 8 | `neo_Main_SwitchToEL1` | Drop to the OS privilege level |
-| 9 | `neo_MemLay_RamInit_Core<n>` then barrier 2 | RAM init by reset type (note 04) |
-| 10 | `Os_CacheCoreID`, stack-trace init, core MPU, ECC init | `GetCoreID` works only after caching |
-| 11 | `Os_InitializeVectorTable` | Vector base and interrupt controller per core |
-| 12 | OS timer init on the core that owns the counter, runtime measurement init | Counters must tick when the OS starts |
-| 13 | `Os_StartCoreGate` (defined as the OS function `Os_AwaitStartup`) | Core 0 passes at once; each other core waits here until the master starts it with `StartCore` |
-| 14 | `EcuM_Init` | Then `StartOS` inside it; never returns |
-| 15 | `neo_ResetRequest(NEO_MAIN_OS_RETURN_E, 0)` | Only reached if the OS returned |
+| Early RAM | Core-local RAM and the RAM that is initialised on every reset: `neo_MemLay_RamInit_Allways_Core<n>` | Everything after this step needs usable RAM (note 04) |
+| Stacks and vectors | `NEO_MAIN_STACK_INIT(n)` sets one stack for each processor mode, then the exception vectors are set | Each mode (IRQ, FIQ, abort, supervisor …) has its own stack pointer |
+| Barrier 1 | Wait for the master | The master has evaluated the reset information |
+| Privilege | `neo_Main_SwitchToEL1` | From here the core runs on the privilege level of the OS |
+| RAM by reset type | `neo_MemLay_RamInit_Core<n>`, then barrier 2 | The reset type is known now (note 04) |
+| Core identity | `Os_CacheCoreID` | `GetCoreID` works only after caching |
+| Interrupts | `Os_InitializeVectorTable` | Vector base and interrupt controller of this core |
+| Time | OS timer on the core that owns the counter, runtime measurement | Counters must tick when the OS starts |
+| OS core gate | `Os_StartCoreGate` | Slaves wait here for the master's `StartCore` |
+| EcuM | `EcuM_Init` | `StartOS` runs inside it, so it does not return in normal operation |
+
+The privilege step has a general background. AUTOSAR asks the OS to run privileged and
+non-trusted applications to run non-privileged, where the hardware supports it
+(SWS_OS 7.7.4). So the level must be right before the OS takes over.
 
 ##### What only the master core does
-Core 0 adds the platform-wide work: early calibration-interface and error-management
-set-up, a clear of a shared cluster RAM area, `neo_Reset_Init` and `neo_Reset_Adapter`
-(the reset reason must exist before other cores read it), triggering a hardware logic
-self-test, the firewall and its check, the RAM self-test result check and the flash
-self-test (note 06), first inits of the calibration-support modules `neo_Etks` and `neo_Dme`,
-the alarm timer init, a second hardware self-test trigger and an error-path check, and
-the early RAM part of a calibration bypass module. Only two calls in the entry functions
-go through the MPU context wrapper of `NeoSftyHw` (`…_neof_NeoSftyHw_MpuCntxtWrpr_Wrapped`), which
-runs the call in the right protection context: `neo_Eec_CoreX_Init` on every core and
-the bypass module's RAM init on core 0.
+Some work exists once per ECU, not once per core. Core 0 does it for all:
+
+- **Reset information.** `neo_Reset_Init` and `neo_Reset_Adapter` run before barrier 1,
+  because every core needs the result for its own RAM initialisation (note 05).
+- **Shared RAM and shared units**, for example the alarm timer.
+- **Calibration support**: the first init of `neo_Etks` and `neo_Dme`.
+
+The rule behind it holds for any multicore start-up: each resource has one owner. If two
+cores initialise the same unit, the second one destroys the work of the first.
 
 ##### The OS core gate
 `Os_StartCoreGate` is a macro for `Os_AwaitStartup` in the generated OS header
 (`_neogen/neobuild/filegroup/includes/corepost/Os.h`); the OS source shown in
 `_neogen/neobuild/filegroup/src_files/corepost/Os_StartCores.c` implements it. Core 0 returns at
-once. Every other core spins until its start word is set to a magic value, which happens
-when the master calls `StartCore` for it. The master does that in `EcuM_Init`
-(`EcuM_Prv_StartSlaveCores`, note 07). This is the master–slave emulation that SWS_OS
-7.9.4 asks for on hardware that starts all cores at once (`SWS_Os_00578`).
+once. Every other core waits until the master has called `StartCore` for it. The master does
+that in `EcuM_Init` (`EcuM_Prv_StartSlaveCores`, note 07). This is the master–slave
+emulation that SWS_OS 7.9.4 asks for on hardware that starts all cores at once (`SWS_Os_00578`).
 
 ##### How a barrier works
 `neo_Main_SyncAllCores` (in the private header for the core architecture) uses a 64-bit
@@ -151,18 +150,29 @@ first. Memory barriers order the writes. Both words live in an "early RAM, clear
 section so they are valid before the normal RAM init.
 
 > [!WARNING]
-> Every barrier needs *all* configured cores. A core that is enabled in the barrier mask
-> but never started hangs the whole start-up: the same risk SWS_OS 7.9.4 notes for cores
-> that are activated but never call `StartOS`.
+> Every barrier needs all its cores. SWS_OS 7.9.4 describes the same risk for `StartOS`: a
+> core that is activated but never calls it may let the system hang.
 
 #### 3. Worked Example
-Core 3 after a power-on: the boot chain jumps through entry 3 to `neo_Main_Core3`. It
-clears its TCM-A, runs its always-RAM init and stack init, then spins at barrier 1
-until core 0 has finished `neo_Reset_Init`. It sets up its hypervisor MPU, drops to EL1,
-initialises its RAM by reset type and waits at barrier 2 for all cores. After caching
-its core id it sets up the core MPU, ECC and its vector table, then waits in the OS core
-gate until core 0's `EcuM_Init` starts it with `StartCore`. It then calls `EcuM_Init`, where it runs its short part of the init list (note 07) and
-finally `StartOS`.
+Follow core 3 and core 0 through a start. **All times are invented**, counted from the
+jump into the entry functions.
+
+| Step | Core 0 | Core 3 |
+|---|---|---|
+| Early RAM, stacks, vectors | 0 to 2 ms | 0 to 1 ms |
+| Evaluate the reset information | 2 to 3 ms | – |
+| Barrier 1 | reached at 3 ms | waits from 1 to 3 ms |
+| RAM by reset type | 3 to 7 ms | 3 to 5 ms |
+| Barrier 2 | reached at 7 ms | waits from 5 to 7 ms |
+| Core id, vectors, timers | 7 to 9 ms | 7 to 8 ms |
+| OS core gate | passes at 9 ms | waits from 8 ms |
+| `EcuM_Init` | starts at 9 ms, calls `StartCore` at 10 ms | starts at 10 ms |
+
+Core 3 works for 1 + 2 + 1 = 4 ms and waits for 2 + 2 + 2 = 6 ms. Making its code faster
+changes nothing, it would only wait longer. To shorten the start, look for the core that
+arrives last at each barrier: 1 ms less for the RAM of core 0 brings every core to
+`EcuM_Init` 1 ms earlier. There, core 3 runs its short part of the init list (note 07) and
+calls `StartOS`.
 
 #### 4. Elsewhere
 

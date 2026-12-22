@@ -11,16 +11,6 @@ answer = 0
 explanation = "A CRC can be re-computed by anyone after a change; only the private-key holder can make a signature that the public key verifies."
 
 [[item]]
-id = "ecu-post-build-q-0059"
-type = "mcq"
-status = "reviewed"
-part = 2
-prompt = "What do the signature and certificate fields of the boot epilogue hold in the delivered hex?"
-options = ["A repeating placeholder pattern", "A valid RSA signature and certificate", "Zeros, filled by the hex merge", "The CRC-32 of each block"]
-answer = 0
-explanation = "The epilogue generator fills both fields with a four-byte placeholder pattern; the image leaves the build unsigned."
-
-[[item]]
 id = "ecu-post-build-q-0060"
 type = "mcq"
 status = "reviewed"
@@ -31,33 +21,44 @@ answer = 0
 explanation = "The signature covers a hash of the bytes; a calibration patch or checksum update after signing breaks it."
 
 [[item]]
-id = "ecu-post-build-q-0061"
-type = "numeric"
-status = "reviewed"
+id = "ecu-post-build-q-0082"
+type = "mcq"
+status = "draft"
 part = 2
-prompt = "Epilogue layout: 8 + 8 + 4 + 4 bytes of fields, a 256-byte signature, a 1,024-byte certificate, 4 + 4 bytes of check values. Total size in bytes?"
-answer = 1312
-answer_unit = "bytes"
-abs_tolerance = 0
+prompt = "`Csm_SignatureVerify` returns `E_OK`. What does the caller know now?"
+options = ["The signature matches the data", "The request worked; the check result is separate", "The key is valid for signing new data", "The data has no transmission errors"]
+answer = 1
+explanation = "The return value describes the request. The result of the check is written to a separate variable, so the caller must read both (SWS_CryptoServiceManager 8.3.6.2)."
 
 [[item]]
-id = "ecu-post-build-q-0062"
+id = "ecu-post-build-q-0083"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Invented image: five blocks. A signed list holds one 32-byte SHA-256 hash per block and one 64-byte signature. How many bytes does it need?"
+answer = 224
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "5 x 32 + 64 = 224 bytes. One signature per block would need 5 x 64 = 320 bytes."
+
+[[item]]
+id = "ecu-post-build-q-0084"
 type = "written"
-status = "reviewed"
-part = 2
-prompt = "Give the evidence that the reference package's build does not sign its image, and say what it does instead."
+status = "draft"
+part = 1
+prompt = "A team wants to sign its image after the build. Which questions must the build and the release process settle first, and why does the signature field need special care?"
 model_answer = """
-None of the 47 build actions signs, no signing tool appears in the build log and the workspace holds no key or
-certificate for the image. Instead the build reserves room: the boot epilogue has a 256-byte signature and a
-1,024-byte certificate field, still filled with a placeholder pattern in the final hex, and each block ends in a
-480-byte trailer that is mostly the same pattern. The flash configuration enables HSM signature verification in the
-programming sequence. Signing happens after the build (to verify).
+They must settle what is signed (the whole image, each block or a list of hashes), where the signature is stored,
+which bytes it covers, who signs, and how a test release is told apart from a series release, for example by another
+key. The signature cannot cover its own bytes, because they are not known before it is computed. Signer and verifier
+must therefore leave out exactly the same range, or a genuine image fails the check. The private key stays in the
+signing service and never enters the workspace.
 """
 rubric = [
-  "No signing action, tool or key in the build",
-  "Epilogue signature and certificate fields",
-  "Placeholders still in the final hex",
-  "Verifier configured in the flash configuration",
+  "What is signed and where the signature goes",
+  "Signature field left out by both sides",
+  "Separate signing service holds the private key",
+  "Test and series releases use different keys",
 ]
 
 [[item]]
@@ -69,17 +70,17 @@ prompt = "Checksum vs. MAC vs. signature"
 back = "Checksum/CRC: detects damage, anyone can re-compute. MAC (e.g. CMAC): needs a shared secret key, verifier must keep it secret. Signature: private key signs, public key verifies; the verifier holds nothing secret."
 
 [[item]]
-id = "ecu-post-build-q-0064"
+id = "ecu-post-build-q-0085"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Signature options of the flash configuration (`NeoCB/FlashConfig`)"
-back = "HSM signature verification in the flash sequence (default on, needs the HSM security software), customer signature support, verification type: CMAC plus signature with a certificate or with a key identifier."
+prompt = "Why does the caller of the Csm signature interface pass a job id and no key?"
+back = "The job stands for the algorithm and the key. The caller never touches the key, and a project can change the algorithm in the configuration without a change in the calling code."
 
 [[item]]
-id = "ecu-post-build-q-0065"
+id = "ecu-post-build-q-0086"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Signed tool inputs in the build"
-back = "The severity lists in `NeoTOOLCONF/ToolConfig/DamSev` are verified against a public key before use; reports `msra2l_…` and `neoparvalosp_signature_verify_severity_list_report.log` in `_neolog/neobuild/module/asap2`."
+prompt = "How can a signature protect the inputs of a build?"
+back = "A tool can check the signature of a rule file or a tool package before it uses it. Then nobody can silence an error by editing the rules unnoticed. Signed commits follow the same idea."

@@ -5,10 +5,10 @@ kind: concept
 packages: [NeoOs, NeoConf, Rte]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "7.6.1, 7.6.2, 7.7.5, 7.9.1, 7.9.2, 7.9.3, 7.9.11, 7.9.22, 7.7.2, 7.9.25, 7.9.27, 7.9.28, 7.9.29, 7.9.30, 7.10.1, 7.10.2, 7.10.3, 8.4.4, 8.5.4.1, 10.2.9" }
+    - { release: R19-11, document: SWS_OS, section: "7.6.1, 7.6.2, 7.7.5, 7.9.1, 7.9.2, 7.9.3, 7.9.11, 7.9.22, 7.7.2, 7.9.25, 7.9.27, 7.9.28, 7.9.29, 7.9.30, 7.10.1, 7.10.2, 7.10.3, 8.4.4, 8.5.4.1, 10.2.9, 10.2.31" }
     - { release: R19-11, document: EXP_BSWDistributionGuide, section: "3.2.2" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, EcucPartition, OsNumberOfCores, OsScalabilityClass] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, EcucPartition, OsNumberOfCores] }
     - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl", symbols: [GetSpinlock.c] }
     - { package: Rte, path: "_neogen/neobuild/module/rtegen/iocNeeds.arxml" }
 status: draft
@@ -118,14 +118,15 @@ Its normal client is the RTE; inside one OS-Application the RTE alone is cheaper
 
 | Item | Value in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
 |---|---|
-| Cores, class | `OsNumberOfCores` 6, `OsScalabilityClass` SC3 |
-| OS-Applications | 12, two per core (one QM, one safety), all `OsTrusted`; the 6 QM ones set `OsTrustedApplicationWithProtection` |
-| Partitions | 12 `EcucPartition`, all `PartitionCanBeRestarted` false; no `OsRestartTask` |
+| Cores | `OsNumberOfCores` 6 |
+| OS-Applications | 12, two per core: one for QM, one for safety software; each has one `OsApplicationCoreRef` |
+| Partitions | 12 `EcucPartition`, one per OS-Application, linked by `OsAppEcucPartitionRef` |
 | Counters, alarm, tables | 4 counters; the one alarm uses `AlarmTimer`, the three schedule tables `SystemTimer` — each owned by the same OS-Application as its user |
 | Spinlocks | no `OsSpinlock` container; the OS post-process script deletes the generated `GetSpinlock.c` |
 | IOC | no `OsIoc` values; the RTE generator's `_neogen/neobuild/module/rtegen/iocNeeds.arxml` requests 31 IOC communications, all last-is-best (unqueued); 12 of them carry a measurement reference |
 
-The layout per core, the access lists and the trusted functions are in
+Trust, fencing and restart are attributes of the same containers (10.2.9). A project decides them from its
+safety concept. The layout per core is in
 [OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md);
 how the cores start before `StartOS` is in
 [Jump table and per-core entry](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md).
@@ -138,7 +139,8 @@ activations over its 12 expiry points). Is that legal? Check the rules one by on
 1. Counter: the tables are driven by `SystemTimer`, owned by the same OS-Application, so the
    counter is incremented and processed on core 1 (SWS_Os_00629, 00630, 00643).
 2. Activation: an expiry point may activate a task bound to another core (SWS_Os_00641), as long
-   as the task grants access to core 1's application — every task lists all twelve.
+   as the task grants access to the application that owns the table. Each task has a list for this,
+   `OsTaskAccessingApplication` (10.2.31).
 3. Cost: each remote activation needs a scheduling decision on the target core (7.9.11), so a
    tick that releases tasks on six cores does cross-core work on every one of them.
 
