@@ -10,7 +10,7 @@ sources:
     - { package: NeoVBsw, path: "NeoVBsw/vTasks/vTasks.c", symbols: [Task_Ini] }
     - { package: NeoVBsw, path: "NeoVBsw/vOS/vOsGenerate/VOSGenerate_Task.java", symbols: [SortByTaskname] }
     - { package: NeoVBsw, path: "NeoVBsw/vOS/vOsGenerate/VOsGenerateConstantContainer.java" }
-    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSimEnv_vBsw/silver_sil.zip" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSimEnv/silver_sil.zip" }
 status: draft
 ---
 
