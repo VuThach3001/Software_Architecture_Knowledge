@@ -1,0 +1,68 @@
+note = "ecu-tool-inventory-n-01-workbench-and-ide"
+
+[[item]]
+id = "ecu-tool-inventory-q-0001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why should every function of a workbench also work from the command line?"
+options = ["The generated code then runs faster on the ECU", "A build server can run the job without a person", "The editor then needs less memory while it is open", "AUTOSAR requires a command line for each tool"]
+answer = 1
+explanation = "A job that only works through a menu cannot run at night on a build server. AUTOSAR does not prescribe one program or its user interface."
+
+[[item]]
+id = "ecu-tool-inventory-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does a builder in an Eclipse `.project` file define?"
+options = ["The kind of project that the folder holds", "The compiler version that the build uses", "A program that runs when files change", "A folder in which source files are stored"]
+answer = 2
+explanation = "A builder is run by Eclipse when files change. The kind of project is given by a nature."
+
+[[item]]
+id = "ecu-tool-inventory-q-0003"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`tool_details.json` names 222 tools and 179 of them are Eclipse plug-in packages. How many are not?"
+answer = 43
+answer_unit = "tools"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-tool-inventory-q-0004"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A colleague says that the software-build tool has nothing to do with Eclipse because it has no window. Show with two files that this is wrong."
+model_answer = "`workspace.log` in the workspace root starts with an Eclipse session header, including the Java version and the command-line arguments. `tool_vers.log` lists 41 Eclipse plug-in packages for the build run. So the build tool is an Eclipse application that runs without a window."
+rubric = [
+  "Names `workspace.log` with its Eclipse session header",
+  "Names `tool_vers.log` with the plug-in packages",
+  "Concludes that it is an Eclipse application without a window",
+]
+
+[[item]]
+id = "ecu-tool-inventory-q-0005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is a workbench, compared with a plain IDE?"
+back = "An IDE that also holds the engineering tools of the project: model editors, checks and generators."
+
+[[item]]
+id = "ecu-tool-inventory-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is an Eclipse *nature*?"
+back = "An entry in `.project` that says what kind of project the folder is, for example Java or AUTOSAR."
+
+[[item]]
+id = "ecu-tool-inventory-q-0007"
+type = "card"
+status = "draft"
+part = 3
+prompt = "What does `CMakePresets.json` give to the editor, the shell and the CI job?"
+back = "One shared set of build options, so all three run the same build."

@@ -1,0 +1,69 @@
+note = "ecu-tool-inventory-n-08-documentation-tools"
+
+[[item]]
+id = "ecu-tool-inventory-q-0050"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which documentation action takes most of the time in phase 1?"
+options = ["The export of the module data as HTML", "The writing of the module text reports", "The conversion of graphs into pictures", "The creation of the large PDF document"]
+answer = 2
+explanation = "The conversion with Graphviz takes almost 4 of about 4.5 minutes. The PDF is not made in this run."
+
+[[item]]
+id = "ecu-tool-inventory-q-0051"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "When is the large document typically made?"
+options = ["On request, often for a release", "After each compiler run", "At each start of the workbench", "Before the configuration process"]
+answer = 0
+explanation = "Report generators run in every configuration run, but the document generator is started on request."
+
+[[item]]
+id = "ecu-tool-inventory-q-0052"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "1,367 graphs lie in `_neoout`, and 1,345 of them come from one package. How many come from other modules?"
+answer = 22
+answer_unit = "graphs"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-tool-inventory-q-0053"
+type = "written"
+status = "draft"
+part = 3
+prompt = "You have a script that writes a `.dot` file from a table. Explain how to make it part of a build so that it does not cost time in every run."
+model_answer = "Add both commands to the build: the script and the call of `dot`. Declare the script or table as input and the picture as output. The build tool then runs the two steps only when the input has changed."
+rubric = [
+  "Script and `dot` call are build steps",
+  "Input is declared",
+  "Output is declared",
+  "Runs only after a change",
+]
+
+[[item]]
+id = "ecu-tool-inventory-q-0054"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What do `.dot` and `.svg` files with the same name have in common?"
+back = "The `.dot` file is the graph as text, and the `.svg` file is the picture that Graphviz made from it."
+
+[[item]]
+id = "ecu-tool-inventory-q-0055"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `docdata.genlist` do?"
+back = "It is a special target of the build tool. It prepares the data files that the document generator reads."
+
+[[item]]
+id = "ecu-tool-inventory-q-0056"
+type = "card"
+status = "draft"
+part = 4
+prompt = "What does `sphinx-needs` add to Sphinx?"
+back = "Requirement and test objects with links between them."
