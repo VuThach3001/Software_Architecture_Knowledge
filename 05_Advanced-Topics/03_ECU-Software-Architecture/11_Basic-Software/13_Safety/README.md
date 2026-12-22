@@ -62,7 +62,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name):
 | 08 | [Shut-off paths](01_learning/08_shut_off_paths.md) · [practice](04_practice/08_shut_off_paths.toml) | `01_learning/08_shut_off_paths.md` | draft |
 
 ## In the Reference Package
-- `NeoMo` (function and controller monitoring), `NeoWdgS`, `NeoWdgSApl`, `NeoSftyHw` (`neof_NeoSftyHw_*`: hardware tests, MPU context wrapper, program-flow checks, shut-off paths).
+- `NeoMo` (function monitoring), `NeoWdgS`, `NeoWdgSApl`, `NeoSftyHw` (`neof_NeoSftyHw_*`: hardware tests, MPU context wrapper, program-flow checks, shut-off paths).
 - Package pages: [NeoMo](../../18_Package-Atlas/01_Application-Supervisor/), [NeoWdgS](../../18_Package-Atlas/15_System-Services/), [NeoWdgSApl](../../18_Package-Atlas/15_System-Services/), [NeoSftyHw](../../18_Package-Atlas/12_Infrastructure/)
 
 ## Practice
