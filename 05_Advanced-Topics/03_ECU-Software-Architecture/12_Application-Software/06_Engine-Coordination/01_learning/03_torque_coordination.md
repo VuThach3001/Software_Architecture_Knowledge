@@ -68,7 +68,7 @@ after the gear change. AUTOSAR lists typical signal sets for this case (3.4). Th
 
 #### 2. In the Reference Package
 
-`NeoTCE` is small: six component folders, one of them with shared headers. The names in the package are
+`NeoTCE` is small. The names in the package are
 **lead path** for the slow and **set path** for the fast value.
 
 ```mermaid

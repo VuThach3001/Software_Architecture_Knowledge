@@ -62,7 +62,7 @@ counting, or another ECU that stays awake provides the time.
 
 #### 2. In the Reference Package
 
-`NeoEngTmr` has nine component folders. Seven contain code, two contain shared headers.
+`NeoEngTmr` is a small package.
 
 ##### On-times
 

@@ -7,7 +7,6 @@ sources:
   spec:
     - { release: R19-11, document: EXP_AIPowertrain, section: "3.2, 5.1, 5.3.2, 5.4.1, 6.1" }
   code:
-    - { package: NeoEngDem, path: "NeoEngDem/NeoHLSDem_NMaxEng/neohlsdem_nmaxeng.c" }
     - { package: NeoEngDem, path: "NeoEngDem/NeoEngReq_SoftShOff/neoengreq_softshoff.c" }
     - { package: NeoEngDem, path: "NeoEngDem/NeoEngReq_SmkLimCalc/neoengreq_smklimcalc.c" }
     - { package: NeoEngDem, path: "NeoEngDem/NeoEngReq_TPMod/neoengreq_tpmod.c" }
@@ -77,18 +76,14 @@ to inner torque.
 
 ##### What NeoEngDem contributes
 
-`NeoEngDem` has eight component folders. Its name suggests "all demands", but the folder contents show
-mostly limits and special cases:
+The name of `NeoEngDem` suggests "all demands", but the components are mostly limits and special cases.
+Three examples:
 
 | Component | Purpose | Task |
 |---|---|---|
-| `NeoHLSDem_NMaxEng` | Publishes the highest allowed engine speed | 10 ms |
 | `NeoEngReq_SoftShOff` | Provides a falling torque ramp, so that an engine can be switched off without a jerk | 20 ms |
 | `NeoEngReq_SmkLimCalc` | Converts a smoke-related fuel limit into a torque limit | engine-synchronous |
 | `NeoEngReq_TPMod` | Speed and torque limits for special modes | 100 ms |
-| two overspeed components | Protection against engine overspeed | – |
-
-The other two folders hold axis points for maps and shared headers.
 
 The smoke limitation shows how a limit travels between units. Too much fuel for the available air
 produces soot. A function outside `NeoEngDem` works out the related fuel limit. `NeoEngReq_SmkLimCalc`

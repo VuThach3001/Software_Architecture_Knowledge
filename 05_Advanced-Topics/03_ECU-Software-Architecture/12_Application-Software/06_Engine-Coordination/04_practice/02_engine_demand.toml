@@ -54,7 +54,7 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "What does `NeoEngDem` mostly contain: demands or limits?"
-back = "Mostly limits and special cases, for example the highest engine speed and a torque ramp for a soft switch-off."
+back = "Mostly limits and special cases, for example a smoke-related torque limit and a torque ramp for a soft switch-off."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0014"

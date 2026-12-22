@@ -63,7 +63,7 @@ powertrain coordinator above it (5.1). For the general terms see
 
 #### 2. In the Reference Package
 
-`NeoCoEng` has 24 component folders (counted on disk, two of them hold only shared headers). Most
+`NeoCoEng` has 24 component folders. Most
 belong to one of two groups:
 
 | Group | Prefix | Task |
