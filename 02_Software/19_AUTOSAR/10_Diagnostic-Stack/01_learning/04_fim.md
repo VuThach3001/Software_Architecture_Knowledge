@@ -122,8 +122,7 @@ a release from the diagnostic scheduler, which decides which monitor may run.
 
 > [!IMPORTANT]
 > Because a wrong FID leaves the output variable unchanged, a caller should set its variable to FALSE
-> before the query. Otherwise an old TRUE can survive. The native query, which most package code uses
-> directly, does not check the FID range at all.
+> before the query. Otherwise an old TRUE can survive.
 
 #### 3. Worked Example
 
