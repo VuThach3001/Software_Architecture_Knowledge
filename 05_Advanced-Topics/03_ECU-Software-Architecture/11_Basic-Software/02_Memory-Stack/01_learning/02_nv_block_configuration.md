@@ -101,17 +101,17 @@ Every descriptor has a set of flags. These are the counts over the 79 descriptor
 | Select for first initialization | 15 | Reset to defaults, or invalidated, by the first-init service |
 | Initialize at layout change | 1 | Rewritten when the configuration id changes (vendor addition) |
 
-Three observations help when reading the table:
+Two observations help when reading the table:
 
 - **58 blocks are loaded but only 23 are saved by WriteAll.** The others are written with
   `NvM_WriteBlock` when their owner decides. The 24 trap-log blocks are the largest group.
 - **The "resistant" flag has no effect here.** Dynamic configuration is switched off, and the code
   that would remove non-resistant blocks is not compiled.
-- **No block uses an NvM CRC, a write protection or explicit synchronization.** Fee protects the data
-  with its own CRC32 ([flash EEPROM emulation](../../../../../02_Software/19_AUTOSAR/09_Memory-Stack/01_learning/04_flash_eeprom_emulation.md)).
 
-21 blocks have a ROM default and one has an initialization callback. For the rest, a failed read
-has no replacement value, so the owner must handle the error.
+Three more choices exist per block: a CRC, a write protection and default data. A project makes them from the
+importance of the data. The general meaning is in the note on the
+[NVRAM manager](../../../../../02_Software/19_AUTOSAR/09_Memory-Stack/01_learning/02_nvram_manager.md). For a block
+without default data, the owner must handle a failed read itself.
 
 ##### A few descriptors
 

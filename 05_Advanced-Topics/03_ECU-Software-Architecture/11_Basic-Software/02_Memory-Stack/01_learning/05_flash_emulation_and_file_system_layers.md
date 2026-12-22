@@ -111,9 +111,8 @@ names the section with the newest data. The double-storage flag only changes whe
 | A damaged newest copy | The read falls back to **older** data | The read falls back to **current** data |
 | Cost of one write | 1 × data, 2 × header | 2 × data, 2 × header |
 
-65 blocks use double storage: the 4 redundant NvM blocks and 61 blocks of the legacy adapter. If the
-second copy cannot be written, the job still reports success. Maintenance at shutdown can repair it
-later. NvM maintains its 4 redundant blocks, and the adapter maintains its own blocks (note 04).
+65 blocks use double storage: the 4 redundant NvM blocks and 61 blocks of the legacy adapter. Maintenance
+at shutdown can renew a missing second copy. NvM maintains its 4 redundant blocks, and the adapter maintains its own blocks (note 04).
 
 ##### Two different clean-up jobs
 
