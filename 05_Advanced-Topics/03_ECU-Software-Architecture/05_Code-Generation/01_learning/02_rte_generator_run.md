@@ -62,8 +62,8 @@ the general topic [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README
 ```mermaid
 sequenceDiagram
     participant BF as build action rtegen.codegen.rtegen
-    participant W as config_rtegen 2.24.0
-    participant R as RTA-RTE 12.2.1
+    participant W as config_rtegen
+    participant R as RTA-RTE
     participant FS as _neogen and _neolog
     BF->>W: options file config_rtegen.xml
     W->>W: check parameters, write RtegenOptions.txt
@@ -81,10 +81,9 @@ patch step runs after it.*
 ##### The call
 The action `rtegen.codegen.rtegen` runs after the configuration generator of
 [note 01](01_rte_configuration_generation.md), with one short configuration step (`rtegen.conf.rips`) in
-between. It calls a project wrapper, `config_rtegen`
-(version 2.24.0), with `_neogen/neobuild/module/rtegen/opt/config_rtegen.xml`. The wrapper checks
+between. It calls a project wrapper, `config_rtegen`, with `_neogen/neobuild/module/rtegen/opt/config_rtegen.xml`. The wrapper checks
 the parameters, writes the real option file `_neogen/neobuild/module/rtegen/RtegenOptions.txt` and
-starts the generator, ETAS RTA-RTE 12.2.1. Afterwards it runs an "IOC patch" script and
+starts the generator, ETAS RTA-RTE. Afterwards it runs an "IOC patch" script and
 reports success. Only the **generation phase** is run: the folder
 `includes/rte_contract` is created but stays empty, so contract headers play no part in
 the integration build.
@@ -95,9 +94,9 @@ Read in own words, `RtegenOptions.txt` says:
   `module/rtegen`, the error report to `_neolog`;
 - read the input list `_neogen/neobuild/module/rtegen/autosar_files_all.lst` (577 files) and
   build the RTE for one named ECU instance;
-- target RTA-OS (the OS environment), allocate implicit-communication buffers per task,
-  keep exclusive-area optimisation off and the configuration check *weak*;
-- demote two named errors to warnings;
+- target RTA-OS (the OS environment) and allocate implicit-communication buffers per task;
+- set how exclusive areas are optimised, how the configuration is checked and which severity
+  single messages have;
 - add the task periods from `neortecfggen_rteopts.txt` (56 tasks).
 
 Of the 577 inputs, 298 come straight from the packages and `NeoConf`. 274 come from `_neoout`,
@@ -132,7 +131,7 @@ five are the outputs of `neortecfggen`, written a minute before.
   filled in (the RTE leaves a placeholder for each of the 12 IOC communications that are
   measured; `iocNeeds.arxml` defines 31 IOC communications in all).
 - **The A2L generator** (`asap2.ara2lgen`) reads that *updated* file; the bypass-hook
-  preparation (`exectarget.ehooks`) reads the original.
+  preparation, the last action of `exectarget`, reads the original.
 - **Nobody** reads `osNeeds.arxml`: the generator says so itself in an info message (the OS
   objects must be integrated upstream), and in this project the scheduling extension
   supplies them.

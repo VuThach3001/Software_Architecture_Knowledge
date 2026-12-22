@@ -130,8 +130,8 @@ restarts at most once per millisecond and never piles up.
 ##### Event-activated tasks
 | Task | Priority, activations | Activated by |
 |------|----------------------|--------------|
-| `NeoTask_Event_SFD` | 7, 9, non-preemptive | RTE mode switches (state manager and secure diagnostics modes) |
-| `NeoTask_C5_Q1_OI` | 9, 40 | 52 RTE events: 4 data-received events, the rest operation-invoked events of crypto, authentication and key-management components |
+| `NeoTask_Event_ModeSwitch` | 7, 9, non-preemptive | RTE mode switches |
+| `NeoTask_C5_Q1_OI` | 9, 40 | 52 RTE events: 4 data-received events, the rest operation-invoked events (a client calls a server) |
 | `NeoTask_DSM_Clear`, `NeoTask_DSM_Reini` | 1 and 0; 1 and 2 | diagnostic management code (clear fault memory, re-init) |
 | `Neo_FrSyncnJob1..3_Task` | 9, 2 | FlexRay synchronised jobs |
 | `NeoTask_RailP_AdcSync` | 13, 1 | rail-pressure sampling |

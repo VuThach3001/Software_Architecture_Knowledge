@@ -30,36 +30,17 @@ status: reviewed
 
 ```mermaid
 flowchart TB
-    subgraph C0["Core 0"]
-        A0Q["NeoApp_0_Q_1: 29 tasks, 10 ISRs"]
-        A0C["NeoApp_0_C_1: 10 tasks, 2 ISRs"]
-    end
-    subgraph C1["Core 1"]
-        A1Q["NeoApp_1_Q_1: 11 tasks, 6 ISRs"]
-        A1C["NeoApp_1_C_1: 3 tasks"]
-    end
-    subgraph C2["Core 2"]
-        A2Q["NeoApp_2_Q_1: 15 tasks, 12 ISRs"]
-        A2C["NeoApp_2_C_1: 2 tasks"]
-    end
-    subgraph C3["Core 3"]
-        A3Q["NeoApp_3_Q_1: 4 tasks, 24 ISRs"]
-        A3C["NeoApp_3_C_1: 2 tasks"]
-    end
-    subgraph C4["Core 4"]
-        A4Q["NeoApp_4_Q_1: 4 tasks, 17 ISRs"]
-        A4A["NeoApp_4_A_1: 2 tasks"]
-    end
-    subgraph C5["Core 5"]
-        A5Q["NeoApp_5_Q_1: 13 tasks, 9 ISRs"]
-        A5A["NeoApp_5_A_1: 2 tasks"]
-    end
-    classDef qm fill:#e0e0e0,stroke:#333
-    classDef safe fill:#ffd6d6,stroke:#333
-    class A0Q,A1Q,A2Q,A3Q,A4Q,A5Q qm
-    class A0C,A1C,A2C,A3C,A4A,A5A safe
+    CFG["Os_EcucValues.arxml<br/>12 OS-Applications"]
+    CFG --> C0["Core 0: two OS-Applications<br/>39 tasks, 12 ISRs"]
+    CFG --> C1["Core 1: two OS-Applications<br/>14 tasks, 6 ISRs"]
+    CFG --> C2["Core 2: two OS-Applications<br/>17 tasks, 12 ISRs"]
+    CFG --> C3["Core 3: two OS-Applications<br/>6 tasks, 24 ISRs"]
+    CFG --> C4["Core 4: two OS-Applications<br/>6 tasks, 17 ISRs"]
+    CFG --> C5["Core 5: two OS-Applications<br/>15 tasks, 9 ISRs"]
+    classDef os fill:#e0e0e0,stroke:#333
+    class CFG,C0,C1,C2,C3,C4,C5 os
 ```
-*Two OS-Applications per core: a large QM one (grey) and a small safety one (red); cores 3 and 4 mostly serve interrupts.*
+*Every core has two OS-Applications, which share its tasks and ISRs. Cores 3 and 4 mostly serve interrupts.*
 
 An OS-Application is a set of tasks, ISRs, counters, alarms and schedule tables that
 the OS treats as one protection domain (SWS_OS 7.6). It is *trusted* (runs privileged)
@@ -75,24 +56,18 @@ The general concepts are in the RTA-OS topic, note
 ##### Twelve OS-Applications, two per core
 `NeoConf/NeoOs/Os/Os_EcucValues.arxml` declares `NeoApp_<core>_<partition>_1` for cores 0–5,
 each with a reference `OsApplicationCoreRef` to `EcucCoreDefinition_<n>` and a
-reference `OsAppEcucPartitionRef` to its own `EcucPartition`. On every core one
-OS-Application is the QM partition (`Q`) and one is a safety partition (`C` on cores
-0–3, `A` on cores 4 and 5).
+reference `OsAppEcucPartitionRef` to its own `EcucPartition`. The partition letter in the
+name (note 04) tells the two OS-Applications of a core apart.
 
-| OS-Application | Tasks | ISRs | Also owns |
-|----------------|-------|------|-----------|
-| `NeoApp_0_Q_1` | 29 | 10 | `Rte_TickCounter`, `Rte_TOutCounter` |
-| `NeoApp_0_C_1` | 10 | 2 | `AlarmTimer` |
-| `NeoApp_1_Q_1` | 11 | 6 | `SystemTimer`, all three schedule tables |
-| `NeoApp_1_C_1` | 3 | 0 | — |
-| `NeoApp_2_Q_1` | 15 | 12 | — |
-| `NeoApp_2_C_1` | 2 | 0 | — |
-| `NeoApp_3_Q_1` | 4 | 24 | — |
-| `NeoApp_3_C_1` | 2 | 0 | — |
-| `NeoApp_4_Q_1` | 4 | 17 | — |
-| `NeoApp_4_A_1` | 2 | 0 | — |
-| `NeoApp_5_Q_1` | 13 | 9 | — |
-| `NeoApp_5_A_1` | 2 | 0 | — |
+| Core | Tasks | ISRs | Counters and schedule tables on this core |
+|------|------:|-----:|-------------------------------------------|
+| 0 | 39 | 12 | `Rte_TickCounter`, `Rte_TOutCounter`, `AlarmTimer` |
+| 1 | 14 | 6 | `SystemTimer`, all three schedule tables (in `NeoApp_1_Q_1`) |
+| 2 | 17 | 12 | — |
+| 3 | 6 | 24 | — |
+| 4 | 6 | 17 | — |
+| 5 | 15 | 9 | — |
+| **Sum** | **97** | **80** | 4 counters, 3 schedule tables |
 
 The scheduling extension's OS export adds two RTE time-out counters and two alarms,
 all owned by `NeoApp_2_Q_1` (note 09).
@@ -102,9 +77,6 @@ tasks; core 1 runs the fast rasters and owns the system timer
 with the schedule tables; core 2 hosts communication (FlexRay and CAN interrupts, the
 10 ms task that triggers the slow rasters); cores 3 and 4 serve the timer, DMA, ADC,
 SENT and crank/cam interrupts; core 5 runs the second group of application rasters.
-The safety partitions are deliberately small: a 10 ms task and a calibration-wake-up
-10 ms task on cores 1–5 (core 1 adds one background task), and on core 0 a full set of
-rasters and init tasks.
 
 ##### Parameters that decide the rights
 The configuration container of an OS-Application and of its partition holds the switches
@@ -155,8 +127,7 @@ configuration has to permit it, and the kernel's cross-core mechanism carries it
 (SWS_OS 7.9.11).
 
 #### 4. Elsewhere
-The reference package has two partitions per core: QM and one safety level. Other designs are
-possible:
+The reference package has two OS-Applications per core. Other designs are possible:
 
 | Choice | One option | Another option |
 |--------|------------|----------------|

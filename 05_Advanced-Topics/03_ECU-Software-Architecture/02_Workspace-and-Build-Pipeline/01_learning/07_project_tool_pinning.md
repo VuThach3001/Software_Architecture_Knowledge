@@ -77,18 +77,18 @@ sequenceDiagram
 *Who checks the tool versions, and when: before the build (presence), at its start (baseline), and in the logs afterwards (what was used).*
 
 ##### The pin file
-The workspace root holds a short tools `.ini` file (`<Family>_tools.ini`, 25 lines of
-`KEY=VALUE`, two of them commented out). In own words, it says:
+The workspace root holds a short tools `.ini` file (25 lines of `KEY=VALUE`,
+two of them commented out). In own words, it says:
 
 | Key (pattern) | Meaning |
 |---------------|---------|
 | `PRJ_BUILD_NAME`, `PRJ_BUILD_VERSION` | Which build tool, which version — the tool that runs phase 2 |
 | `PRJ_WORKBENCH_NAME`, `…_VERSION` | The Eclipse-based workbench used for configuration |
 | `PRJ_BSWTOOLSET_NAME`, `…_VERSION` | The BSW tool set |
-| `CUSTOM_TOOL` (several lines) | Project-specific pins `<tool>/<version>` that override the build tool's defaults: here the Green Hills compiler for Arm, the hex-modification tool, the A2L extension tool and the A2L merger |
+| `CUSTOM_TOOL` (several lines) | Project-specific pins `<tool>/<version>` that override the build tool's defaults: here the Green Hills compiler, the hex-modification tool, the A2L extension tool and the A2L merger |
 | `#CUSTOM_TOOL` | Commented-out pins — an older RTE-generator version and another compiler build — kept as history |
 | `PRJ_TOOL_BSW`, `PRJ_TOOL_SEL` | Selectors: which OS target port and OS compiler, which compiler for compile groups 1 and 2 |
-| `PRJ_EHOOKS_PREP_…` | Versions of the bypass-hook preparation tools |
+| `PRJ_HOOKTOOL_PREP_…` | Versions of the bypass-hook preparation tools |
 | `PRJ_SILVER_VERSION`, `PRJ_TOOLCHAIN_DEF` | Simulation: the virtual-ECU tool version and a `.neobam` that defines its tool chain |
 | `PRJ_CFG_NAME`, `PRJ_CONTAINER` | The build configuration file and the workspace container |
 
@@ -109,10 +109,10 @@ itself ("versions match").
 `_neolog/neobuild/tool_vers.log` lists about 70 tools, each with the folder it was taken from,
 `c:\toolbase\<tool>\<version>`: the build tool and 13 plug-ins of the same version, about
 25 Eclipse platform components, about 20 generators and converters (RTE configuration,
-address calculation, A2L generation, signature tools, the RTE generator RTA-RTE 12.2),
-the compiler (twice, once per selector, same build), Java 11 and Perl 5.14, the BSW tool
-set, and the OS tools (RTA-OS 12.3 with a target port for the `<Device>` Cortex-R52 cores
-and Green Hills). `build_status.log` repeats the compiler path next to the build result.
+address calculation, A2L generation, signature tools, the RTE generator RTA-RTE),
+the compiler (twice, once per selector, same build), Java and Perl, the BSW tool
+set, and the OS tools (RTA-OS with a target port for the microcontroller and
+the compiler). `build_status.log` repeats the compiler path next to the build result.
 
 Before the build, the CI job checked the whole tool set: `tool_details.json` has 508
 records — 238 distinct tool-and-version pairs of 222 tools — and every one says

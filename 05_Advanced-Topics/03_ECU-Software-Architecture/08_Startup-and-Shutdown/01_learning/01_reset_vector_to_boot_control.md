@@ -63,8 +63,8 @@ covered in `02_Software/03_Microcontrollers/10_Bootloader-DFU`.
 
 #### 2. In the Reference Package
 
-![Power-on to first task, step by step](assets/01_reset_vector_to_boot_control-power-on-to-first-task.svg)
-*The whole topic in one picture: steps 1 to 5 are this note and the next two; step 6 is RAM and self-tests; steps 7 to 9 are EcuM, OS start and the first task.*
+![Nine steps from power-on through boot stage, per-core entry, EcuM and OS start to the first task](assets/01_reset_vector_to_boot_control-power-on-to-first-task.svg)
+*The whole topic in one picture: steps 1 to 5 are this note and the next two; step 6 prepares the stack and the RAM of each core (notes 03 and 04); steps 7 to 9 are EcuM, OS start and the first task.*
 
 ##### The chain of images
 The reference package delivers the first two software stages as hex files, not as C code:

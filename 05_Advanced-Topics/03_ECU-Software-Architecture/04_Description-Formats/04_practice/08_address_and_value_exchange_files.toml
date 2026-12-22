@@ -76,7 +76,7 @@ back = "About 40 MB, 516,352 records: 516,098 data, 253 extended-linear-address 
 [[item]]
 id = "ecu-description-formats-q-0064"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What `exectarget.icecdp` does with A2L and hex"
-back = "Loads the internal A2L (118,484 parameters, 78,964 measurements) and the hex, checks each initial value against its limits (violations reported, value not written), and can patch values from DCM files."
+back = "Loads the internal A2L (118,484 parameters, 78,964 measurements) and the hex, compares each initial value with its limits, and can patch values from DCM files."

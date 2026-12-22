@@ -3,12 +3,12 @@ note = "ecu-os-and-scheduling-n-06-target-port-layer"
 [[item]]
 id = "ecu-os-and-scheduling-q-0041"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "What do the target-port folders `neo_Os<Device>R52GHS` and `neo_Os<Device>M4GHS` contain?"
+prompt = "What does the target-port folder `neo_Os<Device>R52GHS` contain?"
 options = ["Precompiled kernel libraries for the port", "Assembler start-up code for each core", "Scripts that start the OS generator or GUI, plus metadata", "Hardware-counter drivers for the timers"]
 answer = 2
-explanation = "No C at all: two batch scripts and a MetaInfo file per port. Port code is generated in `corepost`."
+explanation = "No C at all: two batch scripts and a MetaInfo file. Port code is generated in `corepost`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0042"

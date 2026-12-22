@@ -23,23 +23,23 @@ explanation = "The application keeps privileged mode, but its writes are restric
 [[item]]
 id = "ecu-os-and-scheduling-q-0035"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Which core runs the most interrupt service routines?"
 options = ["Core 3", "Core 0", "Core 1", "Core 5"]
 answer = 0
-explanation = "`NeoApp_3_Q_1` owns 24 ISRs (timers, DMA, ADC, SENT, MSC) but only 4 tasks."
+explanation = "Core 3 has 24 ISRs (for example for timers, DMA, ADC and SENT) but only 6 tasks."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0130"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The reference package has 80 ISRs. 24 of them belong to `NeoApp_3_Q_1`. What share of all ISRs does core 3 serve?"
+prompt = "The reference package has 80 ISRs. 24 of them run on core 3. What share of all ISRs does core 3 serve?"
 answer = 30
 answer_unit = "%"
 abs_tolerance = 0.1
-explanation = "The safety application of core 3 has no ISR, so core 3 serves 24 of 80: 24 / 80 = 0.30."
+explanation = "24 / 80 = 0.30."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0037"
@@ -47,7 +47,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "OS-Applications of the reference package"
-back = "12, two per core: `NeoApp_<n>_Q_1` (QM) and a small safety one, `NeoApp_<n>_C_1` (cores 0–3) or `NeoApp_<n>_A_1` (cores 4–5). Each belongs to one core and one `EcucPartition`."
+back = "12, two per core, named `NeoApp_<core>_<partition letter>_1`. Each one references its core (`OsApplicationCoreRef`) and its own `EcucPartition` (`OsAppEcucPartitionRef`)."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0038"

@@ -21,12 +21,12 @@ answer = 0
 explanation = "The analysis sets the hex checksum in the XMI, so every model can be matched to its build."
 
 [[item]]
-id = "ecu-post-build-q-0076"
+id = "ecu-post-build-q-0105"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 3
-prompt = "RAM: 1,109,928 of 1,817,600 bytes used. How many bytes are free?"
-answer = 707672
+prompt = "Invented numbers: 1,200,000 of 2,000,000 bytes of RAM are used. The local RAM of core 0 has 60,000 bytes free and the shared RAM 736,000 bytes. How many bytes are free in the only other area, the local RAM of core 1?"
+answer = 4000
 answer_unit = "bytes"
 abs_tolerance = 0
 
@@ -43,9 +43,9 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0078"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 3
-prompt = "A map-file summary says 700 KB of RAM are free. Why is that not enough to decide whether a new 6 KB function fits, and what does a resource model add?"
+prompt = "Invented example: a map-file summary says 800 KB of RAM are free. Why is that not enough to decide whether a new 6 KB function fits, and what does a resource model add?"
 model_answer = """
 RAM is split into areas per core and partition, with rules on what may live where. A total says nothing about
 whether the free bytes are in the area the new data must use. A resource model holds each object with its memory
@@ -68,12 +68,12 @@ prompt = "The two models written after the reference package's build"
 back = "`_bin/mtp/e2a/<project>.amxmi`: AMALTHEA model from the ELF (runnables, labels, accesses), used by access and allocation checks. `NeoEcuResModel.xmi`: ECU resource model with architecture, ELF, OS and hardware/memory parts."
 
 [[item]]
-id = "ecu-post-build-q-0080"
+id = "ecu-post-build-q-0106"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Three usage figures of the results summary"
-back = "RAM 61.07 % (1,109,928 / 1,817,600 B), application code area 65.52 % (6,451,576 / 9,846,784 B), dataset area 63.98 % (3,857,696 / 6,029,312 B); all OK."
+prompt = "What does the results summary of the resource analysis contain?"
+back = "Three areas: RAM, application code area and dataset area. For each one it gives used bytes, total, use in percent and a status. It does not say where the free bytes are; the model does."
 
 [[item]]
 id = "ecu-post-build-q-0081"

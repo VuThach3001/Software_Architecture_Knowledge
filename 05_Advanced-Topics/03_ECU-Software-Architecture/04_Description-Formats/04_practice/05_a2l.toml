@@ -43,39 +43,40 @@ tolerance = 0.001
 [[item]]
 id = "ecu-description-formats-q-0037"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Describe how the delivered A2L of the reference package is assembled, from the descriptions to `_bin/neobuild`."
+prompt = "Describe how the final A2L of the reference package is assembled, from the descriptions to `_bin/neobuild`."
 model_answer = """
 In the data stage `data.msra2lgen` writes A2L parts from the MSR descriptions. After the link, the
 `asap2` stage converts the RTE's McSupportData into `ar_a2lgen.a2l`, computes symbol addresses from the
 ELF (`adc.greenhills`), and the merge joins them with the `.adx` label maps and merges all parts and two
 A2L snippets into one merged A2L (the interface parts come from the phase-1 exports and the `.aml` files
-in `NeoTOOLCONF/AGI`). Two extension steps apply add and delete lists and write the internal A2L and the
-`_no_ehooks` file into `_bin/neobuild`; `exectarget.ehooks` writes the delivered A2L from the latter.
+in `NeoTOOLCONF/AGI`). Two extension steps apply command files and write the internal and the extended A2L
+into `_bin/neobuild`. At the end of `exectarget` the hooks preparation writes the final A2L from the
+extended one.
 """
-rubric = ["MSR parts from the data stage", "AUTOSAR part from McSupportData", "Addresses from the ELF, joined with label maps in the merge", "Interface parts / A2ML", "Extension: add and delete lists, then ehooks"]
+rubric = ["MSR parts from the data stage", "AUTOSAR part from McSupportData", "Addresses from the ELF, joined with label maps in the merge", "Interface parts / A2ML", "Extension with command files, then the hooks preparation"]
 
 [[item]]
-id = "ecu-description-formats-q-0038"
+id = "ecu-description-formats-q-0068"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The delivered A2L in numbers"
-back = "ASAP2 1.60, ~95 MB: 113,534 characteristics, 78,944 measurements, 37,656 axis descriptions, 6,780 compu methods, 212 record layouts, 73 memory segments, 41,569 `IF_DATA`."
+prompt = "The A2L after the merge in numbers"
+back = "ASAP2 1.60, about 94 MB: 118,262 characteristics, 78,964 measurements, 37,656 axis descriptions but only 222 shared axis-point objects, 6,780 compu methods, 212 record layouts, 73 memory segments."
 
 [[item]]
 id = "ecu-description-formats-q-0039"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The four A2L files in `_bin/neobuild`"
-back = "`<project>.a2l` (delivered), `_internal.a2l` (nothing hidden, 118,262 characteristics), `_no_ehooks.a2l` (output of `a2lext2`, input of the ehooks step), `_internal_org.a2l` (intermediate of the merge, before the snippets)."
+prompt = "The four stages of the A2L in `_bin/neobuild`"
+back = "`_internal_org.a2l`: before the parts are merged. `_internal.a2l`: all parts, input of the calibration check. Extended A2L: functions grouped by package, edits of the project. `<project>.a2l`: final file, with one more block for hook tools."
 
 [[item]]
 id = "ecu-description-formats-q-0040"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 1
 prompt = "`IF_DATA` and `.aml`"
-back = "`IF_DATA` blocks carry tool- or interface-specific data (XCP, emulator probe, bypass); an A2ML (`.aml`) definition types them. In the package: `NeoTOOLCONF/AGI/ASAP_XCP`, `ASAP_ETK`, `ASAP_BYPASS`, `ASAP_SVBB`."
+back = "`IF_DATA` blocks carry data for one tool or one interface, for example how to measure an object over XCP. An A2ML (`.aml`) definition gives the blocks their type. In the package these definitions are under `NeoTOOLCONF/AGI`, one set per access path."

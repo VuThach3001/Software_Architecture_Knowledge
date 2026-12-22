@@ -15,14 +15,14 @@ How every function gets CPU time: the OS package and configuration, the generate
   - `AUTOSAR_SWS_RTE.pdf` — RTE (R19-11)
 
 ## Key Concepts
-- 97 tasks, 80 ISRs and 12 OS applications on six cores (two per core: QM and a safety partition)
+- 97 tasks, 80 ISRs and 12 OS-Applications on six cores
 - Task name = core + partition + raster
 - Rasters: 1, 2, 2.5, 5, 10 ms from a 10 ms schedule table; 20 ms–1 s from a counter in a 10 ms task
 - Schedule specification with about 5,500 process entries
 - Schedule → configuration values → RTE task bodies
-- Rate division inside a task (six RTE dividers) vs raster counters (run counts for monitoring)
+- Rate division inside a task (six RTE dividers) vs raster counters (how often a task ran)
 - Engine-synchronous tasks via software interrupt, pre-task and RTE external triggers
-- Init as a cross-core `ChainTask` sequence; shutdown by priority-20 tasks instead of `ShutdownOS`
+- Init as a cross-core `ChainTask` sequence; shutdown by tasks of its own
 - Runtime and stack measurement: response time, core load, stack watermarks
 
 ## Map

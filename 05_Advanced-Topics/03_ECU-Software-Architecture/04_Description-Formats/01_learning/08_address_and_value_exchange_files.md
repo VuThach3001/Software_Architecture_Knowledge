@@ -12,7 +12,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/mapping_h_c.adx" }
     - { package: NeoConf, path: "NeoConf/ApplDatSet" }
-    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/calib_readonly_prj.dcm" }
+    - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake" }
     - { package: binaries, path: "_bin/neobuild" }
     - { package: root_files, path: "build.log" }
 status: reviewed
@@ -64,7 +64,7 @@ sequenceDiagram
     M->>M: join label → symbol → address, merge A2L parts
     M->>X: internal A2L
     L->>X: raw hex
-    X->>X: check initial values against A2L limits, then patch values
+    X->>X: check initial values against A2L limits, then patch values if a data set is named
 ```
 *Label maps come from the generators, addresses from the ELF; the two meet in the merge. The patch step then works on A2L and hex together.*
 
@@ -76,7 +76,9 @@ All `.adx` files have the root `ADDRESS-CALCULATOR`; the content differs:
   entries; `neodinh_fidview_auto.adx`, 69,494 entries; two are empty); the data stage writes
   `_neogen/neobuild/module/data/mapping_h_c.adx` (93,155 entries); the AUTOSAR side
   `_neogen/neobuild/module/asap2/ar_a2lgen_mapping.adx` (463). The A2L step's list `customer_adl.lst`
-  names 16 such files.
+  names 16 such files. In an entry, `LABEL-NAME` is the name that the linker knows and
+  `MAP-LABEL-NAME` the one that the A2L shows
+  ([worked example](03_component_config_data_and_labels.md)).
 - **Label → root symbol + offset** (`ROOT-OFFSET`): a label that is a member inside a larger
   structure. One customer file of this kind sits in the customer package
   (`NeoSwSCust/NeoSwSCust_Common/addressoffset_*.adx`, about 12 MB).
@@ -93,25 +95,26 @@ warnings.
 
 ##### DCM: values by name
 Three `.dcm` files exist: `NeoConf/ApplDatSet/` holds a project data set (62 single values, 11
-value blocks, 3 curves, 3 group curves, 2 axis distributions), `NeoTOOLCONF/NeoMake` holds
-`calib_readonly_prj.dcm` (8 values) and a small one for a glow-plug function. DCM keywords are
+value blocks, 3 curves, 3 group curves, 2 axis distributions), and `NeoTOOLCONF/NeoMake` holds
+two small ones. DCM keywords are
 German: `FESTWERT` value, `FESTWERTEBLOCK` value block, `KENNLINIE` curve, `KENNFELD` map,
 `GRUPPENKENNLINIE` curve with a shared axis, `STUETZSTELLENVERTEILUNG` axis points; each block
 ends with `END`.
 
 The consumer is `exectarget.icecdp` (57 s): `build.log` shows it loading the internal A2L (118,484
 calibration parameters, 78,964 measurements) and the hex, checking every initial value in the
-hex against the parameter's limits, and offering DCM patching options. Values outside the
-limits are reported as errors and the value is not written. Which DCM files this project
-actually patches is not visible in the log (to verify).
+hex against the parameter's limits, and offering DCM patching options. A value outside its
+limits gives a message in the log. The options of this build name no data set, so the step
+compares and patches nothing ([Calibration data
+patching](../../07_Post-Build/01_learning/05_calibration_data_patching.md)).
 
 ##### Intel HEX
 The deliverable `_bin/neobuild/<project>.hex` (about 40 MB) has 516,352 records: 516,098 data records,
 253 extended-linear-address records (type `04`: each sets the upper 16 bits of the address,
-so the image touches 253 windows of 64 KiB) and one end-of-file record. `_neoout` holds ten partial
-hex files — boot-control parts, a security-module image, microcode for an IO extension — that
-`exectarget.hexmod` merges with the application before checksums are added; `.hxt` files
-are their templates ([note 07](07_templates_and_module_metadata.md)). The Green Hills debugger
+so the image touches 253 windows of 64 KiB) and one end-of-file record. Some packages build or
+deliver a hex file of their own. `exectarget.hexmod` merges these pieces with the application
+before checksums are added; `.hxt` files are templates for such pieces
+([note 07](07_templates_and_module_metadata.md)). The Green Hills debugger
 files next to the ELF (`.dla`, an archive of 6,576 members, and `.dnm`) are not exchange
 formats for calibration (to verify their exact role).
 

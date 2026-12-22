@@ -66,8 +66,8 @@ It has the three blocks `MEMORY`, `DEFAULTS` (empty) and `SECTIONS`.
 | Program flash blocks | `ASW0_Flash` … `ASW5_Flash` | 752 KiB to 3.7 MiB |
 | Data-set flash blocks | `DS0_Flash` … `DS5_Flash` (`DS5` has length 0) | 128 KiB to 2.5 MiB |
 | Flash with a fixed special purpose | a few small regions | — |
-| Overlay RAM (calibration) | `OVLRAM00`, `01`, `10`, `11`, `20`, `21` | 1 MiB or 512 KiB |
-| Cluster RAM | `CLSTR00_RAM` … `CLSTR21_RAM` (two per cluster) | 256 or 128 KiB |
+| Overlay RAM (calibration) | several `OVLRAM…` regions | — |
+| Shared RAM | `SHRAM0`, `SHRAM1` and more (names simplified) | — |
 | Core-local TCM | `CORE<n>_TCMA` (64 KiB) and `CORE<n>_TCMC` (16 KiB) for cores 0–5 | — |
 | Shared TCM-B | `RAM_ALL_TCMB` | 16 KiB |
 | System RAM | `SYSRAM0`, `SYSRAM1` | up to 128 KiB |

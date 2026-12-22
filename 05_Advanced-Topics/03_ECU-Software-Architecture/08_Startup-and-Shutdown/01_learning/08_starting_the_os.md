@@ -71,7 +71,7 @@ sequenceDiagram
   participant OS as OS (RTA-OS)
   participant T as First tasks
   HW->>M: jump table entry 0
-  M->>M: RAM init, reset info, self-tests
+  M->>M: stack, RAM and reset information
   M->>E: EcuM_Init
   E->>S: StartCore for each slave
   E->>E: DriverInitOne (core 0 list)
@@ -86,7 +86,7 @@ sequenceDiagram
 ```
 *Power-on to the first task: everything before step 7 runs without the OS; `EcuM_StartupTwo` runs inside the start-up hook, before any task.*
 
-![Power-on to first task, step by step](assets/08_starting_the_os-power-on-to-first-task.svg)
+![Nine steps from power-on through boot stage, per-core entry, EcuM and OS start to the first task](assets/08_starting_the_os-power-on-to-first-task.svg)
 *The same path as an animation: steps 7 to 9 are this note.*
 
 ##### `StartOS` and the application modes
@@ -98,27 +98,27 @@ post-build data (`_neoout/EcuM_PBcfg.c`): `NEO_POWERTRAIN_OPERATION`. The OS con
 | Application mode | Autostart task | Use |
 |---|---|---|
 | `NEO_POWERTRAIN_OPERATION` | `NeoTask_C1_Q1_Ini` | Normal operation (default) |
-| `NEO_CALIBRATION_WAKEUP` | `NeoTask_C0_Q1_CalWup_Ini` | Calibration wake-up, started by `neo_CalWup` (use with the ECU woken by the tool: to verify) |
+| `NEO_CALIBRATION_WAKEUP` | `NeoTask_C0_Q1_CalWup_Ini` | Calibration access with the engine off |
 | `OSDEFAULTAPPMODE` | — | Required by the standard |
 
-The EcuM hook to choose another mode is `EcuM_SwitchOsAppMode`, called just before
-`StartOS`; in this project it is an empty stub. The calibration wake-up mode is entered
-elsewhere: `neo_CalWup_StartOS` (`NeoConf/NeoCalSup/neo_CalWup/neo_CalWup_Cfg_Cbk.h`) calls the
-OS core gate itself (when so configured) and then `StartOS(NEO_CALIBRATION_WAKEUP)`.
+The EcuM calls the hook `EcuM_SwitchOsAppMode` just before `StartOS`. It is the place where a
+project can choose another mode. The choice must be made for the whole ECU: all cores that name
+a mode must name the same one. A core may also pass `DONOTCARE` and then takes the mode of the
+others (`SWS_Os_00608`, `SWS_Os_00609`). The OS compares the modes at the first
+synchronisation point.
 
 ##### Where `EcuM_StartupTwo` runs
 `NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` defines the global `StartupHook` with
 a single call: `EcuM_StartupTwo()`. The per-OS-application start-up hooks
-(`StartupHook_NeoApp_<core>_<class>_1`) are empty. So StartPostOS runs inside the OS
+(`StartupHook_NeoApp_<core>_<partition>_1`) are empty. So StartPostOS runs inside the OS
 start-up, after the first synchronisation and before scheduling. This deviates from the
 standard (which wants an autostarted task) but has one clear advantage: BswM and the
 schedule manager are initialised on every core before *any* task can run (note 09).
 
 > [!NOTE]
-> OS objects are named by core and class: `NeoApp_0_Q_1`, `NeoApp_0_C_1`, … one QM and one
-> safety-class application per core (`C` on cores 0–3, `A` on cores 4–5); task names
-> such as `NeoTask_C1_Q1_Ini` follow the same scheme (core 1, QM application). The letters
-> likely mean the ASIL of the partition (to verify).
+> OS objects are named by core and partition. `NeoApp_1_Q_1` is the first OS-Application of
+> partition `Q` on core 1, and `NeoTask_C1_Q1_Ini` is a task of this OS-Application
+> ([task naming](../../09_OS-and-Scheduling/01_learning/04_task_naming_core_partition_raster.md)).
 
 ##### The first task and the init chain
 `NeoTask_C1_Q1_Ini` is the only autostart task in normal mode. Its type is an *init* task

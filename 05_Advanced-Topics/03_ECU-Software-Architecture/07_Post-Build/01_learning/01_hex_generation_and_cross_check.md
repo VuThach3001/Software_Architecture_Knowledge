@@ -127,12 +127,12 @@ The linker hex is **not** a deliverable. It is the input of two later steps:
 - the hex merge copies it to `_neogen/neobuild/module/hexmod/<project>_src.hex` and builds the
   final image around it ([note 06](06_hex_merge_and_checksums.md)).
 
-It holds only the application: about 10.3 MB of the final image's 16.5 MB. The boot
-pieces, the HSM firmware and the common-base block are added later.
+It holds only the application, about 10.3 MB. An image can also contain pieces that were
+built separately; they come in later, during the hex merge.
 
 > [!NOTE]
-> `<project>` stands for the reference package's project name, which is masked here.
-> Every deliverable in `_bin/neobuild` uses it as its file stem.
+> `<project>` is a placeholder for the project name. Every deliverable in `_bin/neobuild`
+> uses it as its file stem.
 
 #### 3. Worked Example
 **Read one record.** Take the self-made record `:04001000DEADBEEFB4`.

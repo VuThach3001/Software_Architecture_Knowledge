@@ -89,7 +89,6 @@ flowchart LR
 |---------------|------|
 | `Os` | OS parameter definitions, error-hook configuration templates, trust header, metadata, scripts that set up the OS tool |
 | `neo_Os<Device>R52GHS` | Target port for the Cortex-R52 cores with the Green Hills compiler: scripts that run OS generation and configuration |
-| `neo_Os<Device>M4GHS` | The same for the Cortex-M4 co-core |
 | `neo_OsShell` | Shell around the kernel: hooks, error hook, mode handling, core start, start-up time, driver adaptor per controller family |
 | `neo_OsArSchedExtn` | Scheduling extension: process schedule → OS configuration export, wrapper components, raster counters, ISR configuration, report |
 | `neo_OsMeasmt` | Run-time measurement: core load, stack usage across stacks, output of results |
@@ -103,7 +102,7 @@ flowchart LR
 flowchart TB
     K["generated RTA-OS kernel"]
     OS["Os: parameter definitions, tool set-up"] --> K
-    PORT["target ports: Cortex-R52 and Cortex-M4"] --> K
+    PORT["target port: Cortex-R52"] --> K
     EXT["neo_OsArSchedExtn: scheduling extension"] -->|"OS export"| K
     SH["neo_OsShell: hooks, modes, timer drivers"] <-->|"callbacks"| K
     FR["neo_FrOsSync: FlexRay time"] -->|"SyncScheduleTableRel"| K
@@ -160,7 +159,7 @@ flowchart TB
 ##### Scheduling
 The OS *is* the scheduler: periodic tasks per raster (1 ms … 1000 ms) spread over the six cores,
 engine-synchronous tasks, init and background tasks. Task names encode core, partition
-(QM, ASIL) and raster. Details: `09_OS-and-Scheduling`.
+and raster. Details: `09_OS-and-Scheduling`.
 
 ##### AUTOSAR mapping
 | AUTOSAR | In the package |

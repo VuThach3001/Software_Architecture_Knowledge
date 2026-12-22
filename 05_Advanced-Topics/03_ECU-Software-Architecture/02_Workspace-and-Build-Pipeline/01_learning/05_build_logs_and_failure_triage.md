@@ -23,7 +23,7 @@ status: reviewed
 ### Cue Column
 - Which two lines tell you in seconds whether the build succeeded?
 - How is `build.log` laid out, from its first line to its last?
-- Why can a validation log contain 1,843 entries marked ERROR while the build succeeds?
+- Who decides whether a message stops the build: the severity in the tool's log or the result of the action?
 - Where is the log of one single compiled file, and where is its exact command line?
 - Which four compiler warnings make up most of the 33,000 warning lines of a clean build, and why are they repeated so often?
 - Why fix the *first* failure rather than the most frequent message?
@@ -79,7 +79,7 @@ flowchart LR
 | `_neolog/neobuild/<build tool>_status.ulf` | Messages of the build tool itself, XML | 2 warnings |
 | `_neolog/neobuild/module/<stage>/` | Per-stage tool logs, e.g. `asap2/` with the A2L merger and address calculator, `build/` with `CompilerSuite.ulf`, `build_cmds.log`, `createhex.log` | — |
 | `_neolog/neobuild/filegroup/compiler/src_files/<file>.c.log` | One log per compiled unit | 6,575 files |
-| `_neolog/problems_bak.log` / `.ulf` | Phase-1 project validation: time, severity, tool, code, message | 1,843 ERROR, 7,667 WARN |
+| `_neolog/problems_bak.log` / `.ulf` | Phase-1 project validation: time, severity, tool, code, message | one entry per message |
 | `_neolog/bsw/ConfProcessLog.txt` | Phase-1 core generators, per module and phase | 109,746 lines |
 
 `.ulf` files are XML logs with one `LOG-ENTRY` per message and a `CATEGORY` (INFO, WARN,
@@ -110,15 +110,14 @@ Knowing the background noise is half of triage.
 - **RTE generator:** about 40,000 lines with message codes `Wnnnnnn` / `Innnnnn`; one
   warning code alone (an RTE event not mapped to a task) accounts for 32,839 of them;
   all but about 170 point at a generated description in `_neoout`.
-- **Linker:** cross-unit type checks (a function declared `void` in one unit and called as
-  `int` in another). The reference-adaptation step (`gvared`) adds about 3,300 warning
-  lines: mostly a listed variable with no reference in the listed function, and about
-  110 listed functions or objects that are not in the relocatable ELF.
+- **Linker:** the linker can compare how different units declare the same symbol, and it
+  reports a difference as a message of its own. The reference-adaptation step (`gvared`)
+  adds about 3,300 warning lines, mostly about list entries for which it has nothing to change.
 - **Compiler-abstraction tool:** warnings for flags that are not in the project's list of
   authorised flags (see the compiler topic, note 02).
-- **Phase 1:** 1,843 ERROR entries in `problems_bak.log` (mostly validation codes of the
-  configuration tool) — and still the build ran. Severity inside a tool's report is the
-  tool's opinion; whether the build stops is decided by the action's result.
+- **Phase 1:** the validation messages of the configuration tools, collected in
+  `problems_bak.log`. Each tool grades its own messages, so an entry marked ERROR is the
+  opinion of one tool. Whether the build stops is decided by the action's result.
 
 > [!TIP]
 > Before blaming a warning, count it in the last *good* build. A message that is in both

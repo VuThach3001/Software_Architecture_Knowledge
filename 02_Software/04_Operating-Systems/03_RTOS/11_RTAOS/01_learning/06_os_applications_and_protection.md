@@ -141,7 +141,7 @@ flowchart LR
 ```
 *An OS-Application exists only in the configuration. The generator turns it into a constant table that the kernel reads.*
 
-The package has 12 OS-Applications, two per core: one for QM software and one for safety software.
+The package has 12 OS-Applications, two per core.
 Their names follow `NeoApp_<core>_<partition>_1`. A container is mostly a list of references. All 12
 together hold:
 

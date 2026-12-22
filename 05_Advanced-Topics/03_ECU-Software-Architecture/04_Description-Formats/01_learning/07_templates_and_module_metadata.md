@@ -72,7 +72,7 @@ flowchart LR
 | `.h_tpl` / `.c_tpl` | 220 / 141 | C integration skeletons for the project to adopt | NeoIoSrv, NeoComDia (86 `.c_tpl`) |
 | `.ht` / `.ct` / `.xt` / `.rt` | 151 / 172 / 234 / 41 | header, C, description and text templates of three library packages (roles to verify) | NeoDELib, NeoIoSrv, NeoIoExtDev |
 | `.arxml_tpl` / `.arxmlt` | 11 / 29 | ARXML skeletons | NeoDELib (29 `.arxmlt`) |
-| `.hxt` | 41 | Intel HEX templates (binary patterns) | NeoBootCtrl (35), NeoSecuMgr |
+| `.hxt` | 41 | Intel HEX templates (binary patterns) | mostly NeoBootCtrl (35) |
 
 The syntax gives the engine away: `${` and `<#` mean FreeMarker; guillemets `«…»` mean Xpand.
 The engines are confirmed by the logs in `_neolog/bsw`: `oaw.log` (5.2 MB), `perl.log` (3.8 MB) and
@@ -94,8 +94,7 @@ and 2 `.ext` files (code syntaxes, pragma configurations per target) copied from
 **119 `*_MetaInfo.yaml`** files (in 14 packages, most in NeoSrvLibs, Mcal, Mem, NeoCalSup, NeoCel) and
 **23 `*_Changelog.yaml`** (all in Mcal) describe building blocks. The files share one commented
 layout, with keys such as `name` (package or package.component), `label` (human-readable),
-`version` with `major`, `minor`, `patch`, `domain` (the product line — one public BSW product name
-in 118 of 119 files) and an `alternative` block for customer- or
+`version` with `major`, `minor`, `patch`, `domain` (the product domain) and an `alternative` block for customer- or
 generation-specific variants. No build log mentions them, so they are most likely read by
 packaging and delivery tools rather than by the build (to verify). Versions of every component
 as built are listed in `ProjectComponents.json` — see

@@ -13,12 +13,12 @@ explanation = "The event period must be an integer multiple of the task period (
 [[item]]
 id = "ecu-os-and-scheduling-q-0081"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does `neo_OsArSchedExtn_CntrNeoTask_C1_Q1_1ms_Proc` do?"
 options = ["Divides the 1 ms task into a 10 ms raster", "Activates the 10 ms task every tenth run", "Increments a run counter and calls the response-time monitor", "Resets the RTE dividers"]
 answer = 2
-explanation = "Raster counters count up and feed monitoring; they never gate calls."
+explanation = "Raster counters only count up, one step per run of the task; they never gate calls."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0082"
@@ -62,10 +62,10 @@ back = "`uint8 Rte_RECount_<task>_divbyN_k = 0`; runnable under `if (count == 0)
 [[item]]
 id = "ecu-os-and-scheduling-q-0086"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Three counters, three jobs"
-back = "RTE divider: gates runnables in a faster task. Shell long-period counter: activates 20 ms–1 s tasks. Raster counter: counts runs for monitoring."
+back = "RTE divider: gates runnables in a faster task. Shell long-period counter: activates 20 ms–1 s tasks. Raster counter: counts how often a task ran."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0087"

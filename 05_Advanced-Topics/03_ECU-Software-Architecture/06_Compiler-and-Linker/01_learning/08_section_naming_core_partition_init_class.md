@@ -22,8 +22,8 @@ status: reviewed
 
 ### Cue Column
 - Which three names does one variable's section get on its way from the compiler to the ELF?
-- What do the parts `SWRESET`, `CLSTR00_RAM`, `NEOAPP_0_Q_1`, `BSS_DATA` and `LOCOMO` each say?
-- How do the letters `Q`, `C` and `A` in a partition name relate to AUTOSAR's `{safety}` part?
+- What do the parts `SWRESET`, `SHRAM0`, `NEOAPP_0_Q_1`, `BSS_DATA` and `LOCOMO` each say?
+- Which AUTOSAR object does the partition part of a name, such as `NEOAPP_0_Q_1`, point to?
 - Why do most MemMap keywords of the reference package map to the compiler's *default* section?
 - How can a placement list move a variable into a different region than its MemMap header chose?
 - Why are input sections sorted by alignment, largest first?
@@ -56,10 +56,10 @@ general mechanism is in [Memory mapping](../../../../02_Software/19_AUTOSAR/05_B
 
 ```mermaid
 flowchart LR
-    C1[".bss.a4..BswM_Prv_DeferredRuleEvaluation_b<br/>compiler output"] -->|"relocatable link<br/>placement list LOCOMO"| C2[".bss.SWRESET.CLSTR00_RAM_NEOAPP_0_Q_1_BSS_DATA.LOCOMO<br/>group"]
-    C2 -->|"absolute link<br/>locate.inv"| C3[".bss.CLSTR00_RAM_NEOAPP_0_Q_1_BSS_DATA_SWRESET<br/>output section in CLSTR00_RAM"]
+    C1[".bss.a4..BswM_Prv_DeferredRuleEvaluation_b<br/>compiler output"] -->|"relocatable link<br/>placement list LOCOMO"| C2[".bss.SWRESET.SHRAM0_NEOAPP_0_Q_1_BSS_DATA.LOCOMO<br/>group"]
+    C2 -->|"absolute link<br/>locate.inv"| C3[".bss.SHRAM0_NEOAPP_0_Q_1_BSS_DATA_SWRESET<br/>output section in SHRAM0"]
 ```
-*One real variable, three names: the default section of the compiler, the group of the relocatable link, the output section of the final ELF at `0x6001b628`.*
+*One real variable, three names: the default section of the compiler, the group of the relocatable link, the output section of the final ELF at `0x6001b628` (region name simplified).*
 
 ##### Three names per object
 1. **Compiler section.** Most MemMap keywords of the reference package map to the compiler's
@@ -72,7 +72,7 @@ flowchart LR
    `.bss.CORE1_TCMA_NEOAPP_1_Q_1_BSS_DATA_SWRESET.ax` where a module pins itself.
 2. **Group name.** The relocatable link collects input sections into groups named
    `.<type>.<class>.<region>[_<partition>_<kind>][.<origin>]`, e.g.
-   `.bss.SWRESET.CLSTR00_RAM_NEOAPP_0_Q_1_BSS_DATA.LOCOMO`.
+   `.bss.SWRESET.SHRAM0_NEOAPP_0_Q_1_BSS_DATA.LOCOMO`.
 3. **Output section.** The absolute link turns each group into
    `.<type>.<region>[_<partition>_<kind>]_<class>` and places it in `<region>`.
 
@@ -84,19 +84,18 @@ placement lists ([note 06](06_memory_layout_inventory_to_linker_file.md)), by ob
 |---|---|---|
 | Type | `.text`, `.rodata`, `.data`, `.bss` | Code, constants, initialised, zero-initialised |
 | Init class | `SWRESET`, `TRAPRST`, `PORST` | Cleared on every reset / on trap and stronger resets / on power-on only ([RAM initialisation](../../08_Startup-and-Shutdown/01_learning/04_ram_initialisation.md)) |
-| Region | `CORE<n>_TCMA`, `CORE<n>_TCMC`, `CLSTR<c><i>_RAM`, `SYSRAM0/1`, `RAM_ALL_TCMB`; flash `ASW<n>`, `DS<n>` | Physical memory; core-local, cluster-shared or global |
+| Region | `CORE<n>_TCMA`, `CORE<n>_TCMC`, `SHRAM<n>`, `SYSRAM0/1`, `RAM_ALL_TCMB`; flash `ASW<n>`, `DS<n>` | Physical memory; core-local, shared or global |
 | Partition | `NEOAPP_<core>_<Q, C or A>_1` | OS-Application `NeoApp_<core>_<…>_1` of `Os_EcucValues.arxml` |
 | Kind | `BSS_DATA`, `CODE`, `CONST`, `CALDATA`, `RAM_ALL`, `PRAM_ALL`, `STACK…` | What the partition block holds |
 | Origin | `FIX`, `SFTY`, `OEM`, `ACCPR`, `LOCOMO` | Which placement list put the object here |
 | Alignment | `a1`, `a2`, `a4`, `a8`, `ax`; `a16` … `a32768` in `_big` groups | Natural alignment of the object |
 | Symbol | after `..` | The object itself |
 
-The partition digit is the core (0–5); on each core `Q` is the QM partition and `C` (cores
-0–3) or `A` (cores 4 and 5) the safety partition
+The first digit of the partition is the core (0–5). The letter tells the two OS-Applications of
+that core apart
 ([OS-Applications per core](../../09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md)).
-Reading `C` and `A` as ASIL C and ASIL A matches AUTOSAR's `{safety}` part (to verify).
-In the absolute linker file core 0's QM partition appears most often (`NEOAPP_0_Q_1`: about
-1,000 mentions), followed by core 4's safety partition (about 800).
+So the name `NEOAPP_0_Q_1` alone answers two questions: which core works with the data, and which
+OS-Application owns it.
 
 ##### Order inside a group
 The group templates list subsections by falling alignment — `a8`, `a4`, `a2`, `a1`, then `ax` —
@@ -110,7 +109,7 @@ synchronisation word:
 | Stage | Name | Where it comes from |
 |---|---|---|
 | Compile | `.bss.SYSRAM0_SWRESET.a8..neo_Main_SyncCoreA_u64` | Its MemMap block asks for `SYSRAM0`, every reset, 8-byte aligned |
-| Relocatable link | `.bss.SWRESET.SYSRAM1_NEOAPP_1_Q_1_BSS_DATA.FIX` | A `FIX` placement list moves it to `SYSRAM1`, into core 1's QM partition |
+| Relocatable link | `.bss.SWRESET.SYSRAM1_NEOAPP_1_Q_1_BSS_DATA.FIX` | A `FIX` placement list moves it to `SYSRAM1`, into the partition `NEOAPP_1_Q_1` |
 | Absolute link | `.bss.SYSRAM1_NEOAPP_1_Q_1_BSS_DATA_SWRESET` | Placed in region `SYSRAM1` |
 
 The relocatable map shows the first two names side by side (`… -> …`), the absolute map the
@@ -124,8 +123,8 @@ last two. Reading only the source, one would look for the variable in the wrong 
 | Information | AUTOSAR keyword (7.2.1.3) | Reference package | Typical GCC project |
 |---|---|---|---|
 | Init policy | `_CLEARED`, `_POWER_ON_CLEARED` … | Reset class `SWRESET`/`TRAPRST`/`PORST` | `.bss` vs `.noinit` |
-| Safety level | `_QM`, `_ASIL_x` | Partition letter `Q`/`C`/`A` | Separate sections per MPU region |
-| Core scope | `_GLOBAL`, `_LOCAL` | Region name (`CORE<n>_…`, `CLSTR…`) | `.dtcm` / `.sram<n>` sections |
+| Protection | `_QM`, `_ASIL_x` | Partition part `NEOAPP_<core>_<letter>_1` | Separate sections per MPU region |
+| Core scope | `_GLOBAL`, `_LOCAL` | Region name (`CORE<n>_…`, `SHRAM…`) | `.dtcm` / `.sram<n>` sections |
 | Who decides | The keyword in the source | Mostly placement lists at link time | Attributes in the source |
 
 **Related**

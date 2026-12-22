@@ -13,9 +13,9 @@ explanation = "Rasters of 20 ms and above come from `neo_OsShell_ActivateLongPer
 [[item]]
 id = "ecu-os-and-scheduling-q-0049"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Why are the 10 ms tasks spread over offsets 0, 2, 3, 5, 7 and 9 ms?"
+prompt = "Why are the 10 ms tasks spread over several offsets of the 10 ms cycle?"
 options = ["Because each core has its own schedule table", "Because the timer cannot fire twice in a millisecond", "To lower the peak load in any one millisecond", "To give each core its own 10 ms phase"]
 answer = 2
 explanation = "Spreading avoids all 10 ms work landing in the same slot as the fast rasters; several cores still share offsets."
@@ -68,14 +68,14 @@ back = "20 ms: 1, 50 ms: 1, 100 ms: 2, 200 ms: 4, 1000 ms: 8 (the 40 ms branch i
 [[item]]
 id = "ecu-os-and-scheduling-q-0055"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Name one advantage and one risk of activating all slow rasters from a counter inside a 10 ms task instead of from the schedule table."
 model_answer = """
 Advantage: the schedule table stays short (10 ms), and the phase of each slow raster is chosen freely with start
 values so slow tasks rarely coincide; adding a raster needs no new table. Risk: the slow rasters depend on one
 task. If `NeoTask_C2_Q1_10ms` overruns, is delayed by higher-priority work, or loses an activation, every slow raster
-jitters or slips with it, and the OS cannot detect it as a missed expiry.
+jitters or slips with it.
 """
 rubric = [
   "Advantage: short table or free phasing",

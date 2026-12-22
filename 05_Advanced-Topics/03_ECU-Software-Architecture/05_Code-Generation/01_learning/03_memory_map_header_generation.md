@@ -110,8 +110,8 @@ Each header is one `#if defined … #elif … #error` chain. Over all 269 files 
 compiler's *default* section: the module's code and data stay where the compiler puts
 them and the linker file decides by section name. The other 322 lines, spread over only 69
 headers, name a real section. They serve data that needs a special place: variables that
-are initialised only after certain resets, data for one cluster, core or RAM
-(`.bss.CLSTR.…`, `.bss.CORE…`, `.bss.SYSRAM…`), calibration constants and some code. The RTE's own header `Rte_MemMap.h` is one of the 269.
+are initialised only after certain resets, data for one core or RAM
+(for example `.bss.CORE…` and `.bss.SYSRAM…`), calibration constants and some code. The RTE's own header `Rte_MemMap.h` is one of the 269.
 
 ##### Components: inside `rtegen.conf.neortecfggen`
 The RTE configuration generator of [note 01](01_rte_configuration_generation.md) writes

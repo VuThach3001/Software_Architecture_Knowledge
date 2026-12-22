@@ -71,7 +71,7 @@ flowchart LR
 ```
 *Two runs of one A2L extender. The internal A2L feeds the calibration check; the extended A2L feeds the hooks preparation.*
 
-Both runs use the same A2L extender (a vendor tool, version 2.25 in this build), called
+Both runs use the same A2L extender (a vendor tool), called
 with an ini file that names a command file; every command file is generated into
 `_neogen/neobuild/module/asap2` from the build switches in `NeoTOOLCONF/NeoMake/swbuild_config.xml`.
 
@@ -103,7 +103,7 @@ would have to set up the tool by hand.
   and the package's existing functions as sub-functions; the 101st, `Unknown_BC`,
   collects functions without a package. The calibration tool can then show the
   functions as a tree by package.
-- Writes the extended A2L into `_bin/neobuild` (91.8 MB). It has no data for hook tools yet.
+- Writes the extended A2L into `_bin/neobuild`. It has no data for hook tools yet.
 
 The two sources of a list have different strengths:
 

@@ -89,7 +89,7 @@ action's name is `<cluster>.<action>`; its log block in `build.log` starts with
 | compile | `build.config.header_default` (57 s), five `build.preprocess.*` actions (0 s each), `build.compile.assemble` (1 s), `.precompile` (1 s), `.compile` (18 min 41 s), `.postcompile` (2 s), `.libgen` (5 s, archives), `.neosafe_compile_compare` (optional comparison of objects) |
 | link | `build.link.linkerpreproc` (15 s, linker file), `.linker.relocatable` (31 s), `.linker.vared` (5 s, `gvared` redirects references to message copies), `.linker.absolute` (22 s), `.hexgen` (6 s) |
 | asap2 | `asap2.ara2lgen` (21 s), `asap2.adc.greenhills` (13 s, addresses from the ELF), `asap2.a2lmerge` (1 min 4 s), `asap2.a2lext1` (18 s), `asap2.a2lext2` (20 s) |
-| exectarget | `exectarget.icecdp` (57 s, calibration data patch), `exectarget.hexmod` (10 s, hex merge and checksums), `exectarget.ehooks` (5 min 46 s, bypass-hook preparation) |
+| exectarget | `exectarget.icecdp` (57 s, calibration data patch), `exectarget.hexmod` (10 s, hex merge and checksums), and the hooks preparation (5 min 46 s, collects what a bypass-hook tool needs) |
 | writeback | `writeback.write_results_initializer` (0 s), `writeback.write_build_results` (34 s) |
 
 </details>
@@ -156,7 +156,8 @@ in parallel is not visible in the logs (to verify).
 Eleven actions are not run by a normal build but can be started on their own, for
 example `build.c_to_o` and `build.c_to_temps` (compile one file, or keep its preprocessed
 and assembly output), `build.check_duplicate_symbols`, `build.check_debug_info`,
-`build.gen_no_debug_info`, `ehooks.gen_a2l_hex` and `postproc.archive_cleanup`. They are
+`build.gen_no_debug_info`, an action that writes A2L and hex for a hook tool, and
+`postproc.archive_cleanup`. They are
 the build's tools for investigating a single file or a single deliverable (own reading of
 the names, to verify).
 

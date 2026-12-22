@@ -136,15 +136,15 @@ generated banner that recommends always using the generator for production code.
 ##### Quick checks in `Os_Cfg.h`
 The `OS_NUM_*` macros are a cheap way to confirm the configuration:
 97 tasks, 55 ISRs (category 2 only), 12 resources (standard only), 6 counters,
-3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks,
-13 trusted functions. Each counter also gets `OSTICKDURATION_<Counter>` and
+3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events and 0 spinlocks.
+Each counter also gets `OSTICKDURATION_<Counter>` and
 `OS_TICKS2NS/US/MS_<Counter>` macros; the shell uses them to write offsets in
 nanoseconds and let the preprocessor convert them to ticks.
 
 ##### Log information worth reading
 The generator log also prints facts that are hard to find elsewhere: the number of
 expiry points per schedule table (5, 1 and 12), the mapping of AUTOSAR cores to
-physical cores (cores 0–5 on three clusters of two), that every ISR saves the
+physical cores, that every ISR saves the
 floating-point registers, and informational messages about IOC channels whose sender
 and receiver are in the same OS-Application.
 

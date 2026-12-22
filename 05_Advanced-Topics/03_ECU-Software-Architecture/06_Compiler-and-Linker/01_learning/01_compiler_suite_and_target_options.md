@@ -100,9 +100,8 @@ the two ("Two files are same" in `hexcomparereport.log`). Using an independent t
 re-derive an output is a cheap check that the vendor's converter did not drop anything.
 
 ##### Target options
-The target is the `<Device>` microcontroller with six Arm Cortex-R52 cores arranged in three
-clusters of two (the linker file defines peripheral symbols for `CLUSTER_0` … `CLUSTER_2`,
-`CORE_0` and `CORE_1`). The compile options file names the target with one generic key,
+The target is the `<Device>` microcontroller with several Arm Cortex-R52 cores. The
+compile options file names the target with one generic key,
 `--cpu_type`, whose value encodes the device type and its core variant. The command written
 for the compiler expands it into four target options:
 

@@ -52,18 +52,18 @@ back = "`NeoTask_ReIniModeM` (prio 0): application off → wait until no core is
 [[item]]
 id = "ecu-os-and-scheduling-q-0102"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Background tasks"
-back = "Basic tasks at priority 0, one per QM application plus one on core 1's safety app; re-activated by `neo_OsShell_TriggerBg_Proc` in `NeoTask_C5_Q1_1ms` when `SUSPENDED`."
+back = "Basic tasks at priority 0, one `NeoTask_C<n>_Q1_Bg` per core plus one more on core 1; re-activated by `neo_OsShell_TriggerBg_Proc` in `NeoTask_C5_Q1_1ms` when `SUSPENDED`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0103"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Event-activated tasks"
-back = "`NeoTask_Event_SFD` (RTE mode switches, prio 7, non-preemptive) · `NeoTask_C5_Q1_OI` (mostly RTE operation-invoked events, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
+back = "`NeoTask_Event_ModeSwitch` (RTE mode switches, prio 7, non-preemptive) · `NeoTask_C5_Q1_OI` (mostly RTE operation-invoked events, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0104"

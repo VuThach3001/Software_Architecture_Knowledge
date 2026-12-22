@@ -14,12 +14,12 @@ source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0058"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Which application mode does the EcuM pass to `StartOS` in this project?"
 options = ["`OSDEFAULTAPPMODE`", "`NEO_CALIBRATION_WAKEUP`", "`NEO_POWERTRAIN_OPERATION`", "`DONOTCARE`"]
 answer = 2
-explanation = "The default app mode in the EcuM post-build data is NEO_POWERTRAIN_OPERATION; `EcuM_SwitchOsAppMode` is an empty stub."
+explanation = "The default app mode in the EcuM post-build data is NEO_POWERTRAIN_OPERATION, the mode for normal operation."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0059"

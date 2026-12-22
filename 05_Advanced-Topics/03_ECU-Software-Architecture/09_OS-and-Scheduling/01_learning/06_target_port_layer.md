@@ -94,16 +94,13 @@ The port folders contain **no C code**:
 | Folder | Content |
 |--------|---------|
 | `NeoOs/neo_Os<Device>R52GHS` | `…_5_0_7__Os_gen.bat` (runs the OS generator), `…_5_0_7__Os_startOsConfig.bat` (opens the OS configuration GUI), `MetaInfo.yaml` (version 5.0.7) |
-| `NeoOs/neo_Os<Device>M4GHS` | The same pair for port 2.0.4, Cortex-M4 |
 | `NeoOs/Os` | `Os_SetupOSTool.bat` (prepares the tool environment), `RTAOSTool_12_3_0.bat` (selects tool version 12.3.0) |
 
 Both port scripts set the target name and version, call the set-up script, then start
 `rtaosgen` or `rtaoscfg` with the target include. The project selects the port in the
 OS values: the vendor container `OsRTATarget` names the Cortex-R52 Green Hills target,
-its variant and version 5.0.7. The generator log confirms it, and maps AUTOSAR cores
-0–5 one-to-one onto physical cores in three clusters of two. The OS runs on the six
-R52 cores; whether the M4 co-core runs its own OS image is not visible in this
-configuration (to verify).
+its variant and version 5.0.7. The generator log confirms it, and maps every AUTOSAR core
+one-to-one onto a physical core.
 
 ##### What the port generates
 In `corepost` the port contributes the processor-specific kernel files (note 03): seven

@@ -98,8 +98,8 @@ cores, start-up core 0, and the option to start slave cores early. The sequence:
 5. `EcuM_AL_DriverInitOne` on **every** core, with a core-specific list.
 6. Master: map the MCU reset reason to a wakeup source (note 05), set the default
    shutdown target and mark the EcuM as initialised.
-7. Every core: `EcuM_SwitchOsAppMode` (empty stub, its comment names the calibration
-   wake-up, note 08), then `EcuM_Prv_StartOS`: `StartOS` with the default application
+7. Every core: `EcuM_SwitchOsAppMode`, the hook in which a project can choose another
+   application mode (note 08), then `EcuM_Prv_StartOS`: `StartOS` with the default application
    mode of the post-build configuration.
 
 The standard leaves init errors to the modules: each one reports and reacts on its own, and

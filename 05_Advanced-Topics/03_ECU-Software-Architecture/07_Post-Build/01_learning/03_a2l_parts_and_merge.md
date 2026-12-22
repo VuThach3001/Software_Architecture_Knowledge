@@ -63,7 +63,7 @@ flowchart TB
     subgraph EARLY["Written before the link"]
         TPL["A2L template of the data stage<br/>text template, 86 MB<br/>94,877 CHAR, 71,087 MEAS, no addresses"]
         NEOMSGCP["measurement-copy part<br/>data/neomsgcp/neomsgcp.a2l"]
-        AGI["interface parts per access path<br/>agi/: XCP, ETK, SVBB, bypass, dataset ext."]
+        AGI["interface parts<br/>one set per access path"]
     end
     subgraph POST["asap2 stage, after the link"]
         ARA["asap2.ara2lgen, 20 s<br/>RTE MC support data to ar_a2lgen.a2l"]
@@ -96,12 +96,13 @@ flowchart TB
    warnings and a few errors for instances without a short name, which are skipped.
 3. **The measurement-copy part.** `_neogen/neobuild/module/data/neomsgcp/neomsgcp.a2l`, listed together
    with the RTE part in `neomsgcp_ara2lgen_combined_files.lst`.
-4. **Interface parts.** Per access path the data stage copies a template from
-   `NeoTOOLCONF/AGI` (`ASAP_XCP`, `ASAP_ETK`, `ASAP_SVBB`, `ASAP_BYPASS`, `Common`) and
-   generates address maps and parameters into `_neogen/neobuild/module/asap2/agi` (20 files,
-   four per path, for XCP, ETK, service-based bypass, bypass and dataset extension). In
-   the final A2L this shows as about 20,800 `IF_DATA ETK_XETK` and 20,800 `IF_DATA XCP`
-   blocks, plus the service-based-bypass block.
+4. **Interface parts.** An access path is one way for a tool to reach the data in the ECU, for
+   example XCP on a bus. For each path the data stage copies a template from `NeoTOOLCONF/AGI`
+   and generates address maps and parameters into `_neogen/neobuild/module/asap2/agi`. In the A2L
+   each path becomes `IF_DATA` blocks of its own type: one block for the whole module describes
+   the connection, and small blocks inside the single objects say how to measure them. A tool
+   reads the blocks whose type it knows and ignores the others, so one A2L can serve several
+   tools.
 5. **Snippets.** `_neogen/neobuild/filegroup/src_lists/asap2_files.lst` names two hand-written
    A2L files: one from the customer shared software (`NeoSwSCust/NeoSwSCust_Common`) and one
    bypass-adaptation snippet in `NeoConf/NeoCalSup/neo_BypAdapt`.

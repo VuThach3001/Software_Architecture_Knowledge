@@ -24,7 +24,7 @@ status: reviewed
 - Which two models does the reference package write after the build, in which formats?
 - What do 31,765 runnables, 95,431 labels and 607,611 access links describe?
 - What does the second model contain besides the ELF, and why does it record the hex checksum?
-- How full are RAM, the application code area and the dataset area?
+- Why can a new function not fit although the usage total shows enough free RAM?
 
 ### Notes Section
 
@@ -126,7 +126,7 @@ resource-analysis tool builds it from four partial models and merges them:
 | Architecture | workspace folders and files | 7,518 folders, 7,119 files, 13,006 + 7,341 attributes |
 | ELF | ELF, object linker file, relocatable map, final ADX | 11 archives, 9,179 object files, 302,543 sections, 235,075 symbols |
 | OS | OS configuration and measurement configuration | 6 OS cores, 177 task-map and 12 OS-application-map entries, 5,492 processes, 9,642 trace functions |
-| Hardware and memory | memory layout, flash and EEPROM-emulation reports | 12 cores, 67 memory blocks in 49 categories, 164 resource limits, 345 NV blocks in 4 groups |
+| Hardware and memory | memory layout, flash and EEPROM-emulation reports | cores, memory blocks with their categories, resource limits, NV blocks in groups |
 
 It reads the final ADX (1,164,077 elements) for stack usage, maps the RTE's own symbols to
 components (128 symbols of `Rte.c` in the MC support data, 101 moved, 27 left over and
@@ -136,24 +136,35 @@ describes. It then tries to validate the device's resource maxima and to upload 
 model to a central database; both need a network service and fail in this copy.
 
 ##### The results summary
-A results JSON in `_neolog` holds three numbers:
-
-| Area | Used | Total | Use |
-|---|---|---|---|
-| RAM (all RAM of the device) | 1,109,928 B | 1,817,600 B | 61.07 % |
-| Application code area | 6,451,576 B | 9,846,784 B | 65.52 % |
-| Dataset area (calibration data) | 3,857,696 B | 6,029,312 B | 63.98 % |
-
-All three are marked "OK".
+A results JSON in `_neolog` holds three areas: the RAM of the device, the application code area
+and the dataset area with the calibration data. For each area it gives the used bytes, the
+total, the use in percent and a status. A build server can read this short file without
+opening the model.
 
 #### 3. Worked Example
-**Headroom for the next release.** A new function needs 40 KiB of code, 6 KiB of RAM and
-10 KiB of calibration data.
-- Code: free = 9,846,784 − 6,451,576 = 3,395,208 B (about 3.2 MiB); 40 KiB is 1.2 % of that.
-- RAM: free = 1,817,600 − 1,109,928 = 707,672 B (about 691 KiB); 6 KiB is fine, but RAM is
-  split per core and per area, so the free bytes must be in the right partition: the
-  allocation report, not the total, answers that.
-- Dataset: free = 6,029,312 − 3,857,696 = 2,171,616 B; 10 KiB is fine.
+**Headroom for the next release.** All numbers are invented. A new function needs 40 KiB of
+code, 6 KiB of RAM and 10 KiB of calibration data. The summary says:
+
+| Area | Used | Total | Use | Free |
+|---|---:|---:|---:|---:|
+| RAM | 1,200,000 B | 2,000,000 B | 60 % | 800,000 B |
+| Application code area | 6,000,000 B | 10,000,000 B | 60 % | 4,000,000 B |
+| Dataset area | 2,000,000 B | 4,000,000 B | 50 % | 2,000,000 B |
+
+- Code: 40 KiB = 40,960 B, about 1.0 % of the free bytes. Dataset: 10,240 B, about 0.5 %.
+- RAM: 6 KiB = 6,144 B, about 0.8 % of the free bytes. But RAM is split per core and per area.
+  The function runs on core 1 and needs fast local RAM. The model shows:
+
+| RAM area | Free |
+|---|---:|
+| Local RAM of core 0 | 60,000 B |
+| Local RAM of core 1 | 4,000 B |
+| Shared RAM | 736,000 B |
+
+Together this is the 800,000 B of the summary. Still, the function does not
+fit: core 1 has 4,000 B left, and 6,144 B are needed. The team can move other data out of the local
+RAM of core 1, or place a part of the new data in shared RAM and accept slower accesses. The
+access links of model 1 help with this choice: they show which functions use each variable.
 
 The totals say "yes"; the model says *where*. That is the difference between a map-file
 summary and a resource model.

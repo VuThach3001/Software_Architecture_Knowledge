@@ -49,10 +49,10 @@ back = "Read the AutoConf post-process data → write `neo_OsShell_Cfg.h` → co
 [[item]]
 id = "ecu-os-and-scheduling-q-0022"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "`OS_NUM_*` values in `Os_Cfg.h`"
-back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks, 13 trusted functions."
+back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0023"

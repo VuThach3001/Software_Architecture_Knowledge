@@ -62,7 +62,7 @@ flowchart LR
 ## In the Reference Package
 - Six cores, twelve OS applications; see `14_Multicore-and-Variants` in the ECU architecture.
 - Timing extensions are used only for execution order: 137 `*_EOC.arxml` files (46 in packages, 91 generated into `_neoout`) hold 495 execution-order constraints and no latency, age or execution-time constraint.
-- Six cores, SC3, 12 OS-Applications (two per core, all trusted) implementing 12 non-restartable partitions; no OS spinlocks are configured, and the 31 IOC communications are requested by the RTE generator.
+- 12 OS-Applications, two per core, each with its own ECU partition; no OS spinlocks are configured, and the 31 IOC communications are requested by the RTE generator.
 - One BswM main function (core 2), an EcuM main function on every core, Com main functions split per bus over cores 2 and 5; BSW exclusive areas use the `neo_BswSrv` library locks instead of OS spinlocks.
 - Package pages: [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 

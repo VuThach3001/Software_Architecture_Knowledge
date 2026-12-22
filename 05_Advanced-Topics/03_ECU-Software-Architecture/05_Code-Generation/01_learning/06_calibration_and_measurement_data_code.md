@@ -82,7 +82,7 @@ the configuration generators and by the RTE generator, the platform and customer
 definition bases, the calibration adjustment list, codeword and variant-coding data. It
 builds one in-memory data model (the log reports about 104 s for that step) and saves it
 under `_neogen/neobuild/module/data/xmo`. `data.msrdatavalidate` checks the model for 15 minutes.
-`data.data` then runs the generator (ICE 3.15.0) over 2,846 component fragments with 386
+`data.data` then runs the generator over 2,846 component fragments with 386
 generation strategies; each output file is one strategy (for example the merged C file
 takes 46 s, the data headers 92 s). The message code of [note 07](07_message_headers.md)
 comes out of the same run.
@@ -119,12 +119,11 @@ sections outside the pointer tables ("no pointer table" and internal-RAM data).
 
 **Measurement and other RAM.** The merged file holds about 21,700 section pragmas; most of
 them switch back to the default section after a named one. 4,741 pragmas name a `.bss.…`
-section for a variable, placed by purpose as far as the names tell (to verify in the
-linker file): RAM of the monitoring layer that is checked
-cyclically or kept as a complement copy (`.bss.NeoMo_…`), protected RAM areas (`.bss.mpram…`,
-`.bss.protram`, `.bss.accpr`), variables cleared only on power-on or on re-initialisation
-(`.bss.porst_clrd`, `.bss.ReIni`) and the environment RAM (`.bss.envram`). These names come from the units'
-data descriptions; the linker file gives them addresses.
+section for a variable. The name tells the purpose, for example variables that are
+initialised only after certain resets (`.bss.porst_clrd`), variables for a re-initialisation
+(`.bss.ReIni`) and the environment RAM (`.bss.envram`). A project can add sections for its own
+groups of data. The unit's data description asks for the section, and the linker file gives it
+an address. So a developer names a purpose, and the integrator decides about the place.
 
 **The identifier.** `_epk.c` holds a single string in a section of its own. No C code
 reads it; the A2L file describes its address, so a calibration tool can check that the

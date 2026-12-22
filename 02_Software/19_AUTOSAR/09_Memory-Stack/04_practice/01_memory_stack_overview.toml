@@ -23,11 +23,11 @@ explanation = "The difference is six milliseconds. Each millisecond contains 1,0
 
 [[item]]
 id = "ar-memory-stack-q-0003"
-status = "reviewed"
+status = "draft"
 part = 3
 type = "written"
 prompt = "After the next startup, EcuM reports an older shutdown time than the one you saw being measured. Describe three checks that find out where the new value was lost."
-model_answer = "First compare the RAM block with the measured time before NvM_WriteAll. Then capture the individual result of block 11 before power-off, because NvM_Init resets it on the next boot. After startup, check the read result of block 11 and look at EcuM's private copy, since the callback has refilled the RAM block. A good read can still deliver the older copy from Fee."
+model_answer = "First compare the RAM block with the measured time before NvM_WriteAll. Then capture the individual result of block 11 before power-off, because NvM_Init resets it on the next boot. After startup, check the read result of block 11 and look at EcuM's private copy, since the callback has refilled the RAM block."
 rubric = ["Check the RAM value before the save", "Capture the write result of block 11 before power-off", "Check the startup read result and EcuM's private copy"]
 
 [[item]]

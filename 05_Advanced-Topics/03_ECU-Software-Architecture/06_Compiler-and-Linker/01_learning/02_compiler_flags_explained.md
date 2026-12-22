@@ -106,8 +106,8 @@ followed by `..` and the symbol. The linker file can then pick objects by alignm
   depends on `#pragma ghs section`, because a typo would otherwise silently leave the object
   in a default section.
 - Cross-module checks: `-globalcheck=normal`, `-globalcheck_qualifiers` and
-  `-argcheck=normal` let the linker compare how a global is declared in different files;
-  that is why the final link reports four "bad argument types for function" warnings.
+  `-argcheck=normal` let the linker compare how a global is declared in different files.
+  Such a mismatch is invisible when each file is compiled alone.
 - Output format: `--brief_diagnostics`, `--no_wrap_diagnostics`, `--diagnostic_header_trace`
   keep each message on one line with the include chain — easier for log tools.
 
@@ -125,7 +125,7 @@ Green Hills build manual and its supplement in the compiler's `manuals` folder.
 ##### Project flags
 Only five words come from the project's build parameters (`COMPILER_ADD_FLAGS` in
 `_neolog/neobuild/parameter.log`): four `-D` macros that redirect a few legacy header names to
-`system.h` and `dsm.h`, and `-fNaN_cmp_unordered` (C comparisons with a NaN operand
+`system.h` and `neodsm.h`, and `-fNaN_cmp_unordered` (C comparisons with a NaN operand
 handled as unordered, at some cost in speed; off by default), which the fixed profile also
 contains, so it appears twice. Everything else is the tooling's fixed profile
 for this device and compiler ([note 04](04_compiler_abstraction_tool.md)).

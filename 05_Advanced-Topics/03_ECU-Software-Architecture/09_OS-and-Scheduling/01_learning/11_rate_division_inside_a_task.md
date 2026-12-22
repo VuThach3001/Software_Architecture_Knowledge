@@ -47,8 +47,8 @@ gantt
     activation                  :c3, 10, 12
     activation                  :c4, 15, 17
     section divide by 2 in 5 ms task
-    crypto request and result   :d1, 1, 2
-    crypto request and result   :d2, 11, 12
+    service component           :d1, 1, 2
+    service component           :d2, 11, 12
 ```
 *A divider lets a slower runnable ride in a faster task: it runs on the first activation and then on every N-th one.*
 
@@ -68,11 +68,11 @@ the task to smooth the load (SWS_RTE 4.2.3.2).
 | Counter | Task (period) | Divider | Runnable period | Divided runnables |
 |---------|---------------|---------|-----------------|-------------------|
 | `…_NeoTask_C1_Q1_1ms_divby10_0` | 1 ms | 10 | 10 ms | data adapter Rx and Tx of a global library |
-| `…_NeoTask_C1_Q1_5ms_divby2_0` | 5 ms | 2 | 10 ms | hardware security module request and result |
-| `…_NeoTask_C2_Q1_10ms_divby10_0` | 10 ms | 10 | 100 ms | coolant-heater plausibility check and its adapter |
+| `…_NeoTask_C1_Q1_5ms_divby2_0` | 5 ms | 2 | 10 ms | two runnables of a service component |
+| `…_NeoTask_C2_Q1_10ms_divby10_0` | 10 ms | 10 | 100 ms | a coolant-heater function and its adapter |
 | `…_NeoTask_C2_Q1_10ms_divby100_0` | 10 ms | 100 | 1 s | field-data protocol main function |
 | `…_NeoTask_C5_Q1_5ms_divby20_0` | 5 ms | 20 | 100 ms | main function of a device component |
-| `…_NeoTask_C5_Q1_Infra_10ms_divby10_0` | 10 ms | 10 | 100 ms | field-data configuration time-out check and data handling |
+| `…_NeoTask_C5_Q1_Infra_10ms_divby10_0` | 10 ms | 10 | 100 ms | field-data configuration and data handling |
 
 Only a handful of runnables use dividers; nearly everything else sits in a task of its
 own period. The periods come from the export values of the scheduling extension
@@ -102,15 +102,14 @@ they activate whole tasks of 20 ms to 1 s from a 10 ms task.
 task and most ISRs, `_neoout/neo_OsArSchedExtn_RasterCnt_Cfg.c` defines a `uint16`
 counter and a `…_Cntr<task or ISR>_Proc` that increments it; the task versions also
 call the response-time monitor of the measurement module (note 14). The extension adds this process to every
-task end hook itself (auto assembly). The counters tell measurement tools and
-monitoring functions that a raster is alive and how often it ran; they never gate a
-call.
+task end hook itself (auto assembly). The counters show measurement tools how
+often a task ran; they never gate a call.
 
 ```mermaid
 flowchart LR
     D["RTE divider: uint8, counts down, gates runnables"]
     L["shell long-period counter: activates slow tasks"]
-    R["raster counter: uint16, counts up, feeds monitoring"]
+    R["raster counter: uint16, counts up, one step per run"]
     D --- L
     L --- R
     classDef rte fill:#ffe4b3,stroke:#333

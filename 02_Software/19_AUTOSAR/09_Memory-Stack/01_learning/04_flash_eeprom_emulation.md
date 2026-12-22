@@ -105,9 +105,8 @@ information and submits a job through `Fee_Prv_JobPut` in `Fee_Job.c`. The proce
 For the shutdown example, the generated Fee definitions give block number **321**. The matching
 entry in `_neoout/neo_FeeFs3_Prv_Cfg.c` has an eight-byte length. Follow the block and row
 operations in `Mem/neo_FeeFs3` to `Fee_Medium.c`. The library helpers connect to the flash driver.
-Block data goes through a write variant that suppresses transient-error reports. `Fls_Write` itself
-serves only the calls that overwrite a row area with a fill pattern, so a breakpoint on it misses
-the payload.
+Block data goes through another write function of the flash driver. `Fls_Write` itself serves only
+the calls that overwrite a row area with a fill pattern, so a breakpoint on it misses the payload.
 
 ##### Two sections instead of a growing log
 
@@ -117,22 +116,26 @@ the payload.
 flowchart TB
     W["Write block 321"] --> S{"Same data already stored?"}
     S -->|Yes| K["Program nothing"]
-    S -->|No| P["Program data and CRC32 in the section<br/>without the valid copy"]
+    S -->|No| P["Program the data in the section<br/>that does not hold the current copy"]
     P --> H["Update the block headers<br/>to name the new section"]
-    R["Read block 321"] --> L{"Latest copy valid?"}
-    L -->|Yes| O["Return it · MEMIF_JOB_OK"]
-    L -->|No| Q{"Older copy valid?"}
-    Q -->|Yes| V["Return the older data · MEMIF_JOB_OK"]
-    Q -->|No| X["MEMIF_BLOCK_INCONSISTENT"]
+    H --> C["The new copy is current"]
+    R["Read block 321"] --> L["The block header names<br/>the current section"]
+    L --> O["Return the data and the job result"]
     classDef ecu fill:#d9f2d9,color:#193c2c
-    class W,S,K,P,H,R,L,O,Q,V,X ecu
+    class W,S,K,P,H,C,R,L,O ecu
 ```
-*An ordinary write never touches the only valid copy. A read can fall back to the older one.*
+*An ordinary write goes to the other section. The header is written last and makes the new copy current.*
 
-If power fails during a write, the previous copy is still intact. The price is visible in the read
-path. **A successful read can return the previous version**, so `MEMIF_JOB_OK` proves that the data
-is consistent and leaves open whether it is the newest. The file system never requests a flash erase.
+The order of the two steps matters. As long as the header is not updated, the block still has its
+previous content, and this content was not touched. The file system never requests a flash erase.
 To spread wear, it moves rows to other physical rows after a configured amount of programming.
+
+##### What a job result can prove
+This part holds for flash EEPROM emulation in general. The standard asks Fee to check the
+consistency of a block before it reports the end of a read (`SWS_Fee_00023`). *Consistent* means that
+the record is complete and undamaged. It does not mean that the record is the newest one: a save
+that never finished leaves no trace in an older, complete record. If the age of a value matters, its
+owner can store a counter or a time next to it and compare.
 
 ##### Numbers that differ from the general scheme
 
@@ -153,13 +156,18 @@ or redundant-copy index bits. Two pages hold only 32 bytes. Three pages provide 
 leave 11 unused bytes in the last page. If the block starts at number 40, it occupies positions
 40, 41 and 42. The next available number is 43.
 
-Now return to block 321 and suppose power fails while its new data is being programmed. The old value
-is 40,000 and the new one is 46,000. The block headers are updated only after the data, so they still
-name the section with the old copy. A read returns 40,000 with `MEMIF_JOB_OK`.
+Now take block 321 and an ordinary save. The old value is 40,000 and the new one is 46,000. Both are
+invented. Follow the three points in time at which power can fail:
 
-Suppose instead that the save finished and the new copy was damaged later. Its CRC32 no longer
-matches, the read falls back to the other section, and the outcome looks the same. To prove that a
-save arrived, compare the value. The result alone is not enough.
+| Power fails | Section A | Section B | Header names | Value at the next start |
+|---|---|---|---|---|
+| before the write | 40,000 | older data | A | 40,000 |
+| while the data is programmed | 40,000 | incomplete | A | 40,000 |
+| after the header update | 40,000 | 46,000 | B | 46,000 |
+
+There is no moment at which the block has no complete copy. In the first two rows the save is lost,
+and the block still holds a complete value. To prove that a save arrived, compare the value with the
+one that should have been saved. The job result of the read alone cannot show it.
 
 #### 4. Elsewhere
 

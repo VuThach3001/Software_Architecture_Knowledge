@@ -131,8 +131,8 @@ it up here: a task in this list has a measured response time (note 14).
 Read two real rows side by side. `NeoTask_C0_Q1_100ms`: priority 3, `NeoApp_0_Q_1`, event
 type `T`, schedule `NeoRes_COOP_ASW0`, cycle `100`, measurement raster `100ms` — a timed
 task that runs cooperatively with the other slow core-0 tasks. `NeoTask_SyncS0`:
-priority 11, event type `ETO`, cycle `SYNC`, measurement raster `SYNC_0`, chain task
-`NeoTask_C0_Q1_NeoMo_SyncS0` — an externally triggered, angle-synchronous task (note 12).
+priority 11, event type `ETO`, cycle `SYNC`, measurement raster `SYNC_0`, and a
+follow-up task in the chain column — an externally triggered, angle-synchronous task (note 12).
 
 Now a hypothetical question: "Why does my 100 ms function run every 10 ms?" Look up
 its process in "MSR processes used". If it lists two tasks, the 100 ms task and a

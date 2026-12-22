@@ -22,13 +22,13 @@ abs_tolerance = 0
 explanation = "Three pages hold 48 bytes. Subtract the 37 payload bytes."
 
 [[item]]
-id = "ar-memory-stack-q-0021"
-status = "reviewed"
+id = "ar-memory-stack-q-0035"
+status = "draft"
 part = 3
 type = "written"
-prompt = "Power failed while block 321 was being written in the reference package. After startup the read reports MEMIF_JOB_OK. Which value can the buffer hold, and how do you check whether the save arrived?"
-model_answer = "The buffer can hold the new value or the previous one. The new data goes to the section without the valid copy, so an interrupted write leaves the old copy intact and the block headers still name it. A finished copy that is damaged later fails its CRC32 check, and the read falls back to the older copy. Both reads report success. Compare the returned value with the value that should have been saved."
-rubric = ["Name both possible values", "Explain the second section and the CRC32 check", "Compare the value and do not rely on the result alone"]
+prompt = "A file system keeps two sections and writes the block header after the data. Power fails while the data of a block is being programmed. Which value does the block hold afterwards, and why?"
+model_answer = "It holds the previous value. The new data goes to the section that does not hold the current copy, so the old copy is not touched. The header is updated only after the data is complete. Until then it still names the section with the old copy. The new save is lost, and only a comparison with the expected value shows it."
+rubric = ["Name the previous value", "Explain that the new data goes to the other section", "Explain that the header is written last"]
 
 [[item]]
 id = "ar-memory-stack-q-0022"

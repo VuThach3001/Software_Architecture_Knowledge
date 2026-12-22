@@ -85,7 +85,7 @@ compile list gives:
 | Neither (hand-written C, configuration and RTE output) | about 5,660 | — |
 
 The ASCET units are spread over 62 top-level folders, from monitoring (`NeoMo`)
-and after-treatment (`NeoDnoxCtl`) to the air system (`NeoAirSnsr`), and one customer package
+to the air system (`NeoAirSnsr`), and one customer package
 holds 109 of them. 97 sit in `_neoout`, written there during configuration. Their banners mark them
 as configuration-template sources, and each name joins a device with a library class
 (`<device>_neodelib_<class>_auto.c` for 92 of them, `<device>_neodalibenhd_<class>.c` for five):

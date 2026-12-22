@@ -119,7 +119,7 @@ Its normal client is the RTE; inside one OS-Application the RTE alone is cheaper
 | Item | Value in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
 |---|---|
 | Cores | `OsNumberOfCores` 6 |
-| OS-Applications | 12, two per core: one for QM, one for safety software; each has one `OsApplicationCoreRef` |
+| OS-Applications | 12, two per core; each has one `OsApplicationCoreRef` |
 | Partitions | 12 `EcucPartition`, one per OS-Application, linked by `OsAppEcucPartitionRef` |
 | Counters, alarm, tables | 4 counters; the one alarm uses `AlarmTimer`, the three schedule tables `SystemTimer` — each owned by the same OS-Application as its user |
 | Spinlocks | no `OsSpinlock` container; the OS post-process script deletes the generated `GetSpinlock.c` |
@@ -132,7 +132,7 @@ how the cores start before `StartOS` is in
 [Jump table and per-core entry](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md).
 
 #### 3. Worked Example
-The three schedule tables of the reference package belong to the QM application of core 1, yet
+The three schedule tables of the reference package belong to an OS-Application of core 1, yet
 the drive table `NeoTable_Drv` alone activates 23 different tasks on all six cores (58
 activations over its 12 expiry points). Is that legal? Check the rules one by one:
 

@@ -141,9 +141,8 @@ whole stacks per partition and fewer IOC copies (3.2.9).
   cores.
 - **No `_LOCAL` keywords.** None of the 269 memory-mapping headers in
   `_neogen/neobuild/filegroup/includes/armemmap` uses the suffix. 43 of them offer sections named after
-  the safety OS-Applications (`BSW_NEOAPP_0_C_1_…`): 25 safety-hardware modules
-  (`neof_NeoSftyHw_…`), 8 libraries such as `Crc` and `E2E`, and 10 others such as EcuM and the
-  RTE. `neo_Mpu_MemMap.h` has one code section per core.
+  one OS-Application (`BSW_NEOAPP_<core>_…`), so the data of a module can lie together with the
+  other data of its owner. `neo_Mpu_MemMap.h` has one code section per core.
 
 Deeper: [OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md),
 [Jump table and per-core entry](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md),

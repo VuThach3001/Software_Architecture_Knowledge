@@ -28,8 +28,8 @@ status: reviewed
 - Which domains do the configuration items belong to, and which one is by far the most common?
 - Who reads the OS items, and what happens to a required process that is not scheduled?
 - What are the `_neospecdata`, `_neospecdoc` and `_xdd*` files?
-- What is a *label*, and why can the same label be in one A2L and not in another?
-- How many characteristics does the delivered A2L lose compared with the internal one, and why?
+- What is a *label*, and why does it often differ from the name that the linker knows?
+- How does a tool get from a label to an address?
 
 ### Notes Section
 
@@ -44,8 +44,9 @@ view (TPS_DiagnosticExtractTemplate). Vendor data that has no standard home goes
 4.5).
 
 A **label** is the name under which a calibration parameter or measurement appears to the
-measurement and calibration tool — the A2L name. It often equals the C symbol but need not:
-generators create labels, and integrators hide labels from some deliverables. Whether a data
+measurement and calibration tool — the A2L name. It often equals the C symbol but need not: a
+parameter can be a member of a structure, or an element of an array, and then only a generated
+label gives it a readable name. Whether a data
 object may be read or written by the tool is its calibration access
 (TPS_SoftwareComponentTemplate 5.4.1).
 
@@ -62,11 +63,10 @@ flowchart LR
     SE --> OSV[("OS values in _neofwd")]
     DSM --> DG["diagnostic generators<br/>phase 1"]
     DG --> ADX[("_neoout/*_auto.adx<br/>label → symbol")]
-    DG --> DEL[("generated label list<br/>in _neoout")]
+    DG --> COD[("C code and data<br/>descriptions in _neoout")]
     ADX --> A2L["asap2 stage"]
-    DEL --> A2L
 ```
-*Configuration items flow to the generators of the platform services; the diagnostic generator also decides which labels the A2L step maps and which it removes.*
+*Configuration items flow to the generators of the platform services. The diagnostic generators also write label maps, so that the A2L can show readable names for generated data.*
 
 ##### Configuration data: one container, many domains
 The package holds **1,330 `*_confdata.xml`** files (1,241 in the function packages, 89 under
@@ -107,28 +107,28 @@ individual monitors.
   shows the largest inputs are under `NeoConf/NeoDSMApl` (fault-inhibition data, thousands of log
   lines each). They write C code, **15 label-to-symbol files** `_neoout/*.adx` (for example
   `neodfc_auto.adx` with 4,197 entries; see [note 08](08_address_and_value_exchange_files.md)) and
-  a list of labels to remove from the delivered A2L.
+  data descriptions for the generated parameters and variables.
 
-##### Labels in and out of the A2L
-The `asap2` stage builds two A2L files from the same data: an internal one and the delivered
-one ([note 05](05_a2l.md)). Three plain-text **deletion lists** decide the difference:
-a generated list in `_neoout` (4,722 labels) and two project lists in
-`NeoTOOLCONF/NeoMake` (6 characteristics, 20 measurements, written by hand). Together they are
-exactly the 4,728 characteristics and 20 measurements that only the internal A2L has.
+##### Labels: from the linker's name to the engineer's name
+The linker knows symbols. The calibration engineer wants names from the function description.
+An `.adx` file connects the two: each entry holds the name that the linker knows (`LABEL-NAME`)
+and the name in the A2L (`MAP-LABEL-NAME`). The largest map, `mapping_h_c.adx` of the data stage,
+has 93,155 entries:
 
-> [!NOTE]
-> Hiding a label from the A2L does not remove the data from the hex: the parameter is still
-> compiled, linked and flashed — the calibration tool simply cannot see it.
+| Kind of entry | Entries | Why a map is needed |
+|---|---:|---|
+| both names are equal | 26,310 | a plain variable: the entry only confirms the name |
+| the linker name is a member of a structure | 65,783 | the data of a unit is grouped in structures; most labels leave out the name of the structure |
+| other forms | 1,062 | mostly file-local variables |
+
+The diagnostic generators need maps because they put the states of all fault checks into one
+array: the linker knows element 5, the A2L shows the name of the fault check. The `asap2` stage
+joins all maps with the addresses from the ELF ([note 05](05_a2l.md)). A project can deliver a
+reduced A2L.
 
 #### 3. Worked Example
-**Why the delivered A2L is smaller.** The internal A2L in `_bin/neobuild` has 118,262
-characteristics, the delivered one 113,534. The difference is 4,728. Comparing the two name
-lists: every one of the 4,728 missing names is on a deletion list, and the delivered A2L
-contains no name that the internal one lacks. For measurements the difference is 20 (78,964
-against 78,944), matching the project's measurement list. So the deletion lists are the only
-filter between the two files.
-
-A self-written configuration item in the same style, asking for two processes:
+**One unit, from its configuration data to its labels.** The unit `Demo` and all numbers are
+invented. Its `demo_confdata.xml` asks for two processes:
 
 ```xml
 <CONF-ITEM>
@@ -146,12 +146,42 @@ A self-written configuration item in the same style, asking for two processes:
 </CONF-ITEM>
 ```
 
-Read it as "component Demo needs these two processes to exist in some task". It does not say
-*which* task or rate: that is the schedule's job. The log shows the reverse check: a process that
-the schedule names but no component requires is ignored with a warning (1,147 in this build).
-What happens when a required process such as `Demo_Proc_10ms` is missing from the schedule is not
-visible in the logs (to verify) — worth checking, because a process that is never scheduled
-never runs.
+**Step 1: the processes.** The items say that the processes must exist in some task. They do not
+say *which* task: that is the job of the schedule. The generator compares both sides:
+
+| Process | Required by a unit | In the schedule | Result |
+|---|---|---|---|
+| `Demo_Proc_Ini` | yes | yes | scheduled |
+| `Demo_Proc_10ms` | yes | yes | scheduled |
+| `Demo_Proc_100ms` | no | yes | ignored, with a warning |
+
+The third line can appear after a unit was removed: the schedule still has the old entry. Check
+the other direction too: a process that is required but not scheduled never runs.
+
+**Step 2: the labels.** `Demo` has two parameters. The generated code keeps them in one structure
+at `0x80001000`: first `_Demo_tMax_C` (`sint16`), then `_Demo_facGain_C` (`float32`). A `float32`
+starts at a multiple of 4, so the compiler leaves 2 bytes free after the first member. The
+offsets are 0 and 4. The label map says:
+
+```xml
+<MEMORY-ELEMENT>
+  <LABEL-NAME>DATA_Demo._Demo_facGain_C</LABEL-NAME>
+  <MAP-LABEL-NAME>Demo_facGain_C</MAP-LABEL-NAME>
+</MEMORY-ELEMENT>
+```
+
+**Step 3: the address.** The unit's fault check `Demo_SigMax` got number 5 in the array `Demo_st` of
+`uint16` elements at `0x70002000`. Now every label has an address:
+
+| Linker name | Label in the A2L | Address |
+|---|---|---|
+| `DATA_Demo._Demo_tMax_C` | `Demo_tMax_C` | `0x80001000` |
+| `DATA_Demo._Demo_facGain_C` | `Demo_facGain_C` | `0x80001000` + 4 = `0x80001004` |
+| `Demo_st[5]` | `Demo_st.Demo_SigMax` | `0x70002000` + 5 · 2 = `0x7000200A` |
+
+If the next version adds a fault check before `Demo_SigMax`, its number becomes 6 and its address
+`0x7000200C`. The label stays the same, so the engineer's measurement setup still works with the
+new A2L.
 
 #### 4. Elsewhere
 
@@ -160,7 +190,7 @@ never runs.
 | "Schedule my process" | `NEO_PROCESS_REQUIRE` item | runnable + event, mapped to a task in the RTE configuration | a task table in the RTOS config (Zephyr, FreeRTOS) |
 | Fault paths and inhibitions | `DSM` / NEOSPEC items | Dem events, FiM inhibition, diagnostic extract | hand-written fault table |
 | Vendor extras | `CONF-ITEM` name-value pairs | special data `SDG` (GST 4.5) | YAML/JSON side files |
-| Hide a label | deletion lists | — (A2L is outside AUTOSAR) | filter while generating the A2L |
+| Readable label for a C object | `.adx` label map | symbol name in the RTE's McSupportData | name from the ELF debug information, or a mapping table |
 
 **Related**
 - General: [Diagnostic Stack](../../../../02_Software/19_AUTOSAR/10_Diagnostic-Stack/README.md) · [Measurement and Calibration](../../../../02_Software/19_AUTOSAR/17_Measurement-and-Calibration/README.md)

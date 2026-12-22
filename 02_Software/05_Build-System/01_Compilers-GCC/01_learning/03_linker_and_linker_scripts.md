@@ -93,7 +93,7 @@ twice over inventories that include the memory-layout configuration headers.
 and `locate.inv` becomes `_neogen/neobuild/module/build/prj_linker_cmd.lcf` for the absolute link
 (about 106,000 lines, but only about 2,750 of them with text; Green Hills syntax with `MEMORY`, `DEFAULTS` and `SECTIONS` blocks). It declares 47 memory
 regions — application flash blocks, data-set flash blocks, overlay RAM for calibration,
-cluster RAM, tightly coupled memory per core, system RAM, a flash configuration area and a
+shared RAM, tightly coupled memory per core, system RAM, a flash configuration area and a
 region called `must_be_empty` that catches anything placed by mistake — and the map
 reports 607 output sections. Section names carry the target region and the OS
 application, so the MemMap section of a variable decides its memory and its partition at

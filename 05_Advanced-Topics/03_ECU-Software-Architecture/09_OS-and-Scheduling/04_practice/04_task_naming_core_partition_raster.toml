@@ -59,10 +59,10 @@ back = "The scheduling extension maps each real task to a core-free virtual task
 [[item]]
 id = "ecu-os-and-scheduling-q-0031"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Tasks without a core prefix"
-back = "Engine-synchronous tasks (SyncFirst, SyncIni, SyncPre, SyncS0, SyncS1, NeoEpmNoSync), DSM clear/re-init, FlexRay sync jobs 1–3, rail-pressure ADC sync, `NeoTask_ReIniModeM`, `NeoTask_Event_SFD` — 14 in total."
+back = "Engine-synchronous tasks (SyncFirst, SyncIni, SyncPre, SyncS0, SyncS1, NeoEpmNoSync), DSM clear/re-init, FlexRay sync jobs 1–3, rail-pressure ADC sync, `NeoTask_ReIniModeM`, `NeoTask_Event_ModeSwitch` — 14 in total."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0032"

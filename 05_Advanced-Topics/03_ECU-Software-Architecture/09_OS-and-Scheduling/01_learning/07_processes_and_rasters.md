@@ -68,16 +68,16 @@ uses both worlds side by side; note 10 shows how they meet in one task body.
 `NeoTable_Drv` lasts 10 ms (10,000,000 ticks of the 1 ns `SystemTimer`), repeats,
 and has twelve expiry points. Every millisecond point activates the 1 ms tasks; even
 points add the 2 ms tasks; 0, 2.5, 5 and 7.5 ms carry the 2.5 ms task; 0 and 5 ms
-carry the 5 ms tasks; and the 10 ms tasks are **spread** across the cycle:
+carry the 5 ms tasks; and the 10 ms tasks are **spread** across the cycle. The application
+and infrastructure tasks show the pattern:
 
-| Offset | Extra 10 ms work started here (besides faster rasters) |
-|--------|---------------------------------------------------------|
-| 0 ms | application 10 ms on cores 2 and 5; monitoring 10 ms on core 2; safety 10 ms on core 0 |
-| 2 ms | infrastructure 10 ms on core 1 |
-| 3 ms | infrastructure 10 ms on cores 0 and 3 |
-| 5 ms | safety 10 ms on core 2; infrastructure 10 ms on core 2 |
-| 7 ms | safety 10 ms on cores 1 and 3; infrastructure 10 ms on cores 4 and 5 |
-| 9 ms | safety 10 ms on cores 4 and 5 |
+| Offset | Application 10 ms tasks | Infrastructure 10 ms tasks |
+|--------|-------------------------|----------------------------|
+| 0 ms | cores 2 and 5 | – |
+| 2 ms | – | core 1 |
+| 3 ms | – | cores 0 and 3 |
+| 5 ms | – | core 2 |
+| 7 ms | – | cores 4 and 5 |
 
 Spreading keeps the peak load low and puts the infrastructure work (communication,
 diagnostics) in slots where the fast rasters have finished. In total the table makes
@@ -89,9 +89,8 @@ activation); all three together make 65.
 Rasters of 20 ms and above are not in any table. Near the end of `NeoTask_C2_Q1_10ms`'s
 list an event calls `neo_OsShell_ActivateLongPeriodTasks`. It keeps one down-counter per
 raster (reload values 2, 5, 10, 20 and 100 for 20, 50, 100, 200 and 1000 ms) and
-activates the core-0 tasks when a counter reaches zero (`NeoTask_C0_Q1_20ms`,
-`NeoTask_C0_Q1_50ms`, `NeoTask_C0_C1_100ms` and `NeoTask_C0_Q1_100ms`, `NeoTask_C0_Q1_200ms`,
-`NeoTask_C0_Q1_1000ms`). A 40 ms branch exists in the code but is compiled only when a
+activates the core-0 tasks of a raster when its counter reaches zero, for example
+`NeoTask_C0_Q1_20ms` or `NeoTask_C0_Q1_1000ms`. A 40 ms branch exists in the code but is compiled only when a
 40 ms task is configured, which it is not. Start values (1, 1, 2, 4, 8) are chosen so
 the slow tasks **do not all fall into the same 10 ms slot**: a comment counts, per
 second, 24 slots with no slow task, 66 with one, and 10 with two. Processes in the end

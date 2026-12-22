@@ -70,10 +70,10 @@ back = "Language, target, optimisation, sections, diagnostics, debug and reprodu
 [[item]]
 id = "ecu-compiler-and-linker-q-0015"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What do `-globalcheck` and `-argcheck` buy the reference package?"
-back = "The linker compares the declarations of a global across files; mismatched function types are reported (four \"bad argument types\" warnings in the final link)."
+back = "The linker compares how a global or a function is declared in different files. It can report a mismatch that the compiler cannot see, because the compiler reads one file at a time."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0016"

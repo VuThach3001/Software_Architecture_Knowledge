@@ -122,9 +122,9 @@ SWS_OS 7.11 keeps all four classes inside every AUTOSAR scalability class.
 | Fact | Where |
 |---|---|
 | 97 tasks, all basic: the configuration has no `OsEvent`, so no task can enter WAITING | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
-| 92 tasks `FULL`, 5 `NON`: four init or dummy tasks of core 2 at priority 1 and `NeoTask_Event_SFD` at 7 | same file, `OsTaskSchedule` |
+| 92 tasks `FULL`, 5 `NON`: four init or dummy tasks of core 2 at priority 1 and `NeoTask_Event_ModeSwitch` at 7 | same file, `OsTaskSchedule` |
 | Priorities 0 (background and init) to 22 (the shutdown 10 ms task) | `OsTaskPriority` |
-| Activation limit 1 for 87 tasks, 2 for 8, 9 for `NeoTask_Event_SFD`, 40 for `NeoTask_C5_Q1_OI` | `OsTaskActivation` |
+| Activation limit 1 for 87 tasks, 2 for 8, 9 for `NeoTask_Event_ModeSwitch`, 40 for `NeoTask_C5_Q1_OI` | `OsTaskActivation` |
 | Several tasks share a priority on one core, e.g. `NeoTask_C0_Q1_Infra_10ms` and `NeoTask_C0_C1_10ms` at 8 on core 0 | `OsTaskPriority` |
 | Each body is a generated `TASK(<name>)` function that calls its runnables in order and ends with `TerminateTask()` | `_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_1ms.c` |
 

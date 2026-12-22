@@ -117,7 +117,7 @@ variants of arithmetic helpers, chosen by whether the generated code needs satur
 flowchart TB
   C["neoegrclglp_mon.c"] --> INF["neoegrclglp_mon_inf.h"]
   C --> PRIV["neoegrclglp_mon_priv.h (x5)"]
-  INF --> SRV["service headers: srvb.h, dsm.h ..."]
+  INF --> SRV["service headers: neosrvb.h, neodsm.h ..."]
   INF --> OWN["neoegrclglp.h"] --> PUB["neoegrclglp_mon_pub.h"]
   INF --> MSG["neoegrclglp_msg.h (generated, data.data)"]
   INF --> DAT["neoegrclglp_mon_dat.h (generated, data)"]

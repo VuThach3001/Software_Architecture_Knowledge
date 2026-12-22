@@ -79,7 +79,7 @@ at the end of `build.log` then lists all 47 actions with "Success" and the total
 |---|---|---|---|
 | `<project>.hex` | 39.7 MB | final image: application, separately built pieces, block checksums ([note 06](06_hex_merge_and_checksums.md)) | flash tool; calibration tool as reference |
 | `<project>.a2l` | 95.0 MB | final A2L, with an extra block for hook tools ([note 07](07_hooks_preparation.md)) | calibration and measurement, bypass tools |
-| A2L without hook data | 91.8 MB | same objects, without the extra block ([note 04](04_a2l_extension.md)) | tools without hook support |
+| A2L without hook data | a little smaller | same objects, without the extra block ([note 04](04_a2l_extension.md)) | tools without hook support |
 | `<project>_internal.a2l` | 93.7 MB | after the first extension run ([note 04](04_a2l_extension.md)) | the build's own checks |
 | `<project>_internal_org.a2l` | 76.5 MB | template with addresses, before the merge ([note 03](03_a2l_parts_and_merge.md)) | diagnosis of merge problems |
 | `<project>.elf` | 121.6 MB | absolute ELF with debug information | debugger, hooks preparation, resource models |

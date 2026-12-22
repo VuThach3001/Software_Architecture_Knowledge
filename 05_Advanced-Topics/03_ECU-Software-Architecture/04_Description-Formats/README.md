@@ -60,7 +60,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 - ARXML: 1,618 files outside `_neogen`/`_neolog` (1,203 in packages, 413 in `_neoout`, 2 in `_neofwd`); in the packages 369 files hold parameter definitions, 419 values, 98 BSW module descriptions, 74 build-action manifests, 45 execution-order constraints; ECU extract `NeoConf/__CONFIG/config_ecu_extr.arxml`.
 - MSR-SW descriptions: 1,555 `*_neoparvar.xml` (98 packages) plus 525 generated into `_neoout`; 1,330 `*_confdata.xml` (an `OS` domain in 869, `DSM` in 288); 1,156 diagnostic `*_neospecdata`/`*_neospecdoc`/`*_xdd*` files.
 - System constants: 49,746 declared in neoparvar files, 61,231 guarded definitions of 27,625 names in 1,506 generated `_dat.h`; 6,805 variation points in the package ARXML, mostly bound at code-generation time.
-- A2L (ASAP2 1.60, ~95 MB): 113,534 characteristics, 78,944 measurements; the internal A2L has 4,728 more characteristics, exactly those on the deletion lists.
+- A2L (ASAP2 1.60, about 94 MB after the merge): 118,262 characteristics, 78,964 measurements, 6,780 conversion methods. A project can deliver a reduced A2L.
 - Memory layout: `NeoConf/NeoBswLib/neo_MemLay/group.inv` and `locate.inv` → `rel_linker_cmd.lcf` / `prj_linker_cmd.lcf` (65,397 / 105,849 lines).
 - Templates: 954 `.xpt`, 583 `.ext`, 717 `.ftl`, 220 `.h_tpl`, 141 `.c_tpl`; 119 `*_MetaInfo.yaml`.
 - Exchange files: `.adx` label maps (16 listed for the A2L step), an ELF-derived ADX with 1.08 million symbols and the merged one with 1.16 million; 3 `.dcm` value files; the Intel HEX deliverable with 516,352 records.

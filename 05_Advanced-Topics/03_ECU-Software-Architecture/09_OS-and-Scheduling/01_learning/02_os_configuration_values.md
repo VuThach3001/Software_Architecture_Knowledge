@@ -114,7 +114,7 @@ Two tasks autostart: `NeoTask_C1_Q1_Ini` in powertrain operation and
 ##### Tasks in numbers
 Priorities run from 0 (background, init) to 22 (the shutdown 10 ms task). Most tasks allow
 one activation; a few event-driven ones allow more (40 for `NeoTask_C5_Q1_OI`, 9 for
-`NeoTask_Event_SFD`). Five tasks are non-preemptive (`OsTaskSchedule = NON`), all
+`NeoTask_Event_ModeSwitch`). Five tasks are non-preemptive (`OsTaskSchedule = NON`), all
 others fully preemptive. The two internal resources `NeoRes_COOP_ASW0` and
 `NeoRes_COOP_ASW5` make the slow application rasters of cores 0 and 5 cooperative
 among themselves: a task holding an internal resource runs at the group's ceiling, so

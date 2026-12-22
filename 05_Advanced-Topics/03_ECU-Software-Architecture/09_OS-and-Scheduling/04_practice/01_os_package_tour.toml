@@ -41,10 +41,10 @@ back = "`NeoOs/` (shipped definitions, generators, shell and measurement C, tool
 [[item]]
 id = "ecu-os-and-scheduling-q-0005"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Pinned OS tool and port versions"
-back = "RTA-OS 12.3.0 (`Os/RTAOSTool_12_3_0.bat`), Cortex-R52 port 5.0.7, Cortex-M4 port 2.0.4; task bodies by RTA-RTE 12.2.1."
+back = "RTA-OS 12.3.0 (`Os/RTAOSTool_12_3_0.bat`), Cortex-R52 port 5.0.7; task bodies by RTA-RTE 12.2.1."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0006"

@@ -28,7 +28,6 @@ From reset to the first task and back to power-off: boot control, per-core entry
 - Shutdown
 - Reset loop detection
 - Cross-core wait points and barriers during start-up
-- Trigger self-tests early, evaluate them late
 
 ## Map
 

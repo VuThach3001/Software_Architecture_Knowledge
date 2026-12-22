@@ -117,8 +117,7 @@ tool and port versions.
 | Module | Scheduling role |
 |--------|-----------------|
 | `Os` | Pins RTA-OS 12.3.0 (`RTAOSTool_12_3_0.bat`, called by `Os_SetupOSTool.bat`); error-hook templates; trust header |
-| `neo_Os<Device>R52GHS` | Port 5.0.7 for the six Cortex-R52 cores: scripts that run the generator (`rtaosgen`) and the configuration GUI (`rtaoscfg`) — note 06 |
-| `neo_Os<Device>M4GHS` | Port 2.0.4 for the Cortex-M4 co-core, same two scripts |
+| `neo_Os<Device>R52GHS` | Port 5.0.7 for the Cortex-R52 cores: scripts that run the generator (`rtaosgen`) and the configuration GUI (`rtaoscfg`) — note 06 |
 | `neo_OsArSchedExtn` | Reads the schedule specification, merges it with the OS values, exports OS and RTE configuration, writes wrappers, counters and a report — notes 08, 09, 15 |
 | `neo_OsShell` | Hardware-counter drivers, cross-core interrupt driver, hooks, mode handling, activation of slow rasters — notes 06, 13 |
 | `neo_OsMeasmt`, `neo_MultiStackTrace`, `neo_SwTrace` | Run time, core load and stack measurement, trace — note 14 |
