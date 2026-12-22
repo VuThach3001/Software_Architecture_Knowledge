@@ -26,8 +26,8 @@ id = "ar-mcal-q-0017"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "You wait for the notification of group 2 (rail pressure) in the reference package. Why does it never come?"
-options = ["The group is never triggered", "No interrupt is installed for its unit", "The notification function is locked", "The group belongs to another driver"]
+prompt = "Why does the driver send no notification for group 2 (rail pressure) in the reference package?"
+options = ["The group is never triggered", "No interrupt is installed for its unit", "The buffer of the group is too small", "The group belongs to another driver"]
 answer = 1
 explanation = "The interrupt table has only two ADC interrupts, for the background unit and for the unit of group 1. The value of group 2 is read from the result register."
 

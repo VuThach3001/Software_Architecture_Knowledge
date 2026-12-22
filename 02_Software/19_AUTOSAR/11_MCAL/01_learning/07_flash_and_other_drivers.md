@@ -2,7 +2,7 @@
 id: ar-mcal-n-07-flash-and-other-drivers
 title: Flash and other drivers
 kind: concept
-packages: [Mcal, Mem, NeoCanStack, NeoLinStack, NeoFrStack, NeoSftyHw, configuration_output]
+packages: [Mcal, Mem, NeoCanStack, NeoLinStack, NeoFrStack, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_FlashDriver, section: "1" }
@@ -18,8 +18,6 @@ sources:
     - { package: NeoFrStack, path: "NeoFrStack/Fr/Fr.c" }
     - { package: Mcal, path: "Mcal/neo_Msc" }
     - { package: Mcal, path: "Mcal/neo_Dma" }
-    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_MemTestRam" }
-    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_HwLogicTest" }
     - { package: configuration_output, path: "_neoout/neo_Msc_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_Dma_Report.txt" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
@@ -32,7 +30,7 @@ status: draft
 
 ### Cue Column
 - Which MCAL drivers do not live in the `Mcal` folder?
-- Who tests the RAM when there is no RamTst module?
+- What is the difference between a foreground and a background test?
 - Why use a special serial link when SPI already exists?
 
 ### Notes Section
@@ -95,21 +93,19 @@ are initialised by the state manager's driver list:
 | Lin | `NeoLinStack/Lin` | [LIN stack](../../08_Communication-Stack/01_learning/10_lin_stack.md) |
 | Fr | `NeoFrStack/Fr` | [FlexRay stack](../../08_Communication-Stack/01_learning/11_flexray_stack.md) |
 
-A search for the init functions and generated files of Ocu, Eth, RamTst, CorTst, FlsTst and Eep
-found no standard driver. One name misleads: there is an `Eep.h`, and the driver list calls an `Eep`
-function. Both belong to an adapter that keeps old EEPROM-style calls alive on top of Fee.
-The jobs, where they exist, are done elsewhere:
+A search for the init functions and generated files of Ocu, Eth and Eep found no standard driver. One name
+misleads: there is an `Eep.h`, and the driver list calls an `Eep` function. Both belong to an adapter that keeps
+old EEPROM-style calls alive on top of Fee. The jobs, where they exist, are done elsewhere:
 
 | Standard idea | In the reference package |
 |---|---|
-| RamTst | `neof_NeoSftyHw_MemTestRam`, part of the safety package |
-| CorTst | `neof_NeoSftyHw_HwLogicTest` for hardware logic tests |
 | Ocu | The timer module driver `neo_Gtm` |
 | Eep | Only the adapter has the name. The data goes to flash through Fee. |
 
-The self-tests lie in the safety package, not in the MCAL. They need more than
-one driver: some run around a reset, and a failure must reach the error handling. An early RAM check
-runs before `neo_Gtm_Init`, because it checks the RAM of the timer module itself.
+**Test drivers are a topic of the safety software.** Such a test needs more than one driver, and a failure must
+reach the error handling. This note explains only the idea in part 1. It makes no statement about the tests of a
+particular build. The general rule for a review: look for the *function* and not only for the standard module name,
+because a project may place it in another package.
 
 **Two vendor drivers do work that has no standard module at all.**
 
@@ -125,20 +121,20 @@ as bits on this link.
 
 #### 3. Worked Example
 
-Why not send the switching bits by SPI? Compare the time for one update. The numbers come from
-the generated report and from the SPI default speed.
+Why not send the switching bits by SPI? Compare the time for one update. All numbers here are invented.
 
-1. Frame on unit 0 of the link: 45 bits plus a pause of 2 bits, so 47 bits.
-2. The configuration asked for 40 Mbit/s. The clock divider allows 25 Mbit/s.
-3. Time per frame: $47 / 25 = 1.88$ µs.
-4. One 16-bit SPI word at 1 Mbit/s takes 16 µs, and software must request each transfer.
+1. One frame on the link has 46 bits plus a pause of 4 bits, so 50 bits.
+2. The project asks for 25 Mbit/s. The source clock is 80 MHz, and only whole dividers are possible.
+   $80 / 25 = 3.2$, so the divider is 4 and the real speed is $80 / 4 = 20$ Mbit/s.
+3. Time per frame: $50 / 20 = 2.5$ µs.
+4. One 16-bit SPI word at 2 Mbit/s takes 8 µs, and software must request each transfer.
 
 The driver starts the data frames once, during its init. The hardware then repeats them (to verify
-in the hardware manual). A bit that changes just after a frame has started waits for the next one.
-The report gives a worst-case jitter of 3.76 µs, exactly two frame times.
+in the hardware manual). A bit that changes just after a frame has started waits for the next one. In the worst
+case it arrives two frame times later: $2 \times 2.5 = 5$ µs.
 
-Is that good enough? For a PWM with a period of 1,000 µs, 3.76 µs is 0.38 %. For a pulse of
-200 µs it is already 1.9 %. The link suits slow actuators. A signal that needs an exact edge
+Is that good enough? For a PWM with a period of 1,000 µs, 5 µs is 0.5 %. For a pulse of
+200 µs it is already 2.5 %. The link suits slow actuators. A signal that needs an exact edge
 gets its own pin.
 
 #### 4. Elsewhere

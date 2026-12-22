@@ -29,7 +29,7 @@ type = "mcq"
 prompt = "Why does one Icu channel of the reference package run in time-stamp mode although nobody reads the time?"
 options = ["The time stamp is needed for a later release", "The buffer is used as a counter of all edges", "The software only wants the notification", "The gearbox speed is calculated from it"]
 answer = 2
-explanation = "The channel works as an interrupt pin. Edge detection is switched off in this driver, so time-stamp mode delivers the notification."
+explanation = "The channel works as an interrupt pin. The interrupt code of this driver serves time-stamp mode, so this mode delivers the notification."
 
 [[item]]
 id = "ar-mcal-q-0025"

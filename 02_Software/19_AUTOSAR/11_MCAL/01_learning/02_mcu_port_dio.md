@@ -73,9 +73,12 @@ noise and waste current.
 #### 2. In the Reference Package
 
 **Mcu is thin.** `Mcu_Init` checks the pointer and stores it. It does not touch a clock register.
-The boot control has already set the clocks. The report still lists the frequencies, because
-AUTOSAR makes Mcu responsible for them: six cores at 400 MHz, the timer module and DMA at
-200 MHz, SPI at 100 MHz, from a 20 MHz crystal.
+The boot control has already set the clocks. The report still lists the frequencies of the
+cores, the timer module, DMA and SPI, because AUTOSAR makes Mcu responsible for them.
+
+Such a report describes a **clock tree**. An example with invented values: a crystal gives 10 MHz, and the
+PLL multiplies it by 30. The cores then run at 300 MHz. A divider of 3 gives 100 MHz for the timers, and a
+divider of 6 gives 50 MHz for SPI. Every tick time and every baud rate in the later notes starts at such a branch.
 
 | Service | R19-11 | Reference package |
 |---|---|---|
@@ -94,9 +97,8 @@ for example a timer output that is also read back. The table shows what the sign
 | Digital outputs and inputs | 31 |
 | SPI | 17 |
 | SENT sensor inputs | 14 |
-| Serial link to the power stages | 13 |
+| Other special functions, mostly the serial link to the power stages | 14 |
 | CAN, LIN, FlexRay | 7 |
-| Error output | 1 |
 
 Only 31 of 167 signals, about 19 %, are plain digital. Eight may change their mode at run
 time and one may change its direction. `Port_SetPinMode` on any other pin reports a development

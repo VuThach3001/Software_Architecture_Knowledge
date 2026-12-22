@@ -37,7 +37,7 @@ status = "draft"
 part = 2
 type = "written"
 prompt = "Spi_SyncTransmit has returned E_OK, but the received data is wrong. Explain how this can happen and what the caller must check."
-model_answer = "E_OK only says that the driver accepted the request. The transfer itself can still fail, and the package returns E_OK in that case too. The caller must read Spi_GetSequenceResult and use the received data only when the sequence result is good."
+model_answer = "E_OK only says that the driver accepted the request. The transfer itself can still fail after that. The caller must read Spi_GetSequenceResult and use the received data only when the sequence result is good."
 rubric = ["E_OK means the request was accepted", "The transfer can still have failed", "Check Spi_GetSequenceResult before using the data"]
 
 [[item]]

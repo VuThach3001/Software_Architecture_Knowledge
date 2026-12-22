@@ -108,9 +108,9 @@ its DMA interrupt calls the SPI handler. So the end of a job is seen by `neo_Dma
 unit. A synchronous transfer is different: the CPU moves every word itself and polls the unit until
 the last word has arrived.
 
-**A trap.** `Spi_SyncTransmit` returns `E_OK` also when the transfer has failed. This
-matches the standard: `E_OK` means that the request was accepted (8.3.11). The result comes from
-`Spi_GetSequenceResult`.
+**A rule for every caller.** In the standard, `E_OK` from a transmit function means that the request was
+accepted (8.3.11). It says nothing about the data. The result comes from `Spi_GetSequenceResult`. Use the
+received data only when this result is good.
 
 #### 3. Worked Example
 
@@ -138,12 +138,13 @@ How long is the bus busy? The four jobs hold up to 2, 2, 6 and 4 words of 16 bit
 
 1. Words: $2 + 2 + 6 + 4 = 14$.
 2. Bits: $14 \times 16 = 224$.
-3. At 1 Mbit/s: 224 µs, plus a short chip-select delay for each job.
+3. Assume a bus speed of 2 Mbit/s. This value is invented. The data phase then takes $224 / 2 = 112$ µs, plus a
+   short chip-select delay for each job.
 
-The chip has no speed of its own in the configuration. Its report says that it uses the default of
-the SPI unit, and that is 1 Mbit/s. The 224 µs are calculated for the longest data, not measured. The
-point is the size: a waiting caller would lose about a quarter of a millisecond. With the queue, the
-interrupt handler starts the transfer and is free again.
+The 112 µs are calculated for the longest data, not measured. The point is the size: a waiting caller would
+lose more than a tenth of a millisecond. With the queue, the interrupt handler starts the transfer and is
+free again. The real speed of a chip is in the generated report. A chip without a speed of its own gets the
+default of its SPI unit.
 
 The receive buffer is valid only after the end notification. Reading it earlier gives the answer
 to an older question.

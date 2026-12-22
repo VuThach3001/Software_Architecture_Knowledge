@@ -83,8 +83,8 @@ The build uses the three drivers very differently.
 | Icu | 2 channels | One interrupt pin, one gearbox speed signal |
 
 All timer hardware belongs to the vendor driver `neo_Gtm`. The standard drivers are guests on it.
-The timer module has 56 input channels. The configuration uses 17 of them, and only 2 go through
-`Icu`. The rest, such as engine position inputs, are handled by `neo_Gtm` and its users.
+The timer module has more input channels than the project needs. The configuration uses 17 of them, and only
+2 go through `Icu`. The rest, such as engine position inputs, are handled by `neo_Gtm` and its users.
 
 **Pwm.** Of the 23 channels, 20 can change their period and 3 cannot. No channel has a
 notification. A new duty takes effect at the end of the current period, so no pulse is cut in half.
@@ -103,8 +103,8 @@ overflows early:
 **Icu.** The gearbox signal uses signal measurement, as expected. The other channel is a surprise.
 It is set to time-stamp mode, but nobody reads the time stamp. It is started with a dummy
 buffer of one entry. Only the notification matters: it tells the software that an external
-valve-driver chip has pulled its interrupt line. Edge detection would be the natural mode, but
-that API is switched off in this driver, and its interrupt code serves time-stamp mode only.
+valve-driver chip has pulled its interrupt line. In the standard, edge detection is the natural mode
+for this job. Here the interrupt code of the driver serves time-stamp mode, so the channel uses that mode.
 
 #### 3. Worked Example
 

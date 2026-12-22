@@ -89,7 +89,7 @@ The `Mcal` folder holds nine standard drivers. Eight of them are configured.
 | Port | yes | 167 signals on 159 pins |
 | Pwm | yes | 23 channels |
 | Spi | yes, heavily | 154 sequences |
-| Wdg | yes | 6 instances, one per core |
+| Wdg | yes | one instance per core, see [note 06](06_watchdog_driver.md) |
 | Gpt | **no** | the generated files say it is not configured |
 
 Beside them are 19 vendor extension folders. Twelve have a configuration. Five are present but not
@@ -133,8 +133,7 @@ When may core 1 send its first SPI command to an external chip? Follow
 2. The pins are not ready yet. A transfer now would not reach the chip.
 3. Core 0 calls `Port_Init`. The SPI pins are now connected to the SPI units.
 4. Core 0 initialises Dio, Pwm and Icu. Then it sets wait point 1.
-5. Core 1 has initialised only its own watchdog. It has been waiting for point 1. Now it starts
-   the drivers of the SPI chips.
+5. Core 1 has been waiting for point 1. Now it starts the drivers of the SPI chips.
 
 Core 0 has already prepared two other chips after `Port_Init`. They hang on the fast serial link, not
 on SPI.

@@ -89,15 +89,14 @@ Two PWM channels exist only to start conversions. They have no actuator.
 The adapter `neo_IoMcuAdc` sits on top of `Adc`. At start-up it hands over the result buffers,
 enables the notifications and enables the triggers. Later it serves the I/O services above.
 
-**Consistency has a limit.** The interrupt writes the 32 values one by one, without a lock. A single
-16-bit value is always whole. A task that reads several signals during the copy can mix old and
-new ones.
+**Know what is consistent.** The interrupt writes the 32 values one after the other. A single
+16-bit value is always whole. Two signals that a task reads one after the other can come from two
+different scans. A calculation that needs both from the same moment should use one group and one copy.
 
-**The report and the interrupt table do not agree.** The report shows interrupt copy for every
-group. The generated interrupt table has only two ADC interrupts: one for the background unit and
-one for the unit of group 1. Groups 2, 3 and 4 therefore never reach the copy step
-or their notification. Their values are read in another way. If you debug group 2 and wait for a
-notification, you wait forever.
+**Only two groups use an interrupt.** The generated interrupt table has two ADC interrupts: one for the
+background unit and one for the unit of group 1. The values of groups 2, 3 and 4 take another way, as the
+table shows. So the driver sends no notification for them. When you debug a group, look at the interrupt
+table first, and not only at the report.
 
 | Topic | R19-11 | Reference package |
 |---|---|---|
