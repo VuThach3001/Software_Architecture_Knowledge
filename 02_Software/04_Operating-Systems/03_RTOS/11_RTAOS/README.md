@@ -42,14 +42,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [OSEK and the AUTOSAR OS standard](01_learning/01_osek_and_autosar_os_standard.md) · [practice](04_practice/01_osek_and_autosar_os_standard.toml) | `01_learning/01_osek_and_autosar_os_standard.md` | draft |
+| 01 | [OSEK and the AUTOSAR OS standard](01_learning/01_osek_and_autosar_os_standard.md) · [practice](04_practice/01_osek_and_autosar_os_standard.toml) | `01_learning/01_osek_and_autosar_os_standard.md` | reviewed |
 | 02 | [Configuration objects of the AUTOSAR OS](01_learning/02_configuration_objects.md) · [practice](04_practice/02_configuration_objects.toml) | `01_learning/02_configuration_objects.md` | draft |
 | 03 | [The OS generator and the generated kernel](01_learning/03_generator_and_generated_kernel.md) · [practice](04_practice/03_generator_and_generated_kernel.toml) | `01_learning/03_generator_and_generated_kernel.md` | draft |
 | 04 | [Tasks, ISRs and resources](01_learning/04_tasks_isrs_resources.md) · [practice](04_practice/04_tasks_isrs_resources.toml) | `01_learning/04_tasks_isrs_resources.md` | draft |
-| 05 | [Counters, alarms and schedule tables](01_learning/05_counters_alarms_schedule_tables.md) · [practice](04_practice/05_counters_alarms_schedule_tables.toml) | `01_learning/05_counters_alarms_schedule_tables.md` | draft |
-| 06 | [OS-Applications and protection](01_learning/06_os_applications_and_protection.md) · [practice](04_practice/06_os_applications_and_protection.toml) | `01_learning/06_os_applications_and_protection.md` | draft |
+| 05 | [Counters, alarms and schedule tables](01_learning/05_counters_alarms_schedule_tables.md) · [practice](04_practice/05_counters_alarms_schedule_tables.toml) | `01_learning/05_counters_alarms_schedule_tables.md` | reviewed |
+| 06 | [OS-Applications and protection](01_learning/06_os_applications_and_protection.md) · [practice](04_practice/06_os_applications_and_protection.toml) | `01_learning/06_os_applications_and_protection.md` | reviewed |
 | 07 | [Multicore and the IOC](01_learning/07_multicore_and_ioc.md) · [practice](04_practice/07_multicore_and_ioc.toml) | `01_learning/07_multicore_and_ioc.md` | draft |
-| 08 | [Hooks and error handling](01_learning/08_hooks_and_error_handling.md) · [practice](04_practice/08_hooks_and_error_handling.toml) | `01_learning/08_hooks_and_error_handling.md` | draft |
+| 08 | [Hooks and error handling](01_learning/08_hooks_and_error_handling.md) · [practice](04_practice/08_hooks_and_error_handling.toml) | `01_learning/08_hooks_and_error_handling.md` | reviewed |
 
 ## Map
 ```mermaid

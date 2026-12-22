@@ -43,7 +43,7 @@ abs_tolerance = 0.2
 [[item]]
 id = "ecu-compiler-and-linker-q-0082"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to know whether a function reads a shared variable directly or through its message copy. Where do you look, and why not in the C source?"
 model_answer = """

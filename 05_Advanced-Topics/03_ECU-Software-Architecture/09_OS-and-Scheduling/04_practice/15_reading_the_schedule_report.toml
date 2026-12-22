@@ -59,7 +59,7 @@ back = "`I` init · `T` timed · `BG` background · `ETO` external trigger occur
 [[item]]
 id = "ecu-os-and-scheduling-q-0119"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three scheduling reports per build"
 back = "`_neoout/neo_OsArSchedExtn_Report.html`, `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`, `_neoout/neo_OsMeasmt_report.txt` (measured tasks and ISRs)."
@@ -67,7 +67,7 @@ back = "`_neoout/neo_OsArSchedExtn_Report.html`, `_neoout/neo_OsArSchedExtn_NeoS
 [[item]]
 id = "ecu-os-and-scheduling-q-0120"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe a short review routine, using the reports, after someone changed the schedule file."
 model_answer = """

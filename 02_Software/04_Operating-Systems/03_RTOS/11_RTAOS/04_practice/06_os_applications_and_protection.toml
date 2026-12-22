@@ -36,7 +36,7 @@ source = { spec = "R19-11:SWS_OS", section = "7.7.1.2" }
 [[item]]
 id = "rtaos-q-0066"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The reference package configures 97 tasks and 80 ISRs in 12 OS-Applications. How many task and ISR references do the 12 containers hold together?"
 answer = 177
@@ -86,7 +86,7 @@ back = "APPLICATION_ACCESSIBLE (default after StartOS), APPLICATION_RESTARTING (
 [[item]]
 id = "rtaos-q-0067"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which containers of the OS configuration does a project describe the protection of its OS-Applications?"
 back = "`OsOS`: the scalability class, which decides the kinds of protection. `OsApplication`: trust, fencing of trusted applications, core, partition and an optional restart task. `OsHooks`: the ProtectionHook. (SWS_OS 10.2.9, 10.2.16, 10.2.20)"

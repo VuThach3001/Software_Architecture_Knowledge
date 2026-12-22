@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.1" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, NeoRes_COOP_ASW0] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

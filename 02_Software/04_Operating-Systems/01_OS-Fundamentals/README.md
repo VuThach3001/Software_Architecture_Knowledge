@@ -41,7 +41,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 |---|------|------|--------|
 | 01 | [Tasks, scheduling and preemption](01_learning/01_tasks_scheduling_and_preemption.md) · [practice](04_practice/01_tasks_scheduling_and_preemption.toml) | `01_learning/01_tasks_scheduling_and_preemption.md` | draft |
 | 02 | [Priority inversion and the priority ceiling](01_learning/02_priority_inversion_and_ceiling.md) · [practice](04_practice/02_priority_inversion_and_ceiling.toml) | `01_learning/02_priority_inversion_and_ceiling.md` | draft |
-| 03 | [Static versus dynamic operating systems](01_learning/03_static_vs_dynamic_os.md) · [practice](04_practice/03_static_vs_dynamic_os.toml) | `01_learning/03_static_vs_dynamic_os.md` | draft |
+| 03 | [Static versus dynamic operating systems](01_learning/03_static_vs_dynamic_os.md) · [practice](04_practice/03_static_vs_dynamic_os.toml) | `01_learning/03_static_vs_dynamic_os.md` | reviewed |
 
 ## Map
 ```mermaid

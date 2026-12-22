@@ -23,7 +23,7 @@ explanation = "The signature covers a hash of the bytes; a calibration patch or 
 [[item]]
 id = "ecu-post-build-q-0082"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`Csm_SignatureVerify` returns `E_OK`. What does the caller know now?"
 options = ["The signature matches the data", "The request worked; the check result is separate", "The key is valid for signing new data", "The data has no transmission errors"]
@@ -33,7 +33,7 @@ explanation = "The return value describes the request. The result of the check i
 [[item]]
 id = "ecu-post-build-q-0083"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented image: five blocks. A signed list holds one 32-byte SHA-256 hash per block and one 64-byte signature. How many bytes does it need?"
 answer = 224
@@ -44,7 +44,7 @@ explanation = "5 x 32 + 64 = 224 bytes. One signature per block would need 5 x 6
 [[item]]
 id = "ecu-post-build-q-0084"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A team wants to sign its image after the build. Which questions must the build and the release process settle first, and why does the signature field need special care?"
 model_answer = """
@@ -72,7 +72,7 @@ back = "Checksum/CRC: detects damage, anyone can re-compute. MAC (e.g. CMAC): ne
 [[item]]
 id = "ecu-post-build-q-0085"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the caller of the Csm signature interface pass a job id and no key?"
 back = "The job stands for the algorithm and the key. The caller never touches the key, and a project can change the algorithm in the configuration without a change in the calling code."
@@ -80,7 +80,7 @@ back = "The job stands for the algorithm and the key. The caller never touches t
 [[item]]
 id = "ecu-post-build-q-0086"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How can a signature protect the inputs of a build?"
 back = "A tool can check the signature of a rule file or a tool package before it uses it. Then nobody can silence an error by editing the rules unnoticed. Signed commits follow the same idea."

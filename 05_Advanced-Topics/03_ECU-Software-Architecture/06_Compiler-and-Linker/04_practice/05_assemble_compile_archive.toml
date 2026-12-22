@@ -72,7 +72,7 @@ back = "`_prj_link_archive.a` (6,552 objects, 157.5 MB), `_prj_neoos.a` (23 OS-e
 [[item]]
 id = "ecu-compiler-and-linker-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The six actions of `build.compile`, in order"
 back = "assemble → precompile (version and saturation checks) → compile (two C groups, 18 min 41 s) → postcompile → libgen (archives) → neosafe compile-compare (optional comparison of objects)."

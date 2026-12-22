@@ -13,7 +13,7 @@ explanation = "`armemmap` runs its templates (profiles from `NeoCel/MemMap` plus
 [[item]]
 id = "ecu-code-generation-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does a generated component MemMap header in `includes/neortecfggen` do with the component's code keyword?"
 options = ["Emits a Green Hills section pragma for the code", "Renames it by OS-Application for a central header", "Maps it to a fixed `.text.app` output section", "Leaves it undefined for the linker file to decide"]
@@ -33,7 +33,7 @@ tolerance = 0.05
 [[item]]
 id = "ecu-code-generation-q-0060"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A module description declares a new kind of memory section. What must the integrator add so that the generated header can select a section for it?"
 options = ["An `#include` of the header in the linker file", "A second start keyword in the module's source", "An entry in the pragma configuration", "A rule in the RTE configuration generator"]
@@ -67,7 +67,7 @@ back = "From 14 templates collected in `_neogen/neobuild/module/rtegen/neoara2lt
 [[item]]
 id = "ecu-code-generation-q-0024"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do the component MemMap headers carry the OS-Application in the keyword instead of a pragma?"
 model_answer = """

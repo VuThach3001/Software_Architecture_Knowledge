@@ -3,7 +3,7 @@ note = "ecu-post-build-n-09-final-deliverables"
 [[item]]
 id = "ecu-post-build-q-0103"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which A2L file of the build is the final one?"
 options = ["`<project>_internal_org.a2l`", "`<project>.a2l`", "`<project>_internal.a2l`", "`<project>_merged.a2l`"]
@@ -62,7 +62,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0071"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Contents of `_bin/neobuild/filegroup`"
 back = "`interfaces/`: ELF, map, relocatable ELF and map, `reloc_vared.elf` (references redirected by `gvared`), object list, object linker command file. `results/`: a second variant of the hex."
@@ -78,7 +78,7 @@ back = "Hex 39.7 MB (16.5 MB data), ELF 121.6 MB, final A2L 95.0 MB; `_bin/neobu
 [[item]]
 id = "ecu-post-build-q-0104"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "You hand out an A2L and a hex to a calibration engineer. Which quick check needs no special tool?"
 back = "Find `ADDR_EPK` in the A2L, read the bytes at this address from the hex and compare them with the A2L's `EPK` string. If they differ, the files come from different builds."

@@ -13,7 +13,7 @@ explanation = "The package has no C files: Java generators copy `*.hxt` template
 [[item]]
 id = "ecu-startup-and-shutdown-q-0101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A settings block has a start pattern, a checksum over the settings and an end pattern. One bit of a setting changes in flash. What finds it?"
 options = ["The start pattern, because it is read first", "The end pattern, because it is read last", "Both patterns together, but only as a pair", "The checksum, because it covers the settings"]
@@ -23,7 +23,7 @@ explanation = "The patterns show that the block is there and complete. They say 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0011"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which generator reads the reset lists that boot control writes as JSON files?"
 options = ["The OS generator", "The EcuM generator", "The memory-layout generator", "The `neo_Reset` generator"]
@@ -33,7 +33,7 @@ explanation = "It builds its tables from the lists, so boot stage and applicatio
 [[item]]
 id = "ecu-startup-and-shutdown-q-0102"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented example: a settings block has a 4-byte start pattern, 2 bytes version, 2 bytes length, 24 bytes of settings, a 4-byte checksum and a 4-byte end pattern. The reserved area has 128 bytes. How many bytes stay free?"
 answer = 88
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0103"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does a boot stage need a frame around its settings block, and why is a frame of two patterns not enough?"
 model_answer = """
@@ -57,7 +57,7 @@ rubric = ["Block may be erased or incomplete", "Patterns show that a complete bl
 [[item]]
 id = "ecu-startup-and-shutdown-q-0104"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which hex part of boot control differs between two projects with the same device?"
 back = "Only the configuration part. The code parts are copied unchanged from the device templates."
@@ -65,7 +65,7 @@ back = "Only the configuration part. The code parts are copied unchanged from th
 [[item]]
 id = "ecu-startup-and-shutdown-q-0105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you look up the settings of boot control in readable form?"
 back = "In the generated report `_neoout/neo_NeoBootCtrl_Report.txt`. It prints the configuration as tables, so nobody has to read the hex file."

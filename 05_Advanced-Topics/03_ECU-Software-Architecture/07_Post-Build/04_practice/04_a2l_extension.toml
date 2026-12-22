@@ -3,7 +3,7 @@ note = "ecu-post-build-n-04-a2l-extension"
 [[item]]
 id = "ecu-post-build-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `asap2.a2lext1` add to the merged A2L?"
 options = ["Two system constants for the calibration tool", "One FUNCTION group for each package", "The information block for the hook tools", "Addresses for all calibration parameters"]
@@ -13,7 +13,7 @@ explanation = "Run 1 adds two SYSTEM_CONSTANTs that the calibration tool reads. 
 [[item]]
 id = "ecu-post-build-q-0092"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which step reads the A2L that the second extension run writes?"
 options = ["The calibration check", "The A2L merge", "The hex generation", "The hooks preparation"]
@@ -23,7 +23,7 @@ explanation = "`asap2.a2lext2` writes the extended A2L, and the hooks preparatio
 [[item]]
 id = "ecu-post-build-q-0093"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented example: a deletion list has 15 lines, 3 of them comments. The A2L had 1,000 characteristics before the run and has 989 after it. How many names of the list were not found?"
 answer = 1
@@ -34,7 +34,7 @@ explanation = "12 names should be deleted, but 1,000 - 989 = 11 are gone. One na
 [[item]]
 id = "ecu-post-build-q-0094"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The internal A2L has 3,068 FUNCTION blocks, the extended A2L 3,169. How many groups did run 2 add?"
 answer = 101
@@ -45,7 +45,7 @@ explanation = "3,169 - 3,068 = 101: one group for each of 100 packages and one f
 [[item]]
 id = "ecu-post-build-q-0029"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why should A2L edits like deletions and groupings run as a build step with versioned command files instead of being done by hand?"
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0095"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Deletion list by hand or generated: typical fault of each?"
 back = "By hand: a name stays in the list after the object was renamed, so nothing is deleted. Generated: a wrong rule hits too many objects. Review the list in the first case, the rule in the second."
@@ -71,7 +71,7 @@ back = "By hand: a name stays in the list after the object was renamed, so nothi
 [[item]]
 id = "ecu-post-build-q-0096"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is a `SYSTEM_CONSTANT` in an A2L?"
 back = "A pair of a name and a value in the module parameters (`MOD_PAR`). Most record how the software was built, for example a variant switch. A few are messages to the tool that opens the A2L. The ECU never reads the entry."
@@ -79,7 +79,7 @@ back = "A pair of a name and a value in the module parameters (`MOD_PAR`). Most 
 [[item]]
 id = "ecu-post-build-q-0097"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Delete an A2L entry or mark it `READ_ONLY`: what is the difference?"
 back = "Deleting removes the entry from the tool. `READ_ONLY` keeps it: the tool can display the value but not change it. Both change only the description, never the ECU software."

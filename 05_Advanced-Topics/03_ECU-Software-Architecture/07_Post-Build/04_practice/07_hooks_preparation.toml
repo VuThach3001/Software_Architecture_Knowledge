@@ -13,7 +13,7 @@ explanation = "Internal bypass runs the prototype in the original ECU; external 
 [[item]]
 id = "ecu-post-build-q-0087"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is the hooks preparation the last action of the `exectarget` stage?"
 options = ["It must run after the write-back of the results", "It writes the checksums that the hex merge reads", "It needs the extended A2L and the merged hex", "It compiles the prototype with the application"]
@@ -23,7 +23,7 @@ explanation = "The step reads the A2L after the extension and the hex after the 
 [[item]]
 id = "ecu-post-build-q-0088"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented numbers: 8 KiB of flash are free for hooks. A prototype needs 3 hooks of 48 bytes each and 5,000 bytes of code and constants. What share of the free flash does it use, in percent?"
 answer = 62.8
@@ -34,7 +34,7 @@ explanation = "3 x 48 + 5,000 = 5,144 bytes. 5,144 / 8,192 = 62.8 %."
 [[item]]
 id = "ecu-post-build-q-0053"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The hooks preparation takes 346 s of 588 s of post-link actions. What share is that, in percent?"
 answer = 59
@@ -44,7 +44,7 @@ tolerance = 0.02
 [[item]]
 id = "ecu-post-build-q-0054"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why must a build prepare the software for binary hook insertion, and what does the preparation provide?"
 model_answer = """
@@ -64,7 +64,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0089"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the RTE do on rapid-prototyping preparation level 1, and why?"
 back = "It writes a value to a global buffer and reads it back (SWS_RTE 4.9.4.2). This creates one clear write access that a hook tool can patch in the finished image (4.9.4.3)."
@@ -72,7 +72,7 @@ back = "It writes a value to a global buffer and reads it back (SWS_RTE 4.9.4.2)
 [[item]]
 id = "ecu-post-build-q-0090"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A variable is written at three places, but only two of them get a hook. What happens?"
 back = "At the third place the original value comes through. The variable then jumps between the value of the prototype and the original value. A hook tool must find every write access in the machine code."
@@ -80,7 +80,7 @@ back = "At the third place the original value comes through. The variable then j
 [[item]]
 id = "ecu-post-build-q-0091"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Final A2L and A2L without hook data: what is the same, what differs?"
 back = "Both describe the same measurements and calibration parameters. The final A2L has an additional block that only hook tools read. The other file stays available for tools that cannot handle this block."

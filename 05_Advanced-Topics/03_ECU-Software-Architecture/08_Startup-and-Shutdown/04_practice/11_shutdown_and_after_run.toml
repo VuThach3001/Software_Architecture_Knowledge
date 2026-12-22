@@ -24,7 +24,7 @@ explanation = "The OS is never shut down; `neo_OsShell_switch2ShutdownExit` star
 [[item]]
 id = "ecu-startup-and-shutdown-q-0083"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the ECU finally switch off after `EcuM_AL_SwitchOff` opens the main relay?"
 options = ["`Mcu_PerformReset` restarts the core a last time", "The OS stops all cores with ShutdownAllCores", "The EcuM puts the ECU into a deep sleep mode", "`neo_SyC_PowerOff` waits for the supply to fail"]
@@ -34,7 +34,7 @@ explanation = "Without supply the ECU is off. The function only has to wait unti
 [[item]]
 id = "ecu-startup-and-shutdown-q-0120"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented example: after the last watchdog service a shutdown needs 50 ms for bookkeeping, 26 blocks of 30 ms each, 60 ms for the memory shutdown and 140 ms until the supply is gone. How long must the final watchdog timeout be at least?"
 answer = 1030
@@ -44,7 +44,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0085"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe the path from terminal 15 off to the main relay opening in the reference package."
 model_answer = """
@@ -75,7 +75,7 @@ back = "OFF (`EcuM_AL_SwitchOff`), RESET (`EcuM_AL_Reset`, with reset modes) and
 [[item]]
 id = "ecu-startup-and-shutdown-q-0121"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The Watchdog Manager is de-initialised before the OS shutdown. How can the hardware watchdog be covered until power-off?"
 back = "Two ways: a final timeout that is long enough for the rest of the shutdown, or integration code in the EcuM callouts that services the watchdog (SWS_WatchdogManager 4.1)."

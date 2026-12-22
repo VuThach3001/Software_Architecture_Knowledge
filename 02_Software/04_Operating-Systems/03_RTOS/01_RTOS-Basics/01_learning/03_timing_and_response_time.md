@@ -11,7 +11,7 @@ sources:
     - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_CoreLoad.c", symbols: [neo_OsMeasmt_GetCoreLoadInfo_Proc] }
     - { package: NeoOs, path: "_neoout/neo_OsArSchedExtn_Report.html", symbols: [neo_OsArSchedExtn_RespTimeMeasAfterRteCopy] }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTaskActivation] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

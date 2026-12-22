@@ -23,7 +23,7 @@ explanation = "The init chain hops core 1 → 0 → 2 → 0 → 5 → 1 → 0 by
 [[item]]
 id = "ecu-os-and-scheduling-q-0099"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the reference package shut the OS down?"
 options = ["Shutdown tasks on every core, sync points, then switch-off", "`ShutdownAllCores` called from the ECU state manager", "`ShutdownOS` called on each core in turn by EcuM", "Stopping the system timer so no task runs again"]
@@ -68,7 +68,7 @@ back = "`NeoTask_Event_SFD` (RTE mode switches, prio 7, non-preemptive) · `NeoT
 [[item]]
 id = "ecu-os-and-scheduling-q-0104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do shutdown tasks get a priority above every raster instead of terminating the other tasks, and what does this mean for unfinished work?"
 model_answer = """

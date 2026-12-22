@@ -11,7 +11,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, EcucPartition, OsNumberOfCores] }
     - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl", symbols: [GetSpinlock.c] }
     - { package: Rte, path: "_neogen/neobuild/module/rtegen/iocNeeds.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

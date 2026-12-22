@@ -13,7 +13,7 @@ explanation = "Patching works on the image with A2L facts only: address, layout,
 [[item]]
 id = "ecu-post-build-q-0034"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What did `exectarget.icecdp` change in the hex of the analysed build?"
 options = ["It wrote corrected values for all limit messages", "It wrote the values of a dataset into the hex", "Nothing; it acted as a consistency check", "It rewrote the axes so that all points rise"]
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0098"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A `uint16` parameter with phys = raw / 16384 has the raw bytes `00 20` in the hex (little-endian). Which physical value is this?"
 answer = 0.5
@@ -44,7 +44,7 @@ explanation = "Little-endian `00 20` is 0x2000 = 8,192. 8,192 / 16,384 = 0.5."
 [[item]]
 id = "ecu-post-build-q-0037"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "You patch one value into a data block of the final hex by hand. List every follow-up that the image needs before it can be flashed."
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0038"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Inputs and mode of `exectarget.icecdp`"
 back = "`_bin/neobuild/<project>_internal.a2l` and `_neogen/neobuild/module/build/<project>_linker.hex`, mode \"DCM to hex\". The options are in `_neogen/neobuild/module/asap2/opt/neoara2l_cdp.opt`."
@@ -71,7 +71,7 @@ back = "`_bin/neobuild/<project>_internal.a2l` and `_neogen/neobuild/module/buil
 [[item]]
 id = "ecu-post-build-q-0099"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two questions about a value in the hex can be answered with the A2L alone, and which cannot?"
 back = "Is the value inside its limits, and do the axis points rise strictly? The A2L cannot tell whether a value is good for the function: 0 Nm can be inside the limits and still be useless."

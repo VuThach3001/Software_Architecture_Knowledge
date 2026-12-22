@@ -10,7 +10,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsNumberOfCores] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_TASKS, OS_NUM_EVENTS, OS_NUM_SPINLOCKS, OS_NUM_RESOURCES] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c", symbols: [Os_const_tasks, Os_const_resources] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

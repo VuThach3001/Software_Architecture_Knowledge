@@ -94,7 +94,7 @@ back = "Release jitter: activations do not arrive exactly one period apart (time
 [[item]]
 id = "rtos-basics-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the reference package measure the response time of a task and the load of a core?"
 back = "Response time: at the task end, neo_OsMeasmt_TaskRespTime_Mon computes stopwatch minus activation time (Os_GetTaskActivationTime), after the RTE copies. Core load: per core, from the time the core spends idle in the measuring window."

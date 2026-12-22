@@ -3,7 +3,7 @@ note = "ecu-startup-and-shutdown-n-06-early-self-tests"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0112"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When can an AUTOSAR full RAM test run on a multicore system?"
 options = ["While all cores run, if each core tests its own blocks", "While only one core runs, for example early in the start", "Only after the OS has synchronised all cores twice", "Only in the main function of the RAM Test module"]
@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_RAMTest", section = "4.2" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0113"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is a self-test often evaluated later than it is triggered?"
 options = ["The result of a test is only valid after a second reset", "The OS must first repeat the test on every single core", "A reaction needs modules that are not yet initialised", "The boot stage deletes every result that is read early"]
@@ -35,7 +35,7 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.11.3" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0114"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented example: a hardware self-test takes 8 ms, the software needs 12 ms until error handling is ready, and the evaluation takes 1 ms. How long is the start in total if the test is triggered at the beginning?"
 answer = 13
@@ -45,7 +45,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0115"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain the pattern \"trigger early, evaluate late\" for start-up self-tests and name its price."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["Hardware test runs in parallel", "Early trigger saves waiting time", 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0116"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Destructive and non-destructive RAM test"
 back = "Non-destructive: the old content is restored after the test. Destructive: a defined fill pattern stays in the cells (SWS_RAMTest 7.5)."
@@ -67,7 +67,7 @@ back = "Non-destructive: the old content is restored after the test. Destructive
 [[item]]
 id = "ecu-startup-and-shutdown-q-0117"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Three AUTOSAR modules for tests of the controller hardware"
 back = "Core Test (registers, arithmetic unit, interrupts, memory protection unit, cache control), RAM Test (memory cells) and Flash Test (flash blocks and ECC circuit)."

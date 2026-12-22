@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-description-formats-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain what a label is and trace how a diagnostic label can end up missing from the delivered A2L while its data is still flashed."
 model_answer = """
@@ -75,7 +75,7 @@ back = "515 `*_neospecdata.xml`, 512 `*_neospecdoc.xml`, 129 `*_xdd*.xml`: diagn
 [[item]]
 id = "ecu-description-formats-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The three A2L deletion lists"
 back = "A generated list in `_neoout` (4,722 labels) and two hand-written project lists in `NeoTOOLCONF/NeoMake` (6 characteristics, 20 measurements)."

@@ -13,7 +13,7 @@ explanation = "It reads `Os_GetTaskActivationTime` and `Os_Cbk_GetStopwatch` at 
 [[item]]
 id = "ecu-os-and-scheduling-q-0127"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does timing protection of the AUTOSAR OS have that a response-time measurement does not have?"
 options = ["A time base with a finer resolution", "A configured limit and a reaction", "A maximum value stored in NvM", "A separate result for every core"]
@@ -33,7 +33,7 @@ explanation = "Both monitors mark their NvM RAM block as changed when the lifeti
 [[item]]
 id = "ecu-os-and-scheduling-q-0128"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented numbers: a stack of 6,144 bytes has markers at 25, 50 and 75 %. The marker at 50 % is overwritten, the one at 75 % is intact. How many bytes has the stack used at most?"
 answer = 4608
@@ -44,7 +44,7 @@ explanation = "The intact marker at 75 % is the upper bound: 0.75 × 6,144 = 4,6
 [[item]]
 id = "ecu-os-and-scheduling-q-0109"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three runtime measurements"
 back = "Response time per task (monitor at the task end, lifetime maximum in NvM) · core load per core (from the idle time, lifetime maximum in NvM) · stack use per core (watermarks, current value and maximum)."
@@ -60,7 +60,7 @@ back = "`Os_Cbk_TaskActivated`, `Os_Cbk_TaskStart`, `Os_Cbk_TaskEnd`, `Os_Cbk_IS
 [[item]]
 id = "ecu-os-and-scheduling-q-0111"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Stack monitoring vs stack watermarks"
 back = "Stack monitoring by the OS (SWS_OS 7.5) checks at a context switch whether a task or ISR has used too much stack, and reports an error. Watermarks measure: they show the deepest use so far."
@@ -68,7 +68,7 @@ back = "Stack monitoring by the OS (SWS_OS 7.5) checks at a context switch wheth
 [[item]]
 id = "ecu-os-and-scheduling-q-0129"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The lifetime maximum of a task's response time is well below its period. Why is this not a proof that the task always meets its deadline, and what would be one?"
 model_answer = """

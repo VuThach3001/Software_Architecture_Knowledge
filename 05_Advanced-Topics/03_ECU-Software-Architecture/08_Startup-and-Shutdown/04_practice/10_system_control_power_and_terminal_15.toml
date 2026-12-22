@@ -13,7 +13,7 @@ explanation = "The relay connects the ECU to the battery so it can store data an
 [[item]]
 id = "ecu-startup-and-shutdown-q-0118"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is terminal 15 debounced before the state machine uses it?"
 options = ["The bus can carry only one ignition message per second", "The main relay needs a short pulse to close its contacts", "A short voltage dip would otherwise look like ignition off", "The after-run may start only after all data has been stored"]
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0077"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Compare how the AUTOSAR EcuM-Flex and the reference package keep the ECU awake after the ignition is switched off."
 model_answer = """
@@ -74,7 +74,7 @@ back = "Entering: `Rte_Stop()`. Leaving to SHUTDOWN: `EcuM_OnGoOffOne()` and swi
 [[item]]
 id = "ecu-startup-and-shutdown-q-0119"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which risk does every prolonger concept have, and what is the usual answer?"
 back = "One user that never releases its bit keeps the ECU awake and drains the battery. The usual answer is a time limit and a record of who held the ECU too long."

@@ -13,7 +13,7 @@ explanation = "TrapRst is neither cleared nor reloaded after a plain software re
 [[item]]
 id = "ecu-startup-and-shutdown-q-0106"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which AUTOSAR initialization policy fits a counter that shall count resets until the next power-on?"
 options = ["`CLEARED`, because the counter must begin at zero", "`INIT`, because the counter needs a start value", "`POWER_ON_CLEARED`, because only a power-on clears it", "`NO_INIT`, because the counter must never be cleared"]

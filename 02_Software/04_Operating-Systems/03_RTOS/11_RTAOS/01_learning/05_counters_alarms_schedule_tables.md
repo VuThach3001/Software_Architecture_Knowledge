@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [SystemTimer, AlarmTimer, Rte_TickCounter, Rte_TOutCounter, NeoTable_Drv, NeoTable_CalWup, NeoTable_Shutdown] }
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c_tpl", symbols: [StartScheduleTableRel] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

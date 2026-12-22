@@ -94,7 +94,7 @@ back = "STANDARD: taken with GetResource, priority ceiling while held. INTERNAL:
 [[item]]
 id = "rtos-basics-q-0009"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "OS objects of the reference package (project OS values)"
 back = "97 basic tasks, 80 ISRs (25 cat 1, 55 cat 2), 14 resources (12 standard, one per OS-Application; 2 internal), 4 counters (2 hardware at 1 ns, 2 software at 1 ms), 1 alarm, 3 schedule tables of 10 ms."

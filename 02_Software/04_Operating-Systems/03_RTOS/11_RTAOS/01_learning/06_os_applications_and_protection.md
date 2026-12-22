@@ -12,7 +12,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook_NeoApp_0_Q_1] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_APPLICATIONS] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c", symbols: [Os_const_applications] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

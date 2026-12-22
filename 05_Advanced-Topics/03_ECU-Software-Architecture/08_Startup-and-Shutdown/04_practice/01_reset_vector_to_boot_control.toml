@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.1" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0097"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Boot control names the next image by a block id and an entry id instead of an address. What is the benefit?"
 options = ["The next image can be started without any reset before it", "The next image needs no header and no entry functions", "The next image can move its code without a new boot stage", "The next image can run before the clocks have been set up"]
@@ -24,7 +24,7 @@ explanation = "The addresses are looked up in the info table of the block. When 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0098"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the application initialise its RAM itself and not rely on the state it finds?"
 options = ["The boot stage is a separate program that used the same RAM", "The OS clears all RAM again when StartOS is called", "The jump table is copied into that RAM by the linker", "The EcuM accepts only RAM that holds a valid pattern"]
@@ -34,7 +34,7 @@ explanation = "Boot stage and application are built separately and share the RAM
 [[item]]
 id = "ecu-startup-and-shutdown-q-0099"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented example: a jump table starts at 0x00102000 and holds one 32-bit address per core. How many bytes behind the start of the table is the entry for core 5?"
 answer = 20
@@ -58,7 +58,7 @@ rubric = ["Separate flashing and protection", "Validity check before starting th
 [[item]]
 id = "ecu-startup-and-shutdown-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Chain of stages from reset to the application in the reference package"
 back = "Device boot ROM → boot header → NeoBootCtrl (clocks, cores, system chip) → customer bootloader → info table of the application → jump table → `neo_Main_Core<n>` → `EcuM_Init`."
@@ -66,7 +66,7 @@ back = "Device boot ROM → boot header → NeoBootCtrl (clocks, cores, system c
 [[item]]
 id = "ecu-startup-and-shutdown-q-0100"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is there no `main()` in the reference package?"
 back = "Each core has its own first C function, `neo_Main_Core<n>`, which is reached through the jump table. It ends with `EcuM_Init`, and `StartOS` runs inside that call."

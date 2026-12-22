@@ -44,7 +44,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-startup-and-shutdown-q-0053"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Compare where `NvM_ReadAll` and the communication stacks are initialised in the AUTOSAR standard and in the reference package, and name one benefit and one cost."
 model_answer = """
@@ -58,7 +58,7 @@ rubric = ["Standard: UP phase via BswM", "Reference package: pre-OS in DriverIni
 [[item]]
 id = "ecu-startup-and-shutdown-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The `EcuM_Init` sequence in the reference package"
 back = "Phase START_PREOS → DriverInitZero (generated empty) → DeterminePbConfiguration and post-build steps → `StartCore` for all OS cores → DriverInitOne on every core → reset reason to wakeup source, default shutdown target → SwitchOsAppMode (stub) → StartOS(default app mode)."

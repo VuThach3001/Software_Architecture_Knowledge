@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-02-os-configuration-values"
 [[item]]
 id = "ecu-os-and-scheduling-q-0123"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A project needs timing protection but no memory protection. Which scalability class of the AUTOSAR OS fits?"
 options = ["SC1", "SC2", "SC3", "SC4"]
@@ -58,7 +58,7 @@ back = "`OsTaskPeriod` for every cyclic task, plus RTE time-out counters and ala
 [[item]]
 id = "ecu-os-and-scheduling-q-0124"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which hooks of the AUTOSAR OS can also belong to one OS-Application?"
 back = "Start-up, shutdown and error hook. The task-switch hooks and the protection hook exist only once, for the whole OS (SWS_OS 7.12)."

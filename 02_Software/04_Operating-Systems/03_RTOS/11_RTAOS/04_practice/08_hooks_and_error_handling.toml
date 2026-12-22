@@ -83,7 +83,7 @@ back = "Services that do not return a StatusType, except ActivateTaskAsyn and Se
 [[item]]
 id = "rtaos-q-0068"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "From switch to function: which files take part when the reference package uses an OS hook?"
 back = "Os_EcucValues.arxml switches the hook on (`OsHooks`, `OsApplicationHooks`). The generated Os_Cfg.h declares the application hooks. The function itself is in the OS shell: a template in NeoOs/neo_OsShell and the project's own neo_OsShell_Hooks_Cfg.c in NeoConf."

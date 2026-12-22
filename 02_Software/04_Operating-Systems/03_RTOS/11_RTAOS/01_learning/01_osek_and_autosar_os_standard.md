@@ -11,7 +11,7 @@ sources:
     - { package: NeoOs, path: "NeoOs/Os", symbols: [RTAOSTool_12_3_0.bat, Os_SetupOSTool.bat] }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsNumberOfCores] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [NEO_AR_RELEASE_MAJOR_VERSION, DeclareTask] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -12,7 +12,7 @@ sources:
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c_tpl" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [StartupHook_NeoApp_0_Q_1] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [OSErrorGetServiceId, E_OS_LIMIT] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

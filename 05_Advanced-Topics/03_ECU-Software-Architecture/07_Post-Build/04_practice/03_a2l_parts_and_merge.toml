@@ -3,7 +3,7 @@ note = "ecu-post-build-n-03-a2l-parts-and-merge"
 [[item]]
 id = "ecu-post-build-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the data stage's A2L template contain no real addresses?"
 options = ["It is written before the link, so it holds placeholders", "Its objects all live in RAM and need none", "Addresses are added by hand after the build", "The calibration tool computes them at run time"]
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "List the A2L parts of the reference package and the three things `asap2.a2lmerge` does with them."
 model_answer = """
