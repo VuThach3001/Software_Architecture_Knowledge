@@ -1,0 +1,65 @@
+note = "ecu-asw-engine-coordination-n-01-engine-coordinator"
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which question does the operating mode answer?"
+options = ["Is the engine standing or running?", "How does the engine burn its fuel?", "How long has the engine been running?", "Which ECU sent the start request?"]
+answer = 1
+explanation = "The operating mode describes the way of combustion. Standing, starting and running are engine states."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does the package keep a second, coarser engine state signal?"
+options = ["It is calculated much faster", "It is used only for the display", "Older functions can stay unchanged", "It replaces the state after a stall"]
+answer = 2
+explanation = "An adapter maps the new state to the older signal, so existing readers keep working."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "During a mode change the present mode needs 30 mg and the next mode 38 mg for the same torque. The ramp factor is 0.75. Which blended quantity results?"
+answer = 36
+answer_unit = "mg"
+abs_tolerance = 0.01
+explanation = "30 + 0.75 × (38 − 30) = 36 mg."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain why the operating mode is switched with a common ramp factor and not with a jump."
+model_answer = "Different modes need different set points for the same torque. A jump could be felt as a torque step. With a ramp factor every consumer calculates its value for the present and the next mode and blends them. All consumers start from the same factor, so air, fuel and torque model change together."
+rubric = ["Name the different set points of two modes", "Name the torque step as the problem", "Describe blending between present and next value", "Say that all consumers share one factor"]
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which package gives the engine state machine the events \"start detected\" and \"end of start\"?"
+back = "`NeoEngStrt`."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is an engine-synchronous task?"
+back = "A task that is started by the crankshaft position and not by a clock."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the engine state component publish besides the state itself?"
+back = "For example a time per state, sums over related states and a stall reason."

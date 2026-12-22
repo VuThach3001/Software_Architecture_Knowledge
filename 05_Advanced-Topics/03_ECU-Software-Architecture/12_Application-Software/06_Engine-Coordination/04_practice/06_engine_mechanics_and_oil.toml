@@ -1,0 +1,65 @@
+note = "ecu-asw-engine-coordination-n-06-engine-mechanics-and-oil"
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0036"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What is the main advantage of a feedforward value?"
+options = ["It knows the wear of the pump", "It acts at once without a deviation", "It needs no map and no input", "It measures the pressure twice"]
+answer = 1
+explanation = "Feedforward predicts the actuator value from the operating point. The controller removes what remains."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does a virtual device give to the application?"
+options = ["The raw voltage of one sensor", "The power supply of the sensor", "A copy of the diagnostic memory", "One physical value for any source"]
+answer = 3
+explanation = "The readers do not need to know which sensor or substitute the value comes from."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0038"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: feedforward 35 %, proportional gain 8 % per bar, desired pressure 3.5 bar, measured 3.0 bar, integral part 3 %, differential part 0. Which actuator value results?"
+answer = 42
+answer_unit = "%"
+abs_tolerance = 0.01
+explanation = "8 × 0.5 = 4 %. 35 + 4 + 3 = 42 %."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0039"
+status = "draft"
+part = 3
+type = "written"
+prompt = "In steady operation the integral part of the pressure controller stays at 6 %. What does this say about the feedforward, and how can the software use it?"
+model_answer = "The deviation is zero, but the controller still adds 6 %. So the feedforward is too low by this amount in the present operating point. The software can learn the lasting value in a map over speed and temperature and add it to the feedforward. The integral part then starts closer to zero."
+rubric = ["See that the deviation is zero", "Conclude that the feedforward is wrong by 6 %", "Describe learning the correction in a map", "Say what happens to the integral part"]
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0040"
+status = "draft"
+part = 2
+type = "card"
+prompt = "In which package do you find the oil temperature?"
+back = "In `NeoTDev`, together with the other temperatures."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the oil pressure control read the state of the piston cooling?"
+back = "Open oil jets need more oil, so the feedforward has to react."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does a signal quality label next to the oil level say?"
+back = "Whether the value is measured, frozen or replaced."

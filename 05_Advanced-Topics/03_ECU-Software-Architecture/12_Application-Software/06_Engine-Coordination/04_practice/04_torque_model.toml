@@ -1,0 +1,65 @@
+note = "ecu-asw-engine-coordination-n-04-torque-model"
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0022"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The correction factor in this package is 0.9. What does it do to the quantity from the base map?"
+options = ["The quantity is divided by it and rises", "The quantity is multiplied by it and falls", "The quantity is replaced by a fixed value", "The quantity of the next mode is used"]
+answer = 0
+explanation = "The quantity is divided by the factor. A factor below 1 means worse combustion, so more fuel is needed."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0023"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Where does the lead path get its efficiency from?"
+options = ["From a second base map", "From a cylinder pressure sensor", "From the injection package", "From the result of the set path"]
+answer = 3
+explanation = "The set path divides set torque by set quantity. The lead path uses this efficiency."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: inner set torque 170 Nm, pilot share 10 Nm with 2.5 mg, base map 5 Nm per mg, correction factor 0.8. Which total set quantity results?"
+answer = 42.5
+answer_unit = "mg"
+abs_tolerance = 0.01
+explanation = "(170 − 10) ÷ 5 = 32 mg. 32 ÷ 0.8 = 40 mg. Plus 2.5 mg pilot quantity gives 42.5 mg."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0025"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The package uses one map for torque to quantity and for quantity to torque. Which property must the map have, and why?"
+model_answer = "The quantity must rise strictly with the torque. The backward direction searches for the torque that belongs to a given quantity. If a piece of the curve were flat, several torques would have the same quantity and the search would have no unique answer."
+rubric = ["Name the strictly rising curve", "Describe the backward search in the same map", "Explain the problem of a flat piece"]
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does efficiency mean in the note about the torque model?"
+back = "Torque per fuel quantity, in Nm per mg. It is not the thermal efficiency in percent."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Is the actual torque in the package a measured value?"
+back = "No. It is a model value: efficiency times commanded set quantity."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What replaces the map and its correction while the engine is starting?"
+back = "One fixed efficiency."

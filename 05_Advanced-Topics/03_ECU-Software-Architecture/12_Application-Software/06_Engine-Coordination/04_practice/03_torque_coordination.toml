@@ -1,0 +1,65 @@
+note = "ecu-asw-engine-coordination-n-03-torque-coordination"
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which operation applies a reducing intervention?"
+options = ["Maximum selection", "Minimum selection", "Adding both values", "Taking the average"]
+answer = 1
+explanation = "With a minimum selection the smaller value wins, so a reducing request takes effect."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In which kind of task is the set path calculated?"
+options = ["In a 100 ms task", "In the background task", "In engine-synchronous tasks", "In the initialization task"]
+answer = 2
+explanation = "The result has to be ready for the next injection at any speed."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the drag loss is 25 Nm. The gearbox allows 95 Nm at the crankshaft. The inner torque demand is 210 Nm, the general limit 280 Nm. Which inner torque results in the fast path?"
+answer = 120
+answer_unit = "Nm"
+abs_tolerance = 0.01
+explanation = "Convert first: 95 + 25 = 120 Nm. Then min(210, 280, 120) = 120 Nm."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0018"
+status = "draft"
+part = 1
+type = "written"
+prompt = "A gear change reduces the torque for a short time. Explain why the slow path should stay high."
+model_answer = "The slow path prepares air and boost pressure, which need many engine cycles to change. If it followed the short intervention, the pressure would fall and would be missing afterwards. When only the fast path drops, the air stays available and the torque returns quickly."
+rubric = ["Say that air and boost pressure react slowly", "Describe the missing pressure after the shift", "Say that the fast path alone lowers the torque", "Conclude that the torque returns quickly"]
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0019"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which AUTOSAR words correspond to lead path and set path?"
+back = "*Slow* for the lead path, *Fast* for the set path."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where do both paths take their torque from while the engine is starting?"
+back = "From the start torque of `NeoEngStrt`, not from the driver demand."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0021"
+status = "draft"
+part = 2
+type = "card"
+prompt = "A process has \"5 ms\" in its name. What must you check before you believe it?"
+back = "The generated schedule. It shows the task that really calls the process. A name does not decide this."
