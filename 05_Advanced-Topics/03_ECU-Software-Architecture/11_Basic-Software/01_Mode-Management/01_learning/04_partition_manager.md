@@ -86,8 +86,8 @@ The user of the queues is `NeoSftyHw`. It connects tasks, also across a core bor
 is the subject of [Safety](../../13_Safety/README.md).
 
 ##### Why no lock is needed
-The enqueue function accepts an optional critical section. In this build no queue supplies one. None is
-needed, because every queue has **one** writer and **one** reader: nobody else changes "your" index.
+A queue with **one** writer and **one** reader needs no lock: nobody else changes "your" index. For other
+designs the enqueue function accepts an optional critical section.
 
 > [!TIP]
 > Keep this design rule when you extend it: one writer and one reader per queue. A second writer gets
