@@ -1,0 +1,65 @@
+note = "ecu-bsw-memory-stack-n-03-nv-jobs-one-function-per-file"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0015"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "When does the job loop in the NvM main function stop?"
+options = ["After exactly one state of the job", "When the stack is empty or it must wait", "After a fixed time slice has passed", "When the request queue is full"]
+answer = 1
+explanation = "The loop runs through all states until the job is finished or a result is pending, usually from Fee."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A native block without a default value was never written. What is the result of NvM_ReadBlock?"
+options = ["NVM_REQ_NV_INVALIDATED", "NVM_REQ_RESTORED_FROM_ROM", "NVM_REQ_BLOCK_SKIPPED", "NVM_REQ_INTEGRITY_FAILED"]
+answer = 3
+explanation = "Fee reports the block as inconsistent. With no default to restore, NvM returns the integrity error."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "In the trace of block 3, the stack holds read recovery, read and MemIf read at the same time. How many of the configured stack entries are still free?"
+answer = 1
+answer_unit = "entry"
+abs_tolerance = 0
+explanation = "The stack has 4 entries and 3 are used."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0018"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Block 3 has a ROM default and is selected for ReadAll and WriteAll. Explain why NVM_REQ_RESTORED_FROM_ROM appears at the first startup but not at the second."
+model_answer = "At the first startup nothing is stored, so read recovery copies the default into RAM. The block is then marked valid and changed. WriteAll therefore stores it at shutdown. At the second startup the read finds the data and returns NVM_REQ_OK."
+rubric = ["Name the missing data as the first cause", "State that the block becomes valid and changed", "Explain that WriteAll stores the default"]
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0019"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What happens when a state machine asks for another machine that is not enabled for this block?"
+back = "The other machine is not pushed on the stack. The caller continues as if it had succeeded."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What must an owner avoid while its RAM block is being written?"
+back = "Changing the RAM. NvM makes no private copy in this configuration, so the stored data could be a mix of old and new bytes."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does E_OK from NvM_ReadBlock tell you?"
+back = "Only that the request was accepted. The data is ready when the request result is no longer pending."

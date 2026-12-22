@@ -1,0 +1,65 @@
+note = "ecu-bsw-memory-stack-n-06-flash-driver-variants"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0036"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the driver table of the reference package, what does the erase slot contain?"
+options = ["The same function as the program slot", "A function that erases one sector", "An empty pointer that is never used", "A function of the simulated flash"]
+answer = 0
+explanation = "The memory can overwrite pages directly. An erase job programs the erased value."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "How does the package choose the flash driver for the device family?"
+options = ["Fls_Init reads the chip type", "Fee passes the family as a parameter", "A generated define enables one driver", "The linker takes the smallest driver"]
+answer = 2
+explanation = "All drivers are compiled, but only the files with the active define have content."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0038"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The selected driver programs 480 bytes at an address aligned to 128. It uses bursts of 128 bytes, then commands of 32 bytes. How many commands does it need?"
+answer = 6
+answer_unit = "commands"
+abs_tolerance = 0
+explanation = "3 bursts cover 384 bytes. The remaining 96 bytes need 3 commands of 32 bytes."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0039"
+status = "draft"
+part = 4
+type = "written"
+prompt = "You move this memory stack to a device that must erase sectors before programming. Which assumptions of the present design must you check?"
+model_answer = "The present file system never requests an erase and reuses its sections directly. On the new device a page cannot simply be overwritten. You need a driver with a real erase function, a file system that prepares erased space, and enough time for erase operations, also during shutdown."
+rubric = ["State that pages cannot be overwritten without erase", "Say that the file system must request and plan erases", "Mention the time needed for an erase"]
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0040"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the Fls core do with a rest that is smaller than one page?"
+back = "It copies the rest into a small buffer, fills it with the erased value and programs one full page."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the virtual ECU use the same Fls core without real flash?"
+back = "Its build fills the function table from a separate driver that simulates the flash. Fee and NvM do not notice the difference."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can the duration of a flash job not be calculated from the configured limit of 1,024 bytes per call?"
+back = "The driver polls for each command, and the main function runs in a background task without a fixed period. The load of the core decides."

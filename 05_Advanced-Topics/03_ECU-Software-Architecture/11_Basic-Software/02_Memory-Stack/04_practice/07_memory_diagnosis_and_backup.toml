@@ -1,0 +1,65 @@
+note = "ecu-bsw-memory-stack-n-07-memory-diagnosis-and-backup"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0043"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does neo_MemDiag not report every failed read of an NvM block?"
+options = ["Dem accepts only write errors", "A block that was never written also fails", "NvM hides read results from observers", "Fee repairs all read errors by itself"]
+answer = 1
+explanation = "A missing first write is normal. Only blocks that must exist after the first initialization are evaluated."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0044"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A component saves the same unchanged data again and again. Which counter shows it?"
+options = ["The Fee byte statistics", "The row sequence counter", "The Dem read event", "The NvM write monitor"]
+answer = 3
+explanation = "NvM counts the write job when it starts. Fee programs nothing for unchanged data, so its byte count does not grow."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0045"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A device can take 60,000,000,000 programmed bytes in total. Fee measures 40,000 bytes per driving cycle on average. How many driving cycles does it predict?"
+answer = 1500000
+answer_unit = "driving cycles"
+abs_tolerance = 0
+explanation = "60,000,000,000 / 40,000 = 1,500,000."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0046"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Describe the way of a write error that happens during WriteAll until Dem knows about it."
+model_answer = "NvM calls the observer with the failed result. neo_MemDiag sets the error status in RAM. After WriteAll the shutdown callout writes this status to block 40. At the next startup ReadAll loads the block and the module merges the stored errors. The 100 ms process then reports the write event to Dem."
+rubric = ["Name the observer callback", "Name the direct write of block 40 after WriteAll", "Name ReadAll and the merge at startup", "Name the report from the 100 ms process"]
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0047"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which results does neo_MemDiag treat as a failure?"
+back = "NOT_OK, INTEGRITY_FAILED, REDUNDANCY_FAILED and RESTORED_FROM_ROM. NVM_REQ_OK is a success. Everything else is ignored."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0048"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the status of neo_MemBckp in today's image?"
+back = "It is compiled with its switch off, so all 17 objects are empty. It exists only in the source tree."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0049"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which principle do the backup layout and the file system share?"
+back = "The mark that makes a copy valid is written last. An interrupted copy is therefore never taken as valid."

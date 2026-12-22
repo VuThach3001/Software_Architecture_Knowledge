@@ -1,0 +1,65 @@
+note = "ecu-bsw-memory-stack-n-01-memory-package-tour"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which component of the reference package writes to flash without passing through NvM and MemIf?"
+options = ["The backup module neo_MemBckp", "The legacy adapter neo_EepAdaptDGS", "The NvM adapter neo_NvmAdpr", "The helper library neo_MemLib"]
+answer = 1
+explanation = "The legacy adapter calls Fee directly. The backup module is not in the image, and the other two do not start flash jobs of their own."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The object file of a function contains code, but the function is missing from the map file. What is the most likely reason?"
+options = ["The file was compiled for the virtual ECU", "A configuration switch emptied the file", "The generator renamed the function later", "Nothing calls it, so the linker dropped it"]
+answer = 3
+explanation = "An emptied file has no code in the object. Here the code exists, so it was removed at link time because it is not referenced."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The build compiles 253 objects for the memory modules. 121 of them add no bytes to the image. How many objects contribute?"
+answer = 132
+answer_unit = "objects"
+abs_tolerance = 0
+explanation = "253 - 121 = 132."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A colleague finds six C files of neo_FeeFs2 and says the ECU can fall back to this file system. How do you check the claim?"
+model_answer = "Search the map file for the six objects. They add no bytes, so the code is not in the image. The generated Fee configuration shows the reason: only neo_FeeFs3 is enabled. A change needs a new configuration and a new build."
+rubric = ["Look at the map and not only at the source tree", "State that the objects add no bytes", "Name the generated configuration as the reason"]
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which task runs the NvM, MemIf, Fee and Fls main functions during normal operation?"
+back = "The background task of core 1. It has no fixed period, so the time per step depends on the load of that core."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does Fee keep its clients apart?"
+back = "It has one job and one result per user. If several users wait, it serves internal system jobs first, then NvM, then the legacy adapter."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Name the two reasons why a compiled object can add nothing to the image."
+back = "A configuration switch removed the content before compilation, or the linker dropped a function that nobody references."

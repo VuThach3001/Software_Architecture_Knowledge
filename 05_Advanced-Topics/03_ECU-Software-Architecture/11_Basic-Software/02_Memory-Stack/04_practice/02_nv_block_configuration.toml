@@ -1,0 +1,65 @@
+note = "ecu-bsw-memory-stack-n-02-nv-block-configuration"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The number 345 appears in the reference package. What does it count?"
+options = ["The descriptors in the NvM table", "The RAM blocks loaded by ReadAll", "The Fee blocks of all owners", "The pages of one flash section"]
+answer = 2
+explanation = "NvM has 79 descriptors. The 345 Fee blocks belong to NvM, to the legacy adapter and to Fee itself."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which number does the file system store in the header of a block in flash?"
+options = ["The 16-bit persistent id", "The NvM block ID", "The Fee block number", "The descriptor index"]
+answer = 0
+explanation = "Fee numbers are positions in a generated table and can move. The persistent id stays the same."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A new dataset block has 5 entries of 30 bytes. How many bytes does it need in one section, including checksums and headers?"
+answer = 320
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "One entry: 30 + 4 = 34, rounded up to 48, plus a 16-byte header = 64 bytes. Five entries need 5 × 64 = 320 bytes."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0011"
+status = "draft"
+part = 2
+type = "written"
+prompt = "58 blocks have the ReadAll flag and 23 have the WriteAll flag. Is this a configuration error? Explain."
+model_answer = "No. Blocks without the WriteAll flag can be written directly with NvM_WriteBlock when their owner decides. The trap-log blocks are an example. They are loaded at startup so that the data can be read, but a new value is stored at the moment of the event and not at shutdown."
+rubric = ["Say that it is not an error", "Name NvM_WriteBlock as the other way to save", "Give an example such as the trap log"]
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the reference package store a redundant NvM block?"
+back = "As one Fee block with a double-storage flag. Fee writes both copies. The standard describes two NV blocks with two block numbers."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the flag \"resistant to changed software\" have no effect in today's configuration?"
+back = "Dynamic configuration is off, and the code that would remove non-resistant blocks is not compiled."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0014"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the purpose of the persistent id of a Fee block?"
+back = "It identifies the data in flash across software updates, even when the Fee block numbers move."

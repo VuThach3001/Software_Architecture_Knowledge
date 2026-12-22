@@ -1,0 +1,67 @@
+note = "ecu-bsw-memory-stack-n-05-flash-emulation-and-file-system-layers"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0029"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which layer of neo_FeeFs3 decides that an old row must be moved?"
+options = ["Blk, which writes the blocks", "Toc, which owns the headers", "Cch, which holds the row map", "Row, which counts the bytes"]
+answer = 3
+explanation = "The row layer counts programmed bytes and moves the oldest row when the limit is reached."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0030"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The newest copy of a double-storage block is damaged. What does the next read return?"
+options = ["The previous version of the data", "The same version from the other section", "The default value from the ROM block", "An inconsistent result without data"]
+answer = 1
+explanation = "Both sections hold the same version. For a normal block, the other section holds the previous version."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0031"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A double-storage block has 100 data bytes. How many bytes does one changed save program, with checksum and header, in both sections together?"
+answer = 256
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "100 + 4 = 104, rounded up to 112. With the 16-byte header this is 128 per section, so 256 for both. A normal block would program the data once and the header twice: 144 bytes."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0032"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The file system has 345 block headers of 16 bytes each. How many bytes do these headers need in one section?"
+answer = 5520
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "345 × 16 = 5,520."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0033"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the row layer do at startup?"
+back = "It scans all rows and rebuilds the map from logical to physical rows. If two rows claim the same place, the higher sequence counter wins."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0034"
+status = "draft"
+part = 2
+type = "card"
+prompt = "When does defragmentation have work to do?"
+back = "When a section contains obsolete headers, for example after a software update that removed a block or changed its length."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0035"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the first write after each start move a row?"
+back = "At startup the byte counter begins at its limit. So every driving cycle with a write moves at least one row, even if little data is saved."
