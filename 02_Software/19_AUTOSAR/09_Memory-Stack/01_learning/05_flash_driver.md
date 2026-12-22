@@ -5,7 +5,7 @@ kind: concept
 packages: [Mem, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_FlashDriver, section: "1, 4.1, 7.1, 7.4, 8.3.2, 8.3.3, 8.3.5, 8.3.6, 8.3.7, 8.5.1, 8.6.3, 9.3, 10.1.3, 10.1.6" }
+    - { release: R19-11, document: SWS_FlashDriver, section: "1, 4.1, 7.1, 7.4, 8.3.2, 8.3.3, 8.3.5, 8.3.6, 8.3.7, 8.5.1, 8.6.3, 9.3, 10.1.2, 10.1.3, 10.1.6" }
     - { release: R19-11, document: SWS_FlashEEPROMEmulation, section: "7.1.2, 8.4, 8.5.1, 9.2" }
   code:
     - { package: configuration_output, path: "_neoout/Fls_Cfg.h" }
@@ -20,6 +20,10 @@ sources:
     - { package: Mem, path: "Mem/Fls/Fls_GetJobResult.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Medium.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Prv_Lib.h" }
+    - { package: Mem, path: "Mem/Fls" }
+    - { package: Mem, path: "Mem/neo_FeeFs3/neo_FeeFs3_Row.c" }
+    - { package: configuration_output, path: "_neoout/neo_FeeFs3_Prv_Cfg.h" }
+    - { package: configuration_output, path: "_neoout/Fee_Prv_Cfg.h" }
 status: reviewed
 ---
 
@@ -59,7 +63,7 @@ R19-11 application-mode memory stack, Fee is its client for storing data. Progra
 belong to a separate boot-mode discussion. A debugger following an application save should reach
 the driver through the storage layers.
 
-The driver interprets the supplied address as an offset from `FlsBaseAddress`. For a transfer
+In the standard, the supplied address is an offset from `FlsBaseAddress`. For a transfer
 starting at offset $s$ with length $n$, the last addressed byte is $s+n-1$. The first byte beyond
 the request is $s+n$. Use that **exclusive end** to check alignment. First ensure the offset is
 in range and the length is positive. Checking $n \leq \text{size} - s$ then avoids a wraparound
@@ -89,14 +93,23 @@ leaves Fee responsible for completing its record and reporting back up the stack
 For the reference package, read `_neoout/Fls_Cfg.c` alongside `Fls_Cfg_Layout.h`. The Fee
 layout has 128 sectors of 4,096 bytes and 16-byte pages. That gives 512 KiB and 256 pages per
 sector. The ECU configuration export `Fls_EcucValuesPro.arxml` describes the same total as one
-524,288-byte region. Use the generated driver layout when reasoning about the erase boundaries
-of this path. Matching total capacities alone would hide the difference.
+524,288-byte region.
+
+Three things work differently from part 1:
+
+| Topic | R19-11 | Reference package |
+|---|---|---|
+| Address | An offset from the base address | An absolute flash address. `neo_FeeFs3` has already added the base, so do not add it again when tracing. |
+| End of a write | Must land on a page boundary | Only the start is checked. The driver fills the rest of the last page with the erased value. |
+| Erase | Needed before a sector can be reused | The Fee file system never requests one. The 4,096-byte sector matters only for a direct `Fls_Erase` call. |
 
 The generated configuration enables status and job-result queries, disables interrupt-driven
-flash processing and leaves the two job notification pointers empty for this user. Follow `Fee_Medium.c` through
+flash processing and leaves the two job notification pointers empty for Fee, the only configured
+user. Follow `Fee_Medium.c` through
 `Fee_Prv_Lib.h` to the generated driver interface. `_neoout/Fls.c` provides public entry points.
 The helpers in `Mem/Fls` handle the selected instance. The read and write limits are 1,024
-bytes in both normal and fast mode. A mode change alone gives no larger byte budget here.
+bytes in both normal and fast mode. The driver starts in fast mode and stays there, because the
+functions that change the mode are compiled out in both Fls and Fee.
 
 #### 3. Worked Example
 
@@ -111,8 +124,8 @@ Place a prepared 32-byte record at offset `0x0FF0` in the geometry above.
 | Sector boundary | 4,096 lies inside the range | The record spans two sectors |
 
 The two pages pass the alignment test. A raw erase covering this entire range would touch
-8,192 bytes. Check how Fee preserves other records before considering reclamation. This example
-tests geometry only. It makes no claim that the configured record crosses this boundary.
+8,192 bytes, so an erase-based Fee would first have to save every other live record in both sectors.
+This example tests geometry only. The file system of the reference package never needs that step.
 
 #### 4. Elsewhere
 

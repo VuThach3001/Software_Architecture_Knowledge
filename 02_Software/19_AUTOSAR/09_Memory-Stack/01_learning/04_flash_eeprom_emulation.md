@@ -19,6 +19,8 @@ sources:
     - { package: Mem, path: "Mem/Fee/Fee_Proc.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Prv_FsIf.h" }
     - { package: Mem, path: "Mem/neo_FeeFs3/neo_FeeFs3_Prv_Inl.h" }
+    - { package: Mem, path: "Mem/neo_FeeFs3/neo_FeeFs3_Prv_Toc.h" }
+    - { package: Mem, path: "Mem/neo_FeeFs3/neo_FeeFs3_Prv.h" }
     - { package: Mem, path: "Mem/neo_FeeFs3/neo_FeeFs3_Blk.c" }
     - { package: Mem, path: "Mem/neo_FeeFs3/neo_FeeFs3_Row.c" }
     - { package: Mem, path: "Mem/Fee/Fee_Medium.c" }
@@ -35,6 +37,7 @@ status: reviewed
 - How can a client replace an eight-byte block when erasure affects a whole sector?
 - What does a virtual page tell you about the next available block number?
 - How would you distinguish invalidation from a damaged record?
+- Can a successful read return an old value?
 
 ### Notes Section
 
@@ -73,13 +76,14 @@ the actual record format and recovery algorithm.
 
 The R19-11 paging scheme allocates whole virtual pages. The configured virtual page size must be
 an integer multiple of the physical page size. Management data and spare space also consume
-capacity. Multiplying a block number by a page size alone cannot locate a current record.
+capacity. Multiplying a block number by a page size alone cannot locate a current record. In this
+scheme the next free block number depends on the length of the block before it.
 
 Endurance matters for the management information too. When a physical cell cannot sustain the
 configured update count, Fee must spread the writes. A frequently rewritten index can wear out
-even when the payloads are well distributed. Immediate data adds a preparation problem. Fee needs
-space available when the urgent request arrives. Erasing that space in advance can avoid waiting
-for an erase before programming begins.
+even when the payloads are well distributed. Immediate data adds a preparation problem. Fee must
+be able to write it without erasing first and without delay from its own housekeeping
+(`SWS_Fee_00009`). `Fee_EraseImmediateBlock` lets NvM prepare the space in advance.
 
 ##### Read the result before trusting the buffer
 
@@ -87,7 +91,9 @@ for an erase before programming begins.
 may accept a job before the flash work finishes. In a polling design, check `Fee_GetJobResult`.
 An explicit invalidation can produce `MEMIF_BLOCK_INVALID` on a later read. If Fee cannot
 find the requested block or detects inconsistent data, it reports `MEMIF_BLOCK_INCONSISTENT`
-(`SWS_Fee_00023`). In that case, discard the buffer and follow the recovery policy.
+(`SWS_Fee_00023`). In that case, discard the buffer and follow the recovery policy. To detect an
+interrupted write, Fee marks a block as corrupted when the write starts and clears the mark when it
+ends successfully (`SWS_Fee_00153`, `SWS_Fee_00154`). Invalidation is a separate, deliberate mark.
 
 #### 2. In the Reference Package
 
@@ -98,13 +104,47 @@ information and submits a job through `Fee_Prv_JobPut` in `Fee_Job.c`. The proce
 
 For the shutdown example, the generated Fee definitions give block number **321**. The matching
 entry in `_neoout/neo_FeeFs3_Prv_Cfg.c` has an eight-byte length. Follow the block and row
-operations in `Mem/neo_FeeFs3` to `Fee_Medium.c`. The library helpers connect to the flash
-driver. The ordinary write path can use `Fls_Write`, and a separate write variant also exists.
+operations in `Mem/neo_FeeFs3` to `Fee_Medium.c`. The library helpers connect to the flash driver.
+Block data goes through a write variant that suppresses transient-error reports. `Fls_Write` itself
+serves only the calls that overwrite a row area with a fill pattern, so a breakpoint on it misses
+the payload.
 
-The generated file system configuration describes 345 blocks and 512 rows. Each row has 1,024
-physical bytes and 992 logical bytes. Across all rows that leaves a difference of
-$512 \times (1024 - 992) = 16{,}384$ bytes. This arithmetic describes the row layout.
-It does not establish how much space is available for new application data.
+##### Two sections instead of a growing log
+
+`neo_FeeFs3` splits its logical space into two equal **sections**, and each block has a place in both:
+
+```mermaid
+flowchart TB
+    W["Write block 321"] --> S{"Same data already stored?"}
+    S -->|Yes| K["Program nothing"]
+    S -->|No| P["Program data and CRC32 in the section<br/>without the valid copy"]
+    P --> H["Update the block headers<br/>to name the new section"]
+    R["Read block 321"] --> L{"Latest copy valid?"}
+    L -->|Yes| O["Return it · MEMIF_JOB_OK"]
+    L -->|No| Q{"Older copy valid?"}
+    Q -->|Yes| V["Return the older data · MEMIF_JOB_OK"]
+    Q -->|No| X["MEMIF_BLOCK_INCONSISTENT"]
+    classDef ecu fill:#d9f2d9,color:#193c2c
+    class W,S,K,P,H,R,L,O,Q,V,X ecu
+```
+*An ordinary write never touches the only valid copy. A read can fall back to the older one.*
+
+If power fails during a write, the previous copy is still intact. The price is visible in the read
+path. **A successful read can return the previous version**, so `MEMIF_JOB_OK` proves that the data
+is consistent and leaves open whether it is the newest. The file system never requests a flash erase.
+To spread wear, it moves rows to other physical rows after a configured amount of programming.
+
+##### Numbers that differ from the general scheme
+
+| Topic | R19-11 scheme | Reference package |
+|---|---|---|
+| Block numbers | Follow the virtual pages a block occupies | Count from 0 to 344, whatever the length. The number is an index into the generated table. |
+| Block number 0 | Not allowed (`SWS_Fee_00006`) | In use |
+| Immediate data | Prepared with `Fee_EraseImmediateBlock` | No immediate blocks. The service always returns `E_NOT_OK`. |
+
+The generated configuration describes 345 blocks and 512 rows. Each row has 1,024 physical bytes.
+A 16-byte header and a 16-byte footer leave 992 logical bytes. All rows together hold
+$512 \times 992 = 507{,}904$ logical bytes, which gives 253,952 bytes per section.
 
 #### 3. Worked Example
 
@@ -113,10 +153,13 @@ or redundant-copy index bits. Two pages hold only 32 bytes. Three pages provide 
 leave 11 unused bytes in the last page. If the block starts at number 40, it occupies positions
 40, 41 and 42. The next available number is 43.
 
-To investigate a reset during this write, identify the previous complete record, the partial
-replacement and the rule used to select a readable record after initialization. Predict the
-reported read result before comparing the bytes. A new-looking prefix can coexist with a missing
-completion marker.
+Now return to block 321 and suppose power fails while its new data is being programmed. The old value
+is 40,000 and the new one is 46,000. The block headers are updated only after the data, so they still
+name the section with the old copy. A read returns 40,000 with `MEMIF_JOB_OK`.
+
+Suppose instead that the save finished and the new copy was damaged later. Its CRC32 no longer
+matches, the read falls back to the other section, and the outcome looks the same. To prove that a
+save arrived, compare the value. The result alone is not enough.
 
 #### 4. Elsewhere
 

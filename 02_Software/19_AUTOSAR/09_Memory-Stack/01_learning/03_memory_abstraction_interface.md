@@ -5,7 +5,7 @@ kind: concept
 packages: [Mem, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_MemoryAbstractionInterface, section: "7.1.1, 8.2, 8.3, 8.3.2, 8.3.3, 8.3.4, 8.3.5, 8.3.6, 8.4, 8.5, 8.6.1" }
+    - { release: R19-11, document: SWS_MemoryAbstractionInterface, section: "8.2, 8.3, 8.3.2, 8.3.3, 8.3.5, 8.3.6, 8.5, 8.6.1" }
     - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.2, 7.2.2.5, 8.1.3.1.5" }
     - { release: R19-11, document: SWS_FlashEEPROMEmulation, section: "8.3.3, 8.3.4, 8.3.7, 8.5.1" }
   code:
@@ -66,7 +66,7 @@ number 17, so record the index with the number when examining a request.
 The interface call is synchronous. It forwards arguments and returns a response from the selected
 service. For an asynchronous write, that first response reports admission. Work on the medium can
 continue after the call returns. R19-11 defines no scheduled function for MemIf itself. Check the
-scheduling of the layers that perform the work, including any integration-specific helpers.
+scheduling of the layers that perform the work.
 
 ##### Choose the question before choosing the API
 
@@ -97,10 +97,14 @@ the inline write ignores the device argument and passes the block number and dat
 
 This explains a common debugging surprise. `MemIf.c` contains version information code, while
 `MemIf_MainFunction.c` contains forwarding functions guarded by a combined Fee and Ea option.
-That option is off here. A breakpoint in that file can miss the active inline route.
+That option is off here, so the file compiles to no functions. A breakpoint there can never be hit.
 
-For the shutdown block, `NvM_MemIf.c` obtains the device from the descriptor and combines the
-lower identifier with the dataset index. Trace NvM ID **11** to device **0**, block **321**
+The package also adds its own MemIf main function in a separate source file, although the standard
+defines none. `NvM_MemIf.c` calls the variant made for use without task scheduling. It drives Fee
+and the flash driver below it, which is how the loop in the NvM adapter makes progress (note 02).
+
+For the shutdown block, `NvM_MemIf.c` obtains the device and the complete lower number from the
+generated descriptor. At run time it only adds the dataset index. It shifts nothing. Trace NvM ID **11** to device **0**, block **321**
 with index zero. A debugger displaying the lower number in hexadecimal will show `0x0141`.
 
 #### 3. Worked Example
@@ -119,7 +123,8 @@ you nothing about the flash byte offset.
 With several devices, the index determines the destination. For a shutdown readiness check,
 `MemIf_GetStatus(MEMIF_BROADCAST_ID)` combines all their states. Uninitialized takes precedence,
 then busy, then busy with internal work. The combined answer is idle only when every device
-reports idle. For a particular write result, query its device individually.
+reports idle. For a particular write result, query its device individually. The reference package has
+one device, and its inline status query ignores the argument and returns the state of Fee.
 
 **Related**
 - [02 · NVRAM manager](02_nvram_manager.md)

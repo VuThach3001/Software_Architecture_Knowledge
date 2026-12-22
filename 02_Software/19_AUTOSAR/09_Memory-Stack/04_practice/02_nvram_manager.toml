@@ -53,3 +53,13 @@ part = 2
 type = "card"
 prompt = "Does a single configured parallel job imply that only one request can wait?"
 back = "No. Requests can wait for arbitration while the active job occupies the processing slot."
+
+[[item]]
+id = "ar-memory-stack-q-0032"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the reference package, what is true when NvM_WriteAll returns to the shutdown hook?"
+options = ["The adapter's loop has ended and NvM is no longer busy.", "The request is queued and a task will finish it.", "Only the first selected block is stored.", "The flash driver has not been called yet."]
+answer = 0
+explanation = "During shutdown the adapter runs the NvM and MemIf main functions in a loop inside the call. Check the results to learn whether each save succeeded."

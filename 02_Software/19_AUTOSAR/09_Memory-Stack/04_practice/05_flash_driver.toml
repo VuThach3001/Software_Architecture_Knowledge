@@ -5,7 +5,7 @@ id = "ar-memory-stack-q-0025"
 status = "reviewed"
 part = 1
 type = "mcq"
-prompt = "The flash driver reports MEMIF_IDLE. Which observation specifically establishes the outcome of that job before the next request?"
+prompt = "Fls accepted a write and now reports MEMIF_IDLE. Which observation tells you whether that write succeeded?"
 options = ["The selected page size", "The result from Fls_GetJobResult", "The number of configured sectors", "The active processing mode"]
 answer = 1
 explanation = "Idle reports the current activity. The job result records the outcome of the accepted operation."
@@ -51,5 +51,13 @@ id = "ar-memory-stack-q-0030"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "How does switching from normal to fast mode change the configured read and write byte limits in this Fee path?"
-back = "Both modes use 1,024 bytes for each limit. These limits alone cannot predict completion time."
+prompt = "Which processing mode does the flash driver of the reference package use, and can it change at run time?"
+back = "Fast mode, its configured default. It cannot change, because the mode functions are compiled out."
+
+[[item]]
+id = "ar-memory-stack-q-0034"
+status = "draft"
+part = 2
+type = "card"
+prompt = "You see the address that Fee passes to Fls in the reference package. Do you still add the flash base address?"
+back = "No. The file system has already added it, so the driver receives an absolute flash address."

@@ -26,9 +26,9 @@ id = "ar-memory-stack-q-0021"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "Power failed while a replacement record was being written. The first bytes match the new value. What would you check before accepting it?"
-model_answer = "Identify the previous complete record and the candidate replacement. Check the completion and consistency information used during recovery. Confirm which record the implementation chose and compare the reported read result and full returned data."
-rubric = ["Identify both record candidates", "Inspect completion and recovery criteria", "Verify result and complete contents"]
+prompt = "Power failed while block 321 was being written in the reference package. After startup the read reports MEMIF_JOB_OK. Which value can the buffer hold, and how do you check whether the save arrived?"
+model_answer = "The buffer can hold the new value or the previous one. The new data goes to the section without the valid copy, so an interrupted write leaves the old copy intact and the block headers still name it. A finished copy that is damaged later fails its CRC32 check, and the read falls back to the older copy. Both reads report success. Compare the returned value with the value that should have been saved."
+rubric = ["Name both possible values", "Explain the second section and the CRC32 check", "Compare the value and do not rely on the result alone"]
 
 [[item]]
 id = "ar-memory-stack-q-0022"
@@ -44,12 +44,20 @@ status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why might immediate data require prepared space before an urgent request arrives?"
-back = "An erase takes time. Preparing the destination in advance can remove that delay from the start of the write."
+back = "Fee must be able to write immediate data without erasing first. Preparing the destination in advance keeps the erase time out of the urgent write."
 
 [[item]]
 id = "ar-memory-stack-q-0024"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "What does the difference between 1,024 physical and 992 logical bytes per row establish?"
-back = "It establishes a 32-byte difference per row. More layout information is needed to determine usable application capacity."
+prompt = "Why does a row of 1,024 physical bytes offer only 992 logical bytes in the reference package?"
+back = "Each row starts with a 16-byte header and ends with a 16-byte footer."
+
+[[item]]
+id = "ar-memory-stack-q-0033"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Fee block 320 is 172 bytes long. Why is the next block in the reference package still number 321?"
+back = "The package counts its blocks one by one. The number is an index into the generated block table and does not depend on the length."
