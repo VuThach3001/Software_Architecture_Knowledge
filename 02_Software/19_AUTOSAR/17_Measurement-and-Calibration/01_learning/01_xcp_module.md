@@ -95,20 +95,15 @@ and key" feature for this.
 | Question | R19-11 says | This package does |
 |---|---|---|
 | Which protocol version? | ASAM XCP 1.1, and 1.2 for CAN | reports 1.3 |
-| Which bus? | FlexRay, CAN or Ethernet | only the FlexRay layer is switched on |
 | How many DAQ lists per event? | configurable maximum per event channel | one, for each announced event |
-| Stimulation? | optional feature | off in the module |
 
 Five details are worth knowing:
 
 1. **The time events sit in the end hook of a task.** Code generated for the OS extension calls the
    event function after the task body, when the RTE has written its implicit copies back. So a 10 ms
-   sample shows the results of the finished cycle. The 10 ms event is called by the normal 10 ms
-   task on core 2, and on core 0 by the 10 ms task of the calibration wake-up mode. The 100 ms event
-   comes from the 100 ms task on core 0.
-2. **Five event channels exist, three are used.** Segment, 10 ms and 100 ms events have callers in
-   the linked software. The 5 ms and 1000 ms functions have none, and the generated A2L part does
-   not offer them.
+   sample shows the results of the finished cycle.
+2. **Event channels are generated.** There is one channel for engine segments and one for each measurement
+   raster. The generated A2L part tells the tool which rasters it can use.
 3. **One list per event is a hard rule.** `Xcp_EventChannel` stops at the first running list that
    belongs to the event. A second list would stay silent. The A2L part announces the same limit, so
    a tool puts all signals of a raster into one list.
