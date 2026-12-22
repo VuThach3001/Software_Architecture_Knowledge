@@ -1,0 +1,76 @@
+note = "ecu-asw-air-system-n-03-boost-setpoint"
+
+[[item]]
+id = "ecu-asw-air-system-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does a set-point calculation apply the limits after the corrections?"
+options = ["A later correction could lift the value above a limit", "The limits need less computing time than a correction", "The base map can only be read after a correction", "The governor needs the uncorrected value as its input"]
+answer = 0
+explanation = "The last operation has the last word. A minimum selection at the end always holds."
+
+[[item]]
+id = "ecu-asw-air-system-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the axis-point file of `NeoBstSet` fix?"
+options = ["The pressure at each support point", "The raster in which a process runs", "The number of support points of a map", "The order of corrections and limits"]
+answer = 2
+explanation = "It holds constants for the compiler, which set the array sizes. The axis values and map values are calibration data."
+
+[[item]]
+id = "ecu-asw-air-system-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented base map at one speed: 160 Nm gives 150 kPa and 200 Nm gives 180 kPa. Which pressure does the software interpolate for 190 Nm?"
+answer = 172.5
+answer_unit = "kPa"
+abs_tolerance = 0.1
+explanation = "150 + (190 − 160) ÷ (200 − 160) × (180 − 150) = 150 + 0.75 × 30 = 172.5 kPa."
+
+[[item]]
+id = "ecu-asw-air-system-q-0018"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the base value is 200 kPa. The compressor may raise the pressure to 2.4 times the ambient pressure, which is 75 kPa. Which set point results?"
+answer = 180
+answer_unit = "kPa"
+abs_tolerance = 0.1
+explanation = "The limit is 2.4 × 75 = 180 kPa. min(200, 180) = 180 kPa."
+
+[[item]]
+id = "ecu-asw-air-system-q-0019"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Describe the way from a torque demand to a boost pressure in physical steps."
+model_answer = "The torque demand needs a certain fuel mass. To burn this fuel with a high enough lambda, a certain air mass is needed. The cylinder equation, solved for the pressure, gives the manifold pressure for this air mass at the present temperature and volumetric efficiency. In practice a base map over speed and demand holds the result, and corrections and limits follow."
+rubric = ["Go from torque to fuel mass", "Go from fuel mass to air mass with lambda", "Go from air mass to pressure with the cylinder equation", "Mention the base map as the practical form"]
+
+[[item]]
+id = "ecu-asw-air-system-q-0020"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between a correction and a limit of the set point?"
+back = "A correction keeps the wanted air mass when conditions change. A limit protects parts and works as a minimum selection."
+
+[[item]]
+id = "ecu-asw-air-system-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does the maximum boost pressure fall at high altitude?"
+back = "The compressor starts from thinner air. For the same absolute pressure it must turn faster, and its speed is limited."
+
+[[item]]
+id = "ecu-asw-air-system-q-0022"
+status = "draft"
+part = 2
+type = "card"
+prompt = "You need one more support point in a set-point map. Is a new calibration data set enough?"
+back = "No. The number of points is a constant for the compiler, so the software must be built again."

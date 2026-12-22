@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From a higher demand to more air in the cylinder</title>
+  <desc id="description">Invented values. The inner torque demand rises from 160 to 220 newton metres. The pressure set point rises from 150 to 200 kilopascals. Boost control moves the turbocharger vanes from 40 to 67 percent. The sensor count rises from 1200 to 1700, and the measured pressure goes back to boost control. The air model turns the pressure into 1176 milligrams of air per cylinder, up from 882. The five highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 22px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .link { stroke: #778fa0; stroke-width: 2.5; fill: none }
+    @keyframes follow {
+      0%, 17% { opacity: 1 }
+      20%, 97% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active { animation: follow 10s linear infinite }
+      .second { animation-delay: -8s }
+      .third { animation-delay: -6s }
+      .fourth { animation-delay: -4s }
+      .fifth { animation-delay: -2s }
+    }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#778fa0"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="33" y="48" font-size="27" font-weight="750">From a higher demand to more air in the cylinder</text>
+  <text class="small" x="967" y="46" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+
+  <g transform="translate(33 84)">
+    <rect class="step" width="172" height="250" rx="16"/><rect class="active" width="172" height="250" rx="16"/>
+    <text class="phase" x="15" y="34">1. Demand</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#cfe8ff"/>
+    <g class="icon"><path d="M52 118H122 M64 118L98 68 M90 62L108 74" /><path d="M112 104V74 M104 82L112 74L120 82" stroke="#00796b"/></g>
+    <text class="key" x="15" y="170">160 → 220</text>
+    <text class="body" x="15" y="202">Nm inner torque</text>
+    <text class="body" x="15" y="225">for the driver</text>
+  </g>
+  <g transform="translate(224 84)">
+    <rect class="step" width="172" height="250" rx="16"/><rect class="active second" width="172" height="250" rx="16"/>
+    <text class="phase" x="15" y="34">2. Set point</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#cfe8ff"/>
+    <g class="icon"><path d="M48 118V66 M48 118H126"/><path d="M52 108H80V78H122" stroke="#00796b" stroke-width="4"/></g>
+    <text class="key" x="15" y="170">150 → 200</text>
+    <text class="body" x="15" y="202">kPa wanted in the</text>
+    <text class="body" x="15" y="225">intake manifold</text>
+  </g>
+  <g transform="translate(415 84)">
+    <rect class="step" width="172" height="250" rx="16"/><rect class="active third" width="172" height="250" rx="16"/>
+    <text class="phase" x="15" y="34">3. Boost control</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#cfe8ff"/>
+    <g class="icon"><circle cx="86" cy="92" r="29"/><circle cx="86" cy="92" r="6" fill="#1674ae"/><path d="M86 86C86 74 96 72 102 74 M92 92C104 92 106 102 104 108 M86 98C86 110 76 112 70 110 M80 92C68 92 66 82 68 76"/></g>
+    <text class="key" x="15" y="170">40 → 67</text>
+    <text class="body" x="15" y="202">% vane position of</text>
+    <text class="body" x="15" y="225">the turbocharger</text>
+  </g>
+  <g transform="translate(606 84)">
+    <rect class="step" width="172" height="250" rx="16"/><rect class="active fourth" width="172" height="250" rx="16"/>
+    <text class="phase" x="15" y="34">4. Air sensor</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#d9f2d9"/>
+    <g class="icon"><rect x="62" y="68" width="48" height="36" rx="6" fill="#fff"/><path d="M72 104V120 M86 104V120 M100 104V120 M72 92C78 74 84 98 90 84S98 80 102 80"/></g>
+    <text class="key" x="15" y="170">1200 → 1700</text>
+    <text class="body" x="15" y="202">raw counts, that is</text>
+    <text class="body" x="15" y="225">150 → 200 kPa</text>
+  </g>
+  <g transform="translate(797 84)">
+    <rect class="step" width="172" height="250" rx="16"/><rect class="active fifth" width="172" height="250" rx="16"/>
+    <text class="phase" x="15" y="34">5. Air model</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#cfe8ff"/>
+    <g class="icon"><path d="M56 64V122 M116 64V122"/><path d="M58 100H114V112H58Z" fill="#8bbbe7"/><path d="M86 112V124"/></g>
+    <g fill="#00796b"><circle cx="70" cy="74" r="4"/><circle cx="86" cy="82" r="4"/><circle cx="102" cy="72" r="4"/><circle cx="74" cy="90" r="4"/><circle cx="100" cy="90" r="4"/></g>
+    <text class="key" x="15" y="170">882 → 1176</text>
+    <text class="body" x="15" y="202">mg of air for one</text>
+    <text class="body" x="15" y="225">cylinder filling</text>
+  </g>
+
+  <path class="link" d="M692 340V374H501V342" marker-end="url(#tip)"/>
+  <text class="body" x="596" y="396" text-anchor="middle">measured pressure goes back</text>
+  <text x="500" y="446" class="body" text-anchor="middle">The demand changes at once. The pressure needs time, because the turbocharger must speed up and fill the pipes.</text>
+</svg>

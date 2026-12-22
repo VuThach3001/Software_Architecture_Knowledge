@@ -1,0 +1,76 @@
+note = "ecu-asw-air-system-n-04-air-sensors"
+
+[[item]]
+id = "ecu-asw-air-system-q-0023"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which job belongs to the virtual device (VD)?"
+options = ["Reading the pin of the microcontroller", "Converting a voltage to a pressure", "Choosing a substitute for a bad value", "Sending the sensor message over SENT"]
+answer = 2
+explanation = "The VD knows the signal: it checks, substitutes, filters and reports the quality. The DD knows the device."
+
+[[item]]
+id = "ecu-asw-air-system-q-0024"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does `NeoCACDsP_DD` do?"
+options = ["It converts values of the standard sensor to fixed point", "It reads the raw pressure from the analog converter", "It compares the charge pressure with other sensors", "It calculates the set point of the charge air pressure"]
+answer = 0
+explanation = "The generated standard sensor handles the raw value. This component adapts its result for older functions."
+
+[[item]]
+id = "ecu-asw-air-system-q-0025"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented curve: p = 30 kPa + 0.1 kPa × N. The sensor sends N = 1450. Which pressure does the DD calculate?"
+answer = 175
+answer_unit = "kPa"
+abs_tolerance = 0.1
+explanation = "30 + 0.1 × 1450 = 175 kPa."
+
+[[item]]
+id = "ecu-asw-air-system-q-0026"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A filter uses new = old + (5 ÷ 20) × (input − old). The old output is 160 kPa and the input is 172 kPa. What is the new output?"
+answer = 163
+answer_unit = "kPa"
+abs_tolerance = 0.1
+explanation = "160 + 0.25 × 12 = 163 kPa."
+
+[[item]]
+id = "ecu-asw-air-system-q-0027"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Compare the two ways to build a sensor component in the reference package."
+model_answer = "A component can be written for one sensor, like the air mass sensor, which has its own hardware interface, DD and VD. This fits a special sensor with engine-synchronous evaluation. For ordinary sensors the package uses templates of a standard sensor in the device library. The configuration gives the sensor name and a feature list, and a generator creates the components. All of them call one common library, so the algorithm is written and tested once."
+rubric = ["Describe the component written for one sensor", "Name the air mass sensor or its special needs", "Describe templates plus name and feature list", "Give the benefit of one common library"]
+
+[[item]]
+id = "ecu-asw-air-system-q-0028"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a signal quality, and why does it travel with the value?"
+back = "A status such as \"measured\", \"model\" or \"invalid\". The reader can decide how far it trusts the value."
+
+[[item]]
+id = "ecu-asw-air-system-q-0029"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a PT1 filter give, and what does it cost?"
+back = "It smooths noise. It costs a delay, so the output lags behind a changing input."
+
+[[item]]
+id = "ecu-asw-air-system-q-0030"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where are the components for the air temperatures?"
+back = "In `NeoTDev`, the package for temperature devices, and not in `NeoAirSnsr`."
