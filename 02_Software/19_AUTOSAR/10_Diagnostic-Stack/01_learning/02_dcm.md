@@ -156,7 +156,7 @@ general reject, NRC `10`. The time is 0.015 + 15 · 4.84 = **72.6 s**. The teste
 forever.
 
 Now a check instead of a calculation. A tester in the default session sends `2E`,
-WriteDataByIdentifier. The entry has session mask `6`, binary `110`. The active session gives `001`.
+WriteDataByIdentifier. We assume an entry with session mask `6`, binary `110`. The active session gives `001`.
 The AND is zero, and the ECU answers `7F 2E 7F`. The first `7F` marks a negative response. The last one
 is the NRC.
 
