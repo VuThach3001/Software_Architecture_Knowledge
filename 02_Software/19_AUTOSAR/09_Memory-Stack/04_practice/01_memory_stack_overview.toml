@@ -56,7 +56,7 @@ back = "EEPROM Abstraction (Ea) and the EEPROM driver."
 
 [[item]]
 id = "ar-memory-stack-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "In the reference package, NvM_ReadAll has just read shutdown block 11 successfully. Where is the saved shutdown time now?"

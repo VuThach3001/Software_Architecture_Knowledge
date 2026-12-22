@@ -56,7 +56,7 @@ back = "No. Requests can wait for arbitration while the active job occupies the 
 
 [[item]]
 id = "ar-memory-stack-q-0032"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "In the reference package, what is true when NvM_WriteAll returns to the shutdown hook?"
