@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">The way of one CRC routine into flash</title>
+  <desc id="description">Four steps for CRC-32. Configure: the method is CRC_32_TABLE. Generate: the template writes a lookup loop and a table of 1024 bytes. Compile: function and table get one section each, and both ask for flash block ASW0. Link: the relocation list places the function in ASW2 and leaves the table in ASW0. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 23px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 16px }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .code { fill: #c2a9fa; stroke: #223f56; stroke-width: 1.5 }
+    .table { fill: #ffe4b3; stroke: #223f56; stroke-width: 1.5 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">The way of one CRC routine into flash</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">CRC-32</text>
+
+  <path d="M32 85H472 M500 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="142" height="26" fill="#f3f7fa"/>
+  <rect x="498" y="70" width="142" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">WHAT EXISTS</text>
+  <text class="small" x="500" y="90">WHERE IT IS</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Configure</text>
+    <rect x="11" y="54" width="184" height="83" rx="12" fill="#e0e0e0"/>
+    <text class="mono" x="103" y="88" text-anchor="middle">CRC-32: on</text>
+    <text class="mono" x="103" y="116" text-anchor="middle">CRC_32_TABLE</text>
+    <text class="key" x="17" y="177">Two settings</text>
+    <text class="body" x="17" y="210">A switch and</text>
+    <text class="body" x="17" y="233">a method.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Generate</text>
+    <rect class="code" x="11" y="56" width="184" height="36" rx="8"/>
+    <rect class="table" x="11" y="100" width="184" height="36" rx="8"/>
+    <text class="mono" x="103" y="80" text-anchor="middle">lookup loop</text>
+    <text class="mono" x="103" y="124" text-anchor="middle">256 × 4 bytes</text>
+    <text class="key" x="17" y="177">Two C files</text>
+    <text class="body" x="17" y="210">Crc.c for the loop,</text>
+    <text class="body" x="17" y="233">Crc_Cfg.c for data.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Compile</text>
+    <rect class="code" x="11" y="56" width="184" height="36" rx="8"/>
+    <rect class="table" x="11" y="100" width="184" height="36" rx="8"/>
+    <text class="mono" x="103" y="80" text-anchor="middle">code → ASW0</text>
+    <text class="mono" x="103" y="124" text-anchor="middle">table → ASW0</text>
+    <text class="key" x="17" y="177">Own sections</text>
+    <text class="body" x="17" y="210">Both ask for the</text>
+    <text class="body" x="17" y="233">same flash block.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Link</text>
+    <rect class="code" x="13" y="56" width="188" height="36" rx="8" style="stroke:#00796b;stroke-width:3"/>
+    <rect class="table" x="13" y="100" width="188" height="36" rx="8"/>
+    <text class="mono" x="107" y="80" text-anchor="middle">code → ASW2</text>
+    <text class="mono" x="107" y="124" text-anchor="middle">table → ASW0</text>
+    <text class="key" x="17" y="177">Code moves</text>
+    <text class="body" x="17" y="210">The relocation list</text>
+    <text class="body" x="17" y="233">has the last word.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The headers show step 3. Only the map file shows step 4.</text>
+</svg>

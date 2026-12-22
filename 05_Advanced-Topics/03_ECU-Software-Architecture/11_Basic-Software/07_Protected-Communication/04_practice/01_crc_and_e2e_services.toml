@@ -1,0 +1,63 @@
+note = "ecu-bsw-protected-communication-n-01-crc-and-e2e-services"
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "No code in the image calls the CRC-64 routine, but the map file shows it. Which explanation fits this package?"
+options = ["The relocation list forces every named function into the image", "The validator requires all routines with the table method", "It shares an object file with a routine that is used", "The E2E library calls it through a function pointer"]
+answer = 2
+explanation = "The linker takes whole object files from the archive. All six routines are in crc.o, so one used routine brings the others along."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A project switches on only CRC-8, CRC-16 and CRC-32, all with the table method. How many bytes do the three tables take?"
+answer = 1792
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "Each table has 256 entries of the CRC width: 256 × 1 + 256 × 2 + 256 × 4 = 256 + 512 + 1,024 = 1,792 bytes."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0003"
+status = "draft"
+part = 2
+type = "written"
+prompt = "You want to know in which flash block a CRC routine ends up. Explain why neither Crc.c nor Crc_MemMap.h gives the final answer, and where you find it."
+model_answer = "Crc.c only opens and closes a memory section around the code. Crc_MemMap.h and a shared header translate this into a requested section, here flash block ASW0 for all routines and tables. The relocation list is a second input of the linker. A layout tool writes it before the build. It names single functions and tables and can assign them to another block. The final place is therefore only visible in the map file."
+rubric = ["Crc_MemMap.h only requests a section", "The relocation list can move single functions or tables", "A layout tool writes the list before the build", "The map file shows the final place"]
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0004"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which two parameters decide about each CRC routine, and which methods can you choose?"
+back = "An on/off switch and a method. The methods are table (default), runtime and hardware."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the generated Crc.c contain no #if for the calculation method?"
+back = "The template writes only the body of the chosen method. The other bodies never reach the C file."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "A values file contains a value under a variation point. What must you check before you believe the value?"
+back = "The condition on the system constant. If it is false, the value does not count and the default of the parameter can appear in the generated code."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0007"
+status = "draft"
+part = 4
+type = "card"
+prompt = "Which GCC and linker options remove unused functions even when they share an object file?"
+back = "-ffunction-sections puts each function into its own section, and --gc-sections removes sections that nothing refers to."
