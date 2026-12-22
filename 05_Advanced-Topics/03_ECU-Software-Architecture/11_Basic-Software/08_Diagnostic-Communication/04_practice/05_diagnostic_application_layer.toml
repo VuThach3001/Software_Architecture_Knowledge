@@ -1,0 +1,76 @@
+note = "ecu-bsw-diagnostic-communication-n-05-diagnostic-application-layer"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0031"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An identifier is at position 1,250 of the long list, counted from zero. How many handler calls does the read need?"
+answer = 22
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "The slice number is floor(1250 / 300) + 1 = 5. The number of calls is 4 * 5 + 2 = 22."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0032"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "Why does every identifier from the long list cause an NRC 78 in the default session?"
+options = ["The list is stored in slow flash memory", "The tester uses the wrong session", "The signal conversion needs too much time", "The read needs at least six handler calls"]
+answer = 3
+explanation = "Even in the first slice, the read needs 4 * 1 + 2 = 6 calls. NRC 78 leaves in call 4."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0033"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A signal has raw value 2,000, factor 655, norm 15 and offset 0. Which external value does the integer formula give?"
+answer = 39
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "2,000 * 655 = 1,310,000. Shifted right by 15 places this is 39.98, cut to 39."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0034"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Why does the code search the long list in slices of 300 entries?"
+model_answer = "The handler runs in a 5 ms task together with other functions. A complete search of 2,000 entries in one call would make this task longer. With slices, each call has a limited run time. The price is more calls and an NRC 78."
+rubric = ["The handler runs in the 5 ms task", "A slice limits the run time of one call", "The complete read takes more main calls"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0035"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The ECUC fragments contain 187 DID containers, the generated table has 149 rows. What explains the difference?"
+options = ["Variation points leave out containers", "The generator has a limit of 149 rows", "The other DIDs are write-only", "The other DIDs belong to the tester"]
+answer = 0
+explanation = "The generator evaluates the conditions and leaves out what this product does not need."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Name the three large lists in NeoDiaBas."
+back = "Signals to read, actuator values to replace for a short time, and adjustment values to change."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0037"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a virtual signal?"
+back = "A signal without a variable of its own. A function calculates its value on request."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0038"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which questions does the generic code ask before a value from the range is ready?"
+back = "Is the DID supported? How long is it (asked twice)? What is the value? Each question searches the list again."

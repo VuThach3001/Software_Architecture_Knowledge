@@ -1,0 +1,65 @@
+note = "ecu-bsw-diagnostic-communication-n-07-diagnostic-data-description"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0047"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why are the DIDs of a range missing in the file for the tester data?"
+options = ["The model has only limits, not single numbers", "The file has a limit of 149 entries", "Ranges are not allowed by AUTOSAR", "Ranges can only be written, not read"]
+answer = 0
+explanation = "The numbers behind a range are decided by lists in the ECU. The configuration model does not contain them."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0048"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A response contains the 16-bit value 0BB8 (hexadecimal). The factor is 0.02 V. Which voltage does the tester show?"
+answer = 60
+answer_unit = "V"
+abs_tolerance = 0.01
+explanation = "0BB8 is 3,000 in decimal, and 3,000 * 0.02 V = 60 V."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0049"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The table for the calibration tool has 1,190 entries, the file for the tester data only 149 DIDs. Both come from the same model. Explain."
+model_answer = "The two templates treat DID ranges differently. The template for the tester data only goes through the single DIDs. The other template also writes one entry for each number of a range. This gives 1,041 more entries. It leaves out the catch-all range."
+rubric = ["The model is the same, the templates differ", "The tester data contain only single DIDs", "The calibration table unfolds ranges", "The catch-all range is left out"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0050"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which information must be added by hand to the description of a single DID?"
+options = ["Its number", "Its data length", "Its read function", "Its unit and scaling"]
+answer = 3
+explanation = "The generated file has the number, the length in bits and the function names, but no units or scaling."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0051"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is ODX?"
+back = "Open Diagnostic Data Exchange, ISO 22901. An XML format that tells a tester how to interpret diagnostic data."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0052"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why should code and description be generated from one model?"
+back = "Then a change reaches both with the next build, and they cannot drift apart."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0053"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What is the AUTOSAR Diagnostic Extract used for?"
+back = "A vehicle manufacturer describes DIDs, routines and faults in it. A supplier imports it to configure Dcm and the fault memory."

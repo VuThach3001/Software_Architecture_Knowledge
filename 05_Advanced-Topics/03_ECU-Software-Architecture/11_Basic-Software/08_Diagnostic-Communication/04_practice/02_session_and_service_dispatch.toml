@@ -1,0 +1,76 @@
+note = "ecu-bsw-diagnostic-communication-n-02-session-and-service-dispatch"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0008"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "P2 is loaded with 3 counts, and the first main call does not count. In which main call does the first NRC 78 leave?"
+options = ["In call 2", "In call 3", "In call 4", "In call 5"]
+answer = 2
+explanation = "Calls 2, 3 and 4 each take one count away. The timer is zero in call 4."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A handler needs 5 calls. The main function runs every 5 ms, and call 1 comes 0 to 5 ms after the request is complete. After how many milliseconds does call 5 start at the latest?"
+answer = 25
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Call n starts between (n - 1) * 5 ms and n * 5 ms. For n = 5 this is 20 to 25 ms."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0010"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "After the confirmation of an NRC 78, P2* is 4,850 ms with an adjustment of 10 ms. How many counts of 5 ms does the code load?"
+answer = 968
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "(4,850 - 10) / 5 = 968."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0011"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Why can a fast read be answered in the same main call that starts it?"
+model_answer = "Dcm_MainFunction calls DSL, DSD and DSP one after the other. DSL accepts the request, DSD checks it and calls the handler directly. If the handler returns E_OK, DSD builds the response and hands it to the PDU Router at once. No step waits for another task."
+rubric = ["DSL and DSD run one after the other in one main call", "DSD calls the handler directly", "The response is sent right after the handler returns E_OK"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0012"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "When does a new diagnostic session become active after a normal positive response?"
+options = ["When the request is complete", "When the handler is called", "When P2 is over", "When the response is confirmed"]
+answer = 3
+explanation = "Dcm_TpTxConfirmation activates the session. The tester then already has the answer."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does Dcm_TpRxIndication do with a complete request?"
+back = "It marks the request as received and loads the P2 timer. The checks and the service wait for the main function."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Two protocol rows have priorities 1 and 10. Which one may interrupt the other?"
+back = "The row with priority 1. A lower number means a higher priority."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0015"
+status = "draft"
+part = 3
+type = "card"
+prompt = "With 3 counts for P2, from how many handler calls on does a request always cause NRC 78?"
+back = "From four calls on, because DSL sends the message in main call 4 before the handler runs again."

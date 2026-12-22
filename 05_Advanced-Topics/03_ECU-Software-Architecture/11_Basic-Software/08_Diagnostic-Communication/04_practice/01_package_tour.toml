@@ -1,0 +1,65 @@
+note = "ecu-bsw-diagnostic-communication-n-01-package-tour"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the reference package, which package holds most of the C functions that read single data elements?"
+options = ["NeoComDia", "NeoDiaApl", "NeoComEOL", "NeoComPtc"]
+answer = 1
+explanation = "125 of the 162 rows in the data table point to C functions in NeoDiaApl. NeoComDia holds the generic protocol code."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The data table has 162 rows, and 64 of them point to functions in the gateway file. What share is this?"
+answer = 40
+answer_unit = "%"
+abs_tolerance = 1
+explanation = "64 / 162 = 0.395, so about 40 %."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0003"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain why NeoComDia contains much more code than the build runs."
+model_answer = "Besides the Dcm core and the UDS services, the package holds an OBD implementation whose switches are off, because the OBD code of another package is used. It also holds generators, documentation tools and older layers. These help to build the software but do not run in the ECU."
+rubric = ["The OBD folders in Dcm are switched off", "Generators and documentation tools are part of the package", "Files on disk are not the same as active code"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0004"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "All 77 callout files with a matching template differ from it. What does this tell you when you analyse an unexpected response?"
+options = ["The generator has failed and must run again", "The callouts are never called by the core", "The callouts may hold product logic, so read them", "The templates are the code that really runs"]
+answer = 2
+explanation = "A filled callout can change the standard behaviour. The file with the callout for the start of a protocol even holds an additional state machine."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a callout?"
+back = "A function that a module calls but does not implement. The product must supply it."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the job of neo_DiagAdapt in NeoComPtc?"
+back = "It is the adapter between Dcm and the OBD functions in NeoDiaBas."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which generated file connects data identifiers with their read functions?"
+back = "Dcm_Lcfg_DspUds.c in _neoout."

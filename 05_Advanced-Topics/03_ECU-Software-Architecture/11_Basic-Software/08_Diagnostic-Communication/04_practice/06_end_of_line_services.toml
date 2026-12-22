@@ -1,0 +1,76 @@
+note = "ecu-bsw-diagnostic-communication-n-06-end-of-line-services"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0039"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The tester gets a positive answer to a start request. What does it know now?"
+options = ["The test has passed", "The test has been accepted", "The test has reached its end", "The test has met its conditions"]
+answer = 1
+explanation = "The start function only sets a demand. The test runs later in the 100 ms task."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0040"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A test is in state run for 30 s. The sequence runs every 100 ms. How often is the test function called in this state?"
+answer = 300
+answer_unit = "calls"
+abs_tolerance = 1
+explanation = "30 s / 0.1 s = 300."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0041"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Compare the two ways to do long work: answering with NRC 78 and accepting the request at once."
+model_answer = "With NRC 78 the request stays open. The tester waits and cannot send another request on this connection. If the ECU accepts at once, the work continues in another task. The tester can read data in the meantime, but it must ask for the result itself."
+rubric = ["NRC 78 keeps the request open", "Accepting at once moves the work to another task", "The tester must ask for the result", "Other requests are possible while the test runs"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0042"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "How does the test sequence find the function of a test?"
+options = ["With a search in the DID table", "With a call back into Dcm", "In a generated test table", "In the request of the tester"]
+answer = 2
+explanation = "A generator writes the table. Each row connects a routine number with a function pointer."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0043"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A test finishes 17 s after its start. The tester asks for the result every 5 s, first at 5 s. After how many seconds does it see the end of the test?"
+answer = 20
+answer_unit = "s"
+abs_tolerance = 0
+explanation = "At 5, 10 and 15 s the test is still running. The request at 20 s is the first one after the end."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0044"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which two tasks share an end-of-line test?"
+back = "The 5 ms task of Dcm on core 5 accepts the request. The 100 ms task on core 0 runs the test."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0045"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does a standard test do besides asking for an engine speed?"
+back = "It waits until the on-board monitoring has finished its check and reports this result."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0046"
+status = "draft"
+part = 2
+type = "card"
+prompt = "In which states does the sequence call a test function during one test?"
+back = "Once in state init, then every 100 ms in state run, and at the end once in state exit."
