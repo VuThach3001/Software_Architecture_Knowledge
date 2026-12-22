@@ -1,0 +1,76 @@
+note = "ecu-bsw-other-buses-n-03-flexray-os-synchronisation"
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "How is the OS counter kept in step with the FlexRay global time in this build?"
+options = ["The OS uses the FlexRay timer as its counter.", "It is not. Bus work is started by the bus timer.", "neo_FrOsSync corrects the schedule table in 10 ms steps.", "FrSM corrects the counter at each cycle start."]
+answer = 1
+explanation = "The strategy of neo_FrOsSync is off and all OS schedule tables have the strategy none."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0017"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The FlexRay timer interrupts stop. What happens to the three FlexRay tasks after the time-out?"
+options = ["They stop until the bus is synchronous again.", "They run, and the job list is executed as usual.", "They run at the cycle rate, without the job list.", "They are replaced by one task on core 1."]
+answer = 2
+explanation = "After 6 ms a 1 ms process on core 1 activates all three tasks, and then again every 5 ms. The mark in the queue shows that the bus did not start them, so they skip the job list."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0018"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The OS clock and the bus clock differ by 50 ppm. After how many seconds has a 5 ms task moved through its whole period against the bus?"
+answer = 100
+answer_unit = "s"
+abs_tolerance = 0
+explanation = "50 ppm is 0.05 ms per second. 5 / 0.05 = 100 s."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0019"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A pattern has 4,000 macroticks. The bus time at the next sync task will be 3,900 and the wanted time is 100. How many macroticks long is the shorter way?"
+answer = 200
+answer_unit = "macroticks"
+abs_tolerance = 0
+explanation = "The plain difference is 3,800. The other way round is 4,000 − 3,800 = 200."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0020"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A test engineer reports that a value sent over FlexRay is sometimes fresh and sometimes almost one task period old, although nothing changed in the software. Explain this for the reference package."
+model_answer = "The tasks from 1 ms to 1 s run on OS time and the bus tasks run on bus time. Both clocks have slightly different speeds and nothing synchronises them in this build. So the tasks move slowly against the bus cycle, and the age of a value changes between zero and one period. This is not an error, and a short test does not show the full range."
+rubric = ["Two independent clocks", "No synchronisation in this build", "The position moves slowly", "The age varies between zero and one period", "A short test shows only a part"]
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between implicit and explicit synchronisation of an OS schedule table?"
+back = "Implicit: the global time itself is the counter of the table. Explicit: the table has its own counter, and the OS corrects it with the reported global time."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0022"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does a FlexRay task know who started it?"
+back = "The starter writes a mark into a small queue next to each activation. The task reads it at its beginning."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0023"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Name three pieces of evidence that neo_FrOsSync is not active in this build."
+back = "The strategy in the generated header is off, the linker map has no symbol of it, and no generated task calls its main function."

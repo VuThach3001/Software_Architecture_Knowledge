@@ -1,0 +1,65 @@
+note = "ecu-bsw-other-buses-n-01-lin-stack"
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the reference package, a diagnostic request was sent on LIN. What makes the slave-response table start?"
+options = ["LinTp reports a new mode and a BswM rule requests it.", "The slave asks for it with a wake-up signal on the bus.", "The diagnostic software requests it after a fixed wait.", "The request table names it as its following table."]
+answer = 2
+explanation = "A 5 ms process of the diagnostic software counts 20 calls and then asks LinSM. LinTp does call BswM, but BswM has no LinTp request channel."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A one-time table ends and no new table was requested. What does LinIf do in this package?"
+options = ["It continues the normal table where it was interrupted.", "It starts the normal table again from its first entry.", "It repeats the one-time table until a request arrives.", "It changes to the empty table and the bus is silent."]
+answer = 0
+explanation = "LinIf remembered the continuous table and its position. The normal table is configured to continue at that position."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The normal table has entries of 20, 20 and 30 ms and starts at 0 ms. A request for a one-time table is stored at 45 ms. When does the one-time table start? Enter milliseconds."
+answer = 70
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "At 45 ms entry 3 is running. It began at 40 ms and lasts 30 ms. A continuous table is left only when the running entry is over."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A LIN signal never arrives although its frame is in the LinIf configuration. Which checks do you make before you look at the driver, and why?"
+model_answer = "First check whether the frame stands in the running schedule table. A frame without a table entry never gets a header. Then check whether the normal table is running at all, because the empty table keeps the bus silent. Then check whether a one-time table for diagnostics is in the way."
+rubric = ["Check that the frame is in a schedule table", "Explain that without an entry no header is sent", "Check that the normal table is running and not the empty one", "Check for a one-time diagnostic table"]
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Who calls LinSM_ScheduleRequest in the reference package?"
+back = "BswM for the normal table, and the diagnostic software for the master-request and the slave-response table."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does LinIf learn that a LIN frame is finished in this package?"
+back = "It asks the driver for the status in its 10 ms main function. The OS interrupt list has no entry for LIN frames."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between RUN_CONTINUOUS and RUN_ONCE?"
+back = "A RUN_CONTINUOUS table repeats. A RUN_ONCE table runs from first to last entry and then hands back."
