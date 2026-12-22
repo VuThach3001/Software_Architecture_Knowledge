@@ -97,7 +97,7 @@ flowchart TB
   P["43 ports described in ARXML"] -.-|"same module"| S
   N["No connector uses the ports"] -.- P
   S -->|"function pointer"| M["Result buffer module<br/>in Mcal"]
-  S -->|"function pointer"| X["Empty device<br/>for 7 signals not fitted"]
+  S -->|"function pointer"| X["Empty device<br/>for signals not fitted"]
   classDef app fill:#cfe8ff,color:#152f43
   classDef ecu fill:#d9f2d9,color:#193c2c
   classDef mcal fill:#ffd6d6,color:#512321
@@ -118,7 +118,6 @@ the advice in 7.10.2.1.
 However, no connector in any ARXML file of the package refers to these twelve components. An RTE generator only
 considers connected ports (7.4.2), and the generated RTE indeed contains no call to these services. Software calls them directly in C.
 A search finds the analog read call in 64 C files: 46 generated files and 18 files in seven packages.
-Three more files, in `NeoIoExtDev`, contain the call too, but no device is configured for them.
 
 | Topic | R19-11 | Reference package |
 |---|---|---|
@@ -130,8 +129,8 @@ Three more files, in `NeoIoExtDev`, contain the call too, but no device is confi
 ##### Two details of the analog service
 
 - The service finds the driver through a table with three entries. Two are variants of the microcontroller
-  ADC. The third is an empty device for signals that are not fitted: it always answers 0 V and "OK". The table
-  could also hold an external chip, but none is configured for analog signals.
+  ADC. The third is an empty device for signals that are not fitted.
+  The table could also hold an external chip.
 - All 64 files read through a small compatibility layer, `neo_IoSigIfAdapt`. It returns
   only the value. The reader should therefore judge the value itself, for example with the range check in part 3.
 
@@ -157,11 +156,11 @@ $$16388 \cdot 25000 / 32768 = 12503 \text{ digits} = 2.5006\ \text{V at the pin}
 
 $$2.5006\ \text{V} \cdot 5.6 = 14.00\ \text{V} = 700 \text{ digits of } 20\ \text{mV}$$
 
-5. **Range check.** The same function checks if the pin voltage is below 0.4 V or above 4.6 V. If so, it
+5. **Range check.** The same function checks if the pin voltage is inside its valid range. We assume 0.5 V to 4.5 V. If it is outside, it
    marks the signal quality as invalid at once and sends the fault to a debouncing step. 2.5 V is fine.
 6. **Application, in `NeoDSMApl`.** A 100 ms task on core 0 reads the global message. It checks
-   if the voltage is too low or too high for a reliable fault detection. The low limit is 9.02 V, with
-   a return at 9.26 V. The high limit is 18.5 V, with a return at 18.0 V. At 14.00 V nothing happens.
+   if the voltage is too low or too high for a reliable fault detection. We assume a low limit of 10 V, with
+   a return at 10.5 V, and a high limit of 17 V, with a return at 16.5 V. At 14.00 V nothing happens.
 
 ##### How old is the value?
 
@@ -172,8 +171,8 @@ the application task:
 $$6 + 10 + 100 = 116\ \text{ms}$$
 
 This is an upper bound for the tasks. The ADC trigger period and the run times come on top. The largest
-part comes from the reader, so an age attribute for the IO layer alone would not show it. All limits and
-filter settings above are initial values in the software. A calibration can change them.
+part comes from the reader, so an age attribute for the IO layer alone would not show it. The voltage
+limits above are invented. Real limits and filter settings are calibration data and can change.
 
 #### 4. Elsewhere
 

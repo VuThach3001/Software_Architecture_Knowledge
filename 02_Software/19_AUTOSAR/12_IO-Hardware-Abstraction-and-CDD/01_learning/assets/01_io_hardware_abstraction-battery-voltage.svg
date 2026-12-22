@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">The battery voltage on its way to the application</title>
-  <desc id="description">Four steps from left to right. The ADC hardware delivers the raw value 2048. The signal service turns it into 2.5006 volts at the pin. The device driver filters ten samples and calculates a battery voltage of 14.00 volts. The application compares it with the limits 9.02 and 18.5 volts and finds it normal. Below each step stands where it runs: hardware, 1 ms task on core 1, 10 ms task on core 2, 100 ms task on core 0. The four highlights repeat in order.</desc>
+  <desc id="description">Four steps from left to right. The ADC hardware delivers the raw value 2048. The signal service turns it into 2.5006 volts at the pin. The device driver filters ten samples and calculates a battery voltage of 14.00 volts. The application compares it with the invented limits 10 and 17 volts and finds it normal. Below each step stands where it runs: hardware, 1 ms task on core 1, 10 ms task on core 2, 100 ms task on core 0. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
@@ -89,8 +89,8 @@
       <path d="M37 98C60 92 76 104 100 98S146 92 179 97"/>
     </g>
     <text class="key" x="17" y="177">Normal</text>
-    <text class="body" x="17" y="210">Between 9.02 V</text>
-    <text class="body" x="17" y="233">and 18.5 V</text>
+    <text class="body" x="17" y="210">Between 10 V</text>
+    <text class="body" x="17" y="233">and 17 V</text>
   </g>
 
   <path d="M140 384H860" stroke="#a9becd" stroke-width="3"/>
