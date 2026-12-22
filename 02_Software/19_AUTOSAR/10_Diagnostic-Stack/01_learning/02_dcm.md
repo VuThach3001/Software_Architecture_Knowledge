@@ -101,7 +101,7 @@ gives these facts:
 | Item | Value | File in `_neoout` |
 |---|---|---|
 | Period of the main function | 5 ms | `Dcm_Cfg_DslDsd.h` |
-| Protocol rows | 4: UDS on CAN, UDS on FlexRay and two for OBD | `Dcm_Lcfg_Dsl.c` |
+| Protocol rows | 4: UDS on CAN, UDS on FlexRay and two supplier-specific ones, of which one uses the OBD client of Dem | `Dcm_Lcfg_Dsl.c` |
 | Service tables | 3, with 20, 20 and 9 services | `Dcm_Lcfg_Dsd.c` |
 | Sessions | 3: default, programming, extended | `Dcm_Lcfg_DspUds.c` |
 | P2 and P2\* in the default session | 25 ms and 4.85 s | `Dcm_Lcfg_DspUds.c` |
