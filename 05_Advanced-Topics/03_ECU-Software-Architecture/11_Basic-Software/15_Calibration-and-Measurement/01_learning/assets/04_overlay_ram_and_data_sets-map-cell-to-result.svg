@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One map cell on its way through the overlay</title>
+  <desc id="description">All numbers are invented. A map cell at flash address 0x9004_2A50 holds 220 newton metres. The 4,096-byte flash block around it is copied to overlay RAM at 0x7000_7000. The cell in RAM is changed to 240 newton metres. The application still reads the flash address, the hardware answers from RAM, and the interpolated torque limit rises from 195 to 200 newton metres. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 17px }
+    .cell { fill: #fff; stroke: #223f56; stroke-width: 2 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One map cell through the overlay</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED NUMBERS</text>
+
+  <path d="M32 85H734 M766 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="146" height="26" fill="#f3f7fa"/>
+  <rect x="764" y="70" width="136" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">CHANGE DATA</text>
+  <text class="small" x="766" y="90">SAME CODE</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Cell in flash</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#d9f2d9"/>
+    <rect class="cell" x="37" y="74" width="140" height="43"/>
+    <rect x="101" y="76" width="22" height="39" fill="#7fbf8e"/>
+    <text class="key" x="17" y="177">220 Nm</text>
+    <text class="mono" x="17" y="207">0x9004_2A50</text>
+    <text class="body" x="17" y="235">Result: 195 Nm</text>
+  </g>
+
+  <g transform="translate(276 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active second" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Copy the block</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#ffd6d6"/>
+    <rect class="cell" x="33" y="74" width="50" height="43"/>
+    <rect class="cell" x="131" y="74" width="50" height="43"/>
+    <path class="icon" d="M91 95H122 M114 87L122 95L114 103"/>
+    <text class="key" x="17" y="177">4,096 bytes</text>
+    <text class="mono" x="17" y="207">to 0x7000_7000</text>
+    <text class="body" x="17" y="235">Content still equal.</text>
+  </g>
+
+  <g transform="translate(520 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active third" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Write the cell</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#fff3b0"/>
+    <rect class="cell" x="37" y="74" width="140" height="43"/>
+    <rect x="101" y="76" width="22" height="39" fill="#00796b"/>
+    <text class="key" x="17" y="177">240 Nm</text>
+    <text class="mono" x="17" y="207">0x7000_7A50</text>
+    <text class="body" x="17" y="235">Two bytes in RAM.</text>
+  </g>
+
+  <g transform="translate(766 112)">
+    <rect class="step" width="202" height="256" rx="16"/>
+    <rect class="active fourth" width="202" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Read as before</text>
+    <rect x="17" y="54" width="168" height="83" rx="12" fill="#cfe8ff"/>
+    <path class="icon" d="M37 119V71 M37 119H165"/>
+    <path class="icon" d="M43 107L83 95L123 89L159 97" stroke="#8aa3b5" style="stroke:#8aa3b5"/>
+    <path class="icon" d="M43 107L83 95L123 74L159 97" style="stroke:#00796b"/>
+    <text class="key" x="17" y="177">200 Nm</text>
+    <text class="mono" x="17" y="207">0x9004_2A50</text>
+    <text class="body" x="17" y="235">RAM gives the answer.</text>
+  </g>
+
+  <path d="M139 398H867" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="139" cy="398" r="6"/><circle cx="383" cy="398" r="6"/>
+    <circle cx="627" cy="398" r="6"/><circle cx="867" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="139" cy="398" r="9"/>
+  <circle class="dot second" cx="383" cy="398" r="9"/>
+  <circle class="dot third" cx="627" cy="398" r="9"/>
+  <circle class="dot fourth" cx="867" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The offset 0xA50 is the same in flash and in RAM. The application never sees the RAM address.</text>
+</svg>

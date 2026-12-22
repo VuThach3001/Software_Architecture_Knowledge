@@ -1,0 +1,73 @@
+note = "ecu-bsw-calibration-and-measurement-n-01-calibration-support-package-tour"
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which module prepares the overlay RAM and shares it out?"
+options = ["`neo_Dme`", "`neo_Eec`", "`neo_Distab`", "`neo_CalWup`"]
+answer = 1
+explanation = "`neo_Eec` owns the overlay RAM. `neo_Dme` takes blocks from it."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why does the package contain no XCP module?"
+options = ["XCP is not used for calibration in this package", "The emulation probe replaces every XCP command", "XCP is in `NeoComPtc` and only uses the redirection", "The generator creates the XCP module in `_neoout`"]
+answer = 2
+explanation = "The XCP module lives in the communication package. It is a client of `neo_Dme`."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0003"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "The package has 383 files: 134 C files, 59 headers, 94 Java files, 44 templates and 30 AUTOSAR XML files. How many files are of another type?"
+answer = 22
+answer_unit = "files"
+abs_tolerance = 0.5
+explanation = "134 + 59 + 94 + 44 + 30 = 361, and 383 - 361 = 22."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "What does AUTOSAR define for calibration, and what does it leave to the project?"
+model_answer = """
+The XCP module defines how a tool gets access to measure, stimulate and calibrate. The RTE specification describes
+support for calibration and bypass. The redirection from flash to RAM depends on the hardware, and the bypass itself
+is the work of a complex driver or integration code. This package fills that gap.
+"""
+rubric = [
+  "XCP defines the access for the tool",
+  "Redirection depends on the hardware",
+  "Bypass belongs to a complex driver or integration code",
+]
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Name the four jobs of calibration support."
+back = "Measure, calibrate, bypass, and wake-up without the engine application."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where are the generic code, the project values and the generated files of a calibration module?"
+back = "`NeoCalSup/<module>`, `NeoConf/NeoCalSup/<module>` and `_neoout`."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0007"
+type = "card"
+status = "draft"
+part = 3
+prompt = "What is the border between calibration and bypass?"
+back = "Calibration changes data. Bypass changes behaviour: a prototype replaces the result of a calculation."
