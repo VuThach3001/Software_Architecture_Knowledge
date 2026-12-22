@@ -60,14 +60,14 @@ AUTOSAR counts the acquisition of the crankshaft signal to engine speed and posi
 
 #### 2. In the Reference Package
 
-`NeoTWCor` has three C files. The prefix of its components means **tooth angle adaptation**.
+`NeoTWCor` has two main components. The prefix of its components means **tooth angle adaptation**.
 
 | Component | Job | Task |
 |---|---|---|
 | `NeoTAA_Ctl` | Records tooth times, hands over the correction | `NeoTask_SyncS0`, `NeoTask_SyncS1` |
 | `NeoTAA_Adap` | Calculates the angle error of each tooth | 100 ms |
 
-The first two divide the work by time: the recording must follow the crankshaft, the calculation may be
+The two divide the work by time: the recording must follow the crankshaft, the calculation may be
 slow.
 
 ##### Record fast, calculate slowly
