@@ -104,7 +104,7 @@ result of the single block before you call it an error.
 |---|---|
 | Initialization | Loops over the main functions until NvM is idle. The call is synchronous. A write, invalidate or erase of a single block is rejected with `E_NOT_OK`, unless writing is allowed for this phase. |
 | Normal operation | Returns immediately. The background task does the work. |
-| Shutdown | Loops until NvM and MemIf are both idle. It serves the watchdog in the loop and uses a longer watchdog limit. |
+| Shutdown | Loops until NvM and MemIf are both idle. |
 
 The same call to `NvM_WriteBlock` can therefore be refused, return at once or block for the whole
 flash operation. The phase decides.
