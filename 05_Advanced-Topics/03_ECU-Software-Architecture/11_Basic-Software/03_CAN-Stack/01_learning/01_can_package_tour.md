@@ -1,7 +1,7 @@
 ---
 id: ecu-bsw-can-stack-n-01-can-package-tour
 title: CAN package tour
-kind: package
+kind: concept
 packages: [NeoCanStack, configuration_output, generated_intermediates, NeoConf]
 sources:
   spec:
