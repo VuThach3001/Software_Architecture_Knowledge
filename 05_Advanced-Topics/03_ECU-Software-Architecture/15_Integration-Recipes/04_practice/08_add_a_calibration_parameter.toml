@@ -1,0 +1,65 @@
+note = "ecu-integration-recipes-n-08-add-a-calibration-parameter"
+
+[[item]]
+id = "ecu-integration-recipes-q-0050"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A curve has five support points in its description, but three in the image. Which input explains this?"
+options = ["The deletion list for the A2L file", "The central list of support points", "The header of the component", "The function group in the A2L file"]
+answer = 1
+explanation = "The project sets the number of points in `axispoints.lst`. The data stage writes an information about each change."
+
+[[item]]
+id = "ecu-integration-recipes-q-0051"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is a `const` in the C file not a calibration parameter?"
+options = ["It is stored in the RAM", "It cannot have a unit in C", "The tool has no entry for it", "The compiler rejects it"]
+answer = 2
+explanation = "It works in the software, but without a description there is no A2L entry, so no tool can find or change it."
+
+[[item]]
+id = "ecu-integration-recipes-q-0052"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A curve keeps 30 % at 80 °C and 100 % at 100 °C as neighbouring points. What does the software calculate at 85 °C?"
+answer = 47.5
+answer_unit = "%"
+explanation = "30 + (100 − 30) × 5 / 20 = 47.5 %."
+
+[[item]]
+id = "ecu-integration-recipes-q-0053"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A curve stores the number of points, the axis and the values with 2 bytes each. How many bytes does a curve with 8 points need?"
+answer = 34
+answer_unit = "bytes"
+explanation = "1 + 8 + 8 = 17 elements, 17 × 2 = 34 bytes."
+
+[[item]]
+id = "ecu-integration-recipes-q-0054"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two parts of the data description belong to one parameter?"
+back = "The definition (name, type, conversion, limits, axis) and the instance part with the start value in physical units."
+
+[[item]]
+id = "ecu-integration-recipes-q-0055"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which file shows the start value that the compiler gets?"
+back = "`_merged_dat.c`. It contains the internal integer, so convert it back to the physical value."
+
+[[item]]
+id = "ecu-integration-recipes-q-0056"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why should you check the `FUNCTION` entry in the A2L file too?"
+back = "Calibration engineers search parameters by function. The entry of the component must list the new parameter."

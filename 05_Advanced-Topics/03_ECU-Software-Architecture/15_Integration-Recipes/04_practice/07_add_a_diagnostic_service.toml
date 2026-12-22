@@ -1,0 +1,65 @@
+note = "ecu-integration-recipes-n-07-add-a-diagnostic-service"
+
+[[item]]
+id = "ecu-integration-recipes-q-0043"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The workshop wants to read one more value. What do you normally add?"
+options = ["A new UDS service", "A new diagnostic session", "A new protocol row", "A new data identifier"]
+answer = 3
+explanation = "The service for reading values exists already. Only a new identifier with its data is needed."
+
+[[item]]
+id = "ecu-integration-recipes-q-0044"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You have written a read function for a new DID. Which file shows that the Dcm can call it?"
+options = ["The header of the C file", "The tester database", "The generated Dcm table", "The schedule report"]
+answer = 2
+explanation = "The table is built from the configuration. Its data row contains the pointer to the read function."
+
+[[item]]
+id = "ecu-integration-recipes-q-0045"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A response to `ReadDataByIdentifier` contains one identifier with 4 data bytes. How long is the complete response?"
+answer = 7
+answer_unit = "bytes"
+explanation = "1 byte service + 2 bytes identifier + 4 bytes data = 7 bytes."
+
+[[item]]
+id = "ecu-integration-recipes-q-0046"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The data bytes are `00 00 30 39`, highest byte first, with 0.1 h per bit. How many hours are this?"
+answer = 1234.5
+answer_unit = "h"
+explanation = "3039 hex = 12,345. 12,345 × 0.1 h = 1,234.5 h."
+
+[[item]]
+id = "ecu-integration-recipes-q-0047"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which containers make one readable value?"
+back = "`DcmDspData` (type, size, interface, read function), `DcmDspDid` (identifier and position), and an info container that several DIDs can share."
+
+[[item]]
+id = "ecu-integration-recipes-q-0048"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who is responsible for the byte order if a function writes opaque data into a byte buffer?"
+back = "The function. The Dcm sends a plain row of bytes unchanged."
+
+[[item]]
+id = "ecu-integration-recipes-q-0049"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why must unit and scaling be described separately from the Dcm configuration?"
+back = "The Dcm needs only bits and bytes, and `odxinformation.xml` contains only names and lengths. So people add unit and scaling to the tester database by hand."

@@ -1,0 +1,64 @@
+note = "ecu-integration-recipes-n-05-add-an-nv-block"
+
+[[item]]
+id = "ecu-integration-recipes-q-0029"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A block of a legacy component is missing in the NvM report. What does this mean?"
+options = ["The block has the wrong length", "The EEPROM adapter stores it", "The block has no persistent id", "The linker has removed the block"]
+answer = 1
+explanation = "Way B does not use the NvM. Both ways are visible in the Fee report."
+
+[[item]]
+id = "ecu-integration-recipes-q-0030"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The content of an NvM block becomes incompatible in a new software version. What must change?"
+options = ["The Fee block number", "The write priority", "The name of the RAM variable", "The persistent id"]
+answer = 3
+explanation = "The persistent id is the name of the block in flash. With a new id, old bytes are not read into the new layout."
+
+[[item]]
+id = "ecu-integration-recipes-q-0031"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The Fee writes the data plus 4 bytes, rounded up to a multiple of 16, and a header of 16 bytes into each of two sections. How many bytes does one save of a 20-byte block need?"
+answer = 64
+answer_unit = "bytes"
+explanation = "20 + 4 = 24, rounded up to 32. 32 + 2 × 16 = 64 bytes."
+
+[[item]]
+id = "ecu-integration-recipes-q-0032"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why must the configured length of a block be equal to the size of its RAM variable, and how do you make sure that it stays equal?"
+model_answer = "The NvM copies exactly the configured number of bytes between RAM and flash. With a shorter length the last members are not stored. With a longer length the copy goes past the end of the variable. A compile-time check of sizeof in the C file of the owner stops the build when somebody changes the structure. The Fee report shows the configured length for a comparison."
+rubric = ["The configured length decides how many bytes are copied", "Shorter: last members are not stored", "Longer: the copy goes past the variable", "Compile-time check with `sizeof`"]
+
+[[item]]
+id = "ecu-integration-recipes-q-0033"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Way A and way B: who uses them and where is the block described?"
+back = "A: basic software and AUTOSAR components, an NvM block descriptor in an ECUC values file. B: legacy components, an EEP item in `_eep_confdata.xml`."
+
+[[item]]
+id = "ecu-integration-recipes-q-0034"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Do you have to add a Fee block when you add an NvM block?"
+back = "No. The NvM generator forwards the need to the Fee."
+
+[[item]]
+id = "ecu-integration-recipes-q-0035"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What are the 4 extra bytes in a block of the EEPROM adapter for?"
+back = "They hold a hash of the block description, so the adapter can recognise data from an older software."
