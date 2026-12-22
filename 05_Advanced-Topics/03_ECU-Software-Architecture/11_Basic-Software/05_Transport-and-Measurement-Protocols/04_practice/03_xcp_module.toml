@@ -46,7 +46,7 @@ id = "ecu-bsw-transport-and-measurement-protocols-q-0019"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why can both transport entries request the full 5,500 bytes of DAQ RAM?"
+prompt = "Why can several transport entries request the full 5,500 bytes of DAQ RAM?"
 back = "There is only one protocol instance, so only one entry can be connected at a time."
 
 [[item]]

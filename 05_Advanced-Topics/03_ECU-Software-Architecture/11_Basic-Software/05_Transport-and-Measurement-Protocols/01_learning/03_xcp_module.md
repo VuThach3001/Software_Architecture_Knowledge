@@ -20,7 +20,6 @@ sources:
     - { package: configuration_output, path: "_neoout/FrIf_PBcfg.c" }
     - { package: NeoConf, path: "NeoConf/NeoComPtc/Xcp" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_CalWup_10ms.c" }
 status: draft
 ---
 
@@ -75,22 +74,17 @@ The folder `NeoComPtc/Xcp` follows a clear pattern. There are 46 command files (
 | `XcpOnFr.c`, `XcpOnCan.c`, `XcpOnEth.c`, `XcpOnCdd.c` | one transport part per bus type |
 | Templates and callouts | project code, such as the timestamp source |
 
-All four transport parts are in the folder, but only FlexRay is switched on. The other three compile to
-nothing. The protocol part does not know the bus. It calls the transport part through a function table in
-`_neoout/Xcp_Cfg.c`.
+This note follows the FlexRay part. The protocol part does not know the bus. It calls the transport part
+through a function table in `_neoout/Xcp_Cfg.c`.
 
-##### Two transport entries, one session
+##### Transport entries, one session
 
-| | Entry 1 | Entry 2 |
-|---|---|---|
-| Longest command and data packet | 40 bytes | 8 bytes |
-| Timestamp in DAQ data | 4 bytes | none |
-| Receive / transmit PDUs | 9 / 9 | 1 / 1 |
-| DAQ RAM it may request | 5,500 bytes | 5,500 bytes |
+A **transport entry** is one set of transport settings. The configuration can hold several of them, each with
+its own packet length, timestamp size and PDUs. The entry in this note has packets of up to 40 bytes, a
+timestamp of 4 bytes in the DAQ data, and a DAQ RAM of 5,500 bytes.
 
-Both are generated for FlexRay. But FrIf has receive routes only for the 9 PDUs of entry 1, so in this
-build a tool connects through entry 1. The module has only one protocol instance, so only one entry could
-hold a connection at a time. This is why both can ask for the same 5,500 bytes.
+The module has only one protocol instance, so only one entry could hold a connection at a time. This is why
+several entries can ask for the same DAQ RAM.
 
 ##### The DAQ RAM
 
@@ -104,11 +98,10 @@ The tool sends the number of lists, ODTs and entries. The module then divides on
 | 3 | Entry addresses | 4 bytes per entry |
 | 4 | Entry lengths | 1 byte per entry |
 | 5 | Priority order | 2 bytes per DAQ list |
-| 6 | Queues | 40 bytes per queue place (entry 1) |
+| 6 | Queues | 40 bytes per queue place |
 
 Parts 2 and 5 start at an even address, and parts 3 and 6 at a multiple of four. A list with *n* ODTs
-gets **2n + 1** queue places: two samples and one place that separates full from empty. The 5 ms event is
-configured with 50 % more, but note that no task calls this event here.
+gets **2n + 1** queue places: two samples and one place that separates full from empty.
 
 A signal of 4 bytes therefore costs 5 bytes of description, and about 8 bytes or more in the queue.
 
@@ -127,7 +120,7 @@ FlexRay interface, for the first job of each cycle. So it runs once per 5 ms and
 Each PDU is then blocked. FrIf fetches the bytes shortly before the slot (trigger transmit), and the
 transmit confirmation makes the PDU free again.
 
-| Transmit PDUs of entry 1 | Length | Used for |
+| Transmit PDUs | Length | Used for |
 |---|---|---|
 | 1 | 170 bytes | responses, errors, events |
 | 4 | 170 bytes | variable, DAQ allowed |
@@ -139,16 +132,15 @@ A variable PDU can be given to another packet type by the tool, with a FlexRay-s
 
 | Question | Standard | Package |
 |---|---|---|
-| Bus | CAN, FlexRay or Ethernet | FlexRay only |
 | Several packets in one frame | must be possible on FlexRay | switched on, packets start at a multiple of 4 |
 | Hardware buffers | reserved for XCP | separate PDUs for XCP, planned in the FrIf configuration |
 
-`Xcp_MainFunction` runs every 10 ms on core 2. In the calibration wake-up mode, a 10 ms task on core 0
-calls it. It does background work, such as ending a connection. It does not send the DAQ packets.
+`Xcp_MainFunction` runs in a 10 ms task. It does background work, such as ending a connection. It does not
+send the DAQ packets.
 
 #### 3. Worked Example
 
-A tool records **60 signals of 4 bytes** at the 10 ms event through entry 1. The number is invented.
+A tool records **60 signals of 4 bytes** at the 10 ms event. The number is invented.
 
 **ODTs.** Each packet starts with one byte of packet number. The first packet also has the timestamp.
 
