@@ -98,9 +98,8 @@ Twelve folders in `NeoOil` belong to the pressure control. The main chain is:
 4. `NeoOilPCtl_PidCtrl` adds the controller parts to it.
 5. `NeoOilPCtl_CoorrPrioEnerVal` selects the final value, corrects it for the battery voltage and limits it.
 
-Step 5 is a selection because other sources can replace the controller, for example a value for the
-time in special situations. The other folders prepare inputs, handle diagnosis and provide
-these alternative values.
+Step 5 is a selection because other sources can replace the controller in special
+situations. The other folders prepare inputs, handle diagnosis and provide these alternative values.
 
 ##### Rhythm
 
