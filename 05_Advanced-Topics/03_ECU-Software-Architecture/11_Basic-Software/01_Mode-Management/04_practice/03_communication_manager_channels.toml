@@ -1,0 +1,81 @@
+note = "ecu-bsw-mode-management-n-03-communication-manager-channels"
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0015"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where do you look to find out which bus a software function wakes?"
+options = ["In the calibration masks of the project layer", "In the action lists of the BswM rules", "In the C code of the ComM package", "In the init list of the state manager"]
+answer = 0
+explanation = "Each function owns one demand bit. A calibration mask per bit says which buses and PNCs it needs."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0016"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How does the ComM learn the real mode of a bus in the reference package?"
+options = ["The BswM forwards it by an action", "The bus state manager indicates it", "It polls the bus state manager cyclically", "It reads the received NM user data"]
+answer = 2
+explanation = "`ComM_BusSM_ModeIndication` only checks its parameters here. Each channel main function asks the bus state manager instead."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0017"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The LIN channel has a minimum full time of 500 ticks and a main function of 10 ms. A function requests LIN for 1 s only. About how long does the channel stay on?"
+answer = 5
+answer_unit = "s"
+abs_tolerance = 0.1
+explanation = "500 x 10 ms = 5 s. The light timeout is 0, so the channel stops when the minimum time is over."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0018"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Same LIN channel, but the function keeps its request for 8 s. About how long does the channel stay on?"
+answer = 8
+answer_unit = "s"
+abs_tolerance = 0.1
+explanation = "The 5 s are already over when the request ends. The channel stops in the next main function, at most about 15 ms later."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0019"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain the two levels of a communication request in the reference package, and name one consequence."
+model_answer = """
+On the first level a function sets or clears its own bit in a 32-bit demand word and always gets OK back.
+On the second level a process combines the calibration masks of all set bits every 5 ms and calls ComM_RequestComMode for
+4 bus users and 56 PNC users. A consequence: the mapping from function to bus is calibration data, not code. Another one: a
+function cannot see that the ComM limits its request.
+"""
+rubric = ["One demand bit per function", "A 5 ms process combines calibration masks", "It requests for 4 bus users and 56 PNC users", "One valid consequence"]
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0020"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why is it harmless that 60 user requests are repeated every 5 ms?"
+back = "The ComM changes its user counters only when the request of a user differs from the stored one."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0021"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What happens when the ComM reports a mode change to the BswM in this project?"
+back = "Nothing. No BswM port is configured for the ComM. The BswM learns about the buses from the bus state managers."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which of the three channels carries the 56 partial network clusters?"
+back = "Only the FlexRay main bus. The LIN bus and the CAN sub-bus have none."

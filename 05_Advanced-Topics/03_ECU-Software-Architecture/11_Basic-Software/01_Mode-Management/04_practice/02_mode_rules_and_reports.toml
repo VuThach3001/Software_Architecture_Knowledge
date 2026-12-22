@@ -1,0 +1,71 @@
+note = "ecu-bsw-mode-management-n-02-mode-rules-and-reports"
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The CAN state manager reports full communication for the first time. What does rule 1 start?"
+options = ["All frames, including the application frames", "Reception and the network-management frames", "Reception only, all sending stays stopped", "The application frames, but no reception"]
+answer = 1
+explanation = "The list of rule 1 starts the Rx group and the NM Tx group and enables NM. The application frames wait for rule 4."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0009"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "After a start, the first diagnostic request concerns one bus only. Why does no diagnostic list run yet?"
+options = ["The rule runs, but its list is triggered only", "The BswM ignores all diagnostic requests", "The request waits for the next main function", "Two diagnostic ports are still undefined"]
+answer = 3
+explanation = "Rules 11 and 12 read all three diagnostic ports. Two of them have no value yet, so the request is stored but the rules are not evaluated."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0010"
+type = "numeric"
+status = "draft"
+part = 2
+prompt = "`_neoout` holds 1,367 SVG files, and 1,345 of them describe network data. How many pictures belong to the BswM?"
+answer = 22
+answer_unit = "pictures"
+abs_tolerance = 0
+explanation = "1,367 - 1,345 = 22: 13 rule graphs, 7 port graphs, one overview and one logo."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0011"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Trace the start of the application frames on the CAN sub-bus, from the state manager to the last action. Name the core of each step."
+model_answer = """
+On core 5 the CAN state manager reports full communication. Rule 1 starts reception and the NM frames; rule 4 is skipped
+because its request port is undefined. On core 2 CAN network management sends the own NM frame, and the Tx interrupt marks it
+as sent. On core 5, at the end of the 5 ms task, the Com main function calls the notification, which sets the confirmed
+flag. In the next 5 ms run on core 5 the project layer sees the flag and requests start Tx. Rule 4 becomes true: its list
+starts the application Tx group and then a callout sets the Tx flag.
+"""
+rubric = ["Full communication and rule 1 on core 5", "NM frame and Tx interrupt on core 2", "Notification from the Com main function on core 5", "Start request in the next 5 ms run on core 5", "Rule 4 starts the group, last action sets the Tx flag"]
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0012"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two conditions must both be true for rule 4 (start of application Tx)?"
+back = "The project layer requested \"start Tx\", and the CAN state manager reported full communication."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0013"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is the \"Tx flag\" of a bus used for?"
+back = "The signal code reads it and prepares a frame only while the flag is set. Callouts in the action lists set and clear it."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0014"
+type = "card"
+status = "draft"
+part = 3
+prompt = "Why do the application frames return at once after a bus-off, without a new NM confirmation?"
+back = "The request port still stores \"start Tx\". When CAN reports full again, rules 1 and 4 become true in the same call. (Only if the bus did not prepare to sleep in between.)"
