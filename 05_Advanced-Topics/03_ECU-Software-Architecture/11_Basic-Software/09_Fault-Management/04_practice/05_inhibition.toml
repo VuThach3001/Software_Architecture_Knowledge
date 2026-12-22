@@ -15,11 +15,11 @@ id = "ecu-bsw-fault-management-q-0029"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "The audit handles one source per call. There are 1,834 fault checks and 527 signal qualities. How many calls does this step need for them?"
-answer = 2361
-answer_unit = "calls"
+prompt = "An invented system has 300 sources with 8 links each. How many links must a complete second calculation look at?"
+answer = 2400
+answer_unit = "links"
 abs_tolerance = 0
-explanation = "1,834 + 527 = 2,361."
+explanation = "300 × 8 = 2,400. An update after one change touches only the 8 links of its source."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0030"
@@ -53,8 +53,8 @@ id = "ecu-bsw-fault-management-q-0033"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why does the package audit its permissions in the background?"
-back = "The counters change only by differences. The audit derives from all sources which functions must stop, and corrects a word that does not fit."
+prompt = "Why is it useful to derive all permissions a second time in the background?"
+back = "The normal update works only with differences, so a mistake would stay. The second calculation starts from all sources."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0034"

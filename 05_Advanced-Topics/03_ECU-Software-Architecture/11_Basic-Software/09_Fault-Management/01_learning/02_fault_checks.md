@@ -90,7 +90,7 @@ report 8 for "half failed". Some functions can then continue with a restriction 
 6. Update the function permissions, after the lock.
 
 The state, the counter and the memory order can never disagree, because one lock covers all three. The
-permissions follow a moment later, so a background audit checks them again (note 05).
+permissions follow a moment later, so they are derived a second time in the background (note 05).
 
 ##### Start of a new cycle
 

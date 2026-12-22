@@ -27,7 +27,7 @@ status: draft
 - What are the three kinds of sources that can stop a function?
 - What does a limit such as "failed, debounced" select?
 - Why does a trip limit act longer than the fault itself?
-- How does the package check its permissions a second time?
+- Why is it useful to derive permissions a second time?
 
 ### Notes Section
 
@@ -56,16 +56,14 @@ active reason. Bit 13 is the permission for the current **trip**, which is rough
 
 ##### Links are stored per source
 
-Each source has its own list of places. A place can hold a FID and a limit, or it can stay empty for later
-calibration.
+Each source has its own list of places. A place holds a FID and a limit.
 
-| Source | Number | Places | Smallest list | Largest list |
-|---|---|---|---|---|
-| Fault checks | 1,834 | 40,688 | 5 | 259 |
-| Signal qualities | 527 | 3,688 | 5 | 85 |
+| Source | What its list contains |
+|---|---|
+| Fault check | The functions that must stop when this check fails |
+| Signal quality | The functions that need this signal in good quality |
 
-Every source has at least 5 places, and 759 fault checks have exactly 5. So an engineer can add a link by
-calibration, without a new build. The sum is 44,376 places.
+The lists are calibration data. So the links can be changed without a new build.
 
 The order "source to functions" makes the update fast: one change touches only the list of this source. The
 opposite question, "why is this function stopped?", is expensive, because it needs a search through all
@@ -120,20 +118,15 @@ each part runs every 200 ms. It starts with the FID that has the highest current
 could run, and asks incompatible FIDs to stop. Then it continues with the next priority. The design also has a
 handshake: a function can confirm its stop before another one is released. Only a small group of FIDs takes part.
 
-##### A background audit
+##### Differences need a second look
 
-A counter that is only changed by differences deserves a second look. A background process therefore derives in
-small slices, from all sources, which functions have an active reason to stop:
+The update function works with differences: it adds or takes away one reason. This is fast, but a mistake would
+stay, because nobody counts from the beginning. The general answer to this problem is a second calculation. It
+derives the permissions from all sources and compares them with the stored ones. It needs much more time, so it
+runs in small slices in the background. The package has such a process too.
 
-1. It marks 128 FIDs per call as "unchanged".
-2. It goes through all sources, one source per call: 1,834 + 527 = 2,361 calls, and then the memory entries. It
-   notes each function with at least one active source.
-3. It waits until all updates that are running have finished.
-4. It compares 128 FIDs per call with these notes. If a word was changed in between, its mark is gone and the
-   word is left for the next round.
-5. It corrects a word that does not fit and counts the correction.
-
-A round needs about 2,400 background calls. Its duration depends on the load of the core.
+A small invented example shows the difference in effort. With 200 sources and 10 links each, one change touches
+10 links. The second calculation has to look at 200 × 10 = 2,000 links.
 
 #### 3. Worked Example
 

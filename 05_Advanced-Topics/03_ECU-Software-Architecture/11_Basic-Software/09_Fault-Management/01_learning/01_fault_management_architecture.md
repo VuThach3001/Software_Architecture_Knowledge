@@ -90,7 +90,7 @@ The most important design decision is the split between immediate and deferred w
 | Capture the freeze frame | cyclic | core 2, 10 ms |
 | Work off the orders, 4 entries per call | cyclic | core 0, 20 ms |
 | Update ratios, check entries for inhibition | cyclic | core 0, 100 ms |
-| Audit permissions and memory | when nothing else runs | background task |
+| Compare permissions and memory | when nothing else runs | background task |
 
 An **order** is a set of flags in a memory entry, such as "failed" or "passed". The reporter only sets the
 flags. A later task reads them and moves the entry to its next state. The event memory has 20 entries, so a

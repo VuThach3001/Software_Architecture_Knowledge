@@ -27,7 +27,7 @@ status: draft
 ### Cue Column
 - Which service reads which part of the fault management?
 - Why can three services share one handler?
-- When does the ECU stay silent instead of sending a negative answer?
+- Why can an ECU stay silent instead of sending a negative answer?
 - What happens between the clear request and its positive answer?
 
 ### Notes Section
@@ -82,10 +82,10 @@ entry state is different.
 
 ##### When the ECU stays silent
 
-All nine services have the same rule, checked before the handler runs. The ignition must be on, the ECU must be
-configured for OBD, and the classic protocol must be the active one. If not, the rule returns the code "service
-not supported". A tester normally sends an OBD request to all ECUs at once, which is called functional addressing.
-For such a request the Dcm does not send this negative answer. The ECU stays silent.
+A project can attach a mode rule to a service. The Dcm checks it before the handler runs. If the rule says no,
+the Dcm has a negative code for the answer, for example "service not supported". A tester normally sends an OBD
+request to all ECUs at once, which is called functional addressing. For such a request the Dcm does not send this
+negative answer. The ECU stays silent.
 
 There is a reason for silence. If every ECU without OBD sent a negative
 answer, the tester would have to sort them out.
@@ -123,8 +123,7 @@ A clear also resets the readiness. After it, the monitors must run again. The ra
 
 A newer rule moves OBD to UDS. The same information then has data identifiers of two bytes. The first byte
 stands for the group of data, and the second byte is the old number. The package supports this way too. The UDS read service calls functions in the same
-folders of `NeoDiaBas`. So the content of a value exists once, and only the wrapping differs. The active
-protocol decides which way is open. The mode rule closes the classic one while OBD on UDS is active.
+folders of `NeoDiaBas`. So the content of a value exists once, and only the wrapping differs.
 
 #### 3. Worked Example
 
