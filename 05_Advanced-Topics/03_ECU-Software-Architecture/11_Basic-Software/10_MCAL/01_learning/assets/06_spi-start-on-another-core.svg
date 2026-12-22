@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">Starting an SPI transfer on another core</title>
+  <desc id="description">Core 1 appends a sequence to the queue of an SPI unit. It then starts a DMA copy of one dummy byte. The done interrupt of this DMA channel arrives on core 3, which owns the channel. The handler on core 3 takes the sequence from the queue and starts the real transfer. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 25px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">An SPI request changes the core</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">CORE 1 ASKS, CORE 3 WORKS</text>
+
+  <g transform="translate(32 84)">
+    <rect class="step" width="216" height="262" rx="16"/>
+    <rect class="active" width="216" height="262" rx="16"/>
+    <text class="phase" x="17" y="34">1. Queue</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <rect x="36" y="80" width="34" height="34" rx="5" fill="#fff"/>
+      <rect x="78" y="80" width="34" height="34" rx="5" fill="#fff"/>
+      <path d="M122 97H142M134 89L142 97L134 105" stroke="#00796b" stroke-width="4"/>
+      <rect x="150" y="80" width="34" height="34" rx="5" fill="#fff"/>
+    </g>
+    <text class="key" x="17" y="178">Core 1</text>
+    <text class="body" x="17" y="211">Appends its sequence</text>
+    <text class="body" x="17" y="234">to the unit’s list.</text>
+  </g>
+
+  <g transform="translate(272 84)">
+    <rect class="step" width="216" height="262" rx="16"/>
+    <rect class="active second" width="216" height="262" rx="16"/>
+    <text class="phase" x="17" y="34">2. Dummy byte</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <rect x="38" y="80" width="28" height="32" rx="5" fill="#fff"/>
+      <path d="M78 96H138M128 87L138 96L128 105" stroke="#00796b" stroke-width="4"/>
+      <rect x="150" y="80" width="28" height="32" rx="5" fill="#fff"/>
+    </g>
+    <text class="key" x="17" y="178">1 byte by DMA</text>
+    <text class="body" x="17" y="211">The data is useless.</text>
+    <text class="body" x="17" y="234">Only the end counts.</text>
+  </g>
+
+  <g transform="translate(512 84)">
+    <rect class="step" width="216" height="262" rx="16"/>
+    <rect class="active third" width="216" height="262" rx="16"/>
+    <text class="phase" x="17" y="34">3. Interrupt</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <path d="M36 114H72V74H88V114H124"/>
+      <path d="M146 70L134 98H152L142 122" stroke="#00796b" stroke-width="4"/>
+    </g>
+    <text class="key" x="17" y="178">Core 3</text>
+    <text class="body" x="17" y="211">It owns the group of</text>
+    <text class="body" x="17" y="234">this DMA channel.</text>
+  </g>
+
+  <g transform="translate(752 84)">
+    <rect class="step" width="216" height="262" rx="16"/>
+    <rect class="active fourth" width="216" height="262" rx="16"/>
+    <text class="phase" x="17" y="34">4. Transfer</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <path d="M34 88H48V72H62V88H76V72H90V88H104V72H118V88H132V72H146V88H160V72H174V88H184"/>
+      <path d="M34 120H62V104H104V120H132V104H184"/>
+    </g>
+    <text class="key" x="17" y="178">Real data</text>
+    <text class="body" x="17" y="211">The handler takes the</text>
+    <text class="body" x="17" y="234">sequence and starts it.</text>
+  </g>
+
+  <path d="M140 384H860" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="140" cy="384" r="6"/><circle cx="380" cy="384" r="6"/>
+    <circle cx="620" cy="384" r="6"/><circle cx="860" cy="384" r="6"/>
+  </g>
+  <circle class="dot" cx="140" cy="384" r="9"/>
+  <circle class="dot second" cx="380" cy="384" r="9"/>
+  <circle class="dot third" cx="620" cy="384" r="9"/>
+  <circle class="dot fourth" cx="860" cy="384" r="9"/>
+  <text x="500" y="438" class="body" text-anchor="middle">The caller returns after step 2. Later jobs need no dummy byte, the receive interrupt drives them.</text>
+</svg>

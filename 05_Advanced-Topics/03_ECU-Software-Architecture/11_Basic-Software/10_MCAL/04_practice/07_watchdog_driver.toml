@@ -1,0 +1,72 @@
+note = "ecu-bsw-mcal-n-07-watchdog-driver"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0043"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does a generated one-line function of a watchdog instance add to the shared function?"
+options = [
+  "The address of the state of this instance",
+  "A second check of the watchdog hardware",
+  "A delay until the next service is allowed",
+  "The number of the task that has called it",
+]
+answer = 0
+explanation = "The shared code knows no instance. The wrapper passes the pointer to the right state."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0044"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented numbers: 3 instances, 600 bytes of shared code, 150 bytes of wrapper code each. How many bytes of code does this save against 3 full copies of 600 bytes?"
+answer = 750
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "Shared: 600 + 3 × 150 = 1,050. Copies: 1,800. 1,800 - 1,050 = 750."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0045"
+status = "draft"
+part = 2
+type = "written"
+prompt = "In general, a driver can use a lock across cores or switch off local interrupts. Which danger does each one handle?"
+model_answer = "Data that is used by code on different cores needs a lock across cores. Steps that belong together on one core must not be interrupted, so the interrupts of the own core are switched off for a short time. If both dangers exist, both are needed."
+rubric = [
+  "Lock across cores: data used on different cores",
+  "Interrupts off: steps on one core that belong together",
+  "Local interrupt lock does not stop another core",
+]
+
+[[item]]
+id = "ecu-bsw-mcal-q-0046"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why do names of a driver with several instances contain a vendor number and a short text?"
+back = "AUTOSAR requires it, so that several drivers of one kind can be linked without a name clash."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0047"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does `WdgIf` find the right instance?"
+back = "It has a generated table with function pointers. The device number selects the entry."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0048"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which files must change when the driver supports a new chip family?"
+back = "Only the shared family files with the register access. The common logic stays."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0049"
+status = "draft"
+part = 4
+type = "card"
+prompt = "When is separate generated code per instance better than shared code?"
+back = "For very small and very fast functions, because the compiler can optimise each copy."

@@ -1,0 +1,70 @@
+note = "ecu-bsw-mcal-n-08-generic-timer-module-driver"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0050"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which user has reserved the most timer channels?"
+options = [
+  "Pwm and Icu",
+  "Exhaust dosing",
+  "Engine position",
+  "Injection",
+]
+answer = 3
+explanation = "Injection has 6 + 14 + 14 = 34 channels. Pwm and Icu have 25."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0051"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "112 timer channels are reserved. Pwm and Icu hold 25 of them. What is their share of the reserved channels in percent?"
+answer = 22.3
+answer_unit = "%"
+abs_tolerance = 0.3
+explanation = "25 / 112 = 22.3 %."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0052"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An image for a timer processor has 9,556 bytes. How many 32-bit words does the init function copy?"
+answer = 2389
+answer_unit = "words"
+abs_tolerance = 0
+explanation = "9,556 / 4 = 2,389 words."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0053"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the generator check when a module asks for a timer channel?"
+back = "That the channel is free, and that no two users change the same group register while the engine runs."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0054"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the program of a timer processor get into the timer module?"
+back = "A generator step assembles it into a constant array. `neo_Gtm_Init` copies it into the RAM of the module."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0055"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does a vendor driver own the timer module and not Pwm, Icu or Gpt?"
+back = "AUTOSAR has only narrow views of a timer. The whole module has many more users, so one owner must program it."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0056"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What is missing when a chip has several independent timers instead of one large module?"
+back = "A common time base and free triggers between all channels."

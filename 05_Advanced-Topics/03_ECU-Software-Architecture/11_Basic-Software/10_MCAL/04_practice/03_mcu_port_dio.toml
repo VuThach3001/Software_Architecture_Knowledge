@@ -1,0 +1,70 @@
+note = "ecu-bsw-mcal-n-03-mcu-port-dio"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0015"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why can `Dio_WriteChannel` work without a lock here?"
+options = [
+  "Only one core is allowed to use Dio",
+  "Each pin has its own data register",
+  "The caller always holds the Port lock",
+  "Interrupts are disabled by the caller",
+]
+answer = 1
+explanation = "A write is one store to a register of a single pin. There is no read-modify-write."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0016"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A port table sets 5 level registers and 60 pin registers. Each pin register is written twice, each level register once. How many register writes does the init need?"
+answer = 125
+answer_unit = "writes"
+abs_tolerance = 0
+explanation = "5 + 2 × 60 = 125."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Assume a system timer with 100 MHz. After how many seconds does its low 32-bit half overflow?"
+answer = 42.95
+answer_unit = "s"
+abs_tolerance = 0.05
+explanation = "One tick is 10 ns. 2^32 × 10 ns = 42.95 s."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0018"
+status = "draft"
+part = 2
+type = "card"
+prompt = "In which order does `Port_Init` prepare an output pin?"
+back = "Output level first, then the pin register with the output stage off, then the final value."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0019"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is an input selection register?"
+back = "A register of a peripheral input. It says which of several pins is connected to this input."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does `Port_SetPinMode` need a lock?"
+back = "The mode is only a part of the pin register. The function reads, changes and writes it back."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0021"
+status = "draft"
+part = 4
+type = "card"
+prompt = "A chip has one output register for the whole port. How can Dio still avoid a lock?"
+back = "With set and clear registers: writing 1 to a bit changes only that pin."
