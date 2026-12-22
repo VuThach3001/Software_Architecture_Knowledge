@@ -1,0 +1,65 @@
+note = "ecu-multicore-and-variants-n-06-device-variants"
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0038"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Neither DEV nor DEV_X is defined. What is the result of #if (DEV == DEV_X)?"
+options = ["The compiler stops with an error", "The condition is true", "The condition is false", "The line is ignored"]
+answer = 1
+explanation = "An unknown name counts as 0 in #if. The comparison is 0 == 0, which is true."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0039"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which level of the machine selection do most C files of the reference package test?"
+options = ["The sub type with its pins", "The type of the silicon step", "The family of the device", "The device with its core count"]
+answer = 2
+explanation = "About 330 of 360 files test the family. The sub type is used only by the generators."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0040"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A driver has 900 lines in a common file and 500 lines for each of 4 families. How many lines are saved compared with four separate complete drivers?"
+answer = 2700
+answer_unit = "lines"
+abs_tolerance = 0
+explanation = "Separate: 4 × 1,400 = 5,600. With common file: 900 + 2,000 = 2,900. Saved: 2,700."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0041"
+status = "draft"
+part = 2
+type = "written"
+prompt = "All driver files of all families are compiled, although only one family is used. Explain how this works, with one advantage and one disadvantage."
+model_answer = "A guard at the top of each file tests the selected family. The files of other families become empty for the compiler. The file list is equal for all projects, and a file of another family adds no code. The disadvantage is a longer build with many nearly empty objects."
+rubric = ["Names the guard on the family", "Says that unselected files become empty", "Gives an advantage such as one common file list", "Gives a disadvantage such as compile time"]
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the project configure only the exact sub type?"
+back = "The generator derives type, device, family and properties from a table. So all generators start from the same fact."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0043"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the simulation on a PC fit into the device variants?"
+back = "As a virtual device with one used core. The library header asks for it before the real processor architectures."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0044"
+status = "draft"
+part = 3
+type = "card"
+prompt = "How can a device variant influence the core allocation?"
+back = "A device with fewer cores does not have the wanted core. The functions need another core, and their shared data other rules."

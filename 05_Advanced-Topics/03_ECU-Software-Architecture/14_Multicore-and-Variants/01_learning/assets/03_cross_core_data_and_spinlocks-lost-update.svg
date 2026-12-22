@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title description">
+  <title id="title">A lost update on two cores</title>
+  <desc id="description">Core 1 reads 100 at 0 ns, adds 1 and writes 101 at 20 ns. Core 5 reads 100 at 10 ns, adds 1 and writes 101 at 30 ns. The counter in memory is 100, 100, 101 and 101. Two events were counted, but the counter grew only by one. All numbers are invented.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .lane { font-size: 18px; font-weight: 700 }
+    .time { font-size: 16px; font-weight: 700; fill: #436079 }
+    .cell { font-size: 20px; font-weight: 700 }
+    .note { font-size: 17px; fill: #375165 }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active { animation: follow 8s linear infinite }
+      .s1 { animation-delay: -6s }
+      .s2 { animation-delay: -4s }
+      .s3 { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="450" rx="20" fill="#f3f7fa"/>
+  <text x="32" y="46" font-size="27" font-weight="750">Two increments, one result: 101 instead of 102</text>
+  <text class="time" x="269" y="92" text-anchor="middle">0 ns</text>
+  <text class="time" x="471" y="92" text-anchor="middle">10 ns</text>
+  <path d="M370 76V360" stroke="#b9cad6" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <text class="time" x="673" y="92" text-anchor="middle">20 ns</text>
+  <path d="M572 76V360" stroke="#b9cad6" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <text class="time" x="875" y="92" text-anchor="middle">30 ns</text>
+  <path d="M774 76V360" stroke="#b9cad6" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <text class="lane" x="32" y="150">Core 1</text>
+  <rect x="176" y="112" width="186" height="62" rx="12" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="269" y="151" text-anchor="middle">reads 100</text>
+  <rect x="378" y="112" width="186" height="62" rx="12" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="471" y="151" text-anchor="middle">adds 1</text>
+  <rect x="580" y="112" width="186" height="62" rx="12" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="673" y="151" text-anchor="middle">writes 101</text>
+  <text class="lane" x="32" y="234">Core 5</text>
+  <rect x="378" y="196" width="186" height="62" rx="12" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="471" y="235" text-anchor="middle">reads 100</text>
+  <rect x="580" y="196" width="186" height="62" rx="12" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="673" y="235" text-anchor="middle">adds 1</text>
+  <rect x="782" y="196" width="186" height="62" rx="12" fill="#ffe4b3" stroke="#b3261e" stroke-width="3"/>
+  <text class="cell" x="875" y="235" text-anchor="middle">writes 101</text>
+  <text class="lane" x="32" y="330">Counter</text>
+  <rect x="176" y="292" width="186" height="62" rx="12" fill="#e0e0e0" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="269" y="331" text-anchor="middle">100</text>
+  <rect x="378" y="292" width="186" height="62" rx="12" fill="#e0e0e0" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="471" y="331" text-anchor="middle">100</text>
+  <rect x="580" y="292" width="186" height="62" rx="12" fill="#e0e0e0" stroke="#8aa3b5" stroke-width="1.5"/>
+  <text class="cell" x="673" y="331" text-anchor="middle">101</text>
+  <rect x="782" y="292" width="186" height="62" rx="12" fill="#e0e0e0" stroke="#b3261e" stroke-width="3"/>
+  <text class="cell" x="875" y="331" text-anchor="middle">101</text>
+  <path d="M32 275H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect class="active s0" x="172" y="104" width="194" height="258" rx="16"/>
+  <rect class="active s1" x="374" y="104" width="194" height="258" rx="16"/>
+  <rect class="active s2" x="576" y="104" width="194" height="258" rx="16"/>
+  <rect class="active s3" x="778" y="104" width="194" height="258" rx="16"/>
+  <text class="note" x="32" y="396">Core 5 reads before core 1 has written. Its last write covers the update of core 1.</text>
+  <text class="note" x="32" y="424">Suspending the interrupts of core 5 does not stop core 1. Times are invented.</text>
+</svg>
