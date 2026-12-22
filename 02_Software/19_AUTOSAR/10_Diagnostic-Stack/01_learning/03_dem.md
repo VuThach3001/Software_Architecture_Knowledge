@@ -2,10 +2,10 @@
 id: ar-diagnostic-stack-n-03-dem
 title: DEM
 kind: concept
-packages: [NeoDSMBas, NeoDSMApl, NeoConf, configuration_output]
+packages: [NeoDSMBas, NeoDSMApl, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.1, 7.6, 7.7.1.2, 7.7.1.3, 7.7.2.1, 7.7.2.4, 7.7.3, 7.7.3.1, 7.7.3.2, 7.7.3.3, 7.7.4, 7.7.6, 7.7.7.1, 7.7.8, 7.8" }
+    - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.1, 7.6, 7.7.1.2, 7.7.1.3, 7.7.2.1, 7.7.2.4, 7.7.3, 7.7.3.1, 7.7.3.2, 7.7.3.3, 7.7.4, 7.7.6, 7.7.7.1, 7.7.8, 7.8, 8.3.3.27" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSM2AUTOSAR/neodsm2autosar_dem.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSM2AUTOSAR/neodsm2autosar_ar42.c" }
@@ -13,11 +13,9 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_decouple_inlfct.h" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDem_Deb/neodem_deb_ddrc_arcounter.c" }
     - { package: NeoDSMApl, path: "NeoDSMApl/NeoDemDcmIf/neodemdcmif_conf.c" }
-    - { package: NeoConf, path: "NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neodsm2autosar_dem_intevtid.h" }
     - { package: configuration_output, path: "_neogen/neobuild/filegroup/includes/data/neodfes_dat.h" }
-    - { package: configuration_output, path: "_neogen/neobuild/filegroup/includes/data/neodsm2autosar_dat.h" }
 status: draft
 ---
 
@@ -29,7 +27,7 @@ status: draft
 - What are the eight bits of the UDS status byte?
 - When does a bad sample become a failed event?
 - What is the difference between an enable condition and a storage condition?
-- Why does `E_OK` from `Dem_SetEventStatus` prove little in the reference package?
+- What does `E_OK` from `Dem_SetEventStatus` promise, and what not?
 
 ### Notes Section
 
@@ -118,35 +116,35 @@ The last three rows add up to the 168 events of the AUTOSAR configuration.
 | Topic | R19-11 | Reference package |
 |---|---|---|
 | Full initialization | `Dem_Init` after the NvM data is restored | `Dem_Init` is empty. The fault manager has its own start processes. |
-| Early reports | A queue holds them until `Dem_Init` (7.8) | A buffer with 30 places, replayed when the fault manager is ready |
+| Early reports | A queue holds them until `Dem_Init` (7.8) | A small buffer takes them. The fault manager gets them when it is ready. |
 | Status processing | Monitor status at once in the call, UDS status later (7.7.1.2) | One report call updates check state, memory entry and inhibition. Freeze-frame data follows in a cyclic task. The UDS byte is computed when someone reads it. |
-| Enable conditions | `Dem_SetEnableCondition` | Not compiled in. The native check has its own disable masks. |
-| Storage conditions | `Dem_SetStorageCondition` | Present, but always returns `E_NOT_OK` |
-| Operation cycles | Set through the Dem API | API not compiled in. The fault manager controls the cycle. |
+| Functions that Dcm reads from | Part of the Dem | Same names, but in another package: `NeoDSMApl/NeoDemDcmIf` |
 | Event memory size | Configured | 20 entries. When they are all used, only a more important fault gets a place. |
 
-Follow a report through the code. `neodsm2autosar_dem.c` splits the event id and checks the disable masks.
-A failed event without Dem debouncing goes straight to the native report in
+Follow a report through the code. `neodsm2autosar_dem.c` splits the event id and finds the
+debounce method. A failed event without Dem debouncing goes straight to the native report in
 `NeoDSMBas/NeoDFC/neodfc_report.c`. This function calculates the new state, updates the event memory and then
 updates the function permissions, all in the same call.
 
-##### Return values need care
+##### What the return value says
 
-`Dem_SetEventStatus` can return `E_OK` although the report is lost:
+This part is general and holds for every Dem.
 
-| Case | What happens | Who is told |
+`Dem_SetEventStatus` returns `E_OK` when the status was set, and `E_NOT_OK` when the report failed or was not
+accepted (8.3.3.27). The answer is about the *report*, not about the *fault*:
+
+| After `E_OK`, is it certain that | Answer | What decides it |
 |---|---|---|
-| Before `Dem_PreInit` | The report is dropped. | Nobody, because Det is not initialized yet |
-| Early buffer full | Report 31 and all later ones are dropped. | Det, once |
-| Replay of the early buffer | The fault manager can still reject a report. | Nobody. The caller got `E_OK` long ago. |
-| Reports of the same check collide | The native report tries again a few times, then gives up. | Only an internal monitor |
-| After `Dem_Shutdown` | The report is dropped. | Det, each time |
+| the event is failed? | No | A *pre-failed* report is only one sample. Debouncing gives the verdict. |
+| there is an entry in the event memory? | No | Storage conditions and displacement decide later. |
+| the fault is confirmed? | No | It may need failed results in several cycles. |
 
-`E_OK` also does not promise a memory entry, for example when the memory is full of more important
-faults.
+The specification allows a BSW module to ignore the return value. Three design rules follow for a monitor:
 
-The caller gets `E_NOT_OK`, without a Det report, in three other cases: the check is disabled, the event
-number is invalid, or a *pre-failed* or *pre-passed* report comes for an event without Dem debouncing.
+1. Report again in each cycle of the test, and not only once. The next report then brings the Dem up to date.
+2. Start to report only when the start-up order allows it (7.8).
+3. Never use the return value to decide whether a function may run. For this question there is the FiM,
+   see [note 04](04_fim.md).
 
 #### 3. Worked Example
 

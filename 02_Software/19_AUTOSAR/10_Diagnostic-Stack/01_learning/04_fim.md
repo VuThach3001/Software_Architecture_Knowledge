@@ -106,23 +106,22 @@ between them.
 | Conditions for a link | 4 masks | 18 limits, for example "half failed", "not tested", "until the next trip", "warning lamp on" |
 | Sources | Events and components | Fault checks and also the quality of signals |
 | Counter | Counts up, 0 means permitted | Counts down from `1000` hex |
-| Wrong FID | Development error, answer FALSE (8.3.2.1) | 0 or above 1,901: no error report. Returns `E_NOT_OK` and leaves the output unchanged. |
 
 The update in `neodinh_updt_dfc.c` is economical. It compares the old and the new state of one fault
 check and stops if no condition has changed. Otherwise it walks only through the links of this fault
-check. Some checks are marked as irreversible. For them, a later pass does not give the permission back.
+check.
 
 ##### Permission is one bit test
 
 Each FID has one 16-bit status word. Bits 0 to 12 hold the counter and bit 13 holds the permission for
 the current trip. A **trip** is roughly one driving cycle. The counter starts at `1000` hex, which means
 "no reason to stop". Each active reason subtracts 1. So bit 12 is 1 only while no reason is active, and
-the query tests bits 12 and 13 together. No comparison with zero is needed. The first 15 FIDs also need
-a release from the diagnostic scheduler, which decides which monitor may run.
+the query tests bits 12 and 13 together. No comparison with zero is needed.
 
 > [!IMPORTANT]
-> Because a wrong FID leaves the output variable unchanged, a caller should set its variable to FALSE
-> before the query. Otherwise an old TRUE can survive.
+> A design rule for every FiM: set your variable to FALSE before the query. The query returns `E_NOT_OK` when the
+> request is not accepted, for example before the initialization is complete (8.3.2.1). With FALSE as the start
+> value, the function then stays off.
 
 #### 3. Worked Example
 

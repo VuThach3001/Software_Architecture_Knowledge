@@ -101,21 +101,20 @@ gives these facts:
 | Item | Value | File in `_neoout` |
 |---|---|---|
 | Period of the main function | 5 ms | `Dcm_Cfg_DslDsd.h` |
-| Protocol rows | 4: UDS on CAN, UDS on FlexRay and two supplier-specific ones, of which one uses the OBD client of Dem | `Dcm_Lcfg_Dsl.c` |
+| Protocol rows | 4, among them UDS on CAN and UDS on FlexRay | `Dcm_Lcfg_Dsl.c` |
 | Service tables | 3, with 20, 20 and 9 services | `Dcm_Lcfg_Dsd.c` |
 | Sessions | 3: default, programming, extended | `Dcm_Lcfg_DspUds.c` |
 | P2 and P2\* in the default session | 25 ms and 4.85 s | `Dcm_Lcfg_DspUds.c` |
 | Limit for NRC `78` | 15 | `Dcm_Cfg_DslDsd.h` |
 
 The two large tables hold the same 20 services: 11 UDS and 9 OBD services. The third one holds only the 9
-OBD services, but no protocol row uses it. The table entry of a service carries a bit mask of allowed
-sessions. `Dcm_Dsl_Session.c` compares it with one bit for the active session: bit 0 default, bit 1
-programming, bit 2 extended.
+OBD services. The table entry of a service carries a bit mask of allowed sessions. `Dcm_Dsl_Session.c`
+compares it with one bit for the active session: bit 0 default, bit 1 programming, bit 2 extended.
 
 ##### OBD goes to another package
 
-Dcm also has source folders for the OBD services (`DcmDspOBD_Mode*`), but the switch for them is off.
-Instead, the tables name generated handler functions. They pass the request to an adapter in `NeoComPtc`,
+In the standard picture, DSP also carries out the OBD services. Here another package has this task. The
+service tables name generated handler functions for OBD. They pass the request to an adapter in `NeoComPtc`,
 and the adapter calls the OBD code in `NeoDiaBas`. Each of the nine services has its own generated
 handler, but only seven OBD functions stand behind them. Services `03`, `07` and `0A` all list fault
 codes, so they share `NeoI15031_srv37`.

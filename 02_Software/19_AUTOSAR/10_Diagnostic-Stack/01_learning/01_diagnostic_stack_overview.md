@@ -89,7 +89,7 @@ and FiM.
 | Dcm | Full session, dispatcher and service code in `NeoComDia`. The OBD requests are handed on to `NeoDiaBas`. | Real module, one part replaced |
 | Dem | `Dem_Init` and `Dem_MainFunction` have empty bodies in `neodsm2autosar_dem.c`. `Dem_PreInit` prepares a small buffer for early reports. `Dem_SetEventStatus` forwards to the native fault manager. | Adapter |
 | FiM | `FiM_Init`, `FiM_DemInit` and `FiM_MainFunction` are empty in `neodsm2autosar_fim.c`. Only the permission query does something. | Adapter |
-| Det | Complete small module in `NeoDSMBas/Det`. It records and returns. | Real module, softer reaction |
+| Det | Complete small module in `NeoDSMBas/Det`, with a generated configuration and a hook from the project. | Real module |
 
 An **adapter** offers the standard function names and translates each call to other code. New or
 bought-in AUTOSAR modules can therefore report faults without knowing the native fault manager.

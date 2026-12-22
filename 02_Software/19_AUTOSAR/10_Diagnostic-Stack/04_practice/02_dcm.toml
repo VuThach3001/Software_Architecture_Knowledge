@@ -27,9 +27,9 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "Where does the reference package process an OBD request such as service 03?"
-options = ["In the OBD folders of NeoComDia", "In NeoDiaBas, reached through an adapter", "In the CAN driver, before Dcm sees it", "In the default error tracer"]
+options = ["In the UDS folders of NeoComDia", "In NeoDiaBas, reached through an adapter", "In the CAN driver, before Dcm sees it", "In the default error tracer"]
 answer = 1
-explanation = "The OBD switch of Dcm is off. The service table names a generated handler, and an adapter calls the code in NeoDiaBas."
+explanation = "The service table names a generated handler. It passes the request to an adapter, and the adapter calls the code in NeoDiaBas."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0011"

@@ -26,10 +26,10 @@ id = "ar-diagnostic-stack-q-0024"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "In the reference package, a caller asks for the permission of a FID that does not exist. What is the result?"
-options = ["The output is set to FALSE and Det is informed.", "The output is set to TRUE and E_OK is returned.", "The ECU is reset by the fault manager.", "The output is unchanged and E_NOT_OK is returned."]
+prompt = "Why should a caller set its permission variable to FALSE before it calls FiM_GetFunctionPermission?"
+options = ["The call then runs faster on another core.", "The FiM needs FALSE to find the right FID.", "The inhibition counter then starts at zero.", "The function then stays off if the query fails."]
 answer = 3
-explanation = "The adapter checks the range, but it writes the output only for a valid FID. Set the variable to FALSE before the call."
+explanation = "A request that is not accepted returns E_NOT_OK. The start value FALSE makes sure that the function does not run in this case."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0025"

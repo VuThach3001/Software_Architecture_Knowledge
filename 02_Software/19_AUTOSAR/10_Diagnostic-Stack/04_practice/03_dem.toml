@@ -26,10 +26,10 @@ id = "ar-diagnostic-stack-q-0017"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "In the reference package, the early buffer is already full when a module calls Dem_SetEventStatus during pre-initialization. What happens?"
-options = ["The oldest report is replaced.", "The call waits for free space.", "The report is lost, but E_OK is returned.", "The report is lost and E_NOT_OK is returned."]
+prompt = "A monitor reports pre-failed, and Dem_SetEventStatus returns E_OK. What does the monitor know now?"
+options = ["The event is failed and confirmed.", "The fault has a memory entry.", "The Dem has taken over the report.", "The dependent function is inhibited."]
 answer = 2
-explanation = "The buffer has 30 places. Report 31 informs Det once and is dropped, but the return value stays E_OK."
+explanation = "The return value is about the report. Debouncing, storage conditions and the number of failed cycles decide about the rest."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0018"

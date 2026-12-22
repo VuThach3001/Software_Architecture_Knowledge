@@ -2,22 +2,16 @@
 id: ar-diagnostic-stack-n-05-default-error-tracer
 title: Default error tracer
 kind: concept
-packages: [NeoDSMBas, NeoESM, NeoConf, configuration_output]
+packages: [NeoDSMBas, NeoConf, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_DefaultErrorTracer, section: "7.1, 7.2, 7.3, 7.6, 8.1.3.2, 8.1.3.3, 8.1.3.4, 8.1.3.5, 8.1.5" }
-    - { release: R19-11, document: SWS_DiagnosticEventManager, section: "8.3.3.27" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det/Det.c" }
     - { package: NeoConf, path: "NeoConf/NeoDSMBas/Det/Det_ErrorSaver.c" }
     - { package: configuration_output, path: "_neoout/Det_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Det_Externals.h" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-    - { package: NeoESM, path: "NeoESM/EcuM/EcuM_Startup.c" }
-    - { package: NeoConf, path: "NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c" }
-    - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSM2AUTOSAR/neodsm2autosar_dem.c" }
-    - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSM2AUTOSAR/neodsm2autosar_dem_types.h" }
-    - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSM2AUTOSAR/dem.h" }
 status: draft
 ---
 
@@ -29,7 +23,7 @@ status: draft
 - Which four numbers identify a Det report?
 - Which report may stop the ECU, and which ones must return?
 - Why can the hook count 50 errors while the buffer shows only two?
-- Which reports leave no trace at all in the reference package?
+- What should a module do after it has reported a development error?
 
 ### Notes Section
 
@@ -85,72 +79,90 @@ too early is therefore lost. This is why Det should be initialized very early.
 
 #### 2. In the Reference Package
 
-Det is a real and small module in `NeoDSMBas/Det/Det.c`. `Det_Init` is the first initialization call of
-the startup core in `EcuM_AL_DriverInitOne`. One Dem function still runs earlier: `Dem_PreInit` is called
-while EcuM selects its configuration. The Det configuration has these effects:
+Det is a real and small module in `NeoDSMBas/Det/Det.c`. Its init call is the first one in the list of the
+startup core, `EcuM_AL_DriverInitOne` in `_neoout/EcuM_Cfg_Startup.c`. The rest comes from three places:
 
-| Setting | Value | Effect |
-|---|---|---|
-| Error hooks | 1, `Det_ErrorSaver` | Counts all reports and keeps the first and the last one |
-| Runtime error callouts | 0 | A runtime error calls nothing |
-| Transient fault callouts | 0 | The function always returns `E_OK` |
-| Error buffer | 10 entries | Keeps the first ten different reports. When it is full, a new kind is not stored and nothing is overwritten. |
-| Function to read the buffer | off | The software cannot read its own entries. You need a debugger. |
-| Filter for duplicates | on | A known set of four numbers is not stored again |
-| Forwarding to the log and trace module | off | No message leaves the ECU |
+| Place | Content |
+|---|---|
+| `NeoDSMBas/Det` | Fixed code and the templates for the generator |
+| `_neoout/Det_Cfg.h`, `_neoout/Det_Externals.h` | Generated: buffer size, switches, list of the hooks and their declarations |
+| `NeoConf/NeoDSMBas/Det/Det_ErrorSaver.c` | The hook, written by the project |
 
-##### The code does not stop
+##### Two recorders for development errors
 
-`Det_ReportError` returns `E_OK` after the hook and the buffer. The standard wants a stop at this point.
-So the calling module continues with its own error path, and a wrong call can stay unnoticed until
-somebody looks at the buffer.
+| Recorder | What it keeps |
+|---|---|
+| Hook `Det_ErrorSaver` | A counter of all reports, and the four numbers of the first and of the last one |
+| Error buffer of Det | The first ten different reports. A known set of four numbers is not stored again. When the buffer is full, nothing is overwritten. |
 
-##### Two of the three doors lead nowhere
+The two answer different questions. The counter tells how *often* something was wrong. The buffer tells how many
+*kinds* of mistakes there are. `Det_Init` clears the buffer.
 
-The buffer is filled only in `Det_ReportError`. The other two functions only call their callouts, and
-there are none. With forwarding off, a runtime error or a transient fault leaves **no trace** in this
-configuration.
+The buffer is an extra of this Det. The standard allows such extras after the hooks (7.3).
 
-The effect is small so far, because the software rarely uses these functions. A text search over the C
-files of the package folders, without comments, finds `Det_ReportError` with a bracket 1,451 times in 238
-files. `Det_ReportRuntimeError` has 6 matches and `Det_ReportTransientFault` has 2, and each number
-includes the definition in Det. Generated files in `_neoout` add 10 matches for runtime errors.
+##### Choices of every project
 
-##### Small details that matter in a debug session
+A Det configuration also has places for callouts and a switch for the log and trace module. This note does
+not list the choices of this product. In your own project, ask these questions in a review:
 
-- `Det_Init` clears the buffer, but not the counter and the first and last report in the hook.
-- `Det_Start` sets the buffer index back to 0. No C file of the packages or of the generated code calls it.
-- The search for duplicates runs outside the protected section. An interrupt with the same error at the
-  wrong moment can still create a second entry.
-- For event reports, the Dem adapter passes 0 as `ApiId`. In its header, 0 is the id of the version
-  query. The specification gives `Dem_SetEventStatus` the id `04` (SWS Dem 8.3.3.27). So the third number
-  can mislead you.
+1. Is there a callout for runtime errors and one for transient faults? Without it, the report function has nothing
+   of the project to call.
+2. Who reads the records: a debugger, a service of the software, or a log on a PC?
+3. What happens after `Det_ReportError`? The standard wants a stop (7.3). The project must decide how the ECU
+   gets back to a safe state.
+
+##### A rule for the reporting module
+
+Write the check so that it is safe with and without a stop. After the report, leave the function with an error
+value and do not use the wrong input:
+
+```c
+Std_ReturnType Demo_SetSpeed(uint16 speed)
+{
+    if (speed > DEMO_SPEED_MAX) {
+        (void)Det_ReportError(DEMO_MODULE_ID, 0u, DEMO_SID_SETSPEED, DEMO_E_PARAM);
+        return E_NOT_OK;
+    }
+    Demo_Speed = speed;
+    return E_OK;
+}
+```
+
+##### How often the functions are used
+
+A text search over the C files of the package folders, without comments, finds `Det_ReportError` with a
+bracket 1,451 times in 238 files. `Det_ReportRuntimeError` has 6 matches and `Det_ReportTransientFault` has 2.
+Each number includes the definition in Det. Development errors are by far the most common kind.
 
 #### 3. Worked Example
 
-A test bench is stopped in the debugger near the end of a shutdown. The RAM shows training values:
+All values here are invented, and so is the module `Demo` with the number 200. A test bench is stopped in the
+debugger. The RAM shows:
 
 | Place | Module | Instance | Api | Error |
 |---|---|---|---|---|
-| Buffer 0 | 54 | 0 | 0 | `10` hex |
-| Buffer 1 | 54 | 0 | 0 | `20` hex |
+| Buffer 0 | 200 | 0 | 3 | `10` hex |
+| Buffer 1 | 200 | 0 | 5 | `20` hex |
+| Hook, first report | 200 | 0 | 3 | `10` hex |
+| Hook, last report | 200 | 0 | 5 | `20` hex |
 | Hook, counter | 50 | | | |
 
 Read it step by step:
 
-1. Module 54 is Dem. Look up the error codes in its header: `10` hex is `DEM_E_PARAM_CONFIG` and `20`
-   hex is `DEM_E_UNINIT`.
-2. `ApiId` 0 comes from the adapter, so it does not name the called function. Search for the error codes
-   in `neodsm2autosar_dem.c`.
-3. Entry 0: the buffer for early event reports overflowed during startup. The adapter reports this only
-   once per start, at report number 31.
-4. Entry 1: `Dem_SetEventStatus` was called before `Dem_PreInit` or after `Dem_Shutdown`. The first case
-   cannot appear here, because Det was not initialized yet and dropped such reports. So the calls came
-   after `Dem_Shutdown`.
-5. The hook counted 50 reports. One of them was the overflow, so 50 − 1 = **49** calls came too late.
-   The filter stored this kind only once. The buffer is not full, so no other kind of report was lost.
+1. Look up the numbers in the header of `Demo`. Api 3 is `Demo_SetSpeed` and Api 5 is `Demo_Stop`. Error `10` hex
+   means "wrong parameter" and `20` hex means "not initialized".
+2. Entry 0: somebody called `Demo_SetSpeed` with a value outside the range. This was also the first report.
+3. Entry 1: somebody called `Demo_Stop` while the module was not initialized.
+4. The hook counted 50 reports, but there are only two kinds. The filter stored each kind once. Two of ten
+   places are used, so no other kind of report was lost.
+5. How often did each kind come? The buffer cannot tell. Correct the wrong speed and repeat the same test. Now the
+   counter shows 48. So 50 − 48 = **2** reports came from the wrong speed and 48 from `Demo_Stop`.
 
-The next step is a breakpoint in `Det_ErrorSaver`. The call stack then shows who still calls after the shutdown.
+The next step is a breakpoint in the hook. The call stack then shows who calls `Demo_Stop` too early or too late.
+
+> [!NOTE]
+> The numbers of a report are only as good as the caller makes them. An adapter may report for another module.
+> Always translate them with the header of the module that really calls Det.
 
 #### 4. Elsewhere
 

@@ -26,19 +26,19 @@ id = "ar-diagnostic-stack-q-0031"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What remains in RAM after Det_ReportRuntimeError in the reference package?"
-options = ["Nothing, because there is no callout and no buffer entry", "One entry in the error buffer", "Only the first and the last runtime error", "A message for the log and trace module"]
+prompt = "A project wants its own code to run after each runtime error. What must it configure in Det?"
+options = ["A runtime error callout", "A larger error buffer", "A second error hook", "A filter for duplicates"]
 answer = 0
-explanation = "Only Det_ReportError fills the buffer and calls the hook. No callout is configured for runtime errors, and forwarding is off."
+explanation = "Det_ReportRuntimeError calls the configured runtime error callouts. Error hooks belong to development errors."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0032"
 status = "draft"
 part = 3
 type = "written"
-prompt = "A Det buffer entry of the reference package shows module 54, instance 0, api 0, error 20 hex. Describe how you find the cause."
-model_answer = "Module 54 is Dem, and 20 hex is DEM_E_UNINIT in its header. The api number 0 comes from the adapter and does not name the called function, so I search for the error code in the adapter source. It is used in Dem_SetEventStatus. Calls before Dem_PreInit cannot appear, because Det was not initialized then. So I look for a caller after Dem_Shutdown, with a breakpoint in the error hook."
-rubric = ["Translate module and error number with the header", "Do not trust the api number 0", "Exclude the time before Det_Init", "Find the caller with a breakpoint in the hook"]
+prompt = "Invented example: a Det buffer entry shows module 200, instance 0, api 5, error 20 hex. The hook counter shows 48, and this is the only entry. Describe how you find the cause."
+model_answer = "I open the header of module 200 and translate the numbers: api 5 is Demo_Stop and error 20 hex means not initialized. The counter shows 48 reports but there is one entry, so the same mistake happened 48 times and the filter stored it once. The entry does not name the caller. I set a breakpoint in the error hook, run the test again and read the call stack."
+rubric = ["Translate api and error number with the header of the module", "48 reports of one kind, stored once by the filter", "The entry does not name the caller", "Find the caller with a breakpoint in the hook"]
 
 [[item]]
 id = "ar-diagnostic-stack-q-0033"
