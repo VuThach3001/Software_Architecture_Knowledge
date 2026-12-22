@@ -1,0 +1,66 @@
+note = "ecu-bsw-can-stack-n-04-can-state-manager-and-bus-off"
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0022"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does CanSM do first after a bus-off in this package?"
+options = ["It waits for L1 and then restarts the controller", "It switches the transceiver to standby mode", "It restarts the controller and keeps Tx offline", "It stores a confirmed fault in the Dem"]
+answer = 2
+explanation = "The controller is restarted in the same activation. Only transmission waits for L1 or L2."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "CanSM runs every 5 ms. The timer gets its first tick in the activation that detects the bus-off. L2 is 40 ticks. After how many milliseconds is the bus online again?"
+answer = 195
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "40 ticks span 39 periods: 39 × 5 ms = 195 ms."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0024"
+status = "draft"
+part = 2
+type = "written"
+prompt = "CanSM reports PRE_FAILED at every bus-off. How does the configuration of the event decide the effect, and which monitor leads to the stored fault?"
+model_answer = "The event is configured as debounced by the monitor itself. For such an event the Dem adapter takes only final results, so the intermediate PRE_FAILED does not change it. A separate monitor in the vehicle communication package counts bus-offs and confirms the error at 3. The fault manager adds a short debounce and then stores the fault."
+rubric = ["The event uses monitor-internal debouncing", "Only final results count for such an event", "A separate monitor counts bus-offs and confirms at 3"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0025"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "General CAN knowledge: a restarted controller must see 129 times 11 recessive bits. How long is that at 500 kbit/s in milliseconds?"
+answer = 2.838
+answer_unit = "ms"
+abs_tolerance = 0.05
+explanation = "129 × 11 = 1,419 bits. 1,419 / 500,000 s = 2.838 ms."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0026"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What still works during the L1 or L2 wait?"
+back = "Reception. The PDU mode is Tx offline, so only transmission is blocked."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does this package decide that the bus is healthy after a bus-off?"
+back = "No new bus-off happens for the TxEnsured time. A real transmit confirmation is not required, because that option is off."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0028"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why is the first recovery wait 45 ms although L1 is 50 ms?"
+back = "The timer starts and gets its first tick in the same activation. Ten ticks span nine periods of 5 ms."

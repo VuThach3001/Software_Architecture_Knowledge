@@ -1,0 +1,65 @@
+note = "ecu-bsw-can-stack-n-07-configuration-generators"
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0043"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which kind of action changes the configuration but writes no C code?"
+options = ["A validator", "A generator", "A compiler", "A forwarder"]
+answer = 3
+explanation = "Forwarders add or change values. Validators only read them. Generators write the code."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0044"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A recovery time of 0.2 s is configured. CanSM runs every 5 ms. Which number does the generator write into the C table?"
+answer = 40
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "(0.2 × 1000) / (0.005 × 1000) = 200 / 5 = 40."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0045"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A CanIf value in the generated table is wrong. The project folder of CanIf looks correct. Where can the value come from, and how do you search?"
+model_answer = "Forwarder actions of another package also write CanIf values, for example the network data and the length check callback. Look in the manifests for actions that create CanIf values. Then check their inputs and their logs."
+rubric = ["Another package forwards values into CanIf", "Find the actions that create CanIf values in the manifests", "Check the inputs and logs of those actions"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0046"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which pair uses Java classes with FreeMarker templates?"
+options = ["CanIf and CanSM", "CanNm and CanTrcv", "The driver and CanIf", "CanSM and CanNm"]
+answer = 1
+explanation = "CanNm and CanTrcv use Java and FreeMarker. The driver, CanIf and CanSM use Xpand and Xtend."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0047"
+status = "draft"
+part = 3
+type = "card"
+prompt = "A time of 0.052 s is divided into 5 ms ticks. What is the danger?"
+back = "The result is 10.4, and the fraction is lost. No rule that demands a multiple of the period was found."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0048"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which generated file do you open first to look up a CAN driver or CanIf setting?"
+back = "The CSV report of the CAN stack in the output folder. It lists the settings in readable form."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0049"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why do validators run before generators?"
+back = "A bad configuration then stops the build before any code is written from it."

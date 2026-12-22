@@ -1,0 +1,66 @@
+note = "ecu-bsw-can-stack-n-02-can-driver"
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A foreign node sends an extended frame that this ECU does not need. What happens?"
+options = ["A hardware filter drops it without any interrupt", "The controller answers it with an error frame", "The driver reports a lost frame to the DET", "It reaches the interrupt, and CanIf rejects it"]
+answer = 3
+explanation = "The last extended filter is a catch-all and accepts every extended id. Only foreign standard frames stop in hardware."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A standard frame with 8 bytes needs 111 bits with the gap. The bit rate is 500 kbit/s. How long does it take in microseconds?"
+answer = 222
+answer_unit = "µs"
+abs_tolerance = 0
+explanation = "111 bits / 500,000 bit/s = 222 µs, without stuff bits."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0010"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A bit has 20 time quanta: 1 sync, 7 propagation, 8 phase 1 and 4 phase 2. Where is the sample point in percent?"
+answer = 80
+answer_unit = "%"
+abs_tolerance = 0
+explanation = "(1 + 7 + 8) / 20 = 80 %."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0011"
+status = "draft"
+part = 3
+type = "written"
+prompt = "CAN_E_DATALOST appears once a day. FIFO 0 has 64 places. Why is a larger FIFO not your first idea?"
+model_answer = "Even with the shortest frames on a full bus, 64 places last about 6 ms. The interrupt was blocked for longer than that. So first look for a long interrupt lock or a handler of higher priority that runs too long."
+rubric = ["64 places last at least about 6 ms at 500 kbit/s", "The interrupt must have been blocked that long", "Look for long locks or long handlers first"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which event does the driver poll instead of using an interrupt?"
+back = "Bus-off. Receive and transmit confirmation use the interrupt."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Can_Write returns CAN_BUSY although the bus is fine. Name a reason besides a waiting buffer."
+back = "25 transmissions are not confirmed yet. The driver counts them and accepts no more until the interrupt has collected confirmations."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the interrupt handler clear the flag before it reads the FIFO?"
+back = "A frame that arrives during the loop sets the flag again. So a new interrupt follows and the frame is not forgotten."
