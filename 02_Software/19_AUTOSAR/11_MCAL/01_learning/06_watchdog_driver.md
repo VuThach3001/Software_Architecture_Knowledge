@@ -2,18 +2,15 @@
 id: ar-mcal-n-06-watchdog-driver
 title: Watchdog driver
 kind: concept
-packages: [Mcal, NeoConf, configuration_output]
+packages: [Mcal, NeoWdgS, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_WatchdogDriver, section: "1, 7.5, 7.6, 7.7, 8.3.1, 8.3.2, 8.3.3" }
-    - { release: R19-11, document: SWS_WatchdogInterface, section: "1, 7.1, 8.3.2" }
+    - { release: R19-11, document: SWS_WatchdogDriver, section: "1, 7.5, 7.6, 7.7, 8, 8.3.1, 8.3.2, 8.3.3" }
+    - { release: R19-11, document: SWS_WatchdogInterface, section: "1, 7.1, 8.3, 8.3.2" }
   code:
     - { package: Mcal, path: "Mcal/Wdg" }
+    - { package: NeoWdgS, path: "NeoWdgS/WdgIf" }
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/WdgM_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/neo_Emm_Report.txt" }
-    - { package: NeoConf, path: "NeoConf/NeoSftyHw/neof_NeoSftyHw_ErrHndlgSrv/neof_NeoSftyHw_ErrHndlgSrv_Emm_Cbk.c" }
-    - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
 status: draft
 ---
 
@@ -24,6 +21,7 @@ status: draft
 ### Cue Column
 - What does the driver do that the watchdog manager does not?
 - What is a trigger condition?
+- How can one source file serve a watchdog on every core?
 - How long does the ECU live after the manager stops?
 
 ### Notes Section
@@ -71,78 +69,111 @@ interrupt can meet it. The manager runs in a task, and tasks have jitter. The pe
 | Slow | Long timeout, for example during a long start-up |
 | Off | No supervision. A safety ECU may forbid it. |
 
+After `Wdg_Init` the driver starts in its default mode with an initial timeout (8.3.1). This gives the manager time
+to start. From then on, only new trigger conditions keep the service alive. The driver converts each condition from
+milliseconds to counts itself (8.3.3).
+
 `WdgIf`, the watchdog interface, only passes each call to the right driver by device number.
 
 #### 2. In the Reference Package
 
-There are six driver instances, one per core. Each core initialises its own instance first
-of all its drivers, except core 0, which prepares the timer module before it. All six
-have the same settings.
+This part shows the structure and the files of the driver.
 
-| Setting | Value |
+There is one driver instance per core, and each core initialises its own instance. All instances share the
+same fixed code. Only their data and their function names differ.
+
+```mermaid
+flowchart LR
+  T["WdgIf device table"] -->|"entry 0"| A["Functions of instance 0<br/>generated"]
+  T -->|"entry 1"| B["Functions of instance 1<br/>generated"]
+  A -->|"with data of instance 0"| C["Shared driver code<br/>in Mcal/Wdg"]
+  B -->|"with data of instance 1"| C
+  C --> H["Watchdog hardware<br/>of that core"]
+  classDef ecu fill:#d9f2d9,color:#193c2c
+  classDef mcal fill:#ffd6d6,color:#512321
+  class T ecu
+  class A,B,C,H mcal
+```
+*Two instances as an example. The generated functions are thin: they only add the data of their instance.*
+
+The standard asks for this naming: with more than one instance, the API names must be made unique (8). So no caller sees
+a function called just `Wdg_SetTriggerCondition`. The device table of `WdgIf` hides the long names.
+
+| Place | Kind of data |
 |---|---|
-| Permission after init | 500 ms |
-| Fast mode timeout | 30 ms |
-| Slow mode timeout | 10,000 ms |
-| Largest accepted trigger condition | 10,700 ms |
-| Off mode | Not allowed |
-| Window | Not used |
+| `Mcal/Wdg` | Fixed code: init, mode change, trigger condition, service routine, access to the hardware registers |
+| Generated C file per instance | The variables of the instance, for example its counter and state, and its thin functions |
+| Generated post-build file per instance | The settings of the fast and the slow mode, and which mode is the default |
+| Generated report per instance | The same settings as readable text |
+| `_neoout/WdgIf_Cfg.c` | The device table: two function pointers per instance |
 
-When the hardware runs out, it does not reset the chip itself. The alarm goes to the error module
-`neo_Emm`, which interrupts all six cores. The handler stores the reason and **resets the chip at once**.
-If the handler cannot run, the hardware runs out a second time. Then the error module resets
-the chip without software.
+This split has two benefits:
 
-The package differs from the standard in several points:
+1. **Less code.** The logic exists once, no matter how many cores the chip has.
+2. **No shared counter.** Each instance has its own variables, so each core keeps its own permission.
 
-| Topic | R19-11 | Reference package |
-|---|---|---|
-| Who services | A timer interrupt or a Gpt callback is suggested (7.6, 7.7) | A 10 ms task on each core |
-| Counter is 0 | New trigger conditions are ignored (8.3.3) | A new condition refills the counter |
-| Error reports | Development errors and extended production errors | Through the development error module |
-| External watchdog | Same API as an internal one (7.5) | Extra vendor functions in `WdgIf`, not one of the six devices |
+To read the driver, start at a thin function of one instance, note which data it passes on, and then follow the
+shared function in `Mcal/Wdg`.
 
-The second row looks dangerous, but the numbers explain it. The driver counts in steps of
-one third of the fast timeout, so 10 ms. The manager gives 19 ms in its normal mode, to all six
-devices. An integer division gives 19 / 10 = 1. The counter goes from 1 to 0 in every cycle. With
-the standard's rule, the driver would lock itself after the first service.
+The ECU also has an external watchdog with its own functions. The
+[watchdog interface](../../13_Watchdog-Stack/README.md) topic shows the pattern.
 
-The external watchdog sits in a separate supply chip. It asks questions, and a safety component
-must send the right answers over the fast serial link of the power stages. The calls pass through a
-second function table in `WdgIf`, but not through the MCAL watchdog driver.
+This note makes no statement about the supervision settings of a particular build.
 
 #### 3. Worked Example
 
-`WdgM_MainFunction` runs in the 10 ms task of core 2 and gives permission to all six devices.
-Suppose core 2 hangs. When does the watchdog of core 0 reset the chip?
+> [!NOTE]
+> All values in this example are invented. The watchdog stack topic uses the same ones. They do not come from the
+> reference package.
+
+| Setting | Invented value |
+|---|---|
+| Trigger condition | 120 ms |
+| Service period of the driver | 25 ms |
+| Hardware timeout | 80 ms |
+
+An invented ECU has two cores. The manager runs on core 1 and gives permission to both watchdogs. Suppose core 1
+hangs. When does the watchdog of core 0 run out?
+
+The driver divides the condition by its period and drops the remainder: $120 / 25 = 4.8$, so the counter is 4.
 
 | Time | What happens on core 0 |
 |---|---|
-| 0 ms | Last permission arrives: counter = 1 |
-| up to 10 ms | The next service uses it: counter = 0. The hardware timer starts again at 30 ms. |
-| 10 ms later | The task still runs, but the counter is 0. No service. |
-| 30 ms after the last service | The hardware runs out: alarm, interrupt, reset by the handler |
-| 60 ms after the last service | Only if the handler failed: second alarm, direct reset |
+| 0 ms | The last permission arrives: counter = 4 |
+| 15 ms | Service, counter = 3 |
+| 40 ms | Service, counter = 2 |
+| 65 ms | Service, counter = 1 |
+| 90 ms | Service, counter = 0. The hardware timer starts again at 80 ms. |
+| 115 ms | The service routine still runs, but the counter is 0. No service. |
+| 170 ms | The hardware runs out: 90 + 80 |
 
-Core 0 is healthy the whole time and still loses its watchdog. That is wanted: the manager checks
-tasks on all six cores, so its silence must stop every core.
+Core 0 is healthy the whole time and still loses its watchdog. That is the purpose of the permission: when
+the manager is silent, nobody can say that the software is healthy.
 
-The worst case is $10 + 30 = 40$ ms after the last permission, or $10 + 60 = 70$ ms if the handler
-fails. **These times are calculated from the configuration, not measured.** They leave out task
-jitter and the run time of the handler. The real reset can come earlier: the first of the six
-watchdogs to run out resets the whole chip, and the external watchdog may react too.
+The first service can come at any time in the 25 ms after the permission. The last one therefore comes after 75
+to 100 ms, and the hardware runs out after $75 + 80 = 155$ to $100 + 80 = 180$ ms. These times are calculated. They
+leave out task jitter.
 
-Now the start-up. The init gives $500 / 10 = 50$ services and also sets the hardware timeout to
-500 ms. The manager later changes to its normal mode with 19 ms and 30 ms. If it never does, the
-services stop after 500 ms and the hardware runs out up to 500 ms later: about 1 s in total, again
-calculated.
+**What does the division do to other conditions?** Only whole periods count:
+
+| Trigger condition | Counter | Latest time until the hardware runs out |
+|---|---|---|
+| 20 ms | 0 | The driver never services. The permission is worth nothing. |
+| 65 ms | 2 | 50 + 80 = 130 ms |
+| 120 ms | 4 | 100 + 80 = 180 ms |
+| 125 ms | 5 | 125 + 80 = 205 ms |
+
+Going from 120 to 125 ms adds a whole service and 25 ms of life. Going from 100 to 120 ms adds nothing. So a
+condition should be a multiple of the service period, and a review should look at the counter.
 
 #### 4. Elsewhere
 
-A single-core ECU usually has one internal watchdog and follows the standard more closely: a timer
-interrupt services it, and the counter lasts for several services. An external
-watchdog behind SPI can use the same driver API, so `WdgIf` can offer both as two devices.
-The manager then does not notice the difference.
+A single-core ECU usually has one internal watchdog and one driver instance. The standard suggests a hardware timer or a
+Gpt callback for the service (7.6). An external watchdog behind SPI or DIO can offer the same driver API (7.5), so
+`WdgIf` can present both as two devices. The manager then does not notice the difference.
+
+The reaction also differs between chips. On some, the timeout resets the chip directly. Others report it to an
+error unit first, and the configuration of that unit selects the reaction.
 
 **Related**
 - [05 · SPI handler driver](05_spi_handler_driver.md)
