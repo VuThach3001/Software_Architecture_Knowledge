@@ -27,7 +27,7 @@ part = 3
 type = "numeric"
 prompt = "Jobs are numbered from 0 to 191, with three jobs per cycle. Which job number belongs to the second timer interrupt of cycle 41?"
 answer = 124
-answer_unit = ""
+answer_unit = "(job number)"
 abs_tolerance = 0
 explanation = "41 × 3 = 123 is the first job of the cycle. The second one is 124."
 
@@ -38,7 +38,7 @@ part = 3
 type = "numeric"
 prompt = "The job list is lost in cycle 63 of 0 to 63. FrIf_SyncJob adds two cycles. In which cycle does it start to search for the next job?"
 answer = 1
-answer_unit = ""
+answer_unit = "(cycle number)"
 abs_tolerance = 0
 explanation = "(63 + 2) mod 64 = 1."
 

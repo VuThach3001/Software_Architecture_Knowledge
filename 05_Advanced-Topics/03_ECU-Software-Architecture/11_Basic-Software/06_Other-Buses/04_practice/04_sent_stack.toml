@@ -27,7 +27,7 @@ part = 3
 type = "numeric"
 prompt = "A receiver measures 201.6 µs for the calibration pulse and 72 µs for a nibble. Which value does the nibble have?"
 answer = 8
-answer_unit = ""
+answer_unit = "(nibble value)"
 abs_tolerance = 0
 explanation = "201.6 / 56 = 3.6 µs per tick. 72 / 3.6 = 20 ticks. 20 − 12 = 8."
 
