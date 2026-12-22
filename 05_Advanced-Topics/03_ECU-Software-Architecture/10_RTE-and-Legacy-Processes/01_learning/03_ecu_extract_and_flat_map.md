@@ -76,9 +76,12 @@ stronger test than equal totals. It catches a repeated entry that hides a missin
 
 Now restrict the same lookup to `SWC-TO-IMPL-MAPPING`. In the configured extract, 59 target paths occur
 once. Three other targets occur twice, three times and four times respectively. That gives 68 records but
-just 62 distinct targets. Before declaring any target ambiguous, examine the complete instance context
-and the implementation references in the records. Counting records cannot establish which code was
-linked.
+just 62 distinct targets. Do the repeated records select competing implementations?
+
+For each repeated target, compare its `CONTEXT-COMPOSITION-REF` and `COMPONENT-IMPLEMENTATION-REF`
+across the group. In all three groups both references stay the same. Grouping by context, target and
+implementation therefore yields 62 distinct combinations. Keep the original 68 records when checking
+other properties. This comparison answers only which implementations the references name.
 
 ##### Read the descriptors by target kind
 
@@ -113,10 +116,21 @@ the name of the file you checked.
 A build investigation starts with a surprising observation. The generated `NeoRteCfgGen_FlatMap.arxml`
 has a named `FLAT-MAP` and zero descriptors. Did all 587 entries disappear?
 
-Check `autosar_files_all.lst` under the RTE generation directory. Both the configured and generated maps
-appear there. In `_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log`, the generator reports an
-existing flat-map target while preparing the output. The configured file still supplies its descriptors.
-Reading only the new file would discard that evidence.
+Check `autosar_files_all.lst` under the RTE generation directory. Both the configured and generated
+maps appear there. In `_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log`, a `WARN` entry
+reports that the inputs already contain a flat-map entry for one component prototype from the OS
+scheduling extension. The next `INFO` entry names the map path the generator uses. It matches the
+full path of the `FLAT-MAP` in `config_ecu_flatmap.arxml`.
+
+The warning concerns one prototype. The configured file still supplies all 587 of its descriptors.
+A viewer that keeps only the last file for each map path can therefore display an empty map.
+
+There is one more contribution. Search the ARXML files in that list for
+`ASSOCIATED-RTE-PLUGIN-REF` under `FLAT-INSTANCE-DESCRIPTOR`. A third file supplies two additional
+descriptors under the same map path. Each targets a variable data prototype. The configured file
+contains 587 descriptors, the generated file contributes zero and the combined input set contains
+589 distinct descriptor paths. [Note 05](05_rte_plugins_in_use.md) follows the two added entries
+to the selected plugin.
 
 To test a specific component, take its full path from the configured flat view. Match it first inside the
 ECU mapping and then inside the ECU-side component targets of the map. Only after those matches should
@@ -137,6 +151,7 @@ each relation. The number of files, the split between configured and generated c
 element counts belong to this particular build.
 
 **Related**
+- [System template and ECU extract](../../../../02_Software/19_AUTOSAR/02_Methodology-and-Templates/01_learning/04_system_template_and_ecu_extract.md)
 - [AUTOSAR Methodology and Templates](../../../../02_Software/19_AUTOSAR/02_Methodology-and-Templates/README.md)
 - [02 · Top-level composition and flat view](02_top_level_composition_and_flat_view.md)
 - [04 · Generated RTE files](04_generated_rte_files.md)

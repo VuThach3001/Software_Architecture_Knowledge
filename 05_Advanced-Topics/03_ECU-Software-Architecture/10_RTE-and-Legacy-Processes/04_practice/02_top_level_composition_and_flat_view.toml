@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0007"
 status = "reviewed"
 part = 2
 type = "mcq"
-prompt = "What identifies the component instance at one end of an assembly connector?"
+prompt = "Two sensors share the same type and port name. Which part of the assembly connector selects the inlet sensor?"
 options = ["The name of the XML file", "The interface category alone", "The target port name alone", "The component context reference"]
 answer = 3
-explanation = "The context selects a prototype. The port reference then identifies its port."
+explanation = "CONTEXT-COMPONENT-REF selects the prototype. The port reference then selects a port on that instance."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0008"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "How many connectors of both kinds appear in the configured flat view before evaluating conditions?"
+prompt = "The configured flat view contains 292 assembly connectors and three delegation connectors. How many connector elements should an unfiltered XML count return?"
 answer = 295
 answer_unit = "connectors"
 abs_tolerance = 0
-explanation = "Add the 292 assembly connectors and three delegation connectors."
+explanation = "Count each connector once, including those with variation points. The total is 292 + 3 = 295."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0009"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "How would you investigate 817 missing providers in the generated flat view?"
-model_answer = "Index full prototype paths from both views, resolve provider contexts in the configured view, then check the target ports and conditions."
-rubric = ["Index both files", "Resolve all provider contexts", "Check ports and conditions"]
+prompt = "A viewer reports 817 missing provider contexts in the generated flat view. What would you load, and how would you check the result?"
+model_answer = "Index prototype paths from both contributions to the same composition. All 817 provider contexts resolve in the configured view. Resolve the target ports on the selected types and check any variation points separately."
+rubric = ["Index both contributions by full path", "Resolve 817 provider contexts in the configured view", "Check target ports and conditions"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0010"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "What distinguishes a prototype from its type?"
-back = "A prototype is one named use of a type within a composition."
+prompt = "Two sensor prototypes use one component type. Which part of their identity differs?"
+back = "Their instance paths. The two prototypes can share the design and port names while occupying different places in the composition."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0011"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "What does a delegation connector reach?"
-back = "An outer port of a composition and an inner endpoint."
+prompt = "Which two endpoints would you follow to trace an outer port into a composition?"
+back = "Follow the delegation connector from its outer port to the inner prototype and that prototype's port."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0012"
 status = "reviewed"
 part = 3
 type = "card"
-prompt = "Where do the 817 requester contexts resolve?"
-back = "810 match the generated file and seven match the configured file."
+prompt = "Why can a generated connector have both endpoints outside its own file?"
+back = "The configured and generated views contribute to the same composition. All 817 providers and seven requesters resolve in the configured view. The other 810 requesters resolve in the generated view."

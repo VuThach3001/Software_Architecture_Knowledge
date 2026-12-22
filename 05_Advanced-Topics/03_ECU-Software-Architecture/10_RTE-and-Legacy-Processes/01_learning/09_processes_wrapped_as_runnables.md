@@ -17,6 +17,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_IniEnd.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_DSM_Clear.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Ini.c" }
 status: reviewed
 ---
 
@@ -60,8 +61,8 @@ separate lets an integrator describe existing C code without renaming its public
 
 For a task-based invocation, follow the event to the ECU configuration. The mapping associates the event
 with an OS task. The configured position helps order work within that task. It carries no unit of time.
-For a conditional invocation, reaching a particular place in the task can mean evaluating a condition
-before deciding whether to call the runnable.
+To find out what triggers the call, check whether the task evaluates a condition at that position
+or calls the runnable every time the task reaches it.
 
 #### 2. In the Reference Package
 
@@ -97,20 +98,40 @@ starts it. In this wrapper both external triggers have required ports with trigg
 event gets its cadence from the period field. Inferring an `InitEvent` from the spelling of the second
 function would send a search to the wrong event class.
 
+In this build, activation of the corresponding task supplies each external trigger. Open
+`NeoTask_C1_Q1_IniEnd.c` for initialization and `NeoTask_DSM_Clear.c` for diagnostic clearing.
+Both task bodies call the monitor process unconditionally between its runnable hooks. Neither
+contains an `if` that tests the trigger again. To investigate a missing call, first trace the
+activation of the task that owns it.
+
 Across this single wrapper file, 1,078 application component types contain 4,191 runnable entities.
 Counting events separately gives 2,474 timing events, 1,441 external trigger events, 706 initialization
 events and 56 background events. Multiple events can refer to the same runnable. To count distinct entry
 points reached by those events, resolve their targets and inspect the symbols before counting. Summing
 event elements answers a different question.
 
-Try counting only the full reference strings in the wrapper file. The 4,677 start references point to
-4,131 distinct paths. Of those paths, 240 occur more than once. Keeping the full path matters because a
-short name identifies an element only in its own context. These counts describe the file before any
-measurement of the running ECU.
+Build an index of runnable paths from the package, component type, internal behavior and runnable
+name. Resolve the 4,677 start references against it. They all resolve, reaching 4,131 distinct paths.
+Of these paths, 3,891 occur once and 240 occur more than once. That leaves 60 of the 4,191 runnable
+declarations without a start reference in this file. Check other inputs and generated callers before
+drawing any conclusion about whether those functions execute.
+
+##### Match the full component name
+
+A prefix search brings up two similarly named components. Compare the exact component in each
+event reference before placing the breakpoint.
+
+| Wrapper | Cyclic position in `NeoTask_C0_Q1_100ms` | Initialization event | Task and position |
+|---|---:|---|---|
+| `NeoEGRClgLP_MonEta` | 239 | Initialization | `NeoTask_C1_Q1_Ini` at 103 |
+| `NeoEGRClgLP_Mon` | 240 | External trigger | `NeoTask_C1_Q1_IniEnd` at 404 |
+
+The generated 100 ms task calls the two cyclic functions in that order. A breakpoint in the first
+initialization task, however, misses the second component's setup entirely.
 
 #### 3. Worked Example
 
-Suppose a trace places the initialization call at position 404 and the cyclic call at 240. A reviewer
+Suppose a reviewer compares positions 404 and 240 for `NeoEGRClgLP_Mon` and
 concludes that initialization must run later. First group the entries by task. These positions belong to
 different tasks, so a numerical comparison cannot establish their execution order.
 
@@ -126,6 +147,7 @@ debugging method works for both origins. Resolve the event, identify the impleme
 the actual caller before drawing conclusions about timing.
 
 **Related**
+- [Task mapping of runnables](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/04_task_mapping_of_runnables.md)
 - [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
 - [06 · Process concept](06_process_concept.md)
 - [04 · Generated RTE files](04_generated_rte_files.md)

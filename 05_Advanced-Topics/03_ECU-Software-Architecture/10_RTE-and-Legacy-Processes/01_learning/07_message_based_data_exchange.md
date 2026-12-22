@@ -2,13 +2,14 @@
 id: ecu-rte-and-legacy-processes-n-07-message-based-data-exchange
 title: Message-based data exchange
 kind: flow
-packages: [NeoOs, NeoCoEng, NeoAirMod, generated_intermediates, logs]
+packages: [NeoConf, NeoCoEng, NeoAirMod, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: EXP_VFB, section: "4.3" }
     - { release: R19-11, document: SWS_RTE, section: "4.3.1" }
   code:
-    - { package: NeoOs, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c", symbols: [neo_OsShell_ActivateLongPeriodTasks] }
     - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StAdpr" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
@@ -18,6 +19,9 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt/msgcopy.opt" }
     - { package: logs, path: "_neolog/neobuild/module/build/msgcopy.log" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_20ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_50ms.c" }
+    - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StAdpr/neocoeng_stadpr.c" }
 status: reviewed
 ---
 
@@ -26,7 +30,7 @@ status: reviewed
 ## Topic: Message-based data exchange
 
 ### Cue Column
-- Which artifact identifies the copy selected for a particular function?
+- Can a later function change the writer copy before the send step?
 - When does the reader sample a message relative to its calculation?
 - How can the debugger show 41 while the monitor still reads 40?
 
@@ -38,7 +42,7 @@ status: reviewed
 sequenceDiagram
   participant A as Producer task
   participant W as Writer copy
-  participant B as Shared value
+  participant B as Base
   participant R as Reader copy
   participant Z as Consumer task
   A->>W: Update the local value
@@ -62,20 +66,19 @@ through generated copies and a link step.
 #### 2. In the Reference Package
 
 ```mermaid
-flowchart TB
-  subgraph Build["Build evidence"]
-    H["Message header"] -->|declaration| C["Compiled process"]
-    F["Adaptation records"] --> E["Reference editor"]
-    C --> E
-  end
-  subgraph Execution["Storage used by the two processes"]
-    A["Writer copy · C8_2"] -->|send| B["Base value"]
-    B -->|receive| D["Reader copy · C3_0"]
-  end
-  E -.->|writer reference| A
-  E -.->|reader reference| D
+sequenceDiagram
+  participant W as Core 2 · 10 ms task
+  participant B as Base
+  participant R as Core 0 · 100 ms task
+  Note over B: Previous publication is 40
+  W->>W: Prepare 41 in the writer copy
+  W->>R: Activate the task when due
+  R->>B: Receive before the send
+  B-->>R: Copy 40 into the reader copy
+  W->>B: Send 41
+  R->>R: Monitor reads 40
 ```
-*The dotted arrows represent build-time choices of storage. The solid arrows inside the lower group represent transfers of values.*
+*One possible execution on a cycle when the 100 ms task is due. Core 0 samples the previous publication before core 2 sends the new value.*
 
 ##### Follow one variable through the build
 
@@ -102,43 +105,59 @@ surrounding link stages.
 
 ##### Follow the value during execution
 
-Read `src_files/neomsgcp/neomsgcp_copy.c` together with the task sources under `src_files/rtegen`. The
-writer and reader use these steps in their respective task bodies.
+Read `src_files/neomsgcp/neomsgcp_copy.c` together with the task sources under `src_files/rtegen`.
+Start with the call order on core 2.
 
 1. `NeoTask_C2_Q1_10ms` calls its receive routine before the writer process. The receive code loads the writer copy from the base object.
 2. The writer process runs. Its adaptation record directs accesses to the writer copy.
-3. The send routine later in that task contains the transfer from the writer copy to the base object.
-4. In `NeoTask_C0_Q1_100ms`, the receive routine loads the reader copy from the base object before the monitor process runs.
+3. The same task then calls the adapter's restart process. When its guards allow, that process can call a helper that writes the same copy.
+4. Between runnable hooks, the task calls `neo_OsShell_ActivateLongPeriodTasks`. When the 100 ms counter expires, the helper activates `NeoTask_C0_Q1_100ms` on core 0.
+5. Core 2 reaches its send routine and copies `__C8_2` to the base.
 
-The two tasks have independent execution timelines. The order of steps within a task follows its C file.
-Step 4 can fall on either side of step 3 for a particular publication. Determining the observed order on
-a running ECU requires timing evidence.
+Follow the counter and the `ActivateTask` call in `NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c`.
+On a cycle when the 100 ms task is due, activation precedes the send. The tasks run on different
+cores, so core 0 can reach its receive routine while core 2 still has work to do before sending.
+That receive routine copies the base into `__C3_0` before the monitor runs. A trace on a common
+clock tells you which transfer happened first.
 
 There are two more copies of this variable in the receive code. The 20 ms task on core 0 loads `__C5_0`
 and the 50 ms task on that core loads `__C4_0`. Use the actual assignments to identify the task behind
 each suffix. For instance, the `3` in `__C3_0` would be a poor guess for the monitor's core number.
 
+##### Find the last write before publication
+
+In `neocoeng_stadpr.c`, follow the restart path into its helper. Match the cyclic function, the
+restart function and the helper separately in the adaptation records. All three select `__C8_2` for
+this variable. To see which assignments can execute, check both the compile-time selection and the
+runtime branch in the adapter.
+
+| Observation | What it establishes |
+|---|---|
+| Cyclic process returns | The copy holds a candidate for publication |
+| Restart path reaches the helper assignment | The helper writes that copy again, possibly with the same value |
+| Send step reads the copy | This is the value the task publishes to the base |
+
+A watch that stops only when the value changes can miss a repeated assignment. Trace the
+assignment sites as well as the send if you need to identify the last writer.
+
 #### 3. Worked Example
 
-Imagine the base holds 40 when the 100 ms receiver samples it. The writer then publishes 41 before the
-monitor reaches its calculation. Assuming no intervening write to the reader copy, the monitor still sees
-40. A watch on the base now shows 41. Both observations are consistent.
+Suppose the base holds 40 and the writer copy holds 41 when core 2 activates the 100 ms task.
+Assume the writer copy stays at 41 through the send. The same activation can lead to either result.
 
-To test this explanation, capture the base and reader copy at the receive step and again at the
-calculation. If the values have already diverged at the first observation, check where the debugger
-stopped relative to the assignment. If the base never changes, move back to the writer copy and its send
-step.
+| First transfer after activation | Second transfer | Base after both | Monitor reads |
+|---|---|---:|---:|
+| Core 0 receives 40 | Core 2 sends 41 | 41 | 40 |
+| Core 2 sends 41 | Core 0 receives 41 | 41 | 41 |
 
-Now change just one detail. Let the writer update its local copy to 42 but stop it before the send
-routine. If the receiver samples during that interval, the base can still hold 41 and the monitor can
-legitimately read 41. The writer has already computed a new result without publishing it. In this example
-the delay arises on the producer side. In the previous one, the reader had already sampled when
-publication occurred.
+In the first row the monitor can start its calculation after the send and still read 40. Its input
+was fixed earlier, when the receive routine copied the base into `__C3_0`.
 
-To separate the two cases, place one observation immediately after the writer calculation and another
-immediately after its send. Compare both with the receiver’s sampling time on a common time base. Record
-the values as well as the timestamps. Seeing the same number in two snapshots cannot tell you whether the
-sender published identical results twice or skipped a publication.
+To distinguish the rows, trace the activation, the send on core 2 and the receive on core 0.
+In `neomsgcp_copy.c`, stop immediately after the assignment that copies the base into the reader
+copy `__C3_0` in the 100 ms receive routine. Compare that copy with the value at the monitor's
+read. At the send, capture the writer copy `__C8_2` and the base. Record the timestamps as well
+as the values because two successive publications can carry the same number.
 
 #### 4. Elsewhere
 
@@ -148,6 +167,7 @@ guarantee either one. In a port-based design, investigate the configured communi
 generated accessors before applying this example to another signal.
 
 **Related**
+- [Implicit and explicit communication](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/03_implicit_and_explicit_communication.md)
 - [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
 - [06 · Process concept](06_process_concept.md)
 - [08 · Export and import declarations](08_export_import_declarations.md)

@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0055"
 status = "reviewed"
 part = 2
 type = "mcq"
-prompt = "Which observation best identifies the data interface used by a particular function?"
+prompt = "A native component and a legacy wrapper both have generated RTE headers. What tells you how a specific function gets its data?"
 options = ["The presence of an RTE type header", "The number of entries in a task file", "The suffix on an initialization symbol", "Its data accesses and include chain"]
 answer = 3
-explanation = "Both component types have generated headers. Trace the access in the implementation and resolve its declarations."
+explanation = "Trace the call that survives preprocessing and follow the included headers. In the monitor the input comes through a message header, even though its task includes a generated component header."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0056"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "Of 24 required ports, 16 use trigger interfaces and 2 use client-server interfaces. How many are sender-receiver ports in this source SWCD?"
+prompt = "NeoESC_Stack declares 24 required ports. Sixteen use trigger interfaces, two use client-server interfaces and the rest use sender-receiver interfaces. How many belong to the last group?"
 answer = 6
 answer_unit = "ports"
 abs_tolerance = 0
-explanation = "Subtract 16 and 2 from 24. This counts declarations before evaluating variation points."
+explanation = "24 - 16 - 2 = 6 declared sender-receiver ports. Check variation points before inferring which are active."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0057"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "Why could a breakpoint in the native initialization task miss the monitor's initialization process?"
-model_answer = "The native init event maps to NeoTask_C1_Q1_Ini. An external trigger starts the monitor's initialization in NeoTask_C1_Q1_IniEnd. Check the entry symbol and the generated caller for each."
-rubric = ["Identify the native event and task", "Identify the monitor trigger and task", "Verify symbols at both call sites"]
+prompt = "A breakpoint in NeoTask_C1_Q1_Ini catches native initialization but misses monitor setup. Which two event-to-symbol paths explain this?"
+model_answer = "An InitEvent leads to RE_NeoESC_Stack_Proc_Ini in NeoTask_C1_Q1_Ini. An external trigger leads to NeoEGRClgLP_Mon_Proc_Ini in NeoTask_C1_Q1_IniEnd. Check the exact SYMBOL in each runnable and its call in the corresponding task."
+rubric = ["Match the native event, symbol and task", "Match the monitor trigger, symbol and task", "Verify case and the RE_ prefix at the calls"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0058"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "Why can a legacy process have an RTE application header?"
-back = "The scheduling extension generates a component description for it, giving the RTE a component type to process."
+prompt = "How can a legacy monitor get an RTE application header while still reading legacy messages?"
+back = "The scheduling extension supplies a component description for dispatch. The implementation can continue to include the generated message header for data."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0059"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "Which header connects the native source to its RTE application header?"
-back = "neoesc_stack_inf.h includes Rte_neoesc_stack.h."
+prompt = "A search for a direct RTE include in neoesc_stack.c finds nothing. Where should you look next?"
+back = "Open neoesc_stack_inf.h. It includes Rte_neoesc_stack.h, which supplies the component access macros."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0060"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "What do the two required ports of the monitor wrapper carry?"
-back = "External triggers. Its input messages have separate declarations."
+prompt = "Why does searching the two required ports of the monitor wrapper fail to locate a message input?"
+back = "Both ports carry external triggers. Trace the data through the feature import and the generated message declaration."

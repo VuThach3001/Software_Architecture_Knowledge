@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0043"
 status = "reviewed"
 part = 2
 type = "mcq"
-prompt = "Which record tells you whether a named service reads or writes a variable?"
+prompt = "The adapter and monitor both declare the same external variable. Where would you check whether the monitor's cyclic service reads it?"
 options = ["The variable's data dictionary entry", "The service's variable usage record", "The generated external declaration", "The enclosing feature's short name"]
 answer = 1
-explanation = "The usage field ties a specific operation to a variable under a named service."
+explanation = "Within the named service, match the exact variable reference and read SW-VARIABLE-USAGE. The shared type declaration leaves direction open."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0044"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "A monitor imports 12 variables. Exactly one appears among this adapter's exports. How many still need a provider search?"
+prompt = "Of 33 imported references, 11 are services, eight are system constants and two are calibration parameters. One remaining variable matches the adapter. How many variables still need a provider search?"
 answer = 11
 answer_unit = "variables"
 abs_tolerance = 0
-explanation = "Subtract the one matching variable from the twelve imported variables."
+explanation = "There are 33 - 11 - 8 - 2 = 12 variable references. Removing the single match leaves 11."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0045"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "How would you investigate an import removed while the cyclic read remains?"
-model_answer = "Compare the edited imports with the provider's exports, locate the service read and C use, then regenerate and inspect the new headers after resolving the mismatch."
-rubric = ["Check the interface intersection", "Verify the read in the service and C", "Regenerate before checking the header"]
+prompt = "An import disappears from the monitor description. The old header still compiles and the cyclic read remains. How do you test the edited description?"
+model_answer = "Recompute the intersection of exported and imported variables. Check the service's READ record and the active C use. Resolve any discrepancy, regenerate, and inspect the new message header."
+rubric = ["Compare the edited interface lists", "Check the service and active code", "Regenerate before checking the header"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0046"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "Why can both sides have the same external declaration?"
-back = "Both can refer to an object of the same type. Direction comes from the interface and access records."
+prompt = "Why can two external declarations agree even when the consumer's import list is stale?"
+back = "The declarations describe a name and type. Check the current import and export lists and the service accesses to establish the dependency."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0047"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "Why can the first export in the adapter file lead to the wrong conclusion?"
-back = "It contains no variable references. A second export in the same file contains the relevant list."
+prompt = "Why does stopping at the first export interface miss NeoCoEng_tiNormal?"
+back = "The first export has no variable references. The second has 17, including the one name shared with the monitor's imports."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0048"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "Does one exported name imply one function writes it?"
-back = "No. The traced adapter declares two service writers for the same variable."
+prompt = "Why do three adapter functions selecting __C8_2 give a different count from the two declared WRITE services?"
+back = "The counts describe different things. The restart function can call a helper. The cyclic function and the helper contain the direct assignments. All three have storage records."

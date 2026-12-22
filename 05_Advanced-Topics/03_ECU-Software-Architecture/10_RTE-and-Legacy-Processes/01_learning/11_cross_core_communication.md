@@ -6,7 +6,7 @@ packages: [generated_intermediates, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "3.4.2, 4.3.4.1" }
-    - { release: R19-11, document: SWS_OS, section: "7.10.1, 7.10.3.1, 7.10.6" }
+    - { release: R19-11, document: SWS_OS, section: "7.10.1, 7.10.3.1, 7.10.6, 8.5.4.3" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/iocNeeds.arxml" }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
@@ -39,7 +39,8 @@ sequenceDiagram
   opt Successful receive
     A->>I: IocWrite_Rte_Rx_000000
   end
-  Note over I,B: A later read samples the latest value
+  Note over I,B: The pull callback can request activation
+  Note over B: The runnable reads later in its own context
   B->>I: IocRead_Rte_Rx_000000_0
   I-->>B: Status and data
 ```
@@ -104,9 +105,13 @@ Under `_neogen/neobuild/filegroup`, compare `includes/corepost/Ioc.h` with `src_
 header exposes OS accessors. The C file tells us which accesses the RTE actually requests and under which
 conditions.
 
-For `Rte_Rx_000000`, the header declares separate write and read functions, with the write assigned to
-`NeoApp_0_Q_1` and the read to `NeoApp_2_Q_1`. The trailing zero in `IocRead_Rte_Rx_000000_0` clearly
-cannot identify its CPU. The OS references put that reader on core 2.
+R19-11 SWS_OS §8.5.4.3 specifies a separate `IocRead` function for each receiver. For
+`Rte_Rx_000000`, `iocNeeds.arxml` sets `OsIocReceiverId` to 0. In this build that receiver ID
+appears as the final `_0` in `IocRead_Rte_Rx_000000_0`.
+
+To find the core, read the comments beside the declarations in `Ioc.h`. They identify
+`NeoApp_0_Q_1` as the writer and `NeoApp_2_Q_1` as the reader. Follow the reader's
+`OsApplicationCoreRef` in `Os_EcucValues.arxml` to confirm that receiver 0 runs on core 2.
 
 Compare `Rte_Rx_000048`. Its write macro assigns an eight-bit value to an IOC variable and its read macro
 obtains the value from that variable. A search for a distinct function body or a breakpoint on a function
@@ -114,6 +119,17 @@ name can therefore miss this route entirely. Start at the macro expansion and it
 
 > [!TIP]
 > Check the OS application references even when an access expands to a simple assignment. This second route goes from core 2 to core 5.
+
+##### Check whether a callback exists
+
+Look for `OsIocReceiverPullCB` under each of the 13 cross-core objects in `iocNeeds.arxml`.
+Only `Rte_Rx_000000` selects one. Its target is `Rte_ReceiverPullCB_Rte_Rx_000000_0` in
+`Rte.c`. For `Rte_Rx_000048`, a breakpoint on a receiver pull callback would miss a working
+transfer. Trace the macro at the receiving call site instead.
+
+R19-11 SWS_RTE §4.3.4.1 (`SWS_Rte_02736`) keeps runnable execution outside an IOC callback.
+Here the callback requests activation. To measure how long the consumer waits, record the request
+time and the actual start of the receiving runnable separately.
 
 #### 3. Worked Example
 
@@ -127,11 +143,12 @@ Two successful writes of 17 and then 23 before a single successful read illustra
 intervening write, the expected sample is 23. Missing 17 in that read is consistent with the configured
 semantics.
 
-A second experiment separates a route problem from a sampling problem. Observe the write, the activation
-request and the read independently. If two writes succeed before the first read, the single sample can
-legitimately skip an update. If no write occurs despite the callback running, inspect the receive status.
-If the write succeeds and the expected read never occurs, turn to the activation and task path. Each
-observation narrows the next search to a different stage.
+| Observation on `Rte_Rx_000000` | Next check |
+|---|---|
+| Com callback runs, IOC write is skipped | Inspect the receive status and the guard |
+| Write succeeds, no read follows | Check the activation request and whether the task reaches the consumer |
+| Two writes succeed before one read | Compare the sample with the second write |
+| Read succeeds, value still looks old | Compare the write and read timestamps for the same object |
 
 #### 4. Elsewhere
 
@@ -141,6 +158,7 @@ handling and the maximum gap between reads. For a legacy process using generated
 the transfer points described in note 07. The IOC inventory covers only one mechanism.
 
 **Related**
+- [Multicore RTE and IOC](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/06_multicore_rte_and_ioc.md)
 - [AUTOSAR Timing and Multicore](../../../../02_Software/19_AUTOSAR/18_Timing-and-Multicore/README.md)
 - [04 · Generated RTE files](04_generated_rte_files.md)
 - [07 · Message-based data exchange](07_message_based_data_exchange.md)

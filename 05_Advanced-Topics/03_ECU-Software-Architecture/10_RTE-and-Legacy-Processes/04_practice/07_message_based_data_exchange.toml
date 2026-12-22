@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0037"
 status = "reviewed"
 part = 2
 type = "mcq"
-prompt = "Which artifact identifies the copy selected for a particular function?"
+prompt = "Two functions name the same variable in C. What identifies the copy selected for each function in this build?"
 options = ["The public process prototypes", "The original variable declaration", "The variable adaptation records", "The task activation period"]
 answer = 2
-explanation = "The records associate a function and base variable with a particular copy."
+explanation = "Match the complete function and base variable in the adaptation records. Their pair selects the storage used by that function."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0038"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "How many nominal 10 ms writer periods fit into one 100 ms reader period?"
+prompt = "A writer task has a 10 ms period and the monitor task a 100 ms period. How many nominal writer periods fit between consecutive on-time monitor samples?"
 answer = 10
 answer_unit = "periods"
 abs_tolerance = 0
-explanation = "Divide 100 by 10. The result describes periods and does not guarantee ten observed changes."
+explanation = "100 divided by 10 gives ten periods. A sample can miss intermediate publications and several writes can publish the same number."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0039"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "How can the debugger show 41 while the monitor still reads 40?"
-model_answer = "The receive step took a copy when the base held 40. The writer later published 41 to the base. The monitor continued to read its own earlier sample."
-rubric = ["Identify the sampling step", "Explain the intervening send", "Distinguish the two storage locations"]
+prompt = "The monitor reads 40 while a watch on the base shows 41. Which sequence explains this, and where would you sample to test it?"
+model_answer = "Core 2 activated the 100 ms task before sending. Core 0 copied 40 from the base into __C3_0, then core 2 published 41. The monitor still reads 40 from its copy. Trace activation, the receive assignment, the send and the monitor read on one clock."
+rubric = ["Place activation before the send", "Explain how the receive samples 40 before publication", "Distinguish the base from the reader copy", "Compare transfer and read times"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0040"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "What information can a latest-value sample lose?"
-back = "Intermediate publications between consecutive samples."
+prompt = "If three different values are published between samples, which ones can the next latest-value sample recover?"
+back = "It can recover the last published value. The sample contains no history of the first two."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0041"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "What does gvared change in this build?"
-back = "It redirects variable references for selected functions in the relocatable image."
+prompt = "Why can a search for a copy suffix fail in the original C even when the process uses that copy?"
+back = "The build runs gvared on the relocatable image. It redirects selected variable references after compilation using the adaptation records."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0042"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "How do you identify the task associated with a copy suffix?"
-back = "Find the assignment in the generated copy routine and locate that routine in its task body."
+prompt = "Is a watch at the end of the cyclic writer enough to identify what the 10 ms task publishes?"
+back = "No. A conditional restart helper can write the same __C8_2 copy before send. Check the last assignment and the transfer to the base."

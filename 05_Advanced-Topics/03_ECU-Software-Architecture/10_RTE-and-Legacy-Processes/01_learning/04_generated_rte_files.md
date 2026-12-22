@@ -13,6 +13,9 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c" }
     - { package: logs, path: "_neolog/neobuild/module/rtegen/rtegen.log" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_neoesc_stack.h" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_Hook.h" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
 status: reviewed
 ---
 
@@ -80,9 +83,10 @@ include `Rte_Call_` macros for operations, `Rte_DRead_` macros for data access a
 macros for inter-runnable variables. Keep the entire suffix from the call. A search for the prefix alone
 can mix different ports or even different mechanisms.
 
-The header count also includes 338 files beginning with `SchM_`. Of these, 169 end in `_Type.h`. A BSW
-module typically starts its search in this family. Counting every header as an application component
-would therefore introduce a large error before even considering common RTE headers.
+To find a BSW module's scheduler API, start with the `SchM_` family. Of the 338 headers in this
+family, 169 end in `_Type.h`. Check the matching interlink header for main function declarations and
+exclusive areas. [Note 12](12_bsw_scheduler_headers.md) shows where NvM supplies its separate
+exclusive area configuration.
 
 ##### Choose the right translation unit
 
@@ -103,15 +107,17 @@ their execution order. This separates a missing write from a read that happened 
 
 ##### Test a header search
 
-For a concrete example, inspect the generated application header for `NeoESC_Stack`. It defines two
-`Rte_DRead_` macros. Compare their complete names to the data reads in the component source. If a source
-access has no match, first check whether the preprocessor kept that branch. Looking through the whole
-source before applying the selection can add calls the compiler never sees. Note 10 works through this
-difference for the same component.
+Trace either of the two `Rte_DRead_` macros in `Rte_neoesc_stack.h`. Start at the spelling the
+application uses, then take the function name from the macro expansion. The same header declares
+that second name. Its definition in `Rte.c` reaches the start hook site, reads the value, reaches
+the return hook site and returns the result. A breakpoint on the expanded function tests both
+the name resolution and whether execution reaches that read.
 
-For a scheduling question, compare the entry and return hooks around the process in the generated 100 ms
-task with the corresponding definitions in `Rte_Hook.h`. A hook name in source establishes an
-instrumentation point. Its expansion determines what the compiler actually receives.
+For a scheduling question, choose the task by its full name. Four generated task filenames contain
+`100ms`. Open `NeoTask_C0_Q1_100ms.c` for `NeoEGRClgLP_Mon_Proc`. Compare the hooks on either
+side of the call with their definitions in `Rte_Hook.h`. Inspect the expansion to see what the
+compiler actually receives. Note 05 shows why even the order of a hook and the operation it names
+deserves a check.
 
 #### 3. Worked Example
 
@@ -124,12 +130,8 @@ also appears in this file. For individual read and write operations, move to `Rt
 corresponding APIs call plugin functions. A lifecycle breakpoint and a communication breakpoint therefore
 belong in different translation units. Neither one by itself establishes how often a task runs.
 
-Suppose a debugger shows that the write worked on the first attempt but the target value looks stale.
-Verify the destination after macro expansion before moving the breakpoint. If the expression updates a
-temporary copy, watching a separate backing object at that instant can give a misleading result. Identify
-the code that transfers the copy, then stop on either side of the transfer. The legacy example in note 07
-gives a concrete case in which two watches on the same logical quantity legitimately show different
-values.
+For a stale value in a legacy process, [note 07](07_message_based_data_exchange.md) traces the
+writer copy, the base and the reader copy across two tasks.
 
 #### 4. Elsewhere
 
@@ -139,6 +141,7 @@ configured macro expansion, then follow the symbols in that build. Reusing an ol
 that `Rte_Lib.c` always owns lifecycle code can send a search in the wrong direction.
 
 **Related**
+- [RTE API and generated accessors](../../../../02_Software/19_AUTOSAR/04_RTE/01_learning/02_rte_api.md)
 - [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README.md)
 - [01 · RTE package tour](01_rte_package_tour.md)
 - [05 · RTE plugins in use](05_rte_plugins_in_use.md)

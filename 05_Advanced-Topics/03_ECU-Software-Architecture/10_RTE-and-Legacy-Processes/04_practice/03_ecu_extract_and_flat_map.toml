@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0013"
 status = "reviewed"
 part = 2
 type = "mcq"
-prompt = "Which element answers a question about placement on an ECU?"
+prompt = "A component has a selected implementation. Which element would you inspect next to find the ECU hosting its instance?"
 options = ["SWC-TO-IMPL-MAPPING", "FLAT-INSTANCE-DESCRIPTOR", "SWC-TO-ECU-MAPPING", "ASSEMBLY-SW-CONNECTOR"]
 answer = 2
-explanation = "The placement mapping groups component instance references with an ECU instance."
+explanation = "SWC-TO-ECU-MAPPING groups instance references under a deployment target. An implementation reference alone leaves the ECU unspecified."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0014"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "Of 134 parameter descriptors, 37 have upstream references. How many lack one?"
+prompt = "A reverse lookup keeps only the 37 of 134 parameter descriptors with an upstream reference. How many valid ECU-side descriptors would the filter drop?"
 answer = 97
 answer_unit = "descriptors"
 abs_tolerance = 0
-explanation = "Subtract 37 from 134 and retain those ECU-side targets."
+explanation = "The other 97 still have ECU-side targets. A missing upstream link limits reverse lookup."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0015"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "How would you investigate a generated flat map with no descriptors?"
-model_answer = "Check the generation input list for both maps, count the configured descriptors and inspect the generator log for an existing target."
-rubric = ["Inspect both inputs", "Count the configured entries", "Consult the generation log"]
+prompt = "A viewer shows an empty flat map after loading the generated file. How would you test whether the original descriptors were lost?"
+model_answer = "Check the input list and compare the full map paths. The configured file contributes 587 descriptors, the generated one contributes zero and a third input contributes two. Check the generation log for the existing map and confirm the viewer combines the contributions."
+rubric = ["Check input list and map paths", "Reconcile the 587, zero and two descriptors", "Use the generation log and check how the viewer combines files"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0016"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "Why retain the context of an instance reference?"
-back = "It distinguishes uses of the same type or local name in different branches."
+prompt = "Two branches each contain a sensor called Inlet. What must a flat-map lookup preserve?"
+back = "Keep the complete context of the instance reference so the identical local names resolve to different sensors."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0017"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "How many different component targets do the 68 configured implementation mappings mention?"
-back = "62 distinct target paths. Some paths appear in several records."
+prompt = "Do the 68 configured implementation mappings imply 68 distinct instances or competing implementations?"
+back = "They name 62 target paths. The three repeated targets each retain the same composition context and implementation reference."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0018"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "Which attribute separates component descriptors from variable descriptors?"
-back = "DEST on the target reference inside the ECU extract side of each descriptor."
+prompt = "How do you count just the component descriptors on the ECU side of a flat map?"
+back = "Inspect the target's DEST within ECU-EXTRACT-REFERENCE-IREF. Count component prototype targets separately from variables, parameters and mode groups."

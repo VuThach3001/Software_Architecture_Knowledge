@@ -87,9 +87,10 @@ of `SW-VARIABLE-REF` entries. The two sets of 17 and 12 names have one name in c
 `NeoCoEng_tiNormal`. That intersection identifies the particular exchange to test. The other eleven
 monitor inputs require separate searches for their providers.
 
-Counting every occurrence of the tag across the consumer file would mix several purposes. Its import
-interface also contains references to services, calibration parameters and system constants. Keep these
-in separate lists. They describe additional dependencies that would distort a count of message variables.
+The `IMPORT` branch of `neoegrclglp_mon_neoparvar.xml` contains 33 references. Group them by kind
+to see why the table lists only 12. The branch references 12 variables, 11 services, eight system
+constants and two calibration parameters. Of those 12 variables, just one also appears in this
+adapter's exports.
 
 ##### Find the access in a named service
 
@@ -110,9 +111,18 @@ The adapter source includes `neocoeng_msg.h`. On the monitor side `neoegrclglp_m
 the same base variable as an external `uint32` object. The adapter C file contains assignments to it. On
 the monitor side, the use appears in the cyclic section of the private header.
 
-This check resolves the direction and the common type. There is still a separate question about which
-storage each process sees. The adaptation records select different copies for the two functions. Follow
-note 07 when comparing their values at runtime.
+Now compare the service records with the adaptation records for the same variable.
+
+| Question | Count | What you counted |
+|---|---:|---|
+| Which variable connects this pair? | 1 | Name in both interface lists |
+| How many adapter services declare a write? | 2 | Service records with `WRITE` for this name |
+| Which adapter functions select the writer copy? | 3 | Cyclic process, restart process and its helper |
+
+The last count includes the restart function that can call the helper. The direct assignments are in
+the cyclic process and the helper. An adaptation record identifies storage. To decide whether a
+particular invocation writes the value, follow the call and its guards in C. Note 07 shows how a
+second assignment can occur before publication.
 
 #### 3. Worked Example
 
@@ -140,6 +150,7 @@ feature interfaces and continues through the service records. In either case, ch
 the interface. An interface name alone can cover many distinct quantities.
 
 **Related**
+- [Ports and interfaces](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/01_learning/03_ports_and_interfaces.md)
 - [AUTOSAR Software Components and VFB](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/README.md)
 - [06 · Process concept](06_process_concept.md)
 - [07 · Message-based data exchange](07_message_based_data_exchange.md)

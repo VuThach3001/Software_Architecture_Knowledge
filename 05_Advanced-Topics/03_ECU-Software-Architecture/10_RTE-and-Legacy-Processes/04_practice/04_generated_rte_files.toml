@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0019"
 status = "reviewed"
 part = 2
 type = "mcq"
-prompt = "Which file defines Rte_Start in this build?"
+prompt = "Rte_Main.h gives the declaration of Rte_Start. Which file contains the body to inspect for plugin startup?"
 options = ["Rte_Main.h", "Rte_Lib.c", "Rte_Hook.h", "Rte.c"]
 answer = 1
-explanation = "Rte_Main.h declares the API. Its definition in this build is in Rte_Lib.c."
+explanation = "In this build Rte_Lib.c defines Rte_Start and calls the SRCom lifecycle entry."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0020"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "Of the 99 generated C files, how many remain after excluding Rte.c and Rte_Lib.c?"
+prompt = "The rtegen group has 99 C files. Two are Rte.c and Rte_Lib.c. How many individual task source files should you expect?"
 answer = 97
 answer_unit = "files"
 abs_tolerance = 0
-explanation = "The remaining files each contain one task definition."
+explanation = "Each of the other 97 files contains one TASK definition. Count definitions to check the assumption."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0021"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "How would you distinguish plugin startup from a data transfer in the debugger?"
-model_answer = "Find the lifecycle declaration in Rte_Main.h, follow Rte_Start into Rte_Lib.c and break separately at the plugin access in Rte.c."
-rubric = ["Locate the declaration", "Trace the startup call", "Locate a separate data operation"]
+prompt = "SRCom starts successfully, yet the signal stays stale. Where would you put separate breakpoints for startup and an explicit write?"
+model_answer = "Follow the declaration in Rte_Main.h to Rte_Start in Rte_Lib.c. Observe the plugin startup there. Trace the selected Rte_Write operation in Rte.c and observe its plugin result independently."
+rubric = ["Resolve the declaration to the lifecycle body", "Identify the startup call", "Observe a separate write and its result"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0022"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "Why can a visible RTE call have no function of the same name?"
-back = "A macro may expand to a data access or a differently named function."
+prompt = "A breakpoint on an application-facing Rte_DRead name never binds. Which name should you try next?"
+back = "Expand the macro in the component header. Both reads in Rte_neoesc_stack.h lead to differently named functions defined in Rte.c."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0023"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "Where are the system constant macros found in this build?"
-back = "Rte_Cfg.h contains the Rte_SysCon_ family."
+prompt = "Which generated header would you check for a Rte_SysCon_ macro before comparing two build selections?"
+back = "Rte_Cfg.h. Check the value visible to the translation unit whose conditional code you are investigating."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0024"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "What does a task source establish about two calls?"
-back = "Their order and conditions within that task, subject to the selected build and runtime path."
+prompt = "Four generated task filenames contain 100ms. How do you find the monitor's actual caller?"
+back = "Find the exact call of NeoEGRClgLP_Mon_Proc in NeoTask_C0_Q1_100ms.c. Separate it from the surrounding hooks and check any guards."

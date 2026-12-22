@@ -2,18 +2,20 @@
 id: ecu-rte-and-legacy-processes-n-06-process-concept
 title: Process concept
 kind: concept
-packages: [NeoOs, NeoAirMod, NeoConf, generated_intermediates]
+packages: [NeoConf, NeoAirMod, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "7.2, 7.2.3" }
     - { release: R19-11, document: SWS_RTE, section: "8.5.1" }
   code:
-    - { package: NeoOs, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_IniEnd.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_DSM_Clear.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data/neoegrclglp_mon_dat.h" }
 status: reviewed
 ---
 
@@ -96,14 +98,18 @@ The preprocessor selects the contents using `CODE_SECTION`. The initialization f
 header tests the selector and undefines it. Reading the header from top to bottom as one uninterrupted
 calculation would combine work that runs under different conditions.
 
-The cyclic section uses data that never appears in the argument list. To find the declarations, follow
-`neoegrclglp_mon_inf.h` to the generated message header `neoegrclglp_msg.h` and the data header
-`neoegrclglp_mon_dat.h`. To understand when an input changes, follow the message path in note 07.
+The cyclic section uses data that never appears in the argument list. Follow
+`neoegrclglp_mon_inf.h` into two different directories under `_neogen/neobuild/filegroup/includes/`.
+Look for message declarations in `neomsgcp/neoegrclglp_msg.h` and component data declarations in
+`data/neoegrclglp_mon_dat.h`. To understand when an input changes, follow the message path in note 07.
 
 ##### Check the caller
 
-To confirm the core indicated by a task name, use the task’s OS application and its core reference in
-`NeoConf/NeoOs/Os/Os_EcucValues.arxml`. Note 11 applies this check to communication endpoints.
+Which core handles a clear request? The name `NeoTask_DSM_Clear` gives no core number. In
+`NeoConf/NeoOs/Os/Os_EcucValues.arxml`, follow the task assignment to its OS application, then follow
+`OsApplicationCoreRef`. Both the clear task and the cyclic task belong to `NeoApp_0_Q_1` on core 0.
+The initialization task belongs to `NeoApp_1_Q_1` on core 1. Filtering a trace by core 0 still leaves
+two different paths into the monitor. Keep the task and function name with every hit.
 
 Find each full name in `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched`. Search for the complete
 process token because the cyclic name also begins the initialization name. The schedule places the three
@@ -131,9 +137,10 @@ calculation.
 The nominal period gives ten opportunities per second in steady operation. That arithmetic assumes every
 period is serviced. A count of actual executions needs a trace over a defined time window.
 
-A useful trace captures three fields for each hit — the core, the calling task and the complete function
-symbol. Sorting by the function prefix alone would group the one-time setup and cyclic evaluation
-together and obscure the reason for the first gap.
+Start a two-second trace just after a cyclic call. With calls exactly 100 ms apart, the trace
+contains the next 20 cyclic entries. One diagnostic clear brings the total to 21 entries into
+the component on core 0. Filter on the exact caller and symbol before treating the extra hit as
+a scheduling fault.
 
 #### 4. Elsewhere
 
@@ -143,6 +150,7 @@ investigations meet at generated task code. The different starting points explai
 to component descriptions can miss the original scheduling decision.
 
 **Related**
+- [Runnables and events](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/01_learning/09_runnables_and_events.md)
 - [AUTOSAR Software Components and VFB](../../../../02_Software/19_AUTOSAR/03_Software-Components-and-VFB/README.md)
 - [07 · Message-based data exchange](07_message_based_data_exchange.md)
 - [09 · Processes wrapped as runnables](09_processes_wrapped_as_runnables.md)

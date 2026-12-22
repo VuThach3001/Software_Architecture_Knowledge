@@ -5,51 +5,51 @@ id = "ecu-rte-and-legacy-processes-q-0031"
 status = "reviewed"
 part = 2
 type = "mcq"
-prompt = "Which file shows the periodic call of the monitor in the integrated build?"
+prompt = "A breakpoint in the monitor hits only once, at the end of startup. Which file shows the separate periodic call to inspect next?"
 options = ["The public process declaration header", "The generated message declaration header", "The generated end-of-initialization task source", "The generated core 0 100 ms task source"]
 answer = 3
-explanation = "The 100 ms task contains the call between the generated runnable hooks."
+explanation = "The cyclic entry sits between runnable hooks in NeoTask_C0_Q1_100ms.c. The initialization function has a different caller on core 1."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0032"
 status = "reviewed"
 part = 3
 type = "numeric"
-prompt = "At one invocation per 100 ms period, how many invocations fit into two complete steady-state seconds?"
+prompt = "A two-second trace on core 0 starts just after a cyclic call and includes one diagnostic clear. If cyclic calls are exactly 100 ms apart, how many hits belong to the cyclic process alone?"
 answer = 20
 answer_unit = "invocations"
 abs_tolerance = 0
-explanation = "Two seconds contain 2,000 ms. Dividing by 100 ms gives 20 periods."
+explanation = "The preceding call is outside the window. The next 20 calls fall inside it, at 100 ms intervals. The diagnostic clear adds one hit in a different task."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0033"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "Why might a breakpoint fire only at startup, and where would you check next?"
-model_answer = "A breakpoint on the initialization function catches its call from the core 1 initialization task. Locate the separate cyclic entry in the schedule and trace its call from the core 0 100 ms task."
-rubric = ["Identify the initialization function", "Distinguish the cyclic entry", "Check the correct task and core"]
+prompt = "A trace contains only NeoEGRClgLP_Mon_Proc_Ini. How would you distinguish a misplaced breakpoint from a missing cyclic call?"
+model_answer = "Check whether the hit came from NeoTask_C1_Q1_IniEnd on core 1. Find the exact NeoEGRClgLP_Mon_Proc call in NeoTask_C0_Q1_100ms on core 0. If the task runs, trace its path to that call. Otherwise check task activation."
+rubric = ["Identify the one-time caller", "Locate the cyclic symbol and core", "Check activation and the path to the call"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0034"
 status = "reviewed"
 part = 1
 type = "card"
-prompt = "What is a process in this schedule?"
-back = "A named function that a task calls as one unit of work."
+prompt = "Does a process entry in the schedule have its own OS task?"
+back = "The entry names a function that a task calls. Several such functions can share a task and return to it in turn."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0035"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "Why does the same private header occur inside three functions?"
-back = "The section selector chooses different portions of the header for each function body."
+prompt = "How does the monitor use one private header for three different process bodies?"
+back = "CODE_SECTION selects the part to include. Section 2 initializes, section 3 handles a clear request and section 4 performs the cyclic work."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0036"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "What does the public prototype leave unspecified?"
-back = "The caller, activation conditions and timing of the process."
+prompt = "The diagnostic clear prototype has no arguments. How would you establish which core calls it?"
+back = "Find the call in NeoTask_DSM_Clear. Follow the task assignment to NeoApp_0_Q_1 and its core reference to core 0."
