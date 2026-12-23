@@ -2,17 +2,13 @@
 id: ecu-bsw-complex-drivers-n-05-solenoid-valve-adaptation
 title: Solenoid valve adaptation
 kind: concept
-packages: [NeoESVlv, NeoEpm, NeoCDShdG, NeoConf]
+packages: [NeoESVlv, NeoCDShdG]
 sources:
   spec:
     - { release: R19-11, document: EXP_CDDDesignAndIntegrationGuideline, section: "6.2, 7.3.3, 7.4" }
   code:
-    - { package: NeoESVlv, path: "NeoESVlv/NeoESVSys_CtrlSt" }
-    - { package: NeoESVlv, path: "NeoESVlv/NeoESVSys_Bas" }
-    - { package: NeoESVlv, path: "NeoESVlv/NeoESVAdpn_SwtTiOn" }
-    - { package: NeoESVlv, path: "NeoESVlv/NeoESVAdpn_TrncPulnPerd" }
-    - { package: NeoESVlv, path: "NeoESVlv/NeoESVPs_Hw" }
-    - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched", symbols: [NeoTask_C1_Q1_2ms] }
+    - { package: NeoESVlv, path: "NeoESVlv" }
+    - { package: NeoCDShdG, path: "NeoCDShdG/NeoCDShdG_GTMLib" }
 status: draft
 ---
 
@@ -21,11 +17,11 @@ status: draft
 ## Topic: Solenoid valve adaptation
 
 ### Cue Column
-- What does this valve control, and why does its closing angle matter?
-- Why must the driver learn the switching time of each valve?
+- Why is there a delay between the electrical pulse and the movement of a valve?
 - What is the difference between control and adaptation?
-- Where does a learned value live, and how is it used again?
-- Why does the pulse start as a time but end as an angle?
+- Which steps does every adaptation need?
+- How do a periodic calculation and an irregular interrupt share their data?
+- Why does a driver learn in small steps?
 
 ### Notes Section
 
@@ -33,11 +29,11 @@ status: draft
 
 ```mermaid
 flowchart LR
-  N["Nominal time<br/>from maps"] --> SUM(("+"))
+  N["Expected delay<br/>from a model or map"] --> SUM(("+"))
   L["Learned offset<br/>from memory"] --> SUM
-  SUM --> A["Start angle"]
-  A --> V["Valve closes"]
-  V --> M["Measure the<br/>real switching time"]
+  SUM --> A["Start of<br/>the pulse"]
+  A --> V["Valve moves"]
+  V --> M["Measure the<br/>real delay"]
   M -->|"plausible?"| L
   classDef cdd fill:#fff3b0,color:#4a3f10
   classDef mem fill:#e6d9ff,color:#302448
@@ -46,37 +42,51 @@ flowchart LR
   class L mem
   class V hw
 ```
-*Each measurement improves the learned offset, and the offset moves the next start angle.*
+*Each measurement improves the learned offset, and the offset moves the start of the next pulse.*
 
-A high-pressure fuel pump has a piston that a cam on a shaft moves. A **solenoid valve** decides how much of each stroke goes into the
-high-pressure side. When the valve closes early in the stroke, the pump delivers much. When it closes late, it delivers
-little. So the *closing angle* sets the quantity.
+A **solenoid valve** is a coil that moves a needle or a piston. The driver switches on the voltage, but the valve does not move at
+once. The current must rise first, because the coil is an inductance. Only when the magnetic force is larger than the
+spring force does the valve move. The time between both moments is the **switching delay**.
 
-The driver cannot set the closing angle directly. It switches on the current, and the valve closes some time later. This
-**switch-on time** differs from valve to valve and changes with voltage, temperature and age. **Adaptation** means that the
+The delay is not a constant:
+
+| Influence | Effect |
+|---|---|
+| Lower supply voltage | The current rises more slowly, so the delay is longer |
+| Higher coil temperature | The resistance is higher and the current is smaller, so the delay is longer |
+| Production tolerance | Two valves of the same type have different delays |
+| Age and wear | The delay changes slowly over the years |
+
+The first two can be calculated from measured values. The last two are not known in advance. **Adaptation** means that the
 driver measures the real value and remembers the difference to the expected one.
+
+A **controller** also corrects errors, but it forgets. It reacts to the error of this moment. An adaptation remembers what it
+has learned, so the next start is already correct.
 
 #### 2. In the Reference Package
 
-`NeoESVlv` has 15 C files. Their folder names show three groups and a small library:
+`NeoESVlv` contains such a driver. Its folder names show three groups and a small library:
 
 | Group | Task |
 |---|---|
-| System | Calculate angles, times and current levels for the next pulse |
+| System | Calculate times and current levels for the next pulse |
 | Adaptation | Learn properties of the valve |
 | Power stage | Program the timer module, talk to the driver chip, read measurements |
-| Library | Convert between angle and time |
+| Library | Conversions that the other groups share |
+
+The division is a good pattern. The adaptation can be tested without hardware, because only the power stage touches the timer.
+This note explains the principle. The details of the control are left out on purpose.
 
 ##### Two worlds with different clocks
 
 ```mermaid
 flowchart TB
-  subgraph S["2 ms task on core 1"]
-    R["Read results<br/>of the last pulse"] --> C["Calculate angles"]
+  subgraph S["Periodic task"]
+    R["Read results<br/>of the last pulse"] --> C["Calculate<br/>the next pulse"]
     C --> U["Copy the parameter set<br/>under a lock"]
   end
-  subgraph H["Interrupts on core 3"]
-    G["Lead interrupt<br/>program the pulse"] --> E["End interrupt<br/>plan the next lead"]
+  subgraph H["Interrupts of the actuator"]
+    G["Program the pulse"] --> E["End of the pulse"]
     E --> G
   end
   U -->|"newest complete set"| G
@@ -86,109 +96,80 @@ flowchart TB
   class R,C,U cdd
   class G,E hw
 ```
-*The calculation follows the time, the pulses follow the crankshaft. A copied parameter set connects them.*
+*The calculation follows the time, the pulses follow the machine. A copied parameter set connects them.*
 
-The system part runs every 2 ms in `NeoTask_C1_Q1_2ms`. It does not know when the next pulse comes. The interrupts run on core 3 with
-priority 14 and follow the pump. Usually several calculations happen between two pulses, and their number changes with speed. This
-is no problem, because the interrupt always takes the newest complete parameter set. The lock ensures that it never sees half of an old set
-and half of a new one. The CDD guideline asks for this protection of shared data (6.2). It also allows a driver to cross
-core borders for its own internal communication (7.4).
+The calculation runs in a fixed period. The pulses come when the machine needs them. So there can be several calculations between two
+pulses, or none. This is no problem if the interrupt always takes the newest **complete** parameter set. A lock ensures
+that it never sees half of an old set and half of a new one. The CDD guideline asks for this protection of shared data
+(6.2). It also allows a driver to cross core borders for its own internal communication (7.4).
 
-##### Calculating the start angle
+##### The steps of an adaptation
 
-Angles are counted backwards from the top dead centre of the pump. A larger number is therefore earlier.
+These steps are general. You find them in almost every learning function:
 
-1. The requested fuel quantity gives the closing angle.
-2. Maps give the nominal switch-on time for battery voltage and speed, with corrections for temperature and pressure.
-3. The learned offset is added.
-4. The sum is converted to an angle at the current speed and added to the closing angle. This is the start angle.
+1. **Measure.** Get the real value, for example the switching delay from the current curve
+   ([note 04](04_dosing_components.md)).
+2. **Check.** Is the value plausible? A disturbed measurement must not be learned.
+3. **Compare.** Difference = measured value − expected value.
+4. **Decide.** Learn only when the conditions are steady. Otherwise the difference describes the situation and not the valve.
+5. **Update.** Move the stored offset a small step towards the difference.
+6. **Store.** Keep the offset when the power goes off. The guideline names NvM as the only entry to the standard memory
+   stack (7.3.3).
 
-##### What is learned
+Using and learning are two different things. The driver *uses* the stored offset for every pulse. It *changes* the offset only
+when steps 2 and 4 allow it.
 
-| Function | Learns |
-|---|---|
-| Switch-on time | Difference between the measured and the nominal time |
-| Shortened pull-in phase | How long the high current must really flow |
-| Brake pulse | The current level of a short extra pulse in the switch-off phase |
+##### One number or a map
 
-The code does not explain the purpose of the last two. In general, a shorter high-current phase reduces heat, and a brake pulse
-slows the moving part, which reduces noise and wear.
+The offset can be one number for each valve. This is enough when the error is the same everywhere. If the error depends on the
+operating point, the offset becomes a **map**: one value for each region. A map is more exact, but each region must be
+visited before it has learned something.
 
-A coordinator releases either the shortened pull-in phase or the brake pulse for learning, never both. The switch-on time
-has its own release conditions. A plausible explanation: with two changes at once, nobody could tell which one had which effect.
-
-##### Learning the switch-on time
-
-The offset is not one number. It is stored in a map with **three axes**: closing angle, speed and battery voltage. For each
-new measurement the function goes through these steps:
-
-1. Read the measured switch-on time.
-2. Check that it is plausible, for example inside fixed limits and matching the battery voltage.
-3. Calculate measured time − nominal time.
-4. If learning is released and the pulse is finished, update the map near the current operating point. Otherwise
-   only read the map.
-
-So the driver always *uses* the learned value but only sometimes *changes* it. The map survives the power-off. The package
-writes learned values through an adapter for non-volatile data in the memory package. The guideline names NvM as the only entry to the
-standard memory stack (7.3.3).
-
-##### Start as time, end as angle
-
-The hardware part works with a **lead interrupt**, similar to the wake-up of the injector driver:
-
-1. The end interrupt of the last pulse calculates the angle of the next lead interrupt and programs it.
-2. At this angle, the lead interrupt converts the remaining angle to a time and writes the pulse:
-   start = time compare, end = **angle compare**.
-3. The end interrupt counts the pulse and asks for the measurement.
-
-Why can the end be an angle? This is an explanation, not a statement in the code: the closing angle sets the quantity, not the
-length of the pulse. At the end of the pulse the valve is already closed. It only had to stay closed until a certain position of
-the pump.
-
-Between two pulses the speed can change. The 2 ms task can therefore stop the waiting lead interrupt and program it
-again with a new angle, but only if it is not too close.
+When a driver learns more than one property, it should not learn them at the same moment. With two changes at once, nobody can
+tell which one had which effect.
 
 #### 3. Worked Example
 
-**All numbers are invented.** Speed 2,000 rpm = 12° of the crankshaft per ms. Angles are crankshaft angles before the pump's top dead centre.
+The example is the **invented** electric drive of [note 04](04_dosing_components.md) with its oil valve. **All numbers are invented.**
 
-**Learning.** The nominal time is 1.50 ms, the measured time 1.60 ms.
+- The valve must be open 50.0 ms after the start of each cycle.
+- The expected delay is 4.0 ms. This valve really needs 4.8 ms.
+- Plausible measurements lie between 2 ms and 7 ms.
+- The driver takes over one quarter of the remaining difference in each step.
 
-$$\text{offset} = 1.60 - 1.50 = +0.10\ \text{ms}$$
+$$\text{new offset} = \text{old offset} + 0.25 \cdot (\text{measured} - \text{expected} - \text{old offset})$$
 
-We assume that the map takes over the full value. The real function changes it in smaller steps.
+| Cycle | Old offset | Pulse starts at | Valve opens at | Measured | New offset |
+|---|---|---|---|---|---|
+| 1 | 0 ms | 50 − 4.0 = 46.00 ms | 50.80 ms | 4.8 ms | 0.20 ms |
+| 2 | 0.20 ms | 45.80 ms | 50.60 ms | 4.8 ms | 0.35 ms |
+| 3 | 0.35 ms | 45.65 ms | 50.45 ms | 9.0 ms, disturbed | 0.35 ms |
+| 4 | 0.35 ms | 45.65 ms | 50.45 ms | 4.8 ms | 0.4625 ms |
 
-**Next pulse.** The valve must be closed 40° before the top dead centre.
+**Cycle 2 in detail.** The difference is 4.8 − 4.0 = 0.8 ms. The offset is 0.20 ms, so 0.60 ms are missing. A quarter of this
+is 0.15 ms, and 0.20 + 0.15 = 0.35 ms.
 
-| Quantity | Without adaptation | With adaptation |
-|---|---|---|
-| Expected switch-on time | 1.50 ms | 1.50 + 0.10 = 1.60 ms |
-| As angle, · 12°/ms | 18.0° | 19.2° |
-| Start angle | 40 + 18 = 58.0° | 40 + 19.2 = 59.2° |
-| Real closing angle (valve needs 1.60 ms) | 58 − 19.2 = 38.8° | 59.2 − 19.2 = 40.0° |
+**Cycle 3** shows the plausibility check. The measurement of 9.0 ms is outside the limits, so the offset stays the same. Without
+the check, the new offset would be 0.35 + 0.25 · (9.0 − 4.0 − 0.35) = 1.5125 ms. The next pulse would open the valve
+0.71 ms too early. One disturbed value would do more harm than all cycles before did good.
 
-Without adaptation the valve closes 1.2° too late. At 3,000 rpm (18° per ms) the same 0.10 ms would be 1.8°. The error in time is constant,
-but the error in angle grows with speed.
-
-**Programming.** The high-current phase lasts 2.0 ms. It ends at 59.2 − 2.0 · 12 = 35.2°. The lead interrupt comes at 90°.
-
-1. Remaining angle to the end of this phase: 90 − 35.2 = 54.8°.
-2. As time: 54.8 / 12 = 4.567 ms.
-3. Start of the pulse: now + 4.567 − 2.0 = now + 2.567 ms.
-4. Check: 2.567 · 12 = 30.8°, and 90 − 30.8 = 59.2°. This is the start angle from the table.
+**Why not take over the full difference at once?** Then one step would be enough for a perfect measurement. But every
+measurement has some noise, and the full step would copy the noise into the memory. A small step averages over several
+cycles. The price is time: after four cycles there is still an error of 0.80 − 0.4625 = 0.3375 ms.
 
 #### 4. Elsewhere
 
 | Method | Idea | Cost |
 |---|---|---|
-| Learned map (reference package) | Remember the difference for each operating point | Memory, release conditions, plausibility checks |
-| Closed-loop control only | A pressure controller corrects every error | No memory, but each change of operating point starts with an error |
+| Learned offset or map | Remember the difference | Memory, conditions for learning, plausibility checks |
+| Closed-loop control only | A controller corrects every error | No memory, but each change of operating point starts with an error |
 | Calibration at the end of the production line | Measure each valve once and store the value | Does not follow ageing |
 
 Real systems often combine them: the adaptation removes the slow error, and the controller handles the rest.
 
 **Related**
 - [03 · Injector valve driver](03_injector_valve_driver.md)
+- [04 · Dosing components](04_dosing_components.md)
 - [06 · Timer module helper library](06_timer_module_helper_library.md)
 - [Memory stack](../../../../../02_Software/19_AUTOSAR/09_Memory-Stack/README.md)
 - [IO hardware abstraction and complex drivers](../../../../../02_Software/19_AUTOSAR/12_IO-Hardware-Abstraction-and-CDD/README.md)

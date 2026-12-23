@@ -2,17 +2,16 @@
 id: ecu-bsw-complex-drivers-n-06-timer-module-helper-library
 title: Timer module helper library
 kind: concept
-packages: [NeoCDShdG, NeoInjVlv, NeoDosCpt, NeoESVlv, NeoEpm, Mcal, configuration_output]
+packages: [NeoCDShdG, NeoInjVlv, NeoDosCpt, NeoESVlv, NeoEpm, Mcal]
 sources:
   spec:
     - { release: R19-11, document: EXP_CDDDesignAndIntegrationGuideline, section: "7.3.1, 7.5" }
   code:
     - { package: NeoCDShdG, path: "NeoCDShdG/NeoCDShdG_GTMLib" }
     - { package: NeoInjVlv, path: "NeoInjVlv/NeoIVH_ProgSOIInt" }
-    - { package: NeoDosCpt, path: "NeoDosCpt/NeoUDosVlv_HD" }
-    - { package: NeoESVlv, path: "NeoESVlv/NeoESVPs_Hw" }
+    - { package: NeoDosCpt, path: "NeoDosCpt" }
+    - { package: NeoESVlv, path: "NeoESVlv" }
     - { package: Mcal, path: "Mcal/neo_Gtm" }
-    - { package: configuration_output, path: "_neoout/neo_Gtm_PBcfg.h" }
 status: draft
 ---
 
@@ -59,26 +58,25 @@ users belong to the topic [MCAL](../../10_MCAL/README.md).
 
 `NeoCDShdG` contains exactly one module, `NeoCDShdG_GTMLib`:
 
-| Files | Lines | Content |
-|---|---|---|
-| 2 C files | 2,693 | 30 functions: 21 for outputs, 9 for inputs |
-| 6 headers | 2,169 | Types, command words, inline functions |
-| 2 programs for the timer core | 1,339 | One for outputs, one for inputs |
-| 1 description file | 138 | Component description |
+| Files | Content |
+|---|---|
+| C files | Functions for outputs and for inputs |
+| Headers | Types, command words, inline functions |
+| Programs for the timer core | One for outputs, one for inputs |
+| Description file | Component description |
 
-The lines are counted with comments. The two programs are written in assembly for the small core, not for the main CPU. Both halves
+The two programs are written in assembly for the small core, not for the main CPU. Both halves
 use the same header with constants, so they agree about the meaning of every bit.
 
 ##### Who uses it
 
-A text search for the library name in the C files of the driver packages gives:
+The actuator drivers `NeoInjVlv`, `NeoDosCpt` and `NeoESVlv` call the library. `NeoEpm` has its own program for the timer
+core. There are two styles of use:
 
-| Package | C files | Style |
-|---|---|---|
-| `NeoInjVlv` | 14 | Ring buffer, runs all the time |
-| `NeoDosCpt` | 4 | Writes a complete sequence, then starts the channel |
-| `NeoESVlv` | 1 | Resets the positions, writes a sequence, then starts the channel |
-| `NeoEpm` | 0 | Has its own program for the timer core |
+| Style | Fits |
+|---|---|
+| The ring buffer runs all the time, and the driver adds events | Many pulses that follow each other closely |
+| The driver writes a complete sequence and then starts the channel | Single pulses with long pauses |
 
 The dependency also goes the other way: the library uses `NeoEpm` to convert times to angles.
 
@@ -114,8 +112,8 @@ sequenceDiagram
 ```
 *The write position moves last. Before that, the program does not see the new events.*
 
-In the generated configuration, each output channel has space for **64 events** (128 words) and for 2 captured results. An input
-channel has space for 64 events and 64 results.
+The configuration gives each channel its space for events and for captured results. Timer RAM is small, so the size follows
+the need of the channel. This note uses an **invented** size of 16 events, which are 32 words.
 
 A position consists of an **index** and a **circular counter**. The counter goes up by one each time the index starts again at 0. Without it,
 "empty" and "completely full" would look the same, because in both cases the indexes are equal.
@@ -178,11 +176,11 @@ The compare value is smaller than the current time value at t = 0, but this is c
 | 1 | Time, 5,784, level on | Go on |
 | 2 | Time, 7,384, level off | Last event of the pulse |
 
-**Ring buffer.** Suppose the write index is 63, the last one, and the circular counter is 4.
+**Ring buffer.** The invented buffer has 16 places. Suppose the write index is 15, the last one, and the circular counter is 4.
 
-1. Event 1 goes to index 63.
-2. Event 2 goes to (63 + 1) AND 63 = 0.
-3. New position: index (63 + 2) AND 63 = 1, circular counter 5.
+1. Event 1 goes to index 15.
+2. Event 2 goes to (15 + 1) AND 15 = 0.
+3. New position: index (15 + 2) AND 15 = 1, circular counter 5.
 
 **Is there enough time?** The driver writes at t = 5.03 ms. The timer value is 16,770,000 + 10,060 = 16,780,060, or 2,844 after the overflow.
 Until the first edge there are 5,784 − 2,844 = 2,940 ticks = 1.47 ms.

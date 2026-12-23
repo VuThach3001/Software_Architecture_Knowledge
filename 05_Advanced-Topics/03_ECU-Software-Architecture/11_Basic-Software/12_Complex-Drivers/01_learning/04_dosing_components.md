@@ -2,17 +2,13 @@
 id: ecu-bsw-complex-drivers-n-04-dosing-components
 title: Dosing components
 kind: concept
-packages: [NeoDosCpt, NeoCDShdG, NeoConf]
+packages: [NeoDosCpt, NeoCDShdG]
 sources:
   spec:
     - { release: R19-11, document: EXP_CDDDesignAndIntegrationGuideline, section: "6.2, 7.3.1" }
   code:
-    - { package: NeoDosCpt, path: "NeoDosCpt/NeoUDosVlv_DD" }
-    - { package: NeoDosCpt, path: "NeoDosCpt/NeoUDosVlv_HD" }
-    - { package: NeoDosCpt, path: "NeoDosCpt/NeoUDosVlv_VD" }
-    - { package: NeoDosCpt, path: "NeoDosCpt/NeoUrSolnPmp_Hd" }
-    - { package: NeoDosCpt, path: "NeoDosCpt/NeoUreaBFP_Hd" }
-    - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched", symbols: [NeoTask_C2_Q1_10ms, NeoTask_C1_Q1_1ms, NeoTask_C1_Q1_2ms] }
+    - { package: NeoDosCpt, path: "NeoDosCpt" }
+    - { package: NeoCDShdG, path: "NeoCDShdG/NeoCDShdG_GTMLib" }
 status: draft
 ---
 
@@ -21,10 +17,10 @@ status: draft
 ## Topic: Dosing components
 
 ### Cue Column
-- Which actuators belong to the dosing package?
+- What does a dosing driver have to do?
 - Why is this driver a complex driver, although it does not follow the crankshaft?
 - What are the layers of the valve driver?
-- How does a request on core 2 become an output pulse that core 0 programs?
+- Why can it help when only one context writes the pulse?
 - What does peak and hold mean?
 
 ### Notes Section
@@ -59,39 +55,33 @@ This note describes the structure only. It gives no quantities and does not cove
 
 #### 2. In the Reference Package
 
-`NeoDosCpt` has 23 C files in three component families:
+`NeoDosCpt` holds the drivers for dosing valves and pumps. There are two ways to the output:
 
-| Family | C files | Actuator | Output |
-|---|---|---|---|
-| Dosing valve | 7 | Solenoid valve | Event sequence through the helper library, plus a PWM channel |
-| Solution pump | 12 | Solenoid pump, makes single strokes | Event sequence through the helper library |
-| Return pump | 4 | Pump that moves liquid back, also with a heating mode | PWM channel, written directly |
+| Way | Fits |
+|---|---|
+| Event sequence through the [helper library](06_timer_module_helper_library.md) | Single pulses or strokes with a special shape |
+| PWM channel | A load that runs all the time and changes only its duty cycle |
 
-The software can serve different hardware. In each cycle, the valve driver checks for each valve if it is fitted, and skips it if
-not. So one program version works for several systems.
+The software can serve different hardware. A project chooses in its configuration which actuators it has.
 
 ##### The layers of the valve driver
 
-The folder names show the layers. The 10 ms task on core 2 (`NeoTask_C2_Q1_10ms`) calls them in this order:
+The driver is divided into layers. A periodic task calls them in this order:
 
 1. **Hardware layer:** convert the current samples of the last pulse.
-2. **Value layer:** find the opening and closing moment in the current curve, and calculate the actuation time.
-3. **Device layer:** choose the mode (idle, single pulse or cyclic pulses) and start a new pulse if requested.
-
-The task contains one more step between 1 and 2, which this note does not cover.
+2. **Value layer:** evaluate the current curve and calculate the actuation time.
+3. **Device layer:** choose the mode, for example idle or pulsing, and start a new pulse if requested.
 
 The order is not accidental. The driver first uses the result of the last pulse and then starts the next one. Each new
 pulse has the newest corrections.
-
-The pumps need faster steps. Their processes run mainly in the 1 ms and 2 ms tasks on core 1, and some in the 10 ms task.
 
 ##### From the request to the pulse
 
 ```mermaid
 sequenceDiagram
-  participant D as Device layer, 10 ms task (core 2)
+  participant D as Device layer (periodic task)
   participant T as Timer module
-  participant I as Valve interrupt (core 0)
+  participant I as Valve interrupt
   D->>D: copy parameters
   D->>T: event for "now"
   T->>I: interrupt
@@ -102,32 +92,32 @@ sequenceDiagram
 *The task uses the timer to reach another context. The interrupt programs the pulse.*
 
 The step in the middle is unusual. The task does not write the pulse itself. It programs an event whose time is
-"now". The only purpose is the interrupt that follows. This interrupt runs on core 0 with priority 21 and calculates the real sequence.
+"now". The only purpose is the interrupt that follows, and this interrupt writes the real sequence.
 
-The code does not state the reason. What it shows is that the same interrupt acts again for the hold phase and the end, and that in
-cyclic mode it also programs each following pulse. An explanation that fits: every pulse is written in one context on one core.
-The guideline asks a driver to protect its critical resources (6.2), and fewer contexts make this easier. The driver still
-uses a lock where a task and the interrupt share data.
+What is the advantage of such a detour? The same interrupt also acts during the pulse and at its end. So every access to
+the output channels happens in one context. The guideline asks a driver to protect its critical resources (6.2), and
+fewer contexts make this easier. A lock is still needed where a task and the interrupt share data.
 
 ##### Peak and hold
 
-A solenoid needs a high current to move, but only a small one to stay open. The driver uses two switches:
+A solenoid needs a high current to move, but only a small one to stay open. A small current also keeps the coil cool and lets
+the valve close faster. A common circuit has two switches, one on each side of the coil:
 
-- The **high side** is on for the whole pulse. It follows an event sequence: active edge, an interrupt for the hold phase, end.
+- The **high side** is on for the whole pulse.
 - The **low side** is fully on at first (**peak**). Then it switches to a fast PWM (**hold**), which limits the current.
 
-The two outputs are different timer channels. Both start relative to the same moment, with a small fixed distance.
+The two outputs are different timer channels. Both start relative to the same moment.
 
 ##### Measuring the current
 
-A fast ADC samples the current, and DMA copies the samples to RAM without the CPU. An interrupt on core 0 notes which samples belong to
-which part of the pulse. The expensive evaluation waits for the 10 ms task. When the needle of the valve moves, it induces a
-voltage in the coil, and the current curve gets a small kink. The value layer searches for it. The result is the *real* opening time
-of the valve, without an extra sensor.
+A fast ADC can sample the current, and DMA copies the samples to RAM without the CPU. The expensive evaluation can wait
+for a periodic task. When the needle of a valve moves, it induces a voltage in the coil, and the current curve gets a small
+kink. Software can search for it. The result is the *real* opening time of the valve, without an extra sensor.
 
 #### 3. Worked Example
 
-One single pulse with **invented** numbers. The timer has a tick of 0.5 µs, so 1 ms = 2,000 ticks.
+The example is an **invented** small electric drive, the same one as in the topic [MCAL](../../10_MCAL/README.md). A valve gives
+a little oil to its gear. We program one single pulse. The timer has a tick of 0.5 µs, so 1 ms = 2,000 ticks.
 
 | Request | Value | Ticks |
 |---|---|---|
@@ -136,7 +126,7 @@ One single pulse with **invented** numbers. The timer has a tick of 0.5 µs, so 
 | Whole pulse | 4.0 ms | 8,000 |
 | Hold PWM: period 50 µs, on-time 40 % | 50 µs | 100, of which 40 on |
 
-The 10 ms task on core 2 starts the pulse. The interrupt on core 0 reads the timer: 20,000 ticks.
+A periodic task starts the pulse. The interrupt reads the timer: 20,000 ticks.
 
 1. Start: 20,000 + 100 = **20,100**.
 2. Hold phase begins: 20,100 + 3,000 = **23,100**.

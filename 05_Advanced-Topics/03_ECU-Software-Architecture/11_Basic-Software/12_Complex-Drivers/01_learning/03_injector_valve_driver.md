@@ -2,7 +2,7 @@
 id: ecu-bsw-complex-drivers-n-03-injector-valve-driver
 title: Injector valve driver
 kind: flow
-packages: [NeoInjVlv, NeoEpm, NeoCDShdG, NeoConf, configuration_output]
+packages: [NeoInjVlv, NeoEpm, NeoCDShdG]
 sources:
   spec:
     - { release: R19-11, document: EXP_CDDDesignAndIntegrationGuideline, section: "5, 7.3.1" }
@@ -13,8 +13,6 @@ sources:
     - { package: NeoInjVlv, path: "NeoInjVlv/NeoInjVlv_Sched" }
     - { package: NeoInjVlv, path: "NeoInjVlv/NeoIVH_SetupInjInt" }
     - { package: NeoInjVlv, path: "NeoInjVlv/NeoIVH_EoEInt" }
-    - { package: configuration_output, path: "_neoout/NeoInjVlv_PBCfg.c" }
-    - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched", symbols: [NeoTask_SyncS0, NeoTask_SyncS1] }
 status: draft
 ---
 
@@ -57,14 +55,15 @@ This note explains the structure of the driver. It contains no real engine data.
 
 #### 2. In the Reference Package
 
-`NeoInjVlv` has 41 C files. One part plans injections and calculates corrections. The other part handles the interrupts and the
+`NeoInjVlv` has two parts. One part plans injections and calculates corrections. The other part handles the interrupts and the
 timer module, which it uses through the [helper library](06_timer_module_helper_library.md).
 
-##### Two banks
+##### Groups of outputs
 
-The interrupts are divided into two **banks**. The interrupts of bank 0 run on core 4, and those of bank 1 on
-core 5. Each bank has its own data in its own RAM section (`_neoout/NeoInjVlv_PBCfg.c`). The code is the same for both and gets
-the bank number as an argument. So the two cores work in parallel and rarely wait for each other.
+An engine has several injectors, and their pulses can overlap. A driver can therefore divide its outputs into **groups**.
+Each group has its own interrupts and its own data. The code is the same for all groups and gets the group number as an
+argument. Groups that share no data can run on different cores and rarely wait for each other. How many groups there are,
+and where they run, is a decision of the project.
 
 ##### The injection place
 
@@ -78,13 +77,13 @@ The central data structure is the **injection place**, a record for one planned 
 | Setup | End time |
 | End | Measured duration. Then the place is free again |
 
-A small ring buffer for each bank keeps the order of the active places. Every interrupt type has its own index in this buffer.
+A small ring buffer for each group keeps the order of the active places.
 
 ##### The six steps
 
 ```mermaid
 sequenceDiagram
-  participant S as NeoTask_SyncS0 (core 0)
+  participant S as Engine-synchronous task
   participant N as Next-injection interrupt
   participant W as Wake-up interrupt
   participant D as Scheduling interrupt
@@ -99,21 +98,23 @@ sequenceDiagram
   T->>E: pulse is finished
   E->>T: read captured edges
 ```
-*Between the plan and the pulse there are several short interrupts. All run on the core of the bank.*
+*Between the plan and the pulse there are several short interrupts. Each one has a single job.*
 
-1. **Plan.** `NeoTask_SyncS1` stores the pilot injections, `NeoTask_SyncS0` the main injection and later ones. A task writes only the desired angle and
-   the time offset. Then it raises a software interrupt for the bank.
-2. **Next injection** (priority 17). The interrupt converts the time offset into an angle at the current speed. It
-   subtracts this from the desired angle and gets the **wake-up angle**. It searches all places for the nearest future
-   injection and programs only this one into the wake-up channel.
-3. **Wake-up** (priority 17). The channel compares with the angle clock. At the match it captures the time.
-   The interrupt reads this time, asks for the latest fuel pressure and raises the next interrupt. It
-   also requests step 2 for the following injection.
-4. **Scheduling** (priority 13). Start time = wake-up time + lead time. The duration is also
-   calculated here, with the latest pressure, if the plan has not already set it.
-5. **Setup** (same interrupt). The driver writes start and end as absolute times into the output channels.
-6. **End** (priority 29). An input channel watches the start line. The interrupt reads its captured edges and calculates the
+1. **Plan.** An engine-synchronous task ([note 02](02_engine_synchronous_control.md)) writes only the desired angle and
+   the time offset. Then it raises a software interrupt.
+2. **Next injection.** The interrupt converts the time offset into an angle at the current speed. It
+   subtracts this from the desired angle and gets the **wake-up angle**. It programs only the nearest future
+   injection into the wake-up channel.
+3. **Wake-up.** The channel compares with the angle clock. At the match it captures the time.
+   The interrupt reads this time and raises the next interrupt. It also requests step 2 for the following injection.
+4. **Scheduling.** Start time = wake-up time + lead time. The duration can also be calculated here, with the
+   latest pressure value.
+5. **Setup.** The driver writes start and end as absolute times into the output channels.
+6. **End.** An input channel watches the output. The interrupt reads its captured edges and calculates the
    real duration.
+
+The order of the interrupt priorities matters more than their numbers. An interrupt with a short deadline must be able to
+interrupt one that only prepares later work.
 
 ##### Three good ideas in this design
 
@@ -123,19 +124,19 @@ sequenceDiagram
 | The duration is calculated after the wake-up | The pressure value is very fresh |
 | Compare values are absolute times | Interrupt delays do not move the pulse, if the interrupt is ready before the start |
 
-At low speed the engine turns unevenly within one turn. Below a speed limit, an extra interrupt at fixed angle steps repeats
-step 2 with the newest speed.
+At low speed the engine turns unevenly within one turn. The planned wake-up angle is then soon out of date. The general
+answer is to repeat step 2 with the newest speed while the injection is still waiting.
 
 ##### Other reference points
 
-Not every injection starts from an angle. A place can also refer to the start or the end of a previous injection of the same
-cylinder, or to "now". Such an injection is programmed as a time, because the distance between the two pulses is what matters.
+An angle is not the only possible start. When two pulses follow each other closely, the distance between them is what
+matters. Then the second one is better planned as a time after the first one.
 
 #### 3. Worked Example
 
 The end of our example from notes 01 and 02. All numbers are **invented**: 2,000 rpm = 12° per ms, TDC at 360°, start of the pulse 6°
-before TDC, lead time 1.5 ms, duration 0.8 ms. The real driver also adds small corrections for the output stage and can shift a start
-to keep a pause after the previous pulse. The example leaves this out.
+before TDC, lead time 1.5 ms, duration 0.8 ms. Corrections for the output stage
+and for neighbouring pulses are left out.
 
 $$\text{desired start} = 360° - 6° = 354° \qquad \text{lead angle} = 1.5 \cdot 12° = 18°$$
 $$\text{wake-up angle} = 354° - 18° = 336°$$
@@ -145,15 +146,15 @@ $$\text{wake-up angle} = 354° - 18° = 336°$$
 
 | t (ms) | Angle | Where | What |
 |---|---|---|---|
-| 0.000 | 276.0° | Timer module, then core 4 | Edge is captured and reported, notes 01 and 02 |
-| 1.000 | 288.0° | `NeoTask_SyncS0`, core 0, priority 11 | Stores 354° and 1.5 ms |
-| 1.020 | 288.2° | Software interrupt, core 4, priority 17 | Programs the wake-up at 336° |
+| 0.000 | 276.0° | Timer module, then crank interrupt | Edge is captured and reported, notes 01 and 02 |
+| 1.000 | 288.0° | Engine-synchronous task | Stores 354° and 1.5 ms |
+| 1.020 | 288.2° | Next-injection interrupt | Programs the wake-up at 336° |
 | 5.000 | 336.0° | Wake-up channel | Angle match, captures the time |
-| 5.010 | 336.1° | Interrupt, core 4, priority 17 | Reads 5.000 ms, not 5.010 ms |
-| 5.030 | 336.4° | Interrupt, core 4, priority 13 | Start = 5.000 + 1.500 = 6.500 ms, end = 6.500 + 0.800 = 7.300 ms |
+| 5.010 | 336.1° | Wake-up interrupt | Reads 5.000 ms, not 5.010 ms |
+| 5.030 | 336.4° | Scheduling interrupt | Start = 5.000 + 1.500 = 6.500 ms, end = 6.500 + 0.800 = 7.300 ms |
 | 6.500 | 354.0° | Output channel | Pulse on |
 | 7.300 | 363.6° | Output channel | Pulse off |
-| 7.310 | 363.7° | Interrupt, core 4, priority 29 | Reads the edges, for example 0.801 ms |
+| 7.310 | 363.7° | End interrupt | Reads the edges, for example 0.801 ms |
 
 Check of the wake-up: (336 − 276) / 12 = 5 ms. The scheduling interrupt is ready long before the start: at 5.03 ms there are still
 1.47 ms left. The lead time also covers the software delay.
@@ -177,7 +178,7 @@ The angle compare removes the error of the first 48°. Only the short time part 
 
 **Related**
 - [02 · Engine synchronous control](02_engine_synchronous_control.md)
-- [05 · Solenoid valve adaptation](05_solenoid_valve_adaptation.md), where the end of the pulse is an angle
+- [05 · Solenoid valve adaptation](05_solenoid_valve_adaptation.md), how a driver learns the delay of a valve
 - [IO hardware abstraction and complex drivers](../../../../../02_Software/19_AUTOSAR/12_IO-Hardware-Abstraction-and-CDD/README.md)
 
 ### Summary Section

@@ -32,11 +32,11 @@ abs_tolerance = 0
 explanation = "3100 − 140 = 2960. 2960 − 4 · 720 = 80°."
 
 [[item]]
-id = "ecu-bsw-complex-drivers-q-0004"
+id = "ecu-bsw-complex-drivers-q-0043"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Invented wheel: one increment every 12°, 100 ticks per degree. The engine turns at 1500 rpm. How many ticks must the angle clock add per millisecond?"
+prompt = "Invented angle clock with 100 ticks per degree. The engine turns at 1500 rpm. How many ticks must the angle clock add per millisecond?"
 answer = 900
 answer_unit = "ticks"
 abs_tolerance = 0
@@ -56,12 +56,12 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "Which work for a crank edge is done in hardware, in the interrupt and in the task?"
-back = "Hardware: store time and angle. Interrupt on core 4: filter, gap check, count, set the angle clock. Task on core 0: absolute position, next event, speed."
+back = "Hardware: store time and angle. Interrupt: gap check, count, set the angle clock. Task, only at selected angles: absolute position, next event, speed."
 
 [[item]]
-id = "ecu-bsw-complex-drivers-q-0007"
+id = "ecu-bsw-complex-drivers-q-0044"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why does the gap search use a different method at low speed?"
-back = "Compression slows the engine strongly, so a normal period can also look long. The driver compares ratios of neighbouring periods with limits that depend on the operating point."
+prompt = "Why is the gap harder to find at low speed, and what helps?"
+back = "Compression slows the engine strongly, so a normal period can also look long. More evidence helps, for example the next edge or the next gap."

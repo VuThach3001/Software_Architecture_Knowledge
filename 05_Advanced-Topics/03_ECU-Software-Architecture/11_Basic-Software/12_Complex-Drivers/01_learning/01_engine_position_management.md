@@ -2,7 +2,7 @@
 id: ecu-bsw-complex-drivers-n-01-engine-position-management
 title: Engine position management
 kind: concept
-packages: [NeoEpm, NeoConf]
+packages: [NeoEpm]
 sources:
   spec:
     - { release: R19-11, document: EXP_CDDDesignAndIntegrationGuideline, section: "5, 7.3.1" }
@@ -12,7 +12,6 @@ sources:
     - { package: NeoEpm, path: "NeoEpm/NeoEpmHAgClk_Gen" }
     - { package: NeoEpm, path: "NeoEpm/NeoEpmSyn_CrSPos" }
     - { package: NeoEpm, path: "NeoEpm/NeoEpmCrS_Spd" }
-    - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched", symbols: [NeoTask_SyncPre] }
 status: draft
 ---
 
@@ -23,7 +22,7 @@ status: draft
 ### Cue Column
 - Which two sensors are needed to know the engine position, and why is one not enough?
 - What does the hardware do at a crank edge, and what does the software do?
-- How does a gap in the wheel become an absolute position?
+- How does software find the gap, and how does the gap become an absolute position?
 - What is the angle clock for?
 - Why does the driver keep a counter and an offset instead of one position value?
 
@@ -49,7 +48,8 @@ flowchart LR
 
 A four-stroke engine repeats its work after two crankshaft turns, so its position runs from 0° to 720°.
 A toothed wheel on the crankshaft gives one edge per **increment**, a fixed angle step. A **gap** in the
-teeth marks one place on the wheel. The same gap appears twice per working cycle. The camshaft turns once
+teeth marks one place on the wheel. The textbook example is the **60 − 2 wheel**: it has room for 60 teeth, one
+every 6°, and two of them are missing. The same gap appears twice per working cycle. The camshaft turns once
 per cycle, so its wheel tells the two turns apart. Finding the absolute position is called **synchronisation**.
 
 The CDD guideline names this kind of work as the main purpose of a complex driver: complex sensor evaluation
@@ -58,7 +58,7 @@ with special interrupts and direct access to the microcontroller (5). The genera
 
 #### 2. In the Reference Package
 
-`NeoEpm` owns this job. It has 47 C files in many small folders. The folder names show the layers:
+`NeoEpm` owns this job. It has many small folders, and their names show the parts:
 
 | Part | Task |
 |---|---|
@@ -73,43 +73,46 @@ with special interrupts and direct access to the microcontroller (5). The genera
 ```mermaid
 sequenceDiagram
   participant T as Timer module
-  participant I as Crank interrupt (core 4)
-  participant P as NeoTask_SyncPre (core 0)
+  participant I as Crank interrupt
+  participant P as Engine-synchronous task
   T->>T: store time and angle of the edge
   T->>I: interrupt
-  I->>I: filter, gap check, count, set angle clock
+  I->>I: gap check, count, set angle clock
   Note over I,P: only at a selected edge
   I->>P: event with time and angle
   P->>P: absolute position, next event, speed
 ```
 *The work moves from hardware to a short interrupt and then to a task. Each step has more time than the one before.*
 
-1. **Hardware.** A small programmable core inside the timer module samples every edge with time and angle. The
-   main CPU is not needed for this.
-2. **Interrupt.** The crank interrupt runs on core 4 with priority 28. For each edge it adjusts the filter to the
-   speed, looks for the gap, updates the counters and adjusts the angle clock.
-3. **Task.** In normal running, the interrupt sends an event only when the counter reaches a requested increment.
-   During the start, the first valid increments and a found gap also send one. The event
-   starts `NeoTask_SyncPre` on core 0. In this task 26 processes of `NeoEpm` run: first position, then
-   operating mode and the choice of the next event, then speed. The last process gives the request to the interrupt.
+1. **Hardware.** The timer module stores time and angle of every edge. The main CPU is not needed for this.
+2. **Interrupt.** It runs at every tooth, so it must be short. It checks for the gap, counts the edge and
+   adjusts the angle clock.
+3. **Task.** It is only needed at selected angles. The interrupt compares its count with a requested increment and
+   sends an event when they are equal. The event starts the engine-synchronous pre-task `NeoTask_SyncPre`. The task
+   calculates the position first, then the next requested angle, then the speed.
 
 The interrupt knows *where in its count* the edge is. Only the task turns this into an absolute angle.
 
 ##### Finding the gap
 
-The gap makes one edge period longer than its neighbours. The driver uses two methods:
+The gap makes one edge period longer than its neighbours. The textbook method compares the middle one of three
+periods with its two neighbours:
 
-| Speed | Method | Reason |
+$$T_{middle} > k \cdot (T_{before} + T_{after})$$
+
+The factor *k* lies between the value for a normal tooth and the value for the gap. For a 60 − 2 wheel at constant speed,
+a normal tooth gives $1 / (1 + 1) = 0.5$ and the gap gives $3 / (1 + 1) = 1.5$.
+
+| Speed | Situation | Consequence |
 |---|---|---|
-| High | Compare the middle one of three periods with the sum of its two neighbours, multiplied by a factor | Speed is nearly constant over three periods |
-| Low | Compare ratios of neighbouring periods with limits that depend on the operating point | Compression slows the engine strongly, so a normal period can also look long |
+| High | Speed is nearly constant over three periods | The two values stay far apart, and one factor is enough |
+| Low, for example during the start | Compression slows the engine strongly, so a normal period can also look long | The software needs more evidence, for example a second look at the next edge or at the next gap |
 
-The low-speed method can answer "gap, not yet verified". A later edge or the next gap then confirms it. The
-status therefore climbs step by step: valid teeth, valid increments, gap found, gap verified, position verified.
+So a position driver does not only say "gap" or "no gap". It also carries a **status** that says how sure it is.
 
 ##### From gap to absolute position
 
-The synchronisation part is a state machine:
+Synchronisation is a state machine. This is its general form:
 
 ```mermaid
 stateDiagram-v2
@@ -118,17 +121,16 @@ stateDiagram-v2
   None --> Cam: camshaft gives a position
   Cam --> Full: gap confirms it
   Crank --> Full: camshaft position fits the gap
-  Cam --> Crank: gap does not fit
 ```
-*Full synchronisation needs both sources to agree. The diagram shows only the main transitions.*
+*Full synchronisation needs both sources to agree. The diagram shows only the way up.*
 
-The driver never resets its raw counter when it finds the position. It calculates an **offset**:
+A raw counter does not have to be reset when the position is found. It is enough to calculate an **offset**:
 
 $$\text{offset} = \text{raw angle} - \text{absolute angle}$$
 
 Later, every absolute position is `raw − offset`, taken modulo 720°. A new or corrected synchronisation changes
-only the offset. Pulses that were already programmed as raw angles are not touched. A second, corrected
-offset also contains the delay of the sensor and the filter, which grows as an angle when the engine turns faster.
+only the offset. Pulses that were already programmed as raw angles are not touched. The delay of a sensor can be
+corrected in the same way. It is a time, so as an angle it grows when the engine turns faster.
 
 ##### The angle clock
 
@@ -139,9 +141,9 @@ For the long period at the gap it divides the period by the number of increments
 
 ##### Several speeds
 
-The package does not have one speed value. A 10 ms task calculates speeds over a short, a medium and a full segment
-distance, and `NeoTask_SyncPre` calculates segment speeds. A short distance reacts fast but shows the unevenness
-of the wheel and of combustion. A full segment is smooth but late. A selection function picks the source.
+There is no single best speed value. A speed over a short distance reacts fast but shows the unevenness of the wheel and
+of combustion. A speed over a full **segment**, the distance between two top dead centres, is smooth but late. A
+position driver therefore offers several values, and each user picks the one that fits.
 
 #### 3. Worked Example
 
@@ -150,16 +152,16 @@ This example continues in notes 02 and 03. **All numbers are invented** and desc
 | Invented engine | Value |
 |---|---|
 | Speed | 2,000 rpm |
-| Wheel | one increment every 12°, one gap per turn |
+| Wheel | 60 − 2 teeth: one increment every 6°, one gap per turn |
 | Cylinders | 3, so one top dead centre (TDC) every 240° |
 | Angle clock | 100 ticks per degree |
 
 **Speed in degrees per millisecond:** $2000 \cdot 360° / 60\,000\ \text{ms} = 12°/\text{ms}$. One increment lasts
-12° / 12 = 1.000 ms.
+6° / 12 = 0.500 ms.
 
-**Gap check** with the high-speed method and an invented factor of 0.75. The periods are 1.00, 2.00 and 1.00 ms.
-The limit is (1.00 + 1.00) · 0.75 = 1.50 ms. The middle period, 2.00 ms, is longer, so this is the gap. With three
-normal periods the middle one is 1.00 ms, and there is no gap.
+**Gap check** with an invented factor of 0.75. Two teeth are missing, so the gap is 3 increments long. The periods are
+0.50, 1.50 and 0.50 ms. The limit is (0.50 + 0.50) · 0.75 = 0.75 ms. The middle period, 1.50 ms, is longer, so this is
+the gap. With three normal periods the middle one is 0.50 ms, and there is no gap.
 
 **Absolute position.** An edge arrives with a raw angle of 2508°. The offset from synchronisation is 72°.
 
@@ -167,7 +169,7 @@ $$2508° - 72° = 2436° \qquad 2436° - 3 \cdot 720° = 276°$$
 
 The edge is at 276° of the working cycle. We set this moment to t = 0.
 
-**Between two edges.** One increment has 12 · 100 = 1200 ticks, and its predicted time is 1.000 ms. The software
+**Between two edges.** One increment has 6 · 100 = 600 ticks, and its predicted time is 0.500 ms. The software
 writes a rate of 1200 ticks per ms. After 0.25 ms the angle clock has added 300 ticks, or 3°. It shows 279°,
 although no edge has arrived.
 
@@ -178,7 +180,7 @@ At t = 0 the interrupt finds that this edge is a requested increment and sends a
 | Question | Reference package | Alternative |
 |---|---|---|
 | Fine angle | Phase-locked loop in hardware | Software calculates a time from the last edge and the speed |
-| Edge sampling | Programmable core in the timer module | A standard ICU driver with time stamps, no angle |
+| Edge sampling | Timer module stores time and angle | A standard ICU driver with time stamps, no angle |
 | Position at start | Search for gap and camshaft edge | Electric motors often use a resolver, which gives the angle at once |
 
 The software solution is enough for small engines with few outputs. Its error grows when the speed changes between

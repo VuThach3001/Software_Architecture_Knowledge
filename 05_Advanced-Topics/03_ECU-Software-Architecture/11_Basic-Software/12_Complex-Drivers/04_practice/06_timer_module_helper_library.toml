@@ -18,7 +18,7 @@ type = "mcq"
 prompt = "Which package uses its own program for the timer core and not the helper library?"
 options = ["`NeoInjVlv`", "`NeoDosCpt`", "`NeoESVlv`", "`NeoEpm`"]
 answer = 3
-explanation = "A text search finds the library in C files of the other three packages, but not in `NeoEpm`."
+explanation = "The three actuator drivers call the library. The engine position driver has its own program."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0038"
@@ -32,15 +32,15 @@ abs_tolerance = 0
 explanation = "16,780,000 − 16,777,216 = 2,784."
 
 [[item]]
-id = "ecu-bsw-complex-drivers-q-0039"
+id = "ecu-bsw-complex-drivers-q-0049"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A ring buffer has 64 events. The write index is 62, and three events are added. What is the new write index?"
+prompt = "An invented ring buffer has 16 events. The write index is 14, and three events are added. What is the new write index?"
 answer = 1
 answer_unit = "index"
 abs_tolerance = 0
-explanation = "(62 + 3) AND 63 = 1. The circular counter goes up by one."
+explanation = "(14 + 3) AND 15 = 1. The circular counter goes up by one."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0040"

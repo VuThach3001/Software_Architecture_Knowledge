@@ -1,11 +1,11 @@
 note = "ecu-bsw-complex-drivers-n-03-injector-valve-driver"
 
 [[item]]
-id = "ecu-bsw-complex-drivers-q-0015"
+id = "ecu-bsw-complex-drivers-q-0047"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "When does the driver calculate the duration of a pulse?"
+prompt = "What is the best moment to calculate the duration of a pulse, if the pressure changes quickly?"
 options = ["When the task stores the plan", "When the crank edge arrives", "When the pulse starts at the output", "After the wake-up, with the latest pressure"]
 answer = 3
 explanation = "The scheduling interrupt runs after the wake-up. The pressure value is then very fresh."
@@ -58,9 +58,9 @@ prompt = "Why does the wake-up interrupt read a captured time instead of the cur
 back = "The timer hardware stores the time at the angle match. The interrupt starts a little later, and its delay must not move the pulse."
 
 [[item]]
-id = "ecu-bsw-complex-drivers-q-0021"
+id = "ecu-bsw-complex-drivers-q-0048"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What is a bank in the injector driver?"
-back = "A group of outputs with its own interrupts, data and core. Bank 0 runs on core 4 and bank 1 on core 5, with the same code."
+prompt = "Why can an injector driver divide its outputs into groups?"
+back = "Each group has its own interrupts and data, with the same code. Groups that share no data can run on different cores and rarely wait for each other."

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-labelledby="title description">
   <title id="title">From the crank edge to the output pulse</title>
-  <desc id="description">An invented engine turns at 2000 rpm, 12 degrees per millisecond. At 0 milliseconds and 276 degrees the timer stores the crank edge. At 1 millisecond a task on core 0 stores the desired start, 354 degrees, and a wake-up is programmed for 336 degrees. At 5 milliseconds the wake-up angle is reached and an interrupt on core 4 fixes start and end as times. The output pulse is on from 6.5 to 7.3 milliseconds. A time axis below shows the four moments. The four highlights repeat in order.</desc>
+  <desc id="description">An invented engine turns at 2000 rpm, 12 degrees per millisecond. At 0 milliseconds and 276 degrees the timer stores the crank edge. At 1 millisecond a task stores the desired start, 354 degrees, and a wake-up is programmed for 336 degrees. At 5 milliseconds the wake-up angle is reached and an interrupt fixes start and end as times. The output pulse is on from 6.5 to 7.3 milliseconds. A time axis below shows the four moments. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
@@ -35,8 +35,8 @@
     <text class="key" x="16" y="92">276°</text>
     <text class="body" x="16" y="124">The timer stores time</text>
     <text class="body" x="16" y="146">and angle. An interrupt</text>
-    <text class="body" x="16" y="168">on core 4 sends the</text>
-    <text class="body" x="16" y="190">event to core 0.</text>
+    <text class="body" x="16" y="168">sends the event to</text>
+    <text class="body" x="16" y="190">a task.</text>
   </g>
   <g transform="translate(270 72)">
     <rect class="step" width="222" height="208" rx="16"/>
@@ -44,7 +44,7 @@
     <rect x="14" y="14" width="194" height="40" rx="10" fill="#e0e0e0"/>
     <text class="phase" x="26" y="40">2. Plan in a task</text>
     <text class="key" x="16" y="92">354° − 1.5 ms</text>
-    <text class="body" x="16" y="124">The task on core 0</text>
+    <text class="body" x="16" y="124">An engine task</text>
     <text class="body" x="16" y="146">stores start and lead.</text>
     <text class="body" x="16" y="168">Lead = 18°, so wake up</text>
     <text class="body" x="16" y="190">at 354 − 18 = 336°.</text>
@@ -55,7 +55,7 @@
     <rect x="14" y="14" width="194" height="40" rx="10" fill="#fff3b0"/>
     <text class="phase" x="26" y="40">3. Wake-up</text>
     <text class="key" x="16" y="92">336° → 5.0 ms</text>
-    <text class="body" x="16" y="124">Core 4 changes from</text>
+    <text class="body" x="16" y="124">An interrupt goes from</text>
     <text class="body" x="16" y="146">angle to time:</text>
     <text class="body" x="16" y="168">start 5.0 + 1.5 = 6.5 ms</text>
     <text class="body" x="16" y="190">end 6.5 + 0.8 = 7.3 ms</text>

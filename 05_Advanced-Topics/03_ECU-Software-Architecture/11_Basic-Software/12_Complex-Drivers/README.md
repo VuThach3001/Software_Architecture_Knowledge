@@ -26,7 +26,7 @@ Complex drivers for engine-specific hardware: engine position, engine-synchronou
 flowchart TB
   A["01 · Engine position<br/>Where is the crankshaft?"] --> B["02 · Engine synchronous control<br/>Which task runs at this angle?"]
   B --> C["03 · Injector valve driver<br/>From an angle to a pulse"]
-  A --> E["05 · Solenoid valve adaptation<br/>How does the driver learn a valve?"]
+  A --> E["05 · Solenoid valve adaptation<br/>How does a driver learn a valve?"]
   T["Time tasks"] --> D["04 · Dosing components<br/>Pulses that follow the time"]
   T --> E
   C --> F["06 · Timer helper library<br/>How does the timer get its list?"]
@@ -40,7 +40,7 @@ flowchart TB
 *Notes 01, 02 and 03 follow one crank edge up to the output pulse. Notes 04 and 05 show two other actuators, and note 06 the tool that they share.*
 
 ## Notes
-Each note has seven practice items in `04_practice/`. All engine numbers in the examples are invented.
+Each note has seven practice items in `04_practice/`. All numbers in the examples are invented.
 
 | # | Note | File | Status |
 |---|------|------|--------|
