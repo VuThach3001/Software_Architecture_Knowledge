@@ -159,7 +159,7 @@ The owning OS-Application is not in the task container: it is the reverse refere
 `OsAppTaskRef` in `NeoApp_1_Q_1`.
 
 #### 4. Elsewhere
-| Concept | AUTOSAR ARXML | OSEK OIL (Trampoline, Erika) |
+| Concept | AUTOSAR ARXML | OSEK OIL (Trampoline) |
 |---------|---------------|------------------------------|
 | Global settings | `OsOS` container | `OS` object |
 | Task | `OsTask` + reverse ref from `OsApplication` | `TASK` with `PRIORITY`, `SCHEDULE`, `ACTIVATION` |

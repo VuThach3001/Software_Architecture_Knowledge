@@ -104,12 +104,12 @@ between operating modes (normal and calibration wake-up, drive and init) or a ca
 for a mistake — compare its rasters.
 
 ##### Tables that point at problems
-| Table | Count | What to do |
-|-------|-------|------------|
-| processes configured but not required | 897 | names in the schedule file with no software description requiring them: dead lines or missing components |
-| undefined AUTOSAR events | 27 | events named in the schedule file that no component defines: renamed or removed runnables |
-| processes in both AUTOSAR and legacy form | 5 | possible double call |
-| bypassed processes | 0 (empty in this build) | processes replaced by a bypass for rapid prototyping |
+| Table | What to do |
+|-------|------------|
+| processes configured but not required | names in the schedule file with no software description requiring them: dead lines or missing components |
+| undefined AUTOSAR events | events named in the schedule file that no component defines: renamed or removed runnables |
+| processes in both AUTOSAR and legacy form | possible double call |
+| bypassed processes | processes replaced by a bypass for rapid prototyping |
 
 > [!TIP]
 > After a merge of the schedule file, diff these four tables against the previous

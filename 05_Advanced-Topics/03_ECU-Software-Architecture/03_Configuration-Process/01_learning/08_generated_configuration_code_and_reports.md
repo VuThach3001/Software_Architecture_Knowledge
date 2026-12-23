@@ -108,8 +108,7 @@ module, vendor and version identification, then lists every container and parame
 value; a CSV twin can be generated from a second template when a switch enables it (not in
 this run). It is the fastest way to answer "what
 value did NvM actually use for block X?" — faster than merging `NeoConf`, `_neofwd` and defaults in
-your head. Problems of the whole run are collected in `_neolog/problems_bak.log` (12,975 lines:
-1,843 errors, 7,667 warnings in this run) — see
+your head. Problems of the whole run are collected in `_neolog/problems_bak.log` — see
 [Build logs and failure triage](../../02_Workspace-and-Build-Pipeline/01_learning/05_build_logs_and_failure_triage.md).
 
 #### 3. Worked Example

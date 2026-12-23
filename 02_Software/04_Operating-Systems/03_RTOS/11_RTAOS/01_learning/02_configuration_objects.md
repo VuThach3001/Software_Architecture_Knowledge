@@ -155,7 +155,7 @@ What OIL does not have: the owner. In ARXML the task also needs an `OsApplicatio
 #### 4. Elsewhere
 | System | Where the object set is declared | Created at run time? |
 |---|---|---|
-| OSEK OS (Trampoline, ERIKA) | OIL file | No |
+| OSEK OS (Trampoline) | OIL file; Trampoline also reads ARXML | No |
 | AUTOSAR Classic OS | ARXML values of SWS_OS 10.2 | No |
 | FreeRTOS | `FreeRTOSConfig.h` for features; tasks, queues, timers in code | Yes (`xTaskCreate`), or with static buffers |
 | Zephyr | Kconfig for features; `K_THREAD_DEFINE` and similar macros, or calls | Both |

@@ -132,12 +132,10 @@ matters: the RTE generator needs the RTE export and the overall schedule file, a
 kernel step needs the binary post-processing input written by `EcucProc`. A change in
 the schedule file therefore re-runs the whole chain down to the kernel.
 
-The report written in the same run (note 15) shows what the checks found. In this
-build it lists 897 processes that are configured somewhere but not required by the
-schedule, 27 events named in the schedule that no component defines, and 5 processes
-that appear both as AUTOSAR runnables and as legacy processes. None of these stop the
-build; they are warnings for the integrator to review (to verify which findings the
-validators treat as errors).
+The report written in the same run (note 15) shows what the checks found: processes that
+are configured somewhere but not required by the schedule, events named in the schedule
+that no component defines, and processes that appear both as AUTOSAR runnables and as
+legacy processes. Read these lists after every change of the schedule.
 
 #### 3. Worked Example
 Follow `neo_Distab_T1ms_Proc`, a measurement process. It sits in the `TaskEndHook` of

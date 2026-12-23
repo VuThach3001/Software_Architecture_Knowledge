@@ -122,9 +122,9 @@ line in the converter or generator log mentions them. Conversely, the file has n
 belong to the OS values.
 
 > [!WARNING]
-> The file is the single source of call order. A process added to the wrong task block
-> still builds; only the schedule report (note 15) or a timing measurement shows the
-> mistake.
+> The file is the single source of call order. After you add or move a process, look at
+> the schedule report (note 15) or a timing measurement. They show in which task the
+> process now runs.
 
 #### 3. Worked Example
 A self-written miniature in the same style (names invented, end hook folded onto one line):

@@ -168,7 +168,7 @@ interrupt.
 #### 4. Elsewhere
 | Port element | RTA-OS here | Open alternative |
 |--------------|-------------|------------------|
-| Port selection | `OsRTATarget` + batch scripts | Trampoline machine folders, Erika CPU/MCU layers |
+| Port selection | `OsRTATarget` + batch scripts | Trampoline machine folders |
 | Hardware counter | `Os_Cbk_Set/Now/State/Cancel` callbacks | Tick ISR plus software counter (simpler, more interrupts) |
 | Cross-core signal | generated cross-core driver | Inter-processor interrupt via the GIC or a mailbox |
 

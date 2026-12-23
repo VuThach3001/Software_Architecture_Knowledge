@@ -139,8 +139,7 @@ was decided by the generator, which is why the same `ActivateTask.c` serves ever
 | Kernel | Generator | Input | Output |
 |---|---|---|---|
 | RTA-OS | `rtaosgen` | AUTOSAR ARXML | Headers, C, port assembler, kernel library, report |
-| Trampoline (open OSEK/AUTOSAR) | `goil` | OIL | Configuration C and headers (public knowledge) |
-| ERIKA Enterprise | RT-Druid | OIL | Configuration and makefiles (public knowledge) |
+| Trampoline (open OSEK/AUTOSAR) | `goil` | OIL or ARXML | Configuration C and headers (public knowledge) |
 | FreeRTOS | none | `FreeRTOSConfig.h` macros | The same kernel sources, compiled with those macros |
 | Zephyr | Kconfig and devicetree scripts | Kconfig, devicetree | Generated headers; kernel built from source |
 

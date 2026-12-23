@@ -175,8 +175,7 @@ engine-synchronous tasks, init and background tasks. Task names encode core, par
 `10_RTE-and-Legacy-Processes` (09 processes wrapped as runnables), `14_Multicore-and-Variants`.
 
 #### 4. Elsewhere
-Open kernels with the same static, OSEK-style model: Erika Enterprise (OSEK/VDX) and
-Trampoline (OSEK/AUTOSAR OS). The shell, scheduling extension and measurement are the parts
+An open kernel with the same static, OSEK-style model is Trampoline (OSEK/AUTOSAR OS). The shell, scheduling extension and measurement are the parts
 a new platform has to write itself.
 
 ### Summary Section

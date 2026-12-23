@@ -164,9 +164,11 @@ void MyMod_MainFunction(void) { MyMod_Counter_u16++; }
 #include "MyMod_MemMap.h"
 ```
 
-On a GCC target the header could turn the first block into an attribute or a
-`#pragma GCC section`-style directive for a `.bss` subsection; the linker script then gathers
-all `.bss.*` input sections into a RAM region that the startup code zeroes.
+GCC has no section pragma, so on a GCC target the header cannot do this job alone. Two ways are
+common: a `section` attribute at each object, hidden in a macro, or the option `-fdata-sections`,
+which gives every object its own `.bss.<name>` input section. Clang offers a block pragma,
+`#pragma clang section`. In all cases the linker script then gathers the `.bss.*` input sections
+into a RAM region that the startup code zeroes.
 
 #### 4. Elsewhere
 

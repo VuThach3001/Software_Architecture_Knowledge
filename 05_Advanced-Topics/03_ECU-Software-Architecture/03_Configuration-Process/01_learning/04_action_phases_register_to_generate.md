@@ -111,12 +111,10 @@ its own preparator writes, so nothing holds it back. Com even exports before it 
 
 ##### The brackets
 `Setup` (13:16:33) and `BctStart` open the run; `BctEnd` (14:04:03, 50 s) closes it with a
-validation of the whole project. Its findings go to `_neolog/problems_bak.log` — 12,975 lines in
-this run, with 1,843 entries marked as errors and 7,667 as warnings. The largest warning groups
-are one project-validation code (3,127), the openArchitectureWare checks (2,522) and the Java
-validators (1,025); most errors carry the configuration tool's own codes (two codes alone
-account for 1,135). The run nevertheless completed and phase 2
-started; which findings would stop the build is not visible in the log (to verify).
+validation of the whole project. Its findings go to `_neolog/problems_bak.log`. A large project
+gets thousands of lines there. An entry names its severity, the tool that reports it and a code or
+check name. Group by code before you read, because a few codes make up most of the list. Common
+sources are the project validation, the openArchitectureWare checks and the Java validators.
 
 #### 3. Worked Example
 **The ComM → NvM chain.** ComM's manifest declares that its forwarder creates the length and

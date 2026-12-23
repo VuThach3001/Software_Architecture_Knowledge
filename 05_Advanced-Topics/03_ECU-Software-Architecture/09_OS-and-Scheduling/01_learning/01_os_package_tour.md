@@ -168,7 +168,7 @@ Follow one task, `NeoTask_C1_Q1_2ms`, through the three places.
 #### 4. Elsewhere
 | Need | Reference package | Open alternative |
 |------|-------------------|------------------|
-| Static AUTOSAR/OSEK kernel | RTA-OS, generated per build | Erika Enterprise, Trampoline (generated from OIL/ARXML) |
+| Static AUTOSAR/OSEK kernel | RTA-OS, generated per build | Trampoline (generated from OIL or ARXML) |
 | Schedule of legacy functions | `.neosched` + scheduling extension | A YAML/TOML table plus a small Python generator |
 | Task bodies | RTA-RTE | Generated or hand-written `TASK()` functions |
 | Measurement | `neo_OsMeasmt` + T1 | Kernel hooks plus a trace tool (e.g. Percepio Tracealyzer) |

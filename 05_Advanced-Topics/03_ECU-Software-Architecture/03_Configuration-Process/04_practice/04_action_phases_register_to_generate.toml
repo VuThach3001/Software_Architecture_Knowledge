@@ -73,10 +73,10 @@ back = "Register, SetGlobals, Prepare, Forward (also ForwardDevInfo, ForwardPres
 [[item]]
 id = "ecu-configuration-process-q-0034"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does `BctEnd` do and where do its results go?"
-back = "Closes the configuration run (50 s) with a validation of the whole project; findings go to `_neolog/problems_bak.log` (here 1,843 error and 7,667 warning entries)."
+back = "Closes the configuration run (50 s) with a validation of the whole project; findings go to `_neolog/problems_bak.log`, each with a severity, the reporting tool and a code or check name."
 
 [[item]]
 id = "ecu-configuration-process-q-0035"

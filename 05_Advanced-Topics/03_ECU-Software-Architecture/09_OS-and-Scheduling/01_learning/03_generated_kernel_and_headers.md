@@ -161,7 +161,7 @@ stay, although `OS_NUM_SPINLOCKS` is 0.
 #### 4. Elsewhere
 | Aspect | RTA-OS in the reference package | Open kernels |
 |--------|---------------------------------|--------------|
-| Generation | `rtaosgen` from ARXML, builds `RTAOS.a` | Trampoline `goil` from OIL; Erika RT-Druid |
+| Generation | `rtaosgen` from ARXML, builds `RTAOS.a` | Trampoline `goil` from OIL or ARXML |
 | Granularity | One C file per service | Usually a few large files plus generated tables |
 | Report | `Configuration Summary.html` | Generator listing or none |
 
