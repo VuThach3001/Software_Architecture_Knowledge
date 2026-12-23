@@ -64,14 +64,15 @@ and the overlay driver knows where a write makes sense.
 ##### The areas
 
 The linker file collects calibration data in numbered data-set areas. The configuration of `neo_Dme`
-lists five of them. Each has a start, an end and a **read limit**, the last address with real data.
+lists them. Each has a start, an end and a **read limit**, the last address with real data.
 
 - The areas tell the driver which addresses hold calibration data.
 - Each area must start and end at a multiple of the largest block size. Otherwise the compiler stops.
 - A block may reach beyond the read limit. The driver fills this rest with zeros instead of copying it.
 
-The five numbers are not five versions of the calibration. Together they form one data set, spread over
-the flash banks. All 113,534 characteristics of the A2L file except eight lie in the first four areas.
+The numbers of the areas are not versions of the calibration. Together the areas form one data set. An
+invented example: a project has two areas, one of 256 KiB and one of 128 KiB. Its data set then has room for
+384 KiB, and one map lies completely in one of the two.
 
 ##### Two owners of the RAM
 
