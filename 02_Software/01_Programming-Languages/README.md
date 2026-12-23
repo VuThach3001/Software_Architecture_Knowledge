@@ -9,5 +9,5 @@ The languages of embedded work; C first, then the languages around it for toolin
 | [Python](03_Python/) | 🟧 Recommended | 🔗 linked |
 | [Assembly](04_Assembly/) | ⬜ Optional | 🔗 linked |
 | [Rust](05_Rust/) | ⬜ Optional | reserved |
-| [Zig](06_Zig/) | ⬜ Optional | reserved |
+| [Zig](06_Zig/) | ⬜ Optional | general |
 | [Go](07_Go/) | ⬜ Optional | reserved |
