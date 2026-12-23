@@ -145,7 +145,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | `NeoPtDev` | Starter and start signal | Is the starter active? | The decision to start: `NeoPwrTrn` and `NeoEngStrt` |
 | `NeoSCRDev` | Sensors and heaters of the urea system | Tank sensor, pressure sensor, heater | Dosing components: `NeoDosCpt`; coordination: `NeoDnoxCtl` |
 | `NeoTDev` | Temperatures of coolant, oil, air | "How warm is the engine?" | Exhaust: `NeoExhDvT`; fuel: `NeoFlSply` |
-| `NeoThDev` | Fan, coolant valve, cabin heater | State of one of these devices | How much cooling is needed: functions of the thermal system, such as `NeoThS` |
+| `NeoThDev` | Fan, coolant valve, cabin heater | State of one of these devices | A thermal reason that keeps the engine running: `NeoThS` |
 | `NeoVehDev` | Speed and acceleration of the vehicle | Offset of an acceleration signal | The messages: `NeoComVeh` |
 
 ## In the Reference Package

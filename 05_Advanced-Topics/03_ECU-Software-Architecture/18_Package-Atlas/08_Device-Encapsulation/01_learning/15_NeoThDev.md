@@ -39,8 +39,8 @@ General topic: [Vehicle and powertrain](../../../12_Application-Software/07_Vehi
 2. a **coolant valve**: bring it to the wanted angle and observe it,
 3. a **heater of the cabin**: is it active?
 
-The decision how much cooling is needed is not made here. It belongs to the functions of the thermal system. `NeoThS` is
-one package of this area.
+The decision how much cooling is needed is not made here. It belongs to the functions of the thermal system.
+`NeoThS` is a neighbour in this area: it gives the thermal answer for start-stop.
 
 ##### Position
 Cluster *Device Encapsulation*. The devices are connected mostly by bus messages and not by pins.
