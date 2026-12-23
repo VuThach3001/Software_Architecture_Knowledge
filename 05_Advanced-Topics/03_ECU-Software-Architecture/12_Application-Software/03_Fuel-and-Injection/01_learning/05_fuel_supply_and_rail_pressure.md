@@ -85,8 +85,8 @@ corrects the remaining error.
 |---|---|
 | `NeoRailP_...` | Rail pressure sensor |
 | `NeoRail_...` | Rail functions: selection of inputs, monitoring, service tests |
-| `NeoMeUn_...`, `NeoPCV_...` | Drivers for metering unit and pressure control valve |
-| `NeoLPSys_...`, `NeoPSP...` | Low pressure and pre-supply pump |
+| `NeoMeUn_...`, `NeoPCV_...` | Drivers for actuators of the rail pressure |
+| `NeoLPSys_...`, `NeoPSP...` | The low-pressure side: pressure and pump |
 | `NeoFuelP_...`, `NeoFuelT_...` | Values of the low fuel pressure and of the fuel temperature |
 | `NeoFlSys_...` | Fuel demand and consumption |
 
