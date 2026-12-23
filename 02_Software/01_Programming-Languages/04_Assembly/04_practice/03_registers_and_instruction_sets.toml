@@ -1,0 +1,73 @@
+note = "assembly-n-03-registers-and-instruction-sets"
+
+[[item]]
+id = "assembly-q-0301"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "After `cmp r0, r1` the C flag is 1. What do you know?"
+options = ["r0 < r1 as signed numbers", "r0 = r1 in every case", "r0 >= r1 as unsigned numbers", "The subtraction overflowed"]
+answer = 2
+explanation = "For a subtraction C = 1 means: no borrow. So r0 is higher or the same, unsigned."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "A7.3" }
+
+[[item]]
+id = "assembly-q-0302"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "`adds r0, r0, r1` with r0 = 0x7FFFFFFF and r1 = 1. Which flags are 1 afterwards?"
+options = ["N and V", "Z and C", "C and V", "only N"]
+answer = 0
+explanation = "The result is 0x80000000: bit 31 is set (N), and two positive numbers gave a negative one (V). No carry, not zero."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "A2.3.2" }
+
+[[item]]
+id = "assembly-q-0303"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which statement about instruction sets is right?"
+options = ["A Cortex-M4 can change to A32 with `bx`", "T32 instructions are always 16 bits long", "A32 instructions are 16 or 32 bits long", "A Cortex-R52 can execute A32 and T32"]
+answer = 3
+explanation = "The M profile has T32 only. T32 mixes 16 and 32 bits, A32 has always 32 bits."
+source = { ref = "Arm Cortex-R52 Processor Technical Reference Manual (r1p2)", section = "2.1.5" }
+
+[[item]]
+id = "assembly-q-0304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain what \"banked stack pointer\" means and compare the two profiles."
+model_answer = """
+Several physical registers share the name SP, and the current state of the core decides which one an instruction uses.
+A Cortex-M has two: the main stack pointer MSP, always used by handlers, and the process stack pointer PSP, which
+thread code can use. A Cortex-R in AArch32 has one SP per mode, for example for IRQ, Supervisor, Abort and Undefined,
+plus one shared by User and System mode and one for Hyp. LR and SPSR are banked per mode too. So start-up code on a
+Cortex-R must visit each mode and set its SP.
+"""
+rubric = ["One name, several registers", "The state or mode selects", "M: MSP and PSP", "R: one SP per exception mode", "Consequence: start code sets each one"]
+
+[[item]]
+id = "assembly-q-0305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does PC read as inside an instruction?"
+back = "T32: address of the instruction + 4. A32: address + 8. Loads relative to PC round it down to a multiple of 4."
+
+[[item]]
+id = "assembly-q-0306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`add` and `adds`: the difference"
+back = "`adds` also updates the flags N, Z, C, V. `add` leaves them unchanged."
+
+[[item]]
+id = "assembly-q-0307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What do `.n` and `.w` after an instruction do?"
+back = "They force the 16-bit (narrow) or the 32-bit (wide) form. Without them the assembler takes the short form if it exists."

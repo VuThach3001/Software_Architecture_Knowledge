@@ -1,0 +1,71 @@
+note = "assembly-n-01-reset-and-startup-assembly"
+
+[[item]]
+id = "assembly-q-0101"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A Cortex-M4 leaves reset. Where does the first value of SP come from?"
+options = ["From the reset handler, first instruction", "From word 0 of the vector table", "From a register set by the debugger", "From word 1 of the vector table"]
+answer = 1
+explanation = "The core loads SP from word 0 and PC from word 1, before any instruction runs."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "B1.5.5" }
+
+[[item]]
+id = "assembly-q-0102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The reset entry of a Cortex-M vector table contains `0x00000040` instead of `0x00000041`. What happens?"
+options = ["The core starts in A32 state", "Nothing special, bit 0 is ignored", "The core faults at the first instruction", "The core starts two bytes too early"]
+answer = 2
+explanation = "Bit 0 goes into the T bit. The M profile has only Thumb code, so a clear bit causes a fault."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "B1.5.3" }
+
+[[item]]
+id = "assembly-q-0103"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What stands in the vector table of a Cortex-R52 at EL1 in A32 state?"
+options = ["Instructions, normally branches", "Addresses with bit 0 set", "The start value of each stack pointer", "Pairs of handler address and priority"]
+answer = 0
+explanation = "The core jumps into the table and executes the instruction there. The first word is no stack pointer either."
+source = { ref = "ARM Cortex-R Series (Armv7-R) Programmer's Guide (DEN0042)", section = "12.2.2" }
+
+[[item]]
+id = "assembly-q-0104"
+type = "written"
+status = "draft"
+part = 3
+prompt = "The first 8 bytes of a Cortex-M image are `00 80 00 20 C1 01 00 00`. Give the start value of SP, the address of the first instruction and the reason for the odd number. RAM starts at 0x20000000: how large is the RAM at least?"
+model_answer = """
+The words are little-endian. Word 0 is 0x20008000, the start value of SP. Word 1 is 0x000001C1. Bit 0 only says Thumb
+code, so the first instruction is at 0x000001C0. The stack grows down from 0x20008000, and the linker file usually
+puts it at the end of RAM, so the RAM has at least 0x8000 bytes = 32 KiB.
+"""
+rubric = ["Little-endian words", "SP = 0x20008000", "First instruction at 0x1C0", "Bit 0 = Thumb state", "At least 32 KiB of RAM"]
+
+[[item]]
+id = "assembly-q-0105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does a copy loop in start-up code begin with a jump to the comparison?"
+back = "The area may be empty (start = end). Testing first avoids writing one word too many."
+
+[[item]]
+id = "assembly-q-0106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`.weak HardFault_Handler`: what is it good for?"
+back = "It gives a default. If another file defines the same name normally, the linker takes that one, and the vector table needs no change."
+
+[[item]]
+id = "assembly-q-0107"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why can the first code after reset be a C function on a Cortex-M, but not on a Cortex-R52?"
+back = "The M core has already loaded SP from the table. On the R52 all stack pointers are unknown; software must set one per mode first."

@@ -1,0 +1,74 @@
+note = "assembly-n-08-exceptions-barriers-and-atomics"
+
+[[item]]
+id = "assembly-q-0801"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which registers does a Cortex-M4 without floating-point context stack at an exception?"
+options = ["r0-r12, LR, PC", "r4-r11 and LR", "r0-r3, r12, LR, PC, xPSR", "only PC and xPSR"]
+answer = 2
+explanation = "Eight words: the registers a C function may destroy, plus return address and status."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "B1.5.6" }
+
+[[item]]
+id = "assembly-q-0802"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`strex r3, r2, [r0]` leaves r3 = 1. What does it mean?"
+options = ["Nothing was stored, try again", "The value was stored", "The address was not aligned", "The old value was 1"]
+answer = 0
+explanation = "0 = stored, 1 = not stored. Start again at ldrex, because the value may have changed."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "A3.4.1" }
+
+[[item]]
+id = "assembly-q-0803"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You write a buffer and then a flag that another core reads. Which instruction belongs between them?"
+options = ["`isb`", "`nop`", "`cpsid i`", "`dmb`"]
+answer = 3
+explanation = "dmb: the accesses before it are seen before those after it. isb concerns instructions, cpsid only the own core."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "A3.7.3" }
+
+[[item]]
+id = "assembly-q-0804"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Compare what happens at an IRQ on a Cortex-M4 and on a Cortex-R52 (AArch32, EL1) up to the first line of the C handler."
+model_answer = """
+Cortex-M4: the core pushes eight words (r0-r3, r12, LR, return address, xPSR) onto the current stack, loads LR with
+EXC_RETURN, takes the address of the handler from the vector table and starts it in Handler mode on the main stack.
+The handler can be a C function. Cortex-R52: the core changes to IRQ mode, saves CPSR in SPSR_irq and the return
+address plus an offset in LR_irq, masks IRQ and executes the instruction at offset 0x18 of the vector table. This is a
+branch to entry code in assembly. The entry code corrects LR, saves LR and SPSR, saves r0-r3, r12 and LR, aligns SP
+and then calls the C handler. It asks the interrupt controller which interrupt it is.
+"""
+rubric = ["M: hardware stacks eight words", "M: address in the table, EXC_RETURN in LR", "R: change of mode, SPSR and LR banked, nothing on the stack", "R: instruction in the table branches to entry code", "R: software saves the registers before the C call"]
+
+[[item]]
+id = "assembly-q-0805"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`EXC_RETURN` = 0xFFFFFFFD"
+back = "Return to thread code, with the frame on the process stack (PSP), without floating-point registers."
+
+[[item]]
+id = "assembly-q-0806"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does `lock_irq` return the old PRIMASK?"
+back = "So that `unlock_irq` can restore it. An inner lock would otherwise switch the interrupts on while the outer one still needs them off."
+
+[[item]]
+id = "assembly-q-0807"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`dsb` or `dmb`: when is the stronger one needed?"
+back = "`dmb` only orders memory accesses. `dsb` waits until they are finished; use it when the next step is no memory access, for example sleep, or before `isb`."

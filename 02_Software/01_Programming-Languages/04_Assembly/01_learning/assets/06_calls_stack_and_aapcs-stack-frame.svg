@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">What a function does with the stack</title>
+<desc id="d">sum_with pushes five registers, adds filler for alignment, calls a function and gives everything back.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:1}
+.v6{opacity:0}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+}
+</style>
+<rect width="960" height="560" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">What a function does with the stack</text>
+<rect x="28" y="70" width="380" height="226.8" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="83" width="370" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="108.6" width="370" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="134.2" width="370" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="185.4" width="370" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="236.6" width="370" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="262.2" width="370" height="23.6" rx="5" fill="#b85c00"/></g>
+<text x="42" y="99.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">sum_with:</text>
+<text x="42" y="125.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  push {r4-r7, lr}</text>
+<text x="42" y="151.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  sub  sp, sp, #4</text>
+<text x="42" y="176.72" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  ...</text>
+<text x="42" y="202.32" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  blx  r4</text>
+<text x="42" y="227.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  ...</text>
+<text x="42" y="253.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  add  sp, sp, #4</text>
+<text x="42" y="279.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  pop  {r4-r7, pc}</text>
+<rect x="600" y="74" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v5"><rect x="600" y="74" width="210" height="38" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="97.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">frame of the caller</text></g>
+<text x="818" y="99" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFE8</text>
+<rect x="600" y="114" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v6"><rect x="600" y="114" width="210" height="38" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="137.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">LR</text></g>
+<text x="818" y="139" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFE4</text>
+<rect x="600" y="154" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v6"><rect x="600" y="154" width="210" height="38" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="177.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">r7</text></g>
+<text x="818" y="179" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFE0</text>
+<rect x="600" y="194" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v6"><rect x="600" y="194" width="210" height="38" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="217.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">r6</text></g>
+<text x="818" y="219" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFDC</text>
+<rect x="600" y="234" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v6"><rect x="600" y="234" width="210" height="38" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="257.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">r5</text></g>
+<text x="818" y="259" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFD8</text>
+<rect x="600" y="274" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v6"><rect x="600" y="274" width="210" height="38" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="297.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">r4</text></g>
+<text x="818" y="299" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFD4</text>
+<rect x="600" y="314" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v7"><rect x="600" y="314" width="210" height="38" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="337.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">filler</text></g>
+<text x="818" y="339" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFD0</text>
+<rect x="600" y="354" width="210" height="38" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v3"><rect x="600" y="354" width="210" height="38" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="705" y="377.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">called function</text></g>
+<text x="818" y="379" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0x2000FFCC</text>
+<g class="s v0"><rect x="470" y="76" width="70" height="34" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="505" y="98.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SP</text></g>
+<g class="s v0"><path d="M542,93 L596,93" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M596,93 L586.0,98.5 L586.0,87.5 Z" fill="#375165"/></g>
+<g class="s v1"><rect x="470" y="276" width="70" height="34" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="505" y="298.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SP</text></g>
+<g class="s v1"><path d="M542,293 L596,293" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M596,293 L586.0,298.5 L586.0,287.5 Z" fill="#375165"/></g>
+<g class="s v2"><rect x="470" y="316" width="70" height="34" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="505" y="338.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SP</text></g>
+<g class="s v2"><path d="M542,333 L596,333" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M596,333 L586.0,338.5 L586.0,327.5 Z" fill="#375165"/></g>
+<g class="s v3"><rect x="470" y="316" width="70" height="34" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="505" y="338.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SP</text></g>
+<g class="s v3"><path d="M542,333 L596,333" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M596,333 L586.0,338.5 L586.0,327.5 Z" fill="#375165"/></g>
+<g class="s v4"><rect x="470" y="76" width="70" height="34" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="505" y="98.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SP</text></g>
+<g class="s v4"><path d="M542,93 L596,93" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M596,93 L586.0,98.5 L586.0,87.5 Z" fill="#375165"/></g>
+<rect x="24" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="445" r="11" fill="#152f43"/><text x="44" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="450" font-size="14" fill="#152f43" xml:space="preserve">Entry: SP points to the frame of the</text><text x="62" y="468" font-size="14" fill="#152f43" xml:space="preserve">caller.</text>
+<rect x="332" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="445" r="11" fill="#152f43"/><text x="352" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="450" font-size="14" fill="#152f43" xml:space="preserve">push stores 5 words. SP goes down</text><text x="370" y="468" font-size="14" fill="#152f43" xml:space="preserve">by 20.</text>
+<rect x="640" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="445" r="11" fill="#152f43"/><text x="660" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="450" font-size="14" fill="#152f43" xml:space="preserve">4 bytes of filler: SP is a multiple of 8</text><text x="678" y="468" font-size="14" fill="#152f43" xml:space="preserve">again.</text>
+<rect x="24" y="488" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="488" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="509" r="11" fill="#152f43"/><text x="44" y="514" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="514" font-size="14" fill="#152f43" xml:space="preserve">The called function may use the stack</text><text x="62" y="532" font-size="14" fill="#152f43" xml:space="preserve">below SP.</text>
+<rect x="332" y="488" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="488" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="509" r="11" fill="#152f43"/><text x="352" y="514" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="514" font-size="14" fill="#152f43" xml:space="preserve">add and pop: SP is back, PC = saved</text><text x="370" y="532" font-size="14" fill="#152f43" xml:space="preserve">LR.</text>
+</svg>
