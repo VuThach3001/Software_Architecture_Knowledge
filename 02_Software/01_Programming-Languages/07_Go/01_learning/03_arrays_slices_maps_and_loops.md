@@ -100,7 +100,7 @@ value. Since 1.22 each round has its own, if `go.mod` says `go 1.22` or later.
 **Ready-made functions** are in the packages `slices` and `maps` (Go 1.21): `slices.Sort`, `slices.Contains`, `slices.Max`, `slices.BinarySearch`.
 
 #### 2. In the Reference Package
-No Go, and no arrays that grow: the size of each table is fixed when the code is generated, such as the eight standard slots of the NvM request queue
+No Go, and no arrays that grow: the size of each table is fixed when the code is generated, such as the number of slots in the NvM request queue
 ([NVRAM manager](../../../19_AUTOSAR/09_Memory-Stack/01_learning/02_nvram_manager.md)). A Go slice takes new memory during operation, which is fine for a tool on the PC.
 
 #### 3. Worked Example

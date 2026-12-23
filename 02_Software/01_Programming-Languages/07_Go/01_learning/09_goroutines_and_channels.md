@@ -106,9 +106,9 @@ with a buffer of 1 or a `select` with `ctx.Done()` helps.
 **Deadlock.** If *all* goroutines wait, the runtime ends the program with `all goroutines are asleep - deadlock!`. If only some of them are stuck, nobody reports it.
 
 #### 2. In the Reference Package
-The operating system there works the other way round: 97 tasks are fixed in the configuration, each has a priority, and none waits for an event
-([OS configuration values](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md)). The
-31 IOC channels between protection domains keep only the last value, so they are not queues like a Go channel
+The operating system there works the other way round: all tasks are fixed in the configuration, each has a priority, and a basic task never waits for an event
+([OS configuration values](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md)). Between
+protection domains the OS offers IOC objects; one that keeps only the last value is not a queue like a Go channel
 ([Cross-core communication](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes/01_learning/11_cross_core_communication.md)). Goroutines have no
 priorities and no guaranteed reaction time.
 
