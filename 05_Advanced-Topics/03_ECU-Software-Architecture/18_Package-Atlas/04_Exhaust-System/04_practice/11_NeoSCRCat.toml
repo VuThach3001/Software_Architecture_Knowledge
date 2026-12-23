@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-11-neoscrcat"
+
+[[item]]
+id = "atlas-exhaust-system-q-0061"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You look for the control of the heating in the dosing system. Which package is the right one?"
+options = ["`NeoSCRCat`", "`NeoDnoxCtl`", "`NeoSCRCtl`", "`NeoEGSPrepn`"]
+answer = 1
+explanation = "`NeoDnoxCtl` is about the dosing system, which includes the heating."
+
+[[item]]
+id = "atlas-exhaust-system-q-0062"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which folder contains helper functions such as a time delay?"
+options = ["`NeoSCRCat_If`", "`NeoSCRCat_AdprToObj`", "`NeoSCRCat_Srv`", "`__NeoSCRCat`"]
+answer = 2
+explanation = "`NeoSCRCat_Srv` offers helper functions. They run in the task of their caller."
+
+[[item]]
+id = "atlas-exhaust-system-q-0063"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain the job of the adapter `NeoSCRCat_AdprToObj`."
+model_answer = "A project can choose the model of the catalyst. This model has its own names and forms. The adapter translates its results into the names of the package. The rest of the software reads these names and does not change when the model changes."
+rubric = ["A project chooses the model", "The adapter translates names and forms", "The readers do not change"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0064"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `NeoEGSPrepn` read from `NeoSCRCat`?"
+back = "Efficiency values of the catalyst. In the other direction it delivers the NOx values."
+
+[[item]]
+id = "atlas-exhaust-system-q-0065"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does the efficiency of an SCR catalyst tell?"
+back = "Which part of the NOx disappears in the catalyst."
+
+[[item]]
+id = "atlas-exhaust-system-q-0066"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which SCR package is about the catalyst, and which about the dosing system?"
+back = "`NeoSCRCat` is about the catalyst, `NeoDnoxCtl` about the dosing system."
