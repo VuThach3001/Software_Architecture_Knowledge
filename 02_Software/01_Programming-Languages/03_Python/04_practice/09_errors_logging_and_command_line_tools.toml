@@ -1,0 +1,72 @@
+note = "python-n-09-errors-logging-and-command-line-tools"
+
+[[item]]
+id = "python-q-0901"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does a bare `except:` catch that `except Exception:` does not?"
+options = ["ValueError and TypeError", "KeyboardInterrupt and SystemExit", "NameError and AttributeError", "OSError and TimeoutError"]
+answer = 1
+explanation = "These two derive directly from BaseException. A bare except can make a program impossible to stop with Ctrl+C."
+source = { ref = "Python 3.14 library reference", section = "Built-in Exceptions: Exception hierarchy" }
+
+[[item]]
+id = "python-q-0902"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A tool started with `argparse` lacks a required option. What happens?"
+options = ["parse_args returns None", "ValueError is raised", "The program asks for the value", "A message on stderr and exit code 2"]
+answer = 3
+explanation = "argparse ends the program itself. By Unix habit 2 means a wrong command line."
+source = { ref = "Python 3.14 library reference", section = "argparse: Exiting methods" }
+
+[[item]]
+id = "python-q-0903"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Where should a tool write its progress messages, if another program reads its results?"
+options = ["To stdout, marked with INFO", "Into the result file", "To stderr", "To stdout, before the results"]
+answer = 2
+explanation = "stdout carries the results. logging.basicConfig writes to stderr by default."
+source = { ref = "Python 3.14 documentation, Logging guide", section = "When to use logging" }
+
+[[item]]
+id = "python-q-0904"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Review this code: `try: data = load(p); check(data); save(data)` followed by `except Exception: print(\"error\")`. What is wrong, and how do you write it?"
+model_answer = """
+The try block is too large, so nobody knows which step failed. except Exception also hides typing mistakes. The message has no file and no
+reason, goes to stdout, and the program goes on and ends with 0. Better: catch OSError around load and the own error class of check; log
+file, place and reason to stderr; keep the cause with raise ... from err; let main return 1. Unknown exceptions should end the program with
+their traceback.
+"""
+rubric = ["Narrow type of exception", "Small try block", "Message with file and reason", "Output on stderr", "Exit code is not 0"]
+
+[[item]]
+id = "python-q-0905"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `raise MyError(...) from err` do?"
+back = "It raises the new exception and keeps the old one as its cause. The traceback shows both."
+
+[[item]]
+id = "python-q-0906"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `assert` wrong for checking input?"
+back = "`python -O` removes all asserts. Use raise ValueError(...) for bad data."
+
+[[item]]
+id = "python-q-0907"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What happens when the `timeout` of `subprocess.run` is over?"
+back = "The program is killed, and TimeoutExpired is raised."
