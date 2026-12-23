@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">One received signal, from the bus to its reader</title>
-  <desc id="description">Four steps in order. First, a job task on core 2 copies the received PDU into the Com PDU buffer. Second, the Com receive main function in the same task unpacks it into the signal buffer. Third, the 5 millisecond task on core 5 copies the raw value and converts it to the application value. Fourth, a 10 millisecond task on core 2 takes its own copy at its start and reads that copy. The four highlights repeat in order.</desc>
+  <desc id="description">Four steps in order. The tasks, periods and cores are invented. First, a FlexRay task on core A copies the received PDU into the Com PDU buffer. Second, the Com receive main function in the same task unpacks it into the signal buffer. Third, the 4 millisecond task on core B copies the raw value and converts it to the application value. Fourth, a 20 millisecond task on core A takes its own copy at its start and reads that copy. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
@@ -25,14 +25,15 @@
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="29" font-weight="750">One received signal, from the bus to its reader</text>
+  <text class="small" x="966" y="44" text-anchor="end" style="fill:#436079">INVENTED SCHEDULE</text>
 
   <path d="M32 85H472 M500 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
-  <rect x="30" y="70" width="196" height="26" fill="#f3f7fa"/>
+  <rect x="30" y="70" width="226" height="26" fill="#f3f7fa"/>
   <rect x="498" y="70" width="176" height="26" fill="#f3f7fa"/>
   <rect x="752" y="70" width="186" height="26" fill="#f3f7fa"/>
-  <text class="small" x="32" y="90">CORE 2 · JOB TASK</text>
-  <text class="small" x="500" y="90">CORE 5 · 5 MS</text>
-  <text class="small" x="754" y="90">CORE 2 · 10 MS</text>
+  <text class="small" x="32" y="90">CORE A · FLEXRAY TASK</text>
+  <text class="small" x="500" y="90">CORE B · 4 MS</text>
+  <text class="small" x="754" y="90">CORE A · 20 MS</text>
 
   <g transform="translate(32 112)">
     <rect class="step" width="206" height="256" rx="16"/>

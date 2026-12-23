@@ -12,8 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/NeoComScl_NetMtrx_RxSignalCopy.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/neomsgcp/neomsgcp_copy.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob1.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C5_Q1_5ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -128,47 +127,51 @@ also take the bytes of a whole PDU in a Com callout, without reading any signal.
 
 ##### Which task runs what
 
+The generated task bodies in the folder `rtegen` give the answer. There is one file per task. Search them for a main function
+of Com or for a conversion process. The file name is the task name, and by the rule `NeoTask_<Core>_<Partition>_<Period>` it also
+tells you the core and the period. For the example project the result could look like this. Tasks, periods and the cores A
+and B are **invented**:
+
 | Step | Task | Core |
 |---|---|---|
-| FlexRay reception, then Com receive | `NeoTask_FrSyncnJob1` | 2 |
-| FlexRay send | `NeoTask_FrSyncnJob3` | 2 |
-| Com receive and send for CAN | `NeoTask_C5_Q1_5ms` | 5 |
-| Conversion of most FlexRay PDUs | `NeoTask_C5_Q1_5ms` | 5 |
-| Com receive and send for LIN, slower CAN conversions | `NeoTask_C2_Q1_10ms` | 2 |
-
-*Read from the generated task bodies.*
+| FlexRay reception, then Com receive | FlexRay task for reception | A |
+| FlexRay send | FlexRay task for transmission | A |
+| Com receive and send for CAN | Communication task, 4 ms | B |
+| Conversion of received FlexRay PDUs | Communication task, 4 ms | B |
+| Reader of `Demo_Speed` | Application task, 20 ms | A |
 
 Com's work for one bus and the conversion for that bus are separate calls. They can sit on different
-cores. For most FlexRay signals they do.
+cores, as for FlexRay in this example.
 
 #### 3. Worked Example
 
-Follow one signal of the invented PDU `Demo_Speed`. It is converted in the 5 ms task and read by a 10 ms
-function. The tasks and the steps are those of the reference package.
+Follow one signal of the invented PDU `Demo_Speed`. It is converted in the 4 ms task and read by a 20 ms
+function. The steps are those of the reference package. The tasks and cores are the invented ones from above.
 
-![A received signal is copied into the PDU buffer and unpacked on core 2, converted on core 5, and copied again by a 10 ms task on core 2](assets/01_com_services_package_tour-received-signal.svg)
-*The value crosses from core 2 to core 5 and back. Each step leaves its own copy behind.*
+![A received signal is copied into the PDU buffer and unpacked on core A, converted on core B, and copied again by a 20 ms task on core A](assets/01_com_services_package_tour-received-signal.svg)
+*In this invented schedule the value crosses from core A to core B and back. Each step leaves its own copy behind.*
 
 | # | Task and core | What happens | Copy left behind |
 |---|---|---|---|
-| 1 | `NeoTask_FrSyncnJob1`, core 2 | The FlexRay job list calls PduR, PduR calls `Com_RxIndication` | Com PDU buffer |
+| 1 | FlexRay task for reception, core A | The FlexRay job list calls PduR, PduR calls `Com_RxIndication` | Com PDU buffer |
 | 2 | Same task | The Com receive main function unpacks the PDU | Com signal buffer |
-| 3 | `NeoTask_C5_Q1_5ms`, core 5 | The copy step calls `Com_ReceiveSignal` | Raw value |
+| 3 | Communication task, core B | The copy step calls `Com_ReceiveSignal` | Raw value |
 | 4 | Same task | The conversion turns it into the application's unit | Task-local value |
 | 5 | Same task, last call | The message send step writes it out | Global message |
-| 6 | `NeoTask_C2_Q1_10ms`, core 2, first call | The message receive step fetches it | Reader's own copy |
+| 6 | Application task, core A, first call | The message receive step fetches it | Reader's own copy |
 
 Steps 5 and 6 come from `neomsgcp_copy.c`. It holds one pair of receive and send functions per task or
-interrupt handler. A copy carries the reader in its name: `__C8_2` means priority 8 on core 2.
+interrupt handler. A copy carries the reader in its name. The ending `__C<n>_<m>` holds the priority *n* and the
+core number *m* of its task.
 
 **How old can the value be?** Treat the three tasks as independent. After step 2 the signal waits at
-most 5 ms for the core-5 task. After step 5 it waits at most 10 ms for the reader's task. So the waiting
-alone adds up to 5 + 10 = **15 ms**, plus the run time of the tasks. A reader late in the 10 ms task sees
+most 4 ms for the task on core B. After step 5 it waits at most 20 ms for the reader's task. So the waiting
+alone adds up to 4 + 20 = **24 ms**, plus the run time of the tasks. A reader late in the 20 ms task sees
 the same copy as a reader at its start. The value does not get fresher inside one run.
 
 **Finding a stale value.** Compare the copies from left to right in the table. The first one that is old
-shows the step to look at. If the Com signal buffer is new and the raw value is old, the 5 ms copy step
-did not see a new reception. If the global is new and the `__C8_2` copy is old, the reading task has not
+shows the step to look at. If the Com signal buffer is new and the raw value is old, the copy step
+did not see a new reception. If the global is new and the reader's copy is old, the reading task has not
 started again yet.
 
 #### 4. Elsewhere

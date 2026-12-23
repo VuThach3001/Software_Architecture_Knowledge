@@ -14,7 +14,7 @@ sources:
     - { package: NeoComServices, path: "Com/Com_SendIpdu.c" }
     - { package: NeoComServices, path: "Com/Com_MainFunctionTx.c" }
     - { package: NeoComServices, path: "Com/Com_TriggerTransmit.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob3.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -130,14 +130,14 @@ whole conversion for this cycle.
 
 #### 3. Worked Example
 
-Follow one value in the other direction: from a slow function on core 0 to the invented PDU `Demo_Status`
-on FlexRay. The steps are those of the reference package.
+Follow one value in the other direction: from a slow function on core B to the invented PDU `Demo_Status`
+on FlexRay. The steps are those of the reference package. The cores and periods are invented.
 
 | # | Task and core | What happens | Copy left behind |
 |---|---|---|---|
-| 1 | Slow application task, core 0 | The function writes its result | Task-local value |
+| 1 | Slow application task, core B | The function writes its result | Task-local value |
 | 2 | Same task, last call | The message send step publishes it | Global message |
-| 3 | `NeoTask_FrSyncnJob3`, core 2, first call | The message receive step fetches it | Copy `__C9_2` |
+| 3 | FlexRay task for transmission, core A, first call | The message receive step fetches it | Own copy of this task |
 | 4 | Same task | The vehicle layer asks `Com_IsTxScheduled`, then converts | Local variable |
 | 5 | Same task | `Com_SendSignal` packs the bits | Com PDU buffer |
 | 6 | Same task | The Com send main function calls `PduR_ComTransmit` | FrIf buffer |
@@ -157,9 +157,9 @@ list still does that later. It is also not Com's *immediate* on the receive side
 indication".
 
 **How often does the conversion run?** `Demo_Status` has a period of 50 ms. The main function runs every
-5 ms, so the period is 50 / 5 = 10 ticks. The vehicle layer calls every 5 ms and passes 5 as its own
-cycle. Com answers yes only when `(ticks left − 1) × 5 < 5`. That is true for one tick left and false for
-two. So the conversion runs **once in 10 calls**. The other 9 calls return early.
+10 ms, so the period is 50 / 10 = 5 ticks. The vehicle layer calls every 10 ms and passes 10 as its own
+cycle. Com answers yes only when `(ticks left − 1) × 10 < 10`. That is true for one tick left and false for
+two. So the conversion runs **once in 5 calls**. The other 4 calls return early.
 
 **A test trap follows.** You change the application value and look at the Com PDU buffer in the debugger.
 Nothing moves for up to 50 ms. The buffer is not stuck. The value is converted just before the send, so

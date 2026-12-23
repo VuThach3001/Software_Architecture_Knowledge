@@ -8,7 +8,7 @@ type = "mcq"
 prompt = "What does the request function of the demand layer do when a function asks for full communication?"
 options = ["It calls ComM_RequestComMode directly", "It sets one bit in the demand word", "It wakes the FlexRay transceiver", "It sends a network-management frame"]
 answer = 1
-explanation = "The bit is evaluated later in the FlexRay job task, which then calls ComM."
+explanation = "The bit is evaluated later in the FlexRay task, which then calls ComM."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0052"

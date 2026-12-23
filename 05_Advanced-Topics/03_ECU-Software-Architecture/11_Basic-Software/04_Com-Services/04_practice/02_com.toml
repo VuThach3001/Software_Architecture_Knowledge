@@ -15,11 +15,11 @@ id = "ecu-bsw-com-services-q-0009"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "An invented PDU has a period of 80 ms. The Com send main function and the converting process both run every 5 ms. How many of 16 calls really convert the value?"
-answer = 1
+prompt = "An invented PDU has a period of 80 ms. The Com send main function and the converting process both run every 10 ms. How many of 16 calls really convert the value?"
+answer = 2
 answer_unit = "calls"
 abs_tolerance = 0
-explanation = "80 / 5 = 16 ticks per period. Com_IsTxScheduled answers yes only for the last tick."
+explanation = "80 / 10 = 8 ticks per period, so 16 calls cover two periods. Com_IsTxScheduled answers yes only for the last tick of each period."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0059"

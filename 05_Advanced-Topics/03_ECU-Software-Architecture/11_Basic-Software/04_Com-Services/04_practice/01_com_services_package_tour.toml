@@ -26,19 +26,19 @@ id = "ecu-bsw-com-services-q-0003"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A value waits at most 5 ms for the converting task and at most 10 ms for the reading task. The tasks are independent. What is the largest total waiting time, without run time?"
-answer = 15
+prompt = "Invented times: a value waits at most 4 ms for the converting task and at most 20 ms for the reading task. The tasks are independent. What is the largest total waiting time, without run time?"
+answer = 24
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "Both waits can be at their maximum in the same transfer: 5 + 10 = 15 ms."
+explanation = "Both waits can be at their maximum in the same transfer: 4 + 20 = 24 ms."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0004"
 status = "draft"
 part = 3
 type = "written"
-prompt = "A 10 ms function reads an old value, but the Com signal buffer already holds the new one. Where do you look next, and in which order?"
-model_answer = "Compare the raw value, the global message and the reader's own copy, in this order. An old raw value points to the copy step in the 5 ms task. An old global with a new raw value points to the conversion or to the send step at the end of that task. An old reader's copy with a new global means that the reading task has not started again since the update."
+prompt = "A periodic function reads an old value, but the Com signal buffer already holds the new one. Where do you look next, and in which order?"
+model_answer = "Compare the raw value, the global message and the reader's own copy, in this order. An old raw value points to the copy step in the communication task. An old global with a new raw value points to the conversion or to the send step at the end of that task. An old reader's copy with a new global means that the reading task has not started again since the update."
 rubric = ["Raw value first", "Then the global message", "Then the reader's own copy", "Each stage is linked to its task"]
 
 [[item]]
@@ -54,8 +54,8 @@ id = "ecu-bsw-com-services-q-0006"
 status = "draft"
 part = 3
 type = "card"
-prompt = "What does the ending `__C8_2` on a message copy mean?"
-back = "The copy belongs to the task with priority 8 on core 2. That task fills it at its start and reads it until its end."
+prompt = "What do the two numbers in the ending `__C<n>_<m>` of a message copy mean?"
+back = "The first is the priority, the second is the core number of the task that owns the copy. That task fills it at its start and reads it until its end."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0007"

@@ -13,7 +13,7 @@ sources:
     - { package: NeoComCo, path: "NeoNmAppl_UsrData/neonmappl_usrdata.c" }
     - { package: configuration_output, path: "_neoout/neonmappl_std_comm_lcfg.c" }
     - { package: configuration_output, path: "_neoout/neonmappl_usrdata_activebits_cfg.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob3.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -71,20 +71,21 @@ ComM. It also does the reverse: it tells the rest of the car why this ECU is awa
 
 | Module | Job | Runs in |
 |---|---|---|
-| `NeoComCo_Lyr` | Demand word, rules, requests to ComM | `NeoTask_FrSyncnJob3` |
-| `NeoNmAppl_Std` | Wake-up state machine, Nm callbacks, measured states | `NeoTask_FrSyncnJob3` |
-| `NeoNmAppl_Adpr` | Old state values and an old request interface | `NeoTask_C2_Q1_10ms` |
-| `NeoNmAppl_UsrData` | Content of the network-management message | `NeoTask_C2_Q1_10ms` |
+| `NeoComCo_Lyr` | Demand word, rules, requests to ComM | A FlexRay task |
+| `NeoNmAppl_Std` | Wake-up state machine, Nm callbacks, measured states | A FlexRay task |
+| `NeoNmAppl_Adpr` | Old state values and an old request interface | A periodic task |
+| `NeoNmAppl_UsrData` | Content of the network-management message | A periodic task |
 
 `NeoNmAppl_Std` has no C file in the package folder: its code is produced from
-templates into `_neoout`.
+templates into `_neoout`. To find the exact tasks of a project, search the generated task bodies for the process names of
+the module.
 
 ##### From a bit to a request
 
 A function calls the request function of the layer with its user number and *full* or *no* communication.
 The function sets or clears **one bit in a word**, with an atomic access. It does not call ComM.
 
-The real work happens later, in the FlexRay job task. The process runs six steps:
+The real work happens later, in the FlexRay task. The process runs six steps:
 
 1. Calculate the demand per bus and per partial network from the bits.
 2. Add further demands.
@@ -154,15 +155,15 @@ one CAN node for it. The time is invented.
 |---|---|---|
 | 1 | Function | Requests *full* with its user number, its bit is set |
 | 2 | Ignition logic | Clears its own bit |
-| 3 | Job task, step 1 | One bit left. Its calibration selects the CAN bus and one partial network |
-| 4 | Job task, step 4 | ComM: CAN *full*, that partial network *full*, others *no* |
-| 5 | 10 ms task | The bit of the cooling function goes into the network-management message |
+| 3 | FlexRay task, step 1 | One bit left. Its calibration selects the CAN bus and one partial network |
+| 4 | FlexRay task, step 4 | ComM: CAN *full*, that partial network *full*, others *no* |
+| 5 | Periodic task | The bit of the cooling function goes into the network-management message |
 | 6 | After 60 s | The function requests *no*, its bit is cleared |
-| 7 | Next job cycle | The minimum time is long over. ComM gets *no* for all users of this chain |
+| 7 | Next run of the FlexRay task | The minimum time is long over. ComM gets *no* for all users of this chain |
 | 8 | ComM, Nm | The network is released. The bus sleeps when no other node needs it |
 
-**How fast is step 7?** Assume that the job runs every 5 ms. The bit is cleared at some moment between two runs. ComM
-therefore hears about it within about **5 ms**. Compared with the timers of network management this is
+**How fast is step 7?** Assume that the FlexRay task runs every 10 ms (invented). The bit is cleared at some moment between two runs. ComM
+therefore hears about it within about **10 ms**. Compared with the timers of network management this is
 nothing.
 
 **The bus does not sleep. What now?** Read the demand word in the debugger.
