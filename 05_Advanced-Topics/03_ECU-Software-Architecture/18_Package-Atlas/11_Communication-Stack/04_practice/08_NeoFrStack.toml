@@ -65,5 +65,5 @@ id = "atlas-communication-stack-q-0056"
 type = "card"
 status = "draft"
 part = 2
-prompt = "What runs in the third job task besides the job list?"
+prompt = "Which functions run together with the sending part of the job list?"
 back = "`FrNm`, `FrSM` and the main function of `FrIf`."

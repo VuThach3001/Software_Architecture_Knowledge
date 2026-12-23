@@ -112,8 +112,8 @@ network.
 | Out | `Com` | Signals of the network-management message |
 
 ##### Scheduling
-`NeoComCo_Lyr` and `NeoNmAppl_Std` run in the third FlexRay job task on core 2, once per bus cycle of 5 ms.
-`NeoNmAppl_Adpr` and `NeoNmAppl_UsrData` run in the 10 ms task on core 2.
+`NeoComCo_Lyr` and `NeoNmAppl_Std` run in a FlexRay job task, once per bus cycle. `NeoNmAppl_Adpr` and
+`NeoNmAppl_UsrData` run in a normal cyclic task.
 
 ##### AUTOSAR mapping
 | AUTOSAR | In the package |

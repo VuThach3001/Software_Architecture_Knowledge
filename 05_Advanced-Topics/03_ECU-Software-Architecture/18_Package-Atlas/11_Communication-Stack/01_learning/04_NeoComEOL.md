@@ -109,8 +109,8 @@ parameters. The sequence itself does not change.
 | Out | Application functions | Demands of a running test |
 
 ##### Scheduling
-The start function runs with Dcm in the 5 ms task on core 5. The sequence and the tests run in the 100 ms task on
-core 0. A positive answer to the start request therefore only means "accepted". The tester asks for the result later.
+The start function runs with Dcm in its task. The sequence and the tests run in a slower task, which can be on another
+core. A positive answer to the start request therefore only means "accepted". The tester asks for the result later.
 
 ##### AUTOSAR mapping
 | AUTOSAR | In the package |

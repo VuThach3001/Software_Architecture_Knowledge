@@ -112,9 +112,9 @@ One values file serves both modules. The driver takes its sensor data from the c
 ##### Scheduling
 | Work | Context |
 |---|---|
-| Reception and callbacks | SENT interrupts, core 3 |
-| Sorting of slow messages | 1 ms task, core 1 |
-| Update of the channel status | 2 ms task, core 2 |
+| Reception and callbacks | SENT interrupts |
+| Sorting of slow messages | Fast cyclic task |
+| Update of the channel status | Cyclic task |
 
 A callback runs inside the interrupt, so it must be short.
 

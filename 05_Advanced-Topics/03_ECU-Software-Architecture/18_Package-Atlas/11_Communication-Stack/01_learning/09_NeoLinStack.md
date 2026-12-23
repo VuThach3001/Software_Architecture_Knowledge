@@ -120,8 +120,9 @@ flowchart TB
 | Down | `Dio` | Pins of the transceiver |
 
 ##### Scheduling
-`LinSM` and `LinIf` run one after the other in the 10 ms task on core 2. The schedule therefore moves in steps of 10 ms. `LinIf`
-asks the driver for the state of the last frame, so the stack needs no LIN interrupt in the list of the operating system.
+`LinSM` and `LinIf` run one after the other in the same cyclic task. The schedule therefore moves in steps of this
+period. `LinIf` asks the driver for the state of the last frame, so the stack needs no LIN interrupt in the list of the
+operating system.
 
 ##### AUTOSAR mapping
 | AUTOSAR module | In the package |

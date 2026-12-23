@@ -66,4 +66,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How does `LinIf` learn that a frame is complete?"
-back = "It asks the driver for the state of the frame in its main function, in the 10 ms task."
+back = "It asks the driver for the state of the frame in its cyclic main function."

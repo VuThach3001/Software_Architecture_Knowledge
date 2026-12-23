@@ -121,9 +121,9 @@ Output in `_neoout`: `Can.c`, `Can_Cfg.*`, `Can_PBcfg.c`, `CanIf_Cfg.h`, `CanIf_
 ##### Scheduling
 | Work | Context |
 |---|---|
-| Reception and transmit confirmation | CAN interrupt, core 2 |
-| Bus-off polling, controller mode, `CanSM`, `CanTrcv` | 5 ms task, core 5 |
-| `CanNm` | 10 ms task, core 2 |
+| Reception and transmit confirmation | CAN interrupt |
+| Bus-off polling, controller mode, `CanSM`, `CanTrcv` | Fast communication task |
+| `CanNm` | Slower cyclic task |
 
 ##### AUTOSAR mapping
 | AUTOSAR module | In the package |

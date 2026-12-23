@@ -120,8 +120,8 @@ The configuration has several owners, and the generator merges all of it:
 | Out | `ComM`, `BswM` | "Diagnosis is active", mode changes |
 
 ##### Scheduling
-`Dcm_MainFunction` runs in the 5 ms task on core 5. The transport layers deliver the bytes earlier, in their own
-context.
+`Dcm_MainFunction` is a cyclic function in a communication task. The transport layers deliver the bytes earlier, in
+their own context.
 
 ##### AUTOSAR mapping
 | AUTOSAR | In the package |

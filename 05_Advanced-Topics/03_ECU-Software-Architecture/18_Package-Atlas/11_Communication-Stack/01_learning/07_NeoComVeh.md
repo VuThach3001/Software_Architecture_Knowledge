@@ -122,9 +122,9 @@ map the exclusive areas of **all** bus modules to locks, not only those of this 
 | Sideways | `NeoDSMBas` | Results of the monitoring |
 
 ##### Scheduling
-The signal layer has one process per bus, direction and raster: FlexRay job tasks and 10 ms task on core 2, 5 ms task on
-core 5. The `NeoComCIL_*` processes run in rasters from 5 ms to 1 s. `NeoComScl_Coor` has parts in nearly all of these
-tasks and a 1 ms process on core 1.
+The signal layer has one process per bus, direction and raster. A process runs in a task of its bus, so it reads the
+signals soon after Com has unpacked them. The `NeoComCIL_*` processes run in rasters from fast to slow, as the data needs
+it. `NeoComScl_Coor` has parts in several of these tasks.
 
 ##### AUTOSAR mapping
 | AUTOSAR | In the package |

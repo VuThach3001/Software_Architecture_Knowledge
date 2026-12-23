@@ -125,11 +125,11 @@ folder `Diag` describes a gateway on the level of **single data identifiers**.
 ##### Scheduling
 | Work | Context |
 |---|---|
-| `CanTp_MainFunction` | 2 ms task, core 1 |
-| `FrArTp` main function | all three FlexRay job tasks, core 2 |
-| `Xcp_MainFunction` | 10 ms task, core 2 |
-| Sending of XCP data on FlexRay | callback in the job list of `FrIf` |
-| `neo_DiagAdapt` | inside `Dcm_MainFunction` |
+| `CanTp_MainFunction` | Fast cyclic task |
+| `FrArTp` main function | FlexRay job tasks |
+| `Xcp_MainFunction` | Slower cyclic task |
+| Sending of XCP data on FlexRay | Callback in the job list of `FrIf` |
+| `neo_DiagAdapt` | Inside `Dcm_MainFunction` |
 
 ##### AUTOSAR mapping
 | AUTOSAR module | In the package |

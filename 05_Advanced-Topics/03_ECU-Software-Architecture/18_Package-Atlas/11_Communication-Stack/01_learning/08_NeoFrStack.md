@@ -119,13 +119,14 @@ follows the table.
 *Trigger transmit* means: the upper layer first announces a PDU, and `FrIf` fetches the bytes shortly before the slot.
 
 ##### Scheduling
-All FlexRay work is on core 2. Three job tasks run once per bus cycle of 5 ms:
+All FlexRay work stays on one core. Job tasks run once per bus cycle, each at a fixed point of the cycle. They share the
+work like this:
 
-| Task | FlexRay work in it |
+| Work | Why at its own point of the cycle |
 |---|---|
-| Job 1 | Job list, mainly reception |
-| Job 2 | Job list, transport |
-| Job 3 | Job list, mainly sending; then `FrNm`, `FrSM` and the main function of `FrIf` |
+| Reception | Right after the slots of the received frames |
+| Transport | Between reception and sending |
+| Sending, then `FrNm`, `FrSM` and the main function of `FrIf` | Before the slots of the own frames |
 
 ##### AUTOSAR mapping
 | AUTOSAR module | In the package |

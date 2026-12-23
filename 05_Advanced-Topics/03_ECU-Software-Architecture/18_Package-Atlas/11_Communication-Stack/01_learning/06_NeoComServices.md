@@ -121,11 +121,10 @@ large data brings its own values for `LdCom`.
 ##### Scheduling
 | Work | Context |
 |---|---|
-| Com and `IpduM` for FlexRay | FlexRay job tasks 1 and 3, core 2 |
-| Com for CAN | 5 ms task, core 5 |
-| Com for LIN | 10 ms task, core 2 |
-| `ComM` | one main function per network, in a task of that network; partial networks in FlexRay job task 3 |
-| `PduR`, `LdCom`, `Nm` | no periodic function in a task: they run in the context of the caller |
+| Com and `IpduM` for FlexRay | FlexRay job tasks |
+| Com for CAN and LIN | A cyclic task for each kind of bus |
+| `ComM` | One main function per network, in a task of that network |
+| `PduR`, `LdCom`, `Nm` | No periodic function in a task: they run in the context of the caller |
 
 ##### AUTOSAR mapping
 | AUTOSAR module | In the package |

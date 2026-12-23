@@ -28,7 +28,7 @@ part = 2
 prompt = "The start request of a test is answered positively. What do you know?"
 options = ["The test has finished and the result is good", "The request was accepted; the test runs later", "The test runs inside the diagnostic task", "The actuator has reached its position"]
 answer = 1
-explanation = "The sequence runs in the 100 ms task on another core. The result must be asked for with a separate request."
+explanation = "The sequence runs in a slower task. The result must be asked for with a separate request."
 
 [[item]]
 id = "atlas-communication-stack-q-0025"
