@@ -76,8 +76,8 @@ to inner torque.
 
 ##### What NeoEngDem contributes
 
-The name of `NeoEngDem` suggests "all demands", but the components are mostly limits and special cases.
-Three examples:
+The name of `NeoEngDem` suggests "all demands", but the wish of the driver is not there. The package holds demands
+and limits of the engine itself, for special situations. Three examples:
 
 | Component | Purpose |
 |---|---|
