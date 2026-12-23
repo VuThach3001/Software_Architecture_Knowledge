@@ -93,23 +93,25 @@ The price is that some links stay unknown. A call through a pointer has no name 
 machine code. The tool tries to resolve such links, and a coverage report shows which ones it found.
 
 ##### What the model contains
-| Part of the model | Elements | Meaning |
-|---|---:|---|
-| Tasks | 97 | One entry per OS task, with an ordered list of calls |
-| Interrupt routines | 80 | The same for interrupts |
-| Runnables | 31,759 | In AMALTHEA every C function is a "runnable", not only RTE runnables |
-| Labels | 95,278 | Variables and constants, with size |
-| Function calls | 118,621 | Which function calls which |
-| Label accesses | 496,452 | Who touches which data; read or write where the tool knows it |
-| Cores | 6 | With a clock frequency |
-| Memories | 45 | With size and access delay |
-| Task schedulers | 12 | One per OS application, each fixed to one core |
-| Memory mapping | 127,037 | Address of each runnable and label |
+The numbers belong to a small **invented** program. A real ECU program can have many more.
 
-The numbers were counted in the model file. The log of the run counts the symbols it finds before
-it writes the model, so its numbers are slightly higher. A small test shows that the file is
-complete in itself: 31,759 + 95,278 = 127,037. Every
-function and every variable has exactly one address.
+| Part of the model | Elements (invented) | Meaning |
+|---|---:|---|
+| Tasks | 40 | One entry per OS task, with an ordered list of calls |
+| Interrupt routines | 25 | The same for interrupts |
+| Runnables | 6,000 | In AMALTHEA every C function is a "runnable", not only RTE runnables |
+| Labels | 14,000 | Variables and constants, with size |
+| Function calls | 22,000 | Which function calls which |
+| Label accesses | 90,000 | Who touches which data; read or write where the tool knows it |
+| Cores | 2 | With a clock frequency |
+| Memories | 8 | With size and access delay |
+| Task schedulers | 4 | One per OS application, each fixed to one core |
+| Memory mapping | 20,000 | Address of each runnable and label |
+
+Count such numbers in the model file. The log of the run counts the symbols it finds before
+it writes the model, so its numbers can differ. A small test shows if a file is
+complete in itself: every function and every variable needs exactly one address. Here
+6,000 + 14,000 = 20,000, so nothing is missing.
 
 A task points to its scheduler, and the entry holds the **priority**. The scheduler points
 to a **core**. So you can follow: task → scheduler → core. This part does not come from
