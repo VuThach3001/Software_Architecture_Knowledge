@@ -7,10 +7,10 @@ sources:
   spec:
     - { release: R19-11, document: SWS_BSWModeManager, section: "7.1.1, 7.1.4, 7.2.3, 7.2.5, 8.3.3, 8.3.24" }
   code:
-    - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_CanSM_CurrentState, BswM_RequestMode, BswM_Dcm_CommunicationMode_CurrentState] }
+    - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_CanSM_CurrentState, BswM_RequestMode] }
     - { package: NeoBSMM, path: "NeoBSMM/neo_BswM_ConfigTools" }
     - { package: NeoComServices, path: "NeoComServices/Com", symbols: [Com_IpduGroupStart, Com_TxConfirmation, Com_MainFunctionTx] }
-    - { package: configuration_output, path: "_neoout", symbols: [BswM_Report.html, BswM_PBcfg.c, neo_OsArSchedExtn_NeoSched_Reduced.txt] }
+    - { package: configuration_output, path: "_neoout", symbols: [BswM_Report.html, BswM_PBcfg.c] }
 status: draft
 ---
 
@@ -19,127 +19,123 @@ status: draft
 ## Topic: Mode rules and reports
 
 ### Cue Column
-- Which 13 rules exist, and what does each one switch?
-- Which files does the rule report consist of, and how many graphs are really about rules?
-- Why does "CAN full communication" not start the application frames?
-- In which task and on which core does each step of the Tx start run?
-- When are the diagnostic rules evaluated for the first time after a start?
+- What does a rule table tell you, and in which order do you read it?
+- Which files does the rule report consist of?
+- Why does "bus A is in full communication" not start the application frames in the example?
+- In which task does each step of the Tx start run?
+- When is a rule with two ports evaluated for the first time?
 
 ### Notes Section
 
 #### 1. Essence
 
-![Starting the application frames of the CAN sub-bus, step by step](assets/02_mode_rules_and_reports-start-tx-trace.svg)
-*Two events are needed: the bus is up, and the own network-management frame was really sent. Only then rule 4 starts the application frames.*
+![Starting the application frames of bus A, step by step](assets/02_mode_rules_and_reports-start-tx-trace.svg)
+*Two events are needed: the bus is up, and the own network-management frame was really sent. Only then rule 2 starts the application frames. The example is invented.*
 
 Short recap. A rule is a logical expression over ports. A **triggered** list runs only when the
 rule result changes; a **conditional** list runs at every evaluation
 (SWS_BSWModeManager 7.1.1, 7.2.3). See
 [BSW mode manager](../../../../../02_Software/19_AUTOSAR/07_Mode-Management/01_learning/02_bsw_mode_manager.md)
-for the general idea and [note 01](01_mode_manager_package.md) for the engine. Here we read the
-real rules.
+for the general idea and [note 01](01_mode_manager_package.md) for the engine. Here we read a small
+rule table and the report that the package makes from such a table.
 
 #### 2. In the Reference Package
 
-##### The 13 rules
+##### What the rules switch
+The rules of the package connect bus states with a few kinds of actions:
+
+| Action | Function behind it | Effect |
+|---|---|---|
+| Start or stop a PDU group | `Com_IpduGroupStart`, `Com_IpduGroupStop` | Com handles or ignores these PDUs |
+| Enable or disable NM sending | Network management interface | The own NM frames start or stop |
+| Callout | Project function | For example set a "Tx flag" that the signal code reads |
+
+##### A rule table to practise with
+This table belongs to the **invented** example ECU of note 01. The rules of a real project look
+similar, but their number and content depend on its buses.
 
 | Rule | True when | What its list does |
 |---|---|---|
-| 0 | CAN: bus-off | Report bus-off, stop application Tx and NM Tx, disable NM, clear Tx flag |
-| 1 | CAN: full communication | Start Rx and NM Tx, enable NM |
-| 2 | CAN: no communication | Stop Rx |
-| 3 | CAN: silent communication | Stop application Tx and NM Tx, disable NM, clear Tx flag |
-| 4 | Request is "start Tx" **and** CAN is full | Start application Tx, set Tx flag |
-| 5 | Request is "stop Tx" | Stop application Tx, clear Tx flag |
-| 6 | FlexRay: online, passive | Stop Tx, disable NM, clear Tx flag |
-| 7 | FlexRay: online | Start Rx, Tx and the PNC group, enable NM, set Tx flag |
-| 8 | FlexRay: ready, wakeup, startup or halt request | Stop Rx and Tx, disable NM, clear Tx flag |
-| 9 | LIN: full communication | Select schedule, start Rx and Tx, two callouts |
-| 10 | LIN: no communication | Two callouts, stop Rx and Tx |
-| 11 | Diagnostics: "Rx on, Tx off" on **any** of 3 buses | Start Rx, stop Tx on all three buses; if false: list of rule 12 |
-| 12 | Diagnostics: "Rx and Tx on" (with NM) on **any** bus | Start all Rx and Tx groups |
+| 1 | Bus A: full communication | Start Rx and NM Tx, enable NM |
+| 2 | Request is "start Tx" **and** bus A is full | Start application Tx, set Tx flag |
+| 3 | Bus A: silent communication or bus-off | Stop application Tx and NM Tx, clear Tx flag |
+| 4 | Bus A: no communication | Stop Rx |
+| 5 | Bus B: full communication | Start Rx and Tx |
+| 6 | Bus B: no communication | Stop Rx and Tx |
 
 ```mermaid
 flowchart LR
-  CS["CAN state port"] --> R1["Rules 0 to 3"]
-  CS --> R4["Rule 4"]
-  GR["Start/stop Tx request port"] --> R4
-  GR --> R5["Rule 5"]
-  FS["FlexRay state port"] --> R6["Rules 6 to 8"]
-  LS["LIN state port"] --> R9["Rules 9 and 10"]
-  D["3 diagnostic ports"] --> R11["Rules 11 and 12"]
+  CS["State port of bus A"] --> R1["Rules 1, 3 and 4"]
+  CS --> R2["Rule 2"]
+  GR["Start/stop Tx request port"] --> R2
+  BS["State port of bus B"] --> R5["Rules 5 and 6"]
   classDef svc fill:#e6d9ff
-  class CS,GR,FS,LS,D,R1,R4,R5,R6,R9,R11 svc
+  class CS,GR,BS,R1,R2,R5 svc
 ```
-*Only rule 4 combines two different sources. Rules 11 and 12 need all three diagnostic ports.*
+*Only rule 2 combines two sources.*
 
-The "Tx flag" is a project flag per bus. The generated signal code reads it and prepares a frame only while
-it is set. All initial rule states are FALSE. The lists of rules 11 and 12 are conditional; the
-other 11 lists are triggered.
+All six lists are triggered, and all initial rule states are FALSE. The ports have no initial value.
+
+Read such a table in three steps:
+1. **Pick a port.** Which rules use it? Only these are evaluated when the port changes.
+2. **Check the other ports of the rule.** If one of them never got a value, the rule is not evaluated
+   (7.1.4). For rule 2 this means: the first bus state alone is not enough.
+3. **Look for the opposite.** Every "start" needs a rule that stops the same group again. Here rule 3
+   is the partner of rules 1 and 2 for sending, and rule 4 is the partner of rule 1 for reception.
 
 ##### The report
-The package `neo_BswM_ConfigTools` (12 files) writes `BswM_Report.html` and graph descriptions, and a
-script turns these into pictures. `_neoout` holds **22** of them: 13 rule graphs, 7 port graphs, one
-overview and a logo. The folder has 1,367 SVG files in total, but the other 1,345 belong to `neo_Nds`
-and describe network data, not mode rules.
+The package `neo_BswM_ConfigTools` writes `BswM_Report.html` and graph descriptions, and a
+script turns these into pictures. The output folder `_neoout` then holds one graph per rule, one graph
+per port and one overview. The example ECU would get 6 + 3 + 1 = 10 graphs. Other tools write pictures
+into the same folder, so filter by file name.
 
-The report shows 0 errors and 1 warning: no event request port is configured. It also says for each
-port that no initial value exists. That line matters most, as the next sections show.
+The report also lists errors and warnings of the configuration, and it shows for each port whether an
+initial value exists. That line matters for the first evaluation, as step 2 above shows.
 
 > [!TIP]
 > Start with the graph of a **port**. It answers: "this state changed, what can happen now?"
 
-##### Rules that need three ports: diagnostics
-Rules 11 and 12 read all three diagnostic ports, and none has an initial value. The standard does not
-arbitrate a rule with an undefined condition (7.1.4). So, after a start:
-- *A request for one bus only:* the mode is stored, but the ports of the other two buses are still
-  undefined. The rules are **not evaluated yet**.
-- *A request for all channels:* the diagnostic module reports 3 buses one after another. The
-  first two reports only store a mode. The third one evaluates the rules.
-
-And because "any bus" is enough, one bus in "Rx on, Tx off" stops Tx on all three.
-
 #### 3. Worked Example
-**Start of the application frames on the CAN sub-bus**, from request to last action:
+**Start of the application frames on bus A**, from request to last action. The example ECU has a
+communication task of 10 ms and a task of 20 ms for network management (invented).
 
-| Step | What happens | Task | Core |
-|---|---|---|---|
-| 1 | The CAN state manager reaches full communication and calls `BswM_CanSM_CurrentState` | `NeoTask_C5_Q1_5ms` | 5 |
-| 2 | Rules 0–4 are checked. Rule 1 is true: Rx and NM Tx groups start, NM is enabled. Rule 4 is skipped, its second port is still undefined | same call | 5 |
-| 3 | CAN network management sends the own NM frame | `NeoTask_C2_Q1_10ms` | 2 |
-| 4 | The Tx interrupt reports the frame as sent; Com only remembers this | interrupt | 2 |
-| 5 | `Com_MainFunctionTx` of the sub-bus sees the mark and calls the notification, which sets "own NM frame confirmed" | `NeoTask_C5_Q1_5ms`, last step | 5 |
-| 6 | In the next run the project's communication layer sees the new flag and calls `BswM_RequestMode` with "start Tx" | `NeoTask_C5_Q1_5ms` | 5 |
-| 7 | Rules 4 and 5 are checked. Rule 4 is now true | same call | 5 |
-| 8 | Action 1: `Com_IpduGroupStart` for the application Tx group | same call | 5 |
-| 9 | Action 2, the last one: a callout sets the Tx flag | same call | 5 |
+| Step | What happens | Task |
+|---|---|---|
+| 1 | The CAN state manager reaches full communication and calls `BswM_CanSM_CurrentState` | 10 ms |
+| 2 | Rule 1 is true: the Rx and NM Tx groups start, NM is enabled. Rule 2 is skipped, its second port is still undefined | same call |
+| 3 | CAN network management sends the own NM frame | 20 ms |
+| 4 | The Tx interrupt reports the frame as sent; Com only remembers this | interrupt |
+| 5 | `Com_MainFunctionTx` sees the mark and calls the notification, which sets "own NM frame confirmed" | 10 ms, last step |
+| 6 | In the next run the project's communication layer sees the new flag and calls `BswM_RequestMode` with "start Tx" | 10 ms |
+| 7 | Rule 2 is evaluated for the first time. It is true | same call |
+| 8 | Action 1: `Com_IpduGroupStart` for the application Tx group | same call |
+| 9 | Action 2, the last one: a callout sets the Tx flag | same call |
 
-Later in the same run `Com_MainFunctionTx` may send the first application frame. The way back is
-shorter: when network management prepares the bus sleep, the project layer clears its "confirmed" flag
-and requests "stop Tx" (rule 5).
+Later in the same run `Com_MainFunctionTx` may send the first application frame.
 
 **Why this detour?** A confirmed CAN frame was acknowledged by another node. So the application frames
-start only when somebody listens (own reading).
+start only when somebody listens. A project can also choose the simple way and put the application
+group into rule 1.
 
 **How long does it take?** The interrupt can come at any time, so step 5 follows within one period of
-5 ms. Then the ECU waits for the next run, about 5 ms. From interrupt to rule 4: at most about 10 ms.
+10 ms. Then the ECU waits for the next run, about 10 ms. From interrupt to rule 2: at most about 20 ms.
 
-**After a bus-off.** Rule 0 stops both Tx groups, and rule 4 becomes false because CAN is no longer
-"full". When CAN reports "full" again, the port still stores "start Tx", unless the bus prepared to
-sleep in between. So one single call makes
-rule 1 **and** rule 4 true, and the application frames return without a new NM confirmation.
+**What happens after a bus-off?** Rule 3 becomes true and stops both Tx groups. Rules 1 and 2 become
+false, because bus A is no longer "full". When the state manager reports "full" again, the port still
+stores "start Tx". Rules 1 and 2 both change from false to true, so both lists run in the same call.
+Triggered lists therefore need no extra "restart" rule.
 
 #### 4. Elsewhere
 
 | Question | The standard says | This package does |
 |---|---|---|
 | First evaluation, initial state FALSE, triggered list | Result true: run the list; result false: do nothing (7.2.5) | Same |
-| A port without a value | Rule is not evaluated (7.1.4) | Same, and all 7 ports start like this |
+| A port without a value | Rule is not evaluated (7.1.4) | Same, and the report shows such ports |
 | Reading the rules | No report defined | HTML report plus one graph per rule and port |
 
 An **alternative** is a state machine written by hand or generated from a state chart, as in a
 Zephyr application with its state machine framework. There, "bus up, not confirmed" would be a named
-state. In the BswM this state is hidden: it exists only as "rule 1 is true, rule 4 is not". Rules
+state. In the BswM this state is hidden: it exists only as "rule 1 is true, rule 2 is not". Rules
 are easy to add one by one, but a sequence is harder to see.
 
 **Related**

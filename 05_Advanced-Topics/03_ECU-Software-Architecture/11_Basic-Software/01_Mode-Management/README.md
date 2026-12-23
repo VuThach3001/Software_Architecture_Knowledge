@@ -29,7 +29,7 @@ flowchart LR
   N03 -->|"request mode"| SM["Bus state managers"]
   SM -->|"report state"| N01["01 Mode manager package"]
   N01 -->|"evaluates"| N02["02 Mode rules and reports"]
-  N02 -->|"switch"| PG["PDU groups, NM, LIN schedule"]
+  N02 -->|"switch"| PG["PDU groups, NM"]
   N04["04 Partition manager"] -->|"carries results"| SC["Safety checks across tasks and cores"]
   classDef app fill:#cfe8ff
   classDef svc fill:#e6d9ff
@@ -51,9 +51,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | 04 | [Partition manager](01_learning/04_partition_manager.md) · [practice](04_practice/04_partition_manager.toml) | `01_learning/04_partition_manager.md` | draft |
 
 ## In the Reference Package
-- `NeoBSMM/BswM` is a generic rule engine. Its 13 rules and 7 ports come from the packages that own the buses (`NeoComVeh`) and the diagnostics (`NeoComDia`).
-- The rule report in `_neoout` has 22 pictures: 13 rule graphs, 7 port graphs, one overview and a logo. (The other 1,345 SVG files there show network data, not rules.)
-- `NeoComServices/ComM` runs 3 channels, 60 users and 56 partial network clusters.
+- `NeoBSMM/BswM` is a generic rule engine. Its rules and ports come from the packages that own the buses (`NeoComVeh`) and the diagnostics (`NeoComDia`).
+- The rule report in `_neoout` has one graph per rule, one per port and one overview.
+- `NeoComServices/ComM` runs one channel per bus. A project layer turns the demands of the software functions into requests of the ComM users.
+- The buses, rules and times in notes 01 to 03 belong to one small invented ECU with two CAN buses.
 - `NeoPartnMgr` contains one queue component. Its user is `NeoSftyHw`.
 - Package pages: [NeoBSMM](../../18_Package-Atlas/15_System-Services/), [NeoComServices](../../18_Package-Atlas/11_Communication-Stack/), [NeoPartnMgr](../../18_Package-Atlas/12_Infrastructure/)
 

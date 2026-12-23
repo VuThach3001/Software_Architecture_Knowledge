@@ -57,11 +57,10 @@ The reference package also has a smaller way of its own: a queue in the package 
 ##### The name promises more
 `NeoPartnMgr` starts, stops and restarts **no** partition. It contains one component,
 `NeoPartnMgr_Fifo`, with one C file and one header. The project adds a small utility (again one C file
-and one header) in `NeoConf` with partition ids and an init pattern. In this build the answer to "which partition
-am I?" is "single program": there is only one.
+and one header) in `NeoConf` with partition ids and an init pattern.
 
-So the queue is prepared for a system in which several separately built programs share one ECU. Here
-it is used inside one program, between tasks and cores.
+So the queue can serve a system in which several separately built programs share one ECU. It works in
+the same way inside one program, between tasks and cores.
 
 ##### One queue
 - A constant descriptor points to the buffer, to the write info and to the read info.
@@ -128,14 +127,14 @@ must decide what to do with this result. The queue only transports the data; jud
 | Damaged index | Detected by the complement | Not described in 7.10.3 |
 
 The BswM has its own answer to partitions: one instance per partition, each with its own
-configuration (SWS_BSWModeManager 7.4). Neither this nor a partition restart is used here.
+configuration (SWS_BSWModeManager 7.4).
 
 Outside AUTOSAR, the closest **alternative** is a lock-free queue for one producer and one consumer, such
 as the Linux `kfifo` or a FreeRTOS stream buffer. Both use the same idea: each side owns one index.
 They store it without a complement.
 
 **Related**
-- [01 Mode manager package](01_mode_manager_package.md) (a queue with a different overflow behaviour)
+- [01 Mode manager package](01_mode_manager_package.md) (a queue of requests, protected by a lock)
 - Atlas: [Infrastructure (NeoPartnMgr)](../../../18_Package-Atlas/12_Infrastructure/README.md)
 
 ### Summary Section

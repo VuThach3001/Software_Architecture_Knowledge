@@ -11,71 +11,71 @@ answer = 0
 explanation = "Each function owns one demand bit. A calibration mask per bit says which buses and PNCs it needs."
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0016"
+id = "ecu-bsw-mode-management-q-0043"
 type = "mcq"
 status = "draft"
 part = 2
 prompt = "How does the ComM learn the real mode of a bus in the reference package?"
 options = ["The BswM forwards it by an action", "The bus state manager indicates it", "It polls the bus state manager cyclically", "It reads the received NM user data"]
 answer = 2
-explanation = "`ComM_BusSM_ModeIndication` only checks its parameters here. Each channel main function asks the bus state manager instead."
+explanation = "Each channel main function asks the bus state manager for its mode. The standard describes an indication instead."
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0017"
+id = "ecu-bsw-mode-management-q-0044"
 type = "numeric"
 status = "draft"
 part = 3
-prompt = "The LIN channel has a minimum full time of 500 ticks and a main function of 10 ms. A function requests LIN for 1 s only. About how long does the channel stay on?"
+prompt = "Invented channel with NM variant LIGHT: minimum full time 2 s, light timeout 3 s. A function requests the bus for 0.5 s only. About how long does the channel stay on?"
 answer = 5
 answer_unit = "s"
 abs_tolerance = 0.1
-explanation = "500 x 10 ms = 5 s. The light timeout is 0, so the channel stops when the minimum time is over."
+explanation = "The minimum time keeps the channel in network requested until 2 s. Then the light timeout of 3 s runs: 2 + 3 = 5 s."
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0018"
+id = "ecu-bsw-mode-management-q-0045"
 type = "numeric"
 status = "draft"
 part = 3
-prompt = "Same LIN channel, but the function keeps its request for 8 s. About how long does the channel stay on?"
-answer = 8
+prompt = "Same invented channel (minimum full time 2 s, light timeout 3 s), but the function keeps its request for 6 s. About how long does the channel stay on?"
+answer = 9
 answer_unit = "s"
 abs_tolerance = 0.1
-explanation = "The 5 s are already over when the request ends. The channel stops in the next main function, at most about 15 ms later."
+explanation = "The minimum time is already over when the request ends. Only the light timeout follows: 6 + 3 = 9 s."
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0019"
+id = "ecu-bsw-mode-management-q-0046"
 type = "written"
 status = "draft"
 part = 2
 prompt = "Explain the two levels of a communication request in the reference package, and name one consequence."
 model_answer = """
-On the first level a function sets or clears its own bit in a 32-bit demand word and always gets OK back.
-On the second level a process combines the calibration masks of all set bits every 5 ms and calls ComM_RequestComMode for
-4 bus users and 56 PNC users. A consequence: the mapping from function to bus is calibration data, not code. Another one: a
-function cannot see that the ComM limits its request.
+On the first level a function sets or clears its own bit in a demand word. It does not name a bus.
+On the second level a cyclic process of the project combines the calibration masks of all set bits and calls
+ComM_RequestComMode for the ComM users. A consequence: the mapping from function to bus is calibration data, not code. So the
+same function can be used with other buses, but the search for a sleeping bus must include the calibration data.
 """
-rubric = ["One demand bit per function", "A 5 ms process combines calibration masks", "It requests for 4 bus users and 56 PNC users", "One valid consequence"]
+rubric = ["One demand bit per function, without a bus name", "A cyclic process combines calibration masks", "It calls ComM_RequestComMode for the users", "One valid consequence"]
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0020"
+id = "ecu-bsw-mode-management-q-0047"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Why is it harmless that 60 user requests are repeated every 5 ms?"
+prompt = "Why is it harmless that the user requests are repeated cyclically?"
 back = "The ComM changes its user counters only when the request of a user differs from the stored one."
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0021"
+id = "ecu-bsw-mode-management-q-0048"
 type = "card"
 status = "draft"
 part = 2
-prompt = "What happens when the ComM reports a mode change to the BswM in this project?"
-back = "Nothing. No BswM port is configured for the ComM. The BswM learns about the buses from the bus state managers."
+prompt = "Which NM variant ends the communication with a timeout in the ComM, and which one with network management?"
+back = "LIGHT uses the light timeout of the ComM. FULL and PASSIVE are synchronised by network management."
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0022"
+id = "ecu-bsw-mode-management-q-0049"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Which of the three channels carries the 56 partial network clusters?"
-back = "Only the FlexRay main bus. The LIN bus and the CAN sub-bus have none."
+prompt = "What is a partial network cluster, and how do other nodes learn that it is needed?"
+back = "A group of functions in several ECUs that is switched on and off together. Each cluster has one bit in the NM user data."

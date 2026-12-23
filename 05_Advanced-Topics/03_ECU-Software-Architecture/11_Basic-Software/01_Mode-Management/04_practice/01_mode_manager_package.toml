@@ -1,70 +1,70 @@
 note = "ecu-bsw-mode-management-n-01-mode-manager-package"
 
 [[item]]
-id = "ecu-bsw-mode-management-q-0001"
-type = "mcq"
-status = "draft"
-part = 2
-prompt = "Where do the 13 BswM rules of the reference package come from?"
-options = ["From the C code in `NeoBSMM/BswM`", "From the project folder of the BswM", "From the packages that own a bus or service", "From the EcuM configuration and its init lists"]
-answer = 2
-explanation = "`NeoComVeh` supplies the rules of the three buses and `NeoComDia` those of the diagnostics. The BswM package and its project folder contain no rule."
-
-[[item]]
-id = "ecu-bsw-mode-management-q-0002"
-type = "mcq"
-status = "draft"
-part = 2
-prompt = "All 7 ports have no initial mode. What does this mean directly after `BswM_Init`?"
-options = ["No rule runs until all its ports got a request", "Every rule runs once with the value zero", "Every rule runs in the next main function", "The init fails and the BswM stays off"]
-answer = 0
-explanation = "A port without a value is undefined, and a rule with an undefined condition is not arbitrated (SWS_BSWModeManager 7.1.4)."
-
-[[item]]
-id = "ecu-bsw-mode-management-q-0003"
-type = "numeric"
-status = "draft"
-part = 3
-prompt = "How many overlapping mode requests can the BswM hold at most? Count the one being served."
-answer = 7
-answer_unit = "requests"
-abs_tolerance = 0
-explanation = "One request is being served and 6 wait in the ring queue: 1 + 6 = 7. An eighth would not be stored."
-
-[[item]]
-id = "ecu-bsw-mode-management-q-0004"
-type = "written"
-status = "draft"
-part = 3
-prompt = "Core 5 is serving a CAN request when core 2 reports a new FlexRay state. Describe what happens until all actions are done, and on which core they run."
-model_answer = """
-Core 2 takes the lock, sees that a request is in progress, stores its request in the queue and returns.
-At this moment the FlexRay PDU groups are not switched yet. Core 5 finishes the CAN action list, finds the queued
-request, stores the FlexRay mode, evaluates the FlexRay rules and runs their action list. So the FlexRay actions run on
-core 5, in the 5 ms task of the CAN state manager. Then core 5 clears the in-progress flag.
-"""
-rubric = ["Core 2 only queues its request and returns", "The FlexRay groups are not switched at that moment", "Core 5 serves the queue after its own list", "The FlexRay actions run on core 5"]
-
-[[item]]
-id = "ecu-bsw-mode-management-q-0005"
-type = "card"
-status = "draft"
-part = 2
-prompt = "How many requests can wait in the BswM, and what does this mean for a design?"
-back = "Six. A further request is not stored, and the services have no return value. So keep the number of overlapping requests below this size."
-
-[[item]]
-id = "ecu-bsw-mode-management-q-0006"
-type = "card"
-status = "draft"
-part = 2
-prompt = "What is the only useful job of `BswM_MainFunction` in the reference package?"
-back = "Every 10 ms it serves requests that are still waiting in the queue. All 7 ports are immediate, so there is no deferred rule."
-
-[[item]]
 id = "ecu-bsw-mode-management-q-0007"
 type = "card"
 status = "draft"
 part = 2
 prompt = "What does the BswM lock protect here, and what does it not protect?"
 back = "It protects the in-progress flag and the request queue, also across cores. It is not held while action lists run."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0031"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where do the BswM rules come from in the reference package?"
+options = ["From the C code in `NeoBSMM/BswM`", "From the project folder of the BswM", "From the packages that own a bus or service", "From the EcuM configuration and its init lists"]
+answer = 2
+explanation = "`NeoComVeh` supplies the rules of the buses and `NeoComDia` those of the diagnostics. The BswM package and its project folder contain no rule."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0032"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A BswM port is configured without an initial mode. What does the standard demand directly after `BswM_Init`?"
+options = ["No rule with this port is arbitrated until it got a request", "Every rule with this port runs once with the value zero", "Every rule with this port runs in the next main function", "The rules with this port are removed from the configuration"]
+answer = 0
+explanation = "A port without a value is undefined, and a rule with an undefined condition is not arbitrated (SWS_BSWModeManager 7.1.4)."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0033"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "An invented ECU has 5 tasks that call one BswM. Each task makes only one request at a time. How many places must the queue have, so that every overlapping request fits?"
+answer = 4
+answer_unit = "places"
+abs_tolerance = 0
+explanation = "In the worst case one request is served and the other 5 - 1 = 4 wait."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0034"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Core 1 is serving a request for bus A when core 2 reports a new state of bus B. Describe what happens until all actions are done, and on which core they run."
+model_answer = """
+Core 2 takes the lock, sees that a request is in progress, puts its request into the queue and returns.
+At this moment the PDU groups of bus B are not switched yet. Core 1 finishes the action list of bus A, finds the waiting
+request, stores the mode of bus B, evaluates its rules and runs their action list. So the actions of bus B run on
+core 1, in the task of state manager A. Then core 1 clears the busy mark.
+"""
+rubric = ["Core 2 only queues its request and returns", "The groups of bus B are not switched at that moment", "Core 1 serves the queue after its own list", "The actions of bus B run on core 1"]
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0035"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why must the integrator know every caller of the BswM?"
+back = "An action list runs in the task of the caller that is already inside. So each calling task needs enough time for all lists, also for those of other requesters."
+
+[[item]]
+id = "ecu-bsw-mode-management-q-0036"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two jobs does `BswM_MainFunction` have in this package?"
+back = "It evaluates rules with a deferred port, as the standard demands. It also serves requests that are still waiting in the queue."
