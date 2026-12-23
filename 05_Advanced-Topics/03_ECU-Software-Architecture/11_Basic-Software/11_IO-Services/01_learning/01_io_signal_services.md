@@ -164,17 +164,18 @@ Two functions keep the two reasons apart. Each driver can then do what fits its 
 
 #### 3. Worked Example
 
-The output `DemoOut1` is invented: a small load that is switched by an external chip. The tasks and periods
-are the ones that such an output has in the package. The ids are invented, and inversion is left out.
+The output `DemoOut1` is invented: a small load that is switched by an external chip. The order of the steps is the one of
+the package. The ids, the periods and the cores A and B are **invented**, and inversion is left out. For a real output, look up
+the process of each step in `_neoout/neo_OsArSchedExtn_OsOverallConf.xml`. The entry names its task.
 
 **Request path**
 
-| Step | Who | Task | Core | Period |
-|---|---|---|---|---|
-| 1 | Application decides "on" | `NeoTask_C0_Q1_100ms` | 0 | 100 ms |
-| 2 | Device coordination checks the conditions | `NeoTask_C0_Q1_20ms` | 0 | 20 ms |
-| 3 | Device driver part makes on or off from it | `NeoTask_C0_Q1_50ms` | 0 | 50 ms |
-| 4 | Power-stage driver calls the service through a small adapter | `NeoTask_C1_Q1_1ms` | 1 | 1 ms |
+| Step | Who | Core (invented) | Period (invented) |
+|---|---|---|---|
+| 1 | Application decides "on" | A | 200 ms |
+| 2 | Device coordination checks the conditions | A | 10 ms |
+| 3 | Device driver part makes on or off from it | A | 30 ms |
+| 4 | Power-stage driver calls the service through a small adapter | B | 2 ms |
 
 **Inside step 4**
 
@@ -184,9 +185,9 @@ are the ones that such an output has in the package. The ids are invented, and i
 4. The driver's set function runs with local id 2. It changes one bit in the data frame of the serial channel.
 5. The hardware sends the frame to the chip, and the chip switches the load.
 
-Steps 1 to 4 of the call are normal function calls in the same 1 ms run. No task change is needed.
+Steps 1 to 4 of the call are normal function calls in the same run of the 2 ms task. No task change is needed.
 
-**How long can it take?** Each step waits at most one period of the next task: $20 + 50 + 1 = 71$ ms after the
+**How long can it take?** Each step waits at most one period of the next task: $10 + 30 + 2 = 42$ ms after the
 decision in step 1. Run times and jitter are ignored. The signal service adds almost nothing. The delay
 comes from the tasks above it.
 

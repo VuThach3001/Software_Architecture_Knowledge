@@ -25,11 +25,11 @@ id = "ecu-bsw-io-services-q-0003"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A request is ready in a 100 ms task. It then passes a 20 ms, a 50 ms and a 1 ms task that are not synchronised. What is the longest wait after the decision? Enter milliseconds and ignore run times."
-answer = 71
+prompt = "Invented periods: a request is ready in a 200 ms task. It then passes a 10 ms, a 30 ms and a 2 ms task that are not synchronised. What is the longest wait after the decision? Enter milliseconds and ignore run times."
+answer = 42
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "Each following task adds at most one period: 20 + 50 + 1 = 71 ms."
+explanation = "Each following task adds at most one period: 10 + 30 + 2 = 42 ms."
 
 [[item]]
 id = "ecu-bsw-io-services-q-0004"

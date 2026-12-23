@@ -15,7 +15,7 @@ id = "ecu-bsw-io-services-q-0016"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why does the 10 ms process first check the old read commands and then send new ones?"
+prompt = "Why does the process of a chip driver first check the old read commands and then send new ones?"
 options = ["The chip needs time to answer, so results come one run later.", "The commands must not be mixed with the switching bits.", "The signal service is blocked while a command is running.", "The read commands would clear the results of the last pulse."]
 answer = 0
 explanation = "The process does not wait for the chip. It uses the answers to the requests of the last run and then asks again."
@@ -36,8 +36,8 @@ id = "ecu-bsw-io-services-q-0018"
 status = "draft"
 part = 3
 type = "written"
-prompt = "Explain why a fault can take almost 20 ms until the stored word of a 10 ms chip process shows it."
-model_answer = "If the fault appears just after a read, the chip process asks again only in its next run, almost 10 ms later. The answer arrives after this run has moved on, so it is evaluated one run later, after another 10 ms. Together this is almost two periods."
+prompt = "Invented period: a chip process runs every 20 ms. Explain why a fault can take almost 40 ms until the stored word shows it."
+model_answer = "If the fault appears just after a read, the chip process asks again only in its next run, almost 20 ms later. The answer arrives after this run has moved on, so it is evaluated one run later, after another 20 ms. Together this is almost two periods."
 rubric = ["The fault may appear just after a read", "The next read is up to one period later", "The answer is evaluated one more run later", "The sum is almost two periods"]
 
 [[item]]

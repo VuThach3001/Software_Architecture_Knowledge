@@ -21,7 +21,7 @@ status: draft
 
 ### Cue Column
 - Which kinds of modules belong to the external chips?
-- Which part of a chip driver runs at once, and which part runs every 10 ms?
+- Which part of a chip driver runs at once, and which part runs periodically?
 - Why is the fault information of a chip always a little old?
 - What does the driver do when the chip does not answer?
 
@@ -33,7 +33,7 @@ status: draft
 flowchart TB
   S["Signal service"] -->|"set: at once"| D["Chip driver"]
   G["Diagnosis service"] -->|"read stored bits: at once"| D
-  T["10 ms process"] -->|"runs the exchange"| D
+  T["Periodic process"] -->|"runs the exchange"| D
   D -->|"data frame: switching bits"| C["External chip"]
   D -->|"commands: read faults"| C
   C -->|"answers"| D
@@ -102,9 +102,9 @@ The set function of a chip driver runs in the task of the caller. In the driver 
 After step 5 the software is finished. The hardware repeats the data frame all the time, so the new bit
 goes out with the next frame.
 
-##### Diagnosis: a 10 ms rhythm
+##### Diagnosis: a rhythm of its own
 
-The process of the chip driver runs in a 10 ms task. One run looks like this:
+The process of the chip driver runs in a periodic task. One run looks like this:
 
 ```mermaid
 flowchart TB
@@ -128,7 +128,7 @@ Three details of this driver matter for the reader of the bits:
 - Only one test pulse runs at a time on the chip. The search for the next request continues behind the stage that
   was served last. So every stage gets its turn.
 
-A test pulse needs exact timing, far below 10 ms. The driver borrows a hardware timer from the shared library
+A test pulse needs exact timing, far below the period of a task. The driver borrows a hardware timer from the shared library
 `neo_IoExtLib` and gives it back after the pulse.
 
 ##### When the chip does not answer
@@ -152,21 +152,21 @@ signal service, diagnosis service. Each layer finds the one below it ready.
 #### 3. Worked Example
 
 The output `DemoOut1` (an invented name) hangs on the power-stage chip. At 13 ms its wire breaks while the stage is off.
-When does the software know? The chip process runs at 0, 10, 20, 30 ms and so on. We ignore run times.
+When does the software know? The chip process has an invented period of 20 ms. It runs at 0, 20, 40, 60 ms and so on. We ignore run times.
 
 | Time | Event |
 |---|---|
-| 10 ms | Chip process: evaluates old answers, sends read commands. The chip answers within 1 ms: no fault |
+| 0 ms | Chip process: evaluates old answers, sends read commands. The chip answers within 1 ms: no fault |
 | 13 ms | The wire breaks. The chip measures it |
-| 20 ms | Chip process: evaluates the answers from 10 ms, still good. Sends new read commands |
+| 20 ms | Chip process: evaluates the answers from 0 ms, still good. Sends new read commands |
 | 21 ms | The chip has answered: open load, tested |
-| 30 ms | Chip process: evaluates this answer. The stored word now has the fault |
+| 40 ms | Chip process: evaluates this answer. The stored word now has the fault |
 
-The delay is $30 - 13 = 17$ ms. In the worst case the wire breaks just after a read. Then the fault waits
-almost 10 ms for the next read and 10 ms for its evaluation: almost **20 ms**, two periods.
+The delay is $40 - 13 = 27$ ms. In the worst case the wire breaks just after a read. Then the fault waits
+almost 20 ms for the next read and 20 ms for its evaluation: almost **40 ms**, two periods.
 
-Now the link fails completely, starting with the run at 40 ms. With the invented numbers the counter goes 3, 6, 9, 12.
-It reaches the limit in the fourth bad run, at $40 + 3 \cdot 10 = 70$ ms. The run at 80 ms marks the stages. A good run
+Now the link fails completely, starting with the run at 60 ms. With the invented numbers the counter goes 3, 6, 9, 12.
+It reaches the limit in the fourth bad run, at $60 + 3 \cdot 20 = 120$ ms. The run at 140 ms marks the stages. A good run
 in between would take one step back.
 
 #### 4. Elsewhere

@@ -15,21 +15,21 @@ id = "ecu-bsw-io-services-q-0023"
 status = "draft"
 part = 3
 type = "mcq"
-prompt = "In which order do the cores take part, from the switched output to the confirmed fault and the switch-off?"
-options = ["Core 2, core 1, then core 0", "Core 2, core 0, then core 1", "Core 0, core 2, then core 1", "Core 1, core 0, then core 2"]
+prompt = "An output has a short circuit. In which order do the parts of the software act until it is switched off?"
+options = ["Chip driver, power-stage driver, then device layer", "Chip driver, device layer, then power-stage driver", "Device layer, chip driver, then power-stage driver", "Power-stage driver, device layer, then chip driver"]
 answer = 1
-explanation = "The chip driver reads the bits on core 2, the device layer confirms the fault on core 0, and the power-stage driver switches off on core 1."
+explanation = "The chip driver reads the bits, the device layer confirms the fault with the fault check, and the power-stage driver switches the output off."
 
 [[item]]
 id = "ecu-bsw-io-services-q-0024"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The word shows the fault from 30 ms on. The object runs every 50 ms (0, 50, 100 …) and reports 50 ms of error each time. The fault check needs 300 ms. It compares the collected time first and adds the new report after that. The 1 ms task switches off 1 ms later. When is the output off? Enter milliseconds."
-answer = 351
+prompt = "Invented times: the word shows the fault from 40 ms on. The object runs every 30 ms (0, 30, 60 …) and reports 30 ms of error each time. The fault check needs 120 ms. It compares the collected time first and adds the new report after that. The task of the power-stage driver switches off 2 ms later. When is the output off? Enter milliseconds."
+answer = 182
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "The reports at 50, 100, 150, 200, 250 and 300 ms collect 300 ms. The report at 350 ms finds the limit reached. The switch-off follows at 351 ms."
+explanation = "The reports at 60, 90, 120 and 150 ms collect 120 ms. The report at 180 ms finds the limit reached. The switch-off follows at 182 ms."
 
 [[item]]
 id = "ecu-bsw-io-services-q-0025"
@@ -37,7 +37,7 @@ status = "draft"
 part = 2
 type = "written"
 prompt = "Describe the loop from a confirmed fault back to the output."
-model_answer = "The fault check becomes debounced. The monitoring function in NeoDELib sees this through the diagnosis object and sets a switch-off request. The power-stage driver runs every 1 ms on another core, reads the request and calls the switch-off function of the signal service. The switch-off request wins over the normal request, so the output goes off even if the application still asks for on."
+model_answer = "The fault check becomes debounced. The monitoring function in NeoDELib sees this through the diagnosis object and sets a switch-off request. The power-stage driver runs in a fast task on another core, reads the request and calls the switch-off function of the signal service. The switch-off request wins over the normal request, so the output goes off even if the application still asks for on."
 rubric = ["The fault check is debounced", "The monitoring function sets a switch-off request", "The power-stage driver reads it in its next run", "It calls the switch-off function of the signal service", "Switch-off wins over the normal request"]
 
 [[item]]

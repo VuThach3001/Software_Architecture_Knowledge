@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">A switched output and its diagnosis</title>
-  <desc id="description">Four steps of one invented output. Step 1: the request is prepared on core 0 in 100, 20 and 50 millisecond tasks. Step 2: the output is switched on core 1 in a 1 millisecond task. Step 3: the fault bits are read from the chip on core 2 in a 10 millisecond task. Step 4: the fault is confirmed on core 0 in a 50 millisecond task. A return arrow leads from step 4 to step 2, because a confirmed fault asks for switch-off. The four highlights repeat in order.</desc>
+  <desc id="description">Four steps of one invented output. The cores and periods are invented too. Step 1: the request is prepared on core A in 200, 10 and 30 millisecond tasks. Step 2: the output is switched on core B in a 2 millisecond task. Step 3: the fault bits are read from the chip on core B in a 20 millisecond task. Step 4: the fault is confirmed on core A in a 30 millisecond task. A return arrow leads from step 4 to step 2, because a confirmed fault asks for switch-off. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
@@ -28,7 +28,7 @@
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="29" font-weight="750">A switched output and its diagnosis</text>
-  <text class="small" x="966" y="44" text-anchor="end" style="fill:#436079">INVENTED OUTPUT</text>
+  <text class="small" x="966" y="44" text-anchor="end" style="fill:#436079">INVENTED OUTPUT AND TIMES</text>
 
   <g transform="translate(32 84)">
     <rect class="step" width="206" height="256" rx="16"/>
@@ -40,8 +40,8 @@
       <path d="M56 95L66 105L84 84" stroke="#00796b" stroke-width="5"/>
       <path d="M108 95H156 M146 85L156 95L146 105"/>
     </g>
-    <text class="key" x="17" y="176">Core 0</text>
-    <text class="body" x="17" y="207">100, 20, 50 ms tasks</text>
+    <text class="key" x="17" y="176">Core A</text>
+    <text class="body" x="17" y="207">200, 10, 30 ms tasks</text>
     <text class="body" x="17" y="231">decide on or off.</text>
   </g>
 
@@ -54,8 +54,8 @@
       <path d="M40 103H78L112 80 M118 103H166"/>
       <circle cx="78" cy="103" r="5" fill="#fff"/><circle cx="118" cy="103" r="5" fill="#fff"/>
     </g>
-    <text class="key" x="17" y="176">Core 1</text>
-    <text class="body" x="17" y="207">1 ms task calls the</text>
+    <text class="key" x="17" y="176">Core B</text>
+    <text class="body" x="17" y="207">2 ms task calls the</text>
     <text class="body" x="17" y="231">signal service.</text>
   </g>
 
@@ -70,8 +70,8 @@
       <path d="M84 78L72 97H88L76 114" stroke="#b3403a" stroke-width="4"/>
       <path d="M132 96H160 M151 87L160 96L151 105"/>
     </g>
-    <text class="key" x="17" y="176">Core 2</text>
-    <text class="body" x="17" y="207">10 ms process asks</text>
+    <text class="key" x="17" y="176">Core B</text>
+    <text class="body" x="17" y="207">20 ms process asks</text>
     <text class="body" x="17" y="231">the external chip.</text>
   </g>
 
@@ -85,8 +85,8 @@
       <path d="M44 112H68V102H92V91H116V80H156" stroke="#b3403a" stroke-width="4"/>
       <path d="M44 78H160" stroke-dasharray="5 6"/>
     </g>
-    <text class="key" x="17" y="176">Core 0</text>
-    <text class="body" x="17" y="207">50 ms task: did the</text>
+    <text class="key" x="17" y="176">Core A</text>
+    <text class="body" x="17" y="207">30 ms task: did the</text>
     <text class="body" x="17" y="231">fault last long enough?</text>
   </g>
 

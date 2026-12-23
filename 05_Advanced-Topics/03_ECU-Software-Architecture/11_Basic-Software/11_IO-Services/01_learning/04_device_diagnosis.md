@@ -25,14 +25,14 @@ status: draft
 - What does the device diagnosis add to the raw bits of the chip?
 - When is a reading not usable, and what happens then?
 - How does an electrical fault become a request to switch off?
-- In which task and on which core does each step run?
+- Where does the time go between a fault and the switch-off?
 
 ### Notes Section
 
 #### 1. Essence
 
-![A switched output and its diagnosis: request on core 0, output on core 1, fault bits on core 2, decision on core 0](assets/04_device_diagnosis-output-and-back.svg)
-*One output, three cores. The decision in step 4 changes the output in step 2.*
+![A switched output and its diagnosis: request on core A, output and fault bits on core B, decision on core A](assets/04_device_diagnosis-output-and-back.svg)
+*One output, two cores in this invented schedule. The decision in step 4 changes the output in step 2.*
 
 ```mermaid
 flowchart LR
@@ -139,9 +139,10 @@ much faster.
 
 #### 3. Worked Example
 
-The output `DemoOut1` is an invented name. Tasks, cores and periods come from the package. The start times and the
-debounce time are invented: all tasks start at 0 ms, and the fault check needs 200 ms of error. Test pulses and run
-times are left out.
+The output `DemoOut1` is the invented one of [note 01](01_io_signal_services.md). The steps and their order come from the
+package. All numbers and the cores A and B are **invented**: the chip process runs every 20 ms, the diagnosis object every
+30 ms and the power-stage driver every 2 ms. All tasks start at 0 ms, and the fault check needs 180 ms of error. Test pulses
+and run times are left out. The schedule report shows the real tasks of a project.
 
 The fault check first compares the time that it has collected with the limit. Only then it adds the time of the new
 report. So the first report starts the count, and the limit is seen one report after it was filled.
@@ -151,23 +152,23 @@ The output is on. At 13 ms its wire touches the battery voltage. (The chip's own
 | Time | Task and core | What happens |
 |---|---|---|
 | 13 ms | – | Short circuit. The chip measures it |
-| 20 ms | `NeoTask_C2_Q1_10ms`, core 2 | Chip driver sends the next read commands |
-| 30 ms | `NeoTask_C2_Q1_10ms`, core 2 | Chip driver stores error and tested bit |
-| 50 ms | `NeoTask_C0_Q1_50ms`, core 0 | Object reads the word and reports 100 % with 50 ms. Collected after it: 50 ms. State: pre-fault |
-| 100, 150, 200 ms | the same | Collected: 100, 150, then 200 ms. State: still pre-fault |
-| 250 ms | the same | The check finds 200 ms. The fault is confirmed. Switch-off request in the same run |
-| 251 ms | `NeoTask_C1_Q1_1ms`, core 1 | Power-stage driver switches the output off |
+| 20 ms | 20 ms task, core B | Chip driver sends the next read commands |
+| 40 ms | 20 ms task, core B | Chip driver stores error and tested bit |
+| 60 ms | 30 ms task, core A | Object reads the word and reports 100 % with 30 ms. Collected after it: 30 ms. State: pre-fault |
+| 90, 120, 150, 180, 210 ms | the same | Collected: 60, 90, 120, 150, then 180 ms. State: still pre-fault |
+| 240 ms | the same | The check finds 180 ms. The fault is confirmed. Switch-off request in the same run |
+| 242 ms | 2 ms task, core B | Power-stage driver switches the output off |
 
-From the short circuit to the switch-off by software: $251 - 13 = 238$ ms.
+From the short circuit to the switch-off by software: $242 - 13 = 229$ ms.
 
 Where does the time go?
 
-- 17 ms until the bits are stored,
-- 20 ms until the 50 ms task looks at them,
-- 200 ms until the debounce time is complete,
-- 1 ms for the change to the other core.
+- 27 ms until the bits are stored,
+- 20 ms until the 30 ms task looks at them,
+- 180 ms until the debounce time is complete,
+- 2 ms for the change to the other core.
 
-A faster chip process would save only a few milliseconds. The debounce time is the big part, and it is there on purpose.
+A faster chip process would save only a small part. The debounce time is the big part, and it is there on purpose.
 Short circuits that damage the stage are too fast for this path. That is why the chip protects itself.
 
 #### 4. Elsewhere
