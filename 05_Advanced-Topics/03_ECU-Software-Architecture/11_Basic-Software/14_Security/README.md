@@ -62,7 +62,7 @@ Each note has seven practice items in `04_practice/`. All worked examples use in
 | 09 | [Immobiliser and access](01_learning/09_immobiliser_and_access.md) · [practice](04_practice/09_immobiliser_and_access.toml) | `01_learning/09_immobiliser_and_access.md` | draft |
 
 ## In the Reference Package
-- `NeoSecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM), `NeoSecuMgr` (HSM driver, secure boot, debug, feature activation, software update), `NeoSIA` (immobiliser and access).
+- `NeoSecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM), `NeoSecuMgr` (HSM driver, secure boot, debug, feature activation, software update), `NeoSIA` (immobiliser, access protection of memory ranges).
 - Package pages: [NeoSecServices](../../18_Package-Atlas/17_AUTOSAR-Libraries/), [NeoSecuMgr](../../18_Package-Atlas/12_Infrastructure/), [NeoSIA](../../18_Package-Atlas/01_Application-Supervisor/)
 
 ## Practice

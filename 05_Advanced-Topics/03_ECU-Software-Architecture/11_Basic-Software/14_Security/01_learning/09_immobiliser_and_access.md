@@ -93,7 +93,7 @@ additional permitted services.
 
 #### 2. In the Reference Package
 
-[`NeoSIA`](../../../18_Package-Atlas/01_Application-Supervisor/README.md) stands for immobiliser and access. It belongs to
+[`NeoSIA`](../../../18_Package-Atlas/01_Application-Supervisor/README.md) holds the immobiliser and the access protection of memory ranges. It belongs to
 cluster 1 Application Supervisor and so to the application layer. This fits its role: the decision to allow an engine
 start is a vehicle function and not a basic service.
 
