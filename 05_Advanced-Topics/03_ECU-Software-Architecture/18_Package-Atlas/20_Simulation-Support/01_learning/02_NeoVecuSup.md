@@ -87,7 +87,7 @@ one simulator.
 
 ##### Files by role
 - **Static C**: router, conversion and the adaptation to the PC operating system. Each file is inside an `#if` that asks for
-  `NEO_VECUSUP_ENABLED` or for the switch of the single module.
+  the common switch of the package or for the switch of the single module.
 - **Types**: `neo_VecuRouter_Types.h` defines the request, the answer and the list of modes (digital, analogue, PWM, SPI and others).
 - **Generator**: a Java build action with two FreeMarker templates, one for the C file and one for the header of the table.
 - **Parameter definition**: `neo_VecuRouter_EcucParamDef_confrules.arxml`.
