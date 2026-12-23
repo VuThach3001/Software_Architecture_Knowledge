@@ -95,6 +95,9 @@ fn sample(broken: bool) error{SensorFault}!u16 {
 }
 ```
 
+![Animation: the function sample collects powerOff and storeFault and runs them at its end, storeFault only after an error](assets/02_types_errors_and_optionals-defer.svg)
+*The same function left in two ways: step 4 is the normal return, step 5 the returned error.*
+
 Deferred calls run in reverse order when the block ends: here first `storeFault`, then `powerOff`. Unlike in Go, the end of the *block* counts, not that of the function.
 
 > [!WARNING]

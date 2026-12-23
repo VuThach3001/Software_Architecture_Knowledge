@@ -99,6 +99,9 @@ errdefer gpa.free(own_name); // only if the next line fails
 const own_samples = try gpa.dupe(u16, samples);
 ```
 
+![Animation: three records are placed in a buffer of 36 bytes; the third does not fit and errdefer frees its name again](assets/03_pointers_slices_and_allocators-fixed_buffer.svg)
+*The worked example below, byte by byte. The number of used bytes is what the allocator itself reports.*
+
 **Lists.** `std.ArrayList(T)` starts with `.empty` and gets the allocator with each call: `try list.append(gpa, x)`, `list.deinit(gpa)`. `list.items` is a slice, valid only until the list grows.
 
 > [!TIP]

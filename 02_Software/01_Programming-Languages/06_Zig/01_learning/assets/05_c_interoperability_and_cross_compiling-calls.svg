@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Zig calls C, and C calls Zig</title>
+<desc id="d">The Zig program calls filter_step in C three times. In the third call the value is above 40 and C calls on_limit in Zig.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v7{animation:kv7 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="450" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Zig calls C, and C calls Zig</text>
+<rect x="28" y="64" width="330" height="174.4" rx="10" fill="#1d2b36"/><text x="42" y="84" font-size="12.5" fill="#9fb6c6" xml:space="preserve">main.zig</text>
+<g class="s v0"><rect x="33" y="95" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="117.4" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="162.2" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="184.6" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<text x="42" y="109.68" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">extern fn filter_step(</text>
+<text x="42" y="132.08" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    filter: *Filter, input: i32) i32;</text>
+<text x="42" y="154.48" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="176.88" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">export fn on_limit(value: i32) void {</text>
+<text x="42" y="199.28" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    limit_count += 1;</text>
+<text x="42" y="221.68" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<rect x="602" y="64" width="330" height="196.8" rx="10" fill="#1d2b36"/><text x="616" y="84" font-size="12.5" fill="#9fb6c6" xml:space="preserve">filter.c (shortened)</text>
+<g class="s v2"><rect x="607" y="139.8" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="607" y="162.2" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="607" y="184.6" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="607" y="207" width="320" height="20.4" rx="5" fill="#b85c00"/></g>
+<text x="616" y="109.68" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int32_t filter_step(</text>
+<text x="616" y="132.08" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    struct filter *f, int32_t in) {</text>
+<text x="616" y="154.48" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  f-&gt;state += (in - f-&gt;state) / 4;</text>
+<text x="616" y="176.88" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  if (f-&gt;state &gt; 40)</text>
+<text x="616" y="199.28" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    on_limit(f-&gt;state);</text>
+<text x="616" y="221.68" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  return f-&gt;state;</text>
+<text x="616" y="244.08" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<g class="s v4"><path d="M362,116 L598,116" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M598,116 L588.0,121.5 L588.0,110.5 Z" fill="#d9730d"/></g>
+<g class="s v4"><text x="480" y="106" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">filter_step(&amp;filter, 80)</text></g>
+<g class="s v1"><path d="M598,170 L362,170" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M362,170 L372.0,164.5 L372.0,175.5 Z" fill="#d9730d"/></g>
+<g class="s v1"><text x="480" y="160" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">on_limit(46)</text></g>
+<g class="s v3"><path d="M598,208 L362,208" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M362,208 L372.0,202.5 L372.0,213.5 Z" fill="#d9730d"/></g>
+<g class="s v3"><text x="480" y="198" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">46</text></g>
+<text x="28" y="276" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">filter.state in the third call</text>
+<g class="s v0"><rect x="28" y="288" width="70" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="63" y="315.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">35</text></g>
+<g class="s v5"><rect x="28" y="288" width="70" height="44" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="63" y="315.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">46</text></g>
+<g class="s v2"><rect x="26" y="286" width="74" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><text x="112" y="316" font-size="14" fill="#152f43" xml:space="preserve">+ 45 / 4 = 11</text></g>
+<text x="330" y="276" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">limit_count</text>
+<g class="s v4"><rect x="330" y="288" width="70" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="365" y="315.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v6"><rect x="330" y="288" width="70" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="365" y="315.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text></g>
+<g class="s v1"><rect x="328" y="286" width="74" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="500" y="276" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">output</text>
+<g class="s v7"><rect x="500" y="288" width="220" height="44" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="314.48" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">x86_64-windows: 20 35</text></g>
+<g class="s v3"><rect x="500" y="288" width="240" height="44" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="620" y="314.48" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">x86_64-windows: 20 35 46</text></g>
+<g class="s v3"><rect x="498" y="286" width="244" height="48" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="381" r="11" fill="#152f43"/><text x="44" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="386" font-size="14" fill="#152f43" xml:space="preserve">Zig calls the C function.</text><text x="62" y="404" font-size="14" fill="#152f43" xml:space="preserve">extern: the linker finds it.</text>
+<rect x="255" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="255" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="381" r="11" fill="#152f43"/><text x="275" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="386" font-size="14" fill="#152f43" xml:space="preserve">C changes the struct of</text><text x="293" y="404" font-size="14" fill="#152f43" xml:space="preserve">Zig: same layout on both</text><text x="293" y="422" font-size="14" fill="#152f43" xml:space="preserve">sides.</text>
+<rect x="486" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="486" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="381" r="11" fill="#152f43"/><text x="506" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="386" font-size="14" fill="#152f43" xml:space="preserve">Above 40, C calls back.</text><text x="524" y="404" font-size="14" fill="#152f43" xml:space="preserve">export: visible under this</text><text x="524" y="422" font-size="14" fill="#152f43" xml:space="preserve">name.</text>
+<rect x="717" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="381" r="11" fill="#152f43"/><text x="737" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="386" font-size="14" fill="#152f43" xml:space="preserve">C returns, and Zig prints</text><text x="755" y="404" font-size="14" fill="#152f43" xml:space="preserve">the last value.</text>
+</svg>

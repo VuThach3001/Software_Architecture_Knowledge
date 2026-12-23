@@ -71,6 +71,9 @@ const gpiod_bsrr: *volatile Bsrr = @ptrFromInt(0x4002_0C18);
 gpiod_bsrr.* = Bsrr{ .set = 1 << 12 }; // one write of 32 bits
 ```
 
+![Animation: the short literal causes two reads and two writes of the register, the literal with the type name a single write](assets/06_bare_metal_and_microzig-register_write.svg)
+*Bus accesses of both forms, seen in the emulator QEMU. The LED turns on both ways, but the first form is four accesses, not one.*
+
 > [!WARNING]
 > Do not write `gpiod_bsrr.set = …`. An assignment to one field is a read, a change and a write, and not atomic. The short form `gpiod_bsrr.* = .{ .set = … }` is no better: in the machine code of 0.17.1 it became one read and
 > one write *for each field*. Name the type, as above, or build the value in a `const` first. To change a register, read it once into a variable, change the variable, and write it back once. An interrupt that changes the

@@ -79,6 +79,9 @@ const exe = b.addExecutable(.{
 b.installArtifact(exe);
 ```
 
+![Animation: four builds of one project; unchanged steps come from the cache, changed steps and those after them run again](assets/01_toolchain_and_build_system-cache.svg)
+*Four builds in a row. Amber steps run, green steps come from the cache; `zig build --summary all` prints the same information.*
+
 The two `standard…` calls give every project the same options: `-Dtarget=…` and `-Doptimize=…`. Own options come from `b.option`, and `zig build --help` lists them all. A **module** is a root
 file with everything it imports; target and mode belong to the module.
 

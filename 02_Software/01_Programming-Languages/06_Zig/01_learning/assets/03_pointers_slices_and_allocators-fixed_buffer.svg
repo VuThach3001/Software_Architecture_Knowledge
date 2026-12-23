@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" width="960" height="462" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">36 bytes of memory, and errdefer gives back what is left over</title>
+<desc id="d">Records are placed one after the other in a fixed buffer. The third record does not fit, and errdefer frees the name that was already copied.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:1}
+.v6{opacity:1}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+}
+</style>
+<rect width="960" height="462" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">36 bytes of memory, and errdefer gives back what is left over</text>
+<rect x="28" y="64" width="560" height="94" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="77" width="550" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="125" width="550" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="77" width="550" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="125" width="550" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="77" width="550" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="125" width="550" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="101" width="550" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="92.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">const own_name = try gpa.dupe(u8, name);</text>
+<text x="42" y="116.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">errdefer gpa.free(own_name);</text>
+<text x="42" y="140.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">const own_samples = try gpa.dupe(u16, samples);</text>
+<text x="620" y="92" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">used bytes</text>
+<g class="s v0"><rect x="620" y="104" width="150" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="695" y="131.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">14 of 36</text></g>
+<g class="s v1"><rect x="620" y="104" width="150" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="695" y="131.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">28 of 36</text></g>
+<g class="s v2"><rect x="620" y="104" width="150" height="44" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="695" y="131.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">33 of 36</text></g>
+<g class="s v3"><rect x="620" y="104" width="150" height="44" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="695" y="131.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">33 of 36</text></g>
+<g class="s v4"><rect x="620" y="104" width="150" height="44" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="695" y="131.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">28 of 36</text></g>
+<rect x="30" y="226" width="756" height="48" fill="#fff" stroke="#152f43" stroke-width="2"/>
+<text x="30" y="294" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">0</text>
+<text x="324" y="294" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">14</text>
+<text x="618" y="294" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">28</text>
+<text x="786" y="294" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">36</text>
+<g class="s v5"><rect x="30" y="226" width="105" height="48" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="82.5" y="254.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">name</text></g>
+<g class="s v0"><rect x="28" y="224" width="109" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="135" y="226" width="21" height="48" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v5"><rect x="156" y="226" width="168" height="48" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="240" y="254.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">samples</text></g>
+<g class="s v0"><rect x="154" y="224" width="172" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><rect x="324" y="226" width="105" height="48" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="376.5" y="254.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">name</text></g>
+<g class="s v1"><rect x="322" y="224" width="109" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><rect x="429" y="226" width="21" height="48" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v6"><rect x="450" y="226" width="168" height="48" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="534" y="254.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">samples</text></g>
+<g class="s v1"><rect x="448" y="224" width="172" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="618" y="226" width="105" height="48" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="670.5" y="254.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">name</text></g>
+<g class="s v2"><rect x="616" y="224" width="109" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="618" y="226" width="105" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="670.5" y="254.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">free</text></g>
+<g class="s v4"><rect x="616" y="224" width="109" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="744" y="226" width="168" height="48" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="828" y="254.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">samples</text></g>
+<text x="177" y="214" font-size="14" fill="#152f43" text-anchor="middle" xml:space="preserve">record 1</text>
+<g class="s v6"><text x="471" y="214" font-size="14" fill="#152f43" text-anchor="middle" xml:space="preserve">record 2</text></g>
+<g class="s v7"><text x="744" y="214" font-size="14" fill="#152f43" text-anchor="middle" xml:space="preserve">record 3</text></g>
+<g class="s v3"><path d="M919,239 L941,261 M941,239 L919,261" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="24" y="326" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="326" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="347" r="11" fill="#152f43"/><text x="44" y="352" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="352" font-size="14" fill="#152f43" xml:space="preserve">Record 1: name 5 bytes, 1 byte of</text><text x="62" y="370" font-size="14" fill="#152f43" xml:space="preserve">padding, samples 8 bytes.</text>
+<rect x="332" y="326" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="326" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="347" r="11" fill="#152f43"/><text x="352" y="352" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="352" font-size="14" fill="#152f43" xml:space="preserve">Record 2 follows directly: 28 bytes</text><text x="370" y="370" font-size="14" fill="#152f43" xml:space="preserve">are used.</text>
+<rect x="640" y="326" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="326" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="347" r="11" fill="#152f43"/><text x="660" y="352" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="352" font-size="14" fill="#152f43" xml:space="preserve">Record 3: its name still fits.</text>
+<rect x="24" y="390" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="390" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="411" r="11" fill="#152f43"/><text x="44" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="416" font-size="14" fill="#152f43" xml:space="preserve">Its samples would end at byte 42:</text><text x="62" y="434" font-size="14" fill="#152f43" xml:space="preserve">error.OutOfMemory.</text>
+<rect x="332" y="390" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="390" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="411" r="11" fill="#152f43"/><text x="352" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="416" font-size="14" fill="#152f43" xml:space="preserve">errdefer frees the name: 28 again,</text><text x="370" y="434" font-size="14" fill="#152f43" xml:space="preserve">nothing is lost.</text>
+</svg>

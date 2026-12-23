@@ -51,6 +51,9 @@ fn max(comptime T: type, a: T, b: T) T {
 
 `max(u16, x, y)` creates a version for `u16`. With `anytype` as the parameter type, the compiler takes the type from the argument, and `@TypeOf` names it.
 
+![Animation: the compiler makes one version of max for u16 and one for i32, and uses the first one again](assets/04_comptime-versions.svg)
+*Three calls, two functions: the object file really contains `max` twice, once for each type.*
+
 An `if` or `switch` whose condition is known is decided by the compiler, and the other branch is not even checked. This replaces `#if`, but both branches must still be valid syntax.
 
 **Where code runs at compile time**

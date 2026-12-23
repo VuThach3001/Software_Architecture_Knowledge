@@ -32,23 +32,8 @@ status: draft
 *Written for Zig 0.17.1.* Zig can call C and be called from C without a layer in between, because both follow the C ABI of the target. The Zig program also contains a C compiler and C libraries for many targets. So you can
 use Zig for one new file in a C project, or only as a cross-compiler.
 
-```mermaid
-flowchart LR
-    H["filter.h"] -. "read by a person<br/>or by translate-c" .-> Z["main.zig"]
-    C["filter.c"] --> CC["Clang inside zig"]
-    Z --> ZC["Zig compiler"]
-    CC --> L["linker"]
-    ZC --> L
-    LIBC["C library<br/>shipped with zig"] --> L
-    L --> P["program for the target"]
-    classDef src fill:#cfe8ff,stroke:#4a7ebb
-    classDef tool fill:#e6d9ff,stroke:#7d5fb2
-    classDef out fill:#d9f2d9,stroke:#4d8a4d
-    class H,C,Z,LIBC src
-    class CC,ZC,L tool
-    class P out
-```
-*One command builds both languages. The dotted line is the weak point: a hand-written declaration is not compared with the header.*
+![Animation: Zig calls filter_step in C, C changes the struct, calls on_limit in Zig and returns](assets/05_c_interoperability_and_cross_compiling-calls.svg)
+*The third call of the worked example. The weak point is invisible: a hand-written `extern` declaration is not compared with the C header.*
 
 **Two keywords**
 
@@ -92,6 +77,9 @@ zig cc -target arm-linux-musleabihf -o logger logger.c
 
 A target has the form *processor-system-ABI*. The third part also chooses the C library: `gnu` is glibc, `musl` is musl, which allows a program without shared libraries. The headers and the sources of these libraries come with
 Zig. The library for the target is built at the first use and then taken from the cache. So no system root and no second toolchain are needed.
+
+![Animation: the same two source files are built for Windows, for 64-bit Arm Linux and for 32-bit Arm Linux](assets/05_c_interoperability_and_cross_compiling-targets.svg)
+*The example project built three times on one PC. Only the option `-Dtarget` changes.*
 
 | Target | For |
 |---|---|
