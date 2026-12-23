@@ -17,7 +17,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoSftyHw" }
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt" }
     - { package: Mcal, path: "Mcal/neo_Gtm" }
-    - { package: NeoConf, path: "NeoConf/ConfAr" }
+    - { package: NeoConf, path: "NeoConf/NeoConfAr" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
