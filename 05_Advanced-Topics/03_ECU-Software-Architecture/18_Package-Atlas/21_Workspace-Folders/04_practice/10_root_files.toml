@@ -1,0 +1,54 @@
+note = "atlas-workspace-folders-n-10-root-files"
+
+[[item]]
+id = "atlas-workspace-folders-q-0055"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which root file may you edit as a planned change?"
+options = ["`ProjectComponents.json`", "`rev.txt`", "`neoworkunit.db3`", "The pin file"]
+answer = 3
+explanation = "The pin file is an input. The others are exports or databases of the tools."
+
+[[item]]
+id = "atlas-workspace-folders-q-0056"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "How do you find out if a file is delivered or generated?"
+options = ["By its size", "With the workspace database", "With the pin file", "By the end of `build.log`"]
+answer = 1
+explanation = "`neoworkunit.db3` marks delivered files as read-only and generated files as read-write."
+
+[[item]]
+id = "atlas-workspace-folders-q-0057"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A build worked last week and fails today, although you changed no C file. Which root files do you compare, and what does each comparison tell you?"
+model_answer = "I compare the pin files of both workspaces: a difference means that another tool version was used. Then I compare ProjectComponents.json: a difference shows which component or file has a new version. If both are equal, I compare the summary in build.log and look for the first action that differs."
+rubric = ["Pin file: versions of the tools", "`ProjectComponents.json`: versions of the parts", "`build.log`: first action that differs"]
+
+[[item]]
+id = "atlas-workspace-folders-q-0058"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is the difference between `neosnapshot.db3` and `neoworkunit.db3`?"
+back = "The snapshot is the state at the check-out. The other one is the state now, with the generated files."
+
+[[item]]
+id = "atlas-workspace-folders-q-0059"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why do you check the pin file after a build that stopped?"
+back = "A script changes it before the software build, and a second script restores it afterwards. The second one may not have run."
+
+[[item]]
+id = "atlas-workspace-folders-q-0060"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which root files must you never delete?"
+back = "The pin file and the two databases. They come with the check-out, and the build does not make them again."

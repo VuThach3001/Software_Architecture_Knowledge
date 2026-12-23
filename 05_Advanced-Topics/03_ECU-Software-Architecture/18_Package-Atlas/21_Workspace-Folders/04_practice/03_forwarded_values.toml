@@ -1,0 +1,54 @@
+note = "atlas-workspace-folders-n-03-forwarded-values"
+
+[[item]]
+id = "atlas-workspace-folders-q-0013"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which part of `_neofwd` is an input of phase 1?"
+options = ["The record of forwarded values", "The converted process schedule", "Both files", "None of the files"]
+answer = 1
+explanation = "The converter writes the schedule before phase 1. The record is saved at the end of phase 1."
+
+[[item]]
+id = "atlas-workspace-folders-q-0014"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A container is in the generated code, but not in `NeoConf`. Where do you find its author?"
+options = ["In the final map file", "In the pin file in the root folder", "In the mark of the container in the record", "In the reports in `_ci`"]
+answer = 2
+explanation = "Each forwarded container has a mark with the name of the action that wrote it."
+
+[[item]]
+id = "atlas-workspace-folders-q-0015"
+type = "written"
+status = "draft"
+part = 2
+prompt = "How do you change a value that another module forwarded?"
+model_answer = "I search the container in the record of forwarded values and read the name of the action in its mark. This leads me to the module that forwards the value. There I change the source: a component description, a value of the forwarding module or the switch that enables the action. Then I run phase 1 and after it phase 2."
+rubric = ["Read the action in the mark", "Find the forwarding module", "Change the source, not the record", "Run phase 1 and phase 2"]
+
+[[item]]
+id = "atlas-workspace-folders-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Does phase 2 read `_neofwd`?"
+back = "No. Forwarded values reach phase 2 through the generated files in `_neoout`."
+
+[[item]]
+id = "atlas-workspace-folders-q-0017"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why are forwarded values not stored in `NeoConf`?"
+back = "So that values from people and values from tools never mix on the disk."
+
+[[item]]
+id = "atlas-workspace-folders-q-0018"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is missing in the record of forwarded values?"
+back = "The values that people wrote. It is never the complete configuration of a module."

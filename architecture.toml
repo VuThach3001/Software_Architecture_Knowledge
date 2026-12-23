@@ -1340,7 +1340,7 @@ modules = 78
 name = "generated_intermediates"
 cluster = 21
 title = "Generated intermediates (_neogen)"
-purpose = "Build intermediates: file groups, generated sources and headers, objects, linker file."
+purpose = "Intermediates of the software build: generated sources and headers, objects, linker files, one working folder per stage."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/01_generated_intermediates.md"
 
 [[package]]
@@ -1354,28 +1354,28 @@ page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Work
 name = "forwarded_values"
 cluster = 21
 title = "Forwarded values (_neofwd)"
-purpose = "Configuration values forwarded from one module's generator to another."
+purpose = "The converted process schedule, and a record of all values that one module forwarded to another."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/03_forwarded_values.md"
 
 [[package]]
 name = "binaries"
 cluster = 21
 title = "Binaries (_bin)"
-purpose = "Final deliverables: ELF, hex, four A2L variants, two debugger files and the link maps."
+purpose = "Results of the software build: ELF, hex, A2L files, debugger files and link maps, and a model for the checks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/04_binaries.md"
 
 [[package]]
 name = "logs"
 cluster = 21
 title = "Logs (_neolog)"
-purpose = "Logs of the configuration process and the build."
+purpose = "Logs of the configuration process, the software build and the checks after it."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/05_logs.md"
 
 [[package]]
 name = "ci_reports"
 cluster = 21
 title = "CI reports (_ci)"
-purpose = "Reports written for continuous integration."
+purpose = "Reports about the source for continuous integration: comparison with the platform, variants, unused switches."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/06_ci_reports.md"
 
 [[package]]
@@ -1389,19 +1389,19 @@ page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Work
 name = "generator_classes_and_accessors"
 cluster = 21
 title = "Generator classes and accessors"
-purpose = "Compiled generators and typed configuration-value accessors."
+purpose = "Compiled Java generators, and typed Java classes for the configuration values."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/08_generator_classes_and_accessors.md"
 
 [[package]]
 name = "ide_settings"
 cluster = 21
 title = "IDE settings"
-purpose = "Workbench project settings."
+purpose = "Project files and settings of the workbench and of the build tool."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/09_ide_settings.md"
 
 [[package]]
 name = "root_files"
 cluster = 21
 title = "Root files"
-purpose = "Tool pinning, component list, project properties and build log at the workspace root."
+purpose = "Tool pinning, component list, project properties, workspace database and build log at the workspace root."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/10_root_files.md"
