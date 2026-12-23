@@ -103,7 +103,7 @@ core has its own start function, so there is no single `main()`.
 
 ##### Hand-over 2: the list before the OS
 
-`_neoout/EcuM_Cfg_Startup.c` holds one generated list of init calls per core. Core 0 has 123 calls, core 1 has 31, and the others have six each. The
+`_neoout/EcuM_Cfg_Startup.c` holds one generated list of init calls per core. The lists have different lengths, because core 0 prepares most drivers. The
 order of the list is the dependency: flash driver, Fee, then NvM and the adapter. A driver can only use what stands above it.
 
 In this phase there are no tasks yet. A read of stored data may simply wait until it is finished. That makes it a good place to
@@ -111,7 +111,7 @@ fill the RAM blocks. After a restart without power loss, the adapter can keep RA
 
 ##### Hand-over 3: two init tasks
 
-`NeoTask_C1_Q1_Ini` has 666 processes and `NeoTask_C1_Q1_IniEnd` has 670. Both do the same kind of work, but in two rounds:
+`NeoTask_C1_Q1_Ini` and `NeoTask_C1_Q1_IniEnd` both run a long list of init processes. They do the same kind of work, but in two rounds:
 
 - **Ini**: a component sets its own start values. As a rule, it does not trust values of others yet.
 - **IniEnd**: a component can read what others have prepared.
@@ -156,7 +156,7 @@ Check: 0x3C7B = 15,483, and 15,483 ÷ 16,384 = 0.945.
 
 **What if the function read its factor in the first round already?** In this example it would still be right, because the RAM block is ready since 50 ms. So why
 wait? With the coolant temperature it would be wrong: a function that reads it in the Ini task may get 20 °C instead of 80 °C. The
-result then depends on the order of 666 calls. The second round makes this risk much smaller.
+result then depends on the order of all calls in this task. The second round makes this risk much smaller.
 
 **What does a wrong start value cost?** Take the correction factor of note 01. At 20 °C it is 1, at 80 °C it is 0.25. The pilot quantity would be 3 + 4 = 7 mg
 instead of 4 mg, until the first real value arrives. The time-based steps

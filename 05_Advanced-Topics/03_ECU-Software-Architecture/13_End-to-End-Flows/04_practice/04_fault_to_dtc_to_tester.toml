@@ -8,15 +8,15 @@ type = "mcq"
 prompt = "What has the monitor caused when its report call returns with the verdict \"failed\"?"
 options = ["The trouble code is stored in the flash", "The entry is confirmed in the memory", "An order waits for the fault memory", "The tester has received a message"]
 answer = 2
-explanation = "Debouncing, verdict and order happen in the call. The entry follows in two other tasks."
+explanation = "Debouncing, verdict and order happen in the call. The entry follows later, in two cyclic processes."
 
 [[item]]
-id = "ecu-end-to-end-flows-q-0023"
+id = "ecu-end-to-end-flows-q-0077"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "The tester shows the wrong trouble code for a correct fault. Where do you look first?"
-options = ["In the code parameter of the check", "In the debounce method of the check", "In the freeze-frame process on core 2", "In the receive interrupt on core 2"]
+prompt = "A fault is detected correctly, but the tester shows the wrong trouble code. Which place do you check first?"
+options = ["The code parameter of the check", "The debounce method of the check", "The process for the freeze frames", "The interrupt for the CAN frames"]
 answer = 0
 explanation = "The code is a parameter, so it is data and not C code. The check itself does not know it."
 
@@ -57,7 +57,7 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "What does `NeoDemDcmIf` do?"
-back = "It offers the standard Dem functions that Dcm calls, and reads the states and entries of `NeoDSMBas`. For UDS, a background process applies the filter, and Dcm gets \"pending\" until it has finished."
+back = "It offers the standard Dem functions that Dcm calls, and reads the states and entries of `NeoDSMBas`. While a search is not finished, Dcm gets \"pending\" and asks again."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0028"
@@ -74,3 +74,14 @@ part = 2
 type = "card"
 prompt = "How does a standard AUTOSAR module report its fault here?"
 back = "It calls `Dem_SetEventStatus`. The adapter `NeoDSM2AUTOSAR` translates the call. From the verdict on, the way is the same."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0078"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented memory: 20 entries. The order process runs every 50 ms and works on 5 entries per call. The verdict falls at 80 ms. What is the latest time for the new state of the entry?"
+answer = 280
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "One round needs 20 ÷ 5 = 4 calls, so 4 × 50 = 200 ms. 80 + 200 = 280 ms."

@@ -2,7 +2,7 @@
 id: ecu-end-to-end-flows-n-04-fault-to-dtc-to-tester
 title: Fault to DTC to tester
 kind: flow
-packages: [NeoDSMBas, NeoDSMApl, NeoComDia, Mem, NeoConf, configuration_output, generated_intermediates]
+packages: [NeoDSMBas, NeoDSMApl, NeoComDia, Mem, NeoConf, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.3.5, 7.7.1.2, 7.7.3, 7.7.7.1" }
@@ -19,9 +19,6 @@ sources:
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neodfes_dtc_man_auto_neoparvar.xml" }
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_20ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_Bg.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
 status: draft
 ---
 
@@ -86,10 +83,10 @@ component.
 sequenceDiagram
   participant M as Monitor task
   participant B as NeoDSMBas
-  participant F as Core 2, 10 ms
-  participant O as Core 0, 20 ms
-  participant G as Core 0, background
-  participant D as Core 5, 5 ms, Dcm
+  participant F as Freeze-frame process
+  participant O as Order process
+  participant G as NeoDemDcmIf
+  participant D as Dcm
   participant T as Tester
   M->>B: report bad, once per run
   B->>B: debounce, set verdict
@@ -97,27 +94,27 @@ sequenceDiagram
   F->>B: capture the stored values
   O->>B: work off the order, new entry state
   T->>D: read trouble codes
-  D->>G: set the filter through NeoDemDcmIf
-  G->>B: compare states, slice by slice
-  D->>G: next code? pending until the filter is done
-  G-->>D: code and status
+  D->>G: set the filter
+  D->>G: next code?
+  G->>B: read states and entries
+  G-->>D: code and status, or "pending"
   D-->>T: response
 ```
-*The verdict falls in the task of the monitor. The memory follows in two other tasks. Much later, the tester asks, and a background task searches.*
+*The verdict falls in the task of the monitor. The memory follows in two cyclic processes. Much later, the tester asks.*
 
-| # | Package and component | Task, core | What the fault looks like here | What starts the next step |
+| # | Package and component | Where it runs | What the fault looks like here | What starts the next step |
 |---|---|---|---|---|
 | 1 | Monitor in the component | Its own task | Voltage, then good or bad | The report call |
 | 2 | `NeoDSMBas/NeoDDRC` | Same call | Debounce counter or time | Limit reached |
 | 3 | `NeoDSMBas/NeoDFC` | Same call | Verdict in the state of the check | Same call |
 | 4 | `NeoDSMBas/NeoDFES` | Same call | **Order**: "this check has failed" | Two cyclic processes |
-| 5 | `NeoDFES`, data process | `NeoTask_C2_Q1_10ms`, core 2 | Stored values next to the entry | – |
-| 6 | `NeoDFES`, order process | `NeoTask_C0_Q1_20ms`, core 0 | Entry with a state, for example *pending* | – |
+| 5 | `NeoDFES`, data process | A cyclic task | Stored values next to the entry | – |
+| 6 | `NeoDFES`, order process | A slower cyclic task | Entry with a state, for example *pending* | – |
 | 7 | `Mem/neo_EepAdaptDGS` | After-run and shutdown | Bytes in the emulated EEPROM | Next start |
-| 8 | `NeoComDia/DcmDspUDS_RDTC` | `NeoTask_C5_Q1_5ms`, core 5 | Request with a filter | Call of `Dem_SetDTCFilter` |
-| 9 | `NeoDSMApl/NeoDemDcmIf`, filter process | `NeoTask_C0_Q1_Bg`, core 0 | Checks or entries that match the filter | Next round of Dcm |
+| 8 | `NeoComDia/DcmDspUDS_RDTC` | Cyclic task of Dcm | Request with a filter | Call of `Dem_SetDTCFilter` |
+| 9 | `NeoDSMApl/NeoDemDcmIf`, filter | Behind the call of step 8 | Checks or entries that match the filter | Next question of Dcm |
 | 10 | `NeoDSMApl/NeoDemDcmIf`, read functions | Called by step 8 | Code and status byte | Return |
-| 11 | Dcm core, PduR, CanTp | Core 5, then core 1 | Bytes of the response | [Note 10](10_diagnostic_request_to_response.md) |
+| 11 | Dcm core, PduR, CanTp | Cyclic tasks of Dcm and CanTp | Bytes of the response | [Note 10](10_diagnostic_request_to_response.md) |
 
 ##### Hand-over 1: the report call
 
@@ -127,7 +124,7 @@ can switch to a substitute value in the same run. The memory entry is not finish
 ##### Hand-over 2: the order
 
 The fault memory has much work: find a place, copy values, update the state. The report only leaves an order for this. Two
-processes pick it up, on two different cores. This keeps the report call short.
+cyclic processes pick it up later. This keeps the report call short.
 
 ##### Hand-over 3: the reading interface
 
@@ -135,9 +132,8 @@ Dcm expects the functions of the AUTOSAR Dem, for example `Dem_SetDTCFilter` and
 memory here is not a standard Dem. `NeoDemDcmIf` joins the two: it offers the standard names and reads the states in
 `NeoDFC` and the entries in `NeoDFES`.
 
-For a UDS request, `Dem_SetDTCFilter` only stores the filter and returns. A process in the background task of core 0 then
-compares all checks, or all entries, in slices. Until it has finished, the read functions return `DEM_PENDING`, and Dcm
-asks again in its next round. So the answer needs several rounds, and a part of the work runs on another core.
+The search for matching codes can be long. So the standard allows the read functions to answer `DEM_PENDING`. Dcm then asks again in its next round, and
+one request can need several rounds.
 
 ##### AUTOSAR reporters
 
@@ -151,7 +147,7 @@ call. From the verdict on, both kinds of faults take the same way.
 | Value is bad, but the verdict stays good | Is the report called? Is the debouncing finished? |
 | Verdict failed, no entry | Orders and the two processes, steps 4 to 6 |
 | Entry exists, tester shows nothing | Filter of the request, then `NeoDemDcmIf` |
-| Answer comes very late | Does the background task of core 0 get run time? |
+| Answer comes very late | How many rounds does the request need? See [note 10](10_diagnostic_request_to_response.md) |
 | Wrong code | Code parameter of the check (step 5 of the build), not the C code |
 | Wrong stored values | List of stored values in `NeoConf/NeoDSMApl`, and the moment of step 5 |
 | Entry gone after a restart | Step 7 and [note 09](09_shutdown_and_after_run.md) |
@@ -160,8 +156,16 @@ The rules that decide *whether* a check may run, and what a fault stops, are par
 
 #### 3. Worked Example
 
-All names and numbers are **invented**. They continue the heater example of the topic System Diagnosis. The check
-`HtrT_High` watches the voltage of a temperature sensor. Its monitor runs every 100 ms. The limit is 4.80 V, and the debounce time is 300 ms. The code is
+All names and numbers are **invented**. The periods are those of the training project in
+[fault management](../../11_Basic-Software/09_Fault-Management/README.md), so the times agree with the notes there:
+
+| Process | Period |
+|---|---|
+| Monitor of our check | 10 ms |
+| Freeze-frame process, step 5 | 20 ms |
+| Order process, step 6 | 100 ms, with 5 of the 10 entries per call |
+
+The check `TankT_High` watches the voltage of a temperature sensor in a water tank. The limit is 4.80 V, and the debounce time is 50 ms. The code is
 written as `EX-01`, a placeholder for a number with three bytes.
 
 The wire breaks. The voltage rises from 2.40 V to 4.92 V.
@@ -169,14 +173,14 @@ The wire breaks. The voltage rises from 2.40 V to 4.92 V.
 | Time | Step | What you can see |
 |---|---|---|
 | 0 ms | 1, 2 | First bad result. Debouncing starts |
-| 100, 200 ms | 1, 2 | Still bad, no verdict |
-| 300 ms | 1 to 4 | Verdict "failed", order placed. The component uses 90 °C as a substitute |
-| by 310 ms | 5 | 4.92 V stored with the entry |
-| by 400 ms | 6 | Entry is *pending* |
+| 10 to 40 ms | 1, 2 | Still bad, no verdict |
+| 50 ms | 1 to 4 | Verdict "failed", order placed. The component uses 90 °C as a substitute |
+| by 70 ms | 5 | 4.92 V stored with the entry |
+| by 250 ms | 6 | Entry is *pending* |
 | Next workshop visit | 8 to 11 | Tester shows `EX-01` and 4.92 V |
 
-The two "by" times come from the periods. The data process runs every 10 ms, so 310 ms is the latest time. The order process runs
-every 20 ms and works on a part of the memory in each run. We assume five runs for one round: 5 × 20 = 100 ms.
+The two "by" times come from the periods. The freeze-frame process runs every 20 ms, so 50 + 20 = 70 ms is the latest time. The order process
+needs 10 ÷ 5 = 2 calls for one round through the memory. This is 2 × 100 = 200 ms, so the latest time is 50 + 200 = 250 ms.
 
 **The status byte.** The tester also gets one byte with eight flags for each code (SWS DiagnosticEventManager 7.7.1.2). The standard
 gives these flags a fixed place. After this first failure we expect:

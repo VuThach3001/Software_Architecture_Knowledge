@@ -2,7 +2,7 @@
 id: ecu-end-to-end-flows-n-09-shutdown-and-after-run
 title: Shutdown and after run
 kind: flow
-packages: [NeoSysB, NeoESM, NeoOs, NeoConf, Mem, configuration_output, generated_intermediates]
+packages: [NeoSysB, NeoESM, NeoOs, NeoConf, Mem, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.4, 7.4.1, 7.4.2" }
@@ -15,7 +15,6 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Shutdown.c" }
     - { package: Mem, path: "Mem/neo_EepAdaptDGS/neo_EepAdaptDGS_SycAdapt.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Bg.c" }
 status: draft
 ---
 
@@ -88,9 +87,9 @@ sequenceDiagram
 | # | Stage | Where | The event here | The learned factor here | What starts the next step |
 |---|---|---|---|---|---|
 | 1 | Pin | Hardware | A voltage falls | RAM copy, newer than the flash | Cyclic read |
-| 2 | `neo_T15` | `NeoTask_C2_Q1_10ms`, core 2 | Raw level, then a logical state | Same | Debounce time is over |
+| 2 | `neo_T15` | A cyclic task | Raw level, then a logical state | Same | Debounce time is over |
 | 3 | `neo_SyC_States`: POSTDRIVE | Same task | Main state of the ECU | Same | Sub-state after sub-state |
-| 4 | POSTDRIVE, storage | State machine, and background task on core 1 | – | **Written to flash** by the adapter | Adapter reports "finished" |
+| 4 | POSTDRIVE, storage | State machine and a background task | – | **Written to flash** by the adapter | Adapter reports "finished" |
 | 5 | WAIT | Same as 3 | "Nobody needs me" | In flash | No request |
 | 6 | PREPARE_SHUTDOWN | Same as 3 | `Rte_Stop` | In flash | Preparation finished |
 | 7 | SHUTDOWN | `EcuM_OnGoOffOne`, new task list | One shutdown task per core | In flash | Cores have ended their normal work |

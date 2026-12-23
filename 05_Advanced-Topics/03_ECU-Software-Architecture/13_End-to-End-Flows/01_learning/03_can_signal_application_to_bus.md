@@ -89,7 +89,7 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | Application function | Its own task, any core | Physical value, private | Task end |
 | 2 | Message send step | End of the same task | Global message | Start of the 5 ms task |
-| 3 | Message receive step | `NeoTask_C5_Q1_5ms`, core 5 | Copy `__C9_5` | Order in the task |
+| 3 | Message receive step | `NeoTask_C5_Q1_5ms`, core 5 | Copy of this task | Order in the task |
 | 4 | Shell in `NeoComScl_Appl_SubSystemProc.c` | Same, near the end | Same copy | Call of each conversion function |
 | 5 | Conversion function of the PDU | Same | It asks Com "due?", then makes the raw number | Call of `Com_SendSignal` |
 | 6 | `Com_SendSignal` | Same | Bits in the PDU buffer | Next call in the task |
@@ -100,10 +100,10 @@ sequenceDiagram
 | 11 | CAN controller | Hardware | Frame on the bus | Transmit event |
 | 12 | `CanIf_TxConfirmation.c` | CAN interrupt, core 2 | No data, only "sent" | Callbacks upwards |
 
-##### Hand-over 1: the message arrives on core 5
+##### Hand-over 1: the message arrives in another task
 
-The send conversions for CAN run on core 5, but the writers run on several cores. The adaptation records
-of these conversions all name the copy `__C9_5`: priority 9, core 5. The copy is made at the **start** of the 5 ms task, and the
+The send conversions for CAN run on core 5, but the writers run on several cores. So the
+5 ms task has its own copy of the message. The suffix of a copy names the priority and the core of its task. The copy is made at the **start** of the 5 ms task, and the
 conversion runs near its **end**. A value that is published in between must wait for the next round.
 
 ##### Hand-over 2: Com is asked first
@@ -117,7 +117,7 @@ rounds. It becomes new just before the send.
 
 ##### Hand-over 3: one call from Com to the controller
 
-`Com_SendSignal` only writes into the PDU buffer. In this package the send always starts in the main function of Com, a few lines
+`Com_SendSignal` only writes into the PDU buffer. Here the send starts in the main function of Com, a few lines
 later in the same task. From there it is one chain of calls:
 `PduR_ComTransmit`, `CanIf_Transmit`, `Can_Write`. The bytes are taken **during this call**. A later change of the
 Com buffer belongs to the next frame.
@@ -138,7 +138,7 @@ Read the places from the application to the bus. The first one with the old valu
 | First wrong place | Look at |
 |---|---|
 | Global message | Does the writer run? Is there a second writer? |
-| Copy `__C9_5` | Time of the send step against the start of the 5 ms task |
+| Copy of the 5 ms task | Time of the send step against the start of the 5 ms task |
 | Com PDU buffer | Is the PDU due? Then factor and offset |
 | Buffer right, nothing on the bus | PDU group in Com, PDU mode in CanIf, state of the controller |
 | Bus trace right, receiver wrong | Scaling on the other side |
@@ -159,7 +159,7 @@ The byte `F0` goes into the PDU buffer. The receiver calculates 240 × 0.5 − 4
 **The period.** The main function of Com comes every 5 ms, so the period has 100 ÷ 5 = 20 rounds. The conversion
 runs in one of them and is skipped in 19.
 
-**The longest wait.** The writer is the 10 ms task on core 2. The value changes just after the 5 ms task has made its copy for the
+**The longest wait.** The writer is a 10 ms task. The value changes just after the 5 ms task has made its copy for the
 round that sends.
 
 | Moment | What happens |

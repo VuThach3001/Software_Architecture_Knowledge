@@ -97,7 +97,7 @@ sequenceDiagram
 ##### Hand-over 1: the line gets a position
 
 In the schedule file the order is simply the order of the lines. ECUC values are containers, and their order is not a safe carrier. So
-the converter writes the position into the name of the entry. In this build the example has the number 264.
+the converter writes the position into the name of the entry. In our example we assume the number 40 (invented).
 
 ##### Hand-over 2: a function becomes a runnable
 
@@ -110,17 +110,17 @@ writes a component description for the old code. One process gives:
 | Symbol | The name of the C function |
 | Event | Names the runnable and the task |
 
-After this step old processes and real AUTOSAR runnables look the same. The description holds 1,078 component types and 4,191 runnables.
+After this step old processes and real AUTOSAR runnables look the same. One file describes all old components in this way.
 
 ##### Hand-over 3: the call
 
 The generated body is easy to read. For each process there are three lines: a start hook, the call, a return hook.
-The hooks belong to the tracing of the RTE ([trace instrumentation](../../05_Code-Generation/01_learning/05_trace_instrumentation.md)). `NeoTask_C2_Q1_10ms`
-has 824 processes and 57 RTE events. The example is one of the processes.
+The hooks belong to the tracing of the RTE ([trace instrumentation](../../05_Code-Generation/01_learning/05_trace_instrumentation.md)). A task body
+can hold old processes and RTE events side by side. The example is one of the processes.
 
 ##### Hand-over 4: from code to time
 
-Nothing in the task body says "10 ms". The time comes from the schedule table `NeoTable_Drv`. It repeats every 10 ms and has 12 expiry points
+Nothing in the task body says "10 ms". The time comes from the schedule table `NeoTable_Drv`. It repeats and has several expiry points
 (SWS OS 7.3). One of them activates this task. The task then runs all processes in order, once.
 
 So two questions stay separate: **is the process in the body?** and **is the task activated?**
@@ -151,7 +151,7 @@ You want to move the example from the 10 ms task to the 20 ms task of core 0. Th
 | Stage | Before | After |
 |---|---|---|
 | Schedule file | Line in the list of `NeoTask_C2_Q1_10ms` | Line in the list of `NeoTask_C0_Q1_20ms` |
-| ECUC values | Position 264 of the old list | A new position in the other list |
+| ECUC values | Position 40 of the old list | A new position in the other list |
 | Component description | Event names the 10 ms task | Event names the 20 ms task |
 | Task bodies | Call in the 10 ms body | Call in the 20 ms body |
 | C function | – | **Not changed**. Its name still ends with `10ms` |
@@ -166,7 +166,7 @@ Core 2 wins 0.2 %, and core 0 pays 0.1 %.
 
 **What else changes**
 
-- The message copy: suffix `__C8_2` becomes `__C5_0`, because priority and core are different now. The generator does this alone.
+- The message copy: its suffix names the priority and the core of the task, so it changes. The generator does this alone.
 - The order: other processes of the old task that ran after it and used its result now see an older value.
 - The time step: a filter in the function that counts calls becomes slower by a factor of 2. A filter of 50 calls takes 50 × 10 = 500 ms before
   and 50 × 20 = 1,000 ms after. The schedule does not warn about this.

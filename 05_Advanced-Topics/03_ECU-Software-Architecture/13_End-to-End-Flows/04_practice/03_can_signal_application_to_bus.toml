@@ -51,12 +51,12 @@ prompt = "What sets the rhythm of a periodic frame?"
 back = "The period in the configuration of Com. The application only leaves a value."
 
 [[item]]
-id = "ecu-end-to-end-flows-q-0020"
+id = "ecu-end-to-end-flows-q-0079"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does the suffix `__C9_5` of a message copy mean?"
-back = "It is the copy for a task with priority 9 on core 5. The 5 ms task with the CAN send conversions uses it."
+prompt = "What does the suffix of a message copy tell you?"
+back = "The priority and the core of the task that owns the copy."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0021"

@@ -2,10 +2,10 @@
 id: ecu-end-to-end-flows-n-10-diagnostic-request-to-response
 title: Diagnostic request to response
 kind: flow
-packages: [NeoCanStack, NeoComPtc, NeoComServices, NeoComDia, NeoDiaApl, NeoDiaBas, configuration_output, generated_intermediates]
+packages: [NeoCanStack, NeoComPtc, NeoComServices, NeoComDia, NeoDiaApl, NeoDiaBas, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.3.4.2.1, 7.3.4.2.2, 7.3.4.2.3, 7.5.2.6" }
+    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.3.4.2.1, 7.3.4.2.2, 7.3.4.2.3, 7.3.4.6, 7.5.1.8, 7.5.2.6, 10.2.5.7.6" }
     - { release: R19-11, document: SWS_CANTransportLayer, section: "7.3.1" }
   code:
     - { package: configuration_output, path: "_neoout/CanIf_PBcfg.c" }
@@ -16,8 +16,6 @@ sources:
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.c" }
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoEcuDiagAppl_DID" }
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoSignals_Std" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C5_Q1_5ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_2ms.c" }
 status: draft
 ---
 
@@ -26,10 +24,10 @@ status: draft
 ## Topic: Diagnostic request to response
 
 ### Cue Column
-- Three cores work on one request. Which part runs on which core?
+- Which part of the work runs in the interrupt, and which part waits for a cyclic task?
 - Which module sees frames, and which one sees complete messages?
 - How does a two-byte identifier find the right variable?
-- What does the tester see when the answer needs more than one round?
+- Why can one question to a long list cost three searches?
 
 ### Notes Section
 
@@ -53,7 +51,7 @@ flowchart LR
   class M,S,R svc
   class V app
 ```
-*A question goes in, a number comes out. The variable sits at the turning point.*
+*A question goes in, a number comes out.*
 
 A tester asks for a value with a number, the data identifier (DID). The ECU must find the variable behind this number, convert
 it and send it back. The way in starts in the interrupt of [note 02](02_can_signal_bus_to_application.md), but it branches early.
@@ -67,10 +65,10 @@ CanTp joins frames to a message (SWS CANTransportLayer 7.3.1). Dcm understands t
 ```mermaid
 sequenceDiagram
   participant T as Tester
-  participant I as CAN interrupt, core 2
-  participant D as Dcm, 5 ms, core 5
+  participant I as CAN interrupt
+  participant D as Dcm main function
   participant A as DID application
-  participant C as CanTp, 2 ms, core 1
+  participant C as CanTp main function
   T->>I: single frame with the request
   I->>I: CanTp, PduR, bytes into the Dcm buffer
   I->>D: Dcm_TpRxIndication sets a flag
@@ -80,22 +78,22 @@ sequenceDiagram
   D->>C: PduR_DcmTransmit
   C->>T: single frame with the response
 ```
-*The request arrives in an interrupt. The work happens in a task. A third core sends the answer.*
+*The request arrives in an interrupt. The work happens in a cyclic task. Another cyclic function sends the answer.*
 
 ##### The step table
 
-| # | Module or file | Task or interrupt, core | The data here | What starts the next step |
+| # | Module or file | Task or interrupt | The data here | What starts the next step |
 |---|---|---|---|---|
-| 1 | CAN controller, `Can`, `CanIf` | CAN interrupt, core 2 | Eight bytes with a length byte in front | Entry in the callback table of CanIf |
+| 1 | CAN controller, `Can`, `CanIf` | CAN interrupt | Eight bytes with a length byte in front | Entry in the callback table of CanIf |
 | 2 | `CanTp`, receive | Same | Payload without the length byte | Message is complete |
 | 3 | PduR | Same | Pointer and length | Row for Dcm |
 | 4 | `Dcm_StartOfReception`, `Dcm_CopyRxData`, `Dcm_TpRxIndication` | Same | Request in the Dcm buffer, and a flag | Next run of the main function |
-| 5 | Dcm core, table in `Dcm_Lcfg_Dsd.c` | `NeoTask_C5_Q1_5ms`, core 5 | First byte: the service | Function pointer in the table |
+| 5 | Dcm core, table in `Dcm_Lcfg_Dsd.c` | Cyclic task of Dcm | First byte: the service | Function pointer in the table |
 | 6 | Service code `DcmDspUds_Rdbi.c` | Same | Next two bytes: the DID | Search in `Dcm_Lcfg_DspUds.c` |
 | 7 | Read function in `NeoDiaApl/NeoEcuDiagAppl_DID` | Same | DID, then the name of a signal | Row in a list |
 | 8 | `NeoDiaBas/NeoSignals_Std` | Same | Variable, then the scaled number | Return with "finished" |
-| 9 | Dcm core | Same | Response in the same buffer | `PduR_DcmTransmit` |
-| 10 | CanTp, send | `NeoTask_C1_Q1_2ms`, core 1 | Frames | `CanIf_Transmit` |
+| 9 | Dcm core | Same | Response in the transmit buffer | `PduR_DcmTransmit` |
+| 10 | CanTp, send | Cyclic task of CanTp | Frames | `CanIf_Transmit` |
 | 11 | `CanIf`, `Can` | Same | Frame in the controller | The bus is free |
 
 ##### Hand-over 1: CanIf chooses the way
@@ -106,23 +104,26 @@ after CanTp, because it routes complete messages here.
 ##### Hand-over 2: three calls into Dcm
 
 The interrupt gives the request to Dcm in three calls: "a message with this length begins", "here are bytes", "that was all" (SWS DiagnosticCommunicationManager
-7.3.4.2.1 to 7.3.4.2.3). The bytes are copied into the buffer of Dcm. The interrupt does not look at them. From here on, the next step waits for the 5 ms task.
+7.3.4.2.1 to 7.3.4.2.3). The interrupt only copies the bytes into the buffer of Dcm. The next step waits for the main function of Dcm.
 
 ##### Hand-over 3: from a number to a variable
 
 There are three searches, one after the other:
 
 1. **Service**: the first byte selects a row in the service table.
-2. **DID**: the service code looks for the identifier in the DID table. An entry may stand for one DID or for a range.
-3. **Signal**: the read function of the range has its own lists. They connect the DID with a signal of `NeoSignals_Std`. This module knows the address and the scaling of the
-   variable.
+2. **DID**: the service code looks for the identifier in the DID table. An entry stands for one DID or a range.
+3. **Signal**: the read function of the range has its own lists. They connect the DID with a signal of `NeoSignals_Std`, which knows the address and the scaling.
 
-The third list can be long. So the function searches only a limited number of entries in each call. If it is not finished, it returns "pending", and Dcm calls it again in the next
-round.
+The third list can be long. The usual solution is a search in **slices**: a fixed number of entries per call. If the function
+is not finished, it returns "pending", and Dcm calls it again in the next round (7.5.1.8).
+
+For a range of DIDs, the standard has three questions: is the DID available, how long is it, and what is the value (10.2.5.7.6)? A design can search
+three times, or search once and remember the position. Note 05, "Diagnostic application layer", in
+[diagnostic communication](../../11_Basic-Software/08_Diagnostic-Communication/README.md) explains both.
 
 ##### Hand-over 4: the answer
 
-Dcm puts the response into the same buffer that held the request and gives it to PduR. `CanTp_Transmit` only notes the request.
+Dcm writes the response into its transmit buffer and gives it to PduR. A project can use one buffer for request and response, or two. `CanTp_Transmit` only notes the request.
 The main function of CanTp sends the frame. A short answer fits into one frame. For a
 long one, CanTp waits for a flow control frame of the tester.
 
@@ -135,7 +136,7 @@ long one, CanTp waits for a flow control frame of the tester.
 | First "please wait", then the answer | Normal for a long search or a slow data source |
 | Answer with a wrong number | Signal list: is it the right signal? Then the scaling |
 | Right number, but old | The application variable itself: [note 01](01_sensor_to_actuator.md) |
-| Long answer stops in the middle | Flow control and the timing of CanTp |
+| Long answer stops in the middle | Flow control of CanTp |
 
 Which tester may ask for what is part of the access concept of a product. It is left out here.
 
@@ -156,30 +157,42 @@ $$860 \times 0.1 + 40 = 126 = \text{0x7E}$$
 | Response in the Dcm buffer | `62 A2 10 7E` |
 | Response frame | `04 62 A2 10 7E 00 00 00` |
 
-The first byte of each frame is the length. The answer to service `22` is `22` + `40` = `62`, both in hex. The tester calculates 126 − 40 = 86 °C. The fill bytes at the end are invented too.
+The first byte of each frame is the length. The answer to service `22` is `22` + `40` = `62`, both in hex. The tester calculates 126 − 40 = 86 °C.
 
-**The time.** We assume that `A210` has no function of its own. It stands at position 40 of the long list. The search takes 100 entries per call (invented),
-so one search needs one call. We also assume that the first time limit ends soon after call 4. The generic code searches four times: once to see if the DID is supported, twice for the length, once for the value.
+**The time.** In the **invented** training project of the diagnostic notes, the main function of Dcm runs every 10 ms. The first answer must come within P2 = 50 ms, with an
+adjustment of 10 ms. After a `78` the limit is P2\* = 5 s. The long list has 100 entries and is searched in slices of 25.
 
-| Call of the main function | Time after the request | Work |
-|---|---|---|
-| 1 | 0–5 ms | Service found, short list searched, "pending" |
-| 2, 3 | 5–15 ms | Two searches |
-| 4 | 15–20 ms | Dcm sends `7F 22 78` first, then the third search |
-| 5 | 20–25 ms | Fourth search |
-| 6 | 25–30 ms | Read the variable, hand over the response |
+Dcm counts its own calls: (50 − 10) ÷ 10 = **4 counts** (7.3.4.6). We assume that the first call does not count yet. So the time is over in call 5.
 
-CanTp needs up to 2 ms more, and the frame 0.222 ms. The answer is on the bus after 25.2 to 32.2 ms.
+`A210` has no function of its own. It stands at position 40 of the list, so in slice 2. One search needs two calls,
+and we assume that a new search starts in the next call.
 
-`7F 22 78` means "request received, response pending". The ECU sends it because its first time limit is nearly over. The tester
-waits for the real answer. So a trace with two answers to one question is correct.
+**Design A: each question searches again.** Three questions need 3 × 2 = **6 calls**:
 
-A DID with its own read function needs no list. One call can be enough, and the answer comes after 0.2 to 7.2 ms, without the `78`.
+| Call | Time after the request | P2 count | Work |
+|---|---|---|---|
+| 1 | 0–10 ms | 4 | Service found, first slice, "pending" |
+| 2 | 10–20 ms | 3 | Entry found: the DID is available |
+| 3, 4 | 20–40 ms | 2, 1 | Second search: the length |
+| 5 | 40–50 ms | 0 | Dcm sends `7F 22 78`, then the third search starts |
+| 6 | 50–60 ms | P2\* | Entry found, variable read, response handed over |
+
+**Design B: the position is remembered.** The first question needs two calls. The other two are answered in the same call.
+
+CanTp runs every 5 ms (invented), so it adds up to 5 ms. The frame takes 0.2 ms:
+
+| Way | Calls | Answer on the bus | `78` first? |
+|---|---|---|---|
+| Design A | 6 | 50.2 to 65.2 ms | yes |
+| Design B | 2 | 10.2 to 25.2 ms | no |
+| DID with its own read function | 1 | 0.2 to 15.2 ms | no |
+
+`7F 22 78` means "request received, response pending". The tester waits for the real answer.
 
 #### 4. Elsewhere
 
-In a pure AUTOSAR design each DID has a data element, and Dcm calls a runnable of a component through the RTE, for example `ReadData`. There is no central signal list. The
-price is more configuration for each DID. On Ethernet, DoIP takes the place of CanTp. Steps 5 to 9 stay the same.
+In a pure AUTOSAR design each DID has a data element, and Dcm calls a runnable of a component through the RTE. There is no central signal list. The
+price is more configuration for each DID. On Ethernet, DoIP takes the place of CanTp.
 
 **Related**
 - [04 · Fault to DTC to tester](04_fault_to_dtc_to_tester.md): the same service way with another data source

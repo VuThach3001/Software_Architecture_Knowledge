@@ -102,9 +102,9 @@ sequenceDiagram
 
 Steps 2 to 5 are one chain of function calls. `Can.c` reads the FIFO and calls `CanIf_RxIndication`. CanIf finds the
 PDU, checks the length (SWS CANInterface 7.21) and looks into a small table of upper layers. For normal data the
-entry is `PduR_CanIfRxIndication`. PduR has one row per PDU, and most rows lead to Com.
+entry is `PduR_CanIfRxIndication`. PduR has one row per PDU. For a normal PDU, the row leads to Com.
 
-At the end of the chain Com copies the bytes and sets a flag. Almost all receive PDUs are **deferred**: Com unpacks them
+At the end of the chain Com copies the bytes and sets a flag. In the usual case the PDU is **deferred**: Com unpacks it
 later (SWS COM 7.3.5.4). The other kind, *immediate*, would unpack the signals inside the interrupt.
 
 ##### Hand-over 2: the flag
@@ -115,8 +115,8 @@ signals of the PDU. The core changes here for the first time: the interrupt ran 
 ##### Hand-over 3: a second collection
 
 The application does not read Com's signal buffer. The vehicle layer `NeoComVeh` fetches the signals with
-`Com_ReceiveSignal`. Most CAN conversions run in the 10 ms task on core 2. A few run in the 5 ms task on
-core 5, directly after the main function of Com.
+`Com_ReceiveSignal`. The conversions for CAN run in cyclic tasks. A conversion in the
+task of the Com main function can follow directly after it. In another task it waits for the next run.
 
 Each PDU has its own generated conversion file. The factor and the offset stand there. Here the number gets its unit.
 
