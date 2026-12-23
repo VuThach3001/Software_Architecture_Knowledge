@@ -1,0 +1,69 @@
+note = "atlas-complex-drivers-n-04-neoesvlv"
+
+[[item]]
+id = "atlas-complex-drivers-q-0022"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which valve does `NeoESVlv` drive?"
+options = ["Every solenoid valve of the ECU", "The dosing valve in the exhaust", "The valve needle inside an injector", "A valve of the high-pressure fuel supply"]
+answer = 3
+explanation = "The name is general, but the driver serves a valve of the fuel supply. The dosing valve is in `NeoDosCpt`, the injectors are in `NeoInjVlv`."
+
+[[item]]
+id = "atlas-complex-drivers-q-0023"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The valve reacts more slowly after some years, and the driver corrects this. Which folder group does it?"
+options = ["`NeoESVAdpn_*`", "`NeoESVPs_*`", "`NeoESVSys_*`", "`NeoEpmCaS_*`"]
+answer = 0
+explanation = "The adaptation group learns the switching times of the valve."
+
+[[item]]
+id = "atlas-complex-drivers-q-0024"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where does the shape of the valve current come from?"
+options = ["From a PWM channel of the standard driver", "From the program of the external sequencer chip", "From the interrupt that ends the pulse", "From the angle clock of the crank driver"]
+answer = 1
+explanation = "The timer gives the moment. The sequencer chip gives the current phases with the values that the driver sent."
+
+[[item]]
+id = "atlas-complex-drivers-q-0025"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why does `NeoESVlv` use two hardware parts for one pulse? Name them, their jobs and the way to each of them."
+model_answer = "The timer module gives the exact moment of the start and the end. The driver reaches it through `NeoCDShdG` and `neo_Gtm`. The external sequencer chip makes the shape of the current. The driver reaches it through a service in `NeoIoSrv` and the module for this valve in `NeoIoExtDev`."
+rubric = [
+  "The timer gives the moments of the pulse",
+  "The way to the timer goes through `NeoCDShdG` and `neo_Gtm`",
+  "The sequencer chip gives the shape of the current",
+  "The way to the chip goes through `NeoIoSrv` and `NeoIoExtDev`",
+]
+
+[[item]]
+id = "atlas-complex-drivers-q-0026"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Adaptation of a valve driver"
+back = "The driver measures the real switching time and remembers the difference to the expected one."
+
+[[item]]
+id = "atlas-complex-drivers-q-0027"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who gives `NeoESVlv` its set point?"
+back = "The rail pressure control of the application."
+
+[[item]]
+id = "atlas-complex-drivers-q-0028"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three groups in `NeoESVlv`"
+back = "`NeoESVSys_*` calculates, `NeoESVAdpn_*` learns, `NeoESVPs_*` switches and talks to the chip."
