@@ -112,7 +112,7 @@ int next_ok(int x)
 ```
 
 1. Signed overflow is undefined, so the compiler may treat `x + 1 < x` as always false.
-2. At `-O2` GCC and Clang typically drop the `if`; at `-O0` the test may appear to work.
+2. Compilers use that: GCC 13 drops the `if` even at `-O0`, and `next_bad(INT_MAX)` returns −2,147,483,648.
 3. `next_ok` asks *before* the addition. No undefined step is ever reached.
 4. Catch it earlier: `-fsanitize=undefined` reports the overflow in a PC test, and a MISRA checker or static analyser
    can flag it without running the code.

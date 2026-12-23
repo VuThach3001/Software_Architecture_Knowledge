@@ -1,0 +1,71 @@
+note = "c-n-13-vla-flexible-arrays-and-complex"
+
+[[item]]
+id = "c-q-1301"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`int n = 4; int v[n]; n = 10;` What is true after the last statement?"
+options = ["`v` has 10 elements, the new ones are zero", "`v` has 10 elements with random values", "`v` still has 4 elements", "The assignment to `n` is an error"]
+answer = 2
+explanation = "The length is evaluated once, when the declaration is reached. A VLA never changes its size."
+source = { ref = "ISO C11 (draft N1570)", section = "6.7.6.2" }
+
+[[item]]
+id = "c-q-1302"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`a` and `b` point to structures with a flexible array member. What does `*b = *a;` copy?"
+options = ["Only the pointer", "Only the fixed members", "Everything, data included", "Nothing, it is an error"]
+answer = 1
+explanation = "The assignment does not know the length of the flexible part and ignores it. Use memcpy with the full size."
+source = { ref = "ISO C11 (draft N1570)", section = "6.7.2.1" }
+
+[[item]]
+id = "c-q-1303"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "`typedef struct { uint32_t time; uint8_t length; uint8_t data[]; } Entry;` on a target where `uint32_t` is aligned to 4. How many bytes does `offsetof(Entry, data) + 6` give?"
+answer = 11
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "data follows length directly at offset 5, and 5 + 6 = 11. sizeof(Entry) is 8 because of padding, so sizeof(Entry) + 6 would be 14."
+
+[[item]]
+id = "c-q-1304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A driver copies a received message into `uint8_t tmp[len];`, with `len` from the message. What are the risks, and how would you write it?"
+model_answer = """
+The sender controls the length and so the stack use. A large value overflows the stack, and there is no error value to test. A length of zero
+is undefined behaviour. The stack use of the function is no longer a fixed number, so an analysis cannot give a limit. MISRA C:2012 forbids variable-length
+arrays. Use an array with the maximum message size, compare len with this size first, and reject the message if it is too long.
+"""
+rubric = ["Length comes from outside", "Stack overflow without an error value", "Zero length is undefined", "Stack analysis not possible", "Fixed maximum size plus a check"]
+
+[[item]]
+id = "c-q-1305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which macros tell that a C11 compiler has no VLAs or no complex numbers?"
+back = "`__STDC_NO_VLA__` and `__STDC_NO_COMPLEX__`."
+
+[[item]]
+id = "c-q-1306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Rules for a flexible array member"
+back = "Written `type name[];`, last member, not the only named member. It adds nothing to sizeof; the memory behind it must be allocated."
+
+[[item]]
+id = "c-q-1307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Magnitude and phase of a `double complex z`"
+back = "`cabs(z)` and `carg(z)` from <complex.h>; the phase is in radians."

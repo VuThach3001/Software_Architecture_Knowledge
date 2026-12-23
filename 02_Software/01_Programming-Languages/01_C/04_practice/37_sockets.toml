@@ -1,0 +1,70 @@
+note = "c-n-37-sockets"
+
+[[item]]
+id = "c-q-3701"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A client sends two messages of 100 bytes over TCP with two calls of `send`. What can the server's first `recv` with a 500-byte buffer return?"
+options = ["Always exactly 100", "Always exactly 200", "Either 100 or 200, nothing else", "Any number from 1 to 200"]
+answer = 3
+explanation = "TCP is a byte stream without message borders. The receiver must find the borders itself, for example with a length field. (0 or -1 mean end or error.)"
+
+[[item]]
+id = "c-q-3702"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`recv` on a TCP socket returns 0. What does it mean?"
+options = ["No data has arrived yet", "The peer has finished sending", "The buffer was too small", "The connection had an error"]
+answer = 1
+explanation = "0 is the end of the stream. Without data a blocking recv waits; an error gives -1."
+
+[[item]]
+id = "c-q-3703"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A little-endian program sets `sin_port = 80` and forgets `htons`. Which port number is really used?"
+answer = 20480
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "80 = 0x0050 is stored as 50 00. The network reads 0x5000 = 20480."
+
+[[item]]
+id = "c-q-3704"
+type = "written"
+status = "draft"
+part = 1
+prompt = "List the calls of a simple TCP server in order and explain why it has two kinds of socket."
+model_answer = """
+socket creates the descriptor, bind connects it with a local address and port, listen makes it a listening socket.
+accept waits for a client and returns a new descriptor for this one connection. recv and send work on the new
+descriptor, and close ends it. The listening socket carries no data; it stays open so that the server can accept the
+next client while conversations have their own descriptors.
+"""
+rubric = ["socket, bind, listen, accept in this order", "accept returns a new descriptor", "recv and send use the new descriptor", "The listening socket stays open for more clients"]
+
+[[item]]
+id = "c-q-3705"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `send` called in a loop?"
+back = "It may take over only part of the data. Repeat with the rest until everything is sent or -1 is returned."
+
+[[item]]
+id = "c-q-3706"
+type = "card"
+status = "draft"
+part = 1
+prompt = "When is UDP better than TCP? One example."
+back = "When a new value replaces the old one, for example a cyclic measurement: TCP would repeat old data and delay the new."
+
+[[item]]
+id = "c-q-3707"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `SO_REUSEADDR` solve?"
+back = "After a restart, bind would fail with \"address already in use\" while old connections are in TIME_WAIT. Set it before bind."

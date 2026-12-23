@@ -1,0 +1,71 @@
+note = "c-n-34-signals"
+
+[[item]]
+id = "c-q-3401"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which function may be called in a signal handler?"
+options = ["`printf`", "`malloc`", "`exit`", "`write`"]
+answer = 3
+explanation = "write is in the POSIX list of async-signal-safe functions. The others use internal data that the signal may have interrupted half-changed."
+source = { ref = "POSIX.1-2017", section = "2.4.3" }
+
+[[item]]
+id = "c-q-3402"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which pair of signals can no program catch, block or ignore?"
+options = ["`SIGINT` and `SIGTERM`", "`SIGKILL` and `SIGSTOP`", "`SIGABRT` and `SIGKILL`", "`SIGSEGV` and `SIGSTOP`"]
+answer = 1
+explanation = "Only SIGKILL and SIGSTOP. SIGABRT can be caught, but abort() still ends the program when the handler returns."
+
+[[item]]
+id = "c-q-3403"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`SIGUSR1` is blocked. Another process sends it four times, then the program unblocks it. How many times does the handler run on a typical system?"
+answer = 1
+answer_unit = "times"
+abs_tolerance = 0
+explanation = "Standard signals are not counted: several pending signals of the same kind become one."
+
+[[item]]
+id = "c-q-3404"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Explain why `while (!stop) pause();` can sleep for ever although the signal has arrived, and how to repair it."
+model_answer = """
+The signal can arrive after the test of stop and before pause. The handler sets the flag, but the program has already
+decided to sleep, and no second signal comes. Block the signal with sigprocmask before the test and wait with
+sigsuspend and the old mask. sigsuspend unblocks and waits in one step, so a signal that is pending ends the wait at
+once.
+"""
+rubric = ["Signal between test and pause", "Flag is set but not tested again", "Block the signal before the test", "sigsuspend unblocks and waits in one step"]
+
+[[item]]
+id = "c-q-3405"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `volatile sig_atomic_t` guarantee, and what not?"
+back = "A plain read or write in one piece, repeated each time in the source. Not flag++, and not communication between threads."
+
+[[item]]
+id = "c-q-3406"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `SA_RESTART` do?"
+back = "Many system calls that the signal interrupted start again. Without it they fail with errno = EINTR."
+
+[[item]]
+id = "c-q-3407"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does a `SIGCHLD` handler call `waitpid` in a loop?"
+back = "Several ended children may cause only one signal. The loop with WNOHANG collects all of them."
