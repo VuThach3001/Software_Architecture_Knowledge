@@ -62,6 +62,9 @@ trait Future {
 - `Poll::Pending`: not yet. Whoever returns this must have made sure that the waker from `cx` will be called. Forgetting it means that the task sleeps for ever.
 - `Pin`: from the first `poll` on the future must not be moved, because it can contain references to itself. In application code the macro `pin!` or the executor deals with it.
 
+![Six steps of the task flash: first poll, waker stored and Pending, sleep, timer interrupt calls wake, second poll, Ready](assets/11_embedded_async-poll-and-wake.svg)
+*The future keeps its place at the `.await`. The second poll goes on there, not at the beginning.*
+
 **The executor** is not in the language. It keeps the tasks, polls those that were woken, and lets the core sleep otherwise. On the PC this is for example Tokio, on the chip Embassy.
 
 **Cooperative.** A task gives control back only at an `.await` that really waits. A calculation of 5 ms or a loop that waits for a flag blocks all other tasks of the same executor. The reaction time of a task is therefore the longest piece of code between two `.await`s of *all* the others.

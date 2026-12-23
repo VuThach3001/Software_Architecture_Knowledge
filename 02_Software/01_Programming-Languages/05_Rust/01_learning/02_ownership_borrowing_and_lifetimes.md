@@ -54,6 +54,9 @@ reverse order of their declaration. Your own clean-up goes into `impl Drop`.
 
 A move copies the few bytes of the value itself, never the heap data behind it. Passing to a function and returning are moves too. A real second copy is always visible: `a.clone()`.
 
+![Code and memory side by side: a vector moves from first to second, is borrowed by view, grows after the borrow has ended, and is freed at the end of the scope](assets/02_ownership_borrowing_and_lifetimes-move-and-borrow.svg)
+*A move changes the owner; the numbers on the heap stay where they are. A push during the borrow would be error E0502.*
+
 **Borrowing** gives access without giving away the value:
 
 ```rust

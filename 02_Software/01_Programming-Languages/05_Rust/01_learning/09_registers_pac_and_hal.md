@@ -95,6 +95,9 @@ impl Pin<Output> {
 
 `set_high` on an input is no run-time error, it does not compile (E0599). The state exists only in the types and costs nothing. It fits a configuration that is fixed after the start. If the mode changes while running, use an `enum`.
 
+![A pin of type Input has no set_high; into_output uses it up, sets the mode bits to 01 and returns a pin of type Output, whose set_high sets the output bit](assets/09_registers_pac_and_hal-pin-states.svg)
+*Type and register change together. The old pin is used up, so nobody can go on with the old state.*
+
 **`embedded-hal`** defines only traits: `digital::OutputPin`, `spi::SpiDevice`, `i2c::I2c`, `pwm::SetDutyCycle`, `delay::DelayNs`. Each has its own error type, because an SPI pin expander can fail where a register cannot. For `async` there is `embedded-hal-async` with the same structure, for serial data `embedded-io`. So one driver works on every chip whose HAL
 implements the traits, and on the PC with a fake.
 

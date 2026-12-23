@@ -60,6 +60,9 @@ fn hottest<S: Sensor>(sensors: &mut [S]) -> Option<i32> {
 
 *Start with static dispatch. Take `dyn` for mixed lists, for plug-ins, or when many copies cost too much flash.*
 
+![Left: the generic function becomes two machine-code copies, one for Coolant and one for Battery. Right: a dyn reference with a data pointer and a table pointer leads to Battery::read](assets/05_traits_and_generics-static-and-dynamic.svg)
+*Left the compiler decides which function is called, right the table decides while the program runs.*
+
 Not every trait works with `dyn`. A method that returns `Self` or has its own type parameters, or a constant in the trait, prevents it (error E0038).
 
 **Associated type or type parameter?**

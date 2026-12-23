@@ -66,6 +66,9 @@ fn mean_of_valid(raw: &[u8]) -> Option<u32> {
 
 Adapters such as `filter`, `map`, `zip`, `enumerate`, `take` and `windows` (on a slice) are *lazy*: they only describe the work. A consumer such as `sum`, `max`, `any`, `fold`, `collect` or a `for` loop does it. A chain without a consumer does nothing, and the compiler warns.
 
+![The numbers 18, 25, 21 and 30 go one after the other through filter, map and take: 18 is dropped, 250 and 210 arrive, 30 is never read](assets/06_collections_iterators_and_closures-pull.svg)
+*The consumer at the end pulls. Each element goes through the whole chain before the next one is read.*
+
 `collect()` can build many things; the wanted type decides. A useful case: a list of `Result`s becomes *one* `Result`, which stops at the first error:
 
 ```rust

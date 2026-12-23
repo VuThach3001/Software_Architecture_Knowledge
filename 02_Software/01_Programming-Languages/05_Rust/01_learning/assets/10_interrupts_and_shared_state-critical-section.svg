@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A critical section keeps two numbers together</title>
+<desc id="d">The main loop copies count and sum with interrupts off. A timer interrupt in between has to wait and changes both numbers after the section.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:0}
+.v7{opacity:0}
+.v8{opacity:1}
+.v9{opacity:1}
+.v10{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 16.07%{opacity:1} 16.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 15.6s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 15.6s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 15.6s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 15.6s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 82.73%{opacity:0} 83.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 15.6s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 15.6s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 15.6s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 82.73%{opacity:1} 83.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 15.6s linear infinite}
+@keyframes kv8{0.00%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v8{animation:kv8 15.6s linear infinite}
+@keyframes kv9{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v9{animation:kv9 15.6s linear infinite}
+@keyframes kv10{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v10{animation:kv10 15.6s linear infinite}
+}
+</style>
+<rect width="960" height="530" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A critical section keeps two numbers together</text>
+<rect x="262" y="70" width="396" height="34" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="460" y="91.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">interrupts off</text>
+<text x="28" y="140" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">main loop</text>
+<text x="28" y="210" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">handler</text>
+<rect x="130" y="116" width="126" height="40" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="193" y="140.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">works</text>
+<g class="s v0"><rect x="128" y="114" width="130" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="262" y="116" width="126" height="40" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="325" y="140.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">copy count</text>
+<g class="s v1"><rect x="260" y="114" width="130" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="394" y="116" width="126" height="40" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="457" y="140.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">goes on</text>
+<g class="s v2"><rect x="392" y="114" width="130" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="526" y="116" width="126" height="40" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="589" y="140.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">copy sum</text>
+<g class="s v3"><rect x="524" y="114" width="130" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="790" y="116" width="126" height="40" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="853" y="140.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">print</text>
+<g class="s v4"><rect x="788" y="114" width="130" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="394" y="186" width="258" height="40" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="523" y="210.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">waits</text></g>
+<g class="s v2"><rect x="392" y="184" width="262" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><rect x="658" y="186" width="126" height="40" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="721" y="210.64" font-size="14.5" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">count, sum</text></g>
+<g class="s v7"><rect x="656" y="184" width="130" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M424,256 L424,230" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/><path d="M424,230 L429.5,240.0 L418.5,240.0 Z" fill="#c62828"/></g>
+<g class="s v5"><text x="436" y="250" font-size="14" fill="#c62828" font-weight="700" xml:space="preserve">timer</text></g>
+<g class="s v8"><rect x="230" y="296" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="270" y="323.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="310" y="296" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="350" y="323.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text></g>
+<g class="s v6"><rect x="230" y="296" width="80" height="44" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="270" y="323.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text><rect x="310" y="296" width="80" height="44" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="350" y="323.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">6</text></g>
+<g class="s v7"><rect x="228" y="294" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="308" y="294" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="120" y="324" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">shared</text>
+<text x="270" y="358" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">count</text>
+<text x="350" y="358" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">sum</text>
+<g class="s v0"><rect x="620" y="296" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="700" y="296" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v9"><rect x="620" y="296" width="80" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="660" y="323.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="700" y="296" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v1"><rect x="618" y="294" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v10"><rect x="620" y="296" width="80" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="660" y="323.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="700" y="296" width="80" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="740" y="323.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text></g>
+<g class="s v3"><rect x="698" y="294" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="618" y="294" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="698" y="294" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="480" y="324" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">copy of main</text>
+<text x="660" y="358" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">count</text>
+<text x="740" y="358" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">sum</text>
+<rect x="24" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="415" r="11" fill="#152f43"/><text x="44" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="420" font-size="14" fill="#152f43" xml:space="preserve">Two numbers belong together: sum</text><text x="62" y="438" font-size="14" fill="#152f43" xml:space="preserve">= 1 + 2 = 3 after two ticks.</text>
+<rect x="332" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="415" r="11" fill="#152f43"/><text x="352" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="420" font-size="14" fill="#152f43" xml:space="preserve">The section begins: interrupts off.</text><text x="370" y="438" font-size="14" fill="#152f43" xml:space="preserve">Main copies count.</text>
+<rect x="640" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="415" r="11" fill="#152f43"/><text x="660" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="420" font-size="14" fill="#152f43" xml:space="preserve">The timer fires in the middle. The</text><text x="678" y="438" font-size="14" fill="#152f43" xml:space="preserve">handler must wait.</text>
+<rect x="24" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="479" r="11" fill="#152f43"/><text x="44" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="484" font-size="14" fill="#152f43" xml:space="preserve">Main copies sum: 2 and 3 fit</text><text x="62" y="502" font-size="14" fill="#152f43" xml:space="preserve">together.</text>
+<rect x="332" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v7"><rect x="332" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="479" r="11" fill="#152f43"/><text x="352" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="484" font-size="14" fill="#152f43" xml:space="preserve">Interrupts on: the handler runs now</text><text x="370" y="502" font-size="14" fill="#152f43" xml:space="preserve">and changes both.</text>
+<rect x="640" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="640" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="479" r="11" fill="#152f43"/><text x="660" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">6</text><text x="678" y="484" font-size="14" fill="#152f43" xml:space="preserve">Main prints its copy, outside the</text><text x="678" y="502" font-size="14" fill="#152f43" xml:space="preserve">section.</text>
+</svg>

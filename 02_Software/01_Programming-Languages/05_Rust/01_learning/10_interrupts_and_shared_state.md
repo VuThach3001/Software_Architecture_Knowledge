@@ -92,6 +92,9 @@ critical_section::with(|token| {
 *(This form needs the crate and was not compiled; the example builds the same parts itself.)* The *token* proves that interrupts are off. Without it `borrow` cannot be called, so nobody forgets the lock. The `Mutex` gives only `&T`, because sections may nest; the `RefCell` inside makes
 sure that there is only one `&mut`.
 
+![Timeline of main loop and interrupt handler: the timer fires while main copies count and sum with interrupts off, the handler waits and runs after the section](assets/10_interrupts_and_shared_state-critical-section.svg)
+*Without the section the handler could run between the two copies, and main would have the count 2 with the sum 6.*
+
 **Rules for a section:** keep it short, copy the data out and work on it afterwards, never wait inside. Its length adds to the reaction time of *every* interrupt.
 
 **Two cores.** Switching off interrupts stops only the own core. Another core goes on. Then you need a spinlock on an atomic, or a hardware semaphore, in addition. `unsafe impl Sync` with the reason "single core" becomes wrong the day the program moves to a chip with two.

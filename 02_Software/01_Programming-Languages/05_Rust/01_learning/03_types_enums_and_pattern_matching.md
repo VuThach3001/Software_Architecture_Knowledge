@@ -94,6 +94,9 @@ fn text(state: &State) -> String {
 
 The first arm that fits is taken. If a variant is missing, the program does not compile (E0004). So when a new state is added, the compiler lists all places that must think about it. An arm `_ =>` gives this help away; use it only for real "everything else".
 
+![Four values run through the same match: speed 0, speed 7000, speed 1200 and a fault each stop at a different arm](assets/03_types_enums_and_pattern_matching-match.svg)
+*From top to bottom, and the first arm that fits wins. So the special cases stand above the general one.*
+
 **Short forms**
 
 - `if let Some(x) = value { … }`: only one case matters.

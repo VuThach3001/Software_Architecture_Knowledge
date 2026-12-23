@@ -54,6 +54,9 @@ flowchart LR
 A package has at most one library crate and any number of programs. Everything in a module is private until `pub` opens it; `pub(crate)` opens it only inside
 the crate. There are no headers: `mod name;` tells the compiler to read the file, `use` only shortens a path.
 
+![Five steps of cargo run: Cargo reads the manifest, rustc compiles the library crate and then the program crate, the linker joins them; after a change in main.rs only the program crate is compiled again](assets/01_toolchain_cargo_and_crates-build.svg)
+*One call of rustc per crate. What did not change is not compiled again.*
+
 **Daily commands**
 
 | Command | Job |

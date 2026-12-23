@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">An iterator chain pulls one element at a time</title>
+<desc id="d">Four numbers, filter, map and take. Each element goes through the whole chain before the next is read; the last one is never read.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+.v7{opacity:1}
+.v8{opacity:1}
+.v9{opacity:1}
+.v10{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v8{animation:kv8 13s linear infinite}
+@keyframes kv9{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v9{animation:kv9 13s linear infinite}
+@keyframes kv10{0.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v10{animation:kv10 13s linear infinite}
+}
+</style>
+<rect width="960" height="510" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">An iterator chain pulls one element at a time</text>
+<rect x="28" y="66" width="520" height="161.2" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="102.2" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="125.4" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="148.6" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="171.8" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="125.4" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="195" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="148.6" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="148.6" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="171.8" width="510" height="21.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="94.24" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">let v = [18, 25, 21, 30];</text>
+<text x="42" y="117.44" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">let out: Vec&lt;u32&gt; = v.iter()</text>
+<text x="42" y="140.64" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    .filter(|x| **x &gt; 20)</text>
+<text x="42" y="163.84" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    .map(|x| x * 10)</text>
+<text x="42" y="187.04" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    .take(2)</text>
+<text x="42" y="210.24" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    .collect();</text>
+<rect x="28" y="262" width="50" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="53" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">18</text>
+<g class="s v5"><rect x="28" y="262" width="50" height="44" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="53" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">18</text></g>
+<g class="s v1"><rect x="26" y="260" width="54" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="78" y="262" width="50" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="103" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">25</text>
+<g class="s v6"><rect x="78" y="262" width="50" height="44" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="103" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">25</text></g>
+<g class="s v2"><rect x="76" y="260" width="54" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="128" y="262" width="50" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="153" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">21</text>
+<g class="s v7"><rect x="128" y="262" width="50" height="44" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="153" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">21</text></g>
+<g class="s v3"><rect x="126" y="260" width="54" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="178" y="262" width="50" height="44" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="203" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">30</text>
+<text x="28" y="328" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">v</text>
+<g class="s v4"><text x="178" y="328" font-size="13.5" fill="#c62828" font-weight="700" xml:space="preserve">never read</text></g>
+<rect x="290" y="254" width="104" height="60" rx="10" fill="#fff3b0" stroke="#8aa3b5" stroke-width="1.5"/><text x="342" y="279.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">filter</text><text x="342" y="298.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">&gt; 20</text>
+<g class="s v8"><rect x="288" y="252" width="108" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="440" y="254" width="104" height="60" rx="10" fill="#fff3b0" stroke="#8aa3b5" stroke-width="1.5"/><text x="492" y="279.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">map</text><text x="492" y="298.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">* 10</text>
+<g class="s v9"><rect x="438" y="252" width="108" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="590" y="254" width="104" height="60" rx="10" fill="#fff3b0" stroke="#8aa3b5" stroke-width="1.5"/><text x="642" y="279.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">take</text><text x="642" y="298.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text>
+<g class="s v9"><rect x="588" y="252" width="108" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="590" y="254" width="104" height="60" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="642" y="279.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">take</text><text x="642" y="298.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">full</text></g>
+<g class="s v4"><rect x="588" y="252" width="108" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<path d="M232,284 L286,284" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M286,284 L276.0,289.5 L276.0,278.5 Z" fill="#375165"/>
+<path d="M396,284 L436,284" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M436,284 L426.0,289.5 L426.0,278.5 Z" fill="#375165"/>
+<path d="M546,284 L586,284" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M586,284 L576.0,289.5 L576.0,278.5 Z" fill="#375165"/>
+<path d="M696,284 L746,284" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M746,284 L736.0,289.5 L736.0,278.5 Z" fill="#375165"/>
+<g class="s v1"><text x="259" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">18</text></g>
+<g class="s v1"><path d="M405,273 L427,295 M427,273 L405,295" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v2"><text x="259" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">25</text></g>
+<g class="s v2"><text x="416" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">25</text></g>
+<g class="s v2"><text x="566" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">250</text></g>
+<g class="s v2"><text x="720" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">250</text></g>
+<g class="s v3"><text x="259" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">21</text></g>
+<g class="s v3"><text x="416" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">21</text></g>
+<g class="s v3"><text x="566" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">210</text></g>
+<g class="s v3"><text x="720" y="272" font-size="15" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">210</text></g>
+<g class="s v10"><rect x="752" y="262" width="70" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="822" y="262" width="70" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v2"><rect x="752" y="262" width="70" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="787" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">250</text><rect x="822" y="262" width="70" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v2"><rect x="750" y="260" width="74" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="752" y="262" width="70" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="787" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">250</text><rect x="822" y="262" width="70" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="857" y="289.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">210</text></g>
+<g class="s v3"><rect x="820" y="260" width="74" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="752" y="328" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">out</text>
+<rect x="24" y="374" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="374" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="395" r="11" fill="#152f43"/><text x="44" y="400" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="400" font-size="14" fill="#152f43" xml:space="preserve">The chain is only described. No</text><text x="62" y="418" font-size="14" fill="#152f43" xml:space="preserve">element is read yet.</text>
+<rect x="332" y="374" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="374" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="395" r="11" fill="#152f43"/><text x="352" y="400" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="400" font-size="14" fill="#152f43" xml:space="preserve">collect asks for a value: 18 is read,</text><text x="370" y="418" font-size="14" fill="#152f43" xml:space="preserve">filter drops it.</text>
+<rect x="640" y="374" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="374" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="395" r="11" fill="#152f43"/><text x="660" y="400" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="400" font-size="14" fill="#152f43" xml:space="preserve">Next: 25 passes filter, map makes</text><text x="678" y="418" font-size="14" fill="#152f43" xml:space="preserve">250.</text>
+<rect x="24" y="438" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="438" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="459" r="11" fill="#152f43"/><text x="44" y="464" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="464" font-size="14" fill="#152f43" xml:space="preserve">21 passes too: 210. Now take has its</text><text x="62" y="482" font-size="14" fill="#152f43" xml:space="preserve">two.</text>
+<rect x="332" y="438" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="438" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="459" r="11" fill="#152f43"/><text x="352" y="464" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="464" font-size="14" fill="#152f43" xml:space="preserve">take(2) is full: 30 is never read.</text>
+</svg>

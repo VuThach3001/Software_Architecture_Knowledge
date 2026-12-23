@@ -68,6 +68,9 @@ impl From<std::num::ParseIntError> for LimitError {
 }
 ```
 
+![The function parse_line with a good and a bad line: Ok(85) goes on to the last line, a ParseIntError is converted and leaves the function at the question mark](assets/04_errors_option_result_and_panic-question-mark.svg)
+*The good way runs down through the function, the bad way leaves it at the first question mark that sees an error.*
+
 `?` works for `Option` too, but the two do not mix: `ok_or(…)` makes a `Result` of an `Option`, `.ok()` goes the other way.
 
 **Your own error type**

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A safe wrapper around a C function</title>
+<desc id="d">A slice is split into pointer and length for C. C reads exactly the bytes of the slice. With a wrong length C would read behind it.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+}
+</style>
+<rect width="960" height="520" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A safe wrapper around a C function</text>
+<rect x="28" y="66" width="480" height="132.8" rx="10" fill="#1d2b36"/><text x="42" y="86" font-size="12.5" fill="#9fb6c6" xml:space="preserve">Rust, safe to call</text>
+<g class="s v0"><rect x="33" y="97" width="470" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="143.4" width="470" height="21.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="143.4" width="470" height="21.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="112.24" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">fn checksum(data: &amp;[u8]) -&gt; u8 {</text>
+<text x="42" y="135.44" font-size="14.5" fill="#9fd3a8" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    // SAFETY: both from one slice</text>
+<text x="42" y="158.64" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    unsafe { sum8(data.as_ptr(), data.len()) }</text>
+<text x="42" y="181.84" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<rect x="28" y="216" width="480" height="63.2" rx="10" fill="#1d2b36"/><text x="42" y="236" font-size="12.5" fill="#9fb6c6" xml:space="preserve">Rust, unsafe call by hand</text>
+<g class="s v3"><rect x="33" y="247" width="470" height="21.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="262.24" font-size="14.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">unsafe { sum8(data.as_ptr(), 4) }</text>
+<g class="s v4"><text x="560" y="82" font-size="14.5" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">data: &amp;[u8]</text></g>
+<g class="s v4"><rect x="560" y="92" width="90" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="605" y="119.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">pointer</text><rect x="650" y="92" width="90" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="695" y="119.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text></g>
+<g class="s v0"><rect x="558" y="90" width="94" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="648" y="90" width="94" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="770" y="86" width="160" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="850" y="109.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum8, in C</text><text x="850" y="128.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">uint8_t</text>
+<g class="s v5"><rect x="768" y="84" width="164" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M744,114 L766,114" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M766,114 L756.0,119.5 L756.0,108.5 Z" fill="#d9730d"/></g>
+<g class="s v6"><rect x="770" y="166" width="160" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="850" y="193.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">length 3</text></g>
+<g class="s v3"><rect x="770" y="166" width="160" height="46" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="850" y="193.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">length 4</text></g>
+<g class="s v3"><rect x="768" y="164" width="164" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="560" y="350" font-size="14.5" fill="#152f43" font-weight="700" xml:space="preserve">memory</text>
+<rect x="560" y="284" width="66" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="593" y="311.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">250</text><rect x="626" y="284" width="66" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="659" y="311.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">5</text><rect x="692" y="284" width="66" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="725" y="311.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text>
+<g class="s v7"><rect x="558" y="282" width="70" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="624" y="282" width="70" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="690" y="282" width="70" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="558" y="282" width="70" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="624" y="282" width="70" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="690" y="282" width="70" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="758" y="284" width="66" height="44" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="791" y="311.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">?</text><rect x="824" y="284" width="66" height="44" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="857" y="311.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">?</text>
+<g class="s v3"><rect x="756" y="282" width="70" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M780,295 L802,317 M802,295 L780,317" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v4"><path d="M594,138 L594,280" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M594,280 L588.5,270.0 L599.5,270.0 Z" fill="#375165"/></g>
+<g class="s v7"><path d="M850,216 L850,248 L660,248 L660,280" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M660,280 L654.5,270.0 L665.5,270.0 Z" fill="#d9730d"/></g>
+<g class="s v3"><path d="M850,216 L850,248 L791,248 L791,280" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/><path d="M791,280 L785.5,270.0 L796.5,270.0 Z" fill="#c62828"/></g>
+<g class="s v2"><rect x="640" y="166" width="110" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="695" y="194.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">2</text></g>
+<g class="s v2"><rect x="638" y="164" width="114" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><text x="640" y="232" font-size="13.5" fill="#375165" xml:space="preserve">result</text></g>
+<rect x="24" y="384" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="384" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="405" r="11" fill="#152f43"/><text x="44" y="410" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="410" font-size="14" fill="#152f43" xml:space="preserve">The slice knows both: where the</text><text x="62" y="428" font-size="14" fill="#152f43" xml:space="preserve">bytes are and how many.</text>
+<rect x="332" y="384" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="384" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="405" r="11" fill="#152f43"/><text x="352" y="410" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="410" font-size="14" fill="#152f43" xml:space="preserve">The wrapper hands both to C. They</text><text x="370" y="428" font-size="14" fill="#152f43" xml:space="preserve">come from the same slice, so they fit.</text>
+<rect x="640" y="384" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v7"><rect x="640" y="384" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="405" r="11" fill="#152f43"/><text x="660" y="410" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="410" font-size="14" fill="#152f43" xml:space="preserve">C reads through the pointer: 250 + 5</text><text x="678" y="428" font-size="14" fill="#152f43" xml:space="preserve">+ 3 = 258.</text>
+<rect x="24" y="448" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="24" y="448" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="469" r="11" fill="#152f43"/><text x="44" y="474" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="474" font-size="14" fill="#152f43" xml:space="preserve">8 bits are left: 258 - 256 = 2. From</text><text x="62" y="492" font-size="14" fill="#152f43" xml:space="preserve">here on the code is safe again.</text>
+<rect x="332" y="448" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="332" y="448" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="469" r="11" fill="#152f43"/><text x="352" y="474" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="474" font-size="14" fill="#152f43" xml:space="preserve">Without the wrapper: a wrong length,</text><text x="370" y="492" font-size="14" fill="#152f43" xml:space="preserve">and C reads foreign memory.</text>
+</svg>

@@ -34,15 +34,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart TD
-    R["Reset"] --> S["Assembly: stack pointer"]
-    S --> D["copy .data from flash to RAM"]
-    D --> B["fill .bss with zero"]
-    B --> M["Rust: main, type fn() -> !"]
-    M --> L["endless loop, interrupts"]
-    M -.->|"panic"| P["#[panic_handler]<br/>safe state, reset"]
-```
+![Flash and RAM of a Cortex-M after reset: the core reads the vector table, assembly copies the 42 to RAM and clears .bss, then rust_main starts and changes the values](assets/08_no_std_and_bare_metal_startup-reset-to-main.svg)
 *Rust assumes that every `static` already has its value. So the steps before it are assembly.*
 
 **Three layers of the library**

@@ -32,14 +32,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    A["Safe Rust<br/>application"] -->|"slice, reference"| W["Safe wrapper<br/>checks the conditions"]
-    W -->|"unsafe: pointer, length"| C["C function"]
-    C -.->|"callback, extern C"| T["Small Rust function"]
-    T -.-> A
-```
-*Unsafe code stays in a thin layer. Everything above it can rely on the types again.*
+![A slice is split into pointer and length for the C function sum8, which reads 250, 5 and 3 and returns 2; with a wrong length of 4 it reads behind the slice](assets/07_unsafe_and_c_interoperability-wrapper.svg)
+*Unsafe code stays in a thin layer. The wrapper checks the conditions, and everything above it can rely on the types again.*
 
 **What `unsafe` allows**
 
