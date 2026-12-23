@@ -60,4 +60,4 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "Which package stands for which subject: NeoSecServices, NeoSecuMgr, NeoSIA?"
-back = "NeoSecServices: crypto stack, SecOC, key manager, intrusion detection. NeoSecuMgr: HSM driver, secure boot, debug, feature activation, update. NeoSIA: immobiliser and access."
+back = "NeoSecServices: crypto stack, SecOC, key manager, intrusion detection. NeoSecuMgr: HSM driver, secure boot, debug, feature activation, update. NeoSIA: immobiliser, and access protection for memory ranges."

@@ -97,7 +97,7 @@ flowchart TB
 |---|---|---|
 | [`NeoSecServices`](../../../18_Package-Atlas/17_AUTOSAR-Libraries/README.md) | Csm, CryIf, Crypto, SecOC, KeyM and IdsM | 17 AUTOSAR Libraries, library |
 | [`NeoSecuMgr`](../../../18_Package-Atlas/12_Infrastructure/README.md) | HSM driver, secure boot, secure debug, feature activation, software update | 12 Infrastructure, services |
-| [`NeoSIA`](../../../18_Package-Atlas/01_Application-Supervisor/README.md) | Immobiliser and access control to the engine start | 1 Application Supervisor, application |
+| [`NeoSIA`](../../../18_Package-Atlas/01_Application-Supervisor/README.md) | Immobiliser, and access protection for memory ranges | 1 Application Supervisor, application |
 
 The six modules of `NeoSecServices` have public AUTOSAR names. AUTOSAR spreads them over several layers: Csm
 is a service, CryIf an abstraction and Crypto a driver. The layer in the table is an ordering of this
