@@ -2,7 +2,7 @@
 id: ecu-bsw-transport-and-measurement-protocols-n-03-xcp-module
 title: XCP module
 kind: concept
-packages: [NeoComPtc, NeoConf, configuration_output, generated_intermediates]
+packages: [NeoComPtc]
 sources:
   spec:
     - { release: R19-11, document: SWS_XCP, section: "7.1, 7.2, 7.3, 8.4.1, 8.4.2, 8.4.3" }
@@ -12,14 +12,8 @@ sources:
     - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_DaqRam.c" }
     - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_QueHandling.c" }
     - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_Receive.c" }
-    - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_Priv.h" }
-    - { package: configuration_output, path: "_neoout/Xcp_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/Xcp_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/XcpOnFr_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/XcpOnFr_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/FrIf_PBcfg.c" }
-    - { package: NeoConf, path: "NeoConf/NeoComPtc/Xcp" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
+    - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_Transmit.c" }
+    - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_DaqEvent.c" }
 status: draft
 ---
 
@@ -28,9 +22,9 @@ status: draft
 ## Topic: XCP module
 
 ### Cue Column
-- What does one measured signal cost in RAM?
+- Which part of a recording needs the most RAM?
 - Who decides when a measurement packet leaves the ECU?
-- Why do several packets travel in one FlexRay PDU?
+- Why does the same recording need more packets on CAN?
 - Which file do you open for a command, for the queue, or for the bus?
 
 ### Notes Section
@@ -39,10 +33,10 @@ status: draft
 
 ```mermaid
 flowchart LR
-  E["Event in a task"] -->|"sample"| Q["Queue in DAQ RAM"]
+  E["Event in a task"] -->|"sample"| Q["Queue in RAM"]
   Q -->|"one packet"| P["Protocol part"]
-  P -->|"pointer"| X["FlexRay part<br/>packs packets into PDUs"]
-  X -->|"trigger transmit"| F["FrIf"]
+  P -->|"pointer"| X["Transport part<br/>puts packets into PDUs"]
+  X --> F["Bus interface"]
   F -.->|"confirmation"| X
   classDef svc fill:#e6d9ff,color:#302448
   classDef ecu fill:#d9f2d9,color:#193c2c
@@ -51,130 +45,123 @@ flowchart LR
   class F ecu
   class E os
 ```
-*Sampling and sending are separate. The task fills the queue. The FlexRay schedule empties it.*
+*Sampling and sending are separate. The task fills the queue. The bus empties it.*
 
 XCP lets a tool read and write ECU memory and record signals. The recording feature is called DAQ. A
 **DAQ list** contains ODTs (object descriptor tables), an **ODT** describes one packet, and an **ODT
 entry** is one address and its length. The words, the events and the queue behaviour are explained in
 the general topic [Measurement and Calibration](../../../../../02_Software/19_AUTOSAR/17_Measurement-and-Calibration/README.md).
-This note looks inside the module: its files, its RAM and its bus connection.
+This note looks inside the module: its files, its queue and its bus connection.
 
 #### 2. In the Reference Package
 
 ##### Roles of the files
 
-The folder `NeoComPtc/Xcp` follows a clear pattern. There are 46 command files (counted by file name).
+The folder `NeoComPtc/Xcp` follows a clear pattern.
 
 | Files | Role |
 |---|---|
 | `Xcp_Cmd*.c` | one file per command |
 | `Xcp_Receive.c`, `Xcp_Transmit.c` | protocol part: accept a packet, choose the next packet to send |
-| `Xcp_DaqRam.c`, `Xcp_Utils.c` | divide the DAQ RAM |
+| `Xcp_DaqRam.c`, `Xcp_Utils.c` | divide the RAM for the recording |
 | `Xcp_DaqEvent.c`, `Xcp_QueHandling.c` | sample at an event, manage the queue |
 | `XcpOnFr.c`, `XcpOnCan.c`, `XcpOnEth.c`, `XcpOnCdd.c` | one transport part per bus type |
 | Templates and callouts | project code, such as the timestamp source |
 
-This note follows the FlexRay part. The protocol part does not know the bus. It calls the transport part
-through a function table in `_neoout/Xcp_Cfg.c`.
+The protocol part does not know the bus. It calls the transport part through a table of functions. So a new
+bus needs a new transport part, and the command files stay as they are. A project chooses the transport
+parts in its configuration.
 
-##### Transport entries, one session
+##### What a recording needs in RAM
 
-A **transport entry** is one set of transport settings. The configuration can hold several of them, each with
-its own packet length, timestamp size and PDUs. The entry in this note has packets of up to 40 bytes, a
-timestamp of 4 bytes in the DAQ data, and a DAQ RAM of 5,500 bytes.
+The tool sends the number of lists, ODTs and entries. The module then divides one block of RAM, one part
+behind the other:
 
-The module has only one protocol instance, so only one entry could hold a connection at a time. This is why
-several entries can ask for the same DAQ RAM.
+| Part | Grows with |
+|---|---|
+| Descriptions of lists and ODTs | number of lists and ODTs |
+| Addresses and lengths of the entries | number of signals |
+| Queue of samples | number of ODTs × packet length × stored samples |
 
-##### The DAQ RAM
+The queue is usually the largest part, because it stores whole packets. It must hold more than one
+sample. The next sample may come before the last packet of the previous one has left.
 
-The tool sends the number of lists, ODTs and entries. The module then divides one static array of
-5,500 bytes. The parts lie one behind the other:
+##### From packet to bus
 
-| Order | Part | Size |
+The protocol part and the transport part work like a producer and a consumer:
+
+1. The event in a task copies the signals into the queue. This is short, so the task loses little time.
+2. The protocol part offers the oldest packet to the transport part.
+3. The transport part copies it into a free PDU and confirms it. The protocol part offers the next one.
+4. The transport part gives the PDU to the bus interface. The transmit confirmation makes it free again.
+
+The bus decides how step 3 looks:
+
+| Bus | Packets per frame | Who starts the sending? |
 |---|---|---|
-| 1 | List descriptions | 24 bytes per DAQ list |
-| 2 | ODT descriptions | 6 bytes per ODT |
-| 3 | Entry addresses | 4 bytes per entry |
-| 4 | Entry lengths | 1 byte per entry |
-| 5 | Priority order | 2 bytes per DAQ list |
-| 6 | Queues | 40 bytes per queue place |
+| CAN | One packet of at most 8 bytes (classic CAN) | The transport part, as soon as a PDU is free |
+| FlexRay | Several packets in one PDU | The schedule of the bus. FrIf calls the transport part from its job list |
+| Ethernet | Several packets in one datagram | The transport part, over the socket adaptor |
 
-Parts 2 and 5 start at an even address, and parts 3 and 6 at a multiple of four. A list with *n* ODTs
-gets **2n + 1** queue places: two samples and one place that separates full from empty.
+On FlexRay the frame is sent by **trigger transmit**: the transport part prepares the PDU, and FrIf fetches
+the bytes shortly before the slot. An XCP-specific header in front of the packets tells the tool which ECU
+sent them.
 
-A signal of 4 bytes therefore costs 5 bytes of description, and about 8 bytes or more in the queue.
-
-##### From packet to PDU
-
-`Xcp_FrTransmit` only stores a pointer to the packet. The real work happens in `Xcp_FrMainFunctionTx`.
-No task calls it by name. `_neoout/FrIf_PBcfg.c` registers it as a callback in the job list of the
-FlexRay interface, for the first job of each cycle. So it runs once per 5 ms and does this:
-
-1. Take the waiting packet and find a free transmit PDU that allows this packet type.
-2. Copy the packet into the PDU, behind its length byte. The first packet also gets a 3-byte header
-   with node address, counter and fill byte.
-3. Confirm the packet to the protocol part, which immediately provides the next one. Repeat.
-4. When there is no packet or no space left, give all filled PDUs to FrIf.
-
-Each PDU is then blocked. FrIf fetches the bytes shortly before the slot (trigger transmit), and the
-transmit confirmation makes the PDU free again.
-
-| Transmit PDUs | Length | Used for |
-|---|---|---|
-| 1 | 170 bytes | responses, errors, events |
-| 4 | 170 bytes | variable, DAQ allowed |
-| 4 | 44 bytes | variable, DAQ allowed |
-
-A variable PDU can be given to another packet type by the tool, with a FlexRay-specific command.
+`Xcp_MainFunction` is a cyclic function for background work, such as ending a connection.
 
 ##### Standard and package side by side
 
 | Question | Standard | Package |
 |---|---|---|
-| Several packets in one frame | must be possible on FlexRay | switched on, packets start at a multiple of 4 |
-| Hardware buffers | reserved for XCP | separate PDUs for XCP, planned in the FrIf configuration |
-
-`Xcp_MainFunction` runs in a 10 ms task. It does background work, such as ending a connection. It does not
-send the DAQ packets.
+| Supported buses | CAN, FlexRay, Ethernet (7.1 to 7.3) | The same three, and one part for a complex driver |
+| Several packets in one frame | Must be possible on FlexRay (7.2) | Done by the FlexRay part |
+| Hardware buffers on FlexRay | Reserved for XCP (7.2) | Separate PDUs for XCP |
 
 #### 3. Worked Example
 
-A tool records **60 signals of 4 bytes** at the 10 ms event. The number is invented.
+A tool records **30 signals of 4 bytes**. All numbers here are invented: a packet has at most 32 bytes, one
+byte of packet number at the start of each packet, and a timestamp of 2 bytes in the first packet of a
+sample.
 
-**ODTs.** Each packet starts with one byte of packet number. The first packet also has the timestamp.
+**How many ODTs?**
 
-- First ODT: 40 − 1 − 4 = 35 bytes → 8 signals.
-- Next ODTs: 40 − 1 = 39 bytes → 9 signals each.
-- 8 + 5 × 9 + 7 = 60 → **7 ODTs**.
+- First ODT: 32 − 1 − 2 = 29 bytes → 7 signals.
+- Next ODTs: 32 − 1 = 31 bytes → 7 signals each.
+- 7 + 3 × 7 + 2 = 30 → **5 ODTs**.
 
-**RAM.**
+One byte or three bytes stay free in the full packets, because a signal is not split. If the tool sorts
+smaller signals into these gaps, it needs fewer packets.
 
-| Part | Calculation | End |
+**How large is the queue?** It shall hold two samples. Without any extra places it needs 2 × 5 × 32 =
+**320 bytes**. The 30 addresses with 4 bytes each need only 120 bytes. So the packets dominate, as the
+table above says.
+
+**The same signals on classic CAN.** A packet has at most 8 bytes. After the packet number, 7 bytes are left,
+so each packet carries one signal. The first one has 8 − 1 − 2 = 5 bytes, which is also one signal. The
+sample needs **30 packets**, and each one is a frame.
+
+| | 32-byte packets | CAN, 8-byte packets |
 |---|---|---|
-| List | 24 | 24 |
-| ODTs | 7 × 6 = 42 | 66, aligned to 68 |
-| Addresses | 60 × 4 = 240 | 308 |
-| Lengths | 60 | 368 |
-| Priority | 2 | 370, aligned to 372 |
-| Queue | (2 × 7 + 1) × 40 = 600 | **972** |
+| Packets per sample | 5 | 30 |
+| Useful bytes per packet, on average | 24 | 4 |
 
-The queue takes 62 % of the RAM. Five such lists need 4,844 bytes and fit. Six need 5,808 bytes and do
-not. (The parts are aligned once for all lists, so five lists need less than 5 × 972.)
+**Does it fit on the bus?** One frame with 8 bytes takes about 0.22 ms at 500 kbit/s (111 bits without stuff
+bits). 30 frames take 30 × 0.222 = 6.7 ms.
 
-**PDUs.** Six packets are 1 + 36 = 37 bytes long: the first has 1 + 4 + 32. The last has 1 + 28 = 29. With the
-length byte and the alignment, a 37-byte packet takes 40 bytes. After the 3-byte header, four of
-them fit into a 170-byte PDU (3 + 4 × 40 = 163). The other three packets go into the second PDU. So one
-sample leaves in **two PDUs**, at the next call after the event.
+| Event | Time on the bus | Bus load from XCP alone |
+|---|---|---|
+| every 10 ms | 6.7 ms | 67 % |
+| every 100 ms | 6.7 ms | 6.7 % |
 
-**Upper limit.** Three full 40-byte packets fit into a long PDU and one into a short PDU. If all eight
-variable PDUs are free, that gives 4 × 3 + 4 × 1 = 16 packets per 5 ms cycle.
+The recording at 10 ms would disturb the normal traffic of bus A. Three ways out: a slower event, fewer
+signals, or a bus with longer frames.
 
 #### 4. Elsewhere
 
-On CAN, a packet has at most 8 bytes and uses one frame, so nothing is packed. The same 60 signals would need
-many more ODTs and many more queue places. On Ethernet, one packet can be much longer, and several
-packets share a datagram. The protocol part of the module stays the same in both cases.
+A simple project often sends measured values in its own CAN frames, planned in the network description. That
+needs no protocol. But every new signal needs a new build. With XCP, the tool chooses the signals at run
+time, from the addresses in the description file of the ECU. The price is RAM for the queue and a protocol
+module in the software.
 
 **Related**
 - [02 · FlexRay transport layer](02_flexray_transport_layer.md)

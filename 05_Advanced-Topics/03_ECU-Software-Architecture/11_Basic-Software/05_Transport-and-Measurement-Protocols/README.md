@@ -36,7 +36,7 @@ flowchart LR
   class C,F,R,D,A,X svc
   class T,M ext
 ```
-*Diagnostic messages share the transport layers and PduR. XCP goes its own way to the FlexRay interface.*
+*Diagnostic messages share the transport layers and PduR. XCP goes its own way to the bus interface.*
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
@@ -50,6 +50,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 ## In the Reference Package
 - `NeoComPtc`: CanTp, FrArTp, Xcp and diagnostic adaptation.
+- The connections, times and lengths in the notes belong to one small invented ECU, the same as in the topic [CAN Stack](../03_CAN-Stack/README.md).
 - Package pages: [NeoComPtc](../../18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice

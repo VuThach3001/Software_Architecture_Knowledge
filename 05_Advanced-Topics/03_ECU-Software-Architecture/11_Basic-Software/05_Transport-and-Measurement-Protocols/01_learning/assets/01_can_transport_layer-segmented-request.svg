@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">A 200-byte diagnostic request on CAN</title>
-  <desc id="description">Four stages of one segmented reception with an invented length of 200 bytes. First, the first frame with 6 bytes is handled in the CAN receive interrupt. Second, the 2 millisecond task sends flow control with block size 15 and a separation time of 5 milliseconds. Third, 28 consecutive frames arrive in blocks of 15 and 13, with 130 milliseconds of pauses. Fourth, the 5 millisecond Dcm task handles the complete request. The four highlights repeat in order.</desc>
+  <desc id="description">Four stages of one segmented reception with invented values and a length of 200 bytes. First, the first frame with 6 bytes is handled in the CAN receive interrupt. Second, a cyclic task sends flow control with block size 8 and a separation time of 10 milliseconds. Third, 28 consecutive frames arrive in blocks of 8, 8, 8 and 4, with 240 milliseconds of pauses. Fourth, the Dcm task handles the complete request. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
@@ -25,7 +25,7 @@
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="29" font-weight="750">A 200-byte diagnostic request on CAN</text>
-  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED LENGTH</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
 
   <g transform="translate(32 82)">
     <rect class="step" width="216" height="286" rx="16"/>
@@ -53,10 +53,10 @@
       <path d="M65 81V95L75 102"/>
       <path d="M160 95H108 M118 84L107 95L118 106" stroke="#00796b" stroke-width="5"/>
     </g>
-    <text class="key" x="17" y="177">BS 15, 5 ms</text>
-    <text class="body" x="17" y="210">Sent by the 2 ms</text>
+    <text class="key" x="17" y="177">BS 8, 10 ms</text>
+    <text class="body" x="17" y="210">Sent by a cyclic</text>
     <text class="body" x="17" y="234">task. Needed again</text>
-    <text class="body" x="17" y="258">after 15 frames.</text>
+    <text class="body" x="17" y="258">after 8 frames.</text>
   </g>
 
   <g transform="translate(512 82)">
@@ -68,10 +68,10 @@
       <path d="M36 78H48 M58 78H70 M80 78H92 M102 78H114 M124 78H136 M146 78H158 M168 78H180" stroke-width="9" stroke-linecap="butt"/>
       <path d="M36 98H180 M44 92L36 98L44 104 M172 92L180 98L172 104"/>
     </g>
-    <text class="body" x="108" y="126" text-anchor="middle">15, then 13</text>
-    <text class="key" x="17" y="177">130 ms pauses</text>
-    <text class="body" x="17" y="210">14 + 12 pauses of</text>
-    <text class="body" x="17" y="234">5 ms. Each frame is</text>
+    <text class="body" x="108" y="126" text-anchor="middle">8, 8, 8, then 4</text>
+    <text class="key" x="17" y="177">240 ms pauses</text>
+    <text class="body" x="17" y="210">24 pauses of</text>
+    <text class="body" x="17" y="234">10 ms. Each frame is</text>
     <text class="body" x="17" y="258">copied directly.</text>
   </g>
 
@@ -86,7 +86,7 @@
       <path d="M92 95L103 106L124 84" stroke="#00796b" stroke-width="5"/>
     </g>
     <text class="key" x="17" y="177">200 bytes</text>
-    <text class="body" x="17" y="210">The 5 ms Dcm task</text>
+    <text class="body" x="17" y="210">The Dcm task</text>
     <text class="body" x="17" y="234">checks the request</text>
     <text class="body" x="17" y="258">and calls the service.</text>
   </g>
@@ -100,5 +100,5 @@
   <circle class="dot second" cx="380" cy="398" r="9"/>
   <circle class="dot third" cx="620" cy="398" r="9"/>
   <circle class="dot fourth" cx="860" cy="398" r="9"/>
-  <text x="500" y="448" class="body" text-anchor="middle">31 frames, about 138 to 147 ms in total. The pauses make up most of the time.</text>
+  <text x="500" y="448" class="body" text-anchor="middle">33 frames, about 248 to 278 ms in total. The pauses make up most of the time.</text>
 </svg>

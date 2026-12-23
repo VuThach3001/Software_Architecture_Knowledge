@@ -42,7 +42,7 @@ sequenceDiagram
   A->>S: Call with one buffer
   S-->>A: Busy
   A-->>D: Pending
-  D->>A: Handler call, 5 ms later
+  D->>A: Handler call in the next main call
   A->>S: Call again
   S-->>A: Positive, response length
   A-->>D: Finished
@@ -78,13 +78,13 @@ and the way to Dcm in note 01.
 | `…_Init.c` | reset the state at startup |
 | Generator and templates | write the tables and one handler per service |
 
-The generated file `_neoout/neo_DiagAdapt_Auto_NeoConf.c` has a table with nine services, `01` to `04` and
-`06` to `0A`, and nine small handlers. A handler stores its table index and calls the common function.
+The generated file `_neoout/neo_DiagAdapt_Auto_NeoConf.c` has a table with one entry per adapted service, and
+one small handler for each. A handler stores its table index and calls the common function.
 The generated Dcm tables in `_neoout/Dcm_Lcfg_Dsd.c` name these handlers, so Dcm needs no special case.
 
 ##### One buffer, two positions
 
-Dcm has one shared buffer for request and response (note 01). The two data areas in it overlap:
+Dcm can use one shared buffer for request and response. The two data areas in it then overlap:
 
 | Byte in the buffer | 0 | 1 | 2 | 3 … |
 |---|---|---|---|---|
@@ -96,7 +96,7 @@ adapter chooses one of two ways:
 
 | Request data length | Service works in | Copy |
 |---|---|---|
-| up to 150 bytes, and not longer than the response area | response area | request, before the call |
+| up to a fixed limit, and not longer than the response area | response area | request, before the call |
 | longer | request area | response, after the call |
 
 The areas overlap by all but two bytes, and the target lies higher. The copy must therefore start with the
@@ -132,8 +132,8 @@ answered with code `78`, while the service is still active. In every case it for
 ##### Neighbours in the same package
 
 - `neo_DiagLib` contains small helpers for bits, byte order and memory, mostly in headers.
-- `NeoComPtc/Diag` contains a generator for another kind of gateway. Its table describes 4 sub-nodes with 10
-  data identifiers each.
+- `NeoComPtc/Diag` contains a generator for another kind of gateway. Its table describes sub-nodes and
+  their data identifiers.
 
 Do not mix up the second one with the transport gateway of note 01:
 
@@ -151,16 +151,17 @@ Do not mix up the second one with the transport gateway of note 01:
 
 #### 3. Worked Example
 
-All lengths and the number of busy calls are invented. A tester sends an OBD request with **6 data
-bytes**, so 7 bytes with the service id.
+All numbers are invented: the lengths, the number of busy calls, a limit of 100 bytes for the first way, and a
+Dcm main function every 10 ms. A tester sends an OBD request with **6 data bytes**, so 7 bytes with the
+service id.
 
 1. Dcm finds the service id in byte 0 and calls the handler. The request data are in bytes 1 to 6, and the
    response data begin at byte 3.
-2. 6 is not greater than 150. The adapter copies the bytes to 3 to 8, starting with 6 → 8. If it started with
+2. 6 is not greater than 100. The adapter copies the bytes to 3 to 8, starting with 6 → 8. If it started with
    1 → 3, it would destroy the request byte in position 3.
 3. The service is busy. Dcm receives "pending".
-4. 5 ms later Dcm calls again. The service is still busy.
-5. After 10 ms the third call gives 30 bytes of response data. They are already in bytes 3 to 32.
+4. 10 ms later Dcm calls again. The service is still busy.
+5. After 20 ms the third call gives 30 bytes of response data. They are already in bytes 3 to 32.
 6. Dcm adds the response id in byte 2 and sends 31 bytes. On CAN these are one first frame with 6 bytes and
    four consecutive frames (7 + 7 + 7 + 4), so 5 data frames.
 7. The transmit confirmation returns the adapter to idle.

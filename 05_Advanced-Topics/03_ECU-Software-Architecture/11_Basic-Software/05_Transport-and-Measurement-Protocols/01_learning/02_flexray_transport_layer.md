@@ -2,10 +2,10 @@
 id: ecu-bsw-transport-and-measurement-protocols-n-02-flexray-transport-layer
 title: FlexRay transport layer
 kind: concept
-packages: [NeoComPtc, NeoComServices, configuration_output, generated_intermediates]
+packages: [NeoComPtc, NeoComServices, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_FlexRayARTransportLayer, section: "7.1.1, 7.1.2, 7.1.3, 7.1.4, 7.2.2, 7.3.2.2, 7.3.3.2, 7.3.4, 7.4.2, 7.4.11, 7.4.11.2" }
+    - { release: R19-11, document: SWS_FlexRayARTransportLayer, section: "7.1.1, 7.1.2, 7.1.3, 7.1.4, 7.1.5, 7.2.2, 7.3, 7.4.2, 7.4.11, 7.4.11.2" }
     - { release: R19-11, document: SWS_PDURouter, section: "7.1.3.2.4" }
   code:
     - { package: NeoComPtc, path: "NeoComPtc/FrArTp/FrArTp.c" }
@@ -14,11 +14,7 @@ sources:
     - { package: NeoComPtc, path: "NeoComPtc/FrArTp/FrArTp_Transmission.c" }
     - { package: configuration_output, path: "_neoout/FrArTp_Cfg.c" }
     - { package: configuration_output, path: "_neoout/FrArTp_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/FrIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob1.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob2.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob3.c" }
 status: draft
 ---
 
@@ -28,7 +24,7 @@ status: draft
 
 ### Cue Column
 - What do a connection, a channel and a PDU pool each decide?
-- Why does the same message need 86 data frames on one channel and 3 on another?
+- Why does the same message need 86 data frames on one channel and 11 on another?
 - How do you turn a timeout counted in main calls into milliseconds?
 - Which modules receive the messages?
 
@@ -64,106 +60,109 @@ The CAN side is described in [08 · CAN transport layer](../../../../../02_Softw
 
 #### 2. In the Reference Package
 
-##### Size of the configuration
+##### What is configured
 
-`_neoout/FrArTp_Cfg.h` and `FrArTp_Cfg.c` contain 5 channels, 17 connections, 24 receive N-PDUs and
-only 3 transmit N-PDUs. Twelve connections are 1:1. The other five are 1:n: one sender talks to a group,
-so there is no flow control. Acknowledgement with retry, an option of this protocol, is off.
+`_neoout/FrArTp_Cfg.c` and `FrArTp_Cfg.h` hold the channels, the connections and the N-PDU pools. For this
+note the **invented** example ECU of [note 01](01_can_transport_layer.md) gets a third bus, bus C: FlexRay with
+a cycle of 10 ms.
 
-| Channel | Connections | Layout | Comment |
+| Channel (invented) | Connections | Layout | Used for |
 |---|---|---|---|
-| 0 | 1 | extended | up to 248 bytes out and 54 bytes in per single frame |
-| 1 | 1 | extended | 1:n, receive only |
-| 2 | 7 | ISO | requests to this ECU |
-| 3 | 2 | extended | large requests in, short frames out |
-| 4 | 6 | ISO | gateway to the sub-bus |
+| 1 | 2 | ISO | Requests to this ECU, and requests that PduR forwards to a CAN bus |
+| 2 | 1 | Extended | Large messages |
 
-Each transmit pool here holds a single N-PDU, and channels 2 and 3 use the same one. This is allowed
-because a pool can serve more than one channel. It also means that their responses and flow controls
-take turns in one N-PDU.
+The channel carries all common properties: layout, timeouts, flow control, and acknowledgement with or
+without retry (7.1.3). A connection can be **1:1** or **1:n**. In a 1:n connection one sender talks to a
+group, so there is no flow control (7.2.2).
 
-All connections of a channel may be active at the same time. This differs from CanTp in note 01, where a
-channel handles one message at a time.
+A transmit pool can serve several channels. Then their frames take turns in the same N-PDUs. More N-PDUs in
+the pool give more speed, but each one uses a slot in the FlexRay schedule.
+
+Several connections of one channel may be active at the same time. How many is a parameter of the channel
+(7.1.5). This differs from CanTp in note 01, where a channel handles one transfer at a time.
 
 ##### Layout decides the payload
 
-With two-byte addresses, every frame starts with four address bytes. The protocol bytes follow. The
-table shows what is left in two N-PDU sizes used here.
+With two-byte addresses, every frame starts with four address bytes. The protocol bytes follow. Their
+number is defined by the standard (7.3): 1 or 2 for a single frame, 2 or 5 for a first frame, 1 for a
+consecutive frame.
 
-| Frame | ISO layout, 12-byte N-PDU | Extended layout, 246-byte N-PDU |
+| Frame | ISO layout, 12-byte N-PDU | Extended layout, 64-byte N-PDU (invented size) |
 |---|---|---|
-| Single frame | 7 bytes | 240 bytes |
-| First frame | 6 bytes | 237 bytes |
-| Consecutive frame | 7 bytes | 241 bytes |
+| Single frame | 12 − 4 − 1 = 7 bytes | 64 − 4 − 2 = 58 bytes |
+| First frame | 12 − 4 − 2 = 6 bytes | 64 − 4 − 5 = 55 bytes |
+| Consecutive frame | 12 − 4 − 1 = 7 bytes | 64 − 4 − 1 = 59 bytes |
 
-The ISO column equals classic CAN. That fits channel 4, because its messages continue on CAN. The two
-transfers are still independent: PduR stores the whole message before it sends the first frame on the
-other bus.
+The ISO column equals classic CAN. That fits messages that continue on a CAN bus. The two transfers are
+still independent of each other: PduR receives the message from one bus and starts a new transfer on the
+other one (note 01).
 
 ##### Where the messages go
 
-`_neoout/PduR_PBcfg.c` lists 17 receive routes for FrArTp: 9 to Dcm, 6 to the gateway, 1 to Com and
-1 to the module for large COM data. The gateway table has 12 entries: the 6 requests from FlexRay to
-CAN and their 6 responses from CAN to FlexRay. The buffers are described in note 01.
+As for CanTp, PduR has one route per received message. The usual destinations are Dcm and the gateway. Large
+signal groups can use the transport layer too; then the destination is Com or the module for large COM data.
 
 ##### Flow control
 
-BS and STmin are both 0. If the receiver has room for the rest of the message, it sends one FC, and all
-CFs may follow. If the buffer is smaller, it grants the number of CFs that fit.
+BS and STmin have the same purpose as on CAN. The values are chosen differently, because a slot appears only
+at fixed times.
 
-| | CanTp here | FrArTp here |
+| | CAN | FlexRay |
 |---|---|---|
-| BS | 15 | 0: no limit when the buffer is large enough |
-| STmin | 5 ms | 0 |
-| WAIT frames | none | up to 15 on four of the five channels |
-| What limits speed | STmin | N-PDUs per FlexRay cycle |
+| What sets the shortest distance of two CFs? | STmin | The slots of the N-PDUs in the pool |
+| Typical use of STmin | Protects a slow receiver | Often 0, the schedule already sets the pace |
+| Receiver needs time for its buffer | WAIT frame | WAIT frame, up to a configured maximum (7.4.11.2) |
 
 ##### Timeouts count main calls
 
-FrArTp has no hardware timer. It counts calls of its main function. Three generated tasks call it, and
-each task runs once in a FlexRay cycle of 5 ms. So the main function runs **three times per cycle**, and
-one count is about 1.67 ms on average.
+The standard gives the timeouts in seconds. This FrArTp has no hardware timer. It counts calls of its main
+function. So a generated timeout is a number of calls, and you need the real call rate to convert it.
 
-| Timeout, channels 2 to 4 | Count | Time |
+Example with invented values: FlexRay tasks call the main function **twice per cycle** of 10 ms. One count is
+then 5 ms on average.
+
+| Timeout | Count | Time |
 |---|---|---|
-| `As`, `Ar` | 15 | about 25 ms |
-| `Bs` | 45 | about 75 ms |
-| `Cr` | 90 | about 150 ms |
-| `Cs` | 3 | about 5 ms |
+| `As`, `Ar` | 20 | 100 ms |
+| `Bs` | 60 | 300 ms |
+| `Cr` | 80 | 400 ms |
 
-The first three times equal the CanTp timeouts in note 01. Channels 0 and 1 have longer ones: 60 counts
-(100 ms) for `As` and `Ar`, 600 counts (1 s) for `Bs` and `Cr`. The header also contains a constant for a main
-cycle of 5 ms. If you use it for the conversion, every time comes out three times too long. Always
-check who calls the main function.
+Whoever takes the cycle time of 10 ms for one count gets times that are twice too long. Always
+check who calls the main function, and how often.
 
 ##### From queue to bus
 
 A new transfer enters a queue. The main function takes the transfers in turn (round robin) and looks for
-a free N-PDU in the pool. All three transmit N-PDUs use **trigger transmit**: FrArTp first announces the
+a free N-PDU in the pool. With **trigger transmit**, FrArTp first announces the
 frame, and the FlexRay interface (FrIf) fetches the bytes shortly before the slot. The N-PDU becomes free
 again after the transmit confirmation.
 
 #### 3. Worked Example
 
-A tester sends **600 bytes**. The length is invented, and so is the assumption that each direction has one
-N-PDU per 5 ms cycle. The receiver has enough buffer, so it sends one FC.
+A tester sends **600 bytes** on bus C. Each direction has one N-PDU per 10 ms cycle, and the receiver has
+enough buffer, so it sends one FC. All values are invented.
 
-| | Channel 2, ISO layout | Channel 3, extended layout |
+| | Channel 1, ISO layout | Channel 2, extended layout |
 |---|---|---|
-| Payload of the FF | 6 | 237 |
-| Rest | 594 | 363 |
-| CFs | 594 / 7 → **85** | 363 / 241 → **2** |
-| Data frames | 86 | 3 |
-| With FC | **87 frames** | **4 frames** |
-| Time, one frame after the other | 87 × 5 ms = **435 ms** | 4 × 5 ms = **20 ms** |
+| Payload of the FF | 6 | 55 |
+| Rest | 594 | 545 |
+| CFs | 594 / 7 → **85** | 545 / 59 → **10** |
+| Data frames | 86 | 11 |
+| With FC | **87 frames** | **12 frames** |
+| Time, one frame after the other | 87 × 10 ms = **870 ms** | 12 × 10 ms = **120 ms** |
 
-The last CF is short in both cases: 6 bytes on channel 2 (84 × 7 = 588) and 122 bytes on channel 3.
+The last CF is short in both cases: 6 bytes on channel 1 (84 × 7 = 588) and 14 bytes on channel 2
+(9 × 59 = 531).
 
-Now the connection breaks after the FC. The receiver waits for a CF until `Cr` ends. 90 calls at three
-calls per cycle are 30 cycles, so the reception ends after about 150 ms.
+Now the connection breaks after the FC. The receiver waits for a CF until `Cr` ends. 80 calls at two
+calls per cycle are 40 cycles, so the reception ends after about 400 ms.
 
-A message of 200 bytes needs no FF at all on channel 3. It fits into one single frame, because 200 is not
-greater than 240. In note 01 the same length needed 31 frames on CAN.
+A message of 50 bytes needs no FF at all on channel 2. It fits into one single frame, because 50 is not
+greater than 58. On channel 1 the same message needs one FF and 7 CFs: 6 + 6 × 7 = 48, and one more CF carries
+the last 2 bytes.
+
+What would two N-PDUs per cycle change? The 85 CFs of channel 1 could leave in pairs. The transfer then takes
+about 1 + 1 + 43 = 45 cycles, or 450 ms.
 
 #### 4. Elsewhere
 

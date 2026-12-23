@@ -1,66 +1,66 @@
 note = "ecu-bsw-transport-and-measurement-protocols-n-03-xcp-module"
 
 [[item]]
-id = "ecu-bsw-transport-and-measurement-protocols-q-0015"
-status = "draft"
-part = 2
-type = "mcq"
-prompt = "What starts the transmission of DAQ packets on FlexRay in the reference package?"
-options = ["The 10 ms main function of XCP on core 2", "The event call at the end of the task", "A receive interrupt of the FlexRay driver", "A callback in the job list of the FlexRay interface"]
-answer = 3
-explanation = "Xcp_FrMainFunctionTx is registered as a callback for the first FlexRay interface job of each cycle."
-
-[[item]]
-id = "ecu-bsw-transport-and-measurement-protocols-q-0016"
-status = "draft"
-part = 3
-type = "numeric"
-prompt = "A DAQ list has 4 ODTs. How many bytes does its queue need for packets of 40 bytes?"
-answer = 360
-answer_unit = "bytes"
-abs_tolerance = 0
-explanation = "The queue has 2 × 4 + 1 = 9 places, and 9 × 40 = 360 bytes."
-
-[[item]]
-id = "ecu-bsw-transport-and-measurement-protocols-q-0017"
-status = "draft"
-part = 3
-type = "numeric"
-prompt = "One DAQ list has 2 ODTs and 16 entries. The description parts are 24 bytes per list, 6 per ODT, 4 + 1 per entry and 2 per list, with the alignment from the note. The queue uses 40-byte places. How many bytes of DAQ RAM are needed?"
-answer = 320
-answer_unit = "bytes"
-abs_tolerance = 0
-explanation = "24 + 12 = 36 is already aligned. + 64 = 100, + 16 = 116, + 2 = 118, aligned to 120. The queue needs 5 × 40 = 200. The sum is 320."
-
-[[item]]
-id = "ecu-bsw-transport-and-measurement-protocols-q-0018"
-status = "draft"
-part = 2
-type = "written"
-prompt = "Follow a DAQ packet from the queue to the FlexRay slot. Name the steps between them."
-model_answer = "Once per FlexRay cycle, the job list callback takes the waiting packet, looks for a free transmit PDU that allows DAQ, and copies the packet behind its length byte. It confirms the packet, so the protocol part provides the next one. At the end, the filled PDUs go to FrIf. FrIf fetches the bytes shortly before the slot, and the confirmation makes the PDU free again."
-rubric = ["The job list callback runs once per cycle", "The packet is copied into a free PDU that allows DAQ", "Several packets are packed into one PDU", "FrIf fetches the bytes and the confirmation frees the PDU"]
-
-[[item]]
-id = "ecu-bsw-transport-and-measurement-protocols-q-0019"
-status = "draft"
-part = 2
-type = "card"
-prompt = "Why can several transport entries request the full 5,500 bytes of DAQ RAM?"
-back = "There is only one protocol instance, so only one entry can be connected at a time."
-
-[[item]]
-id = "ecu-bsw-transport-and-measurement-protocols-q-0020"
-status = "draft"
-part = 2
-type = "card"
-prompt = "Why does a queue have 2n + 1 places for n ODTs?"
-back = "It holds two samples. The additional place separates a full queue from an empty one."
-
-[[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0021"
 status = "draft"
 part = 2
 type = "card"
 prompt = "How can you find the code of one XCP command in the package?"
 back = "There is one file per command. Its name starts with Xcp_Cmd."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0040"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What starts the transmission of XCP packets when the transport is FlexRay?"
+options = ["The main function of XCP in a cyclic task", "The event call at the end of the task", "A receive interrupt of the FlexRay driver", "The job list of the FlexRay interface"]
+answer = 3
+explanation = "The bus works by a schedule. FrIf calls the transport part from its job list, so the PDU is ready before the slot."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0041"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a sample has 6 packets of 24 bytes, and the queue shall hold 3 samples. How many bytes do the packets need?"
+answer = 432
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "3 × 6 × 24 = 432 bytes."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0042"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A recording needs 20 CAN frames per sample. One frame takes 0.222 ms at 500 kbit/s. The event comes every 20 ms. How high is the bus load of the recording, in percent?"
+answer = 22.2
+answer_unit = "%"
+abs_tolerance = 0.3
+explanation = "20 × 0.222 ms = 4.44 ms in every 20 ms. 4.44 / 20 = 22.2 %."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0043"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Follow a measured signal from the event in a task to the bus. Name the steps and the part of the module that does each one."
+model_answer = "The event in the task copies the signal into the queue. The protocol part offers the oldest packet to the transport part. The transport part copies it into a free PDU and confirms it, so the next packet follows. Then the PDU goes to the bus interface, and the transmit confirmation makes it free again."
+rubric = ["The event copies the signals into the queue", "The protocol part offers the oldest packet", "The transport part copies it into a free PDU", "The bus interface sends it and the confirmation frees the PDU"]
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0044"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which part of a recording usually needs the most RAM, and why?"
+back = "The queue. It stores whole packets, and it must hold more than one sample."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0045"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can XCP get a new bus without a change of its command files?"
+back = "The protocol part does not know the bus. It calls the transport part through a table of functions."
