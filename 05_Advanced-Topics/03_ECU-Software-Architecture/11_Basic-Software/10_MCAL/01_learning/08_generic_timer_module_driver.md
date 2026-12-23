@@ -21,7 +21,7 @@ status: draft
 ## Topic: Generic timer module driver
 
 ### Cue Column
-- Who uses the timer module, and how large is the share of Pwm and Icu?
+- Who can use the timer module besides Pwm and Icu?
 - How does a module get a timer channel without knowing the other users?
 - What are the program images in the generated files?
 
@@ -49,41 +49,34 @@ users that is hard. Therefore a vendor driver, `neo_Gtm`, owns the module, and t
 
 #### 2. In the Reference Package
 
-**Four kinds of channels are used:**
+**The module has four kinds of channels:**
 
-| Kind | Reserved |
+| Kind | Job |
 |---|---|
-| Input channel, measures edges | 17 |
-| 16-bit output channel | 36 |
-| 24-bit output channel | 28 |
-| Channel of a timer processor | 31 |
-| Sum | 112 |
+| Input channel | Measures edges and stores time stamps |
+| 16-bit output channel | Creates PWM signals with a short counter |
+| 24-bit output channel | Creates long or very exact signals |
+| Channel of a timer processor | Runs a small program |
 
-The chip has more channels of each kind than the project needs.
+**Many users share them.** The next table is an **invented** ECU for a small electric drive, the same as in
+[note 04](04_adc.md):
 
-The numbers were counted in the generated table, not in the text report. The report leaves out
-the last channel of each 16-bit module, and three signals use such a channel.
-
-**Who has reserved them:**
-
-| User | Input | 16-bit out | 24-bit out | Processor |
+| User (invented numbers) | Input | 16-bit out | 24-bit out | Processor |
 |---|---|---|---|---|
-| Pwm and Icu | 2 | 20 | 3 | 0 |
-| Injection | 6 | 0 | 14 | 14 |
-| Engine position | 4 | 0 | 2 | 3 |
-| Exhaust dosing | 0 | 13 | 5 | 5 |
-| Fast solenoid valve | 0 | 0 | 2 | 2 |
-| Rail pressure measurement | 0 | 0 | 0 | 3 |
-| Others | 5 | 3 | 2 | 4 |
-| Sum | 17 | 36 | 28 | 31 |
+| Pwm and Icu | 3 | 12 | 2 | 0 |
+| Motor control | 2 | 0 | 10 | 8 |
+| Position sensor | 3 | 0 | 1 | 2 |
+| Others | 2 | 4 | 1 | 0 |
+| Sum | 10 | 16 | 14 | 10 |
 
-The standard drivers hold only 25 of the 112 channels. The largest user is injection with 34. It must
-react within microseconds, so it uses the 24-bit channels and the processors.
+The standard drivers hold $3 + 12 + 2 = 17$ of the 50 channels, or 34 %. The largest user is a complex driver.
+This is the typical picture: a function that must react within microseconds uses the 24-bit channels and
+the processors, and AUTOSAR has no standard driver for these. Count such numbers in the generated table and
+not in a text report, because a report can leave channels out.
 
 **A request is a name in a file of the user.** Each client has a values file, usually in its own `NeoConf`
 folder. There it asks for a channel, gives it a name, and sets start values and
-output. More than ten files outside the MCAL do this. The generator of `neo_Gtm` collects all of them and
-checks:
+output. The generator of `neo_Gtm` collects all of these files and checks:
 
 - Is this channel already taken? The error message names both users.
 - Do two users need the same group register while the engine runs? Setting it once at init is
@@ -110,14 +103,14 @@ set an output, without the CPU. The way from source to RAM:
 
 **The clock tree inside the module** gives every client a choice of ticks:
 
-| Clock | Tick | Typical use |
+| Clock (invented) | Tick | Typical use |
 |---|---|---|
-| 50 MHz | 20 ns | Short periods, input measurement |
-| 20 MHz | 50 ns | Common time base for time stamps |
-| 2.5 MHz | 400 ns | Long periods, second time base |
+| 100 MHz | 10 ns | Short periods, input measurement |
+| 10 MHz | 100 ns | Common time base for time stamps |
+| 2 MHz | 500 ns | Long periods, second time base |
 
 All input stamps and compare values refer to the same time bases. That is the large advantage of one
-module: the injection can compare an edge from the crankshaft with its own output time, with no
+module: a motor driver can compare an edge from the position sensor with its own output time, with no
 conversion.
 
 **Order in `neo_Gtm_Init`:** reset the module and clear its RAM, set the clocks, program all channels
@@ -126,20 +119,21 @@ wait until `Pwm_Init` or a complex driver switches them on.
 
 #### 3. Worked Example
 
-**How large are the program images, and what is in them?**
+**How large are the program images, and what is in them?** Take the invented project of
+[note 01](01_mcal_package_tour.md), where all images together have 60,000 bytes.
 
-1. There is one image per processor. The largest has 18,056 bytes, the smallest 8,332.
-2. The sum of all images is 135,564 bytes. With 4 bytes per word this is $135{,}564 / 4 = 33{,}891$ words.
-3. A count of the words shows 30,626 zeros. $30{,}626 / 33{,}891 = 90.4$ %.
-4. So only $33{,}891 - 30{,}626 = 3{,}265$ words carry information. That is about 13 KB.
+1. There is one image per processor. With five processors, the average is $60{,}000 / 5 = 12{,}000$ bytes.
+2. With 4 bytes per word, all images have $60{,}000 / 4 = 15{,}000$ words.
+3. Assume that a count of the words shows 12,000 zeros. $12{,}000 / 15{,}000 = 80$ %.
+4. So only $15{,}000 - 12{,}000 = 3{,}000$ words carry information. That is 12,000 bytes.
 
-Why so many zeros? An image starts at address 0 of the timer RAM with one jump per channel. Data
-follows. The program begins only at a fixed offset of 8 or 16 KB. The space before it is mostly unused or
-starts with zero.
+Why can there be so many zeros? An image starts at address 0 of the timer RAM with one jump per channel. Data
+follows. The program begins only at a fixed offset. The space before it is mostly unused or starts with
+zero.
 
-The generator can compress runs of equal words. The option is off. It would save flash, and the
-init code would have to unpack the data. The present choice is the simpler one: a plain copy that is easy to
-compare with the source.
+A generator can compress runs of equal words. This saves flash, but the init code must unpack the data.
+A plain copy needs more flash, and it is easy to compare with the source. Which one is better depends on
+what the project is short of.
 
 #### 4. Elsewhere
 

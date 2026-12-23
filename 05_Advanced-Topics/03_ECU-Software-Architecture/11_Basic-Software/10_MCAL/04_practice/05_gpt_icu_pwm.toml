@@ -20,11 +20,11 @@ id = "ecu-bsw-mcal-q-0030"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A PWM has 3,125 ticks of 320 ns. A new duty is written when the counter is at 2,500. After how many µs does it take effect?"
-answer = 200
+prompt = "Invented numbers: a PWM has 2,000 ticks of 500 ns. A new duty is written when the counter is at 1,500. After how many µs does it take effect?"
+answer = 250
 answer_unit = "µs"
 abs_tolerance = 0.5
-explanation = "3,125 - 2,500 = 625 ticks. 625 × 320 ns = 200 µs."
+explanation = "2,000 - 1,500 = 500 ticks. 500 × 500 ns = 250 µs."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0031"
@@ -48,12 +48,12 @@ prompt = "Eight channels share the register with the enable bits. Why is no lock
 back = "The register takes a two-bit command per channel, and one command means \"no change\". One write changes one channel."
 
 [[item]]
-id = "ecu-bsw-mcal-q-0033"
+id = "ecu-bsw-mcal-q-0065"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Where do most PWM signals of the package go?"
-back = "To the serial link of the power stages: 14 of 23. Seven go to pins, two trigger the ADC."
+prompt = "Name three destinations of a PWM signal from the timer module."
+back = "A pin of the microcontroller, the serial link to the power stages, or the trigger input of an ADC unit."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0034"

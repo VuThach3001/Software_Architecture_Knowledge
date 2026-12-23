@@ -52,7 +52,7 @@ of Mcu the other drivers use.
 
 #### 2. In the Reference Package
 
-**Port: a bit map drives the loop.** The generated table has 43 entries. One entry stands for one
+**Port: a bit map drives the loop.** One entry of the generated table stands for one
 group of 16 neighbouring registers and holds three things: the index of the first register,
 a bit map, and a short list of register values.
 
@@ -62,13 +62,14 @@ a bit map, and a short list of register values.
 | 1 to 16 | The entry has a value for pin register 0 to 15 of this group |
 
 The loop tests one bit after the other and takes the next value for each bit that is set. Unused pins
-cost one zero bit and no table space. The whole table holds 232 values:
+cost one zero bit and no table space. An **invented** small board could need these values:
 
-| Kind | Count |
+| Kind | Count (invented) |
 |---|---|
-| Output level registers | 10 |
-| Pin registers (function and electrical settings) | 159 |
-| Input selection registers | 63 |
+| Output level registers | 5 |
+| Pin registers (function and electrical settings) | 40 |
+| Input selection registers | 15 |
+| **Sum** | **60** |
 
 An **input selection register** belongs to a peripheral input, not to a pin. A receive line can
 often come from several pins. The register says which one is connected. So an input needs two
@@ -80,14 +81,14 @@ pin of this port drives. Then almost every register is written twice: first with
 stage off, then with the final value. A change of the pin function therefore cannot
 appear as a short pulse at the pin.
 
-**After the loop come three optional hooks:** an init for pin interrupts, an init for a link between
-ADC and timer, and a function that the project may fill in. Here the first one is used, for one pin
-interrupt on core 0. The second is a null pointer. The third is an empty function.
+**After the loop come optional hooks:** an init for pin interrupts, an init for a link between
+ADC and timer, and a function that the project may fill in. The configuration decides which of them do
+something.
 
-**Port does not know all pins at run time.** `Port_SetPinMode` works from a second, smaller table.
-It has nine entries. Eight pins have a list of allowed modes. The ninth has only a changeable
-direction and no mode list. For every pin without a mode list the function reports a development error
-and does nothing.
+**Port does not know all pins at run time.** `Port_SetPinMode` works from a second, smaller table. It holds
+only the pins that may change their mode or direction, with a list of the allowed modes. For every pin
+without a mode list the function reports a development error and does nothing. So a wrong call cannot
+change a pin that should stay fixed.
 
 **How the three drivers protect their registers:**
 
@@ -106,7 +107,7 @@ Port has a lock of its own. Most other drivers share one common lock, see
 [note 09](09_dma_mpu_and_extra_drivers.md). A private lock is short and has few users, so a waiting core
 is served quickly. The price: the lock must not be taken twice by the same caller.
 
-**Mcu is mostly a header.** The driver has less than 250 bytes of code. Its real product is
+**Mcu is mostly a header.** The driver has little code of its own. Its real product is
 what other drivers include:
 
 - frequencies as macros, so a driver can calculate its divider at compile time,
@@ -120,12 +121,12 @@ For longer times, Mcu offers views of the same counter that leave out some low b
 
 #### 3. Worked Example
 
-**How many register writes does `Port_Init` need?**
+**How many register writes does `Port_Init` need?** Take the invented board from above.
 
-1. Ten level registers, one write each: 10.
-2. Pin and input selection registers: $159 + 63 = 222$. Two of them lie in a second register block and are
-   written once. The other 220 are written twice: $2 \times 220 + 2 = 442$.
-3. Total: $10 + 442 = 452$ writes, from a loop of a few lines.
+1. Five level registers, one write each: 5.
+2. Pin and input selection registers: $40 + 15 = 55$. Each is written twice, first with the output stage
+   off: $2 \times 55 = 110$.
+3. Total: $5 + 110 = 115$ writes, from a loop of a few lines.
 
 **How long can you measure with the low half of the system timer?** Assume a clock of 100 MHz, so one
 tick is 10 ns. This clock is invented for the example.
@@ -145,7 +146,7 @@ bit changes only that pin. The Dio code looks similar in all cases. The need for
 the hardware.
 
 Small projects often set pins with direct code, one line per pin. It is easy to follow for
-ten pins. With 159 pins, a table with a generator and a report is easier to check: a hardware
+ten pins. With a hundred pins, a table with a generator and a report is easier to check: a hardware
 engineer can compare the report with the schematic and never opens a C file.
 
 **Related**

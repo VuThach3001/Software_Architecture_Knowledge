@@ -56,8 +56,7 @@ Keep three places apart:
 
 #### 2. In the Reference Package
 
-**The folder has 28 drivers and helpers.** Nine are standard drivers. The other 19 are extensions
-of the supplier:
+**The folder holds more than the nine standard drivers.** The others are extensions of the supplier:
 
 | Group | Folders |
 |---|---|
@@ -67,63 +66,63 @@ of the supplier:
 | Adapters to the I/O services | `neo_IoMcuAdc`, `neo_IoMcuDio`, `neo_IoMcuIcu`, `neo_IoMcuPwm`, `neo_IoMcuSpi` |
 | Helpers | `neo_Reg` (register headers), `neo_McalSrv`, `neo_McalAdapt` |
 
-**All of it is compiled, but not all of it produces code.** The folder has 230 C files directly in
-the driver folders. Each has an object file. In 97 of these objects there is no code, no constant
-and no variable. The build does not choose files. The preprocessor empties them.
+**All of it is compiled, but not all of it produces code.** The build does not choose files. Each C file
+has an object file, and the preprocessor empties what the project does not need. There are four reasons
+for an empty object. The numbers belong to an **invented** project with 200 C files:
 
-| Why the object is empty | Files |
+| Why the object is empty | Files (invented) |
 |---|---|
-| The driver is not configured (Gpt, `neo_I2C`, `neo_C2c`, `neo_Amu`, `neo_Dfa`, `neo_Acp`) | 45 |
-| The file is for the other microcontroller family | 26 |
-| The file is for a simulated ECU on a PC | 12 |
-| An option of a configured driver is off, or nothing is left to compile | 14 |
+| The project does not configure the driver | 30 |
+| The file is for the other microcontroller family | 20 |
+| The file is for a simulated ECU on a PC | 10 |
+| An option of a configured driver is off | 15 |
+| **Sum** | **75 of 200** |
 
 The advantage is a fixed file list for every project. The price is compile time, and a trap for
-the reader: a function that you find in the sources may not exist in this ECU.
+the reader: a function that you find in the sources may not exist in the ECU.
 
-**Generated files are larger than hand-written ones.** The map of the relocatable link lists what
-survives from each object. Code and constants were added up for each driver:
+**Generated files can be larger than hand-written ones.** The map of the relocatable link lists what
+survives from each object. Add up code and constants for each driver, and you see who fills the
+flash. Here is the same invented project:
 
-| Driver | Hand-written files (bytes) | Generated files (bytes) |
+| Driver | Hand-written files (bytes, invented) | Generated files (bytes, invented) |
 |---|---|---|
-| Pwm | 19,272 | 1,236 |
-| `neo_Emm` | 12,040 | 6,492 |
-| `neo_Gtm` | 7,880 | 138,605 |
-| Adc | 6,938 | 2,280 |
-| Spi | 6,720 | 6,378 |
-| `neo_AdcDs` | 6,408 | 1,868 |
-| `neo_Msc` | 6,272 | 3,876 |
-| Icu | 4,984 | 144 |
-| `neo_Mpu` | 1,264 | 26,240 |
-| All drivers | 80,543 | 193,257 |
+| `neo_Gtm` | 9,000 | 70,000 |
+| Pwm | 10,000 | 2,000 |
+| Adc | 8,000 | 3,000 |
+| Spi | 7,000 | 5,000 |
+| All others | 16,000 | 20,000 |
+| **Sum** | **50,000** | **100,000** |
 
-Two rows stand out. `neo_Gtm` carries the program images for the small processors inside the timer
-module, see [note 08](08_generic_timer_module_driver.md). For `neo_Mpu` the generator writes real
-code, 21,816 bytes of it, and not only tables.
+The row of `neo_Gtm` stands out. This driver carries the program images for the small processors inside
+the timer module, see [note 08](08_generic_timer_module_driver.md). In other drivers the generator writes
+mostly tables. `neo_Mpu` is the exception: there it writes C functions
+([note 09](09_dma_mpu_and_extra_drivers.md)).
 
-**The linker places functions, not drivers.** Each core has its own flash area that it can read
-quickly. A generated relocation list assigns single functions to these areas and shows an access
-count beside each entry. So the parts of one driver lie where their callers run:
+**The linker places functions, not drivers.** A core reads code faster from flash that is near to it. A
+generated relocation list assigns single functions to flash areas and shows an access count beside
+each entry. So the parts of one driver can lie in different areas:
 
-- Pwm code lies mostly in the flash areas of cores 0 and 1.
-- Adc code lies mostly in the area of core 3, where the ADC interrupts run.
-- Spi code is spread over four areas, because clients on several cores call it.
+- A function that only one core calls goes near this core.
+- A driver with clients on several cores, such as Spi, is spread over several areas.
+- An interrupt function goes near the core that takes the interrupt.
 
-Functions without a caller are dropped. Dio has nine C files, and only four remain in the image.
+Functions without a caller are dropped. So the image can hold less than the objects.
 
 #### 3. Worked Example
 
-How much of the MCAL is driver code that somebody wrote by hand?
+How much of the invented MCAL is driver code that somebody wrote by hand?
 
-1. Total of both columns: $80{,}543 + 193{,}257 = 273{,}800$ bytes.
-2. Hand-written share: $80{,}543 / 273{,}800 = 29.4$ %.
-3. The timer images alone take 135,564 bytes. That is $135{,}564 / 273{,}800 = 49.5$ % of the total.
-4. Without the images, the generated part is $193{,}257 - 135{,}564 = 57{,}693$ bytes.
-5. Now the hand-written share is $80{,}543 / (80{,}543 + 57{,}693) = 58.3$ %.
+1. Total of both columns: $50{,}000 + 100{,}000 = 150{,}000$ bytes.
+2. Hand-written share: $50{,}000 / 150{,}000 = 33.3$ %.
+3. Assume that the timer images take 60,000 of the 70,000 generated bytes of `neo_Gtm`. That is
+   $60{,}000 / 150{,}000 = 40$ % of the total.
+4. Without the images, the generated part is $100{,}000 - 60{,}000 = 40{,}000$ bytes.
+5. Now the hand-written share is $50{,}000 / (50{,}000 + 40{,}000) = 55.6$ %.
 
-So the answer depends on what you count. "Most of the MCAL is generated" is true for bytes. It is
-not true for program logic. State the method when you quote such a number: here, only
-code and constants after unused parts were removed, with debug data left out.
+So the answer depends on what you count. "Most of the MCAL is generated" is true for the bytes of this
+example. It is not true for program logic. State the method when you quote such a number: which map
+file, before or after unused parts were removed, with or without debug data.
 
 #### 4. Elsewhere
 

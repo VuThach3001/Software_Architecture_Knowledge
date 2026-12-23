@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">Starting an SPI transfer on another core</title>
-  <desc id="description">Core 1 appends a sequence to the queue of an SPI unit. It then starts a DMA copy of one dummy byte. The done interrupt of this DMA channel arrives on core 3, which owns the channel. The handler on core 3 takes the sequence from the queue and starts the real transfer. The four highlights repeat in order.</desc>
+  <desc id="description">Core 1 appends a sequence to the queue of an SPI unit. It then starts a DMA copy of one dummy byte. The done interrupt of this DMA channel arrives on core 2, which owns the channel in this example. The handler on core 2 takes the sequence from the queue and starts the real transfer. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
@@ -25,7 +25,7 @@
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="29" font-weight="750">An SPI request changes the core</text>
-  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">CORE 1 ASKS, CORE 3 WORKS</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">CORE 1 ASKS, CORE 2 WORKS</text>
 
   <g transform="translate(32 84)">
     <rect class="step" width="216" height="262" rx="16"/>
@@ -67,7 +67,7 @@
       <path d="M36 114H72V74H88V114H124"/>
       <path d="M146 70L134 98H152L142 122" stroke="#00796b" stroke-width="4"/>
     </g>
-    <text class="key" x="17" y="178">Core 3</text>
+    <text class="key" x="17" y="178">Core 2</text>
     <text class="body" x="17" y="211">It owns the group of</text>
     <text class="body" x="17" y="234">this DMA channel.</text>
   </g>

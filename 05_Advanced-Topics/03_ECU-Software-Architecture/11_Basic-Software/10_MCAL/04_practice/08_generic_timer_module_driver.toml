@@ -1,41 +1,41 @@
 note = "ecu-bsw-mcal-n-08-generic-timer-module-driver"
 
 [[item]]
-id = "ecu-bsw-mcal-q-0050"
+id = "ecu-bsw-mcal-q-0066"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which user has reserved the most timer channels?"
+prompt = "Which kind of user typically needs the 24-bit channels and the timer processors?"
 options = [
-  "Pwm and Icu",
-  "Exhaust dosing",
-  "Engine position",
-  "Injection",
+  "The Icu driver for slow input signals",
+  "The Pwm driver for simple switched loads",
+  "The operating system for its periodic tasks",
+  "A complex driver that reacts in microseconds",
 ]
 answer = 3
-explanation = "Injection has 6 + 14 + 14 = 34 channels. Pwm and Icu have 25."
+explanation = "The standard drivers use mostly input and 16-bit channels. AUTOSAR has no standard driver for timer processors."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0051"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "112 timer channels are reserved. Pwm and Icu hold 25 of them. What is their share of the reserved channels in percent?"
-answer = 22.3
+prompt = "Invented numbers: 80 timer channels are reserved. Pwm and Icu hold 20 of them. What is their share of the reserved channels in percent?"
+answer = 25
 answer_unit = "%"
 abs_tolerance = 0.3
-explanation = "25 / 112 = 22.3 %."
+explanation = "20 / 80 = 25 %."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0052"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "An image for a timer processor has 9,556 bytes. How many 32-bit words does the init function copy?"
-answer = 2389
+prompt = "An invented image for a timer processor has 9,600 bytes. How many 32-bit words does the init function copy?"
+answer = 2400
 answer_unit = "words"
 abs_tolerance = 0
-explanation = "9,556 / 4 = 2,389 words."
+explanation = "9,600 / 4 = 2,400 words."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0053"

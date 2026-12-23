@@ -20,11 +20,11 @@ id = "ecu-bsw-mcal-q-0009"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "`neo_Msc` has 20 C files. One is for the other family, one is for the PC simulation, two need command sequences that are not configured. How many files have content?"
-answer = 16
+prompt = "An invented driver has 15 C files. One is for the other family, one is for the PC simulation, three need an option that is not configured. How many files have content?"
+answer = 10
 answer_unit = "files"
 abs_tolerance = 0
-explanation = "20 - 1 - 1 - 2 = 16."
+explanation = "15 - 1 - 1 - 3 = 10."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0010"
@@ -44,8 +44,8 @@ id = "ecu-bsw-mcal-q-0011"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why do outdated device names in the machine header all get the value 9999?"
-back = "No real entry has this value. Old comparisons still compile, but their branch is never taken."
+prompt = "Why do outdated device names in the machine header all get one value that no real entry has?"
+back = "Old comparisons with these names still compile, but their branch is never taken."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0012"

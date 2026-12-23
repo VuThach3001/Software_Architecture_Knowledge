@@ -2,7 +2,7 @@
 id: ecu-bsw-mcal-n-04-adc
 title: ADC
 kind: concept
-packages: [Mcal, configuration_output, NeoDosCpt]
+packages: [Mcal, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_ADCDriver, section: "7.1.2, 8.3.2, 8.3.7, 8.3.9" }
@@ -33,7 +33,7 @@ status: draft
 ```mermaid
 flowchart LR
   T["Timer channel"] -->|"trigger"| U["ADC unit"]
-  U -->|"interrupt"| C["Copy to RAM<br/>core 3"]
+  U -->|"interrupt"| C["Copy to RAM<br/>one core"]
   U -->|"DMA channel"| D["Buffer of a<br/>complex driver"]
   U -->|"register read"| M["Processor in the<br/>timer module"]
   classDef mcal fill:#ffd6d6,color:#512321
@@ -43,8 +43,7 @@ flowchart LR
 ```
 *Every conversion starts in the timer module. The result leaves the unit on one of three paths.*
 
-The general topic explains groups, triggers and the background scan of 32 signals in one
-millisecond, see [MCAL](../../../../../02_Software/19_AUTOSAR/11_MCAL/README.md). Here the
+The general topic explains groups, triggers and the background scan of slow signals, see [MCAL](../../../../../02_Software/19_AUTOSAR/11_MCAL/README.md). Here the
 question is: who owns each piece on the way? The ADC driver alone is not enough. A conversion needs a
 timer channel, sometimes a DMA channel, and a core that takes the interrupt.
 
@@ -52,50 +51,50 @@ timer channel, sometimes a DMA channel, and a core that takes the interrupt.
 
 **The driver is split into a common and a family file.** `Adc.c` checks parameters and keeps the
 state of each group. The family file touches the registers. The common part calls it through a
-small set of private functions such as "start the group on this unit". The same split exists for
-the second family, where that file is even longer.
+small set of private functions such as "start the group on this unit". Each family has such a file.
 
-**Five converter units are used.** Four of them convert a single signal. The fifth,
-the background unit, converts 32.
+**A chip has several converter units, and they do different jobs.** One unit scans many slow signals in the
+background. Others convert a single fast signal at an exact moment. The next table is an **invented** ECU
+for a small electric drive. The rest of this note uses it:
 
-| Unit | Signals | Started by | Conversion time |
+| Unit | Signals | Started by | Rate |
 |---|---|---|---|
-| Background | 32 | Timer channel, every 1,000 µs | 1,530 ns each |
-| Rail pressure unit | 1 (rail pressure sensor) | Timer channel, every 100 µs | 1,080 ns |
-| Two pump units | 1 each (pump currents) | Timer channel of the pump driver | 1,080 ns |
-| Glow plug unit | 1 (glow plug voltage) | Timer channel of the glow control | 1,080 ns |
+| Background | 12 temperatures and voltages | Timer channel | every 2,000 µs |
+| Motor current unit | 1 | Timer channel of the motor driver | once per PWM period |
+| Pressure unit | 1 | Timer channel | every 200 µs |
+| Supply voltage unit | 1 | Timer channel | every 500 µs |
 
 The two kinds of units work differently inside. The background unit has a list of channels
 and one result register per channel. The interrupt walks through the list and copies all results.
 The other units have hardware **queues**: a list of commands and a list of results. Each unit has
-two queues, one for hardware triggers and one for software starts. In this build only the hardware
-queue is filled, so no software start can disturb a timed measurement.
+two queues, one for hardware triggers and one for software starts. If a project fills only the hardware
+queue, no software start can disturb a timed measurement.
 
-**Three paths for the result.** The report of the adapter `neo_IoMcuAdc` shows the difference.
-It gives 33 of the 36 signals a place in a RAM buffer. For three it says "not used":
+**Three paths for the result.** The report of the adapter `neo_IoMcuAdc` shows which signals get a place in
+a RAM buffer. A signal without a place takes another path. In the invented ECU:
 
 | Path | Signals | Who fetches the value |
 |---|---|---|
-| Interrupt and copy | 33 (background unit and glow plug unit) | ADC interrupt on core 3 |
-| DMA | 2 (pump currents) | A DMA channel, without the CPU |
-| Direct register read | 1 (rail pressure) | A small processor inside the timer module |
+| Interrupt and copy | 13 (background unit and supply voltage) | The ADC interrupt on the core that owns it |
+| DMA | 1 (motor current) | A DMA channel, without the CPU |
+| Direct register read | 1 (pressure) | A small processor inside the timer module |
 
-All five groups have an entry for a notification function. But only two ADC interrupts are
-installed in the operating system: for the background unit and for the glow plug unit. Both run on core 3. The other three
-units need none, because nobody waits for the driver. The timer processor of the rail pressure polls
-for a new result, filters it and stores it with a time stamp. Tasks then read the filtered value.
+Only the first path needs an ADC interrupt in the operating system. The interrupt configuration
+decides on which core it runs. The other two paths need none, because nobody waits for the driver. A timer
+processor can poll for a new result, filter it and store it with a time stamp. Tasks then read the filtered
+value.
 
-**The owner of a fast signal is outside the MCAL.** The complex driver of each pump asks for four
-resources in its own configuration files:
+**The owner of a fast signal is outside the MCAL.** A complex driver, such as the motor driver of
+the example, asks for four resources in its own configuration files:
 
 | Resource | Owner module | How it is requested |
 |---|---|---|
 | ADC signal | Adc | Signal entry with a "DMA" access mode |
 | Timer channels | `neo_Gtm` | Named channel in the driver's own values file |
 | DMA channel | `neo_Dma` | Named channel, trigger source is the ADC unit |
-| Interrupt on core 2 or 3 | Operating system | Handler of the DMA group |
+| Interrupt on the core of the user | Operating system | Handler of the DMA group |
 
-The generators join these requests. This is why a pump driver can be added without
+The generators join these requests. This is why such a driver can be added without
 touching a line of `Adc.c`.
 
 **Locking is short in the interrupt.** There the driver takes the common lock only around the state of a
@@ -106,14 +105,14 @@ be torn. It may still see a mix of an old and a new scan while the copy is runni
 
 #### 3. Worked Example
 
-Follow one current value of a pump that has an ADC unit of its own:
+Follow one value of the motor current in the invented ECU:
 
 | Step | Where | What happens |
 |---|---|---|
-| 1 | Timer module | An output channel switches the pump. A second channel in another module gives the measuring moment. |
-| 2 | ADC unit | The edge starts the only entry in the hardware queue. The result is ready after 1,080 ns. |
-| 3 | DMA channel | The unit requests a transfer. The value goes into a buffer of the pump driver. |
-| 4 | Core 2 | When the block is complete, the interrupt of the DMA group runs the handler of the pump driver. |
+| 1 | Timer module | An output channel switches the motor. A second channel gives the measuring moment. |
+| 2 | ADC unit | The edge starts the only entry in the hardware queue. The result is ready after 1 µs (assumed). |
+| 3 | DMA channel | The unit requests a transfer. The value goes into a buffer of the motor driver. |
+| 4 | Core of the motor driver | When the block is complete, the interrupt of the DMA group runs the handler of the driver. |
 
 No MCAL function is called in these four steps. The MCAL did its work at init: queue, trigger and
 request line are set. During operation the hardware blocks talk to each other.

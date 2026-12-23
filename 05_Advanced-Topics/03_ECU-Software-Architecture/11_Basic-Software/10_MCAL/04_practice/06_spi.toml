@@ -5,15 +5,15 @@ id = "ecu-bsw-mcal-q-0036"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "How does a caller on core 1 start the SPI handler on core 3?"
+prompt = "How does a caller on core 1 start the SPI handler on core 2?"
 options = [
   "It calls the handler and waits for the result",
-  "It sends a message through the RTE to core 3",
+  "It sends a message through the RTE to core 2",
   "It starts a DMA copy of one dummy byte",
   "It activates an operating system task there",
 ]
 answer = 2
-explanation = "The done interrupt of the DMA channel belongs to core 3 and runs the handler there."
+explanation = "The done interrupt of the DMA channel belongs to core 2 and runs the handler there."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0037"

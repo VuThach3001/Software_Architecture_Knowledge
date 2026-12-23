@@ -1,19 +1,19 @@
 note = "ecu-bsw-mcal-n-04-adc"
 
 [[item]]
-id = "ecu-bsw-mcal-q-0022"
+id = "ecu-bsw-mcal-q-0064"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why do three of the five used ADC units need no ADC interrupt?"
+prompt = "Some ADC units need no ADC interrupt. Why?"
 options = [
   "Their results are never used by any software",
-  "Their results are read by polling in a task",
+  "Their results are copied by the ADC driver",
   "Their conversion is started by software only",
   "Their results are fetched by DMA or the timer",
 ]
 answer = 3
-explanation = "Two units use DMA. One result is read directly by a processor of the timer module."
+explanation = "A DMA channel or a processor of the timer module takes the result. Nobody waits for the ADC driver."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0023"
@@ -31,8 +31,8 @@ id = "ecu-bsw-mcal-q-0024"
 status = "draft"
 part = 2
 type = "written"
-prompt = "A pump driver wants one current value at a fixed point of its PWM period. Which four resources does it ask for?"
-model_answer = "It asks for an ADC signal with DMA access, for timer channels that drive the pump and give the measuring moment, for a DMA channel with the ADC unit as trigger, and for an interrupt handler of the DMA group."
+prompt = "A motor driver wants one current value at a fixed point of its PWM period. Which four resources does it ask for?"
+model_answer = "It asks for an ADC signal with DMA access, for timer channels that drive the motor and give the measuring moment, for a DMA channel with the ADC unit as trigger, and for an interrupt handler of the DMA group."
 rubric = [
   "ADC signal",
   "Timer channel as trigger",

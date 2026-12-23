@@ -60,7 +60,7 @@ that switch from the configuration value to the machine code.
 |---|---|
 | `X.c`, `X.h`, `X_Types.h` | Public functions and types, the same for all devices |
 | `X_Prv*.h` | Private data and inline functions, not for other modules |
-| `X_<Device>.c`, `X_Prv_<Device>.h` | Code for one microcontroller family. There is one set for each of the two families. |
+| `X_<Device>.c`, `X_Prv_<Device>.h` | Code for one microcontroller family. There is one set per family. |
 | `X_Vecu.c` | Stand-in for the hardware when the ECU is simulated on a PC |
 | `X_EcucParamDef_confrules.arxml` | Which parameters exist |
 | `X_BSWMD.arxml` | Module description for other tools |
@@ -90,12 +90,12 @@ build with `#error` when the family is unknown.
 **One parameter selects the device.** The Mcu configuration names the exact chip variant with its
 housing. The generator class of Mcu looks it up in a chain of four levels:
 
-| Level | Entries in the generated list | Example use |
-|---|---|---|
-| Family | 2 | Choose the family file |
-| Device | 9 | Skip a feature that one device lacks |
-| Type | 9 | Choose tables with channel counts |
-| Sub-type | 13 | Choose the pin list of the housing |
+| Level | Example use |
+|---|---|
+| Family | Choose the family file |
+| Device | Skip a feature that one device lacks |
+| Type | Choose tables with channel counts |
+| Sub-type | Choose the pin list of the housing |
 
 Mcu does this in the **forward** step. In that step a module writes values into the
 configuration of other modules, see
@@ -108,30 +108,29 @@ defines the selected family, device, type and sub-type, plus the number of cores
 the byte order. Each level has its own number range. A family can therefore never compare equal to
 a device by accident.
 
-A few names in the list are out of date. They all get the value 9999, which no real entry has. Old
+The list can also hold names that are out of date. They all get one value that no real entry has. Old
 code that compares with such a name still compiles without a warning, and its branch is never
-taken. This matters for reading: the project's lock header for SPI has a long branch of this kind
-([note 06](06_spi.md)).
+taken. This matters for reading: a long branch in the source can belong to a device that nobody supports
+any more.
 
-**Register headers are chosen by macro as well.** `neo_Reg` has 195 header files: 99 for one
-family, 91 for the other and five shared ones. The generated `neo_Reg_Cfg.h` has 61 macros. Each
-stands for one peripheral and holds the name of the right header. A driver includes the macro, not
-the file. When a device brings a new version of a peripheral, only the generated
-macro changes.
+**Register headers are chosen by macro as well.** `neo_Reg` holds a set of header files per family and a
+few shared ones. The generated `neo_Reg_Cfg.h` has one macro per peripheral. The macro holds the name of
+the right header. A driver includes the macro, not the file. When a device brings a new version of a
+peripheral, only the generated macro changes.
 
 #### 3. Worked Example
 
-Why are 4 of the 20 C files of `neo_Msc`, the driver for the serial power-stage link, empty in this
-build? Check each file against its conditions:
+An invented driver `X` has 12 C files. Why are 4 of them empty in the build? Check each file against its
+conditions:
 
-1. One file carries the name of the other family. The family condition is false. $20 - 1 = 19$ left.
-2. One file simulates the hardware on a PC. This is a build for the real ECU. $19 - 1 = 18$ left.
-3. Two files handle command sequences. The generated header sets the number of sequences to 0, so they
-   stay empty. $18 - 2 = 16$ left.
+1. One file carries the name of the other family. The family condition is false. $12 - 1 = 11$ left.
+2. One file simulates the hardware on a PC. This is a build for the real ECU. $11 - 1 = 10$ left.
+3. Two files handle an option. The generated header sets the number of entries for it to 0, so they
+   stay empty. $10 - 2 = 8$ left.
 
-Sixteen objects have content, together 6,552 bytes of code. In the image the driver has only 6,272 bytes.
-The missing 280 bytes are functions without a caller, which the linker removed. So there are two
-filters: the preprocessor works on conditions, and the linker works on use.
+Eight objects have content. Assume that they hold 5,000 bytes of code, but the map file shows only 4,600
+bytes in the image. The missing 400 bytes are functions without a caller, which the linker removed. So
+there are two filters: the preprocessor works on conditions, and the linker works on use.
 
 This gives a safe order for reading any driver here. First open `_neoout/X_Cfg.h` and note the
 switches. Then check the family. Only then read the C file. The other order costs hours, because

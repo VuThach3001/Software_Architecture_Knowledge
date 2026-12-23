@@ -42,7 +42,7 @@ flowchart LR
   class C,G mcal
   class K os
 ```
-*The channel number fixes the group, and the group fixes the core.*
+*The channel number fixes the group, and the group fixes the core. Eight channels per group is the size used in this note.*
 
 **DMA** (direct memory access) copies data without the CPU. AUTOSAR R19-11 has no DMA driver. Its
 general rules only warn that a register may have one master at a time in systems with several
@@ -51,82 +51,79 @@ drivers in this note fill similar gaps. See [note 01](01_mcal_package_tour.md) f
 
 #### 2. In the Reference Package
 
-**`neo_Dma` gives out channels.** The hardware has several DMA modules with many channels each. The build
-uses 22 channels. As with the timer module, a user asks for a channel by name in
-its own values file. The generated table holds for each name:
+**`neo_Dma` gives out channels.** The hardware has several DMA modules with many channels each. As with the
+timer module, a user asks for a channel by name in its own values file. The generated table holds for each
+name:
 
 - the module and the channel number,
 - the trigger source, which is a peripheral or none,
 - a function to call at the end, or a null pointer,
 - a linked channel that starts when this one is done.
 
-Twelve of the 22 names have a function. The others need none, for example the three send channels of SPI.
-The receive channel ends later, so its interrupt is enough. Exactly one channel uses the link: a
-pressure value arrives, and a second channel then copies an angle stamp from the timer module. No
-software runs between the two.
+Not every name needs a function. The send channel of SPI is an example: the receive channel ends later, so
+its interrupt is enough. A link is useful when two copies belong together. For example, a measured value
+arrives, and a second channel then copies a time stamp from the timer module. No software runs between
+the two.
 
 **Eight channels share one interrupt.** The operating system knows interrupts for groups, not for
 channels. The handler of a group looks at its eight channels in order. For each channel with a
 function it checks the interrupt request flag, clears it and calls the function. A user can also attach
-its own handler to the group interrupt. Both pump drivers do this.
+its own handler to the group interrupt. A fast complex driver can do this.
 
-**The group decides the core:**
+**The group decides the core.** All users and numbers in this table are **invented**. They belong to the small
+electric drive of [note 04](04_adc.md):
 
-| Core | Groups with an interrupt | Channels in use there | Users |
+| Core | Groups (module, group) | Channels in use | Users |
 |---|---|---|---|
-| 2 | 4 | 1 | Pump current |
-| 3 | 6 | 12 | SPI units A and B, combustion pressure, one injector buffer, second pump, valve voltage |
-| 4 | 2 | 6 | SPI unit C, four injector buffers |
-| None | | 3 | Voltages that are read without an interrupt |
+| 2 | Module 2, group 0 | 2 | SPI unit A, motor current |
+| 4 | Module 1, group 1 and module 2, group 2 | 4 | Three buffers of the data logger, display |
+| 5 | Module 1, group 0 | 2 | SPI unit B, one buffer of the data logger |
+| None | | 2 | Send channels of the two SPI units |
 
-Twelve group interrupts are installed. Four of them serve groups without a configured channel. They are
-prepared, but nothing raises them.
-
-The table shows a side effect. The five injector buffers belong to one function and use one DMA module.
-But the first has channel 7 and the others 9, 11, 13 and 15. Channel 7 is in group 0, the rest are in group 1. So one buffer is
-handled on core 3 and four on core 4. A user who shares data between the five handlers
-must think of two cores.
+The table shows a side effect. The four buffers of the data logger belong to one function and use one
+DMA module. They have the channels 7, 8, 9 and 10. Channel 7 is in group 0, the rest are in group 1. So one
+buffer is handled on core 5 and three on core 4. A user who shares data between the four handlers must think
+of two cores. Channels 8 to 11 would avoid this.
 
 **Locks: who waits for whom?** Each driver has its lock functions in `NeoConf`. The project chooses the
 kind. The standard calls such a protected part an **exclusive area** (SWS_BSWGeneral 7.1.12):
 
-| Lock | Drivers |
+| Lock | Drivers (examples) |
 |---|---|
 | Common lock of the basic software | Adc, Icu, Mcu, Pwm, Spi, `neo_AdcDs`, `neo_Gtm` |
 | Lock of its own | Port, `neo_Msc` |
 | Interrupts of the own core off | Short parts of Adc, Pwm and Icu |
 | None | Dio |
 
-The table lists only the drivers for clock, timers, input and output.
-
 A core that holds the common lock stops all others that want it, also for a different driver. A
 long section in one driver is then a delay for all. This is a reason to keep these sections to a
 few register accesses, and to give frequent users their own lock.
 
-**`neo_Mpu` is generated code.** A **memory protection unit** checks each access against a list of
-allowed address ranges. The lists depend on the linker areas of this project, so the generator
-writes complete C functions for them. The hand-written part is small: 1,264 bytes against 21,816 bytes of
-generated code. How the operating system switches these lists between tasks is a topic of
+**`neo_Mpu` is mostly generated code.** A **memory protection unit** checks each access against a list of
+allowed address ranges. The lists depend on the linker areas of the project. So the generator
+writes C functions for them, and a small hand-written part is common to all projects. How the operating
+system works with such lists is a topic of
 [OS and scheduling](../../../09_OS-and-Scheduling/README.md).
 
 **`neo_Msc` drives the serial link to the power stages.** It samples timer outputs in hardware and
-also sends commands. Its state is 5,119 bytes. Most of it lies in RAM close to core 3, because its
-interrupts run there. It follows the file pattern of [note 02](02_driver_file_pattern_and_device_variants.md).
+also sends commands. It follows the file pattern of [note 02](02_driver_file_pattern_and_device_variants.md).
 
-**Some extra drivers are present but not configured,** for example `neo_I2C` and `neo_Dfa`. The generator still
-writes a header and a report for them. The header lacks the "is configured" switch, so all C files of
-these drivers stay empty.
+**An extra driver can be present without being configured.** The generator then still writes a header and a
+report for it. The header lacks the "is configured" switch, so all C files of this driver stay
+empty. Look for this switch first when you study one of them.
 
 #### 3. Worked Example
 
-**A new device needs a DMA channel. Its data is used on core 4. Which channel do you take?**
+**A new device needs a DMA channel. Its data is used on core 4. Which channel do you take?** Use the
+invented table from part 2.
 
 1. The group is the channel number divided by eight, without the rest. Channel 21 is in group 2, because
    $21 = 2 \times 8 + 5$.
-2. Core 4 owns two groups in two different modules: channels 8 to 15 in one, channels 0 to 7 in the other.
-3. In the first group the channels 9, 11, 13 and 15 are taken. Free are 8, 10, 12 and 14.
-4. In the second group the channels 1 and 2 are taken. Free are 0, 3, 4, 5, 6 and 7.
-5. That makes $4 + 6 = 10$ candidates. The trigger of the device must also be connected to the module.
+2. Core 4 owns two groups: channels 8 to 15 in module 1, and channels 16 to 23 in module 2.
+3. In the first group the channels 8, 9 and 10 are taken by the data logger. Free are 11 to 15, so 5
+   channels.
+4. In the second group the display has channel 17. Free are 16 and 18 to 23, so 7 channels.
+5. That makes $5 + 7 = 12$ candidates. The trigger of the device must also be connected to the module.
    This is a question for the chip manual.
 
 What happens with a channel from a group of core 2 instead? The transfer works, and the data is correct.

@@ -103,8 +103,8 @@ holds the function pointers for "set mode" and "set trigger condition". The mana
 number, and `WdgIf` calls through the table. The generator fills the table from the same
 configuration as the instance files, so both always fit together.
 
-**Locks are a project choice.** As for the other drivers, the lock functions are in `NeoConf`. Which ones this
-driver uses is not shown here. The general rule for any shared driver code is:
+**Locks are a project choice.** As for the other drivers, the lock functions are in `NeoConf`. The general
+rule for any shared driver code is:
 
 | Danger | Kind of lock that helps | Reason |
 |---|---|---|

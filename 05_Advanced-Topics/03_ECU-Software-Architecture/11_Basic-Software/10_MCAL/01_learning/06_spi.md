@@ -50,21 +50,22 @@ stateDiagram-v2
 *One state machine per SPI unit. Only the step from "Start channel" to "Finish channel" waits for hardware.*
 
 Sequences, jobs, channels and the common transmit function are explained in the general topic, see
-[MCAL](../../../../../02_Software/19_AUTOSAR/11_MCAL/README.md). The reference package has 154 sequences on
-three SPI units. Every core may ask for one. This note answers how one driver serves six cores.
+[MCAL](../../../../../02_Software/19_AUTOSAR/11_MCAL/README.md). The reference package has
+several SPI units, and every core may ask for a transfer. This note answers how one driver serves six
+cores.
 
 #### 2. In the Reference Package
 
-**Six C files, two with content.** `Spi.c` holds the queue and the state machine. One family file holds
-the registers and the DMA settings. The other four are empty in this build: the other family,
-a software SPI on the timer module, an arbiter for some devices, and a simulation for the PC.
+**Common file and family file.** `Spi.c` holds the queue and the state machine. One family file holds
+the registers and the DMA settings. Other files are options: a software SPI on the timer module, an arbiter
+for some devices, and a simulation for the PC.
 
 **The queue is a linked list.** For each unit and each priority there is one anchor. A request does
 this, all inside one lock:
 
 1. Refuse the request if the sequence is still running.
 2. Refuse it if a **dependent** sequence is running, one that contains the same job. The generator
-   writes these lists. Here they are empty, so no sequence blocks another.
+   writes these lists. If no two sequences share a job, the lists are empty.
 3. Mark the sequence as pending and its jobs as queued. Append it to the list of its unit and priority.
 4. If the unit is idle, set the state to "check queue" and start the handler.
 
@@ -76,21 +77,21 @@ normally receives data. The caller sets up a copy of **one dummy byte** and star
 When the byte is copied, the DMA raises its normal "done" interrupt, and that interrupt belongs to the
 right core.
 
+An **invented** assignment shows the effect:
+
 | SPI unit | Interrupt of its receive DMA channel | Handler runs on |
 |---|---|---|
-| A | Belongs to core 3 | Core 3 |
-| B | Belongs to core 3 | Core 3 |
-| C | Belongs to core 4 | Core 4 |
+| A | Belongs to core 2 | Core 2 |
+| B | Belongs to core 5 | Core 5 |
 
 So the core of a unit is not an SPI setting. It follows from the DMA channel number, see
-[note 09](09_dma_mpu_and_extra_drivers.md). There is a second way in the source, a software interrupt of the
-operating system. It is meant for a device name that is out of date, so it is never compiled.
+[note 09](09_dma_mpu_and_extra_drivers.md). A software interrupt of the operating system would do the same
+job, but it needs one more interrupt per unit.
 
 **The handler works until it must wait.** It is a loop. One interrupt can finish a channel, finish the
 job, look into the queue and start the next job. Then the handler returns. The notification of the finished job is called
 **after** the next job has been started. The bus is busy again while the user code runs. The standard
-asks for this order: first schedule, then notify (SWS_SPIHandlerDriver 7.3). An option could
-swap the order. It is off.
+asks for this order: first schedule, then notify (SWS_SPIHandlerDriver 7.3).
 
 **Two rules for priority:**
 
@@ -111,14 +112,14 @@ init is done, it waits until the word is zero and switches to the simple version
 
 ![A transfer request crosses to the core that owns the SPI unit: queue, dummy byte, interrupt, transfer.](assets/06_spi-start-on-another-core.svg)
 
-*The caller only writes the queue and moves one byte. Everything else happens on the owner core.*
+*The caller only writes the queue and moves one byte. Everything else happens on the owner core. The core numbers are an example.*
 
 #### 3. Worked Example
 
-Unit A is idle. Sequence S has three jobs of 40 µs with priority 0. Sequence T has one job of 32 µs
+Unit A is idle. All times are invented. Sequence S has three jobs of 40 µs with priority 0. Sequence T has one job of 32 µs
 with priority 1. Core 1 requests S at 0 µs. Core 4 requests T at 50 µs. The run time of the handler is left out.
 
-| Time | Core 3 (handler) | Bus |
+| Time | Core 2 (handler) | Bus |
 |---|---|---|
 | 0 µs | Dummy byte interrupt: finds S, starts S1 | S1 |
 | 40 µs | S1 done, queue: only S, starts S2 | S2 |
@@ -134,7 +135,7 @@ Now let S be not interruptible. S3 runs from 80 to 120 µs, and T from 120 to 15
 
 The longest wait of a high-priority sequence is therefore the longest **job** if all others can be
 interrupted. It is the longest **sequence** if they cannot. That is why only few
-sequences should be not interruptible. In this build it is three of 154.
+sequences should be not interruptible.
 
 #### 4. Elsewhere
 

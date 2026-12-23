@@ -26,7 +26,7 @@ status: draft
 ### Cue Column
 - Who sets the period of a PWM channel for the first time?
 - Why can a new duty never cut a pulse in half?
-- Where do most PWM signals of this ECU leave the microcontroller?
+- Which ways can a PWM signal take out of the timer module?
 
 ### Notes Section
 
@@ -49,7 +49,7 @@ flowchart TB
 
 The jobs of the three drivers, the duty format and the measuring modes are in the general topic, see
 [MCAL](../../../../../02_Software/19_AUTOSAR/11_MCAL/README.md). The short version: Pwm drives,
-Icu measures, Gpt is not configured here. This note shows how thin standard drivers sit on
+Icu measures, Gpt gives time events. This note shows how thin standard drivers sit on
 a large timer module.
 
 #### 2. In the Reference Package
@@ -67,19 +67,18 @@ Module and channel number are not in the table. The driver asks `neo_Gtm` each t
 this ID?" The answer comes from the timer table. If the project moves a signal to another channel,
 only the timer table changes.
 
-Of the 23 PWM channels, 20 use the 16-bit kind and three the 24-bit kind.
-
 **The init work is divided.** Pwm sends the start values of each channel to the configuration of
 `neo_Gtm` in the forward step. So:
 
-1. `neo_Gtm_Init` writes clock, first period and duty of every channel. Only the two channels that trigger
-   the ADC start here. All other PWM outputs stay off.
+1. `neo_Gtm_Init` writes clock, first period and duty of every channel. Channels marked for an early start,
+   for example an ADC trigger, start here. All other PWM outputs stay off.
 2. `Pwm_Init`, which runs later, enables the output of each channel and then starts the counters.
 
 The second step uses two loops. First all outputs are enabled, then all counters are started, one
-shortly after the other. Six half-bridge channels have a **start offset**. For them the timer table
+shortly after the other. A channel can have a **start offset**. For it the timer table
 holds a first period of a different length without a pulse. `Pwm_Init` then writes the real start
-values to the shadow registers. So these bridges do not all switch at the same moment.
+values to the shadow registers. With different offsets, several power stages do not all switch at the same
+moment.
 
 **A new duty waits for the end of the period.** Each channel has two pairs of registers: an
 **active** pair, which the counter compares with, and a **shadow** pair, which software writes. At the
@@ -94,51 +93,52 @@ The enable bits of eight neighbouring channels share one register. Still, no loc
 here, because the register accepts a two-bit command per channel: "enable", "disable" or "leave
 as it is". A single write changes one channel and leaves the seven neighbours alone.
 
-**Where the signals go.** The timer report and the port table name the destination of each output:
+**Where the signals go.** The timer report and the port table name the destination of each output. There are
+three:
 
-| Destination | PWM channels |
+| Destination | Typical use |
 |---|---|
-| Serial link to the power stages (`neo_Msc`) | 14 |
-| Pin of the microcontroller | 7 |
-| Trigger input of an ADC unit | 2 |
+| Serial link to the power stages (`neo_Msc`) | Many switched loads with few pins |
+| Pin of the microcontroller | Signals that need an exact edge outside |
+| Trigger input of an ADC unit | A measurement at a fixed moment. The signal never leaves the chip. |
 
-Most PWM signals never reach a pin of their own. The timer channel is wired inside the chip to the
-serial link, which samples it and sends the level as one bit of a frame.
+On the first way, the timer channel is wired inside the chip to the serial link. The link samples it and
+sends the level as one bit of a frame. The sampling adds a small delay, so very exact edges need a pin.
 
-**RAM follows the user.** Every channel has a 44-byte state: last period, last pulse, time of the
+**RAM follows the user.** Every channel has a small state: last period, last pulse, time of the
 last change. The generator makes a separate variable for each channel instead of one array. The
-linker can then place each of them near its caller. In this image eight lie in the RAM areas of
-core 0, nine in those of core 1 and six in those of core 2.
+linker can then place each of them near the core that calls it.
 
-**Icu is the small brother.** It has two channels with 36 bytes each. Its interrupt code does one
+**Icu is the small brother.** Its interrupt code does one
 thing: it reads the time stamp, stores it under the common lock, and calls the notification after
 every n-th edge. For signal measurement there is no interrupt at all. The driver reads period and
 pulse from the hardware when the caller asks.
 
-**Gpt is compiled to nothing.** Its three C files give empty objects. The generated `Gpt_Cfg.h` contains only a remark.
-Periodic work comes from the operating system instead.
+**Gpt is an option.** Its C files give empty objects in a project that does not configure it. Periodic work
+can also come from the operating system, which has alarms and schedule tables. A driver that needs only the
+time can read the free-running timer of Mcu ([note 03](03_mcu_port_dio.md)).
 
 #### 3. Worked Example
 
 **When does a new duty reach the actuator?**
 
-A half-bridge channel has a period of 3,125 ticks of 320 ns, which is 1,000 µs. The software writes a
-new duty when the counter stands at 2,000.
+All values in this example are invented. A motor channel has a period of 2,000 ticks of 500 ns, which is
+1,000 µs. The software writes a new duty when the counter stands at 1,200.
 
 1. The shadow registers get the values at once.
-2. The current period still needs $3{,}125 - 2{,}000 = 1{,}125$ ticks.
-3. $1{,}125 \times 320$ ns $= 360$ µs. Then the copy happens, and the new pulse starts.
+2. The current period still needs $2{,}000 - 1{,}200 = 800$ ticks.
+3. $800 \times 500$ ns $= 400$ µs. Then the copy happens, and the new pulse starts.
 
 In the worst case the write comes just after the copy. The delay is then almost one full period.
 
-| Channel type | Period | Largest delay |
+| Channel (invented) | Period | Largest delay |
 |---|---|---|
-| Half-bridge | 1,000 µs at start | 1 ms |
-| Many pumps and valves | about 10 ms at start | 10 ms |
-| Fan | 20 ms at start, up to 500 ms allowed | 500 ms |
+| Motor | 1 ms | 1 ms |
+| Valve | 10 ms | 10 ms |
+| Fan | 100 ms | 100 ms |
 
-The fan channel also shows the price of a slow clock. Its tick is 81.92 µs, so 20 ms are only 244 ticks.
-One tick is then $1 / 244 = 0.41$ % of duty.
+The clock has a price too. Assume that the fan channel uses a slow clock with a tick of 100 µs and a period of
+20 ms. The period is then only 200 ticks. One tick is $1 / 200 = 0.5$ % of duty.
 
 A closed loop must know this delay. A 1 ms controller on a 10 ms PWM calculates ten values and only
 the last one has an effect.
@@ -153,7 +153,7 @@ If the duty must change at once, for example to stop a motor, waiting for the en
 AUTOSAR has `Pwm_SetOutputToIdle` for this. It sets the idle level immediately.
 
 **Related**
-- [04 · ADC](04_adc.md), which two PWM channels start
+- [04 · ADC](04_adc.md), which a PWM channel can trigger
 - [08 · Generic timer module driver](08_generic_timer_module_driver.md)
 - [Forwarding values between modules](../../../03_Configuration-Process/01_learning/05_forwarding_values_between_modules.md)
 - [I/O services](../../11_IO-Services/README.md)
