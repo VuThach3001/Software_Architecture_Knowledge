@@ -17,8 +17,7 @@ sources:
     - { package: configuration_output, path: "_neoout/NeoComScl_NetMtrx_RxSignalCopy.c" }
     - { package: configuration_output, path: "_neoout/NeoComScl_Appl_SubSystemProc.c" }
     - { package: NeoComVeh, path: "NeoComVeh/NeoComCIL_Adapt" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C5_Q1_5ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/neomsgcp/neomsgcp_copy.c" }
 status: draft
 ---
@@ -66,10 +65,10 @@ The most useful question for a wrong value is not "which module is broken?" but 
 
 ```mermaid
 sequenceDiagram
-  participant C as CAN interrupt, core 2
+  participant C as CAN interrupt, core A
   participant M as Com buffers
-  participant F as 5 ms task, core 5
-  participant T as 10 ms task, core 2
+  participant F as 5 ms task, core B
+  participant T as 10 ms task, core A
   participant G as Global message
   participant R as Reader task
   C->>C: Can, CanIf, PduR
@@ -84,17 +83,19 @@ sequenceDiagram
 
 ##### The step table
 
+The periods and the cores A and B are **invented**. Look up those of your project in the schedule report.
+
 | # | Where | Task or interrupt, core | The value here | What starts the next step |
 |---|---|---|---|---|
 | 1 | CAN controller | Hardware | Bits of an accepted frame in the receive FIFO | Receive interrupt |
-| 2 | `_neoout/Can.c` | CAN interrupt, core 2 | Bytes, id and length | Call of `CanIf_RxIndication` |
+| 2 | `_neoout/Can.c` | CAN interrupt, core A | Bytes, id and length | Call of `CanIf_RxIndication` |
 | 3 | `CanIf_RxIndication.c` | Same | Same bytes, now with a PDU number | Call through a function table |
 | 4 | PduR, table in `PduR_PBcfg.c` | Same | Same bytes | Call of `Com_RxIndication` |
 | 5 | `Com_RxIndication.c` | Same | Bytes in the PDU buffer, and a flag | Nothing. The interrupt is done |
-| 6 | `Com_MainFunctionRx.c` | `NeoTask_C5_Q1_5ms`, core 5 | Raw number in the signal buffer | Nothing. The value waits |
-| 7 | `NeoComScl_NetMtrx_RxSignalCopy.c` | 5 ms on core 5 or 10 ms on core 2 | Raw variable | Next call in the same task |
+| 6 | `Com_MainFunctionRx.c` | Communication task, 5 ms, core B | Raw number in the signal buffer | Nothing. The value waits |
+| 7 | `NeoComScl_NetMtrx_RxSignalCopy.c` | 5 ms on core B or 10 ms on core A | Raw variable | Next call in the same task |
 | 8 | Conversion function of this PDU | Same | Physical value | Task end |
-| 9 | Interface layer `NeoComCIL_…`, if needed | 5 ms, core 5, or other tasks | Adapted value | Task end |
+| 9 | Interface layer `NeoComCIL_…`, if needed | 5 ms, core B, or other tasks | Adapted value | Task end |
 | 10 | Message send step | End of the task | Global message | Start of the reader's task |
 | 11 | Message receive step | Start of the reader's task | Private copy of the reader | The function runs |
 
@@ -109,8 +110,8 @@ later (SWS COM 7.3.5.4). The other kind, *immediate*, would unpack the signals i
 
 ##### Hand-over 2: the flag
 
-The main function for the CAN bus runs in the 5 ms task on core 5. It finds the flag, clears it and unpacks all
-signals of the PDU. The core changes here for the first time: the interrupt ran on core 2.
+The main function for the CAN bus runs in the 5 ms task on core B. It finds the flag, clears it and unpacks all
+signals of the PDU. The core changes here for the first time: the interrupt ran on core A.
 
 ##### Hand-over 3: a second collection
 
@@ -133,7 +134,7 @@ marks the step that did not run.
 | First wrong place | Look at |
 |---|---|
 | Not in the PDU buffer | Bus trace, controller filter, PDU table of CanIf, PDU group in Com |
-| PDU buffer right, signal buffer old | Does the 5 ms task on core 5 run? |
+| PDU buffer right, signal buffer old | Does the 5 ms task on core B run? |
 | Signal buffer right, raw variable old | Is this PDU switched on in this configuration? |
 | Raw variable right, value wrong | Factor and offset in the signal mapping |
 | Value right in the global message, reader sees another | Copy of the reader's task: age, or another writer |

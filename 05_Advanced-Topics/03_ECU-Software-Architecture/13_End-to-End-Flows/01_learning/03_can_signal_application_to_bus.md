@@ -17,7 +17,7 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_Transmit.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_TxConfirmation.c" }
     - { package: configuration_output, path: "_neoout/Can.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C5_Q1_5ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
 status: draft
 ---
@@ -69,9 +69,9 @@ COM knows three transmission modes: periodic, direct and mixed (SWS COM 7.3.3.1)
 sequenceDiagram
   participant W as Writer task
   participant M as Global message
-  participant F as 5 ms task, core 5
+  participant F as 5 ms task, core B
   participant K as CanIf and Can
-  participant I as CAN interrupt, core 2
+  participant I as CAN interrupt, core A
   W->>M: send step at the task end
   F->>M: receive step at the task start
   F->>F: is this PDU due now?
@@ -85,11 +85,13 @@ sequenceDiagram
 
 ##### The step table
 
+The periods and the cores A and B are **invented**. Look up those of your project in the schedule report.
+
 | # | Where | Task or interrupt, core | The value here | What starts the next step |
 |---|---|---|---|---|
 | 1 | Application function | Its own task, any core | Physical value, private | Task end |
 | 2 | Message send step | End of the same task | Global message | Start of the 5 ms task |
-| 3 | Message receive step | `NeoTask_C5_Q1_5ms`, core 5 | Copy of this task | Order in the task |
+| 3 | Message receive step | Communication task, 5 ms, core B | Copy of this task | Order in the task |
 | 4 | Shell in `NeoComScl_Appl_SubSystemProc.c` | Same, near the end | Same copy | Call of each conversion function |
 | 5 | Conversion function of the PDU | Same | It asks Com "due?", then makes the raw number | Call of `Com_SendSignal` |
 | 6 | `Com_SendSignal` | Same | Bits in the PDU buffer | Next call in the task |
@@ -98,11 +100,11 @@ sequenceDiagram
 | 9 | `CanIf_Transmit.c` | Same | Id, length and bytes | Call of `Can_Write` |
 | 10 | `Can_Write` in `Can.c` | Same | Transmit buffer in the message RAM | The bus is free |
 | 11 | CAN controller | Hardware | Frame on the bus | Transmit event |
-| 12 | `CanIf_TxConfirmation.c` | CAN interrupt, core 2 | No data, only "sent" | Callbacks upwards |
+| 12 | `CanIf_TxConfirmation.c` | CAN interrupt, core A | No data, only "sent" | Callbacks upwards |
 
 ##### Hand-over 1: the message arrives in another task
 
-The send conversions for CAN run on core 5, but the writers run on several cores. So the
+The send conversions for CAN run on one core, core B in our example, but the writers run on several cores. So the
 5 ms task has its own copy of the message. The suffix of a copy names the priority and the core of its task. The copy is made at the **start** of the 5 ms task, and the
 conversion runs near its **end**. A value that is published in between must wait for the next round.
 
