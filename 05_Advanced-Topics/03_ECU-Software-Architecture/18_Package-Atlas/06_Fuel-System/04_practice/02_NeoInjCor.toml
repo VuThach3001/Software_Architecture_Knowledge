@@ -1,0 +1,54 @@
+note = "atlas-fuel-system-n-02-neoinjcor"
+
+[[item]]
+id = "atlas-fuel-system-q-0007"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A correction for a cold environment looks wrong. Which package do you open?"
+options = ["`NeoInjCor`", "`NeoInjSet`", "`NeoInjHyd`", "`NeoEpm`"]
+answer = 1
+explanation = "Corrections for the environment belong to the set points. `NeoInjCor` only balances the cylinders."
+
+[[item]]
+id = "atlas-fuel-system-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why does the package have a component for the errors of the toothed wheel?"
+options = ["They change the pressure in the rail", "They delay the driver of the injector", "They decide how many modes exist", "They look like differences between cylinders"]
+answer = 3
+explanation = "The speed is measured with the wheel. An error of a tooth repeats like a weak or a strong cylinder."
+
+[[item]]
+id = "atlas-fuel-system-q-0009"
+type = "written"
+status = "draft"
+part = 2
+prompt = "The whole engine delivers too little torque. Explain why `NeoInjCor` is not the place to look."
+model_answer = "The package makes the cylinders equal. It gives small corrections of the quantity for each cylinder and is not a torque demand. The level of the torque comes from the torque path and the quantity coordination."
+rubric = ["The package makes cylinders equal", "It is not a torque demand", "The level of the torque comes from the torque path"]
+
+[[item]]
+id = "atlas-fuel-system-q-0010"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which signal does cylinder balancing use?"
+back = "The engine speed. Each combustion accelerates the crankshaft a little."
+
+[[item]]
+id = "atlas-fuel-system-q-0011"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which prefix do the working folders of `NeoInjCor` have?"
+back = "`NeoFBC_`."
+
+[[item]]
+id = "atlas-fuel-system-q-0012"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which package uses the correction of `NeoInjCor`?"
+back = "`NeoInjHyd`, on the way from quantity to duration."

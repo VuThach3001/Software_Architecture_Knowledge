@@ -1,0 +1,54 @@
+note = "atlas-fuel-system-n-05-neoinjsys"
+
+[[item]]
+id = "atlas-fuel-system-q-0025"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which folder forms the final start of the main injection?"
+options = ["`NeoInjCrv_MI1Set`", "`NeoInjCrv_MI1`", "`NeoInjCrv_MI1Cor`", "`NeoInjCtl_qCo`"]
+answer = 1
+explanation = "Folders with only the name of the injection are in `NeoInjSys` and form the final value. The ending `Set` or `Cor` marks a part of the set point."
+
+[[item]]
+id = "atlas-fuel-system-q-0026"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "An exhaust function needs the total fuel quantity. What is the best source?"
+options = ["The set points of `NeoInjSet`", "The duration of `NeoInjHyd`", "The sums of `NeoInjSys_CtlQnt`", "The demand of `NeoTCE`"]
+answer = 2
+explanation = "The sums do not depend on the pattern, and they contain what the injection was really asked to deliver."
+
+[[item]]
+id = "atlas-fuel-system-q-0027"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Which two inputs meet in `NeoInjSys`, and what happens with them?"
+model_answer = "The fuel demand comes from the torque model NeoTME, and the pattern with the set points comes from NeoInjSet. NeoInjSys forms the final quantity and the start of each injection from both and gives the plan to NeoInjHyd."
+rubric = ["Fuel demand from NeoTME", "Pattern and set points from NeoInjSet", "Result: quantity and start of each injection for NeoInjHyd"]
+
+[[item]]
+id = "atlas-fuel-system-q-0028"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `NeoInjCtl_qCo` do?"
+back = "It forms the one quantity that the injection must deliver."
+
+[[item]]
+id = "atlas-fuel-system-q-0029"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is the injection plan made again for each combustion?"
+back = "The demand and the speed can change from one combustion to the next."
+
+[[item]]
+id = "atlas-fuel-system-q-0030"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Does `NeoInjSys` calculate how long an injector stays open?"
+back = "No. The duration is calculated in `NeoInjHyd`."
