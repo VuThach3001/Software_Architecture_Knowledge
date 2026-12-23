@@ -118,8 +118,8 @@ is the same, but each core reaches its own copy. For the other cores there is a 
 uses the normal name and gets the right value on every core.
 
 ##### Helpers for several banks
-A **bank** is a group of cylinders with its own air or exhaust path. Some engines have one bank, others have two. The architecture file of
-the repository names the package `NeoHESrv` "Hybrid and Engine Services", but the code shows helpers for banks:
+A **bank** is a group of cylinders with its own air or exhaust path. Some engines have one bank, others have two. The package
+`NeoHESrv` holds helpers for such engines:
 
 | Part | What it gives |
 |---|---|
