@@ -366,7 +366,7 @@ modules = 7
 name = "NeoCoEng"
 cluster = 5
 title = "Engine Coordinator"
-purpose = "Coordinates engine operating states and modes."
+purpose = "Owner of the engine state and of the operating mode, which most functions around the engine read."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/01_NeoCoEng.md"
 files = { arxml = 1, neobam = 1, c = 34, h = 57, other = 11, xml = 80 }
 modules = 24
@@ -375,7 +375,7 @@ modules = 24
 name = "NeoEngDem"
 cluster = 5
 title = "Engine Demand"
-purpose = "Collects engine demands and limits (to verify)."
+purpose = "Demands of the engine itself on torque and speed, for example for a smooth stop and for special modes."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/02_NeoEngDem.md"
 files = { c = 6, h = 9, other = 1, xml = 27 }
 modules = 8
@@ -384,7 +384,7 @@ modules = 8
 name = "NeoEngM"
 cluster = 5
 title = "Engine Mechanics"
-purpose = "Engine mechanics: friction, speed and related quantities (to verify)."
+purpose = "Functions around the engine mechanics, grouped by role: lubrication, crankcase and oil service."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/03_NeoEngM.md"
 files = { c = 10, h = 16, other = 2, xml = 44 }
 modules = 15
@@ -393,7 +393,7 @@ modules = 15
 name = "NeoEngStrt"
 cluster = 5
 title = "Engine Start"
-purpose = "Start and stop coordination of the engine."
+purpose = "Coordinates the start on engine level: start torque, start events, and a new start during a stop."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/04_NeoEngStrt.md"
 files = { c = 12, h = 2, other = 12, xml = 45 }
 modules = 14
@@ -402,7 +402,7 @@ modules = 14
 name = "NeoEngTmr"
 cluster = 5
 title = "Engine Timers"
-purpose = "Engine running times and timers."
+purpose = "Total running time of the engine and the times that engine and vehicle were off."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/05_NeoEngTmr.md"
 files = { arxml = 3, c = 7, h = 4, other = 2, xml = 33 }
 modules = 9
@@ -410,8 +410,8 @@ modules = 9
 [[package]]
 name = "NeoSysCo"
 cluster = 5
-title = "System Coordinator"
-purpose = "System observer and coordinator of system-level states (to verify)."
+title = "System Observer"
+purpose = "Observer for on-board diagnosis: collects results of monitors and prepares them for the tester."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/06_NeoSysCo.md"
 files = { arxml = 1, c = 10, h = 9, other = 8, xml = 25 }
 modules = 13
@@ -420,7 +420,7 @@ modules = 13
 name = "NeoTCE"
 cluster = 5
 title = "Torque Coordination Engine"
-purpose = "Coordinates torque requests along the torque path."
+purpose = "Torque coordination of the engine: converts demands to inner torque and forms one value for the slow and one for the fast path."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/07_NeoTCE.md"
 files = { c = 5, other = 4, xml = 17 }
 modules = 6
@@ -429,7 +429,7 @@ modules = 6
 name = "NeoTME"
 cluster = 5
 title = "Torque Model Engine"
-purpose = "Torque model of the engine: conversion between torque and injection quantity."
+purpose = "Torque model of the engine: conversion between torque and injection quantity in both directions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/08_NeoTME.md"
 files = { neobam = 1, c = 20, h = 25, other = 7, xml = 54 }
 modules = 29

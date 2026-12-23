@@ -1,0 +1,54 @@
+note = "atlas-engine-and-torque-n-06-neosysco"
+
+[[item]]
+id = "atlas-engine-and-torque-q-0031"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You search for the coordination of the engine states. Which statement is right?"
+options = ["Open `NeoSysCo`, the name says coordinator", "Open `NeoSysCo`, folder `NeoSysOba_Mem`", "Open `NeoDiaApl`, it owns the states", "Open `NeoCoEng`, `NeoSysCo` is an observer"]
+answer = 3
+explanation = "Despite its name, `NeoSysCo` observes diagnosis results. The engine states belong to `NeoCoEng`."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0032"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A value on the tester looks wrong. Where in `NeoSysCo` do you begin, if you follow the chain backwards?"
+options = ["At `NeoSysOba_Mem`", "At `NeoSysOba_TstrIf`", "At `__NeoSysDiag`", "At `NeoSysDiag_MCSP`"]
+answer = 1
+explanation = "`NeoSysOba_TstrIf` is the interface to the tester, so it is the last step of the chain."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0033"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain the difference between a monitor and an observer."
+model_answer = "A monitor checks one part of the vehicle and gives a result. An observer checks nothing itself. It collects the results of many monitors, keeps them and prepares them for a tester."
+rubric = ["A monitor checks one part", "An observer checks nothing itself", "It collects, keeps and prepares results"]
+
+[[item]]
+id = "atlas-engine-and-torque-q-0034"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who receives the prepared values of `NeoSysCo`?"
+back = "Diagnostic packages such as `NeoDiaApl` and `NeoDSMApl`, and through them the tester."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0035"
+type = "card"
+status = "draft"
+part = 2
+prompt = "In which order does a result pass through `NeoSysCo`?"
+back = "Monitor, observer group `NeoSysDiag_`, evaluation group `NeoSysOba_`, tester."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0036"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two folder prefixes does `NeoSysCo` have?"
+back = "`NeoSysDiag_` for the observer group and `NeoSysOba_` for the evaluation group."
