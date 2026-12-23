@@ -168,8 +168,8 @@ large. A check against the expected range simply throws such a value away.
 | Pressure sensor in each injector | The pressure drop shows the quantity directly |
 | Lambda control in gasoline engines | The oxygen in the exhaust shows the error of the total quantity. It also uses a fast controller and a slow learned value |
 
-The same pattern appears in the [driver of the high-pressure pump valve](../../../11_Basic-Software/12_Complex-Drivers/README.md): a nominal
-value from maps, plus a learned offset from memory.
+The same pattern appears in the [adaptation of a solenoid valve](../../../11_Basic-Software/12_Complex-Drivers/README.md): an expected
+value, plus a learned offset from memory.
 
 **Related**
 - [02 · Injection setpoints](02_injection_setpoints.md)

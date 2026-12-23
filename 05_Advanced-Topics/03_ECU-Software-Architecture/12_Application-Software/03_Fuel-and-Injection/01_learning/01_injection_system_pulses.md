@@ -106,16 +106,15 @@ advantage is that 1 mg in the pilot and 1 mg in the main injection need not give
 
 ##### Two tasks for one combustion
 
-The calculation is split over two engine-synchronous tasks. Both run once per combustion:
+There are two engine-synchronous tasks for each combustion. `NeoTask_SyncS1` comes first, `NeoTask_SyncS0` comes later. This
+makes a division of the work possible:
 
-1. `NeoTask_SyncS1` comes first. It calculates and plans the **pilot** injections.
-2. `NeoTask_SyncS0` comes later. It calculates and plans the **main** injection.
+- A pulse that comes early must be planned in the earlier task, or it is not ready in time.
+- A pulse that comes later can wait for the later task. Its calculation then uses newer values.
 
-So the pilot is finished in time, and the main injection still uses newer values. But there is a catch. The distance between
-pilot and main must be right, and the main injection is not yet calculated. `NeoInjCrv_PiI` therefore
-first **estimates** the start of the main injection. From there it goes backwards: normally each pilot
-gets its start relative to the pulse that follows it. (The code can also use an angle relative to TDC.) An estimated duration of the pilot
-makes sure that a pause remains.
+But there is a catch. The distance between two pulses must be right, and the later pulse is not yet calculated when the
+earlier one is planned. The general answer is to **estimate** the start of the later pulse first and to go backwards from
+there. An estimated duration of the earlier pulse makes sure that a pause remains.
 
 ##### The hand-over
 
@@ -152,7 +151,8 @@ both pulses give the same torque per mg. The main injection gets 40 − 4 = 36 m
 | Main wake-up, lead time 1.5 ms | 354° − 18° | 336° |
 | Pilot wake-up, lead time 1.5 ms | 330° − 18° | 312° |
 
-**Is the plan early enough?** The driver needs the plan before the wake-up. `NeoTask_SyncS1` starts 132° before TDC, at 228°. Until 312°
+**Is the plan early enough?** The driver needs the plan before the wake-up. In this invented engine the earlier task plans the pilot, and the
+later one plans the main injection. `NeoTask_SyncS1` starts 132° before TDC, at 228°. Until 312°
 there are 84° or 7 ms. `NeoTask_SyncS0` starts at 276°. Until 336° there are 60° or 5 ms. Both are early enough. If the pilot
 were planned in `NeoTask_SyncS0`, only 36° or 3 ms would remain.
 

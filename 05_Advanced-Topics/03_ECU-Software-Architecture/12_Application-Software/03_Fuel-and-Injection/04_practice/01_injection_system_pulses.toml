@@ -50,12 +50,12 @@ prompt = "What does a pilot injection do?"
 back = "It burns first and warms the cylinder. The main injection then ignites quickly and burns more softly, so the engine is less noisy."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0006"
+id = "ecu-asw-fuel-and-injection-q-0043"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which engine-synchronous task plans which pulse?"
-back = "`NeoTask_SyncS1` comes first and plans the pilot injections. `NeoTask_SyncS0` comes later and plans the main injection."
+prompt = "What is the advantage of two engine-synchronous tasks for each combustion?"
+back = "The earlier task plans what must be ready soon. The later task plans the rest and uses newer values."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0007"
