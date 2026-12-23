@@ -5,7 +5,7 @@ kind: flow
 packages: [NeoComDia, NeoDSMApl, NeoDiaBas, NeoComPtc, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.2.1, 7.3.4.6, 7.3.4.12, 7.3.4.14, 7.3.4.15, 7.3.4.16.1, 7.4.4.1, 7.4.4.3, 7.4.4.3.2, 7.4.4.3.3, 7.4.4.3.4, 7.4.4.4, 7.5.2.1" }
+    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.2.1, 7.3.4.6, 7.3.4.12, 7.3.4.14, 7.3.4.15, 7.3.4.16.1, 7.4.4.1, 7.4.4.3, 7.4.4.3.2, 7.4.4.3.3, 7.4.4.3.4, 7.4.4.4, 7.5.1.8, 7.5.2.1" }
   code:
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_Dsd.c" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_Dsl.c" }
@@ -96,28 +96,28 @@ configured limit prevents an endless series (7.3.4.6).
 
 Here Dcm is a real module. `NeoComDia/DcmCore_DslDsd` contains DSL and DSD. The folders named
 `DcmDspUDS_*` contain the UDS services and some helpers that they share. The generated configuration
-gives these facts:
+holds the main choices of a project. The right column shows the **invented** training project of
+[note 01](01_diagnostic_stack_overview.md):
 
-| Item | Value | File in `_neoout` |
+| Item | File in `_neoout` | Training project (invented) |
 |---|---|---|
-| Period of the main function | 5 ms | `Dcm_Cfg_DslDsd.h` |
-| Protocol rows | 4, among them UDS on CAN and UDS on FlexRay | `Dcm_Lcfg_Dsl.c` |
-| Service tables | 3, with 20, 20 and 9 services | `Dcm_Lcfg_Dsd.c` |
-| Sessions | 3: default, programming, extended | `Dcm_Lcfg_DspUds.c` |
-| P2 and P2\* in the default session | 25 ms and 4.85 s | `Dcm_Lcfg_DspUds.c` |
-| Limit for NRC `78` | 15 | `Dcm_Cfg_DslDsd.h` |
+| Period of the main function | `Dcm_Cfg_DslDsd.h` | 10 ms |
+| Protocol rows | `Dcm_Lcfg_Dsl.c` | 2: UDS and OBD |
+| Service tables | `Dcm_Lcfg_Dsd.c` | One for each protocol row |
+| Sessions | `Dcm_Lcfg_DspUds.c` | 3: default, programming, extended |
+| P2 and P2\* in the default session | `Dcm_Lcfg_DspUds.c` | 50 ms and 5 s |
+| Limit for NRC `78` | `Dcm_Cfg_DslDsd.h` | 10 |
 
-The two large tables hold the same 20 services: 11 UDS and 9 OBD services. The third one holds only the 9
-OBD services. The table entry of a service carries a bit mask of allowed sessions. `Dcm_Dsl_Session.c`
-compares it with one bit for the active session: bit 0 default, bit 1 programming, bit 2 extended.
+A service table lists the services of one protocol. The table entry of a service carries a bit mask of allowed
+sessions. `Dcm_Dsl_Session.c` compares it with one bit for the active session. In the training project bit 0
+is default, bit 1 programming and bit 2 extended.
 
 ##### OBD goes to another package
 
 In the standard picture, DSP also carries out the OBD services. Here another package has this task. The
 service tables name generated handler functions for OBD. They pass the request to an adapter in `NeoComPtc`,
-and the adapter calls the OBD code in `NeoDiaBas`. Each of the nine services has its own generated
-handler, but only seven OBD functions stand behind them. Services `03`, `07` and `0A` all list fault
-codes, so they share `NeoI15031_srv37`.
+and the adapter calls the OBD code in `NeoDiaBas`. Services `03`, `07` and `0A` all list fault codes, so they share
+one function, `NeoI15031_srv37`.
 
 | | Standard picture | Reference package |
 |---|---|---|
@@ -127,31 +127,38 @@ codes, so they share `NeoI15031_srv37`.
 
 ##### The mask changes the search
 
-For `19 02`, Dcm calls `Dem_SetDTCFilter` with the status mask of the tester. The interface code then
-chooses between two searches:
+For `19 02`, Dcm calls `Dem_SetDTCFilter` with the status mask of the tester. The mask decides where the answer can
+be found:
 
-- The mask contains only the *pending* bit, the *confirmed* bit or both. The code then searches only the
-  event memory, 8 entries per run. With 20 entries this takes at most 3 runs.
-- The mask contains another bit. The code must look at all fault checks, 32 per run. It needs one run
-  to clear old marks and 58 runs for the 1,834 checks.
+- *Pending* and *confirmed* are states of an entry in the event memory of this fault manager. For these two bits a
+  search in the memory is enough.
+- Other bits, such as *testFailed*, can also be set for a fault without an entry. Then all fault checks must be compared.
 
-The search runs in a background task. Until it ends, Dcm receives "pending" and asks again.
+The memory is short and the list of checks is long. A long search is cut into slices, so that no single run takes too
+much time. Until the last slice is done, Dcm receives "pending" and asks again. With invented slices the training
+project gives:
+
+| Mask contains | Places to search | Slice | Runs |
+|---|---|---|---|
+| Only *pending* or *confirmed* | 10 memory entries | 5 | 2 |
+| Another bit | 100 fault checks | 20 | 5 |
 
 #### 3. Worked Example
 
-A routine needs **12 s**. The session is the default one, with P2 = 25 ms and P2\* = 4.85 s. The
-protocol rows also hold an adjustment of 10 ms for each time, so that the message leaves early.
+The values are those of the training project. A routine needs **12 s**. The session is the default one, with
+P2 = 50 ms and P2\* = 5 s. The protocol row also holds an adjustment of 10 ms for each time, so that the message
+leaves early (7.3.4.6).
 
-1. The first `78` is due at 25 − 10 = **15 ms**.
-2. When its transmission is confirmed, the timer restarts with 4,850 − 10 = 4,840 ms.
-3. The next ones follow at 4.855 s and 9.695 s. The fourth would come at 14.535 s, but the routine is
+1. The first `78` is due at 50 − 10 = **40 ms**.
+2. When its transmission is confirmed, the timer restarts with 5,000 − 10 = 4,990 ms.
+3. The next ones follow at 5.03 s and 10.02 s. The fourth would come at 15.01 s, but the routine is
    ready before that.
 
 The tester sees **three** pending responses and then the final answer at about 12 s. This ignores bus
-time and the 5 ms grid of the main function.
+time and the 10 ms grid of the main function.
 
-What if the routine never ends? After 15 pending responses the next timeout ends the request with a
-general reject, NRC `10`. The time is 0.015 + 15 · 4.84 = **72.6 s**. The tester is not left waiting
+What if the routine never ends? After 10 pending responses the next timeout ends the request with a
+general reject, NRC `10` (7.5.1.8). The time is 0.04 + 10 · 4.99 = **49.94 s**. The tester is not left waiting
 forever.
 
 Now a check instead of a calculation. A tester in the default session sends `2E`,

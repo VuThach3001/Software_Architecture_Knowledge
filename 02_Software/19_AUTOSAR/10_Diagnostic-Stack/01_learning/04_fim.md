@@ -86,24 +86,26 @@ The start order is fixed: `Dem_PreInit`, restored NvM data, `FiM_Init`, then `De
 
 #### 2. In the Reference Package
 
-The adapter file `neodsm2autosar_fim.c` contains the FiM names, but its init functions and its main
-function are empty. A 10 ms task still calls the empty main function. The real work is in
-`NeoDSMBas/NeoDINH`, the inhibition part of the native fault manager. The query is the only bridge
-between them.
+The adapter file `neodsm2autosar_fim.c` offers the FiM names. The work behind them is done in
+`NeoDSMBas/NeoDINH`, the inhibition part of the native fault manager. The query is the bridge between them.
 
-| Fact | Number | Source |
+The generated files show the size of the inhibition in a project. The numbers belong to the **invented** training
+project of [note 01](01_diagnostic_stack_overview.md):
+
+| Question | Where to look | Training project (invented) |
 |---|---|---|
-| FIDs in total | 1,901 | `_neoout/neodsm2autosar_fim_cfg.h` |
-| FIDs from the AUTOSAR configuration | 11 | `_neoout/FiM_EcucValuesPro.arxml` |
-| Inhibition configurations from AUTOSAR | 2, with 3 event references together | same file |
-| Places for links in the native table | 44,376 | `_neoout/neodinh_auto_pub.h` |
+| How many FIDs exist? | `_neoout/neodsm2autosar_fim_cfg.h` | 40 |
+| How many come from the AUTOSAR configuration? | `_neoout/FiM_EcucValuesPro.arxml` | 5 |
+| How many places for links has the native table? | `_neoout/neodinh_auto_pub.h` | 400 |
+
+As with the events, the AUTOSAR file shows only a part. The other FIDs come from the native format.
 
 ##### Standard and package compared
 
 | Topic | R19-11 | Reference package |
 |---|---|---|
 | Trigger | Dem calls a FiM function | The native fault report calls the inhibition update directly |
-| Conditions for a link | 4 masks | 18 limits, for example "half failed", "not tested", "until the next trip", "warning lamp on" |
+| Conditions for a link | 4 masks | Finer limits, for example "half failed", "not tested" or "until the next trip" |
 | Sources | Events and components | Fault checks and also the quality of signals |
 | Counter | Counts up, 0 means permitted | Counts down from `1000` hex |
 

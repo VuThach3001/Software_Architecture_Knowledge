@@ -11,15 +11,15 @@ answer = 3
 explanation = "7F means that the service is not supported in the active session. 11 would mean that the service is unknown."
 
 [[item]]
-id = "ar-diagnostic-stack-q-0009"
+id = "ar-diagnostic-stack-q-0037"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "In the reference package, the first pending response is due at 15 ms. Each following one comes 4.84 s later. How many pending responses does a routine of 7 s cause?"
+prompt = "Invented project: the first pending response is due at 40 ms. Each following one comes 4.99 s later. How many pending responses does a routine of 7 s cause?"
 answer = 2
 answer_unit = "responses"
 abs_tolerance = 0
-explanation = "They are due at 0.015 s and 4.855 s. The next one would come at 9.695 s, after the routine has ended."
+explanation = "They are due at 0.04 s and 5.03 s. The next one would come at 10.02 s, after the routine has ended."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0010"
@@ -32,13 +32,13 @@ answer = 1
 explanation = "The service table names a generated handler. It passes the request to an adapter, and the adapter calls the code in NeoDiaBas."
 
 [[item]]
-id = "ar-diagnostic-stack-q-0011"
+id = "ar-diagnostic-stack-q-0038"
 status = "draft"
 part = 2
 type = "written"
-prompt = "In the reference package, 19 02 08 is answered faster than 19 02 01. Explain why."
-model_answer = "Mask 08 contains only the confirmed bit. The interface code then searches only the event memory, which has 20 entries, with 8 entries per run. Mask 01 contains another bit, so the code must look at all 1,834 fault checks, 32 per run, after one run that clears old marks. Dcm has to wait for the end of the longer search."
-rubric = ["Mask 08 leads to a search of the event memory only", "Mask 01 leads to a search of all fault checks", "The number of background runs differs, at most 3 against 59"]
+prompt = "In the reference package, confirmed is a state of an entry in the event memory. Why can 19 02 08 be answered faster than 19 02 01?"
+model_answer = "Mask 08 contains only the confirmed bit. A confirmed fault has an entry in the event memory, so a search in this short memory is enough. Mask 01 asks for testFailed. This bit can also be set for a fault without an entry, so all fault checks must be compared. The long search is cut into slices, and Dcm has to wait for the last one."
+rubric = ["Confirmed faults have an entry in the event memory", "testFailed can be set without an entry, so all fault checks are compared", "The long search needs more runs"]
 
 [[item]]
 id = "ar-diagnostic-stack-q-0012"

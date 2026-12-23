@@ -87,29 +87,44 @@ and FiM.
 | Module | What the code shows | Verdict |
 |---|---|---|
 | Dcm | Full session, dispatcher and service code in `NeoComDia`. The OBD requests are handed on to `NeoDiaBas`. | Real module, one part replaced |
-| Dem | `Dem_Init` and `Dem_MainFunction` have empty bodies in `neodsm2autosar_dem.c`. `Dem_PreInit` prepares a small buffer for early reports. `Dem_SetEventStatus` forwards to the native fault manager. | Adapter |
-| FiM | `FiM_Init`, `FiM_DemInit` and `FiM_MainFunction` are empty in `neodsm2autosar_fim.c`. Only the permission query does something. | Adapter |
+| Dem | The Dem functions are in `neodsm2autosar_dem.c`. `Dem_SetEventStatus` forwards each report to the native fault manager, which does the work. | Adapter |
+| FiM | The permission query is in `neodsm2autosar_fim.c`. The native fault manager calculates the permission behind it. | Adapter |
 | Det | Complete small module in `NeoDSMBas/Det`, with a generated configuration and a hook from the project. | Real module |
 
 An **adapter** offers the standard function names and translates each call to other code. New or
 bought-in AUTOSAR modules can therefore report faults without knowing the native fault manager.
 
-The configuration confirms the picture. `_neoout/Dem_EcucValuesPro.arxml` holds **168** AUTOSAR
-events. The generated list in `_neoout/neodsm2autosar_dem_intevtid.h` has **1,834** fault checks. So the
-AUTOSAR events are about 9 % of all fault checks. The others come from the package's own format.
+##### Two sources of fault checks
 
-A text search shows who uses which door. It counts each "name + bracket" in the C files of the package
-folders, without comments and without generated code. Definitions are counted too, so read the numbers
-as a size, not as exact calls:
+A fault check can come from two places. `_neoout/Dem_EcucValuesPro.arxml` holds the events of the AUTOSAR
+configuration. The generated list in `_neoout/neodsm2autosar_dem_intevtid.h` holds **all** fault checks: those
+events, and also the checks that the components describe in the package's own format. So the AUTOSAR file alone
+does not tell you how many faults an ECU can detect.
 
-| Task | Standard name | Native name |
+The notes of this topic use one **invented** training project. All its numbers are chosen for easy calculation:
+
+| Item | Training project (invented) |
+|---|---|
+| Fault checks in the generated list | 100 |
+| Of these, events of the AUTOSAR configuration | 20 |
+| Places in the event memory | 10 |
+| Function identifiers (FIDs) | 40 |
+| Period of the Dcm main function | 10 ms |
+| Response times P2 and P2\* in the default session (note 02) | 50 ms and 5 s |
+
+Here the AUTOSAR events are 20 % of all fault checks. Make this comparison in your own project before you
+discuss a number.
+
+##### Two doors to the same fault manager
+
+| Task | Standard door | Native door |
 |---|---|---|
-| Report a fault | `Dem_SetEventStatus`: 86 matches in 11 packages | Direct report functions: 427 matches in 26 packages |
-| Ask for permission | `FiM_GetFunctionPermission`: 2 matches, the adapter itself and one caller | Direct permission functions: 2,331 matches in 69 packages |
+| Report a fault | `Dem_SetEventStatus`, forwarded by the adapter | Report functions of `NeoDSMBas/NeoDFC` and its debouncing |
+| Ask for permission | `FiM_GetFunctionPermission`, forwarded by the adapter | Permission functions of `NeoDSMBas/NeoDINH` |
 
-The direct report functions do not include the native debounce functions, which add 415 matches.
-Some software components reach the standard functions through RTE ports, so the left column is a
-lower limit.
+Basic software modules normally use the standard door. Application functions that were written for the native fault
+manager use the other one. To find all users of a fault, search for both names, and remember that
+components can also reach the standard functions through RTE ports.
 
 On the tester side, the picture turns around. `NeoDSMApl/NeoDemDcmIf/neodemdcmif.c` implements the standard
 services that Dcm calls, such as `Dem_SetDTCFilter` and `Dem_ClearDTC`, on top of the native event
@@ -120,7 +135,7 @@ memory. Dcm does not notice the difference.
 ![Four stages show three pre-failed reports, a counter that reaches its threshold, a stored entry with an inhibited function, and a tester that reads status 2F](assets/01_diagnostic_stack_overview-one-fault.svg)
 *One fault from the first bad sample to the tester. The numbers are training values.*
 
-A monitor runs every 10 ms. Its event uses a counter with step +2 and a failed threshold of 6.
+A monitor of the training project runs every 10 ms. Its event uses a counter with step +2 and a failed threshold of 6.
 The sensor breaks just before time 0.
 
 1. At 0, 10 and 20 ms the monitor reports pre-failed. The counter goes 2, 4, 6.

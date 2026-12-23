@@ -15,7 +15,6 @@ sources:
     - { package: NeoDSMApl, path: "NeoDSMApl/NeoDemDcmIf/neodemdcmif_conf.c" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neodsm2autosar_dem_intevtid.h" }
-    - { package: configuration_output, path: "_neogen/neobuild/filegroup/includes/data/neodfes_dat.h" }
 status: draft
 ---
 
@@ -90,7 +89,8 @@ the byte is `50` hex: only bits 4 and 6 are set.
   the battery voltage is too low.
 - A **storage condition** decides whether an event may be stored in the event memory (7.7.6).
 - A **freeze frame** is a snapshot of signals at the time of the fault (7.7.7.1).
-- When the memory is full, **displacement** may remove a less important entry (7.7.2.4).
+- When the memory is full, **displacement** may remove a less important entry. A project selects the strategy. The
+  full one compares the priority first, then prefers passive entries, and then takes the oldest one (7.7.2.4).
 - **Aging** removes an entry after enough cycles without the fault (7.7.8).
 
 #### 2. In the Reference Package
@@ -101,25 +101,23 @@ low 12 bits of the 16-bit event id are the number of the fault check. The high 4
 native debounce methods apart (0 to 7). All other checks have the value 8. The numbers are sorted by
 method, so the adapter finds the method from the number range.
 
-| Debounce method of the 1,834 fault checks | Number |
+| Debounce method behind a check | Who filters the samples |
 |---|---|
-| Native pre-debouncing | 1,199 |
-| No pre-debouncing, or handled in other native ways | 467 |
-| AUTOSAR time based | 45 |
-| AUTOSAR counter | 10 |
-| AUTOSAR monitor internal | 113 |
+| One of the native methods | The native debouncing in `NeoDSMBas/NeoDDRC` |
+| AUTOSAR counter or time based | An extra part, `NeoDSMBas/NeoDem_Deb` |
+| Monitor internal, or none | The monitor itself. It reports a finished verdict. |
 
-The last three rows add up to the 168 events of the AUTOSAR configuration.
+The events of the AUTOSAR configuration use the methods of the standard. The checks from the native format
+use the native ones.
 
 ##### Standard and package compared
 
 | Topic | R19-11 | Reference package |
 |---|---|---|
-| Full initialization | `Dem_Init` after the NvM data is restored | `Dem_Init` is empty. The fault manager has its own start processes. |
-| Early reports | A queue holds them until `Dem_Init` (7.8) | A small buffer takes them. The fault manager gets them when it is ready. |
+| Full initialization | `Dem_Init` after the NvM data is restored | The fault manager has its own start processes. |
+| Early reports | A queue holds them until `Dem_Init` (7.8) | The adapter keeps them and hands them over when the fault manager is ready. |
 | Status processing | Monitor status at once in the call, UDS status later (7.7.1.2) | One report call updates check state, memory entry and inhibition. Freeze-frame data follows in a cyclic task. The UDS byte is computed when someone reads it. |
 | Functions that Dcm reads from | Part of the Dem | Same names, but in another package: `NeoDSMApl/NeoDemDcmIf` |
-| Event memory size | Configured | 20 entries. When they are all used, only a more important fault gets a place. |
 
 Follow a report through the code. `neodsm2autosar_dem.c` splits the event id and finds the
 debounce method. A failed event without Dem debouncing goes straight to the native report in

@@ -93,7 +93,7 @@ startup core, `EcuM_AL_DriverInitOne` in `_neoout/EcuM_Cfg_Startup.c`. The rest 
 | Recorder | What it keeps |
 |---|---|
 | Hook `Det_ErrorSaver` | A counter of all reports, and the four numbers of the first and of the last one |
-| Error buffer of Det | The first ten different reports. A known set of four numbers is not stored again. When the buffer is full, nothing is overwritten. |
+| Error buffer of Det | The first different reports, up to the configured size. A known set of four numbers is not stored again. When the buffer is full, nothing is overwritten. |
 
 The two answer different questions. The counter tells how *often* something was wrong. The buffer tells how many
 *kinds* of mistakes there are. `Det_Init` clears the buffer.
@@ -130,14 +130,15 @@ Std_ReturnType Demo_SetSpeed(uint16 speed)
 
 ##### How often the functions are used
 
-A text search over the C files of the package folders, without comments, finds `Det_ReportError` with a
-bracket 1,451 times in 238 files. `Det_ReportRuntimeError` has 6 matches and `Det_ReportTransientFault` has 2.
-Each number includes the definition in Det. Development errors are by far the most common kind.
+A text search over the C files of the package folders finds `Det_ReportError` in many modules. The other two
+functions are rare. Development errors are by far the most common kind, because modules check their parameters. You
+can repeat the search in any project: count the name with an opening bracket, and leave out comments and the
+definition in Det.
 
 #### 3. Worked Example
 
 All values here are invented, and so is the module `Demo` with the number 200. A test bench is stopped in the
-debugger. The RAM shows:
+debugger. The error buffer has eight places. The RAM shows:
 
 | Place | Module | Instance | Api | Error |
 |---|---|---|---|---|
@@ -153,7 +154,7 @@ Read it step by step:
    means "wrong parameter" and `20` hex means "not initialized".
 2. Entry 0: somebody called `Demo_SetSpeed` with a value outside the range. This was also the first report.
 3. Entry 1: somebody called `Demo_Stop` while the module was not initialized.
-4. The hook counted 50 reports, but there are only two kinds. The filter stored each kind once. Two of ten
+4. The hook counted 50 reports, but there are only two kinds. The filter stored each kind once. Two of eight
    places are used, so no other kind of report was lost.
 5. How often did each kind come? The buffer cannot tell. Correct the wrong speed and repeat the same test. Now the
    counter shows 48. So 50 − 48 = **2** reports came from the wrong speed and 48 from `Demo_Stop`.
