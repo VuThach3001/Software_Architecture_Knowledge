@@ -51,7 +51,7 @@ General topic: [Timing and Multicore](../../../../02_Software/19_AUTOSAR/18_Timi
 
 #### 2. In the Reference Package
 
-The recipe follows the 50 ms task of core 0, `NeoTask_C0_Q1_50ms`, through all configuration files.
+The recipe follows an invented task through all configuration files of the package.
 
 ##### Do you need a new task?
 
@@ -75,7 +75,8 @@ harder to understand.
 
 ##### The steps
 
-The task `NeoTask_C0_Q1_40ms` is invented.
+The task is invented. It has a period of 40 ms and runs on core A. Its name follows the rule
+`NeoTask_<Core>_<Partition>_<Period>`.
 
 | # | File | Change | Check |
 |---|---|---|---|
@@ -87,11 +88,12 @@ The task `NeoTask_C0_Q1_40ms` is invented.
 | 6 | `neo_OsMeasmt_EcucValues.arxml` | Add the task to the list of measured tasks | The task is in the measurement report |
 | 7 | – | Build | A file with the name of the task in the RTE output |
 
-**Step 5 depends on the period.** Rasters up to 10 ms are points in a schedule table of the OS. Slower
-rasters do not have their own point. An event near the end of a 10 ms task counts down and activates them. See
+**Step 5 depends on the period.** Fast rasters are points in a schedule table of the OS. Slower
+rasters do not have their own point. An event near the end of a fast task, the *base task*, counts down and activates them. See
 [Processes and rasters](../../09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md).
 
-So a slow raster must be a multiple of 10 ms. A raster of 25 ms does not fit into this counter.
+So a slow raster must be a multiple of the base period. The examples in this note use an invented base of 5 ms. A raster of
+12 ms does not fit into this counter. The schedule report and the counter code show the base of a project.
 
 **The start value matters too.** If all slow tasks started in the same step, they would all want the CPU at once.
 Different start values spread them.
@@ -121,7 +123,7 @@ Steps 1 and 2 prove that the task exists and has content. Step 3 proves the acti
 |---|---|---|
 | Something activates the task | The task object has no period | Raster counter on the target |
 | The name is the same in the OS configuration, the mapping and the schedule | Each file describes one part of the same task | Task body and task list of the report |
-| Reload value × 10 ms = period | Filters and timers calculate with the period | Growth of the raster counter per second |
+| Reload value × base period = period of the task | Filters and timers calculate with the period | Growth of the raster counter per second |
 
 #### 3. Worked Example
 
@@ -130,20 +132,20 @@ Steps 1 and 2 prove that the task exists and has content. Step 3 proves the acti
 **Is a new task right?** The 20 ms task exists, and 40 is a multiple of 20. A divider by 2 would work. The team
 still chooses a new task for this example, because the controller must have a lower priority than the 20 ms functions.
 
-**The counter.** The base is 10 ms.
+**The counter.** The base is 5 ms.
 
 | Value | Calculation | Result |
 |---|---|---|
-| Reload | 40 / 10 | 4 |
+| Reload | 40 / 5 | 8 |
 | Start value | Chosen, different from the neighbours | 3 |
-| First run | 3 steps × 10 ms | 30 ms after the start |
+| First run | 3 steps × 5 ms | 15 ms after the start |
 | Runs per second | 1,000 / 40 | 25 |
 
 **The load.** The controller needs 0.3 ms. This is 0.3 / 40 = **0.75 %** of the core. The average looks
 harmless. But a task with a lower priority can now wait up to 0.3 ms longer in a single activation.
 
-**The test.** After one second the raster counter shows 20, not 25. The reload value is 5: the
-developer had copied the line of the 50 ms task. The controller calculates with 40 ms per step, but it runs every 50 ms.
+**The test.** After one second the raster counter shows 20, not 25. The reload value is 10: the
+developer had copied the line of a 50 ms task, and 50 / 5 = 10. The controller calculates with 40 ms per step, but it runs every 50 ms.
 Its integral part grows too slowly by the factor 40 / 50 = 0.8. The fan reaches its speed a little late, and the reason
 is in the OS configuration, not in the controller.
 
@@ -151,12 +153,12 @@ is in the OS configuration, not in the controller.
 
 | Question | Reference package | Usual AUTOSAR project | FreeRTOS |
 |---|---|---|---|
-| Activation of slow tasks | Counter in a 10 ms task | Alarm or schedule table | The task waits with a delay function |
+| Activation of slow tasks | Counter in a fast base task | Alarm or schedule table | The task waits with a delay function |
 | Content of the task | Common schedule file | Mapping in the RTE configuration | Function calls in the task code |
 | Central overview | Schedule report | RTE and OS configuration | None |
 
 With alarms, each slow task is independent. With the counter, all slow tasks have a fixed order relative to each
-other and to the 10 ms task. In return, a delay of this 10 ms task moves all of them.
+other and to the base task. In return, a delay of the base task moves all of them.
 
 **Related**
 - [Task naming](../../09_OS-and-Scheduling/01_learning/04_task_naming_core_partition_raster.md) · [Rate division inside a task](../../09_OS-and-Scheduling/01_learning/11_rate_division_inside_a_task.md)

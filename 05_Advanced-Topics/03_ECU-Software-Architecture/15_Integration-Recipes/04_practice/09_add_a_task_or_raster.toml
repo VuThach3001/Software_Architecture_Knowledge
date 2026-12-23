@@ -25,10 +25,10 @@ id = "ecu-integration-recipes-q-0059"
 type = "numeric"
 status = "draft"
 part = 3
-prompt = "The counter for slow rasters runs every 10 ms. Which reload value belongs to a raster of 70 ms?"
-answer = 7
+prompt = "Invented numbers: the counter for slow rasters runs every 5 ms. Which reload value belongs to a raster of 70 ms?"
+answer = 14
 answer_unit = "1"
-explanation = "70 / 10 = 7."
+explanation = "70 / 5 = 14."
 
 [[item]]
 id = "ecu-integration-recipes-q-0060"
@@ -46,7 +46,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Who activates fast tasks and who activates slow tasks in this package?"
-back = "Rasters up to 10 ms: points in a schedule table of the OS. Slower rasters: counters in a function at the end of a 10 ms task."
+back = "Fast rasters: points in a schedule table of the OS. Slower rasters: counters in a function near the end of a fast base task."
 
 [[item]]
 id = "ecu-integration-recipes-q-0062"
@@ -54,7 +54,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Why do slow tasks get different start values of their counters?"
-back = "So that they do not all start in the same 10 ms step."
+back = "So that they do not all start in the same run of the base task."
 
 [[item]]
 id = "ecu-integration-recipes-q-0063"
