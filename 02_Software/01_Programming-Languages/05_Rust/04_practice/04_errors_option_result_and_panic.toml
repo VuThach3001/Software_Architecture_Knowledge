@@ -1,0 +1,71 @@
+note = "rust-n-04-errors-option-result-and-panic"
+
+[[item]]
+id = "rust-q-0401"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `let v = read()?;` do if `read` returns `Err(e)`?"
+options = ["It panics with the text of e", "It sets v to the default value", "It tries read again", "It returns Err(e.into()) at once"]
+answer = 3
+explanation = "The function ends with the error. The conversion through From fits it to the error type of the function."
+source = { ref = "The Rust Reference", section = "The try propagation expression" }
+
+[[item]]
+id = "rust-q-0402"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which expression can panic?"
+options = ["v.get(i)", "v[i]", "a.checked_div(b)", "cell.try_borrow()"]
+answer = 1
+explanation = "Indexing checks the range and panics. The other three return an Option or a Result."
+source = { ref = "The Rust Programming Language", section = "To panic! or Not to panic!" }
+
+[[item]]
+id = "rust-q-0403"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The profile says `panic = \"abort\"`. What does `catch_unwind` do then?"
+options = ["Nothing: the program ends", "It catches the panic as usual", "It returns the exit code", "It restarts the thread"]
+answer = 0
+explanation = "catch_unwind stops the unwinding of the stack. With abort there is no unwinding."
+source = { ref = "The Cargo Book", section = "Profiles: panic" }
+
+[[item]]
+id = "rust-q-0404"
+type = "written"
+status = "draft"
+part = 1
+prompt = "When do you return a `Result`, and when may a function panic? Give an example of each for a function that reads a configuration."
+model_answer = """
+Result: for everything that can happen while the program is correct. Example: the file is missing, a number cannot be read, a limit is too high. The
+caller can use a default, ask again or report it. Panic: when the program itself is wrong and going on would be senseless. Example: an internal table that
+is written in the source has no entry for a known key; expect with a reason says so. Input from outside is never a reason for a panic.
+"""
+rubric = ["Result for expected failures", "Panic for errors in the program", "Input from outside never leads to a panic"]
+
+[[item]]
+id = "rust-q-0405"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `ok_or(e)` do?"
+back = "It turns an Option into a Result: Some(v) becomes Ok(v), None becomes Err(e). After that ? can be used in a function that returns a Result."
+
+[[item]]
+id = "rust-q-0406"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `expect(\"…\")` better than `unwrap()`?"
+back = "The text says why this cannot fail. It appears in the panic message and helps the reader of the code."
+
+[[item]]
+id = "rust-q-0407"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What must a `#[panic_handler]` on a chip do?"
+back = "It never returns. Typical: outputs to a safe state, save place and reason, then reset. A bare endless loop relies on the watchdog."

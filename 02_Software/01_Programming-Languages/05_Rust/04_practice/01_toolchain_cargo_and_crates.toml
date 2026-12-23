@@ -1,0 +1,71 @@
+note = "rust-n-01-toolchain-cargo-and-crates"
+
+[[item]]
+id = "rust-q-0101"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`Cargo.toml` contains `serde = \"1.2\"`. Which version may Cargo choose?"
+options = ["Only 1.2.0", "Any 1.2.x, but not 1.3", "1.2.0 or newer, below 2.0.0", "Every newer version"]
+answer = 2
+explanation = "A plain version is a caret requirement: everything that is compatible according to semantic versioning. The exact choice is written to Cargo.lock."
+source = { ref = "The Cargo Book", section = "Specifying Dependencies" }
+
+[[item]]
+id = "rust-q-0102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Two crates in your program use the same dependency, one with feature `a`, one with feature `b`. What does Cargo normally build?"
+options = ["One copy with both features", "Two copies, one for each", "One copy without features", "Nothing: this is an error"]
+answer = 0
+explanation = "Features are united. That is why a feature may only add something and must not exclude another one."
+source = { ref = "The Cargo Book", section = "Features" }
+
+[[item]]
+id = "rust-q-0103"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which command finds type and borrow errors fastest, without making a program?"
+options = ["cargo build", "cargo run", "cargo fmt", "cargo check"]
+answer = 3
+explanation = "cargo check stops before machine code is generated."
+source = { ref = "The Rust Programming Language", section = "Hello, Cargo!" }
+
+[[item]]
+id = "rust-q-0104"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A CI build worked yesterday and fails today, although nobody changed the repository. `Cargo.lock` is in `.gitignore`. Explain, and name two measures."
+model_answer = """
+Without the lock file Cargo resolves the version requirements anew. "1.2" also accepts a version that was published since yesterday, and this
+one does not fit or has a bug. Measures: commit Cargo.lock and update it on purpose with cargo update; build with --locked in CI, so that a
+missing or outdated lock file stops the build. The compiler version can be pinned too, with rust-toolchain.toml.
+"""
+rubric = ["A version requirement is a range", "Commit Cargo.lock", "Use --locked in CI, or pin the toolchain"]
+
+[[item]]
+id = "rust-q-0105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Package, crate, module"
+back = "Package: what one Cargo.toml describes. Crate: what rustc compiles in one go, a library or a program. Module: a named part of a crate and the border of privacy."
+
+[[item]]
+id = "rust-q-0106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does an edition change?"
+back = "Small, incompatible points of the syntax, chosen per crate. Crates of different editions work together. It is not a compiler version."
+
+[[item]]
+id = "rust-q-0107"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Integer overflow in the profiles `dev` and `release`"
+back = "dev: panic. release: wraps silently, unless overflow-checks = true is set in the profile."

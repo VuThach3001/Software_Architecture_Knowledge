@@ -1,0 +1,71 @@
+note = "rust-n-02-ownership-borrowing-and-lifetimes"
+
+[[item]]
+id = "rust-q-0201"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`let a = vec![1]; let b = a; println!(\"{a:?}\");` What happens?"
+options = ["It prints [1]", "Error E0382: a was moved", "It prints []", "It panics while running"]
+answer = 1
+explanation = "A Vec is not Copy, so the assignment moves it. Printing a afterwards is a use after move."
+source = { ref = "The Rust Programming Language", section = "What Is Ownership?" }
+
+[[item]]
+id = "rust-q-0202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which combination of borrows of one value is allowed at the same time?"
+options = ["Two exclusive borrows", "One exclusive and one shared borrow", "Any mix within one function", "Any number of shared borrows"]
+answer = 3
+explanation = "Many readers or one writer. A borrow lasts until its last use, not until the end of the block."
+source = { ref = "The Rust Programming Language", section = "References and Borrowing" }
+
+[[item]]
+id = "rust-q-0203"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`fn longest<'a>(a: &'a str, b: &'a str) -> &'a str`. What does `'a` do?"
+options = ["It describes how long the result may be used", "It extends the life of both arguments", "It copies the longer text", "It makes both arguments static"]
+answer = 0
+explanation = "A lifetime is a description that the compiler checks. It never changes how long a value lives."
+source = { ref = "The Rust Programming Language", section = "Validating References with Lifetimes" }
+
+[[item]]
+id = "rust-q-0204"
+type = "written"
+status = "draft"
+part = 1
+prompt = "`let first = &v[0]; v.push(4); println!(\"{first}\");` does not compile. Which bug of C++ is prevented, and how do you change the code?"
+model_answer = """
+push may need more room and then moves all elements to a new place. first would point to freed memory; in C++ this is an invalid reference.
+The compiler sees a shared borrow that is used later, and an exclusive borrow for push in between (E0502). Changes: copy the number with
+let first = v[0], use first before the push, or keep the index 0 instead of the reference.
+"""
+rubric = ["push can move the elements", "The reference would dangle", "Copy the value, reorder, or keep an index"]
+
+[[item]]
+id = "rust-q-0205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "In which order are local variables dropped?"
+back = "In reverse order of their declaration, at the end of their scope. A moved value is dropped by its new owner."
+
+[[item]]
+id = "rust-q-0206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`Cell` against `RefCell`"
+back = "Both change a value behind &T, in one thread. Cell: get and set only, no cost. RefCell: real references, the borrow rule is checked at run time and a violation panics."
+
+[[item]]
+id = "rust-q-0207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which errors does safe Rust not prevent?"
+back = "Memory leaks, deadlocks, race conditions in the logic, and wrong calculations. It prevents data races and invalid references."
