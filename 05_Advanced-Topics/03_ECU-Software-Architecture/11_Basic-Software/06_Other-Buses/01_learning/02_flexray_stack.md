@@ -14,8 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neocomscl_coor_auto_fr.c" }
     - { package: NeoFrStack, path: "NeoFrStack/FrIf/FrIf.c" }
     - { package: NeoFrStack, path: "NeoFrStack/Fr/neo_Fr.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob1.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob3.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -26,7 +25,7 @@ status: draft
 ### Cue Column
 - What starts the job list in the reference package?
 - Why is there a task between the interrupt and the job list?
-- What does each of the three tasks do around the job list?
+- What does a FlexRay task do before and after the job list?
 - How does the job list find its place again after a loss?
 
 ### Notes Section
@@ -46,14 +45,14 @@ explains transmission modes, confirmations and update bits.
 
 ##### What the configuration contains
 
-The job structure is the one of the package: three jobs in each of the 64 cycles. The frame and buffer numbers are
-**invented**:
+The job list is a table in `_neoout/FrIf_PBcfg.c`. FlexRay counts its cycles from 0 to 63, so the list describes 64 cycles.
+The numbers in the table are **invented**, and the worked example uses them too:
 
-| Item | Count |
+| Item | Count (invented) |
 |---|---|
-| Jobs | 192, which is 3 in each of the 64 cycles |
-| Frames known to the job list (invented) | 40: 10 sent, 30 received |
-| Message buffers in the driver (invented) | 25 |
+| Jobs | 128, which is 2 in each of the 64 cycles |
+| Frames known to the job list | 40: 10 sent, 30 received |
+| Message buffers in the driver | 25 |
 | Upper layers with callbacks | PduR, FrArTp, FrNm, Xcp |
 
 There are fewer buffers than frames. This works with buffer multiplexing, an option of the driver. One buffer can then
@@ -64,12 +63,12 @@ serve several frames at different times.
 ```mermaid
 sequenceDiagram
   participant T as Controller timer
-  participant I as Interrupt on core 2
-  participant K as FlexRay task on core 2
+  participant I as FlexRay interrupt
+  participant K as FlexRay task of this job
   participant F as FrIf job list
   T->>I: job time reached
   I->>I: count the interrupt in this cycle
-  I->>K: ActivateTask for job 1, 2 or 3
+  I->>K: ActivateTask for the job with this number
   I->>I: driver acknowledges the timer
   K->>F: FrIf_JobListExec
   F->>T: set the time of the next job
@@ -77,39 +76,41 @@ sequenceDiagram
 ```
 *No schedule table of the operating system takes part. The FlexRay controller itself is the clock.*
 
-All FlexRay interrupts arrive in `NeoIsr_C2_Q1_Flxr0`. It first calls a hook in a generated coordinator
+All FlexRay interrupts arrive in one interrupt routine. It first calls a hook in a generated coordinator
 file, `neocomscl_coor_auto_fr.c`, and then the driver. The hook separates two cases:
 
 - **Cycle start.** It sets the interrupt counter of the cycle to zero and reads the bus status.
-- **Timer.** It adds one to the counter. The first, second and third timer interrupt of a cycle activate
-  the tasks for job 1, job 2 and job 3.
+- **Timer.** It adds one to the counter. The first timer interrupt of a cycle activates
+  the task of the first job, the second one the task of the second job, and so on.
 
-The three tasks have the same priority on core 2. They stand one step above the 10 ms task and one step
-below the 2 ms task of that core.
+Each job of the cycle has its own task. The priority of these tasks is a design decision. If it is too low, other tasks delay
+the job list, and a frame can miss its slot. If it is too high, the work around the job list delays short and fast tasks.
+The schedule report shows the choice of a project.
 
 ##### Standard and package compared
 
 | Question | The standard says | This package does |
 |---|---|---|
-| Where does the job list run? | It is registered as the interrupt routine of the timer. A separate high-priority task is allowed | In three tasks. The call in the driver interrupt is switched off |
-| How many functions? | One per cluster | One function, called from three tasks |
+| Where does the job list run? | It is registered as the interrupt routine of the timer. A separate high-priority task is allowed | In one task per job of the cycle. The interrupt only activates it |
+| How many functions? | One per cluster | One function, called from each of these tasks |
 | When is the next timer set? | Before the operations run | The same |
 | Late or lost? | Set a flag or resynchronise at once | Resynchronise at once, then report a runtime error |
 
 The task keeps the interrupt short. It also lets other modules work directly before and after the job
 list, at the right moment of the cycle.
 
-##### What the three tasks do
+##### What the tasks do around the job list
 
-| Task | Before the job list | After the job list |
+The split into two jobs is invented. The order around the job list is the principle of the package:
+
+| Job (invented) | Before the job list | After the job list |
 |---|---|---|
-| Job 1 | Nothing for the bus | Main functions of SecOC, IpduM and Com for reception, a few application processes, transport |
-| Job 2 | Nothing | Transport |
-| Job 3 | Network management adapters, ComM, then Com, IpduM and SecOC for transmission | FrNm, ComM channel, transport, FrSM, FrIf main function |
+| Job 1, for reception | Nothing for the bus | Main functions of SecOC, IpduM and Com for reception, then processes that need the new data at once |
+| Job 2, for transmission | Network management adapters, ComM, then Com, IpduM and SecOC for transmission | FrNm, ComM channel, transport, FrSM, FrIf main function |
 
-Received data goes from the buffer through Com to an application process **in the
-same task run**. Job 3 shows the opposite direction. Com packs its signals just before the job
-list collects the frames.
+In job 1, received data can go from the buffer through Com to an application process **in the
+same task run**. Job 2 shows the opposite direction. Com packs its signals just before the job
+list collects the frames. The generated task bodies in the folder `rtegen` show the real split of a project.
 
 ##### Inside the job list
 
@@ -136,15 +137,15 @@ starter, which is part of [note 03](03_flexray_os_synchronisation.md).
 
 #### 3. Worked Example
 
-Which job runs, and which one comes next? Number the jobs from 0 to 191 and use the structure of three
-jobs per cycle.
+Which job runs, and which one comes next? Use the invented structure of two jobs per cycle and number the jobs
+from 0 to 127.
 
-**Normal case.** The third timer interrupt arrives in cycle 20.
+**Normal case.** The second timer interrupt arrives in cycle 20.
 
-- Job number: $20 \times 3 + 2 = 62$.
-- The hook activates the task for job 3.
-- The job list sets the timer for job 63, the first job of cycle 21.
-- It reads the frames listed for job 61, confirms the ones sent there and prepares those of job 63.
+- Job number: $20 \times 2 + 1 = 41$.
+- The hook activates the task for job 2 of the cycle.
+- The job list sets the timer for job 42, the first job of cycle 21.
+- It reads the frames listed for job 40, confirms the ones sent there and prepares those of job 42.
 
 **After a loss.** The job list finds a wrong time and the controller reports cycle 62.
 
@@ -157,7 +158,7 @@ in that time. The software only had no access to them. If the gap is longer than
 of note 03 runs the tasks in between, without the job list.
 
 **A check for a trace.** Count the runs of `FrIf_JobListExec` per task in 64 cycles. A healthy bus gives
-64 in each task. If job 3 has fewer than job 1, look first for late jobs. If all three are missing
+64 in each task. If job 2 has fewer than job 1, look first for late jobs. If both are missing
 together, look at the bus. Do not count the task activations: the second starter also activates the
 tasks when the bus is silent.
 

@@ -112,7 +112,7 @@ sequenceDiagram
   H->>X: command frame
   X-->>H: answer words
   H->>H: check, store result, next command
-  Note over P: next run of the 10 ms process
+  Note over P: next run of the driver process
   P->>H: neo_Msc_GetCmdResult and neo_Msc_GetUsBuf
 ```
 *Request and result are in different runs of the chip driver. E_OK does not mean that the chip has answered.*
@@ -146,7 +146,7 @@ This is a typical distribution. Most commands share one level. The few higher on
 
 ##### The rhythm of the chip drivers
 
-The drivers in `NeoIoExtDev` run mostly in `NeoTask_C2_Q1_10ms`. A typical run has three parts: check the
+The drivers in `NeoIoExtDev` run in periodic tasks. The schedule report shows which ones. A typical run has three parts: check the
 state of the last read commands, evaluate the fault bits, request the next read. The fault information
 is therefore about one period old. This is fine for a diagnosis that needs several confirmations anyway.
 
@@ -175,8 +175,8 @@ The handler works like this:
 W waited $60 - 30 = 30$ µs, although it came last. Without priorities it would have started at 180 µs
 and waited 150 µs. But 30 µs could not be avoided: the running command always ends first.
 
-Now the caller. The 10 ms process requested R2 at 20 µs. The answer is there at 185 µs. The process
-reads it in its next run, almost 10 ms later. A faster link would hardly make the diagnosis faster. A
+Now the caller. Its process runs every 20 ms (invented) and requested R2 at 20 µs. The answer is there at 185 µs. The
+process reads it in its next run, almost 20 ms later. A faster link would hardly make the diagnosis faster. A
 shorter task period would.
 
 #### 4. Elsewhere

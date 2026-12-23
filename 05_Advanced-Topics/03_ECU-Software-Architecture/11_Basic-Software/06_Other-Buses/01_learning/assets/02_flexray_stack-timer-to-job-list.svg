@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">One FlexRay job, from timer to job list</title>
-  <desc id="description">Four steps repeat three times in each FlexRay cycle. First, the absolute timer of the FlexRay controller reaches the time of the next job. Second, an interrupt on core 2 counts the timer events of this cycle and activates task 1, 2 or 3. Third, the task runs the job list, which first sets the timer for the following job. Fourth, the job list reads received frames, confirms sent frames and prepares the frames of the next job. The timer then starts the sequence again. The four highlights repeat in order.</desc>
+  <desc id="description">Four steps repeat for each job. This invented example has two jobs in each FlexRay cycle. First, the absolute timer of the FlexRay controller reaches the time of the next job. Second, an interrupt counts the timer events of this cycle and activates task 1 or task 2. Third, the task runs the job list, which first sets the timer for the following job. Fourth, the job list reads received frames, confirms sent frames and prepares the frames of the next job. The timer then starts the sequence again. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
@@ -25,13 +25,13 @@
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="29" font-weight="750">One FlexRay job, from timer to job list</text>
-  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">3 JOBS PER CYCLE</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED: 2 JOBS PER CYCLE</text>
 
   <path d="M32 85H238 M266 85H968" stroke="#a9becd" stroke-width="1.5"/>
   <rect x="30" y="70" width="112" height="26" fill="#f3f7fa"/>
-  <rect x="264" y="70" width="86" height="26" fill="#f3f7fa"/>
+  <rect x="264" y="70" width="116" height="26" fill="#f3f7fa"/>
   <text class="small" x="32" y="90">BUS TIME</text>
-  <text class="small" x="266" y="90">CORE 2</text>
+  <text class="small" x="266" y="90">SOFTWARE</text>
 
   <g transform="translate(32 112)">
     <rect class="step" width="206" height="256" rx="16"/>
@@ -55,11 +55,10 @@
     <g class="icon">
       <path d="M72 66L52 99H68L60 125L86 91H69L78 66Z" fill="#fff"/>
       <path d="M98 96H112 M106 89L113 96L106 103"/>
-      <rect x="124" y="70" width="38" height="14" rx="4" fill="#fff"/>
-      <rect x="124" y="89" width="38" height="14" rx="4" fill="#fff"/>
-      <rect x="124" y="108" width="38" height="14" rx="4" fill="#fff"/>
+      <rect x="124" y="77" width="38" height="14" rx="4" fill="#fff"/>
+      <rect x="124" y="101" width="38" height="14" rx="4" fill="#fff"/>
     </g>
-    <text class="key" x="17" y="177">1st, 2nd, 3rd</text>
+    <text class="key" x="17" y="177">1st or 2nd</text>
     <text class="body" x="17" y="210">Count in this cycle,</text>
     <text class="body" x="17" y="233">activate that task.</text>
   </g>

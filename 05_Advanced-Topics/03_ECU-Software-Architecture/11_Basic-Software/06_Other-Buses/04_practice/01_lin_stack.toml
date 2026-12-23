@@ -8,7 +8,7 @@ type = "mcq"
 prompt = "In the reference package, a diagnostic request was sent on LIN. What makes the slave-response table start?"
 options = ["LinTp reports a new mode and a BswM rule requests it.", "The slave asks for it with a wake-up signal on the bus.", "The diagnostic software requests it after a fixed wait.", "The request table names it as its following table."]
 answer = 2
-explanation = "A 5 ms process of the diagnostic software counts its calls and then asks LinSM. The way through LinTp and BswM is the one of the standard."
+explanation = "A periodic process of the diagnostic software counts its calls and then asks LinSM. The way through LinTp and BswM is the one of the standard."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0002"
@@ -25,7 +25,7 @@ id = "ecu-bsw-other-buses-q-0003"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The normal table has entries of 20, 20 and 30 ms and starts at 0 ms. A request for a one-time table is stored at 45 ms. When does the one-time table start? Enter milliseconds."
+prompt = "Invented times: the normal table has entries of 20, 20 and 30 ms and starts at 0 ms. A request for a one-time table is stored at 45 ms. When does the one-time table start? Enter milliseconds."
 answer = 70
 answer_unit = "ms"
 abs_tolerance = 0
@@ -54,7 +54,7 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "How does LinIf learn that a LIN frame is finished in this package?"
-back = "It asks the driver for the status in its 10 ms main function. It does not wait for an interrupt."
+back = "It asks the driver for the status in its periodic main function. It does not wait for an interrupt."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0007"

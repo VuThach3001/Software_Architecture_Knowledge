@@ -33,10 +33,10 @@ status: draft
 ```mermaid
 flowchart LR
   subgraph BUS["Bus time"]
-    FT["FlexRay timer"] --> FI["Interrupt"] --> FJ["Three FlexRay tasks"]
+    FT["FlexRay timer"] --> FI["Interrupt"] --> FJ["FlexRay tasks"]
   end
   subgraph OSS["OS time"]
-    CT["OS counter"] --> ST["Schedule table"] --> RT["1 ms to 1 s tasks"]
+    CT["OS counter"] --> ST["Schedule table"] --> RT["Periodic tasks"]
   end
   RT -.->|"starts them if the bus is silent"| FJ
   classDef os fill:#e0e0e0,color:#222
@@ -84,7 +84,7 @@ controller starts it, as [note 02](02_flexray_stack.md) shows. The work is split
 
 | Runs with the bus | Runs with the OS |
 |---|---|
-| Job list, Com for this bus, SecOC and IpduM | The 1 ms to 1 s tasks |
+| Job list, Com for this bus, SecOC and IpduM | The normal periodic tasks |
 | FrSM, FrNm and FrArTp | LIN, SENT, device drivers |
 | A few application processes | Most of the application |
 
@@ -97,8 +97,8 @@ The bus tasks also contain work that must go on without a bus, for example netwo
 timer interrupts stop, somebody else must start these tasks. The coordinator file does it:
 
 1. Each first timer interrupt of a cycle restarts a hardware timer.
-2. A process in `NeoTask_C1_Q1_1ms` looks at this timer every millisecond.
-3. If the timer was not restarted for longer than one cycle, it activates all three FlexRay tasks together, and then
+2. A process in a fast periodic task looks at this timer again and again.
+3. If the timer was not restarted for longer than one cycle, it activates all FlexRay tasks together, and then
    again once per cycle time. That is the cycle rate, now counted in OS time.
 4. It also counts the cycles by itself, from 0 to 63 and back to 0.
 5. When interrupts return, the hardware timer runs again and this second starter stops.
@@ -109,7 +109,7 @@ A task must know who started it. The starter writes a mark into a small queue ne
 and the task reads the mark at its beginning. The job list runs only after a start by the bus. Everything
 else in the task runs in both cases.
 
-The watching process runs on core 1, the tasks run on core 2. `ActivateTask` works
+The watching process may run on another core than the FlexRay tasks. `ActivateTask` works
 across cores, and a lock protects the queue.
 
 ##### What the module calculates

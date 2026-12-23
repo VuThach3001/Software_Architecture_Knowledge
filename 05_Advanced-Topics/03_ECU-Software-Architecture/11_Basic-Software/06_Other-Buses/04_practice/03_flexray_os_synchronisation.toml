@@ -15,10 +15,10 @@ id = "ecu-bsw-other-buses-q-0017"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "The FlexRay timer interrupts stop. What happens to the three FlexRay tasks after the time-out?"
-options = ["They stop until the bus is synchronous again.", "They run, and the job list is executed as usual.", "They run at the cycle rate, without the job list.", "They are replaced by one task on core 1."]
+prompt = "The FlexRay timer interrupts stop. What happens to the FlexRay tasks after the time-out?"
+options = ["They stop until the bus is synchronous again.", "They run, and the job list is executed as usual.", "They run at the cycle rate, without the job list.", "They are replaced by one task on another core."]
 answer = 2
-explanation = "After the time-out a 1 ms process on core 1 activates all three tasks, and then again once per cycle time. The mark in the queue shows that the bus did not start them, so they skip the job list."
+explanation = "After the time-out a process in a fast periodic task activates all FlexRay tasks, and then again once per cycle time. The mark in the queue shows that the bus did not start them, so they skip the job list."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0018"
@@ -48,7 +48,7 @@ status = "draft"
 part = 3
 type = "written"
 prompt = "A test engineer reports that a value sent over FlexRay is sometimes fresh and sometimes almost one task period old, although nothing changed in the software. The OS time is not coupled to the bus time. Explain the effect."
-model_answer = "The tasks from 1 ms to 1 s run on OS time and the bus tasks run on bus time. Both clocks have slightly different speeds and nothing synchronises them. So the tasks move slowly against the bus cycle, and the age of a value changes between zero and one period. This is not an error, and a short test does not show the full range."
+model_answer = "The normal periodic tasks run on OS time and the bus tasks run on bus time. Both clocks have slightly different speeds and nothing synchronises them. So the tasks move slowly against the bus cycle, and the age of a value changes between zero and one period. This is not an error, and a short test does not show the full range."
 rubric = ["Two independent clocks", "No synchronisation between them", "The position moves slowly", "The age varies between zero and one period", "A short test shows only a part"]
 
 [[item]]

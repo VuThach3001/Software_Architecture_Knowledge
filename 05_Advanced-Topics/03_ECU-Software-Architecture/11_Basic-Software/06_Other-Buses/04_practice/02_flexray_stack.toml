@@ -6,16 +6,16 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "What starts the FlexRay job list in normal operation of the reference package?"
-options = ["An expiry point of the OS schedule table on core 2", "The 2 ms task, which polls the FlexRay controller", "The driver interrupt, which calls the job list itself", "A task that the FlexRay timer interrupt activates"]
+options = ["An expiry point of an OS schedule table", "A fast task, which polls the FlexRay controller", "The driver interrupt, which calls the job list itself", "A task that the FlexRay timer interrupt activates"]
 answer = 3
-explanation = "The interrupt counts the timer events of the cycle and activates the task for job 1, 2 or 3. The direct call in the driver interrupt is switched off."
+explanation = "The interrupt counts the timer events of the cycle and activates the task of this job. The interrupt does not run the job list itself."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0009"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why do the main functions of Com, IpduM and SecOC for transmission run before the job list in the task for job 3?"
+prompt = "Why do the main functions of Com, IpduM and SecOC for transmission run before the job list in the task of the transmission job?"
 options = ["The driver interrupt is locked only during that time.", "The job list then finds freshly packed data to send.", "The network management must confirm their data first.", "The timer for the next job is set by Com in this task."]
 answer = 1
 explanation = "The job list collects the frames. Com packs the signals just before, so the data is as new as possible."
@@ -25,11 +25,11 @@ id = "ecu-bsw-other-buses-q-0010"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Jobs are numbered from 0 to 191, with three jobs per cycle. Which job number belongs to the second timer interrupt of cycle 41?"
-answer = 124
+prompt = "Invented structure: jobs are numbered from 0 to 127, with two jobs per cycle. Which job number belongs to the second timer interrupt of cycle 41?"
+answer = 83
 answer_unit = "(job number)"
 abs_tolerance = 0
-explanation = "41 × 3 = 123 is the first job of the cycle. The second one is 124."
+explanation = "41 × 2 = 82 is the first job of the cycle. The second one is 83."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0011"
@@ -48,8 +48,8 @@ status = "draft"
 part = 2
 type = "written"
 prompt = "Compare the start of the job list in the standard with the reference package. What does the package gain from its way?"
-model_answer = "In the standard, the job list function is registered as the interrupt routine of the absolute timer, but a separate high-priority task is allowed. The package uses three tasks that the timer interrupt activates. The interrupt stays short. Other modules can also work directly before and after the job list, for example Com reception after the list in job 1."
-rubric = ["Standard: interrupt routine of the timer", "A separate high-priority task is allowed by the standard", "Package: three tasks activated by the interrupt", "Gain: short interrupt", "Gain: other modules run right before or after the job list"]
+model_answer = "In the standard, the job list function is registered as the interrupt routine of the absolute timer, but a separate high-priority task is allowed. The package uses one task per job of the cycle, and the timer interrupt activates it. The interrupt stays short. Other modules can also work directly before and after the job list, for example Com reception after the list in a job for reception."
+rubric = ["Standard: interrupt routine of the timer", "A separate high-priority task is allowed by the standard", "Package: one task per job, activated by the interrupt", "Gain: short interrupt", "Gain: other modules run right before or after the job list"]
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0013"

@@ -12,9 +12,8 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Isr_Cfg.c" }
     - { package: NeoSentStack, path: "NeoSentStack/neo_SentDrv/neo_SentDrv_Isr.c" }
     - { package: NeoSentStack, path: "NeoSentStack/neo_SentIf/neo_SentIf_GetChData.c" }
-    - { package: NeoSentStack, path: "NeoSentStack/neo_SentIf/neo_SentIf_1ms_Proc.c" }
-    - { package: NeoSentStack, path: "NeoSentStack/neo_SentIf/neo_SentIf_2ms_Proc.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
+    - { package: NeoSentStack, path: "NeoSentStack/neo_SentIf" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -117,11 +116,11 @@ functions. A sensor is a set of parameters around common code.
 
 ##### From the raw value to the application
 
-Follow one temperature sensor with a channel callback. The user task of this example has a period of 10 ms:
+Follow one temperature sensor with a channel callback:
 
 1. **Interrupt.** The generated reader fetches the 12-bit number. It checks the status, turns
    the number into the internal raw signal and puts it through a filter.
-2. **Start of the 10 ms task.** A generated copy function brings the filtered value into
+2. **Start of the evaluation task.** This is a periodic task. A generated copy function brings the filtered value into
    the task. The task works with this copy until it ends.
 3. **Same task.** A first process turns the raw signal into a temperature with a characteristic
    curve. A second process checks the value and can replace it with a model or default value.
@@ -133,12 +132,12 @@ each step can add up to one period of the next task to the age of the value.
 
 ##### Slow messages and silence
 
-Two more processes belong to `neo_SentIf`:
+Two more periodic processes belong to `neo_SentIf`. The schedule report of a project shows their tasks:
 
-- **The 1 ms process.** It takes the last slow message of a sensor and puts it into the table of this sensor,
+- **The process for slow messages.** It takes the last slow message of a sensor and puts it into the table of this sensor,
   with one place for each message id. Only sensors with a buffer have such a table. Readers later ask
   for one id.
-- **The 2 ms process.** It looks at the frame counter of each sensor. A silent sensor cannot cause an
+- **The process for silence.** It looks at the frame counter of each sensor. A silent sensor cannot cause an
   interrupt, so only a clock can detect it. If the counter has not moved within the configured time,
   the process checks whether there are still edges and sets the matching status bits. It can also call
   an error callback.
@@ -166,10 +165,11 @@ $0+5+10+3+7+0+2+9 = 36$. With calibration: $56 + 96 + 36 = 188$ ticks. That is $
 **Physical value.** Assume a sensor with 8 steps per kelvin and an offset of 50 °C.
 $1443 / 8 - 50 = 130.4$ °C.
 
-**Age.** Assume a new message every 1 ms. The value was measured before the message began, so it is
-already 0.62 ms old in the interrupt. The 10 ms task may start just before the next message arrives, so
-add up to 1 ms. A 20 ms task that reads the result may add the 10 ms run and its own waiting time. This
-is fine for a slow temperature. A fast pressure signal needs a shorter way.
+**Age.** Assume a new message every 1 ms and an evaluation task with a period of 20 ms (invented). The value was measured
+before the message began, so it is already 0.62 ms old in the interrupt. The evaluation task may start just before the next
+message arrives, so add up to 1 ms. A reader in another task may start just before the next result is published, so add up to
+20 ms. Without run times this is at most $0.62 + 1 + 20 = 21.62$ ms. This is fine for a slow temperature. A fast pressure
+signal needs a shorter way.
 
 #### 4. Elsewhere
 

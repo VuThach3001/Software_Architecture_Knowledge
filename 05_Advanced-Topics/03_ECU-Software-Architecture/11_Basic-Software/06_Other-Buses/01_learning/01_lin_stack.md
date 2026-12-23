@@ -16,7 +16,7 @@ sources:
     - { package: NeoLinStack, path: "NeoLinStack/LinIf/LinIf_ScheduleRequest.c" }
     - { package: NeoLinStack, path: "NeoLinStack/LinIf/LinTp_Prv.h" }
     - { package: NeoBSMM, path: "NeoBSMM/BswM/BswM_Prv_AC.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -79,9 +79,12 @@ A frame list alone does not tell you the bus traffic.
 
 ##### Where it runs
 
-`NeoTask_C2_Q1_10ms` calls the main function of LinSM and directly after it the one of LinIf. The
-schedule therefore moves in steps of 10 ms on core 2. LinIf does not wait for an interrupt. It asks the driver for the
+A periodic task calls the main function of LinSM and directly after it the one of LinIf. The schedule
+therefore moves in steps of the period of this task. LinIf does not wait for an interrupt. It asks the driver for the
 frame status in its main function.
+
+To find the task, search the generated task bodies in the folder `rtegen` for `LinIf_MainFunction`. The name of the file is the
+name of the task. By the naming rule `NeoTask_<Core>_<Partition>_<Period>` it also tells you the core and the period.
 
 ##### Who changes the table
 
@@ -91,8 +94,8 @@ Three places call `LinSM_ScheduleRequest`:
    requests the normal table, opens the PDU groups of the bus and informs other modules.
 2. **The diagnostic software, request side.** After it has handed a request to the transport layer, it
    asks for the master-request table.
-3. **The diagnostic software, response side.** Once the request has been sent, a 5 ms process on core 5
-   counts a fixed number of calls. Then it asks for the slave-response table.
+3. **The diagnostic software, response side.** Once the request has been sent, a periodic process
+   counts a fixed number of its calls. Then it asks for the slave-response table.
 
 The standard describes another way:
 
@@ -125,7 +128,7 @@ continuous table. LinIf remembered this table and the position where it was inte
 setting of each table decides: continue at that position, or start again from the top. LinIf then reports the change to
 LinSM, although nobody requested it.
 
-LinSM watches each request with a timer. It counts main function calls, so its unit is 10 ms.
+LinSM watches each request with a timer. It counts main function calls, so its unit is the period of the task.
 
 ##### Reading a problem
 
@@ -134,21 +137,22 @@ table running? Is a one-time table in the way? Only then look at the driver.
 
 #### 3. Worked Example
 
-Trace one diagnostic request. Request and response each fit in one frame. The entry times and the wait of
-120 ms (24 calls of 5 ms) are **invented**. The 10 ms step and the switching rules come from the package. The normal
-table has three entries of 20, 20 and 30 ms, continues after an interruption, and starts at 0 ms. All tasks run on time.
+Trace one diagnostic request. Request and response each fit in one frame. The switching rules come from the package.
+All times are **invented**: the main functions run every 5 ms, a frame needs about 7 ms on the bus, and the wait of 120 ms is
+counted by a 10 ms process (12 calls). The normal table has three entries of 20, 20 and 30 ms, continues after an interruption,
+and starts at 0 ms. All tasks run on time.
 
 | Time | Event |
 |---|---|
 | 24 ms | Diagnostics hands over a request and asks for the master-request table |
 | 40 ms | Entry 2 of the normal table is over. The request table starts, its one entry lasts 20 ms |
-| 50 ms | The status check reports the frame as sent. The 5 ms counter starts |
+| 50 ms | The status check reports the frame as sent. The counter starts |
 | 60 ms | The request table ends. Nothing is pending, so the normal table continues with entry 3 |
 | 90 ms | Entry 1 starts |
 | 110 ms | Entry 2 starts |
 | 130 ms | Entry 3 starts |
 | 160 ms | Entry 1 starts |
-| 170 ms | 24 calls of 5 ms are over. The slave-response table is requested |
+| 170 ms | 12 calls of 10 ms are over. The slave-response table is requested |
 | 180 ms | Entry 1 is over. The response header goes out |
 | 190 ms | The status check finds the response and passes it up |
 | 200 ms | The normal table continues with entry 2 |
