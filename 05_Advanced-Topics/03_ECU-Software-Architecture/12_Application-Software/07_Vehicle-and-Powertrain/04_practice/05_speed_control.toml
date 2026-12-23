@@ -8,7 +8,7 @@ type = "mcq"
 prompt = "Which speed does the package `NeoSpdCtl` work with?"
 options = ["The vehicle speed", "The wheel speed", "The engine speed", "The fan speed"]
 answer = 2
-explanation = "The package holds the desired engine speed at idle and the proportional part of the idle governor."
+explanation = "The package holds the desired engine speed at idle and the idle governor."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0030"

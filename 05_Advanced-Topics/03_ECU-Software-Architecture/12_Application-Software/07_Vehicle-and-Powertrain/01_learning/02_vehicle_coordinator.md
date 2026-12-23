@@ -22,7 +22,7 @@ status: draft
 - What belongs to the vehicle level and not to the engine?
 - What does `NeoVehC` really contain?
 - Which component coordinates vehicle modes?
-- How can an integer variable sum up very small distances without losing them?
+- How can an integer variable sum up very small steps without losing them?
 
 ### Notes Section
 
@@ -79,10 +79,8 @@ The total distance is a good example of central data. One component writes it, a
 packages read it. The readers do not integrate the speed on their own. All of them see the same number, and
 there is only one place to understand when the number looks wrong.
 
-The value must survive the time without supply, so it also has a place in non-volatile memory. The software
-works on a copy in RAM and writes to the memory only in larger steps. This is the usual way to protect a
-memory that wears out with each write. See
-[Memory Stack](../../../11_Basic-Software/02_Memory-Stack/README.md).
+The distance also has a legal and a commercial meaning, because it decides about the value of a used car. The
+details of the package are therefore left out on purpose.
 
 ##### Mode coordination
 
@@ -95,17 +93,18 @@ conditions are a decision of each project.
 
 ##### Two styles in one package
 
-`NeoGlbDa_LSum` is written by hand. `NeoGlbDa_ActrActvn` was generated from a model. Both kinds have the same
+Some components of the package are written by hand. Others, such as `NeoGlbDa_ActrActvn`, were generated from a model. Both kinds have the same
 outside: a process, inputs and outputs, described in the NeoParVar format. The scheduler does not care who wrote
 the inside. When you read generated code, start with the interface description and the model names in the
 comments, not with the first line of the function.
 
 #### 3. Worked Example
 
-This example shows how to sum up a distance with integers. All values are invented.
+This example shows how to get a distance from a speed with integers. It is a textbook exercise. All values are
+invented.
 
-A function runs every 20 ms. The vehicle drives 54 km/h, which is 15 m/s. The distance per call is 15 × 0.020 =
-0.3 m. The sum shall be stored in whole metres.
+A function runs every 10 ms. The vehicle drives 108 km/h, which is 30 m/s. The distance per call is 30 × 0.010 =
+0.3 m. The sum shall count whole metres.
 
 **First try:** add the distance to an integer variable in metres. In each call 0.3 is cut to 0. The sum stays 0 for ever,
 even after 100 km.
@@ -120,11 +119,11 @@ even after 100 km.
 | 4 | 1,200 | 1 | 200 | 1 m |
 | 5 | 500 | 0 | 500 | 1 m |
 
-After one second there were 50 calls: 50 × 300 mm = 15,000 mm. The sum is **15 m** and the remainder is 0.
+After one second there were 100 calls: 100 × 300 mm = 30,000 mm. The sum is **30 m** and the remainder is 0.
 Nothing is lost.
 
-`NeoGlbDa_LSum` uses this principle: a fine remainder and a sum in larger units. The same trick helps wherever
-small steps are added to a large number, for example for operating time or consumed fuel.
+The same trick helps wherever small steps are added to a large number, for example for consumed fuel or for
+electrical energy.
 
 A floating-point variable is not a simple way out. A 32-bit float has about seven decimal digits. At 100,000
 km = 100,000,000 m the distance between two neighbouring numbers is 8 m. Adding 0.3 m changes nothing.

@@ -8,8 +8,6 @@ sources:
     - { release: R19-11, document: EXP_AIChassis, section: "2.5.4, 4.14" }
   code:
     - { package: NeoVehDev, path: "NeoVehDev/NeoVehV_VD/neovehv_vd.c" }
-    - { package: NeoVehDev, path: "NeoVehDev/NeoLAS_VD/neolas_vd.c" }
-    - { package: NeoVehDev, path: "NeoVehDev/NeoLAS_Adapt/neolas_adapt.c" }
     - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VD/neostrt_vd.c" }
 status: draft
 ---
@@ -63,71 +61,74 @@ too (4.14).
 
 ##### What is in the packages
 
-`NeoVehDev` holds devices of the vehicle, `NeoPtDev` holds devices of the starting system. Four examples:
+`NeoVehDev` holds devices of the vehicle, `NeoPtDev` holds devices of the starting system. Two examples:
 
 | Component | Package | Job |
 |---|---|---|
-| `NeoVehV_VD` | `NeoVehDev` | Vehicle speed and its change |
-| `NeoLAS_VD` | `NeoVehDev` | Longitudinal acceleration |
-| `NeoLAS_Adapt` | `NeoVehDev` | Can learn a slow error of this acceleration |
+| `NeoVehV_VD` | `NeoVehDev` | Virtual device of the vehicle speed |
 | `NeoStrt_VD` | `NeoPtDev` | Virtual device of the starter |
 
-The suffixes `_DD` and `_VD` show the level. Learning is a task of its own, so it has its own component behind
-the virtual device. A folder shows what the software can support. A project chooses its devices.
+The suffixes `_DD` and `_VD` show the level. A folder shows what the software can support. A project chooses its
+devices.
 
 ##### Vehicle speed
 
-`NeoVehV_VD` is a small component with a big audience: many functions in other packages read its speed. It
-offers the speed as an absolute value and with a sign. Most functions want to know only "how fast". A few must
-know the direction.
+`NeoVehV_VD` provides the vehicle speed for the whole software. Two questions must be answered once, in this one
+place:
 
-It also calculates the **acceleration** from the speed. The component keeps some old speed values in a small
-ring buffer. The new value minus an older value, divided by the time between them, is the acceleration. The
-worked example shows why the two values are not direct neighbours.
+- **With or without a sign?** Most functions want to know only "how fast". A few must know the direction.
+- **Which unit and which resolution?** All readers must use the same ones.
 
-The old values must belong to the same movement. The component starts the buffer again when the vehicle stops or
-begins to move, because a difference between two unrelated values would look like a huge acceleration.
+##### From speed to acceleration
+
+Many functions also need the change of the speed. The textbook way is a **difference quotient**: a new speed
+value minus an older one, divided by the time between them. For this, software keeps a few old values. The worked
+example shows why the two values should not be direct neighbours.
+
+Both values must belong to the same movement. If the older value comes from before a stop or from a time without a valid signal,
+the difference looks like a huge acceleration. A good function therefore knows when its old values are no longer useful.
 
 ##### Acceleration sensors and the hill
 
+A sensor can measure an acceleration directly. This part is general knowledge about such sensors.
+
 An acceleration sensor cannot tell a hill from a change of speed. On a slope, gravity pulls a small mass in the
-sensor in the same direction as acceleration does. The longitudinal sensor therefore shows:
+sensor in the same direction as acceleration does. A sensor along the vehicle axis therefore shows:
 
 `sensor value = change of speed + slope part + sensor error`
 
 This is a problem and a chance. If you know the change of speed from the wheels, you can remove it. What
 remains is the slope and the error.
 
-How can software learn the error without a reference sensor? One idea uses the height. The slope part, summed
-up over the distance, gives a change of height. The height also follows from the ambient air pressure. If the
-two heights drift apart along the way, the sensor has a constant error, and the software can correct it.
-`NeoLAS_Adapt` supports this idea.
+The two are hard to separate. A single measurement cannot do it, because a small error looks exactly like a small
+slope. Two measurements can. Let the vehicle stand on a hill, measure, turn it around and measure again at the same
+place. The slope part changes its sign, the error does not. With the invented values 0.59 and −0.39 m/s² the error is
+(0.59 − 0.39) / 2 = 0.10 m/s², and the slope part is 0.49 m/s².
 
-The acceleration is useful in places far from the brakes. In a fast bend or on a hill, the oil in the sump moves
-to one side. Functions around the engine oil can use the two accelerations to take this into account.
+This shows the general rule for learning an error: find a property that the wanted signal has and the error does not have.
 
 #### 3. Worked Example
 
-All values are invented. A vehicle accelerates with exactly 1.0 m/s². The speed is delivered every 20 ms with
-a resolution of 0.05 m/s, and smaller parts are cut off.
+All values are invented. A vehicle accelerates with exactly 1.0 m/s². The speed is delivered every 40 ms with
+a resolution of 0.1 m/s, and smaller parts are cut off.
 
 | Sample | True speed | Delivered speed | Difference to the previous one | Acceleration from it |
 |---|---|---|---|---|
-| 0 | 20.00 | 20.00 | – | – |
-| 1 | 20.02 | 20.00 | 0.00 | 0.0 m/s² |
-| 2 | 20.04 | 20.00 | 0.00 | 0.0 m/s² |
-| 3 | 20.06 | 20.05 | 0.05 | 2.5 m/s² |
-| 4 | 20.08 | 20.05 | 0.00 | 0.0 m/s² |
-| 5 | 20.10 | 20.10 | 0.05 | 2.5 m/s² |
+| 0 | 20.00 | 20.0 | – | – |
+| 1 | 20.04 | 20.0 | 0.0 | 0.0 m/s² |
+| 2 | 20.08 | 20.0 | 0.0 | 0.0 m/s² |
+| 3 | 20.12 | 20.1 | 0.1 | 2.5 m/s² |
+| 4 | 20.16 | 20.1 | 0.0 | 0.0 m/s² |
+| 5 | 20.20 | 20.2 | 0.1 | 2.5 m/s² |
 
 The difference between neighbours jumps between 0 and 2.5 m/s². The correct value 1.0 never appears.
 
-Now take samples 0 and 5: (20.10 − 20.00) / (5 × 0.020 s) = 0.10 / 0.1 = **1.0 m/s²**.
+Now take samples 0 and 5: (20.2 − 20.0) / (5 × 0.040 s) = 0.2 / 0.2 = **1.0 m/s²**.
 
-The price is a delay. The result describes the average of the last 100 ms, so it fits to a moment 50 ms ago.
+The price is a delay. The result describes the average of the last 200 ms, so it fits to a moment 100 ms ago.
 More distance between the two samples gives a calmer signal and a longer delay.
 
-**With the sensor.** At the same time the longitudinal sensor shows 1.49 m/s². The slope part is 1.49 − 1.00 =
+**With a sensor.** At the same time an acceleration sensor along the vehicle axis shows 1.49 m/s². The slope part is 1.49 − 1.00 =
 0.49 m/s². With g = 9.81 m/s² this is 0.49 / 9.81 = 0.05, so the road climbs about **5 %** if the sensor has
 no error.
 

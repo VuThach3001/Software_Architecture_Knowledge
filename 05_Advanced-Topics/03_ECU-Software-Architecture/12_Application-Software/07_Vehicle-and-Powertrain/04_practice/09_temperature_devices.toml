@@ -11,14 +11,14 @@ answer = 3
 explanation = "NTC means negative temperature coefficient: more temperature, less resistance."
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0058"
+id = "ecu-asw-vehicle-and-powertrain-q-0082"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What does the temperature field of `NeoEngDa_TEng` make possible?"
-options = ["Choosing the temperature of a map by a parameter", "Measuring without any sensor in the engine", "Storing all samples of one complete trip", "Replacing the device drivers of the sensors"]
+prompt = "Which advantage does one common engine temperature have?"
+options = ["All functions agree on how warm the engine is", "The engine does not need any sensor any more", "The coolant and the oil get equally warm", "The device drivers do not need a curve"]
 answer = 0
-explanation = "Each position of the array holds another temperature. A parameter selects the position, without a change of the code."
+explanation = "Coolant and oil can differ. With one common value no function has to choose, and all of them see the same engine."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0059"
@@ -59,9 +59,9 @@ prompt = "How do you read a folder name in `NeoTDev`?"
 back = "The first part says where the temperature is. The second part says what the component does, for example `_DD` or `_VD`."
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0063"
+id = "ecu-asw-vehicle-and-powertrain-q-0083"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does a virtual temperature device publish next to the temperature?"
-back = "The quality of the value: measured, held or from a model."
+prompt = "What does a virtual temperature device usually publish next to the temperature?"
+back = "The quality of the value: is it a measurement or a replacement?"

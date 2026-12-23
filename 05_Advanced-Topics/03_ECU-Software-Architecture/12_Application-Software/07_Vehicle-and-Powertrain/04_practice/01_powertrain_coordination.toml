@@ -11,14 +11,14 @@ answer = 2
 explanation = "The coordinator chooses the ratio. The realization belongs to the transmission system."
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0002"
+id = "ecu-asw-vehicle-and-powertrain-q-0072"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why does `NeoTra_GearInfo` publish several gear values?"
-options = ["Each core needs a private copy", "Readers need different moments of a shift", "The values are averaged by the readers", "Old and new software versions differ"]
+prompt = "Why is one gear number not enough during a shift?"
+options = ["Each core needs a private copy", "Engaged and wanted gear differ", "The gear number is a mean value", "The axle ratio changes as well"]
 answer = 1
-explanation = "During a shift the engaged gear, the wanted gear and the gear for the speed change can differ. Each reader takes the one it needs."
+explanation = "A function that prepares the next gear needs the wanted gear. A function that converts torque needs the engaged gear."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0003"
@@ -51,17 +51,17 @@ prompt = "Which four questions does a powertrain coordinator answer?"
 back = "Operating mode, torque, speed and ratio."
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0006"
+id = "ecu-asw-vehicle-and-powertrain-q-0073"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does `NeoPT_Grip` provide?"
-back = "The state of the connection between engine and wheels as a small set of states, for example open, slipping under control, closed."
+prompt = "Which question does `NeoPT_Grip` answer?"
+back = "Are engine and wheels connected?"
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0007"
+id = "ecu-asw-vehicle-and-powertrain-q-0074"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which pieces of gear information does `NeoTra_GearInfo` publish?"
-back = "The engaged gear, the wanted gear, a gear number for the change of the engine speed, and whether a shift is running and in which direction."
+prompt = "What does more engine torque do when the clutch is open?"
+back = "It only accelerates the engine, not the vehicle."

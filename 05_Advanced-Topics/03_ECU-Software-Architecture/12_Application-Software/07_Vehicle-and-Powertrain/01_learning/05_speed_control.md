@@ -65,8 +65,8 @@ torque requests (4.5).
 
 ##### The name means the engine
 
-`NeoSpdCtl` is about the **engine** speed. It holds the desired engine speed at idle and the proportional part of
-the idle governor. It holds no cruise control. The vehicle speed control in this note is general knowledge.
+`NeoSpdCtl` is about the **engine** speed. It holds the desired engine speed at idle and the idle governor.
+It holds no cruise control. The vehicle speed control in this note is general knowledge.
 
 ##### Set value and controller are separate
 
@@ -81,8 +81,7 @@ The package shows a clean split:
 This split has a practical effect. The idle speed can be tuned without a change of the governor, and the governor
 can be tuned without a change of the idle speed.
 
-The idle set speed has many readers, and most of them do not control the speed. They use the value to know where
-idle is, for example to blend a map between idle and driving.
+Functions that do not control the speed can use the set speed as well. It tells them where idle is.
 
 ##### Several wishes, one value
 
@@ -90,28 +89,33 @@ Several functions can have a wish about the idle speed. A cold engine, a consume
 gearbox may want a higher one. In general the **highest** wish wins, because it fulfils all the others too.
 [Note 07](07_electrical_supply.md) shows such a wish from the electrical supply.
 
-##### Why the governor is not in one task
+##### How often should a governor calculate?
 
-`NeoLIGov_PGovr` has two parts. The parameters change slowly, so they are prepared in a time task. The output is
-calculated in the engine-synchronous tasks, which follow the rotation of the crankshaft. There the governor
-meets a fresh speed value for each combustion.
+A combustion engine changes its torque only with a combustion. This sets the natural rhythm of an engine speed governor. An
+invented four-stroke engine with three cylinders turns at 900 rpm:
+
+- 900 rpm are 15 turns per second. Each cylinder burns once in two turns, so there are 15 / 2 × 3 = 22.5 combustions per second.
+- The time between two combustions is 1 / 22.5 = 0.044 s, or 44 ms. At 3,000 rpm it is only 13 ms.
 
 ```mermaid
 flowchart LR
-    G["Gain<br/>changes slowly"] -->|"time task"| O["Proportional<br/>torque"]
-    N["Speed error<br/>changes with each<br/>combustion"] -->|"engine-synchronous<br/>task"| O
-    O --> T["Torque<br/>coordination"]
+    N["Speed after the<br/>last combustion"] --> E["Error"]
+    E --> G["Governor<br/>torque"]
+    G --> C["Next<br/>combustion"]
+    C --> N
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
-    class G,N,O,T app
+    class N,E,G,C app
 ```
-*Slow and fast inputs of the same governor belong to different tasks.*
+*The loop closes once per combustion. A governor that runs more often sees no new effect.*
 
-The neighbour topic explains this governor with an example: [Engine Coordination](../../06_Engine-Coordination/README.md).
+A calculation in a fixed time either runs too often at low speed or too rarely at high speed. A calculation in step with the
+engine fits at each speed, but then its time step changes. The formula of the integral part must know this.
+
+The neighbour topic shows where the governor torque goes: [Engine Coordination](../../06_Engine-Coordination/README.md).
 
 #### 3. Worked Example
 
-A PI controller for an engine speed. This is a textbook form with invented numbers. It is not the governor of
-the package.
+A PI controller for an engine speed. This is a textbook form with invented numbers. It describes no product.
 
 - Set speed: 900 rpm, sample time: 0.1 s (long, so that a change is visible in each step)
 - Proportional gain: 0.1 Nm per rpm

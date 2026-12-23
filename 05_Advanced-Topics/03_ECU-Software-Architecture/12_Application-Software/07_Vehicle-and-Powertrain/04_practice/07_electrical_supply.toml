@@ -1,14 +1,14 @@
 note = "ecu-asw-vehicle-and-powertrain-n-07-electrical-supply"
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0043"
+id = "ecu-asw-vehicle-and-powertrain-q-0079"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "How does `NeoBattU_DD` protect the voltage from short spikes?"
-options = ["It takes the mean value", "It takes a sample by its rank", "It uses only the newest sample", "It waits until the spike is over"]
+prompt = "How does a median filter protect a voltage from a short spike?"
+options = ["It calculates the mean of all samples", "It takes the middle one of the sorted samples", "It uses only the newest of the samples", "It waits until the voltage is normal again"]
 answer = 1
-explanation = "The samples in the ring buffer are compared by size, and one with a chosen rank is used. With the second largest sample, a single spike has no effect."
+explanation = "The spike lands at the end of the sorted list, so the middle sample is not affected."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0044"
@@ -59,9 +59,9 @@ prompt = "What is recuperation?"
 back = "The generator works more while the vehicle slows down. The energy then comes from the movement and costs no fuel."
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0049"
+id = "ecu-asw-vehicle-and-powertrain-q-0080"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why are there two tasks in `NeoBattU_DD`?"
-back = "A fast part only collects samples (1 ms). A slower part calculates one good value from them (10 ms)."
+prompt = "Why does a valve get a longer duty cycle when the battery voltage falls?"
+back = "Less voltage means less current. The longer duty cycle keeps the mean voltage at the coil the same."

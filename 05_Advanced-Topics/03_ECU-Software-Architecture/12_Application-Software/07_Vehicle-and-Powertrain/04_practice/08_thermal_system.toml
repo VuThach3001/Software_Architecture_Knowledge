@@ -51,12 +51,12 @@ prompt = "Which two opposite goals does a thermal system have?"
 back = "Warm up fast to reduce friction and fuel, and never get too hot."
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0055"
+id = "ecu-asw-vehicle-and-powertrain-q-0081"
 status = "draft"
 part = 2
 type = "card"
 prompt = "What does `NeoCoTS_EnaSSE` do?"
-back = "It combines several inputs, mostly temperatures, into one answer for the start-stop function: is there a thermal reason to keep the engine running?"
+back = "It gives the start-stop function one answer to one question: is there a thermal reason to keep the engine running?"
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0056"

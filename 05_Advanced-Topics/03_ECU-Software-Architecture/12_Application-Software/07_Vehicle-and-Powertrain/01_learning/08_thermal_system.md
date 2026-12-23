@@ -66,28 +66,29 @@ complete coolant temperature control. Three examples:
 |---|---|---|
 | `NeoCoTS_EnaSSE` | `NeoThS` | One thermal answer for the start-stop function |
 | `NeoTSDa_tClnt` | `NeoThS` | Coolant temperature under system names |
-| `NeoFan_DD` | `NeoThDev` | How strongly a fan is driven, in per cent |
+| `NeoFan_DD` | `NeoThDev` | Device driver of a fan |
 
 The table shows what the software can support. It does not say what a vehicle has. A project chooses its parts.
 
 ##### One answer from many temperatures
 
-`NeoCoTS_EnaSSE` is a small coordinator. Before a start-stop function switches the engine off, several
-temperature-related functions have an opinion. The component looks at several inputs, most of them temperatures,
-and gives **one** answer: is there a thermal reason to keep the engine running?
+`NeoCoTS_EnaSSE` is a small coordinator. Before a start-stop function switches the engine off, somebody must ask the
+thermal side: is there a thermal reason to keep the engine running? In general there can be many reasons, for example an engine
+that is still cold or a cabin that needs heat. The component gives **one** answer for all of them. Which reasons count is a
+decision of the project.
 
 ```mermaid
 flowchart LR
-    A["Temperature 1"] --> C["Thermal<br/>coordinator"]
-    B["Temperature 2"] --> C
-    D["Temperature 3"] --> C
+    A["Reason 1"] --> C["Thermal<br/>coordinator"]
+    B["Reason 2"] --> C
+    D["Reason 3"] --> C
     C -->|"one answer"| S["Start-stop<br/>logic"]
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
     class A,B,D,C,S app
 ```
-*The start-stop logic knows one signal, not each temperature.*
+*The start-stop logic knows one signal, not each reason.*
 
-This is a design pattern. Without the component, the start-stop logic would have to know each temperature. A new
+This is a design pattern. Without the component, the start-stop logic would have to know each thermal function. A new
 thermal reason changes only `NeoCoTS_EnaSSE`.
 
 A temperature near a limit moves up and down a little. A simple comparison would switch the answer all the
@@ -96,8 +97,8 @@ example shows the effect.
 
 ##### Fan: drive is not speed, and speed is not power
 
-`NeoFan_DD` provides how strongly a fan is driven, as a percentage. Such a value is easy to compare and easy to
-combine: 100 % means "as much as possible" for each fan type.
+`NeoFan_DD` is the device driver of a fan. The drive of a fan is usually given as a percentage. Such a value is easy to
+compare: 100 % means "as much as possible" for each fan type.
 
 Be careful with the meaning of a percentage. The share of the drive, the share of the speed and the share of the
 power are three different numbers. The relation between speed and power is strongly curved, as the next part

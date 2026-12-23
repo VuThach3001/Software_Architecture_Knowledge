@@ -22,7 +22,7 @@ status: draft
 ### Cue Column
 - Why does the engine software care about the generator?
 - What happens when the consumers need more power than the generator gives?
-- How can a short voltage spike be removed without a slow filter?
+- How can a filter remove a short voltage spike completely?
 - Why do actuators need a correction for the battery voltage?
 
 ### Notes Section
@@ -68,45 +68,47 @@ system** and decides.
 
 ```mermaid
 flowchart LR
-    A["ADC"] --> R["Read<br/>1 ms"]
-    R --> B["Ring buffer<br/>last samples"]
-    B --> K["Choose by rank,<br/>convert<br/>10 ms"]
-    K --> V["Battery<br/>voltage"]
-    V --> F["Filter and<br/>correction factor<br/>10 ms"]
+    A["ADC"] --> D["Device driver<br/>raw value to volts"]
+    D --> F["Filter<br/>remove spikes"]
+    F --> V["Virtual device<br/>one voltage<br/>for all"]
+    V --> C["Functions that<br/>drive a coil"]
     classDef eab fill:#d9f2d9,stroke:#4a7a5a,color:#193c2c
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
-    class A,R,B,K eab
-    class V,F app
+    class A,D,F eab
+    class V,C app
 ```
-*A fast part collects samples. A slower part makes one good value out of them.*
+*The general way of a measured voltage. Only the last step knows what the value is used for.*
 
-`NeoBattU_DD` has two parts in two tasks. The first part runs every 1 ms and only writes a sample into a ring
-buffer. The second part runs every 10 ms. It compares the samples by size and takes the one with a chosen
-**rank**, for example the second largest. Then a curve converts the raw value into volts.
+In `NeoElDev`, `NeoBattU_DD` is the device driver of the battery voltage and `NeoBattU_VD` the virtual device. The
+following two ideas are textbook knowledge for such components.
 
-Why not a mean value? Switching large consumers makes short spikes and dips. A mean value mixes them into the
-result. A rank filter ignores them, as long as there are only a few in the buffer.
+**Filter.** Switching large consumers makes short spikes and dips. A mean value mixes them into the result. A
+**median filter** sorts the last samples by size and takes the one in the middle. A single spike lands at
+the end of the sorted list and has no effect. With five samples, up to two bad ones do no harm. The price is a
+delay: after a real step, three of the five samples must be new before the output follows.
 
-`NeoBattU_VD` follows. It offers a filtered voltage and a **correction factor**: nominal voltage divided by
-actual voltage. A function that drives a valve multiplies its duty cycle with this factor. The mean voltage at
-the coil, and with it the mean current, then stays about the same. Many functions read the factor, so the
-formula exists only once.
+**Voltage compensation.** The current in a coil depends on the voltage. When the battery voltage falls, a valve with the same
+duty cycle gets less current. The cure is a longer duty cycle:
+
+`duty cycle = nominal duty cycle × nominal voltage / actual voltage`
+
+The mean voltage at the coil, and with it the mean current, then stays about the same. It is good practice to
+calculate such a factor in one place, so that all functions use the same formula.
 
 ##### Deciding about generator and energy
 
 | Component | Job |
 |---|---|
 | `NeoAlt_Demand` | Torque that the generator takes from the engine |
-| `NeoCoESS_Dem` | Torque of the supply for the accessory sum, and a wish for a higher idle speed |
+| `NeoCoESS_Dem` | Demands of the electrical supply to the engine |
 | `NeoCoESS_RcptMng` | Energy management: when is generator work cheap? |
 
-**Generator torque.** `NeoAlt_Demand` supports several ways to find the torque. One way uses a map. The most
-direct one uses the physics: power divided by angular speed. A torque model of the engine needs such a value to
+**Generator torque.** The physics is simple: mechanical power divided by angular speed. The mechanical power is the
+electrical power divided by the efficiency of the generator. The torque structure of the engine needs such a value to
 keep the speed calm when a consumer is switched on.
 
-**Speed wish.** At idle a generator turns slowly and can deliver less. `NeoCoESS_Dem` can therefore express a wish
-for a higher engine speed. It only expresses the wish. It does not set the speed itself
-([note 05](05_speed_control.md)).
+**Speed wish.** At idle a generator turns slowly and can deliver less. A supply system can therefore wish for a higher
+engine speed. It only expresses the wish. It does not set the speed itself ([note 05](05_speed_control.md)).
 
 **Energy.** The idea behind `NeoCoESS_RcptMng` fits into one sentence: move the work of the generator to moments
 in which the torque costs no fuel. While the vehicle slows down, the wheels drive the engine, and the generator
@@ -133,13 +135,12 @@ the shaft.
 
 The same electrical power costs 2.5 times more torque at idle. This is why idle speed is the critical point.
 
-**Rank filter.** Six samples in volts: 13.9, 14.0, 10.2, 14.1, 22.5, 14.0.
+**Median filter.** Five samples in volts: 13.9, 14.0, 22.5, 14.1, 14.0.
 
-- The mean value is 14.8 V. That is 0.8 V above the four normal samples.
-- Sorted: 22.5, 14.1, 14.0, 14.0, 13.9, 10.2. The second largest is **14.1 V**. The spike and the dip have no
-  effect.
+- The mean value is 78.5 / 5 = 15.7 V. That is 1.7 V above the four normal samples.
+- Sorted: 13.9, 14.0, 14.0, 14.1, 22.5. The middle one is **14.0 V**. The spike has no effect.
 
-**Correction factor.** A valve needs 60 % duty cycle at a nominal voltage of 14 V. The battery has only 12 V.
+**Voltage compensation.** A valve needs 60 % duty cycle at a nominal voltage of 14 V. The battery has only 12 V.
 The factor is 14 / 12 = 1.167. The new duty cycle is 60 × 1.167 = **70 %**. Check the mean voltage: 0.60 × 14 V =
 8.4 V and 0.70 × 12 V = 8.4 V.
 
@@ -148,8 +149,8 @@ The factor is 14 / 12 = 1.167. The new duty cycle is 60 × 1.167 = **70 %**. Che
 Many vehicles have a separate energy manager in a body controller. It measures the battery current, knows the
 state of charge and switches off comfort consumers. The engine ECU then receives a generator set point.
 
-For the spike problem a **median** filter is a common alternative. It is a rank filter that takes the middle
-value. A low-pass filter is simpler, but it lets a part of each spike through and adds a delay.
+For the spike problem a **low-pass filter** is a common alternative. It needs only one old value and no sorting. But it
+lets a part of each spike through and adds a delay. A capacitor at the input of the ADC is a low-pass filter in hardware.
 
 **Related**
 - [05 · Speed control](05_speed_control.md)

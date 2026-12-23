@@ -32,11 +32,11 @@ abs_tolerance = 0.1
 explanation = "36 km/h = 10 m/s. 10 m/s × 0.010 s = 0.1 m = 100 mm."
 
 [[item]]
-id = "ecu-asw-vehicle-and-powertrain-q-0011"
+id = "ecu-asw-vehicle-and-powertrain-q-0075"
 status = "draft"
 part = 3
 type = "written"
-prompt = "A distance is stored in whole metres. Each call adds 0.3 m. Explain the problem and a solution with integers."
+prompt = "A sum counts whole metres. Each call adds 0.3 m. Explain the problem and a solution with integers."
 model_answer = "0.3 m is cut to 0, so the sum never grows. A second variable keeps the remainder in a finer unit, for example millimetres. Each call adds to the remainder. When it reaches one metre, the sum grows by one and the remainder is reduced by 1,000 mm. Nothing is lost."
 rubric = ["Name the cut to zero", "Introduce a remainder in a finer unit", "Explain the carry into the sum", "State that the rest is kept"]
 

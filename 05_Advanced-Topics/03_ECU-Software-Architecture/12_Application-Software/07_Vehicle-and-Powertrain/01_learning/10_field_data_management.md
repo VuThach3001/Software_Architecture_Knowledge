@@ -5,7 +5,7 @@ kind: concept
 packages: [NeoFieDataMngt]
 sources:
   spec:
-    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.4, 7.2.2.2" }
+    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.4" }
   code:
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt/NeoVehFDE_BascLib/neovehfde_basclib.c" }
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt/NeoVehFDE_RecBasc/neovehfde_recbasc.c" }
@@ -19,8 +19,8 @@ status: draft
 ### Cue Column
 - What can a manufacturer learn from the use of its products?
 - Why does an ECU store a histogram and not all samples?
-- How can several small counters share a few bytes?
-- How can one memory cell hold a minimum when an empty cell contains zero?
+- Why should a full counter not start again at zero?
+- How do you choose the size of a counter?
 
 ### Notes Section
 
@@ -33,7 +33,7 @@ flowchart LR
     R --> X["Extreme value<br/>how far?"]
     R --> H["Histogram<br/>how long in<br/>which range?"]
     R --> P["Snapshot<br/>what was it like<br/>at one moment?"]
-    C --> N["Non-volatile<br/>memory"]
+    C --> N["Stored<br/>statistics"]
     X --> N
     H --> N
     P --> N
@@ -68,66 +68,54 @@ how long something lasted.
 
 ##### What the package holds
 
-`NeoFieDataMngt` collects and stores statistics about the use of the product. This note looks only at the part with
-the basic statistics, because it shows the storage ideas best:
+`NeoFieDataMngt` collects statistics about the use of the product. This note looks only at the part with
+the basic statistics:
 
 | Component | Job |
 |---|---|
 | `NeoVehFDE_RecBasc` | Updates a fixed set of basic statistics |
-| `NeoVehFDE_BascLib` | Helper functions: find the class, read and write a packed number |
+| `NeoVehFDE_BascLib` | Helper functions for the statistics |
 
-What is collected is a decision of each project.
+What is collected is a decision of each project. The storage format is left out here on purpose. The following parts
+explain in general how such statistics work.
 
-##### One update, four steps
+##### One update, three steps
 
 ```mermaid
 flowchart LR
-    V["New value"] --> K["Find the class<br/>or the place"]
-    K --> R["Read the<br/>stored number"]
-    R --> U["Count, or keep<br/>the larger one"]
+    V["New value"] --> K["Find<br/>the class"]
+    K --> U["Count, or keep<br/>the extreme value"]
     U --> L["Limit to the<br/>highest value"]
-    L --> W["Write back,<br/>if changed"]
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
-    class V,K,R,U,L,W app
+    class V,K,U,L app
 ```
-*The same path serves counters, histograms and extreme values.*
+*The general path of one sample into the statistics.*
 
-The library offers two ways to find a class. With classes of **equal width** the index is a division. With
-**individual borders** the function searches in a sorted list. In both cases the first and the last class are open,
-so each value has a place.
-
-##### Numbers without gaps
-
-A number has as many **bits** as it needs, not 8, 16 or 32. A 20-bit counter, for example, can start in the middle
-of a byte. The helper functions read up to five bytes, shift the number into place, and write the bytes back. The
-bits of the neighbours in the first and the last byte stay as they are.
-
-Why five bytes? A number can have up to 32 bits. If it does not start at the beginning of a byte, it touches five.
+There are two ways to find a class. With classes of **equal width** the index is a division. This is fast. With
+**individual borders** the function searches in a sorted list. This fits signals that need fine classes in one range
+and coarse ones in another. The first and the last class should be open, so that each value has a place.
 
 ##### A full counter stays full
 
-A counter **stops at its highest value**. An overflow to zero would turn "very often" into "never". A full counter
+A counter should **stop at its highest value**. An overflow to zero would turn "very often" into "never". A full counter
 at least says "this often or more".
 
-##### A minimum stored as a maximum
+##### The start value of an extreme value
 
-The third trick is about the minimum. An empty memory contains zeros. For a maximum this is a good start, because
-no value is smaller than zero. For a minimum it is bad for the same reason: a stored zero would never be replaced.
+A maximum starts with the lowest possible value, and a minimum with the highest possible one. The first sample then
+always replaces the start value. A wrong start value is a typical mistake: a minimum that starts at zero never
+changes when all samples are positive.
 
-`NeoVehFDE_RecBasc` therefore stores the minimum **inverted**. It flips all bits of the new value and keeps the
-larger of the new and the stored inverted value. The smallest value gives the largest inverted value. So the same
-start value works for both. A reader must flip the bits again.
+##### How large must a counter be?
 
-A small example with 8 bits: the values 90 and 70 become 255 − 90 = 165 and 255 − 70 = 185. The memory keeps 185,
-and 255 − 185 = 70 is the minimum.
+Two numbers decide: how often the function counts, and how long the product lives. The worked example shows the
+calculation. If a counter is too small, there are two ways out. Use more bits, or count less often.
 
-##### Memory
+##### The view of the memory stack
 
-The statistics live in a RAM copy. The component changes only this copy and tells the NVRAM manager that it has
-changed. The NVRAM manager writes it to the non-volatile memory at shutdown (`SWS_NVRAMManager` 7.2.2.2). So
-thousands of updates cost one write. For the NVRAM manager the statistics are one block of a fixed size. It knows
-nothing about classes or counters (7.1.4). See
-[Memory Stack](../../../11_Basic-Software/02_Memory-Stack/README.md).
+For the NVRAM manager of AUTOSAR such statistics are only a block of bytes (`SWS_NVRAMManager` 7.1.4). It knows nothing
+about classes or counters. The meaning of the bytes belongs to the application, and every tool that reads the data needs a
+description of it. See [Memory Stack](../../../11_Basic-Software/02_Memory-Stack/README.md).
 
 #### 3. Worked Example
 
@@ -150,18 +138,19 @@ the decimals, and at most 5.
 **Step 3: count.** The samples 8, 25, 31, 64, 95 and 49 °C fall into the classes 0, 1, 2, 3, 5 and 2. The
 counters are then 1, 1, 2, 1, 0, 1. The sum is 6, one per sample.
 
-**Step 4: memory.** Each counter has 20 bits. Six counters without gaps need 120 bits = **15 bytes**.
+**Step 4: memory.** Each counter has 16 bits. Six counters need 6 × 2 = **12 bytes**.
 
 A recording with 2 bytes per sample needs 10 × 3,600 × 2 = 72,000 bytes for **one hour**. The histogram always
-has 15 bytes.
+has 12 bytes.
 
-**Step 5: how long is it enough?** A 20-bit counter ends at 1,048,575. If the part always stays in one class,
-the counter is full after 104,858 s, or about **29 hours**. That is too short for a vehicle. Two solutions:
+**Step 5: how long is it enough?** A 16-bit counter ends at 65,535. If the part always stays in one class,
+the counter is full after 6,554 s, or about **1.8 hours**. That is too short for a vehicle. Two solutions:
 
 - 32 bits per counter: 24 bytes, and about 13.6 years of operation.
-- Count only once per 10 s: still 15 bytes, and 100 times longer, about 2,900 hours.
+- Count only once per minute: still 12 bytes, and 600 times longer, about 1,092 hours.
 
-The second solution needs no extra memory and loses very little, because this temperature changes slowly.
+The second solution needs no extra memory. It loses little when the temperature changes slowly. But 1,092 hours may
+still be too short for a long vehicle life, so the first solution is the safe one here.
 
 #### 4. Elsewhere
 

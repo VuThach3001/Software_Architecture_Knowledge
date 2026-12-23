@@ -10,7 +10,6 @@ sources:
   code:
     - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_DD/neocengdst_dd.c" }
     - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_VD/neocengdst_vd.c" }
-    - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_VDReplMdl/neocengdst_vdreplmdl.c" }
     - { package: NeoTDev, path: "NeoTDev/NeoEngDa_TEng/neoengda_teng.c" }
 status: draft
 ---
@@ -81,27 +80,35 @@ chooses which sensors it uses.
 
 ##### The coolant temperature as a pattern
 
-The coolant after the engine shows all levels:
+The coolant after the engine shows the levels:
 
-- `NeoCEngDsT_DD` takes the voltage, converts it with a curve and filters it.
-- `NeoCEngDsT_VD` provides the value for the functions and can smooth it. It also remembers special values, such as
-  the temperature at the start of the engine.
-- `NeoCEngDsT_VDReplMdl` calculates an expected temperature from the heat that the engine gives to the coolant.
+- `NeoCEngDsT_DD` is the device driver. It makes degrees out of the voltage.
+- `NeoCEngDsT_VD` is the virtual device. It provides the value for the functions.
+- A folder with `Mdl` in its name holds a model.
 
-Heat is slow, so a model of this kind can run in a slow task.
+A virtual device usually also publishes the **quality** of its value: is it a measurement or a replacement? A reader can use
+this information. Most readers only take the temperature.
 
-The virtual device also publishes the **quality** of its value: is it measured, held, or from a model? A reader can
-use this information. Most readers only take the temperature.
+##### What a temperature model does
+
+A model calculates a temperature without a sensor. The textbook form is a **heat balance**:
+
+`change of temperature = (heat in − heat out) × time step / heat capacity`
+
+The software adds this change to the last value in each step. The start value is the difficult part: after a short stop the
+engine is still warm, after a long one it is as cold as the air. [Note 08](08_thermal_system.md) calculates such a balance.
+
+A model has three uses. It replaces a sensor that is not there, it replaces a sensor that is broken, and it tells whether
+a measured value is plausible. Heat is slow, so a slow task is enough for it.
 
 ##### One engine temperature
 
-`NeoEngDa_TEng` goes one step further. It starts with the coolant temperature, can correct it with a second
-temperature, and offers one **engine temperature**. Functions that only want to know "how warm is the engine?" do
-not have to decide between coolant and oil.
+`NeoEngDa_TEng` goes one step further. It offers one **engine temperature**. Functions that only want to know
+"how warm is the engine?" do not have to decide between coolant, oil and metal.
 
-The component also publishes a **temperature field**. This is an array in which each position holds another
-temperature. A map can be connected to a position in this array by a parameter. The calibration engineer then
-chooses which temperature the map uses, without a change of the code.
+This is more than comfort. In a cold start the coolant can be warm while the oil is still cold. If each function took
+another temperature, one would treat the engine as warm and another one as cold. How the common value is built is a
+choice of the project.
 
 ##### The same outside for each sensor type
 

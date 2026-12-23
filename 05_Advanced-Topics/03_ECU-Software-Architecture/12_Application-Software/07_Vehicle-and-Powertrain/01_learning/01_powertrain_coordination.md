@@ -70,7 +70,7 @@ provide one kind of information about the powertrain, and the engine functions r
 | Mode | `NeoPtCoornEng_ModCmb` | Desired operating mode of the engine |
 | Speed | `NeoPtCoornSpd_CmbEng` | Desired engine speed |
 | Torque | `NeoPT_TrqRat` | Torque ratio between engine and wheel |
-| Ratio | `NeoTra_GearInfo` | Present gear, desired gear, shift information |
+| Ratio | `NeoTra_GearInfo` | Information about the gear and the shift |
 | Connection | `NeoPT_Grip` | State of the connection between engine and wheels |
 
 The table follows the four AUTOSAR groups and adds one more line, the connection. Without it, the other answers
@@ -87,24 +87,27 @@ Each of these values has one owner. A function that needs the torque ratio takes
 
 ##### The gear is not one number
 
-During a shift, the question "which gear is it?" has several correct answers. `NeoTra_GearInfo` therefore
-publishes more than one value:
+In steady driving, the question "which gear is it?" has one answer. During a shift it has at least two: the gear that
+is still **engaged** and the gear that is **wanted**. For a moment no gear may be engaged at all.
 
-- the gear that is engaged now,
-- the gear that is wanted,
-- a gear number for the phase in which the engine speed moves to its new level,
-- information that a shift is running, and its direction.
+Each reader needs the answer that fits its purpose:
 
-Each reader takes the value that fits its purpose. A function that prepares the engine for the next gear needs
-the wanted gear early. A function that converts torque needs the engaged gear. The component follows the shift
-step by step. It also handles a jump over several gears and a target that changes while the shift is running.
+| Reader | Needs | Reason |
+|---|---|---|
+| A function that prepares the engine for the next gear | The wanted gear | It must act before the shift is finished |
+| A function that converts torque | The engaged gear | Only this gear transfers torque now |
+
+`NeoTra_GearInfo` has the job to provide the gear information. One place that follows the shift is much safer
+than many functions that each guess the gear from two speeds.
 
 ##### Grip
 
-`NeoPT_Grip` answers another simple question with care: are engine and wheels connected? The answer is not only
-yes or no. It is one of a small set of states, for example open, slipping under control, and closed. Many
-functions use the result. With an open connection, more engine torque only accelerates the engine. With a
-closed connection, it accelerates the vehicle.
+`NeoPT_Grip` answers another simple question: are engine and wheels connected? A clutch or converter can be open, it can slip,
+or it can be closed. This is general knowledge about powertrains, and it changes the meaning of every torque:
+
+- **Open:** more engine torque only accelerates the engine.
+- **Slipping:** the clutch transfers a torque, but both sides turn with different speeds. The lost power becomes heat.
+- **Closed:** the engine torque accelerates the vehicle, and the engine speed follows from the wheel speed.
 
 ##### How the values work together
 
