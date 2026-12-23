@@ -971,7 +971,7 @@ modules = 3
 name = "NeoDiaApl"
 cluster = 15
 title = "Diagnostic Application"
-purpose = "Application-side diagnostic functions."
+purpose = "Product side of UDS diagnosis: functions behind data identifiers and routines."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/02_NeoDiaApl.md"
 files = { arxml = 28, c = 45, h = 89, other = 1, xml = 84 }
 modules = 24
@@ -980,7 +980,7 @@ modules = 24
 name = "NeoDiaBas"
 cluster = 15
 title = "Diagnostic Base"
-purpose = "OBD base services."
+purpose = "OBD service handlers and the lists of signals, actuator values, adjustment values and engine tests for diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/03_NeoDiaBas.md"
 files = { arxml = 1, neobam = 7, c = 121, h = 51, other = 128, xml = 42 }
 modules = 17
@@ -988,8 +988,8 @@ modules = 17
 [[package]]
 name = "NeoDiaSrv"
 cluster = 15
-title = "Diagnostic Services"
-purpose = "Diagnostic service functions shared by applications (to verify)."
+title = "Project Part of the Diagnostic Base"
+purpose = "Project-specific part of the diagnostic base: hook functions and extensions that NeoDiaBas calls."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/04_NeoDiaSrv.md"
 files = { arxml = 1, c = 17, h = 26, xml = 21 }
 modules = 12
@@ -998,7 +998,7 @@ modules = 12
 name = "NeoDSMApl"
 cluster = 15
 title = "Diagnostic System Management Application"
-purpose = "Application-side parts of fault management."
+purpose = "Project side of fault management: central settings, environment data, observers and the reading interface for Dcm."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/05_NeoDSMApl.md"
 files = { arxml = 4, neobam = 1, c = 12, h = 36, other = 1, xml = 25 }
 modules = 12
@@ -1027,7 +1027,7 @@ modules = 10
 name = "NeoESM"
 cluster = 15
 title = "ECU State Manager"
-purpose = "ECU state machine, init lists, startup and shutdown."
+purpose = "ECU state manager: init lists, startup, wakeup and shutdown."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/08_NeoESM.md"
 autosar = ["EcuM"]
 files = { arxml = 3, c = 17, h = 6, other = 27, tpl = 21 }
@@ -1037,7 +1037,7 @@ modules = 2
 name = "NeoSigQly"
 cluster = 15
 title = "Signal Quality"
-purpose = "Signal quality and status handling (to verify)."
+purpose = "Common list of signal quality states with inline functions to set, check and copy them."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/09_NeoSigQly.md"
 files = { arxml = 1, h = 3, xml = 2 }
 modules = 4
@@ -1046,7 +1046,7 @@ modules = 4
 name = "NeoSysA"
 cluster = 15
 title = "System Adapters"
-purpose = "Adapters between legacy and AUTOSAR interfaces (to verify)."
+purpose = "Adapters that offer the states of NeoSysB under older message and function names."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/10_NeoSysA.md"
 files = { arxml = 1, c = 4, h = 17, other = 1, xml = 15 }
 modules = 8
@@ -1055,7 +1055,7 @@ modules = 8
 name = "NeoSysB"
 cluster = 15
 title = "System Base"
-purpose = "System control: main relay, terminal 15, power and real-time clock."
+purpose = "System control: state machine of the ECU, main relay, terminal 15, power and real-time clock."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/11_NeoSysB.md"
 files = { arxml = 17, neobam = 9, c = 27, h = 48, other = 57, tpl = 47 }
 modules = 9
@@ -1074,7 +1074,7 @@ modules = 2
 name = "NeoWdgSApl"
 cluster = 15
 title = "Watchdog Stack Application"
-purpose = "Supervision adapters for application entities."
+purpose = "Common configuration of the watchdog stack and generated functions that report checkpoints of tasks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/13_NeoWdgSApl.md"
 files = { arxml = 3, neobam = 3, h = 2, other = 26, tpl = 9 }
 modules = 3

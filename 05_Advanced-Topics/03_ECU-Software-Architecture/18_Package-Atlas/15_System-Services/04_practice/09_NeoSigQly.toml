@@ -1,0 +1,58 @@
+note = "atlas-system-services-n-09-neosigqly"
+
+[[item]]
+id = "atlas-system-services-q-0050"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A receiver accepts measured values and model values, but no substitutes. Which function of `NeoSigQly` does it use?"
+options = ["Get permission, with a mask of the accepted states", "Copy, from the input to its own output", "Set, with the state that it wants to receive", "None, it compares the signal with a constant"]
+answer = 0
+explanation = "The constants are masks with one bit each. The receiver joins the accepted ones and asks for permission. A direct comparison with a constant is wrong, because the signal stores the number of the state."
+
+[[item]]
+id = "atlas-system-services-q-0051"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What is `NeoDSQ` in `NeoDSMBas`, compared with `NeoSigQly`?"
+options = ["The older name of the same library, kept for old users", "The AUTOSAR version of the same list of states", "The generator that writes the header of `NeoSigQly`", "A part of the fault manager that receives reports of quality"]
+answer = 3
+explanation = "`NeoSigQly` only defines states and helper functions. Components report a quality to `NeoDSQ`, and it becomes one input for the permission of functions."
+
+[[item]]
+id = "atlas-system-services-q-0052"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why is it useful to send a quality together with a value? Give an example with two receivers."
+model_answer = "The value alone does not show how it was made. Example: after a sensor defect the sender delivers a substitute temperature. A display function can use it, because a rough value is enough. A function that learns a correction must not use it, because it would learn a wrong value. With the quality, each receiver decides for itself."
+rubric = [
+  "Says that the value does not show its origin",
+  "Two receivers with different needs",
+  "The receiver decides, not the sender",
+]
+
+[[item]]
+id = "atlas-system-services-q-0053"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`MODEL`, `REPLACEMENT`, `FROZEN`"
+back = "`MODEL`: value from a model. `REPLACEMENT`: substitute value. `FROZEN`: last good value is held."
+
+[[item]]
+id = "atlas-system-services-q-0054"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why does `NeoSigQly` contain no C file?"
+back = "Its functions are inline functions in a header. The compiler copies them into the caller."
+
+[[item]]
+id = "atlas-system-services-q-0055"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does AUTOSAR offer for signal quality?"
+back = "A sender can invalidate a data element, and a receiver can ask for its status. There is no standard list with states such as \"model\" or \"substitute\"."
