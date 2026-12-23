@@ -1,0 +1,78 @@
+note = "c-n-20-variadic-functions"
+
+[[item]]
+id = "c-q-2001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A caller passes a `float` in the `...` part. How must the callee read it?"
+options = ["`va_arg(ap, float)`", "`va_arg(ap, double)`", "`*(float *)ap`", "`(float)va_arg(ap, int)`"]
+answer = 1
+explanation = "Default argument promotions turn float into double before the call. Reading it as float is undefined behaviour."
+source = { ref = "ISO C11 (draft N1570)", section = "6.5.2.2, 7.16.1.1" }
+
+[[item]]
+id = "c-q-2002"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "`mean(int count, ...)` reads doubles. What happens with `mean(2, 10, 20)`?"
+options = ["It returns 15.0", "The compiler reports an error", "The values are rounded", "Undefined behaviour"]
+answer = 3
+explanation = "The arguments are int and are read as double. Nothing converts them, because the compiler does not know the expected type. GCC printed 0.000000, without a warning."
+
+[[item]]
+id = "c-q-2003"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "A function calls `va_start` once and `va_copy` twice. How many `va_end` calls does it need?"
+answer = 3
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "Every va_start and every va_copy needs its own va_end in the same function: 1 + 2 = 3."
+
+[[item]]
+id = "c-q-2004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "You write `log_line(const char *fmt, ...)`. Explain why it uses `vsnprintf`, and how the compiler can still check the arguments."
+model_answer = """
+A variadic function cannot pass its dots to another variadic function; it can only pass a va_list. vsnprintf takes such a va_list, so
+the logger does va_start, vsnprintf with the size of the buffer, and va_end. The compiler normally knows nothing about the arguments.
+With __attribute__((format(printf, 1, 2))) GCC and Clang compare a literal format with the arguments of each call, as for printf.
+"""
+rubric = ["The dots cannot be forwarded, a va_list can", "va_start, vsnprintf, va_end", "Size limit of the buffer", "format attribute checks the calls"]
+
+[[item]]
+id = "c-q-2005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three ways to tell a variadic function where its list ends"
+back = "A count, a format string, or an end marker such as (char *)NULL."
+
+[[item]]
+id = "c-q-2006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "When do you need `va_copy`?"
+back = "When the list is read twice. Copy before the first pass, and call va_end for the copy too."
+
+[[item]]
+id = "c-q-2007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`<stdarg.h>` and `__VA_ARGS__`: what is the difference?"
+back = "stdarg.h reads arguments at run time in a function. __VA_ARGS__ is the text of a macro's arguments at compile time."
+
+[[item]]
+id = "c-q-2008"
+type = "card"
+status = "draft"
+part = 4
+prompt = "MISRA C:2012 on variadic functions"
+back = "Rule 17.1, required: the features of stdarg.h shall not be used. The types cannot be checked."

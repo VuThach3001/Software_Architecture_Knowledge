@@ -1,0 +1,80 @@
+note = "c-n-19-formatted-io"
+
+[[item]]
+id = "c-q-1901"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "`char b[8]; int n = snprintf(b, sizeof b, \"speed=%d\", 1500);` What is `n`?"
+answer = 10
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "snprintf returns the length of the complete text without the '\\0': \"speed=1500\" has 10 characters. Because 10 >= 8, the text was cut."
+
+[[item]]
+id = "c-q-1902"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`sscanf(\"12 abc\", \"%d %d\", &a, &b)` returns:"
+options = ["2", "0", "`EOF`", "1"]
+answer = 3
+explanation = "One item was stored; the second conversion does not match 'abc'. EOF would mean that the input ended before the first conversion."
+source = { ref = "ISO C11 (draft N1570)", section = "7.21.6.7" }
+
+[[item]]
+id = "c-q-1903"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`uint32_t n;` Which call is correct on every platform?"
+options = ["`printf(\"%\" PRIu32, n)`", "`printf(\"%u\", n)`", "`printf(\"%lu\", n)`", "`printf(\"%zu\", n)`"]
+answer = 0
+explanation = "uint32_t may be unsigned int or unsigned long. The macro from inttypes.h gives the right specifier for the platform."
+source = { ref = "ISO C11 (draft N1570)", section = "7.8.1" }
+
+[[item]]
+id = "c-q-1904"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why is `fgets` followed by `sscanf` better than `scanf` for commands typed by a person?"
+model_answer = """
+fgets reads one whole line and cannot overflow the buffer. If sscanf then fails, the bad line is already out of the stream, so the
+program reports it and goes on with the next one. scanf stops in the middle of bad input and leaves the rest, and the newline, in the
+stream, where the next call finds it. With the text in a buffer you can also try several formats, and read errors are separate from
+format errors.
+"""
+rubric = ["A whole line is read, with a size limit", "A bad line is removed from the stream", "scanf leaves the rest and the newline", "Several formats can be tried, or error types are separate"]
+
+[[item]]
+id = "c-q-1905"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `printf(text)` dangerous?"
+back = "If text contains % sequences, they are executed as a format. Use printf(\"%s\", text) or fputs."
+
+[[item]]
+id = "c-q-1906"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`double x`: specifier in `printf` and in `scanf`?"
+back = "printf: %f (a float is promoted to double). scanf: %lf, because it gets a pointer."
+
+[[item]]
+id = "c-q-1907"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How do you read a word into `char name[16]` with `sscanf`?"
+back = "With a width of size - 1: \"%15s\". Without a width, %s can overflow the array."
+
+[[item]]
+id = "c-q-1908"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Deferred logging"
+back = "The target stores only a message id and the raw arguments; the PC builds the text. Saves code, time and bandwidth."

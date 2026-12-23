@@ -1,0 +1,77 @@
+note = "c-n-21-recursion"
+
+[[item]]
+id = "c-q-2101"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The recursive `fib(20)` has a frame of 80 bytes per call and a maximum depth of 20. How much stack do these frames need?"
+answer = 1600
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "20 x 80 = 1600 bytes. The 21,891 calls matter for time only, because at most 20 of them are active together."
+
+[[item]]
+id = "c-q-2102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which `return` is a tail call?"
+options = ["`return n + f(n - 1);`", "`return f(n - 1) * n;`", "`return f(n - 1, acc + n);`", "`return f(n - 1) + f(n - 2);`"]
+answer = 2
+explanation = "In a tail call nothing is left to do after the call returns. In the other three, an addition or multiplication follows."
+
+[[item]]
+id = "c-q-2103"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which recursion is a risk for the stack when n is 100,000?"
+options = ["Binary search in n sorted values", "Visiting a linked list, one call per node", "Walking a balanced tree with n nodes", "Halving a number until it is 0"]
+answer = 1
+explanation = "One level per element gives a depth of 100,000. The other three halve the problem, so the depth is about log2(n) = 17."
+
+[[item]]
+id = "c-q-2104"
+type = "written"
+status = "draft"
+part = 4
+prompt = "Why do safety standards for embedded C forbid recursion, also indirect recursion?"
+model_answer = """
+The stack of a task has a fixed size, and one must show that it is large enough. For that, a tool adds the frames along the longest
+path of the call graph. Recursion is a cycle in this graph, so there is no longest path unless somebody proves a bound on the depth. If the
+depth depends on data, a test may never see the worst case. An overflow can destroy other data without a message.
+"""
+rubric = ["Fixed stack size must be proven", "Depth of a recursion has no visible bound", "Cycle in the call graph", "Overflow may corrupt data silently"]
+
+[[item]]
+id = "c-q-2105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The two parts of a correct recursive function"
+back = "A base case without a further call, and a step that comes closer to the base case each time."
+
+[[item]]
+id = "c-q-2106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Stack needed by a recursion"
+back = "About maximum depth x frame size. The total number of calls matters for time, not for memory."
+
+[[item]]
+id = "c-q-2107"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Can you rely on tail-call optimisation in C?"
+back = "No. The standard does not promise it, and at -O0 GCC normally keeps the calls."
+
+[[item]]
+id = "c-q-2108"
+type = "card"
+status = "draft"
+part = 3
+prompt = "How do you get the frame size of each function from GCC?"
+back = "-fstack-usage writes a .su file with the bytes per function."

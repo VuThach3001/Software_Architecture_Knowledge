@@ -1,0 +1,79 @@
+note = "c-n-17-jumps-goto-and-setjmp"
+
+[[item]]
+id = "c-q-1701"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`setjmp` returned 0, then a local `int n` was changed, then `longjmp` came back. When is the value of `n` defined?"
+options = ["Always, `longjmp` restores it", "Only if `n` is `volatile`", "Only if `n` is `const`", "Never, also not with `volatile`"]
+answer = 1
+explanation = "Non-volatile automatic variables of the function that called setjmp are indeterminate if they were changed in between (7.13.2.1)."
+source = { ref = "ISO C11 (draft N1570)", section = "7.13.2.1" }
+
+[[item]]
+id = "c-q-1702"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "`driver_init` opens clock, pins, dma and has the cleanup chain of the note. The dma step fails. What is closed, in which order?"
+options = ["clock, then pins", "dma, pins, clock", "only pins", "pins, then clock"]
+answer = 3
+explanation = "The failing step has nothing to undo. The jump goes to close_pins, and execution falls through to close_clock: reverse order of opening."
+
+[[item]]
+id = "c-q-1703"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`int x; x = (3, 4) + 1;` What is the value of `x`?"
+answer = 5
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "The comma operator drops 3 and yields 4; 4 + 1 = 5."
+
+[[item]]
+id = "c-q-1704"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A function opens three resources one after the other. Why do many C projects accept `goto` here, and what are the alternatives?"
+model_answer = """
+If a later step fails, exactly the earlier steps must be undone, in reverse order. With one label per step and forward jumps, the
+cleanup exists once and at the end of the function, and a new step adds one test and one label. Alternatives are nested ifs, which
+move to the right with each step, repeating the cleanup in every error branch, which is easily forgotten, or splitting the function so
+that each level opens one resource. C has no destructors, so something has to do this by hand.
+"""
+rubric = ["Undo only what was done", "Reverse order", "Cleanup written once, forward jumps", "At least one alternative with its drawback"]
+
+[[item]]
+id = "c-q-1705"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Two accepted uses of `goto` in C"
+back = "A forward jump to one cleanup chain, and leaving several nested loops."
+
+[[item]]
+id = "c-q-1706"
+type = "card"
+status = "draft"
+part = 1
+prompt = "When is `longjmp(env, 1)` undefined although `setjmp(env)` was called?"
+back = "When the function that called setjmp has already returned: its stack frame no longer exists."
+
+[[item]]
+id = "c-q-1707"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is wrong with `if (error); { stop(); }`?"
+back = "The `;` is a null statement and ends the if. The block always runs. GCC: -Wempty-body, part of -Wextra."
+
+[[item]]
+id = "c-q-1708"
+type = "card"
+status = "draft"
+part = 4
+prompt = "MISRA C:2012: `goto`, `setjmp`"
+back = "goto: Rule 15.1, advisory (if used: forward only, 15.2). setjmp.h: Rule 21.4, required, not to be used."
