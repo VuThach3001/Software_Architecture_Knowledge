@@ -116,7 +116,7 @@ The choices for new code are a recommendation of this page, not a rule of the pa
 
 ##### Scheduling
 Almost all functions run in the context of the caller. The exception is `NeoSrvB`: its software timers need a time base. A small
-process with a period of 10 ms increments it, and an init process belongs to it. Both are in the process schedule in
+process with a fixed period increments it, and an init process belongs to it. Both are in the process schedule in
 `NeoConf/NeoOsShell`.
 
 ##### AUTOSAR mapping

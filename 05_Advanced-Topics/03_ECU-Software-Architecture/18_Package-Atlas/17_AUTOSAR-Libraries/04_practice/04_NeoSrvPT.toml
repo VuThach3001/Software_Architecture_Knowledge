@@ -18,7 +18,7 @@ part = 2
 prompt = "Which part of `NeoSrvPT` needs a cyclic process?"
 options = ["The filters in `NeoSrvX`", "The conversions in `NeoSrvF`", "The software timers in `NeoSrvB`", "The forwarding headers"]
 answer = 2
-explanation = "The timers need a common time base. A process with a period of 10 ms increments it. All other services run in the caller."
+explanation = "The timers need a common time base. A process with a fixed period increments it. All other services run in the caller."
 
 [[item]]
 id = "atlas-autosar-libraries-q-0021"
