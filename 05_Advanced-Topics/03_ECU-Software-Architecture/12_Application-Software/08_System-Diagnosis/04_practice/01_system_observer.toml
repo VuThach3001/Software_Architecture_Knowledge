@@ -57,9 +57,9 @@ prompt = "Who connects the identifier of a result to a channel of the observer?"
 back = "The project, with calibration data. The component only offers its result."
 
 [[item]]
-id = "ecu-asw-system-diagnosis-q-0007"
+id = "ecu-asw-system-diagnosis-q-0022"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What is a snapshot of the observer?"
-back = "Selected signals and the mileage, stored for a noticeable value."
+prompt = "What is a snapshot in an observer, and which question does it answer?"
+back = "Selected signals and the mileage, stored together with a noticeable value. It answers what the vehicle did at this moment."

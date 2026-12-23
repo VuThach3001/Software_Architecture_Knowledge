@@ -67,18 +67,22 @@ for on-board diagnosis. The engine is coordinated elsewhere, in
 
 | Component | Task |
 |---|---|
-| `NeoSysDiag_ObdObsvr` | The observer. Offers the report function, keeps the maximum values and the snapshots |
+| `NeoSysDiag_ObdObsvr` | The observer. Offers the report function and stores the results |
 | `NeoSysDiag_ObdObsvrAdpMod6` | Adapter for monitors that do not report by themselves |
-| `NeoSysDiag_ObdObsvrStc` | Statistics: filtered value, spread, histogram |
-| `NeoSysOba_...` (six folders) | Evaluation over many drives and an interface for the tester |
-| `NeoSysDiag_MCSP` | A small helper beside the observer. Packs status bits of several functions into one word for OBD service `01` (current values) |
+| `NeoSysDiag_ObdObsvrStc` | Statistics over the results |
+| `NeoSysOba_...` folders | Evaluation over many drives and an interface for the tester |
+| `NeoSysDiag_MCSP` | A small helper beside the observer. Prepares status data for the tester |
 
 The C files of these components are generated from graphical models. The package contains only the result: the C code,
 the configuration and the description of the variables. A developer changes the model, not the C file.
 
 ##### One scale for all monitors
 
-A voltage and a leak size cannot be compared. So each result is first **normalised**:
+A voltage and a leak size cannot be compared directly. The public OBD standards give the starting point. For each test,
+service `06` returns three numbers: the latest result, the lower limit and the upper limit. The test has failed when
+the result lies outside the limits (ISO 15031-5 and SAE J1979, summarised in SWS Dem 7.9.5.5).
+
+From these numbers follows a common scale. The general method is to **normalise** the result:
 
 `normalised value = (result − reference) ÷ (limit − reference)`
 
@@ -89,9 +93,10 @@ A voltage and a leak size cannot be compared. So each result is first **normalis
 | 1 | The result is exactly at the limit |
 | Above 1 | The result is behind the limit |
 
-The project sets the reference point for the adapter below with calibration data. The formula works for upper and for
-lower limits. If a monitor has both, the sign shows which side is closer: plus for the upper limit, minus for the lower
-one. The observer then compares the absolute values.
+The three numbers of the service contain no reference point. Whoever builds such a scale has to choose one, for example the value of a new
+part. The formula works for upper and for lower limits. An invented lower limit of 10 with a reference of 30 and a result of
+15 gives (15 − 30) ÷ (10 − 30) = 0.75. If a test has two limits, calculate both values. The larger one belongs to the
+limit in whose direction the result has moved.
 
 ##### Two ways in
 
@@ -112,8 +117,7 @@ flowchart LR
 ```
 *Both ways end in the same report function, so everything behind it works in the same manner.*
 
-1. **Direct.** The component normalises its result and calls the report function. It passes three things: an
-   identifier, the normalised value and the type of the limit (upper, lower or both).
+1. **Direct.** The component normalises its result and calls the report function with an identifier and the value.
 2. **Adapter.** Many monitors already store a test result with its limits for the tester. OBD service `06` shows
    these results. The adapter reads them through `NeoDSMApl/NeoDTRObs`, normalises them and calls the same report
    function. Such a monitor needs no change.
@@ -123,17 +127,20 @@ flowchart LR
 The observer has a fixed number of **channels**. Calibration data connects identifiers with channels. So the
 component only offers its result, and the project decides how the channels are used.
 
-##### What a channel keeps
+##### What an observer can keep
 
-- The latest value and a mark that it is new.
-- The maximum of the present driving cycle, and the maximum over several cycles.
-- A **snapshot** for a noticeable value: selected signals and the mileage. The snapshot reads its signals through the
-  same signal service as the tester ([note 02](02_diagnostic_application.md)).
-- If the project selects it: a filtered value, the standard deviation and a histogram.
+The latest value alone is not enough, because it is gone after the next test. These are general ways to keep more:
 
-The `NeoSysOba_...` group takes selected channels one step further. It condenses the results of a drive into one
-value and keeps the values of several drives in a ring buffer. From them it calculates mean values over a short and a
-long period. A ring buffer overwrites its oldest entry when it is full.
+| Kept data | Question that it answers |
+|---|---|
+| Maximum of one drive and of all drives | How close did it ever come to the limit? |
+| **Snapshot**: selected signals and the mileage, stored with a noticeable value | What did the vehicle do at this moment? |
+| Mean value, standard deviation, histogram | Is the result stable, or does it scatter? |
+| One value per drive, for many drives | Is there a trend? |
+
+Each line needs memory, and data over many drives needs non-volatile memory. So a project selects what it keeps, and for
+which monitors. The folders `NeoSysOba_...` are the place for the last line. A snapshot can read its signals through a signal
+service like the one in [note 02](02_diagnostic_application.md).
 
 ##### Consistent data for the tester
 
