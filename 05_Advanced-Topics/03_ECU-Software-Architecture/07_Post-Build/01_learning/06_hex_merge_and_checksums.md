@@ -88,7 +88,7 @@ The log is `_neolog/neobuild/module/hexmod/hexmod_merge.log`.
 The linker hex comes first ([note 01](01_hex_generation_and_cross_check.md)). The build copies it
 to `<project>_src.hex`, so the original stays untouched. A list file, `all_hex_files.lst`, names
 the other hex files. They come from packages that build or deliver their part on their own,
-for example the boot control and the common base. All files are Intel HEX.
+for example the boot control and the customer boot block. All files are Intel HEX.
 
 The input configuration names the address ranges to copy and the value that fills the gaps
 inside them. Two properties of a merge deserve attention:
