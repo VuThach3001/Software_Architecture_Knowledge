@@ -15,7 +15,7 @@ sources:
     - { package: NeoCalSup, path: "NeoCalSup/neo_Dme/neo_Dme_InvalidateDCache.c" }
     - { package: NeoCalSup, path: "NeoCalSup/neo_Distab" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Cfg.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_C1_neo_Dme_Bg.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -93,8 +93,8 @@ A request names an address, a page, a number of bytes and a buffer. The work has
 
 1. **Direct.** The call itself makes the first step. A request of up to 64 bytes finishes here if its
    bytes are equal or its block is already in RAM. A second change in the same block is therefore quick.
-2. **Background.** If a flash block must be copied first, the call returns "busy". The task
-   `NeoTask_C1_C1_neo_Dme_Bg` does the rest. It works in small steps, checks the clock after each
+2. **Background.** If a flash block must be copied first, the call returns "busy". A background
+   task of `neo_Dme` does the rest. It works in small steps, checks the clock after each
    step and stops when its short time budget is used up. Then it activates itself again.
 
 The client polls the state. This poll has a second duty: before it reports "finished", it invalidates
@@ -102,8 +102,8 @@ the data cache of its own core. So "finished" means more than "the bytes are wri
 polls reads the new value from now on.
 
 The other cores have caches of their own, and this step clears only the cache of the calling core. For them a
-small `neo_Dme` process runs in a 10 ms task on each of the six cores and invalidates the local data
-cache. A changed constant reaches every core within one 10 ms cycle, apart from scheduling delay. For a
+small `neo_Dme` process runs in a periodic task on each core and invalidates the local data
+cache. A changed constant reaches every core within one period of this task, apart from scheduling delay. For a
 short time two cores can therefore read different values.
 
 The background task serves one client until its request is complete. It cannot alternate between
@@ -121,7 +121,7 @@ values into an output table and triggers the probe.
 | engine segment | a process in the engine-synchronous tasks |
 
 The end hook is a good place: all processes of the task are done, so the
-values belong together. The XCP events for 10 and 100 ms sit in the same end hooks.
+values belong together. The XCP events of the time rasters sit in the same end hooks.
 
 The copy routine takes 64-bit values first, then 32, 16 and 8 bits. It packs small values into full
 32-bit words, because the output memory accepts only 32-bit writes.

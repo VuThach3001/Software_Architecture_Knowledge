@@ -68,12 +68,12 @@ are possible:
 - **Calibration wake-up.** The function starts the OS with the application mode `NEO_CALIBRATION_WAKEUP`.
   This call never returns, so the rest of the normal startup does not run.
 
-Core 0 decides. The other five cores wait in a loop until the result is known. Then each one follows
+One core decides. The other cores wait in a loop until the result is known. Then each one follows
 with the same application mode or continues normally. Without this wait the cores could start in
 different modes.
 
 The application mode is a standard OS feature. It selects the tasks that start automatically. Here
-this is one task, `NeoTask_C0_Q1_CalWup_Ini`. No other start condition is needed to keep the engine
+this is one init task that belongs only to this mode. No other start condition is needed to keep the engine
 application silent: its tasks are simply never activated.
 
 ##### The small task set
@@ -81,22 +81,23 @@ application silent: its tasks are simply never activated.
 ```mermaid
 flowchart TB
   I["Ini"] --> E["IniEnd<br/>starts the schedule table"]
-  E --> A["10 ms tasks<br/>on all six cores"]
-  E --> F["2 ms task<br/>core 0"]
-  A -->|"every 2nd run"| B["20 ms task<br/>core 0"]
-  A -->|"every 10th run"| D["100 ms task<br/>core 0"]
+  E --> A["Base task<br/>one on each core"]
+  A -->|"every n-th run"| B["Slow task"]
+  A -->|"every m-th run"| D["Slower task"]
   classDef os fill:#e0e0e0,color:#222222
-  class I,E,A,F,B,D os
+  class I,E,A,B,D os
 ```
-*The cyclic tasks of the mode. The slower rasters on core 0 have no timer of their own.*
+*The cyclic tasks of the mode, simplified. The slower rasters have no timer of their own.*
 
 | Part | What it does in this mode |
 |---|---|
 | Ini, IniEnd | initialise a few services, then start the cycle |
-| 10 ms, core 0 | main function of the XCP module, basic services, activation of the slower tasks |
-| 10 ms, every core | cache handling of `neo_Dme`, as in note 03 |
-| 2 ms, 20 ms, 100 ms | few basic services |
-| background task on core 1 | copy jobs of `neo_Dme` |
+| base task of one core | main function of the XCP module, basic services, activation of the slower tasks |
+| base task of every core | cache handling of `neo_Dme`, as in note 03 |
+| slower tasks | few basic services |
+| background task | copy jobs of `neo_Dme` |
+
+The file names in the folder `rtegen` show the tasks of this mode with their cores and periods.
 
 The engine application is not in this list. No torque, injection or air function runs, so nobody
 reacts to a half-prepared map.
@@ -133,10 +134,10 @@ But the engineer can calculate what the application would read at 2,500 rpm and 
 
 At the end the engineer saves the data set on the PC. RAM is not a safe place for a day of work.
 
-**Rate division.** This part uses the real numbers. The 10 ms task activates the 20 ms task every second
-time and the 100 ms task every tenth time. The counters start at 1 and 8. So the 20 ms task is activated
-in the 10 ms cycles 1, 3, 5 and so on, and the 100 ms task in the cycles 8, 18 and 28. After one common
-start both never meet in one cycle, because one series is odd and the other is even. This spreads the load.
+**Rate division.** These numbers are invented too. A 5 ms task activates a 20 ms task every fourth time and a
+100 ms task every twentieth time. The counters start at 2 and 7. So the 20 ms task is activated in the 5 ms
+cycles 2, 6, 10 and so on, and the 100 ms task in the cycles 7, 27 and 47. After one common start both
+never meet in one cycle, because one series is even and the other is odd. This spreads the load.
 
 #### 4. Elsewhere
 

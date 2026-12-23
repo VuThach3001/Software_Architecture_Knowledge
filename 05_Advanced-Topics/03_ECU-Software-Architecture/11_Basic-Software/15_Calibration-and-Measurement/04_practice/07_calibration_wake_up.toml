@@ -6,7 +6,7 @@ type = "mcq"
 status = "draft"
 part = 2
 prompt = "What keeps the engine application silent in calibration wake-up?"
-options = ["Its tasks are suspended after each run", "The application mode never activates its tasks", "Its parameters are set to zero in RAM", "The other five cores stay switched off"]
+options = ["Its tasks are suspended after each run", "The application mode never activates its tasks", "Its parameters are set to zero in RAM", "The other cores of the ECU stay off"]
 answer = 1
 explanation = "The application mode selects the tasks that start. The application tasks are never activated."
 
@@ -36,11 +36,11 @@ id = "ecu-bsw-calibration-and-measurement-q-0049"
 type = "numeric"
 status = "draft"
 part = 3
-prompt = "A counter starts at 8 and activates the 100 ms task when it reaches zero, then every ten cycles. In which 10 ms cycle does the third activation happen?"
-answer = 28
+prompt = "Invented numbers: a counter starts at 7 and activates a 100 ms task when it reaches zero, then every twenty cycles. In which 5 ms cycle does the third activation happen?"
+answer = 47
 answer_unit = "cycle"
 abs_tolerance = 0
-explanation = "The activations come in the cycles 8, 18 and 28."
+explanation = "The activations come in the cycles 7, 27 and 47."
 
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0050"
@@ -55,8 +55,8 @@ id = "ecu-bsw-calibration-and-measurement-q-0051"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Why do five cores wait at startup?"
-back = "Core 0 decides on the mode. The others wait, so all cores start in the same mode."
+prompt = "Why do all cores but one wait at startup?"
+back = "One core decides on the mode. The others wait, so all cores start in the same mode."
 
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0052"

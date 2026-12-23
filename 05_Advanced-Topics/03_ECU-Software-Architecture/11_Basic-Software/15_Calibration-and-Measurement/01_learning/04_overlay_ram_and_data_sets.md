@@ -98,7 +98,8 @@ only cut an address at a bit.
 3. Write the entry. If the working page is active, enable it at once. RAM and flash are still equal, so
    nobody sees a jump.
 4. Write the new bytes, with interrupts of this core locked for a short time.
-5. Invalidate the data cache. Now this core reads the new value. The others follow within 10 ms (note 03).
+5. Invalidate the data cache. Now this core reads the new value. The others follow within one period
+   of their cache process (note 03).
 
 The order of 3 and 4 is the clever part. The switch from flash to RAM is invisible, and only the small write
 changes the behaviour.

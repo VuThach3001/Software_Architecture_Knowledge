@@ -64,7 +64,7 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How does a changed constant reach the other cores?"
-back = "A small `neo_Dme` process in a 10 ms task on each core invalidates the local data cache. Each core follows within one cycle."
+back = "A small `neo_Dme` process in a periodic task on each core invalidates the local data cache. Each core follows within one period of this task."
 
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0023"

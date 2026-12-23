@@ -118,8 +118,8 @@ The XCP module and the emulation probe are two separate paths to the same overla
 This split explains the module list. `neo_Dme` exists for the first path, the probe driver and
 `neo_Distab` for the second. The bypass has an add-on for each path.
 
-The calibration code is part of the normal schedule. For example, each of the six cores has a small
-`neo_Dme` process in a 10 ms task. Note 03 shows what it is for.
+The calibration code is part of the normal schedule. For example, each core has a small
+`neo_Dme` process in a periodic task. Note 03 shows what it is for.
 
 #### 3. Worked Example
 
