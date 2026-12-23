@@ -23,7 +23,7 @@ status: draft
 
 ### Cue Column
 - What is the difference between the signal layer and the interface layer?
-- How does core 5 notice that core 2 has changed a PDU during the copy?
+- How does a reader on one core notice that another core has changed a PDU during the copy?
 - Which steps turn a raw number into an application value?
 
 ### Notes Section
@@ -71,29 +71,28 @@ Most of it is generated from the network database (note 06).
 In the interface layer, the adapter part is hand-written. It gives the application a value even if this
 vehicle variant has no such signal on the bus. The part that switches the PDUs is generated.
 
-The signal layer is mostly generated. `NeoComScl_Appl_SubSystemProc.c` holds its process shells:
+The signal layer is mostly generated. `NeoComScl_Appl_SubSystemProc.c` holds its process shells. There is a
+process for each combination of direction, bus and task:
 
-| Process | Core | Conversion functions |
+| Process | Runs in | Conversion functions in the invented project |
 |---|---|---|
-| Receive, FlexRay, every 5 ms | 5 | 45 |
-| Receive, FlexRay, job 1 | 2 | 9 |
-| Receive, CAN, every 5 ms | 5 | 4 |
-| Receive, CAN, every 10 ms | 2 | 76 |
-| Receive, LIN, every 10 ms | 2 | 1 |
-| Send, FlexRay job 3, CAN 5 ms, LIN 10 ms | 2, 5, 2 | 26, 6, 1 |
+| Receive, FlexRay | The fast task | 1, for `Demo_Speed` |
+| Receive, CAN | A task that fits the period of the PDU | 1 + 5 = 6, for `Demo_Level` and the parts of `Demo_Sensor` |
+| Send, FlexRay | The sending job task | 1, for `Demo_Status` |
+| Send, CAN | The task with Com's send main function | 1, for `Demo_Cmd` |
 
-That makes 135 receive and 33 send conversions, one per PDU.
+That makes 7 receive and 2 send conversions, one per PDU of Com.
 
 ##### Step one: copy and check
 
-Most FlexRay PDUs arrive on core 2 and are converted on core 5. Com's multicore distribution (§7.17) is
-switched off. The signal layer brings its own protection, and it uses no lock.
+A PDU can arrive on one core and be converted on another. The signal layer has its own method for this step,
+and it uses no lock.
 
 ```mermaid
 sequenceDiagram
-  participant K as Coordinator, core 2
+  participant K as Coordinator, receiving core
   participant W as Transfer counter
-  participant S as Copy step, core 5
+  participant S as Copy step, other core
   K->>W: PDU received and accepted, count + 1
   S->>W: counter different from last time?
   S->>S: copy all signals of the PDU
@@ -104,30 +103,27 @@ sequenceDiagram
     S->>S: copy once more
   end
 ```
-*The reader checks the counter before and after the copy. Two rounds are the limit.*
+*The reader checks the counter before and after the copy.*
 
-The counter has four bits. The writer increments it, and the reader keeps the last value it has used.
+The writer increments the counter, and the reader keeps the last value it has used.
 If both are equal, nothing new has arrived and the copy is skipped.
 
-The copy step works **per PDU**, not per signal. One counter check covers all signals of the PDU. The 207
-PDU copies move 1,068 single signals and 76 group signals into raw variables.
-
-Not every raw variable is used. I checked the 1,068 single ones in the sources and in the cross-reference
-table of the linker map. The conversions read 566 of them. The other 502 are referenced only by the copy
-step.
+The copy step works **per PDU**, not per signal. One counter check covers all signals of the PDU. For
+`Demo_Speed` one check protects four signals. The copy step moves every signal of the PDU into a raw variable.
+A raw variable alone does not prove that somebody uses the value.
 
 ##### Step two: one conversion per PDU
 
-Look at the FlexRay process on core 5 as an example. Its shell mainly does three things, in this order:
+Look at a FlexRay receive process as an example. Its shell mainly does three things, in this order:
 
 1. Ask the interface layer which PDUs are switched on in this vehicle variant.
 2. Run the copy step for the PDUs of this process.
 3. Call the conversion functions, one per PDU.
 
 A conversion function takes the raw values of its PDU one after the other. For each value it applies the
-factor and the offset from the signal mapping and writes the result into an application variable. In
-584 of the 691 places with a conversion no arithmetic is needed, because the network and the application use
-the same scaling. Then the function only changes the type.
+factor and the offset from the signal mapping and writes the result into an application variable. When the
+network and the application use the same scaling, no arithmetic is needed. Then the function only changes the
+type.
 
 Each function has its own generated file, named after its PDU. So the PDU name from the network file leads
 you directly to the right source file.
@@ -140,45 +136,45 @@ get their copies from there (note 01).
 
 ##### The coordinator and the FlexRay clock
 
-`NeoComScl_Coor` ties the software to the FlexRay cycle of 5 ms. A timer interrupt runs several times per
-cycle and starts three job tasks. Job 1 mainly receives. Job 3 mainly sends.
+`NeoComScl_Coor` ties the software to the FlexRay cycle. A timer interrupt runs several times per
+cycle and starts the job tasks. One of them mainly receives, another one mainly sends.
 
-What happens without a FlexRay clock? A 1 ms process on core 1 notices that the interrupts are missing.
-After a waiting time it starts the same three tasks itself, every 5 ms. So Com and the functions in these
-tasks keep their rhythm.
+Why does the software need this tie? FlexRay gives each frame a fixed time slot. A PDU that is ready just
+after its slot waits for a later one. When the job tasks follow the bus clock, the order is always the same:
+convert, send through Com, fill the frame, slot. The age of the data on the bus then stays constant.
 
-When the clock returns, the coordinator **writes directly into Com's private data**. It sets the period
-counter of its periodic FlexRay PDUs, so that Com's requests fit the bus cycles again. AUTOSAR offers no
-interface for that. It works, and it ties this package to one Com implementation.
+A task that follows only the clock of the ECU drifts slowly against the bus. For the general rules, see the
+note on the [FlexRay stack](../../../../../02_Software/19_AUTOSAR/08_Communication-Stack/01_learning/11_flexray_stack.md).
 
 | Question | The standard says | This package does |
 |---|---|---|
-| Access from another core | Main functions can be distributed (§7.17) | Own copy with a counter |
-| Phase between Com and the FlexRay slot | No service | Coordinator sets Com's counter |
+| Who moves a signal to another core? | The RTE, or distributed main functions of Com (§7.17) | The signal layer, with its own copy and a counter |
+| Who scales the value? | The RTE or the application | A generated conversion function per PDU |
 
 #### 3. Worked Example
 
-A FlexRay PDU with four signals is received on core 2. The reader on core 5 starts its copy at the worst
-moment. The numbers are invented.
+`Demo_Speed` with its four signals is received on core A. The reader on core B starts its copy at the worst
+moment. All numbers are invented.
 
-| Time | Core 2 | Core 5 | Counter |
+| Time | Core A | Core B | Counter |
 |---|---|---|---|
-| start | PDU 1 is in the Com buffers | last used counter is 6 | 7 |
-| +1 µs | | 7 ≠ 6, start the copy | 7 |
-| +2 µs | | signals 1 and 2 copied from PDU 1 | 7 |
-| +3 µs | Com unpacks PDU 2, coordinator counts | | 8 |
-| +4 µs | | signals 3 and 4 copied from PDU 2 | 8 |
-| +5 µs | | 8 ≠ 7, copy again | 8 |
-| +8 µs | | all four signals from PDU 2 | 8 |
-| +9 µs | | mark as new, last used counter is 8 | 8 |
+| start | PDU 1 is in the Com buffers | last used counter is 2 | 3 |
+| +1 µs | | 3 ≠ 2, start the copy | 3 |
+| +2 µs | | signals 1 and 2 copied from PDU 1 | 3 |
+| +3 µs | Com unpacks PDU 2, coordinator counts | | 4 |
+| +4 µs | | signals 3 and 4 copied from PDU 2 | 4 |
+| +5 µs | | 4 ≠ 3, copy again | 4 |
+| +8 µs | | all four signals from PDU 2 | 4 |
+| +9 µs | | mark as new, last used counter is 4 | 4 |
 
 Without the second check the application would get two old and two new signals. Here the check notices the
 change, and the second round reads all four signals from PDU 2. PDU 1 is overwritten, as usual for a value
 that is sent periodically.
 
-**What the counter cannot tell.** Four bits give 16 different values. After exactly 16 receptions the
-counter shows the same number again, and the reader would think that nothing has arrived. With a reader
-every 5 ms and a PDU every 5 ms this needs a pause of 16 × 5 = **80 ms**. The normal difference is one.
+**How wide must such a counter be?** Every counter wraps at some point. A counter with *n* bits shows the
+same number again after 2ⁿ receptions. Take an invented counter with 3 bits and `Demo_Speed` with its 20 ms.
+It repeats after 8 × 20 = **160 ms**. The reader runs far more often, so the difference it sees is normally
+one. When you design a counter, compare the wrap time with the longest pause of the reader.
 
 **Where to set a breakpoint.** To see one signal, use the conversion function of its PDU. Compare the raw
 variable with the application variable. With the factor 0.5 and the offset −40, a raw value of 200 must give

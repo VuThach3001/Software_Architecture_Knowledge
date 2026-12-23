@@ -23,7 +23,7 @@ status: draft
 
 ### Cue Column
 - Which package turns a Com signal into a value the application reads?
-- How many signals take the RTE route, and how many take the vehicle layer?
+- How do you find out which signals take the RTE route and which take the vehicle layer?
 - Where does one received value sit, step by step, until its reader sees it?
 
 ### Notes Section
@@ -88,31 +88,42 @@ generators, so you find it in `_neoout` and not in the package folder. Note 07 o
 `ComM` lives in this package too, but it belongs to the mode topic. See
 [Mode Management](../../01_Mode-Management/README.md).
 
+##### An example project for this topic
+
+Real numbers of a network belong to its owner. So all eight notes use one small **invented** project:
+
+| PDU | Bus | Direction | Timing | Signals | Special |
+|---|---|---|---|---|---|
+| `Demo_Speed` | FlexRay | receive | every 20 ms | 4 | – |
+| `Demo_Level` | CAN | receive | every 10 ms | 6 | Com uses it, and it is routed to FlexRay |
+| `Demo_Sensor` | CAN | receive | every 10 ms | 14 | multiplexed: 4 layouts of 3 signals, static part of 2 |
+| `Demo_Text` | FlexRay | receive | from time to time | none | one block of 100 bytes, transport protocol |
+| `Demo_Status` | FlexRay | send | every 50 ms | 5 | – |
+| `Demo_Cmd` | CAN | send | when a value changes | 3 | minimum delay of 20 ms |
+
+So the example has 4 + 6 + 14 = 24 receive signals and 5 + 3 = 8 send signals.
+
 ##### Who hands the signals to the application?
 
-The AUTOSAR layered model puts the RTE on top of Com. So I counted the calls in the generated code.
+The AUTOSAR layered model puts the RTE on top of Com. Whether a project works like this is visible in the
+generated code. Count the calls of two Com functions:
 
-| Reader or writer | Calls found | Where |
-|---|---|---|
-| RTE reads a signal | **1** `Com_ReceiveSignal` | `Rte.c`, inside a Com callback |
-| RTE sends a signal | **0** `Com_SendSignal` | `Rte.c` |
-| Vehicle layer reads | **1,068** single signals and **76** group signals | generated copy files |
-| Vehicle layer writes | **254** single signals and **51** group signals | generated send files |
-| Network-management user data | **25** `Com_SendSignal` | `NeoComCo` |
-| Other modules write | **6** `Com_SendSignal` | `ComM`, `Nm`, two functions outside this topic |
+| Reader or writer | Call to count | Where to search | Calls in the invented project |
+|---|---|---|---|
+| RTE reads a signal | `Com_ReceiveSignal` | `Rte.c` | 2 |
+| RTE sends a signal | `Com_SendSignal` | `Rte.c` | 1 |
+| Vehicle layer reads | `Com_ReceiveSignal` | generated copy files | 19 |
+| Vehicle layer writes | `Com_SendSignal` | generated send files | 6 |
+| Other modules write | `Com_SendSignal` | for example `NeoComCo`, for network-management data | 1 |
 
-*Counted by text match on the call, one signal id per call. The generated send header offers 87 helpers for
-group signals. Only the 51 that are called are counted here.*
+*One signal id per call. In a search, count calls and not declarations.*
 
-So the answer is: **both routes exist, and the vehicle layer carries nearly everything.** The RTE takes
-one Com signal. It also serves the two large PDUs of LdCom through callbacks (note 05).
+In the reference package the answer is: **both routes exist, and the vehicle layer carries nearly
+everything.** LdCom uses the RTE route too, through callbacks (note 05).
 
-The configuration has 1,387 receive signals, group signals included. The vehicle layer reads
-1,068 + 76 = 1,144 of them by name. That leaves 243 signals in 60 PDUs, most of them from the CAN sub-bus.
-
-I looked for their readers in all sources, in the generated code and in the cross-reference table of the
-linker map. Four of them have a read call elsewhere, and one of these is the RTE signal. The other **239
-have no read call** in the linked program. This says something about calls, not about data: a module can
+The invented project has 24 receive signals and 19 + 2 = 21 read calls. **Three signals have no read
+call.** This is a normal result and no error by itself. A network matrix describes a whole PDU, also the
+signals that this ECU does not need. The result says something about calls, not about data: a module can
 also take the bytes of a whole PDU in a Com callout, without reading any signal.
 
 ##### Which task runs what
@@ -132,8 +143,8 @@ cores. For most FlexRay signals they do.
 
 #### 3. Worked Example
 
-Follow one unnamed signal from a FlexRay PDU. It is converted in the 5 ms task and read by a 10 ms
-function. I checked this chain on a real signal, from the call list down to both copy lines.
+Follow one signal of the invented PDU `Demo_Speed`. It is converted in the 5 ms task and read by a 10 ms
+function. The tasks and the steps are those of the reference package.
 
 ![A received signal is copied into the PDU buffer and unpacked on core 2, converted on core 5, and copied again by a 10 ms task on core 2](assets/01_com_services_package_tour-received-signal.svg)
 *The value crosses from core 2 to core 5 and back. Each step leaves its own copy behind.*
@@ -147,8 +158,8 @@ function. I checked this chain on a real signal, from the call list down to both
 | 5 | Same task, last call | The message send step writes it out | Global message |
 | 6 | `NeoTask_C2_Q1_10ms`, core 2, first call | The message receive step fetches it | Reader's own copy |
 
-Steps 5 and 6 come from `neomsgcp_copy.c`. It holds 177 receive and 177 send functions, one pair per task
-or interrupt handler. A copy carries the reader in its name: `__C8_2` means priority 8 on core 2.
+Steps 5 and 6 come from `neomsgcp_copy.c`. It holds one pair of receive and send functions per task or
+interrupt handler. A copy carries the reader in its name: `__C8_2` means priority 8 on core 2.
 
 **How old can the value be?** Treat the three tasks as independent. After step 2 the signal waits at
 most 5 ms for the core-5 task. After step 5 it waits at most 10 ms for the reader's task. So the waiting

@@ -5,7 +5,7 @@ kind: concept
 packages: [NeoComServices, NeoComCo, NeoCanStack, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_NetworkManagementInterface, section: "7.1, 7.2, 7.7.2" }
+    - { release: R19-11, document: SWS_NetworkManagementInterface, section: "7.1, 7.2, 7.7.2, 8.3.1.3, 8.3.3.8, 8.4.1.1, 8.4.1.6, 8.4.1.7, 8.4.2.2, 8.5.1" }
   code:
     - { package: configuration_output, path: "_neoout/Nm_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Nm_Cfg.c" }
@@ -23,7 +23,7 @@ status: draft
 
 ### Cue Column
 - What does Nm add between ComM and the bus-specific modules?
-- Why does no task call the main function of Nm?
+- When does Nm need a main function of its own?
 - How does a sleeping network tell the ECU that somebody else woke it?
 
 ### Notes Section
@@ -43,7 +43,7 @@ flowchart TB
   CN -->|"state change, bus sleep"| NM
   FN -->|"state change, bus sleep"| NM
   NM -->|"network mode, bus sleep"| CM
-  NM -->|"four callbacks"| UC
+  NM -->|"user callbacks"| UC
   classDef srv fill:#e6d9ff,color:#302448
   classDef cdd fill:#fff3b0
   class CM,NM,CN,FN srv
@@ -60,21 +60,11 @@ together. That job is optional.
 
 #### 2. In the Reference Package
 
-##### Two channels, and a very thin module
+##### A very thin module
 
-`Nm_Cfg.h` defines two channels: one FlexRay channel handled by `FrNm`, one CAN channel handled by
-`CanNm`. LIN has no network management. The table that translates network handles has three entries, and
-the LIN entry is marked as not valid.
-
-| Feature | Setting |
-|---|---|
-| Request and release, communication control | On |
-| State change, remote sleep and receive indications to the user | On |
-| User data, sent through Com | On |
-| State report through a Com signal | On |
-| Coordinator, bus synchronisation | Off |
-| Car wake-up indication | Off |
-| Synchronised shutdown of partial networks | Off |
+`Nm_Cfg.h` defines the channels of the project. Each channel has a bus type, and the bus type decides which
+module does the work: `CanNm` or `FrNm`. LIN has no network management of its own, because the master
+controls the schedule.
 
 `Nm_NetworkRequest.c` shows the normal pattern of the whole module:
 
@@ -82,23 +72,33 @@ the LIN entry is marked as not valid.
 2. Read the bus type of that channel.
 3. Call the function from the table for that bus type.
 
-The table in `Nm_Cfg.c` has the same set of functions for both bus types. Where a bus module does not
+The table in `Nm_Cfg.c` has the same set of functions for all bus types. Where a bus module does not
 offer a service, a small dummy function stands in and returns `E_NOT_OK`. The caller gets a clear answer
 and the table has no empty pointer.
 
-##### A main function that does not exist
+Several functions of Nm are options. A project selects them in the configuration:
 
-The folder contains `Nm_MainFunction.c`. Its whole body is compiled only with the coordinator. The
-coordinator is off, the configured cycle time is 0, and no generated task calls the function.
+| Option | What it adds |
+|---|---|
+| State change notification (§7.7.2) | The user hears about every state change |
+| Remote sleep indication | The user hears that all other nodes are ready to sleep |
+| User data through Com | The free bytes of the message come from Com signals |
+| State report | A Com signal tells other nodes why this node keeps the network awake |
+| Coordinator (§7.2) | Several buses go to sleep together |
 
-| Question | The standard says | This package does |
-|---|---|---|
-| What is the main function for? | It is needed for the coordinator (§7.2) | Coordinator off, function compiled out |
-| Who runs the timers? | The bus modules | `CanNm` and `FrNm` main functions, called by tasks |
-| Who starts Nm's work? | The caller or a bus callback | Same |
+##### Does Nm need a rhythm of its own?
 
-So Nm has no rhythm of its own. If you look for a delay between ComM and the bus, look at the tasks
-around it: the 10 ms task on core 2 runs `CanNm`, and `NeoTask_FrSyncnJob3` runs `FrNm`.
+The answer depends on one option. `Nm_MainFunction.c` serves the coordinator.
+
+| Question | The standard says |
+|---|---|
+| What is the main function for? | The coordinator uses it for its timers. Its cycle time must then be configured (§7.2) |
+| Who runs the timers of one bus? | The bus module, in its own main function |
+| Who starts Nm's other work? | The caller or a callback of the bus module |
+
+Without a coordinator, all work of Nm happens inside the call of somebody else. If you look for a delay
+between ComM and the bus, look at the tasks around Nm: the ones that run ComM and the bus module. In your
+project, check the coordinator option first, then the cycle time, then the task list.
 
 ##### Events on the way up
 
@@ -109,18 +109,14 @@ A bus module reports a new state to Nm. Nm then does up to three things:
 - For a change into *repeat message* or *normal operation*, it writes a code into a Com signal. This is the
   state report. Other nodes can see why this ECU keeps the network awake.
 
-There are four user callbacks here: receive indication, state change, remote sleep indication and remote
-sleep cancellation. They are generated into `neonmappl_std_nm_lcfg.c`, and the project gives them a real
-job. They feed the **network demand** of the ECU.
+The user callbacks are generated into `neonmappl_std_nm_lcfg.c`, and the project gives them a real job.
+They feed the **network demand** of the ECU. The principle, with the callback names of the standard:
 
-| Event | Reaction in the callback |
-|---|---|
-| FlexRay goes from bus sleep to synchronise | Set the demand "main bus is awake" |
-| FlexRay reaches bus sleep | Remove that demand |
-| CAN leaves sleep or prepare sleep and repeats messages | Set the CAN demand |
-| CAN: all other nodes are ready to sleep | Remove the CAN demand |
-| CAN: another node needs the bus again | Set the CAN demand again |
-| A network-management PDU arrives | Count it |
+| Event | Nm callback | Useful reaction |
+|---|---|---|
+| Another node has started the network | `Nm_NetworkStartIndication`, `Nm_StateChangeNotification` | Set a demand: this ECU takes part |
+| All other nodes are ready to sleep | `Nm_RemoteSleepIndication` | Remove that demand |
+| Another node needs the network again | `Nm_RemoteSleepCancellation` | Set the demand again |
 
 This is the interesting design choice. In the plain AUTOSAR picture ComM learns about a passive start
 through its own channel states. Here the callback also turns the event into a request of a ComM *user*,
@@ -130,13 +126,12 @@ all reasons. Note 08 shows where these demands meet.
 ##### User data
 
 The network-management message has free bytes. The setting "user data via Com" means that these bytes are
-an ordinary Com PDU. Com packs the signals, PduR has one row to `CanNm` and one to `FrNm`, and the bus
-module fetches the bytes when it sends. Nobody calls `Nm_SetUserData` for this. Its table entry is the
-dummy.
+an ordinary Com PDU. Com packs the signals, PduR has one row per channel to the bus module, and the bus
+module fetches the bytes when it sends. Nobody has to call `Nm_SetUserData` for this.
 
 #### 3. Worked Example
 
-The car sleeps. Another ECU starts the FlexRay bus. Follow the reaction.
+The car sleeps. Another ECU starts a FlexRay bus. Follow the reaction in an invented project.
 
 ```mermaid
 sequenceDiagram
@@ -147,8 +142,8 @@ sequenceDiagram
   participant C as ComM
   F->>N: state change, bus sleep to synchronise
   N->>U: state change callback
-  U->>D: main bus demand = full
-  Note over D: evaluated in the next FlexRay job task
+  U->>D: demand for this bus = full
+  Note over D: evaluated in the next job task
   D->>C: request full communication for the user
   F->>N: state change, synchronise to repeat message
   N->>C: ComM_Nm_NetworkMode
@@ -161,8 +156,8 @@ Read two details from the diagram.
 is in network mode. The user request states a wish: keep it that way.
 
 **The wish has its own delay.** The callback runs when `FrNm` detects the change. The demand logic runs
-at a fixed place in `NeoTask_FrSyncnJob3`, once per activation. With a job every 5 ms, the request
-reaches ComM up to about 5 ms after the callback.
+at a fixed place in a periodic task, once per activation. With an invented period of 10 ms, the request
+reaches ComM up to about 10 ms after the callback.
 
 Now the opposite case. The bus should sleep and stays awake. Work through the layers in this order:
 
@@ -175,7 +170,7 @@ Now the opposite case. The bus should sleep and stays awake. Work through the la
 
 A gateway ECU between several buses often switches the coordinator on. Then `Nm_MainFunction` gets a real
 cycle and holds one bus awake until all buses of the group are ready. Ethernet adds `UdpNm` as one more
-column in the same table. In small ECUs with a single bus, Nm is almost pure forwarding, as it is here.
+column in the same table. In small ECUs with a single bus, Nm is almost pure forwarding.
 
 **Related**
 - [Network management, general note](../../../../../02_Software/19_AUTOSAR/08_Communication-Stack/01_learning/07_network_management.md)

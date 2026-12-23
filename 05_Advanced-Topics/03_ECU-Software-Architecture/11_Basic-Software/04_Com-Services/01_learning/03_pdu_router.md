@@ -5,13 +5,13 @@ kind: concept
 packages: [NeoComServices, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_PDURouter, section: "7.1.2, 7.1.2.1, 7.1.3, 7.1.3.1, 7.1.3.3, 7.4, 7.6, 7.7" }
+    - { release: R19-11, document: SWS_PDURouter, section: "7.1.2, 7.1.3, 7.1.3.1, 7.1.3.2.1, 7.1.3.3, 7.1.3.3.3, 7.4, 7.6, 7.7" }
   code:
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/PduR_Cfg_Internal.h" }
     - { package: NeoComServices, path: "PduR/PduR_Gateway_IfRxInd.c" }
     - { package: NeoComServices, path: "PduR/PduR_Gateway_TTIfTransmit_Buf.c" }
-    - { package: NeoComServices, path: "PduR/PduR_Gateway_TTIfTrigTx_Buf.c" }
+    - { package: NeoComServices, path: "PduR/PduR_Gateway_TTIfTransmit_FiFo.c" }
 status: draft
 ---
 
@@ -23,6 +23,7 @@ status: draft
 - How does a table row become a function call?
 - Which routes stay inside the ECU, and which go from one bus to another?
 - Why does a CAN-to-FlexRay route need a buffer when the way back does not?
+- What does a queue change for the age of the data?
 
 ### Notes Section
 
@@ -30,25 +31,27 @@ status: draft
 
 ```mermaid
 flowchart LR
-  C1["CanIf: 107 rows"]
-  F1["FrIf: 87 rows"]
+  C1["CanIf"]
+  F1["FrIf"]
   R["PduR tables"]
   COM["Com"]
   M["IpduM"]
-  G["Gateway: 24 sources"]
-  O["Other modules"]
-  C1 --> R
-  F1 --> R
-  R -->|"93 and 66"| COM
-  R -->|"3 and 0"| M
-  R -->|"6 and 16"| G
-  R -->|"5 and 5"| O
+  G["Gateway function"]
+  F2["FrIf, send side"]
+  C1 -->|"Demo_Level, Demo_Sensor"| R
+  F1 -->|"Demo_Speed"| R
+  R -->|"Demo_Speed"| COM
+  R -->|"Demo_Sensor"| M
+  R -->|"Demo_Level"| G
+  M -->|"5 parts, through PduR"| COM
+  G -->|"copy 1"| COM
+  G -->|"copy 2"| F2
   classDef srv fill:#e6d9ff,color:#302448
   classDef ecu fill:#d9f2d9,color:#193c2c
-  class R,COM,M,G,O srv
-  class C1,F1 ecu
+  class R,COM,M,G srv
+  class C1,F1,F2 ecu
 ```
-*Receive rows for CAN and FlexRay. The first number on each arrow is for CAN, the second for FlexRay. Two gateway sources come from another module.*
+*Three received PDUs of the invented project take three different ways: straight to Com, split by IpduM, or copied by the gateway.*
 
 PduR looks at one thing only: the PDU id. The id selects a row in a table. The row names the next module
 and the id that this module expects. PduR does not read the data.
@@ -61,106 +64,93 @@ gateway.
 ##### A route is a row with a function pointer
 
 `PduR_PBcfg.c` holds one table per neighbour and direction. A receive row has the target id and the
-function to call, for example `Com_RxIndication` or the internal gateway function. The fast option of the
-standard, called *zero cost operation* (§7.4), would replace the lookup by a direct call. It is switched
-off here. Every PDU goes through a table.
+function to call, for example `Com_RxIndication` or the internal gateway function. The standard also has a
+fast option, called *zero cost operation* (§7.4). It replaces the lookup by a direct call. The reference
+package works with the tables.
 
-The rows, counted in the generated file:
+These are the receive rows for the invented project of [note 01](01_com_services_package_tour.md):
 
-| Source, receive | Rows | Com | Gateway | IpduM | Other |
-|---|---|---|---|---|---|
-| CanIf | 107 | 93 | 6 | 3 | 5 |
-| FrIf | 87 | 66 | 16 | 0 | 5 |
-| LinIf | 3 | 3 | 0 | 0 | 0 |
-| IpduM | 74 | 74 | 0 | 0 | 0 |
-
-*Rows from two more sources are left out.*
-
-| Source, send | Rows | CanIf | FrIf | LinIf | Nm modules | Other |
-|---|---|---|---|---|---|---|
-| Com | 70 | 30 | 29 | 2 | 2 | 7 |
+| Source, receive | Rows | Target |
+|---|---|---|
+| FrIf | 1 | Com, for `Demo_Speed` |
+| CanIf | 2 | Gateway for `Demo_Level`, IpduM for `Demo_Sensor` |
+| IpduM | 5 | Com, for the five parts of `Demo_Sensor` |
+| FlexRay transport protocol | 1 | LdCom, for `Demo_Text` |
 
 IpduM appears as a target and as a source. It takes a multiplexed PDU from PduR, splits it, and gives the
 parts back to PduR (note 05).
 
+The send table of Com has two rows: `Demo_Status` to FrIf and `Demo_Cmd` to CanIf.
+
 ##### The neighbours are not only AUTOSAR modules
 
-Com, LdCom and IpduM are the upper modules you expect. The configuration also lists **ten complex
-drivers**. They use the generic interface for such modules (§7.7).
+Com, LdCom and IpduM are the upper modules you expect. **Complex drivers** can be neighbours too. They use
+the generic interface for such modules (§7.7).
 
 One of them, the FlexRay coordinator, belongs to the vehicle layer. Another is the **complex router**. A
 normal route forwards a PDU as it is. The complex router serves routes that need more: a different cycle
-time, or bits taken from several PDUs. It sits above PduR like an application of its own, and a 1 ms
-process on core 1 drives it.
+time, or bits taken from several PDUs. It sits above PduR like an application of its own.
 
-##### The gateway: 24 sources, 52 destinations
+##### The gateway: one source, a list of destinations
 
 A gateway row does not name one target. It points to a list, because one PDU may have several
-destinations.
+destinations. `Demo_Level` has two: Com and FrIf.
 
-| Destination of a gateway PDU | Count |
-|---|---|
-| Com | 23 |
-| CanIf | 10 |
-| Complex drivers that watch frames | 10 |
-| FrIf | 5 |
-| Complex router | 2 |
-| FlexRay coordinator | 1 |
-| IpduM | 1 |
-
-*The generated list has 53 rows. The last row is an empty end marker.*
-
-Most of these lists are **copies inside the ECU**: Com gets the PDU and a second module gets it too. Only
-15 destinations put a PDU on another bus: ten from FlexRay to CAN and five from CAN to FlexRay.
+Read such a list with care. Not every entry leaves the ECU. An entry for Com or for a complex driver is a
+**copy inside the ECU**. Only an entry for a bus interface puts the PDU on another bus.
 
 ##### Why only one direction has a buffer
 
-CAN sends as soon as PduR asks. `CanIf_Transmit` takes the bytes during the call. So the FlexRay-to-CAN
-routes need no buffer.
+CAN sends as soon as PduR asks. `CanIf_Transmit` takes the bytes during the call. So a FlexRay-to-CAN
+route needs no buffer.
 
 FlexRay sends in fixed time slots. FrIf notes the request and fetches the bytes later. By then the
-receive buffer of the CAN driver may hold a different frame. PduR must keep a copy. So each of the five
-CAN-to-FlexRay routes has a buffer for one PDU.
+receive buffer of the CAN driver may hold a different frame. PduR must keep a copy.
 
-| Question | The standard says | This package does |
-|---|---|---|
-| Last-is-best or queue? | Both are possible (§7.1.3.3) | No queue is configured, every depth is 1 |
-| A second PDU arrives while the first one waits | With depth 1 the buffer keeps the newest PDU (§7.1.3.1, §7.1.3.3) | The waiting PDU goes out, the second one is not taken into the buffer |
+| Question | The standard says |
+|---|---|
+| Who takes the bytes during the call? | A destination with *direct data provision* (§7.1.3.1) |
+| Who fetches them later? | A destination with *trigger transmit*. PduR must buffer the PDU (§7.1.3.1) |
+| Queue depth 1 | The buffer keeps the newest PDU, "last is best" (§7.1.3.1, §7.1.3.3.3) |
+| Queue depth above 1 | First in, first out (§7.1.3.3) |
 
-The second row is worth knowing. In `PduR_Gateway_TTIfTransmit_Buf.c` the buffer has a state, *idle* or
-*in progress*. A new PDU is stored only in the idle state. The state returns to idle when FrIf has fetched
-the bytes. If the source is not faster than the FlexRay slot, the two behave the same.
+The project chooses the depth per destination. A state value needs the newest PDU. A counter or a command
+that must not be skipped needs a queue. The package has one source file for each form:
+`PduR_Gateway_TTIfTransmit_Buf.c` for a single buffer and `PduR_Gateway_TTIfTransmit_FiFo.c` for a queue.
 
 ##### Transport-protocol routes and switches
 
-There are 12 routed connections with transport protocol, six in each direction between FlexRay and CAN.
-They carry diagnostic traffic to nodes on the sub-bus. Each has a buffer of its own.
+Long messages can be routed too. PduR then connects two transport-protocol modules and keeps the data in
+buffers of its own (§7.1.3.2.1). A PDU cannot change from a bus interface to a transport protocol on its
+way.
 
-PduR can switch routes as a group. There are seven such **routing path groups**. The mode manager has an
-action type for this, but no action list uses it here. The linker's cross-reference shows one caller of the
-enable and disable functions: diagnostic code. All rows of the gateway list have the empty group, so they
-are never switched off. For other rows a missing PDU can have such a reason: the row exists, and its group
-is off.
+PduR can switch destinations as a group. This is a **routing path group** (§7.6). Typically the mode
+manager enables or disables it. So a missing PDU can have two reasons: there is no row, or the row exists
+and its group is off.
 
 #### 3. Worked Example
 
-A CAN sensor sends a PDU every 10 ms. The ECU uses it and also routes it to FlexRay over a buffered
-route. The numbers are invented: the FlexRay slot comes every 20 ms, for the first time at 15 ms.
+`Demo_Level` arrives from CAN every 10 ms. The ECU uses it and also routes it to FlexRay over a buffered
+route. The queue depth is 1. The numbers are invented: the FlexRay slot comes every 20 ms, for the first
+time at 15 ms. The table follows the rules of the standard.
 
 | Time | Event | Com | Route buffer |
 |---|---|---|---|
-| 0 ms | PDU A arrives | gets A | idle, stores A, in progress |
-| 10 ms | PDU B arrives | gets B | in progress, B not stored |
-| 15 ms | FrIf fetches | – | A leaves, idle |
-| 20 ms | PDU C arrives | gets C | stores C, in progress |
-| 30 ms | PDU D arrives | gets D | in progress, D not stored |
-| 35 ms | FrIf fetches | – | C leaves, idle |
+| 0 ms | PDU A arrives | gets A | holds A |
+| 10 ms | PDU B arrives | gets B | holds B, A is replaced |
+| 15 ms | FrIf fetches | – | B leaves |
+| 20 ms | PDU C arrives | gets C | holds C |
+| 30 ms | PDU D arrives | gets D | holds D, C is replaced |
+| 35 ms | FrIf fetches | – | D leaves |
 
-Com sees all four PDUs. The other bus sees A and C.
+Com sees all four PDUs. The other bus sees B and D. This is normal, because the slot comes half as often as
+the PDU.
 
-**How old is the data on FlexRay?** A arrived at 0 ms and left at 15 ms, so it is 15 ms old. With a
-buffer that keeps the newest PDU, B would leave at 15 ms with an age of 5 ms. Same row, same rate, a
-different age. Keep this in mind when two nodes compare "the same" value.
+**How old is the data on FlexRay?** B arrived at 10 ms and left at 15 ms, so it is **5 ms** old. Now assume a
+queue of depth 2. At 15 ms the oldest PDU leaves. This is A, and it is **15 ms** old. The queue also fills
+faster than it empties: two PDUs come in for one that goes out. When it is full, the standard flushes it and
+continues with the newest PDU (§7.1.3.3.3). A queue helps with short bursts. It cannot repair a slot that is
+too slow. Keep this in mind when two nodes compare "the same" value.
 
 **How to check a route in the file**
 

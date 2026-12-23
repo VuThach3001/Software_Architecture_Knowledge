@@ -35,10 +35,10 @@ flowchart LR
   F["Functions that need the bus"]
   N["Nm callbacks"]
   O["Older request interface"]
-  W["Demand word, 32 bits"]
+  W["Demand word, one bit per user"]
   B["Demand per bus"]
   P["Demand per partial network"]
-  S["Low voltage limits"]
+  S["Suppression rules"]
   C["ComM users"]
   F --> W
   N --> W
@@ -76,39 +76,37 @@ ComM. It also does the reverse: it tells the rest of the car why this ECU is awa
 | `NeoNmAppl_Adpr` | Old state values and an old request interface | `NeoTask_C2_Q1_10ms` |
 | `NeoNmAppl_UsrData` | Content of the network-management message | `NeoTask_C2_Q1_10ms` |
 
-The package has 51 files and only 3 C files. `NeoNmAppl_Std` has none at all: its code is produced from
+`NeoNmAppl_Std` has no C file in the package folder: its code is produced from
 templates into `_neoout`.
 
 ##### From a bit to a request
 
 A function calls the request function of the layer with its user number and *full* or *no* communication.
-The function sets or clears **one bit in a 32-bit word**, with an atomic access. It returns `E_OK` in
-every case and does not call ComM.
+The function sets or clears **one bit in a word**, with an atomic access. It does not call ComM.
 
 The real work happens later, in the FlexRay job task. The process runs six steps:
 
-1. Calculate the demand per bus and per partial network from the 32 bits.
+1. Calculate the demand per bus and per partial network from the bits.
 2. Add further demands.
 3. Calculate suppressions.
 4. Send the requests to ComM.
 5. Calculate vetos.
 6. Send the vetos.
 
-In this program the generated functions for steps 2, 5 and 6 are empty. Their places in the sequence are
-kept for other projects.
+The functions for the project rules are generated. A project fills the steps that it needs, and the order
+stays the same in every project.
 
-**Step 1 uses calibration data.** For each of the 32 bits there is a calibration value that says which
-buses it wakes, and an array of 7 bytes that says which partial networks it needs. Seven bytes hold
-7 × 8 = 56 bits, and there are 56 partial networks. So the relation "this function needs that network" is
-not fixed in the code. It can be changed in calibration. Each partial-network demand also has a minimum
-time. It starts when the demand appears, and the demand stays on at least that long.
+**Step 1 uses calibration data.** For each bit there is a calibration value that says which buses it wakes,
+and a byte array that says which partial networks it needs. One bit in the array stands for one partial
+network. Take an invented project with 16 partial networks: the array has 16 / 8 = 2 bytes. So the relation
+"this function needs that network" is not fixed in the code. It can be changed in calibration. A demand can
+also have a minimum time. It starts when the demand appears, and the demand stays on at least that long.
 
-**Step 3 has one rule here.** At low battery voltage the request for the LIN bus is removed. The rule has
-two thresholds, so the request does not toggle near the limit.
+**Step 3 can take a demand back.** A suppression rule removes a request in a special situation. A good rule
+has two thresholds, one to start and one to end. Then the request does not toggle near the limit.
 
-**Step 4 always sends everything.** Each cycle calls `ComM_RequestComMode` for 4 bus users, one of them
-reserved, and for 56 partial-network users, with *full* or *no*. ComM gets the complete picture each time and no request can
-get lost.
+**Step 4 always sends everything.** Each cycle calls `ComM_RequestComMode` for every bus user and every
+partial-network user, with *full* or *no*. ComM gets the complete picture each time.
 
 | Question | The standard says | This package does |
 |---|---|---|
@@ -126,24 +124,23 @@ whether the counter has moved since its last run. If yes, the demand is on. If i
 time runs and then the demand goes off. The caller needs no bookkeeping, and a function that stops
 running cannot keep the bus awake for ever.
 
-This demand has no bit of its own. The state machine puts it into **the same bit as the ignition**, bit 0.
-So bit 0 can be set while the ignition is off.
+Several reasons can share one bit of the demand word. Then the bit alone does not name the function, and you
+must know all writers of the bit.
 
 The same module turns the AUTOSAR Nm states into the old state numbers. Repeat message and synchronise
 both become *start*, because the old interface had no better match.
 
 ##### The message that explains itself
 
-`NeoNmAppl_UsrData` fills the free bytes of the network-management PDU with ordinary Com signals:
+`NeoNmAppl_UsrData` fills the free bytes of the network-management PDU with ordinary Com signals. Typical
+content of such a message:
 
-- The wake-up reason and the ignition state
-- "Diagnosis is active"
-- "Minimum awake time is running"
-- One bit each for seven functions that currently need the bus
+- A wake-up reason
+- A flag for a running diagnosis
+- One bit each for selected functions that currently need the bus
 
-The last group is generated. For each of the seven functions the code reads the demand bit and sends it
-twice, on FlexRay and on CAN. That gives 7 × 2 = 14 send calls. The hand-written part has 11 more, so the
-package makes 25 calls of `Com_SendSignal` in total.
+The last group is generated. For each selected function the code reads the demand bit and sends it on every
+bus with network management. An invented project with 3 functions and 2 such buses needs 3 × 2 = 6 send calls.
 
 This is useful in the garage. A car that does not sleep drains its battery. A bus trace shows which ECU
 sends network management, and these bits show **which function** in that ECU is the cause.
@@ -164,25 +161,25 @@ one CAN node for it. The time is invented.
 | 7 | Next job cycle | The minimum time is long over. ComM gets *no* for all users of this chain |
 | 8 | ComM, Nm | The network is released. The bus sleeps when no other node needs it |
 
-**How fast is step 7?** The job runs every 5 ms. The bit is cleared at some moment between two runs. ComM
+**How fast is step 7?** Assume that the job runs every 5 ms. The bit is cleared at some moment between two runs. ComM
 therefore hears about it within about **5 ms**. Compared with the timers of network management this is
 nothing.
 
 **The bus does not sleep. What now?** Read the demand word in the debugger.
 
 - The word is 0: this ECU has no reason left. Look at the other nodes.
-- One bit is set: find its user number in the generated header. That names the function. For bit 0, check
-  the ignition first and the older interface second.
+- One bit is set: find its user number in the generated header. That names the function, or the group of
+  functions that share this bit.
 - The bit flickers: some code sets and clears it with different opinions. Look for two callers.
 
 > [!TIP]
-> Write down the word as a hexadecimal number. `0x0000_0208` has bits 3 and 9 set, so exactly two functions still ask.
+> Write down the word as a hexadecimal number. `0x0208` has bits 3 and 9 set, so exactly two users still ask.
 
 #### 4. Elsewhere
 
 Smaller projects let every software component request its mode through the RTE, and ComM combines the
 requests. That needs no extra module. A central demand word pays off when many old functions, calibration
-rules and low-voltage rules come together. In a service-oriented car the same question moves to a
+rules and suppression rules come together. In a service-oriented car the same question moves to a
 central computer, which asks: which services need which part of the network?
 
 **Related**

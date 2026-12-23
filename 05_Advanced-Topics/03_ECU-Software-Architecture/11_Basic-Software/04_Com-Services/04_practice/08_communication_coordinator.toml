@@ -6,7 +6,7 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "What does the request function of the demand layer do when a function asks for full communication?"
-options = ["It calls ComM_RequestComMode directly", "It sets one bit in a 32-bit word", "It wakes the FlexRay transceiver", "It sends a network-management frame"]
+options = ["It calls ComM_RequestComMode directly", "It sets one bit in the demand word", "It wakes the FlexRay transceiver", "It sends a network-management frame"]
 answer = 1
 explanation = "The bit is evaluated later in the FlexRay job task, which then calls ComM."
 
@@ -15,20 +15,20 @@ id = "ecu-bsw-com-services-q-0052"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "Each demand bit has a calibration array of 7 bytes that selects partial networks. How many partial networks can it select?"
-answer = 56
+prompt = "Invented size: each demand bit has a calibration array of 3 bytes that selects partial networks. How many partial networks can it select?"
+answer = 24
 answer_unit = "networks"
 abs_tolerance = 0
-explanation = "7 x 8 = 56 bits, one for each of the 56 partial networks."
+explanation = "3 x 8 = 24 bits, one for each partial network."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0053"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The demand word reads 0x0000_0208. How many functions still ask for communication?"
+prompt = "The demand word reads 0x0208. How many users still ask for communication?"
 answer = 2
-answer_unit = "functions"
+answer_unit = "users"
 abs_tolerance = 0
 explanation = "0x208 = 0x200 + 0x008, so bits 9 and 3 are set."
 
@@ -42,14 +42,14 @@ model_answer = "Each call increments a counter. The state machine checks whether
 rubric = ["Calls increment a counter", "A moving counter means demand", "A delay follows the last call", "No cancel call is needed"]
 
 [[item]]
-id = "ecu-bsw-com-services-q-0055"
+id = "ecu-bsw-com-services-q-0067"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Bit 0 of the demand word is set, but the ignition is off. What is a likely reason?"
-options = ["ComM has lost the channel state", "The LIN voltage limit is active", "The older request interface is in use", "The CAN bus is in bus-off state"]
+prompt = "A suppression rule removes a bus request at a limit. Why does it need two thresholds?"
+options = ["One threshold is for each core", "One threshold is for each bus", "The request does not toggle near the limit", "The request is sent to ComM twice"]
 answer = 2
-explanation = "The state machine writes the demand of the older interface into the same bit as the ignition."
+explanation = "One threshold starts the suppression and another one ends it. A value that moves a little around one limit then changes nothing."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0056"
@@ -57,7 +57,7 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "Why can a bus trace show which function keeps this ECU awake?"
-back = "The network-management message carries one bit each for seven functions. The package fills these bits from the demand word."
+back = "The network-management message can carry one bit each for selected functions. The package fills these bits from the demand word."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0057"

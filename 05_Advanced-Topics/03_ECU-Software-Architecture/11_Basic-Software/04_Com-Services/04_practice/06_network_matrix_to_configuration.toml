@@ -56,8 +56,8 @@ id = "ecu-bsw-com-services-q-0042"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why do 265 receive PDUs have a Com callout although no matrix asks for it?"
-back = "The signal-layer generator needs the callouts and forwards them into the Com configuration."
+prompt = "Why can a receive PDU have a Com callout although no network matrix asks for it?"
+back = "The signal-layer generator needs the callout and forwards it into the Com configuration."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0043"

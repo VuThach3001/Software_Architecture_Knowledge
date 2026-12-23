@@ -64,19 +64,17 @@ description must all follow. So the matrix is imported once and everything else 
 
 ##### The database
 
-The imported data sits in `NeoComVeh/NeoComScl_NetMtrx`. The folder has 52 files, and 31 of them are
-ARXML files. There is one main file per bus, and a second small one for LIN. The sizes say a lot:
+The imported data sits in `NeoComVeh/NeoComScl_NetMtrx`. There is one main file per bus and one file for the
+signal mapping. Each kind of file counts something different:
 
-| File | Size | Signals | PDUs |
-|---|---|---|---|
-| FlexRay main bus | 28.4 MB | 2,043 | 133 |
-| CAN sub-bus | 18.9 MB | 1,129 | 214 |
-| LIN bus | 1.3 MB | 77 | 5 |
-| Signal mapping | 53.6 MB | 1,768 | – |
+| File | What one entry describes | In the invented project |
+|---|---|---|
+| Network file of a bus | A PDU or a signal that some node on this bus sends | More than this ECU uses |
+| Signal mapping | One link between a network signal and an application value | One per signal that is used |
+| Com model export | One `ComSignal` or `ComIPdu` of this ECU | 32 signals, 9 PDUs (note 02) |
 
-*1 MB is 1,000,000 bytes. Containers counted by text match on the definition path. The signal counts describe the network files.
-They do not match the Com signals one to one, because the files also hold what other nodes exchange and
-what this variant does not use.*
+*So the numbers never match one to one. A network file also holds what other nodes exchange, and what a
+variant does not use.*
 
 These files are ECU configuration values. They use the normal ARXML form, but the parameters are the
 tool's own. A network signal there is **not yet** a `ComSignal`.
@@ -86,8 +84,8 @@ network matrix answers: which application value belongs to which network signal?
 the unit conversion and the start value.
 
 Smaller files hold what the matrix cannot know: overrides for single PDUs, a hand-written list of gateway
-routes, and general settings. One general file also allocates the work to tasks. It defines six receive
-processes and four transmit processes of the signal layer.
+routes, and general settings. One general file also allocates the work to tasks. It defines the receive and
+transmit processes of the signal layer.
 
 ##### Tool one: from database to AUTOSAR modules
 
@@ -100,12 +98,12 @@ processes and four transmit processes of the signal layer.
 | Generate | 3 | Documentation pictures and pages |
 
 Each **forwarder** has one target. One derives the CanIf PDUs, one the Com signals, one the PduR paths
-for CAN, one the FrIf values and so on. Some exist for buses that this ECU does not have, such as
-Ethernet.
+for CAN, one the FrIf values and so on. The tool is written for many projects, so a project does not need
+every forwarder.
 
 The idea behind forwarding is described in the configuration process topic. The result lands in one file,
-`ecuc_configuration_values_fwd.arxml`, together with the forwarded values of all other modules. That file
-is about 68 MB. **Do not count signals in it.** Several forwarders contribute to the same container, so a
+`ecuc_configuration_values_fwd.arxml`, together with the forwarded values of all other modules.
+**Do not count signals in it.** Several forwarders contribute to the same container, so a
 simple text match counts it more than once. Count in `Com_Model_Export.arxml`, where Com has merged its
 input.
 
@@ -117,8 +115,8 @@ input.
 - **It forwards settings back to Com**: which PDUs get a callout, which get a timeout, and the header with
   the function names.
 
-That is why 265 receive PDUs have a callout (note 02) although no network matrix contains the word. The
-signal layer needs them, so its tool writes them into the Com configuration.
+That is why a PDU can have a callout (note 02) although no network matrix contains the word. The
+signal layer needs it, so its tool writes it into the Com configuration.
 
 ##### The order
 
@@ -142,8 +140,8 @@ the Com generator defines. If one side is old, the compiler reports an unknown n
 
 #### 3. Worked Example
 
-A new matrix version makes one receive signal wider, from 8 to 10 bits. The application value stays the
-same. Follow the change.
+A new matrix version makes one signal of the invented PDU `Demo_Level` wider, from 8 to 10 bits. The
+application value stays the same. Follow the change.
 
 | Stage | Is there a change? | Why |
 |---|---|---|

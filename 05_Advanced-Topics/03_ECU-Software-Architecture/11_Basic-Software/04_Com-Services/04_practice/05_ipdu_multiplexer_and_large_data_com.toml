@@ -15,22 +15,22 @@ id = "ecu-bsw-com-services-q-0031"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "Four multiplexed PDUs have 5, 32, 32 and 2 dynamic layouts. Three of them also have a static part. How many PDUs does Com get from them?"
-answer = 74
+prompt = "Invented numbers: three multiplexed PDUs have 4, 8 and 2 dynamic layouts. Two of them also have a static part. How many PDUs does Com get from them?"
+answer = 16
 answer_unit = "PDUs"
 abs_tolerance = 0
-explanation = "5 + 32 + 32 + 2 = 71 dynamic parts, plus 3 static parts, gives 74."
+explanation = "4 + 8 + 2 = 14 dynamic parts, plus 2 static parts, gives 16."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0032"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A sensor sends a multiplexed PDU every 10 ms and goes through 32 layouts in a fixed round. How often does one layout arrive?"
-answer = 320
+prompt = "An invented sender transmits a multiplexed PDU every 20 ms and goes through 6 layouts in a fixed round. How often does one layout arrive?"
+answer = 120
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "32 x 10 ms = 320 ms. The static part arrives with every frame, so every 10 ms."
+explanation = "6 x 20 ms = 120 ms. The static part arrives with every frame, so every 20 ms."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0033"
@@ -50,12 +50,12 @@ prompt = "What is a selector field?"
 back = "A few bits in a multiplexed PDU. They say which layout the dynamic part has in this frame."
 
 [[item]]
-id = "ecu-bsw-com-services-q-0035"
+id = "ecu-bsw-com-services-q-0064"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why do the IpduM main functions have no work in this program?"
-back = "They serve containers and sending. Containers and the send path are switched off."
+prompt = "Which job of IpduM needs its main functions, and which one does not?"
+back = "Containers need them, because a container can be unpacked or sent later. A received multiplexed PDU is split inside the receive indication."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0036"

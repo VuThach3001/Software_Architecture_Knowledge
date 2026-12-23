@@ -1,35 +1,35 @@
 note = "ecu-bsw-com-services-n-04-network-management-interface"
 
 [[item]]
-id = "ecu-bsw-com-services-q-0023"
+id = "ecu-bsw-com-services-q-0062"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why does no task call `Nm_MainFunction` in the reference package?"
-options = ["ComM calls it from its own task", "The coordinator is switched off", "CanNm calls it in the interrupt", "The RTE maps it to an event"]
+prompt = "Which part of Nm needs `Nm_MainFunction` according to the standard?"
+options = ["The forwarding of requests", "The coordinator of several buses", "The table per bus type", "The state change callback"]
 answer = 1
-explanation = "The body exists only with the coordinator. The bus modules run their own timers."
+explanation = "The coordinator has timers. The bus modules run their own timers, and all other work of Nm happens inside a call."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0024"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "Nm has one function table per bus type with 16 entries, and two bus types are configured. How many entries does it hold in total?"
-answer = 32
+prompt = "Invented numbers: Nm has one function table per bus type with 12 entries, and three bus types are configured. How many entries does it hold in total?"
+answer = 36
 answer_unit = "entries"
 abs_tolerance = 0
-explanation = "2 x 16 = 32. Services that a bus module does not offer point to a dummy that returns E_NOT_OK."
+explanation = "3 x 12 = 36. Services that a bus module does not offer point to a dummy that returns E_NOT_OK."
 
 [[item]]
-id = "ecu-bsw-com-services-q-0025"
+id = "ecu-bsw-com-services-q-0063"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What does the generated user callback do when the FlexRay network leaves bus sleep?"
-options = ["It starts the CAN controller", "It resets the timer of FrNm", "It sends the wake-up frame", "It sets a communication demand"]
+prompt = "Another node has started the network. What is the job of the generated user callback in the reference package's design?"
+options = ["To start the bus controller", "To reset the timer of the bus module", "To send the wake-up frame", "To set a communication demand"]
 answer = 3
-explanation = "The passive start becomes a demand, as if an application had asked for the bus."
+explanation = "The passive start becomes a demand, as if an application had asked for the bus. All reasons then have the same input format."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0026"

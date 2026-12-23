@@ -8,7 +8,7 @@ type = "mcq"
 prompt = "How are the conversion functions of the signal layer divided?"
 options = ["One function per signal", "One function per network", "One function per task", "One function per PDU"]
 answer = 3
-explanation = "There are 135 receive and 33 send conversions, one per PDU, each in its own generated file."
+explanation = "There is one conversion per PDU, for receiving and for sending, each in its own generated file."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0045"
@@ -22,15 +22,15 @@ abs_tolerance = 0
 explanation = "200 x 0.5 - 40 = 60."
 
 [[item]]
-id = "ecu-bsw-com-services-q-0046"
+id = "ecu-bsw-com-services-q-0065"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The transfer counter has 4 bits. After how many receptions does it show the same number again?"
-answer = 16
-answer_unit = "receptions"
+prompt = "Invented numbers: a transfer counter has 3 bits, and its PDU arrives every 50 ms. After which time does the counter show the same number again?"
+answer = 400
+answer_unit = "ms"
 abs_tolerance = 0
-explanation = "4 bits give 2^4 = 16 values. The reader compares only for equal or different."
+explanation = "3 bits give 2^3 = 8 values, and 8 x 50 ms = 400 ms. The reader must look at the counter much more often than that."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0047"
@@ -38,18 +38,18 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "What does the copy step do if the transfer counter has moved during the copy?"
-options = ["It copies the whole PDU once more", "It takes a lock and waits for core 2", "It drops the PDU and keeps the old one", "It asks Com for the transmission again"]
+options = ["It copies the whole PDU once more", "It takes a lock and waits for the writer", "It drops the PDU and keeps the old one", "It asks Com for the transmission again"]
 answer = 0
-explanation = "The step reads the counter before and after the copy and repeats at most once."
+explanation = "The step reads the counter before and after the copy. A difference means that old and new signals can be mixed."
 
 [[item]]
-id = "ecu-bsw-com-services-q-0048"
+id = "ecu-bsw-com-services-q-0066"
 status = "draft"
 part = 2
 type = "written"
-prompt = "The FlexRay clock is lost. How does the coordinator keep communication processing alive, and what does it do when the clock returns?"
-model_answer = "A 1 ms process on core 1 notices that the timer interrupts are missing. After a waiting time it starts the same three job tasks every 5 ms, so the main functions keep running. When the clock is back, the interrupts start the jobs again, and the coordinator sets Com's period counters so that sending fits the bus cycles."
-rubric = ["Missing interrupts are detected", "Jobs are started every 5 ms by software", "Main functions go on", "Period counters are aligned afterwards"]
+prompt = "Why does the coordinator start the job tasks from the FlexRay clock and not from the clock of the ECU?"
+model_answer = "FlexRay sends each frame in a fixed time slot. When the job tasks follow the bus clock, converting, sending through Com and filling the frame always happen in the same order before the slot. The age of the data stays constant. A task that follows only the ECU clock drifts against the bus. Sometimes the PDU is ready just after its slot and waits for a later one."
+rubric = ["Frames have fixed time slots", "The order of the steps before the slot stays the same", "Constant age of the data", "Without the tie the two clocks drift apart"]
 
 [[item]]
 id = "ecu-bsw-com-services-q-0049"

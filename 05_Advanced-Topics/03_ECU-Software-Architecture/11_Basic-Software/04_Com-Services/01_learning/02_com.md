@@ -5,9 +5,8 @@ kind: concept
 packages: [NeoComServices, configuration_output, generated_intermediates]
 sources:
   spec:
-    - { release: R19-11, document: SWS_COM, section: "7.3.3, 7.3.3.1, 7.3.5, 7.3.5.4, 7.3.5.5, 7.4" }
+    - { release: R19-11, document: SWS_COM, section: "7.2.4, 7.2.5, 7.3.3, 7.3.3.1, 7.3.4, 7.3.5, 7.3.5.4, 7.3.5.5, 7.3.6, 7.4, 7.9, 7.12, 7.17" }
   code:
-    - { package: configuration_output, path: "_neoout/Com_Model_Export.arxml" }
     - { package: configuration_output, path: "_neoout/Com_Cfg_Internal.h" }
     - { package: NeoComServices, path: "Com/Com_RxIndication.c" }
     - { package: NeoComServices, path: "Com/Com_MainFunctionRx.c" }
@@ -15,7 +14,6 @@ sources:
     - { package: NeoComServices, path: "Com/Com_SendIpdu.c" }
     - { package: NeoComServices, path: "Com/Com_MainFunctionTx.c" }
     - { package: NeoComServices, path: "Com/Com_TriggerTransmit.c" }
-    - { package: configuration_output, path: "_neoout/FrIf_PBcfg.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_FrSyncnJob3.c" }
 status: draft
 ---
@@ -57,47 +55,47 @@ main function. The second choice is called *deferred*.
 
 #### 2. In the Reference Package
 
-##### The size of the configuration
+##### PDUs, signals and main functions
 
-| Item | Receive | Send | Total |
+Take the invented project of [note 01](01_com_services_package_tour.md). Com sees more PDUs than the bus,
+because the multiplexed `Demo_Sensor` arrives in pieces (note 05).
+
+| Item (invented) | Receive | Send | Total |
 |---|---|---|---|
-| I-PDUs | 267 | 70 | 337 |
-| Single signals | 1,311 | 478 | 1,789 |
-| Signal groups | 9 | 8 | 17 |
-| Signals inside groups | 76 | 101 | 177 |
+| PDUs on the bus that carry signals | 3 | 2 | 5 |
+| I-PDUs in Com | 1 + 1 + 5 = 7 | 2 | 9 |
+| Signals | 4 + 6 + 14 = 24 | 5 + 3 = 8 | 32 |
 
-*Counted as configuration containers in `Com_Model_Export.arxml`. The direction comes from the PDU that
-holds the signal.*
+`Demo_Text` is missing here. It belongs to LdCom and has no signals.
 
-There are three receive and three send main functions, one pair per bus: FlexRay every 5 ms, CAN every
-5 ms and LIN every 10 ms. Each one walks only through its own range of PDUs.
+Com has one receive and one send main function **per bus**, each with its own period. A main function walks
+only through the PDUs of its bus. The package works with deferred processing in both directions, so the
+period of the main function is part of the age of a signal.
 
-Of the 267 receive PDUs, **266 are deferred** and one is immediate. So nearly every signal waits for a
-main function.
+##### Features are build switches
 
-##### What is switched off
+Com is written for many projects. `Com_Cfg_Internal.h` holds a switch for each optional feature, and the
+compiler leaves out what a project does not select. These are typical examples from the standard:
 
-`Com_Cfg_Internal.h` shows which features were compiled in.
+| Feature | What it adds | Section in SWS COM |
+|---|---|---|
+| Filter | Decides per signal if a new value counts | 7.2.4 |
+| Signal gateway | Copies a received signal into a PDU to send | 7.2.5, 7.12 |
+| Signal invalidation | A reserved value says "not available" | 7.3.4 |
+| Minimum delay | A pause between two transmissions of a PDU | 7.3.5.5 |
+| Deadline monitoring | Notices that a PDU is late | 7.3.6 |
+| Update bit | Shows if the sender has written the signal since the last frame | 7.9 |
+| Multicore distribution | Main functions can run in several partitions | 7.17 |
 
-| Compiled in | Not compiled in |
-|---|---|
-| Deferred receive and send processing | Signal filters |
-| Timeout monitoring with notification | Update bits |
-| PDU callouts | Signal invalidation |
-| Minimum delay for cyclic PDUs | Signal gateway |
-| Receiving a PDU through a transport protocol | Multicore distribution |
-
-*A feature in the right column has code in the package folder but none in this program.*
-
-This matters when you read the source. `Com` ships 57 C files, and a good part of them is empty here.
+This matters when you read the source. `Com` ships 57 C files, and much of the code sits between
+`#if` lines. Read the switches first. Then you know which lines belong to your program.
 
 ##### Receive: small steps, in this order
 
 1. `Com_RxIndication` checks that the PDU's group is started. If not, it drops the data.
 2. It copies the bytes into the PDU buffer and sets a flag.
 3. The main function takes the PDU, clears the flag and calls the PDU **callout** if one is configured.
-   If a callout answers FALSE, Com does not unpack the PDU. 265 of the 267 receive PDUs have a callout,
-   and all of them always answer TRUE here.
+   If a callout answers FALSE, Com does not unpack the PDU.
 4. It unpacks all signals into the signal buffers.
 5. It handles the deadline timer of the PDU.
 
@@ -105,8 +103,8 @@ This matters when you read the source. `Com` ships 57 C files, and a good part o
 
 ##### Send: the call only leaves a note
 
-In the send direction, 50 PDUs are periodic, 13 are direct and 7 are mixed. The periods run from 5 ms to
-1 s.
+A send PDU is *periodic*, *direct* (sent on an event) or *mixed*. In the invented project, `Demo_Status` is
+periodic and `Demo_Cmd` is direct.
 
 `Com_SendSignal` writes the value into the PDU buffer. If the signal is a trigger, Com also sets an
 event flag. It does **not** call PduR. Only the send main function does that, even for a direct PDU.
@@ -116,9 +114,10 @@ event flag. It does **not** call PduR. Only the send main function does that, ev
 | When does a triggered PDU go out? | At the latest in the next main function (§7.3.3.1), or after the minimum delay (§7.3.5.5) | In the next main function, or after the minimum delay |
 | Who may start a send? | The caller or the main function | Only the main function |
 
-So a "direct" signal on FlexRay or CAN can wait up to 5 ms before Com asks PduR to send. You only see
-this in the build switch for deferred send processing, not in the PDU's mode. Five of the 70 send PDUs also
-have a **minimum delay** between two transmissions, from 10 to 100 ms. If it still runs, Com waits longer.
+So a "direct" signal can wait up to one main-function period before Com asks PduR to send. You only see
+this in the build switch for deferred send processing, not in the PDU's mode. A PDU can also have a
+**minimum delay** between two transmissions. `Demo_Cmd` has 20 ms. If a second trigger comes 8 ms after the
+last transmission, Com waits for the other 12 ms and then for its next main function.
 
 ##### One extra function
 
@@ -126,18 +125,17 @@ The package adds a helper that AUTOSAR does not have: `Com_IsTxScheduled`. A cal
 go out before I run again?" For a periodic PDU, Com looks at its period counter. For any other PDU it
 always answers yes.
 
-The vehicle layer calls it before each of its 33 send conversions. If the answer is no, it skips the
+The vehicle layer calls it before a send conversion. If the answer is no, it skips the
 whole conversion for this cycle.
 
 #### 3. Worked Example
 
-Follow one unnamed value in the other direction: from a 100 ms function on core 0 to the FlexRay bus.
-This is the usual case. The send conversions use 279 application values, and 191 of them are written by
-the 100 ms task of core 0.
+Follow one value in the other direction: from a slow function on core 0 to the invented PDU `Demo_Status`
+on FlexRay. The steps are those of the reference package.
 
 | # | Task and core | What happens | Copy left behind |
 |---|---|---|---|
-| 1 | `NeoTask_C0_Q1_100ms`, core 0 | The function writes its result | Task-local value |
+| 1 | Slow application task, core 0 | The function writes its result | Task-local value |
 | 2 | Same task, last call | The message send step publishes it | Global message |
 | 3 | `NeoTask_FrSyncnJob3`, core 2, first call | The message receive step fetches it | Copy `__C9_2` |
 | 4 | Same task | The vehicle layer asks `Com_IsTxScheduled`, then converts | Local variable |
@@ -154,17 +152,17 @@ the 100 ms task of core 0.
 | CAN | The bytes are taken during the call | Nothing more is read from Com |
 | LIN | Only a request | The schedule slot asks back, as for a normal FlexRay PDU |
 
-Of the 29 PDUs that Com sends on FlexRay, **28 are immediate** and one is normal. So "immediate" describes when
-the bytes are copied. It does not mean that the frame leaves at once: the job list still does that later.
-It is also not Com's *immediate* on the receive side, which means "unpack in the indication".
+So "immediate" describes when the bytes are copied. It does not mean that the frame leaves at once: the job
+list still does that later. It is also not Com's *immediate* on the receive side, which means "unpack in the
+indication".
 
-**How often does the conversion run?** Take a PDU with a period of 100 ms. The main function runs every
-5 ms, so the period is 100 / 5 = 20 ticks. The vehicle layer calls every 5 ms and passes 5 as its own
+**How often does the conversion run?** `Demo_Status` has a period of 50 ms. The main function runs every
+5 ms, so the period is 50 / 5 = 10 ticks. The vehicle layer calls every 5 ms and passes 5 as its own
 cycle. Com answers yes only when `(ticks left − 1) × 5 < 5`. That is true for one tick left and false for
-two. So the conversion runs **once in 20 calls**. The other 19 calls return early.
+two. So the conversion runs **once in 10 calls**. The other 9 calls return early.
 
 **A test trap follows.** You change the application value and look at the Com PDU buffer in the debugger.
-Nothing moves for up to 100 ms. The buffer is not stuck. The value is converted just before the send, so
+Nothing moves for up to 50 ms. The buffer is not stuck. The value is converted just before the send, so
 the frame carries the newest published value.
 
 #### 4. Elsewhere
