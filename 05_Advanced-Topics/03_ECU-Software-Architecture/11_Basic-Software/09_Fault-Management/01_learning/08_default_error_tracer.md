@@ -74,8 +74,7 @@ Basic software calls `Det_ReportError` directly. An application component cannot
 its ports. For this case the standard defines a service interface with one port per module and instance (SWS Det
 8.2.1.3). The caller passes two numbers, and the port adds the other two.
 
-The configuration has one such port, for one example module with one instance. It has three operations, one for
-each kind of error.
+Such a port can offer three operations, one for each kind of error: development error, runtime error and transient fault.
 
 ##### Who reports
 
@@ -100,7 +99,7 @@ Other parts of the fault manager can write to the journal too.
 |---|---|---|
 | Reported by | modules that were called wrongly | the fault manager itself |
 | Content | module, instance, function, error | kind, object, parameter |
-| When full | keeps the first ten kinds | overwrites the **oldest** record |
+| When full | keeps the first kinds | overwrites the **oldest** record |
 | Repetition | a known report is not stored again | a direct repetition of the same kind is skipped, unless an option allows it |
 | After a reset | cleared at the start | kept in the environment RAM |
 

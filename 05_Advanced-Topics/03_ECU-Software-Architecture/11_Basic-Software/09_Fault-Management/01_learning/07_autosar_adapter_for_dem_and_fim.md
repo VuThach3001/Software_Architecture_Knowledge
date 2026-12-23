@@ -5,8 +5,8 @@ kind: concept
 packages: [NeoDSMBas, NeoDSMApl, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.7.3.4, 8.3.3.17, 8.3.3.18, 8.3.3.27, 8.3.3.29" }
-    - { release: R19-11, document: SWS_FunctionInhibitionManager, section: "8.3.2.1, 8.3.5.1" }
+    - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.7.3.3, 7.7.3.4, 8.3.3.17, 8.3.3.18, 8.3.3.27" }
+    - { release: R19-11, document: SWS_FunctionInhibitionManager, section: "8.3.2.1" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSM2AUTOSAR/neodsm2autosar_dem.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSM2AUTOSAR/neodsm2autosar_ar42.c" }
@@ -26,8 +26,8 @@ status: draft
 ### Cue Column
 - What does the generator do with an AUTOSAR event?
 - What does *failed* do that *pre-failed* does not?
-- Which Dem functions are forwarded, and which are empty?
-- Why does the adapter need no main function?
+- Which Dem functions does the adapter forward?
+- Where does the deferred work behind an adapter run?
 
 ### Notes Section
 
@@ -56,15 +56,15 @@ package with the standard. This note shows how a call is translated.
 
 ##### At build time: one check per event
 
-The AUTOSAR configuration has 168 events. Generators written in Perl read it and create one native fault check
-for each event. The rest of the 1,834 checks comes from native configurations. The output has these ids:
+The AUTOSAR configuration lists the events of the standard modules. Generators written in Perl read it and create one
+native fault check for each event. The other checks come from native configurations. The output has these ids. The numbers
+belong to the **invented** training project of [note 01](01_fault_management_architecture.md):
 
-| Generated ids | Number |
+| Generated ids | Training project (invented) |
 |---|---|
-| Event ids, one for every fault check | 1,834 |
-| Alias names for the 168 events of the configuration | 168 |
-| FIDs with FiM names | 1,901 |
-| Ids for ratios and for operation cycles | 0 |
+| Event ids, one for every fault check | 100 |
+| Alias names for the events of the AUTOSAR configuration | 20 |
+| FIDs with FiM names | 40 |
 
 So an AUTOSAR module could also address a native check, because all checks have an event id. A text report in
 `_neoout` shows which event became which check. It is the fastest way from a Dem event to the native data.
@@ -79,10 +79,13 @@ it.
 
 The effect of a report depends on the debounce method behind the event:
 
-| Report | Native debouncing, 1,199 checks | AUTOSAR time or counter, 55 checks | All others, 580 checks |
+| Report | Native debouncing | AUTOSAR time or counter | Monitor debounces by itself |
 |---|---|---|---|
-| *pre-failed*, *pre-passed* | one sample for the native method | one sample for the AUTOSAR method | rejected with `E_NOT_OK` |
+| *pre-failed*, *pre-passed* | one sample for the native method | one sample for the AUTOSAR method | not allowed by the standard (SWS Dem 7.7.3.3) |
 | *failed*, *passed* | verdict at once, the count is skipped | handled by the AUTOSAR method | verdict at once |
+
+The last column is a rule for the monitor: if it filters its samples itself, it must report only finished verdicts.
+Check the debounce method of an event before you write the monitor, and check the return value during the test.
 
 Two details follow from the code:
 
@@ -97,16 +100,16 @@ Two details follow from the code:
 7.7.3.4). The adapter forwards the call to the debounce method behind the event, if there is one. The number
 range tells it which method that is.
 
-##### Which functions have an effect
+##### Who does the work
 
 | Group | Functions | Behaviour |
 |---|---|---|
 | Forwarded | `Dem_SetEventStatus`, `Dem_PrestoreFreezeFrame`, `Dem_GetFaultDetectionCounter`, `Dem_SetDTR` | The native part does the work |
 | Forwarded with a condition | `Dem_ResetEventStatus` | Only while the event is not tested in this cycle, as in the standard |
-| Controlled natively | aging, cycle counters, storage conditions | The fault manager controls these things itself |
-| Empty | `Dem_Init`, `Dem_MainFunction`, `FiM_Init`, `FiM_MainFunction` | Exist only so that a caller can be linked |
+| Done by native processes | Start sequence, freeze frames, orders, healing, aging | They have their own places in the task list (note 01) |
 
-The main functions can be empty because the native processes have their own places in the task list (note 01).
+The last row is important for an integrator. In a standard Dem, the deferred work runs in its main function. Behind an adapter it
+runs in other processes. So look for these processes when you calculate the load of a task or follow a late reaction.
 
 ##### The way to the tester
 
@@ -142,7 +145,8 @@ debounces by itself should use `FAILED` and `PASSED`. A module without its own f
 
 The alternative is a complete Dem and FiM from an AUTOSAR supplier. Then each native monitor needs an adapter
 in the opposite direction, from the old report function to `Dem_SetEventStatus`. The question is which side
-has more monitors. In this package 168 of 1,834 checks come from the AUTOSAR configuration, about 9 %.
+has more monitors. In the training project only 20 of 100 checks come from the
+AUTOSAR configuration. There, an adapter for the AUTOSAR side is less work.
 
 **Related**
 - [03 · Debouncing](03_debouncing.md)

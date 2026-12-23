@@ -5,14 +5,13 @@ kind: concept
 packages: [NeoDSMBas, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.7.2.1, 7.7.2.4, 7.7.4, 7.7.7.1, 7.7.7.2, 7.7.8, 7.7.9.1" }
+    - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.7.1.4, 7.7.2.1, 7.7.2.4, 7.7.4, 7.7.7.1, 7.7.7.2, 7.7.8, 7.7.9.1" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_decouple_inlfct.h" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_scan_order.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_init.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_entry_diag_res.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_entry_state.c" }
-    - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_entry_prio.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_env.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSMAux/neodsmaux_syc_postdrive.c" }
     - { package: configuration_output, path: "_neoout/neodfes_auto_conf.c" }
@@ -57,8 +56,8 @@ introduces them.
 
 #### 2. In the Reference Package
 
-The memory is in `NeoDSMBas/NeoDFES` and has 20 entries. Each fault check belongs to one of 25 **fault
-classes**. The class decides how a fault behaves: its priority, how often it must fail before it is
+The memory is in `NeoDSMBas/NeoDFES`. A project chooses its size. Each fault check belongs to a **fault
+class**. The class decides how a fault behaves: its priority, how often it must fail before it is
 confirmed, and when it heals and disappears.
 
 ##### Three workers
@@ -66,8 +65,8 @@ confirmed, and when it heals and disappears.
 | Worker | Where | Job |
 |---|---|---|
 | Reporter | task of the monitor | Finds or creates the entry, sets the order flags |
-| Data process | core 2, 10 ms | Captures freeze frames |
-| Order process | core 0, 20 ms | Moves entries to the next state, 4 per call |
+| Data process | a fast cyclic task | Captures freeze frames |
+| Order process | a slower cyclic task | Moves entries to the next state, a few per call |
 
 The reporter creates the entry itself, inside its short lock. So the place is reserved at once, even though
 the state changes later.
@@ -81,32 +80,35 @@ again. A frame that the monitor itself stored in advance is different: it is kep
 
 ##### When the memory is full
 
-The reporter compares priorities. The priority of an entry depends on the class and on the entry state:
+A memory has fewer places than there are fault checks. So a new fault can meet a full memory. R19-11 lets a project
+choose the strategy (7.7.2.4): no displacement, or displacement by these criteria, one after the other:
 
-| Entry state | Priority |
-|---|---|
-| Shadow, service | basic part of the class priority |
-| Pending, confirmed | basic part and the additional OBD part |
-| Holds a permanent trouble code | highest group, not replaced |
-
-A new fault replaces only an entry of clearly lower priority.
-
-| Question | R19-11 (7.7.2.4) | Reference package |
+| Order | Criterion | Rule |
 |---|---|---|
-| First criterion | priority | priority, which includes the entry state |
-| Same priority | rules depend on the configured strategy, for example passive events first | a new fault of equal priority gets no place |
-| Several equally low candidates | the oldest is replaced | the **newest** is replaced |
+| 1 | Priority | A more important event replaces a less important one |
+| 2 | Active or passive, only in the full strategy | A *passive* event, whose last verdict is "passed", goes first (7.7.1.4) |
+| 3 | Age | The oldest of the remaining candidates goes |
 
-The last line keeps the first faults of a chain. The first fault is often the cause, and the later ones are
-effects.
+If no entry may be replaced, the new event gets no place. For emission-related events the standard has an extra
+option that protects important entries.
+
+The choice has consequences for the workshop. The first fault of a chain is often the cause, and the later ones are
+effects. If the memory is small, a chain of effects can push out the cause. Three questions help in a review:
+
+- Is the memory large enough for the longest chain that you expect?
+- Do the priorities put causes before effects?
+- What happens to a new fault of equal priority?
 
 ##### The freeze frame
 
-The normal freeze frame has 46 data identifiers with 157 bytes together. The process reads them through the
-same read functions that answer a tester. In each call it can look at all 20 entries, but it stops when 4
-captures are done. A new fault can need more than one capture, for example its frame and its environment
-data. If two entries need a frame in the same call, the data is read once and copied for the second entry. So
-faults that appear together show the same moment.
+A freeze frame is a list of data identifiers. The project defines the list. The process reads the values through the same
+read functions that answer a tester. In each call it looks for entries that wait for a frame, and it limits the number
+of captures, so that the task stays short. A new fault can need more than one capture, for example its frame and
+its environment data. If two entries need a frame in the same call, the data is read once and copied for the second
+entry. So faults that appear together show the same moment.
+
+The size of a frame is easy to estimate. An invented frame with 6 identifiers of 2 bytes and 4 of 1 byte has
+6 · 2 + 4 · 1 = 16 bytes. With 10 places in the memory this is 160 bytes, for one frame per entry.
 
 The snapshot is late by up to one task period, and later if many faults come together. Fast signals can
 differ from the values at the verdict. A monitor that needs exact values can store the frame in advance.
@@ -129,33 +131,34 @@ counter move:
 A **clean cycle** here means: the check reported "passed" and never "failed" in this cycle. A cycle in which
 the monitor did not run does not count as clean.
 
-The delete counter stands still while the lamp is on. It counts in the states shadow, service, pending and
-lamp off. At zero the entry is erased, but only if the last verdict is not "failed".
+The delete counter belongs to the *aging* of the standard. Aging starts when healing is finished, so when the lamp is
+no longer requested (7.7.8). At the end of the count the entry is erased and its place is free.
 
 ##### End of the drive and next start
 
 A driving cycle ends in two steps:
 
-1. After ignition off, the 20 ms process of core 0 runs a post-drive sequence. It marks the cycle as complete,
+1. After ignition off, a post-drive sequence runs. It marks the cycle as complete,
    goes once through all entries and prepares the environment RAM for storage (note 01).
 2. At the next start, the init sequence goes through all entries again and **closes** the old cycle. Only now do
    the healing counters move. Then the new cycle begins.
 
 #### 3. Worked Example
 
-`PumpPress_High` and all values here are invented. Its class needs 2 failed cycles to confirm, 3 clean cycles
+`PumpPress_High` and all values here are invented. The periods are those of the training project in
+[note 01](01_fault_management_architecture.md). Its class needs 2 failed cycles to confirm, 3 clean cycles
 to switch the lamp off and 40 warm-up cycles to delete. The shadow limit is level 8.
 
 **Within the first cycle** (sample times from note 03):
 
-| Time | What happens | Core and task |
+| Time | What happens | Where |
 |---|---|---|
-| 30 ms | Level 9 ≥ 8: the reporter creates a shadow entry | core 1, 10 ms |
-| by 40 ms | First freeze frame | core 2, 10 ms |
-| 50 ms | Verdict "failed": the reporter sets the order | core 1, 10 ms |
-| by 60 ms | Freeze frame is captured again | core 2, 10 ms |
-| by 150 ms | Entry becomes *pending* | core 0, 20 ms |
-| 1,040 ms | Verdict "passed": order "passed" | core 1, 10 ms |
+| 30 ms | Level 9 ≥ 8: the reporter creates a shadow entry | task of the monitor |
+| by 50 ms | First freeze frame | data process, every 20 ms |
+| 50 ms | Verdict "failed": the reporter sets the order | task of the monitor |
+| by 70 ms | Freeze frame is captured again | data process |
+| by 250 ms | Entry becomes *pending* | order process, 2 calls of 100 ms |
+| 1,040 ms | Verdict "passed": order "passed" | task of the monitor |
 
 The entry stays *pending* after 1,040 ms. The cycle had a failure, so it is not clean.
 

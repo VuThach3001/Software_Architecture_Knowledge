@@ -1,14 +1,14 @@
 note = "ecu-bsw-fault-management-n-04-event-memory-and-freeze-frames"
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0021"
+id = "ecu-bsw-fault-management-q-0064"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "The memory is full and several entries have the same low priority. Which one is replaced by a more important fault?"
-options = ["The oldest one", "The one in place 0", "The newest one", "The one that has healed"]
+prompt = "R19-11, full displacement strategy: the memory is full, and several entries have the same low priority. All are active. Which one is replaced by a more important event?"
+options = ["The newest one", "The one in place 0", "The oldest one", "The one with the largest frame"]
 answer = 2
-explanation = "The newest is replaced, so the first faults of a chain stay. The standard replaces the oldest."
+explanation = "The criteria are priority, then active or passive, then age. Among equal candidates the oldest goes."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0022"
@@ -49,17 +49,17 @@ prompt = "What is a shadow entry?"
 back = "A place reserved before the verdict, when the debounce level reaches a limit. A tester cannot see it."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0026"
+id = "ecu-bsw-fault-management-q-0065"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How large is the normal freeze frame in the reference package?"
-back = "46 data identifiers with 157 bytes together."
+prompt = "Who defines which data a freeze frame contains?"
+back = "The project. A freeze frame is a list of data identifiers, read through the same functions that answer a tester."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0027"
+id = "ecu-bsw-fault-management-q-0066"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which entry states stop the delete counter?"
-back = "The confirmed states with the lamp on, also while they are healing."
+prompt = "When does aging of an entry start in R19-11?"
+back = "When healing is finished, so when the warning lamp is no longer requested."

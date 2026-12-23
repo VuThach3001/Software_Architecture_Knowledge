@@ -19,7 +19,7 @@ type = "mcq"
 prompt = "What happens to a new kind of record when each recorder is full?"
 options = ["Both recorders drop it", "Det drops it, the journal stores it", "Det stores it, the journal drops it", "Both overwrite the oldest one"]
 answer = 1
-explanation = "Det keeps its first ten kinds. The journal is a ring and overwrites the oldest record."
+explanation = "Det keeps the first kinds. The journal is a ring and overwrites the oldest record."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0051"

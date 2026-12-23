@@ -63,17 +63,18 @@ The native methods come from three yes-or-no choices.
 | What a contrary sample does | *in a row*: the count starts again | *up/down*: the count goes back a little |
 | Size of the counter | large, 32 bits | small, 16 bits |
 
-The generated configuration sorts the numbers of the fault checks by method. This gives the counts:
+The three choices give 2 × 2 × 2 = 8 methods. Which one fits depends on the monitor:
 
-| Method | Large | Small |
-|---|---|---|
-| Time, in a row | 293 | 15 |
-| Event, in a row | 52 | 129 |
-| Time, up/down | 208 | 231 |
-| Event, up/down | 155 | 116 |
+| Situation | Method that fits |
+|---|---|
+| A contact is open or closed, and any good sample proves that it works | in a row |
+| A noisy signal is bad most of the time, but not always | up/down |
+| The monitor runs in a fixed raster | time |
+| The monitor runs only when an event happens, for example once per valve movement | events |
 
-The sum is 1,199. The other 635 checks have no native debouncing: they use the AUTOSAR methods, or the
-monitor delivers a finished verdict.
+The generated configuration sorts the numbers of the fault checks by method. So the number of a check already tells its
+method. Some checks have no native debouncing: they use the AUTOSAR methods, or the monitor delivers a finished
+verdict.
 
 A table with nine function pointers selects the method: eight for the methods and one for "no debouncing".
 The index is stored together with the check number, so the choice costs one table access.
@@ -86,7 +87,7 @@ three flags and 13 bits. The flags are "last verdict failed", "tested" and "firs
 | | Large | Small |
 |---|---|---|
 | Memory per check | 4 bytes | 2 bytes |
-| Resolution of time | 10 µs | 1 ms |
+| Resolution of time | fine | coarse |
 | All count bits at 1 | "not counting" | "not counting" |
 
 Flags and count are in one word, so one comparison is enough to see whether another report came in between
@@ -126,8 +127,8 @@ to reserve a place early (note 04).
 ##### Calls and time
 
 Native debouncing has no task of its own. It runs inside the report, so a time method needs the elapsed time
-as a parameter. If a monitor stops calling, the count stands still. The AUTOSAR time method is different: 45
-checks are counted by a cyclic function on core 2 every 10 ms, also when no new report arrives.
+as a parameter. If a monitor stops calling, the count stands still. The AUTOSAR time method is different: a
+cyclic function counts the time, also when no new report arrives.
 
 Most counts start again with a new driving cycle. An option keeps the count of selected checks with a small
 counter over several cycles, for monitors that run only once per drive.
@@ -162,7 +163,7 @@ two periods, so 20 ms.
 | 1,040 ms | good | 5 ≥ 5 | 0 | **passed** |
 
 A bad sample at 1,020 ms would subtract 2. The count would be 0, and the healing would start from the
-beginning. Everything here happens in the monitor's task: core 1, 10 ms.
+beginning. Everything here happens in the task of the monitor.
 
 #### 4. Elsewhere
 

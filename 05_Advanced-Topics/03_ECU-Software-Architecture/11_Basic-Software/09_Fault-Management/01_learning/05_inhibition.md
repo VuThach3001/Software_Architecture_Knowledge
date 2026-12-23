@@ -63,8 +63,6 @@ Each source has its own list of places. A place holds a FID and a limit.
 | Fault check | The functions that must stop when this check fails |
 | Signal quality | The functions that need this signal in good quality |
 
-The lists are calibration data. So the links can be changed without a new build.
-
 The order "source to functions" makes the update fast: one change touches only the list of this source. The
 opposite question, "why is this function stopped?", is expensive, because it needs a search through all
 lists. For this question the package has special observer functions.
@@ -74,7 +72,7 @@ implementation: a list of FIDs and masks for each event (SWS FiM 7.2.2.2).
 
 ##### What a limit selects
 
-A link of a fault check has one of 18 limits. They combine a few simple ideas:
+A link of a fault check has a limit. The limits combine a few simple ideas:
 
 | Idea | Choices |
 |---|---|
@@ -113,10 +111,10 @@ substitute now". A function that only needs the value can depend on the quality 
 ##### The scheduler
 
 Some monitors must not run at the same time, for example because both move the same valve. The scheduler in
-`NeoDSCHED_Eval` runs on core 0 every 100 ms. In alternating calls it updates priorities and gives releases, so
-each part runs every 200 ms. It starts with the FID that has the highest current priority among those that
+`NeoDSCHED_Eval` solves this. It is a cyclic process and works in two steps: it updates the priorities, and then it gives
+releases. It starts with the FID that has the highest current priority among those that
 could run, and asks incompatible FIDs to stop. Then it continues with the next priority. The design also has a
-handshake: a function can confirm its stop before another one is released. Only a small group of FIDs takes part.
+handshake: a function can confirm its stop before another one is released.
 
 ##### Differences need a second look
 
@@ -150,10 +148,10 @@ note 03.
 | 1,040 ms | verdict "passed" | **runs** `1000` | **runs** `1000` | stopped: `1000`, trip bit 0 |
 | next trip | trip bits renewed | runs | runs | **runs** |
 
-All changes up to 1,040 ms happen in the report call of the monitor, so on core 1 in the 10 ms task. The
+All changes up to 1,040 ms happen in the report call of the monitor, so in its 10 ms task. The
 functions see the change at their next query, on any core. A was stopped for 1,040 ms and B for 990 ms.
 
-Compare this with the event memory: the entry follows up to 100 ms later (note 04). The permission does not
+Compare this with the event memory: in the training project the entry follows up to 200 ms later (note 04). The permission does not
 wait for it.
 
 #### 4. Elsewhere

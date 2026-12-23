@@ -12,24 +12,24 @@ abs_tolerance = 0
 explanation = "2 × 4,096 + 600 = 8,192 + 600 = 8,792."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0043"
+id = "ecu-bsw-fault-management-q-0073"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "A module reports pre-failed for an event without any Dem debouncing. What does the adapter do?"
-options = ["It stores a failed verdict", "It counts one bad sample", "It returns E_NOT_OK", "It calls the error hook"]
+prompt = "A monitor filters its samples itself. Which report does the standard not allow for its event?"
+options = ["Failed", "Passed", "Pre-failed", "Both failed and passed"]
 answer = 2
-explanation = "There is no debounce method that could use the sample, so the report is rejected."
+explanation = "With monitor-internal debouncing, the monitor reports only finished verdicts. Pre-failed and pre-passed are samples."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0044"
+id = "ecu-bsw-fault-management-q-0074"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why can Dem_MainFunction be empty in the adapter?"
-options = ["Every report is finished in the call", "The Dcm does the cyclic work", "The work waits for the shutdown", "Native processes have their own tasks"]
+prompt = "Where does the deferred work run when Dem calls go through the adapter?"
+options = ["In the report call", "In the main function of Dcm", "In the shutdown sequence only", "In native cyclic processes"]
 answer = 3
-explanation = "The deferred work exists, but it is done by the native processes. They have their own places in the task list."
+explanation = "The native fault manager has its own processes in the task list. They capture freeze frames and work off the orders."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0045"
@@ -57,9 +57,9 @@ prompt = "Where is the Dem interface that the Dcm uses for reading?"
 back = "In NeoDSMApl, in the folder NeoDemDcmIf. The reporting side is in NeoDSMBas."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0048"
+id = "ecu-bsw-fault-management-q-0075"
 status = "draft"
 part = 2
 type = "card"
 prompt = "How many native checks does one AUTOSAR event create?"
-back = "One. The 168 events of the configuration become 168 of the 1,834 fault checks."
+back = "One. The generated event id contains the number of this check and its debounce method."

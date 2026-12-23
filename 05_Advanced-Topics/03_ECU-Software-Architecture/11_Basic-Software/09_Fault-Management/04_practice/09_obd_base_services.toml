@@ -22,14 +22,14 @@ abs_tolerance = 0
 explanation = "One byte for the count and 4 × 2 bytes for the codes: 1 + 8 = 9."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0058"
+id = "ecu-bsw-fault-management-q-0076"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "A mode rule closes service 01 with the code service not supported. A tester sends service 01 to all ECUs. What happens?"
-options = ["The ECU does not answer", "The ECU sends the live values", "The ECU answers on UDS", "The ECU clears its memory"]
+prompt = "A tester sends an unsupported service to all ECUs. What does the standard ask from the Dcm of an ECU without this service?"
+options = ["It sends no answer", "It sends the live values", "It sends the code twice", "It clears its memory"]
 answer = 0
-explanation = "After a request to all ECUs, the Dcm does not send this negative code. So the tester sees no answer."
+explanation = "After a functional request, the negative code service not supported is suppressed."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0059"
@@ -45,8 +45,8 @@ id = "ecu-bsw-fault-management-q-0060"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Where are the handlers of the nine classic OBD services?"
-back = "In NeoDiaBas. The Dcm table marks the services as external and calls a generated adapter."
+prompt = "Where are the handlers of the classic OBD services?"
+back = "In NeoDiaBas. The Dcm service table leads to a generated adapter, and the adapter calls them."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0061"
@@ -57,9 +57,9 @@ prompt = "How many PIDs can one request of service 01 contain?"
 back = "1 to 6. Questions about supported PIDs cannot be mixed with data PIDs."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0062"
+id = "ecu-bsw-fault-management-q-0077"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How are the 70 configured PIDs divided?"
-back = "24 exist only in service 01. 46 can also be read from the freeze frame with service 02."
+prompt = "Why does a clear also reset the readiness?"
+back = "The monitors must run again. A tester can then see that somebody has cleared the memory a short time ago."

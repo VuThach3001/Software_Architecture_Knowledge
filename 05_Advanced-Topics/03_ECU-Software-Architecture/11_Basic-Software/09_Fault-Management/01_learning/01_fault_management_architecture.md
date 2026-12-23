@@ -59,7 +59,7 @@ topic looks at the native fault manager that does the work in the reference pack
 #### 2. In the Reference Package
 
 The native fault manager lives in `NeoDSMBas`. The AUTOSAR names are a thin layer on top (note 07). Its
-central object is the **fault check**: one number for one possible fault. The configuration has 1,834.
+central object is the **fault check**: one number for one possible fault.
 
 ##### The parts
 
@@ -83,18 +83,29 @@ emission-related on-board diagnostics, called OBD (note 09).
 
 The most important design decision is the split between immediate and deferred work.
 
-| Work | When | Core and task |
+| Work | When | Where |
 |---|---|---|
-| Debounce, set the check state, place an **order** in the event memory | in the report call | core and task of the monitor |
-| Update the function permissions | in the same call, just after | core and task of the monitor |
-| Capture the freeze frame | cyclic | core 2, 10 ms |
-| Work off the orders, 4 entries per call | cyclic | core 0, 20 ms |
-| Update ratios, check entries for inhibition | cyclic | core 0, 100 ms |
+| Debounce, set the check state, place an **order** in the event memory | in the report call | task of the monitor |
+| Update the function permissions | in the same call, just after | task of the monitor |
+| Capture the freeze frame | cyclic | a fast task |
+| Work off the orders, a few entries per call | cyclic | a slower task |
+| Update ratios | cyclic | a slow task |
 | Compare permissions and memory | when nothing else runs | background task |
 
 An **order** is a set of flags in a memory entry, such as "failed" or "passed". The reporter only sets the
-flags. A later task reads them and moves the entry to its next state. The event memory has 20 entries, so a
-complete round takes 20 / 4 = 5 calls, or 100 ms.
+flags. A later task reads them and moves the entry to its next state.
+
+The notes of this topic use one **invented** training project, the same as in the general topic:
+
+| Item | Training project (invented) |
+|---|---|
+| Fault checks | 100, of which 20 are AUTOSAR events |
+| Places in the event memory | 10 |
+| Function identifiers (FIDs) | 40 |
+| Process that captures freeze frames | every 20 ms |
+| Process that works off orders | every 100 ms, 5 entries per call |
+
+With these numbers a complete round through the memory takes 10 / 5 = 2 calls, or 200 ms.
 
 The split has a reason. A monitor can run in a fast task on any core. Its call must stay short, but a
 function must also stop quickly when its input is broken. So the permission is updated at once, and
@@ -113,7 +124,7 @@ Check states, memory entries and ratios are in one special RAM area, the **envir
 `Mem` saves this area as one block, normally at shutdown, and restores it at the next start. A few small data
 sets have their own storage blocks, for example the list of permanent trouble codes.
 
-At the start, a fixed sequence on core 1 prepares the parts in this order: qualities, check states,
+At the start, a fixed sequence prepares the parts in this order: qualities, check states,
 debouncing, scheduler, event memory, driving cycle, ratios and finally permissions. The permissions come
 late because they are calculated from all the others.
 
@@ -124,16 +135,16 @@ late because they are calculated from all the others.
 
 The notes 02 to 05 follow one fault check through this chain. The check is **invented**, and so are all its
 values. It is called `PumpPress_High` and reports that a pump pressure is too high. We assume that its
-monitor runs every 10 ms on core 1. The first bad sample comes at 0 ms.
+monitor runs every 10 ms. The other periods are those of the training project. The first bad sample comes at 0 ms.
 
-| Time | Step | Core and task | Note |
+| Time | Step | Where | Note |
 |---|---|---|---|
-| 0 ms | First bad sample, debouncing starts | core 1, 10 ms | 03 |
-| 50 ms | Verdict "failed", order in the memory | core 1, 10 ms | 02, 03 |
-| 50 ms | Two more functions lose their permission | core 1, 10 ms | 05 |
-| by 60 ms | Freeze frame of the failure captured | core 2, 10 ms | 04 |
-| by 150 ms | Entry becomes *pending* | core 0, 20 ms | 04 |
-| 1,040 ms | Verdict "passed", permissions return | core 1, 10 ms | 03, 05 |
+| 0 ms | First bad sample, debouncing starts | task of the monitor | 03 |
+| 50 ms | Verdict "failed", order in the memory | task of the monitor | 02, 03 |
+| 50 ms | Two more functions lose their permission | task of the monitor | 05 |
+| by 70 ms | Freeze frame of the failure captured | freeze-frame process | 04 |
+| by 250 ms | Entry becomes *pending* | order process | 04 |
+| 1,040 ms | Verdict "passed", permissions return | task of the monitor | 03, 05 |
 
 The two upper limits assume that the tasks run on time and that not many faults appear together. The entry
 stays in the memory after 1,040 ms. It needs several driving cycles to disappear (note 04).

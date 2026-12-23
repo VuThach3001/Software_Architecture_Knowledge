@@ -8,18 +8,18 @@ type = "mcq"
 prompt = "Which work is deferred to a cyclic task and not done in the report call?"
 options = ["Setting the new check state", "Capturing the freeze frame", "Placing the order in the memory", "Updating the function permissions"]
 answer = 1
-explanation = "The freeze frame is captured by a 10 ms process on core 2. State, order and permissions change in the report call."
+explanation = "A cyclic process captures the freeze frame. State, order and permissions change in the report call."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0002"
+id = "ecu-bsw-fault-management-q-0063"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "The order process handles 4 of the 20 memory entries per call and runs every 20 ms. How long does one complete round take?"
-answer = 100
+prompt = "Invented project: the order process handles 5 of the 10 memory entries per call and runs every 100 ms. How long does one complete round take?"
+answer = 200
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "20 / 4 = 5 calls, and 5 × 20 ms = 100 ms."
+explanation = "10 / 5 = 2 calls, and 2 × 100 ms = 200 ms."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0003"

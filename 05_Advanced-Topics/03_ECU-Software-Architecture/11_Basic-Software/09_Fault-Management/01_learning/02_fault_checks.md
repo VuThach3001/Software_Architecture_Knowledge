@@ -47,7 +47,7 @@ topic explains the event and its status byte.
 
 #### 2. In the Reference Package
 
-Each of the 1,834 fault checks has a number, a debounce method and one state byte. The byte is not the
+Each fault check has a number, a debounce method and one state byte. The byte is not the
 status byte of the diagnostic protocol UDS. That one is calculated from this byte and other flags when a
 tester asks.
 
@@ -122,7 +122,7 @@ failed* waits for the debouncing.
 In the last row the byte is not `28` again. Bit 7 stays set, because the check has failed since the last
 clear. Only a clear request removes it.
 
-All four changes happen in the monitor's own call, so in our example on core 1 in the 10 ms task.
+All four changes happen in the monitor's own call, so in our example in the 10 ms task of the monitor.
 
 #### 4. Elsewhere
 

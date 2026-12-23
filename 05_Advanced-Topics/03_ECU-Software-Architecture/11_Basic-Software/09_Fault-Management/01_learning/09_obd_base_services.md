@@ -6,7 +6,7 @@ packages: [NeoDiaBas, NeoComPtc, NeoComDia, NeoDSMBas, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_DiagnosticEventManager, section: "7.9.2, 7.9.3, 7.9.4, 7.9.5.5, 7.9.5.8" }
-    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.5.3, 7.5.2.6.2" }
+    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.4.4.6.3, 7.5.2.6.2, 7.5.3" }
   code:
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoI15031_srv1/neoi15031_srv1.c" }
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoI15031_srv37/neoi15031_srv37.c" }
@@ -14,7 +14,7 @@ sources:
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoI15031_srv6/neoi15031_srv6.c" }
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoI15031_srv9/neoi15031_srv9.c" }
     - { package: NeoComPtc, path: "NeoComPtc/neo_DiagAdapt" }
-    - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd_Appl" }
+    - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd/Dcm_Dsd_Verification.c" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_Dsd.c" }
     - { package: configuration_output, path: "_neoout/neo_DiagAdapt_Auto_NeoConf.c" }
 status: draft
@@ -27,7 +27,7 @@ status: draft
 ### Cue Column
 - Which service reads which part of the fault management?
 - Why can three services share one handler?
-- Why can an ECU stay silent instead of sending a negative answer?
+- Why is a missing answer often correct in OBD?
 - What happens between the clear request and its positive answer?
 
 ### Notes Section
@@ -37,9 +37,7 @@ status: draft
 ```mermaid
 flowchart LR
   T["OBD tester"] --> D["Dcm"]
-  D --> R{"Mode rule"}
-  R -- "not allowed" --> Q["No answer"]
-  R -- allowed --> A["Adapter"]
+  D --> A["Adapter"]
   A --> S["Service handler"]
   S --> M["Event memory"]
   S --> V["Live signals"]
@@ -56,7 +54,8 @@ The general way of a request through the communication modules is in the topic
 
 #### 2. In the Reference Package
 
-`NeoDiaBas` contains the base services, one folder per service. The Dcm has nine OBD services in its table:
+`NeoDiaBas` contains the base services, one folder per service or group of services. The table lists the services of the
+standard and their data sources:
 
 | Service | Question of the tester | Data source |
 |---|---|---|
@@ -73,42 +72,39 @@ The general way of a request through the communication modules is in the topic
 ##### Handlers outside the Dcm
 
 The standard Dcm has its own code for these services. The source folder of the Dcm in `NeoComDia` contains it.
-But the service table marks all nine services as external. They go to a generated adapter in `_neoout`, which
-belongs to `NeoComPtc`. It changes the format of the request and calls the handler from a table with nine rows.
+But here the service table leads to a generated adapter in `_neoout`, which belongs to `NeoComPtc`. It changes the format of
+the request and calls the handler from a table.
 
-The table has nine rows but only seven different handlers. Services `03`, `07` and `0A` use the same one,
+Services `03`, `07` and `0A` use the same handler,
 because they give the same answer format: a count and then two bytes per trouble code. Only the filter on the
 entry state is different.
 
-##### When the ECU stays silent
+##### When no answer is correct
 
-A project can attach a mode rule to a service. The Dcm checks it before the handler runs. If the rule says no,
-the Dcm has a negative code for the answer, for example "service not supported". A tester normally sends an OBD
-request to all ECUs at once, which is called functional addressing. For such a request the Dcm does not send this
-negative answer. The ECU stays silent.
+A tester normally sends an OBD request to all ECUs at once, which is called functional addressing. Many ECUs do not know
+the requested service or parameter. If each of them sent a negative answer, the tester would have to sort them out.
 
-There is a reason for silence. If every ECU without OBD sent a negative
-answer, the tester would have to sort them out.
+So the standard tells the Dcm to suppress five negative codes after a functional request, among them "service not
+supported" and "request out of range" (SWS Dcm 7.4.4.6.3). A missing answer then means "nothing to say", not "ECU is broken". For a
+test on the bench, send the same request to one ECU only. Then the negative code becomes visible.
 
 ##### Rules inside the handlers
 
 | Service | Rule |
 |---|---|
-| `01` | 1 to 6 parameters per request. Parameters that ask "what is supported?" cannot be mixed with data parameters. |
+| `01` | Up to six parameters per request. Parameters that ask "what is supported?" cannot be mixed with data parameters. |
 | `03`, `07`, `0A` | No parameter allowed |
 | `04` | No parameter allowed, works in two phases |
 | `06` | One monitor per data request, or several "what is supported?" questions |
 
-A parameter of service `01` is called a PID. The configuration has 70 of them: 24 exist only in service `01`,
-and 46 can also be read from a freeze frame with service `02`. These are exactly the 46 data items of the
-normal freeze frame (note 04).
+A parameter of service `01` is called a PID. A project configures which PIDs it offers, and which of them can also be read
+from a freeze frame with service `02` (note 04).
 
-If a tester asks for several PIDs and only some are supported, the answer contains only the supported ones. If
-none is supported, the handler returns a negative code. The Dcm drops this code too after a functional request.
+If a tester asks for several PIDs and only some are supported, the answer contains only the supported ones.
 
 ##### Clearing takes time
 
-Clearing touches 1,834 check states, 20 entries and the permissions. One call cannot do this. So service `04`
+Clearing touches the states of all fault checks, all memory entries and the permissions. One call cannot do this. So service `04`
 works with a small state machine:
 
 1. The first call checks the length and requests the clear. If the fault manager refuses, the answer is
@@ -117,7 +113,8 @@ works with a small state machine:
 3. In later calls the handler asks the event memory if the clear is finished.
 4. When it is finished, the positive answer goes out. It has no data.
 
-A clear also resets the readiness. After it, the monitors must run again. The ratios of note 06 stay.
+A clear also resets the readiness: after it, the monitors must run again. This is a principle of the emission rules. A tester
+can see that somebody has cleared the memory a short time ago.
 
 ##### The same data through UDS
 
