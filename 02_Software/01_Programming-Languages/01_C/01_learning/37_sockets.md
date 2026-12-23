@@ -92,8 +92,8 @@ different: `shutdown` with `SHUT_RDWR` does *not* free it. Writing to a closed c
 > the content matters.
 
 #### 2. In the Reference Package
-Not used on the target. Its networks are CAN, FlexRay and LIN, and the package has no TCP/IP module and no socket adaptor. Ethernet appears
-only as stubs in `NeoVBsw` for the virtual ECU, and XCP on Ethernet is switched off
+The networks are signal-based: CAN, FlexRay and LIN. Sockets would need more modules: an Ethernet interface, TCP/IP and a socket
+adaptor. For the virtual ECU, `NeoVBsw` has Ethernet stubs
 ([Classic versus Adaptive Platform](../../../19_AUTOSAR/01_Layered-Architecture/01_learning/04_classic_vs_adaptive.md)).
 
 The layers do a similar job there: the software sends a PDU by its number, and the modules below know the bus and the frame

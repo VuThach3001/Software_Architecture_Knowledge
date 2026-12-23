@@ -100,8 +100,8 @@ Inside a function the object lives until the enclosing block ends. Do not store 
 stay in flash and can be read like a data sheet.
 
 #### 2. In the Reference Package
-- Typedefs come from shared generated headers, and some exist twice. "A typedef declared twice with the same type" is the most frequent
-  compiler warning of the build: 10,598 lines. The code is compiled as C99, where this is not allowed; in C11 it would be legal
+- Typedefs come from shared generated headers, and some exist twice. "A typedef declared twice with the same type" is a typical
+  compiler warning of a large build. The code is compiled as C99, where this is not allowed; in C11 it would be legal
   ([Build logs and failure triage](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/05_build_logs_and_failure_triage.md)).
 - The diagnostic "not enough initialisers" is set to warning level
   ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).

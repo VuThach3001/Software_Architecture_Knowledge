@@ -107,9 +107,9 @@ can fragment, and the RAM use is known at link time. "Pool empty" is then a norm
 - A search without a limit. A damaged pointer turns the list into a ring, and the loop never ends. The pool size is a natural bound.
 
 #### 2. In the Reference Package
-The notes on the package describe fixed arrays rather than linked lists. The trap log, for example, keeps the last four traps in a ring buffer: a new trap
+The notes on the package describe fixed arrays rather than linked lists. The trap log, for example, keeps the latest traps in a ring buffer: a new trap
 moves the older entries by one and goes to index 0
-([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)). With four entries the moving costs little,
+([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)). With a few entries the moving costs little,
 and an array can be stored in non-volatile memory as it is; pointers could not. Whether the OS kernel uses lists inside is not in these notes (to verify).
 
 #### 3. Worked Example

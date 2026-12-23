@@ -83,7 +83,7 @@ promise: if the function does return, the behaviour is undefined (6.7.4). It is 
 #### 2. In the Reference Package
 - `Compiler.h` offers `INLINE` and `LOCAL_INLINE` (SWS_CompilerAbstraction 7.1.3). Here `LOCAL_INLINE` is a *forced* static
   inline; in the SIL build it is plain `static`, so the same helper is an ordinary function on the PC.
-- About 220 `_Inl.h` headers hold the inline functions of BSW modules and are included through private headers; `NvM` is one
+- `_Inl.h` headers hold the inline functions of BSW modules and are included through private headers; `NvM` is one
   such module. The suffixes are explained in
   [Header suffix roles](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/08_header_suffix_roles.md).
 - RAM initialisation at start-up uses inline functions that walk the section tables

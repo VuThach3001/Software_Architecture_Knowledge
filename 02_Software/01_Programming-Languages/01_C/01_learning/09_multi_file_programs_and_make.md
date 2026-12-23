@@ -115,13 +115,13 @@ the ELF file into a hex file. The theory of the dependency graph is in
 [Dependency driven builds](../../../05_Build-System/02_Make-CMake/01_learning/01_dependency_driven_builds.md).
 
 #### 2. In the Reference Package
-- The software build compiles 6,575 objects, each from its own translation unit. All objects land in one flat folder, so base names must be
+- The software build makes one object from each translation unit. All objects land in one flat folder, so base names must be
   unique over all packages.
 - Nobody writes a makefile. The build generates file lists and option files; the compiler still writes a
   dependency file in make format for each object.
-- The two C groups run with 8 threads, about 18 minutes. The objects are then collected in archives
+- The build compiles several files at the same time. The objects are then collected in archives
   ([Assemble, compile, archive](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/05_assemble_compile_archive.md)).
-- One header can reach far: `NvM_Cfg.h` is in the dependency list of 4,965 objects
+- One header can reach far: the dependency files show which objects a change of `NvM_Cfg.h` makes old
   ([Dependency driven builds](../../../05_Build-System/02_Make-CMake/01_learning/01_dependency_driven_builds.md)).
 
 #### 3. Worked Example

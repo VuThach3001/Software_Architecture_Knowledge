@@ -89,7 +89,7 @@ analyser and explaining each deviation.
 - C files are compiled as C99 (`-c99`), with variable-length arrays switched off (`--no_vla`): a subset enforced by the compiler.
 - `-Wundef`, `-Wimplicit-int` and `-Wshadow` are on. Four compiler diagnostics are errors: an undefined macro in `#if`,
   a missing `return`, returning a pointer to a local variable, and an implicit function declaration.
-- The log of the project's compile group still holds about 29,800 warning lines for 6,551 files. Raising the important ones to
+- A compile of thousands of files can still print a very long list of harmless warnings. Raising the important ones to
   errors is what keeps them visible
   ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
 

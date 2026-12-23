@@ -25,11 +25,11 @@ id = "c-q-2703"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "The main project archive of the reference package holds 6,552 objects; the link took 4,135. How many percent were left out?"
-answer = 36.9
+prompt = "An archive holds 2,000 objects; the link takes 1,500 of them (invented numbers). How many percent are left out?"
+answer = 25
 answer_unit = "%"
 tolerance = 0.01
-explanation = "6,552 - 4,135 = 2,417 members resolved no symbol; 2,417 / 6,552 = 36.9 %."
+explanation = "2,000 - 1,500 = 500 members resolved no symbol; 500 / 2,000 = 25 %."
 
 [[item]]
 id = "c-q-2704"

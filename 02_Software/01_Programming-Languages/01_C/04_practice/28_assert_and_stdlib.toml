@@ -66,4 +66,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "How does a Det report in the reference package differ from `assert`?"
-back = "It sends numbers (module, instance, API, error) instead of text, and it only records them. The program continues."
+back = "It sends numbers (module, instance, API, error) instead of text, stores the report and calls hooks. Whether the program stops is a decision of the project."

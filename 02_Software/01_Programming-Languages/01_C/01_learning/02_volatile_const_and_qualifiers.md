@@ -88,8 +88,8 @@ between `memcpy` (restrict, no overlap) and `memmove`. A false promise is undefi
 no diagnostic is required. C++ has no `restrict`.
 
 #### 2. In the Reference Package
-Data headers are generated: each unit's `<unit>_dat.h` declares its variables and parameters, about
-16,600 plain `extern` lines and 1,800 `extern const` lines in total (see
+Data headers are generated: each unit's `<unit>_dat.h` declares its variables with
+plain `extern` lines and its constant parameters with `extern const` lines (see
 [Calibration and measurement data code](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/06_calibration_and_measurement_data_code.md)).
 The `const` there is what sends parameters to read-only sections that the linker file places
 together. Whether those declarations are also volatile is not recorded in these notes (to verify).

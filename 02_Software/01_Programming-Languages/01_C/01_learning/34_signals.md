@@ -95,8 +95,7 @@ Not used: signals belong to processes, and the target has none. The nearest rela
 rule about handlers returns in stricter form:
 
 - A category 1 interrupt routine may call only the six OS services that lock and unlock interrupts
-  ([Tasks, ISRs and resources](../../../04_Operating-Systems/03_RTOS/11_RTAOS/01_learning/04_tasks_isrs_resources.md)). The configuration
-  has 80 interrupt routines, 25 of them in category 1.
+  ([Tasks, ISRs and resources](../../../04_Operating-Systems/03_RTOS/11_RTAOS/01_learning/04_tasks_isrs_resources.md)).
 - A processor fault does not end one program; it leads to a reset. Before that, `neo_TrapLog_Handler` saves registers and call
   stack, the most important data first
   ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).

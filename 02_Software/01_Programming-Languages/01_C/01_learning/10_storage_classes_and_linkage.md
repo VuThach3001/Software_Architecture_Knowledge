@@ -92,8 +92,8 @@ function interface costs too much. A global can be changed by every file, which 
 when interrupts or tasks share it.
 
 #### 2. In the Reference Package
-- Much of the application data has external linkage. The generated data headers have about 16,600
-  plain `extern` lines and 1,800 `extern const` lines; the definitions are all in one generated file
+- Much of the application data has external linkage. The generated data headers have
+  plain `extern` lines for variables and `extern const` lines for constants; the definitions are all in one generated file
   ([Calibration and measurement data code](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/06_calibration_and_measurement_data_code.md)).
 - Private state of a legacy component, such as `NeoEGRClgLP_Mon`, is `static` and stands in its `_priv.h` header
   ([Header suffix roles](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/08_header_suffix_roles.md)).

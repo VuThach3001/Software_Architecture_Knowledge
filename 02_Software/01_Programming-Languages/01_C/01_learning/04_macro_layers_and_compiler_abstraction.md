@@ -104,7 +104,7 @@ Two macro layers are stacked:
   `FUNC(rettype, memclass)` is just `rettype`; `LOCAL_INLINE` is a forced static inline, or plain
   `static` in the SIL build. The why and the class names are in
   [Compiler abstraction](../../../19_AUTOSAR/05_BSW-General/01_learning/03_compiler_abstraction.md).
-- **Generator runtime.** Model-generated code calls service macros from `NeoCdGen` (43 headers in
+- **Generator runtime.** Model-generated code calls service macros from `NeoCdGen` (folder
   `CodeGen`), for example arithmetic with and without limitation, so a new generator version and the
   macros must fit together. See
   [Model-generated application code](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/08_model_generated_application_code.md).

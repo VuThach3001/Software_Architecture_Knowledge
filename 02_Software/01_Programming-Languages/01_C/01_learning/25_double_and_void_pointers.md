@@ -92,7 +92,7 @@ of `const` pointers stays in flash. Each level of indirection costs one more loa
 
 #### 2. In the Reference Package
 - **Calibration through pointer tables.** The parameters of a feature form one structure, and a constant pointer leads to
-  it. The merged data file has 1,351 such pairs. The pointer only organises the access; when a tool calibrates in RAM, overlay hardware
+  it. The pointer only organises the access; when a tool calibrates in RAM, overlay hardware
   redirects the read
   ([Calibration and measurement data code](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/06_calibration_and_measurement_data_code.md)).
 - **Diagnostics about pointers.** Returning a pointer to a local variable is a compile error; a cast to a pointer with

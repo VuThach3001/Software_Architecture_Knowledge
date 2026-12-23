@@ -100,10 +100,10 @@ automatically. POSIX guarantees that the `void *` from `dlsym` can be converted 
 archives to protect their source code or to keep a tested binary unchanged.
 
 #### 2. In the Reference Package
-- The build makes three archives. The largest holds all 6,552 objects of the main C group and the reset vectors; the link took 4,135 of
-  them. The rest resolved no symbol.
-- The link input is one `GROUP( … )` of eleven archives, eight of them prebuilt, so their order does not matter.
-- The OS kernel comes as a static library. The build removes eight members before the link
+- The build makes three archives. The largest holds the objects of the main C group and the reset vectors. The link takes
+  only the members that resolve a needed symbol.
+- The link input is one `GROUP( … )` of archives, some of them prebuilt, so their order does not matter.
+- The OS kernel comes as a static library. The build removes a few members before the link
   ([Assemble, compile, archive](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/05_assemble_compile_archive.md)).
 
 The link inputs in these notes are objects and archives only; no shared library is among them.

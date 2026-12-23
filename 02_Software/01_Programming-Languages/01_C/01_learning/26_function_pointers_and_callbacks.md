@@ -103,9 +103,9 @@ Both forms occur:
   ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)), and `Det_ReportError`
   calls the configured error hooks
   ([Development and production errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)).
-- **Left empty.** The flash driver has two job notification pointers. For its only user they are empty
+- **Optional.** The flash driver has two job notification functions, job end and job error; a configuration can use them
   ([Flash driver](../../../19_AUTOSAR/09_Memory-Stack/01_learning/05_flash_driver.md)).
-- Prototypes of callbacks for lower modules are in `_Cbk.h` headers, 32 in total
+- Prototypes of callbacks for lower modules are in `_Cbk.h` headers
   ([Header suffix roles](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/08_header_suffix_roles.md)).
 
 #### 3. Worked Example

@@ -95,7 +95,7 @@ breakpoints, and a core has only a few of them. And a stopped core does not stop
 partner may time out.
 
 #### 2. In the Reference Package
-- The deliverable ELF is about 120 MB with debug information, and two Green Hills debugger files (`.dla`, `.dnm`) lie
+- The deliverable ELF contains the debug information, and two Green Hills debugger files (`.dla`, `.dnm`) lie
   next to it ([From sources to a flashable image](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)).
 - The compiler gets `-g -dwarf2` *together with* full optimisation, so debugging is done on the real, optimised code.
   Other flags make the source paths in the debug data relative ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).

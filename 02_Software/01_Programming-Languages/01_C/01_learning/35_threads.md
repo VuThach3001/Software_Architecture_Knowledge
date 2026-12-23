@@ -97,11 +97,11 @@ No threads, but *tasks* of the AUTOSAR OS. They are fixed in the configuration, 
 
 | | POSIX thread | Task there |
 |---|---|---|
-| Created | At run time, any number | 97 tasks, all known at build time |
+| Created | At run time, any number | In the configuration, all known at build time |
 | Life | Often a loop that blocks | Starts, runs to the end, is activated again; none ever waits for an event |
 | Stop until something happens | Condition variable, `read` | Not possible inside a task: the next activation does it |
 | Core | Any, the kernel moves it | Fixed |
-| Order | Mostly fair sharing | Highest priority runs, 0 to 22 |
+| Order | Mostly fair sharing | Highest priority runs |
 
 Sources and details:
 [Tasks, scheduling and preemption](../../../04_Operating-Systems/01_OS-Fundamentals/01_learning/01_tasks_scheduling_and_preemption.md) and

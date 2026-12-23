@@ -94,9 +94,9 @@ runs on a battery, or time from a network.
 #### 2. In the Reference Package
 - The time base is a hardware counter, not a calendar: `SystemTimer` has ticks of 1 ns, and the OS reads it through `Os_Cbk_Now_SystemTimer`
   ([Target port layer](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/06_target_port_layer.md)).
-- The schedule tables last 10,000,000 ticks, that is 10 ms
+- Schedule tables count these ticks: in an invented project, a table of 10,000,000 ticks lasts 10 ms
   ([OS configuration values](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md)).
-- An RTC is started with the I/O diagnosis block of core 0
+- An RTC is started with the I/O diagnosis block
   ([State manager init lists](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md)), and
   the trap log stores the system time of an exception
   ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).

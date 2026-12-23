@@ -96,14 +96,14 @@ The problem is the same, the tools differ:
 
 | POSIX | AUTOSAR OS | Use there |
 |---|---|---|
-| Mutex, same core | Resource with priority ceiling | 12 standard resources, one per OS-Application |
-| Mutex, between cores | Spinlock | No OS spinlock; the lock library `neo_BswSrv` does it |
+| Mutex, same core | Resource with priority ceiling | Standard resources, for tasks of one core |
+| Mutex, between cores | Spinlock | The lock library `neo_BswSrv` offers locks that work across cores |
 | Condition variable | Event of an extended task | None: no task waits, tasks are activated instead |
 | – | Lock interrupts of this core | The usual protection inside the RTE, for short sections |
 
 With the ceiling protocol a task never finds a resource taken, so two resources on one core cannot deadlock. Between cores the danger
-is back, and the order rule applies again. Of 74 integrator headers with exclusive areas, 38 use the common lock of the
-library. Details:
+is back, and the order rule applies again. The integrator header of a BSW module decides what its exclusive
+area does: take a lock of the library or suspend the interrupts of its own core. Details:
 [BSW distribution on multicore](../../../19_AUTOSAR/18_Timing-and-Multicore/01_learning/03_bsw_distribution_on_multicore.md),
 [Multicore and the IOC](../../../04_Operating-Systems/03_RTOS/11_RTAOS/01_learning/07_multicore_and_ioc.md).
 
