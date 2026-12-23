@@ -15,11 +15,11 @@ id = "ar-mcal-q-0009"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "The reference package configures 167 pin signals. 17 are digital outputs and 14 are digital inputs. What percentage of the signals is plain digital?"
-answer = 18.6
+prompt = "An invented board configures 80 pin signals. 8 are digital outputs and 4 are digital inputs. What percentage of the signals is plain digital?"
+answer = 15
 answer_unit = "%"
-abs_tolerance = 0.5
-explanation = "(17 + 14) / 167 = 31 / 167 = 18.6 %."
+abs_tolerance = 0.1
+explanation = "(8 + 4) / 80 = 12 / 80 = 15 %."
 
 [[item]]
 id = "ar-mcal-q-0010"
@@ -62,4 +62,4 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "Port_SetPinMode is called for a pin that is not configured as changeable. What happens in the reference package?"
-back = "The driver reports a development error. Only 8 of the 167 pin signals may change their mode."
+back = "The driver reports a development error. Only pins that are configured as changeable may change their mode."

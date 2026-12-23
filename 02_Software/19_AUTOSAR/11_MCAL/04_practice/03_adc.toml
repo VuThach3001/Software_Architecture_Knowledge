@@ -15,30 +15,30 @@ id = "ar-mcal-q-0016"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "One unit needs 1.53 µs per conversion and scans 32 signals every 1,000 µs. What percentage of the time does it convert?"
-answer = 4.9
+prompt = "Invented example: one unit needs 2 µs per conversion and scans 20 signals every 1,000 µs. What percentage of the time does it convert?"
+answer = 4
 answer_unit = "%"
 abs_tolerance = 0.1
-explanation = "32 x 1.53 = 48.96 µs. 48.96 / 1,000 = 4.9 %."
+explanation = "20 x 2 = 40 µs. 40 / 1,000 = 4 %."
 
 [[item]]
 id = "ar-mcal-q-0017"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why does the driver send no notification for group 2 (rail pressure) in the reference package?"
+prompt = "Why does the driver send no notification for the pressure group of the invented drive?"
 options = ["The group is never triggered", "No interrupt is installed for its unit", "The buffer of the group is too small", "The group belongs to another driver"]
 answer = 1
-explanation = "The interrupt table has only two ADC interrupts, for the background unit and for the unit of group 1. The value of group 2 is read from the result register."
+explanation = "Only the background unit and the unit of the supply voltage have an ADC interrupt. The pressure is read straight from the result register."
 
 [[item]]
 id = "ar-mcal-q-0018"
 status = "draft"
 part = 3
 type = "written"
-prompt = "Explain why the first background signal can be older than the last one when a task reads them. Use the scan numbers of the note."
-model_answer = "The unit converts one signal after the other. The first is ready at 1.53 µs, the last at 48.96 µs. All are copied together at 48.96 µs and stay in RAM until the next copy at 1,048.96 µs. Just before that copy the first value is 1,047.43 µs old and the last one 1,000 µs."
-rubric = ["Conversions run one after the other", "All values are copied at the same moment", "Oldest age about 1,047 µs for the first and 1,000 µs for the last"]
+prompt = "Explain why the first background signal can be older than the last one when a task reads them. Use the invented scan numbers of the note."
+model_answer = "The unit converts one signal after the other. The first is ready at 2 µs, the last at 24 µs. All are copied together at 24 µs and stay in RAM until the next copy at 2,024 µs. Just before that copy the first value is 2,022 µs old and the last one 2,000 µs."
+rubric = ["Conversions run one after the other", "All values are copied at the same moment", "Oldest age 2,022 µs for the first and 2,000 µs for the last"]
 
 [[item]]
 id = "ar-mcal-q-0019"
@@ -53,13 +53,13 @@ id = "ar-mcal-q-0020"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why do two PWM channels of the reference package have no actuator?"
-back = "They only start ADC conversions: one every 100 µs for rail pressure, one every 1,000 µs for the background group."
+prompt = "Why can a PWM channel exist without an actuator?"
+back = "It only starts ADC conversions at a fixed rate. Its signal goes to the trigger input of a converter and never leaves the chip."
 
 [[item]]
-id = "ar-mcal-q-0021"
+id = "ar-mcal-q-0052"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which driver samples combustion pressure in the reference package, and why not Adc?"
-back = "The vendor driver neo_AdcDs. It uses delta-sigma converters at about 31 kHz, a filter and DMA into a ring buffer."
+prompt = "When does a signal use the vendor driver neo_AdcDs and not Adc?"
+back = "When it needs many fast samples with exact time stamps. The driver uses delta-sigma converters, a filter in hardware and DMA into a ring buffer."

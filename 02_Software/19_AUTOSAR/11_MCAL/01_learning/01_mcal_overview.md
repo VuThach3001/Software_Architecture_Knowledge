@@ -11,10 +11,6 @@ sources:
     - { package: Mcal, path: "Mcal" }
     - { package: NeoConf, path: "NeoConf/Mcal" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-    - { package: configuration_output, path: "_neoout/Gpt_Report.txt" }
-    - { package: configuration_output, path: "_neoout/Icu_Report.txt" }
-    - { package: configuration_output, path: "_neoout/neo_AdcDs_Report.txt" }
-    - { package: configuration_output, path: "_neoout/neo_Msc_Report.txt" }
 status: draft
 ---
 
@@ -24,7 +20,7 @@ status: draft
 
 ### Cue Column
 - What does the MCAL hide, and from whom?
-- Which standard drivers does this build really use?
+- How do you see which drivers a build really uses?
 - When does a job go to a vendor extension driver?
 
 ### Notes Section
@@ -78,33 +74,39 @@ which channels exist. A driver in the source tree is therefore not proof that th
 
 #### 2. In the Reference Package
 
-The `Mcal` folder holds nine standard drivers. Eight of them are configured.
+The `Mcal` folder holds nine standard drivers. Each one has a generated part in `_neoout`: a configuration
+header, tables and mostly a text report. This part answers the question whether a project uses the driver.
 
-| Standard driver | Used? | Size of the configuration |
+The last column shows an **invented** project, a small electric drive. The later notes use it again.
+
+| Standard driver | What its configuration lists | In the invented drive |
 |---|---|---|
-| Adc | yes | 36 signals in 5 groups |
-| Dio | yes | 55 channels |
-| Icu | yes, barely | 2 channels |
-| Mcu | yes, thin | stores its configuration, reset services |
-| Port | yes | 167 signals on 159 pins |
-| Pwm | yes | 23 channels |
-| Spi | yes, heavily | 154 sequences |
-| Wdg | yes | one instance per core, see [note 06](06_watchdog_driver.md) |
-| Gpt | **no** | the generated files say it is not configured |
+| Adc | Signals and groups | 15 signals in 4 groups |
+| Dio | Channels with a name | A few inputs and outputs |
+| Icu | Measured inputs | 3 channels |
+| Mcu | Clock values | One clock tree |
+| Port | Function and electrical settings of each pin | One entry per pin signal |
+| Pwm | Output signals | 14 channels |
+| Spi | Channels, jobs and sequences | 2 units |
+| Wdg | Instances | One per core, see [note 06](06_watchdog_driver.md) |
+| Gpt | Timer channels | None. The operating system gives the time events. |
 
-Beside them are 19 vendor extension folders. Twelve have a configuration. Five are present but not
-configured, among them an I2C driver and a chip-to-chip link. One, `neo_Reg`, holds only
-register headers, and `neo_IoMcuSpi` holds only a parameter definition.
+The last row is normal. A driver can lie in the source tree without a configuration. Its C files then give empty
+objects. So do not trust the folder list. Look for the "is configured" switch in the generated header, then for
+the objects in the linker map.
 
-The table answers the main question of this topic: who does the job that no standard driver does?
+Beside the standard drivers are the vendor extension folders. Most of them hold a driver. One, `neo_Reg`, holds
+only register headers, and `neo_IoMcuSpi` holds only a parameter definition.
+
+They answer the main question of this topic: who does the job that no standard driver does?
 
 | Job | Driver |
 |---|---|
-| Run the large timer module: engine position, injection, relays | `neo_Gtm` |
+| Run the large timer module, which many drivers share | `neo_Gtm` |
 | Move data without the CPU | `neo_Dma` |
-| Sample combustion pressure at 31 kHz | `neo_AdcDs` |
+| Sample fast signals with a delta-sigma converter | `neo_AdcDs` |
 | Send commands to power-stage chips over a fast serial link | `neo_Msc` |
-| Route hardware errors to an interrupt, a reset or an error pin | `neo_Emm` |
+| Route hardware errors to a reaction | `neo_Emm` |
 | Set up memory protection | `neo_Mpu` |
 | Connect Adc, Dio, Icu and Pwm to the I/O services above | `neo_IoMcuAdc`, `neo_IoMcuDio`, `neo_IoMcuIcu`, `neo_IoMcuPwm` |
 
@@ -119,7 +121,6 @@ The start-up order differs from the standard's recommendation too:
 |---|---|---|
 | First driver after Det | Mcu, in the recommended list | `neo_Gtm_Init`; Mcu follows after Spi and Adc |
 | Why it works | Mcu normally sets the clocks | The boot control has already set them |
-| Gpt | In the list | Not in the list |
 
 The standard calls its order a recommendation, so this is allowed.
 
@@ -135,8 +136,8 @@ When may core 1 send its first SPI command to an external chip? Follow
 4. Core 0 initialises Dio, Pwm and Icu. Then it sets wait point 1.
 5. Core 1 has been waiting for point 1. Now it starts the drivers of the SPI chips.
 
-Core 0 has already prepared two other chips after `Port_Init`. They hang on the fast serial link, not
-on SPI.
+Chips on the fast serial link are a different case. They do not need SPI, so core 0 can prepare them as
+soon as `Port_Init` is done.
 
 Two MCAL drivers must be ready before the first SPI chip can answer: Spi and Port. Dma joins when
 the driver changes to queued transfers. Without the wait point, core 1 could run ahead and read

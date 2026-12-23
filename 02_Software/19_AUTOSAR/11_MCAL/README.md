@@ -42,7 +42,7 @@ The microcontroller abstraction layer: one driver per peripheral with a standard
 ## Map
 ```mermaid
 flowchart TB
-  A["01 · MCAL overview<br/>Which drivers does the build use?"] --> B["02 · Mcu, Port, Dio<br/>Clock and pins first"]
+  A["01 · MCAL overview<br/>Which drivers does a build use?"] --> B["02 · Mcu, Port, Dio<br/>Clock and pins first"]
   B --> C["03 · Adc<br/>From voltage to number"]
   B --> D["04 · Gpt, Icu, Pwm<br/>Time in, time out"]
   B --> E["05 · Spi<br/>Talk to chips on the board"]

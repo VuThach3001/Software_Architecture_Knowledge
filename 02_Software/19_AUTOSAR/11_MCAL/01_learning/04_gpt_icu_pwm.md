@@ -13,9 +13,7 @@ sources:
     - { package: Mcal, path: "Mcal/Icu/Icu_Irq.c" }
     - { package: Mcal, path: "Mcal/Gpt/Gpt.c" }
     - { package: Mcal, path: "Mcal/neo_IoMcuPwm/neo_IoMcuPwm.c" }
-    - { package: configuration_output, path: "_neoout/Gpt_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/Icu_Report.txt" }
-    - { package: configuration_output, path: "_neoout/Pwm_Report.txt" }
+    - { package: Mcal, path: "Mcal/neo_Gtm" }
 status: draft
 ---
 
@@ -74,60 +72,61 @@ physical time is the job of a layer above (7.2).
 
 #### 2. In the Reference Package
 
-The build uses the three drivers very differently.
+The timer module belongs to the vendor driver `neo_Gtm`. The standard drivers are guests on it. The numbers in this
+table are the **invented** electric drive of [note 01](01_mcal_overview.md):
 
-| Driver | State | Use |
-|---|---|---|
-| Gpt | Code present, not configured | None. `Gpt_Cfg.h` contains only a remark that says so. |
-| Pwm | 23 channels | 21 actuator or helper signals and 2 ADC triggers |
-| Icu | 2 channels | One interrupt pin, one gearbox speed signal |
+| User of the timer module | Channels (invented) |
+|---|---|
+| Pwm | 14 outputs |
+| Icu | 3 inputs |
+| Gpt | None. The operating system gives the periodic events. |
+| Vendor and complex drivers, for example motor control | 33 channels |
+| **Sum** | **50** |
 
-All timer hardware belongs to the vendor driver `neo_Gtm`. The standard drivers are guests on it.
-The timer module has more input channels than the project needs. The configuration uses 17 of them, and only
-2 go through `Icu`. The rest, such as engine position inputs, are handled by `neo_Gtm` and its users.
+The standard drivers use $17 / 50 = 34$ % of the channels. The rest works without Pwm, Icu or Gpt. So the
+configuration of the three standard drivers never shows the whole use of the timers. Look at the table of `neo_Gtm`.
 
-**Pwm.** Of the 23 channels, 20 can change their period and 3 cannot. No channel has a
-notification. A new duty takes effect at the end of the current period, so no pulse is cut in half.
+**Pwm.** A channel belongs to a class. The class decides whether the software may change the period or only the duty.
+A new duty takes effect at the end of the current period, so no pulse is cut in half.
 The layer above works in microseconds. The adapter `neo_IoMcuPwm` converts them to ticks, with a
 helper function of the driver, and calls `Pwm_SetPeriodAndDuty`. This is the split that the standard describes.
 
 The clock of a channel is a compromise. A fast clock gives fine steps, but a 16-bit counter then
-overflows early:
+overflows early. The clocks are invented:
 
-| Clock | Longest period with 16 bits |
-|---|---|
-| 20 ns | 1.31 ms |
-| 320 ns | 20.97 ms |
-| 5,120 ns | 335.5 ms |
+| Clock | Tick | Longest period with 16 bits |
+|---|---|---|
+| 100 MHz | 10 ns | 0.66 ms |
+| 10 MHz | 100 ns | 6.55 ms |
+| 2 MHz | 500 ns | 32.77 ms |
 
-**Icu.** The gearbox signal uses signal measurement, as expected. The other channel is a surprise.
-It is set to time-stamp mode, but nobody reads the time stamp. It is started with a dummy
-buffer of one entry. Only the notification matters: it tells the software that an external
-valve-driver chip has pulled its interrupt line. In the standard, edge detection is the natural mode
-for this job. Here the interrupt code of the driver serves time-stamp mode, so the channel uses that mode.
+**Icu.** A speed sensor uses signal measurement, as expected. An interrupt pin is a surprise.
+In the standard, edge detection is the natural mode for it. Here the interrupt code of the driver serves
+time-stamp mode. So a pin that should only raise a notification is set to time-stamp mode, with a dummy buffer.
+Nobody reads the time stamp. An example is an external power-stage chip that pulls its interrupt line to ask for
+attention.
 
 #### 3. Worked Example
 
-A half-bridge channel has a 320 ns clock. Set a period of 1,000 µs and a duty of 15 %.
+A motor channel of the invented drive has a 500 ns clock. Set a period of 1,000 µs and a duty of 15 %.
 
-1. **Period in ticks.** $1{,}000{,}000 / 320 = 3{,}125$ ticks. The conversion function also adds half
+1. **Period in ticks.** $1{,}000{,}000 / 500 = 2{,}000$ ticks. The conversion function also adds half
    a clock step before it divides, to round to the nearest tick. Here the division is exact.
 2. **Duty in API form.** $0.15 \times 32{,}768 = 4{,}915.2$, so the value is 4,915.
 3. **Pulse in ticks.** The driver multiplies, adds one half and shifts:
-   $(4{,}915 \times 3{,}125 + 16{,}384) \gg 15 = 469$ ticks.
-4. **Check.** $469 \times 0.32 = 150.08$ µs. The target was 150 µs.
+   $(4{,}915 \times 2{,}000 + 16{,}384) \gg 15 = 300$ ticks.
+4. **Check.** $300 \times 0.5 = 150$ µs. This is the target.
 
-Without the added half, the exact value 468.73 would become 468 ticks, or 149.76 µs. The example
-in the standard has no such rounding. The driver changes the pulse from 0.24 µs too short to
-0.08 µs too long.
+Without the added half, the exact value 299.99 would become 299 ticks, or 149.5 µs. The example
+in the standard has no such rounding. Here the small addition removes an error of a whole tick.
 
-The smallest possible change is one tick of 3,125, or 0.032 % of duty. On the 5,120 ns clock the
-same 1,000 µs period has only about 195 ticks. One tick is then about 0.5 %.
+The smallest possible change is one tick of 2,000, or 0.05 % of duty. With a slow clock of 5 µs (invented) the
+same 1,000 µs period has only 200 ticks. One tick is then 0.5 %.
 
 #### 4. Elsewhere
 
 Many small ECUs use Gpt for real work: a one-shot timer ends a pulse, or a predefined free-running
-timer (SWS_GPTDriver 7.2) measures short times. The reference package gets its timing
+timer (SWS_GPTDriver 7.2) measures short times. The invented drive gets its timing
 from the operating system and `neo_Gtm` instead. If a pin has no timer channel, Pwm cannot help:
 the standard excludes PWM made by software on a digital pin (SWS_PWMDriver 4.1).
 

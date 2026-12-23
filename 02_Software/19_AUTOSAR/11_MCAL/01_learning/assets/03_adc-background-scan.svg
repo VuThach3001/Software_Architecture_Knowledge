@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
-  <title id="title">One millisecond of the background ADC scan</title>
-  <desc id="description">Every 1,000 microseconds a timer channel starts the background group. One converter needs 48.96 microseconds for 32 inputs. An interrupt then copies all 32 results to RAM. Tasks read the values in RAM until the next copy replaces them. The four highlights repeat in order.</desc>
+  <title id="title">One cycle of the background ADC scan</title>
+  <desc id="description">Invented example. Every 2,000 microseconds a timer channel starts the background group. One converter needs 24 microseconds for 12 inputs. An interrupt then copies all 12 results to RAM. Tasks read the values in RAM until the next copy replaces them. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
@@ -24,8 +24,8 @@
     }
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
-  <text x="34" y="46" font-size="29" font-weight="750">One millisecond of the background scan</text>
-  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">32 SIGNALS, 1 UNIT</text>
+  <text x="34" y="46" font-size="29" font-weight="750">One cycle of the background scan</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED NUMBERS</text>
 
   <g transform="translate(32 84)">
     <rect class="step" width="216" height="262" rx="16"/>
@@ -51,9 +51,9 @@
       <path d="M108 95H126M119 88L126 95L119 102"/>
       <path d="M138 116V104H148V90H158V78H168V70H180"/>
     </g>
-    <text class="key" x="17" y="178">32 × 1.53 µs</text>
+    <text class="key" x="17" y="178">12 × 2 µs</text>
     <text class="body" x="17" y="211">One input after the</text>
-    <text class="body" x="17" y="234">other: 48.96 µs.</text>
+    <text class="body" x="17" y="234">other: 24 µs.</text>
   </g>
 
   <g transform="translate(512 84)">
@@ -69,7 +69,7 @@
       <path d="M142 84H172M142 96H172M142 108H172"/>
     </g>
     <text class="key" x="17" y="178">1 interrupt</text>
-    <text class="body" x="17" y="211">All 32 results go</text>
+    <text class="body" x="17" y="211">All 12 results go</text>
     <text class="body" x="17" y="234">to the RAM buffer.</text>
   </g>
 
@@ -98,5 +98,5 @@
   <circle class="dot second" cx="380" cy="384" r="9"/>
   <circle class="dot third" cx="620" cy="384" r="9"/>
   <circle class="dot fourth" cx="860" cy="384" r="9"/>
-  <text x="500" y="438" class="body" text-anchor="middle">The next trigger comes at 1,000 µs. Until the next copy, every reader gets the same 32 values.</text>
+  <text x="500" y="438" class="body" text-anchor="middle">The next trigger comes at 2,000 µs. Until the next copy, every reader gets the same 12 values.</text>
 </svg>

@@ -29,7 +29,7 @@ type = "mcq"
 prompt = "The OS is running. Which event tells the Spi handler of the reference package that a job has been received?"
 options = ["The interrupt of the receive DMA channel", "The interrupt of the SPI hardware unit", "A cyclic main function of the driver", "A timer channel of the timer module"]
 answer = 0
-explanation = "The interrupt table has no SPI entry. The DMA interrupt of the receive channel calls the handler. Only before the OS runs and at shutdown does the CPU poll."
+explanation = "The receive channel ends when the last word has arrived. Its DMA interrupt calls the handler. Only before the OS runs and at shutdown does the CPU poll."
 
 [[item]]
 id = "ar-mcal-q-0032"

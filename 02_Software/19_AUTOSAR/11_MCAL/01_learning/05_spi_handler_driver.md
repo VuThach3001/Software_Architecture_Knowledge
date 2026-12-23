@@ -75,22 +75,23 @@ buffer** belongs to the user, who must keep it stable until the end.
 
 #### 2. In the Reference Package
 
-Spi is the most heavily used standard driver here. It has level 2, external buffers only, and
-interruptible sequences are allowed.
+The driver supports level 2: a caller can wait or continue. The project decides about buffers, priorities and
+interruptible sequences. The numbers below are the **invented** electric drive of [note 01](01_mcal_overview.md):
 
-| Item | Count |
+| Item | Count (invented) |
 |---|---|
-| Sequences | 154 |
-| Jobs | 198 |
-| Channels | 198, exactly one per job |
-| Hardware units | 3 |
-| Real chips | 8: six half-bridge drivers, one valve driver, one pressure sensor |
+| Hardware units | 2 |
+| Chips | 3: a power-stage driver, a position sensor and a supply chip |
+| Sequences | 20 |
+| Jobs | 26 |
+| Channels | 26, exactly one per job |
 
-Most sequences are simple: 139 have one job. Only 15 have more, up to 11. Three sequences
-are not interruptible, all for the pressure sensor. Of the 198 jobs, 167 have priority 0 and 31
-have priority 1. Priorities 2 and 3 are not used.
+Most sequences are simple: 17 have one job, and three have three jobs: $17 + 3 \times 3 = 26$. This shape is common. One
+register access to a chip is one job, and a longer sequence reads several registers in a fixed order. Most jobs can
+share the lowest priority. Give a higher one only to a chip that must not wait. A sequence that may not be interrupted
+delays all others, so keep such sequences few and short.
 
-**No active client calls the standard transmit functions.** All 44 client calls found use a vendor
+**The clients do not call the standard transmit functions directly.** They use a vendor
 wrapper around `Spi_AsyncTransmit` and `Spi_SyncTransmit`. The reason is start-up:
 
 | Phase | What the wrapper does |
@@ -102,8 +103,8 @@ wrapper around `Spi_AsyncTransmit` and `Spi_SyncTransmit`. The reason is start-u
 A client calls one function in all phases. It does not need to know whether interrupts
 already work.
 
-**The SPI interrupt is not used.** The generated interrupt table has no entry for it. For queued
-transfers each unit has two DMA channels: one sends, one receives. When the receive channel is done,
+**The end of a job comes from DMA.** For queued
+transfers a unit has two DMA channels: one sends, one receives. When the receive channel is done,
 its DMA interrupt calls the SPI handler. So the end of a job is seen by `neo_Dma`, not by the SPI
 unit. A synchronous transfer is different: the CPU moves every word itself and polls the unit until
 the last word has arrived.
@@ -114,18 +115,18 @@ received data only when this result is good.
 
 #### 3. Worked Example
 
-The valve-driver chip pulls its interrupt line. The software must read the reason. Follow the chain.
+The power-stage driver of the invented drive pulls its interrupt line. The software must read the reason. Follow the chain.
 
 ```mermaid
 sequenceDiagram
-  participant K as Valve driver chip
+  participant K as Power-stage driver
   participant I as Icu
   participant V as Chip driver
   participant S as Spi
   participant D as neo_Dma
   K->>I: Falling edge on the interrupt line
   I->>V: Notification
-  V->>S: Start sequence with 4 jobs
+  V->>S: Start sequence with 3 jobs
   loop Each job
     S->>D: Send and receive words
     D-->>S: Interrupt, job received
@@ -134,14 +135,14 @@ sequenceDiagram
 ```
 *Icu, the chip driver, Spi and neo_Dma work together to ask one chip one question.*
 
-How long is the bus busy? The four jobs hold up to 2, 2, 6 and 4 words of 16 bits.
+How long is the bus busy? The three jobs hold 2, 4 and 8 words of 16 bits (invented).
 
-1. Words: $2 + 2 + 6 + 4 = 14$.
+1. Words: $2 + 4 + 8 = 14$.
 2. Bits: $14 \times 16 = 224$.
 3. Assume a bus speed of 2 Mbit/s. This value is invented. The data phase then takes $224 / 2 = 112$ µs, plus a
    short chip-select delay for each job.
 
-The 112 µs are calculated for the longest data, not measured. The point is the size: a waiting caller would
+The 112 µs are calculated, not measured. The point is the size: a waiting caller would
 lose more than a tenth of a millisecond. With the queue, the interrupt handler starts the transfer and is
 free again. The real speed of a chip is in the generated report. A chip without a speed of its own gets the
 default of its SPI unit.

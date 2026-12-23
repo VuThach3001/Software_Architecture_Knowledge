@@ -18,8 +18,6 @@ sources:
     - { package: NeoFrStack, path: "NeoFrStack/Fr/Fr.c" }
     - { package: Mcal, path: "Mcal/neo_Msc" }
     - { package: Mcal, path: "Mcal/neo_Dma" }
-    - { package: configuration_output, path: "_neoout/neo_Msc_Report.txt" }
-    - { package: configuration_output, path: "_neoout/neo_Dma_Report.txt" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
 status: draft
 ---
@@ -83,8 +81,8 @@ no driver for a peripheral, a complex driver or a vendor extension takes the job
 
 #### 2. In the Reference Package
 
-**The MCAL layer is larger than the `Mcal` folder.** Four more standard drivers are configured and
-are initialised by the state manager's driver list:
+**The MCAL layer is larger than the `Mcal` folder.** Four more standard drivers lie elsewhere. The driver list of the
+state manager initialises them together with the others:
 
 | Driver | Where the code is | Depth |
 |---|---|---|
@@ -109,15 +107,21 @@ because a project may place it in another package.
 
 **Two vendor drivers do work that has no standard module at all.**
 
-`neo_Dma` manages the data mover. The report lists 22 channels: six for SPI, seven for the
-combustion-pressure and delta-sigma values, five for injector measurement buffers, two for injector
-voltages and two for pump currents. Without a central owner, two drivers could take the same
-channel.
+`neo_Dma` manages the data mover. A user asks for a channel by name in its own configuration file, and the generator
+collects all requests. The **invented** electric drive of [note 01](01_mcal_overview.md) uses 10 channels:
+
+| User (invented) | Channels |
+|---|---|
+| Two SPI units, each with a send and a receive channel | 4 |
+| Buffers of a data logger | 4 |
+| Motor current from the ADC | 1 |
+| Display | 1 |
+
+Without a central owner, two of these drivers could take the same channel.
 
 `neo_Msc` drives the **microsecond channel**, a fast serial link to the power-stage chips. It
-sends switching bits and commands on the same line. The build uses 2 units with 3 chips,
-202 commands and 25 signals. Some PWM outputs do not leave through a pin of their own. They travel
-as bits on this link.
+sends switching bits and commands on the same line. A switching bit can be the output of a PWM channel. Such a signal
+needs no pin of its own. It travels as one bit on this link.
 
 #### 3. Worked Example
 

@@ -115,7 +115,7 @@ This split has two benefits:
 To read the driver, start at a thin function of one instance, note which data it passes on, and then follow the
 shared function in `Mcal/Wdg`.
 
-The ECU also has an external watchdog with its own functions. The
+An ECU can also have an external watchdog with its own functions. The
 [watchdog interface](../../13_Watchdog-Stack/README.md) topic shows the pattern.
 
 This note makes no statement about the supervision settings of a particular build.

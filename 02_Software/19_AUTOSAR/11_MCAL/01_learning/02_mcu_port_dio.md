@@ -87,25 +87,25 @@ divider of 6 gives 50 MHz for SPI. Every tick time and every baud rate in the la
 | `Mcu_InitClock`, `Mcu_DistributePllClock` | Yes | Not found |
 | `Mcu_SetMode`, `Mcu_InitRamSection` | Yes | Not found |
 
-**Port is the large one.** It configures 167 pin signals on 159 pins. Eight pins carry two signals,
-for example a timer output that is also read back. The table shows what the signals do.
+**Port has the largest table.** It has one entry for each pin signal. A pin can carry two signals, for example a
+timer output that is also read back. The table below is a separate **invented** example, a small board with 40 pin signals:
 
-| Pin function | Signals |
+| Pin function | Signals (invented) |
 |---|---|
-| Analogue inputs (two ADC kinds) | 46 |
-| Timer outputs and inputs | 38 |
-| Digital outputs and inputs | 31 |
-| SPI | 17 |
-| SENT sensor inputs | 14 |
-| Other special functions, mostly the serial link to the power stages | 14 |
-| CAN, LIN, FlexRay | 7 |
+| Analogue inputs | 12 |
+| Timer outputs and inputs | 12 |
+| Digital outputs and inputs | 8 |
+| SPI | 6 |
+| CAN | 2 |
+| **Sum** | **40** |
 
-Only 31 of 167 signals, about 19 %, are plain digital. Eight may change their mode at run
-time and one may change its direction. `Port_SetPinMode` on any other pin reports a development
-error. `Port_SetPinDirection` and `Port_RefreshPortDirection` were not found.
+Only 8 of the 40 signals, or 20 %, are plain digital. This is typical: most pins of an ECU belong to a peripheral.
+So Dio needs few channels, but Port must know every pin.
 
-**Dio is small and slightly different from the standard.** It has 55 channels on 52 pins, so a few
-pins have two names. It offers `Dio_ReadChannel`, `Dio_WriteChannel` and `Dio_ReadPort`.
+A pin keeps its function unless the configuration allows a change at run time. `Port_SetPinMode` on any other pin
+reports a development error. `Port_SetPinDirection` and `Port_RefreshPortDirection` were not found in the package.
+
+**Dio is small and slightly different from the standard.** It offers `Dio_ReadChannel`, `Dio_WriteChannel` and `Dio_ReadPort`.
 Port write and channel groups were not found. It does have a `Dio_Init`, which R19-11 does not
 define. The function stores a post-build configuration pointer. Every read and write checks that
 pointer first. On an error, a read returns low, as SWS_DIODriver 7.5.2 asks.

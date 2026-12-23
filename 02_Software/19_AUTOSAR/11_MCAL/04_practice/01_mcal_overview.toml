@@ -11,25 +11,25 @@ answer = 2
 explanation = "The fixed code may be delivered without being used. The generated configuration decides which channels exist."
 
 [[item]]
-id = "ar-mcal-q-0002"
+id = "ar-mcal-q-0050"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which standard driver of the Mcal folder is not configured in the reference package?"
-options = ["Gpt", "Icu", "Wdg", "Dio"]
+prompt = "The invented drive leaves Gpt without a configuration. What follows for the C files of this driver?"
+options = ["They are compiled and give empty objects", "They must be deleted from the source tree", "They get default channels from the generator", "They stop the build with an error message"]
 answer = 0
-explanation = "The generated Gpt files say that the driver is not configured. The other three have channels or instances."
+explanation = "The generated switch says that the driver is not configured. The preprocessor then removes the code, and the object stays empty."
 
 [[item]]
-id = "ar-mcal-q-0003"
+id = "ar-mcal-q-0051"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "The Mcal folder has 19 vendor extension folders. Five are not configured, one holds only register headers and one holds only a parameter definition. How many are configured?"
-answer = 12
-answer_unit = "folders"
+prompt = "Invented numbers: a project has 9 standard drivers and 16 vendor extension folders. Two standard drivers and 4 extensions are not configured, and 2 more extension folders hold no driver. How many drivers are configured?"
+answer = 17
+answer_unit = "drivers"
 abs_tolerance = 0
-explanation = "19 - 5 - 1 - 1 = 12."
+explanation = "Standard: 9 - 2 = 7. Extensions: 16 - 4 - 2 = 10. Together 17."
 
 [[item]]
 id = "ar-mcal-q-0004"

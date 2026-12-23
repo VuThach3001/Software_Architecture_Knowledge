@@ -13,8 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Adc_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neo_IoMcuAdc_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Isr_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/neo_AdcDs_Report.txt" }
-    - { package: configuration_output, path: "_neoout/Pwm_Report.txt" }
+    - { package: Mcal, path: "Mcal/neo_AdcDs" }
 status: draft
 ---
 
@@ -70,64 +69,63 @@ consistent (7.1.2). That is why the results go through a buffer.
 
 #### 2. In the Reference Package
 
-The configuration has 36 signals in 5 groups. All five use a hardware trigger. No group is
-started by software.
+The generated report `_neoout/Adc_Report.txt` lists each group with its signals and its trigger. What such a list tells
+you is shown here with the **invented** electric drive of [note 01](01_mcal_overview.md). It has 15 signals in 4 groups,
+and all groups use a hardware trigger:
 
-| Group | Signals | Trigger | How the value is read |
+| Group (invented) | Signals | Trigger | How the value is read |
 |---|---|---|---|
-| 0, background | 32 | PWM channel, every 1,000 µs | Interrupt copies all 32 to RAM |
-| 1 | 1 | Timer channel in step with its actuator | Interrupt copies it to RAM |
-| 2, rail pressure | 1 | PWM channel, every 100 µs | Straight from the result register |
-| 3 and 4 | 1 each | Timer channels in step with their actuators | DMA moves it to RAM. A DMA interrupt starts the processing. |
+| Background | 12 temperatures and voltages | Timer channel, every 2,000 µs | Interrupt copies all 12 to RAM |
+| Supply voltage | 1 | Timer channel, every 500 µs | Interrupt copies it to RAM |
+| Pressure | 1 | Timer channel, every 200 µs | Straight from the result register |
+| Motor current | 1 | Timer channel of the motor driver, once per PWM period | DMA moves it to RAM. A DMA interrupt starts the processing. |
 
-Two PWM channels exist only to start conversions. They have no actuator.
+A PWM channel can also be such a trigger. It then exists only to start conversions and has no actuator.
 
-![One millisecond of the background scan: a timer trigger, 32 conversions, a copy to RAM and a read by a task.](assets/03_adc-one-millisecond-scan.svg)
+![One cycle of the invented background scan: a timer trigger, 12 conversions, a copy to RAM and a read by a task.](assets/03_adc-background-scan.svg)
 
-*One cycle of group 0. Tasks read the values from RAM, never from the converter.*
+*One cycle of the background group. Tasks read the values from RAM, never from the converter.*
 
 The adapter `neo_IoMcuAdc` sits on top of `Adc`. At start-up it hands over the result buffers,
 enables the notifications and enables the triggers. Later it serves the I/O services above.
 
-**Know what is consistent.** The interrupt writes the 32 values one after the other. A single
+**Know what is consistent.** The interrupt writes the values of a group one after the other. A single
 16-bit value is always whole. Two signals that a task reads one after the other can come from two
 different scans. A calculation that needs both from the same moment should use one group and one copy.
 
-**Only two groups use an interrupt.** The generated interrupt table has two ADC interrupts: one for the
-background unit and one for the unit of group 1. The values of groups 2, 3 and 4 take another way, as the
-table shows. So the driver sends no notification for them. When you debug a group, look at the interrupt
-table first, and not only at the report.
+**Not every group needs an interrupt.** In the invented drive only two units have an ADC interrupt: the background
+unit and the unit of the supply voltage. Pressure and motor current take another way, as the table shows. So the
+driver sends no notification for them. When you debug a group, look at the generated interrupt table first, and not
+only at the report.
 
 | Topic | R19-11 | Reference package |
 |---|---|---|
-| Source of a value | The API does not read the result register directly (7.1.3.3) | `neo_IoMcuAdc` has a direct mode for one signal |
+| Source of a value | The API does not read the result register directly (7.1.3.3) | `neo_IoMcuAdc` offers a direct mode for single signals |
 | Group state and stream pointer | `Adc_GetGroupStatus`, `Adc_GetStreamLastPointer` | Both not found |
 | Reading a result | `Adc_ReadGroup` copies the group | The adapter reads single values from the result buffer |
-| Start by software | `Adc_StartGroupConversion` | Available, but no group is configured for it |
 
-One analogue job goes past `Adc` completely. Combustion pressure needs many samples
-with exact time stamps. The vendor driver `neo_AdcDs` uses a different converter kind, the
-delta-sigma ADC. It samples at about 31 kHz with a 10 kHz filter, and DMA fills a ring buffer of
-256 entries.
+Some analogue jobs go past `Adc` completely. A very fast signal needs many samples with exact time stamps. The vendor
+driver `neo_AdcDs` uses a different converter kind for this, the delta-sigma ADC. It samples fast, filters in hardware,
+and DMA fills a ring buffer in RAM.
 
 #### 3. Worked Example
 
-How old can a background value be? The unit needs 1,530 ns per conversion.
+How old can a background value of the invented drive be? Assume that the unit needs 2 µs per conversion.
 
 1. The trigger comes at $t = 0$.
-2. The first signal is ready at 1.53 µs, the last one at $32 \times 1.53 = 48.96$ µs.
-3. The interrupt then copies all 32 values. Ignore its own delay here.
-4. The next trigger comes at 1,000 µs, and the next copy at 1,048.96 µs.
+2. The first signal is ready at 2 µs, the last one at $12 \times 2 = 24$ µs.
+3. The interrupt then copies all 12 values. Ignore its own delay here.
+4. The next trigger comes at 2,000 µs, and the next copy at 2,024 µs.
 5. A task that reads just before that copy still gets the old value.
 
-The oldest possible age of the first signal is
-$1{,}048.96 - 1.53 = 1{,}047.43$ µs. For the last signal it is 1,000 µs.
+The oldest possible age of the first signal is $2{,}024 - 2 = 2{,}022$ µs. For the last signal it is
+$2{,}024 - 24 = 2{,}000$ µs.
 
-The scan keeps the converter busy for 48.96 of 1,000 µs, about 4.9 %. There is room for more
-signals, but each extra one makes the first value 1.53 µs older at the time of the copy.
+The scan keeps the converter busy for 24 of 2,000 µs, which is 1.2 %. There is room for more
+signals, but each extra one makes the first value 2 µs older at the time of the copy.
 
-Compare rail pressure. Its trigger comes every 100 µs and nobody has to copy it. The register is
-at most about 101 µs old: one period plus one conversion of 1.08 µs. The price is that a direct
+Compare the pressure. Its trigger comes every 200 µs and nobody has to copy it. With a conversion time of 1 µs
+(assumed), the register is at most 201 µs old: one period plus one conversion. The price is that a direct
 read has no buffer and no notification.
 
 #### 4. Elsewhere
