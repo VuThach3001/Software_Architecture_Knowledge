@@ -11,7 +11,7 @@ sources:
     - { package: NeoEpm, path: "NeoEpm/NeoEpmSeq_StateMn" }
     - { package: NeoESC, path: "NeoESC/NeoESC_TaskLink/neoesc_tasklink.c", symbols: [RE_NeoESC_Proc, RE_NeoESC_Schedule_Proc, CE_NeoESC_ActivateSyncPre] }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack.c" }
-    - { package: NeoConf, path: "NeoConf/ConfAr/NeoESC_Ladp" }
+    - { package: NeoConf, path: "NeoConf/NeoConfAr/NeoESC_Ladp" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched", symbols: [NeoTask_SyncPre, NeoTask_SyncS0, NeoTask_SyncS1] }
 status: draft
 ---
@@ -67,7 +67,7 @@ Two packages share the work:
 | `NeoESC`, task link | Which task must run for this type, and may it start now? |
 | `NeoESC`, sample-time stack | How much time has passed since the last run? |
 
-A small adapter in `NeoConf/ConfAr/NeoESC_Ladp` lies between them. `NeoEpm` calls a plain function of the adapter,
+A small adapter in `NeoConf/NeoConfAr/NeoESC_Ladp` lies between them. `NeoEpm` calls a plain function of the adapter,
 and the adapter calls `CE_NeoESC_ActivateSyncPre`. Neither call goes through an RTE port.
 
 ##### Planning the angles
