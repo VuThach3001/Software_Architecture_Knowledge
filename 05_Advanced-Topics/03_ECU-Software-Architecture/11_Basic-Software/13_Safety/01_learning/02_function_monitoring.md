@@ -101,8 +101,8 @@ uses the value.
 ##### An own library
 `NeoMo/NeoMoFSrv_Lib` gives level 2 its own basic functions: arithmetic that stops at
 limits instead of overflowing, curve and map interpolation, low-pass filters, delays,
-ramps and debouncing. `NeoMo/NeoMoFSrv_LibF` does the same for floating point, with
-checks for invalid numbers. The reason for an own library is independence: a fault in a
+ramps and debouncing. `NeoMo/NeoMoFSrv_LibF` is a smaller library for floating point:
+comparison, conversion from integers, limits, and checks for invalid numbers. The reason for an own library is independence: a fault in a
 level-1 library should not also be in level 2.
 
 ##### Own memory sections
