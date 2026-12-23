@@ -1,0 +1,64 @@
+note = "atlas-infrastructure-n-02-neobswlib"
+
+[[item]]
+id = "atlas-infrastructure-q-0007"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want to see what runs on a core before `EcuM_Init`. Where do you look?"
+options = ["In the jump table and entry functions of `neo_Main`", "In the generated tables of `neo_TrapLog`", "In the lock functions of `neo_BswSrv`", "In the inventories of `neo_MemLay`"]
+answer = 0
+explanation = "`neo_Main` holds the first C function of each core. Its project file with the entry functions and the jump table is in `NeoConf/NeoBswLib`."
+
+[[item]]
+id = "atlas-infrastructure-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A new function limits a value and interpolates in a curve. Which package offers such services?"
+options = ["`NeoBswLib`, module `neo_BswSrv`", "`NeoBswLib`, module `neo_MemLay`", "`NeoSrvLibs` in cluster 17", "`NeoCel` in cluster 12"]
+answer = 2
+explanation = "A function that calculates belongs to the libraries of cluster 17. `NeoBswLib` offers platform services: it locks, places, copies and restarts."
+
+[[item]]
+id = "atlas-infrastructure-q-0009"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A search for `neo_BswSrv` finds only some of the modules that depend on its locks. Explain why."
+model_answer = """
+Many modules do not call the library directly. They call `SchM_Enter` and `SchM_Exit`, the AUTOSAR
+interface for exclusive areas. In the reference package these functions are realised with the lock
+services of the library. A text search for the library name does not find such callers. You must also
+search for the exclusive areas.
+"""
+rubric = [
+  "Modules use `SchM_Enter` and `SchM_Exit`",
+  "The implementation behind them calls the library",
+  "A text search finds direct calls only",
+  "Search for the exclusive areas as well",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0010"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`NeoBswLib`: which module for which question? (section placement, restart reason, crash data, lock)"
+back = "Section placement: `neo_MemLay`. Restart reason: `neo_Reset`. Crash data: `neo_TrapLog`. Lock: `neo_BswSrv`."
+
+[[item]]
+id = "atlas-infrastructure-q-0011"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is `neo_BswLibAdapt` for?"
+back = "It maps older header and function names to the present modules. Old code still compiles, and new code should use the present names."
+
+[[item]]
+id = "atlas-infrastructure-q-0012"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where is the entry code of `neo_Main`, a module without a generator?"
+back = "In hand-written C in `NeoConf/NeoBswLib/neo_Main`: the entry functions of the cores and the jump table."

@@ -1,0 +1,64 @@
+note = "atlas-infrastructure-n-08-neosftyhw"
+
+[[item]]
+id = "atlas-infrastructure-q-0043"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which folder of the converter test reports the result to fault management?"
+options = ["`neof_NeoSftyHw_AdcTestCen`", "`neof_NeoSftyHw_AdcTestPartn`", "`neof_NeoSftyHw_InstLyr`", "`neof_NeoSftyHw_AdcTestDiag`"]
+answer = 3
+explanation = "`Cen` is the central part, `Partn` gives the result to one partition, and `Diag` reports to fault management."
+
+[[item]]
+id = "atlas-infrastructure-q-0044"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You add a cyclic safety process. Which configuration decides when it is called?"
+options = ["The configuration of the dispatcher in `NeoMo`", "The general process schedule of the OS package", "The init list of the EcuM in `NeoESM`", "The configuration of the context wrapper"]
+answer = 0
+explanation = "The generator `NeoMoExe_Co` writes a dispatcher that calls the safety processes in a fixed order. The EcuM list belongs to the start."
+
+[[item]]
+id = "atlas-infrastructure-q-0045"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Separate the tasks of `NeoSftyHw`, `NeoMo` and `NeoWdgS`."
+model_answer = """
+`NeoSftyHw` checks the controller itself: memories, converters, timers, settings and the shut-off paths.
+`NeoMo` checks the function, for example whether a torque is plausible. It can only be trusted on a
+controller that is in order. `NeoWdgS` holds the AUTOSAR watchdog modules, which supervise that software
+entities run as planned.
+"""
+rubric = [
+  "`NeoSftyHw` checks the controller",
+  "`NeoMo` checks the function",
+  "`NeoMo` relies on a controller that is in order",
+  "`NeoWdgS` holds the AUTOSAR watchdog modules",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0046"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Folder endings `Cen`, `Partn`, `Diag`, `CfgGenr`"
+back = "`Cen`: central part. `Partn`: part for one partition. `Diag`: reports to fault management. `CfgGenr`: generates tables from the configuration."
+
+[[item]]
+id = "atlas-infrastructure-q-0047"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the generator `MpuCntxtWrpr` produce, and why?"
+back = "A function around another function, so that the call runs with the rights of the right OS-Application. It uses `CallTrustedFunction` of the OS."
+
+[[item]]
+id = "atlas-infrastructure-q-0048"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the instance layer `InstLyr` create, and what does it read?"
+back = "It creates the data of each task and partition, for example queues. It reads the OS configuration and the process list of `NeoMo`."

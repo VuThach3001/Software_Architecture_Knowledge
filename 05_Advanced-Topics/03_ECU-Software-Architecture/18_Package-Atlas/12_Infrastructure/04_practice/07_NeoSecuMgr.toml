@@ -1,0 +1,64 @@
+note = "atlas-infrastructure-n-07-neosecumgr"
+
+[[item]]
+id = "atlas-infrastructure-q-0037"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You look for the AUTOSAR module `CryIf`. Which package do you open?"
+options = ["`NeoSecuMgr`", "`NeoSIA`", "`NeoSecServices`", "`NeoSftyHw`"]
+answer = 2
+explanation = "The crypto stack with AUTOSAR names is in `NeoSecServices`. `NeoSecuMgr` holds the HSM driver and the platform functions."
+
+[[item]]
+id = "atlas-infrastructure-q-0038"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want to understand the basic mechanism of a subject in `NeoSecuMgr`. Which folder do you open first?"
+options = ["The folder of the subject that ends in `Appl`", "The folder of the subject that ends in `Core`", "The collecting folder `__NeoSecuMgr`", "The start folder `NeoSecuMgr_Init`"]
+answer = 1
+explanation = "`Core` marks the basic function and `Appl` its use closer to the application. The collecting folder only holds the common header."
+
+[[item]]
+id = "atlas-infrastructure-q-0039"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain why a controller with an HSM needs driver software on the normal cores."
+model_answer = """
+The HSM is a small computer of its own, with its own program. Software on the normal cores cannot simply
+call its functions. The driver passes a request with the data to the HSM, signals it, learns about the
+end of the job and returns the result or the error. The caller sees a normal software interface, and the
+keys stay on the other side.
+"""
+rubric = [
+  "The HSM runs its own program",
+  "The driver passes the request",
+  "It returns result or error to the caller",
+  "Keys stay inside the HSM",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three packages about security: who does what?"
+back = "`NeoSecuMgr`: HSM driver and platform functions. `NeoSecServices`: AUTOSAR crypto stack, SecOC, KeyM, IdsM. `NeoSIA`: immobiliser and access protection for memory ranges."
+
+[[item]]
+id = "atlas-infrastructure-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Header endings in `NeoSecuMgr`: `_pub.h`, `_prot.h`, `_inf.h`, `_priv.h`"
+back = "`_pub.h`: for everybody. `_prot.h`: for related modules. `_inf.h`: what the module itself imports. `_priv.h`: only for the module itself."
+
+[[item]]
+id = "atlas-infrastructure-q-0042"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why is a search in the ARXML configuration not enough for `NeoSecuMgr`?"
+back = "A large part of its configuration is C code: `…_cfg.h` and `…_cfg.c` in `NeoConf/NeoSecuMgr`."
