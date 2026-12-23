@@ -132,7 +132,7 @@ atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Wor
 name = "NeoESC"
 cluster = 1
 title = "Engine Synchronous Control"
-purpose = "Runs functions synchronously to crank angle: angle-based tasks and events derived from engine position (to verify)."
+purpose = "Starts the engine-synchronous tasks for the events of the engine position package and gives the application tasks their sample time."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/01_NeoESC.md"
 files = { arxml = 13, c = 2, h = 4, java = 1, other = 9 }
 modules = 3
@@ -140,8 +140,8 @@ modules = 3
 [[package]]
 name = "NeoHESrv"
 cluster = 1
-title = "Hybrid and Engine Services"
-purpose = "Services shared by engine functions, such as common states and helpers (to verify)."
+title = "Bank and Multi-ECU Helpers"
+purpose = "Helpers for engines with several cylinder banks or two control units: functions that combine bank or cylinder values, and macros that build bank-specific names."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/02_NeoHESrv.md"
 files = { c = 2, h = 7, other = 1, xml = 8 }
 modules = 4
@@ -149,8 +149,8 @@ modules = 4
 [[package]]
 name = "NeoMo"
 cluster = 1
-title = "Monitoring"
-purpose = "Function and controller monitoring of the three-level safety concept: checks torque and other safety-relevant paths independently."
+title = "Function Monitoring"
+purpose = "Function monitoring, level 2 of the three-level safety concept: checks torque and other safety-relevant paths with its own calculation."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/03_NeoMo.md"
 files = { arxml = 22, neobam = 2, c = 205, h = 53, java = 27, other = 11, tpl = 8, xml = 129 }
 modules = 65
@@ -158,8 +158,8 @@ modules = 65
 [[package]]
 name = "NeoSIA"
 cluster = 1
-title = "Immobiliser and Access"
-purpose = "Immobiliser handshake and access control to engine start."
+title = "Immobiliser and Access Protection"
+purpose = "Immobiliser part of the engine control unit, and access protection for memory ranges."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/04_NeoSIA.md"
 files = { arxml = 5, neobam = 1, c = 8, h = 16, other = 5, xml = 13 }
 modules = 7
@@ -168,7 +168,7 @@ modules = 7
 name = "NeoSysVar"
 cluster = 1
 title = "System Variability"
-purpose = "Software switches that select function variants of the application at build or calibration time."
+purpose = "Software switches: small values that functions read at run time, from the data set or from non-volatile memory, to select a variant."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/05_NeoSysVar.md"
 files = { neobam = 1, c = 3, h = 8, other = 6, xml = 4 }
 modules = 3
