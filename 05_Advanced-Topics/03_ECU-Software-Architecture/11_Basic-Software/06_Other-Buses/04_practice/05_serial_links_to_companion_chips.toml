@@ -11,14 +11,14 @@ answer = 2
 explanation = "In normal operation the function only puts the command into a queue. The result is read later with neo_Msc_GetCmdResult."
 
 [[item]]
-id = "ecu-bsw-other-buses-q-0033"
+id = "ecu-bsw-other-buses-q-0041"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What is the state of the chip-to-chip driver neo_C2c in this build?"
-options = ["Its source is there, but it is not configured.", "It is configured and used only at shutdown.", "It replaces SPI for all of the power stages.", "It is linked, but no task calls its functions."]
+prompt = "You find the source folder of the chip-to-chip driver neo_C2c. What proves that a project uses the driver?"
+options = ["Its functions have an address in the linker map.", "Its C files are compiled without any message.", "Its types offer a fast speed and four queues.", "Its folder lies beside the folder of the SPI driver."]
 answer = 0
-explanation = "The generated report shows no configuration and the linker map has no symbol of the driver."
+explanation = "Folder, types and object files exist in every project. Only code that is configured and needed gets an address in the program."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0034"

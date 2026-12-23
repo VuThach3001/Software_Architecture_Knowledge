@@ -8,17 +8,17 @@ type = "mcq"
 prompt = "In the reference package, a diagnostic request was sent on LIN. What makes the slave-response table start?"
 options = ["LinTp reports a new mode and a BswM rule requests it.", "The slave asks for it with a wake-up signal on the bus.", "The diagnostic software requests it after a fixed wait.", "The request table names it as its following table."]
 answer = 2
-explanation = "A 5 ms process of the diagnostic software counts 20 calls and then asks LinSM. LinTp does call BswM, but BswM has no LinTp request channel."
+explanation = "A 5 ms process of the diagnostic software counts its calls and then asks LinSM. The way through LinTp and BswM is the one of the standard."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0002"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "A one-time table ends and no new table was requested. What does LinIf do in this package?"
+prompt = "A one-time table ends and no new table was requested. The normal table is set to continue. What does LinIf do?"
 options = ["It continues the normal table where it was interrupted.", "It starts the normal table again from its first entry.", "It repeats the one-time table until a request arrives.", "It changes to the empty table and the bus is silent."]
 answer = 0
-explanation = "LinIf remembered the continuous table and its position. The normal table is configured to continue at that position."
+explanation = "LinIf remembered the continuous table and its position. With the setting \"continue\", the table goes on at that position."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0003"
@@ -54,7 +54,7 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "How does LinIf learn that a LIN frame is finished in this package?"
-back = "It asks the driver for the status in its 10 ms main function. The OS interrupt list has no entry for LIN frames."
+back = "It asks the driver for the status in its 10 ms main function. It does not wait for an interrupt."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0007"

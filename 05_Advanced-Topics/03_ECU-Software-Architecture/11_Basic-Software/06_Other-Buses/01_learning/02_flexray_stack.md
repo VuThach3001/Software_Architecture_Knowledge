@@ -24,7 +24,7 @@ status: draft
 ## Topic: FlexRay stack
 
 ### Cue Column
-- What starts the job list in this build?
+- What starts the job list in the reference package?
 - Why is there a task between the interrupt and the job list?
 - What does each of the three tasks do around the job list?
 - How does the job list find its place again after a loss?
@@ -44,20 +44,19 @@ explains transmission modes, confirmations and update bits.
 
 #### 2. In the Reference Package
 
-##### Is it used?
+##### What the configuration contains
 
-Yes, and it is much larger than LIN. The counts come from the generated configuration.
+The job structure is the one of the package: three jobs in each of the 64 cycles. The frame and buffer numbers are
+**invented**:
 
 | Item | Count |
 |---|---|
-| Controllers, clusters, absolute timers | 1 each |
-| Frames known to the job list | 166: 48 sent, 118 received |
-| Message buffers in the driver | 89 |
 | Jobs | 192, which is 3 in each of the 64 cycles |
-| Upper layers with callbacks | 4: PduR, FrArTp, FrNm, Xcp |
-| Transport connections | 17 on 5 channels |
+| Frames known to the job list (invented) | 40: 10 sent, 30 received |
+| Message buffers in the driver (invented) | 25 |
+| Upper layers with callbacks | PduR, FrArTp, FrNm, Xcp |
 
-There are fewer buffers than frames. The driver option for buffer multiplexing is on, so one buffer can
+There are fewer buffers than frames. This works with buffer multiplexing, an option of the driver. One buffer can then
 serve several frames at different times.
 
 ##### From the timer to the task
@@ -104,11 +103,11 @@ list, at the right moment of the cycle.
 
 | Task | Before the job list | After the job list |
 |---|---|---|
-| Job 1 | Nothing for the bus | Main functions of SecOC, IpduM and Com for reception, two torque processes, transport |
+| Job 1 | Nothing for the bus | Main functions of SecOC, IpduM and Com for reception, a few application processes, transport |
 | Job 2 | Nothing | Transport |
 | Job 3 | Network management adapters, ComM, then Com, IpduM and SecOC for transmission | FrNm, ComM channel, transport, FrSM, FrIf main function |
 
-Received data goes from the buffer through Com to a torque process **in the
+Received data goes from the buffer through Com to an application process **in the
 same task run**. Job 3 shows the opposite direction. Com packs its signals just before the job
 list collects the frames.
 
@@ -122,8 +121,8 @@ list collects the frames.
 4. Confirm the frames sent in that job.
 5. Prepare the frames listed for the next job.
 
-A callback can also be attached to a job. Here 64 of the 192 jobs have one, the first job of each cycle.
-It calls the main function that sends Xcp data.
+A callback can also be attached to a job. It is a good place for work that must run once per cycle, for example
+the main function that sends Xcp data.
 
 ##### Finding the place again
 
@@ -154,7 +153,7 @@ jobs per cycle.
 - The timer is set to that job. The job list does not run until then.
 
 The list lost the rest of cycle 62 and all of cycle 63. On the bus the frames of the other nodes went on
-in that time. The software only had no access to them. If the gap is longer than 6 ms, the second starter
+in that time. The software only had no access to them. If the gap is longer than its time-out, the second starter
 of note 03 runs the tasks in between, without the job list.
 
 **A check for a trace.** Count the runs of `FrIf_JobListExec` per task in 64 cycles. A healthy bus gives

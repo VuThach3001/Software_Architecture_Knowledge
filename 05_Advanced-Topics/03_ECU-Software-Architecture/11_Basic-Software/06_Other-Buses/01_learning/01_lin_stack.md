@@ -25,7 +25,7 @@ status: draft
 ## Topic: LIN stack
 
 ### Cue Column
-- Is LIN really used in this build, and how big is it?
+- What does the LIN configuration contain, and what does a frame list not tell you?
 - Who may change the schedule table?
 - How does a diagnostic request get onto the bus?
 - What happens when a one-time table ends?
@@ -61,48 +61,46 @@ explains frames, polling and confirmations. Three points are needed here:
 
 #### 2. In the Reference Package
 
-##### Is it used?
+##### What the configuration contains
 
-Yes. The stack is configured, linked and scheduled. The counts below are entries of the generated
-configuration.
+The generated file `_neoout/LinIf_PBcfg.c` holds channels, frames and tables. The numbers in this table are
+**invented**:
 
-| Item | Count |
+| Item | Count (invented) |
 |---|---|
 | Channels, transceivers | 1 and 1, the ECU is master |
-| Application frames | 5: two sent, three received |
-| Sporadic and event-triggered frames | 0 |
+| Application frames | 4: one sent, three received |
 | Schedule tables | 4: empty, normal, master request, slave response |
-| Transport connections | 7 to send, 7 to receive |
+| Entries in the normal table | 3 |
 
-Compare the frames with the tables. The normal table has three entries, but they use only two of the
-five frames. A frame that is configured but stands in no table never gets a header from the schedule.
-So a frame list alone does not tell you the bus traffic.
+Compare the frames with the tables. The normal table has three entries, each for another frame. So one of the
+four frames stands in no table. Such a frame never gets a header from the schedule.
+A frame list alone does not tell you the bus traffic.
 
 ##### Where it runs
 
 `NeoTask_C2_Q1_10ms` calls the main function of LinSM and directly after it the one of LinIf. The
-schedule therefore moves in steps of 10 ms on core 2. The interrupt list of the operating system has no
-entry for LIN frames. LinIf asks the driver for the frame status in its main function instead.
+schedule therefore moves in steps of 10 ms on core 2. LinIf does not wait for an interrupt. It asks the driver for the
+frame status in its main function.
 
 ##### Who changes the table
 
-The linker map shows three callers of `LinSM_ScheduleRequest`:
+Three places call `LinSM_ScheduleRequest`:
 
-1. **BswM.** When LinSM reports full communication, a rule runs an action list with four items. The
-   first requests the normal table. The next one opens the PDU groups of the bus. The last two inform
-   monitoring and diagnostics.
+1. **BswM.** When LinSM reports full communication, a rule runs an action list. It
+   requests the normal table, opens the PDU groups of the bus and informs other modules.
 2. **The diagnostic software, request side.** After it has handed a request to the transport layer, it
    asks for the master-request table.
 3. **The diagnostic software, response side.** Once the request has been sent, a 5 ms process on core 5
-   counts 20 calls. Then it asks for the slave-response table.
+   counts a fixed number of calls. Then it asks for the slave-response table.
 
 The standard describes another way:
 
 | Question | The standard says | This package does |
 |---|---|---|
 | Who asks for the diagnostic tables? | LinTp informs BswM through `BswM_LinTp_RequestMode`, and BswM can change the table | The diagnostic software calls LinSM itself |
-| Is the LinTp call there? | Yes, for request, response and return | Yes, it is enabled for the channel. BswM has zero LinTp request channels, so no rule reacts |
-| When does the response table start? | LinTp asks for it when the request is complete | After a fixed wait of about 100 ms |
+| Is the LinTp call there? | Yes, for request, response and return | It is an option of each channel. BswM reacts only if it has a request port and a rule for it |
+| When does the response table start? | LinTp asks for it when the request is complete | After a fixed wait |
 
 The fixed wait gives the slave time to prepare its answer, and it gives the normal table time to run in
 between. The price is a longer diagnostic answer time.
@@ -110,7 +108,7 @@ between. The price is a longer diagnostic answer time.
 ##### When the change takes effect
 
 `LinIf_ScheduleRequest` only stores the wanted table and sets a pending mark. A second request
-overwrites the first one. LinSM has a queue option for requests, and it is switched off here. The main
+overwrites the first one, unless the project uses the queue option of LinSM. The main
 function of LinIf then decides:
 
 | Table that is running | A stored request takes effect |
@@ -119,15 +117,15 @@ function of LinIf then decides:
 | Continuous table | When the running entry is over |
 | One-time table | After its last entry. A new table that begins with a master request, or the empty table, waits only for the running entry |
 
-The option to switch as soon as the frame itself is finished
-(`LinIfScheduleChangeNextTimeBase`) is off. The whole entry delay must pass first.
+The option `LinIfScheduleChangeNextTimeBase` allows a switch as soon as the frame itself is finished.
+Without it, the whole entry delay must pass first. The example below assumes this.
 
 If a one-time table ends and no request is stored, `LinIf_ScheduleTableProc.c` goes back to the
-continuous table. LinIf remembered this table and the position where it was interrupted. The normal
-table is configured to continue at that position, not from the top. LinIf then reports the change to
+continuous table. LinIf remembered this table and the position where it was interrupted. A
+setting of each table decides: continue at that position, or start again from the top. LinIf then reports the change to
 LinSM, although nobody requested it.
 
-LinSM watches each request with a timer of 100 main function calls, so one second.
+LinSM watches each request with a timer. It counts main function calls, so its unit is 10 ms.
 
 ##### Reading a problem
 
@@ -136,9 +134,9 @@ table running? Is a one-time table in the way? Only then look at the driver.
 
 #### 3. Worked Example
 
-Trace one diagnostic request. Request and response each fit in one frame. The entry times are invented.
-The 10 ms step, the 100 ms wait and the switching rules come from the package. The normal table has
-three entries of 20, 20 and 30 ms and starts at 0 ms. All tasks run on time.
+Trace one diagnostic request. Request and response each fit in one frame. The entry times and the wait of
+120 ms (24 calls of 5 ms) are **invented**. The 10 ms step and the switching rules come from the package. The normal
+table has three entries of 20, 20 and 30 ms, continues after an interruption, and starts at 0 ms. All tasks run on time.
 
 | Time | Event |
 |---|---|
@@ -149,17 +147,18 @@ three entries of 20, 20 and 30 ms and starts at 0 ms. All tasks run on time.
 | 90 ms | Entry 1 starts |
 | 110 ms | Entry 2 starts |
 | 130 ms | Entry 3 starts |
-| 150 ms | 20 calls of 5 ms are over. The slave-response table is requested |
-| 160 ms | Entry 3 is over. The response header goes out |
-| 170 ms | The status check finds the response and passes it up |
-| 180 ms | The normal table continues with entry 1 |
+| 160 ms | Entry 1 starts |
+| 170 ms | 24 calls of 5 ms are over. The slave-response table is requested |
+| 180 ms | Entry 1 is over. The response header goes out |
+| 190 ms | The status check finds the response and passes it up |
+| 200 ms | The normal table continues with entry 2 |
 
-The answer arrives $170 - 24 = 146$ ms after the request. The wait costs 100 ms of that. The wait for
+The answer arrives $190 - 24 = 166$ ms after the request. The wait costs 120 ms of that. The wait for
 entry ends costs $16 + 10 = 26$ ms. The two frames together cost only 20 ms.
 
 Now change one thing. If the normal table started again from the top each time, entry 3 would lose its
-turn at 60 ms. With frequent diagnostics it would be delayed again and again. This is what the
-"continue" setting avoids.
+turn at 60 ms. With frequent diagnostics it would be delayed again and again. The
+"continue" setting avoids this.
 
 #### 4. Elsewhere
 

@@ -64,8 +64,8 @@ id = "ecu-bsw-other-buses-q-0014"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How can 89 message buffers serve 166 frames?"
-back = "Buffer multiplexing is on. One buffer serves several frames at different times."
+prompt = "Invented numbers: how can 25 message buffers serve 40 frames?"
+back = "With buffer multiplexing. One buffer serves several frames at different times."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0015"

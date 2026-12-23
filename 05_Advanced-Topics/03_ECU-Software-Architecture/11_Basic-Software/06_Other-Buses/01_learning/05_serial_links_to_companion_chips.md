@@ -10,7 +10,6 @@ sources:
   code:
     - { package: configuration_output, path: "_neoout/neo_Msc_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_Msc_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/neo_C2c_Report.txt" }
     - { package: Mcal, path: "Mcal/neo_Msc/neo_Msc_Transmit.c" }
     - { package: Mcal, path: "Mcal/neo_Msc/neo_Msc_Hndlr.c" }
     - { package: Mcal, path: "Mcal/neo_Msc/neo_Msc_St_Msc.c" }
@@ -24,7 +23,7 @@ status: draft
 ## Topic: Serial links to companion chips
 
 ### Cue Column
-- Which links to other chips are really in the program?
+- How do you see which links to other chips are really in a program?
 - What is the difference between a signal and a command?
 - What happens between a request and its answer?
 - Which command goes first when several wait?
@@ -40,7 +39,7 @@ flowchart TB
   C2["Chip driver in NeoIoExtDev"] -->|"jobs and sequences"| S["SPI"]
   M --> X["Power-stage chips"]
   S --> Y["Other companion chips"]
-  Z["Chip-to-chip link<br/>neo_C2c"] -.->|"not configured"| N["Second controller"]
+  Z["Chip-to-chip link<br/>neo_C2c"] -.->|"option"| N["Second controller"]
   classDef mcal fill:#ffd6d6,color:#512321
   classDef cdd fill:#fff3b0,color:#443a10
   classDef off fill:#eeeeee,color:#555555
@@ -48,7 +47,7 @@ flowchart TB
   class C,C2 cdd
   class Z,N off
 ```
-*Two links are in use. The third exists only as source code in this build.*
+*Three links with different jobs. A project uses the ones that its board needs.*
 
 An ECU is more than one chip. Power stages, supplies and sensor interfaces are **companion chips** around the
 microcontroller. They need settings, they report faults, and some of them switch loads on command.
@@ -62,44 +61,50 @@ timing of the microsecond channel. This note follows a command through the packa
 
 #### 2. In the Reference Package
 
-##### What is really in the program?
+##### Which links does a program contain?
 
-| Link | Generated configuration | Linker map |
+| Link | Driver | Typical use |
 |---|---|---|
-| SPI (`Spi`) | Present | Linked |
-| Microsecond channel (`neo_Msc`) | 2 units, 3 chips | Linked, two interrupts on core 3 |
-| Chip-to-chip (`neo_C2c`) | The report says that there is none | No symbol of the driver |
+| SPI | `Spi`, a standard driver | Settings and measured values of many kinds of chips |
+| Microsecond channel | `neo_Msc`, a vendor driver | Power stages with many switched loads |
+| Chip-to-chip link | `neo_C2c`, a vendor driver | A second controller that needs direct access to memory |
 
-The source folder of `neo_C2c` is part of the package. Its types show what it could do: single reads and
+The types of `neo_C2c` show what it can do: single reads and
 writes, a write stream, a slow and a fast speed, and queues with four priorities. **A folder does not prove
-that a feature is used.** Check the generated file and the linker map first. The I²C driver of the MCAL is
-in the source tree too, and the linker map has no symbol of that driver either.
+that a feature is used.** Two other places give the answer:
+
+1. **The generated configuration.** The header has a switch "is configured", and the report lists units and chips. In a
+   project without this link the report has no entries.
+2. **The linker map.** If the driver is in use, its functions have an address there. An empty object leaves no symbol.
+
+The same check works for every other driver of the MCAL, for example the one for I²C.
 
 ##### Signals and commands
 
-The microsecond channel carries two kinds of traffic on the same wires.
+The microsecond channel carries two kinds of traffic on the same wires. The counts are **invented**. They belong to a small
+electric drive with two power-stage chips.
 
 | | Signals | Commands |
 |---|---|---|
 | Purpose | Switch a load on and off | Write settings, read faults |
-| Count in this build | 25 bits: 18 from timer outputs, 7 from port bits | 202 entries |
+| Count (invented) | 10 bits: 8 from timer outputs, 2 from port bits | 40 entries |
 | Who starts a transfer | The hardware, again and again | Software, one by one |
-| Answer from the chip | None | For 77 entries, on the return line |
+| Answer from the chip | None | For 12 entries, on the return line |
 
 The timer never needs a pin for a signal. Its output level becomes one bit of the data frame, and the
 chip at the other end switches the load.
 
-The 202 entries are divided between three chips: 99, 87 and 16. Each entry has a fixed value or start
-value, a target chip, a priority and a number of expected answer words. 77 entries expect an
-answer. Each of these has its own buffer, so two different commands never overwrite each other's answer.
+Each command entry has a fixed value or start
+value, a target chip, a priority and a number of expected answer words. An entry that expects an
+answer has its own buffer, so two different commands never overwrite each other's answer.
 
 ##### The way of one command
 
 ```mermaid
 sequenceDiagram
-  participant P as Chip driver on core 2
+  participant P as Chip driver in its task
   participant Q as Command queue
-  participant H as Handler on core 3
+  participant H as Handler in the interrupt
   participant X as Companion chip
   P->>Q: neo_Msc_Transmit
   Q-->>P: E_OK, only accepted
@@ -113,7 +118,7 @@ sequenceDiagram
 *Request and result are in different runs of the chip driver. E_OK does not mean that the chip has answered.*
 
 Each unit has a small state machine with four working states: idle, look into the queue, evaluate the answer,
-complete the command. It runs in the interrupt of the unit on core 3.
+complete the command. It runs in the interrupt of the unit, on one core.
 
 - If the handler is idle, a new request triggers the interrupt by software.
 - If it is busy, the request only joins the queue. The handler finds it later without a new trigger.
@@ -130,14 +135,14 @@ commands stays in one place.
 Each unit has four queues, one per priority. Inside a queue the order is first in, first out. The
 handler always takes the highest priority that has an entry. A command on the wire is never interrupted.
 
-| Priority | Commands in this build |
+| Priority | Commands (invented) |
 |---|---|
-| 0, lowest | 172 |
-| 1 | 29 |
+| 0, lowest | 34 |
+| 1 | 5 |
 | 2 | 0 |
 | 3, highest | 1 |
 
-Most commands share one level. The few higher ones pass them when several commands wait.
+This is a typical distribution. Most commands share one level. The few higher ones pass them when several commands wait.
 
 ##### The rhythm of the chip drivers
 

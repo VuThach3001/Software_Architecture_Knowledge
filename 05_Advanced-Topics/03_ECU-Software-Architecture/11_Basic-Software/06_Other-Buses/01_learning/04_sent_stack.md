@@ -25,7 +25,7 @@ status: draft
 ### Cue Column
 - How do falling edges become a number?
 - Which part does the hardware do, and which part the software?
-- On which cores does one value travel to the application?
+- Through which contexts does one value travel to the application?
 - Who notices that a sensor is silent?
 
 ### Notes Section
@@ -35,10 +35,10 @@ status: draft
 ```mermaid
 flowchart TB
   E["Falling edges"] --> H["SENT receiver<br/>measures, checks CRC"]
-  H --> D["neo_SentDrv<br/>interrupt, core 3"]
+  H --> D["neo_SentDrv<br/>interrupt"]
   D --> I["neo_SentIf<br/>stores and decodes"]
   I --> L["NeoDELib<br/>scales and filters"]
-  L --> T["10 ms task<br/>physical value, core 2"]
+  L --> T["Cyclic task<br/>physical value"]
   T --> A["Application<br/>several cores"]
   classDef mcal fill:#ffd6d6,color:#512321
   classDef cdd fill:#fff3b0,color:#443a10
@@ -68,26 +68,29 @@ guideline is complex sensor evaluation and actuator control with direct access t
 
 #### 2. In the Reference Package
 
-##### Is it used?
+##### What the configuration describes
 
-Yes. The counts below were made from the entries of the generated report `neo_SentDrv_report.txt`. The
-buffers were counted in the generated configuration.
+The generated report `neo_SentDrv_report.txt` has one entry per sensor. The next table shows what to look for. All
+numbers are **invented**:
 
-| Item | Count |
+| Item | In the invented ECU |
 |---|---|
-| Receiver modules | 2, with 6 and 7 sensors |
-| Sensors | 13, all received by hardware, all with six data nibbles |
-| Service by interrupt | 13. The option to use DMA is not used |
-| Sensors with a pause pulse | 11 |
-| Sensors with slow messages | 13, all in the enhanced format |
-| Sensors with a buffer for slow messages | 8 |
+| Receiver modules | 2, with 2 and 3 sensors |
+| Way of reception | Hardware for all 5. A software receiver on a timer input is the alternative |
+| Service of the receiver | Interrupt. DMA is an option of the driver |
+| Sensors with a pause pulse | 4 |
+| Sensors with slow messages | 5 |
+| Sensors with a buffer for slow messages | 2 |
 
-Several sensors put two values in one message, a first and a second **channel**.
+The last two rows differ on purpose. A sensor may send slow messages that nobody needs. Only a sensor with a buffer
+costs RAM and run time for them.
 
-##### Four interrupts on one core
+A sensor can put two values in one message, a first and a second **channel**.
 
-Each receiver module has a data interrupt and an error interrupt. All four run on core 3 with the same
-priority. At that point the hardware has already measured the ticks and checked the message. The data
+##### Two interrupts per module
+
+Each receiver module has a data interrupt and an error interrupt. The interrupt configuration of the project chooses
+their core and priority. At that point the hardware has already measured the ticks and checked the message. The data
 interrupt then works through these steps for each sensor of its module that has a new message:
 
 1. Read the data, the CRC nibble and the time stamp from the registers. Clear the flag.
@@ -108,22 +111,22 @@ status bits and counts the error.
 | A callback for the whole message | The callback gets a pointer to the message |
 | On request | The driver stores each message, and `neo_SentIf` has functions to read it later |
 
-A callback runs inside the interrupt. The first way is the most common one. Ten of the eleven channel
-callbacks belong to the device library `NeoDELib`. Each is a small generated reader, and all ten call the same
+A callback runs inside the interrupt. The first way is the most common one. Most channel
+callbacks belong to the device library `NeoDELib`. Each is a small generated reader, and all of them call the same
 functions. A sensor is a set of parameters around common code.
 
 ##### From the raw value to the application
 
-Follow one temperature sensor with a channel callback:
+Follow one temperature sensor with a channel callback. The user task of this example has a period of 10 ms:
 
-1. **Core 3, interrupt.** The generated reader fetches the 12-bit number. It checks the status, turns
+1. **Interrupt.** The generated reader fetches the 12-bit number. It checks the status, turns
    the number into the internal raw signal and puts it through a filter.
-2. **Core 2, start of `NeoTask_C2_Q1_10ms`.** A generated copy function brings the filtered value into
+2. **Start of the 10 ms task.** A generated copy function brings the filtered value into
    the task. The task works with this copy until it ends.
-3. **Core 2, same task.** A first process turns the raw signal into a temperature with a characteristic
+3. **Same task.** A first process turns the raw signal into a temperature with a characteristic
    curve. A second process checks the value and can replace it with a model or default value.
-4. **Core 2, end of the task.** Another copy function publishes the temperature.
-5. **Cores 0 and 1.** A 20 ms task and a 1 ms task copy it at their own start and use it.
+4. **End of the task.** Another copy function publishes the temperature.
+5. **Other tasks, also on other cores.** They copy it at their own start and use it.
 
 The receiver, the scaling and the user are in three different contexts. No one waits for anyone, but
 each step can add up to one period of the next task to the age of the value.
@@ -132,10 +135,10 @@ each step can add up to one period of the next task to the age of the value.
 
 Two more processes belong to `neo_SentIf`:
 
-- **1 ms, core 1.** It takes the last slow message of a sensor and puts it into the table of this sensor,
-  with one place for each message id. There are eight tables, for up to 64 ids each. Readers later ask
+- **The 1 ms process.** It takes the last slow message of a sensor and puts it into the table of this sensor,
+  with one place for each message id. Only sensors with a buffer have such a table. Readers later ask
   for one id.
-- **2 ms, core 2.** It looks at the frame counter of each sensor. A silent sensor cannot cause an
+- **The 2 ms process.** It looks at the frame counter of each sensor. A silent sensor cannot cause an
   interrupt, so only a clock can detect it. If the counter has not moved within the configured time,
   the process checks whether there are still edges and sets the matching status bits. It can also call
   an error callback.
@@ -174,7 +177,7 @@ Many smaller ECUs read the same sensors as an analogue voltage. That needs an AD
 value at any moment, but noise and ground shifts enter the result, and there is no CRC.
 
 On microcontrollers without a SENT receiver, a timer input measures the edges and software calculates
-the nibbles. The driver source here has such a variant too. This build configures zero sensors for it.
+the nibbles. The driver source here has such a variant too.
 
 **Related**
 - [05 · Serial links to companion chips](05_serial_links_to_companion_chips.md)
