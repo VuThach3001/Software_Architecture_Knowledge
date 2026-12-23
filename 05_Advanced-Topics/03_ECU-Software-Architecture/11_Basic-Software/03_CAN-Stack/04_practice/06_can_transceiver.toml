@@ -11,55 +11,55 @@ answer = 1
 explanation = "The main function sends the command later and reads the mode back. Only the indication proves the change."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0037"
-status = "draft"
-part = 3
-type = "numeric"
-prompt = "Start-up would need three activations of the 5 ms task. How many milliseconds lie between the first and the third?"
-answer = 10
-answer_unit = "ms"
-abs_tolerance = 0
-explanation = "Between three activations there are two periods: 2 × 5 ms = 10 ms."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0038"
-status = "draft"
-part = 2
-type = "written"
-prompt = "Explain why the transceiver channel has the type CDD in this ECU."
-model_answer = "The transceiver is part of a larger device that also supplies power. Another package owns the driver of that device. CanTrcv must not access it directly, so it calls that driver through a generated table of functions."
-rubric = ["The transceiver is part of a larger device", "Another package owns the device driver", "CanTrcv calls it through a function table"]
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0039"
-status = "draft"
-part = 2
-type = "mcq"
-prompt = "The mode that is read back differs from the request. What happens next?"
-options = ["CanTrcv repeats the command in a loop", "The ECU performs a reset at once", "No indication is sent, and CanSM asks again", "The controller goes to bus-off"]
-answer = 2
-explanation = "CanTrcv drops the request. CanSM misses the indication and repeats it after 5 ms."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0040"
-status = "draft"
-part = 2
-type = "card"
-prompt = "The configured initial mode is SLEEP, but the device cannot sleep. Why is there no problem?"
-back = "The init entry in the function table is empty. SLEEP is only a value in RAM, and nothing is sent to the hardware."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0041"
-status = "draft"
-part = 3
-type = "card"
-prompt = "Why does the start-up code call the ComM, CanSM and CanTrcv main functions three times?"
-back = "One round for NORMAL, one for STANDBY and one to reach no communication. This is finished before the tasks start."
-
-[[item]]
 id = "ecu-bsw-can-stack-q-0042"
 status = "draft"
 part = 1
 type = "card"
 prompt = "What does a transceiver do that the controller does not?"
 back = "It turns bits into voltages on the two bus wires, and it has modes that save power."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0077"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "CanSM and CanTrcv need four activations of an invented 20 ms task to reach a mode. How many milliseconds lie between the first and the fourth activation?"
+answer = 60
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Between four activations there are three periods: 3 × 20 ms = 60 ms."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0078"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain when a transceiver channel gets the type CDD, and why CanTrcv does not access such a device directly."
+model_answer = "The type CDD fits when the transceiver is one function inside a larger device, for example a system basis chip. Another driver owns that device. Two drivers that write to the same device would disturb each other, so CanTrcv calls the owner through a generated table of functions."
+rubric = ["The transceiver is part of a larger device", "Another driver owns the device, so there is one place for all accesses", "CanTrcv calls it through a function table"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0079"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which event proves that the transceiver has reached the requested mode?"
+options = ["The return value of the mode request", "The next call of the main function", "The mode indication after the read-back", "The first frame received by the controller"]
+answer = 2
+explanation = "CanTrcv reads the mode back and compares it. The indication follows only when both agree."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0080"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three transceiver modes does the standard know, and what must you check for a real device?"
+back = "NORMAL, STANDBY and SLEEP. Check in the data sheet that the device really has the configured modes, above all the initial mode."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0081"
+status = "draft"
+part = 3
+type = "card"
+prompt = "How many rounds of the ComM, CanSM and CanTrcv main functions lead from start-up to \"no communication\", and why?"
+back = "Three: one for NORMAL, one for STANDBY and one to reach the final state."

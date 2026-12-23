@@ -1,54 +1,6 @@
 note = "ecu-bsw-can-stack-n-05-can-network-management"
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0029"
-status = "draft"
-part = 3
-type = "numeric"
-prompt = "The NM timeout is 1,000 ms and the wait before bus sleep is 750 ms. The last NM frame is seen at 20.00 s. At what time in seconds does the bus sleep?"
-answer = 21.75
-answer_unit = "s"
-abs_tolerance = 0
-explanation = "20.00 + 1.00 + 0.75 = 21.75 s, plus small delays of the 10 ms call."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0030"
-status = "draft"
-part = 2
-type = "mcq"
-prompt = "An immediate cycle of 10 ms is configured, but the ECU never sends NM frames that fast. Why?"
-options = ["The number of immediate frames is 0", "The main function runs every 200 ms", "Bus load reduction stretches the cycle", "The transceiver blocks fast frames"]
-answer = 0
-explanation = "Both values are needed. With 0 immediate frames the fast phase never happens."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0031"
-status = "draft"
-part = 2
-type = "written"
-prompt = "The bus has reached full communication, but the ECU sends no normal frames. Which condition may be missing, and why is it useful?"
-model_answer = "The normal transmit group waits for the confirmation of the first own NM frame. On a dead bus there is no confirmation. So the ECU does not fill the bus with frames that nobody acknowledges."
-rubric = ["The first own NM frame must be confirmed", "Full communication alone does not start the group", "It avoids normal traffic on a dead bus"]
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0032"
-status = "draft"
-part = 2
-type = "mcq"
-prompt = "Which function does CanIf call first for a received NM frame in this package?"
-options = ["The receive indication of CanNm", "The receive indication of Nm", "The receive indication of PduR", "A user function in another package"]
-answer = 3
-explanation = "The user function drops the own id and counts per sender. Then it calls CanNm_RxIndication."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0033"
-status = "draft"
-part = 2
-type = "card"
-prompt = "When does CanNm restart its NM timeout after a frame arrives?"
-back = "At the next 10 ms main function call. The interrupt only stores the data and sets a flag."
-
-[[item]]
 id = "ecu-bsw-can-stack-q-0034"
 status = "draft"
 part = 1
@@ -63,3 +15,51 @@ part = 3
 type = "card"
 prompt = "A bus stays awake too long. What do you look for in the trace?"
 back = "The sender of the last NM frame. That node kept the bus awake."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0072"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented network has an NM timeout of 3,000 ms and a wait before bus sleep of 2,000 ms. The last NM frame is seen at 20.0 s. At what time in seconds does the bus sleep?"
+answer = 25
+answer_unit = "s"
+abs_tolerance = 0
+explanation = "20.0 + 3.0 + 2.0 = 25.0 s, plus small delays of the main function calls."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0073"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A cycle time for immediate NM frames is configured, and the number of immediate frames is 0. How does the node start?"
+options = ["With the normal message cycle from the beginning", "With one single fast frame and then a pause", "With fast frames until the first one is confirmed", "With no NM frames until another node sends one"]
+answer = 0
+explanation = "The fast phase needs both values. With 0 immediate frames it does not exist (SWS_CANNetworkManagement 7.7.1)."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0074"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The message cycle of an invented network is 400 ms. Somebody proposes an NM timeout of 800 ms. What is the problem, and what would be better?"
+model_answer = "The timeout is only two cycles. If one frame is lost, the next one arrives exactly at the limit, and small delays decide. A timeout of several cycles is better, for example 1,600 ms, which allows two lost frames. The price is that the network stays awake longer. All nodes must use the same value."
+rubric = ["One lost frame already brings the next one to the limit", "A timeout of several cycles is needed", "A longer timeout keeps the network awake longer"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0075"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the receive path of this package, a user function can stand between CanIf and CanNm. What is its purpose?"
+options = ["It copies the user data into the Com buffer", "It checks the length of the NM frame again", "It starts the timeout of the state machine", "It finds the sender in the block of NM ids"]
+answer = 3
+explanation = "One CanIf entry covers a whole block of ids. The user function sorts the frames by sender and then calls CanNm."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0076"
+status = "draft"
+part = 2
+type = "card"
+prompt = "When does CanNm restart its NM timeout after a frame arrives?"
+back = "At the next main function call. The interrupt only stores the data and sets a flag."

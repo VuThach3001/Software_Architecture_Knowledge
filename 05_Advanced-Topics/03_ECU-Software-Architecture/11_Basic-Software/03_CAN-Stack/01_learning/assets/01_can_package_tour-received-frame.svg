@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">One received CAN frame, from the wire to the signal</title>
-  <desc id="description">An example frame with invented id 0x321 and 8 bytes. Step 1: the controller filter matches and the frame enters FIFO 0, which has 64 places. Step 2: the interrupt on core 2 copies it. Step 3: CanIf, PduR and Com run in the same interrupt and store 8 bytes in the Com buffer. Step 4: the 5 millisecond task on core 5 unpacks the signals. The four highlights repeat in order.</desc>
+  <desc id="description">An invented example frame with id 0x321 and 8 bytes. Step 1: the controller filter matches and the frame enters a receive FIFO. Step 2: the interrupt copies it. Step 3: CanIf, PduR and Com run in the same interrupt and store 8 bytes in the Com buffer. Step 4: a 10 millisecond task unpacks the signals. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
@@ -26,15 +26,15 @@
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="29" font-weight="750">From the wire to the signal</text>
-  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED ID 0x321</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED EXAMPLE, ID 0x321</text>
 
   <path d="M32 85H238 M266 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
   <rect x="30" y="70" width="112" height="26" fill="#f3f7fa"/>
-  <rect x="264" y="70" width="206" height="26" fill="#f3f7fa"/>
-  <rect x="752" y="70" width="150" height="26" fill="#f3f7fa"/>
+  <rect x="264" y="70" width="112" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="58" height="26" fill="#f3f7fa"/>
   <text class="small" x="32" y="90">HARDWARE</text>
-  <text class="small" x="266" y="90">INTERRUPT, CORE 2</text>
-  <text class="small" x="754" y="90">TASK, CORE 5</text>
+  <text class="small" x="266" y="90">INTERRUPT</text>
+  <text class="small" x="754" y="90">TASK</text>
   <path d="M730 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
 
   <g transform="translate(32 112)">
@@ -48,9 +48,9 @@
       <path d="M108 95H122M115 88L122 95L115 102"/>
       <path d="M130 74H172V118H130Z M130 85H172 M130 96H172 M130 107H172" fill="#fff"/>
     </g>
-    <text class="key" x="17" y="177">FIFO 0</text>
+    <text class="key" x="17" y="177">FIFO</text>
     <text class="body" x="17" y="210">A filter matches.</text>
-    <text class="body" x="17" y="233">64 places to wait.</text>
+    <text class="body" x="17" y="233">The frame waits.</text>
   </g>
 
   <g transform="translate(266 112)">
@@ -95,7 +95,7 @@
       <path d="M92 95H108M101 88L108 95L101 102"/>
       <path d="M120 80H178 M120 96H162 M120 112H172" stroke="#00796b" stroke-width="6"/>
     </g>
-    <text class="key" x="17" y="177">every 5 ms</text>
+    <text class="key" x="17" y="177">every 10 ms</text>
     <text class="body" x="17" y="210">Com turns bytes</text>
     <text class="body" x="17" y="233">into signals.</text>
   </g>
@@ -109,5 +109,5 @@
   <circle class="dot second" cx="369" cy="398" r="9"/>
   <circle class="dot third" cx="603" cy="398" r="9"/>
   <circle class="dot fourth" cx="861" cy="398" r="9"/>
-  <text x="500" y="448" class="body" text-anchor="middle">The longest wait is usually before step 4: up to 5 ms until the task runs again.</text>
+  <text x="500" y="448" class="body" text-anchor="middle">The longest wait is usually before step 4: up to 10 ms until the task runs again.</text>
 </svg>

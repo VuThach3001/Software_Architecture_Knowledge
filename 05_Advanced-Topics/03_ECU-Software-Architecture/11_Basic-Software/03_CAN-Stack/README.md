@@ -57,9 +57,9 @@ Each note has seven practice items in `04_practice/` (same file name).
 | 07 | [Configuration generators](01_learning/07_configuration_generators.md) · [practice](04_practice/07_configuration_generators.toml) | `01_learning/07_configuration_generators.md` | draft |
 
 ## In the Reference Package
-- `NeoCanStack`: `neo_Can` (M_CAN controller driver, delivered only as a template), CanIf, CanSM, CanNm, CanTrcv.
+- `NeoCanStack`: `neo_Can` (M_CAN controller driver, delivered as a template), CanIf, CanSM, CanNm, CanTrcv.
 - Two generator technologies: Xpand templates (`*.xpt`) with workflows (`*.oaw`) for `neo_Can`, CanIf and CanSM. Java with FreeMarker templates (`*.ftl`) for CanNm and CanTrcv.
-- Built configuration: one CAN bus, one controller, one transceiver inside a larger device.
+- The numbers in the notes (PDUs, times, bit timing, RAM) belong to one small invented ECU with two CAN buses.
 - Package pages: [NeoCanStack](../../18_Package-Atlas/11_Communication-Stack/)
 
 ## Practice

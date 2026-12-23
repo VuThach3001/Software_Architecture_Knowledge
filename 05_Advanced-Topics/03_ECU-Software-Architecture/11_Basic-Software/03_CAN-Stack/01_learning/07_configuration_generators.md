@@ -31,7 +31,7 @@ status: draft
 - Which two generator technologies live in this one package?
 - What is the difference between a forwarder and a generator?
 - Who may add values to the CanIf configuration?
-- How does 0.05 s become the number 10 in C?
+- How does 0.2 s become the number 20 in C?
 
 ### Notes Section
 
@@ -80,8 +80,7 @@ The five manifests hold 23 actions:
 
 **Forwarders fill gaps.** One CanIf action does nothing but hand out numbers: ids for controllers,
 transceivers, receive PDUs and transmit PDUs. The driver's forwarder can work out prescaler and
-segments from a clock, a bit rate and a sample point. In this project the bit timing is given by hand,
-so that search is not needed.
+segments from a clock, a bit rate and a sample point. Note 02 does the same calculation by hand.
 
 **Neighbours write into this package's configuration.** Two forwarder actions outside this package
 create CanIf values. Both belong to the vehicle communication package: one brings in the network data, the
@@ -109,20 +108,27 @@ interface settings in readable form. Open it first when you need one value.
 
 #### 3. Worked Example
 
-**From 0.05 seconds to 10 ticks.** Follow the short bus-off wait of note 04.
+**From 0.2 seconds to 20 ticks.** Follow the short bus-off wait of the **invented** example ECU in
+[note 04](04_can_state_manager_and_bus_off.md).
 
 | Stage | Content |
 |---|---|
-| Network description | L1 time = 0.05 (seconds) |
-| Project-wide CAN values | CanSM period = 0.005 (seconds) |
-| Template `CanSM_…StaticCode_c.xpt` | (0.05 × 1000) / (0.005 × 1000) |
-| `_neoout/CanSM_PBcfg.c` | `10u` |
-| `CanSM_ControllerBusoff.c` | Compares the tick counter with 10 |
+| Network description | L1 time = 0.2 (seconds) |
+| Project-wide CAN values | CanSM period = 0.01 (seconds) |
+| Template `CanSM_…StaticCode_c.xpt` | (0.2 × 1000) / (0.01 × 1000) |
+| `_neoout/CanSM_PBcfg.c` | `20u` |
+| CanSM code | Compares the tick counter with 20 |
 
-The result is converted to a whole number. That hides a trap. Suppose somebody changes the period from
-5 ms to 10 ms. The time in seconds stays 0.05. The generator now writes 5 ticks, which is right. But
-suppose a time of 0.052 s with a 5 ms period: 52 / 5 = 10.4, and the fraction is lost. No rule in the
-CanSM rule file was found that demands a multiple of the period.
+The configuration speaks in seconds, the code in ticks. So a change of the task period needs no change of
+the times. Suppose somebody changes the period from 10 ms to 20 ms. The time in seconds stays 0.2. The
+generator now writes 10 ticks, which is right.
+
+**Rounding.** A tick count is a whole number. A time that is not a multiple of the period must be
+rounded: 0.205 s with a 10 ms period gives 20.5 ticks. Integer division makes 20 of it, which is 0.2 s. This
+holds for every generator that converts times. Two habits help:
+
+- Configure times as multiples of the period.
+- Compare the generated tick count with your own calculation after each change of a period.
 
 **How much of the build is CAN?** The 23 action logs report about 20 seconds of run time together. The
 first and the last action are more than 42 minutes apart. So the CAN generators themselves are cheap.

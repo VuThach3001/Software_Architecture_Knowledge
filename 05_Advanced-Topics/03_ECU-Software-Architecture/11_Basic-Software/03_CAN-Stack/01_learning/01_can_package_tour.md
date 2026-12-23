@@ -2,7 +2,7 @@
 id: ecu-bsw-can-stack-n-01-can-package-tour
 title: CAN package tour
 kind: concept
-packages: [NeoCanStack, configuration_output, generated_intermediates, NeoConf]
+packages: [NeoCanStack, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_CANInterface, section: "7.1, 7.22" }
@@ -15,10 +15,6 @@ sources:
     - { package: configuration_output, path: "_neoout/CanIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/PduR_dLoIf.c" }
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
-    - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Isr_Cfg.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C5_Q1_5ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
 status: draft
 ---
 
@@ -28,9 +24,9 @@ status: draft
 
 ### Cue Column
 - Which five modules share this package, and which one has no C file in it?
-- On which core does a received frame enter the software?
+- In which context does a received frame enter the software?
 - Where does interrupt work end and task work begin?
-- Which part of the stack runs every 5 ms, and which every 10 ms?
+- Why does CanTrcv run directly after CanSM?
 
 ### Notes Section
 
@@ -43,7 +39,7 @@ flowchart TB
   N["CanNm<br/>stay awake together"] --> I
   I --> D["neo_Can<br/>controller driver"]
   I --> T["CanTrcv<br/>transceiver mode"]
-  D --> B(["bus A"])
+  D --> B(["CAN bus"])
   T --> B
   classDef srv fill:#e6d9ff,color:#302448
   classDef ecu fill:#d9f2d9,color:#193c2c
@@ -56,12 +52,12 @@ flowchart TB
 
 The general notes explain what each layer does:
 [PDU and stack overview](../../../../../02_Software/19_AUTOSAR/08_Communication-Stack/01_learning/01_pdu_concept_and_stack_overview.md).
-This topic asks a different question: **what did this project really build?** The answer is one CAN
-bus, called bus A here, with one controller and one transceiver.
+This topic asks a different question: **where in the package do you find each part, and when does it
+run?**
 
 #### 2. In the Reference Package
 
-`NeoCanStack` holds 266 files in five folders. Only 71 of them are C files.
+`NeoCanStack` has five folders, one per module.
 
 | Folder | Job | Generator style |
 |---|---|---|
@@ -71,61 +67,71 @@ bus, called bus A here, with one controller and one transceiver.
 | `CanNm` | Network management | Java and FreeMarker |
 | `CanTrcv` | Transceiver modes | Java and FreeMarker |
 
-**The driver has no C file in the package.** Its whole source is a template of about 415 KB. The
-generator turns it into `_neoout/Can.c`, 6,522 lines. So reading only the package folder is not
+**The driver has no C file in the package.** Its whole source is one large template. The
+generator turns it into `_neoout/Can.c`. So reading only the package folder is not
 enough. The code that the compiler sees is in the output folder.
 
-The configured size is easy to remember:
+##### The example ECU
+The numbers in this topic belong to one small, **invented** ECU with two CAN buses. The topics
+[Mode management](../../01_Mode-Management/README.md) and
+[Transport and measurement protocols](../../05_Transport-and-Measurement-Protocols/README.md) use the same one.
 
-| Item | Count |
-|---|---|
-| Controllers, transceivers, networks | 1 each |
-| Hardware objects | 60 (25 transmit, 35 receive) |
-| Transmit PDUs in CanIf | 59 |
-| Receive PDUs in CanIf | 120 |
+| | Bus A | Bus B |
+|---|---|---|
+| Bit rate | 500 kbit/s | 250 kbit/s |
+| Transmit PDUs | 8: 5 signals, 1 NM, 2 diagnostics | 4: 3 signals, 1 diagnostics |
+| Receive PDUs | 12: 8 signals, 1 NM, 3 diagnostics | 6: 5 signals, 1 diagnostics |
+| Network management | CanNm | None |
 
-**Who runs it, and where?** The stack is spread over two cores.
+Tasks: 10 ms for the communication modules, 20 ms for CanNm. In sum, CanIf knows 12 transmit PDUs and
+18 receive PDUs. Every one of them gets its own handle.
 
-| Work | Runs in | Core | Timing |
-|---|---|---|---|
-| Receive and transmit confirmation | CAN interrupt, priority 18 | 2 | On event |
-| Bus-off polling, controller mode, ComM, CanSM, CanTrcv | `NeoTask_C5_Q1_5ms`, priority 9 | 5 | 5 ms |
-| Com receive and transmit for bus A | `NeoTask_C5_Q1_5ms` | 5 | 5 ms |
-| CanNm, then BswM | `NeoTask_C2_Q1_10ms`, priority 8 | 2 | 10 ms |
+##### Who runs it, and when?
 
-The order inside the 5 ms task is deliberate. The driver polls for bus-off first. ComM and CanSM follow,
+| Work | Usual context | Timing |
+|---|---|---|
+| Receive and transmit confirmation | CAN interrupt | On event |
+| Controller and bus-off polling, ComM, CanSM, CanTrcv | Communication task | Cyclic |
+| Com receive and transmit | Communication task | Cyclic |
+| CanNm | Its own cyclic call, often slower | Cyclic |
+
+The order inside the communication task is deliberate. The driver polls first. ComM and CanSM follow,
 then CanTrcv. A request from CanSM is therefore carried out by CanTrcv in the same activation. Com receive
-comes after that, and Com transmit is near the end.
+comes after that, and Com transmit is near the end, so it can send what the task has just calculated.
 
-CanIf could pass requests between cores through its own queues. That option is **switched off** here.
-Interrupt and task share the CanIf data and protect it with critical sections.
+Interrupt and task can run on different cores. They share the data of CanIf, so CanIf protects them with
+critical sections. Queues between the cores are the other possible solution. Look at the generated
+settings to see which one a project uses.
 
 #### 3. Worked Example
 
-Follow one received frame. The id 0x321 is invented. The payload is 8 bytes.
+Follow one received frame on bus A. The id 0x321 is invented. The payload is 8 bytes.
 
-![A received frame moves from the controller through the interrupt on core 2 into the Com buffer, and a 5 ms task on core 5 reads it](assets/01_can_package_tour-received-frame.svg)
+![A received frame moves from the controller through the interrupt into the Com buffer, and a 10 ms task reads it](assets/01_can_package_tour-received-frame.svg)
 *Everything up to the Com buffer happens inside the interrupt. The task only sees the copy.*
 
 | Step | Where | What happens |
 |---|---|---|
-| 1 | Controller | An acceptance filter matches. The frame goes to receive FIFO 0 |
-| 2 | Interrupt, core 2 | The handler clears the flag, reads the fill level and copies the frame |
+| 1 | Controller | An acceptance filter matches. The frame goes to a receive FIFO |
+| 2 | Interrupt | The handler clears the flag, reads the fill level and copies the frame |
 | 3 | Same interrupt | `CanIf_RxIndication` finds the PDU and checks the length |
 | 4 | Same interrupt | `PduR_CanIfRxIndication` looks up the target in a table |
 | 5 | Same interrupt | `Com_RxIndication` copies 8 bytes and sets a flag |
-| 6 | 5 ms task, core 5 | Com's receive main function unpacks the signals |
+| 6 | 10 ms task | Com's receive main function unpacks the signals |
 
-Steps 5 and 6 are split because all PDUs that Com receives from bus A are configured as **deferred**. For
-an immediate PDU, Com would unpack the signals inside the interrupt.
+Steps 5 and 6 are split when a PDU is configured as **deferred**. For an immediate PDU, Com would unpack
+the signals inside the interrupt.
 
-PduR has 107 rows for frames from CAN: 93 go to Com, 6 to its gateway and 8 to
-other modules. Every one of these calls starts in interrupt context.
+PduR decides in step 4 where the frame goes: to Com, to its gateway, or to another module. In every
+case the call starts in interrupt context, so the receiver should do little and return soon.
 
 **How old is the signal?** A frame with an 11-bit id and 8 bytes has 111 bits, counting the gap
 after it and no stuff bits. At 500 kbit/s that is 222 µs on the wire. The interrupt follows. The unpacking waits for the
-next 5 ms activation. The wait is between almost 0 and 5 ms, so the polling period is far larger than
+next 10 ms activation. The wait is between almost 0 and 10 ms, so the polling period is far larger than
 the frame time.
+
+On bus B the same frame needs 444 µs. The signal is still up to 10 ms old. A faster bus alone does not
+make the signals much younger.
 
 #### 4. Elsewhere
 

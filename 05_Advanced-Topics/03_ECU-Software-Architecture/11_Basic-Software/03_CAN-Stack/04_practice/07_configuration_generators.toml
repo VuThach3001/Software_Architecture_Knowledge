@@ -11,17 +11,6 @@ answer = 3
 explanation = "Forwarders add or change values. Validators only read them. Generators write the code."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0044"
-status = "draft"
-part = 3
-type = "numeric"
-prompt = "A recovery time of 0.2 s is configured. CanSM runs every 5 ms. Which number does the generator write into the C table?"
-answer = 40
-answer_unit = "ticks"
-abs_tolerance = 0
-explanation = "(0.2 × 1000) / (0.005 × 1000) = 200 / 5 = 40."
-
-[[item]]
 id = "ecu-bsw-can-stack-q-0045"
 status = "draft"
 part = 2
@@ -41,14 +30,6 @@ answer = 1
 explanation = "CanNm and CanTrcv use Java and FreeMarker. The driver, CanIf and CanSM use Xpand and Xtend."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0047"
-status = "draft"
-part = 3
-type = "card"
-prompt = "A time of 0.052 s is divided into 5 ms ticks. What is the danger?"
-back = "The result is 10.4, and the fraction is lost. No rule that demands a multiple of the period was found."
-
-[[item]]
 id = "ecu-bsw-can-stack-q-0048"
 status = "draft"
 part = 2
@@ -63,3 +44,22 @@ part = 1
 type = "card"
 prompt = "Why do validators run before generators?"
 back = "A bad configuration then stops the build before any code is written from it."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0082"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented waiting time of 0.6 s is configured. The main function runs every 20 ms. Which number does the generator write into the C table?"
+answer = 30
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "(0.6 × 1000) / (0.02 × 1000) = 600 / 20 = 30."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0083"
+status = "draft"
+part = 3
+type = "card"
+prompt = "A time of 0.205 s is converted into 10 ms ticks. What must you watch?"
+back = "The result is 20.5, but a tick count is a whole number. Use times that are multiples of the period, and check the generated value."

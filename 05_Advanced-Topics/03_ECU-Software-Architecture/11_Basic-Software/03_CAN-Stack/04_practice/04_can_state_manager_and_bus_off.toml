@@ -1,47 +1,6 @@
 note = "ecu-bsw-can-stack-n-04-can-state-manager-and-bus-off"
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0022"
-status = "draft"
-part = 2
-type = "mcq"
-prompt = "What does CanSM do first after a bus-off in this package?"
-options = ["It waits for L1 and then restarts the controller", "It switches the transceiver to standby mode", "It restarts the controller and keeps Tx offline", "It stores a confirmed fault in the Dem"]
-answer = 2
-explanation = "The controller is restarted in the same activation. Only transmission waits for L1 or L2."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0023"
-status = "draft"
-part = 3
-type = "numeric"
-prompt = "CanSM runs every 5 ms. The timer gets its first tick in the activation that detects the bus-off. L2 is 40 ticks. After how many milliseconds is the bus online again?"
-answer = 195
-answer_unit = "ms"
-abs_tolerance = 0
-explanation = "40 ticks span 39 periods: 39 × 5 ms = 195 ms."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0024"
-status = "draft"
-part = 2
-type = "written"
-prompt = "CanSM reports PRE_FAILED at every bus-off. How does the configuration of the event decide the effect, and which monitor leads to the stored fault?"
-model_answer = "The event is configured as debounced by the monitor itself. For such an event the Dem adapter takes only final results, so the intermediate PRE_FAILED does not change it. A separate monitor in the vehicle communication package counts bus-offs and confirms the error at 3. The fault manager adds a short debounce and then stores the fault."
-rubric = ["The event uses monitor-internal debouncing", "Only final results count for such an event", "A separate monitor counts bus-offs and confirms at 3"]
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0025"
-status = "draft"
-part = 3
-type = "numeric"
-prompt = "General CAN knowledge: a restarted controller must see 129 times 11 recessive bits. How long is that at 500 kbit/s in milliseconds?"
-answer = 2.838
-answer_unit = "ms"
-abs_tolerance = 0.05
-explanation = "129 × 11 = 1,419 bits. 1,419 / 500,000 s = 2.838 ms."
-
-[[item]]
 id = "ecu-bsw-can-stack-q-0026"
 status = "draft"
 part = 2
@@ -50,17 +9,58 @@ prompt = "What still works during the L1 or L2 wait?"
 back = "Reception. The PDU mode is Tx offline, so only transmission is blocked."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0027"
+id = "ecu-bsw-can-stack-q-0066"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What does CanSM do first after a bus-off, by the standard and in this package?"
+options = ["It waits for L1 and then restarts the controller", "It switches the transceiver to standby mode", "It restarts the controller and keeps Tx offline", "It stores a confirmed fault in the Dem"]
+answer = 2
+explanation = "The controller is restarted at once. Only transmission waits for L1 or L2."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0067"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented CanSM runs every 20 ms. Its timer gets the first tick in the activation that detects the bus-off. The wait is 30 ticks. After how many milliseconds is it over?"
+answer = 580
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "30 ticks span 29 periods: 29 × 20 ms = 580 ms."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0068"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain why bus-off recovery has a short and a long waiting time, and when CanSM changes from one to the other."
+model_answer = "A short disturbance should cost little time, so the first tries use the short wait L1. If the bus-off comes back each time, the fault is probably permanent. After a configured number of bus-offs without a successful recovery CanSM uses the long wait L2. Then the other nodes have more free bus time between the tries."
+rubric = ["Short wait for short disturbances", "Long wait when the fault stays, so other nodes can use the bus", "The change comes after a configured number of bus-offs without recovery"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0069"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "General CAN knowledge: a restarted controller must see 128 times 11 recessive bits. How long is that at 250 kbit/s in milliseconds?"
+answer = 5.632
+answer_unit = "ms"
+abs_tolerance = 0.05
+explanation = "128 × 11 = 1,408 bits. 1,408 / 250,000 s = 5.632 ms."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0070"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How does this package decide that the bus is healthy after a bus-off?"
-back = "No new bus-off happens for the TxEnsured time. A real transmit confirmation is not required, because that option is off."
+prompt = "Which two ways does the standard offer to decide that the bus is healthy after a bus-off?"
+back = "No new bus-off for the TxEnsured time, or a real transmit confirmation. A project chooses one of them."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0028"
+id = "ecu-bsw-can-stack-q-0071"
 status = "draft"
-part = 3
+part = 2
 type = "card"
-prompt = "Why is the first recovery wait 45 ms although L1 is 50 ms?"
-back = "The timer starts and gets its first tick in the same activation. Ten ticks span nine periods of 5 ms."
+prompt = "Why must TxEnsured be longer than the period of the fastest cyclic PDU?"
+back = "A bus-off can only happen while the ECU sends. With a shorter time the check could end before anything was sent."

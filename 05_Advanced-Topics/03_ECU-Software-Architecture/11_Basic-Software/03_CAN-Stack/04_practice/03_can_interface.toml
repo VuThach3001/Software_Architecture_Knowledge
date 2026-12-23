@@ -11,36 +11,6 @@ answer = 0
 explanation = "A PDU is stored only once. The second request overwrites the data."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0016"
-status = "draft"
-part = 2
-type = "numeric"
-prompt = "21 transmit objects are full. The 4 basic objects have buffers of 21, 7, 8 and 2 places. How many transmit PDUs does this serve, with one place per PDU on a basic object?"
-answer = 59
-answer_unit = "PDUs"
-abs_tolerance = 0
-explanation = "21 + (21 + 7 + 8 + 2) = 21 + 38 = 59."
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0017"
-status = "draft"
-part = 2
-type = "written"
-prompt = "The controller is started, but nothing is sent and no error is reported. Which CanIf state explains this, and who normally ends it?"
-model_answer = "The PDU mode is Tx offline. CanIf_Transmit then returns E_NOT_OK without a report. Reception still works. Starting the controller does not change the PDU mode. CanSM must set it to online."
-rubric = ["PDU mode is Tx offline", "E_NOT_OK is returned without a report", "CanSM must set the PDU mode to online"]
-
-[[item]]
-id = "ecu-bsw-can-stack-q-0018"
-status = "draft"
-part = 2
-type = "mcq"
-prompt = "An unknown extended id arrives. How does CanIf notice that it does not need the frame?"
-options = ["It compares the id with a single full object", "It walks through the sorted list to the end", "It does a binary search with 7 compares", "It asks PduR for a matching table row"]
-answer = 1
-explanation = "Unknown extended ids arrive at the basic object with the list. The code searches it from the start."
-
-[[item]]
 id = "ecu-bsw-can-stack-q-0019"
 status = "draft"
 part = 2
@@ -49,17 +19,47 @@ prompt = "Which waiting PDU does CanIf send first after a transmit confirmation?
 back = "The one with the lowest CAN id among the entries for this hardware object."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0020"
+id = "ecu-bsw-can-stack-q-0061"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "An invented bus has 6 full transmit objects and 2 basic ones. The basic objects have buffers of 5 and 3 places, one place per PDU. How many transmit PDUs does this serve?"
+answer = 14
+answer_unit = "PDUs"
+abs_tolerance = 0
+explanation = "Each full object carries one PDU: 6 + 5 + 3 = 14."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0062"
+status = "draft"
+part = 2
+type = "written"
+prompt = "After a start, an ECU receives frames but every transmit request returns `E_NOT_OK`. Which CanIf state explains this, and who normally ends it?"
+model_answer = "The PDU mode is Tx offline. Reception works, but CanIf_Transmit returns E_NOT_OK. Starting the controller does not change the PDU mode. CanSM must set it to online."
+rubric = ["PDU mode is Tx offline", "Reception works and transmission is blocked", "CanSM must set the PDU mode to online"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0063"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A basic receive object has a sorted list of 60 ids. How many compares does a binary search need at most?"
+options = ["1 compare", "6 compares", "30 compares", "60 compares"]
+answer = 1
+explanation = "Each compare halves the rest. 2 to the power of 6 is 64, so 6 compares are enough for 60 entries."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0064"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why is the minimum length 0 for the PDUs of CanTp?"
+prompt = "Why do the PDUs of CanTp need a small configured length?"
 back = "A transport frame may be short. A fixed minimum of 8 bytes would drop valid frames."
 
 [[item]]
-id = "ecu-bsw-can-stack-q-0021"
+id = "ecu-bsw-can-stack-q-0065"
 status = "draft"
 part = 2
 type = "card"
-prompt = "The controller stops while frames are waiting. Does the upper layer get a negative confirmation in this package?"
-back = "No such call was found, although the standard asks for it. The buffers are just cleared, so the upper layer needs its own timeout."
+prompt = "Why has a full transmit object no software buffer?"
+back = "It carries only one PDU, and the standard allows buffers only for basic objects. A waiting PDU would only wait for itself."

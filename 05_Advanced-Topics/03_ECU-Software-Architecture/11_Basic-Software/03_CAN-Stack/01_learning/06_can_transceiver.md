@@ -5,8 +5,9 @@ kind: concept
 packages: [NeoCanStack, configuration_output, NeoIoExtDev]
 sources:
   spec:
-    - { release: R19-11, document: SWS_CANTransceiverDriver, section: "7.1, 7.1.1, 8.3.1, 8.3.2, 8.4.1" }
+    - { release: R19-11, document: SWS_CANTransceiverDriver, section: "1, 7.1, 7.1.1, 8.3.1, 8.3.2, 8.4.1" }
     - { release: R19-11, document: SWS_CANInterface, section: "8.4.9" }
+    - { release: R19-11, document: SWS_CANStateManager, section: "7.1" }
   code:
     - { package: NeoCanStack, path: "NeoCanStack/CanTrcv/CanTrcv_OpMode.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanTrcv/CanTrcv_MainFunction.c" }
@@ -14,8 +15,6 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/CanSM/CanSM_InternalStateTransition.c" }
     - { package: configuration_output, path: "_neoout/CanTrcv_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/CanTrcv_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/CanTrcv_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/neonmappl_std_comm_lcfg.c" }
     - { package: NeoIoExtDev, path: "NeoIoExtDev" }
 status: draft
 ---
@@ -25,10 +24,10 @@ status: draft
 ## Topic: CAN transceiver
 
 ### Cue Column
-- Why does this ECU have no separate transceiver chip driver?
+- When does CanTrcv call another driver instead of the hardware?
 - What does a successful return of the mode request really promise?
-- Which configured mode can the hardware not reach?
-- Why does start-up call three main functions three times?
+- Why must the configured modes fit the device?
+- Why does start-up need three rounds of the main functions?
 
 ### Notes Section
 
@@ -40,7 +39,7 @@ flowchart LR
   I --> T["CanTrcv<br/>stores the request"]
   T -->|"main function"| W["Function table"]
   W --> X["Device driver<br/>other package"]
-  X -->|"serial command"| H["Device<br/>supply and CAN transceiver"]
+  X -->|"command"| H["Device with<br/>CAN transceiver"]
   H -.->|"mode read back"| T
   T -.->|"indication"| I
   classDef srv fill:#e6d9ff,color:#302448
@@ -50,7 +49,7 @@ flowchart LR
   class I,T,W ecu
   class X,H cdd
 ```
-*CanTrcv manages the request. Another package talks to the hardware.*
+*CanTrcv manages the request. When the transceiver is part of a larger device, another package talks to the hardware.*
 
 The controller thinks in bits. The **transceiver** turns bits into voltages on two wires. It has a
 normal mode and one or more modes that save power. The basics are in
@@ -58,50 +57,58 @@ normal mode and one or more modes that save power. The basics are in
 
 #### 2. In the Reference Package
 
-**There is no transceiver chip of its own.** The transceiver is one function inside a larger
-`<Device>` that also supplies power. A driver in `NeoIoExtDev` owns that device. CanTrcv must not
-write to it directly, so the channel has the type **CDD**, complex driver.
+##### Two kinds of hardware
+A transceiver can be a chip of its own, or it can be one function inside a larger device. The standard
+names system basis chips as an example of the second kind: power supply, a watchdog and the CAN transceiver
+share one housing and one interface.
 
-The package also holds code templates for two dedicated transceiver types. Both are switched off in
-this configuration, and so are the SPI and pin access paths.
+| | Separate transceiver | Part of a larger device |
+|---|---|---|
+| Who owns the hardware access? | CanTrcv, through pins or SPI | The driver of the device |
+| Channel type in this package | Pin or SPI access | **CDD**, complex driver |
+| What CanTrcv does | Writes to the chip | Calls the other driver |
 
-CanTrcv reaches the other driver through a generated table of functions:
+`NeoCanStack/CanTrcv` supports both. For the second kind it reaches the other driver through a
+generated **table of functions**: set mode, get mode, wake-up reason, init and so on. The table lets CanTrcv
+work with any device driver, and drivers for external devices are collected in the package
+`NeoIoExtDev`. A project fills only the entries that its device needs.
 
-| Table entry | Used here |
-|---|---|
-| Set mode, get mode | Yes |
-| Wake-up reason, check wake-up | Filled, but wake-up by CAN is configured off |
-| Set wake-up mode | Filled, but the device driver only reports "not supported" |
-| Init, main function, the rest | Empty |
+This split has a clear reason. Two drivers that write to the same device would disturb each other. With
+one owner, all accesses go through one place.
 
-**A mode change has two halves.**
+##### A mode change has two halves
 
 | Half | Where | What |
 |---|---|---|
 | Request | `CanTrcv_SetOpMode`, called by CanSM through CanIf | Stores the wish and returns |
-| Work | `CanTrcv_MainFunction`, 5 ms task | Sends the command, **reads the mode back**, compares |
+| Work | `CanTrcv_MainFunction`, cyclic | Sends the command, **reads the mode back**, compares |
 
-`CanIf_TrcvModeIndication` follows only when the mode that was read back equals the request. When it
-differs, CanTrcv drops the request without a report of its own. CanSM sees no indication and asks again after 5 ms.
-CanSM also has a limit of 100, but it counts only requests that are **refused** with `E_NOT_OK`. A
-missing indication does not count.
+`CanIf_TrcvModeIndication` follows only when the mode that was read back equals the request. So the
+indication is a proof, and the return value is not. If the transceiver is already in the requested mode, the
+indication comes at once, inside the request.
 
-If the transceiver is already in the requested mode, the indication comes at once, inside the request.
+CanSM waits for this indication before it goes on. The standard tells it to repeat a request that is not
+answered, and to report a runtime error after a configured number of repetitions
+(SWS_CANStateManager 7.1, `SWS_CanSM_00385`).
 
-**SLEEP exists only on paper.** The device driver knows NORMAL and STANDBY and refuses SLEEP. Yet the
-configured initial mode is SLEEP. The init entry of the table is empty, so nothing is sent to the
-hardware. SLEEP is just a value in RAM. It makes the first NORMAL request count as a real change.
+##### Modes and hardware
+The standard knows three modes: NORMAL, STANDBY and SLEEP (7.1). Not every device has all of them. When you
+configure a channel, compare the modes in the configuration with the data sheet of the device. This is
+especially important for the initial mode, because `CanTrcv_Init` may choose only SLEEP or STANDBY.
 
 | Topic | The standard | This package |
 |---|---|---|
-| Init | Moves to SLEEP or STANDBY (7.1) | Writes a RAM value, no command |
 | Indication | After the mode has been reached (7.1.1) | Same, proved by reading back |
 | Request for the current mode | Allowed, no error (7.1.1) | Same, indication at once |
+| Access to the hardware | Pins or SPI | Also through the driver of another package |
 
 #### 3. Worked Example
 
-**Start-up.** ComM, CanSM and CanTrcv should run in the 5 ms task. But the initialisation code calls
-their main functions itself, three times in a row. Why three?
+The example uses the **invented** ECU of [note 01](01_can_package_tour.md). ComM, CanSM and CanTrcv run in this
+order in a 10 ms task.
+
+**Start-up.** The initialisation code can call these main functions itself, several times in a row, before the
+tasks start. How many rounds are needed to reach "no communication"?
 
 | Round | CanSM | CanTrcv |
 |---|---|---|
@@ -110,21 +117,21 @@ their main functions itself, three times in a row. Why three?
 | 3 | Reaches "no communication" | Nothing to do |
 
 The standard path to "no communication" goes through NORMAL before STANDBY. Each switch needs one round,
-and the final state needs one more. Without the loop the same steps would take three activations of
-the 5 ms task. From the first to the third that is 2 × 5 = **10 ms**. The loop finishes them before the
-tasks start.
+and the final state needs one more. So **three** rounds are enough. Without the loop the same steps would
+take three activations of the 10 ms task. From the first to the third that is 2 × 10 = **20 ms**.
 
 **Going online.** ComM asks for full communication.
 
 | Activation | Steps |
 |---|---|
 | First | CanSM requests NORMAL. CanTrcv runs next in the same task, switches and indicates |
-| Second, 5 ms later | CanSM sees the indication, stops and starts the controller, sets the PDU mode to online |
+| Second, 10 ms later | CanSM sees the indication, starts the controller, sets the PDU mode to online |
 
-So the best case is 5 ms. If one read-back fails, add 5 ms for each new try.
+So the best case is 10 ms. If CanTrcv ran *before* CanSM in the task, the request would wait for the next
+activation, and the same change would need 20 ms.
 
-**Debugging hint.** The return value `E_OK` of a mode request says "stored", not "done". If CanSM hangs
-before full communication, look for the missing indication. Then check the serial link to the device.
+**Debugging hint.** The return value `E_OK` of a mode request says "stored", not "done". If CanSM does not
+reach full communication, look for the missing indication. Then check the link to the device.
 
 #### 4. Elsewhere
 

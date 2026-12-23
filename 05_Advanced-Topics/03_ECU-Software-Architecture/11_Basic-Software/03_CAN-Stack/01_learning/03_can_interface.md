@@ -5,7 +5,7 @@ kind: concept
 packages: [NeoCanStack, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_CANInterface, section: "7.7, 7.11.2, 7.18.2, 7.19.2, 7.20.2, 7.21" }
+    - { release: R19-11, document: SWS_CANInterface, section: "7.7, 7.11.2, 7.19.2, 7.20.1, 7.20.2, 7.21" }
   code:
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_RxIndication.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_Transmit.c" }
@@ -14,7 +14,6 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_Controller.c", symbols: [CanIf_SetControllerMode, CanIf_ControllerModeIndication] }
     - { package: configuration_output, path: "_neoout/CanIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/CanIf_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
 status: draft
 ---
 
@@ -26,7 +25,7 @@ status: draft
 - How does CanIf turn an id into a PDU, and when does it have to search?
 - Which PDUs can wait in software, and which cannot?
 - What happens to an old value when a new one arrives in the buffer?
-- Which requests fail silently?
+- Which two switches must be on before a frame can leave?
 
 ### Notes Section
 
@@ -37,9 +36,9 @@ flowchart TB
   A["CanIf_RxIndication<br/>hardware object, id, length"] --> M{"Controller started<br/>and PDU mode allows Rx?"}
   M -->|"no"| Z["Ignore"]
   M -->|"yes"| K{"Kind of object"}
-  K -->|"33 full"| G["Compare one id"]
-  K -->|"1 range"| R["Compare limits"]
-  K -->|"1 list"| S["Search up to 86 entries"]
+  K -->|"full"| G["Compare one id"]
+  K -->|"range"| R["Compare limits"]
+  K -->|"list"| S["Search the list"]
   G --> L{"Long enough?"}
   R --> L
   S --> L
@@ -48,7 +47,7 @@ flowchart TB
   classDef ecu fill:#d9f2d9,color:#193c2c
   class A,M,K,G,R,S,L,U,Z,E ecu
 ```
-*Most hardware objects need one compare. One object carries a list and needs a search.*
+*A full object needs one compare. An object with a list needs a search.*
 
 CanIf translates between hardware objects and PDUs. A **full** object carries one id. A **basic**
 object carries many. The general rules are in
@@ -56,64 +55,78 @@ object carries many. The general rules are in
 
 #### 2. In the Reference Package
 
-**Receive.** 120 receive PDUs share 35 receive objects.
+The tables of CanIf are generated into `_neoout/CanIf_PBcfg.c`. Each PDU has one entry with its id, its
+length, its upper layer and its hardware object. The numbers below belong to the **invented** example
+ECU of [note 01](01_can_package_tour.md).
 
-| Kind of object | Objects | Ids |
+##### Receive
+A receive object can carry one PDU, a range of ids or a list of PDUs (SWS_CANInterface 7.20.1).
+
+| Kind of object | Bus A | Bus B |
 |---|---|---|
-| Full | 33 | 1 each |
-| Basic with a range | 1 | One block of ids, used by network management |
-| Basic with a list | 1 | 86 list entries, one of them a dummy |
+| Full, one id | 11 | 0 |
+| Basic with a range | 1, for the block of NM ids | 0 |
+| Basic with a list | 0 | 1, with 6 ids |
+| **Receive PDUs** | **12** | **6** |
 
-The list is sorted, yet the code walks through it **from the start**. A binary search would need at
-most 7 compares for 86 entries. The linear search needs up to 86. An unknown extended id is the worst
-case, and the driver lets all extended ids through (note 02).
+Bus A needs no search. The object already tells which PDU has arrived, so one compare is enough. Bus B
+saves hardware objects, but CanIf must find the id in a list. How it searches is up to the
+implementation (7.20.2). Two common ways:
 
-**Where receive PDUs go:** 107 to PduR, 11 to CanTp and 1 to the network management callback. The
-remaining one is the dummy.
+- **Linear:** compare one entry after the other. A list of 6 needs up to 6 compares.
+- **Binary:** the list is sorted, and each compare halves the rest. A list of 6 needs up to 3.
 
-**Length check.** A frame shorter than the configured length is dropped, with a runtime error and a
-callback. 109 PDUs demand 8 bytes. The 11 CanTp PDUs demand 0, because a transport frame may be short.
+For short lists the difference is small. For a list of 100 ids it is 100 to 7. A hardware filter that
+fits the needed ids well is better than any search, because an unwanted frame then never reaches CanIf.
 
-**Transmit.** 59 PDUs share 25 transmit objects: 21 full and 4 basic.
+**Where receive PDUs go.** Signals go to PduR and from there to Com. Diagnostic frames go to CanTp. The NM
+range goes to the network management.
 
-| Object kind | Software buffer |
-|---|---|
-| 21 full | None |
-| 4 basic | 21, 7, 8 and 2 places, 38 together |
+**Length check.** A frame shorter than the configured length is dropped, with a runtime error (7.21). For
+a signal PDU the configured length is the number of bytes that are really used. A transport frame may be
+short, so the PDUs of CanTp need a small configured length.
 
-21 + 38 = 59, so every PDU on a basic object has its own place. When `Can_Write` returns `CAN_BUSY`, the
-PDU goes into the buffer. The next transmit confirmation on this object sends the entry with the
-**lowest id** first.
+##### Transmit
+Each transmit PDU belongs to a transmit object. The object is also full or basic.
+
+| Transmit objects of bus A (invented) | PDUs | Software buffer |
+|---|---|---|
+| 4 full | 1 each: NM, 2 diagnostics, 1 urgent signal PDU | None |
+| 1 basic | 4 signal PDUs | 4 places |
+
+4 + 4 = 8 PDUs on 5 objects. A buffer exists only for basic objects; the standard does not allow one for a
+full object (7.11.2.1). When `Can_Write` returns `CAN_BUSY`, the PDU goes into the buffer. The next
+transmit confirmation on this object sends the entry with the **lowest id** first.
 
 > [!NOTE]
 > A PDU can be in the buffer only once. A second request overwrites the data. The receiver gets the
-> latest value and never sees the older one. For cyclic signals that is right. For events it can
-> hide one.
+> latest value and never sees the older one. For cyclic signals that is right. An event needs another
+> solution, for example a counter inside the PDU.
 
-A busy **full** object has no buffer. `CanIf_Transmit` returns `E_NOT_OK` and the data is not sent.
-
-**Two switches must both be on.** The controller must be started and the PDU mode must be online.
+##### Two switches must both be on
+The controller must be started and the PDU mode must be online (7.19.2).
 
 | PDU mode | Receive | Transmit |
 |---|---|---|
-| Offline | Blocked | `E_NOT_OK`, and a runtime error is reported |
-| Tx offline | Works | `E_NOT_OK`, **nothing is reported** |
+| Offline | Blocked | `E_NOT_OK` |
+| Tx offline | Works | `E_NOT_OK` |
 | Online | Works | Works |
 
-Starting the controller does not switch the PDU mode. CanSM must do both steps.
+Starting the controller does not switch the PDU mode. CanSM must do both steps. This split has a purpose:
+an ECU can listen first and send later. Note 04 uses exactly this after a bus-off.
 
 | Topic | The standard | This package |
 |---|---|---|
 | Buffer order | Priority order per object (7.11.2.2) | Same, sorted at every insert |
 | Same PDU twice | Overwrite (7.11.2.1) | Same |
-| Controller stopped with frames outstanding | Negative confirmation, `E_NOT_OK`, to the upper layer (7.18.2) | Not found: buffers are cleared without a call |
+| Search in a list | Up to the implementation (7.20.2) | Part of CanIf, hidden from the upper layers |
 
-The last row means that an upper layer cannot count on a callback after a bus-off. It needs its own
-timeout.
+An upper layer should watch its own transmissions. A sender that needs a guarantee uses the transmit
+confirmation together with a timeout.
 
 #### 3. Worked Example
 
-Four PDUs share one basic object. All ids are invented. The hardware buffer is busy with 0x1A5.
+The four signal PDUs of the basic object share one hardware buffer. All ids are invented. The hardware buffer is busy with 0x1A5.
 
 | Time | Request | Buffer afterwards |
 |---|---|---|
