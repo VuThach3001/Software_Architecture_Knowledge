@@ -46,7 +46,7 @@ tell the build that it exists and when it runs. The general idea is in
 #### 2. In the Reference Package
 
 The recipe follows `NeoElDev/NeoBattU_DD`, the device driver for the battery voltage. It is a good pattern,
-because it has only eight files and three processes, in an init task, a 1 ms task and a 10 ms task. Six of the files are
+because it has only eight files and three processes: one for the init task and two for cyclic tasks. Six of the files are
 in the table below. The other two describe its fault checks ([note 06](06_add_a_fault_check.md)).
 
 ##### What you need first

@@ -25,10 +25,10 @@ id = "ecu-integration-recipes-q-0031"
 type = "numeric"
 status = "draft"
 part = 3
-prompt = "The Fee writes the data plus 4 bytes, rounded up to a multiple of 16, and a header of 16 bytes into each of two sections. How many bytes does one save of a 20-byte block need?"
-answer = 64
+prompt = "Invented device: the Fee writes the data plus a checksum of 2 bytes, rounded up to a multiple of 8, and a header of 8 bytes into each of two sections. How many bytes does one save of a 20-byte block need?"
+answer = 40
 answer_unit = "bytes"
-explanation = "20 + 4 = 24, rounded up to 32. 32 + 2 × 16 = 64 bytes."
+explanation = "20 + 2 = 22, rounded up to 24. 24 + 2 × 8 = 40 bytes."
 
 [[item]]
 id = "ecu-integration-recipes-q-0032"
@@ -60,5 +60,5 @@ id = "ecu-integration-recipes-q-0035"
 type = "card"
 status = "draft"
 part = 2
-prompt = "What are the 4 extra bytes in a block of the EEPROM adapter for?"
+prompt = "What are the extra bytes in a block of the EEPROM adapter for?"
 back = "They hold a hash of the block description, so the adapter can recognise data from an older software."

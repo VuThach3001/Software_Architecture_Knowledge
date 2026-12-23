@@ -107,7 +107,7 @@ the blocks of all owners. You do not add a Fee block. The NvM generator forwards
 | `Fee_Cfg_BlockDefines.h` | A and B | One Fee number per block |
 | `Fee_Report.txt` | A and B | Every stored block with its size |
 
-In way B the stored block is 4 bytes longer than your data. The adapter puts a hash of the block description there, so
+In way B the stored block is a few bytes longer than your data. The adapter puts a hash of the block description there, so
 it can recognise data that an older software has stored.
 
 ##### Verify from the end
@@ -146,15 +146,16 @@ typedef char FanDemo_ChkSize[(sizeof(FanDemo_NvData_t) == 8u) ? 1 : -1];
 
 The last line stops the compiler if the structure is no longer 8 bytes long.
 
-**Cost of one save.** The Fee of this package writes the data plus 4 bytes, rounded up to a multiple of 16. Then it writes
-a header of 16 bytes into each of its two sections:
+**Cost of one save.** The Fee of this package writes the data with a checksum, rounded up to whole flash pages. Then it writes
+a header into each of its two sections. The sizes here are invented: pages of 8 bytes, a checksum of 2 bytes and a header of
+one page. The [Memory Stack](../../11_Basic-Software/02_Memory-Stack/README.md) notes use the same device.
 
-1. Data: 8 + 4 = 12 bytes, rounded up to 16.
-2. Total: 16 + 2 × 16 = **48 bytes** for 8 bytes of data.
-3. One save per shutdown and 5 drives per day: 5 × 365 × 48 = 87,600 bytes per year, about 86 KiB.
+1. Data: 8 + 2 = 10 bytes, rounded up to 16.
+2. Total: 16 + 2 × 8 = **32 bytes** for 8 bytes of data.
+3. One save per shutdown and 5 drives per day: 5 × 365 × 32 = 58,400 bytes per year, about 57 KiB.
 
 If the developer saved the block every 6 minutes in place of once per drive, a drive of one hour would cost
-10 × 48 = 480 bytes. This is ten times more. The save at shutdown is the better choice here, and the loss after a sudden
+10 × 32 = 320 bytes. This is ten times more. The save at shutdown is the better choice here, and the loss after a sudden
 power cut is small: at most the operating time of one drive.
 
 **Update.** Version 2 needs the longest run time and uses `res` for it. The size stays 8 bytes. In old ECUs the field contains whatever version 1 wrote there. Version 1 wrote

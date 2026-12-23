@@ -86,7 +86,7 @@ structure. All parameters of the component are together in this structure.
 
 **Step 4 has two levels.** The number of points in the description comes from a system constant of the component or of
 the project. After this, one central list can change it for each curve (one number) and each map (two numbers), to save
-memory. The list has about 11,000 entries. The data stage applies them and writes an information for each axis.
+memory. The list can be long. The data stage applies it and writes an information for each axis.
 
 ##### What is generated
 
