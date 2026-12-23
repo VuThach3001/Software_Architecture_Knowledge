@@ -2,7 +2,7 @@
  * Purpose : calls the functions of access.s and compares with the same work in C.
  * Build   : arm-none-eabi-gcc @../01_reset_and_startup_assembly/build.opt main.c access.s -o access.elf
  * Run     : qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel access.elf
- * Checked : run in QEMU 11.2 (Cortex-M4 machine), not on a real chip.
+ * Checked : run in QEMU 11.2, machine mps2-an386 (Cortex-M4), not on a real chip.
  * Expected output:
  *   sum     = 0x0001116f
  *   pick    = 0xfffffffe

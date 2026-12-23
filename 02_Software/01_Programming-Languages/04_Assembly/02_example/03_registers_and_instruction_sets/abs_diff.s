@@ -1,6 +1,7 @@
 @ Purpose : one source text for both instruction sets of a Cortex-R52.
 @ Build   : arm-none-eabi-as -mcpu=cortex-r52 -mthumb abs_diff.s -o diff_t32.o     (T32)
 @           arm-none-eabi-as -mcpu=cortex-r52         abs_diff.s -o diff_a32.o     (A32, the default)
+@ Checked : both versions run in QEMU 11.2, machine mps3-an536 (Cortex-R52): (3, 10) and (10, 3) give 7.
 @ Look    : arm-none-eabi-objdump -d diff_t32.o ; arm-none-eabi-objdump -d diff_a32.o
 @           T32: 8 bytes, IT is an instruction. A32: 12 bytes, the condition is in the instruction itself.
 

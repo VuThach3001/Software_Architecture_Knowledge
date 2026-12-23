@@ -37,7 +37,7 @@ id = "assembly-q-0604"
 type = "written"
 status = "draft"
 part = 3
-prompt = "This function sometimes returns to a wrong address: `work: mov r4, r0` · `bl helper` · `adds r0, r0, r4` · `bx lr`. Find the two errors and correct the function."
+prompt = "This function does not return to its caller: `work: mov r4, r0` · `bl helper` · `adds r0, r0, r4` · `bx lr`. Find the two errors and correct the function."
 model_answer = """
 bl overwrites LR with the address behind the call. So bx lr jumps back into work itself and not to the caller. LR must
 be saved. And r4 belongs to the caller: it must be restored. Correct: push {r4, lr} at the beginning and pop {r4, pc}

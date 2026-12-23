@@ -4,7 +4,7 @@
  * Look    : arm-none-eabi-objdump -s -j .text --stop-address=0x10 startup.elf   (first vectors)
  *           arm-none-eabi-objdump -d --disassemble=Reset_Handler startup.elf
  * Run     : qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel startup.elf
- * Checked : run in QEMU 11.2 (Cortex-M4 machine), not on a real chip.
+ * Checked : run in QEMU 11.2, machine mps2-an386 (Cortex-M4), not on a real chip.
  * Expected output:
  *   copied  = 0x12345678
  *   cleared = 0x00000000

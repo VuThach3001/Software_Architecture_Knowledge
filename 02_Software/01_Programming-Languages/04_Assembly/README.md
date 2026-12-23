@@ -79,14 +79,15 @@ Self-written. The build command and the expected output are at the top of each m
 
 | # | Files | Shows | Checked |
 |---|-------|-------|---------|
-| 01 | [startup.s](02_example/01_reset_and_startup_assembly/startup.s) · [link.ld](02_example/01_reset_and_startup_assembly/link.ld) · [main.c](02_example/01_reset_and_startup_assembly/main.c) | Vector table, copy and zero loops, semihosting output; `build.opt` is used by all examples | run in QEMU |
-| 02 | [heater.c](02_example/02_reading_disassembly_and_map/heater.c) · [find_symbol.py](02_example/02_reading_disassembly_and_map/find_symbol.py) | From an address to function, line and instruction | run in QEMU; `find_symbol.py` run |
-| 03 | [flags.s](02_example/03_registers_and_instruction_sets/flags.s) · [abs_diff.s](02_example/03_registers_and_instruction_sets/abs_diff.s) · [main.c](02_example/03_registers_and_instruction_sets/main.c) | The flags of five calculations; one source as T32 and as A32 | run in QEMU; `abs_diff.s` built in both states |
-| 04 | [access.s](02_example/04_data_processing_and_memory_access/access.s) · [main.c](02_example/04_data_processing_and_memory_access/main.c) | Addressing modes, bit-field insert, three ways to a constant | run in QEMU |
-| 05 | [flow.s](02_example/05_branches_conditions_and_loops/flow.s) · [main.c](02_example/05_branches_conditions_and_loops/main.c) | `it` blocks, loops, `tbb` table | run in QEMU |
-| 06 | [calls.s](02_example/06_calls_stack_and_aapcs/calls.s) · [main.c](02_example/06_calls_stack_and_aapcs/main.c) | Arguments on the stack, 64-bit values, a call back into C | run in QEMU |
-| 07 | [inline.c](02_example/07_inline_assembly_and_intrinsics/inline.c) | Extended asm, intrinsic, built-ins, plain C | run in QEMU |
-| 08 | [service.s](02_example/08_exceptions_barriers_and_atomics/service.s) · [main.c](02_example/08_exceptions_barriers_and_atomics/main.c) · [vectors_r52.s](02_example/08_exceptions_barriers_and_atomics/vectors_r52.s) | SVC handler, `ldrex`/`strex`, interrupt lock; Cortex-R52 vector table and IRQ entry | run in QEMU; `vectors_r52.s` with an extra start file |
+| 01 | [startup.s](02_example/01_reset_and_startup_assembly/startup.s) · [link.ld](02_example/01_reset_and_startup_assembly/link.ld) · [main.c](02_example/01_reset_and_startup_assembly/main.c) | Vector table, copy and zero loops, semihosting output; `build.opt` is used by all examples | run in QEMU (`mps2-an386`) |
+| 02 | [heater.c](02_example/02_reading_disassembly_and_map/heater.c) · [find_symbol.py](02_example/02_reading_disassembly_and_map/find_symbol.py) | From an address to function, line and instruction | run in QEMU (`mps2-an386`); `find_symbol.py` run |
+| 03 | [flags.s](02_example/03_registers_and_instruction_sets/flags.s) · [abs_diff.s](02_example/03_registers_and_instruction_sets/abs_diff.s) · [main.c](02_example/03_registers_and_instruction_sets/main.c) | The flags of five calculations; one source as T32 and as A32 | run in QEMU (`mps2-an386`); `abs_diff.s` in A32 and T32 (`mps3-an536`) |
+| 04 | [access.s](02_example/04_data_processing_and_memory_access/access.s) · [main.c](02_example/04_data_processing_and_memory_access/main.c) | Addressing modes, bit-field insert, three ways to a constant | run in QEMU (`mps2-an386`) |
+| 05 | [flow.s](02_example/05_branches_conditions_and_loops/flow.s) · [main.c](02_example/05_branches_conditions_and_loops/main.c) | `it` blocks, loops, `tbb` table | run in QEMU (`mps2-an386`) |
+| 06 | [calls.s](02_example/06_calls_stack_and_aapcs/calls.s) · [main.c](02_example/06_calls_stack_and_aapcs/main.c) | Arguments on the stack, 64-bit values, a call back into C | run in QEMU (`mps2-an386`) |
+| 07 | [inline.c](02_example/07_inline_assembly_and_intrinsics/inline.c) | Extended asm, intrinsic, built-ins, plain C | run in QEMU (`mps2-an386`) |
+| 08 | [service.s](02_example/08_exceptions_barriers_and_atomics/service.s) · [main.c](02_example/08_exceptions_barriers_and_atomics/main.c) · [vectors_r52.s](02_example/08_exceptions_barriers_and_atomics/vectors_r52.s) | SVC handler, `ldrex`/`strex`, interrupt lock; Cortex-R52 vector table and IRQ entry | run in QEMU (`mps2-an386`); `vectors_r52.s` (`mps3-an536`) |
 
-All files were built with `arm-none-eabi-gcc` 10.3 without warnings. The programs for the Cortex-M4 were run in QEMU 11.2 (machine `mps2-an386`), and
-the output is the one in each head comment. Nothing was run on a real chip: an emulator shows results, but no timing and no reordering of memory accesses.
+All files were built with `arm-none-eabi-gcc` 10.3 without warnings. They were run in QEMU 11.2: machine `mps2-an386` is a
+Cortex-M4, `mps3-an536` a Cortex-R52. The output of the Cortex-M4 programs is the one in each head comment; the two files for the Cortex-R52 print nothing
+and were called from small start files that are not part of the examples. Nothing was run on a real chip: an emulator shows results, but no timing and no reordering of memory accesses.

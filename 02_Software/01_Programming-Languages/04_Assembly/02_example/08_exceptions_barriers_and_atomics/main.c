@@ -2,7 +2,7 @@
  * Purpose : system call through SVC, atomic add and a nested interrupt lock on a Cortex-M4.
  * Build   : arm-none-eabi-gcc @../01_reset_and_startup_assembly/build.opt main.c service.s -o service.elf
  * Run     : qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel service.elf
- * Checked : run in QEMU 11.2 (Cortex-M4 machine), not on a real chip.
+ * Checked : run in QEMU 11.2, machine mps2-an386 (Cortex-M4), not on a real chip.
  * Expected output:
  *   service = 0x0000002a
  *   number  = 0x00000001

@@ -3,7 +3,7 @@
  * Build   : arm-none-eabi-gcc @../01_reset_and_startup_assembly/build.opt inline.c -o inline.elf
  * Look    : arm-none-eabi-objdump -d --disassemble=high_c inline.elf      (UMULL without any asm)
  * Run     : qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel inline.elf
- * Checked : run in QEMU 11.2 (Cortex-M4 machine), not on a real chip.
+ * Checked : run in QEMU 11.2, machine mps2-an386 (Cortex-M4), not on a real chip.
  * Expected output:
  *   high asm = 0x00000001
  *   high C   = 0x00000001

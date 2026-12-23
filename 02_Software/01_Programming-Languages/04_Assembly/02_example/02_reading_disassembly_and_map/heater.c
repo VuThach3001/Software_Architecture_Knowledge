@@ -6,7 +6,7 @@
  *           arm-none-eabi-addr2line -f -s -e heater.elf 0xE0 0x105
  *           arm-none-eabi-objdump -d -l --disassemble=heater_check heater.elf
  * Run     : qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel heater.elf
- * Checked : run in QEMU 11.2 (Cortex-M4 machine), not on a real chip.
+ * Checked : run in QEMU 11.2, machine mps2-an386 (Cortex-M4), not on a real chip.
  * Expected output:
  *   hot   = 0x00000001
  *   steps = 0x00000002

@@ -2,7 +2,7 @@
  * Purpose : C calls assembly, assembly calls C.
  * Build   : arm-none-eabi-gcc @../01_reset_and_startup_assembly/build.opt main.c calls.s -o calls.elf
  * Run     : qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel calls.elf
- * Checked : run in QEMU 11.2 (Cortex-M4 machine), not on a real chip.
+ * Checked : run in QEMU 11.2, machine mps2-an386 (Cortex-M4), not on a real chip.
  * Expected output:
  *   sum6     = 0x00000015
  *   high     = 0x00000002

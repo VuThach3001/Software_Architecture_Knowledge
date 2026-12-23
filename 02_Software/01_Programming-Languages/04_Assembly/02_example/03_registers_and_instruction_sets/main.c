@@ -2,7 +2,7 @@
  * Purpose : shows the flags N Z C V after additions and subtractions.
  * Build   : arm-none-eabi-gcc @../01_reset_and_startup_assembly/build.opt main.c flags.s -o flags.elf
  * Run     : qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel flags.elf
- * Checked : run in QEMU 11.2 (Cortex-M4 machine), not on a real chip.
+ * Checked : run in QEMU 11.2, machine mps2-an386 (Cortex-M4), not on a real chip.
  * Expected output (N = 8, Z = 4, C = 2, V = 1):
  *   0xffffffff + 1 = 0x00000006
  *   0x7fffffff + 1 = 0x00000009
