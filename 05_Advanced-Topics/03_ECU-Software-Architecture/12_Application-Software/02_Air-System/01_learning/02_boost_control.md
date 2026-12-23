@@ -77,7 +77,7 @@ through the wheel. This is **compressor surge**. It makes noise and can damage t
 ##### Building blocks
 
 `NeoBstCtl` defines the interfaces and the frame of the boost control, like the air model package
-([note 01](01_air_model.md)). Its header `neobstctl.h` names the building blocks:
+([note 01](01_air_model.md)). Its header `neobstctl.h` names the building blocks. These are the usual ones:
 
 | Building block | Textbook role in the loop |
 |---|---|
@@ -87,7 +87,6 @@ through the wheel. This is **compressor surge**. It makes noise and can damage t
 | Coordinator | Decides how the parts work together |
 | Compressor and turbine model | Physical values for pre-control and limits |
 | Monitoring | Diagnosis of the loop |
-| Charge air cooling | Temperature of the compressed air |
 
 The algorithm can be an own one or shared software. A project chooses when the software is built. This note does not
 describe the control law of a product. The loop of part 1 is the textbook principle.

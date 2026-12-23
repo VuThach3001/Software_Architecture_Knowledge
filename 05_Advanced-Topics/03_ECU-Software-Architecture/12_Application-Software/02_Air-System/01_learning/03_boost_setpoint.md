@@ -105,19 +105,17 @@ calculate. The base map, corrections and limits of part 1 are the textbook princ
 
 ##### Building blocks
 
-The schedule lists four building blocks. Each has one process for the initialization and one that runs periodically:
+The schedule file lists the processes of the building blocks. Each block has one process for the initialization and one that runs
+periodically. A set-point calculation usually needs these parts:
 
-1. **Coordinator** of the pressure control
-2. **Desired value calculation**, the set point itself
-3. **Charge air temperature control**, control value
-4. **Charge air cooling**, control value
+| Part | Job |
+|---|---|
+| Coordinator | Decides how the parts work together |
+| Desired value calculation | Base map, corrections and limits: the set point itself |
+| Functions for the air temperature | Belong to the same subject, because air mass depends on pressure *and* temperature. Cooler air needs less pressure for the same mass |
 
-Blocks 3 and 4 fit here, because air mass depends on pressure *and* temperature. A cooler charge needs less pressure for
-the same air.
-
-The coordinator and the charge air temperature control are also in the schedule file of `NeoBstCtl`. So the two
-packages share building blocks. The border between "set point" and "control" is a border of folders and does not
-follow every function.
+The schedule file of `NeoBstCtl` is built in the same way. The border between "set point" and "control" is a border of
+folders. A block can be useful on both sides, so look into the schedule files of both packages when you search for one.
 
 ##### Map size and map value
 

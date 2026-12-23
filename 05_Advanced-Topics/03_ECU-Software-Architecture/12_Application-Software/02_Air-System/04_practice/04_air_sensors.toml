@@ -11,14 +11,14 @@ answer = 2
 explanation = "The VD knows the signal: it checks, substitutes, filters and reports the quality. The DD knows the device."
 
 [[item]]
-id = "ecu-asw-air-system-q-0024"
+id = "ecu-asw-air-system-q-0031"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What does `NeoCACDsP_DD` do?"
-options = ["It converts values of the standard sensor to fixed point", "It reads the raw pressure from the analog converter", "It compares the charge pressure with other sensors", "It calculates the set point of the charge air pressure"]
+prompt = "A component has \"DD\" in its name, but it reads no hardware. What can its job be?"
+options = ["It adapts a new result to an older interface", "It replaces the driver of the analog converter", "It compares the sensor with a second sensor", "It calculates the set point of the governor"]
 answer = 0
-explanation = "The generated standard sensor handles the raw value. This component adapts its result for older functions."
+explanation = "Such an adapter takes the result of a generated component and writes it in the form and under the name that older functions expect."
 
 [[item]]
 id = "ecu-asw-air-system-q-0025"
@@ -43,13 +43,13 @@ abs_tolerance = 0.1
 explanation = "160 + 0.25 × 12 = 163 kPa."
 
 [[item]]
-id = "ecu-asw-air-system-q-0027"
+id = "ecu-asw-air-system-q-0032"
 status = "draft"
 part = 2
 type = "written"
-prompt = "Compare the two ways to build a sensor component in the reference package."
-model_answer = "A component can be written for one sensor, like the air mass sensor, which has its own hardware interface, DD and VD. This fits a special sensor with engine-synchronous evaluation. For ordinary sensors the package uses templates of a standard sensor in the device library. The configuration gives the sensor name and a feature list, and a generator creates the components. All of them call one common library, so the algorithm is written and tested once."
-rubric = ["Describe the component written for one sensor", "Name the air mass sensor or its special needs", "Describe templates plus name and feature list", "Give the benefit of one common library"]
+prompt = "A sensor component can be written for one sensor or generated from a template. Compare the two ways and say when each one fits."
+model_answer = "A component written for one sensor fits when the sensor needs a special evaluation, for example an air mass sensor whose flow pulses with the engine. It has its own hardware interface, DD and VD. For ordinary sensors a template is better. The configuration gives the sensor name and a feature list, and a generator creates the components. All of them call one common library, so the algorithm is written and tested once."
+rubric = ["Describe the component written for one sensor", "Name a sensor with a special evaluation", "Describe templates plus name and feature list", "Give the benefit of one common library"]
 
 [[item]]
 id = "ecu-asw-air-system-q-0028"

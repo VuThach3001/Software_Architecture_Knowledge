@@ -2,7 +2,7 @@
 id: ecu-asw-air-system-n-04-air-sensors
 title: Air sensors
 kind: concept
-packages: [NeoAirSnsr, NeoDELib, NeoTDev, NeoConf, generated_intermediates]
+packages: [NeoAirSnsr, NeoDELib, NeoTDev, NeoConf]
 sources:
   spec:
     - { release: R19-11, document: EXP_AIPowertrain, section: "5.3.3" }
@@ -10,12 +10,9 @@ sources:
     - { package: NeoAirSnsr, path: "NeoAirSnsr" }
     - { package: NeoAirSnsr, path: "NeoAirSnsr/NeoAFS_SnsrIf/neoafs_snsrif.c" }
     - { package: NeoAirSnsr, path: "NeoAirSnsr/NeoAFS_DD/neoafs_dd.c" }
-    - { package: NeoAirSnsr, path: "NeoAirSnsr/NeoCACDsP_DD/neocacdsp_dd.c" }
-    - { package: NeoAirSnsr, path: "NeoAirSnsr/NeoCACDsP_VD/neocacdsp_vd.c" }
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_StdSensDd" }
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_StdSensVdLib/neodelib_stdsensvdlib.c" }
     - { package: NeoConf, path: "NeoConf/NeoDELib/NeoDELib_StdSens" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -98,12 +95,13 @@ devices. So the folder structure follows two ideas: the place in the engine and 
 
 **Way 1: written for one sensor.** The air mass sensor has its own components:
 
-1. `NeoAFS_SnsrIf` is the hardware interface. For a digital sensor, a callback takes each new message, writes
-   value, status and time stamp into a ring buffer and starts the fast part of the DD.
-2. `NeoAFS_DD` converts the raw value to a mass flow with a characteristic curve. Then it filters and averages.
-3. `NeoAFS_VD` selects the measured or a substitute value. It also calculates the air mass per cylinder.
+1. `NeoAFS_SnsrIf` is the hardware interface. It hides the way in which the raw value arrives.
+2. `NeoAFS_DD` converts the raw value to a mass flow.
+3. `NeoAFS_VD` gives the value that the application uses.
 
-This sensor is special, because the flow pulses with the engine. So part of its evaluation is engine-synchronous.
+An own component is worth the work when a sensor needs a special evaluation. The air mass flow is a textbook example. The
+cylinders take in air one after the other, so the flow in the pipe pulses. A single sample can be far too high or too
+low. A mean value over one or more full pulses is needed.
 
 **Way 2: generated from a template.** Many sensors differ only in details. `NeoDELib` holds templates of a *standard
 sensor*, with placeholders in place of the sensor name:
@@ -124,28 +122,31 @@ flowchart LR
 The feature list says for example: ADC or SENT input, pressure or temperature, with or without gradient. The
 common library contains one algorithm for all these sensors.
 
-##### Follow the charge air pressure
+##### When a new and an older interface meet
 
-Here both ways meet:
+A project can use both ways at the same time. Then a generated component may deliver a floating-point number, while older
+functions expect a fixed-point number under another name. An **adapter** closes this gap. The pressure sensor `DemoP` is invented:
 
 | Step | Component | Action |
 |---|---|---|
-| 1 | Generated standard sensor, DD | Takes the raw value and applies the curve. The result is a floating-point pressure. |
-| 2 | Generated standard sensor, VD | Calculates the pressure gradient, beside its own filtered value |
-| 3 | `NeoCACDsP_DD` | Converts the pressure of step 1 and the gradient of step 2 to fixed-point numbers. It does **not** read hardware. |
-| 4 | `NeoCACDsP_VD` | Limits steps, substitutes, filters, reports the quality |
-| 5 | Functions of the air system and others | Read the final value |
+| 1 | Generated standard sensor, DD | Takes the raw value and applies the curve. The result is a floating-point pressure |
+| 2 | `DemoP_DD`, an adapter | Converts the result to fixed point and writes it under the old name. It does **not** read hardware |
+| 3 | `DemoP_VD` | Checks, substitutes, filters and reports the quality |
+| 4 | Functions of the application | Read the final value |
 
-So a component with "DD" in its name can be an adapter between a new and an older interface. Older functions still
-find their variable, although the raw value is now handled by the generated component. One generated task calls
-steps 1 to 4 in this order, so a new value passes all four steps in one cycle.
+The adapter keeps the name "DD", because its readers still see it as the device driver. So do not trust the name alone. Look
+at the inputs of a component to find out whether it reads hardware.
 
-`NeoCACDsP_VD` provides more than one version of the result: filtered, unfiltered and with high resolution. A
-governor may prefer a quick value, and a display a calm one.
+Two more questions help with every chain of this kind:
+
+- **In which order do the steps run?** If one task calls steps 1 to 3 in this order, a new value passes all of them in one
+  cycle. In another order it can arrive one cycle later.
+- **Which version of the result do you need?** A virtual device can offer a filtered and an unfiltered value. A governor may
+  prefer the quick one, and a display the calm one.
 
 #### 3. Worked Example
 
-All values are invented. The sensor sends a 12-bit number N by SENT. The curve is a straight line:
+The sensor and all values are invented. It sends a 12-bit number N by SENT. The curve is a straight line:
 p = 30 kPa + 0.1 kPa × N.
 
 | Situation | N | Pressure |
