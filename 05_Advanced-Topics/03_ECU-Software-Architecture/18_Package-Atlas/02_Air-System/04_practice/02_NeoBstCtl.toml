@@ -1,0 +1,54 @@
+note = "atlas-air-system-n-02-neobstctl"
+
+[[item]]
+id = "atlas-air-system-q-0007"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "In the general design of a boost control, a requested position is right, but the actuator does not reach it. Where do you look first?"
+options = ["In the set-point blocks of `NeoBstSet`", "In the axis-point folder of `NeoBstCtl`", "In the interface adapter of `NeoBstCtl`", "In the device functions of the actuator"]
+answer = 3
+explanation = "The pressure control asks for a position. A device function moves the actuator to it."
+
+[[item]]
+id = "atlas-air-system-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which component turns the status \"noise possible\" into requests for positions?"
+options = ["`NeoTCPrt_ChrgNoiCtl`", "`NeoTCPrt_ChrgNoiDet`", "`NeoBstCtl_IfAdpr`", "`NeoAirMod_If`"]
+answer = 0
+explanation = "`NeoTCPrt_ChrgNoiDet` only detects the situation. `NeoTCPrt_ChrgNoiCtl` requests the positions."
+
+[[item]]
+id = "atlas-air-system-q-0009"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why detection and request of the noise protection are two components."
+model_answer = "The detection knows when a situation occurs. The request knows what to do. A status connects both. So each part can be tested, calibrated and exchanged without the other one."
+rubric = ["Detection answers \"when\"", "Request answers \"what to do\"", "One status is the interface, so each part can be tested alone"]
+
+[[item]]
+id = "atlas-air-system-q-0010"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `NeoBstCtl_IfAdpr` do?"
+back = "It reports the status of the noise protection as a signal quality, so that other functions can ask for it."
+
+[[item]]
+id = "atlas-air-system-q-0011"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where do you look for the process of a building block of the boost control?"
+back = "In the schedule files of both `NeoBstCtl` and `NeoBstSet`, because the packages share some blocks."
+
+[[item]]
+id = "atlas-air-system-q-0012"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which value does a boost control change to reach the wanted pressure?"
+back = "The position of an actuator at the turbocharger. It decides how much energy of the exhaust gas drives the turbine."

@@ -177,7 +177,7 @@ modules = 3
 name = "NeoAirMod"
 cluster = 2
 title = "Air Model"
-purpose = "Physical model of the air path: masses, pressures and temperatures in intake and exhaust manifolds."
+purpose = "Model of the air path (masses, pressures and temperatures), interfaces to its values, and monitoring of the air path."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/01_NeoAirMod.md"
 files = { c = 5, h = 14, other = 2, xml = 21 }
 modules = 11
@@ -186,7 +186,7 @@ modules = 11
 name = "NeoBstCtl"
 cluster = 2
 title = "Boost Control"
-purpose = "Closed-loop control of boost pressure through the turbocharger actuator."
+purpose = "Closed-loop control of the boost pressure through the turbocharger actuator, and protection against noise in the charge-air path."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/02_NeoBstCtl.md"
 files = { c = 3, h = 9, xml = 12 }
 modules = 6
@@ -195,7 +195,7 @@ modules = 6
 name = "NeoBstSet"
 cluster = 2
 title = "Boost Setpoint"
-purpose = "Computes the boost-pressure setpoint from operating point and limits."
+purpose = "Set point of the boost pressure: its building blocks, their schedule and the sizes of their maps."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/03_NeoBstSet.md"
 files = { h = 2, xml = 3 }
 modules = 2
