@@ -160,7 +160,7 @@ result then depends on the order of 666 calls. The second round makes this risk 
 
 **What does a wrong start value cost?** Take the correction factor of note 01. At 20 °C it is 1, at 80 °C it is 0.25. The pilot quantity would be 3 + 4 = 7 mg
 instead of 4 mg, until the first real value arrives. The time-based steps
-of the coolant path need up to 1 + 100 + 100 + 20 = 221 ms (note 01). At 600 rpm, one turn takes 100 ms, so the 240° between two combustions take 66.7 ms. 221 ÷ 66.7 = 3.3,
+of the coolant path need up to 2 + 100 + 100 + 20 = 222 ms (note 01). At 600 rpm, one turn takes 100 ms, so the 240° between two combustions take 66.7 ms. 222 ÷ 66.7 = 3.3,
 so three or four pilot pulses would be wrong.
 
 #### 4. Elsewhere

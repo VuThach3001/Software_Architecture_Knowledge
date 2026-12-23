@@ -45,7 +45,7 @@
       <path d="M156 84C166 86 172 100 186 104"/>
     </g>
     <text class="key" x="18" y="176">1.22 V</text>
-    <text class="body" x="18" y="208">ADC, core 3</text>
+    <text class="body" x="18" y="208">ADC interrupt</text>
     <text class="body" x="18" y="232">999 of 4,096 steps</text>
   </g>
 
@@ -88,7 +88,7 @@
     <path class="icon" d="M34 118H72V72H132V118H176"/>
     <text class="key" x="18" y="176">0.8 ms</text>
     <text class="body" x="18" y="208">Injector driver,</text>
-    <text class="body" x="18" y="232">core 4 or 5</text>
+    <text class="body" x="18" y="232">timer output</text>
   </g>
 
   <path d="M137 398H866" stroke="#a9becd" stroke-width="3"/>

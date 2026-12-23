@@ -122,7 +122,7 @@ structure, so it can write this down.
 
 The start value from step 2 is only the first proposal. With a dataset, step 9 writes other values into the finished hex, without
 a new compiler run. It uses the A2L to find the address and the scaling. Then **the value in the C file and the value in the
-delivered hex differ**, and both are correct. This build names no dataset, so step 9 only checks the values and changes nothing.
+delivered hex differ**, and both are correct. If a build names no dataset, step 9 only checks the values and changes nothing.
 
 ##### In the ECU
 

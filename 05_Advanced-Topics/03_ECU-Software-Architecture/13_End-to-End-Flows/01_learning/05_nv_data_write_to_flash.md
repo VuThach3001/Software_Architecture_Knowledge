@@ -19,7 +19,7 @@ sources:
     - { package: Mem, path: "Mem/MemIf" }
     - { package: Mem, path: "Mem/Fee" }
     - { package: Mem, path: "Mem/neo_FeeFs3" }
-    - { package: configuration_output, path: "_neoout/Fls_Cfg.c" }
+    - { package: Mem, path: "Mem/Fls" }
     - { package: configuration_output, path: "_neoout/neo_EepAdaptDGS_Report.txt" }
     - { package: configuration_output, path: "_neoout/Fee_Report.txt" }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_States" }
@@ -48,7 +48,7 @@ flowchart TB
   N --> M["MemIf"]
   M --> F["Fee<br/>record with header"]
   E --> F
-  F --> L["Fls<br/>pages of 16 bytes"]
+  F --> L["Fls<br/>whole pages"]
   L --> H["Data flash"]
   classDef app fill:#cfe8ff,color:#152f43
   classDef svc fill:#e6d9ff,color:#302448
@@ -77,13 +77,15 @@ has a second entrance for older functions. The details are in [memory stack](../
 | Used by | Application functions with learned values, fault memory | Standard modules, newer functions |
 | Entrance | `Mem/neo_EepAdaptDGS` | `Mem/neo_NvmAdpr`, then `Mem/NvM` |
 | Where is the block defined? | `..._confdata.xml` of the component | ECUC values |
-| Blocks in this build | 213 | 78 that store data |
+| Blocks in an **invented** project | 69 | 39 that store data |
 | Way to Fee | Calls `Fee_Write` itself | Through MemIf |
 | List of its own blocks | `_neoout/neo_EepAdaptDGS_Report.txt` | `_neoout/NvM_Cfg.c` |
 
 `_neoout/Fee_Report.txt` lists the blocks of **both** ways. Look there first: the field "origin" tells you which way your block
-takes. One NvM block can have several entries there, for example a redundant copy. A breakpoint in NvM never stops for a block
-of way A.
+takes. One NvM block can have several entries there, for example one for each entry of a dataset. In the invented project the 39 NvM blocks
+need 50 Fee blocks. With 69 blocks of way A and one block of Fee itself, the report shows 50 + 69 + 1 = 120 entries. The [memory stack](../../11_Basic-Software/02_Memory-Stack/README.md) notes
+use the same project. A breakpoint in NvM never stops for a
+block of way A.
 
 ##### Way A, step by step
 
@@ -118,14 +120,14 @@ sequenceDiagram
 | 5 | Adapter, order processing | Same | Complete block in a buffer | `Fee_Write` accepted |
 | 6 | `Mem/Fee` | Same, called by the main function of MemIf | Data and a checksum, rounded up to full pages | Fee main function |
 | 7 | `Mem/neo_FeeFs3` | Same | Physical addresses, first the data, then the header | `Fls_Write` |
-| 8 | Fls | Same | Pages of 16 bytes | End of the programming |
+| 8 | Fls | Same | Whole flash pages | End of the programming |
 | 9 | Back up | Same | Job result | Next order |
 
 A function can also ask the adapter to write **now**. Then the order is placed at once, and steps 5 to 9 follow without the after-run.
 
 ##### Way B, the difference
 
-`NvM_WriteBlock` puts a request into a queue with eight places (SWS NVRAMManager 8.1.3.2.2). The main function of NvM takes it and calls
+`NvM_WriteBlock` puts a request into a queue (SWS NVRAMManager 8.1.3.2.2). The project chooses its length. The main function of NvM takes it and calls
 MemIf, and MemIf calls Fee. From step 6 on, both ways are the same. In the background task the order is fixed: adapter, NvM, MemIf. The main
 function of MemIf also runs Fee and Fls.
 
@@ -159,14 +161,15 @@ All numbers are **invented**. The learned factor of [note 01](01_sensor_to_actua
 0.945 × 16,384 = 15,482.88, rounded 15,483 = 0x3C7B. In little-endian order the bytes are `7B 3C`. Back: 15,483 ÷ 16,384 = 0.94501.
 
 **The record.** The factor is one of 16 values in a block of 32 bytes. Only two bytes change, but the complete block is written.
+The invented device has pages of 8 bytes. The checksum has 2 bytes and a header needs one page.
 
 | Part | Calculation | Pages |
 |---|---|---|
-| Data and checksum | 32 + 4 = 36 bytes, rounded up to 48 | 3 |
-| Header | 16 bytes, written in both sections | 2 |
-| **Sum** | 80 bytes | **5** |
+| Data and checksum | 32 + 2 = 34 bytes, rounded up to 40 | 5 |
+| Header | 8 bytes, written in both sections | 2 |
+| **Sum** | 40 + 16 = 56 bytes | **7** |
 
-So 2 changed bytes cost 80 programmed bytes. This is a factor of 40. It is a good reason to save once per driving cycle and not after
+So 2 changed bytes cost 56 programmed bytes. This is a factor of 28. It is a good reason to save once per driving cycle and not after
 each learning step.
 
 **The time.** The learning step ends at 10:00. The driver switches off at 10:40.

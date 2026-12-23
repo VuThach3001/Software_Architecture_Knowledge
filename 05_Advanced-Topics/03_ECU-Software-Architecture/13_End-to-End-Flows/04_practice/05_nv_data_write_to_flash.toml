@@ -25,11 +25,11 @@ id = "ecu-end-to-end-flows-q-0032"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Invented block: 20 bytes of data and a 4-byte checksum, rounded up to pages of 16 bytes, plus 2 header pages. How many bytes are programmed?"
-answer = 64
+prompt = "Invented block: 20 bytes of data and a 2-byte checksum, rounded up to pages of 8 bytes, plus 2 header pages. How many bytes are programmed?"
+answer = 40
 answer_unit = "bytes"
 abs_tolerance = 0
-explanation = "20 + 4 = 24, rounded up to 32 bytes = 2 pages. With 2 header pages: 4 × 16 = 64 bytes."
+explanation = "20 + 2 = 22, rounded up to 24 bytes = 3 pages. With 2 header pages: 5 × 8 = 40 bytes."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0033"

@@ -117,7 +117,7 @@ There are three searches, one after the other:
 3. **Signal**: the read function of the range has its own lists. They connect the DID with a signal of `NeoSignals_Std`. This module knows the address and the scaling of the
    variable.
 
-The third list has about 2,000 pairs. The function searches at most 300 of them in each call. If it is not finished, it returns "pending", and Dcm calls it again in the next
+The third list can be long. So the function searches only a limited number of entries in each call. If it is not finished, it returns "pending", and Dcm calls it again in the next
 round.
 
 ##### Hand-over 4: the answer
@@ -158,8 +158,8 @@ $$860 \times 0.1 + 40 = 126 = \text{0x7E}$$
 
 The first byte of each frame is the length. The answer to service `22` is `22` + `40` = `62`, both in hex. The tester calculates 126 − 40 = 86 °C. The fill bytes at the end are invented too.
 
-**The time.** We assume that `A210` has no function of its own. It stands at position 120 of the long list. The search takes 300 pairs per call,
-so one search needs one call. The generic code searches four times: once to see if the DID is supported, twice for the length, once for the value.
+**The time.** We assume that `A210` has no function of its own. It stands at position 40 of the long list. The search takes 100 entries per call (invented),
+so one search needs one call. We also assume that the first time limit ends soon after call 4. The generic code searches four times: once to see if the DID is supported, twice for the length, once for the value.
 
 | Call of the main function | Time after the request | Work |
 |---|---|---|

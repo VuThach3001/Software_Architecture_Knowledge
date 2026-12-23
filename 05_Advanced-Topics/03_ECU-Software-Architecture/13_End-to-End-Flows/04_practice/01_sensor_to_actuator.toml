@@ -6,7 +6,7 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "What starts the step from the ADC result buffer to `NeoCEngDsT_DD`?"
-options = ["A callback of the ADC driver", "The next run of the 100 ms task", "A change of the voltage at the pin", "The crank interrupt on core 4"]
+options = ["A callback of the ADC driver", "The next run of the 100 ms task", "A change of the voltage at the pin", "The next interrupt of the crank"]
 answer = 1
 explanation = "The interrupt only stores the result. The device component reads it when its own task runs."
 
@@ -15,11 +15,11 @@ id = "ecu-end-to-end-flows-q-0002"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Invented values: ADC scan every 1 ms, two waits for the 100 ms task, one for the 20 ms task, one combustion distance of 40 ms. What is the longest age of the temperature, without filters and run times?"
-answer = 261
+prompt = "Invented values: ADC scan every 2 ms, two waits for the 100 ms task, one for the 20 ms task, one combustion distance of 40 ms. What is the longest age of the temperature, without filters and run times?"
+answer = 262
 answer_unit = "ms"
 abs_tolerance = 0.5
-explanation = "1 + 100 + 100 + 20 + 40 = 261 ms."
+explanation = "2 + 100 + 100 + 20 + 40 = 262 ms."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0003"
@@ -47,7 +47,7 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "Between which cores does the coolant temperature move before the injection uses it?"
-back = "ADC interrupt on core 3, device component on core 0, valid value on core 2, engine temperature and injection on core 0. The injector driver works on core 4 or 5."
+back = "From core 0 to core 2 and back. The device component runs on core 0, the valid value is made on core 2, engine temperature and injection run on core 0. The ADC interrupt and the injector driver can be on other cores."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0006"

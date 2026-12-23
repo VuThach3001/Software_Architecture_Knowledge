@@ -55,11 +55,11 @@ explained in
 
 ```mermaid
 sequenceDiagram
-  participant A as ADC, core 3
+  participant A as ADC and its interrupt
   participant S as Core 0, 100 ms and 20 ms
   participant V as Core 2, 10 ms
   participant Y as Core 0, sync tasks
-  participant D as Injector driver, core 4 or 5
+  participant D as Injector driver
   A->>A: copy results to the RAM buffer
   S->>A: device component reads the voltage
   S->>V: sensor temperature
@@ -76,8 +76,8 @@ sequenceDiagram
 
 | # | Package and component | Task, core | The value here | What starts the next step |
 |---|---|---|---|---|
-| 1 | `Mcal`: background ADC unit | Hardware, every 1 ms | Counts | End of the conversion list |
-| 2 | `Mcal/neo_IoMcuAdc` | ADC interrupt, core 3 | Counts in a RAM buffer | Nothing. The value waits |
+| 1 | `Mcal`: an ADC unit | Hardware, started by a timer | Counts | End of the conversions |
+| 2 | `Mcal/neo_IoMcuAdc` | ADC interrupt, on the core that the project chooses | Counts in a RAM buffer | Nothing. The value waits |
 | 3 | `NeoIoSrv/neo_IoSigAdc` | Called by step 4 | Voltage | Return of the call |
 | 4 | `NeoTDev/NeoCEngDsT_DD` | 100 ms, core 0 | Filtered voltage, then the temperature from the curve | Message send at the task end |
 | 5 | `NeoTDev/NeoCEngDsT_VD` | 10 ms, core 2 | Value for all functions, or a replacement | Message send |
@@ -86,14 +86,15 @@ sequenceDiagram
 | 8 | `NeoInjSet`, correction components with `NeoInjSys_CorLib` | SyncS1 and SyncS0, core 0 | Factor, corrected quantity and angle | Order in the task |
 | 9 | `NeoInjSys` | Same tasks | Final quantity of each pulse | Order in the task |
 | 10 | `NeoInjHyd/NeoInjVlv_ProgInj` | Same tasks | Desired start angle | Call into the driver |
-| 11 | `NeoInjVlv` | Interrupts, core 4 or 5 | Start and end as absolute times | Compare match in the timer |
+| 11 | `NeoInjVlv` | Interrupts | Start and end as absolute times | Compare match in the timer |
 
 ##### Hand-over 1: from counts to volts
 
 Steps 2 and 3 are joined by a **pull**. The interrupt stores its result and tells nobody. When the 100 ms task
 comes, `NeoCEngDsT_DD` calls the read function of the older signal interface (`neo_IoSigIfAdapt`). This one calls
 `neo_IoSigAdc`. The device table of the service leads to `neo_IoMcuAdc`, which reads the RAM buffer. So the
-value is at most about 1 ms old, plus the short time of the copy.
+value is at most about one scan period old, plus the short time of the copy. The period is a choice of the project. The
+ADC note of the general topic [MCAL](../../../../02_Software/19_AUTOSAR/11_MCAL/README.md) calculates an example.
 
 ##### Hand-over 2: from core to core
 
@@ -155,16 +156,16 @@ point of the same invented curve.
 
 | Wait for | Longest time |
 |---|---|
-| Next ADC scan | 1 ms |
+| Next ADC scan | 2 ms |
 | 100 ms task, step 4 | 100 ms |
 | 100 ms task again, step 6 | 100 ms |
 | 20 ms task, step 7 | 20 ms |
 | Next combustion, 240° | 20 ms |
-| **Sum** | **241 ms** |
+| **Sum** | **242 ms** |
 
 Step 5 adds nothing. The 10 ms task runs several times between two runs of the 100 ms task.
 
-Coolant changes by perhaps 0.5 °C per second, so by 0.12 °C in 241 ms. The crank angle changes by 2,892° in the same time.
+Coolant changes by perhaps 0.5 °C per second, so by 0.12 °C in 242 ms. The crank angle changes by 2,904° in the same time.
 This is why the slow path may use tasks, but the last step needs a timer.
 
 **The end of the chain.** The plan at 288° stores the angle 354°. With a lead time of 1.5 ms the driver wakes up at
