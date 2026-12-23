@@ -1,0 +1,54 @@
+note = "atlas-combustion-system-n-04-neolamad"
+
+[[item]]
+id = "atlas-combustion-system-q-0019"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The engine gives less torque at low air pressure, and you suspect the smoke limitation. Which prefix do you search for?"
+options = ["`NeoFMA`", "`NeoFMO`", "`NeoSmkLim`", "`NeoCoES`"]
+answer = 2
+explanation = "`NeoSmkLim` is the smoke limitation. `NeoFMA` and `NeoFMO` stand for corrections of the fuel quantity."
+
+[[item]]
+id = "atlas-combustion-system-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where does the smoke limit become a torque limit?"
+options = ["In `NeoEngDem`", "In `NeoLamAd`", "In `NeoInjSys`", "In `NeoCoEng`"]
+answer = 0
+explanation = "`NeoEngReq_SmkLimCalc` in `NeoEngDem` turns the limit of the fuel quantity into a torque."
+
+[[item]]
+id = "atlas-combustion-system-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain the difference between a correction and a limit of the fuel quantity in this package."
+model_answer = "A correction changes the quantity, because the real quantity differs from the wanted one. A limit does not change a small quantity. It only stops the quantity at the largest value that the available air allows."
+rubric = ["Correction: real and wanted quantity differ", "Limit: largest quantity for the available air", "A limit has no effect below its value"]
+
+[[item]]
+id = "atlas-combustion-system-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the prefix `NeoFMO` mean?"
+back = "Fuel mass observer: an estimate of the fuel mass that was really injected."
+
+[[item]]
+id = "atlas-combustion-system-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which task in `NeoLamAd` is not visible in the name of the package?"
+back = "The smoke limitation."
+
+[[item]]
+id = "atlas-combustion-system-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does a lambda below one mean?"
+back = "There is less air than the fuel needs for a complete combustion."
