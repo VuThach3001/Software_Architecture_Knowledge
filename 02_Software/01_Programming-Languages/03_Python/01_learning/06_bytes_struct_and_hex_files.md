@@ -55,6 +55,9 @@ raw = HEADER.pack(0xA5, 2, 64, 10_000)    # 8 bytes
 magic, version, length, offset = HEADER.unpack(raw)
 ```
 
+![Four numbers are written into eight bytes: with the sign < the low byte comes first, with > the high byte](assets/06_bytes_struct_and_hex_files-pack.svg)
+*The format string decides the size of each field and the order of its bytes.*
+
 | First character | Byte order | Padding |
 |---|---|---|
 | `<` | Little endian | None |

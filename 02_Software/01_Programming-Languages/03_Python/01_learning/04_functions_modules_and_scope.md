@@ -56,6 +56,9 @@ def add(name, names=None):       # right
     return names
 ```
 
+![The function add has one default list that both calls fill; with None as the default each call makes its own list](assets/04_functions_modules_and_scope-shared-default.svg)
+*One list for all calls above, a new list for each call below.*
+
 **What is passed?** The object itself, not a copy. If the function calls `names.append(...)`, the caller sees the change. If it writes `names = []`, only the local name now refers to something else.
 A function that changes its argument should return `None`, as `list.sort` does; a function that returns a new object should leave the argument alone, as `sorted` does.
 

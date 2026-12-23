@@ -69,14 +69,8 @@ names = root.findall(".//ar:SHORT-NAME", NS)
 
 **Paths in ARXML.** Other elements refer to an element by its path, made of the short names on the way down:
 
-```mermaid
-flowchart TB
-    A["AUTOSAR"] --> P["AR-PACKAGE<br/>SHORT-NAME Demo"]
-    P --> Q["AR-PACKAGE<br/>SHORT-NAME Signals"]
-    Q --> E["element<br/>SHORT-NAME OilTemp"]
-    E -.->|"path"| R["/Demo/Signals/OilTemp"]
-```
-*Only elements with a `SHORT-NAME` add a part to the path. The containers between them, such as `ELEMENTS`, do not.*
+![A function walks down an ARXML tree and adds each short name to the path until it is /Demo/Signals/OilTemp](assets/07_xml_arxml_json_and_toml-path.svg)
+*Only elements with a `SHORT-NAME` add a part to the path. The tree is simplified: the `AR-PACKAGES` containers are left out, and `DEMO-SIGNAL` is invented.*
 
 An element of ElementTree does not know its parent. So collect the path on the way down, in a recursive function, and store the result in a dict `path → element`. After that every reference is one look-up.
 

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A name points to an object</title>
+<desc id="d">Names a and b refer to the same list, c refers to a copy. Appending through b also changes what a shows.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:1}
+.v6{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="460" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A name points to an object</text>
+<rect x="28" y="66" width="392" height="130.8" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="79" width="382" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="106.2" width="382" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="133.4" width="382" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="160.6" width="382" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="97.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">a = [1, 2, 3]</text>
+<text x="42" y="124.24" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">b = a</text>
+<text x="42" y="151.44" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">c = a.copy()</text>
+<text x="42" y="178.64" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">b.append(4)</text>
+<rect x="470" y="80" width="84" height="52" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="512" y="112.08" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">a</text>
+<g class="s v0"><rect x="468" y="78" width="88" height="56" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="470" y="162" width="84" height="52" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="512" y="194.08" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v1"><rect x="468" y="160" width="88" height="56" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="470" y="268" width="84" height="52" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="512" y="300.08" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">c</text></g>
+<g class="s v2"><rect x="468" y="266" width="88" height="56" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<path d="M556,106 L656,136" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M656,136 L644.8,138.4 L648.0,127.9 Z" fill="#375165"/>
+<g class="s v4"><path d="M556,188 L656,160" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M656,160 L647.9,168.0 L644.9,157.4 Z" fill="#375165"/></g>
+<g class="s v5"><path d="M556,294 L656,294" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M656,294 L646.0,299.5 L646.0,288.5 Z" fill="#375165"/></g>
+<text x="662" y="110" font-size="15" fill="#375165" xml:space="preserve">one list object</text>
+<g class="s v6"><rect x="662" y="122" width="62" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="693" y="153.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text><rect x="724" y="122" width="62" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="755" y="153.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="786" y="122" width="62" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="817" y="153.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text></g>
+<g class="s v3"><rect x="662" y="122" width="62" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="693" y="153.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text><rect x="724" y="122" width="62" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="755" y="153.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="786" y="122" width="62" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="817" y="153.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text><rect x="848" y="122" width="62" height="50" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="879" y="153.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">4</text></g>
+<g class="s v3"><rect x="846" y="120" width="66" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><text x="662" y="256" font-size="15" fill="#375165" xml:space="preserve">another list object</text></g>
+<g class="s v5"><rect x="662" y="268" width="62" height="50" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="693" y="299.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text><rect x="724" y="268" width="62" height="50" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="755" y="299.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="786" y="268" width="62" height="50" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="817" y="299.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text></g>
+<g class="s v3"><rect x="28" y="218" width="392" height="100" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="224" y="252" font-size="17" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">print(a)  [1, 2, 3, 4]</text><text x="224" y="274" font-size="17" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">print(b)  [1, 2, 3, 4]</text><text x="224" y="296" font-size="17" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">print(c)  [1, 2, 3]   </text></g>
+<rect x="24" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="391" r="11" fill="#152f43"/><text x="44" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="396" font-size="14" fill="#152f43" xml:space="preserve">a is a name for a list.</text>
+<rect x="255" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="391" r="11" fill="#152f43"/><text x="275" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="396" font-size="14" fill="#152f43" xml:space="preserve">b = a copies no list. Both</text><text x="293" y="414" font-size="14" fill="#152f43" xml:space="preserve">names point to the same</text><text x="293" y="432" font-size="14" fill="#152f43" xml:space="preserve">one.</text>
+<rect x="486" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="391" r="11" fill="#152f43"/><text x="506" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="396" font-size="14" fill="#152f43" xml:space="preserve">copy() makes a second</text><text x="524" y="414" font-size="14" fill="#152f43" xml:space="preserve">list.</text>
+<rect x="717" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="391" r="11" fill="#152f43"/><text x="737" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="396" font-size="14" fill="#152f43" xml:space="preserve">Appending through b</text><text x="755" y="414" font-size="14" fill="#152f43" xml:space="preserve">changes the one list, so a</text><text x="755" y="432" font-size="14" fill="#152f43" xml:space="preserve">shows the 4 too.</text>
+</svg>

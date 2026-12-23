@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">An exception travels up</title>
+<desc id="d">A ValueError in the called function is turned into a SizeFileError. The with block closes the file on the way up. main catches the exception and returns 1.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:0}
+.v7{opacity:1}
+.v8{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v8{animation:kv8 13s linear infinite}
+}
+</style>
+<rect width="960" height="560" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">An exception travels up</text>
+<rect x="28" y="62" width="496" height="313.2" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="119.8" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="254.2" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="299" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="321.4" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="343.8" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="254.2" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="142.2" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="164.6" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="187" width="486" height="20.4" rx="5" fill="#b85c00"/></g>
+<text x="42" y="89.68" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">def main():</text>
+<text x="42" y="112.08" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    try:</text>
+<text x="42" y="134.48" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        read_sizes(path)</text>
+<text x="42" y="156.88" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    except SizeFileError as err:</text>
+<text x="42" y="179.28" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        log.error("%s", err)</text>
+<text x="42" y="201.68" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        return 1</text>
+<text x="42" y="224.08" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="246.48" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">def read_sizes(path):</text>
+<text x="42" y="268.88" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    with path.open() as file:</text>
+<text x="42" y="291.28" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        try:</text>
+<text x="42" y="313.68" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">            size = int(file.read(), 0)</text>
+<text x="42" y="336.08" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        except ValueError as err:</text>
+<text x="42" y="358.48" font-size="14" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">            raise SizeFileError("not a number") from err</text>
+<rect x="556" y="62" width="376" height="116" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="572" y="88" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">main</text>
+<g class="s v5"><text x="700" y="88" font-size="15" fill="#375165" xml:space="preserve">waits for the result</text></g>
+<g class="s v4"><text x="700" y="88" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">returns 1</text></g>
+<rect x="556" y="214" width="376" height="160" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="572" y="240" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">read_sizes</text>
+<g class="s v4"><text x="700" y="240" font-size="15" fill="#375165" xml:space="preserve">has ended</text></g>
+<g class="s v6"><rect x="572" y="322" width="344" height="40" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="744" y="346.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">file: open</text></g>
+<g class="s v7"><rect x="572" y="322" width="344" height="40" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="744" y="346.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">file: closed</text></g>
+<g class="s v3"><rect x="570" y="320" width="348" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="572" y="254" width="344" height="56" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="744" y="287.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">ValueError</text></g>
+<g class="s v1"><rect x="570" y="252" width="348" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v8"><rect x="572" y="254" width="344" height="56" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="744" y="277.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SizeFileError</text><text x="744" y="296.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">cause: ValueError</text></g>
+<g class="s v2"><rect x="570" y="252" width="348" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M744,252 L744,166" fill="none" stroke="#d9730d" stroke-width="3.5" stroke-linejoin="round"/><path d="M744,166 L749.5,176.0 L738.5,176.0 Z" fill="#d9730d"/></g>
+<g class="s v4"><rect x="572" y="104" width="344" height="56" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="744" y="127.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SizeFileError</text><text x="744" y="146.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">cause: ValueError</text></g>
+<g class="s v4"><rect x="570" y="102" width="348" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="445" r="11" fill="#152f43"/><text x="44" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="450" font-size="14" fill="#152f43" xml:space="preserve">main calls read_sizes, which opens</text><text x="62" y="468" font-size="14" fill="#152f43" xml:space="preserve">the file.</text>
+<rect x="332" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="445" r="11" fill="#152f43"/><text x="352" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="450" font-size="14" fill="#152f43" xml:space="preserve">The text is "abc": int raises ValueError.</text>
+<rect x="640" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="445" r="11" fill="#152f43"/><text x="660" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="450" font-size="14" fill="#152f43" xml:space="preserve">The function adds what it knows and</text><text x="678" y="468" font-size="14" fill="#152f43" xml:space="preserve">keeps the cause.</text>
+<rect x="24" y="488" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="488" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="509" r="11" fill="#152f43"/><text x="44" y="514" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="514" font-size="14" fill="#152f43" xml:space="preserve">On the way out, the with block closes</text><text x="62" y="532" font-size="14" fill="#152f43" xml:space="preserve">the file.</text>
+<rect x="332" y="488" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="488" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="509" r="11" fill="#152f43"/><text x="352" y="514" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="514" font-size="14" fill="#152f43" xml:space="preserve">main catches it, logs one line and</text><text x="370" y="532" font-size="14" fill="#152f43" xml:space="preserve">returns 1.</text>
+</svg>

@@ -33,14 +33,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    D["File on disk<br/>bytes 32 35 20 C2 B0 43"] -->|"decode with UTF-8"| S["str in the program<br/>25 °C"]
-    S -->|"encode with UTF-8"| D
-    D -->|"decode with Latin-1"| W["wrong text, no error<br/>25 Â°C"]
-    classDef bad fill:#ffd6d6,stroke:#b34d4d
-    class W bad
-```
+![The text 25 °C becomes six bytes in UTF-8; read with UTF-8 it is right again, read with Latin-1 it shows two wrong characters](assets/05_files_paths_and_text-encoding.svg)
 *A file holds bytes. Text exists only after decoding, and the file does not say which encoding is right.*
 
 **Paths.** `pathlib.Path` replaces work with text and slashes:

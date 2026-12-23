@@ -60,6 +60,9 @@ class Signal:
             raise ValueError("factor must not be 0")
 ```
 
+![Calling a frozen data class runs the written init and the check; an assignment is refused, and replace makes a second object](assets/08_classes_dataclasses_and_type_hints-frozen.svg)
+*The object is complete and checked from the start, and it stays as it is.*
+
 | Option or function | Effect |
 |---|---|
 | `frozen=True` | Assigning to a field raises `FrozenInstanceError`; the object can be a dict key |

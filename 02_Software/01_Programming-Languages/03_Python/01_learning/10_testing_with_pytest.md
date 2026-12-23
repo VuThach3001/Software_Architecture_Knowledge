@@ -72,18 +72,7 @@ def port():
     p.close()        # afterwards, also when the test failed
 ```
 
-```mermaid
-sequenceDiagram
-    participant P as pytest
-    participant F as fixture port
-    participant T as test_read(port)
-    P->>F: call, up to yield
-    F-->>P: p
-    P->>T: call with p
-    T-->>P: passed or failed
-    P->>F: go on after yield
-    F-->>P: port is closed
-```
+![For each of two tests the fixture opens a port, the test runs, and the port is closed, also after the failed test](assets/10_testing_with_pytest-fixture.svg)
 *The clean-up is part of the fixture. A test cannot forget it.*
 
 - By default a fixture runs again for each test, so no test sees the leftovers of another. `scope="session"` shares it, for example for a slow connection to a board.

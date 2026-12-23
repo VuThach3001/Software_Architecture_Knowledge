@@ -33,18 +33,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    T["pyproject.toml<br/>what I need: pytest>=8"] -->|"uv lock"| L["uv.lock<br/>what exactly: every version, every hash"]
-    L -->|"uv sync"| V[".venv<br/>the installed files"]
-    I["Interpreter<br/>Python 3.14"] --> V
-    V -->|"uv run"| R["The program runs"]
-    classDef keep fill:#d9f2d9,stroke:#5c9a5c
-    classDef tmp fill:#e0e0e0,stroke:#666
-    class T,L keep
-    class I,V,R tmp
-```
-*Green files are written by hand or by the tool and belong into version control. Everything grey can be created again.*
+![pyproject.toml allows a range, uv.lock stores demo 1.2, and both the PC and the CI server get 1.2 although 1.3 has appeared](assets/02_interpreter_environments_and_projects-lock-file.svg)
+*Green files belong into version control; grey folders can be created again. The package `demo` is invented.*
 
 **Versions.** A new version 3.x appears every October. It gets bug fixes for about two years and security fixes until it is five years
 old. In December 2026 the versions 3.11 to 3.15 are supported. A tool should state the oldest version that it needs. These notes need 3.11 and

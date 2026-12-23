@@ -63,6 +63,9 @@ and binary files without extra packages.
 catches gives 1. By Unix habit 2 means "wrong command line". The build tool looks only at this number. A script that prints
 "ERROR" and ends with 0 has *succeeded* for the build.
 
+![Four build steps: two end with exit code 0, compile ends with 3, package never starts, and the script passes the 3 on to the build tool](assets/01_build_and_sil_helper_scripts-exit-code.svg)
+*The third step fails. The script does not start the fourth one and ends with the same code.*
+
 **Calling a tool**
 
 ```python

@@ -32,16 +32,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    A["open()<br/>FileNotFoundError"] --> B["read_sizes()<br/>raise SizeFileError from err"]
-    B --> C["main()<br/>log the message, return 1"]
-    C --> D["sys.exit(1)<br/>the build stops"]
-    classDef low fill:#e0e0e0,stroke:#666
-    classDef top fill:#d9f2d9,stroke:#5c9a5c
-    class A,B low
-    class C,D top
-```
+![A ValueError in read_sizes becomes a SizeFileError, the with block closes the file, and main catches the exception and returns 1](assets/09_errors_logging_and_command_line_tools-travelling-up.svg)
 *An exception travels up until somebody catches it. The middle adds what it knows; the top decides.*
 
 **Catch.**

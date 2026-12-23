@@ -31,12 +31,7 @@ status: draft
 
 **Names refer to objects.** A variable has no type and no storage of its own. It is a name for an object, and the object has the type. `b = a` gives the same object a second name:
 
-```mermaid
-flowchart LR
-    a["name a"] --> L["list object<br/>[1, 2, 3]"]
-    b["name b, after b = a"] --> L
-    c["name c, after c = a.copy()"] --> M["another list object<br/>[1, 2, 3]"]
-```
+![Names a and b point to one list, c points to a copy; after b.append(4) the list behind a and b has four elements](assets/03_types_collections_and_loops-names-and-objects.svg)
 *After `b.append(4)` the name `a` also shows four elements. The copy `c` still has three.*
 
 `a.copy()` is shallow: inner lists are shared. `copy.deepcopy` copies everything. `==` compares values, `is` asks whether two names refer to the same object. Use `is` only for `None`.

@@ -63,6 +63,9 @@ A serial port is a *stream of bytes*. It has no messages. One `read` can return 
 2. As long as the buffer has a complete line, take it out.
 3. Keep the rest for the next piece.
 
+![Four reads return pieces of text; the buffer collects them and gives out T=21.5 and T=22.0 only when the newline has arrived](assets/11_hardware_access_and_micropython-line-buffer.svg)
+*A piece is not a message. Only the `\n` shows that a line is complete.*
+
 `readline()` does this for you, but after a timeout it returns the unfinished part. Check for `\n` at the end.
 
 **Time limits.** Compute one deadline with `time.monotonic()`. This clock never jumps, while `time.time()` changes when the PC corrects its clock. Without a deadline, a board that sends nonsense all the time keeps the loop alive forever.
