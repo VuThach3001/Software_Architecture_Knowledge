@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-04-neoswsebcust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0019"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You find a mistake in a C file of `NeoSwSEBCust`. What do you do?"
+options = ["Correct the file in the workspace", "Report it to the owner of the code", "Copy the file into `NeoConf`", "Write an adapter that hides it"]
+answer = 1
+explanation = "In general practice delivered code is changed only by the one who delivers it. A local change would be lost with the next delivery."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which input does the RTE generator need from the delivery?"
+options = ["The object code", "The map file", "The component description", "The private headers"]
+answer = 2
+explanation = "Ports and runnables are in the component description. From it the generator makes the component header."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Compare a delivery as source code with one as object code. Name one advantage of each and one thing that both need."
+model_answer = "Source code lets the project choose compiler options and memory sections. Object code hides how the function works. Both need a description of the interface, because the RTE generator and the integrator must know the ports, data types and runnables."
+rubric = ["Source: options and sections stay open", "Object code: content stays private", "Both: description of the interface"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why should a foreign delivery keep its flat folder?"
+back = "Then the next delivery can replace the folder completely, and nobody has to repeat a sorting step."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does the component of `NeoSwSEBCust` reach the rest of the software?"
+back = "Through ports. Its code includes the component header of the RTE."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What can be a reason to order a function from a third company?"
+back = "The same function can then be used in several ECUs, independent of the ECU supplier."

@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-03-neoswscomveh-cust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0013"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where do you search first for a normal signal of the vehicle network?"
+options = ["`NeoSwSComVeh_Cust`", "`NeoComVeh`", "`NeoSwSCust_SIL`", "`NeoSwSACust_Secu`"]
+answer = 1
+explanation = "`NeoComVeh` holds the general vehicle communication. `NeoSwSComVeh_Cust` has only the customer-specific part."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0014"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What is most of the content of `NeoSwSComVeh_Cust`?"
+options = ["Control functions in C", "Object code of a library", "Configuration and mapping files", "Models for the simulation"]
+answer = 2
+explanation = "The package holds values, mappings and variants. There is only a little C code for data protection."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0015"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A generated communication table contains a value that you cannot find in `NeoConf`. Explain how this is possible and how you find the source."
+model_answer = "The configuration process merges values from several packages. A customer package can hold configuration values too. So I search all `*_ecucvalues.arxml` files of the workspace for the name of the container, also in the customer packages."
+rubric = ["The configuration process merges several files", "Customer packages can hold values", "Search the values files of all packages"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is a flat map for?"
+back = "It gives each element one unique name in the whole ECU, even if a component exists several times."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0017"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the C file of `NeoSwSComVeh_Cust` do?"
+back = "It offers small functions that protect data against a second access at the same time."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0018"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Who usually does what in vehicle communication?"
+back = "The vehicle manufacturer defines the networks and their content. The ECU supplier integrates the communication software."

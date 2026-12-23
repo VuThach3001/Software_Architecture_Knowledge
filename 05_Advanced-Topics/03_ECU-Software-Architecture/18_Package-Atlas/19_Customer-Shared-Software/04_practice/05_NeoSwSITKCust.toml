@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-05-neoswsitkcust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0025"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The RTE generator reports a port without a connection. In which folder of `NeoSwSITKCust` do you search?"
+options = ["The generic folder, it has the function", "The classic folder, it has the ports", "In both, because each has ports", "In none, ports are only in `NeoConf`"]
+answer = 1
+explanation = "Only the adapter in the classic folder knows ports. The generic part does not include an RTE header."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0026"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where are the configuration values for the basic software that belong to `NeoSwSITKCust`?"
+options = ["In the generic folder", "In a file of `_neoout`", "In the classic folder", "In the header of the RTE"]
+answer = 2
+explanation = "The values belong to the connection with AUTOSAR, so they are in the adapter folder. The configuration process reads them from there."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0027"
+type = "written"
+status = "draft"
+part = 2
+prompt = "You design a filter library for two different platforms. Describe your folders and say what belongs into each."
+model_answer = "One folder holds the filter in plain C. It includes no header of a platform. For each platform there is one more folder with an adapter. The adapter offers the interface of the platform, for example ports, and calls the filter. The differences of one ECU are only in the adapter."
+rubric = ["Function in plain C without platform headers", "One adapter for each platform", "Differences of an ECU only in the adapter"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0028"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is the job of `NeoSwSITKCust_Classic`?"
+back = "It is the AUTOSAR adapter: it connects the ports of the RTE with the generic source code."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0029"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is software for many ECUs often split into a function and an adapter?"
+back = "The function in plain C does not depend on a platform. For another platform only the adapter is different."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0030"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where do the differences of one ECU belong in this design?"
+back = "In the adapter, never in the generic part, because the next delivery replaces it."

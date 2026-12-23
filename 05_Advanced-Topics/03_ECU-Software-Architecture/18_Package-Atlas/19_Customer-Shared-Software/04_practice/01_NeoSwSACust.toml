@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-01-neoswsacust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A value of the library arrives in your domain with the wrong unit. Which file do you open first?"
+options = ["The A2L file of the library", "The C file of the Out adapter", "The schedule in `NeoConf`", "The C file of the In adapter"]
+answer = 1
+explanation = "The Out adapter copies a library result to the own name and converts it. The In adapter works in the other direction."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Two sides use the same large array with the same data type. Which connection needs no run time?"
+options = ["An alias in the linker header", "A second In adapter", "An Out adapter in a fast raster", "A copy in the library"]
+answer = 0
+explanation = "With an alias both names have the same address, so nothing is copied. A conversion is not possible this way."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0003"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A new delivery uses one more exchange value. The adapter was already changed, but the constant for the new value is missing. What happens in the build, and why is this good?"
+model_answer = "The adapter checks that the constant exists. Without it the compiler stops with an error. This is good because the missing connection is found in the build. Without the check the condition would count as false, the adapter code would be left out, and the value would never arrive."
+rubric = ["The compiler stops with an error", "The adapter checks that the constant exists", "Without the check the connection would be missing silently"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0004"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What may an adapter do, and what not?"
+back = "It reads a value, converts it and writes it under the other name. The function itself stays in the library or in the application."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where is the switch that decides whether an adapter exists?"
+back = "In the system constants of the library delivery (`NeoSwSCust`), not in the adapter package."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two connections does `NeoSwSACust` offer?"
+back = "An adapter process that copies a value, and a linker alias that gives two names the same address."

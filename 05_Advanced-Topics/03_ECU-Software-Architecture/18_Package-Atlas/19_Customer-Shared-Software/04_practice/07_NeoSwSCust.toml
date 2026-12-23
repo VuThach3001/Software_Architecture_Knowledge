@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-07-neoswscust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0037"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want to know whether the library or the own software produces a signal. What do you look at?"
+options = ["The symbols in the object archive", "The system constant of the signal", "The entry in the A2L file", "The alias in the linker header"]
+answer = 1
+explanation = "The system constants of the delivery say for each value who produces it. The adapters test them with `#if`."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0038"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Only the archive of a new delivery was copied. Which result is most likely?"
+options = ["The build repairs the other files", "The linker refuses every old archive", "The files describe the old code", "The A2L file is taken from the archive"]
+answer = 2
+explanation = "Constants, variable description and A2L still describe the old library. All parts of a delivery must be replaced together."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0039"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe the way from a new library delivery to a tested build in at least four steps, and say what each step can find."
+model_answer = "Replace all files of the delivery together. Run the data stage, which finds unknown names and changed types. Compile the adapters, which finds missing constants. Link the software, which finds missing services as unresolved symbols. Check a value with a measurement tool, which shows whether the A2L file fits."
+rubric = ["All parts are replaced together", "Data stage finds unknown names or changed types", "Adapters find missing constants", "The link finds missing services"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where are the replacement switches of the shared software?"
+back = "In the system constants of the variable description in `NeoSwSCust`, one for each exchange value."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does an unresolved symbol after a new delivery mean?"
+back = "The library calls a function or uses a variable that the project does not supply, or an adapter calls a function that the library no longer has."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0042"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which stage of the build reads the A2L part of the library?"
+back = "The post-build stage. It merges the part and fills in the addresses after the link."
