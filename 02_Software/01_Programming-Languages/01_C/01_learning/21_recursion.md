@@ -105,8 +105,7 @@ works.
 The notes in this repository record no recursive function there. They do show how much care the stack gets:
 `neo_OsMeasmt_MultiStackTrace.c` writes known markers to fixed positions of the stack and looks which ones have been
 overwritten. This gives the deepest use so far. AUTOSAR OS can also check the stack for an overflow at a context
-switch (SWS_OS 7.5). Both are described in [Runtime and stack
-measurement](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/14_runtime_and_stack_measurement.md).
+switch (SWS_OS 7.5). Both are described in [Runtime and stack measurement](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/14_runtime_and_stack_measurement.md).
 A measurement only sees the paths that were run, so a recursion with an unknown depth would make its result worth
 little.
 

@@ -96,14 +96,11 @@ partner may time out.
 
 #### 2. In the Reference Package
 - The deliverable ELF is about 120 MB with debug information, and two Green Hills debugger files (`.dla`, `.dnm`) lie
-  next to it ([From sources to a flashable
-  image](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)).
+  next to it ([From sources to a flashable image](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)).
 - The compiler gets `-g -dwarf2` *together with* full optimisation, so debugging is done on the real, optimised code.
-  Other flags make the source paths in the debug data relative ([Compiler flags
-  explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
+  Other flags make the source paths in the debug data relative ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
 - The counterpart of a core dump is the trap log: registers and call stack are saved across the reset, and the map
-  file turns the addresses into names ([Trap
-  logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).
+  file turns the addresses into names ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).
 
 #### 3. Worked Example
 [lookup_crash.c](../02_example/23_debugging_with_gcc_and_gdb/lookup_crash.c) prints two limits and dies. Built with
@@ -150,10 +147,8 @@ The loop in `fill` writes `samples[4]`, one element too far. Without the watchpo
 | Record and replay | `rr` on Linux: run backwards from the crash |
 
 **Related**
-- [24 Profiling and static analysis](24_profiling_and_static_analysis.md) · [34 Signals](34_signals.md) · [11 Stack,
-  heap and lifetime](11_stack_heap_and_lifetime.md)
-- [Object files, ELF, map and
-  hex](../../../05_Build-System/01_Compilers-GCC/01_learning/04_object_archive_elf_map_hex.md)
+- [24 Profiling and static analysis](24_profiling_and_static_analysis.md) · [34 Signals](34_signals.md) · [11 Stack, heap and lifetime](11_stack_heap_and_lifetime.md)
+- [Object files, ELF, map and hex](../../../05_Build-System/01_Compilers-GCC/01_learning/04_object_archive_elf_map_hex.md)
 
 ### Summary Section
 (I write this part myself, from memory, after practising.)

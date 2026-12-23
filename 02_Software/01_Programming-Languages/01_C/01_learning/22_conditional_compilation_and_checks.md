@@ -93,18 +93,13 @@ include guards in [note 05](05_header_roles_and_include_hubs.md).
 #### 2. In the Reference Package
 - **`#error` as a net.** Each of the 269 generated `<Module>_MemMap.h` headers is one `#if defined … #elif … #error`
   chain: an unknown section name stops the compile. In `CanIf_MemMap.h`, for example, the matching branch also removes
-  its keyword with `#undef` ([Memory map header
-  generation](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/03_memory_map_header_generation.md),
+  its keyword with `#undef` ([Memory map header generation](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/03_memory_map_header_generation.md),
   [Memory mapping](../../../19_AUTOSAR/05_BSW-General/01_learning/04_memory_mapping.md)).
 - **Same constant, many headers.** System constants are repeated in 1,506 data headers. A guard with `#elif` and
-  `#error` stops the build if two values differ ([System
-  constants](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/04_Description-Formats/01_learning/04_system_constants_and_conditions.md)).
-- **Undefined macros** in `#if` are errors in this build ([Compiler flags
-  explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
-- AUTOSAR compares switches with `STD_ON` and does not test them with `#ifdef` ([Configuration
-  classes](../../../19_AUTOSAR/05_BSW-General/01_learning/08_config_classes_precompile_link_postbuild.md)), and
-  modules check each other's release with `#if` and `#error` (SWS_BSWGeneral 5.1.8, [Version
-  checks](../../../19_AUTOSAR/05_BSW-General/01_learning/07_version_checks.md)).
+  `#error` stops the build if two values differ ([System constants](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/04_Description-Formats/01_learning/04_system_constants_and_conditions.md)).
+- **Undefined macros** in `#if` are errors in this build ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
+- AUTOSAR compares switches with `STD_ON` and does not test them with `#ifdef` ([Configuration classes](../../../19_AUTOSAR/05_BSW-General/01_learning/08_config_classes_precompile_link_postbuild.md)), and
+  modules check each other's release with `#if` and `#error` (SWS_BSWGeneral 5.1.8, [Version checks](../../../19_AUTOSAR/05_BSW-General/01_learning/07_version_checks.md)).
 
 #### 3. Worked Example
 [build_checks.c](../02_example/22_conditional_compilation_and_checks/build_checks.c) needs a board number. The large
@@ -138,10 +133,8 @@ MISRA C:2012: `#undef` should not be used (Rule 20.5, advisory); the condition o
 advisory); all names in it are defined (20.9, required).
 
 **Related**
-- [04 Macro layers](04_macro_layers_and_compiler_abstraction.md) · [05 Header
-  roles](05_header_roles_and_include_hubs.md) · [03 Sections and pragmas](03_sections_and_pragmas.md)
-- [The compile
-  pipeline](../../../05_Build-System/01_Compilers-GCC/01_learning/01_compile_pipeline_preprocess_to_object.md)
+- [04 Macro layers](04_macro_layers_and_compiler_abstraction.md) · [05 Header roles](05_header_roles_and_include_hubs.md) · [03 Sections and pragmas](03_sections_and_pragmas.md)
+- [The compile pipeline](../../../05_Build-System/01_Compilers-GCC/01_learning/01_compile_pipeline_preprocess_to_object.md)
 
 ### Summary Section
 (I write this part myself, from memory, after practising.)

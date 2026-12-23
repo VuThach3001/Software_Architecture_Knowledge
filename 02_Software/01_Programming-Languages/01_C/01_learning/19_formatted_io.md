@@ -104,8 +104,7 @@ build the text.
 #### 2. In the Reference Package
 The notes in this repository record no `printf` in the target code. Errors are reported as numbers, not as text:
 `Det_ReportError` gets module, instance, service and error ids. The project hook `Det_ErrorSaver` counts the reports
-and keeps the first and the last one, and the buffer is read with a debugger ([Development and production
-errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)). This is the idea of
+and keeps the first and the last one, and the buffer is read with a debugger ([Development and production errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)). This is the idea of
 deferred logging: the meaning of the numbers stays on the PC.
 
 #### 3. Worked Example

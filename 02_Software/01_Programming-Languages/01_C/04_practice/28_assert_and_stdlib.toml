@@ -1,0 +1,69 @@
+note = "c-n-28-assert-and-stdlib"
+
+[[item]]
+id = "c-q-2801"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which condition is a good candidate for `assert`?"
+options = ["The user typed a valid number", "The sensor answered in time", "The file could be opened", "The internal index is below the array size"]
+answer = 3
+explanation = "Only the index is under the full control of the program. The other three can fail in a correct program and need error handling."
+
+[[item]]
+id = "c-q-2802"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`assert(init_timer() == 0);` The program is built with `-DNDEBUG`. What happens?"
+options = ["The timer is not initialised", "The timer starts, the result is ignored", "The compiler reports an error", "The program aborts at this line"]
+answer = 0
+explanation = "With NDEBUG the macro is empty and its argument is not evaluated. Call the function first and assert on the stored result."
+
+[[item]]
+id = "c-q-2803"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "`RAND_MAX` is 32,767. From how many different values of `rand()` does `rand() % 1000` give the result 5?"
+answer = 33
+answer_unit = "values"
+abs_tolerance = 0
+explanation = "32,768 = 32 x 1000 + 768. Results 0 to 767 come from 33 values each, 768 to 999 from 32."
+
+[[item]]
+id = "c-q-2804"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A comparison function for `qsort` ends with `return *(const int *)a - *(const int *)b;`. When does it fail, and how do you write it correctly?"
+model_answer = """
+If the values have different signs and are large, for example 2,000,000,000 and -2,000,000,000, the difference does not fit in int. Signed
+overflow is undefined; in practice the sign is often wrong, and the array is not sorted. Compare instead of subtracting: return
+(x > y) - (x < y), which gives 1, 0 or -1 without overflow.
+"""
+rubric = ["Difference can overflow", "Signed overflow is undefined, the sign may be wrong", "Use comparisons: (x > y) - (x < y)"]
+
+[[item]]
+id = "c-q-2805"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which three checks does a strict use of `strtol` need?"
+back = "`end == text` (no digits), `*end != '\\0'` (rest after the number), `errno == ERANGE` (does not fit; set errno to 0 before the call)."
+
+[[item]]
+id = "c-q-2806"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`exit`, `_Exit`, `abort`: who runs the `atexit` functions?"
+back = "Only `exit` (and `return` from `main`), in reverse order of registration. `_Exit` and `abort` skip them."
+
+[[item]]
+id = "c-q-2807"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does a Det report in the reference package differ from `assert`?"
+back = "It sends numbers (module, instance, API, error) instead of text, and it only records them. The program continues."

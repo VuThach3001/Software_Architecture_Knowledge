@@ -1,0 +1,70 @@
+note = "c-n-25-double-and-void-pointers"
+
+[[item]]
+id = "c-q-2501"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A function shall set the caller's variable `Node *head`. Which parameter type does it need?"
+options = ["`Node *`", "`Node *const`", "`const Node *`", "`Node **`"]
+answer = 3
+explanation = "Arguments are copied. To change the caller's pointer, the function needs the address of that pointer: `Node **`, called with `&head`."
+
+[[item]]
+id = "c-q-2502"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`int32_t m[5][6];` By how many bytes do the addresses `m + 1` and `m` differ?"
+answer = 24
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "m becomes a pointer to its first row, type int32_t (*)[6]. One step is one row: 6 x 4 = 24 bytes."
+
+[[item]]
+id = "c-q-2503"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`void *v = buf;` Which line is valid ISO C?"
+options = ["`v++;`", "`uint8_t x = *v;`", "`uint8_t *p = v;`", "`v[0] = 1u;`"]
+answer = 2
+explanation = "A void pointer converts to an object pointer without a cast. Dereferencing, indexing and arithmetic need a complete type; GCC accepts `v++` only as an extension."
+
+[[item]]
+id = "c-q-2504"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Why is `*(uint32_t *)&frame[1]` wrong for a byte array `frame`, although it works on many PCs? What do you write instead?"
+model_answer = """
+Two rules are broken. The address may not be aligned for uint32_t, and then the conversion itself is undefined; some CPUs trap.
+Also, the bytes are objects of a character type and may not be read as uint32_t (aliasing rule), so the optimiser may
+assume that it does not happen. Copy the bytes with memcpy into a uint32_t variable. The compiler turns this into one load
+where that is possible. The byte order must be handled separately.
+"""
+rubric = ["Alignment is not guaranteed", "Aliasing rule", "Use memcpy into a local variable", "Byte order is a separate question"]
+
+[[item]]
+id = "c-q-2505"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three typical uses of a pointer to a pointer"
+back = "Out-parameter that delivers a pointer, list of pointers such as `argv`, and the link pointer when a list is changed."
+
+[[item]]
+id = "c-q-2506"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `void **` not a generic out-parameter?"
+back = "It points to an object of type `void *`. Writing through it into an `int *` variable accesses that variable with the wrong type. Return a `void *` instead."
+
+[[item]]
+id = "c-q-2507"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What must a function with a `void *` parameter get in addition, and why?"
+back = "The size (and the number of elements, or a function that knows the type). The address alone says nothing about type or length."

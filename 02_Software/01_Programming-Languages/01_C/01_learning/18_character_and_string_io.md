@@ -96,8 +96,7 @@ written by hand and without waiting.
 
 #### 2. In the Reference Package
 Not used, as far as the notes in this repository record: they mention no `stdio.h`. Data leaves this ECU as signals in
-bus messages, not as a stream of text ([PDU concept and stack
-overview](../../../19_AUTOSAR/08_Communication-Stack/01_learning/01_pdu_concept_and_stack_overview.md)).
+bus messages, not as a stream of text ([PDU concept and stack overview](../../../19_AUTOSAR/08_Communication-Stack/01_learning/01_pdu_concept_and_stack_overview.md)).
 
 #### 3. Worked Example
 [read_line.c](../02_example/18_character_and_string_io/read_line.c) wraps `fgets` in a function that removes the
@@ -130,8 +129,7 @@ MISRA C:2012 Rule 21.6 forbids the input and output functions of the standard li
 `EOF` be compared only with the unmodified return value; it was added by Amendment 1.
 
 **Related**
-- [19 Formatted I/O](19_formatted_io.md) · [31 Stacks and queues](31_stacks_and_queues.md): the ring buffer · [11
-  Stack, heap and lifetime](11_stack_heap_and_lifetime.md)
+- [19 Formatted I/O](19_formatted_io.md) · [31 Stacks and queues](31_stacks_and_queues.md): the ring buffer · [11 Stack, heap and lifetime](11_stack_heap_and_lifetime.md)
 - [01 Fixed-width and platform types](01_fixed_width_and_platform_types.md)
 
 ### Summary Section

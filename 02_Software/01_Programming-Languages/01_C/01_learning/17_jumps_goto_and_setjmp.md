@@ -113,8 +113,7 @@ separators: the order in which arguments are evaluated is unspecified.
 #### 2. In the Reference Package
 The notes in this repository record no use of `goto` or `setjmp` there. What they do show is the opposite of a
 `longjmp` recovery: after a CPU exception, control does not go back to a safe point in the program.
-`neo_TrapLog_Handler` saves the state and the core is reset, so every module starts again from a known state ([Trap
-logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).
+`neo_TrapLog_Handler` saves the state and the core is reset, so every module starts again from a known state ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).
 
 #### 3. Worked Example
 [error_paths.c](../02_example/17_jumps_goto_and_setjmp/error_paths.c) runs the cleanup chain with a planted failure in
@@ -156,8 +155,7 @@ same or an enclosing block (15.3). A function should have one exit at its end (1
 (21.4, required), and the comma operator should not be used (12.3, advisory).
 
 **Related**
-- [11 Stack, heap and lifetime](11_stack_heap_and_lifetime.md): why the frame must still exist · [13 VLA and flexible
-  arrays](13_vla_flexible_arrays_and_complex.md) · [34 Signals](34_signals.md)
+- [11 Stack, heap and lifetime](11_stack_heap_and_lifetime.md): why the frame must still exist · [13 VLA and flexible arrays](13_vla_flexible_arrays_and_complex.md) · [34 Signals](34_signals.md)
 - [08 Coding rules](08_c99_subset_and_coding_rules.md): advisory, required, deviation
 
 ### Summary Section

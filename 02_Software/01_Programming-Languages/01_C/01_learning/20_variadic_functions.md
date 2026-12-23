@@ -109,8 +109,7 @@ only show in the one error message that is never tested. Keep them to logging, a
 #### 2. In the Reference Package
 The notes in this repository record no variadic functions there. The error interface shows the other way:
 `Det_ReportError` always takes the same four numbers (module, instance, service, error id), so each call can be
-checked by the compiler and stored in a record of fixed size ([Development and production
-errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)).
+checked by the compiler and stored in a record of fixed size ([Development and production errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)).
 
 #### 3. Worked Example
 **The missing decimal point.** `mean` from part 1, compiled with GCC 13.1 for x86-64 Windows, with `-Wall -Wextra` and
@@ -153,8 +152,7 @@ from it (10.0).
 MISRA C:2012 Rule 17.1 forbids the features of `<stdarg.h>` (required).
 
 **Related**
-- [19 Formatted I/O](19_formatted_io.md) · [04 Macro layers](04_macro_layers_and_compiler_abstraction.md) · [12
-  typedef and initialisers](12_typedef_and_initializers.md): compound literals
+- [19 Formatted I/O](19_formatted_io.md) · [04 Macro layers](04_macro_layers_and_compiler_abstraction.md) · [12 typedef and initialisers](12_typedef_and_initializers.md): compound literals
 - [11 Stack, heap and lifetime](11_stack_heap_and_lifetime.md)
 
 ### Summary Section

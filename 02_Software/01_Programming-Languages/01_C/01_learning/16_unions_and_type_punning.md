@@ -149,8 +149,7 @@ MISRA C:2012 Rule 19.2 (advisory) says that unions should not be used. Projects 
 unions, document it.
 
 **Related**
-- [15 Packing data and bit-fields](15_packing_data_and_bit_fields.md) · [14 Bitwise operators and
-  masks](14_bitwise_operators_and_masks.md) · [25 Double and void pointers](25_double_and_void_pointers.md)
+- [15 Packing data and bit-fields](15_packing_data_and_bit_fields.md) · [14 Bitwise operators and masks](14_bitwise_operators_and_masks.md) · [25 Double and void pointers](25_double_and_void_pointers.md)
 - [02 volatile, const and qualifiers](02_volatile_const_and_qualifiers.md): `restrict`, the promise about aliasing
   that you make yourself
 
