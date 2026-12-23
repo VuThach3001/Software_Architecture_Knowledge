@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
-  <title id="title">The battery voltage on its way to the application</title>
-  <desc id="description">Four steps from left to right. The ADC hardware delivers the raw value 2048. The signal service turns it into 2.5006 volts at the pin. The device driver filters ten samples and calculates a battery voltage of 14.00 volts. The application compares it with the invented limits 10 and 17 volts and finds it normal. Below each step stands where it runs: hardware, 1 ms task on core 1, 10 ms task on core 2, 100 ms task on core 0. The four highlights repeat in order.</desc>
+  <title id="title">The supply voltage on its way to the application</title>
+  <desc id="description">Four steps from left to right. All values are invented. The ADC hardware delivers the raw value 640. The signal service turns it into 2.5 volts at the pin. The device driver filters five samples and calculates a supply voltage of 12.5 volts. The application compares it with the limits 9 and 16 volts and finds it normal. Below each step stands where it runs: hardware, 5 ms task, 20 ms task, 50 ms task. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
@@ -24,8 +24,8 @@
     }
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
-  <text x="34" y="46" font-size="29" font-weight="750">The battery voltage on its way to the application</text>
-  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">EXAMPLE VALUES</text>
+  <text x="34" y="46" font-size="29" font-weight="750">The supply voltage on its way to the application</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
 
   <g transform="translate(32 84)">
     <rect class="step" width="216" height="268" rx="16"/>
@@ -37,8 +37,8 @@
       <path d="M41 112C66 112 72 82 100 82S140 95 175 78" stroke="#b3261e"/>
       <path d="M63 118V101 M91 118V84 M119 118V85 M147 118V88"/>
     </g>
-    <text class="key" x="17" y="177">raw 2048</text>
-    <text class="body" x="17" y="210">12-bit result,</text>
+    <text class="key" x="17" y="177">raw 640</text>
+    <text class="body" x="17" y="210">10-bit result,</text>
     <text class="body" x="17" y="233">copied to RAM</text>
   </g>
 
@@ -52,9 +52,9 @@
       <path d="M37 96H70 M61 87L70 96L61 105 M146 96H179 M170 87L179 96L170 105"/>
       <path d="M94 84L122 108 M122 84L94 108"/>
     </g>
-    <text class="key" x="17" y="177">2.5006 V</text>
+    <text class="key" x="17" y="177">2.5 V</text>
     <text class="body" x="17" y="210">Voltage at the pin,</text>
-    <text class="body" x="17" y="233">0.2 mV per digit</text>
+    <text class="body" x="17" y="233">1 mV per digit</text>
   </g>
 
   <g transform="translate(512 84)">
@@ -63,20 +63,15 @@
     <text class="phase" x="17" y="34">3. Device driver</text>
     <rect x="17" y="54" width="182" height="83" rx="12" fill="#d9f2d9"/>
     <g class="icon">
-      <rect x="35" y="88" width="9" height="30" fill="#fff"/>
-      <rect x="50" y="91" width="9" height="27" fill="#fff"/>
-      <rect x="65" y="87" width="9" height="31" fill="#fff"/>
-      <rect x="80" y="64" width="9" height="54" fill="#b3261e"/>
-      <rect x="95" y="89" width="9" height="29" fill="#223f56"/>
-      <rect x="110" y="90" width="9" height="28" fill="#fff"/>
-      <rect x="125" y="88" width="9" height="30" fill="#fff"/>
-      <rect x="140" y="92" width="9" height="26" fill="#fff"/>
-      <rect x="155" y="89" width="9" height="29" fill="#fff"/>
-      <rect x="170" y="91" width="9" height="27" fill="#fff"/>
+      <rect x="45" y="88" width="14" height="30" fill="#fff"/>
+      <rect x="73" y="91" width="14" height="27" fill="#fff"/>
+      <rect x="101" y="64" width="14" height="54" fill="#b3261e"/>
+      <rect x="129" y="89" width="14" height="29" fill="#223f56"/>
+      <rect x="157" y="92" width="14" height="26" fill="#fff"/>
     </g>
-    <text class="key" x="17" y="177">14.00 V</text>
-    <text class="body" x="17" y="210">Fifth largest of ten,</text>
-    <text class="body" x="17" y="233">20 mV per digit</text>
+    <text class="key" x="17" y="177">12.5 V</text>
+    <text class="body" x="17" y="210">Median of five,</text>
+    <text class="body" x="17" y="233">100 mV per digit</text>
   </g>
 
   <g transform="translate(752 84)">
@@ -89,8 +84,8 @@
       <path d="M37 98C60 92 76 104 100 98S146 92 179 97"/>
     </g>
     <text class="key" x="17" y="177">Normal</text>
-    <text class="body" x="17" y="210">Between 10 V</text>
-    <text class="body" x="17" y="233">and 17 V</text>
+    <text class="body" x="17" y="210">Between 9 V</text>
+    <text class="body" x="17" y="233">and 16 V</text>
   </g>
 
   <path d="M140 384H860" stroke="#a9becd" stroke-width="3"/>
@@ -103,8 +98,8 @@
   <circle class="dot third" cx="620" cy="384" r="9"/>
   <circle class="dot fourth" cx="860" cy="384" r="9"/>
   <g class="phase" text-anchor="middle">
-    <text x="140" y="417">Hardware</text><text x="380" y="417">1 ms, core 1</text>
-    <text x="620" y="417">10 ms, core 2</text><text x="860" y="417">100 ms, core 0</text>
+    <text x="140" y="417">Hardware</text><text x="380" y="417">5 ms task</text>
+    <text x="620" y="417">20 ms task</text><text x="860" y="417">50 ms task</text>
   </g>
   <text x="500" y="454" class="body" text-anchor="middle">The application needs to know neither the ADC resolution, nor the pin, nor the divider.</text>
 </svg>

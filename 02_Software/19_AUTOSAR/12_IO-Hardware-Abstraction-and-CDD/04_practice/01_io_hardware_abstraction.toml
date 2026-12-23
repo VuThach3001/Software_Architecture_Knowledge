@@ -11,24 +11,24 @@ answer = 2
 explanation = "IoHwAb is integration code for one circuit. Its interfaces depend on how each signal is acquired, so it offers AUTOSAR interfaces that are not standardized."
 
 [[item]]
-id = "ar-io-hardware-abstraction-and-cdd-q-0002"
+id = "ar-io-hardware-abstraction-and-cdd-q-0015"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The analog signal service of the reference package receives the ratio 8194. The full scale is 32768, the reference is 5 V and one digit is 0.2 mV, so 25000 digits are 5 V. What is the voltage at the pin? Drop the remainder of the digits."
-answer = 1.2502
+prompt = "Invented values: an analog signal service receives the ratio 3000. The full scale is 10000 and the reference is 4 V. What is the voltage at the pin?"
+answer = 1.2
 answer_unit = "V"
 abs_tolerance = 0.0005
-explanation = "8194 * 25000 / 32768 = 6251.5, which gives 6251 digits. 6251 * 0.2 mV = 1.2502 V."
+explanation = "3000 * 4000 / 10000 = 1200 digits of 1 mV, which is 1.2 V."
 
 [[item]]
-id = "ar-io-hardware-abstraction-and-cdd-q-0003"
+id = "ar-io-hardware-abstraction-and-cdd-q-0016"
 status = "draft"
 part = 3
 type = "written"
-prompt = "The battery voltage drops suddenly. Explain why the application in the reference package may see it only after about 116 ms, and which part of the chain adds the most."
-model_answer = "The device driver takes the fifth largest of ten samples. Six samples must be low before this value is low, which takes up to 6 ms with one sample per millisecond. The value then waits up to 10 ms for the filter task and up to 100 ms for the application task. The sum is 116 ms. The 100 ms task of the reader adds the most. The ADC trigger period and the run times come on top."
-rubric = ["Six of ten samples must be low, up to 6 ms", "Up to 10 ms for the filter task", "Up to 100 ms for the application task", "Names the reading task as the largest part"]
+prompt = "In the invented example, the driver takes one sample every 5 ms, a 20 ms task calculates the median of five samples, and a 50 ms task reads the result. The supply voltage drops suddenly. Explain why the application may see it only after about 85 ms, and which part adds the most."
+model_answer = "The driver takes the median of five samples. Three samples must be low before the median is low, which takes up to 15 ms with one sample every 5 ms. The value then waits up to 20 ms for the filter task and up to 50 ms for the application task. The sum is 85 ms. The 50 ms task of the reader adds the most. The ADC trigger period and the run times come on top."
+rubric = ["Three of five samples must be low, up to 15 ms", "Up to 20 ms for the filter task", "Up to 50 ms for the application task", "Names the reading task as the largest part"]
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0004"
@@ -51,13 +51,13 @@ id = "ar-io-hardware-abstraction-and-cdd-q-0006"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How does software in the reference package read an analog signal, although the signal service has 43 described ports?"
+prompt = "How does software in the reference package read an analog signal, although the signal service has described ports?"
 back = "With a direct C call. No connector uses the ports, so the RTE generator creates no call for them."
 
 [[item]]
-id = "ar-io-hardware-abstraction-and-cdd-q-0007"
+id = "ar-io-hardware-abstraction-and-cdd-q-0017"
 status = "draft"
 part = 2
 type = "card"
-prompt = "The compatibility layer for analog signals returns only a value. What should the reader do with it?"
-back = "Judge the value itself before using it, for example with a range check."
+prompt = "There is a layer between an analog signal service and its reader. What should you check?"
+back = "What the layer passes on: only the value, or also its quality. A range check at the reader is useful in both cases."

@@ -52,7 +52,7 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "In which two ways does engine position data leave NeoEpm?"
-back = "As global messages for most readers, and through an adapter component with six ports that is connected to NeoESC."
+back = "As global messages for most readers, and through the ports of an adapter component that is connected to NeoESC."
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0014"

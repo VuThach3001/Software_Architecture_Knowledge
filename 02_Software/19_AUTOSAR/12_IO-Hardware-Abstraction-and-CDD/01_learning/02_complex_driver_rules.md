@@ -97,7 +97,7 @@ flowchart LR
   E -->|"registers"| H
   E -->|"global messages"| A["Most readers"]
   E -->|"global messages"| L["Adapter component<br/>in NeoConf"]
-  L -->|"6 ports, RTE"| C["NeoESC"]
+  L -->|"ports, RTE"| C["NeoESC"]
   classDef app fill:#cfe8ff,color:#152f43
   classDef rte fill:#ffe4b3,color:#4a3410
   classDef cdd fill:#fff3b0,color:#4a3f10
@@ -111,26 +111,26 @@ flowchart LR
 
 | Topic | Guideline | Reference package |
 |---|---|---|
-| File names | `CDD_<Module>` recommended (6.3.1) | Own names in all six packages |
+| File names | `CDD_<Module>` recommended (6.3.1) | Own names |
 | Component type | Complex driver type (6.4) | Used by one component of `NeoESC`, but by none in the five driver packages. Their functions run in generated components of the type *application* |
-| Way to the RTE | Ports of the driver (6.4) | Small adapter components, also of the type *application*. One copies messages of `NeoEpm` to six ports, another serves `NeoInjVlv` with two |
+| Way to the RTE | Ports of the driver (6.4) | Small adapter components, also of the type *application*. One copies messages of `NeoEpm` to ports, another serves `NeoInjVlv` |
 | Hardware access | MCAL preferred (7.3.1) | A non-standard timer library in `Mcal`, plus direct register access |
 | Initialization | Only EcuM and BswM (7.3.2) | Partly: some functions are in the EcuM startup list, others run in initialization tasks of the OS |
 | Memory | Only NvM (7.3.3) | `NeoEpm` uses NvM, but see below |
 | Fault reports | Standard Dem functions (7.3.8) | Functions of the package's own diagnostic system management |
 
-Outside these packages the complex driver type is common. 21 more component types use it, all in the safety
-package `NeoSftyHw` and in `NeoFieDataMngt`, which records field data.
+Outside these packages the complex driver type is common. Components of `NeoSftyHw` and `NeoFieDataMngt` use it, for
+example.
 
 ##### Standard timer drivers are not used
 
-A search for standard ICU, PWM, SPI and GPT driver calls finds none in the six packages. All five driver
-packages use the timer library or the timer registers directly. In `NeoEpm` these are 14 of the 47 C files, in
-`NeoESVlv` one of 15.
+A search for standard ICU, PWM, SPI and GPT driver calls finds none in the six packages. The driver
+packages use the timer library or the timer registers directly. Usually only a small part of the files does this. The rest
+calculates and does not know the hardware.
 
 ##### Main functions before the OS starts
 
-After power-on, the error trace of `NeoEpm` reads two NvM blocks before the OS runs. The data access follows
+After power-on, `NeoEpm` reads NvM data before the OS runs. The data access follows
 the guideline, because it uses NvM functions (7.3.3). But no task calls the NvM main function at that time.
 The init function therefore calls it in a loop until each job is finished. In the same loop it calls the main
 function of the memory interface below NvM.
@@ -147,7 +147,7 @@ Why does the engine position need a complex driver? We follow one edge of the ca
 ```mermaid
 sequenceDiagram
   participant T as Timer module
-  participant I as Interrupt on core 4
+  participant I as Interrupt
   participant Q as Event buffer
   participant S as Engine-synchronous task
   T->>T: edge arrives, time and angle are stored
@@ -167,7 +167,7 @@ $$6000 \cdot 360° / 60\,000\ \text{ms} = 36°\ \text{per ms}$$
 |---|---|---|
 | A 1 ms task reads the pin | Up to 1 ms | 36° |
 | The interrupt reads the clock, 20 µs late (assumed) | 0.02 ms | 0.72° |
-| The timer hardware stores the time, 50 ns steps | 0.00005 ms | 0.0018° |
+| The timer hardware stores the time, 100 ns steps (assumed) | 0.0001 ms | 0.0036° |
 
 An injection must be placed with an error far below one degree. The first method is useless, and the second one
 gets worse when the core is busy. The third one is what `NeoEpm` does. Its interrupt can start 20 µs

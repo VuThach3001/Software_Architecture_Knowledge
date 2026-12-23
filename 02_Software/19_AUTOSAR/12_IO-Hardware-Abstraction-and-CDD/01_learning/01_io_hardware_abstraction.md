@@ -2,7 +2,7 @@
 id: ar-io-hardware-abstraction-and-cdd-n-01-io-hardware-abstraction
 title: IO hardware abstraction
 kind: concept
-packages: [NeoIoSrv, NeoIoExtDev, NeoElDev, Mcal, NeoDSMApl, NeoConf, configuration_output]
+packages: [NeoIoSrv, NeoIoExtDev, NeoElDev, Mcal, NeoConf, configuration_output]
 sources:
   spec:
     - { release: R19-11, document: SWS_IOHardwareAbstraction, section: "1, 5.1.2, 5.2, 7.1.2, 7.2.1, 7.2.2, 7.3.2.1, 7.3.2.2, 7.4.2, 7.5.2.4, 7.10.2.1" }
@@ -12,13 +12,10 @@ sources:
     - { package: NeoIoSrv, path: "NeoIoSrv/neo_IoSigIfAdapt" }
     - { package: NeoIoExtDev, path: "NeoIoExtDev" }
     - { package: NeoElDev, path: "NeoElDev" }
-    - { package: NeoDSMApl, path: "NeoDSMApl" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
-    - { package: configuration_output, path: "_neoout/neo_IoMcuAdc_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neo_IoSigAdc_Cfg.h" }
     - { package: configuration_output, path: "_neoout/neo_IoSigAdc_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-    - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
 status: draft
 ---
 
@@ -30,7 +27,7 @@ status: draft
 - What is an ECU signal, and why does it not name a pin or an ADC channel?
 - Why does AUTOSAR give no C functions for this layer?
 - What does it mean that the signal ports of the reference package have no connector?
-- How old can the battery voltage be when the application reads it?
+- How old can a supply voltage be when the application reads it?
 
 ### Notes Section
 
@@ -86,15 +83,15 @@ That decision belongs to the responsible component (7.1.2).
 
 #### 2. In the Reference Package
 
-There is no module with the name IoHwAb. The package `NeoIoSrv` plays this role. It has 19 modules:
-13 for signals (`neo_IoSig…`) and 6 for the diagnosis of outputs (`neo_IoDiag…`). A second layer sits on top.
+There is no module with the name IoHwAb. The package `NeoIoSrv` plays this role. It has
+modules for signals (`neo_IoSig…`) and modules for the diagnosis of outputs (`neo_IoDiag…`). A second layer sits on top.
 The device encapsulation, for example `NeoElDev`, turns a pin voltage into a physical value.
 
 ```mermaid
 flowchart TB
   C["Application"] -->|"reads a global message"| D["Device driver<br/>in NeoElDev"]
   D -->|"C call"| S["Analog signal service<br/>in NeoIoSrv"]
-  P["43 ports described in ARXML"] -.-|"same module"| S
+  P["Ports described in ARXML"] -.-|"same module"| S
   N["No connector uses the ports"] -.- P
   S -->|"function pointer"| M["Result buffer module<br/>in Mcal"]
   S -->|"function pointer"| X["Empty device<br/>for signals not fitted"]
@@ -111,13 +108,13 @@ flowchart TB
 
 ##### Described as components, used as C functions
 
-Twelve of the modules are described with the component type of the standard and placed in the
-top-level composition. The analog module offers 43 ports, one per configured signal. That fits
+The modules are described with the component type of the standard and placed in the
+top-level composition. The analog module offers one port per configured signal. That fits
 the advice in 7.10.2.1.
 
-However, no connector in any ARXML file of the package refers to these twelve components. An RTE generator only
-considers connected ports (7.4.2), and the generated RTE indeed contains no call to these services. Software calls them directly in C.
-A search finds the analog read call in 64 C files: 46 generated files and 18 files in seven packages.
+However, no connector in any ARXML file of the package refers to these components. An RTE generator only
+considers connected ports (7.4.2), and the generated RTE indeed contains no call to these services. Software calls them directly in C,
+from generated files and from hand-written ones.
 
 | Topic | R19-11 | Reference package |
 |---|---|---|
@@ -128,51 +125,52 @@ A search finds the analog read call in 64 C files: 46 generated files and 18 fil
 
 ##### Two details of the analog service
 
-- The service finds the driver through a table with three entries. Two are variants of the microcontroller
-  ADC. The third is an empty device for signals that are not fitted.
-  The table could also hold an external chip.
-- All 64 files read through a small compatibility layer, `neo_IoSigIfAdapt`. It returns
-  only the value. The reader should therefore judge the value itself, for example with the range check in part 3.
+- The service finds the driver through a table. An entry can be the microcontroller ADC, an external chip or an
+  empty device for signals that are not fitted.
+- There can be layers between the service and the reader, for example for compatibility with older software. Check what
+  each layer passes on: only the value, or also its quality. A range check at the reader, as in part 3, is useful in both cases.
 
 #### 3. Worked Example
 
-We follow the battery voltage from the pin to the application.
+We follow the supply voltage from the pin to the application. The ECU is the **invented** one for a small electric drive that the
+topic [MCAL in the package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/10_MCAL/README.md)
+uses. **All numbers, periods and limits are invented.** The steps show the usual division of work.
 
-![Four steps of the battery voltage from the ADC result to the application](assets/01_io_hardware_abstraction-battery-voltage.svg)
-*The same signal at four stations. The raw value 2048 and the divider factor 5.6 are made up for this example, so the voltages that follow from them are too.*
+![Four steps of the supply voltage from the ADC result to the application](assets/01_io_hardware_abstraction-battery-voltage.svg)
+*The same signal at four stations. All values are made up for this example.*
 
-1. **ADC hardware.** A hardware trigger starts the conversion of a group of 32 signals. The results have 12 bits.
-   An interrupt on core 3 copies them to a RAM buffer. We assume the raw value 2048.
-2. **Result buffer module, in `Mcal`.** It scales the raw value to a ratio between 0 and 32767, which
-   does not depend on the ADC resolution. For 2048 the ratio is 16388.
-3. **Signal service, in `NeoIoSrv`.** It multiplies by the reference of 5 V. One digit is 0.2 mV:
+1. **ADC hardware.** A timer starts a conversion every 500 µs. The result has 10 bits, so it lies between 0 and 1023.
+   An interrupt copies it to a RAM buffer. We assume the raw value 640.
+2. **Result buffer module, in `Mcal`.** It scales the raw value to a ratio with the full scale 10,000. The ratio does not
+   depend on the ADC resolution:
 
-$$16388 \cdot 25000 / 32768 = 12503 \text{ digits} = 2.5006\ \text{V at the pin}$$
+$$640 \cdot 10000 / 1024 = 6250$$
 
-4. **Device driver, in `NeoElDev`.** It stores one sample in every run of the 1 ms task on core 1.
-   Steps 2 and 3 run inside this read call. The 10 ms task on core 2 takes the last ten samples and picks the
-   fifth largest. A single spike has little effect. A curve then converts pin voltage to battery voltage.
-   Its real values are not used here; we assume a straight line with the factor 5.6:
+3. **Signal service, in `NeoIoSrv`.** It multiplies by the reference of 4 V. One digit is 1 mV:
 
-$$2.5006\ \text{V} \cdot 5.6 = 14.00\ \text{V} = 700 \text{ digits of } 20\ \text{mV}$$
+$$6250 \cdot 4000 / 10000 = 2500 \text{ digits} = 2.5\ \text{V at the pin}$$
 
-5. **Range check.** The same function checks if the pin voltage is inside its valid range. We assume 0.5 V to 4.5 V. If it is outside, it
-   marks the signal quality as invalid at once and sends the fault to a debouncing step. 2.5 V is fine.
-6. **Application, in `NeoDSMApl`.** A 100 ms task on core 0 reads the global message. It checks
-   if the voltage is too low or too high for a reliable fault detection. We assume a low limit of 10 V, with
-   a return at 10.5 V, and a high limit of 17 V, with a return at 16.5 V. At 14.00 V nothing happens.
+4. **Device driver, in `NeoElDev`.** It stores one sample every 5 ms. Steps 2 and 3 run inside this read call. A 20 ms task
+   takes the last five samples and picks the middle one, the **median**. A single spike has no effect. A divider on the
+   board made the voltage five times smaller, so the driver multiplies by 5:
+
+$$2.5\ \text{V} \cdot 5 = 12.5\ \text{V} = 125 \text{ digits of } 100\ \text{mV}$$
+
+5. **Range check.** The driver also checks if the pin voltage is possible at all. We assume 0.5 V to 3.5 V. A value
+   outside points to a broken wire or a short circuit. It must be marked as invalid. 2.5 V is fine.
+6. **Application.** A 50 ms task reads the value. It checks if the voltage is too low or too high for the motor. We assume a
+   low limit of 9 V, with a return at 9.5 V, and a high limit of 16 V, with a return at 15.5 V. At 12.5 V nothing happens.
 
 ##### How old is the value?
 
-Assume that the battery voltage drops suddenly. The fifth largest of ten samples becomes low when
-six samples are low. This takes up to 6 ms. The value can then wait 10 ms for the filter task and 100 ms for
+Assume that the supply voltage drops suddenly. The median of five samples becomes low when
+three samples are low. This takes up to 15 ms. The value can then wait 20 ms for the filter task and 50 ms for
 the application task:
 
-$$6 + 10 + 100 = 116\ \text{ms}$$
+$$15 + 20 + 50 = 85\ \text{ms}$$
 
 This is an upper bound for the tasks. The ADC trigger period and the run times come on top. The largest
-part comes from the reader, so an age attribute for the IO layer alone would not show it. The voltage
-limits above are invented. Real limits and filter settings are calibration data and can change.
+part comes from the reader, so an age attribute for the IO layer alone would not show it.
 
 #### 4. Elsewhere
 
