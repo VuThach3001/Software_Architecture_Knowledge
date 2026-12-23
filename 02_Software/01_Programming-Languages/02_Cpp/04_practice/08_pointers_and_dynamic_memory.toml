@@ -1,0 +1,70 @@
+note = "cpp-n-08-pointers-and-dynamic-memory"
+
+[[item]]
+id = "cpp-q-0801"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`int *const p = &x;` Which statement is an error?"
+options = ["`*p = 5;`", "`p = &y;`", "`int z = *p;`", "`if (p == &x) {}`"]
+answer = 1
+explanation = "Read from right to left: p is a constant pointer to int. The pointer cannot move, the int can change."
+
+[[item]]
+id = "cpp-q-0802"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does plain `new T` do if there is no memory, with exceptions enabled?"
+options = ["It returns nullptr", "It waits for free memory", "It returns a smaller block", "It throws std::bad_alloc"]
+answer = 3
+explanation = "A check for nullptr after plain new is useless. `new (std::nothrow) T` is the form that returns nullptr."
+source = { ref = "ISO C++17 (draft N4659)", section = "[expr.new]" }
+
+[[item]]
+id = "cpp-q-0803"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`std::uint32_t *p` holds the address 0x2000'0010. How many bytes higher is the address `p + 3`?"
+answer = 12
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "Pointer arithmetic counts elements: 3 * sizeof(std::uint32_t) = 3 * 4 = 12 bytes, so 0x2000'001C."
+
+[[item]]
+id = "cpp-q-0804"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Your team wants to allow `new` in a controller that must run for months. Which risks do you name, and which three alternatives do you offer?"
+model_answer = """
+Risks: the time of an allocation has no small upper limit; the heap can fragment, so that a request fails although enough bytes are free in
+total; and a failure at run time needs a reaction that is hard to define and to test. Alternatives: allocate only during start-up, before
+the real-time work begins; take blocks of fixed size from a pool; use fixed-size containers such as std::array and no heap at all.
+"""
+rubric = ["Time not predictable", "Fragmentation", "Reaction to a failed allocation", "Only at start-up, or pools", "Fixed-size containers without a heap"]
+
+[[item]]
+id = "cpp-q-0805"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why `nullptr` and not `NULL`?"
+back = "`NULL` is an integer constant in C++, so it can select an overload for int. `nullptr` has its own type and converts only to pointers (and to bool in a condition)."
+
+[[item]]
+id = "cpp-q-0806"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does placement new do, and how is the object destroyed?"
+back = "It runs the constructor in memory that you provide, without allocating. You call the destructor yourself: `p->~T();`. No delete."
+
+[[item]]
+id = "cpp-q-0807"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which calls belong together: new, new[], malloc?"
+back = "new with delete, new[] with delete[], malloc with free. Every other pairing is undefined behaviour."

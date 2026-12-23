@@ -1,0 +1,70 @@
+note = "cpp-n-02-namespaces-and-linkage"
+
+[[item]]
+id = "cpp-q-0201"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which of these brings exactly one name into the current scope?"
+options = ["`using namespace adc;`", "`namespace a = adc;`", "`using adc::read;`", "`namespace { int read(); }`"]
+answer = 2
+explanation = "That is a using declaration. The directive makes all names visible, the alias renames the namespace, and the last line declares a new private function."
+source = { ref = "ISO C++17 (draft N4659)", section = "[namespace.udecl]" }
+
+[[item]]
+id = "cpp-q-0202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A file with `using namespace std;` and a global `int count;` stops compiling after a new `#include`. What is the most likely reason?"
+options = ["The global needs more memory now", "The new header made `std::count` visible too", "A header may only be included once", "`count` became a keyword"]
+answer = 1
+explanation = "The directive makes every std name visible that any header declares. `<algorithm>` declares std::count, so an unqualified `count` is ambiguous."
+
+[[item]]
+id = "cpp-q-0203"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Two .cpp files each define a different helper `struct Item` with a constructor. The program behaves strangely. What is the clean cure?"
+options = ["Declare both structures `static`", "Put both into the same header", "Compile the files in another order", "Put each into an unnamed namespace"]
+answer = 3
+explanation = "Two different classes with one name break the one-definition rule, and the linker keeps one constructor. An unnamed namespace makes each type private to its file; `static` cannot be applied to a type."
+
+[[item]]
+id = "cpp-q-0204"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A colleague wants to put `using namespace drv;` at the end of a driver header 'to save typing'. Give your arguments against it and an alternative."
+model_answer = """
+Every file that includes the header gets the directive, directly or through other headers, and cannot switch it off. Names of drv may then
+clash with names of other libraries; the error appears at the use, in code of somebody else, or a call quietly selects another overload.
+Alternatives: write drv:: in the header, and let each source file decide itself, with a using declaration inside a function or a short
+namespace alias.
+"""
+rubric = ["Affects all including files", "Cannot be undone by them", "Clash or different overload far away", "Alternative: qualified names, local using declaration or alias"]
+
+[[item]]
+id = "cpp-q-0205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is argument-dependent lookup?"
+back = "For an unqualified call the compiler also searches the namespaces of the argument types. This is why `std::cout << s` finds `std::operator<<`."
+
+[[item]]
+id = "cpp-q-0206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Unnamed namespace or `static`: what is the difference?"
+back = "Both give internal linkage to functions and variables. Only the unnamed namespace also works for types."
+
+[[item]]
+id = "cpp-q-0207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which linkage has `const int size = 8;` at namespace scope in C++, and in C?"
+back = "C++: internal, so it may stand in a header. C: external. `inline constexpr` (C++17) gives one shared object."

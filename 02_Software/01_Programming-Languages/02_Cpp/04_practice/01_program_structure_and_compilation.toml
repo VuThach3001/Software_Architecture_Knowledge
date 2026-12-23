@@ -1,0 +1,71 @@
+note = "cpp-n-01-program-structure-and-compilation"
+
+[[item]]
+id = "cpp-q-0101"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`gcc main.cpp -o main` ends with undefined references to `std::cout`. Why?"
+options = ["gcc compiles every file as C", "gcc does not link the C++ standard library", "The header `<iostream>` was not found", "`main.cpp` lacks an `extern \"C\"` block"]
+answer = 1
+explanation = "gcc recognises .cpp and compiles it as C++. Only the link step differs: g++ adds libstdc++, gcc does not."
+source = { ref = "GCC manual", section = "Compiling C++ Programs" }
+
+[[item]]
+id = "cpp-q-0102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A header with an include guard defines `int twice(int x) { return 2 * x; }`. Two source files include it. What happens?"
+options = ["The compiler rejects the second file", "It works, because the guard removes the copy", "The linker reports a multiple definition", "The function is inlined automatically"]
+answer = 2
+explanation = "The guard works inside one translation unit. Both object files contain twice, so the linker complains. Declare it inline, or move the body into one .cpp file."
+source = { ref = "ISO C++17 (draft N4659)", section = "[basic.def.odr]" }
+
+[[item]]
+id = "cpp-q-0103"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You write `void TIM2_IRQHandler() { ... }` in a .cpp file. The interrupt still lands in the default handler. What is missing?"
+options = ["`extern \"C\"`, so the name stays unmangled", "`volatile` in front of the function", "`inline`, so the code is placed directly", "`static`, so the vector table can see it"]
+answer = 0
+explanation = "The vector table refers to the plain name. The mangled function is a different symbol, so the weak default handler stays in place, without a warning."
+
+[[item]]
+id = "cpp-q-0104"
+type = "written"
+status = "draft"
+part = 1
+prompt = "On a new board every global C++ object contains zeros, although its constructor sets other values. Local objects are fine. Explain the cause and where to look."
+model_answer = """
+Constructors of global objects run before main. On a microcontroller the start-up code has to call them: it walks a list of function
+pointers, normally in the section .init_array. Here that loop is missing, or the linker script does not keep the section, so only the
+zero-initialisation of .bss took place. Check the start-up file for the loop and the linker script for .init_array with KEEP.
+Local objects are constructed where they are defined and do not need this list.
+"""
+rubric = ["Global constructors run before main", "Start-up code must call them", ".init_array (section or list of pointers)", "Check start-up file and linker script"]
+
+[[item]]
+id = "cpp-q-0105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What may a header contain without breaking the one-definition rule?"
+back = "Declarations, class definitions, templates, `inline` functions and variables, and constants (`constexpr`). Not: ordinary function definitions and plain global variables."
+
+[[item]]
+id = "cpp-q-0106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Name mangling: what is it, and why does C++ need it?"
+back = "The object file stores the function name together with its parameter types, for example `_Z3addii`. Overloaded functions share a name, and the linker must tell them apart."
+
+[[item]]
+id = "cpp-q-0107"
+type = "card"
+status = "draft"
+part = 1
+prompt = "In which order are global objects of different source files constructed?"
+back = "Not specified. Only inside one file is it top to bottom. So a global constructor must not use a global of another file."

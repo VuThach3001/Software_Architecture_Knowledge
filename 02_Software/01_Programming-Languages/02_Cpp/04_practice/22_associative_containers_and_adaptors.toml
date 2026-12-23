@@ -1,0 +1,69 @@
+note = "cpp-n-22-associative-containers-and-adaptors"
+
+[[item]]
+id = "cpp-q-2201"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`std::map<std::string, int> m;` is empty. What is `m.size()` after `if (m[\"x\"] == 0) { }`?"
+options = ["0", "1", "The program throws", "It does not compile"]
+answer = 1
+explanation = "operator[] creates a missing key with the value 0. Use find() or contains() for a test."
+
+[[item]]
+id = "cpp-q-2202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You must print all keys from 100 to 200 in rising order, often. Which container fits?"
+options = ["`std::unordered_map`", "`std::priority_queue`", "`std::stack`", "`std::map`"]
+answer = 3
+explanation = "A tree is sorted: start at lower_bound(100) and stop after 200. A hash table has no order, and adaptors have no iterators."
+
+[[item]]
+id = "cpp-q-2203"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does `std::queue<T, std::vector<T>>` fail when you call `pop()`?"
+options = ["A vector has no pop_front", "A vector is not a container", "A vector cannot hold T", "A vector is too slow for a queue"]
+answer = 0
+explanation = "queue::pop calls pop_front of the container. deque and list have it. A vector works for stack and priority_queue, which use only the back."
+
+[[item]]
+id = "cpp-q-2204"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A CAN gateway maps 200 fixed message ids to handler indices. It has no heap. Compare a std::unordered_map, a sorted constexpr array and a direct index table for 11-bit ids."
+model_answer = """
+unordered_map: needs heap nodes and RAM, average O(1) but no useful upper bound; not suitable. Sorted constexpr array: 200 entries of 4
+bytes = 800 bytes of flash, no RAM, lower_bound needs at most 8 comparisons; the order can be checked with static_assert. Direct
+table: 2,048 entries of one byte = 2 KiB of flash, one access and constant time. Choose the direct table if the 2 KiB are available and
+time matters, otherwise the sorted array.
+"""
+rubric = ["unordered_map needs heap and has a bad worst case", "Sorted array in flash, about 8 comparisons", "Direct table 2048 entries, constant time", "A reasoned choice"]
+
+[[item]]
+id = "cpp-q-2205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which two things does `std::unordered_map` need for an own key type?"
+back = "operator== and a hash function (specialised std::hash or a template argument). Equal keys must give equal hash values."
+
+[[item]]
+id = "cpp-q-2206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How do you get a `priority_queue` with the smallest element first?"
+back = "std::priority_queue<T, std::vector<T>, std::greater<T>>"
+
+[[item]]
+id = "cpp-q-2207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`m.insert({k, v})` and `m[k] = v` when k exists already"
+back = "insert changes nothing and returns false in the second member. m[k] = v overwrites the value."
