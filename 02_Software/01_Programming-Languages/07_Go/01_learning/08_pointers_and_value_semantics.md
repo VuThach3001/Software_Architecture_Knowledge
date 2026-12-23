@@ -42,6 +42,9 @@ status: draft
 
 *Go always passes by value. The question is only what the value is.*
 
+![byValue gets a copy of the struct. Its number is separate, but the slice in the copy points to the same array. byPointer changes the original.](assets/08_pointers_and_value_semantics-copy.svg)
+*A copied slice still leads to the same array. That is why `byValue` changes the name but not the limit.*
+
 **Two operators.** `&x` gives the address of `x`, `*p` the variable behind `p`. In a declaration `*T` is the type "pointer to `T`".
 
 ```go

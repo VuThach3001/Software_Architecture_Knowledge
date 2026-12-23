@@ -32,11 +32,7 @@ status: draft
 
 #### 1. Essence
 
-```text
-PC (any OS)                                   target
-GOOS=linux GOARCH=arm GOARM=7 go build   -->  one file, copy, start
-                                              no interpreter, no package installation
-```
+![On one PC the same source is built for Windows, for a Raspberry Pi and for a 32-bit board. File names and build lines choose the fitting file. The result is one file that is copied and started.](assets/10_cross_compiling_and_embedded_tools-targets.svg)
 *One compiler for all targets, one file as the result. This is the reason why Go is popular for tools and gateways.*
 
 | Target | `GOOS` | `GOARCH` | Extra |

@@ -45,6 +45,9 @@ flowchart LR
 ```
 *Do not share data and protect it; hand the data over. After the send it belongs to the receiver.*
 
+![Three goroutines send the values 21, 22 and 23 into one channel. main adds them up. When all senders have finished, the channel is closed and the loop ends.](assets/09_goroutines_and_channels-collect.svg)
+*The channel hands over one value at a time. The order depends on who is ready first; the sum does not.*
+
 **A goroutine** is a function that runs at the same time as its caller: `go poll(port)`. The Go runtime spreads many goroutines over a few operating-system threads. Each starts with a
 stack of a few KiB that grows as needed, so thousands are normal. `go` returns at once and gives no result. When `main` returns, the program ends, and all other goroutines end in the middle of their work.
 A panic in any goroutine ends the whole program.

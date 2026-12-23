@@ -30,13 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    I["interface Sensor<br/>Read() (int, error)"]
-    A["*Adc<br/>has Read()"] -.->|fits by itself| I
-    F["Fake<br/>has Read()"] -.->|fits by itself| I
-    I --> U["func average(s Sensor, n int)"]
-```
+![The variable s of the interface type Sensor holds a type and a value. The call s.Read goes to the method of the type that is inside. A type without the method is refused by the compiler.](assets/04_methods_and_interfaces-dispatch.svg)
 *No type names the interface. If the methods are there, it fits. So you can write an interface for a type that somebody else has made.*
 
 **Own types.** `type Celsius float64` creates a *new* type with the same memory layout. `Celsius` and `float64` do not mix without a written conversion, so units

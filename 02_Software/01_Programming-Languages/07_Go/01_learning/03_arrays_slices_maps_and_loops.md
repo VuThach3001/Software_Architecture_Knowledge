@@ -30,12 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```text
-array a   [10][20][30][40][50]        type [5]int, the size is part of the type
-               ^
-slice s   { pointer, len 2, cap 4 }   s := a[1:3]  sees 20 30
-                                      up to cap it could grow over 40 50
-```
+![Slice s shares the array a. The first append writes into a, the second one moves the slice to a new, larger array.](assets/03_arrays_slices_maps_and_loops-append.svg)
 *An array holds the data. A slice is a small description of a part of an array. Several slices can describe the same data.*
 
 | Written | Is |

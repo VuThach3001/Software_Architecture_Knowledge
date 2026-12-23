@@ -41,6 +41,9 @@ status: draft
 
 *Everything is in the standard tool. There is no test framework to choose and no list of tests to maintain.*
 
+![Each row of the table is put into Clamp. The result is compared with the wanted value. All four rows pass.](assets/06_testing-table.svg)
+*The loop is written once. A new case is one more line in the table.*
+
 **A test is a function.** Files ending in `_test.go` are compiled only for `go test`. There are no assertion functions: you write an `if` and report the difference:
 
 ```go

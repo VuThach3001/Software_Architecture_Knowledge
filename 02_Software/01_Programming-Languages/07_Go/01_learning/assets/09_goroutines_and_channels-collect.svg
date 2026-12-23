@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Three goroutines hand their values to main</title>
+<desc id="d">Three goroutines send the values 21, 22 and 23 into one channel. main adds them up. When all senders have finished, the channel is closed and the loop ends.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:0}
+.v7{opacity:0}
+.v8{opacity:1}
+.v9{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v8{animation:kv8 13s linear infinite}
+@keyframes kv9{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v9{animation:kv9 13s linear infinite}
+}
+</style>
+<rect width="960" height="530" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Three goroutines hand their values to main</text>
+<g class="s v0"><rect x="30" y="74" width="210" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="135" y="114.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">goroutine 1</text></g>
+<g class="s v1"><rect x="28" y="72" width="214" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="30" y="74" width="210" height="70" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="135" y="104.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">goroutine 1</text><text x="135" y="123.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">finished</text></g>
+<path d="M244,109 L330,109 L366,199" fill="none" stroke="#8aa3b5" stroke-width="2.4" stroke-linejoin="round"/><path d="M366,199 L357.2,191.8 L367.4,187.7 Z" fill="#8aa3b5"/>
+<g class="s v3"><rect x="30" y="164" width="210" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="135" y="204.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">goroutine 2</text></g>
+<g class="s v4"><rect x="28" y="162" width="214" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="30" y="164" width="210" height="70" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="135" y="194.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">goroutine 2</text><text x="135" y="213.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">finished</text></g>
+<path d="M244,199 L330,199 L366,199" fill="none" stroke="#8aa3b5" stroke-width="2.4" stroke-linejoin="round"/><path d="M366,199 L356.0,204.5 L356.0,193.5 Z" fill="#8aa3b5"/>
+<g class="s v6"><rect x="30" y="254" width="210" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="135" y="294.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">goroutine 3</text></g>
+<g class="s v7"><rect x="28" y="252" width="214" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v8"><rect x="30" y="254" width="210" height="70" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="135" y="284.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">goroutine 3</text><text x="135" y="303.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">finished</text></g>
+<path d="M244,289 L330,289 L366,199" fill="none" stroke="#8aa3b5" stroke-width="2.4" stroke-linejoin="round"/><path d="M366,199 L367.4,210.3 L357.2,206.2 Z" fill="#8aa3b5"/>
+<rect x="370" y="168" width="190" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="465" y="194.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">readings</text><text x="465" y="213.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">channel</text>
+<g class="s v8"><rect x="370" y="168" width="190" height="62" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="465" y="194.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">readings</text><text x="465" y="213.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">closed</text></g>
+<g class="s v8"><rect x="368" y="166" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<path d="M564,199 L656,199" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M656,199 L646.0,204.5 L646.0,193.5 Z" fill="#375165"/>
+<rect x="660" y="150" width="270" height="98" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="795" y="194.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main</text><text x="795" y="213.62" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">for r := range readings</text>
+<g class="s v9"><text x="795" y="282" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 0</text></g>
+<g class="s v4"><text x="795" y="282" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 22</text></g>
+<g class="s v1"><text x="795" y="282" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 43</text></g>
+<g class="s v7"><text x="795" y="282" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 66</text></g>
+<g class="s v8"><text x="795" y="282" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">loop ends: 3 readings, sum 66</text></g>
+<g class="s v4"><rect x="255" y="181" width="52" height="36" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="281" y="204.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">22</text></g>
+<g class="s v4"><rect x="253" y="179" width="56" height="40" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="584" y="181" width="52" height="36" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="204.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">22</text></g>
+<g class="s v4"><rect x="582" y="179" width="56" height="40" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="255" y="91" width="52" height="36" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="281" y="114.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">21</text></g>
+<g class="s v1"><rect x="253" y="89" width="56" height="40" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="584" y="181" width="52" height="36" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="204.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">21</text></g>
+<g class="s v1"><rect x="582" y="179" width="56" height="40" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="255" y="271" width="52" height="36" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="281" y="294.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">23</text></g>
+<g class="s v7"><rect x="253" y="269" width="56" height="40" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="584" y="181" width="52" height="36" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="204.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">23</text></g>
+<g class="s v7"><rect x="582" y="179" width="56" height="40" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v9"><rect x="24" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="415" r="11" fill="#152f43"/><text x="44" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="420" font-size="14" fill="#152f43" xml:space="preserve">Three goroutines work. main waits at</text><text x="62" y="438" font-size="14" fill="#152f43" xml:space="preserve">the channel.</text>
+<rect x="332" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="415" r="11" fill="#152f43"/><text x="352" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="420" font-size="14" fill="#152f43" xml:space="preserve">Sensor 2 is ready first: 22 is handed</text><text x="370" y="438" font-size="14" fill="#152f43" xml:space="preserve">over.</text>
+<rect x="640" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="640" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="415" r="11" fill="#152f43"/><text x="660" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="420" font-size="14" fill="#152f43" xml:space="preserve">Then 21. The order is open.</text>
+<rect x="24" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v7"><rect x="24" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="479" r="11" fill="#152f43"/><text x="44" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="484" font-size="14" fill="#152f43" xml:space="preserve">Then 23: the sum is 66.</text>
+<rect x="332" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v8"><rect x="332" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="479" r="11" fill="#152f43"/><text x="352" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="484" font-size="14" fill="#152f43" xml:space="preserve">All senders are done: close(readings)</text><text x="370" y="502" font-size="14" fill="#152f43" xml:space="preserve">ends the loop.</text>
+</svg>

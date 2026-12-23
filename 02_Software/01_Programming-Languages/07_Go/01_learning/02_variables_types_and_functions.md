@@ -41,6 +41,9 @@ status: draft
 
 *Every variable has a value from the start. There is no "uninitialised" in Go.*
 
+![The text 21 degree C is stored as five bytes, because the degree sign needs two. len counts bytes, a loop with range delivers characters.](assets/02_variables_types_and_functions-bytes-and-runes.svg)
+*`len` and `[]` work on bytes, `range` works on characters. With pure ASCII text you do not see the difference.*
+
 **Declaring**
 
 ```go

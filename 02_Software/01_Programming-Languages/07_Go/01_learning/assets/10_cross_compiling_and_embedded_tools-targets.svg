@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">One source, one PC, a program for every target</title>
+<desc id="d">On one PC the same source is built for Windows, for a Raspberry Pi and for a 32-bit board. File names and build lines choose the fitting file. The result is one file that is copied and started.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:0}
+.v6{opacity:0}
+.v7{opacity:1}
+.v8{opacity:1}
+.v9{opacity:1}
+.v10{opacity:0}
+.v11{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v7{animation:kv7 10.4s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v8{animation:kv8 10.4s linear infinite}
+@keyframes kv9{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v9{animation:kv9 10.4s linear infinite}
+@keyframes kv10{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v10{animation:kv10 10.4s linear infinite}
+@keyframes kv11{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v11{animation:kv11 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">One source, one PC, a program for every target</text>
+<rect x="30" y="70" width="220" height="262" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="46" y="96" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">source</text>
+<rect x="46" y="110" width="188" height="40" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="140" y="134.48" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">main.go</text>
+<g class="s v0"><rect x="44" y="108" width="192" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="46" y="158" width="188" height="40" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="140" y="182.48" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">parse.go</text>
+<g class="s v0"><rect x="44" y="156" width="192" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="46" y="214" width="188" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="140" y="241.48" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">uptime_linux.go</text>
+<g class="s v1"><rect x="44" y="212" width="192" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="46" y="272" width="188" height="46" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="140" y="299.48" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">uptime_other.go</text>
+<g class="s v2"><rect x="44" y="270" width="192" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><text x="410" y="96" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">go build with</text></g>
+<g class="s v3"><text x="410" y="96" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">copy</text></g>
+<g class="s v2"><rect x="310" y="160" width="200" height="86" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="410" y="198" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">GOOS=windows</text><text x="410" y="219" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">GOARCH=amd64</text></g>
+<g class="s v4"><rect x="310" y="160" width="200" height="86" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="410" y="198" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">GOOS=linux</text><text x="410" y="219" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">GOARCH=arm64</text></g>
+<g class="s v5"><rect x="310" y="160" width="200" height="86" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="410" y="187.5" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">GOOS=linux</text><text x="410" y="208.5" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">GOARCH=arm</text><text x="410" y="229.5" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">GOARM=7</text></g>
+<g class="s v3"><rect x="310" y="160" width="200" height="86" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="410" y="198" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">scp devinfo</text><text x="410" y="219" font-size="16" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">board:</text></g>
+<g class="s v0"><path d="M254,203 L306,203" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M306,203 L296.0,208.5 L296.0,197.5 Z" fill="#375165"/></g>
+<g class="s v2"><path d="M514,203 L570,203 L600,105 L636,105" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M636,105 L626.0,110.5 L626.0,99.5 Z" fill="#d9730d"/></g>
+<g class="s v6"><rect x="640" y="70" width="290" height="70" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="110.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">service PC</text></g>
+<g class="s v7"><rect x="640" y="70" width="290" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="100.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">service PC</text><text x="785" y="119.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">devinfo.exe</text></g>
+<g class="s v2"><rect x="638" y="68" width="294" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><path d="M514,203 L570,203 L600,201 L636,201" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M636,201 L626.0,206.5 L626.0,195.5 Z" fill="#d9730d"/></g>
+<g class="s v2"><rect x="640" y="166" width="290" height="70" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="206.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Raspberry Pi</text></g>
+<g class="s v8"><rect x="640" y="166" width="290" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="196.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Raspberry Pi</text><text x="785" y="215.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">devinfo</text></g>
+<g class="s v9"><rect x="638" y="164" width="294" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M514,203 L570,203 L600,297 L636,297" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M636,297 L626.0,302.5 L626.0,291.5 Z" fill="#d9730d"/></g>
+<g class="s v10"><rect x="640" y="262" width="290" height="70" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="302.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">32-bit ARM board</text></g>
+<g class="s v11"><rect x="640" y="262" width="290" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="292.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">32-bit ARM board</text><text x="785" y="311.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">devinfo</text></g>
+<g class="s v11"><rect x="638" y="260" width="294" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M514,203 L570,203 L600,201 L636,201" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M636,201 L626.0,206.5 L626.0,195.5 Z" fill="#d9730d"/></g>
+<g class="s v3"><path d="M514,203 L570,203 L600,297 L636,297" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M636,297 L626.0,302.5 L626.0,291.5 Z" fill="#d9730d"/></g>
+<rect x="24" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="24" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="403" r="11" fill="#152f43"/><text x="44" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="408" font-size="14" fill="#152f43" xml:space="preserve">For the service PC.</text><text x="62" y="426" font-size="14" fill="#152f43" xml:space="preserve">uptime_other.go is taken,</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">because the target is not</text><text x="62" y="462" font-size="14" fill="#152f43" xml:space="preserve">Linux.</text>
+<rect x="255" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="255" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="403" r="11" fill="#152f43"/><text x="275" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="408" font-size="14" fill="#152f43" xml:space="preserve">For a Raspberry Pi with a</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">64-bit system. Now</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">uptime_linux.go is taken.</text>
+<rect x="486" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="486" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="403" r="11" fill="#152f43"/><text x="506" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="408" font-size="14" fill="#152f43" xml:space="preserve">For a 32-bit ARM board:</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">only two settings change.</text>
+<rect x="717" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="403" r="11" fill="#152f43"/><text x="737" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="408" font-size="14" fill="#152f43" xml:space="preserve">Copy one file and start it.</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">Nothing has to be</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">installed on the target.</text>
+</svg>

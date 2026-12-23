@@ -31,11 +31,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    S["Sensor<br/>Device (embedded)<br/>Unit string<br/>offset int"] -->|contains| D["Device<br/>Name string<br/>Port int<br/>func Label() string"]
-    U["s.Name, s.Label()"] -.->|"short for s.Device.Name, s.Device.Label()"| D
-```
+![Sensor contains a Device without a field name. The compiler looks for a name first in Sensor and then one level deeper, in Device.](assets/07_structs_and_embedding-lookup.svg)
 *Embedding is a field without a name. Its fields and methods can be used as if they belonged to the outer struct.*
 
 **Defining and creating**

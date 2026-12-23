@@ -40,6 +40,9 @@ flowchart TB
 ```
 *A module is what you publish and version. A package is a folder. A file is only a part of its package.*
 
+![The go command reads go.mod, finds the packages through the imports, compiles each package, links one program and starts it. It prints F4.](assets/01_toolchain_packages_and_modules-go-run.svg)
+*One command walks the whole way: from `go.mod` over the imports to a program that runs.*
+
 **One command does everything.** There is no separate make file, formatter or test program:
 
 | Command | Does |

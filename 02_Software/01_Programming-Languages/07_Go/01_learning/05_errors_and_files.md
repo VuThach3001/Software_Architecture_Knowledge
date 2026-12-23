@@ -31,13 +31,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    A["os.ReadFile<br/>file does not exist"] -->|"return err"| B["loadLimits<br/>adds the context: load limits: ..."]
-    B -->|"return fmt.Errorf(... %w, err)"| C["main<br/>decides: errors.Is(err, fs.ErrNotExist)"]
-    C -->|yes| D["use default values"]
-    C -->|no| E["log and exit 1"]
-```
+![main calls loadLimits, which calls os.Open. The file is missing. The error goes up, loadLimits adds its context, main recognises the cause and uses defaults.](assets/05_errors_and_files-way-up.svg)
 *An error is a value that travels up by `return`. Each level adds what it knows, and one level decides.*
 
 **`error` is an interface** with one method, `Error() string`. By convention it is the *last* result, and `nil` means success:
