@@ -1,0 +1,74 @@
+note = "zig-n-02-types-errors-and-optionals"
+
+[[item]]
+id = "zig-q-0201"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`var x: u8 = 250; x +%= 10;` What is the value of x?"
+answer = 4
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "+% wraps: 260 - 256 = 4. A normal += would be a failed safety check in debug and safe."
+source = { ref = "Zig Language Reference 0.17.1", section = "Integers" }
+
+[[item]]
+id = "zig-q-0202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`const n: u32 = 300; const b: u8 = @intCast(n);` What happens in the mode `safe`, if n is known only at run time?"
+options = ["b becomes 44", "b becomes 255", "The program stops with a panic", "The compiler rejects the line"]
+answer = 2
+explanation = "@intCast promises that the number fits, and safe checks the promise. @truncate would give 44, the low 8 bits."
+source = { ref = "Zig Language Reference 0.17.1", section = "@intCast" }
+
+[[item]]
+id = "zig-q-0203"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "When does an `errdefer` line run?"
+options = ["At the end of each block, before all defer lines", "When the block is left by returning an error", "When any function called in the block fails", "Only when the program ends with a panic"]
+answer = 1
+explanation = "It belongs to its block and runs only if an error is returned from there. A call that fails and is handled with catch does not start it."
+source = { ref = "Zig Language Reference 0.17.1", section = "errdefer" }
+
+[[item]]
+id = "zig-q-0204"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A function looks up a sensor by name and then reads it over a bus. Choose the return types for `find` and for `read`, and explain the choice. How does the caller handle both?"
+model_answer = """
+find returns ?Sensor: a name that does not exist is a normal answer, and there is only one reason, so null is enough. read returns an error
+union such as error{ Timeout, BadChecksum }!u16, because it can fail for several reasons, and the caller may react differently to each. The
+caller writes find(name) orelse return error.UnknownSensor, and then either try read(sensor) to pass the error on or a catch with a switch
+over the errors. Without else, the switch stops compiling when a new error is added.
+"""
+rubric = ["find: optional, absence is normal", "read: error union with an own error set", "orelse for the optional", "try or catch with switch for the error", "switch without else shows a new error at compile time"]
+source = { ref = "Zig Language Reference 0.17.1", section = "Errors" }
+
+[[item]]
+id = "zig-q-0205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is `try f()` short for?"
+back = "`f() catch |err| return err`: take the value, or return the error to the caller."
+
+[[item]]
+id = "zig-q-0206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`+`, `+%` and `+|`: what is the difference on overflow?"
+back = "`+` is an error (checked in debug and safe). `+%` wraps around. `+|` stays at the largest or smallest value."
+
+[[item]]
+id = "zig-q-0207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How do you read an optional `x` safely in an `if`?"
+back = "`if (x) |value| { … } else { … }`. Inside the first block, `value` is the content and cannot be null."

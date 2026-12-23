@@ -1,0 +1,72 @@
+note = "zig-n-06-bare-metal-and-microzig"
+
+[[item]]
+id = "zig-q-0601"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`const Reg = packed struct(u32) { enable: bool, mode: u2, reserved: u29 };` Which bits does `mode` have?"
+options = ["Bits 30 and 29", "Bits 1 and 2", "Depends on the compiler", "Bits 0 and 1"]
+answer = 1
+explanation = "The first field has the lowest bits: enable is bit 0, mode follows with bits 1 and 2. The order is defined by the language."
+source = { ref = "Zig Language Reference 0.17.1", section = "packed struct" }
+
+[[item]]
+id = "zig-q-0602"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why should you not write `reg.enable = true;` through a volatile pointer to a packed struct?"
+options = ["The compiler removes the access in small", "It does not compile for a packed struct", "It writes only one byte of the register", "It reads, changes and writes the register, and is not atomic"]
+answer = 3
+explanation = "An interrupt between the read and the write can change the register, and its change is lost. Some registers also react to the read. Build the whole value and write it once, with the type name: reg.* = Reg{ ... }."
+source = { ref = "Zig Language Reference 0.17.1", section = "packed struct" }
+
+[[item]]
+id = "zig-q-0603"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which work does `resetHandler` do before the application starts?"
+options = ["Copy .data to RAM and set .bss to 0", "Load the program from flash to RAM", "Register all interrupts with MicroZig", "Create the heap for the allocators"]
+answer = 0
+explanation = "Without this step, global variables would not have their start values. The program itself runs from flash."
+
+[[item]]
+id = "zig-q-0604"
+type = "written"
+status = "draft"
+part = 1
+prompt = "The LED of a self-written Zig program for a Cortex-M4 board does not blink. Name the points you check, in a sensible order, and how you check them."
+model_answer = """
+First the image: with objdump or the map, is the vector table at the start of flash, and are the first two words a RAM address and the
+address of the reset handler? Then with a debugger: does the processor reach resetHandler, and later the application, or does it stop in the
+handler for unexpected exceptions? Then the hardware access: is the clock of the port enabled before the first write, is the pin set to
+output, and are address and pin right for this board? At last the delay loop: is it removed by the optimiser or too short to see? The
+calculations for the registers can be tested on the PC.
+"""
+rubric = ["Vector table at the right address, not removed by the linker", "Stack address and reset address plausible", "Debugger: reset handler or fault handler", "Clock of the port enabled", "Pin mode and address", "Delay loop not optimised away"]
+
+[[item]]
+id = "zig-q-0605"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does the target system `freestanding` mean?"
+back = "There is no operating system and no C library. Start-up code, vector table and linker script are your job."
+
+[[item]]
+id = "zig-q-0606"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `regz` in MicroZig do?"
+back = "It reads the register description of the chip vendor (for example SVD) and generates typed Zig registers."
+
+[[item]]
+id = "zig-q-0607"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Is `volatile` enough for a variable shared with an interrupt?"
+back = "No. It keeps the accesses, but does not make them atomic. Use `@atomicLoad`, `@atomicStore`, `@atomicRmw` or a critical section."

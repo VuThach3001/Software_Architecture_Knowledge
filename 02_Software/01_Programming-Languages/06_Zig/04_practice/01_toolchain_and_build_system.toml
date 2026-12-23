@@ -1,0 +1,73 @@
+note = "zig-n-01-toolchain-and-build-system"
+
+[[item]]
+id = "zig-q-0101"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does the function `build` in `build.zig` do?"
+options = ["It compiles each file in the order of the calls", "It describes steps and what they depend on", "It downloads the compiler named in the package file", "It starts the program after a successful build"]
+answer = 1
+explanation = "The function only creates the graph. Zig then runs the steps that the wanted goal needs, in parallel, and takes unchanged results from the cache."
+source = { ref = "Zig Build System guide", section = "The Basics" }
+
+[[item]]
+id = "zig-q-0102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A product should stop when an integer overflows, but still be optimised for speed. Which mode fits?"
+options = ["debug", "fast", "small", "safe"]
+answer = 3
+explanation = "safe optimises and keeps the safety checks. fast and small leave them out; debug keeps them but does not optimise."
+source = { ref = "Zig Language Reference 0.17.1", section = "Optimization Mode" }
+
+[[item]]
+id = "zig-q-0103"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`main.zig` imports `crc8.zig` but uses nothing from it. `zig test main.zig` does not run the tests in `crc8.zig`. Why?"
+options = ["Unused imports are not analysed, so their tests are not found", "Tests may only stand in the root file of the package", "Tests in other files need the word export", "The tests run, but only failed tests are ever counted"]
+answer = 0
+explanation = "The compiler looks only at what is used. Give the file its own test step or import it inside a test block."
+source = { ref = "Zig Language Reference 0.17.1", section = "Zig Test" }
+
+[[item]]
+id = "zig-q-0104"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A Zig project from the internet does not compile any more. Name the likely reason, how you confirm it, and three measures that prevent it in your own project."
+model_answer = """
+Zig has no version 1.0, and each release changes the language, the library or the build system. The project was probably written for another
+version. Check its README, its CI file and minimum_zig_version in build.zig.zon, and compare with zig version; the release notes list the
+changes. In my own project I write the exact version into the README and the CI, keep the compiler archive, let build.zig.zon fix the
+dependencies by hash, and plan each update as its own task.
+"""
+rubric = ["No stable version yet: releases break code", "Compare the version of the project with zig version", "Fix the exact compiler version in README and CI", "Fix dependencies by hash", "minimum_zig_version alone is only a hint"]
+source = { ref = "Zig 0.17.0 Release Notes", section = "This Release Contains Bugs" }
+
+[[item]]
+id = "zig-q-0105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`build.zig` and `build.zig.zon`: what is the difference?"
+back = "`build.zig` is a program that describes the build steps. `build.zig.zon` is data: name, version, fingerprint, dependencies and the files of the package."
+
+[[item]]
+id = "zig-q-0106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `--` do in `zig build run -- 123`?"
+back = "It ends the options of `zig build`. Everything after it is passed to the started program."
+
+[[item]]
+id = "zig-q-0107"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which two folders of a Zig project do not belong in version control?"
+back = "`.zig-cache` (intermediate results) and `zig-out` (installed results). Both can be made again."
