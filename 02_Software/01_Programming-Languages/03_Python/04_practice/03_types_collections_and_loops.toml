@@ -1,0 +1,70 @@
+note = "python-n-03-types-collections-and-loops"
+
+[[item]]
+id = "python-q-0301"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`a = [1, 2]; b = a; b.append(3)`. What is `a`?"
+options = ["[1, 2]", "[1, 2, 3]", "[3]", "An error is raised"]
+answer = 1
+explanation = "b = a gives the same list a second name. a.copy() would make another list."
+source = { ref = "Python 3.14 language reference", section = "3.1 Objects, values and types" }
+
+[[item]]
+id = "python-q-0302"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What do `-7 // 2` and `-7 % 2` give in Python?"
+options = ["-3 and -1", "-3 and 1", "-4 and 1", "-4 and -1"]
+answer = 2
+explanation = "// rounds down, and the rest has the sign of the divisor. C cuts towards 0 and gives -3 and -1."
+source = { ref = "Python 3.14 library reference", section = "Built-in Types: Numeric Types" }
+
+[[item]]
+id = "python-q-0303"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`v = [2, 2, 3]`, then `for x in v:` with `if x == 2: v.remove(x)`. What is `v` afterwards?"
+options = ["[2, 3]", "[3]", "[2, 2, 3]", "It raises RuntimeError"]
+answer = 0
+explanation = "After the first removal the rest moves up, and the loop skips the second 2. Build a new list with a comprehension. Only a dict or a set raises RuntimeError."
+
+[[item]]
+id = "python-q-0304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A script must compute the same 8-bit counter and the same signed 16-bit temperature as the ECU. What is different in Python, and what do you write?"
+model_answer = """
+A Python int has no fixed width and never overflows, so the script must cut the result itself. Counter: (value + 1) & 0xFF. For the signed
+value: mask with 0xFFFF, and subtract 0x10000 if bit 15 is set, or use int.from_bytes(..., signed=True). Integer division needs care too: //
+rounds down, C cuts towards 0.
+"""
+rubric = ["int has no fixed width", "Mask with 0xFF for the counter", "Sign: subtract 0x10000 if bit 15 is set", "Division of negative numbers rounds differently"]
+
+[[item]]
+id = "python-q-0305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which values count as false in an `if`?"
+back = "False, None, 0, 0.0 and every empty container or text. The text \"0\" counts as true."
+
+[[item]]
+id = "python-q-0306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `zip(a, b)` do if the lists differ in length?"
+back = "It stops silently at the end of the shorter one. zip(a, b, strict=True) raises ValueError."
+
+[[item]]
+id = "python-q-0307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How often can you loop over a generator expression?"
+back = "Once. After that it is empty, so a second sum() over it gives 0."
