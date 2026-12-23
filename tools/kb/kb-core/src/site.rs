@@ -668,6 +668,16 @@ fn source_list(meta: &NoteMeta, local: &Local) -> Vec<String> {
         }
         sources.push(link(text, local.code(&code.path)));
     }
+    for reference in &meta.sources.refs {
+        let mut text = reference.title.clone();
+        if let Some(section) = &reference.section {
+            text.push_str(&format!(" §{section}"));
+        }
+        sources.push(match &reference.url {
+            Some(url) => format!("<a href=\"{}\">{}</a>", escape_html(url), escape_html(&text)),
+            None => escape_html(&text),
+        });
+    }
     sources.dedup();
     sources
 }

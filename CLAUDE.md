@@ -56,7 +56,8 @@ reference package**. These rules apply to every change, by me or by an AI.
   Example, 4. Elsewhere) → Summary Section. The Summary Section is mine, written from
   memory after practising: an AI leaves its placeholder.
 - Every note cites its sources: AUTOSAR documents by release, document and section;
-  the reference package by package and path. Nothing is written that the sources do
+  the reference package by package and path; general knowledge by public document
+  (language standard, POSIX, tool manual) and section. Nothing is written that the sources do
   not support. Uncertain facts are marked "(to verify)".
 - AUTOSAR is cited from R19-11 unless a note says otherwise (R4.2.2 as fallback;
   newer releases when a module only exists there).
