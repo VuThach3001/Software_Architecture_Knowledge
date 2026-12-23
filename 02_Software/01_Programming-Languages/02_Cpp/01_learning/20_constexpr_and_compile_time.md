@@ -102,8 +102,8 @@ reports an error if it is not possible. A `constexpr` object can be placed in fl
 - Large computations: the build becomes slow, and compilers have a step limit (`-fconstexpr-ops-limit` in GCC).
 
 #### 2. In the Reference Package
-Tables and constants come from generators: scripts read descriptions and write C headers. System constants are repeated in 1,506 data
-headers, and a guard with `#error` stops the build if two values differ
+Tables and constants come from generators: scripts read descriptions and write C headers. System constants are repeated in the data
+headers of all users, and a guard with `#error` stops the build if two values differ
 ([System constants](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/04_Description-Formats/01_learning/04_system_constants_and_conditions.md)).
 A `constexpr` with `static_assert` can replace small tables of this kind, but not data that calibration tools must change later.
 

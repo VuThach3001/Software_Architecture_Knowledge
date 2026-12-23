@@ -101,7 +101,7 @@ changes elsewhere, the same line may silently become a more dangerous cast. The 
 > `std::memcpy`, or `std::bit_cast` in C++20.
 
 #### 2. In the Reference Package
-C has the same conversion rules, so the traps are the same. The compiler run enables `-Wshadow` and `-Wundef` and turns four diagnostics into
+C has the same conversion rules, so the traps are the same. The compiler run enables `-Wshadow` and `-Wundef` and turns some diagnostics into
 errors ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
 Scaled integers replace most mixed arithmetic with floating point ([C note 06](../../01_C/01_learning/06_fixed_point_arithmetic.md)).
 

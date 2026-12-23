@@ -108,9 +108,9 @@ If `char` is signed, `'ä'` is negative and the call is undefined. Write `std::i
 lines and convert afterwards ([note 18](18_streams_and_files.md)).
 
 #### 2. In the Reference Package
-Fixed arrays in C, no container that grows: the trap log, for example, keeps the last four traps in a fixed ring buffer
+Fixed arrays in C, no container that grows: the trap log, for example, keeps the last few traps in a fixed ring buffer
 ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)). In C++ this would be a
-`std::array` with four entries, not a `std::vector`.
+`std::array`, not a `std::vector`.
 
 #### 3. Worked Example
 [containers_and_views.cpp](../02_example/06_arrays_vectors_and_strings/containers_and_views.cpp) adds nine elements to a vector and prints

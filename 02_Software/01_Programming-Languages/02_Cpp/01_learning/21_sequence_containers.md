@@ -97,8 +97,8 @@ C++20. It moves each remaining element once instead of many times.
 - An own allocator (`std::pmr`, C++17) can place a container in a static buffer.
 
 #### 2. In the Reference Package
-Containers are arrays of fixed size there, generated from the configuration. The request queue of NvM, for example, has eight standard
-slots ([NVRAM manager](../../../19_AUTOSAR/09_Memory-Stack/01_learning/02_nvram_manager.md)). A full queue is a case that the design
+Containers are arrays of fixed size there, generated from the configuration. The request queue of NvM, for example, has a configured number
+of slots ([NVRAM manager](../../../19_AUTOSAR/09_Memory-Stack/01_learning/02_nvram_manager.md)). A full queue is a case that the design
 must answer; it cannot grow. `std::array` expresses the same decision in C++.
 
 #### 3. Worked Example

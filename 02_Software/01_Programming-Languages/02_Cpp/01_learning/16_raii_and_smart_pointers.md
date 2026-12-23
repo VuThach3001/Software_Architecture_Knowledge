@@ -115,8 +115,8 @@ A deleter type without data adds nothing to the size. A function pointer as dele
 - A smart pointer to a local or static object. It would call `delete` on it.
 
 #### 2. In the Reference Package
-C needs discipline for the same pairs. The common lock of the library `neo_BswSrv` has to be taken and given back by hand in each path, and of 74 integrator headers with exclusive areas 38
-use it ([BSW distribution on multicore](../../../19_AUTOSAR/18_Timing-and-Multicore/01_learning/03_bsw_distribution_on_multicore.md)). RAII
+C needs discipline for the same pairs. The common lock of the library `neo_BswSrv` has to be taken and given back by hand in each path. The integrator headers
+of many modules can use it for their exclusive areas ([BSW distribution on multicore](../../../19_AUTOSAR/18_Timing-and-Multicore/01_learning/03_bsw_distribution_on_multicore.md)). RAII
 would tie the second call to the end of the block, without any extra code on the target.
 
 #### 3. Worked Example
