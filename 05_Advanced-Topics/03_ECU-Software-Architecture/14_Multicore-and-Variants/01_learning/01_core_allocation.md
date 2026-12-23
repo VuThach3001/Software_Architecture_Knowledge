@@ -59,13 +59,13 @@ of its caller. If two cores call it at the same time, it runs twice in parallel 
 | Process → task | Schedule text file in `NeoConf/NeoOsShell` | Tasks and the ordered list of their processes |
 | Task → OS-Application → core | `Os_EcucValues.arxml` in `NeoConf/NeoOs/Os` | References between containers |
 
-The schedule file contains no core, no priority and no period. A task name such as
-`NeoTask_C1_Q1_1ms` shows a core number, but this is a naming rule for people. The reference
+The schedule file contains no core, no priority and no period. A task name follows the pattern
+`NeoTask_<Core>_<Partition>_<Period>` and shows a core number, but this is a naming rule for people. The reference
 `OsApplicationCoreRef` decides.
 
-A script counted the containers of the values file. There are 6 core definitions, 12 OS-Applications,
-97 tasks and 80 interrupts. The OS-Applications hold 97 task references and 80 interrupt references, and
-no target appears twice. So every task and every interrupt has exactly one core. AUTOSAR adds a check: the OS generator
+Each task and each interrupt is referenced by exactly one OS-Application, and each OS-Application by one core.
+So every task and every interrupt has exactly one core. A short script can check this in the values file: count the
+references and look for a target that appears twice. AUTOSAR adds a check: the OS generator
 must reject an OS-Application on a core that does not exist (SWS_OS 7.9.30).
 
 ##### Two sizes of a move
@@ -93,15 +93,15 @@ The data stage writes a cross-reference, `neomsgcp_crossref.txt`. For each messa
 that processes exchange) it lists every accessing process with its priority, the direction and the
 core. Another part lists the chain of tasks and processes.
 
-A script read the 15,981 messages in this report. It ignored accesses at start-up. 13,166 messages then
-had at least one writer and one reader:
+A script can turn this report into one number for the whole project: the share of messages that cross a core
+border. Leave out the accesses at start-up and the messages without a writer or a reader. An **invented** result:
 
 | Accesses of one message | Messages |
 |---|---:|
-| All on one core | 10,056 |
-| On two or more cores | 3,110 |
+| All on one core | 800 |
+| On two or more cores | 200 |
 
-About 24 % of the exchanged messages cross a core border. The others stay on one core.
+Here 200 of 1,000 messages, or 20 %, cross a core border. Compare the share before and after a move.
 
 > [!TIP]
 > Search the cross-reference before you move a process, and again after the build. The difference is the list of values that need a new check.
