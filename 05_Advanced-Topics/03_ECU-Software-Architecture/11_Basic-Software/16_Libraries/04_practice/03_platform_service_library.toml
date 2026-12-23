@@ -64,8 +64,8 @@ id = "ecu-bsw-libraries-q-0023"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Why does a lock word of 4 bytes occupy 64 bytes?"
-back = "The processor watches memory in blocks of this size. Two locks in one block would disturb each other."
+prompt = "Why does a lock word of 4 bytes occupy a larger memory block?"
+back = "For an atomic access, the processor watches memory in blocks of a fixed size. Two locks in one block would disturb each other."
 
 [[item]]
 id = "ecu-bsw-libraries-q-0024"

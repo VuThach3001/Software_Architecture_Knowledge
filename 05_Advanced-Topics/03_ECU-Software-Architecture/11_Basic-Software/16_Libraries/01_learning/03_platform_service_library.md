@@ -106,8 +106,9 @@ Step 5 matters. A waiting core opens its interrupts between two attempts, so a l
 The common lock has the lowest rank. The locks per object have the next one. So code may take the common lock first and
 an object lock second, but not the other way round. A core may hold only one object lock at a time. These rules prevent a deadlock.
 
-The lock word uses only four bytes but occupies 64. The processor watches memory in blocks of this size. Two locks in
-one block would disturb each other.
+The lock word uses only four bytes but occupies a whole memory block. For an atomic access, the processor watches
+memory in blocks of a fixed size. The manual of the processor gives this size. Two locks in one block would disturb
+each other. With an invented block size of 16 bytes, each lock wastes 12 bytes, and that is a good price.
 
 ##### Standard and package
 
