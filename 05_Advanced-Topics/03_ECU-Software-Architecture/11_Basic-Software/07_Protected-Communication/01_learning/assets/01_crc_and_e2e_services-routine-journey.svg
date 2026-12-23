@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">The way of one CRC routine into flash</title>
-  <desc id="description">Four steps for CRC-32. Configure: the method is CRC_32_TABLE. Generate: the template writes a lookup loop and a table of 1024 bytes. Compile: function and table get one section each, and both ask for flash block ASW0. Link: the relocation list places the function in ASW2 and leaves the table in ASW0. The four highlights repeat in order.</desc>
+  <desc id="description">Four steps for CRC-32. Configure: the method is CRC_32_TABLE. Generate: the template writes a lookup loop and a table of 1024 bytes. Compile: function and table get one section each, and both ask for flash block A. Link: the relocation list places the function in block B and leaves the table in block A. The blocks are invented. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
@@ -66,8 +66,8 @@
     <text class="phase" x="17" y="34">3. Compile</text>
     <rect class="code" x="11" y="56" width="184" height="36" rx="8"/>
     <rect class="table" x="11" y="100" width="184" height="36" rx="8"/>
-    <text class="mono" x="103" y="80" text-anchor="middle">code → ASW0</text>
-    <text class="mono" x="103" y="124" text-anchor="middle">table → ASW0</text>
+    <text class="mono" x="103" y="80" text-anchor="middle">code → block A</text>
+    <text class="mono" x="103" y="124" text-anchor="middle">table → block A</text>
     <text class="key" x="17" y="177">Own sections</text>
     <text class="body" x="17" y="210">Both ask for the</text>
     <text class="body" x="17" y="233">same flash block.</text>
@@ -79,8 +79,8 @@
     <text class="phase" x="17" y="34">4. Link</text>
     <rect class="code" x="13" y="56" width="188" height="36" rx="8" style="stroke:#00796b;stroke-width:3"/>
     <rect class="table" x="13" y="100" width="188" height="36" rx="8"/>
-    <text class="mono" x="107" y="80" text-anchor="middle">code → ASW2</text>
-    <text class="mono" x="107" y="124" text-anchor="middle">table → ASW0</text>
+    <text class="mono" x="107" y="80" text-anchor="middle">code → block B</text>
+    <text class="mono" x="107" y="124" text-anchor="middle">table → block A</text>
     <text class="key" x="17" y="177">Code moves</text>
     <text class="body" x="17" y="210">The relocation list</text>
     <text class="body" x="17" y="233">has the last word.</text>

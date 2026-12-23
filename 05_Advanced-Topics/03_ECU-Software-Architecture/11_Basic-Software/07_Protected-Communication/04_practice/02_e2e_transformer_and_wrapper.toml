@@ -6,7 +6,7 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "The wrapper's object file contains constants and variables, but no function. Why?"
-options = ["Its functions are inline and become part of their callers", "The linker moved its functions to another flash block", "The generator writes functions only for profile 7", "Its functions are macros in the E2E library header"]
+options = ["Its functions are inline and become part of their callers", "The linker moved its functions to another flash block", "The generator writes functions only for received data", "Its functions are macros in the E2E library header"]
 answer = 0
 explanation = "The generated header holds inline functions. The compiler copies their body into the calling file, so the wrapper's own object keeps only the data."
 
@@ -15,11 +15,11 @@ id = "ecu-bsw-protected-communication-q-0009"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A wrapper has 5 received and 3 transmitted profile 2 messages. Per message it needs 24 + 2 bytes of constants. A check state takes 16 bytes and a protect state 1 byte. How many bytes of RAM does it need?"
-answer = 83
+prompt = "An invented wrapper has 7 received and 3 transmitted messages. Per message it needs 8 + 2 bytes of constants. A check state takes 8 bytes and a protect state 1 byte. How many bytes of RAM does it need?"
+answer = 59
 answer_unit = "bytes"
 abs_tolerance = 0
-explanation = "Only the states are in RAM: 5 × 16 + 3 × 1 = 83 bytes. The constants stay in flash."
+explanation = "Only the states are in RAM: 7 × 8 + 3 × 1 = 59 bytes. The constants stay in flash."
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0010"
@@ -43,7 +43,7 @@ id = "ecu-bsw-protected-communication-q-0012"
 status = "draft"
 part = 2
 type = "card"
-prompt = "You find no profile 2 settings of the wrapper in the project configuration folder. Where do you look next in this package?"
+prompt = "You do not find the wrapper settings of a message in the project configuration folder. Where do you look next in this package?"
 back = "In the values file next to the network data in NeoComVeh/NeoComScl_NetMtrx. It sets values for several modules, among them the wrapper, the E2E library and the CRC library."
 
 [[item]]

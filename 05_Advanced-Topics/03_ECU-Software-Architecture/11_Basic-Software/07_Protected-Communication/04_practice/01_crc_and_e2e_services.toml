@@ -5,21 +5,21 @@ id = "ecu-bsw-protected-communication-q-0001"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "No code in the image calls the CRC-64 routine, but the map file shows it. Which explanation fits this package?"
+prompt = "An invented image contains a CRC-8 routine that no code calls. All CRC routines come from one generated C file. Why is the routine there?"
 options = ["The relocation list forces every named function into the image", "The validator requires all routines with the table method", "It shares an object file with a routine that is used", "The E2E library calls it through a function pointer"]
 answer = 2
-explanation = "The linker takes whole object files from the archive. All six routines are in crc.o, so one used routine brings the others along."
+explanation = "The linker takes whole object files from the archive. All routines share one object file, so one used routine brings the others along."
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0002"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A project switches on only CRC-8, CRC-16 and CRC-32, all with the table method. How many bytes do the three tables take?"
-answer = 1792
+prompt = "An invented project switches on only CRC-16, CRC-32 and CRC-64, all with the table method. How many bytes do the three tables take?"
+answer = 3584
 answer_unit = "bytes"
 abs_tolerance = 0
-explanation = "Each table has 256 entries of the CRC width: 256 × 1 + 256 × 2 + 256 × 4 = 256 + 512 + 1,024 = 1,792 bytes."
+explanation = "Each table has 256 entries of the CRC width: 256 × 2 + 256 × 4 + 256 × 8 = 512 + 1,024 + 2,048 = 3,584 bytes."
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0003"
@@ -27,7 +27,7 @@ status = "draft"
 part = 2
 type = "written"
 prompt = "You want to know in which flash block a CRC routine ends up. Explain why neither Crc.c nor Crc_MemMap.h gives the final answer, and where you find it."
-model_answer = "Crc.c only opens and closes a memory section around the code. Crc_MemMap.h and a shared header translate this into a requested section, here flash block ASW0 for all routines and tables. The relocation list is a second input of the linker. A layout tool writes it before the build. It names single functions and tables and can assign them to another block. The final place is therefore only visible in the map file."
+model_answer = "Crc.c only opens and closes a memory section around the code. Crc_MemMap.h and a shared header translate this into a requested section with a flash block. The relocation list is a second input of the linker. A layout tool writes it before the build. It names single functions and tables and can assign them to another block. The final place is therefore only visible in the map file."
 rubric = ["Crc_MemMap.h only requests a section", "The relocation list can move single functions or tables", "A layout tool writes the list before the build", "The map file shows the final place"]
 
 [[item]]

@@ -2,22 +2,19 @@
 id: ecu-bsw-protected-communication-n-02-e2e-transformer-and-wrapper
 title: E2E transformer and wrapper
 kind: concept
-packages: [NeoE2EServices, NeoComVeh, NeoConf, configuration_output, build_framework_state, binaries]
+packages: [NeoE2EServices, NeoComVeh, NeoConf, configuration_output, build_framework_state]
 sources:
   spec:
-    - { release: R19-11, document: SWS_E2ELibrary, section: "12, 12.1" }
+    - { release: R19-11, document: SWS_E2ELibrary, section: "8.2.4.1, 8.2.4.2, 8.2.4.3, 8.3.4.1, 12, 12.1" }
     - { release: R19-11, document: SWS_E2ETransformer, section: "5, 7.3.1, 7.3.2" }
   code:
     - { package: NeoE2EServices, path: "NeoE2EServices/E2EXf" }
     - { package: NeoE2EServices, path: "NeoE2EServices/neo_E2EProtnWrpr" }
     - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_NetMtrx" }
     - { package: NeoConf, path: "NeoConf/NeoE2EServices" }
-    - { package: configuration_output, path: "_neoout/neo_E2EWP_P02.c" }
-    - { package: configuration_output, path: "_neoout/neo_E2EWP_P02.h" }
-    - { package: configuration_output, path: "_neoout/neo_E2EWP_P02_Inl.h" }
-    - { package: configuration_output, path: "_neoout/NeoComScl_NetMtrx_TxCallout.c" }
+    - { package: configuration_output, path: "_neoout/neo_E2EWP.c" }
+    - { package: configuration_output, path: "_neoout/neo_E2EWP.h" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
-    - { package: binaries, path: "_bin/neobuild/filegroup/interfaces/relocatable.map" }
 status: draft
 ---
 
@@ -28,7 +25,7 @@ status: draft
 ### Cue Column
 - Why does the transformer have two validate steps?
 - What does one configured message become in the wrapper's C code?
-- Why does the wrapper's object file contain data but no functions?
+- Why can the wrapper's object file contain data but no functions?
 - From where does the wrapper get its settings?
 
 ### Notes Section
@@ -54,8 +51,7 @@ flowchart LR
 ```
 *Two ways to reach the same library. They differ in who calls and in where the settings come from.*
 
-The standard allows only one mechanism for a message. This package has wrapper entries for seventeen messages of
-profile 2, and part 3 counts them.
+The standard allows only one mechanism for a message.
 
 The E2E library has no memory of its own. For every call, somebody must supply the configuration, the state and
 the data. Two modules can do this:
@@ -65,7 +61,8 @@ the data. Two modules can do this:
   the wrapper is not part of the library.
 
 [End-to-end protection](../../../../../02_Software/19_AUTOSAR/15_End-to-End-Protection/README.md) explains both
-routes and the way of a message through this package. This note shows how the two modules are built.
+routes. This note shows how the two modules are built. It makes no statement about which messages of the
+product are protected, or how.
 
 #### 2. In the Reference Package
 
@@ -123,9 +120,8 @@ runs it once per profile and creates files only for profiles that have configura
 | Generated file | Content |
 |---|---|
 | `neo_E2EWP.c`, `.h` | Version information and common includes |
-| `neo_E2EWP_P02.c`, `.h` | Constants and state variables for profile 2 |
-| `neo_E2EWP_P02_Inl.h` | Inline functions for profile 2 |
-| `neo_E2EWP_P07…` | The same for profile 7, from two sample containers in `NeoConf` |
+| `neo_E2EWP_Pxx.c`, `.h` | Constants and state variables for profile xx |
+| `neo_E2EWP_Pxx_Inl.h` | Inline functions for profile xx |
 
 One container stands for one message. This is what it becomes:
 
@@ -141,18 +137,19 @@ An inline function only fills in the arguments. In self-written form, the write 
 ```c
 static inline Std_ReturnType Wrapper_Write_MsgA(uint8 *data)
 {
-    return E2E_P02Protect(&MsgA_Config, &MsgA_State, &data[MsgA_OffsetBits / 8u]);
+    return E2E_P05Protect(&MsgA_Config, &MsgA_State,
+                          &data[MsgA_OffsetBits / 8u], MsgA_LENGTH);
 }
 ```
 
-The callout in `_neoout/NeoComScl_NetMtrx_TxCallout.c` includes the wrapper's header and calls such functions. The
-compiler copies their body into the callout. So the wrapper adds no call level at run time, and its object
-file contains **no function at all**, only data.
+Glue code, for example a COM callout, includes the wrapper's header and calls such functions. The
+compiler copies their body into the caller. So the wrapper adds no call level at run time, and the object
+file of a profile contains **no function at all**, only data.
 
 ##### Where the settings come from
 
-The seventeen profile 2 containers are not in the project folder `NeoConf/NeoE2EServices`. They are in a values
-file in `NeoComVeh/NeoComScl_NetMtrx`, next to the other data derived from the network description. This one
+The project folder `NeoConf/NeoE2EServices` is only one source of values. The containers for messages come from a
+values file in `NeoComVeh/NeoComScl_NetMtrx`, next to the other data derived from the network description. This one
 file sets values for several modules, among them the wrapper, the E2E library and the CRC library.
 The build merges them with the project values.
 
@@ -166,33 +163,42 @@ When you look for the origin of an E2E setting, search in the network data too, 
 
 #### 3. Worked Example
 
-How much does the wrapper cost? The container count gives an estimate, and the map file confirms it.
-There are 9 received and 8 transmitted messages.
+How much does a wrapper cost? Take an **invented** project with 6 received and 4 transmitted messages, all with
+profile 5. The structures come from the standard. Assume a compiler that stores an enumeration in 4 bytes.
+
+| Item | Content | Size |
+|---|---|---|
+| Configuration of profile 5 | Three 16-bit values and one byte: 6 + 1 = 7, plus one padding byte | 8 bytes |
+| Position constant | One 16-bit value | 2 bytes |
+| Check state | Status 4 + counter 1 = 5, plus three padding bytes | 8 bytes |
+| Protect state | One counter | 1 byte |
+
+The container count gives the rest:
 
 | Item | Count × size | Bytes |
 |---|---|---|
-| Configuration constants | 17 × 24 | 408 |
-| Position constants | 17 × 2 | 34 |
-| **Flash data** | | **442** |
-| Check states | 9 × 16 | 144 |
-| Protect states | 8 × 1 | 8 |
-| **RAM** | | **152** |
+| Configuration constants | 10 × 8 | 80 |
+| Position constants | 10 × 2 | 20 |
+| **Flash data** | | **100** |
+| Check states | 6 × 8 | 48 |
+| Protect states | 4 × 1 | 4 |
+| **RAM** | | **52** |
 
-**Why 24 bytes?** The configuration structure of profile 2 holds 16 one-byte data IDs, two 16-bit
-values and three single bytes. That is 16 + 4 + 3 = 23 bytes. One padding byte keeps the 16-bit
-values aligned.
+**Why padding bytes?** A 16-bit value should start at an even address, and a 32-bit value at a multiple of
+four. The compiler fills the end of the structure, so that the next one in an array is aligned too.
 
-**How many functions?** 9 × 3 + 8 × 2 = **43** inline functions. The map lists none of them as a separate
-symbol, because inline code becomes part of the calling function.
+**How many functions?** 6 × 3 + 4 × 2 = **26** inline functions. The map file does not list them as separate
+symbols, because inline code becomes part of the calling function.
 
-**What does one more received message cost?** 24 + 2 = 26 bytes of flash data and 16 bytes of RAM, plus
-the code in its callers. The library itself does not grow.
+**What does one more received message cost?** 8 + 2 = 10 bytes of flash data and 8 bytes of RAM, plus
+the code in its callers. The library itself does not grow. Check such an estimate with the map file of your
+project.
 
 #### 4. Elsewhere
 
 - **Transformer only:** the RTE calls the transformer directly. No glue code is needed, but the RTE and
   its configuration become part of the safety argument.
-- **Hand-written wrapper:** small projects write the calls by hand. Seventeen near-identical blocks are
+- **Hand-written wrapper:** small projects write the calls by hand. Many near-identical blocks are
   easy to get wrong, which is the reason to generate them.
 - **Inline or normal function:** a normal wrapper function saves flash if many places call it. With one caller
   each, inlining saves the call and needs no second copy.

@@ -10,12 +10,10 @@ sources:
   code:
     - { package: NeoE2EServices, path: "NeoE2EServices/Crc" }
     - { package: NeoE2EServices, path: "NeoE2EServices/E2E" }
-    - { package: NeoConf, path: "NeoConf/NeoE2EServices/Crc/Crc_EcucValues.arxml" }
     - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay/neo_MemLay_Cfg_Relocation_LoCoMo.h" }
     - { package: configuration_output, path: "_neoout/Crc.c" }
     - { package: configuration_output, path: "_neoout/Crc_Cfg.c" }
     - { package: configuration_output, path: "_neoout/Crc_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/E2E_P02.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap/Crc_MemMap.h" }
     - { package: binaries, path: "_bin/neobuild/filegroup/interfaces/relocatable.map" }
 status: draft
@@ -28,7 +26,7 @@ status: draft
 ### Cue Column
 - Where is the C code of the CRC library before the build runs?
 - Which two settings decide whether a CRC routine exists and how it computes?
-- Why is a routine in the image although no other code calls it?
+- Why can a routine be in the image although no other code calls it?
 - Who has the last word on the flash block of a function?
 
 ### Notes Section
@@ -80,7 +78,7 @@ same pattern:
 | `Crc_Generate.oaw` | Workflow that expands five templates |
 | `Crc_c.xpt`, `Crc_h.xpt`, `Crc_Cfg_c.xpt`, … | The templates, one per output file |
 | `Crc_Utilities.ext` | Helper functions for templates and rules |
-| Four private headers | Hand-written access to hardware CRC units, one per device family |
+| Private headers | Hand-written access to hardware CRC units, one per device family |
 
 ##### How a CRC routine is chosen
 
@@ -101,86 +99,76 @@ Each routine has two parameters: an on/off switch and a method. The standard all
 
 So the generated file has no `#if` for the method. The other bodies were never written.
 
-The project values in `NeoConf/NeoE2EServices/Crc` switch six routines on, all with the table method.
-The same file also names a hardware device, but under a **variation point**: the value counts only if a
-condition on a system constant is true. `_neoout/Crc_Cfg.h` shows the default of this
-parameter instead. The six table routines do not use it. When you read a values file, check the condition
-before you believe the value.
+The values of a project are in `NeoConf/NeoE2EServices/Crc`. A value in such a file can sit under a
+**variation point**: it counts only if a condition on a system constant is true. Otherwise the
+generated `Crc_Cfg.h` shows the default of the parameter. So check the condition before you believe the value.
 
 ##### The E2E library
 
 The E2E module works the same way. As the standard requires, each profile gets its own source file, and the
 state machine gets one too.
 
-##### From 18 objects to 4
+##### The linker takes object files
 
-The four modules compile to 2 + 11 + 2 + 3 = 18 object files. The build puts them into an archive, and the linker
-takes a member only when something refers to it. Four members have sections in `relocatable.map`:
+The compiled files go into an archive. The linker takes a member only when something refers to it. The unit
+of this choice is the **object file**, not the function:
 
-| Object file | Content | Why the linker takes it |
+| Generated file | Content | What one reference brings into the image |
 |---|---|---|
-| `crc.o` | Six CRC routines and the version function | Several modules call CRC routines |
-| `crc_cfg.o` | Six lookup tables | The routines in `crc.o` read them |
-| `e2e_p02.o` | Functions of profile 2 | Other code refers to it |
-| `neo_e2ewp_p02.o` | Data of the wrapper for profile 2 | Other code refers to it |
+| `Crc.c` | All CRC routines that are switched on, and the version function | All of them |
+| `Crc_Cfg.c` | All lookup tables | All tables |
+| `E2E_Pxx.c` | The functions of one profile | This profile only |
+| `neo_E2EWP_Pxx.c` | Data of the wrapper for one profile | The wrapper data of this profile |
 
-The unit of this choice is the **object file**, not the function. `Crc.c` holds all six routines. One used
-routine brings `crc.o` into the image, and CRC-32P4 and CRC-64 come with it although no code in the image calls them.
-The E2E library has one file per profile, so a profile without a reference stays out.
+So a CRC routine can be in the image although nobody calls it: it shares the object file with a used one. An
+E2E profile without a reference stays out, because it has a file of its own.
 
-A linker can also remove unused sections in a second pass. The two link commands of this build do not ask for that,
-so every function of a chosen object file stays. The standard wants a CRC library to be built in such a way that only the used
-parts are linked. One file per routine would be the way to get there.
+A linker can also remove unused sections, but only on request (part 4).
+The standard wants a CRC library to be built in such a way that only the used parts are linked (8.3). One file
+per routine is one way to get there.
 
 ##### Where the routines are placed
 
-Every function and table gets its own linker section. `Crc_MemMap.h` assigns all of them to partition
-`NeoApp_0_C_1`. A shared header turns this into a section name with flash block `ASW0`.
+Every function and table gets its own linker section. `Crc_MemMap.h` assigns it to a partition, and a shared
+header turns this into a section name with a flash block.
 
-A second input makes the final choice. The list `neo_MemLay_Cfg_Relocation_LoCoMo.h` names each function and each table of the
-CRC library and assigns it to a block and its partition. A layout tool wrote the list before this build, and it is
-stored with the project configuration. Each entry carries a comment with the accesses per second and the size. See
+A second input makes the final choice. The list `neo_MemLay_Cfg_Relocation_LoCoMo.h` names single functions and
+tables and assigns each one to a block and its partition. A layout tool writes the list from access counts and
+sizes, and it is stored with the project configuration. See
 [From the memory layout to the linker file](../../../06_Compiler-and-Linker/01_learning/06_memory_layout_inventory_to_linker_file.md).
 
-| Item | Function ends in | Table ends in |
-|---|---|---|
-| CRC-8 | `ASW0` | `ASW0` |
-| CRC-8H2F | `ASW2` | `ASW2` |
-| CRC-16 | `ASW2` | `ASW3` |
-| CRC-32 | `ASW2` | `ASW0` |
-| CRC-32P4, CRC-64 | `ASW0` | `ASW0` |
-
-A function and its table can end in different blocks. Only the map file tells you the final place.
+So a function and its table can end in different blocks. Only the map file shows the final place.
 
 #### 3. Worked Example
 
-Follow `Crc_CalculateCRC32` from its setting to its address block.
+Take an **invented** project. It switches on CRC-8, CRC-16 and CRC-32, all with the table method. Only the
+CRC-32 routine has a caller. The flash has a block A and a block B. Follow this routine
+from its setting to its block.
 
 ![Four build steps for the CRC-32 routine: the setting CRC_32_TABLE, the generated lookup loop with 256 table values, one section each for function and table, and two different flash blocks after linking.](assets/01_crc_and_e2e_services-routine-journey.svg)
-*Configuration decides what exists. The linker input decides where it lives.*
+*Configuration decides what exists. The linker input decides where it lives. The blocks are invented.*
 
 1. **Configure.** The routine is on, and its method is `CRC_32_TABLE`.
 2. **Validate.** A method is present, and it is not the hardware method. The rules pass.
 3. **Generate.** The template cuts the word `TABLE` out of the value and writes the lookup loop to `Crc.c`.
    `Crc_Cfg.c` gets a table of 256 × 4 = **1,024 bytes**.
-4. **Compile.** Function and table land in two objects, each in its own section. Both sections ask for `ASW0`.
-5. **Link.** The relocation list names both. The function (58 bytes) goes to `ASW2`. The table stays in `ASW0`.
+4. **Compile.** Function and table land in two objects, each in its own section. Both sections ask for block A.
+5. **Link.** The relocation list names only the function, which moves to block B. The table stays in block A.
 
-**What does the whole library cost?** The code sections of `crc.o` add up like this, each rounded up to
-a multiple of 8 bytes:
+**What does the whole library cost?** The code sizes are invented.
 
-| Part | Bytes |
-|---|---|
-| Version function | 32 |
-| CRC-8, CRC-8H2F | 2 × 56 = 112 |
-| CRC-16, CRC-32, CRC-32P4 | 3 × 64 = 192 |
-| CRC-64 | 96 |
-| **Code** | **432** |
-| Six tables | 5,120 |
+| Part | Code bytes | Table bytes |
+|---|---|---|
+| Version function | 16 | – |
+| CRC-8 | 48 | 256 × 1 = 256 |
+| CRC-16 | 72 | 256 × 2 = 512 |
+| CRC-32 | 80 | 256 × 4 = 1,024 |
+| **Sum** | **216** | **1,792** |
 
-The two routines without a user cost 64 + 96 = 160 bytes of code and 1,024 + 2,048 = 3,072 bytes of tables.
-That is **3,232 of 5,552 bytes**, or 58 %. Switching them off in the configuration would remove them. But the compiled files
-`E2E_P04.c`, `E2E_P07.c` and `E2E_P44.c` refer to them, so these profiles would have to be switched off first.
+Together this is 2,008 bytes. The two routines without a caller cost 48 + 72 = 120 bytes of code and
+256 + 512 = 768 bytes of tables. That is **888 of 2,008 bytes**, or 44 %. Switching them off in the
+configuration removes them. First search the sources for other users, because a file that is not linked
+today can still refer to a routine.
 
 #### 4. Elsewhere
 
