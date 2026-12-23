@@ -1,0 +1,54 @@
+note = "atlas-powertrain-and-vehicle-n-01-neodras"
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does `NeoDrAs` provide?"
+options = ["The set speed of a cruise control", "The inclination of the road as an angle", "The distance to the vehicle in front", "The acceleration of the vehicle"]
+answer = 1
+explanation = "The package provides one value, the road inclination. The name stands for the functions that can use it."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want to change how the received inclination is converted for the application. Which folder do you open?"
+options = ["`NeoACCI_FrcRoad`", "`__NeoDrAs`", "A folder in `NeoConf`", "The network data of `NeoComVeh`"]
+answer = 0
+explanation = "The component converts the received signal once for all readers. `__NeoDrAs` only holds the header and the description of the package."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0003"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why does the received inclination pass through a component of its own?"
+model_answer = "The signal has the number format of the network. One component converts it, reports faults of the signal and publishes the value under a fixed name. All readers then use the same value, and the network signal can change without a change in the readers."
+rubric = ["One place for the conversion", "One place for the check of the signal", "Readers do not depend on the network signal"]
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0004"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does the slope matter for a function that controls the vehicle speed?"
+back = "A part of the weight acts along the road. Uphill more torque is needed for the same movement, downhill less."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does *FrcRoad* in `NeoACCI_FrcRoad` mean, and what is the output?"
+back = "It means the force of the road. The output is the inclination as an angle."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where is the signal defined that `NeoDrAs` reads?"
+back = "In the network data of `NeoComVeh`."
