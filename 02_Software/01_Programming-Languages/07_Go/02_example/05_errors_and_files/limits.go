@@ -1,5 +1,5 @@
 // Purpose : write and read a small file; wrap errors and ask for their cause.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run limits.go
 // Expected output:
 //

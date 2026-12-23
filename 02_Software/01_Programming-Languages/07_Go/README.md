@@ -63,17 +63,17 @@ No Go is recorded there, so this topic is general knowledge. Part 2 of each note
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).
 
 ## Code Examples
-Self-written, small programs. Run command and expected output are in the comment at the top of the main file. No Go compiler was at hand when they were written, so the outputs are worked out by hand.
+Self-written, small programs. Run command and expected output are in the comment at the top of the main file. All were formatted with `gofmt` and pass `go vet`.
 
 | Note | Files | Checked |
 |---|---|---|
-| 01 | [go.mod](02_example/01_toolchain_packages_and_modules/go.mod) · [internal/crc8/crc8.go](02_example/01_toolchain_packages_and_modules/internal/crc8/crc8.go) · [main.go](02_example/01_toolchain_packages_and_modules/main.go) | not compiled yet (needs Go 1.22 or later) |
-| 02 | [basics.go](02_example/02_variables_types_and_functions/basics.go) | not compiled yet (needs Go 1.22 or later) |
-| 03 | [slices.go](02_example/03_arrays_slices_maps_and_loops/slices.go) | not compiled yet (needs Go 1.22 or later) |
-| 04 | [sensor.go](02_example/04_methods_and_interfaces/sensor.go) | not compiled yet (needs Go 1.22 or later) |
-| 05 | [limits.go](02_example/05_errors_and_files/limits.go) | not compiled yet (needs Go 1.22 or later) |
-| 06 | [go.mod](02_example/06_testing/go.mod) · [limit.go](02_example/06_testing/limit.go) · [limit_test.go](02_example/06_testing/limit_test.go) | not compiled yet (needs Go 1.22 or later) |
-| 07 | [frame.go](02_example/07_structs_and_embedding/frame.go) | not compiled yet (needs Go 1.22 or later) |
-| 08 | [values.go](02_example/08_pointers_and_value_semantics/values.go) | not compiled yet (needs Go 1.22 or later) |
-| 09 | [collect.go](02_example/09_goroutines_and_channels/collect.go) | not compiled yet (needs Go 1.22 or later) |
-| 10 | [go.mod](02_example/10_cross_compiling_and_embedded_tools/go.mod) · [main.go](02_example/10_cross_compiling_and_embedded_tools/main.go) · [parse.go](02_example/10_cross_compiling_and_embedded_tools/parse.go) · [uptime_linux.go](02_example/10_cross_compiling_and_embedded_tools/uptime_linux.go) · [uptime_other.go](02_example/10_cross_compiling_and_embedded_tools/uptime_other.go) | not compiled yet (needs Go 1.22 or later) |
+| 01 | [go.mod](02_example/01_toolchain_packages_and_modules/go.mod) · [internal/crc8/crc8.go](02_example/01_toolchain_packages_and_modules/internal/crc8/crc8.go) · [main.go](02_example/01_toolchain_packages_and_modules/main.go) | compiled and run with Go 1.27 |
+| 02 | [basics.go](02_example/02_variables_types_and_functions/basics.go) | compiled and run with Go 1.27 |
+| 03 | [slices.go](02_example/03_arrays_slices_maps_and_loops/slices.go) | compiled and run with Go 1.27 |
+| 04 | [sensor.go](02_example/04_methods_and_interfaces/sensor.go) | compiled and run with Go 1.27 |
+| 05 | [limits.go](02_example/05_errors_and_files/limits.go) | compiled and run with Go 1.27 |
+| 06 | [go.mod](02_example/06_testing/go.mod) · [limit.go](02_example/06_testing/limit.go) · [limit_test.go](02_example/06_testing/limit_test.go) | tests pass with Go 1.27 |
+| 07 | [frame.go](02_example/07_structs_and_embedding/frame.go) | compiled and run with Go 1.27 |
+| 08 | [values.go](02_example/08_pointers_and_value_semantics/values.go) | compiled and run with Go 1.27 |
+| 09 | [collect.go](02_example/09_goroutines_and_channels/collect.go) | compiled and run with Go 1.27 |
+| 10 | [go.mod](02_example/10_cross_compiling_and_embedded_tools/go.mod) · [main.go](02_example/10_cross_compiling_and_embedded_tools/main.go) · [parse.go](02_example/10_cross_compiling_and_embedded_tools/parse.go) · [uptime_linux.go](02_example/10_cross_compiling_and_embedded_tools/uptime_linux.go) · [uptime_other.go](02_example/10_cross_compiling_and_embedded_tools/uptime_other.go) | run on Windows with Go 1.27; built for Linux (arm, arm64, amd64), not started there |

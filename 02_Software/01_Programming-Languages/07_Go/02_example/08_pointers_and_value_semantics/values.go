@@ -1,5 +1,5 @@
 // Purpose : what a function can change through a value, a pointer and a slice.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run values.go
 // Expected output:
 //

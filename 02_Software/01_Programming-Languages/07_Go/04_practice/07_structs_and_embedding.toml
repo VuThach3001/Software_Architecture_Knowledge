@@ -5,10 +5,10 @@ id = "go-q-0701"
 type = "mcq"
 status = "draft"
 part = 1
-prompt = "`type Sensor struct { Device; Unit string }`. Which literal compiles?"
+prompt = "`type Sensor struct { Device; Unit string }`, and `go.mod` says `go 1.22`. Which literal compiles?"
 options = ["`Sensor{Name: \"a\", Unit: \"V\"}`", "`Sensor{Device: Device{Name: \"a\"}, Unit: \"V\"}`", "`Sensor{Device.Name: \"a\", Unit: \"V\"}`", "`Sensor(Device{Name: \"a\"}, \"V\")`"]
 answer = 1
-explanation = "Promoted fields can be used for access (s.Name), but not as keys in a literal. The embedded struct is written under its type name."
+explanation = "Up to Go 1.26 promoted fields can be used for access (s.Name), but not as keys in a literal: the embedded struct is written under its type name. Since Go 1.27 the key Name is allowed too."
 source = { ref = "Go specification", section = "Struct types" }
 
 [[item]]

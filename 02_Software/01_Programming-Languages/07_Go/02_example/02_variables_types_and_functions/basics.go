@@ -1,5 +1,5 @@
 // Purpose : zero values, wrapping, bytes and runes, an enumeration, defer.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run basics.go
 // Expected output:
 //

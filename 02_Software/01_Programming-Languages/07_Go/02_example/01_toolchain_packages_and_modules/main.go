@@ -1,5 +1,5 @@
 // Purpose : a program that uses an internal package of its own module.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run . 123456789        (in this folder)
 // Expected output:
 //

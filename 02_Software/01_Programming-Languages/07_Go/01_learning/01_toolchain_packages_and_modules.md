@@ -107,7 +107,7 @@ of work: tools on the PC and on servers, not code in the ECU.
   internal/crc8/crc8.go    package crc8
 ```
 
-1. `go run . 123456789` should print `F4`. This is the known check value of the CRC-8 with polynomial `0x07`.
+1. `go run . 123456789` prints `F4`. This is the known check value of the CRC-8 with polynomial `0x07`.
 2. `crc8.Sum` is exported, the constant `poly` is not: `crc8.poly` in `main.go` is a compile error.
 3. `go build` writes the executable `crctool`, named after the last part of the module path.
 4. Another module that imports `example.com/crctool/internal/crc8` gets an error from the `go` command.

@@ -113,7 +113,7 @@ The operating system there works the other way round: 97 tasks are fixed in the 
 priorities and no guaranteed reaction time.
 
 #### 3. Worked Example
-[collect.go](../02_example/09_goroutines_and_channels/collect.go) should print:
+[collect.go](../02_example/09_goroutines_and_channels/collect.go) prints:
 
 ```text
 3 readings, sum 66
@@ -123,7 +123,7 @@ worker stopped: context canceled
 ```
 
 1. *Collecting:* three goroutines send 21, 22 and 23. Their order is open, the sum is not. A fourth goroutine waits for them and closes the channel, which ends the `range` loop.
-2. *Counter:* 100 goroutines add 1 a hundred times each. Without the mutex the result is often below 10,000, and `-race` reports it.
+2. *Counter:* 100 goroutines add 1 a hundred times each. Without the mutex the result is below 10,000 in some runs and correct in others; `-race` reports the race in both cases.
 3. *Time limit:* nobody sends on the second channel. After 50 ms `ctx.Done()` is ready.
 4. *Stop:* the worker sees the cancellation, prints and closes `done`; `main` waits for that.
 

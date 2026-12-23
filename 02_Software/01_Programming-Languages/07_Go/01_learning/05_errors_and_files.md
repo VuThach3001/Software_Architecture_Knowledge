@@ -50,7 +50,7 @@ if err != nil {
 ```
 
 Test at once. If `err` is not `nil`, do not trust the other results. The compiler complains about an unused *variable*, but not
-about a result that you ignore completely, as in `os.Remove(name)`; `go vet` and linters find some of these.
+about a result that you ignore completely, as in `os.Remove(name)`. `go vet` is silent here too: it reports unused results only for a few functions such as `errors.New`. Linters such as `errcheck` find the rest.
 
 **Wrapping.** `%w` puts the original error inside the new one, so that a caller can find it. `%v` only copies its text. Write the message without a capital
 letter and without a full stop, because it will stand in the middle of a longer one: `load limits: open limits.txt: no such file or directory`.
@@ -110,7 +110,7 @@ C uses the same principle, a returned status, but without a chain: `Std_ReturnTy
 text with the full path of the error travels to the place that decides.
 
 #### 3. Worked Example
-[limits.go](../02_example/05_errors_and_files/limits.go) writes, reads and misreads a file in a temporary folder. It should print:
+[limits.go](../02_example/05_errors_and_files/limits.go) writes, reads and misreads a file in a temporary folder. It prints:
 
 ```text
 sum of 85, 90, 95: 270

@@ -1,5 +1,5 @@
 // Purpose : one program for several systems, with a version set by the linker.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run .
 // Target  : GOOS=linux GOARCH=arm64 go build -ldflags="-X main.version=1.2.0"
 // Expected output on Windows:

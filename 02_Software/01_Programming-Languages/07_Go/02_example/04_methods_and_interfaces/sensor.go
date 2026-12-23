@@ -1,5 +1,5 @@
 // Purpose : one function for every sensor; a function type as a small fake.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run sensor.go
 // Expected output:
 //

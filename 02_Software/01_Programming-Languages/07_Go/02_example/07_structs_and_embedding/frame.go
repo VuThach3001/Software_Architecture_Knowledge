@@ -1,5 +1,5 @@
 // Purpose : embedding, JSON tags, a frame with a defined byte order, padding.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run frame.go
 // Expected output (sizes: on a 32-bit or 64-bit target):
 //

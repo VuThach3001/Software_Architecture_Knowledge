@@ -108,6 +108,9 @@ picks the last position, does not give all orders the same chance, and panics fo
 
 Coverage shows what was *not* tested. It does not prove that the rest is right.
 
+**Benchmarks can measure nothing.** If the result is not used, the compiler may remove the work. A time far below 1 ns per call, as for `BenchmarkClamp` in the example, is a sign of that.
+Since Go 1.24 the loop `for b.Loop() { Clamp(300, 0, 150) }` keeps the call and its arguments alive.
+
 **Fuzzing** (Go 1.18) changes inputs automatically and keeps those that reach new code. It looks for panics and for broken rules such as "decode(encode(x)) is x".
 It is made for parsers of frames, files and commands. An input that fails is stored in `testdata/fuzz` and is a normal test case from then on.
 
@@ -117,7 +120,7 @@ These notes record no unit tests inside the package. A related idea is checking 
 only finds what happens to occur; a test chooses its cases. A tool in Go that decodes frames can be tested on the PC without any target.
 
 #### 3. Worked Example
-[limit.go](../02_example/06_testing/limit.go) and [limit_test.go](../02_example/06_testing/limit_test.go) form a small module. `go test -v` should report these tests as passed:
+[limit.go](../02_example/06_testing/limit.go) and [limit_test.go](../02_example/06_testing/limit_test.go) form a small module. `go test -v` reports these tests as passed:
 
 | Test | Checks |
 |---|---|

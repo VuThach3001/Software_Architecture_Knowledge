@@ -121,7 +121,7 @@ C connects by name there: the OS calls `Os_Cbk_Set_SystemTimer`, and the OS shel
 refer to the caller. The difference is the time: the linker connects them once, while a Go interface can hold another type in each call.
 
 #### 3. Worked Example
-[sensor.go](../02_example/04_methods_and_interfaces/sensor.go) calculates an average from any `Sensor` and should print:
+[sensor.go](../02_example/04_methods_and_interfaces/sensor.go) calculates an average from any `Sensor` and prints:
 
 ```text
 average of adc: 21.5°C

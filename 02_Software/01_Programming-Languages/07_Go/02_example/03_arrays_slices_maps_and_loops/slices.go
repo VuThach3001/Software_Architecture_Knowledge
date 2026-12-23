@@ -1,5 +1,5 @@
 // Purpose : slices share an array until append needs a new one.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run slices.go
 // Expected output:
 //

@@ -116,7 +116,7 @@ No Go is recorded there. The C code has the same wish for types of known width a
 ([C: fixed-width and platform types](../../01_C/01_learning/01_fixed_width_and_platform_types.md)). In Go they are part of the language.
 
 #### 3. Worked Example
-[basics.go](../02_example/02_variables_types_and_functions/basics.go) should print:
+[basics.go](../02_example/02_variables_types_and_functions/basics.go) prints:
 
 ```text
 zero values: 0 "" false

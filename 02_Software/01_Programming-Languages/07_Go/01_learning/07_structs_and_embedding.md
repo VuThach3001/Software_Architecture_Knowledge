@@ -7,6 +7,7 @@ sources:
   ref:
     - { title: "Go specification", section: "Struct types; Composite literals; Selectors; Comparison operators; Size and alignment guarantees", url: "https://go.dev/ref/spec" }
     - { title: "Effective Go", section: "Embedding", url: "https://go.dev/doc/effective_go" }
+    - { title: "Go 1.27 release notes", section: "Changes to the language", url: "https://go.dev/doc/go1.27" }
     - { title: "Go standard library", section: "Package encoding/binary", url: "https://pkg.go.dev/encoding/binary" }
   code:
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
@@ -71,7 +72,8 @@ s := Sensor{Device: Device{Name: "ntc1"}, Unit: "°C"}
 s.Name = "ntc9"   // instead of s.Device.Name
 ```
 
-In the literal the inner struct has to be written with its type name; the short form works only for access. The methods of `Device` are *promoted*: `s.Label()` works, and `Sensor` also fits
+Up to Go 1.26 the inner struct has to be written with its type name in the literal; the short form works only for access. Since Go 1.27 `Sensor{Name: "ntc1", Unit: "°C"}` is
+allowed as well, if `go.mod` says `go 1.27` or later. The methods of `Device` are *promoted*: `s.Label()` works, and `Sensor` also fits
 interfaces that need `Label`.
 
 **It is not inheritance.** `Sensor` *has* a `Device`. A function with a parameter `Device` does not accept a `Sensor`; pass `s.Device`. If `Label` calls another method, it calls that of
@@ -111,7 +113,7 @@ C structures play the same part there: configuration is a set of generated table
 describe one row as a struct with names.
 
 #### 3. Worked Example
-[frame.go](../02_example/07_structs_and_embedding/frame.go) should print:
+[frame.go](../02_example/07_structs_and_embedding/frame.go) prints:
 
 ```text
 {Device:{Name:ntc1 Port:0} Unit:°C offset:3}

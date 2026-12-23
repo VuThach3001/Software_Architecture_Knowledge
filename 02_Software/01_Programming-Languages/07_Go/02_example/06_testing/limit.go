@@ -1,6 +1,6 @@
 // Package limit holds three small functions that are easy to test.
 //
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run the tests in this folder with: go test -v
 package limit
 

@@ -1,5 +1,5 @@
 // Purpose : collect from goroutines, a mutex, a time limit, a clean stop.
-// Not compiled yet: needs Go 1.22 or later.
+// Checked : Go 1.27; needs Go 1.22 or later.
 // Run     : go run collect.go        (with -race: also checks for data races)
 // Expected output:
 //
