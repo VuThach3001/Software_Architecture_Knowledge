@@ -26,7 +26,7 @@ id = "ar-end-to-end-protection-q-0003"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "A project keeps only the CRC-8, CRC-16 and CRC-64 table routines with 256 entries each. How many bytes do the three tables take?"
+prompt = "An invented project keeps only the CRC-8, CRC-16 and CRC-64 table routines with 256 entries each. How many bytes do the three tables take?"
 answer = 2816
 answer_unit = "bytes"
 abs_tolerance = 0
@@ -58,9 +58,9 @@ prompt = "Who reports damaged data when a CRC does not match?"
 back = "The caller. The CRC library only returns a number and has no error reporting."
 
 [[item]]
-id = "ar-end-to-end-protection-q-0007"
+id = "ar-end-to-end-protection-q-0022"
 status = "draft"
 part = 2
 type = "card"
-prompt = "CRC-64 is in the linked image of the reference package. Does that prove that something uses it?"
-back = "No. Its only user would be E2E profile 7, and those functions are not in the image. CRC-32P4 is unused for the same reason."
+prompt = "A CRC routine is in the linked image of a project. Does that prove that something uses it?"
+back = "No. The linker takes whole object files, so the routine can come along with another one. Check the callers in the source and the map, and then whether the call really runs."

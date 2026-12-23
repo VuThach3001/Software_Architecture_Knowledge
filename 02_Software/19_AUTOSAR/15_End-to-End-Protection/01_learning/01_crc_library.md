@@ -2,22 +2,16 @@
 id: ar-end-to-end-protection-n-01-crc-library
 title: CRC library
 kind: concept
-packages: [NeoE2EServices, configuration_output, Mem, NeoCalSup, NeoSftyHw]
+packages: [NeoE2EServices, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_CRCLibrary, section: "7.1.3, 7.2, 7.2.1.1, 7.2.1.2, 7.2.2.1, 7.2.2.2, 7.2.3.1, 7.2.3.2, 7.2.4.1, 7.3, 7.4, 8.3, 8.3.1.1" }
+    - { release: R19-11, document: SWS_CRCLibrary, section: "7.1.3, 7.2, 7.2.1.1, 7.2.1.2, 7.2.2.1, 7.2.2.2, 7.2.3.1, 7.2.3.2, 7.2.4.1, 7.3, 7.4, 8.3, 8.3.1.1, 10.2.2" }
   code:
     - { package: NeoE2EServices, path: "NeoE2EServices/Crc" }
     - { package: configuration_output, path: "_neoout/Crc.c" }
     - { package: configuration_output, path: "_neoout/Crc.h" }
     - { package: configuration_output, path: "_neoout/Crc_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Crc_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
-    - { package: configuration_output, path: "_neoout/neof_NeoSftyHw_MpuCntxtWrpr_CanIf_Init_Wrapper.c" }
-    - { package: Mem, path: "Mem/Fee/Fee_Lib.c" }
-    - { package: Mem, path: "Mem/neo_FeeFs3" }
-    - { package: NeoCalSup, path: "NeoCalSup/neo_Dme/neo_Dme_BgChecksum.c" }
-    - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_MemTestNvm" }
 status: draft
 ---
 
@@ -100,38 +94,62 @@ against an attacker, because anyone who knows the parameters can compute a match
 
 #### 2. In the Reference Package
 
-The generator in `NeoE2EServices/Crc` writes the library to `_neoout/Crc.c`. The table compares it
-with the standard.
+`NeoE2EServices/Crc` holds no ready C file. It holds templates, and the build generates the library from them:
 
-| Point | R19-11 | This package |
+| File in `_neoout` | Content |
+|---|---|
+| `Crc.h` | Declarations of the routines |
+| `Crc.c` | The routines and the version function |
+| `Crc_Cfg.h` | The configured choice |
+| `Crc_Cfg.c` | The lookup tables |
+
+For each routine a project makes two decisions. Is the routine needed? And with which method does it compute?
+The standard names three methods (10.2.2):
+
+| Method | How it works | Price |
 |---|---|---|
-| Routines | Seven | Six. `Crc_CalculateCRC16ARC` is not generated |
-| Method | Table, runtime loop or hardware | A software table for all six |
-| Null data pointer | Not covered by the routine descriptions | The start value comes back unchanged |
-| Linking | Only the parts that other modules use belong in the final binary | All six routines are in the image, also those without a user |
+| Table (default) | One lookup per byte | 256 constants per routine |
+| Runtime | A loop over the eight bits of each byte | Run time |
+| Hardware | The CRC unit of the microcontroller computes | A shared resource |
 
-Each table has 256 entries, one for each possible byte. The entry is as wide as the CRC, so the
-two 8-bit tables take 256 bytes each, the 16-bit table 512, the two 32-bit tables 1,024 each and
-the 64-bit table 2,048. That is **5,120 bytes** of constants.
+A table has one entry for each possible byte, and the entry is as wide as the CRC:
+
+| CRC width | Table size |
+|---|---|
+| 8 bits | 256 × 1 = 256 bytes |
+| 16 bits | 256 × 2 = 512 bytes |
+| 32 bits | 256 × 4 = 1,024 bytes |
+| 64 bits | 256 × 8 = 2,048 bytes |
+
+So a wide CRC is not only stronger. It also costs flash. A project should switch on only the routines that it
+needs. The standard asks for a library in which only the used parts are linked (8.3).
 
 For reflected routines the source shows a reversed polynomial. CRC-32 uses `0xEDB88320`, which
 is `0x04C11DB7` read from the last bit to the first. It is the same CRC, computed in the
 other direction.
 
-##### Who calls which routine
+##### Who needs which routine?
 
-The source shows who could call a routine. The linker map shows who does.
+These are typical users in an AUTOSAR project. The list comes from the standards, not from the product:
 
-| Routine | Main callers in the linked image |
+| Routine | Typical user |
 |---|---|
-| CRC-8 | Generated wrappers for calls into another memory protection context. They check that the arguments arrive unchanged. |
-| CRC-16 | The flash storage in `Mem` and a queue for recorded data |
-| CRC-32 | The flash storage, the cyclic flash test and the checksum service for calibration tools |
-| CRC-8H2F | The E2E code for profile 2 (note 02) |
-| CRC-32P4, CRC-64 | None. The E2E source uses them for profiles 4 and 44 and for profile 7, but those functions were left out. |
+| CRC-8 | E2E profile 1, NvM for small blocks |
+| CRC-8H2F | E2E profile 2 |
+| CRC-16 | E2E profiles 5 and 6, NvM blocks |
+| CRC-32 | NvM for large blocks |
+| CRC-32P4 | E2E profile 4 |
+| CRC-64 | E2E profile 7 |
 
-"In the source", "in the binary" and "in use" are three different questions. The last table answers only the
-second one.
+To answer the question for a real project, ask three different things:
+
+1. **In the source:** which files contain a call? A text search is enough.
+2. **In the binary:** which of these files did the linker take? The map file answers this.
+3. **In use:** does the call run in this project? Only the configuration or a test can tell.
+
+This note makes no statement about the answers for the reference package. How the library is generated and
+linked is in
+[Protected communication](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/07_Protected-Communication/README.md).
 
 #### 3. Worked Example
 

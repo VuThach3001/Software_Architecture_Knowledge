@@ -57,9 +57,9 @@ prompt = "Why must the receiver call the E2E check even when no message arrived?
 back = "Only a regular check can notice missing or late messages. It then reports NONEWDATA."
 
 [[item]]
-id = "ar-end-to-end-protection-q-0014"
+id = "ar-end-to-end-protection-q-0023"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why should code compare an E2E status with its symbolic name and not with a number?"
-back = "The numbers can differ. REPEATED is 0x08 in R19-11, but 0x05 in the reference package."
+prompt = "Why must a profile status go through its mapping function before it reaches the E2E state machine?"
+back = "The numbers differ. In R19-11, 0x01 means \"no new data\" for profile 5, but \"repeated\" in the common status."

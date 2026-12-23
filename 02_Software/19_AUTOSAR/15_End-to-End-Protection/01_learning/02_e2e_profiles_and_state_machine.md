@@ -5,16 +5,12 @@ kind: concept
 packages: [NeoE2EServices, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_E2ELibrary, section: "7.1, 8.2.2.1, 8.2.2.2, 8.2.2.3, 8.2.2.4, 8.2.9.1, 8.2.9.2, 8.2.9.4, 8.3.2.1, 8.3.2.4, 8.3.2.5, 8.3.2.6, 8.3.9.1, 8.3.9.2, 11.2, 11.3" }
+    - { release: R19-11, document: SWS_E2ELibrary, section: "5.1.1, 7.1, 8.2.2.1, 8.2.2.2, 8.2.2.3, 8.2.2.4, 8.2.4.3, 8.2.9.1, 8.2.9.2, 8.2.9.4, 8.3.2.1, 8.3.2.4, 8.3.2.5, 8.3.2.6, 8.3.4.6, 8.3.9.1, 8.3.9.2, 11.2, 11.3" }
     - { release: R4.2.2, document: SWS_E2ELibrary, section: "7.2, 7.3, 7.4, 7.4.1, 7.4.2, 7.5, 7.6, 7.7, 7.8, 7.8.1, 7.8.2" }
   code:
     - { package: NeoE2EServices, path: "NeoE2EServices/E2E" }
-    - { package: configuration_output, path: "_neoout/E2E_P02.c" }
-    - { package: configuration_output, path: "_neoout/E2E_P02.h" }
-    - { package: configuration_output, path: "_neoout/E2E_Prv_P02.h" }
+    - { package: configuration_output, path: "_neoout/E2E.h" }
     - { package: configuration_output, path: "_neoout/E2E_SM.c" }
-    - { package: configuration_output, path: "_neoout/neo_E2EWP_P02.c" }
-    - { package: configuration_output, path: "_neoout/neo_E2EWP_P07.c" }
 status: draft
 ---
 
@@ -116,22 +112,35 @@ The **state machine** counts good results and errors in a window of recent check
 
 #### 2. In the Reference Package
 
-The library is generated with profiles 1, 2, 4, 5, 6, 7, 11, 22 and 44 and with the state machine.
-Profile 44 is not in the R19-11 library specification. The linker map tells another story: of all
-these, only **profile 2** functions are in the image. A generated file with two sample configurations for
-profile 7 is not in the image either.
+`NeoE2EServices/E2E` holds templates. The generated files follow the file structure of the standard (5.1.1):
 
-`_neoout/neo_E2EWP_P02.c` holds 17 configurations: nine received and eight transmitted signal groups.
+| File in `_neoout` | Content |
+|---|---|
+| `E2E.h`, `E2E.c` | Common types and common parts |
+| `E2E_Pxx.c` | Protect, check and mapping functions of one profile |
+| `E2E_SM.c` | The state machine, for all profiles |
 
-##### Status codes differ between releases
+One file per profile has a practical effect. The linker can leave out every profile that nobody calls. Which
+profile fits depends on the length of the data, the number of messages and the safety goal. The project decides
+this in its safety concept.
 
-| Status | R19-11 | This package |
+##### Two sets of status codes
+
+The state machine works with every profile, so it needs one common status. Each profile has a mapping
+function that translates its own status into the common one, for example `E2E_P05MapStatusToSM`. The numbers
+differ. These are the values of R19-11:
+
+| Meaning | Status of profile 5 | Common status `E2E_P_...` |
 |---|---|---|
-| `REPEATED` | `0x08` | `0x05` |
-| `OKSOMELOST` | `0x20` | `0x06` |
-| `WRONGSEQUENCE` | `0x40` | `0x07` |
+| Good | `0x00` | `0x00` |
+| No new data | `0x01` | `0x05` |
+| Repeated | `0x08` | `0x01` |
+| Wrong sequence | `0x40` | `0x02` |
+| Error, for example a wrong CRC | `0x07` | `0x03` |
 
-Because the codes differ, always compare a status with its symbolic name.
+The number `0x01` means "no new data" in one set and "repeated" in the other. Numbers can also change between
+releases of the standard. So always compare a status with its symbolic name, and never pass a profile status
+directly to the state machine.
 
 This note describes the library only. It makes no statement about how the package checks a message or how it
 reacts to a failed check.

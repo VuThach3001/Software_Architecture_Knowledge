@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/E2EXf_Lcfg.c" }
     - { package: configuration_output, path: "_neoout/E2EXf_Generation_Report.txt" }
     - { package: configuration_output, path: "_neoout/E2EXf_Types.h" }
-    - { package: configuration_output, path: "_neoout/neo_E2EWP_P02_Inl.h" }
+    - { package: configuration_output, path: "_neoout/neo_E2EWP.h" }
 status: draft
 ---
 
