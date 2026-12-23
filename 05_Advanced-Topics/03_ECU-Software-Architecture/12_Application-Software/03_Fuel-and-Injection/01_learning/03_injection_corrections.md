@@ -23,7 +23,7 @@ status: draft
 - What can the engine speed tell about one cylinder?
 - What is the difference between a tolerance and a drift?
 - Why does a learned value change only in small steps?
-- How is one correction shared between several pulses?
+- Which rules can share one correction between several pulses?
 
 ### Notes Section
 
@@ -74,54 +74,61 @@ The name `NeoInjCor` covers only one half. The corrections are spread over two p
 ```mermaid
 flowchart TB
   W["Crank speed<br/>NeoEpm"] --> F["NeoInjCor<br/>cylinder balancing"]
-  F -->|"mg per cylinder"| B
+  F -->|"correction<br/>per cylinder"| H
   subgraph H["NeoInjHyd"]
-    B["NeoInjVlv_AddBal<br/>share between pulses"] --> C["NeoInjVlv_CalcET<br/>duration"]
-    A["NeoIVAdj_Co<br/>factory values"] --> C
+    A["NeoIVAdj_Co<br/>factory values"] --> C["From quantity<br/>to duration"]
     N["NeoInjHyd_NCA<br/>learned values"] --> C
   end
   classDef app fill:#cfe8ff,color:#152f43
   classDef cdd fill:#fff3b0,color:#4a3f10
-  class F,B,C,A,N app
+  class F,C,A,N app
   class W cdd
 ```
-*Balancing corrects a quantity. The injector corrections change the way from quantity to duration.*
+*Balancing looks at the engine. The injector corrections look at one injector.*
 
-##### Cylinder balancing: `NeoInjCor`
+| Component | Package | Job |
+|---|---|---|
+| `NeoFBC_Equal` | `NeoInjCor` | Balances the cylinders |
+| `NeoFBC_WheelLrn` | `NeoInjCor` | Learns the errors of the toothed wheel |
+| `NeoInjVlv_AddBal` | `NeoInjHyd` | Brings the balancing value to the pulses |
+| `NeoIVAdj_Co` | `NeoInjHyd` | Tolerance: values from the injector factory |
+| `NeoInjHyd_NCA` | `NeoInjHyd` | Drift: learned values of the injector |
 
-The package has four C files. The main one is `NeoFBC_Equal`. The idea can be explained without its details:
+The rest of this part explains the general idea behind each job. It does not describe the control law of the product.
 
-1. Each combustion accelerates the crankshaft a little. A cylinder with less fuel accelerates it less.
-2. This pattern repeats with every working cycle, so with every turn of the camshaft. **Band-pass filters** pick out exactly
-   these repeating parts of the speed. Slow speed changes by the driver do not pass.
-3. A controller for each cylinder calculates a quantity that makes the parts smaller. The result is limited.
+##### Cylinder balancing
 
-The tasks are engine-synchronous, because the signal belongs to angles and not to time.
+Each combustion accelerates the crankshaft a little. A cylinder with less fuel accelerates it less. So the engine speed contains a pattern
+that repeats with every working cycle. A textbook balancing works in three steps:
+
+1. **Compare.** Take the speed rise of each cylinder and subtract the average of all cylinders. A speed change by the driver acts on all
+   cylinders and disappears in this difference.
+2. **Correct slowly.** Give a weak cylinder a little more fuel and a strong one a little less, and look again after some cycles.
+3. **Keep the sum.** All corrections together must be zero. Balancing makes the cylinders equal. It must not change the engine torque.
 
 There is a trap. The speed is measured with a toothed wheel, and its teeth are not perfect. A tooth that is a bit too
-wide looks like a slow engine at the same place in every turn. `NeoFBC_WheelLrn` learns these errors. Without it, the balancing
-would correct the wheel and not the fuel.
+wide looks like a slow engine at the same place in every turn. The balancing would then correct the wheel and not the fuel. So the wheel
+errors must be known first.
+[Torque correction](../../04_Combustion/README.md) in the combustion topic calculates such an error.
 
 ##### Sharing one correction
 
-The balancing gives one number for each cylinder. But there are several pulses. `NeoInjVlv_AddBal` solves this:
+The balancing gives one value for each cylinder. But there are several pulses. Three simple rules are possible:
 
-- Each pilot gets a part in proportion to its own quantity.
-- The main injection gets **the rest**, not its own calculated share.
-
-So rounding errors and limits at the small pulses do not change the sum. The component applies this step late, in the
-interrupt that calculates the duration. The newest balancing value is used.
-
-##### Injector corrections: `NeoInjHyd`
-
-| Component | Type | Principle |
+| Rule | Good | Weak |
 |---|---|---|
-| `NeoIVAdj_Co` | Tolerance | The factory measures each injector and gives it a code. The workshop enters the code with a tester. The ECU stores it and calculates corrections from it |
-| `NeoInjHyd_NCA` | Drift | Compares measured switching events of the injector with the expected ones. It contains a controller and learning functions. Learned values are kept in non-volatile memory |
+| Only the main injection changes | The small pilot stays as planned | The ratio of the pulses changes |
+| Each pulse changes by the same percentage | The ratio stays | Very small changes at the pilot |
+| Each pulse changes by the same mass | Simple | Too much for a small pilot |
 
-`NeoInjHyd_NCA` divides its work over many rasters. A 2 ms and a 10 ms process are close to the measurements, and processes with 100 ms and
-1,000 ms do the slow parts. An engine-synchronous process belongs to it too. This fits the idea above: measuring is
-quick, learning may be slow.
+##### Tolerance and drift
+
+**Tolerance** can be measured once. A common method: the factory measures each injector and prints a code on it. The workshop enters the
+code with a tester, and the ECU calculates corrections from it.
+
+**Drift** must be learned in the vehicle. The software compares what an injector does with what it should do, and stores the difference in
+non-volatile memory. The measurement belongs to one short pulse, so it must be quick. The learning may be slow, because wear needs many
+hours.
 
 After a replacement of an injector, the old code and the old learned values no longer fit. The workshop must enter the new code, and
 the learned values must be reset.
@@ -130,14 +137,22 @@ the learned values must be reset.
 
 We continue with 4 mg pilot and 36 mg main for the cylinder with TDC at 360°. All numbers are **invented**.
 
-**Step 1: balancing.** This cylinder accelerates the crankshaft too little. The controllers give +2 mg here
-and −1 mg for each of the other two cylinders. The sum is zero, so the engine torque does not change.
+**Step 1: balancing.** The speed rises after the three combustions are 18, 21 and 21 rpm. The average is 20 rpm. Our cylinder is the first
+one. We choose a simple rule: 2.5 % more fuel for each rpm that is missing.
 
-| Pulse | Set point | Correction | Corrected |
+| Cylinder | Rise | Difference to the average | Correction |
 |---|---|---|---|
-| Pilot | 4 mg | 2 · 4 ÷ 40 = 0.2 mg | **4.2 mg** |
-| Main | 36 mg | Rest: 2 − 0.2 = 1.8 mg | **37.8 mg** |
-| Sum | 40 mg | 2.0 mg | 42.0 mg |
+| Ours | 18 rpm | −2 rpm | +5 % |
+| Second | 21 rpm | +1 rpm | −2.5 % |
+| Third | 21 rpm | +1 rpm | −2.5 % |
+
+The sum is zero, so the engine torque does not change. We share the value by the second rule, with the same percentage for each pulse:
+
+| Pulse | Set point | Corrected |
+|---|---|---|
+| Pilot | 4 mg | 4 · 1.05 = **4.2 mg** |
+| Main | 36 mg | 36 · 1.05 = **37.8 mg** |
+| Sum | 40 mg | 42.0 mg |
 
 **Step 2: learned drift.** The injector delivers only a part $r$ of the nominal quantity. New: $r$ = 1.000. The measurements now show
 0.945. With $k$ = 0.2:

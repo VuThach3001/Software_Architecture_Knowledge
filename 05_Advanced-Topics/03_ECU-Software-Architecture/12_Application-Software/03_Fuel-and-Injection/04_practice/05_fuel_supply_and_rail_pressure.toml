@@ -58,9 +58,9 @@ prompt = "What does the feed-forward part of the pressure loop calculate?"
 back = "The fuel that is needed anyway: the injected quantity plus the expected leaks. The controller only corrects the remaining error."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0035"
+id = "ecu-asw-fuel-and-injection-q-0057"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why does the evaluation of the rail pressure have its own task?"
-back = "The pressure pulses with the pump and the injections. The task follows the sampling of the sensor. A slow time task alone would see random points of the pulsation."
+prompt = "Why is a single sample of the rail pressure now and then not enough?"
+back = "The pressure pulses with the pump and the injections. Rare samples hit random points of the pulsation. Sample fast or at a fixed crank angle, and form an average."

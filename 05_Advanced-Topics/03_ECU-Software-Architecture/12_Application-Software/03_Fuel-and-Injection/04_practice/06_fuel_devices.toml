@@ -58,9 +58,9 @@ prompt = "What does hysteresis mean for a yes/no signal?"
 back = "It switches on at one limit and off at another one. Noise near one limit does not make it flicker."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0042"
+id = "ecu-asw-fuel-and-injection-q-0058"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How can the software check the tank level without a second level sensor?"
-back = "It compares the change of the level with the fuel consumption, which is known from the injected quantities."
+prompt = "Why is an electrical range check not enough for a level sensor?"
+back = "A stuck float gives a normal voltage. Only a comparison with an independent value, for example the fuel consumption, can show it."

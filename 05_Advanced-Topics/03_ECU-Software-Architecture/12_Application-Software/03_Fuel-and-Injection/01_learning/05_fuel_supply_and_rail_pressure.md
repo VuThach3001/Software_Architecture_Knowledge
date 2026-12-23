@@ -2,7 +2,7 @@
 id: ecu-asw-fuel-and-injection-n-05-fuel-supply-and-rail-pressure
 title: Fuel supply and rail pressure
 kind: concept
-packages: [NeoFlSply, NeoInjHyd, NeoESVlv]
+packages: [NeoFlSply, NeoInjHyd]
 sources:
   code:
     - { package: NeoFlSply, path: "NeoFlSply/NeoRailP_DDCo/neorailp_ddco.c" }
@@ -23,7 +23,7 @@ status: draft
 - Why does every injection disturb the rail pressure?
 - Which of the two actuators saves energy, and which one is fast in the other direction?
 - What does a feed-forward value do that a controller cannot do?
-- What must the software do between a demand and the current in an actuator?
+- What must every driver of a coil actuator take care of?
 
 ### Notes Section
 
@@ -87,7 +87,7 @@ corrects the remaining error.
 | `NeoRail_...` | Rail functions: selection of inputs, monitoring, service tests |
 | `NeoMeUn_...`, `NeoPCV_...` | Drivers for metering unit and pressure control valve |
 | `NeoLPSys_...`, `NeoPSP...` | Low pressure and pre-supply pump |
-| `NeoFuelP_...`, `NeoFuelT_...` | Sensors for the low fuel pressure and for the fuel temperature |
+| `NeoFuelP_...`, `NeoFuelT_...` | Values of the low fuel pressure and of the fuel temperature |
 | `NeoFlSys_...` | Fuel demand and consumption |
 
 ##### Measure and drive
@@ -106,35 +106,39 @@ flowchart LR
   class S,C,M,P,I app
   class Y hw
 ```
-*Between measuring and driving there are only a few values: the pressure, the set point and the demands.*
+*The general loop with the places of the package. A project uses only the parts that its hardware has.*
 
 The sensor and actuator components of `NeoFlSply` know the hardware. The pressure is their output, and the demands are their
-inputs. They do not need to know how a demand was calculated. In general, a value in an ECU can come from an own sensor or function, from another
-ECU or from shared software. A project chooses. The interface consists of few values, so one side can change without the other.
+inputs. They do not need to know how a demand was calculated. The interface consists of few values, so one side can change without
+the other.
 
 ##### From a demand to a current
 
-`NeoMeUn_DDCo` and `NeoPCV_DDCo` have the same structure:
+`NeoMeUn_DDCo` and `NeoPCV_DDCo` are the drivers of the two actuators. Metering units and pressure control valves are usually coils. Any driver
+of a coil has to deal with the same physics:
 
-1. Read the coil current, check its range and correct the demand for the battery voltage.
-2. The demand is a duty cycle. A curve makes the actuator linear.
-3. Add a short extra pulse for fast changes, because a coil reacts slowly.
-4. A service test can replace the value.
-5. A separate process writes the PWM output (pulse width modulation).
+| Problem | Usual answer |
+|---|---|
+| The force depends on the current, but the ECU switches a voltage | Pulse width modulation (PWM): the share of the on-time sets the average current |
+| Battery voltage and coil temperature change the current | Correct the duty cycle, or measure the current and control it |
+| Demand and flow are not proportional | A curve that makes the actuator linear |
+| A coil reacts slowly | Allow for the delay in the controller |
 
-They run every 1 ms in `NeoTask_C1_Q1_1ms`. The pump can also have a solenoid valve that closes once per stroke. Then
-[a complex driver](../../../11_Basic-Software/12_Complex-Drivers/README.md) does this work. Which hardware is used is a choice of the project.
+This list is general. It is not a description of the two components.
 
 ##### The pressure signal
 
-`NeoRailP_DDCo` turns the sensor voltage into a pressure. `NeoRailP_VDCo` gives the filtered value to the rest of the software. The
-pressure pulses with the pump and the injections. So the evaluation has its own task, `NeoTask_RailP_AdcSync`, which follows the sampling of
-the sensor. A 10 ms task alone would see random points of this pulsation.
+`NeoRailP_DDCo` turns the sensor signal into a pressure. `NeoRailP_VDCo` offers the value to the rest of the software.
+
+The pressure is never quite calm. It pulses with the pump strokes and the injections. If a slow task takes one sample now and then, it sees
+random points of this pulsation. The general answer is to sample much faster than the pulsation, or always at the same crank angle, and to
+form an average. A controller likes the calm average. The calculation of a duration needs the value of this moment.
 
 ##### The low-pressure side
 
-The pre-supply pump has a loop of its own: `NeoLPSys_PSet` forms the set point, and `NeoLPSys_PCtl` contains a controller
-with feed-forward from the injected quantity. Both run every 10 ms.
+The high-pressure pump can only compress the fuel that arrives. The folders `NeoLPSys_...` have the job to keep the pressure before the pump
+right. The idea is the same as for the rail: `NeoLPSys_PSet` stands for the set point and `NeoLPSys_PCtl` for the control. Too little pressure
+lets bubbles form in the fuel. Too much costs electrical energy.
 
 ##### Monitoring
 
@@ -166,8 +170,8 @@ Then the error can go to zero.
 pressure by 20 bar for each combustion distance of 20 ms. This takes 5 steps or 100 ms. If the pressure control valve lets out another
 30 mm³ in each step, it takes 100 ÷ 50 = 2 steps or 40 ms. This is why many systems have both.
 
-What happens to an injection during this time? [Note 04](04_injection_hydraulics.md) shows it: the final duration uses the measured pressure, not the
-set point.
+What happens to an injection during this time? Its duration must follow the real pressure and not the set point.
+[Note 04](04_injection_hydraulics.md) calculates the error of an old pressure value.
 
 #### 4. Elsewhere
 

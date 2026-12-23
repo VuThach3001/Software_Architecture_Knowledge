@@ -1,14 +1,14 @@
 note = "ecu-asw-fuel-and-injection-n-02-injection-setpoints"
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0008"
+id = "ecu-asw-fuel-and-injection-q-0048"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why does the injection coordinator run in a 20 ms task?"
-options = ["Because the crankshaft position is unknown", "To save computing time at high engine speed", "Because the driver accepts plans only every 20 ms", "To give the maps time to be loaded"]
+prompt = "Why can the injection pattern be decided in a slower raster than the values of each pulse?"
+options = ["The crankshaft position is not known yet", "Most of its inputs change only slowly", "The driver accepts only one plan per second", "The maps must be loaded before each decision"]
 answer = 1
-explanation = "Most inputs of the decision change slowly. At high speed there would be little time to repeat it for each combustion."
+explanation = "Temperatures and modes change in seconds. A slower decision saves computing time at high engine speed."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0009"
@@ -42,12 +42,12 @@ model_answer = "A full map for each temperature needs much memory and much time 
 rubric = ["Less memory", "Less bench time", "Value says how much, factor says how strongly"]
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0012"
+id = "ecu-asw-fuel-and-injection-q-0049"
 status = "draft"
 part = 2
 type = "card"
 prompt = "What do the endings `Set`, `Cor` and `AddCor` mean in `NeoInjSet`?"
-back = "`Set`: base values from maps. `Cor`: correction for the environment. `AddCor`: further additions, where projects differ."
+back = "`Set`: base values. `Cor`: corrections. `AddCor`: further additions, where projects differ."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0013"
@@ -58,9 +58,9 @@ prompt = "What is the injection pattern?"
 back = "The answer to the question which pulses exist in this cycle. It is decided before the values of the pulses are calculated."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0014"
+id = "ecu-asw-fuel-and-injection-q-0050"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What happens to the set points when the operating mode changes?"
-back = "The values for the present and the next mode are both calculated. `NeoInjSys` moves from one to the other with a ramp, so there is no sudden step."
+prompt = "A slow task decides the pattern. Why should all pulses of one combustion use the same copy of it?"
+back = "The slow task can change the pattern between two pulses. Without a copy, the pilot could follow the old pattern and the main injection the new one."

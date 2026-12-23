@@ -1,14 +1,14 @@
 note = "ecu-asw-fuel-and-injection-n-03-injection-corrections"
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0015"
+id = "ecu-asw-fuel-and-injection-q-0051"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "How does the main injection get its part of the balancing correction?"
-options = ["It gets the rest after the pilot parts", "It gets the same part as each pilot", "It gets twice the part of the pilots", "It gets nothing, only pilots are changed"]
+prompt = "Why must the balancing corrections of all cylinders add up to zero?"
+options = ["The engine torque must not change", "The pump cannot deliver more fuel", "The memory holds only small values", "The pilot must keep its quantity"]
 answer = 0
-explanation = "The pilots get parts in proportion to their quantities. The main injection takes the rest, so the sum stays correct."
+explanation = "Balancing makes the cylinders equal. The total torque is the job of the torque functions."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0016"
@@ -22,22 +22,22 @@ abs_tolerance = 0.0001
 explanation = "1.00 + 0.1 · (0.90 − 1.00) = 0.99."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0017"
+id = "ecu-asw-fuel-and-injection-q-0052"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Invented values: set points 5 mg pilot and 45 mg main, balancing correction +3 mg for the cylinder. How large is the corrected main quantity?"
-answer = 47.7
+prompt = "Invented values: the speed rises of three cylinders are 28, 31 and 31 rpm. A cylinder gets 3 % more fuel for each rpm that it is below the average. The main set point is 50 mg. How large is the corrected main quantity of the first cylinder?"
+answer = 53
 answer_unit = "mg"
 abs_tolerance = 0.01
-explanation = "The pilot gets 3 · 5 ÷ 50 = 0.3 mg. The main injection gets the rest, 2.7 mg: 45 + 2.7 = 47.7 mg."
+explanation = "The average is 30 rpm. The first cylinder is 2 rpm below it: 2 · 3 % = 6 %. 50 · 1.06 = 53 mg."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0018"
+id = "ecu-asw-fuel-and-injection-q-0053"
 status = "draft"
 part = 2
 type = "written"
-prompt = "Why must the software learn the errors of the toothed wheel before it balances the cylinders?"
+prompt = "Why must the errors of the toothed wheel be known before the cylinders are balanced?"
 model_answer = "The engine speed is measured with the teeth. A tooth that is too wide looks like a slow engine at the same place in every turn. The balancing would then change the fuel to correct an error of the wheel."
 rubric = ["Speed is measured with the teeth", "A tooth error looks like a speed error", "Balancing would correct the wheel, not the fuel"]
 

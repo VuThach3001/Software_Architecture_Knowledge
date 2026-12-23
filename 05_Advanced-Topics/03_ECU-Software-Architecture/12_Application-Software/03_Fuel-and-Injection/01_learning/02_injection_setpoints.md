@@ -23,8 +23,8 @@ status: draft
 ### Cue Column
 - What is the injection pattern?
 - Why does a correction need both a value and a factor?
-- Why is the pattern decided every 20 ms and not for each combustion?
-- What happens to the set points when the operating mode changes?
+- Why can the pattern be decided more slowly than the values of each pulse?
+- Why is a sudden change between two sets of maps a problem?
 
 ### Notes Section
 
@@ -34,7 +34,7 @@ status: draft
 flowchart LR
   N["Speed and load"] --> B["Base map"]
   N --> V["Correction map<br/>how much?"]
-  T["Temperature,<br/>air pressure"] --> F["Factor 0 to 1<br/>how strongly?"]
+  T["Environment,<br/>e.g. temperature"] --> F["Factor 0 to 1<br/>how strongly?"]
   V --> X(("×"))
   F --> X
   B --> P(("+"))
@@ -50,7 +50,7 @@ and the start angle of the main injection. The best values are found on a test b
 engine speed and load.
 
 The bench engine is warm, and the air there is normal. A cold engine needs other values. One full map for every temperature
-would need too much memory and bench time. The usual solution has two parts:
+would need too much memory and bench time. A textbook solution has two parts:
 
 - The **correction value** comes from a map over speed and load. It is the change at full effect.
 - The **factor** comes from the environment, for example the engine temperature. It says how much of the change is applied.
@@ -67,59 +67,58 @@ components:
 
 | Ending | Example | Content |
 |---|---|---|
-| `Set` | `NeoInjCrv_MI1Set` | Base values from maps; for the main injection also the earliest allowed start |
-| `Cor` | `NeoInjCrv_MI1Cor` | Correction for the environment |
+| `Set` | `NeoInjCrv_MI1Set` | Base values |
+| `Cor` | `NeoInjCrv_MI1Cor` | Corrections |
 | `AddCor` | `NeoInjCrv_MI1AddCor` | Further additions, a place where projects differ |
 
 If you know the main injection (`MI1`), you can find your way in the pilot injection (`PiI`) too.
 
 Shared parts exist only once:
 
-- `NeoInjSys_CorLib` contains the correction method of part 1. It has one function for factors and others for values. The
-  inputs are air pressure, air temperature and engine temperature.
-- `NeoInjSys_Co` selects which temperature sensors the injection uses. The choice is a calibration
-  parameter. So the correction code does not depend on where a sensor is fitted.
-- `NeoInjCrv_Co` is the **injection coordinator**. It decides the pattern.
+- `NeoInjSys_CorLib` is a small library for the correction components.
+- `NeoInjSys_Co` prepares inputs that several components need.
+- `NeoInjCrv_Co` is the **injection coordinator**. The pattern is its job.
 
-The "load" axis of the maps is called the *leading parameter*. It can be a torque or a quantity. A torque-based
-system uses the torque.
+A shared preparation of inputs is a good habit. If a project fits a sensor at another place, only one component changes, and all
+corrections still work with the same value.
 
 ##### Set points are not the end
 
 ```mermaid
-flowchart TB
-  C["NeoInjCrv_Co<br/>pattern"] --> R
+flowchart LR
   subgraph I["NeoInjSet"]
-    C
-    M["Set, Cor, AddCor<br/>present mode"]
-    N["Set, Cor, AddCor<br/>next mode"]
+    C["NeoInjCrv_Co<br/>pattern"]
+    M["Set, Cor, AddCor<br/>values for each pulse"]
   end
-  M --> R["NeoInjSys<br/>ramp between the modes"]
-  N --> R
-  R --> O["Quantity and start<br/>of each pulse"]
+  C --> R["NeoInjSys<br/>quantity and start<br/>of each pulse"]
+  M --> R
+  R --> H["NeoInjHyd<br/>duration"]
   classDef app fill:#cfe8ff,color:#152f43
-  class C,M,N,R,O app
+  class C,M,R,H app
 ```
-*`NeoInjSet` mainly offers values. `NeoInjSys` selects, blends and limits them.*
+*`NeoInjSet` offers a pattern and values. `NeoInjSys` makes the pulses of one combustion from them.*
 
-An engine has several **operating modes**, and each mode has its own maps. A sudden change of maps would give a
-jerk or a noise. During a change, `NeoInjSys` gets the values for the present and for the next mode and moves from one to the other with
-a ramp. [Engine coordination](../../06_Engine-Coordination/README.md) explains who starts the change.
+An engine can have several **operating modes**, for example normal running and a mode that heats the exhaust system. Each mode can have its
+own maps. A sudden change of maps would give a jerk or a noise. The general remedy is a **ramp**: for a short time the software mixes the
+old and the new value and moves the share from 0 to 1. [Engine coordination](../../06_Engine-Coordination/README.md) is the place
+where modes are coordinated.
 
 ##### Decide slowly, apply quickly
 
-The coordinator runs in the 20 ms task `NeoTask_C0_Q1_20ms`. The pulses are calculated in `NeoTask_SyncS1` and `NeoTask_SyncS0`, once per
-combustion. The reason is computing time. The decision has many inputs, and most of them change slowly. At high speed there
-would be little time to repeat it for every combustion.
+Two questions have different speeds:
 
-A second process of the coordinator runs in `NeoTask_SyncS1`. It copies the latest decision into engine-synchronous variables and
-adapts it to the present cylinder. This gives two benefits:
+| Question | How fast do its inputs change? | Suitable raster |
+|---|---|---|
+| Which pulses exist? | Temperatures and modes change in seconds | A slow time task is enough |
+| Which values has this pulse? | Speed and load change from one combustion to the next | Once per combustion |
 
-1. The main part of the decision does not load the engine-synchronous tasks.
-2. All pulses of one combustion can use the same pattern, even if the 20 ms task decides again in between.
+The advantage of the split is computing time. At high speed a combustion follows the next one quickly, and there is little time for a long
+decision. The split also has a trap: a slow task can change the pattern in the middle of a combustion. The pilot would then follow the old
+pattern and the main injection the new one. The general answer is a **copy**: take over the latest pattern once per combustion and use this
+copy for all its pulses. Which rasters a project uses is its own choice.
 
-The coordinator also respects technical limits. The high-pressure pump must be able to replace the fuel, and
-the power stage must be able to recharge between the pulses.
+A pattern must also be technically possible. The pump must be able to replace the injected fuel, and the pulses must not come
+too close to each other.
 
 ##### Where to calibrate
 
@@ -154,9 +153,9 @@ $$f = \frac{100 - 80}{100 - 20} = 0.25$$
 **Change of mode.** Suppose the next mode wants 8 mg for the pilot. The ramp stands at 25 %. Then the
 pilot gets 0.75 · 4 + 0.25 · 8 = 5 mg.
 
-**Slow and fast.** Three cylinders fire three times in two turns. At 2,000 rpm this is one combustion every 20 ms, so there is about one
-decision for each combustion. At 4,000 rpm a combustion comes every 10 ms. Each decision then serves
-two combustions, and about half of the computing time for it is saved.
+**Slow and fast.** Three cylinders fire three times in two turns. At 2,000 rpm this is one combustion every 20 ms. Assume that the pattern is
+decided every 40 ms. Each decision then serves two combustions. At 4,000 rpm a combustion comes every 10 ms, and one decision serves
+four of them. Three quarters of the computing time for it are saved.
 
 #### 4. Elsewhere
 

@@ -24,7 +24,7 @@ status: draft
 - What is the difference between a device driver and a virtual device?
 - Why should a function never read a sensor voltage directly?
 - Why does the tank level need a slow filter?
-- How can fuel consumption check a level sensor?
+- Why is a second, independent source useful for a plausibility check?
 
 ### Notes Section
 
@@ -56,8 +56,8 @@ the virtual device changes.
 
 AUTOSAR describes the same idea as *Sensor and Actuator Pattern* (TR_AIDesignPatternsCatalogue 3.4). It has three layers. An extra **electrical
 driver** layer below handles the raw electrical value. Conversion belongs to the device driver (3.8.5), and substitution to
-the virtual device driver (3.8.4). Filters that delay a value are drawn in the device driver there (3.8.5.1). In the reference
-package the virtual device can filter too.
+the virtual device driver (3.8.4). Filters that delay a value are drawn in the device driver there (3.8.5.1). Existing
+software often draws this border in another way.
 
 #### 2. In the Reference Package
 
@@ -71,41 +71,38 @@ package the virtual device can filter too.
 | `NeoFlFWLvl_DD` | Water in the fuel filter | Device driver |
 | `NeoFlFWLvl_VD` | Water in the fuel filter | Virtual device |
 
-All of them do their main work in the 100 ms task `NeoTask_C0_Q1_100ms`. A tank does not change quickly.
+The endings `_DD` and `_VD` show the layer at once. The rest of this part uses the two devices as examples for the general method. It does
+not describe the calculation of the product.
 
 ##### Water in the filter
 
 Diesel fuel can contain water. It damages the high-pressure pump, so the filter collects it, and a sensor reports when it must be
-drained. `NeoFlFWLvl_DD` is a good first example of a device driver. It supports two kinds of sensors, and a project
-chooses one:
+drained. The function behind it needs only one answer: water, yes or no. The way to this answer depends on the sensor:
 
-- **Digital:** read a pin and invert the value if necessary.
-- **Analog:** read a voltage, check the range, convert it with a curve, and form a yes/no value with a **hysteresis**. The value
+- **Digital signal:** read a pin. The driver must know which level means "water".
+- **Analog signal:** read a voltage, check the range and form a yes/no value with a **hysteresis**. The value
   switches on at one limit and off at another one, so noise does not make it flicker.
 
-Both ways end in the same output: water yes or no. `NeoFlFWLvl_VD` does not see the difference. It debounces the value, which means that the value must
-be stable for some time. If the signal is faulty, a default value can be used.
+This is the job of a device driver such as `NeoFlFWLvl_DD`: whatever the sensor delivers, the output looks the same. The virtual device
+`NeoFlFWLvl_VD` does not see the difference. A typical task at this level is **debouncing**: a value counts only after it has been stable for
+some time.
 
 ##### Tank level: hide the source
 
-`NeoFlLvl_DD` publishes the level as a volume, together with the information if it is valid.
+`NeoFlLvl_DD` has the same role for the tank level. A device driver does not have to read a pin. In general, a value can come from an own
+sensor, from another ECU or from shared software. A project chooses. The layers above do not notice the choice. This is the best argument for
+the encapsulation: if the source changes, the interface stays the same.
 
-A device driver does not have to read a pin. In general, a value can come from an own sensor, from another ECU or from shared
-software. A project chooses. The layers above do not notice the choice. This is the best argument for the encapsulation: if the source changes, the
-interface stays the same.
-
-`NeoFlLvl_VD` then forms the value to rely on:
-
-1. A **low-pass filter** removes the movement of the fuel in the tank. A second, faster filter can be selected, so that refuelling is seen
-   early.
-2. The last good value is kept while the signal is not usable.
-3. The result also gives simple states such as "full" and "empty".
+`NeoFlLvl_VD` offers the value to rely on. A tank level is a good example of why a raw value is not enough. Fuel moves in every bend and at
+every braking. The general remedy is a **low-pass filter**: it follows slow changes and ignores quick ones. But a filter also has a
+price. It is late when the level really changes quickly, for example at the petrol station. Part 3 calculates both cases.
 
 ##### Plausibility from another source
 
-`NeoFlLvl_VDPlaus` compares the level with the **fuel consumption**. The consumption is known very well: `NeoFlSys_FlCons` in `NeoFlSply` adds up the
-injected quantities. If the engine used several litres and the level did not move, the sensor may be stuck. This
-note gives only the purpose, not the limits of the check.
+`NeoFlLvl_VDPlaus` is the place for the plausibility check of the level. An electrical check finds a broken wire, but not a float that is
+stuck. For this, a value must be compared with something **independent**. For a tank, the fuel consumption is a textbook example: an
+engine ECU knows how much it has injected. If much fuel was used and the level did not move, one of the two is wrong. `NeoFlSys_FlCons` in
+`NeoFlSply` is the place of the consumption. This note gives only the idea, not the rules of a check.
 
 ##### Not all fuel devices are here
 

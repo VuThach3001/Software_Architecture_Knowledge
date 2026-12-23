@@ -1,14 +1,14 @@
 note = "ecu-asw-fuel-and-injection-n-01-injection-system-pulses"
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0001"
+id = "ecu-asw-fuel-and-injection-q-0044"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What does the application pass to the injector driver when it plans a pulse?"
-options = ["The final duration and the rail pressure", "The coil current and the battery voltage", "The start angle and an estimated duration", "The fuel mass and the density of the fuel"]
+prompt = "Which package turns the quantity and start of a pulse into a duration and passes the plan to the driver?"
+options = ["`NeoInjSet`", "`NeoTME`", "`NeoInjHyd`", "`NeoInjVlv`"]
 answer = 2
-explanation = "The hand-over contains the start angle, a time offset and an estimated duration. The final duration is calculated shortly before the pulse."
+explanation = "`NeoInjHyd` belongs to the application software. `NeoInjSet` gives set points, `NeoTME` is the torque model, and `NeoInjVlv` is the driver."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0002"
@@ -33,13 +33,13 @@ abs_tolerance = 0.01
 explanation = "30 − 3 = 27 mg."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0004"
+id = "ecu-asw-fuel-and-injection-q-0045"
 status = "draft"
 part = 2
 type = "written"
-prompt = "Why must `NeoInjCrv_PiI` estimate the start of the main injection?"
-model_answer = "The pilot is calculated in the earlier task. Its start is normally defined relative to the pulse that follows it. The main injection is calculated later, so its real start is not known yet. The component therefore works with an estimate."
-rubric = ["Pilot is calculated in the earlier task", "Pilot start is relative to the following pulse", "Main start is not calculated yet"]
+prompt = "A demand can be split by mass or by torque. Explain both ways and say when the split by mass is exact."
+model_answer = "By mass, the pilot quantity is subtracted from the demand and the rest is the main quantity. By torque, the torque of the pilot is taken away first and the rest is converted into a mass. The split by mass is exact only if 1 mg gives the same torque in both pulses."
+rubric = ["Mass: demand minus pilot", "Torque: take away the pilot torque, convert the rest", "Mass is exact only with equal torque per mg"]
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0005"
@@ -50,17 +50,17 @@ prompt = "What does a pilot injection do?"
 back = "It burns first and warms the cylinder. The main injection then ignites quickly and burns more softly, so the engine is less noisy."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0043"
+id = "ecu-asw-fuel-and-injection-q-0046"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What is the advantage of two engine-synchronous tasks for each combustion?"
-back = "The earlier task plans what must be ready soon. The later task plans the rest and uses newer values."
+prompt = "Early or late engine-synchronous event: what is the compromise when a pulse is planned?"
+back = "Early: much time until the pulse, but older input values. Late: fresh input values, but little time until the pulse."
 
 [[item]]
-id = "ecu-asw-fuel-and-injection-q-0007"
+id = "ecu-asw-fuel-and-injection-q-0047"
 status = "draft"
-part = 2
+part = 3
 type = "card"
-prompt = "Why does the torque model need the pilot quantity?"
-back = "It removes the torque share of the pilot injections, converts the rest and gets the main quantity. 1 mg in the pilot and 1 mg in the main injection need not give the same torque."
+prompt = "Why must the division of work between two events be checked at the highest engine speed?"
+back = "Lead time and pilot distance are times. At a higher speed they cover a larger angle, so the wake-up comes earlier than a late event."

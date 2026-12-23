@@ -24,8 +24,8 @@ status: draft
 ### Cue Column
 - Why is the fuel of one combustion split into pulses?
 - Which package decides the quantity, and which one the duration?
-- The pilot pulse is planned first. Why does it still need the start of the main pulse?
-- What does the application hand over to the injector driver?
+- What are the two general ways to split a demand into pilot and main?
+- Why can one engine-synchronous event be too late for a pulse?
 
 ### Notes Section
 
@@ -73,7 +73,6 @@ General terms such as rail pressure and top dead centre (TDC) are explained in
 flowchart LR
   T["NeoTME<br/>torque to quantity"] --> A["NeoInjSys<br/>quantity and start<br/>of each pulse"]
   B["NeoInjSet<br/>pattern and<br/>set points"] --> A
-  A -->|"pilot quantity"| T
   A --> C["NeoInjHyd<br/>duration and<br/>hand-over"]
   C --> D["NeoInjVlv<br/>interrupts and<br/>output stage"]
   classDef app fill:#cfe8ff,color:#152f43
@@ -81,47 +80,51 @@ flowchart LR
   class T,A,B,C app
   class D cdd
 ```
-*`NeoInjSys` is the meeting point. The arrow back to `NeoTME` closes a small loop.*
+*`NeoInjSys` is the meeting point: the demand comes from one side, the set points from the other.*
 
 `NeoInjSys` has 15 C files. These components carry the normal path:
 
 | Component | Job |
 |---|---|
-| `NeoInjCtl_qCo` | Quantity coordinator. Takes the demand of the torque model, or the start quantity while the engine starts |
-| `NeoInjCrv_PiI` | Quantity and start of the pilot injections, with their own check of the smallest quantity |
+| `NeoInjCtl_qCo` | Quantity coordinator. Forms the one quantity that the injection has to deliver |
+| `NeoInjCrv_PiI` | Quantity and start of the pilot injections |
 | `NeoInjCrv_MI1` | Quantity and start of the main injection |
-| `NeoInjCrv_QntLim` | Compares the main and later injections with the smallest quantity that the injector can dose |
+| `NeoInjCrv_QntLim` | Quantity limits, for example the smallest quantity that an injector can dose |
 | `NeoInjSys_CtlQnt` | Bookkeeping: adds up the quantities for other functions |
 
-Other folders contain, for example, later injections, service tests for the workshop and a monitoring part. They are not needed
-for the main flow.
+Other folders contain, for example, later injections and service tests for the workshop.
 
-##### Who does the split?
+##### Two general ways to split
 
-A simple design subtracts the pilot quantity from the total. The code supports this. It also supports a second way,
-which starts from the torque: the conversion in `NeoTME` removes the torque share of the pilot injections, converts the rest and
-gets the main quantity directly. `NeoInjCrv_PiI` sends the pilot quantity back to `NeoTME` for this step. The
-advantage is that 1 mg in the pilot and 1 mg in the main injection need not give the same torque.
-[Engine coordination](../../06_Engine-Coordination/README.md) describes this conversion.
+Every system with a pilot injection must divide the demand. There are two general ways:
 
-##### Two tasks for one combustion
+| Way | Calculation | Good | Weak |
+|---|---|---|---|
+| Split the mass | Main = demand − pilot | One subtraction | Assumes that 1 mg gives the same torque in each pulse |
+| Split the torque | Take away the torque of the pilot, convert the rest into a mass | Can treat early and late fuel differently | Needs a value for the torque of each pulse |
 
-There are two engine-synchronous tasks for each combustion. `NeoTask_SyncS1` comes first, `NeoTask_SyncS0` comes later. This
-makes a division of the work possible:
+Fuel that burns far from the best angle gives less torque. So the first way is exact only if both pulses burn equally well. The
+worked example uses it, because it is easy to follow. Which way a product takes is a decision of its designers.
 
-- A pulse that comes early must be planned in the earlier task, or it is not ready in time.
-- A pulse that comes later can wait for the later task. Its calculation then uses newer values.
+##### Two events for one combustion
 
-But there is a catch. The distance between two pulses must be right, and the later pulse is not yet calculated when the
-earlier one is planned. The general answer is to **estimate** the start of the later pulse first and to go backwards from
-there. An estimated duration of the earlier pulse makes sure that a pause remains.
+A pulse belongs to a crank angle, so its plan belongs to an engine-synchronous task. The package has two of these tasks for each
+combustion: `NeoTask_SyncS1` comes first, `NeoTask_SyncS0` comes later. The note on
+[engine-synchronous control](../../../11_Basic-Software/12_Complex-Drivers/README.md) explains how they start. Two events make a division of
+the work possible, and the choice is always a compromise:
+
+- **Early event:** much time until the pulse, but older input values.
+- **Late event:** fresh input values, but little time until the pulse.
+
+The distance between two pulses must be right as well. If a design plans them at different events, the first plan needs an expected value
+for the second pulse. If it plans both at one event, that event must be early enough for the first pulse.
 
 ##### The hand-over
 
-`NeoInjVlv_ProgInj` hands each pulse to the driver. The name looks like a driver part, but the component belongs to
-`NeoInjHyd`, which is application software. It passes cylinder, type of pulse, start angle, a time offset and an
-*estimated* duration. The driver calculates the final duration shortly before the pulse, with a function
-from `NeoInjHyd` ([note 04](04_injection_hydraulics.md)).
+`NeoInjVlv_ProgInj` hands the plan to the driver. The name looks like a driver part, but the component belongs to
+`NeoInjHyd`, which is application software. A plan must say at least which cylinder is meant, which pulse it is and when it starts. The
+driver turns the plan into interrupts and an output pulse. When the duration is
+calculated is a question of its own ([note 04](04_injection_hydraulics.md)).
 
 ##### Relation to AUTOSAR
 
@@ -137,7 +140,7 @@ notes: 3 cylinders, 2,000 rpm = 12° per ms. We look at the cylinder with TDC at
 ![Five cards: demand 40 mg, split into 4 and 36 mg, start at 354 degrees, corrected main quantity 37.8 mg, duration 0.8 ms](assets/01_injection_system_pulses-demand-to-pulse.svg)
 *From the demand to the pulse. The five highlights repeat in order.*
 
-**Split.** The torque demand of 160 Nm needs 40 mg at 4 Nm per mg. The pilot set point is 4 mg. We assume that
+**Split.** The torque demand of 160 Nm needs 40 mg at 4 Nm per mg. The pilot set point is 4 mg. We split the mass, so we assume that
 both pulses give the same torque per mg. The main injection gets 40 − 4 = 36 mg.
 
 **Start.** The main pulse starts 6° before TDC. The pilot starts 2.0 ms before the main pulse.
@@ -146,15 +149,22 @@ both pulses give the same torque per mg. The main injection gets 40 − 4 = 36 m
 |---|---|---|
 | Main start | 360° − 6° | 354° |
 | Pilot start | 354° − 2.0 ms · 12° per ms | 330° |
-| Pilot duration, estimated at 50 mg per ms | 4 ÷ 50 | 0.08 ms |
+| Pilot duration at 50 mg per ms | 4 ÷ 50 | 0.08 ms |
 | Pause between the pulses | 2.0 − 0.08 | 1.92 ms |
 | Main wake-up, lead time 1.5 ms | 354° − 18° | 336° |
 | Pilot wake-up, lead time 1.5 ms | 330° − 18° | 312° |
 
-**Is the plan early enough?** The driver needs the plan before the wake-up. In this invented engine the earlier task plans the pilot, and the
-later one plans the main injection. `NeoTask_SyncS1` starts 132° before TDC, at 228°. Until 312°
-there are 84° or 7 ms. `NeoTask_SyncS0` starts at 276°. Until 336° there are 60° or 5 ms. Both are early enough. If the pilot
-were planned in `NeoTask_SyncS0`, only 36° or 3 ms would remain.
+**Is the plan early enough?** The driver needs the plan before the wake-up. The two events of this invented engine lie 132° and 84° before
+TDC, at 228° and at 276°. How much time is left?
+
+| Event | Until the pilot wake-up at 312° | Until the main wake-up at 336° |
+|---|---|---|
+| Early, 228° | 84° = 7 ms | 108° = 9 ms |
+| Late, 276° | 36° = 3 ms | 60° = 5 ms |
+
+At 4,000 rpm the lead time of 1.5 ms becomes 36° and the pilot distance 48°. The pilot then starts at 306° and wakes up at 270°. The late
+event at 276° is too late for it. The main wake-up is at 318°, so 42° or 1.75 ms remain. A division that works at low speed must also be
+checked at the highest speed.
 
 **Why is the distance a time?** At 4,000 rpm (24° per ms) a fixed distance of 24° would be only 1.0 ms. The distance of
 2.0 ms becomes 48°, and the pilot has the same time to ignite.
@@ -167,8 +177,8 @@ were planned in `NeoTask_SyncS0`, only 36° or 3 ms would remain.
 | Noise | Can be shaped | Depends on ignition delay |
 | Software | Split, distances, minimum quantities | One quantity, one start |
 
-Another design plans both pulses in one task. This needs fewer estimates. But the task must run early, so the main
-injection uses older values.
+Another choice is where the plan is made. A smart injector driver can take the whole plan of a combustion at once and keep the distances
+itself.
 
 **Related**
 - [02 · Injection setpoints](02_injection_setpoints.md)

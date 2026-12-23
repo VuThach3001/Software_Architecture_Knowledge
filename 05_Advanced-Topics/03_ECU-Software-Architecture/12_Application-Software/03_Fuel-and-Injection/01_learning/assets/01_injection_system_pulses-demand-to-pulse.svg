@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title description">
   <title id="title">From a fuel demand to an injection pulse</title>
-  <desc id="description">Invented example with five steps. The demand is 40 milligrams for one combustion. It is split into a pilot of 4 milligrams and a main injection of 36 milligrams. The main start is planned at 354 degrees. Shortly before the pulse, corrections raise the main quantity to 37.8 milligrams. The rail pressure turns this into a pulse of 0.8 milliseconds. The five highlights repeat in order.</desc>
+  <desc id="description">Invented example with five steps. The demand is 40 milligrams for one combustion. It is split into a pilot of 4 milligrams and a main injection of 36 milligrams. The main start is planned at 354 degrees. Corrections raise the main quantity of this cylinder to 37.8 milligrams. The rail pressure turns this into a pulse of 0.8 milliseconds. The five highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
@@ -30,9 +30,9 @@
 
   <path d="M26 78H592 M612 78H974" stroke="#a9becd" stroke-width="1.5"/>
   <rect x="26" y="64" width="176" height="28" fill="#f3f7fa"/>
-  <rect x="612" y="64" width="250" height="28" fill="#f3f7fa"/>
-  <text class="small" x="26" y="84">PLANNED IN TASKS</text>
-  <text class="small" x="612" y="84">SHORTLY BEFORE THE PULSE</text>
+  <rect x="612" y="64" width="226" height="28" fill="#f3f7fa"/>
+  <text class="small" x="26" y="84">DEMAND AND PLAN</text>
+  <text class="small" x="612" y="84">CORRECT AND CONVERT</text>
   <path d="M602 66V352" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
 
   <g transform="translate(26 104)">
@@ -97,7 +97,7 @@
       <path d="M62 88H110M69 82L62 88L69 94M103 82L110 88L103 94"/>
     </g>
     <text class="key" x="15" y="164">0.8 ms</text>
-    <text class="body" x="15" y="194">Uses the latest</text>
+    <text class="body" x="15" y="194">Depends on the</text>
     <text class="body" x="15" y="216">rail pressure</text>
   </g>
 
@@ -111,5 +111,5 @@
   <circle class="dot third" cx="499" cy="368" r="9"/>
   <circle class="dot fourth" cx="702" cy="368" r="9"/>
   <circle class="dot fifth" cx="888" cy="368" r="9"/>
-  <text x="500" y="416" class="body" text-anchor="middle">The start is fixed early as an angle. The duration is fixed late as a time.</text>
+  <text x="500" y="416" class="body" text-anchor="middle">The start is an angle, because it must fit the piston. The duration is a time, because fuel flows per ms.</text>
 </svg>
