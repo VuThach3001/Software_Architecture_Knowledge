@@ -22,17 +22,6 @@ abs_tolerance = 0
 explanation = "The uint8 is at 0, the enum at 4, the uint16 at 8. The end is rounded up from 10 to a multiple of 4, which is 12."
 
 [[item]]
-id = "open-toolchain-ecu-platform-q-0010"
-status = "draft"
-part = 2
-type = "numeric"
-prompt = "A jump table holds one 32-bit entry address for each of six cores. How large is it?"
-answer = 24
-answer_unit = "bytes"
-abs_tolerance = 0
-explanation = "6 × 4 = 24."
-
-[[item]]
 id = "open-toolchain-ecu-platform-q-0011"
 status = "draft"
 part = 2
@@ -67,9 +56,9 @@ prompt = "Which one-line guard protects a structure that is shared with a librar
 back = "A _Static_assert on its size. It stops the compile if the layout differs."
 
 [[item]]
-id = "open-toolchain-ecu-platform-q-0015"
+id = "open-toolchain-ecu-platform-q-0053"
 status = "draft"
 part = 2
 type = "card"
-prompt = "A boot stage finds a table by its address. Why does the table need KEEP in a GNU linker script?"
-back = "The linker does not see this use. With --gc-sections it may remove a section that no kept code or data refers to."
+prompt = "The processor reads the vector table by its address. Why does the table need KEEP in a GNU linker script?"
+back = "The linker does not see this use. With --gc-sections it may remove a section to which no kept code or data refers."

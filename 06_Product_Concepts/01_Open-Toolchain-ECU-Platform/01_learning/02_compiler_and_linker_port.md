@@ -75,7 +75,7 @@ documented GCC option. The LLVM-based Arm Toolchain for Embedded lists the archi
 | `Compiler.h` | One compiler symbol and macros (SWS_CompilerAbstraction 7.1.1, 7.1.3) | Another symbol. The pointer macros stay plain C on a 32-bit target |
 | Platform types | Fixed names such as `uint16`, and `boolean` as the shortest native unsigned type (SWS_PlatformTypes 7.5, 8.2) | Same names. Check each size once with an assertion |
 | 1,383 MemMap headers | 244 generated ones hold a block pragma of the vendor. The 1,072 component headers only forward to a common header | Generate the 244 with another template. The forwarding headers can stay |
-| Linker files | Directives file with 47 memory regions | GNU ld script. Region by region, by hand or from the same inventory |
+| Linker files | Directives file with memory regions and sections | GNU ld script. Region by region, by hand or from the same inventory. Count the regions of the old file first: the invented skeleton of [note 07](07_minimal_skeleton.md) has 3 |
 | Prebuilt libraries | Built for one compiler | Ask for another delivery, or check every ABI point |
 | OS port | One port per core **and** compiler | Another port ([note 03](03_os_alternatives.md)) |
 
@@ -104,11 +104,16 @@ implicit access. This moves work from the linker to the generator ([note 04](04_
 
 ##### Contracts in the linker file
 
-Some symbols and addresses are read by other parts, and a new script must keep them: the start and end of
-each RAM area for the start-up code, the place of the calibration data for the A2L file, and the jump
-table with one 32-bit entry address per core (6 × 4 = 24 bytes). An info table of the flash block points to the
-jump table, and the boot stage finds that info table by its address. The linker cannot see this last step.
-So a GNU script needs `KEEP(…)` around the first link of such a chain. Otherwise `--gc-sections` may remove it all.
+Some symbols and addresses are read by other parts, and a new script must keep them:
+
+- the start and the end of each RAM area, for the start-up code;
+- the place of the calibration data, for the A2L file;
+- the entry of the application, for the hardware or the program that starts it.
+
+The last line needs care. A processor reads its vector table by address. A **boot stage** is a program of its own that runs first
+and then starts the application. Both are outside the link of the application, so its linker does not see this use.
+With `--gc-sections` it may remove a table to which no kept code or data refers. A GNU script protects such a section with
+`KEEP(…)`, as the linker script of the skeleton does for its vectors.
 
 #### 3. Worked Example
 
@@ -162,7 +167,7 @@ Without hardware you can still test a part of the result: QEMU has a board model
 - [Memory mapping](../../../02_Software/19_AUTOSAR/05_BSW-General/01_learning/04_memory_mapping.md)
 - [Linker and linker scripts](../../../02_Software/05_Build-System/01_Compilers-GCC/01_learning/03_linker_and_linker_scripts.md)
 - [Compiler abstraction tool](../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/04_compiler_abstraction_tool.md)
-- [Jump table and per core entry](../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md)
+- [Startup and Shutdown](../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/README.md)
 
 ### Summary Section
 <!-- Written by me, from memory, after practising. -->

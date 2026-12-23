@@ -5,7 +5,7 @@ kind: concept
 packages: [NeoOs, NeoConf, generated_intermediates]
 sources:
   spec:
-    - { release: R19-11, document: SWS_OS, section: "7.1.1, 7.9.22, 7.11, 10.2.31" }
+    - { release: R19-11, document: SWS_OS, section: "7.1.1, 7.9.22, 7.11, 10.2" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.6" }
   code:
     - { package: NeoOs, path: "NeoOs/Os" }
@@ -63,8 +63,21 @@ port, tested on Linux and OS X by its authors. Read the GPL-2.0 licence before y
 #### 2. In the Reference Package
 
 The kernel is ETAS RTA-OS. The build generates it from `NeoConf/NeoOs/Os/Os_EcucValues.arxml` into 102 C
-files and 7 assembler files. The configuration has 97 tasks, all of the *basic* kind that never waits, 80
-interrupt routines and three schedule tables, on six cores.
+files and 7 assembler files. Its tasks are of the *basic* kind that never waits, and they run on six cores.
+
+##### How large is the job?
+
+Count before you choose. The OS part of the ARXML has one container per object (SWS_OS 10.2). A text search or a short
+script gives the numbers for your own project. The invented skeleton of [note 07](07_minimal_skeleton.md) is the small end of the scale:
+
+| Count | Where to look | Skeleton |
+|---|---|---|
+| Tasks, basic and extended | `OsTask`. An extended task refers to events with `OsTaskEventRef` | 3, all basic |
+| Interrupts, and which of them call the OS | `OsIsr`. `OsIsrCategory` is 1 or 2, and only category 2 may call most OS services | 0 |
+| Schedule tables | `OsScheduleTable` with its expiry points | 0. A table with 3 rows does the job |
+| Cores in use | `OsApplicationCoreRef` of each `OsApplication` | 1 |
+
+Extended tasks, many offsets and more than one core each remove candidates from the list.
 
 ##### What a new kernel must offer
 
@@ -83,8 +96,8 @@ hard to finish: activation counting, the ceiling rule and the error codes must b
 ##### What you write yourself in any case
 
 A kernel needs time. The package keeps this part outside the kernel, in its own OS shell: for each hardware
-counter, four callbacks set the next match, read the time, report the state and cancel. With two counters that
-makes **8** small functions. They know the timer hardware, so a new kernel can reuse the knowledge, but not
+counter, four callbacks set the next match, read the time, report the state and cancel. A system with two counters
+needs **8** small functions. They know the timer hardware, so a new kernel can reuse the knowledge, but not
 the function names ([Target port layer](../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/06_target_port_layer.md)).
 
 The order of work for a small ECU:

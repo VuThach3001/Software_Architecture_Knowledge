@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "7.9.4" }
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.6, 5.3.3" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_Main/neo_Main_Cfg_<Device>.c", symbols: [neo_Main_JumpTable_cau32] }
+    - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay/locate.inv" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Main" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
@@ -61,13 +61,13 @@ self-written, and all names, addresses and values are invented.
 |---|---|---|
 | Component | 1,168 component headers | `app/SpdMon.c` |
 | RTE | 99 generated C files | `rte/Rte.c`, by hand |
-| Task table | 97 tasks, generated kernel | 3 rows in `os/Os_Cfg.c` |
+| Task table | Generated kernel and task tables | 3 rows in `os/Os_Cfg.c` |
 | Configuration to code | About 750 actions | `cfg/gen_signals.py`, 38 lines |
-| Memory layout | Two inventories, 47 regions | `ld/skeleton.ld`, 3 regions |
-| Start | Boot stage, jump table with one entry per core, state manager, `StartOS` | `main()` on the PC |
+| Memory layout | Linker files generated from two inventories | `ld/skeleton.ld`, 3 regions |
+| Start | Boot stage, start-up code for each core, state manager, `StartOS` | `main()` on the PC |
 
 The last row is the largest simplification. On a multicore chip every core needs a stack and initialised RAM
-before C code may run, and the master core releases the others (SWS_OS 7.9.4, [Jump table and per core entry](../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md)).
+before C code may run, and the master core releases the others (SWS_OS 7.9.4, [Startup and Shutdown](../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/README.md)).
 Start with one core.
 
 ##### The component and its header
