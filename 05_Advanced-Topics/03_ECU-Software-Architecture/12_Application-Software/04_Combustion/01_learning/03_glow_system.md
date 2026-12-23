@@ -11,8 +11,6 @@ sources:
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwCtl_PwrCtl/neoglwctl_pwrctl.c" }
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwCtl_ActrCtl/neoglwctl_actrctl.c" }
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwPlg_DD/neoglwplg_dd.c" }
-    - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwPlg_DD_DigIn/neoglwplg_dd_digin.c" }
-    - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwPlg_HwDrvr/neoglwplg_hwdrvr.c" }
 status: draft
 ---
 
@@ -22,9 +20,9 @@ status: draft
 
 ### Cue Column
 - Why does a cold diesel engine need help to ignite?
-- Which three questions does the glow software answer, one after the other?
+- Why can the electrical energy stand for the temperature of a plug?
 - Why is the duty cycle the square of a voltage ratio?
-- How does the ECU know that a glow plug works?
+- Where is the border between glow control and device driver?
 
 ### Notes Section
 
@@ -32,8 +30,8 @@ status: draft
 
 ```mermaid
 flowchart LR
-    P["Which phase<br/>of the glowing?"] --> V["How much<br/>voltage?"]
-    V --> S["On or off,<br/>lamp, output"]
+    P["Which phase<br/>of the glowing?"] --> V["How much<br/>heat?"]
+    V --> S["On or off,<br/>lamp"]
     S --> D["Device driver"]
     D --> H["Glow plug"]
     H -.->|"feedback"| D
@@ -44,7 +42,7 @@ flowchart LR
     class D drv
     class H phy
 ```
-*Phase, voltage, output: three simple questions in a fixed order. The device driver hides which electronics do the switching.*
+*Phase, heat, output: a simple general chain. The device driver hides which electronics do the switching.*
 
 A diesel engine has no spark. The air becomes hot by compression, and the fuel ignites in the hot air. In
 a cold engine the cylinder walls take the heat away, and the fuel may burn badly or not at all.
@@ -64,7 +62,10 @@ A **metal** or **ceramic** plug of modern design is made for less voltage than t
 short high voltage heats it quickly. Then the ECU must reduce the average voltage by switching rapidly,
 which is called **pulse-width modulation** (PWM). The share of the on-time is the **duty cycle**.
 
-The glow software uses engine temperature, air pressure and battery voltage. AUTOSAR collects such shared
+A plug normally has no temperature sensor. A textbook answer is to add up the electrical **energy** that went into it. A certain energy
+belongs to a certain temperature, as long as the plug does not lose much heat at the same time.
+
+Whether an engine needs glowing depends above all on its temperature. AUTOSAR collects such shared
 values in a component for miscellaneous engine data (`EXP_AIPowertrain` 5.3.3). It says openly that the
 use of these interfaces is not standardized.
 
@@ -72,68 +73,65 @@ use of these interfaces is not standardized.
 
 `NeoGlwSys` has six C files in two groups. `NeoGlwCtl` is the control part, `NeoGlwPlg` the device part.
 
-| Component | Job | Task period |
-|---|---|---|
-| `NeoGlwCtl_StM` | Decides the phase with a state machine | 100 ms, a small part 10 ms |
-| `NeoGlwCtl_PwrCtl` | Calculates the voltage for the plug | 100 ms |
-| `NeoGlwCtl_ActrCtl` | Releases the output, controls the lamp, counts the glow cycles | 100 ms |
-| `NeoGlwPlg_DD` | Drives the output | 50 ms |
-| `NeoGlwPlg_DD_DigIn` | Reads the feedback of the glow electronics | 10 ms and 50 ms |
-| `NeoGlwPlg_HwDrvr` | Sets timer and measuring points of the PWM | called by others |
-
-The periods fit the physics. A plug needs far longer than 100 ms to change its temperature. The
-feedback line carries short pulses, so it is read faster.
-
-##### The state machine
-
-The states of `NeoGlwCtl_StM` follow the textbook phases. There are additional states for "wait for the
-temperature", for a stop-start pause and for the time after the engine was switched off. When and how long
-a state is active is calibration of the project and is not part of this note.
-
-The state machine has readers outside the package too. The remaining pre-glow time goes to the engine state
-coordination in `NeoCoEng`, so other functions know that the engine start is being prepared.
-
-##### Voltage, not power
-
-`NeoGlwCtl_PwrCtl` works with the voltage that the plug shall see. It takes the value for the phase from
-maps. During the fast heating it also adds up the energy that went into the plug. The plug has no
-temperature sensor, so the energy serves as a picture of its temperature.
-
-`NeoGlwCtl_ActrCtl` writes one message with this voltage. The value zero means off.
-
-##### One message, several kinds of electronics
+| Component | Job |
+|---|---|
+| `NeoGlwCtl_StM` | The phase of the glowing |
+| `NeoGlwCtl_PwrCtl` | How strongly the plug is heated |
+| `NeoGlwCtl_ActrCtl` | The request to the output and the lamp |
+| `NeoGlwPlg_DD`, `NeoGlwPlg_HwDrvr` | Drive the output |
+| `NeoGlwPlg_DD_DigIn` | Read the feedback |
 
 ```mermaid
-flowchart TB
-    U["Voltage request"] --> DD["NeoGlwPlg_DD"]
-    DD -->|"standard voltage"| R["Relay:<br/>on or off"]
-    DD -->|"low voltage"| G["Glow control unit:<br/>duty cycle"]
-    DD -->|"per plug"| B["Smart unit:<br/>one duty cycle<br/>for each plug"]
-    R --> FB["NeoGlwPlg_DD_DigIn<br/>diagnosis"]
-    G --> FB
-    B --> FB
+flowchart LR
+    CE["NeoCoEng<br/>engine state"] <--> C["NeoGlwCtl<br/>control part"]
+    C -->|"request"| D["NeoGlwPlg<br/>device part"]
+    D --> E["Glow electronics<br/>and plugs"]
+    E -.->|"feedback"| D
+    D -->|"faults"| FM["Fault<br/>management"]
+    classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
     classDef drv fill:#d9f2d9,color:#152f43
     classDef phy fill:#e0e0e0,color:#222222
-    classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
-    class U app
-    class DD,FB drv
-    class R,G,B phy
+    classDef srv fill:#e6d9ff,color:#152f43
+    class CE,C app
+    class D drv
+    class E phy
+    class FM srv
 ```
-*The control part stays the same. The device driver translates the request for the electronics that the project chose.*
+*The control part knows the engine. The device part knows the electronics.*
 
-This is the main design idea of the package. The switch between the variants is partly a compile-time and
-partly a calibration decision. The control part sees none of it.
+The rest of this part explains the method in general. When and how long the product glows is calibration of a project and is not part of
+this note.
 
-A **glow control unit** is a small electronic box with one power switch per plug. The ECU sends it a duty
-cycle on one wire. The box answers on a second wire with a pattern of bits: which plug has an open line,
-which has a short circuit. `NeoGlwPlg_DD_DigIn` decodes this pattern and reports faults to the
-fault management. It is by far the largest C file of the package.
+##### A state machine for the phases
 
-##### Measuring at the right moment
+The phases of part 1 follow each other, and events decide when the next one begins: ignition on, starter turns, engine runs. A **state
+machine** fits this well. It is always in exactly one phase, and each change has a clear reason. Other functions can read the phase. The
+engine coordination in `NeoCoEng`, for example, must know that an engine start is being prepared.
 
-If the ECU itself makes the PWM, `NeoGlwPlg_HwDrvr` uses two timer channels. One switches the output. The
-other one starts the voltage measurement, once while the output is on and once while it is off. A
-measurement at a random time would mix both values.
+Slow rasters are enough for such a function. The driver turns the key once, and a plug needs seconds to change its temperature.
+
+##### One request, different electronics
+
+There are several usual ways to switch a glow plug:
+
+| Electronics | What it can do |
+|---|---|
+| Relay | Only on and off, for all plugs together |
+| Power switches in a control unit of their own | PWM, often for each plug alone, and a report about faults |
+| Power switches in the ECU | PWM, the ECU must measure and protect them itself |
+
+The control part should not need to know this. It says what it wants, and the device part translates it for the
+electronics of the project. This is the idea of device encapsulation, as in the
+[fuel devices](../../03_Fuel-and-Injection/README.md). If a project changes the electronics, only the device part changes.
+
+##### Is the plug alive?
+
+A broken plug makes a cold start harder, but nobody sees it. The electrical signs are simple. No current means an open line. Far
+too much current means a short circuit. The device part evaluates such signs and reports a fault to the
+[fault management](../../../11_Basic-Software/09_Fault-Management/README.md).
+
+With PWM, the moment of a measurement matters. During the on-time the full current flows, during the off-time none. A
+measurement at a random time would mix both. The general answer is to start the measurement at a fixed point of the PWM period.
 
 #### 3. Worked Example
 
@@ -154,7 +152,10 @@ A simple ratio of 6 / 12 = 0.5 would be wrong. It would give 80 W, twice the wan
 - New duty cycle: (6 / 10)² = **0.36**. The plug still gets 40 W.
 - With the old 0.25 it would get only 0.25 × 10² / 0.9 = **27.8 W**, just when the engine needs the heat.
 
-That is why the device driver can include the battery voltage of the moment in the duty cycle.
+So a good driver uses the battery voltage of the moment for the duty cycle.
+
+**The fast heating.** The cold plug shall get 400 J as quickly as possible. For simplicity, its resistance stays 0.9 Ω. With the full 12 V it gets
+160 W, so 400 / 160 = **2.5 s** are enough. With 40 W it would take 10 s. The driver would have to wait four times as long.
 
 #### 4. Elsewhere
 

@@ -60,12 +60,12 @@ prompt = "How do you calculate the real fuel mass from air mass and λ?"
 back = "Real fuel mass = air mass / (λ × L), where L is the air demand of the fuel."
 
 [[item]]
-id = "ecu-asw-combustion-q-0042"
+id = "ecu-asw-combustion-q-0056"
 status = "draft"
 part = 2
 type = "card"
 prompt = "Why does a correction signal have a component of its own as an interface?"
-back = "It gives the signal a fixed name, unit and place in the schedule. The readers do not need to know how a value is calculated."
+back = "It gives the signal a fixed name, a fixed unit and one owner. The readers do not need to know how a value is calculated."
 
 [[item]]
 id = "ecu-asw-combustion-q-0043"

@@ -7,11 +7,8 @@ sources:
   spec:
     - { release: R19-11, document: EXP_AIPowertrain, section: "5.3.1" }
   code:
-    - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_SegTiCalcn/neomisfdet_segticalcn.c" }
-    - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_SegTiAdpn/neomisfdet_segtiadpn.c" }
-    - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_DnCalcn/neomisfdet_dncalcn.c" }
-    - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_DnAdpn/neomisfdet_dnadpn.c" }
-    - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_StcIfDSM/neomisfdet_stcifdsm.c" }
+    - { package: NeoMisfDet, path: "NeoMisfDet" }
+    - { package: NeoEpm, path: "NeoEpm" }
 status: draft
 ---
 
@@ -23,7 +20,8 @@ status: draft
 - What is a misfire, and why does the law care about it?
 - How does a missing combustion show up in the crankshaft speed?
 - Why does the calculation use the square of the speed?
-- Which building blocks lie between a tooth time and a fault report?
+- What does the law ask for, and what does a designer still have to decide?
+- Which packages work together, and what is the job of each one?
 
 ### Notes Section
 
@@ -46,9 +44,20 @@ flowchart LR
 
 A **misfire** is a combustion that does not happen or is much too weak. The unburnt fuel goes into the
 exhaust system. It raises the emissions and can overheat a catalyst. For this reason, on-board diagnosis
-(OBD) laws ask for misfire monitoring, for example the OBD II regulation of the Californian authority CARB. The
+(OBD) laws ask for misfire monitoring. The
 general rules of OBD are explained in [System Diagnosis](../../08_System-Diagnosis/README.md) and
 [Automotive Concepts](../../../../02_Automotive_Concepts/README.md).
+
+**What the law asks.** A public example is the OBD II regulation of the Californian authority CARB
+([13 CCR 1968.2](https://www.law.cornell.edu/regulations/california/13-CCR-1968.2)). It treats petrol engines in (e)(3) and diesel engines in
+(f)(3). In short:
+
+| Point | Petrol, (e)(3) | Diesel, (f)(3) |
+|---|---|---|
+| What is a fault? | So many misfires that the catalyst can be damaged, or that the emissions rise above a limit | In the basic rule, a cylinder that misfires all the time |
+| Which cylinder? | It must be identified, with exceptions | It must be identified as far as this is possible without extra hardware |
+
+The law describes the result and not the method. So the method is engineering work.
 
 The textbook method needs no extra sensor. The crankshaft carries a toothed wheel. The time between two teeth
 gives the speed. A **segment** is the crank angle that belongs to one combustion, and the **segment
@@ -66,8 +75,8 @@ Three effects disturb this simple picture, and textbooks name a remedy for each:
 
 | Disturbance | Remedy |
 |---|---|
-| The teeth of the wheel are not perfectly placed | Learn the error of the wheel and correct the times |
-| Healthy cylinders differ a little from each other | Learn an offset for each cylinder |
+| The teeth of the wheel are not perfectly placed | Know the error of the wheel and correct the times |
+| Healthy cylinders differ a little from each other | Allow for the normal spread |
 | The car accelerates or slows down | Compare several segments and subtract the common trend |
 
 AUTOSAR lists speed, position and their plausibility checks under one component (`EXP_AIPowertrain`
@@ -75,64 +84,64 @@ AUTOSAR lists speed, position and their plausibility checks under one component 
 
 #### 2. In the Reference Package
 
-`NeoMisfDet` has 22 component folders with 22 C files. That is a lot for one question. The reason is that
-each step has its own component.
+The package `NeoMisfDet` has this job. It belongs to the combustion functions of the application software.
 
 > [!NOTE]
-> This note shows building blocks and data flow only. How the product decides that a combustion was
-> missing, and when it does so, belongs to the diagnosis strategy of a project and is left out on purpose.
+> This note gives the principle, the legal background and the place of the function. How the product decides that a combustion was
+> missing belongs to its diagnosis strategy and is left out on purpose.
 
-##### The main chain
+##### Position
 
 ```mermaid
-flowchart TB
-    EP["NeoEpm<br/>engine position"] --> S1["NeoMisfDet_SegTiCalcn<br/>segment time"]
-    S1 --> S3["NeoMisfDet_DnCalcn<br/>engine roughness"]
-    S1 --> S2["NeoMisfDet_SegTiAdpn<br/>wheel correction"]
-    S2 --> S1
-    S3 --> S5["NeoMisfDet_DnEvln<br/>evaluation"]
-    S3 --> S4["NeoMisfDet_DnAdpn<br/>cylinder correction"]
-    S4 --> S3
-    S5 --> S6["NeoMisfDet_SigSeln<br/>assign to a cylinder"]
-    S6 --> S7["Statistics<br/>components"]
-    S7 --> S8["NeoMisfDet_StcIfDSM<br/>report"]
+flowchart LR
+    EP["NeoEpm<br/>engine position"] -->|"times and<br/>angles"| MD["NeoMisfDet<br/>misfire detection"]
+    MD -->|"result"| FM["Fault<br/>management"]
+    FM --> ME["Fault memory<br/>and lamp"]
+    FM --> TS["Diagnostic<br/>services"]
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
     classDef cd fill:#fff3b0,color:#152f43
-    class S1,S2,S3,S4,S5,S6,S7,S8 app
+    classDef srv fill:#e6d9ff,color:#152f43
+    class MD app
     class EP cd
+    class FM,ME,TS srv
 ```
-*The signal runs from top to bottom. Two learning components feed their result back into the step before.*
+*The monitor stands in the middle: it receives a signal and delivers a result. It neither reads the sensor nor switches on the lamp.*
 
-| Step | Component | Purpose |
+##### Three packages, three jobs
+
+| Part | Question | Why it is separate |
 |---|---|---|
-| 1 | `NeoMisfDet_SegTiCalcn` | Provides one segment time per combustion |
-| 2 | `NeoMisfDet_SegTiAdpn` | Provides the correction for the errors of the wheel |
-| 3 | `NeoMisfDet_DnCalcn` | Turns segment times into **engine roughness**, a measure of the uneven running |
-| 4 | `NeoMisfDet_DnAdpn` | Provides the correction for differences between healthy cylinders |
-| 5 | `NeoMisfDet_DnEvln`, `NeoMisfDet_ThdCalcn` | Evaluate the roughness, prepare the reference values for it |
-| 6 | `NeoMisfDet_SigSeln` | Assigns the result to a cylinder |
-| 7 | Statistics components, `NeoMisfDet_StcIfDSM` | Collect the results, hand them to the fault management |
+| `NeoEpm` | Where is the crankshaft, and how fast is it? | Injection and many other functions need the same signal |
+| `NeoMisfDet` | Was there a combustion? | This is knowledge about the engine |
+| Fault management | Is the fault confirmed? Must it be stored and shown? | The rules are the same for every fault in the ECU |
 
-The table is ordered by the data flow. It is not the order of the calls. The two
-corrections run after the evaluation, so their result serves a later segment.
+The border between the last two matters most. A monitor reports what it has found. It does not decide alone about the lamp.
+[Fault Management](../../../11_Basic-Software/09_Fault-Management/README.md) explains how a reported result becomes a stored fault. In AUTOSAR,
+this is the job of the Diagnostic Event Manager (Dem).
 
-##### Separate the fast from the slow
+##### What every misfire monitor needs
 
-The chain itself runs in `NeoTask_SyncS0`, which is tied to the crankshaft. Values that change slowly are
-prepared in periodic tasks. The report to the fault management runs in tasks of 50 ms and 100 ms. How a
-fault is then confirmed and stored is the job of
-[Fault Management](../../../11_Basic-Software/09_Fault-Management/README.md).
+These blocks follow from the principle in part 1. They are general and not a list of the components in the package.
 
-This split is a common pattern. The engine-synchronous task must be short, because at high speed it
-starts very often. Everything that can wait moves to a periodic task.
+1. **A clean signal.** One time for each combustion, as free as possible from errors of the wheel.
+2. **A measure for uneven running.** It should show the missing work and not the engine speed. This is the idea of the squares.
+3. **A comparison.** A healthy engine never runs perfectly evenly. So the measure is compared with what is normal at this speed and load. At
+   low load a combustion delivers little work, and a missing one is hard to see.
+4. **Counting.** One single misfire is no fault yet. The law speaks about shares of misfires, so results must be collected over many combustions.
+5. **A report** to the fault management.
 
-##### Side components
+##### Two ways to be wrong
 
-| Component | Purpose |
+Every monitor can make two mistakes, and both cost something:
+
+| Mistake | Consequence |
 |---|---|
-| `NeoMisfDet_Srv06` | Prepares results for the OBD service that reads monitoring results (service $06) |
-| `NeoMisfDet_MisfGenr` | Creates artificial misfires for tests on a healthy engine |
-| `NeoMisfDet_Lib` | Shared functions |
+| A real misfire is not seen | The emissions rise, and a catalyst can be damaged |
+| A healthy combustion is called a misfire | The lamp comes on, and a workshop looks for a fault that does not exist |
+
+A more sensitive comparison makes the first mistake rarer and the second one more frequent. A less sensitive one does the opposite. A
+better signal is the only way to improve both. This is why so much work goes into the wheel ([note 05](05_torque_correction.md)) and
+not only into the decision itself.
 
 #### 3. Worked Example
 

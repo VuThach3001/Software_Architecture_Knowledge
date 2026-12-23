@@ -11,14 +11,14 @@ answer = 2
 explanation = "Its components learn and correct the toothed wheel. The torque correction itself is in `NeoCmbCtl`."
 
 [[item]]
-id = "ecu-asw-combustion-q-0030"
+id = "ecu-asw-combustion-q-0053"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Where is the learned correction table applied to the tooth times?"
-options = ["In the engine position driver", "In each package that uses speed", "In the fault management", "In the torque controller"]
+prompt = "What is the advantage of a wheel correction that is applied once, at the source of the tooth times?"
+options = ["All users see the same clean signal", "A wrong correction reaches only one user", "The wheel needs no gap for the position", "The correction works without any learning"]
 answer = 0
-explanation = "`NeoTAA_Ctl` writes the table to the driver. A user asks for corrected or uncorrected times."
+explanation = "The work is done once. The price is that a wrong correction would reach all users."
 
 [[item]]
 id = "ecu-asw-combustion-q-0031"
@@ -32,13 +32,13 @@ abs_tolerance = 0.01
 explanation = "0.045 / 9 = 0.005 ms = 5 µs."
 
 [[item]]
-id = "ecu-asw-combustion-q-0032"
+id = "ecu-asw-combustion-q-0054"
 status = "draft"
 part = 2
 type = "written"
-prompt = "A recording of tooth times contains the wheel error, a slow speed change and the ripple of the combustions. How can the software isolate the wheel error?"
-model_answer = "It first removes the speed change over the recording. Then it calculates the part with the rhythm of the combustions by a Fourier transform and subtracts it. What remains is compared with the average and converted into an angle error per tooth."
-rubric = ["Remove the slow speed change", "Find the part with the rhythm of the combustions by a Fourier transform", "Subtract this part", "Convert the remaining time error into an angle error"]
+prompt = "A tooth time contains the wheel error, the ripple of the combustions, a slow speed change and noise. How does a textbook method find the wheel error?"
+model_answer = "It uses a quiet moment with nearly constant speed and little or no combustion, so trend and ripple are small. It compares each tooth time with the time of an exact tooth and averages over many revolutions. The noise cancels, and the wheel error stays, because it returns at the same tooth in every revolution. Then the time error is converted into an angle."
+rubric = ["Choose a quiet moment", "Compare with the time of an exact tooth", "Average over many revolutions", "Convert the time error into an angle error"]
 
 [[item]]
 id = "ecu-asw-combustion-q-0033"
@@ -49,12 +49,12 @@ prompt = "Why is an angle error stored and not a time error?"
 back = "The angle is a property of the wheel. The time error changes with the engine speed."
 
 [[item]]
-id = "ecu-asw-combustion-q-0034"
+id = "ecu-asw-combustion-q-0055"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How do `NeoTAA_Ctl` and `NeoTAA_Adap` divide their work?"
-back = "`NeoTAA_Ctl` records in step with the crankshaft and hands over the correction. `NeoTAA_Adap` calculates in small portions in a 100 ms task."
+prompt = "Why should the recording of tooth times and the calculation of the wheel error be separated?"
+back = "The recording must follow the teeth. The calculation has no hurry and can run in small portions, so it never blocks the processor for long."
 
 [[item]]
 id = "ecu-asw-combustion-q-0035"

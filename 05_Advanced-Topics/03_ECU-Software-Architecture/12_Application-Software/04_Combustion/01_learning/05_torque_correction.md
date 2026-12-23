@@ -2,14 +2,14 @@
 id: ecu-asw-combustion-n-05-torque-correction
 title: "Torque correction: the toothed-wheel correction behind it"
 kind: concept
-packages: [NeoTWCor, NeoCmbCtl, NeoMisfDet, NeoEpm]
+packages: [NeoTWCor, NeoCmbEst, NeoCmbCtl, NeoInjSys, NeoEpm]
 sources:
   spec:
     - { release: R19-11, document: EXP_AIPowertrain, section: "5.3.1" }
   code:
     - { package: NeoTWCor, path: "NeoTWCor/NeoTAA_Ctl/neotaa_ctl.c" }
     - { package: NeoTWCor, path: "NeoTWCor/NeoTAA_Adap/neotaa_adap.c" }
-    - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoTrqInrCtl_Gov/neotrqinrctl_gov.c" }
+    - { package: NeoCmbCtl, path: "NeoCmbCtl" }
 status: draft
 ---
 
@@ -20,8 +20,8 @@ status: draft
 ### Cue Column
 - What does the package `NeoTWCor` really correct?
 - How large is the speed error from one tooth that is slightly out of place?
-- How can software separate a wheel error from the ripple of the combustion?
-- Who uses the corrected tooth times?
+- Why does averaging many revolutions show the error of the wheel?
+- Where should a correction be applied: at the source or at each user?
 
 ### Notes Section
 
@@ -62,72 +62,65 @@ AUTOSAR counts the acquisition of the crankshaft signal to engine speed and posi
 
 `NeoTWCor` has two main components. The prefix of its components means **tooth angle adaptation**.
 
-| Component | Job | Task |
-|---|---|---|
-| `NeoTAA_Ctl` | Records tooth times, hands over the correction | `NeoTask_SyncS0`, `NeoTask_SyncS1` |
-| `NeoTAA_Adap` | Calculates the angle error of each tooth | 100 ms |
+| Component | Job |
+|---|---|
+| `NeoTAA_Ctl` | Controls the adaptation and connects it with the tooth times |
+| `NeoTAA_Adap` | Calculates the angle errors |
 
-The two divide the work by time: the recording must follow the crankshaft, the calculation may be
-slow.
+```mermaid
+flowchart LR
+    E["NeoEpm<br/>tooth times"] <--> C["NeoTWCor<br/>tooth angle<br/>adaptation"]
+    E --> T["NeoCmbEst<br/>combustion<br/>estimation"]
+    T --> K["NeoCmbCtl<br/>torque control"]
+    K --> I["NeoInjSys<br/>fuel quantity"]
+    classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
+    classDef cd fill:#fff3b0,color:#152f43
+    class C,T,K,I app
+    class E cd
+```
+*The path from a tooth to a torque correction. `NeoTWCor` works at the first step only.*
+
+The rest of this part explains the general method. How and when the product learns is not part of this note.
+
+##### Three effects in one signal
+
+The time of a tooth contains more than the error of the wheel. The effects can be separated, because each one has its own rhythm:
+
+| Effect | Rhythm |
+|---|---|
+| Error of the wheel | The same at the same tooth in **every** revolution |
+| Ripple of the combustions | Repeats with the combustions. In a four-stroke engine, a cylinder fires in every second revolution |
+| Speed change by the driver | No rhythm, a slow trend |
+| Noise | Random |
+
+A textbook method uses this in four steps:
+
+1. **Choose a quiet moment.** The trend is small when the speed is nearly constant. The ripple is small when no fuel is injected, for example
+   when the car rolls with the accelerator released.
+2. **Compare** each tooth time with the time that an exact tooth would have at this speed.
+3. **Average** over many revolutions. The random parts cancel each other. The error of the wheel stays.
+4. **Convert** the time error into an angle error and store it.
+
+If a quiet moment is rare, the ripple can also be removed by calculation. A Fourier transform finds the part with the
+rhythm of the combustions, as in [note 02](02_combustion_estimation.md). There the ripple is the wanted signal. Here it is the disturbance.
 
 ##### Record fast, calculate slowly
 
-```mermaid
-sequenceDiagram
-    participant E as NeoEpm
-    participant C as NeoTAA_Ctl
-    participant A as NeoTAA_Adap
-    participant N as Non-volatile memory
-    C->>E: read tooth times
-    Note over C: two crankshaft revolutions
-    C->>A: recording is complete
-    Note over A: small steps, one part per call
-    A->>N: store the angle errors
-    A->>C: calculation is finished
-    C->>E: write the correction table
-    Note over E: tooth times can be read corrected
-```
-*The two components pass a state variable to and fro. The driver holds the correction, not each user.*
+The recording must follow the teeth, and at high speed they come quickly. The calculation has no hurry: a wheel does not change from one
+minute to the next. So it is good practice to separate the two. A short part collects the times. A slow part calculates in small portions
+and never blocks the processor for long. Between them, a clear sign must say when a recording is complete, so that nobody reads half of it.
 
-Two revolutions are one full working cycle of a four-stroke engine, so every cylinder fires exactly once
-in a recording.
+##### At the source or at each user?
 
-##### How the wheel error is isolated
+A learned correction can be applied at two places:
 
-A recording contains three effects: the wheel error, a slow speed change and the ripple of the
-combustions. `NeoTAA_Adap` removes the last two:
-
-1. Remove the speed change over the recording.
-2. Smooth the surroundings of the gap, so that it does not disturb the next step.
-3. Calculate the part of the signal that has the rhythm of the combustions, and subtract it. This is a
-   discrete Fourier transform, as in [note 02](02_combustion_estimation.md). There the ripple is the
-   wanted signal. Here it is the disturbance.
-4. Undo the smoothing and compare each tooth time with the average.
-5. Turn the time error into an angle error.
-6. Filter the result over several recordings and store it.
-
-The work is cut into small portions. Each call in the 100 ms task handles a limited number of teeth. So
-the calculation never blocks the processor for long.
-
-This note explains the principle and the place of each step. When a project records, and which
-recordings it uses, is not part of it.
-
-##### Who uses it
-
-`NeoTAA_Ctl` writes the table to the engine position driver. A user then asks the driver for a tooth time
-and states whether it wants the corrected value. The raw time stays available too. A function that looks
-at the ripple can ask for the clean signal.
-
-From there the way to a torque correction is short: tooth times → estimated torque
-([note 02](02_combustion_estimation.md)) → `NeoCmbSig_CoorrTq` → `NeoTrqInrCtl_Gov` → main injection quantity.
-
-The misfire chain in [note 04](04_misfire_detection.md) learns its own factor per *segment*. Do not mix them up:
-
-| | `NeoTAA_Adap` | `NeoMisfDet_SegTiAdpn` |
+| Place | Good | Weak |
 |---|---|---|
-| Unit of learning | Each tooth | Each segment |
-| Learned value | Angle error | Correction factor |
-| Place of use | Engine position driver | Only inside `NeoMisfDet` |
+| Once, at the source of the tooth times | All users see the same clean signal | A wrong correction reaches all users |
+| In each user | Each user takes the correction that fits its own signal | The same work is done several times |
+
+Some functions do not need single teeth. [Misfire detection](04_misfire_detection.md) works with the time of a whole segment. There the error of
+the segment matters, which comes only from the teeth at its two ends.
 
 #### 3. Worked Example
 
@@ -145,6 +138,9 @@ is larger than the signal that carries the torque.
 
 **With correction.** The learned angle error is +0.06°. At this speed it is worth 5 µs. 505 − 5 = 500 µs,
 and the speed is 2,000 rpm again.
+
+**Learn it.** The times of this tooth in five revolutions at 2,000 rpm are 507, 503, 506, 504 and 505 µs. A single value can be wrong by
+2 µs. The average is 2,525 / 5 = 505 µs. The difference to 500 µs is 5 µs, and 0.005 ms × 12° per ms = **0.06°**.
 
 **Why learn an angle and not a time?** At 1,000 rpm the shaft turns 6° per millisecond. The same tooth error is
 now 0.06 / 6 = 0.01 ms = 10 µs. The time error has doubled, but the angle error is still 0.06°. The angle

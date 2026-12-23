@@ -2,7 +2,7 @@
 id: ecu-asw-combustion-n-02-combustion-estimation
 title: Combustion estimation
 kind: concept
-packages: [NeoCmbEst, NeoCmbCtl, NeoInjHyd]
+packages: [NeoCmbEst, NeoCmbCtl, NeoInjSys, NeoInjHyd, NeoEpm]
 sources:
   spec:
     - { release: R19-11, document: EXP_AIPowertrain, section: "5.3.1, 5.3.2" }
@@ -11,7 +11,7 @@ sources:
     - { package: NeoCmbEst, path: "NeoCmbEst/NeoCmbPMdl_InjChartc/neocmbpmdl_injchartc.c" }
     - { package: NeoCmbEst, path: "NeoCmbEst/NeoCmbPMdl_PCalcn/neocmbpmdl_pcalcn.c" }
     - { package: NeoCmbEst, path: "NeoCmbEst/NeoCmbPosn_CalcPosn/neocmbposn_calcposn.c" }
-    - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoCmbSig_CoorrAg/neocmbsig_coorrag.c" }
+    - { package: NeoCmbCtl, path: "NeoCmbCtl" }
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjHyd_BPP/neoinjhyd_bpp.c" }
 status: draft
 ---
@@ -24,7 +24,7 @@ status: draft
 - How can the crankshaft speed tell something about one combustion?
 - Why look at a frequency and not at single speed values?
 - What does a cylinder pressure model need as input?
-- Who asks the pressure model for a value?
+- Why does the injection need a predicted pressure and not a measured one?
 
 ### Notes Section
 
@@ -77,52 +77,60 @@ architecture (`EXP_AIPowertrain` 5.3.1). Torque determination belongs to 5.3.2.
 
 `NeoCmbEst` has four C files. Three of them build the forward way, one belongs to the backward way:
 
-| Component | Way | Job | Task |
-|---|---|---|---|
-| `NeoCmbPMdl_InjChartc` | Forward | Describes the planned injections | `NeoTask_SyncS1`, `NeoTask_SyncS0` |
-| `NeoCmbPMdl_PCalcn` | Forward | Calculates the pressure | `NeoTask_SyncS1`, `NeoTask_SyncS0` |
-| `NeoCmbPMdl_Adpr` | Forward | Collects requests and hands out results | `NeoTask_SyncS1`, `NeoTask_SyncS0` |
-| `NeoCmbPosn_CalcPosn` | Backward | Derives the centre of combustion | `NeoTask_SyncS0` |
-
-Both tasks are tied to the crankshaft and not to time.
-
-##### The centre from the ripple
-
-`NeoCmbPosn_CalcPosn` does not read tooth times itself. Its main input is a finished frequency signal of
-the crankshaft speed, one value per cylinder. With this value, the speed and a torque it looks up
-factors and calculates an angle: the estimated centre of combustion.
-
-The result goes to `NeoCmbSig_CoorrAg` in `NeoCmbCtl`. This component decides which source delivers the
-centre, sensor or estimation. The controller behind it does not notice the difference
-([note 01](01_combustion_control.md)).
-
-##### The pressure model and its users
+| Component | Way | Job |
+|---|---|---|
+| `NeoCmbPMdl_InjChartc` | Forward | Describes the planned injections for the model |
+| `NeoCmbPMdl_PCalcn` | Forward | The pressure model |
+| `NeoCmbPMdl_Adpr` | Forward | Interface between the model and its users |
+| `NeoCmbPosn_CalcPosn` | Backward | The centre of combustion from the crankshaft speed |
 
 ```mermaid
 flowchart LR
-    US["NeoInjHyd_BPP<br/>needs a pressure"] -->|"crank angle"| AD["NeoCmbPMdl_Adpr<br/>sort and merge"]
-    AD --> PM["NeoCmbPMdl_PCalcn<br/>pressure model"]
-    IC["NeoCmbPMdl_InjChartc<br/>planned injections"] --> PM
-    PM -->|"pressure"| AD
-    AD -->|"pressure"| US
+    EP["NeoEpm<br/>crankshaft speed"] --> BW["NeoCmbEst<br/>backward part"]
+    BW -->|"centre"| CC["NeoCmbCtl<br/>combustion control"]
+    IS["NeoInjSys<br/>injection plan"] --> FW["NeoCmbEst<br/>forward part"]
+    FW -->|"pressure"| IH["NeoInjHyd<br/>injection duration"]
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
-    class US,AD,PM,IC app
+    classDef cd fill:#fff3b0,color:#152f43
+    class BW,CC,IS,FW,IH app
+    class EP cd
 ```
-*A user asks for a crank angle, not for a whole curve. The adapter stands between the users and the model.*
+*Two parts with different users: the control wants to know what happened, the injection wants to know what will happen.*
 
-- `NeoCmbPMdl_PCalcn` contains the model. Its C file is generated from a graphical model.
-- `NeoCmbPMdl_InjChartc` prepares each planned injection for the model, for example begin, end and fuel mass.
-- `NeoCmbPMdl_Adpr` is the counter for requests. Another function hands in a crank angle, or a range, and
-  a place for the answer. The adapter sorts the angles and merges those that lie close together, so the
-  model does not calculate the same angle twice.
+This note shows the places and the general methods. It does not describe the models of the product.
 
-`NeoInjHyd_BPP` is such a user. The pressure in the cylinder works against the fuel at the nozzle,
+##### The backward part and its user
+
+The estimated centre goes to `NeoCmbCtl`. There it is one possible source for the combustion control
+([note 01](01_combustion_control.md)). The controller behind it reads one signal and does not depend on the source.
+
+An estimated value has another quality than a measured one. It is good to know its weak points before it is used:
+
+| Question | Pressure sensor | Estimation from the speed |
+|---|---|---|
+| What is seen? | The gas in one cylinder | The sum of all torques at the crankshaft |
+| Who disturbs? | Drift and offset of the sensor | Driveline, load changes, errors of the toothed wheel |
+| What must be calibrated? | The sensor | Maps for each engine type, because inertia and stiffness decide the ripple |
+
+##### The forward part and its user
+
+`NeoInjHyd_BPP` uses the predicted pressure. The pressure in the cylinder works against the fuel at the nozzle,
 and `NeoInjHyd` corrects the injection for this
 ([Fuel and Injection](../../03_Fuel-and-Injection/README.md)). It needs the pressure *before* the fuel
 flows, so no measurement of this combustion can help. That is the strength of the forward way.
 
-The calculation is split over both synchronous tasks. The pass in `NeoTask_SyncS1` serves the angles before
-the main injection, the pass in `NeoTask_SyncS0` the rest.
+A textbook model of this kind has three building blocks:
+
+1. **Start state.** The air mass and temperature in the cylinder when the intake valves close.
+2. **Compression.** Without combustion, *p* · *V*ⁿ stays constant. The exponent *n* is about 1.3 to 1.4.
+3. **Combustion.** Each planned injection adds heat after a short delay. The formula of note 01 is used the other way round: heat goes in,
+   and the pressure comes out.
+
+##### A model with several users
+
+A model costs computing time, and several functions may want a value from it. Two general rules keep the cost low. A user should
+ask for the crank angles that it needs and not for a whole curve. And an interface between model and users should collect the wishes, so
+that the same angle is not calculated twice.
 
 #### 3. Worked Example
 
@@ -147,7 +155,11 @@ Assume that the map gives 16 Nm of inner torque per rpm of amplitude at this spe
 
 Both cylinders have the same mean speed of 2,000 rpm. Only the ripple shows the difference.
 
-**Forward.** The rail pressure is 1,000 bar. The model predicts 60 bar in the cylinder at one
+**Forward, compression.** The cylinder of note 01 has a volume of 0.040 l at TDC. The compression starts at 0.640 l with 1.5 bar. With
+*n* = 1.33, the pressure at TDC without combustion is 1.5 × (0.640 / 0.040)^1.33 = 1.5 × 40 = **60 bar**. This is the first value of the table in
+note 01.
+
+**Forward, use.** The rail pressure is 1,000 bar. The model predicts 60 bar in the cylinder at one
 injection and 100 bar at another. The fuel is driven by the difference: 940 bar and 900 bar. The flow
 grows with the square root of the pressure difference, so the second injection has
 √(900 / 940) = 0.978 of the first flow. That is about **2.2 % less fuel** in the same time.

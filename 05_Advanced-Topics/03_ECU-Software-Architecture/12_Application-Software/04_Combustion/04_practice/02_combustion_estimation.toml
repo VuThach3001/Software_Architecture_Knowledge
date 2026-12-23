@@ -11,14 +11,14 @@ answer = 1
 explanation = "The ripple with the combustion frequency carries the information about torque and centre."
 
 [[item]]
-id = "ecu-asw-combustion-q-0009"
+id = "ecu-asw-combustion-q-0048"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which component derives the centre of combustion from the frequency signal of the crankshaft speed?"
+prompt = "Which component of `NeoCmbEst` belongs to the backward way?"
 options = ["`NeoCmbPMdl_Adpr`", "`NeoCmbPMdl_InjChartc`", "`NeoCmbPMdl_PCalcn`", "`NeoCmbPosn_CalcPosn`"]
 answer = 3
-explanation = "It is the backward part of `NeoCmbEst`. The three `NeoCmbPMdl_…` components belong to the pressure model, the forward way."
+explanation = "Its job is the centre of combustion from the crankshaft speed. The three `NeoCmbPMdl_…` components belong to the pressure model, the forward way."
 
 [[item]]
 id = "ecu-asw-combustion-q-0010"
@@ -49,12 +49,12 @@ prompt = "What is the difference between the backward and the forward way of est
 back = "Backward: from the effect (speed ripple) to the last combustion. Forward: from the cause (air, fuel, injection plan) to a pressure still ahead."
 
 [[item]]
-id = "ecu-asw-combustion-q-0013"
+id = "ecu-asw-combustion-q-0049"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does `NeoCmbPMdl_Adpr` do with the requested crank angles?"
-back = "It sorts them and merges angles that lie close together, so the model does not calculate the same angle twice."
+prompt = "Which three building blocks does a textbook model of the cylinder pressure have?"
+back = "The start state (air mass and temperature), the compression along the known volume, and the heat of each planned injection."
 
 [[item]]
 id = "ecu-asw-combustion-q-0014"

@@ -11,14 +11,14 @@ answer = 2
 explanation = "It is a point on the curve of the summed heat, not on the pressure curve."
 
 [[item]]
-id = "ecu-asw-combustion-q-0002"
+id = "ecu-asw-combustion-q-0044"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What does the controller do when its output reaches the bound given by the injection functions?"
-options = ["It sets the integrator back to a matching value", "It lets the integrator grow until the next start", "It passes the full correction to another cylinder", "It changes the desired centre of combustion"]
+prompt = "What does anti-windup do in a controller with an integral part?"
+options = ["It stops the integral part at a limit of the output", "It lets the integral part grow until the next start", "It passes the full correction to another cylinder", "It changes the desired centre of combustion"]
 answer = 0
-explanation = "This is anti-windup. A growing integrator would need a long time to return."
+explanation = "An integral part that grows behind a limit would need a long time to return."
 
 [[item]]
 id = "ecu-asw-combustion-q-0003"
@@ -32,13 +32,13 @@ abs_tolerance = 0.05
 explanation = "Half of the heat is 500 J. 6° + 4° × (500 − 300) / 400 = 8°."
 
 [[item]]
-id = "ecu-asw-combustion-q-0004"
+id = "ecu-asw-combustion-q-0045"
 status = "draft"
 part = 2
 type = "written"
-prompt = "The cylinder pressure components share one buffer for voltage, pressure and heat. Name one advantage and one consequence for the software design."
-model_answer = "The buffer saves RAM, because each step overwrites the values of the step before. The consequence is a fixed order: a component that needs the pressure must run before the heat calculation replaces it."
-rubric = ["Name the saved RAM", "Say that a step overwrites the previous content", "Conclude that the order of the components is fixed"]
+prompt = "Name the steps from the voltage of a cylinder pressure sensor to the centre of combustion."
+model_answer = "The pressure is sampled at fixed crank angles, so the volume of each sample is known. The offset of the sensor is removed. The heat of each step is calculated from pressure and volume, and the steps are added up. The centre is the angle at which half of the sum is reached."
+rubric = ["Sample at crank angles", "Remove the offset", "Heat of each step, added up", "Angle at half of the sum"]
 
 [[item]]
 id = "ecu-asw-combustion-q-0005"
@@ -49,17 +49,17 @@ prompt = "Which two features does combustion control take from the cylinder pres
 back = "The centre of combustion (from the heat) and the inner torque (from the work on the piston)."
 
 [[item]]
-id = "ecu-asw-combustion-q-0006"
+id = "ecu-asw-combustion-q-0046"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which two control loops does `NeoCmbCtl` close per cylinder?"
-back = "The centre of combustion with the injection start, and the inner torque with the main injection quantity."
+prompt = "Which correction of the injection fits to the centre of combustion, and which one to the inner torque?"
+back = "The start of the injection moves the centre. The quantity changes the torque."
 
 [[item]]
-id = "ecu-asw-combustion-q-0007"
+id = "ecu-asw-combustion-q-0047"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What is the job of the `NeoCmbSig_…` components?"
-back = "They choose the source of a feature, sensor or estimation, so that the controllers read one signal only."
+prompt = "Why is it good practice to put a component between the signal sources and the controllers?"
+back = "The controllers read one signal only. Only this component knows if the value was measured or estimated."

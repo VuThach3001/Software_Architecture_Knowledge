@@ -7,13 +7,11 @@ sources:
   spec:
     - { release: R19-11, document: EXP_AIPowertrain, section: "5.3, 5.3.1, 5.3.2" }
   code:
-    - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoCpp_DftlHeatRels/neocpp_dftlheatrels.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoCpp_HeatRels/neocpp_heatrels.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoCpp_TqInr/neocpp_tqinr.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoCmbSig_CoorrAg/neocmbsig_coorrag.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoPosnCmb_Mc/neoposncmb_mc.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoPosMCCtl_Gov/neoposmcctl_gov.c" }
-    - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoTrqInrAdap_Adap/neotrqinradap_adap.c" }
 status: draft
 ---
 
@@ -24,8 +22,8 @@ status: draft
 ### Cue Column
 - What can an ECU learn from the pressure inside a cylinder?
 - What is the centre of combustion, and why is it a good controlled variable?
-- Which two control loops does the package close for each cylinder?
-- Why does the controller need a learned start value?
+- Which correction of the injection fits to which feature?
+- What does a controller do when its output has reached a limit?
 
 ### Notes Section
 
@@ -72,68 +70,68 @@ not a separate component there, so its design is left to the supplier.
 
 `NeoCmbCtl` has 34 C files. The first part of a folder name shows the job:
 
-| Group | Job | Result |
-|---|---|---|
-| `NeoCpp_…` | Cylinder pressure processing | Heat, centre of combustion, inner torque |
-| `NeoCmbSig_…` | Choose the source of a feature | One centre and one torque per cylinder |
-| `NeoPosnCmb_…` | Form the desired centre | Desired angle per cylinder |
-| `NeoPSC_Co` | Coordinate the control | Active cylinder, desired torque, states |
-| `NeoPosMCCtl_…` | Control the centre | Correction for the injection start |
-| `NeoTrqInrCtl_…` | Control the inner torque | Correction for the main quantity |
-| `NeoTrqInrAdap_…` | Learn controller values | Start values for the torque controller |
+| Group | Job |
+|---|---|
+| `NeoCpp_…` | Cylinder pressure processing |
+| `NeoCmbSig_…` | Provide one signal for each feature |
+| `NeoPosnCmb_…` | Desired centre of combustion |
+| `NeoPSC_Co` | Coordinate the control |
+| `NeoPosMCCtl_…` | Control of the centre |
+| `NeoTrqInrCtl_…`, `NeoTrqInrAdap_…` | Control of the inner torque, with an adaptation |
 
-##### From voltage to heat
+The groups follow the loop of part 1: measure, offer a signal, compare, correct. The rest of this part explains each step with textbook
+knowledge. The control law of the product is left out on purpose.
 
-Sampling, sensor correction and offset removal come first. Then the features share one buffer. The same
-memory holds the sensor voltage, then pressure, then the heat of each step, and finally the summed heat. Each step
-overwrites the one before, which saves RAM. It also fixes the order: a component that needs pressure must
-run before the heat calculation.
+##### From voltage to features
 
-1. `NeoCpp_PFeat` converts the voltage to pressure and reads features such as the maximum and the mean
-   effective pressure.
-2. `NeoCpp_TqInr` turns the mean effective pressure into inner torque.
-3. `NeoCpp_DftlHeatRels` calculates the heat of each step from two neighbouring pressures. The volume
-   terms are prepared in two tables over the crank angle, so no volume is computed at run time.
-4. `NeoCpp_HeatRels` adds up the steps and searches the angle at which the wanted share is reached.
+Every evaluation of a cylinder pressure needs these steps. In the package, the `NeoCpp_…` folders have this job.
 
-##### Two sources for one signal
+1. **Sample at fixed crank angles.** The volume depends on the angle, so each pressure needs its angle.
+2. **Remove the offset.** Many cylinder pressure sensors show only changes well. The absolute level drifts. It can be corrected with a known
+   point, for example the intake pressure at the start of the compression.
+3. **Calculate the heat** of each step with the formula of part 1, and add up the steps.
+4. **Read the features.** The centre is the angle at half of the sum. The work of the gas is the sum of *p* · Δ*V* over the cycle.
+
+The work divided by the displacement is the **mean effective pressure**. It makes engines of different size comparable. For a
+four-stroke engine with the total displacement *V*, the inner torque is
+
+$$T = \frac{p_{mean} \cdot V}{4\pi}$$
+
+##### One signal, whatever the source
 
 A pressure sensor in every cylinder is expensive. Torque and centre can also be estimated from the
-crankshaft speed ([note 02](02_combustion_estimation.md)). `NeoCmbSig_CoorrTq` and `NeoCmbSig_CoorrAg` choose
-between both sources. The controllers read only the chosen signal. They do not need to know where it
-came from. Which sensors exist is the choice of a project.
+crankshaft speed ([note 02](02_combustion_estimation.md)). A controller should not care. So it is good practice to put a component between
+the sources and the controllers. It offers one centre and one torque per cylinder, and only this component knows the
+origin. `NeoCmbSig_…` is the place for it. Which sources exist is the choice of a project.
 
-##### Two loops per cylinder
+##### Which correction fits to which feature?
 
 ```mermaid
 flowchart LR
-    PC["NeoPosnCmb<br/>desired centre"] --> PG["NeoPosMCCtl_Gov"]
-    SA["NeoCmbSig_CoorrAg<br/>actual centre"] --> PG
-    PG -->|"start"| INJ["NeoInjSys<br/>main injection"]
-    CO["NeoPSC_Co<br/>desired torque"] --> TG["NeoTrqInrCtl_Gov"]
-    ST["NeoCmbSig_CoorrTq<br/>actual torque"] --> TG
-    TG -->|"quantity"| INJ
-    TG --> AD["NeoTrqInrAdap<br/>learned values"]
-    AD -->|"start value"| TG
+    PC["NeoPosnCmb<br/>desired centre"] --> PG["NeoPosMCCtl<br/>centre control"]
+    SG["NeoCmbSig<br/>actual values"] --> PG
+    SG --> TG["NeoTrqInrCtl<br/>torque control"]
+    CO["NeoPSC_Co<br/>coordination"] --> TG
+    PG --> INJ["NeoInjSys<br/>injection"]
+    TG --> INJ
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
-    class PC,SA,PG,INJ,CO,ST,TG,AD app
+    class PC,SG,PG,CO,TG,INJ app
 ```
-*One loop moves the injection start, the other one changes the quantity. The learned value shortens the way for the torque loop.*
+*The packages and groups in the loop. The injection stays the only place that forms the pulses.*
 
-Both controllers are **PI controllers**. The proportional part reacts to the deviation of now. The
-integral part remembers the past and removes what remains. Each cylinder has its own integrator.
+The physics gives a natural pair for each feature. The **start** of the injection moves the centre: earlier fuel burns earlier. The
+**quantity** changes the torque: more fuel means more heat. The pairs are not fully independent. A later centre also costs some
+torque. So one of the two loops is usually made slower than the other one, and they do not fight each other.
 
-The injection functions supply the allowed range of the correction. When the output reaches its bound,
-the controller sets the integrator back to a matching value. This is called **anti-windup**. Without it,
-the integrator would continue to grow and would need a long time to return.
+##### What a controller needs here
 
-The gains are calculated by separate `…_Par` components, and start values by `…_Calc` components. So the
-control law stays short, and the calibration data sit in one place.
+The usual choice for such a loop is a **PI controller**. The proportional part reacts to the deviation of now. The
+integral part remembers the past and removes what remains. Three points are special for a combustion:
 
-##### Schedule
-
-The control runs in `NeoTask_SyncS0`, which is tied to the crankshaft and not to time. A part of the
-pressure processing runs in `NeoTask_SyncS1`. One pass serves one active cylinder.
+- **One result per combustion.** The loop cannot be faster than the engine. It uses the result of one cycle for a later one.
+- **Every cylinder is different.** One common correction cannot make the cylinders equal. Each one needs its own memory.
+- **Limits.** The injection cannot start at any angle. If the output reaches a limit, the integral part must stop growing. This is called
+  **anti-windup**. Without it, the controller would need a long time to return.
 
 #### 3. Worked Example
 
@@ -170,6 +168,10 @@ deviation, and assume that the centre moves exactly like the injection start.
 | 4 | 8.1° | −0.1° | −0.75° |
 
 A negative correction means an earlier injection. The deviation halves each time.
+
+**Torque.** The engine has three of these cylinders, so *V* = 1.8 l. The inner torque is 160 Nm. The mean effective pressure is
+4π × 160 / 0.0018 = 1,117,000 Pa, or **11.2 bar**. The gas does 1,117,000 × 0.0006 = 670 J of work in each cylinder and cycle.
+[Note 04](04_misfire_detection.md) uses this value again.
 
 #### 4. Elsewhere
 

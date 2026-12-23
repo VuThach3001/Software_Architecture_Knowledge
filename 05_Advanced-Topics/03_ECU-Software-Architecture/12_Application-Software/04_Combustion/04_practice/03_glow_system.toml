@@ -1,14 +1,14 @@
 note = "ecu-asw-combustion-n-03-glow-system"
 
 [[item]]
-id = "ecu-asw-combustion-q-0015"
+id = "ecu-asw-combustion-q-0050"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which component translates the voltage request for the electronics that the project chose?"
-options = ["`NeoGlwPlg_DD`", "`NeoGlwCtl_StM`", "`NeoGlwCtl_PwrCtl`", "`NeoGlwCtl_ActrCtl`"]
+prompt = "A project uses other electronics to switch the glow plugs. Which part of `NeoGlwSys` should change?"
+options = ["The device part `NeoGlwPlg`", "The state machine `NeoGlwCtl_StM`", "The whole control part `NeoGlwCtl`", "Both parts in the same way"]
 answer = 0
-explanation = "The three control components stay the same. The device driver knows relay, control unit or smart unit."
+explanation = "The control part says what it wants. The device part translates the request for the electronics."
 
 [[item]]
 id = "ecu-asw-combustion-q-0016"
@@ -49,17 +49,17 @@ prompt = "Which phases of glowing do textbooks name?"
 back = "Pre-glow, ready, start glow, post-glow and intermediate glow."
 
 [[item]]
-id = "ecu-asw-combustion-q-0020"
+id = "ecu-asw-combustion-q-0051"
 status = "draft"
-part = 2
+part = 1
 type = "card"
-prompt = "Why does `NeoGlwCtl_PwrCtl` add up the energy that went into the plug?"
-back = "The plug has no temperature sensor. The energy serves as a picture of its temperature."
+prompt = "Why can the electrical energy stand for the temperature of a glow plug?"
+back = "The plug normally has no temperature sensor. A certain energy belongs to a certain temperature, as long as the plug loses little heat."
 
 [[item]]
-id = "ecu-asw-combustion-q-0021"
+id = "ecu-asw-combustion-q-0052"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why does `NeoGlwPlg_HwDrvr` use a second timer channel?"
-back = "It starts the voltage measurement at a fixed point, once while the output is on and once while it is off."
+prompt = "Why should a measurement at a PWM output start at a fixed point of the period?"
+back = "The full current flows during the on-time and none during the off-time. A random moment would mix both."

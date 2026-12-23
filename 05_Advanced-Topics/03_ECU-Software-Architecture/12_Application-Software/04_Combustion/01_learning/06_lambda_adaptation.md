@@ -76,12 +76,12 @@ shows only where the two subjects have their place.
 
 `NeoLamAd` has six C files in four groups:
 
-| Group | Meaning | Tasks |
-|---|---|---|
-| `NeoFMA_…` (one file) | Fuel mean value adaptation: interface for correction signals | `NeoTask_SyncS0`, `NeoTask_SyncS1` |
-| `NeoFMO_…` (one file) | Fuel mass observer: interface for correction signals | 20 ms |
-| `NeoSmkLim_…` (three files) | Smoke limitation | 20 ms |
-| `NeoCoES_…` (one file) | Service functions for the workshop tester | 100 ms |
+| Group | Meaning |
+|---|---|
+| `NeoFMA_…` (one file) | Fuel mean value adaptation: interface for correction signals |
+| `NeoFMO_…` (one file) | Fuel mass observer: interface for correction signals |
+| `NeoSmkLim_…` (three files) | Smoke limitation |
+| `NeoCoES_…` (one file) | Service functions for the workshop tester |
 
 > [!NOTE]
 > How a product corrects or limits the fuel belongs to its emission strategy. This note leaves it out on
@@ -103,7 +103,7 @@ flowchart LR
 
 ##### Why an interface has its own component
 
-The component gives a signal a fixed name, a fixed unit and a fixed place in the schedule. A reader in the
+The component gives a signal a fixed name, a fixed unit and one owner. A reader in the
 injection functions depends only on this interface. It does not need to know how a value is calculated.
 Other packages use the same pattern, for example the choice of the signal source in
 [note 01](01_combustion_control.md).
