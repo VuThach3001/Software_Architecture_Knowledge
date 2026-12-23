@@ -60,8 +60,8 @@
       <path d="M111 104V78 M130 70H140M130 82H140M130 94H140"/>
     </g>
     <text class="key" x="18" y="176">80 °C</text>
-    <text class="body" x="18" y="208">Tasks on core 0</text>
-    <text class="body" x="18" y="232">and core 2</text>
+    <text class="body" x="18" y="208">Tasks on core A</text>
+    <text class="body" x="18" y="232">and core B</text>
   </g>
 
   <g transform="translate(524 110)">
