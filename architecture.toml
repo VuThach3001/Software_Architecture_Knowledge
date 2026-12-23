@@ -951,7 +951,7 @@ modules = 19
 name = "Mem"
 cluster = 14
 title = "Memory"
-purpose = "NV data handling: NvM, memory abstraction, flash EEPROM emulation and flash drivers."
+purpose = "Memory stack from NvM down to the flash drivers: memory abstraction, flash emulation with its file system, EEPROM adapter for older functions, memory diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack/01_learning/01_Mem.md"
 autosar = ["NvM", "MemIf", "Fee", "Fls"]
 files = { arxml = 46, neobam = 3, c = 237, h = 206, java = 124, other = 68, tpl = 79, xml = 3 }
