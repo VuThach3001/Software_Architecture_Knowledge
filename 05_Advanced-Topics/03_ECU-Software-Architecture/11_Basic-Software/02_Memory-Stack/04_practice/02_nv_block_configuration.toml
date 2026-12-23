@@ -1,14 +1,14 @@
 note = "ecu-bsw-memory-stack-n-02-nv-block-configuration"
 
 [[item]]
-id = "ecu-bsw-memory-stack-q-0008"
+id = "ecu-bsw-memory-stack-q-0050"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "The number 345 appears in the reference package. What does it count?"
-options = ["The descriptors in the NvM table", "The RAM blocks loaded by ReadAll", "The Fee blocks of all owners", "The pages of one flash section"]
+prompt = "Invented numbers: a report speaks of 120 NV blocks, but the NvM table has 40 descriptors. What did the report most likely count?"
+options = ["The descriptors of all block types", "The RAM blocks loaded by ReadAll", "The Fee blocks of all clients", "The pages of one flash section"]
 answer = 2
-explanation = "NvM has 79 descriptors. The 345 Fee blocks belong to NvM, to the legacy adapter and to Fee itself."
+explanation = "A dataset block needs one Fee block per entry, and Fee also serves other clients than NvM. So the Fee table is longer than the NvM table."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0009"
@@ -25,20 +25,20 @@ id = "ecu-bsw-memory-stack-q-0010"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A new dataset block has 5 entries of 30 bytes. How many bytes does it need in one section, including checksums and headers?"
-answer = 320
+prompt = "Use the invented layout of the note: pages of 8 bytes, a 2-byte checksum and an 8-byte header per Fee block. A new dataset block has 5 entries of 30 bytes. How many bytes does it need in one section?"
+answer = 200
 answer_unit = "bytes"
 abs_tolerance = 0
-explanation = "One entry: 30 + 4 = 34, rounded up to 48, plus a 16-byte header = 64 bytes. Five entries need 5 × 64 = 320 bytes."
+explanation = "One entry: 30 + 2 = 32, which is already a multiple of 8, plus an 8-byte header = 40 bytes. Five entries need 5 × 40 = 200 bytes."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0011"
 status = "draft"
 part = 2
 type = "written"
-prompt = "58 blocks have the ReadAll flag and 23 have the WriteAll flag. Is this a configuration error? Explain."
-model_answer = "No. Blocks without the WriteAll flag can be written directly with NvM_WriteBlock when their owner decides. The trap-log blocks are an example. They are loaded at startup so that the data can be read, but a new value is stored at the moment of the event and not at shutdown."
-rubric = ["Say that it is not an error", "Name NvM_WriteBlock as the other way to save", "Give an example such as the trap log"]
+prompt = "In a project, more blocks have the ReadAll flag than the WriteAll flag. Is this a configuration error? Explain."
+model_answer = "No. A block without the WriteAll flag can be written with NvM_WriteBlock when its owner decides. An error log is an example. It is loaded at startup so that the data can be read, but a new entry is stored at the moment of the event and not at shutdown."
+rubric = ["Say that it is not an error", "Name NvM_WriteBlock as the other way to save", "Give an example such as an error log"]
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0012"
@@ -49,12 +49,12 @@ prompt = "How does the reference package store a redundant NvM block?"
 back = "As one Fee block with a double-storage flag. Fee writes both copies. The standard describes two NV blocks with two block numbers."
 
 [[item]]
-id = "ecu-bsw-memory-stack-q-0013"
+id = "ecu-bsw-memory-stack-q-0051"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why does the flag \"resistant to changed software\" have no effect in today's configuration?"
-back = "Dynamic configuration is off, and the code that would remove non-resistant blocks is not compiled."
+prompt = "When does the flag \"resistant to changed software\" matter in the standard?"
+back = "Only when dynamic configuration is switched on for NvM and the stored configuration id differs from the compiled one. A block without the flag then gets its defaults."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0014"

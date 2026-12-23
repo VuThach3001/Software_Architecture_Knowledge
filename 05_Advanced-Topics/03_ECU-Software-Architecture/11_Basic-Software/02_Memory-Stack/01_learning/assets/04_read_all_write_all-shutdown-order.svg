@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">Storage steps in the shutdown callout</title>
-  <desc id="description">Four storage steps run one after the other. First the legacy adapter empties its order queue. Second NvM WriteAll saves changed blocks, the write monitor and the configuration id. Third the memory diagnosis stores its errors in block 40. Fourth Fee queues a job for its own statistics, which is finished during a later NvM write.</desc>
+  <desc id="description">Four storage steps run one after the other. First the legacy adapter empties its order queue. Second NvM WriteAll saves changed blocks, the write monitor and the configuration id. Third the memory diagnosis stores its errors in its own block. Fourth Fee queues a job for its own statistics.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #152f43; }
     .heading { font-size: 26px; font-weight: 700; }
@@ -53,7 +53,7 @@
 
   <text class="name" x="531" y="206">neo_MemDiag</text>
   <text class="body" x="531" y="240">Stored memory errors,</text>
-  <text class="body" x="531" y="264">NvM block 40.</text>
+  <text class="body" x="531" y="264">in its own block.</text>
   <text class="body" x="531" y="300">Can include errors</text>
   <text class="body" x="531" y="324">from WriteAll.</text>
 
@@ -64,5 +64,5 @@
   <text class="body" x="768" y="324">Uses no NvM block.</text>
 
   <text class="body" x="40" y="416">The NvM calls loop until NvM and MemIf are idle, so each NvM step ends before the next one starts.</text>
-  <text class="body" x="40" y="442">The Fee call only queues a job. The last NvM write of the callout finishes it.</text>
+  <text class="body" x="40" y="442">Every queued job must be finished before the power goes off.</text>
 </svg>

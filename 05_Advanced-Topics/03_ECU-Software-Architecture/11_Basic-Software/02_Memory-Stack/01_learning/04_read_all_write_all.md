@@ -5,7 +5,7 @@ kind: flow
 packages: [Mem, NeoESM, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_NVRAMManager, section: "7.2.2.1, 7.2.2.2, 8.1.3.3.1, 8.1.3.3.2, 8.1.3.3.5" }
+    - { release: R19-11, document: SWS_NVRAMManager, section: "7.2.2.1, 7.2.2.2, 7.2.2.16, 8.1.3.3.1, 8.1.3.3.2, 8.1.3.3.5" }
   code:
     - { package: Mem, path: "Mem/NvM/NvM_ReadAll.c" }
     - { package: Mem, path: "Mem/NvM/NvM_WriteAll.c" }
@@ -61,13 +61,12 @@ Both services first mark the participating blocks, then process the marked ones.
 
 | Service | A block takes part when |
 |---|---|
-| ReadAll | It has the ReadAll flag: 58 blocks |
+| ReadAll | It has the ReadAll flag |
 | WriteAll | It has the WriteAll flag, it is not write-protected, **and** its RAM block is valid and changed |
 
-At most 23 blocks can take part in WriteAll. A block that nobody touched is skipped and gets the
-result `NVM_REQ_BLOCK_SKIPPED`. There is one exception: the write-monitor block, the last
-one in the table, is written at every WriteAll. It waits until the job queue is empty, so that it can
-include the counts of the other blocks.
+A block that nobody touched is skipped and gets the result `NVM_REQ_BLOCK_SKIPPED`. There is one
+exception: the write-monitor block (note 07) is written at every WriteAll. It comes after the other user
+blocks, so that it can include their counts.
 
 "Changed" is a flag, not a comparison. `NvM_SetRamBlockStatus` sets it. If the owner
 modifies the RAM and forgets this call, WriteAll skips the block and the new value is lost.
@@ -75,16 +74,19 @@ modifies the RAM and forgets this call, WriteAll skips the block and the new val
 ##### The configuration id
 
 Block 1 stores a number that identifies the memory layout. ReadAll compares it with the compiled
-value.
+value. What follows depends on two parameters: dynamic configuration for the whole NvM, and
+"resistant to changed software" for each block.
 
-| | R19-11, dynamic configuration off | Reference package |
+| Id is different and … | Block is resistant | Block is not resistant |
 |---|---|---|
-| Id is different | The mismatch is ignored (`SWS_NvM_00248`) | The blocks are loaded normally. Then a **follow-up request** runs. |
-| What the follow-up does | Does not exist | Writes one marked block and the new configuration id |
-| Blocks that are not "resistant" | Stay as they are | Stay as they are. The clean-up code is not compiled. |
+| Dynamic configuration is off (`SWS_NvM_00248`) | Loaded normally | Loaded normally |
+| Dynamic configuration is on (`SWS_NvM_00674`, `SWS_NvM_00249`) | Loaded normally | Gets its defaults, whatever is stored |
 
-So changing the configuration id does not reset the memory of this ECU. The name of the flag
-suggests more than the configuration delivers.
+The package adds a vendor step after ReadAll. A **follow-up request** can rewrite the blocks that are marked
+for a layout change, and it stores the new configuration id.
+
+So a changed configuration id does not always reset the memory. The name of a flag alone does not tell you
+what happens. Look up both parameters in the project before you rely on a reset.
 
 ##### After WriteAll: maintenance
 
@@ -111,10 +113,11 @@ flash operation. The phase decides.
 
 ##### First initialization
 
-`NvM_FirstInitAll` is a standard service. It resets all blocks that have its flag, here 15. A native
+`NvM_FirstInitAll` is a standard service (8.1.3.3.5). It handles all blocks that have its flag. A native
 or redundant block with a default gets that default written. Any other block is invalidated. The
-package registers this service as the default-value callback of one block of the legacy adapter. When
-that block has to be initialized, the marked NvM blocks are reset with it.
+standard leaves open who calls it. A typical moment is the first start after production, or a request to
+set the ECU back to its first state. The legacy adapter has a list of its own, so a project must take care that
+both lists are reset together.
 
 ##### The shutdown order
 
@@ -129,46 +132,43 @@ are saved after it, so they can include what happened during WriteAll.*
 2. **`NvM_WriteAll`:** changed blocks, the write monitor, the configuration id if needed, maintenance.
    The adapter's own remaining blocks follow, with a maintenance run over its double-storage blocks.
 3. **`neo_MemDiag`:** stores the memory errors with a direct `NvM_WriteBlock`.
-4. **Fee:** queues a job for its own statistics (note 07). This call does not loop.
+4. **Fee:** queues a job for its own statistics (note 07).
 
-Other modules write NvM blocks of their own between steps 2 and 3 and after step 4. The late write
-also finishes the statistics job: the adapter loops until MemIf is idle, and Fee serves its internal
-job first.
-
-The next callout switches the power off. Before that, it calls an after-run function that can request
-one more adapter write. This write is completed too. In the shutdown phase the adapter runs
-the Fee and Fls main functions inside the call until the order is finished.
+The order follows one rule: **who records the result of a step must come after this step**. A second rule
+holds for every shutdown: each queued job must be finished before the power goes off. In the shutdown
+phase, the adapters therefore run the main functions inside the call until the memory is idle.
 
 #### 3. Worked Example
 
-An ECU shuts down with this state. Which blocks does WriteAll write?
+An ECU shuts down with this state. The blocks belong to the invented project in
+[note 02](02_nv_block_configuration.md), where the write monitor is the last block, 39. Which blocks does
+WriteAll write?
 
 | Block | WriteAll flag | RAM valid | Changed | Written? |
 |---|---|---|---|---|
 | 1 · configuration id | Yes | Yes | No | No |
-| 3 · one byte with default | Yes | Yes | No | No |
-| 11 · shutdown information | Yes | Yes | Yes, marked by EcuM | **Yes** |
-| 40 · stored memory errors | No | Yes | Yes | No |
-| 42 · response times | Yes | Yes | Yes | **Yes** |
-| 78 · write monitor | Yes | Yes | No | **Yes, always** |
+| 10 · shutdown information | Yes | Yes | Yes, marked by EcuM | **Yes** |
+| 20 · one setting with a default | Yes | Yes | No | No |
+| 25 · error log | No | Yes | Yes | No |
+| 30 · run-time statistics | Yes | Yes | Yes | **Yes** |
+| 39 · write monitor | Yes | Yes | No | **Yes, always** |
 
-Three blocks are written, in the order 11, 42, 78. Block 40 is not lost: step 3 of the
-callout stores it.
+Three blocks are written, in the order 10, 30, 39. Block 25 is not lost if its owner stores it with
+`NvM_WriteBlock`.
 
-EcuM marks block 11 several times: after ReadAll has loaded it, when a shutdown target or cause is
-selected, and in the callout. The callout puts the measured shutdown time into the RAM block *before*
-it calls `NvM_WriteAll`. The other way round, the block would be saved without this new time.
+Block 10 also shows why the order inside the callout matters. The callout puts the measured shutdown time
+into the RAM block *before* it calls `NvM_WriteAll`. The other way round, the block would be saved without
+this new time.
 
-Now supply is lost during block 42. Block 11 has its new value. Blocks 42 and 78 keep the value from
+Now supply is lost during block 30. Block 10 has its new value. Blocks 30 and 39 keep the value from
 the previous shutdown. The set is mixed, but each block is complete. NvM gives no guarantee across
 blocks. If two values must match, put them in one block.
 
 #### 4. Elsewhere
 
 In a stack without an adapter, EcuM or BswM requests WriteAll and calls the main functions until a
-callback reports the end. With dynamic configuration switched on, a new configuration id
-loads defaults for all non-resistant blocks. Check this switch before you reuse a statement from this
-note in another project.
+callback reports the end. The work then runs in scheduled tasks, so these tasks must stay active until the
+save is complete. A stack without a vendor follow-up handles the configuration id inside ReadAll and WriteAll only.
 
 **Related**
 - [03 · NV jobs, one function per file](03_nv_jobs_one_function_per_file.md)

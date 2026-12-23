@@ -1,14 +1,14 @@
 note = "ecu-bsw-memory-stack-n-06-flash-driver-variants"
 
 [[item]]
-id = "ecu-bsw-memory-stack-q-0036"
+id = "ecu-bsw-memory-stack-q-0054"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "In the driver table of the reference package, what does the erase slot contain?"
-options = ["The same function as the program slot", "A function that erases one sector", "An empty pointer that is never used", "A function of the simulated flash"]
+prompt = "A memory can overwrite its pages directly. What can its driver put into the erase slot of the function table?"
+options = ["A function that programs the erased value", "A function that moves the oldest row", "The read function of the simulated flash", "The compare function of another family"]
 answer = 0
-explanation = "The memory can overwrite pages directly. An erase job programs the erased value."
+explanation = "AUTOSAR callers can still request an erase. For them, the pages must read as erased afterwards."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0037"
@@ -25,19 +25,19 @@ id = "ecu-bsw-memory-stack-q-0038"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The selected driver programs 480 bytes at an address aligned to 128. It uses bursts of 128 bytes, then commands of 32 bytes. How many commands does it need?"
-answer = 6
+prompt = "The invented driver of the note programs 704 bytes at an address aligned to 256. It uses bursts of 256 bytes, then commands of 64 bytes. How many commands does it need?"
+answer = 5
 answer_unit = "commands"
 abs_tolerance = 0
-explanation = "3 bursts cover 384 bytes. The remaining 96 bytes need 3 commands of 32 bytes."
+explanation = "2 bursts cover 512 bytes. The remaining 192 bytes need 3 commands of 64 bytes."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0039"
 status = "draft"
-part = 4
+part = 2
 type = "written"
-prompt = "You move this memory stack to a device that must erase sectors before programming. Which assumptions of the present design must you check?"
-model_answer = "The present file system never requests an erase and reuses its sections directly. On the new device a page cannot simply be overwritten. You need a driver with a real erase function, a file system that prepares erased space, and enough time for erase operations, also during shutdown."
+prompt = "A file system overwrites its areas and never requests an erase. You want to use it on a device that must erase sectors before programming. What must you check?"
+model_answer = "On the new device a page cannot simply be overwritten. You need a driver with a real erase function, a file system that prepares erased space, and enough time for erase operations, also near the shutdown."
 rubric = ["State that pages cannot be overwritten without erase", "Say that the file system must request and plan erases", "Mention the time needed for an erase"]
 
 [[item]]
@@ -59,7 +59,7 @@ back = "Its build fills the function table from a separate driver that simulates
 [[item]]
 id = "ecu-bsw-memory-stack-q-0042"
 status = "draft"
-part = 2
+part = 3
 type = "card"
-prompt = "Why can the duration of a flash job not be calculated from the configured limit of 1,024 bytes per call?"
+prompt = "Why can the duration of a flash job not be calculated from the configured limit of bytes per call?"
 back = "The driver polls for each command, and the main function runs in a background task without a fixed period. The load of the core decides."

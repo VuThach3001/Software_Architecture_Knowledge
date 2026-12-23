@@ -11,14 +11,14 @@ answer = 2
 explanation = "\"Changed\" is a flag and not a comparison. Without the flag the block does not take part."
 
 [[item]]
-id = "ecu-bsw-memory-stack-q-0023"
+id = "ecu-bsw-memory-stack-q-0052"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "The configuration id in flash differs from the compiled one. What does the reference package do?"
-options = ["It writes one marked block and the new id", "It ignores the difference completely", "It resets all blocks that are not resistant", "It invalidates every block in the table"]
+prompt = "Dynamic configuration is on, and the configuration id in flash differs from the compiled one. What does the standard ask for a block that is not resistant to changed software?"
+options = ["Its default data is loaded", "Its stored data is loaded", "It is skipped without a result", "It is written back unchanged"]
 answer = 0
-explanation = "A follow-up request runs after ReadAll. The clean-up of non-resistant blocks is not compiled."
+explanation = "ReadAll loads defaults, whatever is stored. A resistant block is loaded normally. With dynamic configuration off, the difference is ignored."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0024"

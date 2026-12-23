@@ -23,7 +23,7 @@ status: draft
 - How does one Fls module support several device families?
 - What selects the driver: a run-time check or the build?
 - What does "erase" mean when a memory needs no erase before a write?
-- How many device commands does a 1,000-byte write need?
+- How many device commands does a 1,500-byte write need?
 
 ### Notes Section
 
@@ -33,9 +33,9 @@ status: draft
 flowchart TB
     FEE["Fee file system"] --> CORE["Fls core<br/>checks, splits, counts time slices"]
     CORE --> TAB["Function table<br/>prog · erase · read · compare"]
-    TAB -->|"ECU build"| SEL["Driver of the selected family"]
+    TAB -->|"ECU build"| SEL["Driver of one family"]
     TAB -->|"virtual ECU build"| SIM["Simulated flash"]
-    TAB -.->|"other products"| OTH["Family A · family B · external flash"]
+    TAB -.->|"other projects"| OTH["Other families<br/>external flash"]
     SEL --> LIB["Service library<br/>register access"]
     classDef ecu fill:#d9f2d9,color:#193c2c
     classDef mcal fill:#ffd6d6,color:#512321
@@ -58,33 +58,32 @@ covers jobs, sectors, pages and polling. This note shows how variants are organi
 split of a job into pieces. Each device family has a folder `neo_Fls<Device>` (`<Device>` stands for
 the microcontroller family name) with the hardware sequences.
 
-| Folder | Lines in C files | In the image? |
+| Part | Contains | Who needs it |
 |---|---|---|
-| Driver, family A | 6,268 | No |
-| Driver, family B | 2,166 | No |
-| Driver for external flash | 3,397 | No |
-| Selected driver | 2,348 | Yes, partly |
-| Service library of the selected family | 4,599 | Yes, partly |
+| `Mem/Fls` | Checks, job state, splitting | Every project |
+| One `neo_Fls<Device>` folder per family | Hardware sequences: program, read, compare, and erase if the memory needs it | Projects with this family |
+| Driver for external flash | The same operations for a separate flash chip | Projects with such a chip |
+| Service library | Register access, below a driver | The driver of its family |
 
 The build selects the driver. Every driver file is wrapped in a preprocessor condition with its own
 define, and `_neoout/Fls_Cfg.h` sets only one of them. The other files compile to empty objects.
-There is no run-time detection of the family.
+There is no run-time detection of the family. Note 01 shows how the map file proves the choice.
 
 ##### The function table
 
-`_neoout/Fls_Cfg.c` contains a table with one function pointer per operation. Its content is worth
-reading, because it shows what this ECU can do:
+`_neoout/Fls_Cfg.c` contains a table with one function pointer per operation. Read it early, because it
+shows what a driver can do in a given project:
 
-| Slot | Content |
+| Slot | What to look for |
 |---|---|
-| Program | Program function of the driver |
-| Erase | **The same function as "program"** |
-| Read, compare | Functions of the driver |
-| Blank check | Empty |
-| Optional device functions | Main function and initialization are filled, six others are empty |
+| Program, read, compare | The entry points of the driver |
+| Erase | A real sector erase, or a function that programs the erased value |
+| Blank check | Filled only if the memory can tell "erased" from "programmed" |
+| Optional device functions | Initialization or a main function that only some devices need |
 
-The service switches agree with the table: cancel, set mode, blank check, suspend, interrupts and
-timeout supervision are all off. The driver works by polling only.
+An empty slot is normal. It says that the device or the project does not use the operation. The service
+switches in `_neoout/Fls_Cfg.h` must agree with the table. The standard makes several services
+optional too, for example cancel, compare and blank check.
 
 The virtual-ECU build uses the same core but fills the table from a separate simulated-flash driver.
 Fee and NvM do not notice the difference.
@@ -92,60 +91,70 @@ Fee and NvM do not notice the difference.
 ##### Erase without erase
 
 Classic flash must be erased sector by sector before it can be programmed again. Fls therefore has
-`Fls_Erase`, which works on whole sectors (`SWS_Fls_00218`). The selected memory can overwrite a page
-directly. Its driver has no erase file. For an erase job it programs the erased value into the pages.
+`Fls_Erase`, which works on whole sectors (`SWS_Fls_00218`). Some newer non-volatile memories can
+overwrite a page directly. A driver for such a memory still has to offer the AUTOSAR service. It can then
+fill the erase slot with a function that programs the erased value into the pages.
 
-This explains three things from the earlier notes:
+The kind of memory reaches up into the layers above:
 
-- Both sections of the file system can be used again and again without a sector erase.
-- `neo_FeeFs3` never requests an Fls erase job. Where it must clear an area, it overwrites it with a
-  pattern.
-- The configured sectors exist for the interface and the address checks. They say nothing about the
-  smallest area the hardware can change.
+| Question | Memory with sector erase | Memory with direct overwrite |
+|---|---|---|
+| How does the file system get free space? | It copies the living blocks and erases a sector | It overwrites old areas |
+| What does a sector mean? | The smallest unit that can be erased | Only a number for the interface and the address checks |
+| What must be planned? | Time for the erase, also near the shutdown | Only the wear of the pages |
 
-The drivers for families A, B and external flash do have erase files. A file system for them must plan
-erase times. That is one reason why driver and file system are chosen together.
+`neo_FeeFs3` belongs to the second column. It never requests an Fls erase job. Where it must clear an area, it
+overwrites it with a pattern. So driver and file system are chosen together.
 
 ##### Splitting a write
 
 Work is split at two levels:
 
-1. **The core** divides the length into whole pages of 16 bytes and a rest. The rest goes into a small
-   buffer that is filled up with the erased value. In one main-function call the core continues with
-   the next piece as long as each piece finishes immediately and the limit of 1,024 bytes is not
-   reached.
-2. **The driver** chooses the largest command that fits:
+1. **The core** divides the length into whole pages and a rest. The rest goes into a small buffer that is
+   filled up with the erased value. In one main-function call the core continues with the next piece as
+   long as each piece finishes immediately and a configured limit of bytes per call is not reached.
+2. **The driver** chooses the largest command that fits. The sizes depend on the device. Here is an
+   **invented** device with pages of 8 bytes:
 
 | Remaining length | Address aligned to | Command |
 |---|---|---|
-| ≥ 128 bytes | 128 | Burst of 128 bytes |
-| ≥ 32 bytes | 32 | 32 bytes |
-| otherwise | 16 | One page of 16 bytes |
+| ≥ 256 bytes | 256 | Burst of 256 bytes |
+| ≥ 64 bytes | 64 | 64 bytes |
+| otherwise | 8 | One page of 8 bytes |
 
 After it starts a command, the driver polls once. If the hardware is still busy, the main function
 returns and a later call polls again. Read and compare finish inside the call.
 
 #### 3. Worked Example
 
-The file system writes 1,000 bytes to an address that is aligned to 128. How many commands are
-needed?
+The file system writes 1,500 bytes to the invented device. The address is aligned to 256. How many commands
+are needed?
 
-1. The core splits: $1{,}000 = 62 \times 16 + 8$. So 992 bytes are whole pages and 8 bytes are left.
-2. The driver takes 7 bursts: $7 \times 128 = 896$ bytes. 96 bytes remain.
-3. The next address is still aligned to 128, but 96 is less than 128. It takes 3 commands of 32
-   bytes.
-4. The last 8 bytes are filled up to one page of 16 bytes: 1 command.
+1. The core splits: $1{,}500 = 187 \times 8 + 4$. So 1,496 bytes are whole pages and 4 bytes are left.
+2. The driver takes 5 bursts: $5 \times 256 = 1{,}280$ bytes. 216 bytes remain.
+3. The next address is still aligned to 256, but 216 is less than 256. It takes 3 commands of 64
+   bytes. 24 bytes remain, which need 3 single pages.
+4. The last 4 bytes are filled up to one page of 8 bytes: 1 command.
 
-Total: $7 + 3 + 1 = 11$ commands for 63 pages. With single pages only, it would be 63 commands.
+Total: $5 + 3 + 3 + 1 = 12$ commands for 188 pages. With single pages only, it would be 188 commands.
 
 How long does it take? If every command needs one later poll, each main-function call ends one command
-and starts the next. The job then needs 12 calls: one to start and 11 to finish. These calls come from
-the background task of core 1 (note 01), so the time depends on the load of that core. The
-configured limit of 1,024 bytes per call is not what slows the job down.
+and starts the next. The job then needs 13 calls: one to start and 12 to finish. These calls come from
+a background task (note 01), so the time depends on the load of that core. The configured limit of
+bytes per call is then not what slows the job down.
 
-Now move the start address by 16 bytes. The driver must begin with small commands until it reaches an
-aligned address. The same data then needs more commands: 1 page, 3 commands of 32 bytes, 6 bursts
-(768 bytes), 3 commands of 32 bytes, 1 page and the filled page. That is 15.
+Now move the start address by one page. The driver must begin with small commands until it reaches an
+aligned address. The same data then needs more commands:
+
+| Part | Commands |
+|---|---|
+| Up to the next 64-byte border | 7 single pages |
+| Up to the next 256-byte border | 3 of 64 bytes |
+| Main part | 4 bursts of 256 bytes |
+| Rest of the whole pages, 224 bytes | 3 of 64 bytes and 4 single pages |
+| The filled page | 1 |
+
+That is 22 commands instead of 12. Good alignment is worth more than a higher limit.
 
 #### 4. Elsewhere
 

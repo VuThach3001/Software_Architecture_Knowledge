@@ -27,8 +27,8 @@ status: draft
 ## Topic: Flash emulation and file system layers
 
 ### Cue Column
-- Which layers turn "write block 344" into flash pages?
-- How full is one section with today's configuration?
+- Which layers turn "write block 100" into flash pages?
+- How do you calculate how full a section is?
 - What does the second section hold for a normal block, and what for a double-storage block?
 - When does the file system move a row, and when does it clean up a section?
 
@@ -64,7 +64,8 @@ last, and rows that move to spread wear. This note opens the layers.
 
 The standard says *what* Fee must do and leaves the layout in flash open. So `Mem/Fee` holds the
 common part, and the layout is in an exchangeable **file system**. Two are in the source tree.
-`neo_FeeFs2` works with a file allocation table. Only `neo_FeeFs3` is switched on and linked.
+`neo_FeeFs2` works with a file allocation table. This note describes `neo_FeeFs3`, the design with two
+sections. The configuration selects one of them ([note 01](01_memory_package_tour.md)).
 
 ##### What each layer knows
 
@@ -72,7 +73,7 @@ common part, and the layout is in an exchangeable **file system**. Two are in th
 |---|---|---|
 | Blk | Block number, data, checksum | Rows |
 | Loc | Used and obsolete space in a section | Who owns a block |
-| Toc | Section header (32 bytes) and block headers (16 bytes each) | The meaning of the data |
+| Toc | Section header and block headers | The meaning of the data |
 | Cha | A continuous range of logical bytes | Where the rows lie |
 | Row | Physical rows with header and footer | Blocks |
 | Cch | RAM copies of the row map and of the header positions | It only stores |
@@ -86,18 +87,19 @@ place, the higher sequence counter wins. That is how it recovers from a reset du
 ##### Inside one section
 
 Headers grow upwards from the start and data grows downwards from the end. The free space is in the
-middle. An empty header marks the end of the list. The configured blocks need:
+middle. An empty header marks the end of the list. The size follows from the block list. The invented
+project of [note 02](02_nv_block_configuration.md) has 120 Fee blocks and pages of 8 bytes:
 
-| Part | Bytes |
+| Part | Bytes (invented) |
 |---|---|
-| Section header | 32 |
-| 345 block headers of 16 bytes | 5,520 |
-| One empty header as end marker | 16 |
-| Data of all blocks, with checksum, rounded up to 16 bytes | 87,600 |
-| **Sum** | **93,168** |
+| Section header | 24 |
+| 120 block headers of 8 bytes | 960 |
+| One empty header as end marker | 8 |
+| Data of all blocks, with checksum, rounded up to whole pages | 19,008 |
+| **Sum** | **20,000** |
 
-All blocks together fill clearly less than half of a section. The free part is not wasted. It
-lets a block with a new length find a place before the old data is cleaned up.
+With a section of 50,000 bytes, all blocks together fill $20{,}000 / 50{,}000 = 40\%$. The free part is not
+wasted. It lets a block with a new length find a place before the old data is cleaned up.
 
 ##### Normal and double storage
 
@@ -111,15 +113,19 @@ names the section with the newest data. The double-storage flag only changes whe
 | A damaged newest copy | The read falls back to **older** data | The read falls back to **current** data |
 | Cost of one write | 1 × data, 2 × header | 2 × data, 2 × header |
 
-65 blocks use double storage: the 4 redundant NvM blocks and 61 blocks of the legacy adapter. Maintenance
-at shutdown can renew a missing second copy. NvM maintains its 4 redundant blocks, and the adapter maintains its own blocks (note 04).
+Double storage costs twice the data at each write. A project therefore uses it for data that must survive
+the loss of one copy, and that does not change often. Maintenance can renew a missing second copy. Each
+client of Fee asks for it for its own blocks (note 04).
 
 ##### Two different clean-up jobs
 
-**Row move, against wear.** The row layer counts programmed bytes. After 26,624 bytes it moves the
-oldest row before the next program job. At startup it begins with the counter at this limit,
-so the first write after each start moves a row. The layer also shifts the start page inside a row,
-so that small blocks do not always hit the same pages.
+**Row move, against wear.** The row layer counts programmed bytes. When a configured limit is reached, it
+moves the oldest row before the next program job. The layer also shifts the start page inside a row, so
+that small blocks do not always hit the same pages.
+
+The counter lies in RAM, so a design must decide with which value it begins after a start. If it began
+at 0 each time, an ECU with short driving cycles might never reach the limit, and the rows would never move. A
+start value close to the limit avoids this. The start of the ECU then takes part in the rotation.
 
 **Defragmentation, against lost space.** After a software update, some stored blocks may no longer
 exist or may have a new length. Their headers are obsolete. The Loc layer moves the remaining blocks
@@ -127,26 +133,32 @@ together, maintains them, and overwrites the unused area. Without obsolete heade
 nothing to do, so it is rare in normal use.
 
 > [!NOTE]
-> Row moves and the "same data, program nothing" check belong to the slow mode of Fee. The package
-> never enters the fast mode, because the function that sets the mode is switched off for Fee. Do not
-> mix this up with Fls, which stays in *its* fast mode.
+> Fee and Fls each have a slow and a fast mode. In this file system, row moves and the check "same data,
+> program nothing" belong to the slow mode of **Fee**. The mode of Fls is about its own read and write
+> limits. Do not mix up the two when you read the code.
 
 #### 3. Worked Example
 
-The response-time block of the operating system is Fee block 344 with 384 bytes. What does one changed
-save program?
+Block 30 of the invented project holds run-time statistics with 300 bytes. What does one changed save
+program?
 
-1. Data plus checksum: 384 + 4 = 388 bytes. Rounded up to 16 bytes this is 400 bytes, or 25 pages.
-2. The header has 16 bytes, one page. It is written after the data and makes the new copy valid. Both
+1. Data plus checksum: 300 + 2 = 302 bytes. Rounded up to pages of 8 bytes this is 304 bytes, or 38 pages.
+2. The header has 8 bytes, one page. It is written after the data and makes the new copy valid. Both
    sections get it, so this adds 2 pages.
-3. Together: 27 pages, or 432 bytes.
+3. Together: 40 pages, or 320 bytes.
 
-As a double-storage block it would be $2 \times 25 + 2 = 52$ pages. If the block is saved at every shutdown, the row
-counter reaches its limit of 26,624 bytes with the 62nd save ($26{,}624 / 432 \approx 61.6$). The
-startup rule is stricter: with one save per driving cycle, a row already moves in every cycle. For blocks saved at
-shutdown, **the start of the ECU drives the rotation, not the amount of data**.
+As a double-storage block it would be $2 \times 38 + 2 = 78$ pages, or 624 bytes.
 
-(The block calculation does not count row headers or the pages of a moved row.)
+When does a row move? Assume an invented limit of 10,000 bytes and one save at every shutdown:
+
+- The counter starts at 0 and survives the shutdown: $10{,}000 / 320 = 31.25$. The limit is reached with
+  the 32nd save, so a row moves after about 32 driving cycles.
+- The counter starts at 0 after each reset: it never gets beyond 320 bytes. No row ever moves.
+- The counter starts at the limit: a row moves in every driving cycle that saves something.
+
+For blocks saved at shutdown, **the start value matters more than the amount of data**.
+
+(The calculation does not count row headers or the pages of a moved row.)
 
 #### 4. Elsewhere
 

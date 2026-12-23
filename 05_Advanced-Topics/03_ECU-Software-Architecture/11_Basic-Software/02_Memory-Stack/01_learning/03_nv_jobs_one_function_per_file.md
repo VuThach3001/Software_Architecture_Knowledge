@@ -5,7 +5,7 @@ kind: flow
 packages: [Mem, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.5, 7.2.2.7, 8.1.3.2.1, 8.1.3.2.2, 8.1.3.5" }
+    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.5, 7.2.2.7, 7.2.2.15.1, 8.1.3.2.1, 8.1.3.2.2, 8.1.3.5" }
   code:
     - { package: Mem, path: "Mem/NvM/NvM_Prv_Job_Types.h" }
     - { package: Mem, path: "Mem/NvM/NvM_Prv_JobStateMachine_Types.h" }
@@ -56,14 +56,14 @@ covers this behaviour. Here we look at how the reference package cuts the work i
 
 #### 2. In the Reference Package
 
-`Mem/NvM` has 85 C files. The names tell you what is inside:
+`Mem/NvM` has one C file per service and per state machine. The names tell you what is inside:
 
-| Pattern | Count | Content |
-|---|---|---|
-| `NvM_<Service>.c`, for example `NvM_WriteBlock.c` | Most services | One service with its checks |
-| `NvM_Job<Name>.c` | 17 | 12 state machines and 5 support files |
-| `NvM_MainFunction<Step>.c` | 4 | Main function and its steps |
-| `NvM_MemIf.c` | 1 | The only state machines that call MemIf for block data |
+| Pattern | Content |
+|---|---|
+| `NvM_<Service>.c`, for example `NvM_WriteBlock.c` | One service with its checks |
+| `NvM_Job<Name>.c` | One state machine of a job, or a support file for all of them |
+| `NvM_MainFunction<Step>.c` | One step of the main function |
+| `NvM_MemIf.c` | The only state machines that call MemIf for block data |
 
 One file per function makes it easy for the linker to drop unused services (note 01), and a search
 by file name is enough to find a service.
@@ -75,18 +75,18 @@ check the parameters, check the block, set the block data. A shared routine in `
 them in a fixed order and puts the entry into the queue. So a service file contains only what is
 special about that service.
 
-Two queues are configured: one with 8 entries for single-block requests and one with a single entry
-for ReadAll, WriteAll and similar requests. Priorities are switched off, so the single-block queue
-works first come, first served, as the standard requires for this case (`SWS_NvM_00379`).
+There are two queues: one for single-block requests and one for ReadAll, WriteAll and similar
+requests. A project can give each block a priority. Without priorities, the single-block queue works first
+come, first served (`SWS_NvM_00379`).
 
 In normal builds the application call does not reach this code directly. An adapter
 (`neo_NvmAdpr`) stands in front and checks the current phase of the ECU. Note 04 explains it.
 
 ##### A job is a stack of state machines
 
-The main function turns a request into a **job id**. There are 18 of them, such as read, write,
-invalidate, restore and maintain. Three of the 18 only mark a state: idle, suspended and invalid. Each id has two properties: the state machine it starts with and
-a function that translates the end result.
+The main function turns a request into a **job id**, such as read, write, invalidate, restore or
+maintain. Each id has two properties: the state machine it starts with and a function that translates
+the end result.
 
 A state machine is one constant structure:
 
@@ -104,9 +104,10 @@ result. This is a function call that can wait for many main-function cycles.
 
 The rules are short:
 
-- The stack has 4 entries per job, and only 1 job runs at a time.
+- The stack has a small, fixed number of entries, and only one job runs at a time. The size must fit the
+  deepest chain of machines.
 - A machine that is not enabled is not pushed. The caller continues as if it had succeeded. This is
-  how CRC, encryption and block splitting disappear for blocks that do not use them.
+  how optional stages disappear for blocks that do not use them.
 - `NvM_Job.c` repeats steps in one loop **until the stack is empty or the result is "pending"**. The
   usual reason for "pending" is a MemIf job that Fee has not finished.
 
@@ -116,10 +117,11 @@ The rules are short:
 ##### The two main machines
 
 **Write** walks through these stages: take the user data, run the callback for explicit
-synchronization, compute the CRC, split, encrypt, add administrative data, write through MemIf. With
-this configuration most stages are empty, so a write goes almost directly from the RAM block to
-Fee. NvM makes no private copy. If the owner changes the RAM block during the write, the stored data
-can be a mix.
+synchronization, apply the optional stages such as a CRC, add administrative data, write through MemIf. Which
+optional stages a block has is a decision of the project. In the simplest case a write goes almost
+directly from the RAM block to Fee. With implicit synchronization NvM and the owner share the same RAM
+block, so the owner must not change it until the request is finished (7.2.2.15.1). Otherwise the
+stored data can be a mix.
 
 **Read recovery** is a frame around the read machine. It reads first and decides afterwards:
 
@@ -130,15 +132,15 @@ can be a mix.
 | Inconsistent or never written | `NVM_REQ_RESTORED_FROM_ROM` | `NVM_REQ_INTEGRITY_FAILED` |
 | Failed | `NVM_REQ_RESTORED_FROM_ROM` | `NVM_REQ_NOT_OK` |
 
-The last two rows apply to native and redundant blocks. A dataset block never gets defaults here.
+The last two rows apply to native and redundant blocks. In a dataset block, the owner selects a default entry by its index.
 ReadAll skips a permanent RAM block that is already valid. `NvM_ReadBlock` first marks that RAM
 invalid, so an explicit read always goes to flash.
 
 #### 3. Worked Example
 
-NvM block 3 has one byte and a ROM default. It is selected for ReadAll and WriteAll. On a new ECU,
-nothing is stored yet. ReadAll reaches the block. Read each line as the stack, with the active
-machine on the right:
+Take block 20 of the invented project in [note 02](02_nv_block_configuration.md). It has one byte and a
+ROM default. It is selected for ReadAll and WriteAll. On a new ECU, nothing is stored yet. ReadAll reaches
+the block. Read each line as the stack, with the active machine on the right:
 
 | Step | Stack | What happens |
 |---|---|---|
@@ -151,7 +153,7 @@ machine on the right:
 | 7 | Read recovery → Restore | Copies the ROM byte into RAM |
 | 8 | Read recovery | Ends with "default used" |
 
-The request result is `NVM_REQ_RESTORED_FROM_ROM`. The deepest stack was 3 of 4 entries. Steps 4 to
+The request result is `NVM_REQ_RESTORED_FROM_ROM`. The deepest stack had 3 entries. Steps 4 to
 8 can all run in the same main-function call, because nothing in them waits.
 
 The block is now marked valid **and changed**. So the next WriteAll stores the default value in

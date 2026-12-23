@@ -5,10 +5,10 @@ id = "ecu-bsw-memory-stack-q-0001"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which component of the reference package writes to flash without passing through NvM and MemIf?"
-options = ["The backup module neo_MemBckp", "The legacy adapter neo_EepAdaptDGS", "The NvM adapter neo_NvmAdpr", "The helper library neo_MemLib"]
+prompt = "Which component of the reference package is a client of Fee and passes by NvM and MemIf?"
+options = ["The error reporting neo_MemDiag", "The legacy adapter neo_EepAdaptDGS", "The NvM adapter neo_NvmAdpr", "The helper library neo_MemLib"]
 answer = 1
-explanation = "The legacy adapter calls Fee directly. The backup module is not in the image, and the other two do not start flash jobs of their own."
+explanation = "The legacy adapter calls Fee directly. The NvM adapter stands in front of NvM, neo_MemDiag stores its data through NvM, and the library starts no flash jobs."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0002"
@@ -23,30 +23,30 @@ explanation = "An emptied file has no code in the object. Here the code exists, 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0003"
 status = "draft"
-part = 3
+part = 2
 type = "numeric"
-prompt = "The build compiles 253 objects for the memory modules. 121 of them add no bytes to the image. How many objects contribute?"
-answer = 132
+prompt = "Invented numbers: the build compiles 140 objects for the memory modules. 58 of them add no bytes to the image. How many objects contribute?"
+answer = 82
 answer_unit = "objects"
 abs_tolerance = 0
-explanation = "253 - 121 = 132."
+explanation = "140 - 58 = 82."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0004"
 status = "draft"
-part = 2
+part = 3
 type = "written"
-prompt = "A colleague finds six C files of neo_FeeFs2 and says the ECU can fall back to this file system. How do you check the claim?"
-model_answer = "Search the map file for the six objects. They add no bytes, so the code is not in the image. The generated Fee configuration shows the reason: only neo_FeeFs3 is enabled. A change needs a new configuration and a new build."
-rubric = ["Look at the map and not only at the source tree", "State that the objects add no bytes", "Name the generated configuration as the reason"]
+prompt = "A source tree contains two file systems. A colleague says the ECU can fall back to the second one at run time. How do you check the claim?"
+model_answer = "Search the map file for the objects of the second file system. If they add no bytes, the code is not in the image and cannot run. The generated Fee configuration shows the reason: it enables only one file system. A change then needs a new configuration and a new build."
+rubric = ["Look at the map and not only at the source tree", "Say what zero bytes in the map mean", "Name the generated configuration as the reason"]
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0005"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which task runs the NvM, MemIf, Fee and Fls main functions during normal operation?"
-back = "The background task of core 1. It has no fixed period, so the time per step depends on the load of that core."
+prompt = "Why can the time per NvM job step not be calculated from the configuration of the reference package?"
+back = "The main functions run in a background task. It has no fixed period, so the time per step depends on the load of the core."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0006"

@@ -28,7 +28,7 @@ The memory package: NV block configuration, NvM jobs (one function per file), Re
 
 ```mermaid
 flowchart LR
-    N1["01 · Package tour<br/>what is in the image"] --> N2["02 · Block configuration"]
+    N1["01 · Package tour<br/>source or image?"] --> N2["02 · Block configuration"]
     N2 --> N3["03 · Jobs in NvM"]
     N3 --> N4["04 · ReadAll and WriteAll"]
     N2 --> N5["05 · File system layers"]
@@ -59,9 +59,9 @@ Read the general topic [Memory Stack](../../../../02_Software/19_AUTOSAR/09_Memo
 
 ## In the Reference Package
 - `Mem` contains NvM, MemIf, Fee, Fls, a legacy EEPROM adapter and small helper modules.
-- **Blocks:** the NvM table has 79 descriptors, and 78 of them store data. The number 345 counts the blocks of Fee: 131 for NvM, 213 for the legacy adapter and 1 for Fee itself.
-- **In the image:** the file system `neo_FeeFs3`, one flash driver `neo_Fls<Device>` with its service library, `neo_MemLib`, `neo_MemDiag`.
-- **Only in the source tree:** the file system `neo_FeeFs2`, three other flash drivers and the backup module `neo_MemBckp`.
+- **Blocks:** the NvM table and the Fee table count different things. One NvM block can need several Fee blocks, and Fee also serves the legacy adapter and itself. Note 02 shows the difference with an invented example.
+- **Variants:** two file systems (`neo_FeeFs2`, `neo_FeeFs3`) and one flash driver `neo_Fls<Device>` per device family. The configuration chooses, and the map file proves the choice (note 01).
+- **Helpers and options:** `neo_MemLib`, `neo_MemDiag` for error reporting and `neo_MemBckp` for a backup.
 - Package pages: [Mem](../../18_Package-Atlas/14_Memory-Stack/)
 
 ## Practice

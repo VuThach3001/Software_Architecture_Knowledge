@@ -5,13 +5,12 @@ kind: concept
 packages: [Mem, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.2, 7.1.4.5, 7.1.4.6, 8.1.3.3.4, 8.1.3.3.5, 10.2.3" }
+    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.2, 7.1.4.4, 7.1.4.5, 7.1.4.6, 7.2.2.16, 8.1.3.3.4, 8.1.3.3.5, 10.2.3" }
   code:
     - { package: configuration_output, path: "_neoout/NvM_Cfg.c" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Fee_Cfg_BlockDefines.h" }
     - { package: configuration_output, path: "_neoout/neo_FeeFs3_Prv_Cfg.c" }
-    - { package: configuration_output, path: "_neoout/neo_EepAdaptDGS_Report.txt" }
     - { package: Mem, path: "Mem/NvM/NvM_Prv_BlockDescriptor_Types.h" }
 status: draft
 ---
@@ -21,7 +20,7 @@ status: draft
 ## Topic: NV block configuration
 
 ### Cue Column
-- Someone says the package has 345 NV blocks. What did they count?
+- Someone says an ECU has 120 NV blocks. What did they count?
 - How does an NvM block ID become a Fee block number?
 - Where are the two copies of a redundant block?
 - Which flags decide what happens at startup and at shutdown?
@@ -52,29 +51,30 @@ the entry of a dataset or the copy of a redundant block (`SWS_NvM_00122`, `SWS_N
 
 #### 2. In the Reference Package
 
-##### Four different counts
+##### Descriptors, blocks and Fee blocks
 
 `_neoout/NvM_Cfg.c` holds the descriptor table. `_neoout/neo_FeeFs3_Prv_Cfg.c` holds the Fee table.
-They count different things.
+They count different things. The following project is **invented**. The later notes of this topic use it
+again.
 
-| Question | Count |
+| Question | Count (invented) |
 |---|---|
-| Descriptors in the NvM table | 79 (IDs 0 to 78) |
-| NvM blocks that store data | 78 (ID 0 only carries the result of ReadAll and WriteAll) |
-| Fee blocks used by NvM | 131 |
-| Fee blocks in total | 345 |
+| Descriptors in the NvM table | 40 (IDs 0 to 39) |
+| NvM blocks that store data | 39 (ID 0 only carries the result of ReadAll and WriteAll) |
+| Fee blocks used by NvM | 50 |
+| Fee blocks in total | 120 |
 
-The 345 Fee blocks have three owners:
+The step from 39 to 50 comes from one dataset block with 12 entries: 36 native + 2 redundant +
+12 dataset entries = 50. The rest belongs to other clients of Fee:
 
-| Owner | Fee blocks |
+| Owner | Fee blocks (invented) |
 |---|---|
-| NvM | 131 |
-| Legacy EEPROM adapter | 213 |
+| NvM | 50 |
+| Legacy EEPROM adapter | 69 |
 | Fee itself, for its own statistics (note 07) | 1 |
 
-So "345 NV blocks" is a Fee number. Most of these blocks never appear in the NvM configuration.
-The step from 78 to 131 comes from one dataset block with 54 entries: 73 native + 4 redundant +
-54 dataset entries = 131.
+So "120 NV blocks" is a Fee number. In this example, more than half of these blocks never appear in the
+NvM configuration. Always ask which table was counted.
 
 ##### Where the package leaves the standard scheme
 
@@ -90,23 +90,25 @@ Fee finds old data by this id.
 
 ##### The flags
 
-Every descriptor has a set of flags. These are the counts over the 79 descriptors:
+Every descriptor has a set of flags. Each one answers one question about the life of the block:
 
-| Flag | Blocks | Effect |
+| Flag | Question | Effect |
 |---|---|---|
-| Select for ReadAll | 58 | Loaded at startup |
-| Resistant to changed software | 50 | Would survive a clean-up after a layout change |
-| Auto validation | 24 | `NvM_ValidateAll` marks the block valid and changed |
-| Select for WriteAll | 23 | Saved at shutdown if it changed |
-| Select for first initialization | 15 | Reset to defaults, or invalidated, by the first-init service |
-| Initialize at layout change | 1 | Rewritten when the configuration id changes (vendor addition) |
+| Select for ReadAll | Needed at startup? | Loaded by `NvM_ReadAll` |
+| Select for WriteAll | Saved at shutdown? | Saved by `NvM_WriteAll` if it changed |
+| Auto validation | Changed without a notice from the owner? | `NvM_ValidateAll` marks the block valid and changed |
+| Select for first initialization | Reset for a new ECU? | Reset to defaults, or invalidated, by `NvM_FirstInitAll` |
+| Resistant to changed software | Still useful after a layout change? | Decides if the block keeps its data when the configuration id changes |
+| Initialize at layout change | To be renewed after a layout change? | Rewritten when the configuration id changes (vendor addition) |
 
-Two observations help when reading the table:
+Two rules help when reading such a table:
 
-- **58 blocks are loaded but only 23 are saved by WriteAll.** The others are written with
-  `NvM_WriteBlock` when their owner decides. The 24 trap-log blocks are the largest group.
-- **The "resistant" flag has no effect here.** Dynamic configuration is switched off, and the code
-  that would remove non-resistant blocks is not compiled.
+- **The number for ReadAll and the number for WriteAll do not have to match.** A block can be loaded at
+  startup and still be missing in WriteAll. Its owner then writes it with `NvM_WriteBlock` at the moment
+  of the event. An error log is a typical case.
+- **"Resistant" is only one half of a decision.** In the standard the flag matters when dynamic
+  configuration is switched on for the whole NvM and the configuration id differs (7.2.2.16). Read
+  the global switch before the flag of the block.
 
 Three more choices exist per block: a CRC, a write protection and default data. A project makes them from the
 importance of the data. The general meaning is in the note on the
@@ -115,33 +117,34 @@ without default data, the owner must handle a failed read itself.
 
 ##### A few descriptors
 
-| ID | Content | Bytes | ReadAll | WriteAll |
-|---|---|---|---|---|
-| 1 | Configuration id, redundant | 2 | Yes | Yes |
-| 11 | Shutdown information of EcuM | 8 | Yes | Yes |
-| 40 | Stored memory errors (note 07) | 8 | Yes | No |
-| 42 | Response times measured by the OS | 384 | Yes | Yes |
-| 43 | Extended reset history | 880 | No | No |
-| 78 | NvM write monitor (note 07) | 32 | Yes | Yes |
+These descriptors belong to the invented project:
+
+| ID | Content | Bytes | ReadAll | WriteAll | Why |
+|---|---|---|---|---|---|
+| 1 | Configuration id, redundant | 2 | Yes | Yes | Defined by the standard |
+| 10 | Shutdown information | 12 | Yes | Yes | Changes in every cycle |
+| 20 | One setting with a default | 1 | Yes | Yes | Changes rarely |
+| 25 | Error log | 40 | Yes | No | Written when an error occurs |
+| 30 | Run-time statistics | 300 | Yes | Yes | Large, but not urgent |
 
 #### 3. Worked Example
 
 Three new NvM blocks are planned: a native block of 60 bytes, a redundant block of 10 bytes and a
 dataset block with three entries of 20 bytes. What do they cost?
 
-In `neo_FeeFs3`, each Fee block needs a 16-byte header. Its data has a 4-byte checksum and is
-rounded up to 16 bytes.
+The layout is invented too: a flash page has 8 bytes. Each Fee block needs one header page. Its data has
+a 2-byte checksum and is rounded up to whole pages.
 
 | NvM block | Fee blocks | Data area | Headers |
 |---|---|---|---|
-| Native, 60 bytes | 1 | 60 + 4 = 64 → 64 | 16 |
-| Redundant, 10 bytes | 1 | 10 + 4 = 14 → 16 | 16 |
-| Dataset, 3 × 20 bytes | 3 | 3 × (24 → 32) = 96 | 48 |
-| **Sum** | **5** | **176** | **80** |
+| Native, 60 bytes | 1 | 60 + 2 = 62 → 64 | 8 |
+| Redundant, 10 bytes | 1 | 10 + 2 = 12 → 16 | 8 |
+| Dataset, 3 × 20 bytes | 3 | 3 × (22 → 24) = 72 | 24 |
+| **Sum** | **5** | **152** | **40** |
 
-The three blocks add three descriptors, five Fee blocks and 256 bytes. Fee keeps two sections, and
-the cost applies to each of them. The redundant block costs no extra space, because every block
-already has a place in both sections. Note 05 shows what the double-storage flag changes.
+The three blocks add three descriptors, five Fee blocks and $152 + 40 = 192$ bytes. The file system keeps two
+sections, and the cost applies to each of them. The redundant block costs no extra space, because every
+block already has a place in both sections. Note 05 shows what the double-storage flag changes.
 
 #### 4. Elsewhere
 

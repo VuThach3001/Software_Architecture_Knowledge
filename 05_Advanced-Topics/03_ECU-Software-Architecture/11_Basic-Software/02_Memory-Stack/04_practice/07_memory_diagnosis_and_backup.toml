@@ -1,14 +1,14 @@
 note = "ecu-bsw-memory-stack-n-07-memory-diagnosis-and-backup"
 
 [[item]]
-id = "ecu-bsw-memory-stack-q-0043"
+id = "ecu-bsw-memory-stack-q-0055"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Why does neo_MemDiag not report every failed read of an NvM block?"
+prompt = "Why is a failed read of an NvM block not always a sign of a defect?"
 options = ["Dem accepts only write errors", "A block that was never written also fails", "NvM hides read results from observers", "Fee repairs all read errors by itself"]
 answer = 1
-explanation = "A missing first write is normal. Only blocks that must exist after the first initialization are evaluated."
+explanation = "A new ECU has no data for the block yet. A diagnosis needs a rule that tells this case from a real loss."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0044"
@@ -37,24 +37,24 @@ status = "draft"
 part = 2
 type = "written"
 prompt = "Describe the way of a write error that happens during WriteAll until Dem knows about it."
-model_answer = "NvM calls the observer with the failed result. neo_MemDiag sets the error status in RAM. After WriteAll the shutdown callout writes this status to block 40. At the next startup ReadAll loads the block and the module merges the stored errors. The 100 ms process then reports the write event to Dem."
-rubric = ["Name the observer callback", "Name the direct write of block 40 after WriteAll", "Name ReadAll and the merge at startup", "Name the report from the 100 ms process"]
+model_answer = "NvM calls the observer with the failed result. The observer sets the error status in RAM. After WriteAll the shutdown callout writes this status to an NvM block of its own. At the next startup ReadAll loads the block and the module merges the stored errors. The periodic process then reports the event to Dem."
+rubric = ["Name the observer callback", "Name the direct write of an own block after WriteAll", "Name ReadAll and the merge at startup", "Name the report from the periodic process"]
 
 [[item]]
-id = "ecu-bsw-memory-stack-q-0047"
+id = "ecu-bsw-memory-stack-q-0056"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which results does neo_MemDiag treat as a failure?"
-back = "NOT_OK, INTEGRITY_FAILED, REDUNDANCY_FAILED and RESTORED_FROM_ROM. NVM_REQ_OK is a success. Everything else is ignored."
+prompt = "NVM_REQ_RESTORED_FROM_ROM means that the ECU works. Why can a diagnosis still treat it as a failure?"
+back = "The ECU works with a default. The saved value is gone, for example a learned value."
 
 [[item]]
-id = "ecu-bsw-memory-stack-q-0048"
+id = "ecu-bsw-memory-stack-q-0057"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What is the status of neo_MemBckp in today's image?"
-back = "It is compiled with its switch off, so all 17 objects are empty. It exists only in the source tree."
+prompt = "What must a restore check before it writes any block back?"
+back = "The markers, the checksum over the copy, and whether the configuration of the backup still fits the present one."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0049"
