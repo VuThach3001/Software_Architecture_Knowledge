@@ -101,14 +101,14 @@ switches the remaining code on or off without a new build. [Note 06](06_system_v
 
 ##### Substitute value and signal quality
 A **substitute value** is used when the measured value cannot be trusted. The library
-`NeoDevLib_TransStage` in `NeoDEDia` controls the change. A project can choose the behaviour for each sensor:
+`NeoDevLib_TransStage` in `NeoDEDia` controls the change between the two, and a project configures it for each sensor. A designer
+of such a layer has three questions to answer:
 
-- Go to the substitute value with a ramp.
-- Go to the substitute value in one step.
-- Stay at the last valid value.
-- Pass the measured value on in every case.
-
-While a fault is suspected but not yet confirmed, the first three keep the last valid value. The substitute is a fixed value or a model value. When the sensor works again, the way back is a ramp or a step.
+| Question | Common answers |
+|---|---|
+| What replaces the measured value? | A fixed value, a model value or the last valid value |
+| How does the output get there, and back? | In one step, or with a ramp |
+| What happens before the fault is certain? | This depends on the function. A short disturbance should not cause a jump, but a wrong value should not be used for long |
 
 The receiver sees the reason in the signal quality. The package `NeoSigQly` defines the values, for example `OK`, `FROZEN`,
 `MODEL`, `REPLACEMENT` and `INVALID`. So a function can still work with a model value, but skip a learning step that needs
@@ -145,7 +145,8 @@ So the structure follows the standard, while the formal type does not. The gener
 
 #### 3. Worked Example
 An invented temperature sensor gives a voltage. Its curve has two points: 1.0 V is 90 °C and 2.0 V is 60 °C. The valid
-electrical range is 0.2 V to 4.8 V. The model says 78 °C. The project has chosen "keep the last value, then ramp" with 2 °C per second.
+electrical range is 0.2 V to 4.8 V. The model says 78 °C. The invented design keeps the last
+valid value until the fault is confirmed. Then it moves to the model value with a ramp of 2 °C per second.
 
 | Time | Raw | Check | Output | Quality |
 |---|---|---|---|---|

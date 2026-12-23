@@ -72,12 +72,12 @@ work for the application.
 
 | Place | Content |
 |---|---|
-| `NeoGConf_Sy` | One description file with 3,967 global constants and their values |
-| `NeoGConf_AR` | The same idea for AUTOSAR tools: 3,965 definitions in one ARXML file, 3,965 values in a second one |
+| `NeoGConf_Sy` | One description file with the global constants and their values |
+| `NeoGConf_AR` | The same idea for AUTOSAR tools: definitions in one ARXML file, values in a second one |
 | `NeoGConf_LN` | Long names, so that a reader understands a short name |
 | Description files of the components | Local constants that only one component or package needs |
 
-The names mostly end with `_SY` or `_SC`. 3,744 of the 3,967 global constants do. The ending tells you that a name is a constant
+The names mostly end with `_SY` or `_SC`. The ending tells you that a name is a constant
 for the build. It does not tell you the place, because both endings appear in the global file and in component files.
 
 The two forms exist because the application uses two kinds of components. The older kind takes its values from the
@@ -104,14 +104,21 @@ flowchart TB
 ```
 *The same values reach the code in three ways.*
 
-1. **The data stage** evaluates conditions in the description files. An experiment confirms it. A script evaluated the conditions of
-   2,570 variables that these eight clusters export only under a condition. Then it looked for each name in the generated data
-   file. All 1,250 variables with a true condition are there. Of the 1,320 with a false condition, 1,310 are gone. The other 10
-   are exported a second time by another component without a condition. Conditions that the script could not evaluate were left out.
+1. **The data stage** evaluates conditions in the description files. A condition that is false removes the variable.
 2. **The RTE generator** evaluates conditions of AUTOSAR components at code generation time (SWS_RTE 4.7.2.4). For conditions that
    are decided at pre-compile time (4.7.2.5), it writes macros whose names start with `Rte_SysCon_` (5.3.8.2.1). The component `NeoESC_Stack` uses them in `#if` lines.
-3. **The preprocessor** decides the rest. A text search, without comments, covered the 1,160 C files of the application clusters and
-   device encapsulation. 514 of them, 44 %, test a constant with the ending `_SY` or `_SC` in an `#if` or `#elif` line.
+3. **The preprocessor** decides the rest, with `#if` and `#elif` lines in the C files.
+
+You can check the first and the third stage in your own project. The numbers belong to the invented demo project of
+[note 01](01_domain_structure.md):
+
+| Step | Demo project |
+|---|---|
+| Count the global constants, and those with the ending `_SY` or `_SC` | 40 constants, 36 with the ending (90 %) |
+| List the variables that are exported only under a condition. Evaluate each condition with a script | 50 variables: 30 conditions are true, 20 are false |
+| Look for each name in the generated data file | All 30 are there. Of the 20, 19 are gone |
+| Explain each exception | The last one is exported a second time by another component without a condition |
+| Search the C files, without comments, for a constant in an `#if` or `#elif` line | 3 of 12 files (25 %) |
 
 So a developer has to write the condition twice: once in the description, for the variable, and once in the C code, for the
 statement that uses it. If the two differ, the compiler reports an unknown name, or a variable exists that nobody writes.

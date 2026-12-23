@@ -11,25 +11,25 @@ answer = 1
 explanation = "A good cut keeps related things together, so that most data stays inside a domain."
 
 [[item]]
-id = "ecu-asw-application-architecture-q-0002"
+id = "ecu-asw-application-architecture-q-0046"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "The descriptions show 6,533 import links with a clear source inside and between the eight clusters. 4,873 of them stay inside one cluster. What share is that, in percent?"
-answer = 74.6
+prompt = "The invented demo project has 50 links with a clear source. 8, 8, 4 and 10 of them stay inside the four clusters. What share stays inside one cluster, in percent?"
+answer = 60
 answer_unit = "%"
 abs_tolerance = 0.5
-explanation = "4,873 / 6,533 = 0.746, so about 75 %."
+explanation = "8 + 8 + 4 + 10 = 30, and 30 / 50 = 0.60."
 
 [[item]]
-id = "ecu-asw-application-architecture-q-0003"
+id = "ecu-asw-application-architecture-q-0047"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "Which cluster supplies the most links to the other seven clusters?"
-options = ["Engine and torque", "Powertrain and vehicle", "Device encapsulation", "Fuel system"]
+prompt = "You count the data links of a project. Why do you leave out a variable that several components export?"
+options = ["Its value changes too often", "It has no unit in the description", "Its writer is not clear", "It is never read by a function"]
 answer = 2
-explanation = "691 links go from device encapsulation to the other clusters. Engine and torque follows with 337."
+explanation = "The components can be alternatives of which a project builds one. Until this is decided, the link has no clear source."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0004"

@@ -79,8 +79,8 @@ The other two packages, `NeoMo` and `NeoSIA`, contain safety and security functi
 [Safety](../../../11_Basic-Software/13_Safety/README.md) and [Security](../../../11_Basic-Software/14_Security/README.md).
 
 ##### The sample-time stack
-All functions read the same global variable. Its unit is one microsecond. Many use a short macro that stands for it. A text search
-for the variable or the macro finds 305 C files in the application, device and complex-driver clusters.
+All functions read the same global variable. Its unit is one microsecond. Many use a short macro that stands for it. To
+find all users in a project, search the C files for the variable **and** for the macro.
 
 One variable is not enough, because tasks interrupt each other. A 10 ms task can be interrupted by an engine-synchronous task. When the 10 ms
 task continues, it must find its own value again. So `NeoESC_Stack` keeps a **stack**, a list where the last entry is
@@ -93,15 +93,21 @@ removed first:
 The order inside the push matters. The entry is on the stack before the public variable changes. If another task
 interrupts between these two steps, its pop restores the entry that is already on the stack.
 
-The generated task files contain 43 calls of a push and 43 calls of a pop. The numbers match.
+Push and pop must form pairs. You can check this in your own project: count the calls of both in the generated task files. The two
+numbers must be equal.
 
 ##### Where the value comes from
 
-| Kind of task | Source of the sample time | Push calls |
+The last column shows such a count for the invented demo project of [note 01](01_domain_structure.md). It has six tasks that
+use the sample time:
+
+| Kind of task | Source of the sample time | Push calls in the demo project |
 |---|---|---|
-| Time-synchronous | A generated table: task and core give the period | 29 |
-| Engine-synchronous | The measured time of the last segment or part of a segment | 13 |
+| Time-synchronous | A generated table: task and core give the period | 3 (10, 20 and 100 ms) |
+| Engine-synchronous | The measured time of the last segment or part of a segment | 2 |
 | Pre-task of the engine-synchronous chain | The difference between its own last two activation times | 1 |
+
+The sum is 3 + 2 + 1 = 6, so the search for the pop must also find 6 calls.
 
 A **segment** is the crank angle between two neighbouring combustions. The engine position package measures its time. A system
 constant can also select time stamps as the source for the second kind.

@@ -50,7 +50,7 @@ Cornell notes in `01_learning/`. Each note has seven or eight practice items in 
 | 06 | [System variability switches](01_learning/06_system_variability_switches.md) · [practice](04_practice/06_system_variability_switches.toml) | `01_learning/06_system_variability_switches.md` | draft |
 
 ## In the Reference Package
-- Six domain clusters with 42 packages use one device encapsulation cluster with 16 packages. A supervisor cluster with 5 packages serves all of them. 75 % of the declared data links with a clear source stay inside one cluster (note 01).
+- Six domain clusters with 42 packages use one device encapsulation cluster with 16 packages. A supervisor cluster with 5 packages serves all of them. Note 01 shows how to count the data links between clusters in your own project.
 - The torque path has a slow lead value for the air and a fast set value for the fuel (note 02).
 - An exchange with customer functions can be decided for each signal at build time. Adapters translate names and scaling (note 05).
 - Conditions on system constants are evaluated by the data stage, the RTE generator and the preprocessor (note 06).

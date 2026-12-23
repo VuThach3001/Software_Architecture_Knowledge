@@ -62,12 +62,12 @@ prompt = "What are the tasks of the electrical driver, the device driver and the
 back = "Electrical driver: read volt or duty cycle. Device driver: convert to a physical value with the curve of the sensor. Virtual device: plausibility, substitute value and quality."
 
 [[item]]
-id = "ecu-asw-application-architecture-q-0022"
+id = "ecu-asw-application-architecture-q-0049"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Name the four ways in which a sensor value can behave when a fault appears."
-back = "Ramp to the substitute, step to the substitute, stay at the last valid value, or pass the measured value on. The first three keep the last valid value until the fault is confirmed."
+prompt = "Which three questions must the designer of a substitute value answer?"
+back = "What replaces the measured value, how the output gets there and back (step or ramp), and what happens before the fault is certain."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0023"

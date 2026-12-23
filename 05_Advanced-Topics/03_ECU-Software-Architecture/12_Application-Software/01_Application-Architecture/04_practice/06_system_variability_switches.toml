@@ -22,15 +22,15 @@ abs_tolerance = 0
 explanation = "2⁴ = 16."
 
 [[item]]
-id = "ecu-asw-application-architecture-q-0040"
+id = "ecu-asw-application-architecture-q-0050"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "In the experiment 1,310 of 1,320 variables with a false condition were missing in the generated code. What share is that, in percent?"
-answer = 99.2
+prompt = "In the invented demo project 20 variables have a false condition. 19 of them are missing in the generated data file. What share is that, in percent?"
+answer = 95
 answer_unit = "%"
 abs_tolerance = 0.1
-explanation = "1,310 / 1,320 = 0.992, so 99.2 %. Another component exports the other 10 without a condition."
+explanation = "19 / 20 = 0.95. Another component exports the last variable without a condition."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0041"

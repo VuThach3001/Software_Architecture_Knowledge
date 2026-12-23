@@ -10,7 +10,6 @@ sources:
     - { package: NeoVehDev, path: "NeoVehDev/NeoVehV_VD/neovehv_vd_neoparvar.xml" }
     - { package: NeoTCE, path: "NeoTCE/NeoPthSet_TrqCalc/neopthset_trqcalc_neoparvar.xml" }
     - { package: NeoCoEng, path: "NeoCoEng" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -21,7 +20,7 @@ status: draft
 ### Cue Column
 - What is a domain, and what question does each of the six domains answer?
 - Which two groups serve all domains?
-- How much of the data exchange stays inside one domain?
+- How do you measure how much of the data exchange stays inside one domain?
 - Which rules are the same in every application package?
 - How do you find the owner of a signal?
 
@@ -87,28 +86,42 @@ The last topic, [System Diagnosis](../../08_System-Diagnosis/README.md), is not 
 them.
 
 ##### How strongly are the domains coupled?
-Every component has a description file that lists the variables it exports and imports. A script matched
-each import with the component that exports the variable. One link means that one component reads one variable. The conditions
-in the descriptions were not evaluated, so the numbers cover all variants together. Some variables are exported by more than
-one cluster, for example by alternatives of which a project builds one. Their source is open, so
-they were left out.
+You can measure this in your own project. Every component has a description file that lists the variables it exports and
+imports. A script needs four steps:
 
-- There are **6,533 links** with a clear source inside and between these eight clusters.
-- **4,873 of them, 75 %**, stay inside one cluster. The cut follows the data.
-- **691 links** go from device encapsulation to the other seven clusters. It is the largest supplier.
-- **337 links** go from engine and torque to other clusters. It is the second largest. Engine state and torque are needed
-  everywhere.
+1. Note for each variable which component exports it.
+2. Match each import with this component. One **link** means that one component reads one variable.
+3. Leave out a variable that several components export, for example alternatives of which a project builds one. Its
+   source is open.
+4. Group the links by the cluster of the writer and the cluster of the reader.
 
-Some components are read almost everywhere. Here are five that are worth learning first. The number counts the components
-that import at least one variable of the component:
+Say with the result whether the conditions in the descriptions were evaluated. If not, the numbers cover all variants
+together.
 
-| Component | Gives | Read by other components |
+This topic uses one small **demo project** for all counts. It is invented: 12 components in four clusters, with 50 links.
+
+| Writer (components) | Read in device encapsulation | in torque | in air | in fuel |
+|---|---|---|---|---|
+| Device encapsulation (4) | **8** | 4 | 3 | 2 |
+| Torque (3) | 0 | **8** | 3 | 4 |
+| Air (2) | 0 | 0 | **4** | 1 |
+| Fuel (3) | 0 | 2 | 1 | **10** |
+
+- The bold cells are the links inside one cluster: 8 + 8 + 4 + 10 = 30 of 50, or **60 %**. A high share means that the
+  cut follows the data.
+- The rest of a row shows the supplier. 4 + 3 + 2 = 9 links leave device encapsulation, and 3 + 4 = 7 leave torque.
+
+The same list shows how many **readers** a component has. Count the components that import at least one of its variables:
+
+| Demo component | Gives | Readers |
 |---|---|---|
-| `NeoInjCtl_qCo` | Fuel quantity | 88 |
-| `NeoVehV_VD` | Vehicle speed | 79 |
-| `NeoCoEng_StEng` | Engine state | 71 |
-| `NeoEnvP_VD` | Ambient pressure | 71 |
-| `NeoPthSet_TrqCalc` | Set torque | 45 |
+| `Demo_VehV` in device encapsulation | Vehicle speed | 4: one in its own cluster, two in torque, one in air |
+| `Demo_StEng` in torque | Engine state | 5: two in torque, one in air, two in fuel |
+| `Demo_SetTrq` in torque | Set torque | 3: one in torque, two in fuel |
+| `Demo_LeadTrq` in torque | Lead torque | 2: both in air |
+
+In the reference package, good components to learn first are `NeoVehV_VD` (vehicle speed), `NeoCoEng_StEng` (engine
+state), `NeoEnvP_VD` (ambient pressure), `NeoPthSet_TrqCalc` (set torque) and `NeoInjCtl_qCo` (fuel quantity).
 
 ##### Rules that repeat everywhere
 Learn these six rules once. They hold in almost every package of the following topics.
@@ -141,19 +154,19 @@ The count uses the last part of the folder name, in upper or lower case, in the 
 ending, so the table shows a habit and not a complete list.
 
 #### 3. Worked Example
-You want to use the vehicle speed in a new function of the thermal system. The function is invented, the
-numbers are counted.
+You want to use the vehicle speed in a new function of the thermal system. The function is invented, and the numbers
+come from the demo project of part 2.
 
-1. **Find the owner.** The prefix of the variable name leads to the component `NeoVehV_VD` in the package `NeoVehDev`.
-   The package belongs to device encapsulation, not to the vehicle domain.
-2. **Read its description.** The file lists four exported variables: the speed, the acceleration, a
-   speed for diagnosis and a speed with sign.
-3. **Look at the other readers.** 79 components in 31 packages read at least one of them. 23 are in
-   device encapsulation itself, 56 are in the other seven clusters. Your function will be one more reader, not something special.
+1. **Find the owner.** In the reference package the prefix of the variable name leads to the component `NeoVehV_VD` in the
+   package `NeoVehDev`. The package belongs to device encapsulation, not to the vehicle domain. In the demo project the
+   owner is `Demo_VehV`.
+2. **Read its description.** The file lists the exported variables. `Demo_VehV` has two: the speed and the acceleration.
+3. **Look at the other readers.** 4 of the 11 other components read at least one of them. Your function will be the fifth
+   reader, not something special.
 4. **Declare the import** in the description file of your own component. Then the build knows that you need
    the variable.
-5. **Compare the timing.** The generated task files show that `NeoVehV_VD` runs in a 20 ms task. If your function runs every
-   100 ms, you see every fifth value.
+5. **Compare the timing.** The generated task files show in which task a component runs. If `Demo_VehV` runs every 10 ms
+   and your function every 50 ms, you see every fifth value.
 
 You never touched a wheel sensor or a network message. That is the result of rules 4 and 5.
 

@@ -13,7 +13,6 @@ sources:
     - { package: NeoTME, path: "NeoTME/NeoCnvLead_Trq2Q/neocnvlead_trq2q.c" }
     - { package: NeoInjSys, path: "NeoInjSys/NeoInjCtl_qCo/neoinjctl_qco.c" }
     - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StEng/neocoeng_steng.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -26,7 +25,7 @@ status: draft
 - Why is torque the common language between vehicle and engine?
 - Why does one demand become a lead value and a set value?
 - Which package takes which step from the demand to air and fuel?
-- Why do the two paths run in different kinds of tasks?
+- When does a step need an engine-synchronous task, and when is a fixed period enough?
 
 ### Notes Section
 
@@ -82,40 +81,44 @@ flowchart LR
 |---|---|---|
 | 1. Demand | Vehicle functions | They ask for a torque at the crankshaft: one value for the slow and one for the fast path. A project chooses where these functions run |
 | 2. Limits | `NeoEngDem` and other sources | Say what the engine is allowed to give, for example to protect parts or to avoid smoke |
-| 3. Coordination | `NeoTCE` | Adds the losses to both values and the share of the idle controller to the fast one, then applies limits in both paths |
+| 3. Coordination | `NeoTCE` | Adds the engine losses to the demand and applies the limits, for both paths |
 | 4. Conversion | `NeoTME` | Turns torque into a fuel quantity with a model of the engine |
 | 5. Quantity | `NeoInjSys` | `NeoInjCtl_qCo` publishes the final set quantity for the injection and the lead quantity for the air side |
 | 6. Feedback | `NeoTME` | Calculates the actual torque back from the quantity, for the vehicle functions |
 
 Next to the chain stand two packages that say *when* and *how*, not *how much*:
 
-- `NeoCoEng` owns the engine state and the operating mode. 71 other components read the state
+- `NeoCoEng` owns the engine state and the operating mode. Other components read the state
   from `NeoCoEng_StEng`.
 - `NeoEngStrt` gives the torque for the start, because during a start the driver demand is not yet meaningful.
 
 The details of each step belong to [Engine Coordination](../../06_Engine-Coordination/README.md).
 
 ##### Who listens to which path?
-The import lists of the components confirm the idea of two paths:
+The import lists of the components show whether a project really has two paths. Count the readers of each result as in
+[note 01](01_domain_structure.md). The invented demo project of that note gives this picture:
 
-- The results of `NeoPthLead_TrqCalc` are read by only 9 other components. Among them are components of the boost control
-  and of the air sensors.
-- The **lead quantity** goes from `NeoTME` to `NeoInjCtl_qCo` only. The air side reads it there, for example the air
-  model `NeoAirMod`.
-- The **set torque** of `NeoPthSet_TrqCalc` is read by 45 other components. 24 of them are in the fuel system. Many of the others
-  do not control torque. They use the value as a measure of the engine load.
+| Result | Readers | Where |
+|---|---|---|
+| Lead torque, `Demo_LeadTrq` | 2 | Both in the air cluster |
+| Set torque, `Demo_SetTrq` | 3 | Two in the fuel cluster, one in torque |
+
+Look at the reader that does not fit. It may use the set torque only as a measure of the engine load.
+
+In the reference package the **lead quantity** goes from `NeoTME` to `NeoInjCtl_qCo`. The air side reads it there, for example
+the air model `NeoAirMod`.
 
 ##### One path, several tasks
-The steps do not run one after the other in one task. The generated task files show two kinds:
+The steps of a path do not have to run in one task. A project places each step, and the
+[generated task bodies](../../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md) show the result. Physics gives
+a general rule:
 
-- The conversion to inner torque and the lead path run in **periodic tasks**.
-- The set path and the conversion to fuel run mainly in **engine-synchronous tasks**. The crankshaft position starts
-  them, not a clock.
+| The result is needed | Fitting task | Example |
+|---|---|---|
+| At a certain crank angle | **Engine-synchronous**: the crankshaft position starts it, not a clock | Fuel for the next injection |
+| By a slow part | **Periodic**: a fixed time is good enough | Set point for the air |
 
-This follows from physics. The fuel for the next injection must be ready at a certain crank angle, so
-the set path ends in an engine-synchronous task. Air is slow, so a fixed time is good enough for the lead path.
-
-The price is that values cross tasks, and on a multicore controller also cores. A reader can get a value that is one cycle
+The price of several tasks is that values cross tasks, and on a multicore controller also cores. A reader can get a value that is one cycle
 old. The message copies described in
 [Message-based data exchange](../../../10_RTE-and-Legacy-Processes/01_learning/07_message_based_data_exchange.md) keep each
 value consistent, but they do not make it newer.
