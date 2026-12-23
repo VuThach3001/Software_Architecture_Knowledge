@@ -11,14 +11,14 @@ answer = 1
 explanation = "With a minimum selection the smaller value wins, so a reducing request takes effect."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0016"
+id = "ecu-asw-engine-coordination-q-0053"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "In which kind of task is the set path calculated?"
-options = ["In a 100 ms task", "In the background task", "In engine-synchronous tasks", "In the initialization task"]
+prompt = "Why does an engine-synchronous task fit the fast path?"
+options = ["It uses less memory than a time task", "It always runs once every 10 ms", "It keeps step with the combustions", "It runs only when a limit is active"]
 answer = 2
-explanation = "The result has to be ready for the next injection at any speed."
+explanation = "The crankshaft starts the task. So the result can be ready for the next combustion at any speed."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0017"
@@ -49,17 +49,17 @@ prompt = "Which AUTOSAR words correspond to lead path and set path?"
 back = "*Slow* for the lead path, *Fast* for the set path."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0020"
+id = "ecu-asw-engine-coordination-q-0054"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Where do both paths take their torque from while the engine is starting?"
-back = "From the start torque of `NeoEngStrt`, not from the driver demand."
+prompt = "Which package provides a torque while the driver demand has no meaning yet, and when is that?"
+back = "`NeoEngStrt`, while the engine is starting."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0021"
+id = "ecu-asw-engine-coordination-q-0055"
 status = "draft"
 part = 2
 type = "card"
-prompt = "A process has \"5 ms\" in its name. What must you check before you believe it?"
-back = "The generated schedule. It shows the task that really calls the process. A name does not decide this."
+prompt = "How do you find out in which task a process really runs?"
+back = "Look into the generated schedule. The name of the process does not decide this."

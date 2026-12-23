@@ -21,24 +21,24 @@ answer = 3
 explanation = "The readers do not need to know which sensor or substitute the value comes from."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0038"
+id = "ecu-asw-engine-coordination-q-0066"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Invented values: feedforward 35 %, proportional gain 8 % per bar, desired pressure 3.5 bar, measured 3.0 bar, integral part 3 %, differential part 0. Which actuator value results?"
+prompt = "Invented values: feedforward 35 %, proportional gain 8 % per bar, desired pressure 3.5 bar, measured 3.0 bar, integral part 3 %. Which actuator value results?"
 answer = 42
 answer_unit = "%"
 abs_tolerance = 0.01
 explanation = "8 × 0.5 = 4 %. 35 + 4 + 3 = 42 %."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0039"
+id = "ecu-asw-engine-coordination-q-0067"
 status = "draft"
 part = 3
 type = "written"
-prompt = "In steady operation the integral part of the pressure controller stays at 6 %. What does this say about the feedforward, and how can the software use it?"
-model_answer = "The deviation is zero, but the controller still adds 6 %. So the feedforward is too low by this amount in the present operating point. The software can learn the lasting value in a map over speed and temperature and add it to the feedforward. The integral part then starts closer to zero."
-rubric = ["See that the deviation is zero", "Conclude that the feedforward is wrong by 6 %", "Describe learning the correction in a map", "Say what happens to the integral part"]
+prompt = "In steady operation the integral part of a pressure controller stays at 6 %. What does this say about the feedforward?"
+model_answer = "The deviation is zero, but the controller still adds 6 %. So the feedforward is too low by this amount in the present operating point, for example because the pump is worn. With a better feedforward the integral part would be close to zero, and the control would react faster after a change of the operating point."
+rubric = ["See that the deviation is zero", "Conclude that the feedforward is wrong by 6 %", "Name a possible reason", "Say what a better feedforward would change"]
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0040"
@@ -49,17 +49,17 @@ prompt = "In which package do you find the oil temperature?"
 back = "In `NeoTDev`, together with the other temperatures."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0041"
+id = "ecu-asw-engine-coordination-q-0068"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why does the oil pressure control read the state of the piston cooling?"
-back = "Open oil jets need more oil, so the feedforward has to react."
+prompt = "Why must the integral part wait while the actuator is at its limit?"
+back = "It would grow without effect, and the pressure would overshoot later. This is called wind-up."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0042"
+id = "ecu-asw-engine-coordination-q-0069"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does a signal quality label next to the oil level say?"
-back = "Whether the value is measured, frozen or replaced."
+prompt = "What does a signal quality next to a value tell the reader?"
+back = "Whether the value can be trusted."

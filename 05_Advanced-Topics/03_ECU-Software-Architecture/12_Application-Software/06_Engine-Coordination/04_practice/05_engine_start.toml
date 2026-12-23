@@ -21,24 +21,24 @@ answer = 0
 explanation = "It reports \"start detected\" and \"end of start\". The engine state then changes to running."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0031"
+id = "ecu-asw-engine-coordination-q-0062"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Invented values: base start torque 50 Nm, a ramp of 30 Nm per second begins after 0.4 s, limit 70 Nm. Which start torque applies at 0.8 s?"
-answer = 62
+prompt = "Invented curve: the start torque is 80 Nm at −10 °C and 50 Nm at 30 °C. Which start torque does linear interpolation give at 10 °C?"
+answer = 65
 answer_unit = "Nm"
 abs_tolerance = 0.01
-explanation = "The ramp has run for 0.4 s: 0.4 × 30 = 12 Nm. 50 + 12 = 62 Nm, which is below the limit."
+explanation = "10 °C lies halfway between the two points: (80 + 50) ÷ 2 = 65 Nm."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0032"
+id = "ecu-asw-engine-coordination-q-0063"
 status = "draft"
 part = 2
 type = "written"
-prompt = "Which four places read the start torque, and what is the advantage of a start torque compared with a separate start quantity?"
-model_answer = "The slow path and the fast path in the torque coordination read it, and so do the forward and the backward conversion in the torque model. The start then uses the same chain to the injectors as normal operation. There is no second path to the injection that has to be merged at the end of start."
-rubric = ["Name both torque paths", "Name both conversions of the torque model", "Say that the same chain to the injectors is used"]
+prompt = "What is the advantage of a start torque compared with a separate start quantity?"
+model_answer = "The start torque enters the same chain as every other torque: coordination first, then torque model. There is only one way to the injectors. At the end of start only two torques have to be merged, and a short ramp between them avoids a jump."
+rubric = ["Say that the same chain to the injectors is used", "Say that there is no second path to the injection", "Describe the handover between two torques"]
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0033"
@@ -49,17 +49,17 @@ prompt = "What is the difference between a failed start and a stall?"
 back = "A failed start never reaches the end of start. A stall is an engine that ran and stops without being asked."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0034"
+id = "ecu-asw-engine-coordination-q-0064"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How does the start coordinator choose the type of start?"
-back = "It chooses the type from a configured list that belongs to the situation."
+prompt = "Name two reasons why a cold engine needs more fuel for the start."
+back = "Thick oil causes more friction, and a part of the fuel does not burn in the cold cylinder."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0035"
+id = "ecu-asw-engine-coordination-q-0065"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What do the two torque paths do at the end of start?"
-back = "They switch from the start torque to the coordinated demand."
+prompt = "What should happen to the torque at the end of start?"
+back = "The start torque hands over to the normal demand, best with a short ramp and not with a jump."

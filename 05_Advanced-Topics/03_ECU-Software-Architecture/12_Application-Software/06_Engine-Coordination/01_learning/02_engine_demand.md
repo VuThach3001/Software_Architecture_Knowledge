@@ -79,16 +79,16 @@ to inner torque.
 The name of `NeoEngDem` suggests "all demands", but the components are mostly limits and special cases.
 Three examples:
 
-| Component | Purpose | Task |
-|---|---|---|
-| `NeoEngReq_SoftShOff` | Provides a falling torque ramp, so that an engine can be switched off without a jerk | 20 ms |
-| `NeoEngReq_SmkLimCalc` | Converts a smoke-related fuel limit into a torque limit | engine-synchronous |
-| `NeoEngReq_TPMod` | Speed and torque limits for special modes | 100 ms |
+| Component | Purpose |
+|---|---|
+| `NeoEngReq_SoftShOff` | Helps to switch the engine off without a jerk |
+| `NeoEngReq_SmkLimCalc` | Expresses a smoke-related fuel limit as a torque limit |
+| `NeoEngReq_TPMod` | Speed and torque limits for special modes |
 
 The smoke limitation shows how a limit travels between units. Too much fuel for the available air
-produces soot. A function outside `NeoEngDem` works out the related fuel limit. `NeoEngReq_SmkLimCalc`
-uses the functions of the torque model to express it as torque. Mainly injection functions read the
-result.
+produces soot. The physical limit is therefore a fuel quantity for the present air. The coordination
+compares torques, so somebody has to convert the limit with the torque model (note 04). With an invented
+engine that gives 4 Nm per mg, a limit of 50 mg is a limit of 50 × 4 = 200 Nm inner torque.
 
 A signal name can mislead here. The prefix shows which package owns the interface. The code that
 writes the value can be somewhere else. When you look for the origin of a signal, search for the
@@ -96,32 +96,35 @@ writer in the generated cross reference.
 
 ##### The idle governor
 
-`NeoLIGov_PGovr` in `NeoSpdCtl` holds the proportional part of the idle governor. The textbook form of such
-a governor has three steps:
+`NeoSpdCtl` has the job of the idle governor. Its folder `NeoLIGov_PGovr` holds a governor component. The
+textbook form of such a governor has four steps:
 
 1. `error = desired speed − actual speed`
-2. `torque = gain × error`
-3. Limit the torque between a lower and an upper bound.
+2. The **proportional part** reacts at once: `gain × error`.
+3. The **integral part** adds up the error over time. It supplies the torque that is needed all the time.
+4. The sum of both is limited between a lower and an upper bound.
 
-Desired speed, gain and bounds are inputs, read in the 5 ms task. The calculation itself runs in the
-engine-synchronous tasks, so it always uses a fresh speed. `NeoCoETS_TrqCalc` adds the governor torque
-to the **fast** demand only. The slow demand does not contain it. A small speed correction can be done with
-fuel alone, so the air path does not have to follow it.
+Where should the governor torque go? The engine slows down within a few combustions, so the correction must
+be fast. It has to act on the **fast** demand, because fuel or ignition can change with the next combustion.
+The slow demand should know a torque that is needed for a longer time, so that enough air is there. How a
+project divides the correction is a design decision. The topic
+[Vehicle and Powertrain](../../07_Vehicle-and-Powertrain/README.md) calculates such a governor step by step.
 
 #### 3. Worked Example
 
 This example continues in notes 03 and 04. All numbers are invented. The drag loss is held at 20 Nm
 to keep the calculation simple. In a real engine it changes with speed and temperature.
 
-**Step 1: idle.** Desired speed 800 rpm, actual speed 780 rpm, gain 0.25 Nm per rpm, bounds 0 to 30 Nm.
+**Step 1: idle.** Desired speed 800 rpm, actual speed 780 rpm, gain 0.2 Nm per rpm, bounds 0 to 30 Nm. The
+integral part has reached 1 Nm. In this example both paths get the governor torque.
 
-- Governor: 0.25 × (800 − 780) = 5 Nm. This is inside the bounds.
-- Fast demand: 0 Nm from the driver + 5 Nm = 5 Nm at the crankshaft.
-- Inner torque, fast path: 5 + 20 = **25 Nm**. Slow path: 0 + 20 = **20 Nm**.
+- Governor: 0.2 × (800 − 780) + 1 = 5 Nm. This is inside the bounds.
+- Demand: 0 Nm from the driver + 5 Nm = 5 Nm at the crankshaft.
+- Inner torque: 5 + 20 = **25 Nm** in both paths.
 
 **Step 2: the driver asks for 200 Nm.** The engine now turns at 1,800 rpm.
 
-- Governor: 0.25 × (800 − 1,800) = −250 Nm. The lower bound cuts this to 0 Nm.
+- Governor: 0.2 × (800 − 1,800) + 1 = −199 Nm. The lower bound cuts this to 0 Nm.
 - Both paths: 200 + 0 = 200 Nm at the crankshaft.
 - Inner torque: 200 + 20 = **220 Nm** in both paths.
 
@@ -130,10 +133,9 @@ soon as the speed rises above idle.
 
 #### 4. Elsewhere
 
-Many textbooks show an idle governor with an integral part as well. The integral part removes the
-remaining speed error, but it needs rules for when to hold or reset it. A purely proportional
-governor has no memory. It leaves a small error that another function must correct, for example by
-adapting the desired speed or the base torque.
+In a hybrid vehicle an electric machine can hold the idle speed. It changes its torque faster than a
+combustion engine and can also brake. The combustion engine then runs at a constant torque, or it stands
+still. The governor is the same, only the actuator is different.
 
 Another layout keeps the driver demand in the engine ECU: pedal sensor, driver map, then torque
 coordination. That is common when no separate powertrain controller exists.

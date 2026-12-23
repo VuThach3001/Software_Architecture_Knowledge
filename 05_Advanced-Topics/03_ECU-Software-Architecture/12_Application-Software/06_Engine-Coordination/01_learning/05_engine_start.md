@@ -11,8 +11,7 @@ sources:
     - { package: NeoEngStrt, path: "NeoEngStrt/NeoEngStrt_StrtSysRels/neoengstrt_strtsysrels.c" }
     - { package: NeoEngStrt, path: "NeoEngStrt/NeoEngStrt_InjProhb/neoengstrt_injprohb.c" }
     - { package: NeoEngStrt, path: "NeoEngStrt/NeoEngStrt_StrtEnd/neoengstrt_strtend.c" }
-    - { package: NeoEngStrt, path: "NeoEngStrt/NeoStSys_StrtBas/neostsys_strtbas.c" }
-    - { package: NeoEngStrt, path: "NeoEngStrt/NeoStSys_StrtRmp/neostsys_strtrmp.c" }
+    - { package: NeoEngStrt, path: "NeoEngStrt" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoStrtCtl_StA/neostrtctl_sta.c" }
     - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VD" }
 status: draft
@@ -71,8 +70,8 @@ coordinator (`EXP_AIPowertrain` 5.1). The engine keeps its own modes for start a
 
 #### 2. In the Reference Package
 
-The function is spread over several packages. Most processes run in the 10 ms task, because the
-starting device and the driver are slow. The parts that deal with single injections run in engine-synchronous tasks.
+The function is spread over several packages. `NeoEngStrt` coordinates, `NeoPwrTrn` brings the request and controls the
+starting device, and `NeoPtDev` holds the device itself.
 
 ```mermaid
 flowchart LR
@@ -90,57 +89,76 @@ flowchart LR
 
 | Component | What it does |
 |---|---|
-| `NeoEngStrt_StrtCoor` | Recognises the start order and its situation, chooses the type of start, notices an aborted or failed start |
-| `NeoEngStrt_StrtSysRels` | Combines the releases and provides one coordination temperature for the start |
+| `NeoEngStrt_StrtCoor` | Coordinates the start from the request to the end |
+| `NeoEngStrt_StrtSysRels` | Combines the releases |
 | `NeoEngStrt_InjProhb` | Holds the injection back until it is released |
 | `NeoEngStrt_StrtEnd` | Reports "start detected" and "end of start" |
-| `NeoStSys_StrtBas`, `NeoStSys_StrtRmp` | Calculate the start torque |
+| `NeoStSys_...` folders | Provide the start torque |
 | `NeoStrtCtl_StA` | Controls the starting device |
 | `NeoStrt_VD` | Provides the status of the starting device to other functions |
-| `NeoEngStrt_Stop`, `NeoEngStrt_Strt` | Prepare a restart while the engine is stopping |
 
 The release conditions and their thresholds are project data and are left out here.
 
 ##### Different situations, different starts
 
-The first start after key-on differs from a restart at a traffic light. The software can also handle a driver
-who changes the mind while the engine is still turning down. For each situation the coordinator chooses the
-type of start from a configured list. The software supports several
-starting devices. A project chooses which ones exist.
+The first start after key-on differs from a restart at a traffic light. In the first case the engine can be
+very cold, and nobody knows the crankshaft position. In the second case the engine is warm, and the start must
+be quick and quiet. A driver can also change the mind while the engine is still turning down. A start
+coordinator needs an answer for each of these situations. The software can support several starting devices. A
+project chooses which ones exist.
 
 ##### Start torque instead of driver demand
 
-During the start the driver demand is meaningless. `NeoStSys_StrtBas` provides a base torque that depends
-on speed and temperature. `NeoStSys_StrtRmp` adds a slow ramp if the engine needs longer, and limits the sum. The
-result has four readers, and they are the ones of notes 03 and 04:
+During the start the driver demand is meaningless. The engine first needs enough torque to speed up and to overcome
+its friction. A textbook start function takes this **start torque** from a curve over the engine temperature:
 
-- the slow path and the fast path in `NeoTCE`,
-- the forward conversion and the backward conversion in `NeoTME`.
+- Cold oil is thick, so a cold engine needs more torque.
+- In a cold cylinder a part of the fuel does not burn, so each milligram gives less torque.
 
-The forward conversion uses a fixed efficiency. So the start has its own torque and its own efficiency,
-but uses the same chain to the injectors.
+Both effects raise the start quantity in the cold. An upper limit protects against too much fuel in the
+cylinders when nothing ignites.
+
+The start torque enters the same chain as every other torque: torque coordination (note 03), then torque model
+(note 04). So the start has its own data, but there is only one way to the injectors.
 
 ##### The end of start
 
-`NeoEngStrt_StrtEnd` knows several methods to detect that the engine runs by itself. The configuration
-selects the method per type of start. The event moves the engine state from "starting" to "running". At
-that moment both torque paths switch from the start torque to the coordinated demand.
+When does the engine run by itself? The textbook method compares the engine speed with a threshold. The threshold lies
+clearly above the speed that the starting device can reach. A cold engine needs a higher one, because it stalls more
+easily. `NeoEngStrt_StrtEnd` has this job. The event moves the engine state from "starting" to "running".
+
+At this moment the start torque hands over to the normal demand. The two values are rarely equal. A short ramp
+between them avoids a jump, in the same way as the blending in [note 01](01_engine_coordinator.md).
 
 #### 3. Worked Example
 
-All numbers are invented. The base torque is 60 Nm. If the engine is still starting after 0.5 s, a ramp of 40 Nm
-per second begins. The sum is limited to 80 Nm. The fixed start efficiency is 4 Nm per mg.
+All numbers are invented. The start torque comes from a curve over the coolant temperature. Between the points the software
+interpolates.
 
-| Time | Base | Ramp | Start torque | Quantity |
-|---|---|---|---|---|
-| 0.25 s | 60 Nm | 0 Nm | 60 Nm | 60 ÷ 4 = 15 mg |
-| 0.75 s | 60 Nm | 0.25 × 40 = 10 Nm | 70 Nm | 70 ÷ 4 = 17.5 mg |
-| 1.00 s | 60 Nm | 0.50 × 40 = 20 Nm | 80 Nm | 80 ÷ 4 = 20 mg |
-| 1.50 s | 60 Nm | 1.00 × 40 = 40 Nm | 80 Nm (limit) | 20 mg |
+| Coolant temperature | −20 °C | 20 °C | 80 °C |
+|---|---|---|---|
+| Start torque, inner | 90 Nm | 60 Nm | 40 Nm |
 
-A warm engine starts within the first row, and the ramp never appears. In a very cold engine more friction must
-be overcome, so the ramp helps. The limit prevents that too much fuel collects in the cylinders if nothing
-ignites.
+**Step 1: the quantity.** The warm engine has the efficiency of note 04, 4 Nm per mg. At 0 °C we assume 2.5 Nm per mg.
+
+| Start at | Start torque | Quantity |
+|---|---|---|
+| 0 °C | halfway between 90 and 60 = 75 Nm | 75 ÷ 2.5 = **30 mg** |
+| 80 °C | 40 Nm | 40 ÷ 4 = **10 mg** |
+
+The cold start needs three times the fuel. The torque is 1.875 times higher, and the efficiency makes the
+quantity 1.6 times higher: 1.875 × 1.6 = 3.
+
+**Step 2: the handover.** The warm engine reaches the end of start with 40 Nm. The idle demand of note 02 is 25 Nm
+inner torque. A direct change would be a step of 15 Nm. The software uses a ramp of 0.5 s:
+
+| Time after the end of start | Calculation | Torque |
+|---|---|---|
+| 0 s | 40 − 0.0 × 15 | 40 Nm |
+| 0.2 s | 40 − 0.4 × 15 | 34 Nm |
+| 0.5 s | 40 − 1.0 × 15 | 25 Nm |
+
+After 0.5 s the normal torque path has taken over completely.
 
 #### 4. Elsewhere
 

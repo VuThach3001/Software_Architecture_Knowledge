@@ -34,16 +34,15 @@ status: draft
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Standby
-    Standby --> Ready
-    Ready --> Starting: start detected
+    [*] --> Standing
+    Standing --> Starting: start detected
     Starting --> Running: end of start
-    Running --> AutoStopping: automatic stop
-    AutoStopping --> Starting: restart
+    Running --> AutoStop: automatic stop
+    AutoStop --> Starting: restart
     Running --> Stopping: stop
-    Stopping --> Finish
+    Stopping --> Standing
 ```
-*The engine state follows the life of the engine from key-on to key-off. The figure is simplified and shows only the normal way through the states.*
+*A general engine state machine. It follows the life of the engine from the start to the stop. Real ones have more states.*
 
 Many functions need the same two facts before they can work:
 
@@ -63,8 +62,7 @@ powertrain coordinator above it (5.1). For the general terms see
 
 #### 2. In the Reference Package
 
-`NeoCoEng` has 24 component folders. Most
-belong to one of two groups:
+`NeoCoEng` holds both coordinators. Most of its component folders belong to one of two groups:
 
 | Group | Prefix | Task |
 |---|---|---|
@@ -73,26 +71,25 @@ belong to one of two groups:
 
 ##### The engine state machine
 
-`NeoCoEng_StEng` holds the engine state machine and runs in the 10 ms task. The inputs come from four
+`NeoCoEng_StEng` holds the engine state machine. A state machine of this kind needs inputs from four
 directions:
 
 1. **System control** gives the phase of the ECU: before, during or after driving.
-2. **`NeoEpm`** gives the engine speed and tells whether the engine stands.
+2. **`NeoEpm`** gives the engine speed.
 3. **`NeoEngStrt`** reports the two events "start detected" and "end of start" (note 05).
 4. **`NeoCoPOM_OpMode`** in `NeoPwrTrn` passes the start and stop request of the powertrain.
 
-The component does more than publish a state. It keeps a **time per state**, and also sums over
-related states, for example the total time in ready and starting. Functions can ask "how long has the
-engine been running?" without an own timer. It also stores a reason when the engine stalls. While
-the engine is still turning down, it asks system control to stay awake.
+The state changes only a few times per trip, but nearly every function depends on it. A good state machine
+therefore has few states, clear events between them, and one owner. A function that needs a more special
+question, such as "has the engine been running for a minute?", should derive the answer from the published
+state and should not build a second state machine.
 
 ##### Two state signals
 
-A second component, `NeoCoEng_StAdpr`, maps the state to an older and coarser state signal. An
-engine in automatic stop still counts as "running" there. Both signals are in wide use: the
-generated cross reference lists more than 100 reading processes for each. The adapter lets old
-functions stay unchanged while new ones use the finer state. When you read a component, check first
-which of the two signals it uses.
+A second component, `NeoCoEng_StAdpr`, maps the state to an older and coarser state signal. This is the
+**adapter** pattern: several fine states become one coarse state, old functions stay unchanged, and new ones
+use the finer state. The price is that two signals answer nearly the same question. When you read a
+component, check first which of the two signals it uses.
 
 ##### The operating mode chain
 
@@ -108,30 +105,28 @@ flowchart LR
 ```
 *Demands go in on the left. Every consumer sees the same present mode, next mode and ramp factor.*
 
-- `NeoCoEOM_Trans` collects the demands. Each demand carries a wish for a mode and a ramp time. The
-  list of demanders is configuration, held in `NeoConf/NeoCoEng`, so a project can change it without
-  touching the coordinator code.
+- `NeoCoEOM_Trans` collects the demands. The list of demanders is configuration, held in
+  `NeoConf/NeoCoEng`, so a project can change it without touching the coordinator code.
 - `NeoCoEOM_Co` selects one demand. The modes, their order and their conditions are project data and
   are left out here.
-- The switch has two parts. `NeoCoEOM_SwtTSync` carries out the change of the mode in the 20 ms task.
-  `NeoCoEOM_SwtNSync` updates the ramp factor in the engine-synchronous tasks. An **engine-synchronous**
-  task is started by the crankshaft position and not by a clock, so the ramp moves in step with the injections.
+- `NeoCoEOM_SwtTSync` and `NeoCoEOM_SwtNSync` carry out the change. The names stand for "in step with time" and
+  "in step with the engine speed". An **engine-synchronous** task is started by the crankshaft position and
+  not by a clock. A value that is used for each injection should also move in step with the injections.
 - `NeoCoEOM_Lib` is a small library. Consumers call it to compare modes and to blend values.
 
 ##### Blending instead of jumping
 
-A new mode often needs other set points. A hard jump would be felt as a torque step. The coordinator
-therefore publishes a **ramp factor** that runs from 0 to 1 during the change. A consumer calculates
+A new mode often needs other set points. A hard jump would be felt as a torque step. The textbook answer
+is a **ramp factor** that runs from 0 to 1 during the change. A consumer calculates
 its value for the present and for the next mode and blends the two:
 
 `value = present + factor × (next − present)`
 
-All consumers start from the same factor, so air, fuel and torque model change together. A consumer can
-still shape the factor with a curve of its own.
+When all consumers use the same factor, air, fuel and torque model change together.
 
 #### 3. Worked Example
 
-The numbers are invented. The engine holds 140 Nm from the main injection. The present mode needs
+The numbers are invented. The engine holds 140 Nm of inner torque (note 02). The present mode needs
 35 mg of fuel for it, the next mode needs 39 mg. The ramp time is 400 ms.
 
 | Time after the start of the change | Factor | Calculation | Fuel |

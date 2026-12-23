@@ -23,7 +23,7 @@ status: draft
 - When does a coordinator take the minimum, and when the maximum?
 - Why does one torque request become two values?
 - Which path does a short intervention change?
-- Which tasks calculate the slow and the fast path?
+- Which rhythm fits the slow path, and which one the fast path?
 
 ### Notes Section
 
@@ -86,28 +86,28 @@ flowchart LR
 ```
 *After the conversion to inner torque, the two paths are separate components with separate limits.*
 
-| Component | Role | Runs in |
-|---|---|---|
-| `NeoCoETS_TrqCalc` | Adds the idle governor torque to the set demand, converts crankshaft torque to inner torque | A periodic task |
-| `NeoPthLead_TrqCalc` | Limits the lead demand, reports the highest possible torque | 5 ms and 10 ms tasks |
-| `NeoPthSet_TrqCalc` | Limits the set demand, applies fast corrections | Engine-synchronous tasks |
-| `NeoCoETS_StTrqLimCalc` | Reports whether a limit is active, calculates the relative engine load | 20 ms task |
-| `NeoPthSet_OvrRunCoord` | Detects overrun, when the wheels drive the engine | Engine-synchronous tasks |
+| Component | Role |
+|---|---|
+| `NeoCoETS_TrqCalc` | Converts the demands from crankshaft torque to inner torque |
+| `NeoPthLead_TrqCalc` | Lead path: applies the limits to the slow demand |
+| `NeoPthSet_TrqCalc` | Set path: applies the limits to the fast demand |
+| `NeoCoETS_StTrqLimCalc` | Reports whether a limit is active |
+| `NeoPthSet_OvrRunCoord` | Handles overrun, when the wheels drive the engine |
 
-Four points are worth remembering:
+Four general points help when you read such a package:
 
-1. **The process name is not the schedule.** The process in `NeoCoETS_TrqCalc` has "5 ms" in its name.
-   A name does not decide when a process runs. Only the generated schedule shows the task that really calls it.
-2. **The rhythm fits the physics.** The set path is calculated in the engine-synchronous tasks. The
-   result is ready for the next injection at any speed. The lead path acts on slow air, so a fixed
-   time is good enough.
-3. **During the start both paths change their source.** While the engine is ready or starting, they use
-   the start torque of `NeoEngStrt` (note 05) and not the demand of the driver.
-4. **The set torque is a central signal.** The generated cross reference lists more than 100 processes and functions that read
-   it. Many of them do not control torque at all. They use it as a measure of engine load.
+1. **The rhythm should fit the physics.** The fast torque must be ready for the next combustion at any speed. An
+   engine-synchronous task fits this, because the crankshaft starts it. Air is slow, so a fixed time is good
+   enough for the slow path.
+2. **A name is not a schedule.** The name of a process can contain a period. Only the generated schedule shows
+   the task that really calls it.
+3. **The start is a special case.** While the engine is starting, the driver demand has no meaning yet. A start
+   torque takes its place. `NeoEngStrt` has this job (note 05).
+4. **Torque is also a measure of load.** Many functions do not control torque at all. They read it, because it
+   tells them how hard the engine works.
 
-The limits are inputs of `NeoTCE`. A project decides where they come from (note 02). The exact chain and the order of the
-corrections are project data and are left out here.
+The limits are inputs of `NeoTCE`. A project decides where they come from (note 02). The exact chain is project
+data and is left out here.
 
 #### 3. Worked Example
 

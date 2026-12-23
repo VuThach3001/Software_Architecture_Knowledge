@@ -2,19 +2,16 @@
 id: ecu-asw-engine-coordination-n-04-torque-model
 title: Torque model
 kind: concept
-packages: [NeoTME, NeoTCE, NeoInjSys, NeoCoEng]
+packages: [NeoTME, NeoTCE]
 sources:
   spec:
     - { release: R19-11, document: EXP_AIPowertrain, section: "3.2, 5.3.2" }
   code:
     - { package: NeoTME, path: "NeoTME/NeoCnvSet_Trq2Q/neocnvset_trq2q.c" }
-    - { package: NeoTME, path: "NeoTME/NeoCnvSet_TrqMICalc/neocnvset_trqmicalc.c" }
     - { package: NeoTME, path: "NeoTME/NeoCnvLead_Trq2Q/neocnvlead_trq2q.c" }
-    - { package: NeoTME, path: "NeoTME/NeoPhyMod_GenCur/neophymod_gencur.c" }
     - { package: NeoTME, path: "NeoTME/NeoPhyMod_CalcCor/neophymod_calccor.c" }
     - { package: NeoTME, path: "NeoTME/NeoActMod_Q2Trq/neoactmod_q2trq.c" }
     - { package: NeoTME, path: "NeoTME/NeoTME_SrvLib/neotme_srvlib.c" }
-    - { package: NeoInjSys, path: "NeoInjSys/NeoInjCtl_qCo" }
 status: draft
 ---
 
@@ -26,7 +23,7 @@ status: draft
 - Which two directions does a torque model calculate?
 - What does the efficiency factor say?
 - Why must a torque map rise strictly?
-- Where does the slow path get its efficiency from?
+- Which value do the two directions share?
 
 ### Notes Section
 
@@ -34,7 +31,7 @@ status: draft
 
 ```mermaid
 flowchart LR
-    T["Set torque<br/>Nm"] --> F["Forward model<br/>map and correction"]
+    T["Set torque<br/>Nm"] --> F["Forward model<br/>torque ÷ efficiency"]
     F --> Q["Fuel quantity<br/>mg"]
     Q --> I["Injection"]
     Q --> B["Backward model<br/>efficiency × quantity"]
@@ -62,7 +59,7 @@ software and not the thermal efficiency in percent.
 
 #### 2. In the Reference Package
 
-`NeoTME` has 29 component folders, seven of them only for shared declarations. The prefix tells you the role:
+`NeoTME` has many component folders. The prefix tells you the role:
 
 | Prefix | Role |
 |---|---|
@@ -72,70 +69,78 @@ software and not the thermal efficiency in percent.
 | `NeoActMod_...` | Backward conversion: actual torque and power |
 | `NeoRngMod_...` | Range of the engine: highest torque over engine speed |
 
-##### Forward, set path
+##### The textbook calculation
 
-The conversion runs in the engine-synchronous tasks, in these steps:
+The core of a torque model fits into two lines:
 
-1. **Remove the shares of other injections.** One combustion can have several injections. Small
-   pilot injections before the main injection also produce torque. `NeoCnvSet_TrqMICalc` subtracts
-   these shares. What remains is the torque of the main injection. Later injections can contribute too; they are left out here.
-2. **Read the base map.** `NeoPhyMod_GenCur` selects the map for the present operating mode.
-   `NeoCnvSet_Trq2Q` reads the quantity for torque and speed.
-3. **Correct.** `NeoPhyMod_CalcCor` provides a correction factor. The quantity is **divided** by it.
-   A factor below 1 means "burns worse than the reference", so more fuel is needed.
-4. **Add the pilot quantities again.** The sum is the set quantity.
-5. **Calculate the efficiency.** Set torque divided by set quantity.
+1. `efficiency = efficiency of the base map × correction factor`
+2. `quantity = inner torque ÷ efficiency`
 
-If the coordinator changes the operating mode, steps 2 to 4 run for the present and for the next mode.
-The results are blended with the ramp factor of note 01.
+The **base map** belongs to a reference condition: warm engine, usual injection timing, usual air state. The
+**correction factor** tells how far the present condition is from it. A factor below 1 means "burns worse
+than the reference". The same torque then needs more fuel. A model can have several factors, one for each
+influence, and multiply them.
 
-##### Forward, lead path
+An engine with several operating modes needs a base map for each mode. During a change it calculates the
+quantity for both modes and blends them with the ramp factor of note 01. An injection system can also split one quantity into
+several injections. [Fuel and injection](../../03_Fuel-and-Injection/README.md) explains why.
 
-`NeoCnvLead_Trq2Q` has no map of its own. It divides the lead torque by the efficiency that the set path
-calculated in step 5. This is simple and keeps both paths consistent. The air functions get a quantity
-that fits the present combustion.
+##### Two forward conversions
+
+The torque coordination delivers two torques (note 03), so there are two conversions. The set path needs the
+quantity of the next injection. The lead path needs the quantity for which the air is prepared. Both must use
+the same picture of the engine. If they had different models, the air would not fit the fuel even in steady
+driving, when both torques are equal.
 
 ##### Backward
 
-`NeoActMod_Q2Trq` multiplies the set quantity from `NeoInjCtl_qCo` in `NeoInjSys` by the same efficiency.
-The result is the actual inner torque. `NeoActMod_TrqCalc` then takes the drag loss into account and
-publishes the crankshaft torque. The drag loss is an input of the model. "Actual" is therefore a model value.
-It is based on the commanded quantity, not on a measurement.
+The backward direction turns line 2 around: `inner torque = efficiency × quantity`. Minus the drag loss, this
+gives the crankshaft torque. The `NeoActMod_...` folders have this job. The result is a **model value**. It is only as
+good as the map and the knowledge of the quantity. The word "actual" in a signal name does not mean "measured".
 
-##### During the start
+##### Both directions must agree
 
-A cold, slow engine is far away from any map. While the engine is ready or starting, the forward
-direction uses one fixed efficiency instead of map and correction. The backward direction reports the
-start torque itself.
+If you go forward and then backward, you must get the torque you started with. There are two ways to
+ensure this:
 
-##### One map for both directions
+| Way | Advantage | Condition |
+|---|---|---|
+| One map, searched in both directions | No second map to calibrate | The quantity must rise strictly with the torque |
+| Two maps, one per direction | Simple reading in both directions | Somebody must keep the maps consistent |
 
-Some functions need torque from a quantity with the full map. The library `NeoTME_SrvLib` does not store a second map. It searches
-the same map backwards. This works only if the quantity rises strictly with the torque. A flat piece
-would have several answers. The base maps are checked during initialization. The project map
-sets are contributed from `NeoConf/NeoTME`, separate from the code.
+A flat piece in a curve would give several answers in the backward search. That is why a torque map must rise
+strictly. The library `NeoTME_SrvLib` offers model calculations to other functions, so they do not need a torque model of
+their own. The maps of a project come from `NeoConf/NeoTME`, separate from the code.
+
+##### Outside the map
+
+A map is calibrated for a running engine. A cold engine at very low speed is far away from the reference
+condition. The start therefore needs its own torque and its own data ([note 05](05_engine_start.md)).
 
 #### 3. Worked Example
 
-The example of notes 02 and 03 ends here. All numbers are invented. The base map gives 1 mg for each 5 Nm.
-The correction factor is 0.8. A pilot injection of 2.5 mg contributes 10 Nm. The drag loss is 20 Nm.
+The example of notes 02 and 03 ends here. All numbers are invented. The base map gives 5 Nm per mg. The
+engine burns a little worse than in the reference condition, so the correction factor is 0.8. The drag loss is 20 Nm.
+
+`efficiency = 5 × 0.8 = 4 Nm per mg`
 
 | Step | Idle | Driver request | Intervention |
 |---|---|---|---|
 | Set torque, inner | 25 Nm | 220 Nm | 150 Nm |
-| Minus pilot share of 10 Nm | 15 Nm | 210 Nm | 140 Nm |
-| Base map, divided by 5 | 3 mg | 42 mg | 28 mg |
-| Correction, divided by 0.8 | 3.75 mg | 52.5 mg | 35 mg |
-| Plus pilot of 2.5 mg | **6.25 mg** | **55 mg** | **37.5 mg** |
-| Efficiency | 4.0 Nm/mg | 4.0 Nm/mg | 4.0 Nm/mg |
+| Without correction, divided by 5 | 5 mg | 44 mg | 30 mg |
+| With correction, divided by 4 | **6.25 mg** | **55 mg** | **37.5 mg** |
 
-**Lead path during the intervention:** 220 Nm ÷ 4.0 Nm/mg = 55 mg. The air functions still prepare for
+**Lead path during the intervention:** 220 Nm ÷ 4 Nm/mg = 55 mg. The air functions still prepare for
 55 mg, while only 37.5 mg are injected.
 
-**Backward check:** 4.0 × 37.5 = 150 Nm inner torque. Minus 20 Nm drag loss gives 130 Nm at the
+**Backward check:** 4 × 37.5 = 150 Nm inner torque. Minus 20 Nm drag loss gives 130 Nm at the
 crankshaft. This is exactly what the gearbox allowed in note 03.
 
-The equal efficiency in all three columns comes from the simple invented map. With a real map it changes
+**What a wrong factor does.** Assume that the engine really burns with a factor of 0.75, but the model still uses 0.8. The
+real efficiency is 5 × 0.75 = 3.75 Nm per mg. The 37.5 mg then give 140.6 Nm and not 150 Nm. The backward
+direction still reports 150 Nm, because it uses the same wrong factor. A model cannot see its own error.
+
+The efficiency is the same in all three columns, because the invented map is so simple. With a real map it changes
 with the operating point.
 
 #### 4. Elsewhere

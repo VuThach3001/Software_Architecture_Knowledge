@@ -11,14 +11,14 @@ answer = 3
 explanation = "Both are expressed as torque. The demand says what is wanted, the limit what is allowed at most."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0009"
+id = "ecu-asw-engine-coordination-q-0052"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "To which value does the package add the torque of the idle governor?"
-options = ["To the fast demand only", "To the slow demand only", "To the fuel quantity limit", "To the drag loss model"]
+prompt = "Why must the correction of an idle governor act on the fast demand?"
+options = ["The speed can fall within a few combustions", "The slow demand is only used at full load", "The drag loss is part of the fast demand only", "The driver demand uses only the slow path"]
 answer = 0
-explanation = "A small speed correction can be done with fuel alone. The slow demand does not contain it."
+explanation = "The fast path can change the torque with the next combustion. Air needs many engine cycles."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0010"

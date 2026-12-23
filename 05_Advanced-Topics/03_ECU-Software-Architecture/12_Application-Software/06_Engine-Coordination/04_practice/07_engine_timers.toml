@@ -1,24 +1,24 @@
 note = "ecu-asw-engine-coordination-n-07-engine-timers"
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0043"
+id = "ecu-asw-engine-coordination-q-0074"
 status = "draft"
 part = 1
 type = "mcq"
 prompt = "Why can a software counter alone not measure a long engine-off time?"
-options = ["The counter runs too fast", "The engine speed is unknown", "The ECU sleeps for most of it", "The total is kept in flash"]
+options = ["The counter runs too fast", "The engine speed is unknown", "The ECU sleeps for most of it", "The driver can change the time"]
 answer = 2
 explanation = "Program code does not run while the ECU sleeps. A hardware timer or another ECU must bridge the gap."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0044"
+id = "ecu-asw-engine-coordination-q-0070"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What does the clock component `NeoTiOff_VdClk` do at power-up?"
-options = ["It loads its last value and adds the sleep time", "It starts at zero and waits for the engine", "It asks the driver for the date and the time", "It copies the total running time of the engine"]
+prompt = "Which advantage has one common clock for several off-times?"
+options = ["The sleep time has to be solved only once", "The clock also shows the date and the time", "The ECU does not have to sleep any more", "The engine speed is no longer needed at all"]
 answer = 0
-explanation = "The sleep time comes from the hardware timer. Afterwards the clock counts the seconds of operation."
+explanation = "Each stop watch only notes the clock value of its event. The clock covers the sleep for all of them."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0045"
@@ -32,29 +32,29 @@ abs_tolerance = 0
 explanation = "The clock shows 5,000 + 120 + 3,600 + 30 = 8,750 s. 8,750 − 5,000 = 3,750 s."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0046"
+id = "ecu-asw-engine-coordination-q-0071"
 status = "draft"
 part = 2
 type = "written"
-prompt = "Why does the running time component use a fine counter in microseconds beside the total in seconds?"
-model_answer = "The task period is much shorter than one second. The fine counter collects the periods. When it reaches one second, one second is subtracted and added to the total. The remainder stays in the fine counter, so no fraction is lost by rounding."
-rubric = ["Say that the task period is shorter than one second", "Describe the carry of one second to the total", "Say that the remainder is kept"]
+prompt = "A task adds its short period to a sum in whole seconds. Explain the problem and the solution with a fine counter."
+model_answer = "The period is much shorter than one second, so each step would be cut to zero. A fine counter collects the periods in a smaller unit. When it reaches one second, one second is subtracted and added to the sum. The remainder stays in the fine counter, so nothing is lost by rounding."
+rubric = ["Say that a single step would be cut to zero", "Describe the carry of one second to the sum", "Say that the remainder is kept"]
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0047"
+id = "ecu-asw-engine-coordination-q-0072"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does an off-time with the status \"minimum\" mean?"
-back = "The true time is unknown, but it is at least the given value."
+prompt = "Why should an off-time carry a status?"
+back = "The time source can fail. The status tells the reader whether the time is valid."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0048"
+id = "ecu-asw-engine-coordination-q-0073"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Where does the package provide the time since the engine started running?"
-back = "In the engine state component of `NeoCoEng`, which keeps a time per state."
+prompt = "Which package has the job of the hardware timer for the sleep time?"
+back = "`NeoSysB`, in its folder `neo_SyC_Rtc`."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0049"

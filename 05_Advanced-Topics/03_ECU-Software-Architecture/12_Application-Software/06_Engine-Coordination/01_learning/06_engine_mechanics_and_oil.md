@@ -2,19 +2,14 @@
 id: ecu-asw-engine-coordination-n-06-engine-mechanics-and-oil
 title: Engine mechanics and oil
 kind: concept
-packages: [NeoEngM, NeoOil, NeoTDev, NeoCoEng]
+packages: [NeoEngM, NeoOil, NeoTDev]
 sources:
   spec: []
   code:
-    - { package: NeoOil, path: "NeoOil/NeoOilPCtl_DesOilP/neooilpctl_desoilp.c" }
-    - { package: NeoOil, path: "NeoOil/NeoOilPCtl_PreCtrl/neooilpctl_prectrl.c" }
-    - { package: NeoOil, path: "NeoOil/NeoOilPCtl_PidCtrl/neooilpctl_pidctrl.c" }
-    - { package: NeoOil, path: "NeoOil/NeoOilPCtl_CoorrPrioEnerVal/neooilpctl_coorrprioenerval.c" }
+    - { package: NeoOil, path: "NeoOil" }
     - { package: NeoOil, path: "NeoOil/NeoOilP_VD/neooilp_vd.c" }
     - { package: NeoOil, path: "NeoOil/NeoOilLvl_VD/neooillvl_vd.c" }
-    - { package: NeoEngM, path: "NeoEngM/NeoLub_PtnClg/neolub_ptnclg.c" }
-    - { package: NeoEngM, path: "NeoEngM/NeoOilLfT_Cal/neooillft_cal.c" }
-    - { package: NeoEngM, path: "NeoEngM/NeoOilQl_ParSet/neooilql_parset.c" }
+    - { package: NeoEngM, path: "NeoEngM" }
 status: draft
 ---
 
@@ -26,7 +21,7 @@ status: draft
 - Why does an engine need a controlled oil pressure and not simply the highest one?
 - What do the feedforward part and the controller part each contribute?
 - What is the difference between a device driver and a virtual device?
-- Which functions of `NeoEngM` are really about oil?
+- How do `NeoOil` and `NeoEngM` share the work?
 
 ### Notes Section
 
@@ -34,11 +29,11 @@ status: draft
 
 ```mermaid
 flowchart LR
-    W["Desired pressure<br/>speed, load,<br/>temperature"] --> E["Deviation"]
+    W["Desired pressure<br/>for the<br/>operating point"] --> E["Deviation"]
     W --> F["Feedforward"]
     M["Measured<br/>pressure"] --> E
-    E --> P["PID controller"]
-    F --> S["Sum, selection<br/>and limits"]
+    E --> P["Controller"]
+    F --> S["Sum<br/>and limits"]
     P --> S
     S --> V["Pump<br/>actuator"]
     V --> O["Engine<br/>oil circuit"]
@@ -50,14 +45,15 @@ flowchart LR
 
 Oil lubricates the bearings, cools the pistons and moves hydraulic parts. The pressure must be high enough
 for all of them. A pump that always delivers the highest pressure wastes energy, because the engine drives it.
-A pump with adjustable delivery lets the software choose the pressure that the operating point needs.
+A pump with adjustable delivery lets the software choose the pressure that the operating point needs. Fast
+turning bearings need more pressure than slow ones. Hot oil is thin and leaves the bearings faster than cold oil.
 
 The control has two parts:
 
 - **Feedforward** (also called pre-control) predicts the actuator value from the operating point. It acts at
   once, but it does not know wear or tolerances.
-- **Feedback** compares desired and measured pressure. A PID controller reacts to the deviation, sums it
-  up over time and watches its change.
+- **Feedback** compares desired and measured pressure. The controller reacts to the deviation (proportional part) and
+  sums it up over time (integral part).
 
 The oil itself also changes. It ages, its level falls, and it can take up fuel. Service functions estimate this
 and tell the driver when a change is due.
@@ -68,13 +64,12 @@ Two packages share the topic. Their names suggest "mechanics" and "oil", but the
 
 | Package | Contents |
 |---|---|
-| `NeoOil` | Sensors for pressure and level, control of the oil pressure |
-| `NeoEngM` | Piston cooling, engine mounts, crankcase heater, oil ageing and service interval |
+| `NeoOil` | Device components for the oil, control of the oil pressure |
+| `NeoEngM` | Functions around the mechanical parts of the engine, service functions for the oil |
 
-`NeoEngM` has 15 component folders. Six of them are about oil: piston cooling, overfill detection, oil life
-time, oil quality and two for the service display. A search in the folder shows no component for
-friction or engine speed. The drag loss is an input of the torque path (note 04) and the speed comes from `NeoEpm`.
-Oil temperature is in neither package. It is measured and modelled in `NeoTDev`, together with the other temperatures.
+So a part of the oil functions is in the "mechanics" package. Do not look there for friction or engine
+speed: the drag loss is an input of the torque path (note 04) and the speed comes from `NeoEpm`.
+Oil temperature is in neither package. It belongs to `NeoTDev`, together with the other temperatures.
 
 ##### Sensors: device driver and virtual device
 
@@ -83,48 +78,49 @@ The sensor components follow a pattern that you meet in the whole package:
 - A **device driver** (suffix `_DD`) reads one real sensor and converts the electrical value.
 - A **virtual device** (suffix `_VD`) gives the application one physical value, whatever the source is.
 
-`NeoOilLvl_VD` shows the benefit. It publishes the oil level together with a **signal quality**. If the
-sensor gives no valid value, the component can hold the last level or use a substitute. The label tells
-the reader whether the value is measured, frozen or replaced. The readers do not need to know the sensor type.
+`NeoOilP_VD` and `NeoOilLvl_VD` are examples for pressure and level. A virtual device usually publishes a **signal
+quality** next to its value. This label tells the reader whether the value can be trusted. The readers do not need to
+know the sensor type, and not even whether a sensor exists.
 
 ##### The pressure control chain
 
-Twelve folders in `NeoOil` belong to the pressure control. The main chain is:
+The folders with the prefix `NeoOilPCtl_` in `NeoOil` have the job of the pressure control. In general such a chain has
+five steps:
 
-1. `NeoOilPCtl_DesOilP` finds the desired pressure from engine speed, oil temperature and load. It smooths
-   changes with a ramp.
-2. `NeoOilPCtl_DeChk` calculates the deviation from the measured pressure and filters it.
-3. `NeoOilPCtl_PreCtrl` provides the feedforward value.
-4. `NeoOilPCtl_PidCtrl` adds the controller parts to it.
-5. `NeoOilPCtl_CoorrPrioEnerVal` selects the final value, corrects it for the battery voltage and limits it.
+1. **Set value.** Find the pressure that the operating point needs. Change it slowly, so that the pump can follow.
+2. **Deviation.** Subtract the measured pressure. A filter removes the pulsation of the pump.
+3. **Feedforward.** Take the actuator value that normally gives this pressure.
+4. **Controller.** Add a correction for the rest.
+5. **Output.** Limit the sum to the range of the actuator. When the limit is active, the integral part must wait.
+   Otherwise it grows without effect, and the pressure overshoots later (**wind-up**).
 
-Step 5 is a selection because other sources can replace the controller in special
-situations. The other folders prepare inputs, handle diagnosis and provide these alternative values.
+The order explains the folder structure of such a package: each step can be tested and calibrated alone. This note
+explains the principle. The details of the control are left out on purpose.
 
 ##### Rhythm
 
-Most oil functions run in the 100 ms task. Oil is slow compared with combustion. Some parts are faster: the pressure
-sensor components run in the 1 ms task, the engine mounts in the 10 ms task, and one process of the feedforward in an
-engine-synchronous task. Compare this with the set path of note 03: the physics decides the rhythm.
+How often must such a control run? Compare it with the set path of note 03. A torque must fit the next
+combustion. An oil circuit is slower: the pump first has to fill the pipes, and the temperature of the oil changes
+over minutes. A control should run several times faster than its plant reacts, but not more. Running faster costs
+computing time and brings no better pressure.
 
-##### Other functions in NeoEngM
+##### Oil as a wearing part
 
-- **Piston cooling** (`NeoLub_PtnClg`) switches oil jets that cool the pistons from below. It uses engine state, load,
-  speed and temperatures. The pressure control reads the result, because open jets need more oil.
-- **Engine mounts** (`NeoEMCtl_ValCalc`, `NeoEMDmp_DD`) can be switched between soft and stiff, so that idle
-  vibrations do not reach the body.
-- **Crankcase heater** (`NeoCrCsHtCtl_Co`) keeps the crankcase ventilation free in the cold.
-- **Oil ageing** (`NeoOilQl_ParSet`, `NeoOilLfT_Cal`, `NeoSLmpCtl_SrvIntrvExtn`): one component keeps a balance of the
-  fuel that enters and leaves the oil. The others use distance, days and load-based ageing indices to calculate the remaining
-  distance and time until service. After an oil change the sums start again.
+The second oil topic is service. Oil ages with heat, with time and with the fuel and water that get into it.
+There are two textbook ways to find the date of the next oil change:
 
-Not every project uses all of them. The software supports them, and the configuration decides.
+| Way | Idea | Weak point |
+|---|---|---|
+| Fixed interval | Change the oil after a fixed distance or time | Must fit the hardest use, so most drivers change too early |
+| Flexible interval | Estimate the ageing from the way the engine is used | Needs a model of the ageing |
+
+`NeoEngM` has this job in the package. A project chooses the way and the limits.
 
 #### 3. Worked Example
 
 All numbers are invented. The pump actuator takes a value from 0 to 100 %. Desired pressure 3.0 bar, measured
 2.6 bar. The feedforward gives 40 %. The proportional gain is 10 % per bar. The integral part has reached 2 % so
-far. The differential part is zero.
+far.
 
 | Part | Calculation | Value |
 |---|---|---|
@@ -137,8 +133,9 @@ far. The differential part is zero.
 Some seconds later the pressure is 3.0 bar. The deviation and the proportional part are zero. The integral part has
 grown to 6 %. The actuator stays at 40 + 0 + 6 = 46 %.
 
-The 6 % is now the error of the feedforward. The package can learn such a lasting correction in a map over speed and
-temperature and add it to the feedforward. The integral part then starts closer to zero in the same operating point.
+The 6 % is now the error of the feedforward. The pump may be worn, or the oil may be thinner than expected. The
+controller hides this error, but it has to find the 6 % again after each change of the operating point.
+With a feedforward of 46 % the integral part would be zero. A good feedforward is therefore worth more than a fast controller.
 
 #### 4. Elsewhere
 
@@ -146,7 +143,7 @@ Many engines have a purely mechanical pump with a relief valve. The pressure fol
 reads a pressure switch for a warning. This is cheap and robust, but the pump takes more energy at
 high speed.
 
-A switchable pump with two pressure levels is between the two. It needs a decision with hysteresis and no PID controller.
+A switchable pump with two pressure levels is between the two. It needs a decision with hysteresis and no continuous control.
 
 **Related**
 - [01 · Engine coordinator](01_engine_coordinator.md)

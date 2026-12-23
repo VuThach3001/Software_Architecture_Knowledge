@@ -32,12 +32,12 @@ abs_tolerance = 0.01
 explanation = "30 + 0.75 × (38 − 30) = 36 mg."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0004"
+id = "ecu-asw-engine-coordination-q-0050"
 status = "draft"
 part = 2
 type = "written"
-prompt = "Explain why the operating mode is switched with a common ramp factor and not with a jump."
-model_answer = "Different modes need different set points for the same torque. A jump could be felt as a torque step. With a ramp factor every consumer calculates its value for the present and the next mode and blends them. All consumers start from the same factor, so air, fuel and torque model change together."
+prompt = "Two operating modes need different set points. Explain how a common ramp factor avoids a torque step."
+model_answer = "Different modes need different set points for the same torque. A jump could be felt as a torque step. With a ramp factor every consumer calculates its value for the present and the next mode and blends them. When all consumers use the same factor, air, fuel and torque model change together."
 rubric = ["Name the different set points of two modes", "Name the torque step as the problem", "Describe blending between present and next value", "Say that all consumers share one factor"]
 
 [[item]]
@@ -57,9 +57,9 @@ prompt = "What is an engine-synchronous task?"
 back = "A task that is started by the crankshaft position and not by a clock."
 
 [[item]]
-id = "ecu-asw-engine-coordination-q-0007"
+id = "ecu-asw-engine-coordination-q-0051"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does the engine state component publish besides the state itself?"
-back = "For example a time per state, sums over related states and a stall reason."
+prompt = "What makes an engine state machine easy to use for other functions?"
+back = "Few states, clear events between them, and one owner that publishes the state."
