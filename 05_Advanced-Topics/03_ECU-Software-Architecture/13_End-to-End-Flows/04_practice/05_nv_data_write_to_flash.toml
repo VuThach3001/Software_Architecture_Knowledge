@@ -6,7 +6,7 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "A breakpoint in `NvM_WriteBlock` never stops for a learned injector value. Why?"
-options = ["The value is stored in the program flash", "The compiler has removed the function", "The value uses the legacy adapter to Fee", "The background task has the wrong core"]
+options = ["The value is stored in the program flash", "The compiler has removed the function", "The value uses the legacy adapter to Fee", "The background task has not run yet"]
 answer = 2
 explanation = "The learning component stores its blocks through the legacy adapter. The adapter calls Fee directly."
 
@@ -64,4 +64,4 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "Which task does the work for the emulated EEPROM in normal operation?"
-back = "The background task `NeoTask_C1_Q1_Bg` on core 1, with priority 0. Its order is adapter, NvM, MemIf."
+back = "A background task with the lowest priority on its core. Its order is adapter, NvM, MemIf."

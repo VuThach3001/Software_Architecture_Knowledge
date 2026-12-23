@@ -6,7 +6,7 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "Where does the learned injector factor become a variable of its function?"
-options = ["In the boot stages", "In the entry function of core 0", "In the StartupHook of the OS", "In the IniEnd task"]
+options = ["In the boot stages", "In the entry function of a core", "In the StartupHook of the OS", "In the IniEnd task"]
 answer = 3
 explanation = "The adapter fills the RAM block before the OS. The function reads it in the IniEnd task."
 
@@ -16,7 +16,7 @@ status = "draft"
 part = 2
 type = "mcq"
 prompt = "What starts the first cyclic task?"
-options = ["The end of the driver init list on core 0", "The schedule table after the init chain", "The jump table of the application", "The call of `EcuM_StartupTwo`"]
+options = ["The end of the driver init list of a core", "The schedule table after the init chain", "The jump table of the application", "The call of `EcuM_StartupTwo`"]
 answer = 1
 explanation = "The end of the init chain starts `NeoTable_Drv`. Its expiry points activate the cyclic tasks."
 

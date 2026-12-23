@@ -23,7 +23,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_EepAdaptDGS_Report.txt" }
     - { package: configuration_output, path: "_neoout/Fee_Report.txt" }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_States" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Bg.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -97,7 +97,7 @@ sequenceDiagram
   participant C as Learning function
   participant A as Legacy adapter
   participant S as neo_SyC_States
-  participant B as Background task, core 1
+  participant B as Background task
   participant F as Fee and Fls
   C->>A: new value into the RAM copy
   Note over A: hours can pass
@@ -111,12 +111,12 @@ sequenceDiagram
 ```
 *The function writes to RAM. Much later, the after-run starts the way to the flash.*
 
-| # | Where | Task, core | The data here | What starts the next step |
+| # | Where | Task | The data here | What starts the next step |
 |---|---|---|---|---|
 | 1 | Learning function | Its own task | A physical factor | A finished learning step |
 | 2 | Adapter, write to RAM | Same call | Bytes in the RAM copy of the block | The chosen moment |
 | 3 | `neo_SyC_States`, after-run | System control | – | Request "storage" to the adapter |
-| 4 | Adapter, search and order | `NeoTask_C1_Q1_Bg`, core 1 | Order in the queue: write block n | Next run of the task |
+| 4 | Adapter, search and order | Background task | Order in the queue: write block n | Next run of the task |
 | 5 | Adapter, order processing | Same | Complete block in a buffer | `Fee_Write` accepted |
 | 6 | `Mem/Fee` | Same, called by the main function of MemIf | Data and a checksum, rounded up to full pages | Fee main function |
 | 7 | `Mem/neo_FeeFs3` | Same | Physical addresses, first the data, then the header | `Fls_Write` |
@@ -147,7 +147,7 @@ between the two, the old record is still the valid one. The reader never gets ha
 |---|---|
 | Old value after a restart | RAM copy of the block before the after-run: is the new value there? |
 | RAM copy right, flash old | Moment for saving in the block description; did the after-run reach its storage step? |
-| Order waits | Does the background task get run time? It has priority 0 |
+| Order waits | Does the background task get run time? It has the lowest priority on its core |
 | Write finished, read gives another value | Order of the start: who overwrites the RAM copy? See [note 08](08_power_on_to_first_task.md) |
 | Block is missing in `Fee_Report.txt` | Description of the component or ECUC values |
 

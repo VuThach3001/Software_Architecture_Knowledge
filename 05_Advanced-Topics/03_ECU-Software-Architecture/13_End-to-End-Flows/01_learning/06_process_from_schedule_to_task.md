@@ -2,7 +2,7 @@
 id: ecu-end-to-end-flows-n-06-process-from-schedule-to-task
 title: Process from schedule to task
 kind: flow
-packages: [NeoConf, NeoOs, Rte, NeoTDev, forwarded_values, configuration_output, generated_intermediates, logs]
+packages: [NeoConf, NeoOs, Rte, forwarded_values, configuration_output, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: SWS_RTE, section: "4.2.2.6" }
@@ -10,13 +10,12 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
     - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn" }
-    - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_VD" }
     - { package: logs, path: "_neolog/NeoSchedToAutosar_Converter" }
     - { package: forwarded_values, path: "_neofwd" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Component_SWCD.arxml" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -51,7 +50,7 @@ flowchart LR
 *The process is only a name until the task body calls it. The schedule table decides when the task runs.*
 
 This flow follows a **line of text**, not a measured value. An integrator writes one line into the schedule file. At the end a function
-runs every 10 ms on core 2. In between, each tool reads the name and writes it in its own format.
+runs periodically on one core. In between, each tool reads the name and writes it in its own format.
 
 The RTE specification calls the key step *mapping of runnable entities to tasks* (SWS RTE 4.2.2.6). The parts are
 explained in [processes and rasters](../../09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md),
@@ -60,8 +59,9 @@ explained in [processes and rasters](../../09_OS-and-Scheduling/01_learning/07_p
 
 #### 2. In the Reference Package
 
-The example is step 5 of [note 01](01_sensor_to_actuator.md): the function that makes the valid coolant temperature,
-`NeoCEngDsT_VD_Proc_10ms`.
+The example is **invented**: the component `DemoTemp` checks a temperature, as step 5 of [note 01](01_sensor_to_actuator.md)
+does it. Its function `DemoTemp_Proc_10ms` runs in a 10 ms task on core B. The task has a name of the usual form
+`NeoTask_<Core>_<Partition>_<Period>`. The files and the hand-overs are those of the package.
 
 ```mermaid
 sequenceDiagram
@@ -85,13 +85,13 @@ sequenceDiagram
 
 | # | File or stage | Written by | What the process looks like here | What starts the next step |
 |---|---|---|---|---|
-| 1 | Component `NeoTDev/NeoCEngDsT_VD` | Developer | A C function without arguments, plus its name in the component description | Integration |
+| 1 | Component `DemoTemp` | Developer | A C function without arguments, plus its name in the component description | Integration |
 | 2 | `neo_osarschedextn_schedcfg.neosched` | Integrator | One line in the list of one task | Build |
 | 3 | ECUC values in `_neofwd` | Schedule converter | Entry of the call list, with its position in the name | Extension reads it |
 | 4 | `…_Component_SWCD.arxml` | `neo_OsArSchedExtn` | A runnable, and an event that starts it | RTE generator reads it |
 | 5 | `…_OsOverallConf.xml` | `neo_OsArSchedExtn` | One entry of the complete schedule, in order | RTE configuration, data and A2L steps |
 | 6 | `…_NeoSched_Reduced.txt` | `neo_OsArSchedExtn` | One line of a report | A person reads it |
-| 7 | `NeoTask_C2_Q1_10ms.c` | RTE generator | One call between two trace hooks | Compiler |
+| 7 | `<task name>.c` in the folder `rtegen` | RTE generator | One call between two trace hooks | Compiler |
 | 8 | Image | Linker | A call instruction | OS activates the task |
 
 ##### Hand-over 1: the line gets a position
@@ -143,14 +143,14 @@ Second, edit only steps 1 and 2. The next build overwrites everything else.
 
 #### 3. Worked Example
 
-You want to move the example from the 10 ms task to the 20 ms task of core 0. This is a thought experiment. The numbers of the times are
-**invented**.
+You want to move the example from the 10 ms task of core B to a 20 ms task of core A. This is a thought experiment. All
+numbers are **invented**.
 
 **What changes in each file**
 
 | Stage | Before | After |
 |---|---|---|
-| Schedule file | Line in the list of `NeoTask_C2_Q1_10ms` | Line in the list of `NeoTask_C0_Q1_20ms` |
+| Schedule file | Line in the list of the 10 ms task | Line in the list of the 20 ms task |
 | ECUC values | Position 40 of the old list | A new position in the other list |
 | Component description | Event names the 10 ms task | Event names the 20 ms task |
 | Task bodies | Call in the 10 ms body | Call in the 20 ms body |
@@ -162,7 +162,7 @@ The name now says something wrong. The scheduler does not care, but the next rea
 
 $$\frac{20\ \text{µs}}{10{,}000\ \text{µs}} = 0.2\,\% \qquad \frac{20\ \text{µs}}{20{,}000\ \text{µs}} = 0.1\,\%$$
 
-Core 2 wins 0.2 %, and core 0 pays 0.1 %.
+Core B wins 0.2 %, and core A pays 0.1 %.
 
 **What else changes**
 

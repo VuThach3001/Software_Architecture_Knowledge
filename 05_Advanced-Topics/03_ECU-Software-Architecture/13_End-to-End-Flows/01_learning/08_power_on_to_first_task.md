@@ -16,8 +16,7 @@ sources:
     - { package: Mem, path: "Mem/neo_EepAdaptDGS/neo_EepAdaptDGS_InitProc.c" }
     - { package: NeoInjHyd, path: "NeoInjHyd" }
     - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_DD" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Ini.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_IniEnd.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: draft
 ---
 
@@ -29,7 +28,7 @@ status: draft
 - Which code runs before the OS, and which after it?
 - Where does a stored value become a variable that a function can use?
 - Why are there two large init tasks and not one?
-- A variable is wrong in the very first 10 ms round. Which four places could have written it?
+- A variable is wrong in the very first cyclic round. Which four places could have written it?
 
 ### Notes Section
 
@@ -86,15 +85,18 @@ sequenceDiagram
 
 | # | Stage | Core | The stored factor | The coolant temperature | What starts the next step |
 |---|---|---|---|---|---|
-| 1 | Boot stages (`NeoBootCtrl`, bootloader) | Core 0 | In flash | A voltage at the pin | Jump to the application |
+| 1 | Boot stages (`NeoBootCtrl`, bootloader) | One core first | In flash | A voltage at the pin | Jump to the application |
 | 2 | `neo_Main_Core<n>` | Each core | In flash | – | RAM is ready |
-| 3 | `EcuM_Init`, list of driver inits | Mostly core 0 | The memory drivers and the adapter start. **Copied to the RAM block** | The ADC driver gets its configuration | End of the list |
+| 3 | `EcuM_Init`, list of driver inits | Each core, with its own list | The memory drivers and the adapter start. **Copied to the RAM block** | The ADC driver gets its configuration | End of the list |
 | 4 | `StartOS`, `EcuM_StartupTwo` | Each core | In the RAM block | – | Autostart (SWS OS 7.9.31) |
-| 5 | `NeoTask_C1_Q1_Ini` | Core 1 | In the RAM block | Start value for the later stages | Chain to the next init task |
-| 6 | Short init tasks | Cores 0, 2, 5 | – | – | Chain |
-| 7 | `NeoTask_C1_Q1_IniEnd` | Core 1 | The learning component reads it into **its own variable** | `NeoCEngDsT_DD`, then `NeoCEngDsT_VD` prepare a first value | Chain to the last init task |
-| 8 | Last init task | Core 0 | Ready | Ready | Start of `NeoTable_Drv` |
+| 5 | First large init task, **Ini** | One core | In the RAM block | Start value for the later stages | Chain to the next init task |
+| 6 | Short init tasks | Other cores | – | – | Chain |
+| 7 | Second large init task, **IniEnd** | One core | The learning component reads it into **its own variable** | `NeoCEngDsT_DD`, then `NeoCEngDsT_VD` prepare a first value | Chain to the last init task |
+| 8 | Last init task | One core | Ready | Ready | Start of `NeoTable_Drv` |
 | 9 | First cyclic tasks | All cores | Used | Measured again in each round | The schedule table |
+
+The core of each init task is a decision of the project. The task names in the folder `rtegen` show it, because they follow the
+rule `NeoTask_<Core>_<Partition>_<Name>`.
 
 ##### Hand-over 1: from an image to the application
 
@@ -103,7 +105,7 @@ core has its own start function, so there is no single `main()`.
 
 ##### Hand-over 2: the list before the OS
 
-`_neoout/EcuM_Cfg_Startup.c` holds one generated list of init calls per core. The lists have different lengths, because core 0 prepares most drivers. The
+`_neoout/EcuM_Cfg_Startup.c` holds one generated list of init calls per core. The lists can have different lengths, because a driver is prepared on the core that owns it. The
 order of the list is the dependency: flash driver, Fee, then NvM and the adapter. A driver can only use what stands above it.
 
 In this phase there are no tasks yet. A read of stored data may simply wait until it is finished. That makes it a good place to
@@ -111,7 +113,7 @@ fill the RAM blocks. After a restart without power loss, the adapter can keep RA
 
 ##### Hand-over 3: two init tasks
 
-`NeoTask_C1_Q1_Ini` and `NeoTask_C1_Q1_IniEnd` both run a long list of init processes. They do the same kind of work, but in two rounds:
+The tasks Ini and IniEnd both run a long list of init processes. They do the same kind of work, but in two rounds:
 
 - **Ini**: a component sets its own start values. As a rule, it does not trust values of others yet.
 - **IniEnd**: a component can read what others have prepared.
@@ -144,7 +146,7 @@ All times are **invented**. The flash holds the factor 0.945 as `7B 3C`. The coo
 | Time | Stage | Factor in the function | Coolant temperature in the global message |
 |---|---|---|---|
 | 0 ms | Power on | undefined | undefined |
-| 20 ms | Entry of core 0, RAM prepared | 0 | 0 |
+| 20 ms | Entry of the first core, RAM prepared | 0 | 0 |
 | 50 ms | Adapter ready before the OS | 0, but the RAM block has 0x3C7B | 0 |
 | 60 ms | `StartOS` | 0 | 0 |
 | 65 ms | Ini task | 0 | 20 °C, a start value |

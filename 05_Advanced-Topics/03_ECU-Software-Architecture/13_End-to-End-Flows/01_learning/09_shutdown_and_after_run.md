@@ -67,7 +67,7 @@ sequenceDiagram
   participant S as neo_SyC_States
   participant A as Legacy adapter
   participant E as EcuM
-  participant O as OS shell, core 0
+  participant O as OS shell
   participant P as Main relay
   K->>S: logical state "off"
   S->>S: DRIVE to POSTDRIVE
@@ -93,8 +93,8 @@ sequenceDiagram
 | 5 | WAIT | Same as 3 | "Nobody needs me" | In flash | No request |
 | 6 | PREPARE_SHUTDOWN | Same as 3 | `Rte_Stop` | In flash | Preparation finished |
 | 7 | SHUTDOWN | `EcuM_OnGoOffOne`, new task list | One shutdown task per core | In flash | Cores have ended their normal work |
-| 8 | `EcuM_OnGoOffTwo` | Core 0 | A generated list of calls | Other blocks follow: fault memory, NvM | End of the list |
-| 9 | `EcuM_AL_SwitchOff`, `neo_SyC_PowerOff` | Core 0 | Relay opens | – | The supply falls |
+| 8 | `EcuM_OnGoOffTwo` | One core, for the whole ECU | A generated list of calls | Other blocks follow: fault memory, NvM | End of the list |
+| 9 | `EcuM_AL_SwitchOff`, `neo_SyC_PowerOff` | Same as 8 | Relay opens | – | The supply falls |
 
 ##### Hand-over 1: from a voltage to a decision
 
