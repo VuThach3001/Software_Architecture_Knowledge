@@ -5,7 +5,7 @@ kind: concept
 packages: [NeoComPtc, NeoCalSup, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_XCP, section: "1, 4.1, 5, 7, 7.1, 7.2, 7.3, 8.4, 8.5.1, 10.2.4, 10.2.5, 10.2.6, 10.2.7, 10.2.8" }
+    - { release: R19-11, document: SWS_XCP, section: "1, 4.1, 5, 7, 7.1, 7.2, 7.3, 8.4, 8.5.1, 10.2.2, 10.2.4, 10.2.5, 10.2.6, 10.2.7, 10.2.8" }
   code:
     - { package: configuration_output, path: "_neoout/Xcp_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Xcp_Cfg.c" }
@@ -92,28 +92,34 @@ and key" feature for this.
 
 #### 2. In the Reference Package
 
-| Question | R19-11 says | This package does |
-|---|---|---|
-| Which protocol version? | ASAM XCP 1.1, and 1.2 for CAN | reports 1.3 |
-| How many DAQ lists per event? | configurable maximum per event channel | one, for each announced event |
+The configuration of the module answers four questions. The parameters come from the standard, and each
+project chooses its own values:
 
-Five details are worth knowing:
+| Question | Where the standard puts it |
+|---|---|
+| Which moments can trigger a sample? | Event channels |
+| How many DAQ lists may one event have? | A maximum per event channel |
+| Are lists fixed, or allocated by the tool? | The DAQ configuration type |
+| How fine is a time stamp? | Unit, ticks and size of the time stamp |
+
+The generated part `Xcp_A2L.a2l` tells the tool these answers. So the tool knows the limits before it sends
+the first command.
+
+Four details of the code are worth knowing:
 
 1. **The time events sit in the end hook of a task.** Code generated for the OS extension calls the
    event function after the task body, when the RTE has written its implicit copies back. So a 10 ms
    sample shows the results of the finished cycle.
 2. **Event channels are generated.** There is one channel for engine segments and one for each measurement
    raster. The generated A2L part tells the tool which rasters it can use.
-3. **One list per event is a hard rule.** `Xcp_EventChannel` stops at the first running list that
-   belongs to the event. A second list would stay silent. The A2L part announces the same limit, so
-   a tool puts all signals of a raster into one list.
-4. **A sample is complete or missing.** `Xcp_DaqEvent` copies all ODTs into the ring queue of the list and moves
+3. **A sample is complete or missing.** `Xcp_DaqEvent` copies all ODTs into the ring queue of the list and moves
    the write position only at the end. If one ODT does not fit, the whole sample is dropped and the
    master can be told with an event packet.
-5. **Responses go first.** After a confirmation the module looks for a response, then an event
+4. **Responses go first.** After a confirmation the module looks for a response, then an event
    packet, a service request, DAQ data, and at last the rest of a block upload.
 
-The time stamp has a resolution of 100 µs and stands only in the first ODT.
+A good set-up uses few lists. Put all signals of one raster into one list, because they belong to the same
+moment. A second list on the same event needs its own ODTs, and the project must allow it.
 
 #### 3. Worked Example
 

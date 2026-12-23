@@ -22,13 +22,13 @@ abs_tolerance = 0
 explanation = "One sample every 5 × 10 = 50 ms gives 20 samples per second. Each sample needs 4 frames, so 20 × 4 = 80."
 
 [[item]]
-id = "ar-measurement-and-calibration-q-0003"
+id = "ar-measurement-and-calibration-q-0023"
 status = "draft"
 part = 2
 type = "written"
-prompt = "An engineer starts two DAQ lists on the 10 ms event of the reference package. What happens, how could the tool know it before, and what is the better setup?"
-model_answer = "The event function samples the first running list of the event and stops, so the second list sends nothing. The generated A2L part announces a maximum of one DAQ list per event. The standard makes this maximum configurable. The better setup is one list for the event that contains all signals, with more ODTs."
-rubric = ["Only the first running list is sampled", "The second list stays silent", "The limit of one is in the A2L part", "Put all signals into one list"]
+prompt = "An engineer wants to measure 30 signals on the 10 ms event. Should they use one DAQ list or several, and how does the tool know what the ECU allows?"
+model_answer = "One list is the better set-up. All signals of the raster then belong to the same event, and the list can have as many ODTs as it needs. The number of lists per event channel has a maximum that the project configures. The generated A2L part announces this limit, so the tool knows it before it sends a command."
+rubric = ["One list for the raster", "More signals need more ODTs", "The maximum of lists per event is configured", "The A2L part tells the tool"]
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0004"
