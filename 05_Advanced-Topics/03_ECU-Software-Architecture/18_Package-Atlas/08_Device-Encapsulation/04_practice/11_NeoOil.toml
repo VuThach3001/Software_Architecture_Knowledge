@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-11-neooil"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0061"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The wanted oil pressure is wrong at high temperature, but the controller follows it well. Which folder do you open?"
+options = ["`NeoOilPCtl_PidCtrl`", "`NeoOilPCtl_DesOilP`", "`NeoOilPCtl_DeChk`", "`NeoOilP_VD`"]
+answer = 1
+explanation = "`NeoOilPCtl_DesOilP` forms the set point. The controller only follows it."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0062"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The pin of the combined oil sensor moves to another port. What do you change?"
+options = ["The curve in `NeoOilLvl_VD`", "The schedule of the slow task", "The configuration in `NeoConf/NeoOil`", "The class files of `NeoDASrvLib`"]
+answer = 2
+explanation = "`NeoConf/NeoOil` holds the port pin and the timer input of this sensor."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0063"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe the path from the wanted oil pressure to the pump in `NeoOil`."
+model_answer = "`NeoOilPCtl_DesOilP` forms the set point. `NeoOilPCtl_DeChk` compares it with the measured pressure from `NeoOilP_VD`. `NeoOilPCtl_PreCtrl` gives a feedforward value, and the controller in `NeoOilPCtl_PidCtrl` adds its correction. `NeoOilPCtl_CoorrPrioEnerVal` compares this command with other requests, chooses by priority and gives the result to the actuator."
+rubric = ["Set point in `NeoOilPCtl_DesOilP`", "Deviation from the measured pressure", "Controller and feedforward", "Selection by priority before the actuator"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0064"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two jobs does `NeoOil` have?"
+back = "The sensors for oil pressure and oil level, and the control of the oil pressure."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0065"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where are oil temperature and oil service interval?"
+back = "The oil temperature is in `NeoTDev`. The quality of the oil and the service intervals belong to `NeoEngM`."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0066"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is unusual about the hardware library in `NeoOil`?"
+back = "It contains a small program for the timer module, which measures the signal of the combined sensor without the CPU."

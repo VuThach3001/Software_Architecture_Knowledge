@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-04-neodelib"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0019"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A project gets one more standard temperature sensor. Where does the work begin?"
+options = ["With a copy of `NeoDELib_StdSensDd`", "With a new entry in `NeoConf/NeoDELib`", "With a new C file in `_neoout`", "With a change in `NeoDELib_StdSensVdLib`"]
+answer = 1
+explanation = "A device is an entry with a name and features. The generator writes the code."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The filter behaves wrongly in every standard sensor, not just in one. Which folder do you open?"
+options = ["`NeoDELib_StdSensVdLib`", "`NeoConf/NeoDELib`", "`NeoDELib_StdActr`", "`NeoDELib_GlbScripts`"]
+answer = 0
+explanation = "All sensors call the same fixed code. For the last stage this code is in the folder with `Lib` at the end."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why many stages of `NeoDELib` have two folders."
+model_answer = "One folder holds the template. From it the generator writes a small part for each device, with the names and features of the device. The other folder, with `Lib` at the end, holds the fixed C code with the method. All devices share it. So a new device needs no new method, and a correction of the method reaches all devices."
+rubric = ["Template folder: one generated part for each device", "`Lib` folder: fixed code shared by all devices", "A correction in the fixed code reaches all devices"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which three kinds of device can `NeoDELib` build?"
+back = "Standard sensors, standard actuators, and electrically positioned actuators with a position controller."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`NeoDASwCpt_*` and `__NeoDASwComps_*`"
+back = "`NeoDASwCpt_*`: small AUTOSAR components with one job each. `__NeoDASwComps_*`: compositions that connect them to a complete device."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which stages does a standard sensor have?"
+back = "Two driver stages: read the raw value and convert it. Two stages of the virtual device: provide the value with its quality, and monitor whether it is plausible."

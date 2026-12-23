@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-06-neoeldev"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0031"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A function drives a valve with a duty cycle. Its effect changes with the battery voltage. What does it need from `NeoElDev`?"
+options = ["The raw analogue value", "The standby counter", "The correction factor", "The wish for more idle speed"]
+answer = 2
+explanation = "The factor from `NeoBattU_VD` compensates the change, so each function does not need its own formula."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0032"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The generator should work harder when the voltage is low. Which package decides this?"
+options = ["`NeoElDev`", "`NeoElSS`", "`NeoBattU_DD`", "`NeoDELib`"]
+answer = 1
+explanation = "`NeoElDev` measures. `NeoElSS` holds the supply system and decides about generator and energy."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0033"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why `NeoBattU_DD` has one part in a very fast task and one part in a slower task."
+model_answer = "Switching consumers disturb the voltage for a short time. The fast part only collects samples, so it costs little time. The slower part looks at the collected samples, chooses a good one and converts it. In this way short spikes are ignored, and the expensive work runs less often."
+rubric = ["The fast part only collects samples", "The slow part chooses and converts", "Short disturbances are ignored and computing time is saved"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0034"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`NeoElDev` or `NeoElSS`?"
+back = "`NeoElDev` measures the supply. `NeoElSS` decides about generator and energy."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0035"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is the standby supply?"
+back = "The supply that keeps a small memory alive while the ECU sleeps. `NeoElDev` observes whether it was lost."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0036"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The battery voltage is wrong because of the wrong channel. Where is this corrected?"
+back = "In the configuration of the IO services. Only the curve belongs to `NeoBattU_DD`."
