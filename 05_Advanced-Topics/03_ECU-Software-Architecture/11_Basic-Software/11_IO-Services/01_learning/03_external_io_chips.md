@@ -10,10 +10,8 @@ sources:
     - { package: NeoIoExtDev, path: "NeoIoExtDev" }
     - { package: NeoIoExtDev, path: "NeoIoExtDev/neo_IoExtLib" }
     - { package: NeoIoExtDev, path: "NeoIoExtDev/neo_IoExtNull" }
-    - { package: Mcal, path: "Mcal/neo_Msc/neo_Msc_SetSigVal.c" }
-    - { package: configuration_output, path: "_neoout/neo_Msc_Report.txt" }
+    - { package: Mcal, path: "Mcal/neo_Msc" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-    - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
 status: draft
 ---
 
@@ -60,53 +58,53 @@ The link itself is explained in
 
 ##### What is in the folder
 
-`NeoIoExtDev` has 18 module folders. They are of four kinds:
+`NeoIoExtDev` has four kinds of module folders:
 
-| Kind | Folders | Purpose |
-|---|---|---|
-| Chip drivers | 5 | One chip each |
-| Sequencer modules | 10 | Parts for a driver chip that runs its own small programs |
-| Generic output module | 1 | Extra functions for simple outputs |
-| Helpers | 2 | Shared library, empty driver |
+| Kind | Purpose |
+|---|---|
+| Chip drivers | One chip each |
+| Sequencer modules | Parts for a driver chip that runs its own small programs |
+| Generic output module | Extra functions for simple outputs |
+| Helpers | Shared library, empty driver |
 
 A folder is not a used chip. The package supports many variants. The generated configuration and the task
 schedule show what one build really contains.
 
-The five chips, without their names:
+External chips differ by their role. An **invented** ECU for a small electric drive could have these three:
 
-| Chip | Link | Role |
-|---|---|---|
-| A | Microsecond channel | Digital and PWM outputs, half bridge |
-| B | Microsecond channel | Digital and PWM outputs |
-| C | Microsecond channel | Digital and PWM outputs, supply voltages, clock |
-| D | SPI | Half bridges |
-| E | SPI | Sensor |
+| Chip (invented) | Role |
+|---|---|
+| Power-stage chip | Digital and PWM outputs with fault detection |
+| Half-bridge chip | A motor that turns in both directions |
+| Supply chip | Supply voltages for the microcontroller and the sensors |
+
+The rest of this note follows the driver of a power-stage chip.
 
 ##### Sequencer modules
 
 Some loads, such as fast valves, need a current curve with steps in the microsecond range. A task on the
 microcontroller is too slow for that. The sequencer chip has a program memory. The build
 translates templates to **microcode**, stores it as data in the ECU software, and the driver loads it into the chip.
-The microcontroller then only gives the start signal and the limits. The generated report lists which
-module owns which part of the program memory.
+The microcontroller then only gives the start signal and the limits. Several modules can share the program
+memory, so the build must also check who owns which part.
 
 ##### Switching: fast and direct
 
-The set function of a chip driver runs in the task of the caller. In the driver of chip A it does this:
+The set function of a chip driver runs in the task of the caller. In the driver of a power-stage chip it does this:
 
 1. Check the id and the state of the device. Before the chip is initialised, the call returns `E_NOT_OK`.
 2. Is a test pulse running on this stage? Then only store the wanted state and return `E_OK`. The end of the
    pulse will apply it.
 3. Otherwise lock this output for a moment. A second caller at the same time gets `E_NOT_OK`.
 4. Look at the configuration of the stage: is it switched by a pin or by the serial channel?
-5. Set the pin, or change one bit in the data register of the channel with `neo_Msc_SetSigVal`.
+5. Set the pin, or change one bit in the data register of the serial channel.
 
 After step 5 the software is finished. The hardware repeats the data frame all the time, so the new bit
 goes out with the next frame.
 
 ##### Diagnosis: a 10 ms rhythm
 
-The process of chip A runs in `NeoTask_C2_Q1_10ms` on core 2. One run looks like this:
+The process of the chip driver runs in a 10 ms task. One run looks like this:
 
 ```mermaid
 flowchart TB
@@ -135,7 +133,7 @@ A test pulse needs exact timing, far below 10 ms. The driver borrows a hardware 
 
 ##### When the chip does not answer
 
-One lost answer is not a broken link. The driver of chip A therefore uses an error counter. It goes up fast and down
+One lost answer is not a broken link. The driver therefore uses an error counter. It goes up fast and down
 slowly. The numbers here are invented:
 
 | Result of a run | Counter |
@@ -148,12 +146,12 @@ the start of its next run. The diagnosis then knows that the electrical results 
 
 ##### Start-up
 
-For chip A, the generated startup code of `EcuM` shows this order: serial channel, shared library, chip driver,
+The generated startup code of `EcuM` shows this order: serial channel, shared library, chip driver,
 signal service, diagnosis service. Each layer finds the one below it ready.
 
 #### 3. Worked Example
 
-The output `DemoOut1` (an invented name) hangs on chip A. At 13 ms its wire breaks while the stage is off.
+The output `DemoOut1` (an invented name) hangs on the power-stage chip. At 13 ms its wire breaks while the stage is off.
 When does the software know? The chip process runs at 0, 10, 20, 30 ms and so on. We ignore run times.
 
 | Time | Event |

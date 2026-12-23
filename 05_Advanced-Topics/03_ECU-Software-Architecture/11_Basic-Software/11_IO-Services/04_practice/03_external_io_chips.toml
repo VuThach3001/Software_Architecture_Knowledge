@@ -5,7 +5,7 @@ id = "ecu-bsw-io-services-q-0015"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "A set call arrives while a test pulse runs on the same output of chip A. What does the driver do?"
+prompt = "A set call arrives while a test pulse runs on the same output of a power-stage chip. What does the driver do?"
 options = ["It stops the pulse and sets the new state.", "It rejects the call with E_NOT_OK.", "It stores the state and applies it after the pulse.", "It waits in the call until the pulse has ended."]
 answer = 2
 explanation = "The driver only stores the wanted state and returns E_OK. The end of the pulse applies the stored state."
@@ -53,7 +53,7 @@ id = "ecu-bsw-io-services-q-0020"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How does a changed bit reach an output that is switched over the microsecond channel?"
+prompt = "How does a changed bit reach an output that is switched over a serial channel?"
 back = "The driver changes one bit in the data register. The hardware repeats the data frame all the time, so the next frame carries the new bit."
 
 [[item]]

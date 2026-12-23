@@ -60,12 +60,12 @@ See [Fault management](../../09_Fault-Management/README.md) for what happens aft
 
 ##### Two generations in one package
 
-`NeoDEDia` has 11 module folders with library functions. Two generations of the power-stage diagnosis live side by side:
+`NeoDEDia` holds library functions. Two generations of the power-stage diagnosis live side by side:
 
 | | Older handlers | Newer diagnosis object |
 |---|---|---|
 | Form | One handler per output type | One object for digital, PWM and others |
-| Used by | A few hand-written device drivers | 12 generated device files |
+| Used by | Hand-written device drivers | Generated device files |
 
 The generated files come from a list of devices. Each entry names the device and its features, for example
 "digital output". The generator writes the same template for each device and fills the switches with constants. That is

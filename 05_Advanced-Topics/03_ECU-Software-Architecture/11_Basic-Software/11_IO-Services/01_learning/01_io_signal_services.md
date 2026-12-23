@@ -15,7 +15,6 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoIoSrv/neo_IoSigDio/neo_IoSigDio_EcucValues.arxml" }
     - { package: configuration_output, path: "_neoout/neo_IoSigDio_Cfg.c" }
     - { package: configuration_output, path: "_neoout/neo_IoSigDio_PBcfg.c" }
-    - { package: configuration_output, path: "_neoout/neo_IoSigPwm_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
 status: draft
 ---
@@ -65,20 +64,21 @@ This note opens the digital service of the reference package.
 
 ##### One service per kind of signal
 
-`NeoIoSrv` has 19 modules: 13 signal services or helpers (`neo_IoSig…`) and 6 diagnosis modules (`neo_IoDiag…`).
-These five signal services choose their driver through a **device table**:
+`NeoIoSrv` has one module per kind of signal (`neo_IoSig…`) and a few modules for the diagnosis of outputs
+(`neo_IoDiag…`). Five signal services choose their driver through a **device table**: digital, PWM, analog, input capture
+and half bridge. The services for supply voltages and for the clock use similar tables.
 
-| Service | Signals | Drivers in the device table |
+The next table shows a possible assignment. It belongs to an **invented** ECU for a small electric drive:
+
+| Service | Signals (invented) | Drivers in the device table |
 |---|---|---|
-| Digital | 29 | Pin driver, three external chips, empty driver |
-| PWM | 16 | Three external chips, empty driver |
-| Analog | 43 | Three entries, one of them empty |
-| Input capture | 1 | Capture driver, empty driver |
-| Half bridge | 7 | Two external chips, empty driver |
+| Digital | 10 | Pin driver, power-stage chip, empty driver |
+| PWM | 3 | Pin driver, power-stage chip |
+| Analog | 15 | Microcontroller ADC, empty driver |
+| Input capture | 2 | Capture driver |
+| Half bridge | 1 | Half-bridge chip |
 
-The numbers come from the generated configuration. The services for supply voltages and for the clock use similar tables.
-The PWM service has no table entry for a microcontroller pin, so a PWM request always goes to a chip driver
-or to the empty driver.
+A driver can appear in several tables. The power-stage chip switches both digital and PWM outputs.
 
 ##### Defined once
 
@@ -108,12 +108,12 @@ flowchart TB
 ```
 *One container feeds every module on the way to the hardware.*
 
-A text search for one real output shows the effect. Its name is in **one** configuration file and in 15
+To see the effect, search the workspace for the name of one output. You find it in **one** configuration file and in many
 files of `_neoout`: C, header, ARXML and report files of the signal service, the diagnosis service, the chip driver and
-the serial channel, plus two generated device files that use the signal.
+the serial channel.
 
-The file of the digital service does not hold all 29 signals. It has 24 containers. One of them is
-excluded by a variant condition, and six more signals are added from the configuration of two other modules.
+Do not expect that the file of a service holds every signal of this kind. A variant condition can exclude a container, and other
+modules can add signals from their own configuration. The complete list is in the generated table.
 
 ##### Two tables at run time
 
