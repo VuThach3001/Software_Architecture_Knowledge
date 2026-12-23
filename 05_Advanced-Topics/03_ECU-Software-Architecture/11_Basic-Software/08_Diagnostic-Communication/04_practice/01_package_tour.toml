@@ -8,37 +8,37 @@ type = "mcq"
 prompt = "In the reference package, which package holds most of the C functions that read single data elements?"
 options = ["NeoComDia", "NeoDiaApl", "NeoComEOL", "NeoComPtc"]
 answer = 1
-explanation = "125 of the 162 rows in the data table point to C functions in NeoDiaApl. NeoComDia holds the generic protocol code."
+explanation = "NeoDiaApl holds the hand-written read functions of the product. NeoComDia holds the generic protocol code."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0002"
+id = "ecu-bsw-diagnostic-communication-q-0054"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The data table has 162 rows, and 64 of them point to functions in the gateway file. What share is this?"
-answer = 40
+prompt = "Invented project: the data table has 25 rows, and 20 of them point to functions in NeoDiaApl. What share is this?"
+answer = 80
 answer_unit = "%"
-abs_tolerance = 1
-explanation = "64 / 162 = 0.395, so about 40 %."
+abs_tolerance = 0
+explanation = "20 / 25 = 0.8, so 80 %."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0003"
+id = "ecu-bsw-diagnostic-communication-q-0055"
 status = "draft"
 part = 2
 type = "written"
-prompt = "Explain why NeoComDia contains much more code than the build runs."
-model_answer = "Besides the Dcm core and the UDS services, the package holds an OBD implementation whose switches are off, because the OBD code of another package is used. It also holds generators, documentation tools and older layers. These help to build the software but do not run in the ECU."
-rubric = ["The OBD folders in Dcm are switched off", "Generators and documentation tools are part of the package", "Files on disk are not the same as active code"]
+prompt = "Explain why NeoComDia contains more code than one project runs."
+model_answer = "Besides the Dcm core and the UDS services, the package holds an OBD implementation. It is an alternative to the OBD code in NeoDiaBas, and the service table decides which one is called. The package also holds generators, documentation tools and older layers. These help to build the software but do not run in the ECU."
+rubric = ["The OBD folders in Dcm are an alternative solution", "Generators and documentation tools are part of the package", "Files on disk are not the same as active code"]
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0004"
+id = "ecu-bsw-diagnostic-communication-q-0056"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "All 77 callout files with a matching template differ from it. What does this tell you when you analyse an unexpected response?"
-options = ["The generator has failed and must run again", "The callouts are never called by the core", "The callouts may hold product logic, so read them", "The templates are the code that really runs"]
+prompt = "A callout file is much longer than its template. What does this tell you when you analyse an unexpected response?"
+options = ["The generator has failed and must run again", "The callout is never called by the core", "The file may hold product logic, so read it", "The template is the code that really runs"]
 answer = 2
-explanation = "A filled callout can change the standard behaviour. The file with the callout for the start of a protocol even holds an additional state machine."
+explanation = "A filled callout can change the standard behaviour. It can even hold a state machine of the project."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0005"

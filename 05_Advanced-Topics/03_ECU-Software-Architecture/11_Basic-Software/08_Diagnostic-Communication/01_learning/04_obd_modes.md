@@ -2,10 +2,10 @@
 id: ecu-bsw-diagnostic-communication-n-04-obd-modes
 title: OBD modes
 kind: concept
-packages: [NeoDiaBas, NeoDiaSrv, NeoComPtc, NeoComDia, configuration_output, generated_intermediates]
+packages: [NeoDiaBas, NeoDiaSrv, NeoComPtc, NeoComDia, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.4.4.6.3, 7.5.2.6.2, 7.5.3.2, 7.5.3.3" }
+    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.4.4.6.3, 7.5.2.6.2, 7.5.3.2, 7.5.3.3, 7.5.3.4" }
   code:
     - { package: NeoComPtc, path: "NeoComPtc/neo_DiagAdapt/neo_DiagAdapt_Internal.c" }
     - { package: configuration_output, path: "_neoout/neo_DiagAdapt_Auto_NeoConf.c" }
@@ -15,7 +15,6 @@ sources:
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoI15031_srv1/neoi15031_srv1_did.c" }
     - { package: NeoDiaSrv, path: "NeoDiaSrv/NeoI15031Extd_srv1/neoi15031extd_srv1_lib.c" }
     - { package: configuration_output, path: "_neoout/neoi15031_report.txt" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
 status: draft
 ---
 
@@ -60,7 +59,7 @@ on. The answer is a mask of 32 bits for the next 32 PIDs.
 
 #### 2. In the Reference Package
 
-Dcm contains its own OBD folders, but all their switches are off. The service tables point to generated handlers that
+`NeoComDia` contains OBD folders of its own, as an alternative. Here the service tables point to generated handlers that
 lead to the adapter `neo_DiagAdapt` and from there to `NeoDiaBas`. The
 [general topic](../../../../../02_Software/19_AUTOSAR/10_Diagnostic-Stack/README.md) explains this detour. This note
 continues at the adapter.
@@ -68,54 +67,50 @@ continues at the adapter.
 ##### What the adapter does
 
 The OBD functions are older than the Dcm interface. They work with their own message structure. The adapter has a
-table with nine rows, one for each service, and does three steps:
+table with one row for each service and does three steps:
 
 1. Copy pointers and lengths from the Dcm message context into the older structure.
 2. Call the function from the table.
 3. Translate the result back: positive, negative with its code, no response, or "call me again".
 
 The older function expects request and response at the same address, but in Dcm the response area starts two bytes
-later. The adapter therefore copies a short request, up to 150 bytes, into the response area before the call. Every normal
-OBD request is short. After a longer request it copies the response instead. Both copies run from the end to the start,
-because the areas overlap. The [transport topic](../../05_Transport-and-Measurement-Protocols/README.md) shows this in detail.
+later. The adapter therefore copies a short request into the response area before the call. The copy runs from the end
+to the start, because the areas overlap. The [transport topic](../../05_Transport-and-Measurement-Protocols/README.md) shows this in detail.
 
 ##### Service 01 step by step
 
-One request may contain 1 to 6 PIDs. The function first looks at the kind of PIDs:
+One request may contain up to six PIDs. The function first looks at the kind of PIDs. R19-11 describes the cases for a
+standard Dcm (7.5.3.3):
 
-| Request contains | Result |
+| Request contains | Result in the standard |
 |---|---|
 | Only availability PIDs | One mask of 4 bytes for each PID |
-| Only data PIDs | The values |
-| Both kinds | Negative result with NRC `12` |
-| Some unsupported PIDs | They are left out |
-| Only unsupported PIDs | Negative result with NRC `12` |
+| Only data PIDs | The current values |
+| Both kinds | The request is ignored |
 
-For the mixed request, the texts differ. R19-11 says that Dcm ignores such a request. This code returns a
-negative result. What the tester sees depends on the addressing. OBD testers normally send *functional* requests, to
-all ECUs at once. For these, DSD suppresses NRC `12`, as the standard demands, so the tester gets no answer. Only
-after a *physical* request, to one ECU, does the tester receive `7F 01 12`.
+OBD testers normally send *functional* requests, to all ECUs at once. For these, DSD suppresses some negative
+responses, for example NRC `12` and `31` (7.4.4.6.3). So a wrong request often gets no answer at all. When you test a
+handler, also send a *physical* request, to one ECU. Then a negative response becomes visible.
 
 ##### The mask is ready before the request
 
-The mask depends on calibration. A PID counts as supported only if it has a signal and is set to visible for this
-service. Checking all lists during a
-request would take time. The package therefore keeps an array with one 32-bit word for each group of PIDs.
+The mask says which PIDs the ECU supports. Checking all lists during a request would take time. The package
+therefore keeps an array with one 32-bit word for each group of PIDs. An init function builds the array from the
+configuration at startup. The request only copies the finished word.
 
-- An init function on core 1 builds the array at startup.
-- A 100 ms process on core 0 checks a refresh trigger in the calibration. It builds the array again only when the
-  trigger changes from 0 to 1.
-- The request only copies the finished word.
+This is a common pattern: calculate rarely, answer quickly. It fits every answer that depends only on data that do not
+change while the ECU is running.
 
-##### How many PIDs
+##### Two services, one list
 
-The generator writes a text report. It counts **70 PIDs**: 24 for service `01` only and 46 for services `01` and `02`.
-Service `02` returns values that were stored with a fault. The configuration offers only some of the current values
-for it.
+Service `01` returns current values. Service `02` returns values that were stored with a fault, the *freeze frame*
+(7.5.3.4). Both use the same PID numbers. A project can therefore keep one list and mark for each PID which of the two
+services offers it. Not every current value makes sense in a freeze frame. The generator writes a text report with the
+result, `_neoout/neoi15031_report.txt`.
 
 ##### The same data through UDS
 
-The generated DID table has three ranges for OBD data. For the range that mirrors service `01`, three callbacks
+The generated DID table has ranges for OBD data. For the range that mirrors service `01`, three callbacks
 answer the questions of Dcm: is this number available, how long is it, and what is its value. They take the low
 byte of the DID as the PID and call the same library functions as service `01`.
 

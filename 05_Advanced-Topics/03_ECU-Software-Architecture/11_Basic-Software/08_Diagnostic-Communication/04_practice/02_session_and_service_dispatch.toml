@@ -1,36 +1,36 @@
 note = "ecu-bsw-diagnostic-communication-n-02-session-and-service-dispatch"
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0008"
+id = "ecu-bsw-diagnostic-communication-q-0057"
 status = "draft"
 part = 3
 type = "mcq"
-prompt = "P2 is loaded with 3 counts, and the first main call does not count. In which main call does the first NRC 78 leave?"
-options = ["In call 2", "In call 3", "In call 4", "In call 5"]
+prompt = "Invented project: P2 is loaded with 4 counts, and the first main call does not count. In which main call does the first NRC 78 leave?"
+options = ["In call 3", "In call 4", "In call 5", "In call 6"]
 answer = 2
-explanation = "Calls 2, 3 and 4 each take one count away. The timer is zero in call 4."
+explanation = "Calls 2, 3, 4 and 5 each take one count away. The timer is zero in call 5."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0009"
+id = "ecu-bsw-diagnostic-communication-q-0058"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A handler needs 5 calls. The main function runs every 5 ms, and call 1 comes 0 to 5 ms after the request is complete. After how many milliseconds does call 5 start at the latest?"
-answer = 25
+prompt = "Invented project: a handler needs 3 calls. The main function runs every 10 ms, and call 1 comes 0 to 10 ms after the request is complete. After how many milliseconds does call 3 start at the latest?"
+answer = 30
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "Call n starts between (n - 1) * 5 ms and n * 5 ms. For n = 5 this is 20 to 25 ms."
+explanation = "Call n starts between (n - 1) * 10 ms and n * 10 ms. For n = 3 this is 20 to 30 ms."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0010"
+id = "ecu-bsw-diagnostic-communication-q-0059"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "After the confirmation of an NRC 78, P2* is 4,850 ms with an adjustment of 10 ms. How many counts of 5 ms does the code load?"
-answer = 968
+prompt = "Invented project: P2 is 80 ms with an adjustment of 20 ms, and the main function runs every 10 ms. How many counts does the code load?"
+answer = 6
 answer_unit = "counts"
 abs_tolerance = 0
-explanation = "(4,850 - 10) / 5 = 968."
+explanation = "(80 - 20) / 10 = 6."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0011"
@@ -68,9 +68,9 @@ prompt = "Two protocol rows have priorities 1 and 10. Which one may interrupt th
 back = "The row with priority 1. A lower number means a higher priority."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0015"
+id = "ecu-bsw-diagnostic-communication-q-0060"
 status = "draft"
-part = 3
+part = 2
 type = "card"
-prompt = "With 3 counts for P2, from how many handler calls on does a request always cause NRC 78?"
-back = "From four calls on, because DSL sends the message in main call 4 before the handler runs again."
+prompt = "A second tester gets no answer while the ECU works on another request. Which Dcm parameter explains this?"
+back = "DcmDslDiagRespOnSecondDeclinedRequest. TRUE gives NRC 21, FALSE gives no answer."

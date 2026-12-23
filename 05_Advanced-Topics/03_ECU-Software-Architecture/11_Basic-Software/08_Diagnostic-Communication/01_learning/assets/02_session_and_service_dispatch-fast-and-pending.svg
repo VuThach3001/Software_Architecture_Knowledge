@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title description">
   <title id="title">A fast read and a slow read, main call by main call</title>
-  <desc id="description">Two timelines show the main calls of Dcm, one every 5 milliseconds. In the upper timeline a fast read is checked, read and answered in call 1. In the lower timeline the handler needs six calls. The P2 count goes from 3 to 0. In call 4 Dcm sends the negative response 7F 22 78, and in call 6 the positive response 62 follows. A highlight moves from call 1 to call 6.</desc>
+  <desc id="description">Two timelines show the main calls of Dcm, one every 10 milliseconds, with invented times. In the upper timeline a fast read is checked, read and answered in call 1. In the lower timeline the handler needs six calls. The P2 count goes from 4 to 0. In call 5 Dcm sends the negative response 7F 22 78, and in call 6 the positive response 62 follows. A highlight moves from call 1 to call 6.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1px }
@@ -18,19 +18,19 @@
   </style>
   <rect width="1000" height="560" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="27" font-weight="750">A fast read and a slow read, main call by main call</text>
-  <text class="body" x="34" y="74">Time after the request is complete. The main function runs every 5 ms on core 5.</text>
+  <text class="body" x="34" y="74">Time after the request is complete. Invented project: the main function runs every 10 ms, P2 is 50 ms.</text>
   <text class="phase" x="108" y="112" text-anchor="middle">Call 1</text>
-  <text class="body" x="108" y="133" text-anchor="middle">0–5 ms</text>
+  <text class="body" x="108" y="133" text-anchor="middle">0–10 ms</text>
   <text class="phase" x="265" y="112" text-anchor="middle">Call 2</text>
-  <text class="body" x="265" y="133" text-anchor="middle">5–10 ms</text>
+  <text class="body" x="265" y="133" text-anchor="middle">10–20 ms</text>
   <text class="phase" x="422" y="112" text-anchor="middle">Call 3</text>
-  <text class="body" x="422" y="133" text-anchor="middle">10–15 ms</text>
+  <text class="body" x="422" y="133" text-anchor="middle">20–30 ms</text>
   <text class="phase" x="579" y="112" text-anchor="middle">Call 4</text>
-  <text class="body" x="579" y="133" text-anchor="middle">15–20 ms</text>
+  <text class="body" x="579" y="133" text-anchor="middle">30–40 ms</text>
   <text class="phase" x="736" y="112" text-anchor="middle">Call 5</text>
-  <text class="body" x="736" y="133" text-anchor="middle">20–25 ms</text>
+  <text class="body" x="736" y="133" text-anchor="middle">40–50 ms</text>
   <text class="phase" x="893" y="112" text-anchor="middle">Call 6</text>
-  <text class="body" x="893" y="133" text-anchor="middle">25–30 ms</text>
+  <text class="body" x="893" y="133" text-anchor="middle">50–60 ms</text>
   <text class="small" x="34" y="168">FAST READ: THE VALUE IS IN RAM</text>
   <rect class="step" x="34" y="180" width="148" height="104" rx="12" style="fill:#e6d9ff"/>
   <text class="body" x="46" y="208">Check request</text>
@@ -39,22 +39,22 @@
   <text class="body" x="197" y="238">Done. Call 2 only informs the service that the response has been sent.</text>
   <text class="small" x="34" y="322">SLOW READ: THE HANDLER NEEDS SIX CALLS</text>
   <rect class="step" x="34" y="334" width="148" height="134" rx="12" style="fill:#fff"/>
-  <text class="phase" x="46" y="362">P2 count 3</text>
+  <text class="phase" x="46" y="362">P2 count 4</text>
   <text class="body" x="46" y="394">Check request</text>
   <text class="body" x="46" y="421">Handler: pending</text>
   <rect class="step" x="191" y="334" width="148" height="134" rx="12" style="fill:#fff"/>
-  <text class="phase" x="203" y="362">P2 count 2</text>
+  <text class="phase" x="203" y="362">P2 count 3</text>
   <text class="body" x="203" y="394">Handler: pending</text>
   <rect class="step" x="348" y="334" width="148" height="134" rx="12" style="fill:#fff"/>
-  <text class="phase" x="360" y="362">P2 count 1</text>
+  <text class="phase" x="360" y="362">P2 count 2</text>
   <text class="body" x="360" y="394">Handler: pending</text>
-  <rect class="step" x="505" y="334" width="148" height="134" rx="12" style="fill:#ffe4b3"/>
-  <text class="phase" x="517" y="362">P2 count 0</text>
-  <text class="mono" x="517" y="394">send 7F 22 78</text>
-  <text class="body" x="517" y="421">Handler: pending</text>
-  <rect class="step" x="662" y="334" width="148" height="134" rx="12" style="fill:#fff"/>
-  <text class="phase" x="674" y="362">P2* runs</text>
-  <text class="body" x="674" y="394">Handler: pending</text>
+  <rect class="step" x="505" y="334" width="148" height="134" rx="12" style="fill:#fff"/>
+  <text class="phase" x="517" y="362">P2 count 1</text>
+  <text class="body" x="517" y="394">Handler: pending</text>
+  <rect class="step" x="662" y="334" width="148" height="134" rx="12" style="fill:#ffe4b3"/>
+  <text class="phase" x="674" y="362">P2 count 0</text>
+  <text class="mono" x="674" y="394">send 7F 22 78</text>
+  <text class="body" x="674" y="421">Handler: pending</text>
   <rect class="step" x="819" y="334" width="148" height="134" rx="12" style="fill:#d9f2d9"/>
   <text class="phase" x="831" y="362">P2* runs</text>
   <text class="body" x="831" y="394">Handler: done</text>
@@ -66,6 +66,6 @@
   <rect class="active c4" x="505" y="334" width="148" height="134" rx="12"/>
   <rect class="active c5" x="662" y="334" width="148" height="134" rx="12"/>
   <rect class="active c6" x="819" y="334" width="148" height="134" rx="12"/>
-  <text class="body" x="500" y="504" text-anchor="middle">In call 4 the timer is checked before the handler runs, so the tester is asked to wait.</text>
+  <text class="body" x="500" y="504" text-anchor="middle">In call 5 the timer is checked before the handler runs, so the tester is asked to wait.</text>
   <text class="body" x="500" y="530" text-anchor="middle">The sketch assumes that the 78 is confirmed before call 6.</text>
 </svg>

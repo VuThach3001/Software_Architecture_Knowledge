@@ -55,7 +55,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Ea
 | 07 | [Diagnostic data description](01_learning/07_diagnostic_data_description.md) · [practice](04_practice/07_diagnostic_data_description.toml) | `01_learning/07_diagnostic_data_description.md` | draft |
 
 ## In the Reference Package
-- `NeoComDia`: Dcm core, UDS services (`DcmDspUDS_*`), base configuration and generators. Its own OBD folders (`DcmDspOBD_*`) are switched off.
+- `NeoComDia`: Dcm core, UDS services (`DcmDspUDS_*`), base configuration and generators. Its own OBD folders (`DcmDspOBD_*`) are an alternative to the OBD services in `NeoDiaBas`.
 - `NeoDiaApl`: read functions and routines of the product. `NeoDiaBas` and `NeoDiaSrv`: OBD services and lists of signals.
 - `NeoComEOL`: end-of-line and workshop tests. `NeoComPtc`: adapter between Dcm and the OBD services.
 - Package pages: [NeoComDia, NeoComEOL](../../18_Package-Atlas/11_Communication-Stack/), [diagnostic packages](../../18_Package-Atlas/15_System-Services/)

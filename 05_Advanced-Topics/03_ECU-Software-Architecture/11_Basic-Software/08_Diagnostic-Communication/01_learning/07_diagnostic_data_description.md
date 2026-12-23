@@ -25,7 +25,7 @@ status: draft
 ### Cue Column
 - What does a tester need to know that is not in the response bytes?
 - Why should the description come from the same model as the code?
-- Which parts of a full description are missing in the generated file?
+- What must an author add to the generated file?
 - What happens to a DID range on the way into the description?
 
 ### Notes Section
@@ -61,21 +61,23 @@ generators that read it. They use templates: text with loops over the elements o
 
 ##### The file for the tester data
 
-The template in `NeoComDia/NeoODXCore` writes `odxinformation.xml`. Counted by XML element, the file of this build contains:
+The template in `NeoComDia/NeoODXCore` writes `odxinformation.xml`. The last column shows the **invented** training
+project of [note 01](01_package_tour.md):
 
-| Element | Count | Content |
+| Element | Content | Count (invented) |
 |---|---|---|
-| Single DID | 149 | Short name, number, reference to an info block |
-| DID info block | 22 | Shared settings that many DIDs use |
-| Data element | 164 | Length in bits, names of the read, write and control functions |
-| Routine | 35 | 27 request and 37 response parts, each value with length and position |
+| Single DID | Short name, number, reference to an info block | 20 |
+| DID info block | Shared settings that many DIDs use | 4 |
+| Data element | Length in bits, names of the read, write and control functions | 25 |
+| Routine | Request and response parts, each value with length and position | 5 |
 
-The numbers of DIDs and routines are the same as in the generated C tables. This is what one expects from a common
+The numbers of DIDs and routines must be the same as in the generated C tables. This is what one expects from a common
 source, and it is an easy check after a change.
 
-The number of data elements is not the same: 164 here, but 162 rows in the C table. Two DIDs of the model have a
-variation point whose condition is false. Their data elements have no such condition, so they stay in the model. This template
-lists every data element. The C table contains only those that a DID uses.
+The number of data elements can differ. Take a DID with a variation point whose condition is false. The DID is left
+out everywhere. If its data element has no condition of its own, it stays in the model. A template that lists every data
+element then writes one more than a template that lists only the used ones. So a small difference between two outputs
+is a question to the templates, not yet an error.
 
 ##### What the file does not contain
 
@@ -95,18 +97,19 @@ decided by lists in the ECU, and Dcm does not know them. The end-of-line tests o
 [note 06](06_end_of_line_services.md) and the signals of the long list in note 05 therefore need another way into the
 tester data.
 
-`NeoComDia` also contains an older generator that could write units and byte positions. It takes its data from a
-separate configuration. In this build it gets no definitions, and its output has no content.
-
 ##### A dictionary for the calibration tool
 
 Another template writes a conversion table for the calibration tool. The tool can then show a text such as `DID 0xA101`
-instead of a decimal number. The table has 1,190 entries, many more than 149. They come from three sources:
+instead of a decimal number. The table has more entries than there are single DIDs. They come from three sources:
 
-- one entry "unused" for the number 0,
-- one entry for each single DID that has a read function,
-- one entry for every number between the lower and the upper limit of a range. These are 1,041 entries from six ranges.
-  The seventh range, the catch-all, is left out.
+| Source | Training project (invented) |
+|---|---|
+| One entry "unused" for the number 0 | 1 |
+| One entry for each single DID that has a read function | 20 |
+| One entry for every number between the limits of a normal range | 50 |
+| **Sum** | **71** |
+
+The catch-all range is left out, because it would fill the table with numbers that do not exist.
 
 So two generators read the same model and treat ranges differently. One leaves them out, the other one unfolds them.
 
@@ -117,18 +120,19 @@ Nobody has to copy them by hand.
 
 #### 3. Worked Example
 
-We follow one invented DID through the generators. The model of a project gets DID `A101` with one data element of 16 bits.
+We follow one new DID through the generators. The model of the training project gets DID `A1F0` with one data element of
+16 bits.
 
 1. **Fragment.** An ECUC fragment gets a container for the DID, with a data element and the name of the read function.
 2. **Condition.** The container has a variation point. The condition is true for this product. If it were false, all
    later steps would not see the DID.
-3. **Code.** The Dcm generator writes the C tables. They grow from 149 to **150** single DIDs.
-4. **Tester data.** `odxinformation.xml` also grows to 150 DIDs and gets one new data element with length 16.
-5. **Dictionary.** The table for the calibration tool grows from 1,190 to **1,191** entries, because the DID has a read
+3. **Code.** The Dcm generator writes the C tables. They grow from 20 to **21** single DIDs.
+4. **Tester data.** `odxinformation.xml` also grows to 21 DIDs and gets one new data element with length 16.
+5. **Dictionary.** The table for the calibration tool grows from 71 to **72** entries, because the DID has a read
    function.
 6. **Rest by hand.** Somebody must still add to the ODX database: "bytes 0 and 1, high byte first, factor 0.02, unit V".
 
-Now the tester receives `62 A1 01 0F A0`. The value in the response is `0FA0` = 4,000. With the factor from step 6 the
+Now the tester receives `62 A1 F0 0F A0`. The value in the response is `0FA0` = 4,000. With the factor from step 6 the
 tester shows 4,000 · 0.02 = **80 V**. Without step 6 it can show the name, but only the raw number.
 
 #### 4. Elsewhere

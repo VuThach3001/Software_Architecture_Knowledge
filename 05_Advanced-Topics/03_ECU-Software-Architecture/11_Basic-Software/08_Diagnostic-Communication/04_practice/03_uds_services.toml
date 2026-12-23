@@ -41,15 +41,15 @@ model_answer = "Request and response share one buffer. The list of requested DID
 rubric = ["Request and response use the same buffer", "The list of DIDs is at the start of the buffer", "Writing from the end protects DIDs that are still needed"]
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0020"
+id = "ecu-bsw-diagnostic-communication-q-0061"
 status = "draft"
 part = 2
 type = "numeric"
-prompt = "How many steps does a binary search need at most in a sorted table with 149 entries?"
-answer = 8
+prompt = "How many steps does a binary search need at most in a sorted table with 20 entries?"
+answer = 5
 answer_unit = "steps"
 abs_tolerance = 0
-explanation = "2^7 = 128 is too small, 2^8 = 256 is enough."
+explanation = "2^4 = 16 is too small, 2^5 = 32 is enough."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0021"

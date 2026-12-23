@@ -2,10 +2,10 @@
 id: ecu-bsw-diagnostic-communication-n-05-diagnostic-application-layer
 title: Diagnostic application layer
 kind: concept
-packages: [NeoDiaApl, NeoDiaBas, NeoComDia, configuration_output, generated_intermediates]
+packages: [NeoDiaApl, NeoDiaBas, NeoComDia, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.5.1.8, 7.7, 7.8" }
+    - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.5.1.8, 7.7, 7.8, 10.2.5.7.6" }
   code:
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoEcuDiagAppl_DID/neoecudiagappl_did_manual.c" }
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoEcuDiagAppl_DID/neoecudiagappl_did_manual.h" }
@@ -17,7 +17,6 @@ sources:
     - { package: NeoComDia, path: "NeoComDia/DcmDspUDS_RDBI/DcmDspUds_Rdbi.c" }
     - { package: NeoComDia, path: "NeoComDia/DcmDspUDS_UDS/DcmDspUds_Did_Support.c" }
     - { package: configuration_output, path: "_neoout/neosignals_report.txt" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data/neobassvrappl_rdsg_dat.h" }
 status: draft
 ---
 
@@ -28,7 +27,7 @@ status: draft
 ### Cue Column
 - How does a value inside the software get a number that a tester can ask for?
 - What is the difference between a single DID and a value that comes from a list?
-- What does the code do so that a long list search does not block the 5 ms task?
+- How can a long list search run without blocking a cyclic task?
 - How long does a read take when the identifier is far down the list?
 
 ### Notes Section
@@ -61,19 +60,21 @@ numbers with variables.
 ##### Configuration next to the code
 
 In `NeoDiaApl`, the folder `NeoEcuDiagAppl_DID` holds C files for groups of DIDs. Next to many of them is a piece of
-Dcm configuration in the AUTOSAR ECU configuration format (ECUC). In the whole package,
-27 such fragments define DIDs and routines. The Dcm generator merges them.
+Dcm configuration in the AUTOSAR ECU configuration format (ECUC).
+The Dcm generator merges all these fragments.
 
-A text search in the fragments finds more containers than the generated table has rows:
+The fragments can hold more containers than the generated table has rows. *Variation points* are the reason. A
+container can carry a condition, for example "only if this function is part of the product". The generator evaluates
+it and leaves out what the product does not need. The **invented** training project of [note 01](01_package_tour.md) shows
+the effect:
 
-| | Containers in the fragments | Rows in the generated table |
-|---|---|---|
-| Single DIDs | 187 | 149 |
-| Routines | 42 | 35 |
-| DID ranges | 15 | 7 |
+| | Containers in the fragments | Condition is false | Rows in the generated table |
+|---|---|---|---|
+| Single DIDs | 26 | 6 | 20 |
+| Routines | 7 | 2 | 5 |
+| DID ranges | 3 | 1 | 2 |
 
-The difference comes from *variation points*. A container can carry a condition, for example on the type of engine.
-The generator evaluates it and leaves out what this product does not need.
+So a DID that you find in a fragment is not always in the ECU. Check the generated table.
 
 ##### Lists instead of code
 
@@ -86,8 +87,8 @@ configuration and writes a report:
 | Actuator values | Replace a value for a short time |
 | Adjustment values | Change a value that the software uses |
 
-The signal report counts 1,161 entries. Most of them (1,102) are plain variables with an address, a data type and a
-conversion. Another 54 are *virtual*: a function calculates them on request. The last 5 collect single bits from several places.
+Most entries of the signal list are plain variables with an address, a data type and a conversion. Others are
+*virtual*: a function calculates them on request. A third kind collects single bits from several places into one value.
 
 ##### From raw value to answer
 
@@ -101,16 +102,22 @@ exact result is 80. The price of the fast calculation is a small rounding error.
 
 ##### A search in slices
 
-The catch-all range of [note 03](03_uds_services.md) uses two lists:
+The catch-all range of [note 03](03_uds_services.md) needs a list of pairs: identifier and signal number. If such a list
+is long and not sorted, a complete search can take too much time for one run of a cyclic task. The usual solution has three
+parts:
 
-1. a short list for adjustment values, searched completely in one call,
-2. a list of 2,000 pairs of identifier and signal number, searched in slices of 300 entries.
+1. The function searches only a fixed number of entries per call, a *slice*.
+2. If it has not found the entry, it returns "pending" and remembers where to continue.
+3. Dcm calls it again in the next main call (7.5.1.8).
 
-After the first list, the function returns "pending". Each further call searches one slice. The limit keeps each run
-of the 5 ms task short.
+The slice limits the run time of one call. The price is a later answer.
 
-The two ways differ in what they cost. A single DID has its own configuration entry and its own function, and Dcm finds
-it with a binary search. A value from the list shares one function with all others, but each read has to search.
+A second question is easy to miss. Dcm asks a range for more than the value. R19-11 has three functions for it: is
+the DID available, how long is it, and what is the value (10.2.5.7.6). If each function starts its own search, the tester
+waits three times. If the first one remembers the position, the other two answer at once.
+
+The two ways of the diagram differ in what they cost. A single DID has its own configuration entry and its own function, and Dcm
+finds it with a binary search. A value from the list shares one function with all others, but somebody has to search.
 
 ##### Callouts of the core
 
@@ -119,41 +126,35 @@ changes. [Note 01](01_package_tour.md) shows the folder with these callouts.
 
 #### 3. Worked Example
 
-The tester sends `22 A2 34`. The identifier is invented. It is in the list of pairs at position 700, counted from
-zero. How many main calls does the answer need?
+The training project has a long list with 100 pairs. The slice size is 25 entries per call. The tester sends `22 A2 34`.
+The identifier is invented. It is in the list at position 60, counted from zero. How many main calls does the answer
+need?
 
-**One search.** The slice number is ⌊700 / 300⌋ + 1 = **3**. The function finds the entry in the third slice.
+**One search.** The slice number is ⌊60 / 25⌋ + 1 = **3**. The function finds the entry in the third slice, so one
+search needs 3 calls.
 
-**Four searches.** The generic code asks four questions, and each one runs the search again:
+**Design A: every question searches again.** We assume that each new search starts in the next main call. Three
+questions need 3 · 3 = **9 calls**.
 
-| Question | Asked by |
-|---|---|
-| Is the DID supported? | Length round |
-| How long is it? | Length round |
-| How long is it? | Data round |
-| What is the value? | Read function of the range |
+**Design B: the position is remembered.** The first question needs 3 calls. The other two are answered in the same
+call. The sum is **3 calls**.
 
-**All calls.** The first call checks the short list and returns "pending". The four searches need 4 · 3 = 12 calls.
-Each new search starts in the call in which the one before ends. The read function needs one more call, because it first
-reports the length and then reads:
+The main function runs every 10 ms, and call *n* comes between (n − 1) · 10 and n · 10 ms after the request:
 
-1 + 4 · 3 + 1 = **14 calls**
+| Position in the list | Slice n | Design A: 3n calls | Answer | Design B: n calls | Answer |
+|---|---|---|---|---|---|
+| 0–24 | 1 | 3 | 20–30 ms | 1 | 0–10 ms |
+| 60 | 3 | 9 | 80–90 ms | 3 | 20–30 ms |
+| 99 | 4 | 12 | 110–120 ms | 4 | 30–40 ms |
 
-| Position in the list | Slice n | Calls 4n + 2 | Answer after completion of the request |
-|---|---|---|---|
-| 0–299 | 1 | 6 | 25–30 ms |
-| 700 | 3 | 14 | 65–70 ms |
-| 1,999 | 7 | 30 | 145–150 ms |
-| In the short list | – | 2 | 5–10 ms |
+From [note 02](02_session_and_service_dispatch.md) we know that in the training project five or more calls cause a pending
+response. With design A, the identifier at position 60 therefore gives `7F 22 78` first and the value later. One `78` is
+enough, because P2\* is several seconds. With design B, no identifier of the list needs a `78`.
 
-From [note 02](02_session_and_service_dispatch.md) we know that in the default session four or more calls cause a
-pending response. Every identifier from the long list therefore gives `7F 22 78` first and the value later. One `78` is enough here, because P2\*
-is several seconds.
+An identifier that is in no list needs all 4 slices of the first search. After 4 calls the tester gets `7F 22 31`.
 
-An identifier that is in no list needs all 7 slices of the first search: 1 + 7 = 8 calls. Then the tester gets a
-`78`, followed by `7F 22 31`.
-
-The table shows the price of a linear search: the time depends on the position in the list.
+The example shows two things. The time of a linear search depends on the position in the list. And it is worth more to
+avoid a repeated search than to make the slices larger.
 
 #### 4. Elsewhere
 

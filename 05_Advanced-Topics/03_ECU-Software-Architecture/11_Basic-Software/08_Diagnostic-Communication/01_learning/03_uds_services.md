@@ -61,34 +61,35 @@ of them: ReadDataByIdentifier and RoutineControl.
 
 | | Single DID | DID range |
 |---|---|---|
-| Entries in the generated table | 149 | 7 |
+| Entries in the training project (invented, [note 01](01_package_tour.md)) | 20 | 2 |
 | Describes | One number with its data elements | A lower and an upper limit and a maximum length |
 | Length | Often fixed | Asked at run time |
 | Called functions | One per data element | One read function for the whole range |
 | Good for | A record that has its own code | Many similar values that come from a list |
 
-Behind the 149 single DIDs stand 162 rows for data elements. Of these, 86 are asynchronous, so their functions
-receive the operation status and may return "pending". The other 76 are synchronous.
+A single DID consists of one or more data elements, and each element has its own row with a read function. The function
+is synchronous or asynchronous. An asynchronous one receives the operation status and may return "pending". A synchronous
+one must deliver the value at once.
 
 ##### Finding the DID
 
 `Dcm_Prv_GetIndexOfDID` looks at the ranges first and at the table second:
 
-1. It goes through the seven ranges. If a range has gaps, it asks a function of the product whether this
+1. It goes through the ranges. If a range has gaps, it asks a function of the product whether this
    number exists.
-2. One range is a catch-all. It only counts if no special range matches.
+2. A range can be a catch-all. It only counts if no special range matches.
 3. It then searches the sorted table of single DIDs with a binary search.
 4. A hit in the table wins over a range.
 
-The binary search needs at most 8 steps, because 2⁸ = 256 is larger than 149.
+In the training project the binary search needs at most 5 steps, because 2⁵ = 32 is larger than 20.
 
 ##### The response is built backwards
 
 The handler works in two rounds. The first round adds up the lengths of all DIDs. The second round reads the data,
 and it starts with the **last** DID of the request.
 
-The reason is the shared buffer from [note 02](02_session_and_service_dispatch.md). Request and response use the same
-memory. The list of requested DIDs starts at byte 1, and the response data start at byte 3, so the first record
+The reason is the shared buffer from [note 02](02_session_and_service_dispatch.md). The code must also work when request
+and response use the same memory. The list of requested DIDs starts at byte 1, and the response data start at byte 3, so the first record
 would already cover the second DID of the list. From the end, this cannot happen. Each record needs at least 3 bytes
 (2 for its number and 1 or more for data), but each entry of the list only 2. The record of a DID therefore always
 starts behind the entries that are still unread. A comment in the code gives the same reason.
@@ -102,18 +103,18 @@ starts behind the entries that are still unread. A comment in the code gives the
 | No DID is left | NRC `31` |
 | The response would not fit into the buffer | NRC `14` |
 
-The limit is 8 DIDs for a request to this ECU alone, which is configuration. For a functional request, which goes to
-all ECUs, the code allows only 3. The left-out DIDs follow the specification: NRC `31` is only for the case that
+The maximum number of DIDs is a parameter, `DcmDspMaxDidToRead` (7.5.2.6). It limits the work that one request can
+cause. The left-out DIDs follow the specification: NRC `31` is only for the case that
 nothing remains. A tester must therefore compare the DIDs in the answer with its request.
 
 ##### RoutineControl uses the same pattern
 
-RoutineControl starts a routine, stops it or asks for its result. The generated table has 35 single routines and one
-range. Its search is linear, not binary: first the single routines, then the range.
+RoutineControl starts a routine, stops it or asks for its result. The generated table can hold single routines and
+ranges. Its search is linear, not binary: first the single routines, then the range.
 
 | | ReadDataByIdentifier | RoutineControl |
 |---|---|---|
-| Entries per request | Up to 8, or 3 in a functional request | 1 |
+| Entries per request | One or more, up to the configured maximum | 1 |
 | Table and range | Range first, table wins | Table first, range as fallback |
 | Search in the table | Binary | Linear |
 | Call of the product | Function pointer per data element | Generated function per routine |

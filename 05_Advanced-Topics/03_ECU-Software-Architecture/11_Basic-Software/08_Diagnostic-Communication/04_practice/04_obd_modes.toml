@@ -22,14 +22,14 @@ abs_tolerance = 0
 explanation = "2C is 44 in decimal. The remainder of 44 / 32 is 12, and 32 - 12 = 20."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0026"
+id = "ecu-bsw-diagnostic-communication-q-0062"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "When does the package calculate the mask of supported PIDs?"
-options = ["For each request, before the answer", "In every run of the 100 ms process", "At startup, and after a refresh trigger", "Only when the software is built"]
+prompt = "When does the package build the mask of supported PIDs?"
+options = ["For each request, before the answer", "In every run of a cyclic process", "At startup, before the first request", "Only when the software is built"]
 answer = 2
-explanation = "An init function builds the mask. The 100 ms process builds it again only when the trigger changes from 0 to 1."
+explanation = "An init function builds the array. A request only copies the finished word."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0027"
@@ -57,9 +57,9 @@ prompt = "What does the last bit of an availability mask mean?"
 back = "The next availability PID is supported, so it makes sense to ask for the next group."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0030"
+id = "ecu-bsw-diagnostic-communication-q-0063"
 status = "draft"
 part = 2
 type = "card"
-prompt = "The report counts 70 PIDs, but only 46 for service 02. Why fewer?"
-back = "Service 02 returns values stored with a fault. The configuration offers 24 PIDs only as current values in service 01."
+prompt = "What is the difference between OBD services 01 and 02?"
+back = "Service 01 returns current values. Service 02 returns values that were stored with a fault. Both use the same PID numbers."

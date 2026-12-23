@@ -8,14 +8,14 @@ type = "mcq"
 prompt = "The tester gets a positive answer to a start request. What does it know now?"
 options = ["The test has passed", "The test has been accepted", "The test has reached its end", "The test has met its conditions"]
 answer = 1
-explanation = "The start function only sets a demand. The test runs later in the 100 ms task."
+explanation = "The start function only sets a demand. The test runs later in a slower task."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0040"
+id = "ecu-bsw-diagnostic-communication-q-0069"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A test is in state run for 30 s. The sequence runs every 100 ms. How often is the test function called in this state?"
+prompt = "Invented values: a test is in state run for 30 s, and the sequence runs every 100 ms. How often is the test function called in this state?"
 answer = 300
 answer_unit = "calls"
 abs_tolerance = 1
@@ -52,12 +52,12 @@ abs_tolerance = 0
 explanation = "At 5, 10 and 15 s the test is still running. The request at 20 s is the first one after the end."
 
 [[item]]
-id = "ecu-bsw-diagnostic-communication-q-0044"
+id = "ecu-bsw-diagnostic-communication-q-0070"
 status = "draft"
 part = 2
 type = "card"
 prompt = "Which two tasks share an end-of-line test?"
-back = "The 5 ms task of Dcm on core 5 accepts the request. The 100 ms task on core 0 runs the test."
+back = "The task of Dcm accepts the request. A slower cyclic task runs the test."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0045"
@@ -73,4 +73,4 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "In which states does the sequence call a test function during one test?"
-back = "Once in state init, then every 100 ms in state run, and at the end once in state exit."
+back = "Once in state init, then in every cycle in state run, and at the end once in state exit."
