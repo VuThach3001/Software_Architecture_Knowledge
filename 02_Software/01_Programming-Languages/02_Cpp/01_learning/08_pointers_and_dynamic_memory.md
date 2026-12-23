@@ -39,6 +39,9 @@ status: draft
 
 *The dangerous rows are the last two. The value looks normal, and nothing in the language can test it.*
 
+![p and q point to the same int on the heap. After delete p the memory is free, but q still holds the address. Using q is undefined behaviour.](assets/08_pointers_and_dynamic_memory-dangling.svg)
+*`delete` ends the life of the object, not of the pointers. Every copy of the address is now a trap.*
+
 **A pointer is a variable that holds an address**, plus a type that says what is there. `&x` gives the address, `*p` the object,
 `p->m` means `(*p).m`. All object pointers of a target normally have the same size, 4 bytes on a 32-bit CPU, whatever they point to. The basics
 are the same as in C ([C note 25](../../01_C/01_learning/25_double_and_void_pointers.md)); this note concentrates on the differences.

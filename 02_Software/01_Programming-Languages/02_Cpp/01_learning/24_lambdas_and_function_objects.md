@@ -40,6 +40,9 @@ status: draft
 ```
 *A lambda is a function without a name, written where it is needed.*
 
+![A lambda with limit in the capture stores a copy of 10. A lambda with an ampersand stores a reference. After limit is changed to 50 the two lambdas give different answers for 20.](assets/24_lambdas_and_function_objects-capture.svg)
+*The copy keeps the value from the moment of its creation. The reference always sees the current one.*
+
 **What it really is.** The compiler creates a class with `operator()`, and one object of it. An object that can be called like a function
 is a *function object*. These two do the same:
 

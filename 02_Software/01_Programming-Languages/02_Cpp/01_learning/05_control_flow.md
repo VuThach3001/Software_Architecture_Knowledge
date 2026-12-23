@@ -41,6 +41,9 @@ status: draft
 
 *The statement should tell the reader what is meant, before the reader looks at the condition.*
 
+![cmd is 1. The switch jumps to case 1 and calls start. The break is missing, so it runs on into case 2 and calls stop as well.](assets/05_control_flow-fall-through.svg)
+*A `case` is only a place to jump to. It is not a block that ends by itself.*
+
 **`if` with its own variable (C++17).** A variable that is needed only for the decision can live inside the statement:
 
 ```cpp

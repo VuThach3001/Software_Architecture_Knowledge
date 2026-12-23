@@ -39,6 +39,9 @@ status: draft
 
 *The type says who is responsible. A raw pointer says: not me.*
 
+![p owns an object on the heap. After std::move q owns it and p is empty. At the end of the block q deletes the object by itself.](assets/16_raii_and_smart_pointers-one-owner.svg)
+*There is always exactly one green owner, and the owner cleans up.*
+
 **RAII** means "resource acquisition is initialisation": the constructor takes a resource, and the destructor gives it back. Because the destructor of a local
 object runs on *every* way out of a block, the release cannot be forgotten, not with an early `return` and not with an exception. This works for everything that comes in
 pairs: lock and unlock, open and close, disable and enable an interrupt, select and release a chip on SPI.

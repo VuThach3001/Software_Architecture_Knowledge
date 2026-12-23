@@ -31,18 +31,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-sequenceDiagram
-    participant M as main
-    participant L as load_config
-    participant P as parse_line
-    M->>L: call inside try
-    L->>P: call
-    Note over P: throw std::invalid_argument
-    P-->>L: no handler: destroy local objects
-    L-->>M: no handler: destroy local objects
-    Note over M: catch (const std::exception &e)
-```
+![main calls load_config, which calls parse_line. An exception is thrown. Both functions are left, their local objects are destroyed, and main catches the exception.](assets/17_exceptions_and_error_handling-unwinding.svg)
 *This is stack unwinding. The function in the middle contains no error code, and its objects still clean up.*
 
 **An exception separates finding an error from handling it.** `throw` creates an exception object and leaves the function at once. The

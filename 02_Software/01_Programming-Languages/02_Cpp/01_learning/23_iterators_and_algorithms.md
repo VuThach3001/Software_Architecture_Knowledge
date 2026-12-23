@@ -38,6 +38,9 @@ flowchart LR
 ```
 *Algorithms do not know containers. The iterator is the plug between them, so every algorithm exists only once.*
 
+![find gets two iterators and a value. It tests each element and stops at the first match. If nothing matches it returns end, which is one past the last element.](assets/23_iterators_and_algorithms-find.svg)
+*The iterator moves until the value fits. `end` means "not found", so compare before you read.*
+
 **An iterator is a generalised pointer.** `*it` reads the element, `++it` goes to the next, `it == end` tests for the end. A pointer into a C array fulfils all of this, so
 algorithms also work with `std::begin(a)` and `std::end(a)`.
 

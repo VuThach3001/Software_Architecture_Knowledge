@@ -38,6 +38,9 @@ status: draft
 
 *From top to bottom the notation gets shorter, and the risk of a silent clash grows.*
 
+![Two namespaces both contain a function init. A qualified name is always clear. After two using directives the short name fits both, and the compiler refuses it.](assets/02_namespaces_and_linkage-which-init.svg)
+*Same short name, two functions. The name of the namespace decides, and without it the compiler does not guess.*
+
 **A namespace is a scope with a name.** Two libraries can both have a function `init`: `adc::init()` and `can::init()` are different
 functions. In C you write the prefix by hand into every name. A namespace is better in three points: inside it you use the short name, an
 alias can shorten it outside, and the compiler checks it.

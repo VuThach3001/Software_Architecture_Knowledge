@@ -40,6 +40,9 @@ flowchart TB
 ```
 *The compiler converts before it calculates. The type of the variable on the left of `=` plays no part.*
 
+![Both operands are int, so the division is an int division with the result 0. Only then is the result converted to double. With 1.0 the other operand is converted first and the result is 0.5.](assets/04_expressions_and_conversions-one-half.svg)
+*The variable on the left is asked last. One operand with a decimal point changes the whole calculation.*
+
 **An expression has a type and a value.** The type comes from the operands alone. The three classic errors follow from this:
 
 | Code | Result | Reason |

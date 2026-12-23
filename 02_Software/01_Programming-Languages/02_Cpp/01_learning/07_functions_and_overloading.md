@@ -39,6 +39,9 @@ flowchart TB
 ```
 *Overload resolution happens completely at compile time. The return type plays no part in it.*
 
+![Three functions are named f. The one with a text pointer does not fit. float to int is a conversion, float to double is a promotion. The promotion is better, so f(double) is called.](assets/07_functions_and_overloading-resolution.svg)
+*The same three steps with real functions: one candidate does not fit, and of the other two the better one wins.*
+
 **A declaration** gives name, parameter types and return type; the definition adds the body. `int f();` means *no* parameters in C++ (in C
 before C23 it means "unknown"). Parameter names in a declaration are optional, but they are documentation.
 

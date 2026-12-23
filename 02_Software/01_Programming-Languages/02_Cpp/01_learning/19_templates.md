@@ -30,12 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    T["template: RingBuffer&lt;T, N&gt;<br/>a pattern, no code yet"] -->|"T = uint8_t, N = 64"| A["class for bytes"]
-    T -->|"T = Message, N = 8"| B["class for messages"]
-    T -->|never used| C["nothing"]
-```
+![The template itself produces no code. A call with two int creates the int version, a call with two double creates the double version. A mixed call gives two answers for T and does not compile.](assets/19_templates-instantiation.svg)
 *The compiler fills in the pattern for every combination that the program uses. This is called instantiation, and it happens while compiling.*
 
 **A template is a pattern for functions or classes.** Types and constants are left open and filled in at the use. The result is ordinary

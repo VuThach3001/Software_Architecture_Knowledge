@@ -37,6 +37,9 @@ status: draft
 
 *The signature tells what happens to the argument. Choose the row by its last column.*
 
+![r is another name for x. The assignment r = y copies the value of y into x. It does not make r refer to y, so a later change of y is not seen through r.](assets/09_references_and_value_categories-second-name.svg)
+*The label `r` is stuck to the box of `x` for ever. An assignment changes what is in the box.*
+
 **A reference is another name for an existing object.** It must be initialised, it cannot be changed to refer to something else, and there is no
 null reference in a correct program. After `int &r = x;`, everything done to `r` happens to `x`. `r = y;` copies the value
 of `y` into `x`; it does not redirect `r`. The compiler usually implements it as an address, so a reference member costs the size of a

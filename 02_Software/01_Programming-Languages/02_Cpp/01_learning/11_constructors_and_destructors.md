@@ -43,6 +43,9 @@ sequenceDiagram
 ```
 *What was built last is taken down first. Nobody has to call the destructor.*
 
+![Object a is created, then object b. At the closing brace b is destroyed first, then a, without any call in the code.](assets/11_constructors_and_destructors-order.svg)
+*Two objects in one block. The closing brace takes them down in reverse order, so `b` can rely on `a` until its own end.*
+
 **A constructor turns raw memory into a valid object.** It has the name of the class and no return type, and there may be several. After it has
 finished, the invariant holds. An `init()` function that users must call afterwards is a second-best solution, because it can be forgotten.
 

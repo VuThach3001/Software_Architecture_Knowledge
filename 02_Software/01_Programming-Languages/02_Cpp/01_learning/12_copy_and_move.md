@@ -29,21 +29,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart TB
-    subgraph S["Shallow copy: wrong for an owner"]
-        a1["a.data_"] --> h1["heap block"]
-        b1["b.data_"] --> h1
-    end
-    subgraph D["Deep copy"]
-        a2["a.data_"] --> h2["block"]
-        b2["b.data_"] --> h3["own copy of the block"]
-    end
-    subgraph M["Move"]
-        a3["a.data_ = nullptr"]
-        b3["b.data_"] --> h4["block, taken over"]
-    end
-```
+![An object a owns a block on the heap. A shallow copy lets two owners point to one block, which is freed twice. A deep copy makes a second block. A move hands the block over.](assets/12_copy_and_move-owners.svg)
 *Two owners free the same block twice. A deep copy doubles the block; a move hands it on.*
 
 **Five special functions** control what happens to an object as a whole:

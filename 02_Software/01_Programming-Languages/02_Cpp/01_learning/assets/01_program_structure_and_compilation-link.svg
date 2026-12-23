@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Two source files become one program</title>
+<desc id="d">main.cpp and filter.cpp are compiled separately. main.o needs a function, filter.o has it. The linker matches the mangled names. Without filter.o it reports an undefined reference.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="480" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Two source files become one program</text>
+<rect x="30" y="84" width="190" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="125" y="114.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">main.cpp</text><text x="125" y="133.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">calls filter(5)</text>
+<g class="s v0"><rect x="28" y="82" width="194" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="30" y="224" width="190" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="125" y="254.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">filter.cpp</text><text x="125" y="273.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">int filter(int x)</text></g>
+<g class="s v2"><rect x="28" y="222" width="194" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="30" y="224" width="190" height="70" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="125" y="254.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">filter.cpp</text><text x="125" y="273.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">forgotten in the build</text></g>
+<path d="M224,119 L316,119" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M316,119 L306.0,124.5 L306.0,113.5 Z" fill="#375165"/><text x="270" y="112" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">compile</text>
+<rect x="320" y="84" width="220" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="430" y="114.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main.o</text><text x="430" y="133.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">needs  _Z6filteri</text>
+<g class="s v0"><rect x="318" y="82" width="224" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><path d="M224,259 L316,259" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M316,259 L306.0,264.5 L306.0,253.5 Z" fill="#375165"/><text x="270" y="252" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">compile</text></g>
+<g class="s v4"><rect x="320" y="224" width="220" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="430" y="254.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">filter.o</text><text x="430" y="273.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">has  _Z6filteri</text></g>
+<g class="s v2"><rect x="318" y="222" width="224" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M544,119 L600,119 L640,175" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M640,175 L629.7,170.1 L638.7,163.7 Z" fill="#375165"/></g>
+<g class="s v6"><path d="M544,259 L600,259 L640,203" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M640,203 L638.7,214.3 L629.7,207.9 Z" fill="#375165"/></g>
+<g class="s v5"><rect x="644" y="156" width="110" height="66" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="699" y="194.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">linker</text></g>
+<g class="s v5"><rect x="642" y="154" width="114" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M758,189 L796,189" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M796,189 L786.0,194.5 L786.0,183.5 Z" fill="#375165"/></g>
+<g class="s v6"><rect x="800" y="156" width="130" height="66" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="865" y="194.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">program</text></g>
+<g class="s v3"><rect x="600" y="262" width="330" height="46" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="765" y="289.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">undefined reference to filter(int)</text></g>
+<g class="s v3"><path d="M699,226 L699,258" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/><path d="M699,258 L693.5,248.0 L704.5,248.0 Z" fill="#c62828"/></g>
+<rect x="24" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="411" r="11" fill="#152f43"/><text x="44" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="416" font-size="14" fill="#152f43" xml:space="preserve">main.cpp is compiled</text><text x="62" y="434" font-size="14" fill="#152f43" xml:space="preserve">alone. The object file</text><text x="62" y="452" font-size="14" fill="#152f43" xml:space="preserve">notes: I need filter(int).</text>
+<rect x="255" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="255" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="411" r="11" fill="#152f43"/><text x="275" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="416" font-size="14" fill="#152f43" xml:space="preserve">filter.cpp is compiled</text><text x="293" y="434" font-size="14" fill="#152f43" xml:space="preserve">alone. Its object file offers</text><text x="293" y="452" font-size="14" fill="#152f43" xml:space="preserve">the function.</text>
+<rect x="486" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v6"><rect x="486" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="411" r="11" fill="#152f43"/><text x="506" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="416" font-size="14" fill="#152f43" xml:space="preserve">The linker matches the</text><text x="524" y="434" font-size="14" fill="#152f43" xml:space="preserve">names and writes one</text><text x="524" y="452" font-size="14" fill="#152f43" xml:space="preserve">program.</text>
+<rect x="717" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="411" r="11" fill="#152f43"/><text x="737" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="416" font-size="14" fill="#152f43" xml:space="preserve">If filter.o is missing, only</text><text x="755" y="434" font-size="14" fill="#152f43" xml:space="preserve">the linker notices it.</text>
+</svg>

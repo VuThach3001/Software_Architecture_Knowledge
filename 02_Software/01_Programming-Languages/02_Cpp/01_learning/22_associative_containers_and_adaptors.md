@@ -38,6 +38,9 @@ status: draft
 
 *Do you need the order, or a bound for the worst case? Then take the tree. Otherwise the hash table is usually faster.*
 
+![In the tree of a map the search goes from the root to the key with one comparison per level. In an unordered map a calculation gives the bucket directly.](assets/22_associative_containers_and_adaptors-find.svg)
+*The tree needs one comparison per level and keeps the order. The hash table calculates the place and has no order.*
+
 **The tree family** is a balanced binary search tree in practice. A loop delivers the keys sorted, and `lower_bound(k)` finds the first key that is not less than `k`. **The hash
 family** calculates a bucket number from the key. If too many elements share the buckets, it takes more buckets and re-hashes everything; that one
 insertion is slow and makes iterators invalid. `reserve(n)` avoids it.

@@ -41,6 +41,9 @@ flowchart LR
 ```
 *Say the sentence aloud. "A controller is a filter" sounds wrong, so the filter is a member.*
 
+![A TempSensor contains a complete Sensor and adds its own member. A reference to Sensor still refers to the whole object. A copy into a Sensor takes only the base part.](assets/14_inheritance_and_composition-slicing.svg)
+*A reference leads to the whole object. A copy into the base type keeps only the base part.*
+
 **Inheritance** creates a class from an existing one: `class TempSensor : public Sensor`. The derived object *contains* a complete base object,
 normally at its start, followed by its own members. Everything the base can do, the derived class can do too, and a `Sensor &` can refer to a `TempSensor`.
 

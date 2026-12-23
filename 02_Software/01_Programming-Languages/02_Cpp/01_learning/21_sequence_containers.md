@@ -39,6 +39,9 @@ status: draft
 
 *Start with `std::array` when the size is fixed, otherwise with `std::vector`. Everything else needs a reason.*
 
+![A vector with four elements is full. push_back takes a new block, moves all elements, adds the new one and frees the old block. A pointer into the old block dangles.](assets/21_sequence_containers-growth.svg)
+*One `push_back` can move all elements. Every pointer, reference and iterator into the old block is then invalid.*
+
 **All containers own their elements.** They copy or move values in, and destroy them at the end. The names are the same everywhere: `size()`, `empty()`,
 `begin()`, `end()`, `clear()`, `insert()`, `erase()`. What a container cannot do quickly, it does not offer: a vector has no `push_front`.
 

@@ -30,13 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    P["Sensor *s"] --> O["AdcSensor object<br/>vptr | channel_"]
-    O -->|vptr| V["vtable of AdcSensor<br/>(constant, in flash)"]
-    V -->|"slot 0"| F1["AdcSensor::read"]
-    V -->|"slot 1"| F2["Sensor::name"]
-```
+![The pointer leads to the object, the hidden pointer in the object leads to the table of its class, and the table contains the address of the function.](assets/15_virtual_functions_and_interfaces-call.svg)
 *Each object of a polymorphic class carries one hidden pointer. It leads to a table of function addresses, one table per class.*
 
 **Dynamic binding.** For a normal member function the type of the *variable* decides, at compile time. For a `virtual` function called through a pointer or

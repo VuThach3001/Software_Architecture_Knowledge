@@ -41,6 +41,9 @@ status: draft
 
 *From top to bottom the compiler gets more precise information. `const` alone says nothing about when the value is computed.*
 
+![A constexpr table is calculated by the compiler. static_assert checks it. The finished values go into flash and the target only reads them.](assets/20_constexpr_and_compile_time-table.svg)
+*The work is done before the program exists. The target finds a finished table.*
+
 **The idea:** what is known while compiling should also be calculated then. The result goes into flash as a constant, needs no time on the target and
 can be checked before the program runs once.
 

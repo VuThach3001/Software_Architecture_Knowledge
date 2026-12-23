@@ -29,14 +29,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    U["User code"] -->|"public:<br/>set_limits(), update(), on()"| K
-    subgraph K["class Hysteresis"]
-        M["Member functions<br/>keep the rule low < high"] --> D["private:<br/>low_, high_, on_"]
-    end
-    U -. "no access" .-x D
-```
+![The user calls set_limits. Good values pass the check and are stored. 90 and 80 are refused, the old limits stay. Direct access to the private data does not compile.](assets/10_classes_and_encapsulation-guard.svg)
 *The user reaches the data only through functions. So the rule "low is below high" can be checked in one place.*
 
 **A class is a type that joins data with the functions that work on it.** An *object* is one instance with its own data. In C the same

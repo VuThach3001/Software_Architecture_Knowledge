@@ -39,6 +39,9 @@ status: draft
 
 *Braces are the only form that protects you. Reading the indeterminate value of the first row is undefined behaviour.*
 
+![Without an initialiser the memory keeps an old value. Empty braces give zero. An equals sign cuts 5.7 to 5 silently. Braces with 5.7 do not compile.](assets/03_types_variables_and_initialization-four-ways.svg)
+*Only the braces of the last line notice that 0.7 would be lost.*
+
 **A variable has a type, a name, a lifetime and a scope.** Declare it at the point where you know its first value, and always give
 one. The compiler warns about some uninitialised reads, not about all.
 

@@ -41,6 +41,9 @@ flowchart LR
 ```
 *Write functions for `std::istream &` and `std::ostream &`. They then work with a file in the product and with a string in the test.*
 
+![The text 12 abc 7 is read into an int. 12 works. At abc the stream enters the fail state and n becomes 0. Every further read does nothing until clear is called.](assets/18_streams_and_files-fail-state.svg)
+*After the first failure the stream does nothing more until `clear()`. The text that did not fit is still there.*
+
 **A stream is a sequence of characters with a state.** `<<` formats values into it, `>>` reads values from it. Both return the stream, so they can be
 chained. `std::cout` is for results, `std::cerr` for errors (written at once), `std::clog` for logs (buffered).
 

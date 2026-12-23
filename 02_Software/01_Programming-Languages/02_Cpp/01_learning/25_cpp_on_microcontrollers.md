@@ -41,6 +41,9 @@ status: draft
 
 *The left column makes a small program safer at no cost. The right column decides whether C++ has a bad name in a project.*
 
+![Measured flash size of tiny programs for a Cortex-M4 with GCC 10 and Os: baseline 484 bytes, lambda 488, virtual functions 572, vector 1632, map 2100, exceptions 8976, cout 161111 bytes.](assets/25_cpp_on_microcontrollers-flash.svg)
+*The first features are nearly free. The two red bars decide whether a program fits into a small flash.*
+
 **Measured.** Flash of tiny complete programs for a Cortex-M4 (GCC 10, `-Os`, newlib-nano, unused sections removed):
 
 | Program | Flash in bytes |

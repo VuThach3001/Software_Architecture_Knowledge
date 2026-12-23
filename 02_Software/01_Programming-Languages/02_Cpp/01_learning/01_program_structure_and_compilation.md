@@ -29,16 +29,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    A["main.cpp<br/>+ headers"] -->|preprocessor| B["translation unit"]
-    B -->|compiler| C["main.o<br/>mangled names"]
-    D["filter.cpp<br/>+ headers"] --> E["filter.o"]
-    C --> F{{linker}}
-    E --> F
-    G["C library, libstdc++"] --> F
-    F --> H["program"]
-```
+![main.cpp and filter.cpp are compiled separately. main.o needs a function, filter.o has it. The linker matches the mangled names. Without filter.o it reports an undefined reference.](assets/01_program_structure_and_compilation-link.svg)
 *Each `.cpp` file is compiled alone. Only the linker sees the whole program, and it knows names, not types.*
 
 **The same pipeline as C.** The preprocessor pastes headers into the source file, and the result is a *translation unit*. The compiler

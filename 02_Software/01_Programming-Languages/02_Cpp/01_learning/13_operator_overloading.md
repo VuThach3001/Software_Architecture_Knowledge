@@ -40,6 +40,9 @@ status: draft
 
 *An operator that changes its left side is a member. An operator that treats both sides alike is a free function.*
 
+![For own types the compiler turns operators into function calls. Precedence stays as in arithmetic: first operator times, then operator plus.](assets/13_operator_overloading-chain.svg)
+*The compiler reads the expression as in arithmetic and calls one function per operator.*
+
 **An operator is a function with a special name.** For class types, `a + b` becomes `a.operator+(b)` or `operator+(a, b)`, chosen by the normal
 rules of overload resolution. After inlining, a small operator costs the same as the calculation written by hand.
 

@@ -39,6 +39,9 @@ status: draft
 
 *The first four own their elements. The last two only look at them.*
 
+![An array of four int has 16 bytes. Passed to a function with a pointer parameter only the address arrives. A span carries the address and the number of elements.](assets/06_arrays_vectors_and_strings-decay.svg)
+*The pointer says where the data starts, not where it ends. `std::span` keeps both together.*
+
 All of them store the elements side by side, count from 0, and do **not** check the index with `[]`. Reading `a[8]` of eight elements is
 undefined.
 
