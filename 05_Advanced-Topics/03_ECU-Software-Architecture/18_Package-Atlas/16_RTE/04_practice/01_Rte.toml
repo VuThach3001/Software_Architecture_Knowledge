@@ -1,0 +1,75 @@
+note = "atlas-rte-n-01-rte"
+
+[[item]]
+id = "atlas-rte-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You search for `Rte.c`. Where does it lie?"
+options = ["In the module folder `Rte/Rte`", "In `NeoConf/Rte`, beside the headers", "In `_neoout`, beside the plugin code", "In `src_files/rtegen` below `_neogen`"]
+answer = 3
+explanation = "The package holds only inputs. The generator writes `Rte.c`, `Rte_Lib.c` and the task bodies to `_neogen/neobuild/filegroup/src_files/rtegen`."
+
+[[item]]
+id = "atlas-rte-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A runnable sits in the wrong task. What do you change?"
+options = ["The process schedule", "The generated task body", "The template `Rte_UserCfg.h_tpl`", "The definition file in `Rte/Rte`"]
+answer = 0
+explanation = "`neortecfggen` turns the schedule into the task mapping of the RTE. A change in the task body is lost with the next build."
+
+[[item]]
+id = "atlas-rte-q-0003"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which folder holds the generator of the plugin for sender-receiver communication?"
+options = ["`Rte_TimerStimulation`", "`Rte_Rips_SRCom`", "`NeoConf/__CONFIG`", "`Rte_Rips_CSSafety`"]
+answer = 1
+explanation = "Its Java classes and templates are in `Rte_Rips_SRCom`. The project settings for plugins are in `NeoConf`, not in the package."
+
+[[item]]
+id = "atlas-rte-q-0004"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A colleague opens the package `Rte` to read how a component's `Rte_Read` works and finds nothing. Explain why, and say where to look."
+model_answer = """
+The package holds only inputs of the generation: parameter definitions, header templates, plugins and a
+timer helper. The RTE is generated for this ECU during the build. The colleague should open
+`Rte_<Component>.h` in `_neogen/neobuild/filegroup/includes/rtegen`, see what the macro expands to, and
+then follow the function into `Rte.c` in the sibling folder `src_files/rtegen`. If a plugin handles the
+connection, the call leads to its code in `_neoout`.
+"""
+rubric = [
+  "The package holds inputs, not the RTE",
+  "The component header is in `includes/rtegen`",
+  "The implementation is in `Rte.c` in `src_files/rtegen`",
+  "Plugin code lies in `_neoout`",
+]
+
+[[item]]
+id = "atlas-rte-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the package `Rte` contain?"
+back = "Parameter definitions, header templates, two plugins with a common part, and a timer helper. The RTE itself is generated."
+
+[[item]]
+id = "atlas-rte-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which three places hold the RTE inputs that a person edits?"
+back = "`NeoConf/Rte` (headers and plugin values), `NeoConf/__CONFIG` (ARXML: composition, extract, settings) and the process schedule in `NeoConf/NeoOsShell`."
+
+[[item]]
+id = "atlas-rte-q-0007"
+type = "card"
+status = "draft"
+part = 2
+prompt = "In which folder do you find the `SchM_<Module>.h` headers?"
+back = "In `_neogen/neobuild/filegroup/includes/rtegen`, beside the component headers. The same generator run writes them."

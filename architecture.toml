@@ -1083,7 +1083,7 @@ modules = 3
 name = "Rte"
 cluster = 16
 title = "Runtime Environment"
-purpose = "RTE configuration and generator inputs."
+purpose = "Inputs of the RTE generation: parameter definitions, header templates, RTE plugins and a timer helper. The RTE itself is generated."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE/01_learning/01_Rte.md"
 autosar = ["Rte", "SchM"]
 files = { arxml = 10, c = 2, h = 2, java = 46, other = 12, tpl = 26 }
