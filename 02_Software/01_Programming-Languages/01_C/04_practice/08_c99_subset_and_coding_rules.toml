@@ -1,0 +1,72 @@
+note = "c-n-08-c99-subset-and-coding-rules"
+
+[[item]]
+id = "c-q-0801"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The result of shifting a negative `int` to the right is …"
+options = ["undefined", "unspecified", "implementation-defined", "always an arithmetic shift"]
+answer = 2
+explanation = "The compiler chooses and must document it (6.5.7). Shifting a negative value to the left is undefined."
+source = { ref = "ISO C11 (draft N1570)", section = "6.5.7" }
+
+[[item]]
+id = "c-q-0802"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which C99 feature became optional in C11?"
+options = ["`stdint.h`", "Designated initialisers", "Variable-length arrays", "`inline`"]
+answer = 2
+explanation = "VLAs and complex numbers became optional; the macros __STDC_NO_VLA__ and __STDC_NO_COMPLEX__ announce their absence."
+source = { ref = "ISO C11 (draft N1570)", section = "6.10.8.3" }
+
+[[item]]
+id = "c-q-0803"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A project must break a *required* MISRA C rule in one place. What is the right way?"
+options = ["Change the rule to advisory", "Write a documented deviation", "Switch off the checker for the project", "It is not possible"]
+answer = 1
+explanation = "Required guidelines may be broken with a documented, justified deviation. Only mandatory ones allow no exception."
+
+[[item]]
+id = "c-q-0804"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Code with `if (x + 1 < x)` as an overflow check for `int x` worked for years and fails after a compiler update. Explain."
+model_answer = """
+Signed overflow is undefined behaviour, so the compiler may assume that x + 1 is never smaller than x. A newer or more
+aggressive optimiser uses that and removes the check. The code was wrong all along; the old compiler just did not exploit it.
+Test before the addition, for example `if (x == INT_MAX)`, or calculate in a wider or unsigned type, and use the undefined
+behaviour sanitizer in tests.
+"""
+rubric = ["Signed overflow is undefined behaviour", "The compiler may assume it does not happen and drop the check", "The program was wrong before the update", "Correct check before the addition"]
+
+[[item]]
+id = "c-q-0805"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Undefined, unspecified, implementation-defined"
+back = "No requirement at all; one of several allowed results without documentation; chosen and documented by the compiler."
+
+[[item]]
+id = "c-q-0806"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three categories of MISRA C guidelines"
+back = "Mandatory: no exception. Required: exception only with a documented deviation. Advisory: recommended."
+
+[[item]]
+id = "c-q-0807"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which part of C99 does the reference package switch off on the compiler command line?"
+back = "Variable-length arrays, with `--no_vla`."
+source = { code = "generated_intermediates/_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }

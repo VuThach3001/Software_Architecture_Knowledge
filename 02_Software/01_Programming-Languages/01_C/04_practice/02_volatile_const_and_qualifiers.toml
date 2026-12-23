@@ -1,0 +1,71 @@
+note = "c-n-02-volatile-const-and-qualifiers"
+
+[[item]]
+id = "c-q-0201"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `volatile` guarantee for `volatile uint32_t n;`?"
+options = ["`n++` cannot be interrupted", "Each access in the source is really carried out", "Writes to other variables are finished first", "All cores see the new value at once"]
+answer = 1
+explanation = "A volatile access is a side effect that must happen as written (5.1.2.3). It gives no atomicity and no ordering of non-volatile data."
+source = { ref = "ISO C11 (draft N1570)", section = "5.1.2.3" }
+
+[[item]]
+id = "c-q-0202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`uint8_t *const p = buf;` Which statement compiles?"
+options = ["`p = buf + 1;`", "`*p = 5u;`", "`p++;`", "`p = NULL;`"]
+answer = 1
+explanation = "The pointer is const, the data is not. Changing p is a constraint violation; writing through it is fine."
+source = { ref = "ISO C11 (draft N1570)", section = "6.7.3, 6.7.6.1" }
+
+[[item]]
+id = "c-q-0203"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which declaration fits a read-only hardware status register at address `STATUS_ADDR`?"
+options = ["`const uint32_t *`", "`uint32_t *const volatile`", "`const volatile uint32_t *`", "`uint32_t *restrict`"]
+answer = 2
+explanation = "The data is only read by this code (const) but changes by itself (volatile), so both qualifiers belong to the pointed-to type."
+
+[[item]]
+id = "c-q-0204"
+type = "written"
+status = "draft"
+part = 3
+prompt = "An ISR increments a volatile 32-bit counter; the main loop reads it and sets it to zero. Explain why this can lose pulses and how to repair it."
+model_answer = """
+Reading and clearing are two separate accesses. If the interrupt comes between them, it increments the counter, and the
+clear then overwrites that increment, so the pulse is lost. volatile only makes both accesses happen; it does not join
+them into one step. Disable the interrupt for the read and the clear (or use an atomic exchange), or never clear the
+counter and work with the difference to the last value read.
+"""
+rubric = ["Read and clear are two steps", "An interrupt in between is overwritten", "volatile does not make the pair atomic", "Fix: interrupt lock, atomic exchange, or difference of a free-running counter"]
+
+[[item]]
+id = "c-q-0205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `restrict` promise, and what happens if the promise is false?"
+back = "While the pointer is in use, data modified through it is not reached by another pointer. A false promise is undefined behaviour, without a required diagnostic."
+
+[[item]]
+id = "c-q-0206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Three ways a `const` object differs from a `#define` constant in C"
+back = "It has a type, a scope and an address. But it is not a constant expression in C: not usable for `case` labels or file-scope array sizes."
+
+[[item]]
+id = "c-q-0207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `volatile` no cure for a data race between threads?"
+back = "It gives neither atomicity nor ordering of other data. Unsynchronised conflicting access is undefined behaviour (5.1.2.4): use _Atomic, a mutex or an OS service."

@@ -1,0 +1,71 @@
+note = "c-n-05-header-roles-and-include-hubs"
+
+[[item]]
+id = "c-q-0501"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A header with a correct include guard contains `int counter = 0;`. Two `.c` files include it. What happens?"
+options = ["The guard prevents the second definition", "The linker reports a multiple definition", "Both files share one variable without a message", "The preprocessor reports an error"]
+answer = 1
+explanation = "The guard works per translation unit, so each .c file defines counter. Put `extern int counter;` in the header and one definition in a .c file."
+
+[[item]]
+id = "c-q-0502"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which guard name may your own header use?"
+options = ["`_MOTOR_H`", "`__MOTOR_H__`", "`MOTOR_H`", "`_Motor_h_`"]
+answer = 2
+explanation = "Identifiers that begin with an underscore and a capital letter, or with two underscores, are reserved (7.1.3)."
+source = { ref = "ISO C11 (draft N1570)", section = "7.1.3" }
+
+[[item]]
+id = "c-q-0503"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why should `motor.c` include `motor.h` before any other header?"
+options = ["It makes the build faster", "It proves that `motor.h` is self-contained", "The linker needs that order", "Guards only work for the first header"]
+answer = 1
+explanation = "If motor.h forgot an include, the compile fails right there instead of depending on what another file happened to include first."
+
+[[item]]
+id = "c-q-0504"
+type = "written"
+status = "draft"
+part = 3
+prompt = "`app.c` declares `extern int Sensor_Read(void);` by hand, but `sensor.c` defines it as returning `float`. Why does no tool complain, and what prevents this kind of error?"
+model_answer = """
+Each file is compiled alone, and in each of them the declaration is consistent. The linker matches symbols by name and,
+in C, knows nothing about types. The call has undefined behaviour and returns garbage. The cure is one prototype in
+sensor.h that both files include: then sensor.c does not compile unless declaration and definition agree. Warnings such as
+-Wmissing-prototypes, or link-time type checks, find remaining cases.
+"""
+rubric = ["Translation units are compiled separately", "The linker compares names, not types", "One prototype in a shared header", "The defining file includes that header too"]
+
+[[item]]
+id = "c-q-0505"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is an opaque type in C?"
+back = "The header only declares `struct Motor;`. Users hold pointers to it; the members are defined in the .c file and stay hidden."
+
+[[item]]
+id = "c-q-0506"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does a project-wide include hub cost?"
+back = "Every file depends on every header: one change rebuilds everything, and missing includes stay hidden."
+
+[[item]]
+id = "c-q-0507"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`_pub.h`, `_inf.h`, `_prot.h`, `_priv.h` in the reference package"
+back = "Public prototypes; the component's own import list; constants shared inside the component; file-private statics, included once per code section."
+source = { code = "NeoAirMod/NeoEGRClgLP_Mon" }
