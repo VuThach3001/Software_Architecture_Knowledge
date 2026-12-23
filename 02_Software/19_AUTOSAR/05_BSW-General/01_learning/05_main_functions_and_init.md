@@ -129,19 +129,17 @@ flowchart LR
 
 - Module inits are called from `EcuM_AL_DriverInitOne` in the generated `_neoout/EcuM_Cfg_Startup.c`
   — standard and supplier-specific modules alike, with `Det_Init` before `Mcu_Init` and the
-  communication stacks. 86 distinct init functions are called through a generated
-  memory-protection wrapper (`_neoout/neof_NeoSftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`); 14 more,
-  such as `neo_Gtm_Init`, `neo_Emm_Init` and the repeated `neo_Dme_CoreX_Init`, are called directly. Each init receives its entry of
-  `ModuleInitPtrPB` in `_neoout/EcuM_PBcfg.c`: about 50 entries point to a configuration
-  structure (`&Mcu_Config`, `&Port_Config` …), 36 are `NULL_PTR` — among them CanIf and the
-  rest of the CAN and LIN stacks, which are configured as pre-compile (note 08).
-  `EcuM_AL_DriverInitZero` is empty in this configuration.
-- Main functions are called from 97 generated task-body files in
-  `_neogen/neobuild/filegroup/src_files/rtegen`, named `NeoTask_<Core>_<Period>.c` (e.g.
-  `NeoTask_C5_Q1_5ms.c`) or after an event, each call framed by RTE runnable hooks such as
-  `Rte_Runnable_CanSM_SE_MainFunction_Start`/`_Return`. `NvM_MainFunction` runs in a background task, `CanSM_MainFunction` in a
-  5 ms task, `BswM_MainFunction` in a 10 ms task, and `Com_MainFunctionRx`/`Tx` once per bus
-  (`_MAIN_BUS`, `_Motor_SUBCAN`, `_Motor_LIN`).
+  communication stacks. Many calls go through a generated wrapper
+  (`_neoout/neof_NeoSftyHw_MpuCntxtWrpr_<Module>_Init_Wrapper.c`). Each init receives its entry of
+  `ModuleInitPtrPB` in `_neoout/EcuM_PBcfg.c`. The entry is a pointer to a configuration structure
+  (`&Mcu_Config`, `&Port_Config` …) or `NULL_PTR`. The second one is right for modules that are
+  configured as pre-compile, such as CanIf (note 08).
+- Main functions are called from generated task-body files in
+  `_neogen/neobuild/filegroup/src_files/rtegen`. A file is named after its core and period,
+  `NeoTask_<Core>_<Period>.c`, or after an event. Each call is framed by RTE runnable hooks such as
+  `Rte_Runnable_CanSM_SE_MainFunction_Start`/`_Return`. A module with timing needs, such as CanSM, sits in a
+  periodic task; `NvM_MainFunction` runs in a background task. `Com_MainFunctionRx`/`Tx` exist once
+  per bus, so each bus can have its own period.
 - Details: planned notes [State manager init lists](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md)
   and [Generated task bodies](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md).
 

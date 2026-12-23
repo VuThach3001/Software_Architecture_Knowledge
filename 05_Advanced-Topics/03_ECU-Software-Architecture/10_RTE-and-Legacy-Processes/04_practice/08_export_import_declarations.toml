@@ -12,14 +12,14 @@ explanation = "Within the named service, match the exact variable reference and 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0044"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "numeric"
-prompt = "Of 33 imported references, 11 are services, eight are system constants and two are calibration parameters. One remaining variable matches the adapter. How many variables still need a provider search?"
-answer = 11
+prompt = "Invented example: of 10 imported references, three are services, two are system constants and one is a calibration parameter. One remaining variable matches the adapter. How many variables still need a provider search?"
+answer = 3
 answer_unit = "variables"
 abs_tolerance = 0
-explanation = "There are 33 - 11 - 8 - 2 = 12 variable references. Removing the single match leaves 11."
+explanation = "There are 10 - 3 - 2 - 1 = 4 variable references. Removing the single match leaves 3."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0045"
@@ -40,16 +40,16 @@ back = "The declarations describe a name and type. Check the current import and 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0047"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "card"
-prompt = "Why does stopping at the first export interface miss NeoCoEng_tiNormal?"
-back = "The first export has no variable references. The second has 17, including the one name shared with the monitor's imports."
+prompt = "Why does stopping at the first export interface miss NeoSrc_tiRun?"
+back = "The first export has no variable references. The second has five, including the one name shared with the monitor's imports."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0048"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "card"
-prompt = "Why do three adapter functions selecting __C8_2 give a different count from the two declared WRITE services?"
+prompt = "Why do three adapter functions selecting __C6_1 give a different count from the two declared WRITE services?"
 back = "The counts describe different things. The restart function can call a helper. The cyclic function and the helper contain the direct assignments. All three have storage records."

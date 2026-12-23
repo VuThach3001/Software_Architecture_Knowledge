@@ -151,10 +151,10 @@ flowchart LR
 ```
 *Folder, list, configuration, output: the same order works for any package.*
 
-1. The metadata says: memory services, version 23.0.7.
+1. The metadata gives the label ("Memory Services"), the version and the product domain.
 2. The folders show the AUTOSAR stack `NvM` → `MemIf` → `Fee` → `Fls`, plus vendor
    modules for backups, diagnosis, a shared memory library, NvM adaptation and flash
-   variants for several device families (written `neo_Fls<Device>` here).
+   variants for several device families (`neo_Fls<Device>`).
 3. The component list shows that `NvM` is a `NeoFC-ARB` split into a code part and a
    parameter part, with Java generator packages and FreeMarker templates as artifacts.
 4. `NeoConf/Mem` has nine folders, one per configured module. Most hold the module's

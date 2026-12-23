@@ -17,9 +17,9 @@ status: reviewed
 ## Topic: OS configuration values: what Os_EcucValues declares
 
 ### Cue Column
-- Which containers of the AUTOSAR OS parameter definition does the project fill, and how many of each?
+- Which containers of the AUTOSAR OS parameter definition does a project fill, and how do you count the objects?
 - Which protection features does each scalability class of the AUTOSAR OS bring?
-- How many ISRs are category 1 and how many category 2?
+- Which ISRs does the generated header count, category 1 or category 2?
 - Which hooks does the OS know, globally and per OS-Application?
 - What does the time base of the counters (ticks per second) mean for schedule-table offsets?
 - Which values are *not* in this file but only in the exported configuration?
@@ -31,22 +31,22 @@ status: reviewed
 ```mermaid
 flowchart TB
     OS["Os module values"] --> OSOS["OsOS: cores, class, hooks"]
-    OS --> APP["OsApplication x12"]
-    OS --> TASK["OsTask x97"]
-    OS --> ISR["OsIsr x80"]
-    OS --> RES["OsResource x14"]
-    OS --> CNT["OsCounter x4"]
-    OS --> ALM["OsAlarm x1"]
-    OS --> ST["OsScheduleTable x3"]
-    OS --> MODE["OsAppMode x3"]
-    ST --> EP["expiry points x18"]
-    EP --> ACT["task activations x65"]
+    OS --> APP["OsApplication x4"]
+    OS --> TASK["OsTask x21"]
+    OS --> ISR["OsIsr x15"]
+    OS --> RES["OsResource x5"]
+    OS --> CNT["OsCounter x3"]
+    OS --> ALM["OsAlarm x2"]
+    OS --> ST["OsScheduleTable x2"]
+    OS --> MODE["OsAppMode x2"]
+    ST --> EP["expiry points"]
+    EP --> ACT["task activations"]
     APP -.->|"owns"| TASK
     APP -.->|"owns"| ISR
     classDef os fill:#e0e0e0,stroke:#333
     class OS,OSOS,APP,TASK,ISR,RES,CNT,ALM,ST,MODE,EP,ACT os
 ```
-*Every box is a container of the standard OS parameter definition; the numbers are the instances in the project file.*
+*Every box is a container of the standard OS parameter definition; the numbers belong to the invented training project of part 2.*
 
 The OS is configured with the containers of the AUTOSAR ECU-configuration
 parameter definition for `Os` (SWS_OS chapter 10.2): `OsOS` for global settings,
@@ -62,11 +62,11 @@ planned note *Configuration objects*).
 #### 2. In the Reference Package
 
 ##### The file
-`NeoConf/NeoOs/Os/Os_EcucValues.arxml` (about 1.2 MB) holds the project's OS values. It
+`NeoConf/NeoOs/Os/Os_EcucValues.arxml` holds the project's OS values. It
 references the standard definition `/AUTOSAR_Os/EcucModuleDefs/Os` plus vendor
 containers of RTA-OS, and it also carries the ECU-configuration containers the OS
-depends on: six `EcucCoreDefinition` entries (core ids 0–5) and twelve
-`EcucPartition` entries, one per OS-Application. A hand-maintained `Os_MemMap.h` sits
+depends on: six `EcucCoreDefinition` entries (core ids 0–5) and one
+`EcucPartition` entry per OS-Application. A hand-maintained `Os_MemMap.h` sits
 next to it.
 
 ##### Global settings (`OsOS`)
@@ -92,43 +92,53 @@ The hooks exist at two levels (SWS_OS 7.12). Start-up, shutdown and error hooks 
 global and can also belong to one OS-Application. The hooks around task switches and the
 protection hook are only global.
 
-About forty vendor options in `OsOS` and an `OsRTATarget` container tune the
+Vendor options in `OsOS` and an `OsRTATarget` container tune the
 generator, for example the metering of execution and elapsed time. The target container
 names the port and its version 5.0.7 (note 06).
 
 ##### Objects
-| Container | Count | Remark |
-|-----------|-------|--------|
-| `OsTask` | 97 | All basic tasks: no `OsEvent` exists, so no task waits |
-| `OsIsr` | 80 | 55 category 2 (OS-aware), 25 category 1 (traps and one external interrupt) |
-| `OsResource` | 14 | 12 standard (one RTE resource per OS-Application), 2 internal (cooperative groups) |
-| `OsApplication` | 12 | Two per core (note 05) |
-| `OsCounter` | 4 | `SystemTimer`, `AlarmTimer` (hardware, 1 ns); `Rte_TickCounter`, `Rte_TOutCounter` (software) |
-| `OsAlarm` | 1 | An alarm can activate a task, set an event or call a callback |
-| `OsScheduleTable` | 3 | `NeoTable_Drv`, `NeoTable_CalWup`, `NeoTable_Shutdown` |
-| `OsAppMode` | 3 | `NEO_POWERTRAIN_OPERATION`, `NEO_CALIBRATION_WAKEUP`, `OSDEFAULTAPPMODE` |
+Each object is one container, so you can count the objects in the file: the number of `OsTask`
+containers is the number of tasks. The notes of this topic use one **invented** training project with
+three cores, called X, Y and Z. A letter stands where a real name has the core number, as in `NeoTask_CX_Q1_1ms`. The
+project is much smaller than a real engine controller and shows only the structure:
 
-Two tasks autostart: `NeoTask_C1_Q1_Ini` in powertrain operation and
-`NeoTask_C0_Q1_CalWup_Ini` in calibration wake-up (note 13).
+| Container | Training project (invented) | Remark |
+|-----------|-------|--------|
+| `OsTask` | 21 | All basic tasks: without an `OsEvent` no task can wait |
+| `OsIsr` | 15 | 10 category 2 (OS-aware), 5 category 1 (they bypass the OS, for example traps) |
+| `OsResource` | 5 | 4 standard (one RTE resource per OS-Application), 1 internal (a cooperative group) |
+| `OsApplication` | 4 | Two on core Y, one each on cores X and Z (note 05) |
+| `OsCounter` | 3 | `SystemTimer`, `AlarmTimer` (hardware, 1 ns); `Rte_TickCounter` (software) |
+| `OsAlarm` | 2 | An alarm can activate a task, set an event or call a callback |
+| `OsScheduleTable` | 2 | `NeoTable_Drv`, `NeoTable_Shutdown` |
+| `OsAppMode` | 2 | `NEO_POWERTRAIN_OPERATION`, `OSDEFAULTAPPMODE` |
+
+Each application mode can have its own autostart task (note 13).
 
 ##### Tasks in numbers
-Priorities run from 0 (background, init) to 22 (the shutdown 10 ms task). Most tasks allow
-one activation; a few event-driven ones allow more (40 for `NeoTask_C5_Q1_OI`, 9 for
-`NeoTask_Event_SFD`). Five tasks are non-preemptive (`OsTaskSchedule = NON`), all
-others fully preemptive. The two internal resources `NeoRes_COOP_ASW0` and
-`NeoRes_COOP_ASW5` make the slow application rasters of cores 0 and 5 cooperative
-among themselves: a task holding an internal resource runs at the group's ceiling, so
-the 20 ms task cannot preempt the 1000 ms task of the same group. The generated
-`Os_Cfg.c` confirms it: the dispatch masks of the 50, 100, 200 and 1000 ms tasks of
-core 0 reach up to the 20 ms task's level, and the schedule report lists the group
-members with `NeoRes_COOP_ASW0` or `NeoRes_COOP_ASW5` instead of `Preemptive`.
+The training project gives each kind of task one priority (invented numbers, larger is more urgent):
+
+| Task | Priority | Task | Priority |
+|------|---------:|------|---------:|
+| shutdown | 12 | 10 ms | 6 |
+| 1 ms | 10 | 20 ms | 3 |
+| 2 ms | 9 | 100 ms | 2 |
+| engine-synchronous | 8 | 1000 ms | 1 |
+| 5 ms | 7 | background, init | 0 |
+
+Most tasks allow one activation; event-driven ones can allow more. In the training project the two
+engine-synchronous tasks allow two. The three init tasks are non-preemptive (`OsTaskSchedule = NON`), all
+others fully preemptive. An internal resource such as `NeoRes_COOP_ASW0` makes the slow application
+rasters of one core cooperative among themselves: a task holding an internal resource runs at the group's
+ceiling, so the 20 ms task cannot preempt the 1000 ms task of the same group. The generated
+`Os_Cfg.c` shows it: the dispatch masks of the slower group members reach up to the 20 ms task's level, and
+the schedule report lists the group members with the name of the resource instead of `Preemptive`.
 
 ##### Schedule tables
-All three tables run on `SystemTimer` with a duration of 10,000,000 ticks, which is
-10 ms at 1 ns per tick, and repeat. `NeoTable_Drv` has 12 expiry points (offsets
-0, 1, 2, 2.5, 3 … 9 ms); the other two have fewer. Together they hold 18 expiry points
-and 65 task activations. Synchronisation strategy is `NONE`: the tables follow the
-local timer, not a global time (SWS_OS 7.4). The table contents are explained in
+The schedule tables run on `SystemTimer`. In the training project `NeoTable_Drv` has a duration of
+10,000,000 ticks, which is 10 ms at 1 ns per tick, and repeats. It has ten expiry points, at offsets
+0, 1, 2 … 9 ms. The synchronisation strategy of a table decides which time it follows: with `NONE` it is the
+local timer, otherwise a global time (SWS_OS 7.4). The table contents are explained in
 note 07.
 
 > [!TIP]
@@ -137,18 +147,19 @@ note 07.
 ##### What is not in this file
 The OS tool does not read this file directly. The scheduling extension exports
 `_neoout/neo_OsArSchedExtn_OsConfigExport_EcucValues.arxml`, which differs in two ways:
-every cyclic task gains an `OsTaskPeriod` (0.001 s for the 1 ms tasks, 0.0025 s for
-the 2.5 ms task …), and the objects the RTE needs are added — two more counters and two
-more alarms for RTE time-outs, so the kernel finally has 6 counters and 3 alarms
-(note 09). The generated header confirms the result: 97 tasks, 55 OS-level ISRs,
-12 standard resources, 6 counters, 3 alarms, 3 schedule tables, 0 events, 0 spinlocks.
+every cyclic task gains an `OsTaskPeriod` (0.001 s for a 1 ms task, 0.0025 s for
+a 2.5 ms task …), and the objects that the RTE needs for time-outs are added. In the training project these are
+one more counter and two more alarms, so the kernel finally has 4 counters and 4 alarms
+(note 09). The generated header confirms the result: 21 tasks, 10 OS-level ISRs,
+4 standard resources, 4 counters, 4 alarms and 2 schedule tables. It counts neither the category 1
+ISRs nor the internal resource.
 
 #### 3. Worked Example
-Reading one task container, `NeoTask_C1_Q1_1ms`, in the export:
+Reading one task container of the training project, `NeoTask_CX_Q1_1ms`, in the export:
 
 | Parameter | Value | Read as |
 |-----------|-------|---------|
-| `OsTaskPriority` | 13 | High: on core 1 only the shutdown task (20) is higher |
+| `OsTaskPriority` | 10 | High: on core X only the shutdown task (12) is higher |
 | `OsTaskPeriod` | 0.001 | Added by the export; information for the RTE, not for the kernel (SWS_OS 10.2.31) |
 | `OsTaskSchedule` | FULL | Preemptive |
 | `OsTaskActivation` | 1 | A second activation while it runs is an error |
@@ -156,10 +167,10 @@ Reading one task container, `NeoTask_C1_Q1_1ms`, in the export:
 | `OsTaskAccessingApplication` | list of OS-Applications | Who may use this task in OS calls (note 05) |
 
 The owning OS-Application is not in the task container: it is the reverse reference
-`OsAppTaskRef` in `NeoApp_1_Q_1`.
+`OsAppTaskRef` in `NeoApp_X_Q_1`.
 
 #### 4. Elsewhere
-| Concept | AUTOSAR ARXML | OSEK OIL (Trampoline, Erika) |
+| Concept | AUTOSAR ARXML | OSEK OIL (Trampoline) |
 |---------|---------------|------------------------------|
 | Global settings | `OsOS` container | `OS` object |
 | Task | `OsTask` + reverse ref from `OsApplication` | `TASK` with `PRIORITY`, `SCHEDULE`, `ACTIVATION` |

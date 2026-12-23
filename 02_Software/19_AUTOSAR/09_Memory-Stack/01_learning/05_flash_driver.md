@@ -91,40 +91,39 @@ leaves Fee responsible for completing its record and reporting back up the stack
 #### 2. In the Reference Package
 
 For the reference package, read `_neoout/Fls_Cfg.c` alongside `Fls_Cfg_Layout.h`. The Fee
-layout has 128 sectors of 4,096 bytes and 16-byte pages. That gives 512 KiB and 256 pages per
-sector. The ECU configuration export `Fls_EcucValuesPro.arxml` describes the same total as one
-524,288-byte region.
+layout gives the number of sectors, the sector size and the page size. The number of sectors times the
+sector size is the size of the region. The ECU configuration export `Fls_EcucValuesPro.arxml` describes the
+same total as one region, so you can check one file against the other.
 
 Three things work differently from part 1:
 
 | Topic | R19-11 | Reference package |
 |---|---|---|
 | Address | An offset from the base address | An absolute flash address. `neo_FeeFs3` has already added the base, so do not add it again when tracing. |
-| End of a write | Must land on a page boundary | Only the start is checked. The driver fills the rest of the last page with the erased value. |
-| Erase | Needed before a sector can be reused | The Fee file system never requests one. The 4,096-byte sector matters only for a direct `Fls_Erase` call. |
+| End of a write | Must land on a page boundary | A shorter last page is possible. The driver fills the rest of it with the erased value. |
+| Erase | Needed before a sector can be reused | The Fee file system never requests one. The sector size matters only for a direct `Fls_Erase` call. |
 
-The generated configuration enables status and job-result queries, disables interrupt-driven
-flash processing and leaves the two job notification pointers empty for Fee, the only configured
-user. Follow `Fee_Medium.c` through
+The generated configuration selects the optional queries, polling or interrupt-driven processing and
+the two job notification functions. Follow `Fee_Medium.c` through
 `Fee_Prv_Lib.h` to the generated driver interface. `_neoout/Fls.c` provides public entry points.
-The helpers in `Mem/Fls` handle the selected instance. The read and write limits are 1,024
-bytes in both normal and fast mode. The driver starts in fast mode and stays there, because the
-functions that change the mode are compiled out in both Fls and Fee.
+The helpers in `Mem/Fls` handle the selected instance. The read and write limits per cycle are set
+separately for normal and fast mode. The configured default mode applies after the start, and
+`Fls_SetMode` can change it if the configuration includes this function.
 
 #### 3. Worked Example
 
-Return to Fee block 321. Its eight data bytes do not tell us the physical address.
-For a separate arithmetic exercise, assume the region begins on a 4,096-byte sector boundary.
-Place a prepared 32-byte record at offset `0x0FF0` in the geometry above.
+Return to the shutdown block. Its Fee block number does not tell us the physical address.
+For a separate arithmetic exercise, assume an **invented** geometry with 8-byte pages and 2,048-byte
+sectors. The region begins on a sector boundary. Place a prepared 32-byte record at offset `0x07F0`.
 
 | Check | Calculation | Conclusion |
 |---|---|---|
-| Start | `0x0FF0` = 4,080 | Page aligned |
-| Exclusive end | 4,080 + 32 = 4,112 | Also page aligned |
-| Sector boundary | 4,096 lies inside the range | The record spans two sectors |
+| Start | `0x07F0` = 2,032 | Page aligned |
+| Exclusive end | 2,032 + 32 = 2,064 | Also page aligned |
+| Sector boundary | 2,048 lies inside the range | The record spans two sectors |
 
-The two pages pass the alignment test. A raw erase covering this entire range would touch
-8,192 bytes, so an erase-based Fee would first have to save every other live record in both sectors.
+The four pages pass the alignment test. A raw erase covering this entire range would touch
+4,096 bytes, so an erase-based Fee would first have to save every other live record in both sectors.
 This example tests geometry only. The file system of the reference package never needs that step.
 
 #### 4. Elsewhere

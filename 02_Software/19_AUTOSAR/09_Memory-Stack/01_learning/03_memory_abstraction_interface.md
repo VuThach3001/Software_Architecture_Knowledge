@@ -90,22 +90,23 @@ the NvM result too, because NvM can perform recovery.
 
 For one configured abstraction, R19-11 specifies macro mappings and an unused device index
 (`SWS_MemIf_00018` and `SWS_MemIf_00019`). The reference package uses inline functions for
-this forwarding. `_neoout/MemIf_Cfg.h` selects one Fee device and zero Ea devices.
-`Mem/MemIf/MemIf.h` includes `MemIf_Inl.h`. In the selected single-device branch
+this forwarding. `_neoout/MemIf_Cfg.h` gives the number of Fee and Ea devices.
+`Mem/MemIf/MemIf.h` includes `MemIf_Inl.h`. In the branch for a single Fee device
 the inline write ignores the device argument and passes the block number and data pointer to
 `Fee_Write`. The result query calls `Fee_GetJobResult`.
 
 This explains a common debugging surprise. `MemIf.c` contains version information code, while
 `MemIf_MainFunction.c` contains forwarding functions guarded by a combined Fee and Ea option.
-That option is off here, so the file compiles to no functions. A breakpoint there can never be hit.
+With only one of the two, the file compiles to no functions. A breakpoint there can never be hit.
 
 The package also adds its own MemIf main function in a separate source file, although the standard
 defines none. `NvM_MemIf.c` calls the variant made for use without task scheduling. It drives Fee
 and the flash driver below it, which is how the loop in the NvM adapter makes progress (note 02).
 
 For the shutdown block, `NvM_MemIf.c` obtains the device and the complete lower number from the
-generated descriptor. At run time it only adds the dataset index. It shifts nothing. Trace NvM ID **11** to device **0**, block **321**
-with index zero. A debugger displaying the lower number in hexadecimal will show `0x0141`.
+generated descriptor. At run time it only adds the dataset index. It shifts nothing. With the invented
+numbers of note 01, trace NvM ID **10** to device **0**, block **85** with index zero. A debugger
+displaying the lower number in hexadecimal will show `0x0055`.
 
 #### 3. Worked Example
 

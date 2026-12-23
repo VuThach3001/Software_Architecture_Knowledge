@@ -55,10 +55,10 @@ flowchart LR
 *Start with the task model and the scheduler, then what shared data does to priorities, then why all of it is fixed at build time.*
 
 ## In the Reference Package
-- The reference package runs about a hundred statically configured tasks on six cores; see `03_RTOS/11_RTAOS` and the OS and scheduling unit of the ECU architecture.
-- 97 basic tasks (no OS events), 92 fully preemptive and 5 non-preemptive, priorities 0 to 22; scalability class SC3 with extended status.
-- 12 standard resources (one per OS-Application, used by the RTE) and 2 internal resources that make the slow rasters of cores 0 and 5 cooperative; their generated task bodies call `Schedule()` between runnables.
-- No OS spinlocks: the RTE protects data with a core-local interrupt lock, and BSW exclusive areas use library spinlocks from `NeoBswLib/neo_BswSrv`.
+- The reference package runs statically configured tasks on six cores; see `03_RTOS/11_RTAOS` and the OS and scheduling unit of the ECU architecture.
+- Its tasks are basic tasks. Most are fully preemptive; background work has the lowest priority and shutdown the highest.
+- The RTE uses one standard resource per OS-Application. Internal resources make the slow rasters of a core cooperative; their generated task bodies call `Schedule()` between runnables.
+- The RTE protects data with a core-local interrupt lock, and BSW exclusive areas use library spinlocks from `NeoBswLib/neo_BswSrv`.
 - Package pages: [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice

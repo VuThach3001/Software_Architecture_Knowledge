@@ -69,8 +69,8 @@ flowchart TB
 - The component list `ProjectComponents.json` nests project → 141 top-level entries (118 packages of class `NeoBC`) → 142 modules (`NeoMC`) and 223 groups (`NeoGC`) → about 1,300 plain function components (`NeoFC`) plus about 390 BSW modules (`NeoFC-ARB`) and 75 AUTOSAR application parts (`NeoFC-ARA`) → about 24,300 typed artifacts in 119 class codes.
 - On disk the hierarchy is flat: one folder per function component inside the package folder; module and package files sit in 261 `__<Name>` container folders.
 - Package folders hold about 22,700 files: 5,510 C sources, 4,914 headers, 1,203 ARXML, 1,731 Java generator classes. About 650 C files are ASCET-generated and about 170 Simulink Coder-generated; `NeoCdGen` is the runtime of model code.
-- The application is mostly legacy: the application clusters hold about 710 `_neoparvar.xml` descriptions against 23 software-component descriptions; processes are scheduled by `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched` (100 tasks).
-- Configuration: `NeoConf` (88 folders, 58 of them named after a package; 142 `*_EcucValues.arxml`), `NeoGConf` (about 3,970 system constants), `NeoTOOLCONF`, presets and definitions inside packages; the configuration process writes about 7,250 files to `_neoout`.
+- The application is mostly legacy: the application clusters hold about 710 `_neoparvar.xml` descriptions against 23 software-component descriptions; processes are scheduled by `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched`.
+- Configuration: `NeoConf` (88 folders, 58 of them named after a package; 142 `*_EcucValues.arxml`), `NeoGConf` (system constants), `NeoTOOLCONF`, presets and definitions inside packages; the configuration process writes about 7,250 files to `_neoout`.
 - Vendor prefixes: about 150 `neo_` module folders, 31 `neof_` (all in `NeoSftyHw`), one `neom_` (`NeoBswLib/neom_RstExtn`).
 
 ## Practice

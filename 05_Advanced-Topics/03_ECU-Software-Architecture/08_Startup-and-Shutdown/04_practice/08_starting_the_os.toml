@@ -14,32 +14,33 @@ source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0058"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Which application mode does the EcuM pass to `StartOS` in this project?"
 options = ["`OSDEFAULTAPPMODE`", "`NEO_CALIBRATION_WAKEUP`", "`NEO_POWERTRAIN_OPERATION`", "`DONOTCARE`"]
 answer = 2
-explanation = "The default app mode in the EcuM post-build data is NEO_POWERTRAIN_OPERATION; `EcuM_SwitchOsAppMode` is an empty stub."
+explanation = "The default app mode in the EcuM post-build data is NEO_POWERTRAIN_OPERATION, the mode for normal operation."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0059"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Where is `EcuM_StartupTwo` called in the reference package?"
 options = ["As the first call of an autostart task", "At the end of `EcuM_Init`", "In the idle hook", "In the global OS `StartupHook`"]
 answer = 3
-explanation = "neo_OsShell_Hooks_Cfg.c: `StartupHook` calls only `EcuM_StartupTwo()`; the standard expects an autostart task."
+explanation = "neo_OsShell_Hooks_Cfg.c: `StartupHook` calls `EcuM_StartupTwo()`; the standard expects an autostart task."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0060"
+id = "ecu-startup-and-shutdown-q-0129"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which start counter does `neo_OsShell_LastIniTaskProc` set for the 1000 ms raster?"
-answer = 8
-answer_unit = "raster ticks"
+prompt = "Invented project: a 10 ms task counts down one start counter per slow raster. The 100 ms raster has the start value 2 and the reload value 10, and it runs when the counter reaches zero. In which 10 ms slot does it run for the second time (the first slot is slot 1)?"
+answer = 12
+answer_unit = "slot"
 abs_tolerance = 0
+explanation = "The counter reaches zero for the first time in slot 2. After the reload it needs 10 more slots: 2 + 10 = 12."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0061"
@@ -58,10 +59,10 @@ rubric = ["BswM and SchM ready before any task", "Runs between the two StartOS s
 [[item]]
 id = "ecu-startup-and-shutdown-q-0062"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "First task after power-on and the init chain"
-back = "`NeoTask_C1_Q1_Ini` (autostart, 666 processes) → NeoTask_C0_Q1 → NeoTask_C2_Q1 → NeoTask_C0_C1 → NeoTask_C5_Q1 Ini tasks → `NeoTask_C1_Q1_IniEnd` → `NeoTask_C0_C1_IniEnd` → cyclic rasters."
+back = "One init task is the autostart task. It runs its init processes and activates the next init task, often on another core. Only one init step is active at a time. The cyclic rasters start after the last one."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0063"
@@ -74,7 +75,7 @@ back = "Which tasks, alarms and schedule tables autostart (SWS_OS 7.9.15, 7.9.31
 [[item]]
 id = "ecu-startup-and-shutdown-q-0064"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Why stagger the start of the slow rasters?"
-back = "So 20, 40, 50, 100, 200 and 1000 ms tasks do not all fire in the same 10 ms slot after init; `neo_OsShell_LastIniTaskProc` sets their start counters to values from 1 to 8."
+back = "So the tasks from 20 ms to 1000 ms do not all fire in the same time slot after init; `neo_OsShell_LastIniTaskProc` sets a different start counter for each raster."

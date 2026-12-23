@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" role="img" aria-labelledby="ttl dsc">
 <title id="ttl">Post-build chain of the reference package: from the linked ELF to the deliverables</title>
-<desc id="dsc">Ten numbered boxes in two lanes after the absolute link. Hex lane: hex generation with a cross-check, a calibration check of the hex against the A2L, and the hex merge that adds separately built pieces and writes block checksums. A2L lane: A2L parts from the RTE measurement and calibration support data, address calculation from the ELF, the A2L merge, the A2L extension and the hooks preparation. Both lanes end in the write-back to _bin/neobuild. Dashed boxes after the build: the release steps, which depend on the project, and the resource models. Each box lights up in build order; a timeline below shows each post-link action to scale, about 9.8 minutes in total, most of it the hooks preparation.</desc>
+<desc id="dsc">Ten numbered boxes in two lanes after the absolute link. Hex lane: hex generation with a cross-check, a calibration check of the hex against the A2L, and the hex merge that adds separately built pieces and writes block checksums. A2L lane: A2L parts from the RTE measurement and calibration support data, address calculation from the ELF, the A2L merge, the A2L extension and the hooks preparation. Both lanes end in the write-back to _bin/neobuild. Dashed boxes after the build: the release steps, which depend on the project, and the resource models. Each box lights up in build order; a timeline below shows each post-link action to scale, about 6 minutes in total with invented times; the hooks preparation is the longest.</desc>
 <style>
 text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 .t { font-size: 11.5px; font-weight: 700; } .d { font-size: 10.5px; fill: #444; } .h { font-size: 16px; font-weight: 700; } .cap { font-size: 11px; fill: #555; } .lane { font-size: 11px; font-weight: 700; fill: #777; }
@@ -30,7 +30,7 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 <g><rect class="box " x="22" y="161" width="124" height="62" rx="8"/><rect class="hl k0" x="22" y="161" width="124" height="62" rx="8"/><text class="t" x="30" y="180">1  Absolute link</text><text class="d" x="30" y="198">ELF and map</text><text class="d" x="30" y="213">(compiler topic)</text></g>
 <g><rect class="box hexl" x="160" y="96" width="124" height="62" rx="8"/><rect class="hl k1" x="160" y="96" width="124" height="62" rx="8"/><text class="t" x="168" y="115">2  Hex + check</text><text class="d" x="168" y="133">two converters,</text><text class="d" x="168" y="148">content compared</text></g>
 <g><rect class="box a2ll" x="160" y="226" width="124" height="62" rx="8"/><rect class="hl k2" x="160" y="226" width="124" height="62" rx="8"/><text class="t" x="168" y="245">3  A2L parts</text><text class="d" x="168" y="263">from RTE MC data</text><text class="d" x="168" y="278">to A2L fragment</text></g>
-<g><rect class="box a2ll" x="298" y="226" width="124" height="62" rx="8"/><rect class="hl k3" x="298" y="226" width="124" height="62" rx="8"/><text class="t" x="306" y="245">4  Addresses</text><text class="d" x="306" y="263">ELF + DWARF:</text><text class="d" x="306" y="278">1.08 M elements</text></g>
+<g><rect class="box a2ll" x="298" y="226" width="124" height="62" rx="8"/><rect class="hl k3" x="298" y="226" width="124" height="62" rx="8"/><text class="t" x="306" y="245">4  Addresses</text><text class="d" x="306" y="263">ELF + DWARF:</text><text class="d" x="306" y="278">members, bit fields</text></g>
 <g><rect class="box a2ll" x="436" y="226" width="124" height="62" rx="8"/><rect class="hl k4" x="436" y="226" width="124" height="62" rx="8"/><text class="t" x="444" y="245">5  A2L merge</text><text class="d" x="444" y="263">template, parts,</text><text class="d" x="444" y="278">customer snippets</text></g>
 <g><rect class="box a2ll" x="574" y="226" width="124" height="62" rx="8"/><rect class="hl k5" x="574" y="226" width="124" height="62" rx="8"/><text class="t" x="582" y="245">6  A2L extension</text><text class="d" x="582" y="263">adds constants,</text><text class="d" x="582" y="278">applies lists, groups</text></g>
 <g><rect class="box hexl" x="436" y="96" width="124" height="62" rx="8"/><rect class="hl k6" x="436" y="96" width="124" height="62" rx="8"/><text class="t" x="444" y="115">7  Cal. check</text><text class="d" x="444" y="133">hex vs A2L limits</text><text class="d" x="444" y="148">and axis order</text></g>
@@ -53,23 +53,23 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 <text class="d" x="744" y="221">final hex</text>
 <rect class="ext" x="22" y="322" width="300" height="44" rx="8"/><text class="t" x="32" y="340">After the build: release steps</text><text class="d" x="32" y="356">for example release test and packaging</text>
 <rect class="ext" x="340" y="322" width="320" height="44" rx="8"/><text class="t" x="350" y="340">After the build: resource models</text><text class="d" x="350" y="356">ELF to timing model; memory, OS and NV resource model</text>
-<text class="t" x="22" y="396">Post-link actions to scale (wall clock, about 9.8 min starting 14:58:01)</text>
-<rect class="seg sh" x="22.0" y="404" width="8.9" height="22"/><rect class="shl k1" x="22.0" y="404" width="8.9" height="22"/>
-<rect class="seg sa" x="30.9" y="404" width="32.6" height="22"/><rect class="shl k2" x="30.9" y="404" width="32.6" height="22"/>
-<text class="d" x="34.9" y="419">3</text>
-<rect class="seg sa" x="63.6" y="404" width="20.7" height="22"/><rect class="shl k3" x="63.6" y="404" width="20.7" height="22"/>
-<rect class="seg sa" x="84.3" y="404" width="102.4" height="22"/><rect class="shl k4" x="84.3" y="404" width="102.4" height="22"/>
-<text class="d" x="88.3" y="419">5</text>
-<rect class="seg sa" x="186.7" y="404" width="60.0" height="22"/><rect class="shl k5" x="186.7" y="404" width="60.0" height="22"/>
-<text class="d" x="190.7" y="419">6</text>
-<rect class="seg sh" x="246.7" y="404" width="91.1" height="22"/><rect class="shl k6" x="246.7" y="404" width="91.1" height="22"/>
-<text class="d" x="250.7" y="419">7</text>
-<rect class="seg sh" x="337.8" y="404" width="15.4" height="22"/><rect class="shl k7" x="337.8" y="404" width="15.4" height="22"/>
-<rect class="seg sa" x="353.2" y="404" width="551.0" height="22"/><rect class="shl k8" x="353.2" y="404" width="551.0" height="22"/>
-<text class="d" x="357.2" y="419">9</text>
-<rect class="seg sm" x="904.2" y="404" width="53.8" height="22"/><rect class="shl k9" x="904.2" y="404" width="53.8" height="22"/>
-<text class="d" x="908.2" y="419">10</text>
-<text class="d" x="22" y="444">Steps 2 to 8 (hex, A2L parts, addresses, merge, extension in two runs, calibration check, hex merge) take about 3.5 min together.</text>
-<text class="d" x="22" y="460">Step 9, the hooks preparation, takes 5 min 46 s; step 10, the write-back, 34 s. Times from the build performance log.</text>
+<text class="t" x="22" y="396">Post-link actions to scale (demo build, invented times, about 6 min)</text>
+<rect class="seg sh" x="22.0" y="404" width="12.8" height="22"/><rect class="shl k1" x="22.0" y="404" width="12.8" height="22"/>
+<rect class="seg sa" x="34.8" y="404" width="51.3" height="22"/><rect class="shl k2" x="34.8" y="404" width="51.3" height="22"/>
+<text class="d" x="38.8" y="419">3</text>
+<rect class="seg sa" x="86.1" y="404" width="25.6" height="22"/><rect class="shl k3" x="86.1" y="404" width="25.6" height="22"/>
+<rect class="seg sa" x="111.8" y="404" width="128.2" height="22"/><rect class="shl k4" x="111.8" y="404" width="128.2" height="22"/>
+<text class="d" x="115.8" y="419">5</text>
+<rect class="seg sa" x="240.0" y="404" width="102.6" height="22"/><rect class="shl k5" x="240.0" y="404" width="102.6" height="22"/>
+<text class="d" x="244.0" y="419">6</text>
+<rect class="seg sh" x="342.5" y="404" width="102.6" height="22"/><rect class="shl k6" x="342.5" y="404" width="102.6" height="22"/>
+<text class="d" x="346.5" y="419">7</text>
+<rect class="seg sh" x="445.1" y="404" width="51.3" height="22"/><rect class="shl k7" x="445.1" y="404" width="51.3" height="22"/>
+<rect class="seg sa" x="496.4" y="404" width="307.7" height="22"/><rect class="shl k8" x="496.4" y="404" width="307.7" height="22"/>
+<text class="d" x="500.4" y="419">9</text>
+<rect class="seg sm" x="804.1" y="404" width="153.9" height="22"/><rect class="shl k9" x="804.1" y="404" width="153.9" height="22"/>
+<text class="d" x="808.1" y="419">10</text>
+<text class="d" x="22" y="444">Steps 2 to 8 (hex, A2L parts, addresses, merge, extension in two runs, calibration check, hex merge) take about 3 min together.</text>
+<text class="d" x="22" y="460">Step 9, the hooks preparation, takes 2 min, the longest single step; step 10, the write-back, takes 1 min.</text>
 <text class="d" x="22" y="484">As a still picture: follow the numbers; the lanes meet at the calibration check, the hex merge (it reads the address table, not drawn), the hooks prep and the write-back.</text>
 </svg>

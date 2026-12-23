@@ -31,15 +31,15 @@ answer = 0
 explanation = "An action that creates data must run before an action that reads it; predecessor and follow-up links add explicit ordering."
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0021"
+id = "ecu-workspace-and-build-pipeline-q-0063"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Phase 1 ran from 13:15 to 14:04 and phase 2 from 14:11 to 15:08. What percentage of the end-to-end time (13:15 to 15:08) is phase 1?"
-answer = 43
+prompt = "In the invented demo build phase 1 runs from 9:25 to 9:55 and phase 2 from 10:00 to 10:40. What percentage of the end-to-end time (9:25 to 10:40) is phase 1?"
+answer = 40
 answer_unit = "%"
 tolerance = 0.05
-explanation = "49 min of 113 min ≈ 43 %."
+explanation = "30 min of 75 min = 40 %."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0022"

@@ -31,25 +31,25 @@ answer = 0
 explanation = "TR_Methodology 3.6.1.29 takes support data, the map, the flat map and alias names; C sources are not an input."
 
 [[item]]
-id = "ecu-post-build-q-0020"
+id = "ecu-post-build-q-0109"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The template holds 94,877 characteristics; the merged internal A2L 118,262. How many characteristics come from the other parts?"
-answer = 23385
+prompt = "Invented numbers: the template holds 900 characteristics, the merged A2L 1,100. How many characteristics come from the other parts?"
+answer = 200
 answer_unit = "characteristics"
 abs_tolerance = 0
 
 [[item]]
 id = "ecu-post-build-q-0021"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "List the A2L parts of the reference package and the three things `asap2.a2lmerge` does with them."
 model_answer = """
 Parts: the data-stage template `*.a2ltpl` (most characteristics and measurements, address placeholders),
 the RTE part `ar_a2lgen.a2l` from `asap2.ara2lgen`, the measurement-copy part `neomsgcp.a2l`, interface parts per
-access path in `asap2/agi` (XCP, ETK, service-based bypass, bypass, dataset extension), and two snippets from
+access path in `asap2/agi`, and two snippets from
 `asap2_files.lst` (customer shared software, bypass adaptation). The merge (1) builds the final ADX, (2) renders the
 header and template with addresses into `_internal_org.a2l`, (3) merges the other parts and snippets into one
 module in `_merged.a2l`, warning on duplicates that differ.
@@ -65,18 +65,18 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0022"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Merge duplicates in the reference package: kinds and counts"
-back = "Objects in both platform and customer A2L that differ: 4,560 upper limits, 758 lower limits, 310 conversion coefficients (measurements), 1,056 function versions. Warnings, not errors; log `a2lmerger.log`."
+prompt = "Merge duplicates in an A2L: which differences does the merger report?"
+back = "Objects in both the platform part and the customer snippet that differ: upper or lower limits, conversion coefficients, function versions. Warnings, not errors; log `a2lmerger.log`. A limit warning can be only rounding."
 
 [[item]]
 id = "ecu-post-build-q-0023"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "`_internal_org.a2l` vs `_merged.a2l`"
-back = "`_bin/neobuild/<project>_internal_org.a2l`: header + data-stage template with addresses (94,877 CHAR, 71,087 MEAS). `_neogen/neobuild/module/asap2/<project>_merged.a2l`: after adding RTE, measurement-copy and interface parts and the snippets (118,262 CHAR, 78,964 MEAS)."
+back = "`_bin/neobuild/<project>_internal_org.a2l`: header + data-stage template with addresses. `_neogen/neobuild/module/asap2/<project>_merged.a2l`: after adding RTE, measurement-copy and interface parts and the snippets."
 
 [[item]]
 id = "ecu-post-build-q-0024"

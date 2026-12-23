@@ -84,5 +84,5 @@ id = "os-fundamentals-q-0017"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Locks of the reference package"
-back = "14 OS resources: 12 standard (one per OS-Application, used by the RTE for task notifications) and 2 internal cooperative groups (slow rasters of cores 0 and 5, with Schedule() between runnables). No OS spinlocks; the RTE uses a core-local interrupt lock and BSW exclusive areas use library spinlocks."
+prompt = "Which locks does the reference package use, and for what?"
+back = "OS resources: one standard resource per OS-Application, used by the RTE for task notifications, and internal ones for cooperative groups of slow rasters, with Schedule() between runnables. Otherwise the RTE uses a core-local interrupt lock, and BSW exclusive areas use library spinlocks."

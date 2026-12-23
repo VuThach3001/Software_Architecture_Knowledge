@@ -58,7 +58,7 @@ sequenceDiagram
     LK->>LK: relocatable link with rel_linker_cmd.lcf
     LK->>LK: variable reduction → reloc_vared.elf
     LK->>LK: absolute link with prj_linker_cmd.lcf → ELF + map
-    Note over LP,LK: 15 s preprocessing, then three linker runs (about 1 min)
+    Note over LP,LK: preprocessing once, then three linker runs
 ```
 *Two inventories, two linker command files, two of the three linker runs: grouping first, placing last.*
 
@@ -68,8 +68,8 @@ project configuration of the memory-layout module `NeoBswLib/neo_MemLay`:
 
 | File | Lines | Made of | Becomes | Used by |
 |---|---|---|---|---|
-| `group.inv` | 347 | `TEMPLATE_GROUP_SECTION_CODE/CONST/DATA/BSS`, prolog/epilog, alignment macros, `#ifdef` | `rel_linker_cmd.lcf` (65,397 lines) | relocatable link |
-| `locate.inv` | 787 | `TEMPLATE_LOCATE_*` macros (data, RAM start, free RAM, large RAM areas), `#ifdef` | `prj_linker_cmd.lcf` (105,849 lines) | absolute link |
+| `group.inv` | 347 | `TEMPLATE_GROUP_SECTION_CODE/CONST/DATA/BSS`, prolog/epilog, alignment macros, `#ifdef` | `rel_linker_cmd.lcf` | relocatable link |
+| `locate.inv` | 787 | `TEMPLATE_LOCATE_*` macros (data, RAM start, free RAM, large RAM areas), `#ifdef` | `prj_linker_cmd.lcf` | absolute link |
 
 An inventory is therefore neither C nor linker syntax: it is a list of macro calls, one per
 group of sections or per placement, with conditional blocks for variants. Next to it the project
@@ -85,7 +85,7 @@ says *how to write it* for this linker. A change of device or compiler changes t
 the inventory.
 
 ##### Preprocessing
-`build.link.linkerpreproc` (15 s) runs the compiler suite's C preprocessor once per inventory,
+`build.link.linkerpreproc` runs the compiler suite's C preprocessor once per inventory,
 driven by two option files in `_neogen/neobuild/module/build/opt`:
 `preprocessor_relocatable_inv.opt` (input `group.inv`, output `rel_linker_cmd.lcf`) and
 `preprocessor_absolute_inv.opt` (input `locate.inv`, output `prj_linker_cmd.lcf`). Their include
@@ -138,7 +138,7 @@ the variable appears under the output section with an address inside that range.
 | Expansion | compiler suite preprocessor, option files | `cpp -P -x assembler-with-cpp` or CMake custom command |
 | Device specifics | generated `neo_MemLay_LinkerMacro_Cfg.h` | per-SoC include files and devicetree-derived macros |
 | Placement of one object | relocation headers + MemMap sections | `__attribute__((section(...)))` + script rules |
-| Check the result | map file (about 535,000 lines) | `.map`, `nm`, `objdump -h` |
+| Check the result | map file | `.map`, `nm`, `objdump -h` |
 
 Zephyr is the best-known open example of the same idea: its linker scripts are C-preprocessed
 templates fed with generated headers (to verify the exact mechanism per version).

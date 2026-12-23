@@ -31,27 +31,27 @@ answer_unit = "bytes from the root"
 abs_tolerance = 0
 
 [[item]]
-id = "ecu-post-build-q-0012"
+id = "ecu-post-build-q-0108"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The ELF-derived ADX has 1,081,344 elements, the final ADX 1,164,077. What is the net gain in elements?"
-answer = 82733
+prompt = "Invented numbers: the ELF gives 1,000 ADX elements. The merge drops 10 that are not unique, the mapping files add 40 and the extra ADX files 50. How many elements does the final ADX have?"
+answer = 1080
 answer_unit = "elements"
 abs_tolerance = 0
 
 [[item]]
 id = "ecu-post-build-q-0013"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Describe how the final ADX of the reference package is built and name the later steps that read it."
 model_answer = """
 `asap2.adc.greenhills` runs the address calculator on the absolute ELF and writes `<project>_adc.adx`
-(1,081,344 elements with label, category, address, size, compilation unit, root offset, array and bit-field data).
-The first part of `asap2.a2lmerge` merges it with the mapping ADX files (RTE part and data stage), 16 extra ADX
-files (one from the customer shared software, 15 generated into `_neoout`) and the core export list into
-`<project>.adx` (1,164,077 elements, 221,357 with a mapping name). The A2L template, the hex merge, the hooks
+(elements with label, category, address, size, compilation unit, root offset, array and bit-field data).
+The first part of `asap2.a2lmerge` merges it with the mapping ADX files (RTE part and data stage), extra ADX
+files (from the customer shared software and generated into `_neoout`) and the core export list into
+`<project>.adx` (some elements now with a mapping name). The A2L template, the hex merge, the hooks
 preparation and the resource analysis read it.
 """
 rubric = [

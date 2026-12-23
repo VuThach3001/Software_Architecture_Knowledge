@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "9000a, 9000b, 9000e, y000h, y000m, y000n, axcvb" }
     - { release: R19-11, document: SRS_BSWGeneral, section: "5.1.1.22, 5.1.1.23, 5.1.1.26" }
   code:
-    - { package: configuration_output, path: "_neoout", symbols: [CanIf_Cfg.h, CANIF_CONFIGURATION_VARIANT, CanIf_PBcfg.c, EcuM_PBcfg.c, EcuM_Lcfg.c, E2EXf_Lcfg.c] }
+    - { package: configuration_output, path: "_neoout", symbols: [CanIf_Cfg.h, CANIF_CONFIGURATION_VARIANT, CanIf_PBcfg.c, EcuM_PBcfg.c, EcuM_Lcfg.c] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap", symbols: [CanIf_MemMap.h, CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED] }
     - { package: NeoCanStack, path: "NeoCanStack/CanIf", symbols: [CanIf_Init.c] }
 status: reviewed
@@ -112,23 +112,22 @@ y000m): those state which classes a module implementation allows for its paramet
 > variant switch and whether `<Mip>_Init` actually uses its pointer (CanIf below).
 
 #### 2. In the Reference Package
-- `_neoout` holds 194 `*_Cfg.h`, 105 `*_Cfg.c`, 72 `*_PBcfg.c`, 58 `*_PBcfg.h` and only three
-  `*_Lcfg.c` (`EcuM_Lcfg.c`, `E2EXf_Lcfg.c` and one gateway router) — link time is as rare as
-  the theory predicts.
+- `_neoout` holds many `*_Cfg.h`, `*_Cfg.c` and `*_PBcfg.c` files, but only a few `*_Lcfg.c` files
+  such as `EcuM_Lcfg.c` — link time is as rare as the theory predicts.
 - CanIf has a `_neoout/CanIf_PBcfg.c` with its `CanIf_Config` structure, but it is configured as
   pre-compile: `CANIF_CONFIGURATION_VARIANT` is `CANIF_CFG_VAR_PC` in `_neoout/CanIf_Cfg.h`, so
   `CanIf_Init` ignores its parameter and uses `&CanIf_Config`, and EcuM's table passes
   `NULL_PTR` for CanIf (note 05). The structure sits in `CANIF_START_SEC_CONFIG_DATA_UNSPECIFIED`;
   `CanIf_MemMap.h` also offers `..._CONFIG_DATA_POSTBUILD_*` keywords, but no CanIf source uses
   them. Its optional features are pre-compile switches in `_neoout/CanIf_Cfg.h`.
-- There is one EcuM configuration set: the array of sets in `_neoout/EcuM_PBcfg.c` has a single
-  entry (`ECUM_NO_OF_ECUMCONFIGSETS` is 1). Hardware and vehicle variants are handled
-  elsewhere — see the planned note
+- The array of EcuM configuration sets is in `_neoout/EcuM_PBcfg.c`, and
+  `ECUM_NO_OF_ECUMCONFIGSETS` gives their number. With a single set there is nothing to select at
+  startup. Hardware and vehicle variants can also be handled elsewhere — see the planned note
   [Device variants](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/14_Multicore-and-Variants/01_learning/06_device_variants.md).
-- No separate post-build segment exists in this build: 34 `*_PBcfg.c` files use
-  `..._CONFIG_DATA_POSTBUILD_*` or `..._VAR_CLEARED_POSTBUILD_*` keywords, but every
-  post-build branch in the generated memory-mapping headers selects the default read-only
-  section, so the data is linked with the ordinary constants.
+- Many `*_PBcfg.c` files use `..._CONFIG_DATA_POSTBUILD_*` keywords. The keyword alone gives no
+  separate segment. The generated memory-mapping header decides: if its post-build branch selects
+  the default read-only section, the data is linked with the ordinary constants and cannot be
+  loaded on its own.
 - Where generated files come from: planned notes
   [Where configuration lives](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/09_where_configuration_lives.md)
   and [Generated configuration code and reports](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/08_generated_configuration_code_and_reports.md).

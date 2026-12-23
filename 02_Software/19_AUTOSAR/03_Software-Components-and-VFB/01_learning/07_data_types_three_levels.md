@@ -107,14 +107,14 @@ two ends before interpreting a small difference between a local watch and a netw
 
 #### 2. In the Reference Package
 
-In the reference package, `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml` contains one mapping set with 33
-entries. Its internal behavior references that set. Resolve the application references against primitive
+In the reference package, `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml` contains one mapping set. Its
+internal behavior references that set. Resolve the application references against primitive
 types in the same file and the implementation references against `_neoout/Platform_Types.arxml`. This
-particular lookup matches 27 entries.
+lookup finds most entries, but not all.
 
-Follow their base references into `_neoout/PlatformBase_Types.arxml`. Thirteen mappings use the platform
-implementation type `uint32`, whose base definition gives a width of 32 bits. The six entries outside the
-27 require a wider search. The three-file lookup alone cannot classify those six as broken references.
+Follow their base references into `_neoout/PlatformBase_Types.arxml`. Some mappings use the platform
+implementation type `uint32`, whose base definition gives a width of 32 bits. The entries that the lookup did not
+find require a wider search. The three-file lookup alone cannot classify them as broken references.
 
 #### 3. Worked Example
 

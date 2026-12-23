@@ -111,8 +111,8 @@ lifecycle question. A separate breakpoint on the relevant access answers a commu
 
 In `NeoConf/__CONFIG`, follow the plugin configuration reference in `config_Rte_Rips_Cfg.arxml` to SRCom.
 The implementation reference in `config_Rte_Rips_EcucValues.arxml` identifies `BSWIMPL_Rte_Rips_SRCom`.
-The capability settings in `config_Rte_Rips_SRCom_Prot_EcucValues_4Rte.arxml` enable explicit read and
-write support and disable implicit read and write support.
+The capability settings in `config_Rte_Rips_SRCom_Prot_EcucValues_4Rte.arxml` say for each kind of access, explicit
+or implicit read and write, whether the plugin supports it.
 
 Under `_neogen/neobuild/filegroup/src_files/rtegen`, compare the SRCom start call in `Rte_Lib.c` with the
 write path in `Rte.c`. The latter returns the plugin write result to its caller. A separate operation

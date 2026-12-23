@@ -51,5 +51,5 @@ id = "ar-software-components-and-vfb-q-0036"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why do six shared parameter prototypes alone fail to establish a parameter port?"
+prompt = "Why do shared parameter prototypes alone fail to establish a parameter port?"
 back = "They describe internal shared parameters. Check a port's interface reference to establish port-based access."

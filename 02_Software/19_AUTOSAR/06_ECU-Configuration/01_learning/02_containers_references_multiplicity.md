@@ -118,11 +118,10 @@ of a feature's details may appear only when the feature is switched on. Editors 
 this to hide what does not apply, and validators to flag values that should not exist.
 
 #### 2. In the Reference Package
-Across its 371 module definitions the package declares 3,632 parameter containers and
-83 choice containers; 2,022 elements have an unbounded upper multiplicity. References:
-1,010 ordinary, 220 symbolic-name, 176 foreign, 72 choice, 20 instance and 18 URI
-references. The values contain about 84,000 container values and 29,000 reference
-values.
+The 371 module definitions of the package use parameter containers far more often than
+choice containers, and many elements have an unbounded upper multiplicity. All kinds of references occur:
+ordinary ones most often, then symbolic-name, foreign, choice, instance and URI
+references.
 
 CanIf's vendor definition (`NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`) shows the
 pattern: `CanIfCtrlDrvCfg 1..*` with `CanIfCtrlCfg 1..*` inside, `CanIfInitCfg 1..1` with

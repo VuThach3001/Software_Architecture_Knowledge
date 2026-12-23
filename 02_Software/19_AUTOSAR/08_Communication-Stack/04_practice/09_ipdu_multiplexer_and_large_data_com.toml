@@ -47,9 +47,9 @@ prompt = "What determines the start of the next entry in a dynamic container?"
 back = "Advance from the current header by its size plus the payload length it declares."
 
 [[item]]
-id = "ar-communication-stack-q-0054"
+id = "ar-communication-stack-q-0069"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Which LdCom directions are configured for TP in the inspected export?"
-back = "Both directions. One I-PDU sends and the other receives."
+prompt = "Which two settings of an LdComIPdu entry tell you which LdCom functions to follow?"
+back = "Its direction, send or receive, and its API type, interface or TP."

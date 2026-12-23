@@ -124,22 +124,22 @@ must raise an error (SWS_MemMap_00036). Because it is included repeatedly, the h
 include guard (SWS_BSW_00249).
 
 #### 2. In the Reference Package
-- There are 1,383 `*_MemMap.h` files: 1,072 for components in
-  `_neogen/neobuild/filegroup/includes/neortecfggen` and 269 for BSW modules in
-  `_neogen/neobuild/filegroup/includes/armemmap`, both sets generated during the build; the other 42
-  are 14 headers each in the `project` and `rtaos` include folders and 14 in package folders. The component
+- Two sets of `*_MemMap.h` files are generated during the build: one for components in
+  `_neogen/neobuild/filegroup/includes/neortecfggen` and one for BSW modules in
+  `_neogen/neobuild/filegroup/includes/armemmap`. A few more headers lie in the `project` and `rtaos`
+  include folders and in package folders. The component
   headers come from the RTE configuration generator (build action `rtegen.conf.neortecfggen`).
   The module headers come from the build action `rtegen.codegen.armemmap`, which uses the
-  `NeoCel/MemMap` templates (`MemMap_ArTemplate.xpt` and a pragma profile per device such as
-  `MemMap_ArPragmaPf_ST.xpt`) plus platform and project pragma configurations.
-- `armemmap/CanIf_MemMap.h` (122 lines) handles 17 start and 17 stop keywords — code, fast
+  `NeoCel/MemMap` templates (`MemMap_ArTemplate.xpt` and a pragma profile per
+  device) plus platform and project pragma configurations.
+- `armemmap/CanIf_MemMap.h` handles pairs of start and stop keywords — code, fast
   code, post-build configuration, constants and cleared variables by alignment — in one
   `#if defined … #elif` chain. Each branch emits a Green Hills `#pragma ghs section` and
   undefines the keyword; the last branch is an `#error`. No include guard, as required.
 - Every CanIf branch selects the compiler's *default* section (`text=default`,
   `rodata=default`, `bss=default`): the integrator maps CanIf into the ordinary sections, so
-  the wrapping costs nothing here. 200 of the 269 module headers in `armemmap` select only
-  default sections; the others name dedicated sections.
+  the wrapping costs nothing here. Most module headers in `armemmap` do the same; the others
+  name dedicated sections.
 - Section names seen across the headers carry the reset class and the alignment, for example
   `.bss.PORST.a1`, `.bss.TRAPRST.a4` or `.rodata.caldata.a1`; the init-policy idea is mapped to
   reset classes of the target (to verify how each class is initialised in the startup code).
@@ -164,9 +164,11 @@ void MyMod_MainFunction(void) { MyMod_Counter_u16++; }
 #include "MyMod_MemMap.h"
 ```
 
-On a GCC target the header could turn the first block into an attribute or a
-`#pragma GCC section`-style directive for a `.bss` subsection; the linker script then gathers
-all `.bss.*` input sections into a RAM region that the startup code zeroes.
+GCC has no section pragma, so on a GCC target the header cannot do this job alone. Two ways are
+common: a `section` attribute at each object, hidden in a macro, or the option `-fdata-sections`,
+which gives every object its own `.bss.<name>` input section. Clang offers a block pragma,
+`#pragma clang section`. In all cases the linker script then gathers the `.bss.*` input sections
+into a RAM region that the startup code zeroes.
 
 #### 4. Elsewhere
 

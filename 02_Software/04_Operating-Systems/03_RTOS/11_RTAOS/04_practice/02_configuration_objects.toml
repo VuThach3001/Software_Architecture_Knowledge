@@ -34,15 +34,16 @@ explanation = "ISO 17356-3 defines 0 as the lowest priority and larger values as
 source = { spec = "R19-11:SWS_OS", section = "10.2.31" }
 
 [[item]]
-id = "rtaos-q-0012"
+id = "rtaos-q-0069"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "How many OsTask containers does the reference package's Os_EcucValues.arxml declare?"
-answer = 97
+prompt = "Invented project: 4 OS-Applications list 10, 0, 7 and 4 entries in `OsAppTaskRef`. How many `OsTask` containers does the project have?"
+answer = 21
 answer_unit = "tasks"
 abs_tolerance = 0
-source = { code = "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
+explanation = "Every task belongs to exactly one OS-Application, so the references add up to the number of tasks: 10 + 0 + 7 + 4 = 21."
+source = { spec = "R19-11:SWS_OS", section = "7.6.1" }
 
 [[item]]
 id = "rtaos-q-0013"
@@ -81,9 +82,9 @@ prompt = "Which application mode must every AUTOSAR OS configuration contain?"
 back = "`OSDEFAULTAPPMODE`, for ISO 17356 compatibility (SWS_OS 10.2.1). Application modes select which tasks, alarms and schedule tables autostart in StartOS."
 
 [[item]]
-id = "rtaos-q-0016"
+id = "rtaos-q-0070"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Which OS object kinds does the reference package leave empty?"
-back = "OsEvent, OsSpinlock and OsIoc: 0 each in NeoConf/NeoOs/Os/Os_EcucValues.arxml. All tasks are basic, cores lock with platform services, and IOC channels come from the RTE side."
+prompt = "Which OS object kinds may a project leave empty, and why?"
+back = "`OsEvent`: basic tasks never wait. `OsSpinlock`: cores can also lock with services of the platform. `OsIoc`: the RTE generator can define the channels. Tasks, OS-Applications (on multicore) and `OSDEFAULTAPPMODE` are always needed."

@@ -24,7 +24,7 @@ status: reviewed
 - Which file names tell you a value's configuration class: `_Cfg`, `_Lcfg`, `_PBcfg`?
 - What does AUTOSAR say each configuration class means for compiling and linking?
 - What else does a generator write besides C code, and who reads it?
-- What is a symbolic name, and where do the 79 NvM block ids come from?
+- What is a symbolic name, and where do the NvM block ids come from?
 - What does a configuration report contain, and when is it the fastest way to an answer?
 - How does the software build find out which generated files to compile?
 
@@ -65,7 +65,7 @@ of them in sub-folders.
 
 | Kind | Files in `_neoout` | Example |
 |---|---:|---|
-| pre-compile code | 105 `*_Cfg.c`, 194 `*_Cfg.h` | `NvM_Cfg.c` (300 KB), `ComM_Cfg.c` |
+| pre-compile code | 105 `*_Cfg.c`, 194 `*_Cfg.h` | `NvM_Cfg.c`, `ComM_Cfg.c` |
 | link-time code | 3 `*_Lcfg.c`, 2 `*_Lcfg.h` | `EcuM_Lcfg.c`, `E2EXf_Lcfg.c`, a PDU router complex-gateway part |
 | post-build code | 72 `*_PBcfg.c`, 58 `*_PBcfg.h` | `Com_PBcfg.c`, `PduR_PBcfg.c`, `ComM_PBcfg.c` |
 | all C sources and headers | 1,249 `.c`, 1,141 `.h` | including `Init`, `Partition`, `Main` parts |
@@ -88,28 +88,26 @@ interfaces, and `_EOC` files (91) that hold AUTOSAR execution-order constraints 
 references to the module's events). Neither RTE input list of phase 2 nor the software build's
 inventory names the `_EOC` files (to verify who reads them). The 9 `_EcucValuesPro` files,
 written by the modules' export actions, are the **completed** values of memory and
-fault-management modules: `NvM_EcucValuesPro.arxml` (674 KB) holds all 79 NvM blocks with
-defaults filled in — 18 to 38 parameter values per block, 22 for most — whereas the sources
-contain only what someone set: the project file sets one parameter of `ECUM_CFG_NVM_BLOCK`,
-the completed file has 24. The software-build inventory classifies these files as
+fault-management modules: `NvM_EcucValuesPro.arxml` holds all NvM blocks with
+defaults filled in, whereas the sources
+contain only what someone set: a project file may set one parameter of a block,
+and the completed file has all of them. The software-build inventory classifies these files as
 `PJTECUCVPRO` in an AUTOSAR file list, but neither RTE generator's input list contains them
 (to verify which phase-2 tool reads them).
 
 ##### Symbolic names
 `NvM_Cfg.h` defines one symbolic name per block, `NvMConf_NvMBlockDescriptor_<name>`, with the
-block id the generator assigned (0, 1, 2, … for 79 blocks). Application code and other
+block id the generator assigned (0, 1, 2, …). Application code and other
 modules use the name, never the number — so a forwarder that adds a block shifts numbers but
 breaks no code. Every unit that includes `NvM_Cfg.h` must be recompiled when an id moves
 ([Dependency driven builds](../../../../02_Software/05_Build-System/02_Make-CMake/01_learning/01_dependency_driven_builds.md)).
 
 ##### Reports and the problems log
-A report is a readable dump of what the generator saw. `NvM_Report.txt` (267 KB) starts with
+A report is a readable dump of what the generator saw. `NvM_Report.txt` starts with
 module, vendor and version identification, then lists every container and parameter with its
-value; a CSV twin can be generated from a second template when a switch enables it (not in
-this run). It is the fastest way to answer "what
+value; a CSV twin can be generated from a second template when a switch enables it. It is the fastest way to answer "what
 value did NvM actually use for block X?" — faster than merging `NeoConf`, `_neofwd` and defaults in
-your head. Problems of the whole run are collected in `_neolog/problems_bak.log` (12,975 lines:
-1,843 errors, 7,667 warnings in this run) — see
+your head. Problems of the whole run are collected in `_neolog/problems_bak.log` — see
 [Build logs and failure triage](../../02_Workspace-and-Build-Pipeline/01_learning/05_build_logs_and_failure_triage.md).
 
 #### 3. Worked Example

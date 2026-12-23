@@ -9,7 +9,6 @@ sources:
     - { release: R19-11, document: EXP_LayeredSoftwareArchitecture, section: "Introduction (94jt1); 1.1 (94ju9); Integration and Runtime Aspects (y331b)" }
   code:
     - { package: NeoOs, path: "NeoOs/Os" }
-    - { package: configuration_output, path: "_neoout", symbols: [Xcp_Cfg.h, XcpOnEth_Cfg.h] }
     - { package: NeoVBsw, path: "NeoVBsw" }
 status: reviewed
 ---
@@ -116,12 +115,10 @@ both platforms, such as IPsec and an extension of diagnostics over IP (2.1).
   [Generated task bodies](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md)).
 - Its networks are signal-based: CAN, FlexRay, LIN and SENT stacks (`NeoCanStack`, `NeoFrStack`,
   `NeoLinStack`, `NeoSentStack`, `NeoComServices`).
-- Ethernet appears only in simulation: `NeoVBsw` has Ethernet stubs (`vEth`, `vEthTrcv`) for the
-  virtual ECU. XCP on Ethernet is switched off in `_neoout/Xcp_Cfg.h` (only XCP on FlexRay is on),
-  and the generated `XcpOnEth_Cfg.h` is an empty header. The package has no socket adaptor,
-  TCP/IP, Ethernet interface or service discovery module, and `_neoout` has no configuration for
-  them, so service-oriented communication, and with it signal-service translation, is not part
-  of this software.
+- Service-oriented communication on Classic would need more modules: an Ethernet interface, TCP/IP, a
+  socket adaptor and service discovery. To find out whether a Classic project uses it, look for these
+  modules and for their configuration in `_neoout`. For the virtual ECU, `NeoVBsw` has Ethernet stubs
+  (`vEth`, `vEthTrcv`).
 - The package as a whole: planned note [What the reference package is](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/01_what_the_reference_package_is.md).
 
 #### 4. Elsewhere

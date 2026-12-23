@@ -11,7 +11,7 @@ sources:
   code:
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Component_SWCD.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_Rte_EcucValues.arxml" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: ["NeoTask_<task>.c"] }
 status: reviewed
 ---
 
@@ -116,12 +116,13 @@ trace the calling API. Searching for another task to host the server would miss 
 #### 2. In the Reference Package
 
 The reference package supplies a useful counterexample to searching by runnable name alone. The generated
-wrapper description points from a 0.1 second timing event to `RE_NeoEGRClgLP_Mon_Proc`. The symbol field
+wrapper description points from a timing event to `RE_NeoEGRClgLP_Mon_Proc`. The symbol field
 gives `NeoEGRClgLP_Mon_Proc`.
 
-In `NeoRteCfgGen_Rte_EcucValues.arxml` the event maps to `NeoTask_C0_Q1_100ms` at position 240. The
+In `NeoRteCfgGen_Rte_EcucValues.arxml` the event maps to a task, whose name follows the pattern
+`NeoTask_<Core>_<Partition>_<Period>`, and to a position in this task. The
 generated task calls the process symbol between its tracing hooks. The period comes from the timing
-information. The number 240 only helps locate the call in that task's sequence.
+information. The position only helps locate the call in that task's sequence.
 
 #### 3. Worked Example
 

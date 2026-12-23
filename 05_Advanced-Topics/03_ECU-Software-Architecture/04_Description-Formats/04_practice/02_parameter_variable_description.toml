@@ -13,12 +13,12 @@ explanation = "TPS_SoftwareComponentTemplate 5.4.1; the class lives in the meta-
 [[item]]
 id = "ecu-description-formats-q-0010"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Which data-stage action is on the critical path of the software build?"
 options = ["`data.msrdatavalidate`", "`data.msra2lgen`", "`data.data`", "`data.eos`"]
 answer = 0
-explanation = "The validation of all descriptions takes about 15 minutes; `corepost` starts when it ends."
+explanation = "The validation of all descriptions is the longest data action; `corepost` starts when it ends."
 
 [[item]]
 id = "ecu-description-formats-q-0011"
@@ -74,7 +74,7 @@ back = "Written by the configuration process: 525 descriptions of data owned by 
 [[item]]
 id = "ecu-description-formats-q-0016"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What `data.data` writes"
-back = "One `<component>_dat.h` per component (1,775 headers in `includes/data`) and one merged data C file (about 535,000 lines) with definitions and initial values."
+back = "One `<component>_dat.h` per component (1,775 headers in `includes/data`) and one merged data C file with definitions and initial values."

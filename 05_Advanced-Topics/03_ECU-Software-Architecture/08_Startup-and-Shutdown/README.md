@@ -28,7 +28,6 @@ From reset to the first task and back to power-off: boot control, per-core entry
 - Shutdown
 - Reset loop detection
 - Cross-core wait points and barriers during start-up
-- Trigger self-tests early, evaluate them late
 
 ## Map
 
@@ -81,15 +80,15 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 ## In the Reference Package
 - Per-core entry functions `neo_Main_Core0` … `neo_Main_Core5` (configured in `NeoConf/NeoBswLib/neo_Main`) initialise RAM, read the reset information, prepare the OS privilege level and call `EcuM_Init`.
-- The driver init lists are generated into `_neoout/EcuM_Cfg_Startup.c`: base drivers, I/O, memory stack, system control, communication stacks, `NvM_ReadAll` (123 calls on core 0).
-- Boot control (`NeoBootCtrl/neo_NeoBootCtrl`) ships prebuilt hex parts per device plus a generated configuration block; it names the next image by ids, and the application's info table points to `neo_Main_JumpTable_cau32`.
+- The driver init lists are generated into `_neoout/EcuM_Cfg_Startup.c`: base drivers, I/O, memory stack, system control, communication stacks, `NvM_ReadAll`.
+- Boot control (`NeoBootCtrl/neo_NeoBootCtrl`) ships prebuilt hex parts per device plus a generated configuration block. The entry functions of the application are listed per core in `neo_Main_JumpTable_cau32`.
 - RAM is initialised per core from generated set/copy tables in four classes (each reset, software reset, trap reset, power-on), chosen by the reset type from `neo_Reset`.
 - `neo_Reset` numbers resets in five groups (hardware, boot stage, traps, application soft and software resets) and keeps a history of recent resets.
 - The hardware tests are components of `NeoSftyHw`, one per hardware topic, configured in `NeoConf/NeoSftyHw`.
 - `EcuM_Init` starts the slave cores before the driver init lists; `NvM_ReadAll` and the communication stacks run before `StartOS`; `EcuM_StartupTwo` is called from the OS `StartupHook`.
 - The ECU life cycle is system control's `neo_SyC_States` (BOOT … DRIVE, POSTDRIVE, SHUTDOWN); the BswM handles only communication modes.
-- `ShutdownOS` is not called: after the cores have met in the shutdown syncs, the OS shell on core 0 calls `EcuM_OnGoOffTwo` and `EcuM_AL_SwitchOff`, which opens the main relay.
-- Traps are logged by `neo_TrapLog_Handler` into power-on-cleared RAM, copied into a RAM mirror during the next start, and written to NvM from a 50 ms task.
+- `ShutdownOS` is not called: after the cores have met in the shutdown syncs, the OS shell on one core calls `EcuM_OnGoOffTwo` and `EcuM_AL_SwitchOff`, which opens the main relay.
+- Traps are logged by `neo_TrapLog_Handler` into power-on-cleared RAM, copied into a RAM mirror during the next start, and written to NvM from a cyclic task.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

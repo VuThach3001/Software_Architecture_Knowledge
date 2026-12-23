@@ -40,7 +40,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 04 | ISO 14229 and OBD regulations | `01_learning/04_iso_14229_and_obd_regulations.md` | planned |
 
 ## In the Reference Package
-- Safety partitions (QM and ASIL OS applications), the monitoring concept in `NeoMo` and `NeoSftyHw`, UDS and OBD in `NeoComDia` and `NeoDiaBas`.
+- Monitoring packages `NeoMo` and `NeoSftyHw`, UDS and OBD in `NeoComDia` and `NeoDiaBas`.
 - Package pages: [NeoMo](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/), [NeoSftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoComDia](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/), [NeoDiaBas](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 
 ## Practice

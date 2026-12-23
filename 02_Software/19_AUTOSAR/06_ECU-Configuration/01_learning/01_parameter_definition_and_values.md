@@ -110,18 +110,17 @@ evaluate to true for the configuration to be valid.
 > definition file to see type, range, default, origin and configuration class.
 
 #### 2. In the Reference Package
-The 371 module definitions (all vendor-delivered) declare 3,081 enumeration, 2,785
-integer, 2,565 boolean, 2,462 string, 389 float, 239 function-name and 25 linker-symbol
-parameters (plus 255 add-info and 12 multi-line strings). Their configuration-class
-entries are mostly `PRE-COMPILE` (25,527), then `POST-BUILD` (3,073), `LINK` (1,721) and
-`PUBLISHED-INFORMATION` (1,632); 925 elements allow automatic values and 190 are
+The 371 module definitions (all vendor-delivered) use all parameter types: mostly enumeration,
+integer, boolean and string, more rarely float, function-name and linker-symbol
+parameters. Most configuration-class
+entries are `PRE-COMPILE`; `POST-BUILD`, `LINK` and
+`PUBLISHED-INFORMATION` also occur. Some elements allow automatic values, and some are
 symbolic-name values.
 
-On the value side, textual values (about 123,000) far outnumber numerical ones (about
-30,000). CanIf's definition `NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml` mixes 159
-`AUTOSAR_ECUC` elements with 39 vendor-tagged ones; the project file
-`NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml` sets a single boolean in `CanIfPublicCfg` and
-selects `VARIANT-PRE-COMPILE`. How the remaining CanIf values are produced is the topic of
+On the value side, textual values far outnumber numerical ones, because enumerations and booleans can be
+stored as text. CanIf's definition `NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml` mixes
+`AUTOSAR_ECUC` elements with vendor-tagged ones; the project file
+`NeoConf/NeoCanStack/CanIf/canif_ecucvalues.arxml` holds only the values that the project itself decides. How the remaining CanIf values are produced is the topic of
 [Project values per module](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/03_Configuration-Process/01_learning/02_project_values_per_module.md).
 
 #### 4. Elsewhere

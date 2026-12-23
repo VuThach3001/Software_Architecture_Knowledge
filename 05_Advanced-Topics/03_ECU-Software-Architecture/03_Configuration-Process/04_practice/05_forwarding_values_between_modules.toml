@@ -31,20 +31,20 @@ answer = 0
 explanation = "TPS_ECUConfiguration 2.3.7 (derived parameter specification). Splitting (2.4.2.1) only allows several files to contribute to one module."
 
 [[item]]
-id = "ecu-configuration-process-q-0040"
+id = "ecu-configuration-process-q-0072"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 3
-prompt = "The trap logger contributes one NvM block per core and kind of record, plus one common block per kind, for three kinds. With six cores, how many blocks is that?"
-answer = 21
+prompt = "Invented project with three cores: a trap logger writes two kinds of record into NvM. For each kind it forwards one block per core and one common block. How many blocks are forwarded?"
+answer = 8
 answer_unit = "blocks"
 abs_tolerance = 0
-explanation = "3 kinds × (6 + 1) = 21 (registers, context, call stack); three more trap-log blocks of other kinds bring the trap logger's total to 24, all written by `neo_TrapLog_Generate`."
+explanation = "2 kinds × (3 + 1) = 8. With another number of cores the forwarder would write another number of blocks, without anyone editing NvM."
 
 [[item]]
 id = "ecu-configuration-process-q-0041"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Describe what `NvM_ForwardServiceNeeds` does, step by step, and why it keeps an error check for duplicate names."
 model_answer = """
@@ -54,7 +54,7 @@ software-component descriptions, creates one NvM block descriptor per need (name
 service dependency), and fills its parameters from the needs: management type, CRC use, write protection,
 auto-validation and so on. If a second need would create a block with a name already created, it reports an
 error instead of overwriting, because two sources silently merging into one block (by container name) would
-corrupt one of them. (In the reference package's project the switch is off, so the action creates no block.)
+corrupt one of them.
 """
 rubric = [
   "Enabled by a switch in NvM's common container",
@@ -66,10 +66,10 @@ rubric = [
 [[item]]
 id = "ecu-configuration-process-q-0042"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does ComM's forwarder write into other modules?"
-back = "Declared: into NvM the block length and RAM address of ComM's own block (only when ComM references one; not in this project), into Com a notification and the user callback header, into the description generator module entries and data types. In this run: 124 description-generator entries and Com's callback header."
+back = "Declared: into NvM the block length and RAM address of ComM's own block (only when a project configures one), into Com a notification and the user callback header, into the description generator module entries and data types. Which of them are written depends on the project."
 
 [[item]]
 id = "ecu-configuration-process-q-0043"
@@ -82,10 +82,10 @@ back = "A forward variant of external I/O device drivers: the driver registers i
 [[item]]
 id = "ecu-configuration-process-q-0044"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "`FWD-STATE=DELETED`"
-back = "An administrative mark on a container in the forwarded file (61 times): a forwarder removed a container that a values file had contributed, e.g. five sensor-gradient NvM blocks of `NeoDELib_StdSens`, removed by the device-encapsulation component action; they are missing from the generated NvM configuration."
+back = "An administrative mark on a container in the forwarded file : a forwarder removed a container that a values file had contributed, e.g. the NvM block of a sensor that the project does not use. The block is in the values file but not in the generated configuration."
 
 [[item]]
 id = "ecu-configuration-process-q-0045"

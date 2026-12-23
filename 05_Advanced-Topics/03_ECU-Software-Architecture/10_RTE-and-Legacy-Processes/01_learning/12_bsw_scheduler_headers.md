@@ -11,7 +11,6 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/SchM_NvM.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/SchM_NvM_Type.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/SchM_Rte_Rips_SRCom.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_Hook.h" }
     - { package: Mem, path: "Mem/NvM/NvM_Prv_HideRteApi.h" }
     - { package: Mem, path: "Mem/NvM/NvM_MainFunction.c" }
@@ -19,7 +18,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/project/NvM_Cfg_SchM.h" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg_BSWMD.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_Rte_EcucValues.arxml" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Bg.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte.c" }
 status: reviewed
 ---
@@ -43,7 +42,7 @@ flowchart TB
   H["SchM_NvM.h"] -->|includes| Y["SchM_NvM_Type.h"]
   Y -->|includes| R["Rte_Type.h"]
   H -->|declares| M["NvM_MainFunction"]
-  D["NvM background event"] -->|mapped to| T["NeoTask_C1_Q1_Bg"]
+  D["NvM background event"] -->|mapped to| T["Background task"]
   T -->|calls| M
   C["NvM_MainFunction.c"] -->|defines| M
   classDef svc fill:#e6d9ff
@@ -71,10 +70,10 @@ invoke? A successful build alone cannot answer the second question.
 
 ##### Identify the pair
 
-In `_neogen/neobuild/filegroup/includes/rtegen`, the pattern `SchM_*.h` matches 338 files. Separate the
-names ending in `_Type.h` before counting module interfaces. There are 169 such files and 169
-corresponding interlink headers. Checking each basename against its companion confirms the pairing. This
-inventory counts generated interfaces. R19-11 SWS_RTE sections 6.3.1 and 6.3.2 associate each pair
+In `_neogen/neobuild/filegroup/includes/rtegen`, the pattern `SchM_*.h` matches all of them. Separate the
+names ending in `_Type.h` before counting module interfaces. An invented small project with 12 matching files
+has 6 of them and 6 corresponding interlink headers. Checking each basename against its companion confirms the
+pairing. R19-11 SWS_RTE sections 6.3.1 and 6.3.2 associate each pair
 with a `BswSchedulerNamePrefix`. Compare the set of prefixes after removing the two suffixes. Two equal
 file counts could otherwise hide a missing companion for one prefix and an extra file for another.
 
@@ -96,8 +95,8 @@ for the translation unit in question.
 Work through three files in order. Each resolves a different reference.
 
 1. In `_neoout/NvM_Cfg_BSWMD.arxml`, the background event `EV_MainFunction` starts the schedulable entity `SE_MainFunction`. Its implemented entry is `NvM_MainFunction`. Search for the event within the NvM description because other modules can use similar short names.
-2. In `NeoRteCfgGen_Rte_EcucValues.arxml`, find the NvM event reference and read the `RteBswMappedToTaskRef` in the same mapping. Its target is `NeoTask_C1_Q1_Bg`.
-3. Open `src_files/rtegen/NeoTask_C1_Q1_Bg.c` under the file group. This task file does not include `SchM_NvM.h`. It declares `NvM_MainFunction` near the top and calls it between the start and return hooks for the NvM schedulable entity. The generated `Rte.c` includes `SchM_NvM.h`.
+2. In `NeoRteCfgGen_Rte_EcucValues.arxml`, find the NvM event reference and read the `RteBswMappedToTaskRef` in the same mapping. Its target is a background task `NeoTask_C<n>_Q1_Bg`.
+3. Open the source of that task in `src_files/rtegen` under the file group. The task file does not include `SchM_NvM.h`. It declares `NvM_MainFunction` near the top and calls it between the start and return hooks for the NvM schedulable entity. The generated `Rte.c` includes `SchM_NvM.h`.
 
 This mapping identifies a background event. None of these declarations promises a fixed interval between
 invocations. For an actual interval, measure successive entries under representative load.
@@ -110,15 +109,15 @@ invocations. For an actual interval, measure successive entries under representa
 `SchM_Enter_NvM_Main` takes a non-nesting lock from the BSW service library and
 `SchM_Exit_NvM_Main` releases it. A search confined to `SchM_NvM.h` misses this exclusive area.
 
-The header sets the protection switch to `TRUE`. For any setting other than `FALSE`,
+The header also has a switch for this protection, which a project sets. With the protection,
 `NvM_Prv_TryToGetLock` uses both inline functions around its test and update of the busy flag.
 The helper leaves the exclusive area before returning its decision. If it claimed the flag, the
 worker runs with the flag set. After the worker returns, `NvM_Prv_ReleaseLock` clears the flag.
 
-Compare `SchM_Rte_Rips_SRCom.h`. Each of its two enter macros expands only to the `_Start` and
-`_Return` calls of the corresponding `Rte_EnterHook`. Each matching exit macro does the same with
-`Rte_ExitHook`. None of the four expansions calls an OS lock or interrupt service. Inspect
-`Rte_Hook.h` to see what the hooks themselves do.
+A generated `SchM_Enter_…` macro in an interlink header can expand to different things: to the trace hooks
+`Rte_EnterHook` and `Rte_ExitHook`, to a lock or interrupt service of the OS, or to both. The configured
+implementation method of the exclusive area decides this. So read the expansion before you say what an area
+protects. Inspect `Rte_Hook.h` to see what the hooks themselves do.
 
 #### 3. Worked Example
 

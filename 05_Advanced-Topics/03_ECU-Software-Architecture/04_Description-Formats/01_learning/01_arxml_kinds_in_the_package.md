@@ -121,8 +121,8 @@ component folder such as `NeoESC/NeoESC_TaskLink` adds an SWCD next to them.
   OS must provide) and `Rte_McSupportData.arxml`, the measurement and calibration description
   that the A2L step reads later ([note 05](05_a2l.md)).
 
-The project's extract `NeoConf/__CONFIG/config_ecu_extr.arxml` (about 96 KB) holds 68
-component-to-implementation mappings and three sender-receiver-to-signal mappings; a
+The project's extract `NeoConf/__CONFIG/config_ecu_extr.arxml` holds the
+component-to-implementation mappings and the sender-receiver-to-signal mappings; a
 companion `config_sys_extr.arxml` holds the system side.
 
 > [!NOTE]

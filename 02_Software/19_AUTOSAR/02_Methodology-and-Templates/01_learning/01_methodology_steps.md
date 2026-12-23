@@ -121,12 +121,12 @@ system-level work products sit in `NeoConf/__CONFIG`:
 
 - `config_sys_extr.arxml` is a `System` with category `SYSTEM_EXTRACT`: it references the
   single ECU instance (declared in `config_sys_hwtopo.arxml`), has the top-level
-  composition of `config_toplvlcomposition_swcd.arxml` as its root and 78
+  composition of `config_toplvlcomposition_swcd.arxml` as its root and
   component-to-implementation mappings.
 - `config_ecu_extr.arxml` is the matching `ECU_EXTRACT`: its root is the flat view of
-  `config_ecu_flatview_swcd.arxml` (atomic prototypes only, as step 5 demands), with 68
-  component-to-implementation mappings and only three sender-receiver-to-signal mappings.
-- The bus communication does not come through the extract: it arrives as ready-made
+  `config_ecu_flatview_swcd.arxml` (atomic prototypes only, as step 5 demands), with its own
+  component-to-implementation mappings.
+- Most of the bus communication does not come through the extract: it arrives as ready-made
   configuration values per bus in `NeoComVeh/NeoComScl_NetMtrx` (Com, PduR, interface and
   network-management values in one `*_EcucValues.arxml` per bus).
 

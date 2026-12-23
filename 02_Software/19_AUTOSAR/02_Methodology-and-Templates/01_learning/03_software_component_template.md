@@ -127,13 +127,12 @@ description, because the RTE generator needs ports and runnables
 (TPS_BSWModuleDescriptionTemplate 3.4, TPS_BSWMDT_04000).
 
 #### 2. In the Reference Package
-Outside its `_`-prefixed build folders the reference package's ARXML declares 68
-application (43 of them in `NeoDELib`), 21 complex-driver and 15 service component types,
-26 compositions and 85 component implementations; 403 sender-receiver and 163
-client-server interfaces; 500 runnable entities; 704 assembly and 197 delegation
-connectors. Some names occur in more than one file. Examples:
+Outside its `_`-prefixed build folders the reference package's ARXML declares
+application, complex-driver and service component types,
+compositions, component implementations, port interfaces, runnable entities and
+connectors. Some names occur in more than one file, so a plain text count of a kind is too high. Examples:
 
-- `NeoComServices/ComM/ComM_SWCD.arxml` — ComM's delivered AUTOSAR interfaces: four
+- `NeoComServices/ComM/ComM_SWCD.arxml` — ComM's delivered AUTOSAR interfaces:
   client-server interfaces, a mode-switch interface, the mode declaration group and data
   types, but no component type. The `ServiceSwComponentType` itself is generated per ECU
   during the build into `_neoout/ComM_Cfg_SWCD.arxml`, exactly as BSWMDT 3.4 expects for

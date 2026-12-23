@@ -122,7 +122,7 @@ data is still in RAM, so NvM can try again. Neither helps if the application sto
 #### 2. In the Reference Package
 
 The reference package makes the startup and shutdown requests from EcuM hooks. Here
-`_neoout/NvM_Cfg.c` selects the eight-byte native shutdown block for
+`_neoout/NvM_Cfg.c` selects the native shutdown block for
 both multi-block operations. A descriptor also has fields for the default data and the callbacks of a
 block. The single-block callback of this block moves the restored data into EcuM (note 01).
 The shutdown path in `_neoout/EcuM_Cfg_Shutdown.c` updates its RAM and calls `NvM_SetRamBlockStatus` before
@@ -139,16 +139,14 @@ The public services first enter the adapter in `Mem/neo_NvmAdpr`. What it does d
 | Shutdown | It runs the same loop until NvM and MemIf are no longer busy. | `NvM_WriteAll` returns after the save has finished. |
 
 This differs from the sequence in part 1, where the caller waits while scheduled work runs. Do not
-search for a task that completes the shutdown save. The work happens inside the call. During
-initialization the adapter also rejects a single-block write with `E_NOT_OK`, unless writing has
-been allowed for that phase.
+search for a task that completes the shutdown save. The work happens inside the call.
 
 For the base processing path, separate request insertion in `NvM_Service.c` from arbitration in
 `NvM_MainFunctionArbitrate.c` and job handling in `NvM_Job.c` and `NvM_JobQueue.c`.
-`_neoout/NvM_Cfg.h` enables polling and allows one active job. The generated request queue
-headers reserve eight standard slots. The single multi-block slot is a rule of the standard
-(`SWS_NvM_00380`). Several requests may be waiting while that one job runs. Job prioritization
-is not used here, so requests are served in the order they arrive (`SWS_NvM_00379`).
+`_neoout/NvM_Cfg.h` selects polling or notification, and the generated request queue headers set the
+number of slots. The single multi-block slot is a rule of the standard (`SWS_NvM_00380`). Several
+requests may be waiting while one job runs. Without job prioritization, requests are served in the
+order they arrive (`SWS_NvM_00379`).
 
 #### 3. Worked Example
 

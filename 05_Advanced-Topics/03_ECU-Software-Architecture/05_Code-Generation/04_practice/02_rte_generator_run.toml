@@ -11,12 +11,12 @@ answer = 1
 explanation = "Only the generation phase runs; the `includes/rte_contract` folder is created but stays empty."
 
 [[item]]
-id = "ecu-code-generation-q-0010"
+id = "ecu-code-generation-q-0062"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The RTE generator writes 99 C files: `Rte.c`, `Rte_Lib.c` and one body per OS task. How many task bodies is that?"
-answer = 97
+prompt = "In an invented project the RTE generator writes 14 C files: `Rte.c`, `Rte_Lib.c` and one body per OS task. How many task bodies is that?"
+answer = 12
 answer_unit = "files"
 abs_tolerance = 0
 
@@ -33,12 +33,12 @@ explanation = "`corepost.rtaos` reads `iocNeeds.arxml` and fills the IOC buffer 
 [[item]]
 id = "ecu-code-generation-q-0012"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Almost all of the 33,727 RTE warnings have one code. What does it say?"
+prompt = "In a project with many legacy processes, one RTE warning is often far more frequent than all others. What does it say?"
 options = ["A port is connected to nothing", "An RTE event has no task mapping", "A component type has no ports", "A data item lacks MC-support"]
 answer = 1
-explanation = "32,839 warnings report RTE events that no event-to-task mapping references; legacy processes declare many events the schedule never uses."
+explanation = "It reports RTE events that no event-to-task mapping references; legacy processes can declare more events than the schedule uses."
 
 [[item]]
 id = "ecu-code-generation-q-0013"
@@ -51,10 +51,10 @@ back = "A BSW module description of the generated RTE, an MC-support (measuremen
 [[item]]
 id = "ecu-code-generation-q-0014"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Header pairs written per component type and per BSW module"
-back = "Component: `Rte_<Comp>.h` (application header) and `Rte_<Comp>_Type.h` (types), 1,168 each. BSW module: `SchM_<Mod>.h` and `SchM_<Mod>_Type.h`, 169 each."
+back = "Component: `Rte_<Comp>.h` (application header) and `Rte_<Comp>_Type.h` (types). BSW module: `SchM_<Mod>.h` and `SchM_<Mod>_Type.h`."
 
 [[item]]
 id = "ecu-code-generation-q-0015"

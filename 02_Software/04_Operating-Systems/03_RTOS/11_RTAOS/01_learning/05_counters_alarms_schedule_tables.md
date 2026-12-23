@@ -7,7 +7,7 @@ sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "2.1, 7.1.2, 7.2, 7.3, 7.4, 7.9.25, 10.2.2, 10.2.3, 10.2.4, 10.2.5, 10.2.6, 10.2.7, 10.2.8, 10.2.13, 10.2.23, 10.2.24" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [SystemTimer, AlarmTimer, Rte_TickCounter, Rte_TOutCounter, NeoTable_Drv, NeoTable_CalWup, NeoTable_Shutdown] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [SystemTimer, AlarmTimer, Rte_TickCounter, NeoTable_Drv, NeoTable_CalWup, NeoTable_Shutdown] }
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c_tpl", symbols: [StartScheduleTableRel] }
 status: reviewed
 ---
@@ -99,19 +99,20 @@ until the deviation is gone, and reports the table as synchronous while the devi
 > tables may only use a counter of their own core (SWS_Os_00629–00631).
 
 #### 2. In the Reference Package
-In `NeoConf/NeoOs/Os/Os_EcucValues.arxml`:
+The objects are in `NeoConf/NeoOs/Os/Os_EcucValues.arxml`. The number of expiry points and activations belongs to
+the **invented** training project of the ECU notes:
 
 | Object | Values |
 |---|---|
 | `SystemTimer`, `AlarmTimer` | `HARDWARE`, 1E-09 s per tick (1 ns), max value 4,294,967,295 |
-| `Rte_TickCounter`, `Rte_TOutCounter` | `SOFTWARE`, 0.001 s per tick, max value 65,535 |
-| `NeoTable_Drv` | `SystemTimer`, duration 10,000,000 ticks (10 ms), repeating; 12 expiry points at 0, 1, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8 and 9 ms with 58 task activations |
-| `NeoTable_CalWup`, `NeoTable_Shutdown` | same counter and duration, repeating; 5 and 1 expiry points (6 and 1 activations) |
-| Synchronisation | `NONE` for all three: they follow the local timer |
+| `Rte_TickCounter` | `SOFTWARE`; a task advances it with `IncrementCounter` once per period |
+| `NeoTable_Drv` | `SystemTimer`, duration 10,000,000 ticks (10 ms), repeating; 10 expiry points at 0, 1, 2 … 9 ms with 21 task activations |
+| `NeoTable_CalWup`, `NeoTable_Shutdown` | smaller tables on the same counter for other operating modes |
+| Synchronisation | `NONE` means that a table follows the local timer; the other strategies follow a global time |
 
 No table autostarts; the OS shell's mode-management code starts the drive table with
-`StartScheduleTableRel` (`NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c_tpl`). How the 10 ms table produces
-the 1 ms to 1000 ms rasters, and how the shell drives the two hardware counters, is explained in
+`StartScheduleTableRel` (`NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c_tpl`). How this table and a counter produce
+the rasters, and how the shell drives the two hardware counters, is explained in
 [Processes and rasters](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md),
 [Target port layer](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/06_target_port_layer.md)
 and [Init, shutdown and special tasks](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/13_init_shutdown_and_special_tasks.md).

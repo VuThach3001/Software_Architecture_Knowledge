@@ -108,9 +108,9 @@ protection. Inspect the generated implementation before estimating the cost.
 
 #### 2. In the Reference Package
 
-The `NeoESC_Stack` component description in the reference package declares 11 implicit and five explicit
+The `NeoESC_Stack` component description in the reference package declares implicit and explicit
 IRVs before variant selection. Follow its local access references to the matching prototypes. The
-generated `Rte_neoesc_stack.h` defines three `Rte_IrvIRead` macros and four `Rte_IrvIWrite` macros whose
+generated `Rte_neoesc_stack.h` defines `Rte_IrvIRead` and `Rte_IrvIWrite` macros whose
 names appear in `neoesc_stack.c`.
 
 For a separate check, searching the generated `Rte.c` for `Rte_Enter_` and `Rte_Exit_` finds comments

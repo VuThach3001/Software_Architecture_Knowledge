@@ -23,7 +23,7 @@ status: reviewed
 - What does an internal resource do that a standard resource does not?
 - How do a hardware timer, a counter, an alarm and a schedule table fit together?
 - Why are all objects of an OSEK or AUTOSAR OS created at configuration time?
-- How many tasks, ISRs, resources, counters and alarms does the reference package configure?
+- How do you count the tasks, ISRs, resources, counters and alarms of a project?
 
 ### Notes Section
 
@@ -120,21 +120,22 @@ worst-case behaviour are known before the ECU starts.
 
 #### 2. In the Reference Package
 
-Counted in the project's OS values, `NeoConf/NeoOs/Os/Os_EcucValues.arxml`:
+All objects are containers in the project's OS values, `NeoConf/NeoOs/Os/Os_EcucValues.arxml`, so they can
+be counted there. The counts in this table belong to an **invented** training project, the same as in
+[OS configuration values](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md):
 
-| Object | Count | Detail |
+| Object | Count (invented) | Detail |
 |---|---|---|
-| Tasks | 97 | all basic: the file has no `OsEvent`; 92 `FULL`, 5 `NON` |
-| ISRs | 80 | 25 category 1, 55 category 2 |
-| Resources | 14 | 12 `STANDARD`, one per OS-Application (`RTE_RESOURCE_OS_APP_<application>`); 2 `INTERNAL` (`NeoRes_COOP_ASW0`, `NeoRes_COOP_ASW5`) |
-| Counters | 4 | 2 hardware with 1 ns ticks (`SystemTimer`, `AlarmTimer`), 2 software with 1 ms ticks for the RTE |
-| Alarms | 1 | driven by the hardware counter `AlarmTimer`; its action is a task activation |
-| Schedule tables | 3 | each 10 ms long and repeating, driven by `SystemTimer` |
+| Tasks | 21 | all basic, because the file has no `OsEvent`; 18 `FULL`, 3 `NON` |
+| ISRs | 15 | 5 category 1, 10 category 2 |
+| Resources | 5 | 4 `STANDARD`, one per OS-Application (`RTE_RESOURCE_OS_APP_<application>`); 1 `INTERNAL` (`NeoRes_COOP_ASW0`) |
+| Counters | 3 | 2 hardware with 1 ns ticks (`SystemTimer`, `AlarmTimer`), 1 software for the RTE |
+| Alarms | 2 | an action is, for example, a task activation |
+| Schedule tables | 2 | the main one is 10 ms long and repeating, driven by `SystemTimer` |
 
-87 tasks have an activation limit of 1. Eight tasks queue 2 (among them the
-engine-synchronous pre-task and the 1 ms task of core 5), one non-preemptable event task
-queues 9 and one core-5 task queues 40. The internal resource `NeoRes_COOP_ASW0` is shared
-by the slow core-0 rasters (20 ms to 1000 ms) and two `NEO_DSM_…` tasks, so these tasks never
+Most tasks have an activation limit of 1. Tasks that are activated by events, such as the
+engine-synchronous pre-task, can queue more. The internal resource `NeoRes_COOP_ASW0` is shared
+by the slow rasters of one core, so these tasks never
 preempt each other. Deeper: [processes and rasters](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)
 and [engine-synchronous tasks](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/12_engine_synchronous_tasks.md).
 

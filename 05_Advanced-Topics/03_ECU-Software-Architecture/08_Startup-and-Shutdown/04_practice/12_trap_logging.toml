@@ -3,10 +3,10 @@ note = "ecu-startup-and-shutdown-n-12-trap-logging"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0089"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Who calls `neo_TrapLog_Handler` when a trap occurs?"
-options = ["The OS `ProtectionHook` after a memory protection fault", "The exception handling of `neo_Reset`, as its log callback", "The EcuM, from its error hook during the UP phase", "The 50 ms task, when it polls the trap status"]
+options = ["The OS `ProtectionHook` after a memory protection fault", "The exception handling of `neo_Reset`, as its log callback", "The EcuM, from its error hook during the UP phase", "A cyclic task, when it polls the trap status"]
 answer = 1
 explanation = "neo_Reset owns the exception vectors; its exception handling structure names neo_TrapLog_Handler as the log callback."
 
@@ -32,14 +32,15 @@ answer = 3
 explanation = "`neo_TrapLog_Update_RamMirror_Ini` needs the NvM data (the ring buffer) first, so it follows NvM_ReadAll."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0092"
+id = "ecu-startup-and-shutdown-q-0132"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How many trap instances does the trap log ring buffer keep?"
-answer = 4
-answer_unit = "instances"
+prompt = "Invented example: a trap log is a ring buffer with 3 instances, the newest at index 0. It is empty, and then five traps happen in five starts, numbered 1 to 5. Which trap is at index 2 afterwards?"
+answer = 3
+answer_unit = "trap number"
 abs_tolerance = 0
+explanation = "Each new trap goes to index 0 and shifts the older ones. After trap 5 the buffer holds 5, 4 and 3; traps 1 and 2 are lost."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0093"

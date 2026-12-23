@@ -25,7 +25,7 @@ status: reviewed
 - Why do the OS extensions get a group of their own?
 - Where does a project add or remove a compiler or linker flag?
 - What is the flag authorisation list, and what happens when a flag is not on it?
-- Why does every link of this build print "not found in authorized add flag list"?
+- When does a log print "not found in authorized add flag list", and does the build go on?
 - Which files describe one group, and which files does it leave behind?
 
 ### Notes Section
@@ -65,7 +65,7 @@ general reasoning for controlled flags is in
 | `_neoos_c_compilegroup` | `compile_c_files` | 23 C files of the OS extensions: scheduling extension, OS shell, measurement, multi-stack trace, software trace with its timing-tool configuration | Timing-tool switch on (`--gliwa_t1 y`), which adds one macro to the command |
 
 The OS extensions get their own group because they are built with the GLIWA T1 timing
-instrumentation switched on (`ENABLE_GLIWA_T1 = productive` in the build parameters), which
+instrumentation (`ENABLE_GLIWA_T1` in the build parameters), which
 the rest of the code does not need; the extra macro, `-DNEO_SWTRACE_SHAREDBUILD_GLIWAON`,
 by its name selects a "shared build" variant of the trace integration with the timing tool on
 (to verify in the trace sources). Otherwise both C groups use identical flags. The OS kernel is not in any
@@ -95,17 +95,17 @@ turns them into the 88-word command ([note 04](04_compiler_abstraction_tool.md))
 `_neolog/neobuild/parameter.log` records the build parameters that feed the groups. Five pairs
 matter here:
 
-| Parameter pair | Used by | Value in this build |
+| Parameter pair | Used by | Typical content |
 |---|---|---|
-| `COMPILER_ADD_FLAGS` / `_DEL_FLAGS` | both C groups | four header-name macros, `-fNaN_cmp_unordered` / nothing |
-| `ASSEMBLER_ADD_FLAGS` / `_DEL_FLAGS` | assembly group | `-fNaN_cmp_unordered` / nothing |
-| `LINKER_INV_REL_…`, `LINKER_INV_ABS_…` | preprocessing the two linker inventories | `-D__ghs__` / nothing |
-| `LINKER_REL_…` | relocatable link | `-u neo_Main_Core0`, two warning switches, linker diagnostic 283 as error and 587 (a global used with another type than defined) suppressed / nothing |
-| `LINKER_ABS_…` | absolute link | same adds / remove `-delete -data_delete` |
+| `COMPILER_ADD_FLAGS` / `_DEL_FLAGS` | both C groups | macros, compiler switches |
+| `ASSEMBLER_ADD_FLAGS` / `_DEL_FLAGS` | assembly group | assembler switches |
+| `LINKER_INV_REL_…`, `LINKER_INV_ABS_…` | preprocessing the two linker inventories | `-D__ghs__` |
+| `LINKER_REL_…` | relocatable link | the root symbol `-u neo_Main_Core0`, linker diagnostics |
+| `LINKER_ABS_…` | absolute link | the same kinds |
 
 ##### The authorisation list
-`NeoTOOLCONF/ToolConfig/CompileGroups/flags_authorization_list.xml` (2,333 lines) is a tree:
-a list of 21 **device types**, each with six **tasks** (`compile_c_files`,
+`NeoTOOLCONF/ToolConfig/CompileGroups/flags_authorization_list.xml` is a tree:
+a list of **device types**, each with six **tasks** (`compile_c_files`,
 `create_c_temp_files`, `gen_relocatable_elf`, `gen_absolute_elf`,
 `preprocess_relocatable_inv`, `preprocess_absolute_inv`), each with an `ADD_FLAGS` and a
 `DEL_FLAGS` list. Comments tie every task to the parameter pair above (for example
@@ -115,16 +115,16 @@ assembler option for saturation instructions), so the list was written for GCC-b
 toolchains of other devices; its history notes say that new entries need a review board's
 approval.
 
-The device of this project is **not** in the list. The consequence is visible in every log:
-each added flag is reported as `NEOCOMPABS-WARNING: Invalid flag "…", not found in authorized add
-flag list` — five times per C group, six times per link, once per inventory — and the build
-goes on. The two link-time *delete* flags produce two more warnings, and then two more
-saying they "could not be removed … (not found)", because the command never contained them.
+When a flag or the whole device is not in the list, the log shows it:
+each such flag is reported as `NEOCOMPABS-WARNING: Invalid flag "…", not found in authorized add
+flag list`, and the build
+goes on. A *delete* flag that the command never contained gives a second kind of warning: it
+"could not be removed … (not found)".
 
 > [!NOTE]
-> The check is advisory: in this project it warns and never stops the build. It only works
-> as a gate if someone reads the warnings — or if the device is added to the list so that
-> the expected flags stop producing noise.
+> The check is advisory: it warns and does not stop the build. It only works
+> as a gate if someone reads the warnings, and if the list holds the expected flags of every device, so that
+> they do not produce noise.
 
 #### 3. Worked Example
 **Adding a macro to every C file.** A developer wants `-DMYTRACE=1` everywhere.
@@ -133,7 +133,7 @@ saying they "could not be removed … (not found)", because the command never co
    shows it in `parameter.log`.
 2. Both C groups' `.opt` files now carry it in `--add_flags`; the `.mak` files show it at the
    end of `COMPILER_FLAGS`.
-3. The group logs gain one line each: `Invalid flag "-DMYTRACE=1", not found in authorized
+3. If the list does not contain the flag, the group logs gain one line each: `Invalid flag "-DMYTRACE=1", not found in authorized
    add flag list`. The build continues.
 4. The assembly group is unaffected — it reads `ASSEMBLER_ADD_FLAGS`.
 5. To apply it only to the OS extensions, a separate parameter for that group would be

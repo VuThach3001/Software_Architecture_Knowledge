@@ -131,7 +131,7 @@ What stands out:
 ```mermaid
 flowchart LR
   CFG["18 Software and Tool Configuration: 9"]
-  CUS["19 Customer Shared Software: 10, names masked Cust"]
+  CUS["19 Customer Shared Software: 10"]
   SIM["20 Simulation Support: 3"]
   WS["21 Workspace Folders: 10 entries"]
   CFG -->|"values and constants"| STACK["Layered software"]
@@ -143,7 +143,7 @@ flowchart LR
 
 Configuration (`NeoConf`, `NeoGConf`, `NeoTOOLCONF`, the element libraries, `NeoCdGen`) is data and
 tooling for the build. Customer-shared software is delivered by the vehicle maker and
-plugged into the stack (its names are masked here). Simulation support turns the software
+plugged into the stack. Simulation support turns the software
 into a virtual ECU. The workspace folders (`_neoout`, `_neogen`, `_bin`, …) are listed as pseudo
 packages so that every folder at the root has an atlas page.
 

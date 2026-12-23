@@ -22,8 +22,8 @@ status: reviewed
 - Which files leave a build, and who uses each one?
 - Why are there four A2L files in `_bin/neobuild`, and which one is the deliverable?
 - How does a calibration tool know that an A2L belongs to the software in the ECU?
-- What does `writeback.write_build_results` do, and what is under `_bin/neobuild/filegroup`?
-- How long do the post-link actions take, and which one dominates?
+- What does `writeback.write_build_results` do, who writes the files in `_bin/neobuild`, and what is under `_bin/neobuild/filegroup`?
+- In which order do the post-link actions run, and which one takes the longest?
 - What must a hand-over of the files check, and who gets which file?
 
 ### Notes Section
@@ -63,31 +63,32 @@ with the hex without reading it byte by byte
 ![The post-build chain of the reference package: ten numbered steps in a hex lane and an A2L lane, ending in the write-back, with a to-scale timeline of the post-link actions](assets/09_final_deliverables-post-build-chain.svg)
 
 *Animated: the steps light up in build order, with their timeline segment. As a still
-picture: follow the numbers 1 to 10; the hooks preparation (9) takes more than half of
-the post-link time.*
+picture: follow the numbers 1 to 10; the hooks preparation (9) is the longest step.
+The times are invented.*
 
 ##### The write-back
-The last stage, `writeback`, has two actions: an initialiser (0 s) and
-`writeback.write_build_results` (34 s), which copies the results into `_bin/neobuild` because
-`WRITE_BACK_ARTIFACTS = y` in `NeoTOOLCONF/NeoMake/swbuild_config.xml`. The build summary
-at the end of `build.log` then lists all 47 actions with "Success" and the total of
-56 min 40 s.
+The last stage, `writeback`, has two actions: an initialiser and
+`writeback.write_build_results`, which enters the results of the build in the workspace database. It copies
+nothing: the stages before it have already written their files directly to `_bin/neobuild`. For example the link
+writes the ELF, `asap2` the first A2L files, and `exectarget` the final hex and A2L. The switch
+`WRITE_BACK_ARTIFACTS` in `NeoTOOLCONF/NeoMake/swbuild_config.xml` controls it. The build summary
+at the end of `build.log` then lists all 47 actions with their status and the total time.
 
 ##### What is in `_bin/neobuild`
 
-| File | Size | What it is | Who uses it |
-|---|---|---|---|
-| `<project>.hex` | 39.7 MB | final image: application, separately built pieces, block checksums ([note 06](06_hex_merge_and_checksums.md)) | flash tool; calibration tool as reference |
-| `<project>.a2l` | 95.0 MB | final A2L, with an extra block for hook tools ([note 07](07_hooks_preparation.md)) | calibration and measurement, bypass tools |
-| A2L without hook data | 91.8 MB | same objects, without the extra block ([note 04](04_a2l_extension.md)) | tools without hook support |
-| `<project>_internal.a2l` | 93.7 MB | after the first extension run ([note 04](04_a2l_extension.md)) | the build's own checks |
-| `<project>_internal_org.a2l` | 76.5 MB | template with addresses, before the merge ([note 03](03_a2l_parts_and_merge.md)) | diagnosis of merge problems |
-| `<project>.elf` | 121.6 MB | absolute ELF with debug information | debugger, hooks preparation, resource models |
-| `<project>.dla`, `<project>.dnm` | 12.0 MB, 27.8 MB | debugger files of the Green Hills tools: `.dla` archives the per-object debug files, `.dnm` is the debug symbol table that tells the debugger what to load from it (Green Hills build manual for ARM, debugging information) | Green Hills debugger |
+| File | What it is | Who uses it |
+|---|---|---|
+| `<project>.hex` | final image: application, separately built pieces, block checksums ([note 06](06_hex_merge_and_checksums.md)) | flash tool; calibration tool as reference |
+| `<project>.a2l` | final A2L, with an extra block for hook tools ([note 07](07_hooks_preparation.md)) | calibration and measurement, bypass tools |
+| A2L without hook data | same objects, without the extra block ([note 04](04_a2l_extension.md)) | tools without hook support |
+| `<project>_internal.a2l` | after the first extension run ([note 04](04_a2l_extension.md)) | the build's own checks |
+| `<project>_internal_org.a2l` | template with addresses, before the merge ([note 03](03_a2l_parts_and_merge.md)) | diagnosis of merge problems |
+| `<project>.elf` | absolute ELF with debug information | debugger, hooks preparation, resource models |
+| `<project>.dla`, `<project>.dnm` | debugger files of the Green Hills tools: `.dla` archives the per-object debug files, `.dnm` is the debug symbol table that tells the debugger what to load from it (Green Hills build manual for ARM, debugging information) | Green Hills debugger |
 
 Under `_bin/neobuild/filegroup`:
-- `interfaces/`: the ELF again, its map (68.4 MB), the relocatable ELF and map of the
-  first link (184 MB, 204 MB), `reloc_vared.elf` (187 MB: the relocatable ELF after the
+- `interfaces/`: the ELF again, its map, the relocatable ELF and map of the
+  first link, `reloc_vared.elf` (the relocatable ELF after the
   Green Hills `gvared` utility redirected selected variable references for the message
   copies), the list of
   object files and the object linker command file — the link's intermediate products,
@@ -95,17 +96,14 @@ Under `_bin/neobuild/filegroup`:
 - `results/`: a second variant of the image ([note 06](06_hex_merge_and_checksums.md)).
 
 `_bin/neobuild/module/coreproc/merged_corecfg_export.xml` carries the merged core
-configuration export that the hex merge and the hooks preparation read. Together,
-`_bin/neobuild` holds about 0.56 GB in its top folder and about 1.4 GB with `filegroup`.
+configuration export that the hex merge and the hooks preparation read.
 
 ##### Consistency between hex and A2L
 - The A2L's module parameters carry the **EPK** string and its address (`ADDR_EPK`). The
-  map shows that this address is the symbol `MemLay_EpkData`, 100 bytes near the start of
-  the first dataset block; a twin, `MemLay_EpkCode`, sits in the application code flash.
-  The build switch `EPROM_ID` (value `epk_section`) points the same way by name, but no
-  section of that name is in the map, so how it is used is open (to verify).
-- The A2L has 73 memory segments. They describe code, data, reserved flash and RAM; the five data
-  flash segments declare XCP's CRC-32 as their checksum type.
+  map shows which symbol has this address: `MemLay_EpkData` in the dataset area. A twin, `MemLay_EpkCode`, belongs to
+  the application code.
+- The memory segments of the A2L describe code, data, reserved flash and RAM. A segment can declare the checksum
+  type that XCP uses to compare it.
 - The hex and the A2L of one build are a pair: patching values into the hex
   ([note 05](05_calibration_data_patching.md)) keeps the pair valid; rebuilding only
   one of them does not.
@@ -114,24 +112,24 @@ configuration export that the hex merge and the hooks preparation read. Together
 
 ```mermaid
 gantt
-    title Post-link actions, wall clock from the performance log
+    title Post-link actions of the demo build (invented times)
     dateFormat HH:mm:ss
     axisFormat %H:%M
     section Hex
-    hexgen 6 s            :h1, 14:58:01, 14:58:06
+    hexgen 5 s            :h1, 10:33:55, 10:34:00
     section A2L
-    ara2lgen 21 s         :a1, 14:58:06, 14:58:27
-    adc 13 s              :a2, 14:58:27, 14:58:40
-    a2lmerge 64 s         :a3, 14:58:40, 14:59:44
-    a2lext1 and 2 38 s    :a4, 14:59:44, 15:00:22
+    ara2lgen 20 s         :a1, 10:34:00, 10:34:20
+    adc 10 s              :a2, 10:34:20, 10:34:30
+    a2lmerge 50 s         :a3, 10:34:30, 10:35:20
+    a2lext1 and 2 40 s    :a4, 10:35:20, 10:36:00
     section exectarget
-    icecdp 57 s           :e1, 15:00:22, 15:01:19
-    hexmod 10 s           :e2, 15:01:19, 15:01:29
-    hooks prep 5.8 min    :crit, e3, 15:01:29, 15:07:15
+    icecdp 40 s           :e1, 10:36:00, 10:36:40
+    hexmod 20 s           :e2, 10:36:40, 10:37:00
+    hooks prep 2 min      :crit, e3, 10:37:00, 10:39:00
     section writeback
-    write results 34 s    :w1, 15:07:15, 15:07:49
+    write results 60 s    :w1, 10:39:00, 10:40:00
 ```
-*Strictly sequential, about 9.8 minutes; the hooks preparation alone is 59 % of it.*
+*Strictly sequential, about 6 minutes in the invented [demo build](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md); the hooks preparation is the longest action.*
 
 > [!WARNING]
 > The end of the build is not the end of the release. A delivery usually needs more steps, for

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 470" width="990" height="470" role="img" aria-labelledby="ttl dsc">
 <title id="ttl">Configuration phases are roles, not barriers: the NvM and ComM chain</title>
-<desc id="dsc">Upper part: one bar per phase name (Register, SetGlobals, Prepare, Forward, Validate, Generate, Export) from the first to the last start time of its actions in one run of the configuration process, 13:16 to 14:04; every bar spans almost the whole run, so phases interleave. Dots mark the actions of the lower chain on their phase lane. Lower part: nine boxes light up in run order: Setup, ComMPreparator, ComMForwarder (declared to write NvM block length and address), NvM_ForwardServiceNeeds (switched off in this project), ComMValidator, NvM_GenerateCode, ComMGenerator, NvM_Export, BctEnd. Each step lasts 1.5 seconds.</desc>
+<desc id="dsc">Upper part: one bar per phase name (Register, SetGlobals, Prepare, Forward, Validate, Generate, Export) from the first to the last start time of its actions in one run of the configuration process, 13:16 to 14:04; every bar spans almost the whole run, so phases interleave. Dots mark the actions of the lower chain on their phase lane. Lower part: nine boxes light up in run order: Setup, ComMPreparator, ComMForwarder (declared to write NvM block length and address), NvM_ForwardServiceNeeds (blocks from service needs), ComMValidator, NvM_GenerateCode, ComMGenerator, NvM_Export, BctEnd. Each step lasts 1.5 seconds.</desc>
 <style>
 text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 .h { font-size: 16px; font-weight: 700; }
@@ -120,7 +120,7 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 <rect class="box" x="596" y="300" width="178" height="58" rx="7"/>
 <g class="vis3"><rect class="done" x="596" y="300" width="178" height="58" rx="7"/></g>
 <g class="cur3"><rect class="now" x="596" y="300" width="178" height="58" rx="7"/></g>
-<text class="bn" x="604" y="319">NvM_ForwardServiceNeeds</text><text class="bd" x="604" y="336">Forward: SWC-need blocks (off)</text><text class="bt" x="604" y="351">13:56:21</text>
+<text class="bn" x="604" y="319">NvM_ForwardServiceNeeds</text><text class="bd" x="604" y="336">Forward: blocks from SWC needs</text><text class="bt" x="604" y="351">13:56:21</text>
 <rect class="box" x="788" y="300" width="178" height="58" rx="7"/>
 <g class="vis4"><rect class="done" x="788" y="300" width="178" height="58" rx="7"/></g>
 <g class="cur4"><rect class="now" x="788" y="300" width="178" height="58" rx="7"/></g>

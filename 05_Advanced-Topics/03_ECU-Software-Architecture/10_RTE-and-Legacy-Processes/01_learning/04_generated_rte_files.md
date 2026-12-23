@@ -15,7 +15,6 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_neoesc_stack.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_Hook.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
 status: reviewed
 ---
 
@@ -65,9 +64,9 @@ through every generated C file.
 ##### Find the two output directories
 
 Start with `_neolog/neobuild/module/rtegen/rtegen.log` to identify the generation run. Then work under
-`_neogen/neobuild/filegroup/`. The directory `includes/rtegen/` contains 2,685 header files in this
-snapshot. Its sibling `src_files/rtegen/` contains 99 C files. These counts cover direct children of the
-two directories, excluding plugin code in other file groups.
+`_neogen/neobuild/filegroup/`. The directory `includes/rtegen/` contains the headers. Its
+sibling `src_files/rtegen/` contains the C files. To know the size of a build, count the direct children of the
+two directories. Plugin code is in other file groups.
 
 | Header | Evidence to look for |
 |---|---|
@@ -83,20 +82,23 @@ include `Rte_Call_` macros for operations, `Rte_DRead_` macros for data access a
 macros for inter-runnable variables. Keep the entire suffix from the call. A search for the prefix alone
 can mix different ports or even different mechanisms.
 
-To find a BSW module's scheduler API, start with the `SchM_` family. Of the 338 headers in this
-family, 169 end in `_Type.h`. Check the matching interlink header for main function declarations and
+To find a BSW module's scheduler API, start with the `SchM_` family. Half of its
+headers end in `_Type.h`. Check the matching interlink header for main function declarations and
 exclusive areas. [Note 12](12_bsw_scheduler_headers.md) shows where NvM supplies its separate
 exclusive area configuration.
 
 ##### Choose the right translation unit
 
+The task count is an **invented** example: the 21 tasks of the
+[training project](../../09_OS-and-Scheduling/01_learning/02_os_configuration_values.md) and the event task of note 06.
+
 | C file group | Count | Where it helps |
 |---|---:|---|
 | `Rte.c` | 1 | Generated component instance data, communication and service calls |
 | `Rte_Lib.c` | 1 | Shared runtime functions, including lifecycle entry points |
-| Individual task sources | 97 | Runnable invocation, conditions and order inside a task |
+| Individual task sources | 22 | Runnable invocation, conditions and order inside a task |
 
-There is one `TASK` definition in each of the 97 task files. To investigate a process that runs late,
+There is one `TASK` definition in each task file, so the directory of the example has 22 + 2 = 24 C files. To investigate a process that runs late,
 begin with its caller there. A function listed midway through a task can only start after earlier work on
 that path has finished. Check conditional calls and rate dividers before treating the task period as the
 invocation period of every function inside it.
@@ -113,21 +115,21 @@ that second name. Its definition in `Rte.c` reaches the start hook site, reads t
 the return hook site and returns the result. A breakpoint on the expanded function tests both
 the name resolution and whether execution reaches that read.
 
-For a scheduling question, choose the task by its full name. Four generated task filenames contain
-`100ms`. Open `NeoTask_C0_Q1_100ms.c` for `NeoEGRClgLP_Mon_Proc`. Compare the hooks on either
+For a scheduling question, choose the task by its full name, because several task filenames can contain
+`100ms`. For the invented monitor of note 06, open `NeoTask_CY_Q1_100ms.c` and find `NeoDemo_Mon_Proc`. Compare the hooks on either
 side of the call with their definitions in `Rte_Hook.h`. Inspect the expansion to see what the
-compiler actually receives. Note 05 shows why even the order of a hook and the operation it names
+compiler actually receives. Note 05 shows why the order of a hook and the operation it names
 deserves a check.
 
 #### 3. Worked Example
 
-Set out to locate the startup of the sender-receiver plugin. The declaration of `Rte_Start` in
+Set out to locate the startup of an RTE implementation plugin (note 05). The declaration of `Rte_Start` in
 `Rte_Main.h` tells you the result type and arguments. That is enough to check a caller. It does not show
 which support code starts.
 
-Find the definition in `Rte_Lib.c`. Within it, locate `Rte_Rips_SRCom_Rte_Start`. The matching stop path
-also appears in this file. For individual read and write operations, move to `Rte.c`, where the
-corresponding APIs call plugin functions. A lifecycle breakpoint and a communication breakpoint therefore
+Find the definition in `Rte_Lib.c`. A plugin that takes part in the lifecycle has its call there. Its name
+starts with `Rte_Rips_<Plugin>_`. The matching stop path belongs to the same file. For individual read and write
+operations, move to `Rte.c`, where an API of a selected plugin calls the plugin function. A lifecycle breakpoint and a communication breakpoint therefore
 belong in different translation units. Neither one by itself establishes how often a task runs.
 
 For a stale value in a legacy process, [note 07](07_message_based_data_exchange.md) traces the

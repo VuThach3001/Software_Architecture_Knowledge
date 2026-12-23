@@ -14,12 +14,12 @@ source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0018"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Where do cores 1 to 5 wait right before calling `EcuM_Init`?"
+prompt = "Where do the slave cores wait right before calling `EcuM_Init`?"
 options = ["`neo_Main_SyncAllCores`", "`neo_MemLay_RamInitSync`", "`Os_StartCoreGate`", "`EcuM_Synch_Point_01`"]
 answer = 2
-explanation = "`Os_StartCoreGate` is `Os_AwaitStartup`: core 0 passes at once, the others wait until the master's `StartCore` (inside `EcuM_Init`) releases them. The two barriers are the reset-info and RAM-init syncs; EcuM_Synch_Point_01 comes later inside DriverInitOne."
+explanation = "`Os_StartCoreGate` is `Os_AwaitStartup`: the master passes at once, the others wait until the master's `StartCore` (inside `EcuM_Init`) releases them. The two barriers are the reset-info and RAM-init syncs; EcuM_Synch_Point_01 comes later inside DriverInitOne."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0019"
@@ -59,10 +59,10 @@ rubric = ["One byte per core in a 64-bit word", "Wait until the word equals the 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0022"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Two barriers and one gate in `neo_Main_Core<n>`"
-back = "1. `neo_Main_SyncAllCores` (reset info ready). 2. `neo_MemLay_RamInitSync` (all RAM initialised). Then `Os_StartCoreGate`: core 0 passes, cores 1 to 5 wait until the master's `StartCore` releases them."
+back = "1. `neo_Main_SyncAllCores` (reset info ready). 2. `neo_MemLay_RamInitSync` (all RAM initialised). Then `Os_StartCoreGate`: the master passes, the other cores wait until the master's `StartCore` releases them."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0023"
@@ -75,7 +75,7 @@ back = "Only after caching does `GetCoreID()` work, and later start-up code (OS 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0024"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does the jump table decouple?"
-back = "The boot chain only needs the table's address (from the info table of the application); it never needs the entry functions' names or addresses."
+back = "A boot stage only needs to find the table; it never needs the entry functions' names or addresses."

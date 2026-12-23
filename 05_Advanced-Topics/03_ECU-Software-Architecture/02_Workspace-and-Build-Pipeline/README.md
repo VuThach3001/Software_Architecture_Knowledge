@@ -50,13 +50,13 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 07 | [Project tool pinning](01_learning/07_project_tool_pinning.md) · [practice](04_practice/07_project_tool_pinning.toml) | `01_learning/07_project_tool_pinning.md` | reviewed |
 
 ## In the Reference Package
-- Root files: tool pinning (a tools `.ini` file and `proj_properties.txt`), component list (`ProjectComponents.json`), build log (`build.log`, about 570,000 lines).
+- Root files: tool pinning (a tools `.ini` file and `proj_properties.txt`), component list (`ProjectComponents.json`), build log (`build.log`).
 - Folders: `.buildframework` (action logs), `_neoout` (configuration output), `_neofwd` (forwarded values), `_neogen/neobuild` (build intermediates), `_bin/neobuild` (ELF, hex, A2L, map), `_neolog` (logs).
-- Deliverables: ELF (about 120 MB with debug information), hex (about 40 MB), A2L (about 95 MB).
-- Phase 1 (configuration process): about 750 actions in seven phases, 49 min; phase 2 (software build): 47 actions in twelve non-overlapping clusters (16 with the nested ones), 57 min of wall clock (77 min of summed action time — four data actions run in parallel).
-- Output sizes after one full build: `_neogen` 4.4 GB (about 30,600 files), `_neolog` 1.5 GB, `_neoout` 1.4 GB, `_bin` 1.4 GB.
+- Deliverables: ELF (with debug information), hex, A2L.
+- Phase 1 (configuration process): about 750 actions in seven phases; phase 2 (software build): 47 actions in twelve non-overlapping clusters (16 with the nested ones). Four data actions run in parallel. All times in the notes belong to an invented demo build.
+- The largest output folder is `_neogen` with about 30,600 files.
 - Timings: `_neolog/neobuild/performanceLog.txt`; build graph: `_neolog/neofw/buildgraph_neobam.gml` (58 nodes, 341 edges); used tool versions: `_neolog/neobuild/tool_vers.log`.
-- Component list: 141 components, 28,665 versioned entries; tool set: about 70 tools per build, four project pins that deviate from the build tool's baseline.
+- Component list: 141 components, 28,665 versioned entries; tool set: about 70 tools per build. A project can pin versions that deviate from the build tool's baseline.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

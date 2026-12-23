@@ -31,13 +31,13 @@ answer_unit = "decimal"
 abs_tolerance = 0
 
 [[item]]
-id = "ecu-post-build-q-0004"
+id = "ecu-post-build-q-0107"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "About 10.3 MB of application data are written in 32-byte records. Roughly how many thousand data records is that?"
-answer = 322
-answer_unit = "thousand records"
+prompt = "An invented application has 1,000,000 bytes of data. How many data records with 32 bytes each does its hex file need?"
+answer = 31250
+answer_unit = "records"
 tolerance = 0.03
 
 [[item]]
@@ -63,10 +63,10 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0006"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Linker hex of the reference package: name, tool, record size"
-back = "`_neogen/neobuild/module/build/<project>_linker.hex`, written by Green Hills `gsrec` with 32-byte Intel HEX records, RAM sections skipped; about 10.3 MB of data in 19 ranges."
+back = "`_neogen/neobuild/module/build/<project>_linker.hex`, written by Green Hills `gsrec` with 32-byte Intel HEX records, RAM sections skipped."
 
 [[item]]
 id = "ecu-post-build-q-0007"

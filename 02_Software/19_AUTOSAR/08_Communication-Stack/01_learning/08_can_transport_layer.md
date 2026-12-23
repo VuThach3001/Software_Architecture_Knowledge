@@ -112,10 +112,10 @@ failure.
 
 #### 2. In the Reference Package
 
-In the reference package, `_neoout/CanTp_Cfg.h` limits the N-PDU length to eight bytes and disables CAN
+In the reference package, `_neoout/CanTp_Cfg.h` sets the maximum N-PDU length and holds the switch for CAN
 FD support. Inspect `CanTp_Cfg.c` for the configured connections. In `NeoComPtc/CanTp`, start at
 `CanTp_Transmit` and `CanTp_RxIndication` in `CanTp.c`. Follow the copy requests in `CanTp_Prv.c` to the
-interfaces declared in `_neoout/PduR_CanTp.h`. The configuration explains the eight-byte limit used here.
+interfaces declared in `_neoout/PduR_CanTp.h`. The eight-byte limit used here comes from Classic CAN.
 The message length and block size in the exercise are illustrative.
 
 #### 3. Worked Example

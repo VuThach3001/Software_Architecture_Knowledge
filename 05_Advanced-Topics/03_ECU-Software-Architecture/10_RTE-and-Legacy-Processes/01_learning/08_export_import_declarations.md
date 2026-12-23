@@ -2,19 +2,12 @@
 id: ecu-rte-and-legacy-processes-n-08-export-import-declarations
 title: Export and import declarations
 kind: concept
-packages: [NeoCoEng, NeoAirMod, generated_intermediates]
+packages: [generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "4.2.2.1" }
     - { release: R19-11, document: EXP_VFB, section: "4.3" }
   code:
-    - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StAdpr/neocoeng_stadpr_neoparvar.xml" }
-    - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StAdpr/neocoeng_stadpr.c" }
-    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon/neoegrclglp_mon_neoparvar.xml" }
-    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon/neoegrclglp_mon_inf.h" }
-    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon/neoegrclglp_mon_priv.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neocoeng_msg.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
 status: reviewed
 ---
@@ -68,9 +61,9 @@ particular AUTOSAR port or connector needs its own component description.
 
 ##### Compare two feature interfaces
 
-The producer in this trace is the adapter `NeoCoEng_StAdpr` in `NeoCoEng`. Its description is
-`neocoeng_stadpr_neoparvar.xml`. The consumer is the monitoring component `NeoEGRClgLP_Mon` in
-`NeoAirMod`, described by `neoegrclglp_mon_neoparvar.xml`.
+The names and counts of this trace are **invented** (note 06). The producer is the adapter `NeoSrc_Adpr`. Its description is
+`neosrc_adpr_neoparvar.xml`. The consumer is the monitoring component `NeoDemo_Mon`,
+described by `neodemo_mon_neoparvar.xml`.
 
 In each file locate the `SW-FEATURE-INTERFACE` elements. Record their short names and categories before
 counting anything. The adapter file has two export interfaces. The first contains no variable references.
@@ -78,18 +71,18 @@ The second contains the list we need. A search that stops at the first export wo
 
 | Description | Interface to inspect | Variable references |
 |---|---|---:|
-| Adapter | `NeoCoEng_StAdpr_Ex` under `EXPORT` | 17 |
-| Monitor | `NeoEGRClgLP_Mon_Im` under `IMPORT` | 12 |
+| Adapter | `NeoSrc_Adpr_Ex` under `EXPORT` | 5 |
+| Monitor | `NeoDemo_Mon_Im` under `IMPORT` | 4 |
 | Monitor | Its own `EXPORT` interface | 0 |
 
 Within the selected interface, follow the export or import branch to `SW-FEATURE-ELEMENTS` and its list
-of `SW-VARIABLE-REF` entries. The two sets of 17 and 12 names have one name in common,
-`NeoCoEng_tiNormal`. That intersection identifies the particular exchange to test. The other eleven
+of `SW-VARIABLE-REF` entries. The two sets of five and four names have one name in common,
+`NeoSrc_tiRun`. That intersection identifies the particular exchange to test. The other three
 monitor inputs require separate searches for their providers.
 
-The `IMPORT` branch of `neoegrclglp_mon_neoparvar.xml` contains 33 references. Group them by kind
-to see why the table lists only 12. The branch references 12 variables, 11 services, eight system
-constants and two calibration parameters. Of those 12 variables, just one also appears in this
+The `IMPORT` branch of `neodemo_mon_neoparvar.xml` contains 10 references. Group them by kind
+to see why the table lists only four. The branch references four variables, three services, two system
+constants and one calibration parameter. Of those four variables, just one also appears in this
 adapter's exports.
 
 ##### Find the access in a named service
@@ -100,14 +93,14 @@ test.
 
 Find `SW-ACCESSED-VARIABLE` records containing the exact variable reference. Read `SW-VARIABLE-USAGE`
 alongside the reference and trace the record back to its enclosing `SW-SERVICE`. The adapter records a
-write for `NeoCoEng_StAdpr_Proc`. Another service in the adapter also records a write to this variable.
-The monitor records a read for `NeoEGRClgLP_Mon_Proc`. One exported name can therefore lead to several
+write for `NeoSrc_Adpr_Proc`. Another service in the adapter also records a write to this variable.
+The monitor records a read for `NeoDemo_Mon_Proc`. One exported name can therefore lead to several
 places to check for changes.
 
 ##### Check what reaches C
 
-The adapter source includes `neocoeng_msg.h`. On the monitor side `neoegrclglp_mon_inf.h` includes
-`neoegrclglp_msg.h`. Both generated headers under `_neogen/neobuild/filegroup/includes/neomsgcp` declare
+The adapter source includes `neosrc_msg.h`. On the monitor side `neodemo_mon_inf.h` includes
+`neodemo_msg.h`. Both generated headers under `_neogen/neobuild/filegroup/includes/neomsgcp` declare
 the same base variable as an external `uint32` object. The adapter C file contains assignments to it. On
 the monitor side, the use appears in the cyclic section of the private header.
 

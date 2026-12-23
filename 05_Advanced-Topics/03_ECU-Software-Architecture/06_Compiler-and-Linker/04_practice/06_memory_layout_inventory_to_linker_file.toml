@@ -23,20 +23,20 @@ explanation = "Both inventories define `LINK_RUN` first, so addresses come out a
 [[item]]
 id = "ecu-compiler-and-linker-q-0043"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What is `empty_defines.h` for?"
 options = ["Empty fallbacks for placement-list macros that no header defines", "Placeholders for memory regions that the device does not have", "Macros that switch off the linker's unused-section removal", "A list of objects the optimiser could not place anywhere"]
 answer = 0
-explanation = "Its 15,573 guarded empty definitions let every template expand even when no object is listed for a group."
+explanation = "Its guarded empty definitions let every template expand even when no object is listed for a group."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0044"
+id = "ecu-compiler-and-linker-q-0093"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "`prj_linker_cmd.lcf` has 105,849 lines, of which about 2,750 carry text. What fraction carries no text, in percent (whole number)?"
-answer = 97
+prompt = "Invented numbers: a preprocessed linker file has 2,000 lines, of which 300 carry text. What fraction carries no text, in percent (whole number)?"
+answer = 85
 answer_unit = "%"
 abs_tolerance = 1
 
@@ -65,10 +65,10 @@ rubric = [
 [[item]]
 id = "ecu-compiler-and-linker-q-0046"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Five relocation headers of `NeoConf/NeoBswLib/neo_MemLay` and what each lists"
-back = "`…_Relocation.h` project-wide, `…_Fix.h` fixed placements, `…_LoCoMo.h` ~112,000 objects by accesses per second, `…_OEM.h` customer software, `…_Sfty.h` safety software."
+back = "`…_Relocation.h` project-wide, `…_Fix.h` fixed placements, `…_LoCoMo.h` objects by accesses per second, `…_OEM.h` customer software, `…_Sfty.h` safety software."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0047"

@@ -25,7 +25,7 @@ status: reviewed
 - What is a system constant, and what is it *not* (a calibration parameter, a C macro)?
 - Where are system constants declared, and where do they get their values — on the AUTOSAR side and on the MSR side?
 - What is a condition (`SW-SYSCOND`), and what can it switch on or off?
-- Which binding times appear in the package, and which one dominates?
+- Which binding times can a condition have, and which one dominates in the package?
 - How does a system constant reach the C code, and what stops two components from disagreeing on its value?
 - Why does the generated data code contain almost no `#if` on system constants?
 
@@ -64,12 +64,12 @@ or post-build (GST 7.6.4 and 7.6.5). Values come in **value sets**, grouped into
 ##### Two worlds, one idea
 | | AUTOSAR side (ARXML) | MSR side (`*_neoparvar.xml`, `*_confdata.xml`) |
 |---|---|---|
-| Declarations | `SW-SYSTEMCONST` in 6 files (`*_SwSystemconsts.arxml` and similar) | 49,746 declarations in neoparvar files |
-| Values | 10 `SW-SYSTEMCONSTANT-VALUE-SET`s and 10 `PREDEFINED-VARIANT`s, each kind in 8 files | values given in the declarations: 20,854 coded and 7,719 physical value entries |
-| Conditions | 6,805 variation points in 219 package files | 128,764 `SW-SYSCOND` in neoparvar, 27,456 in confdata |
+| Declarations | `SW-SYSTEMCONST` in 6 files (`*_SwSystemconsts.arxml` and similar) | declarations in the neoparvar files |
+| Values | `SW-SYSTEMCONSTANT-VALUE-SET`s and `PREDEFINED-VARIANT`s, each kind in 8 files | values given in the declarations, as coded or as physical values |
+| Conditions | variation points in 219 package files | `SW-SYSCOND` in neoparvar and confdata files |
 
-An example of the AUTOSAR side: `NeoESC/__NeoESC/NeoESC_SwSystemconsts.arxml` declares 39 constants with
-long names and data properties; `NeoESC/__NeoESC/NeoESC_PredefinedVariants.arxml` assigns 34 values in
+An example of the AUTOSAR side: `NeoESC/__NeoESC/NeoESC_SwSystemconsts.arxml` declares constants with
+long names and data properties; `NeoESC/__NeoESC/NeoESC_PredefinedVariants.arxml` assigns their values in
 one value set. `NeoDELib/__NeoDASwCpt` and `NeoFieDataMngt/__NeoFieDataMngt` follow the same pattern. The
 `__<Package>` folder seems to be each package's place for package-wide descriptions.
 
@@ -77,31 +77,30 @@ one value set. `NeoDELib/__NeoDASwCpt` and `NeoFieDataMngt/__NeoFieDataMngt` fol
 
 ```mermaid
 flowchart LR
-    SD["system design<br/>11"] --> CG["code generation<br/>5,689"]
-    CG --> PC["pre-compile<br/>44"]
-    PC --> LT["link<br/>34"]
-    LT --> PB["post-build<br/>0"]
+    SD["system design"] --> CG["code generation"]
+    CG --> PC["pre-compile"]
+    PC --> LT["link"]
+    LT --> PB["post-build"]
 ```
-*Binding times of the `SW-SYSCOND` conditions in the package's ARXML, earliest to latest. Almost everything is decided by the generators; nothing is left for post-build.*
+*Binding times of a condition, earliest to latest. In the package's ARXML the generators decide most `SW-SYSCOND` conditions, at code generation.*
 
 ##### What conditions guard
 In the neoparvar files, conditions sit almost always on **references**, not on declarations:
-on variable references (46,003), on accessed variables (44,468), service references (14,278),
-calibration-parameter references (7,431) and system-constant references (5,493). So a
+on variable references, on accessed variables, and on references to services,
+calibration parameters and system constants. So a
 component's interface changes with the variant: it reads a signal only if a sensor exists,
 calls a service only if a function is built. The formulas compare constants with numbers: a
-single `(SC == n)`, with or without brackets, 37,377 times; 50,073 combine several comparisons
-with `&&` or `||`; the rest use `!=`, `>`, `>=` or test a constant alone.
+single `(SC == n)`, or several comparisons combined
+with `&&` or `||`; others use `!=`, `>`, `>=` or test a constant alone.
 
 ##### From description to C
 The data stage turns each system constant into a C macro in the `_dat.h` of every component
-that uses it (section "Declaration of System Constants"). Across the 1,775 data headers there
-are **61,231** such definitions of **27,625** distinct names in 1,506 headers — the same constant
-is repeated in every user's header. Each definition is guarded so that a second, different
+that uses it (section "Declaration of System Constants"). The same constant
+is repeated in every user's header, so a build has more definitions than distinct names. Each definition is guarded so that a second, different
 value is a compile error (see the worked example).
 
-The conditions themselves hardly reach C: the merged data C file has about 6,100 `#if` lines,
-and none of them compares a value. Together with the dominant binding time, this suggests
+The conditions themselves hardly reach C: the `#if` lines of the merged data C file
+do not compare values. Together with the dominant binding time, this suggests
 that the generators evaluate the conditions and emit only what survives (to verify on one
 condition). Hand-written C can still test the generated macros with `#if` where a variant
 must stay open until compile time (to verify how often it does).
@@ -127,7 +126,7 @@ Case 1: both components were generated with 4. The first header defines it, the 
 it defined and equal — nothing happens. Case 2: component B's description still says 6
 because it was taken from another project. A C file that includes `demo_a_dat.h` and then
 `demo_b_dat.h` stops with the error. The fix is in the description, not in C: correct B's value
-set, regenerate, and the 27,625 names stay consistent across 1,506 headers.
+set and regenerate. Then the name has one value in all headers.
 
 #### 4. Elsewhere
 

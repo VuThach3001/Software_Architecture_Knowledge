@@ -7,10 +7,10 @@ sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "7.1.2, 7.5, 7.7.3.2, 7.7.3.3, 7.9.4, 7.9.7, 7.12, 7.15, 8.7, 10.2.10, 10.2.16, 10.2.20" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook, ErrorHook, StartupHook_NeoApp_0_Q_1] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook, ErrorHook] }
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_ErrorHook.c", symbols: [neo_OsShell_ErrorHook] }
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c_tpl" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [StartupHook_NeoApp_0_Q_1] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [OSErrorGetServiceId, E_OS_LIMIT] }
 status: reviewed
 ---

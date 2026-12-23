@@ -78,11 +78,12 @@ prompt = "How do you recognise a module's configuration class from its generated
 back = "Only as a hint: `_Cfg.h` alone → pre-compile; `_Lcfg.c` → link time; `_PBcfg.c` → post-build. Check the variant switch: CanIf has a `CanIf_PBcfg.c` but `CANIF_CONFIGURATION_VARIANT` is pre-compile, and `CanIf_Init` ignores its pointer."
 
 [[item]]
-id = "ar-bsw-general-q-0063"
+id = "ar-bsw-general-q-0068"
 type = "numeric"
-status = "reviewed"
-part = 2
-prompt = "How many `*_Lcfg.c` files does the reference package's `_neoout` folder contain?"
-answer = 3
-answer_unit = "files"
+status = "draft"
+part = 1
+prompt = "An invented ECU has 3 variants that are bound post-build. 8 modules have post-build data, one structure per module and variant. How many structures are flashed?"
+answer = 24
+answer_unit = "structures"
 abs_tolerance = 0
+explanation = "One set per variant is generated and flashed (SWS_BSW_00227): 3 sets with 8 structures each."

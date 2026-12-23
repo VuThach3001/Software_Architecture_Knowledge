@@ -134,10 +134,9 @@ with fewer functions, or to stay in a small program that can receive new softwar
 
 ##### Hand-over to EcuM
 After `EcuM_AL_DriverInitOne`, the EcuM gets the MCU reset reason and, if it maps to a
-configured wakeup source, records it (`EcuM_Prv_SetDefinedMcuWakeupSource`). With no
-sleep modes configured in this project (`ECUM_CFG_NUM_SLEEP_MODES` is 0), the EcuM part
+configured wakeup source, records it (`EcuM_Prv_SetDefinedMcuWakeupSource`). The EcuM part
 is small; the reference package's own reset logic lives in `neo_Reset`, not in
-`EcuM_LoopDetection`. The EcuM still has 4 reset modes and 4 shutdown causes configured.
+`EcuM_LoopDetection`. Reset modes and shutdown causes are lists in the EcuM configuration.
 
 #### 3. Worked Example
 **All ids, times and limits are invented.**

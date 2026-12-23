@@ -46,7 +46,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 ## In the Reference Package
 - The build framework keeps file groups (sources, includes, objects, dependencies) and option files under `_neogen/neobuild/filegroup` instead of makefiles.
-- One Make-format dependency file per object (`_neogen/neobuild/filegroup/depends`, 6,577 files); 75 % of the objects list the generated `NvM_Cfg.h`.
+- One Make-format dependency file per object (`_neogen/neobuild/filegroup/depends`, 6,577 files); searching these files shows how far one generated header reaches.
 - File inventory `_neolog/neobuild/fileinfo.csv` (15,494 files with class and list), exclusions in `ignoreinfo.csv`; three compile groups, each a source list plus an option file; every tool call in `_neolog/neobuild/All_Commands.log`.
 
 ## Practice

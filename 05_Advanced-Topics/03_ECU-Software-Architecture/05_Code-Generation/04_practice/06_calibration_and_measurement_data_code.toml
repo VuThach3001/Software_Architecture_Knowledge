@@ -3,12 +3,12 @@ note = "ecu-code-generation-n-06-calibration-and-measurement-data-code"
 [[item]]
 id = "ecu-code-generation-q-0038"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which data-stage action takes the longest in the recorded build?"
+prompt = "Which data-stage action takes the longest?"
 options = ["`data.eos`", "`data.msrdatavalidate`", "`data.data`", "`data.neoparvalospgen`"]
 answer = 1
-explanation = "Validation of the data model took about 15 minutes; code generation in `data.data` took about 9."
+explanation = "The validation of the data model takes longer than the code generation in `data.data`; it decides when the next stage can start."
 
 [[item]]
 id = "ecu-code-generation-q-0039"
@@ -23,30 +23,30 @@ explanation = "Each constant is guarded: define if absent, otherwise compare and
 [[item]]
 id = "ecu-code-generation-q-0040"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Where does a feature's calibration parameter block and its pointer live in `_merged_dat.c`?"
 options = ["Both in `.bss.envram`", "Block in `.pta_data…`, pointer in `.data.pta_vect…`", "Block in default `.data`, pointer in `.rodata`", "Both in `.caldata_epk`"]
 answer = 1
-explanation = "1,351 pairs: the parameter structure in a read-only `.pta_data` section and a constant pointer to it in a `.data.pta_vect` section."
+explanation = "One pair per feature: the parameter structure in a read-only `.pta_data` section and a constant pointer to it in a `.data.pta_vect` section."
 
 [[item]]
-id = "ecu-code-generation-q-0041"
+id = "ecu-code-generation-q-0065"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The data stage's five actions took 147 s, 901 s, 549 s, 17 s and 681 s. How many minutes is that in total (one decimal)?"
-answer = 38.3
+prompt = "In the invented demo build the data stage's five actions take 120 s, 600 s, 360 s, 60 s and 420 s. How many minutes is that in total?"
+answer = 26
 answer_unit = "min"
 abs_tolerance = 0.1
 
 [[item]]
 id = "ecu-code-generation-q-0042"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Three C files written by the data stage"
-back = "`_merged_dat.c` (all definitions and initial values, 22 MB), `pta_vect.c` (pointer-table type blocks), `_epk.c` (data-set identifier string, read only via the A2L)."
+back = "`_merged_dat.c` (all definitions and initial values), `pta_vect.c` (pointer-table type blocks), `_epk.c` (data-set identifier string, read only via the A2L)."
 
 [[item]]
 id = "ecu-code-generation-q-0043"

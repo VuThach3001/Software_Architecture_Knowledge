@@ -129,7 +129,7 @@ protecting. A measured time tells the developer how much margin is left. It does
 - **Core load.** `neo_OsMeasmt_GetCoreLoadInfo_Proc` in `neo_OsMeasmt_CoreLoad.c` computes it per
   core from the time the core spends idle. In a window of 100 ms with 40 ms idle, both invented,
   the load is (100 − 40) / 100 = 60 %.
-- **Activation limit.** 87 of the 97 tasks have a limit of 1, so an activation that arrives while
+- **Activation limit.** Most tasks have a limit of 1, so an activation that arrives while
   the previous job is still running is refused, not queued.
 
 Whether a project also uses the timing protection of part 1 follows from the scalability class that

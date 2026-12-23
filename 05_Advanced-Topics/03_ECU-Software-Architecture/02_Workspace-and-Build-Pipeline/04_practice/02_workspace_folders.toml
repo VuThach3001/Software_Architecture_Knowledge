@@ -21,15 +21,15 @@ answer = 0
 explanation = "One folder per producer makes the include path an ordered list of stages and shows at once which stage generated a header."
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0012"
+id = "ecu-workspace-and-build-pipeline-q-0062"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "After one full build, `_neogen` takes about 4.4 GB, `_neolog` 1.5 GB, `_neoout` 1.4 GB and `_bin` 1.4 GB. What share of these four (in %) is `_neogen`?"
-answer = 51
+prompt = "An invented workspace has these sizes after one full build: `_neogen` 6 GB, `_neolog` 2 GB, `_neoout` 1 GB and `_bin` 3 GB. What share of these four (in %) is `_neogen`?"
+answer = 50
 answer_unit = "%"
 tolerance = 0.03
-explanation = "4.4 / (4.4 + 1.5 + 1.4 + 1.4) = 4.4 / 8.7 ≈ 51 %: the intermediates are as big as everything else together."
+explanation = "6 / (6 + 2 + 1 + 3) = 6 / 12 = 50 %. The intermediates are often the largest part."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0013"
@@ -56,10 +56,10 @@ rubric = [
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0014"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does the leading `_` of a workspace folder signal?"
-back = "Generated output: the folder is rewritten by a build and can be thrown away (`_neoout`, `_neofwd`, `_neogen`, `_bin`, `_neolog`)."
+back = "Generated output: the folder is rewritten by a build and must not be edited by hand (`_neoout`, `_neofwd`, `_neogen`, `_bin`, `_neolog`). Before you delete `_bin` or `_neolog`, save the results and logs that you still need."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0015"

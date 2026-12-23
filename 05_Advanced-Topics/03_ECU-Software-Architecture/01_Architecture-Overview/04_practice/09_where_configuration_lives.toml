@@ -23,9 +23,9 @@ explanation = "The `.neosched` schedule lists processes per task body; the `_neo
 [[item]]
 id = "ecu-architecture-overview-q-0069"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which folder holds the about 3,970 system constants that select variants at compile time?"
+prompt = "Which folder holds the system constants that select variants at compile time?"
 options = ["`NeoConf/__CONFIG`", "`NeoGConf`", "`NeoTOOLCONF`", "`_neofwd`"]
 answer = 1
 explanation = "`NeoGConf/NeoGConf_AR` holds the system constants and their values in ARXML."

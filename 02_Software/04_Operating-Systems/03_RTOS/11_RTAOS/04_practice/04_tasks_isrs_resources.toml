@@ -82,9 +82,9 @@ prompt = "Internal resource"
 back = "A resource taken automatically while a task runs (OsResourceProperty = INTERNAL). Tasks sharing it cannot preempt each other: a cooperative group inside a preemptive system."
 
 [[item]]
-id = "rtaos-q-0032"
+id = "rtaos-q-0072"
 type = "card"
 status = "draft"
 part = 2
-prompt = "Task, ISR and resource figures of the reference package"
-back = "97 basic tasks (no events), 5 non-preemptive; priorities 0 to 22; 80 ISRs (55 category 2, 25 category 1); 14 resources: 12 standard RTE resources (one per OS-Application) and 2 internal cooperative-group resources."
+prompt = "A project has only basic tasks, some tasks with two activations, and several tasks per priority. Which OSEK conformance class is this, and why?"
+back = "BCC2. No events: a basic class (BCC). Queued activations and shared priorities need the \"2\" classes. The reference package has this structure."

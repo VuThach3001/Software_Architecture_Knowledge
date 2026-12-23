@@ -88,10 +88,9 @@ flowchart LR
 
 ##### What it is
 The reference package is the complete software workspace of a production
-**engine-control ECU**. The package names point to a diesel engine with exhaust
-after-treatment: there are packages for glow plugs (`NeoGlwSys`), the particulate filter
-(`NeoPFlt`), SCR urea dosing (`NeoSCRCtl`, `NeoDosCpt`) and a NOx storage catalyst (`NeoNSC`)
-(diesel inferred from these names). The basic software follows AUTOSAR Classic: an
+**engine-control ECU**. The package names show how wide this job is: there are packages for
+the air path (`NeoAirMod`), fuel injection (`NeoInjSys`), combustion (`NeoCmbCtl`), the exhaust
+system (`NeoExhMod`) and the engine as a whole (`NeoEngM`). The basic software follows AUTOSAR Classic: an
 AUTOSAR OS (`NeoOs`), an RTE (`Rte`), MCAL drivers (`Mcal`), memory, communication,
 diagnostic and mode-management stacks. The microcontroller is multi-core: the OS
 configuration `NeoConf/NeoOs/Os/Os_EcucValues.arxml` sets `OsNumberOfCores` to 6, and the
@@ -133,9 +132,9 @@ subject of [02 Hierarchy](02_cluster_package_module_group_function_hierarchy.md)
 artifact classes of [11 Artifact classes](11_artifact_classes_in_the_component_list.md).
 
 > [!NOTE]
-> This knowledge base never names the project, its customer or its supplier. It is
-> always "the reference package"; customer-specific package names are written with
-> `Cust` (cluster 19).
+> The notes always say "the reference package", because they describe a structure and not
+> a product. Package names with `Cust` (cluster 19) stand for software that is
+> shared with a customer.
 
 ##### How this track is organised
 
@@ -211,7 +210,7 @@ controllers. Every hop is a different cluster, and each one has its own page in 
 | Basic software | Supplier stack plus `neo_` extensions | A handful of hand-written drivers and services |
 | Application | Legacy processes, some SWCs, model-generated code | A few hand-written components |
 | Configuration | ARXML values, generators, about 7,000 generated files | Header files edited by hand |
-| Build | Two phases: configuration about 49 min, software build about 57 min | One `make` or CMake run |
+| Build | Two phases: the configuration process, then the software build | One `make` or CMake run |
 
 The layering is the same; the difference is scale and how much is generated. An
 open toolchain that wants to rebuild such an ECU is discussed in

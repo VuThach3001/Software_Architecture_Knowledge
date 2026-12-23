@@ -78,11 +78,11 @@ prompt = "Three places where the files of one module (CanIf) live in the referen
 back = "Package folder `NeoCanStack/CanIf` (delivered sources, BSWMD, templates); `_neoout` (generated `CanIf_Cfg.h`, `CanIf_cfg.c`, `CanIf_PBcfg.c/.h`); `_neogen/neobuild/filegroup/includes/armemmap` (`CanIf_MemMap.h`, written during the build)."
 
 [[item]]
-id = "ar-bsw-general-q-0008"
+id = "ar-bsw-general-q-0064"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "`_neoout` holds 72 `*_PBcfg.c` files and 3 `*_Lcfg.c` files. How many post-build sources are there per link-time source?"
-answer = 24
+prompt = "An invented output folder holds 40 `*_PBcfg.c` files and 2 `*_Lcfg.c` files. How many post-build sources are there per link-time source?"
+answer = 20
 answer_unit = "files per file"
 abs_tolerance = 0

@@ -21,22 +21,22 @@ answer = 0
 explanation = "The A2L names an EPK string and its address; the tool reads that address from the ECU and compares."
 
 [[item]]
-id = "ecu-post-build-q-0068"
+id = "ecu-post-build-q-0117"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which action copies the results into `_bin/neobuild`?"
-options = ["`writeback.write_build_results`", "`writeback.write_results_initializer`", "`exectarget.hexmod`", "`asap2.a2lmerge`"]
-answer = 0
-explanation = "`writeback.write_build_results` copies the results because `WRITE_BACK_ARTIFACTS = y` (34 s); the initialiser before it takes no measurable time."
+prompt = "The build stops in the last stage, `writeback`. What do you find in `_bin/neobuild`?"
+options = ["Nothing, because this stage copies the files", "Only the ELF and the map of the link", "The files of this build, written by the stages before", "The files of the build before this one"]
+answer = 2
+explanation = "Link, `asap2` and `exectarget` write their results directly to `_bin/neobuild`. `writeback` only enters the results in the workspace database."
 
 [[item]]
-id = "ecu-post-build-q-0069"
+id = "ecu-post-build-q-0114"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Post-link actions run from 14:58:01 to 15:07:49. How many seconds is that?"
-answer = 588
+prompt = "In the invented demo build the actions after the link run from 10:34:00 to 10:40:00. How many seconds is that?"
+answer = 360
 answer_unit = "s"
 abs_tolerance = 0
 
@@ -68,12 +68,12 @@ prompt = "Contents of `_bin/neobuild/filegroup`"
 back = "`interfaces/`: ELF, map, relocatable ELF and map, `reloc_vared.elf` (references redirected by `gvared`), object list, object linker command file. `results/`: a second variant of the hex."
 
 [[item]]
-id = "ecu-post-build-q-0072"
+id = "ecu-post-build-q-0115"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Sizes of the main deliverables"
-back = "Hex 39.7 MB (16.5 MB data), ELF 121.6 MB, final A2L 95.0 MB; `_bin/neobuild` about 0.56 GB at the top, about 1.4 GB with `filegroup`."
+prompt = "What are the `.dla` and `.dnm` files next to the ELF?"
+back = "Debugger files of the Green Hills tools. `.dla` archives the debug files of the objects; `.dnm` is the debug symbol table that tells the debugger what to load from it."
 
 [[item]]
 id = "ecu-post-build-q-0104"

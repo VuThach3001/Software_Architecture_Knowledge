@@ -54,7 +54,7 @@ appears in the A2L ([note 05](05_a2l.md)); the general side is in
 flowchart LR
     PV["*_neoparvar.xml<br/>1,555 files in 98 packages"] --> EOS["data.eos<br/>load all descriptions"]
     AUTO["_neoout/*_neoparvar.xml<br/>525 generated"] --> EOS
-    EOS --> VAL["data.msrdatavalidate<br/>15 min, critical path"]
+    EOS --> VAL["data.msrdatavalidate<br/>critical path"]
     EOS --> DD["data.data<br/>data code"]
     EOS --> A2["data.msra2lgen<br/>A2L parts"]
     DD --> H[("1,775 &lt;comp&gt;_dat.h")]
@@ -74,30 +74,30 @@ named `_auto_neoparvar`), descriptions of the data that generated modules own. N
 step (`data.neoparvalospgen`) reads.
 
 ##### What is inside
-Counting element occurrences over all 1,555 package files (comments ignored):
+These are the main elements:
 
-| Element | Count | Meaning |
-|---|---|---|
-| `SW-VARIABLE` | 67,484 | Measurement variable (RAM signal) |
-| `SW-CALPRM` | 14,412 | Calibration parameter (value, curve, map) |
-| `SW-SYSTEMCONST` | 49,746 declared | Constant that selects a variant ([note 04](04_system_constants_and_conditions.md)) |
-| `SW-COMPU-METHOD` | 22,721 | Conversion between stored and physical value |
-| `SW-UNIT` / `SW-DATA-CONSTR` | 5,907 / 8,993 | Unit; limits |
-| `SW-CLASS` / `SW-CLASS-INSTANCE` | 2,746 / 4,187 | Reusable data structures and their instances |
-| `SW-SERVICE` | 21,492 | Library services a component calls |
-| `SW-FEATURE` | 2,617 | The component (function) that owns the description |
-| `SW-SYSCOND` | 128,764 | Condition under which a reference exists |
+| Element | Meaning |
+|---|---|
+| `SW-VARIABLE` | Measurement variable (RAM signal) |
+| `SW-CALPRM` | Calibration parameter (value, curve, map) |
+| `SW-SYSTEMCONST` | Constant that selects a variant ([note 04](04_system_constants_and_conditions.md)) |
+| `SW-COMPU-METHOD` | Conversion between stored and physical value |
+| `SW-UNIT` / `SW-DATA-CONSTR` | Unit; limits |
+| `SW-CLASS` / `SW-CLASS-INSTANCE` | Reusable data structures and their instances |
+| `SW-SERVICE` | Library services a component calls |
+| `SW-FEATURE` | The component (function) that owns the description |
+| `SW-SYSCOND` | Condition under which a reference exists |
 
-`CATEGORY` tells the shape: `VALUE` (88,135 uses), `VALUE_BLOCK` (5,646), `CURVE_INDIVIDUAL`
-(3,346), `MAP_INDIVIDUAL` (2,245), `MAP_GROUPED` (970); compu methods are mostly `RAT_FUNC`
-(18,587) or `TAB_VERB` (4,129, value-to-text tables). Each component also lists its feature
-interfaces with category `EXPORT` or `IMPORT` (about 4,580 each): which data it offers to
+`CATEGORY` tells the shape: `VALUE`, `VALUE_BLOCK`, `CURVE_INDIVIDUAL`,
+`MAP_INDIVIDUAL` or `MAP_GROUPED`; compu methods are mostly `RAT_FUNC`
+or `TAB_VERB` (value-to-text tables). Each component also lists its feature
+interfaces with category `EXPORT` or `IMPORT`: which data it offers to
 others and which it only uses.
 
 Every data object has its `SW-DATA-DEF-PROPS`: references to a base type, compu method, data
 constraint, unit, addressing method, code syntax and — for curves and maps — axis descriptions;
 plus a calibration-access flag. A sample file such as `NeoAirMod/NeoCrCsV_Mon/neocrcsv_mon_neoparvar.xml`
-(about 200 KB) shows the pattern: about 150 data-definition blocks, most with base type,
+shows the pattern: many data-definition blocks, most with base type,
 compu method and data constraint.
 
 ##### Who writes them, who reads them
@@ -106,14 +106,13 @@ of the 1,555 files names the tool (675 ASCET, 25 MATLAB, one Simulink); the othe
 In the software build the data stage reads them
 ([build stages](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md)):
 
-1. `data.eos` (2.5 min) loads the descriptions into one model: 1,396 of the package files (the
-   other 159 are not on this build's list) and the 525 generated ones in `_neoout`.
-2. `data.msrdatavalidate` (15 min) checks references, types and limits — the critical path of
+1. `data.eos` loads the descriptions into one model: the package files on the build's
+   list and the generated ones in `_neoout`.
+2. `data.msrdatavalidate` checks references, types and limits — the critical path of
    the build.
-3. `data.data` (9 min) writes one `<component>_dat.h` per component (**1,775** headers in
-   `_neogen/neobuild/filegroup/includes/data`) and one merged data C file (`_merged_dat.c`, about
-   535,000 lines, 22 MB) with the definitions and initial values of the calibration data.
-4. `data.msra2lgen` (11 min) writes the A2L parts that `asap2` later merges.
+3. `data.data` writes one `<component>_dat.h` per component (**1,775** headers in
+   `_neogen/neobuild/filegroup/includes/data`) and one merged data C file (`_merged_dat.c`) with the definitions and initial values of the calibration data.
+4. `data.msra2lgen` writes the A2L parts that `asap2` later merges.
 
 > [!TIP]
 > When a calibration parameter is missing from the A2L, look first in the component's

@@ -2,32 +2,32 @@ note = "ecu-rte-and-legacy-processes-n-06-process-concept"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0031"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "mcq"
 prompt = "A breakpoint in the monitor hits only once, at the end of startup. Which file shows the separate periodic call to inspect next?"
-options = ["The public process declaration header", "The generated message declaration header", "The generated end-of-initialization task source", "The generated core 0 100 ms task source"]
+options = ["The public process declaration header", "The generated message declaration header", "The generated initialization task source", "The generated 100 ms task source of core Y"]
 answer = 3
-explanation = "The cyclic entry sits between runnable hooks in NeoTask_C0_Q1_100ms.c. The initialization function has a different caller on core 1."
+explanation = "The cyclic entry sits between runnable hooks in NeoTask_CY_Q1_100ms.c. The initialization function has a different caller on core X."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0032"
-status = "reviewed"
+status = "draft"
 part = 3
 type = "numeric"
-prompt = "A two-second trace on core 0 starts just after a cyclic call and includes one diagnostic clear. If cyclic calls are exactly 100 ms apart, how many hits belong to the cyclic process alone?"
+prompt = "A two-second trace on core Y starts just after a cyclic call and includes one clear request. If cyclic calls are exactly 100 ms apart, how many hits belong to the cyclic process alone?"
 answer = 20
 answer_unit = "invocations"
 abs_tolerance = 0
-explanation = "The preceding call is outside the window. The next 20 calls fall inside it, at 100 ms intervals. The diagnostic clear adds one hit in a different task."
+explanation = "The preceding call is outside the window. The next 20 calls fall inside it, at 100 ms intervals. The clear request adds one hit in a different task."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0033"
-status = "reviewed"
+status = "draft"
 part = 3
 type = "written"
-prompt = "A trace contains only NeoEGRClgLP_Mon_Proc_Ini. How would you distinguish a misplaced breakpoint from a missing cyclic call?"
-model_answer = "Check whether the hit came from NeoTask_C1_Q1_IniEnd on core 1. Find the exact NeoEGRClgLP_Mon_Proc call in NeoTask_C0_Q1_100ms on core 0. If the task runs, trace its path to that call. Otherwise check task activation."
+prompt = "A trace contains only NeoDemo_Mon_Proc_Ini. How would you distinguish a misplaced breakpoint from a missing cyclic call?"
+model_answer = "Check whether the hit came from NeoTask_CX_Q1_Ini on core X. Find the exact NeoDemo_Mon_Proc call in NeoTask_CY_Q1_100ms on core Y. If the task runs, trace its path to that call. Otherwise check task activation."
 rubric = ["Identify the one-time caller", "Locate the cyclic symbol and core", "Check activation and the path to the call"]
 
 [[item]]
@@ -48,8 +48,8 @@ back = "CODE_SECTION selects the part to include. Section 2 initializes, section
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0036"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "card"
-prompt = "The diagnostic clear prototype has no arguments. How would you establish which core calls it?"
-back = "Find the call in NeoTask_DSM_Clear. Follow the task assignment to NeoApp_0_Q_1 and its core reference to core 0."
+prompt = "In the example, the prototype of the clear function has no arguments. How would you establish which core calls it?"
+back = "Find the call in NeoTask_Demo_Clear. Follow the task assignment to NeoApp_Y_Q_1 and its core reference to core Y."

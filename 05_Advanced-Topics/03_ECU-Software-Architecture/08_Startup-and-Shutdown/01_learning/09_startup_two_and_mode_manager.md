@@ -81,35 +81,32 @@ generator's, and the BSW main functions are mapped as processes into OS tasks (n
 
 ##### Where the RTE starts
 `Rte_Start` is called by `Rte_Start_Proc` (in `NeoConf/SWAdp/swadp.c`), an early process of
-the first init task `NeoTask_C1_Q1_Ini`, right after `Dem_Init` and two driver processes
+the first init task, after `Dem_Init`
 (`_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`). So the RTE is started by the task
 configuration, not by a BswM action. It is stopped by system control when the ECU
 prepares to shut down (note 11).
 
 ##### What the BswM does here
 The BswM (`NeoBSMM/BswM`, generated `_neoout/BswM_Cfg*.c`, report `_neoout/BswM_Report.html` with
-one graph per rule) has 7 mode request ports and 13 rules, all about **communication**:
+one graph per rule) handles **communication** modes:
 
 | Port source | Rules (examples) | Actions |
 |---|---|---|
-| CAN state manager indication (sub-bus) | full, silent, no communication, bus-off | Enable or disable PDU groups, bus-off indication |
-| FlexRay state manager indication (main bus) | online, online passive, ready/wakeup/halt | PDU group switching |
+| CAN state manager indication | full, silent, no communication, bus-off | Enable or disable PDU groups, bus-off indication |
+| FlexRay state manager indication | online, online passive, halt | PDU group switching |
 | LIN state manager indication | full / no communication | LIN schedule and PDU groups |
-| Diagnostic comm mode (3 buses) | enable or disable Rx/Tx | Enable or disable transmission |
-| Diagnostic generic request (sub-bus) | start / stop Tx | Enable or disable bus transmission |
+| Diagnostic communication mode | enable or disable Rx/Tx | Enable or disable transmission |
 
-All 7 ports are processed **immediately** (`BSWM_IMMEDIATE` in `_neoout/BswM_PBcfg.c`; the
-number of deferred requests is 0). `BswM_MainFunction` still runs every 10 ms, in
-`NeoTask_C2_Q1_10ms`. The actions are 9 user callouts into the project's communication
-layer, 16 PDU-group switches, 4 network-management controls and 1 LIN schedule switch
-(`_neoout/BswM_Cfg_AC.h`).
+How big is such a rule set? Count the ports and rules in the report, or in `_neoout/BswM_PBcfg.c`, where
+each port is also marked as immediate (`BSWM_IMMEDIATE`) or deferred. An **invented** small project has one
+CAN and one LIN bus and one diagnostic port. With 4 rules for CAN, 2 for LIN and 2 for diagnostics this gives
+3 ports and 8 rules. The actions are generated into `_neoout/BswM_Cfg_AC.h`. `BswM_MainFunction` runs in a periodic
+task and evaluates the deferred requests.
 
-What the BswM does **not** do here:
-- no EcuM mode indications, run requests or wakeup sources are configured;
-- no EcuM actions (`GoDown`, `SelectShutdownTarget`, state switch) are configured;
-- the BswM driver init list is empty (the memory and comm stacks are initialised in
-  the EcuM list, note 07);
-- RUN/POST_RUN handling in the EcuM is switched off.
+Other jobs that the standard gives to the BswM are done elsewhere in this package:
+- the memory and communication stacks are initialised in the EcuM list (note 07);
+- the RTE is started by an init task (see above);
+- the ECU life cycle from drive to shutdown belongs to system control (note 10).
 
 > [!TIP]
 > If you look for "who decides to go to drive, after-run or shutdown", do not search the
@@ -127,9 +124,9 @@ standard, while the ECU life cycle uses a proven, platform-wide state machine
 </details>
 
 #### 3. Worked Example
-The CAN state manager reports "bus-off" on the sub-bus:
+In the invented project the CAN state manager reports "bus-off". Its port is immediate and has no initial value:
 1. It calls the BswM's request interface for its port. The port is immediate, so the BswM
-   looks at the 5 rules that use this port at once, in the CAN state manager's context
+   looks at the 4 rules that use this port at once, in the CAN state manager's context
    (SWS_BSWModeManager 7.1.3.1). The port has no initial value: before its first report
    these rules are not evaluated (7.1.4).
 2. The bus-off rule becomes true.
@@ -149,7 +146,7 @@ The CAN state manager reports "bus-off" on the sub-bus:
 |---|---|---|
 | StartPostOS | `SchM_Start`, `BswM_Init`, `SchM_Init`, `SchM_StartTiming` | `BswM_Init` (master), `SchM_Init` (all cores) |
 | Caller | First autostart task | OS `StartupHook` |
-| BSW init after OS | `EcuMDriverInitListBswM` or rules | None (done pre-OS) |
+| BSW init | After the OS start: `EcuMDriverInitListBswM` or rules | Before the OS start, in the EcuM list |
 | RTE start | BswM action `Rte_Start` | Init-task process |
 | ECU life cycle | BswM rules with EcuM run requests | System control state machine |
 | BswM scope | Whole ECU mode management | Communication modes only |

@@ -1,14 +1,14 @@
 note = "ecu-workspace-and-build-pipeline-n-01-from-sources-to-a-flashable-image"
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0001"
+id = "ecu-workspace-and-build-pipeline-q-0060"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which stage has the largest summed action time in a full build of the reference package?"
+prompt = "Which stage has the largest summed action time in the invented demo build?"
 options = ["Compile (about 6,600 C units to object files)", "RTE generation (RTE code, task files, MemMap headers)", "Data (descriptions validated, turned into code and A2L)", "Link (relocatable link, reference adaptation, hex)"]
 answer = 2
-explanation = "About 38 of the 77 minutes of summed action time go to the data stage; compiling takes about 19. On the wall clock the data stage's parallel actions bring it to 17.5 min, just under compiling (19.8 min)."
+explanation = "26 of the 54 minutes of summed action time go to the data stage; compiling takes 14. On the wall clock the data stage's parallel actions bring it to 12 min, just under compiling."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0002"
@@ -51,12 +51,12 @@ rubric = [
 ]
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0005"
+id = "ecu-workspace-and-build-pipeline-q-0061"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The data stage takes about 38 of the 77 minutes of summed action time. What percentage of the action time is that?"
-answer = 49
+prompt = "In the invented demo build the data stage takes 26 of the 54 minutes of summed action time. What percentage of the action time is that?"
+answer = 48
 answer_unit = "%"
 tolerance = 0.03
 

@@ -21,15 +21,15 @@ answer = 1
 explanation = "The scheduling extension reads the schedule file and writes the OS and RTE exports, wrapper components and the report; the shell, measurement and FlexRay sync modules work at run time."
 
 [[item]]
-id = "atlas-system-services-q-0003"
+id = "atlas-system-services-q-0008"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How many OS-Applications does the reference package configure (six cores)?"
-answer = 12
+prompt = "An invented ECU has four cores, and each core has two OS-Applications. How many OS-Applications does its OS configuration hold?"
+answer = 8
 answer_unit = "1"
 abs_tolerance = 0
-explanation = "Two per core on average: separate partitions for different safety levels."
+explanation = "4 x 2 = 8. An OS-Application belongs to one core, so partitions are counted per core."
 
 [[item]]
 id = "atlas-system-services-q-0004"
@@ -70,7 +70,7 @@ back = "`Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` in `_neogen/neobuil
 [[item]]
 id = "atlas-system-services-q-0007"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "OS configuration size of the reference package"
-back = "In `NeoConf/NeoOs/Os/Os_EcucValues.arxml`: 97 tasks, 80 ISRs, 14 resources, 12 OS-Applications, 4 counters, 1 alarm, 3 schedule tables (the scheduling extension's export adds 2 counters and 2 alarms)."
+prompt = "Kinds of OS objects in the OS configuration of the reference package"
+back = "In `NeoConf/NeoOs/Os/Os_EcucValues.arxml`: tasks, ISRs, resources, OS-Applications, counters, alarms, schedule tables. The OS tool reads the export of the scheduling extension, which can add counters and alarms."

@@ -99,13 +99,13 @@ get, repeat the check with the actual deployment and timing.
 
 #### 2. In the Reference Package
 
-In the reference package, open `config_toplvlcomposition_swcd.arxml` under `NeoConf/__CONFIG/`. Its 200
+In the reference package, open `config_toplvlcomposition_swcd.arxml` under `NeoConf/__CONFIG/`. Its
 assembly connectors describe pairs of endpoints before variant selection. To check placement, switch to
-`config_ecu_extr.arxml`. Its single `SWC-TO-ECU-MAPPING` contains 91 component references and one ECU
+`config_ecu_extr.arxml`. Its single `SWC-TO-ECU-MAPPING` contains the component references and one ECU
 reference.
 
 Compare those component target paths with the prototype paths in `config_ecu_flatview_swcd.arxml`. Both
-sets contain the same 91 paths. That check connects the extract to its configured flat view. Dividing the
+sets must contain the same paths. That check connects the extract to its configured flat view. Dividing the
 connector count in the first file by the placement count in the second would mix two views and two
 different units.
 

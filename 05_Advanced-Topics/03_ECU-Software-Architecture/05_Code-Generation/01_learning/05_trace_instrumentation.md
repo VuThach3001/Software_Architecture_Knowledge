@@ -23,8 +23,8 @@ status: reviewed
 ## Topic: Trace instrumentation: VFB hooks and the timing tracer's generated configuration
 
 ### Cue Column
-- Which two kinds of trace instrumentation does the build generate, and which one is active?
-- Why is `Rte_Hook.h` 7 MB yet costs nothing at run time?
+- Which two kinds of trace instrumentation does the build generate, and what does each observe?
+- Why is `Rte_Hook.h` so large, and why does it cost nothing at run time when VFB tracing is off?
 - Which build action generates the timing tracer's configuration, and from which three input files?
 - What are the four outputs of that action, and which one never reaches the ECU?
 - What is the build-id header for?
@@ -73,7 +73,7 @@ use these points, keep a ring buffer per core, and let a PC tool read the buffer
 flowchart LR
     INV["NeoConf/NeoOs/neo_SwTrace<br/>T1_UserCfg.inv · T1_OsCfg.inv · T1_Cfg_CAN.inv"] --> PG
     SL["script list<br/>T1_projGen.pl · T1_RtaOs.pm · T1PostProcess.pl"] --> PG
-    PG["corepost.swtrace<br/>neo_OsMeasmt_PostProcess.pl, 4 s"] --> H["includes/swtrace<br/>T1_config.h · T1_bid.h"]
+    PG["corepost.swtrace<br/>neo_OsMeasmt_PostProcess.pl"] --> H["includes/swtrace<br/>T1_config.h · T1_bid.h"]
     PG --> C["src_files/swtrace<br/>T1_configGen.c"]
     PG --> P["module/corepost/swtrace<br/>T1_project.t1p"]
     H --> CC["build.compile"]
@@ -86,25 +86,23 @@ flowchart LR
 ```
 *One short action produces the target-side configuration of the tracer and the matching project file for the PC tool.*
 
-The reference package generates two kinds of instrumentation; only one is active.
+The reference package generates two kinds of instrumentation.
 
-##### 1. VFB trace hooks: generated, but empty
-The RTE generator (note 02) writes `includes/rtegen/Rte_Hook.h`, about 7 MB with 11,148
+##### 1. VFB trace hooks
+The RTE generator (note 02) writes `includes/rtegen/Rte_Hook.h`, a very large file of
 macro definitions: start and return hook pairs for runnables, RTE API calls and lifecycle
-events, for example `Rte_Runnable_<Comp>_<Runnable>_Start`. VFB tracing is left
-at its default when the RTE configuration is generated (note 01 lists it among the
-parameters the configuration generator fills with a default), and the header guards every
-hook with a trace switch that defaults to 0. So every hook expands to an empty statement.
+events, for example `Rte_Runnable_<Comp>_<Runnable>_Start`. The RTE configuration decides about VFB tracing, and the header guards every
+hook with a trace switch that defaults to 0. Without tracing, a hook expands to an empty statement.
 The generated task bodies still contain the calls, framed around each runnable
 ([Generated task bodies](../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md)),
-which is why the header is so large and why switching tracing on later would not change a
+which is why the header is so large and why the trace switch does not change a
 single task body.
 
 ##### 2. The timing tracer: `corepost.swtrace`
-The active instrumentation is the GLIWA T1 timing tracer, integrated through the packages
+The second instrumentation is the GLIWA T1 timing tracer, integrated through the packages
 `NeoOs/neo_SwTrace` (the target integration) and `NeoOs/neo_OsMeasmt` (the OS callbacks and
 the post-process). Its configuration is generated in the build action `corepost.swtrace`,
-which took 4 s, right after the OS generator.
+right after the OS generator.
 
 The action calls `NeoOs/neo_OsMeasmt/neo_OsMeasmt_PostProcess.pl` with an options file
 that names two lists:
@@ -116,12 +114,12 @@ that names two lists:
   `NeoConf/NeoOs/neo_SwTrace`: user settings (`T1_UserCfg.inv`), OS settings (`T1_OsCfg.inv`)
   and the communication settings for the CAN link to the PC tool (`T1_Cfg_CAN.inv`).
 
-| Output | Size | Content (own words) | Consumer |
-|---|---|---|---|
-| `includes/swtrace/T1_config.h` | 44 KB | Sizing per core: 6 cores, a trace buffer of 1,000 entries per core, stopwatch counts, timer properties, and about 150 `T1_OS_…` macros tied to the OS objects (exact role to verify) | Tracer code and OS callbacks |
-| `includes/swtrace/T1_bid.h` | 2 KB | A build id that changes with every build | Tracer code; compared by the PC tool |
-| `src_files/swtrace/T1_configGen.c` | 159 KB | Per-core data: trace buffer, task data and stack, stopwatch configuration, result and name buffers (six of each) | Compile, NeoOs group |
-| `module/corepost/swtrace/T1_project.t1p` | 0.9 MB | The PC tool's project: names, ids and the build id; also records where the ELF will be for symbol look-up | Only the PC tool |
+| Output | Content (own words) | Consumer |
+|---|---|---|
+| `includes/swtrace/T1_config.h` | Sizing per core: number of cores, entries of the trace buffer, stopwatch counts, timer properties, and the `T1_OS_…` macros tied to the OS objects (exact role to verify) | Tracer code and OS callbacks |
+| `includes/swtrace/T1_bid.h` | A build id that changes with every build | Tracer code; compared by the PC tool |
+| `src_files/swtrace/T1_configGen.c` | Per-core data: trace buffer, task data and stack, stopwatch configuration, result and name buffers, one set per core | Compile, NeoOs group |
+| `module/corepost/swtrace/T1_project.t1p` | The PC tool's project: names, ids and the build id; also records where the ELF will be for symbol look-up | Only the PC tool |
 
 The post-process log, `_neolog/neobuild/module/corepost/swtrace/neo_OsMeasmt_PostProcess.log`,
 only lists the generated files; the actual steps ("patching build id header", "reading and
@@ -142,8 +140,7 @@ writing the T1 project file") are printed into `build.log`.
 > another build is the most common cause (to verify against the tool's manual).
 
 #### 3. Worked Example
-**Adding a stopwatch around a function.** A developer wants the run time of one function
-on core 2.
+**Adding a stopwatch around a function.** A developer wants the run time of one function.
 
 1. The function is bracketed with the tracer's stopwatch start and stop macros (from the
    tracer's interface header in `NeoConf/NeoOs/neo_SwTrace`).
@@ -162,7 +159,7 @@ write C, never edit `_neogen`.
 
 | Aspect | Reference package | Other common choices |
 |---|---|---|
-| RTE-level tracing | VFB hooks generated, all empty | VFB hooks mapped to a tracer, often only during integration |
+| RTE-level tracing | VFB hooks generated, controlled by a trace switch | VFB hooks mapped to a tracer, often only during integration |
 | OS-level tracing | OS callbacks feed GLIWA T1 | Vector TA Tool Suite, Percepio Tracealyzer, Lauterbach hardware trace |
 | Configuration | `.inv` files → generated header, C file and project file | Tool-specific configuration, increasingly ARTI-based |
 | Open tooling | — | SEGGER SystemView, or ARTI hooks writing a ring buffer read over XCP (to verify maturity) |

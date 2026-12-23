@@ -117,11 +117,12 @@ reception the driver similarly uses an interrupt or polling to report the receiv
 #### 2. In the Reference Package
 
 In the reference package, find `Can_Write` and the calls to `CanIf_TxConfirmation` in `_neoout/Can.c`.
-The generated `Can_Cfg.h` in the same folder sets the maximum number of transmit handles to 25.
+The generated `Can_Cfg.h` in the same folder sets the maximum number of transmit handles.
 
 Now open `NeoCanStack/CanTrcv/CanTrcv_OpMode.c`. It contains the set and get operations and calls to
-`CanIf_TrcvModeIndication`. The generated `_neoout/CanTrcv_Cfg.h` configures one transceiver. Many
-transmit handles can share a physical connection.
+`CanIf_TrcvModeIndication`. The generated `_neoout/CanTrcv_Cfg.h` sets the number of transceivers. The
+two numbers need not match. An **invented** bus with five transmit handles still needs only one
+transceiver, because many transmit handles can share a physical connection.
 
 #### 3. Worked Example
 

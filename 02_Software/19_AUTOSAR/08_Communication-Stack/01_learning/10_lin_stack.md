@@ -15,7 +15,7 @@ sources:
     - { package: NeoLinStack, path: "NeoLinStack/Lin/Lin.c" }
     - { package: configuration_output, path: "_neoout/LinIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/LinIf_Tp_PBcfg.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: configuration_output, path: "_neoout/LinIf_Cfg.c" }
 status: draft
 ---
@@ -121,7 +121,7 @@ In the reference package, follow `NeoLinStack/LinSM/LinSM_ScheduleRequest.c` int
 Follow the indirect send call in `LinIf_Mainfunction.c` to the `Lin_SendFrame` entry in
 `_neoout/LinIf_Cfg.c`. Open the driver in `NeoLinStack/Lin/Lin.c` for the status interface.
 
-The generated `NeoTask_C2_Q1_10ms.c` calls the LinSM main function before the LinIf main function. Use
+The generated task body calls the LinSM main function before the LinIf main function. Use
 `_neoout/LinIf_PBcfg.c` for the channel configuration and `_neoout/LinIf_Tp_PBcfg.c` for transport
 settings. To establish a particular frame's actual recurrence, also identify the active table and any
 switches during the observation.

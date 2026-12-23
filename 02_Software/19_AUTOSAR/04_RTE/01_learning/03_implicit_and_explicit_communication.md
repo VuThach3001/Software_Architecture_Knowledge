@@ -123,8 +123,8 @@ empty queue or lost events.
 In the reference package, the component description `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml`
 contains both read accesses and explicit receive points by value. The component C source contains both
 `Rte_IRead` and `Rte_DRead` spellings. To check a specific build, compare each source access with the
-corresponding generated application header. The inspected `Rte_neoesc_stack.h` exposes two direct
-`Rte_DRead` macros. It has no matching `Rte_IRead` macro for the source examples. The source alone cannot
+corresponding generated application header. An access in the source can have no matching macro in
+`Rte_neoesc_stack.h`, for example because a variant leaves it out. The source alone cannot
 establish that both paths execute in this build.
 
 #### 3. Worked Example

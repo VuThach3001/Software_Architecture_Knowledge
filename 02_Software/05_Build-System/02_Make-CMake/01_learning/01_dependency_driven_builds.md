@@ -124,8 +124,8 @@ At the level of whole actions, the build framework keeps a second graph:
 `_neolog/neofw/buildgraph_neobam.gml` (58 nodes, 341 edges) orders the 47 actions of the
 software build, and AUTOSAR's build action manifest defines the same idea — actions
 ordered by the data they read and create (TPS_GenericStructureTemplate 10.2). How the
-framework uses the dependency files to skip unchanged units is not visible in the logs. The
-run studied here is a rebuild from scratch: `build.log` first runs a *Full Clean* of every
+framework uses the dependency files to skip unchanged units is not visible in the logs. In a
+rebuild from scratch, `build.log` first shows a *Full Clean* of every
 action, then an *Incremental Build* over the emptied folders. The stages and the
 graph are explained in
 [Build stages in order](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md).
@@ -133,15 +133,15 @@ graph are explained in
 #### 3. Worked Example
 **How far does one generated header reach?** The NvM configuration generator writes
 `NvM_Cfg.h`; the build copies it into `includes/corecfg`. Searching the dependency
-files for that path gives the answer:
+files for that path gives the answer. The numbers are invented, for a build with 1,000 objects:
 
-| Header | Objects whose dependency file lists it | Share of 6,577 |
+| Header | Objects whose dependency file lists it | Share of 1,000 |
 |---|---:|---:|
-| `includes/corecfg/NvM_Cfg.h` | 4,965 | 75 % |
-| `includes/corecfg/Adc_Cfg.h` | 684 | 10 % |
-| `includes/corecfg/ComM_Cfg.h` | 678 | 10 % |
+| `includes/corecfg/NvM_Cfg.h` | 750 | 75 % |
+| `includes/corecfg/Adc_Cfg.h` | 100 | 10 % |
+| `includes/corecfg/ComM_Cfg.h` | 80 | 8 % |
 
-A time-stamp build would therefore recompile three quarters of the ECU whenever the NvM
+A time-stamp build would therefore recompile three quarters of this software whenever the NvM
 generator rewrites `NvM_Cfg.h` — even with identical content. Two common defences:
 generators that write a file only when its content changed, and narrow headers, so that a
 widely included header does not pull in configuration it does not need. Whether the

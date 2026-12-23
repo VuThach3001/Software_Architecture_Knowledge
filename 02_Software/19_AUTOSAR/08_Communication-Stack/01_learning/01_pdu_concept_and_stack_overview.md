@@ -120,14 +120,16 @@ scaling and check the receiver's interpretation of the validity flag.
 
 #### 2. In the Reference Package
 
-In the reference package, all 337 `ComPduIdRef` targets in `_neoout/Com_Model_Export.arxml` resolve to
-PDU paths in `EcuC_Model_Export.arxml`. Of the Com I-PDUs, 70 have the send direction.
+In the reference package, every `ComPduIdRef` target in `_neoout/Com_Model_Export.arxml` is a PDU path in
+`EcuC_Model_Export.arxml`. The same export states the direction of each Com I-PDU.
 
-Follow the 70 distinct PduR source handles in `Com_PBcfg.c` through `PduR_Cfg_SymbolicNames.h`. In
-`PduR_PBcfg.c`, the Com transmit map selects 70 routing rows. Thirty rows select CanIf directly. Use the
-function index from `PduR_PBcfg.h` to look up the transmit function in `PduR_PBcfg.c`, then resolve the
-alias in `PduR_CanIf.h`. All 30 destination handles resolve in `CanIf_Cfg.h` and appear in the transmit
-configuration in `CanIf_PBcfg.c`.
+Real numbers of a network belong to its owner. So follow one PDU of a small **invented** project with two
+send I-PDUs: `Demo_Cmd` goes to CAN and `Demo_Status` goes to FlexRay. Find the PduR source handle of
+`Demo_Cmd` in `Com_PBcfg.c` and resolve it through `PduR_Cfg_SymbolicNames.h`. In `PduR_PBcfg.c`, the Com
+transmit map selects one routing row for each of the two handles. One row selects CanIf directly. Use
+the function index from `PduR_PBcfg.h` to look up the transmit function in `PduR_PBcfg.c`, then resolve
+the alias in `PduR_CanIf.h`. The destination handle must resolve in `CanIf_Cfg.h` and appear in the
+transmit configuration in `CanIf_PBcfg.c`.
 
 For the code path, follow `PduR_ComTransmit` in `Com_SendIpdu.c` and the dispatch lookup in
 `PduR_Com_Up.h`. The CanIf function mapping leads to `CanIf_Transmit`, where the driver call is

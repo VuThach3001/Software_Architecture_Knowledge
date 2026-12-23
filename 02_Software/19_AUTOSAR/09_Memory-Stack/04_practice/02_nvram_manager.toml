@@ -48,10 +48,10 @@ back = "Redundancy keeps two NV copies of one logical value for recovery. A data
 
 [[item]]
 id = "ar-memory-stack-q-0012"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "card"
-prompt = "Does a single configured parallel job imply that only one request can wait?"
+prompt = "NvM works on one job at a time. Does that imply that only one request can wait?"
 back = "No. Requests can wait for arbitration while the active job occupies the processing slot."
 
 [[item]]

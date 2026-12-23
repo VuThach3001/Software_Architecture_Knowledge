@@ -93,7 +93,7 @@ counted is to verify).
 | `TDATA-ARA` | 171 | `_SWCD.arxml` | AUTOSAR application component description |
 | `TDATA-ARB` | 125 | `_BSWMD.arxml` | BSW module description |
 | `TDATA-EOC` | 46 | `_EOC.arxml` | Execution-order constraints between events |
-| `CTDATA`, `BTDATA` | 69 | various | `CTDATA`: conversion methods, global definitions and axis points of application packages (`afs_vd_compu`, `neocoeng_glbdef`); `BTDATA`: build-tool data such as code syntaxes, MemMap pragma settings and A2L merger templates |
+| `CTDATA`, `BTDATA` | 69 | various | `CTDATA`: conversion methods, global definitions and axis points of application packages (`neoafs_vd_compu`, `neocoeng_glbdef`); `BTDATA`: build-tool data such as code syntaxes, MemMap pragma settings and A2L merger templates |
 
 <details><summary>Configuration and generator classes (about 8,760 artifacts)</summary>
 

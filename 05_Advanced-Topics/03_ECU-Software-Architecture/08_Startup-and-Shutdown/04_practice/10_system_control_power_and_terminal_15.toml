@@ -31,25 +31,26 @@ answer = 3
 explanation = "From WAIT the ECU goes either to PREPARE_DRIVE (drive requested) or to PREPARE_SHUTDOWN (wait finished)."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0076"
+id = "ecu-startup-and-shutdown-q-0131"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How many users (prolongers) are configured in `neo_SyC_States` in this project?"
-answer = 35
-answer_unit = "users"
+prompt = "Invented project: 20 users can prolong the after-run, and each user is one bit in a bitfield. How many bytes does the bitfield of one state need?"
+answer = 3
+answer_unit = "bytes"
 abs_tolerance = 0
+explanation = "One byte holds 8 users. 20 / 8 = 2.5, so 3 bytes are needed."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0077"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 4
 prompt = "Compare how the AUTOSAR EcuM-Flex and the reference package keep the ECU awake after the ignition is switched off."
 model_answer = """
 In EcuM-Flex software components request RUN or POST_RUN through EcuM_RequestRUN/RequestPOST_RUN, and the BswM
-arbitrates; when no requests remain the ECU proceeds to shutdown. In the reference package the EcuM mode handling is
-off; system control's state machine goes from DRIVE to POSTDRIVE when T15 is off, and users hold the state by setting
+arbitrates; when no requests remain the ECU proceeds to shutdown. In the reference package system
+control's state machine does this job. It goes from DRIVE to POSTDRIVE when T15 is off, and users hold the state by setting
 prolonger bits with rights (prolong, delay, shorten/ignore network). The main relay stays closed during this time and
 opens only when the work is finished.
 """

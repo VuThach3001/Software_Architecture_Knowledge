@@ -30,12 +30,12 @@ status: reviewed
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Init: StartOS, autostart NeoTask_C1_Q1_Ini
+    [*] --> Init: StartOS, autostart the first init task
     Init --> PreDrive: init chain ends, NeoTable_Drv starts
-    PreDrive --> Drive: NeoTask_C2_Q1_IniDrv with application off
+    PreDrive --> Drive: IniDrv task with application off
     Drive --> PostDrive: flag change only
     PostDrive --> PreDrive: flag change only
-    PostDrive --> Drive: NeoTask_C2_Q1_ReIni, then NeoTask_C2_Q1_IniDrv, application off
+    PostDrive --> Drive: ReIni task, then IniDrv task, application off
     PreDrive --> Shutdown: shutdown tasks on every core
     Drive --> Shutdown
     PostDrive --> Shutdown
@@ -55,8 +55,8 @@ sequence for all cores together, with hooks and a synchronisation point (SWS_OS 
 ##### Two application modes, one autostart task each
 | Application mode | Autostart task | Used for |
 |------------------|----------------|----------|
-| `NEO_POWERTRAIN_OPERATION` | `NeoTask_C1_Q1_Ini` | normal operation |
-| `NEO_CALIBRATION_WAKEUP` | `NeoTask_C0_Q1_CalWup_Ini` | calibration access with the engine off |
+| `NEO_POWERTRAIN_OPERATION` | `NeoTask_C<n>_Q1_Ini` of the first core in the init chain | normal operation |
+| `NEO_CALIBRATION_WAKEUP` | `NeoTask_C<n>_Q1_CalWup_Ini` | calibration access with the engine off |
 
 No schedule table starts automatically. How the mode is chosen belongs to the start-up
 topic ([08 Startup and shutdown](../../08_Startup-and-Shutdown/README.md)).
@@ -64,27 +64,22 @@ topic ([08 Startup and shutdown](../../08_Startup-and-Shutdown/README.md)).
 ##### The init chain
 ```mermaid
 flowchart LR
-    I1["NeoTask_C1_Q1_Ini (core 1)"] --> I0["NeoTask_C0_Q1_Ini (core 0)"]
-    I0 --> I2["NeoTask_C2_Q1_Ini (core 2)"]
-    I2 --> C0["NeoTask_C0_C1_Ini (core 0)"]
-    C0 --> I5["NeoTask_C5_Q1_Ini (core 5)"]
-    I5 --> E1["NeoTask_C1_Q1_IniEnd (core 1)"]
-    E1 --> E0["NeoTask_C0_C1_IniEnd (core 0)"]
-    E0 -->|"end hook: start table in 50 µs"| T["NeoTable_Drv"]
+    I1["NeoTask_CX_Q1_Ini (core X)"] --> I2["NeoTask_CZ_Q1_Ini (core Z)"]
+    I2 --> I0["NeoTask_CY_Q1_Ini (core Y)"]
+    I0 -->|"end hook: start table after a short delay"| T["NeoTable_Drv"]
     classDef os fill:#e0e0e0,stroke:#333
     classDef svc fill:#e6d9ff,stroke:#333
-    class I1,I0,I2,C0,I5,E1,E0 svc
+    class I1,I0,I2 svc
     class T os
 ```
-*Init is one chain of `ChainTask` calls that hops between cores, so init steps never overlap.*
+*The init chain of the invented training project (note 02): `ChainTask` calls hop between the cores, so init steps never overlap.*
 
 All init tasks have priority 0. The chain guarantees order across cores without
-spinlocks: each step starts only when the previous one has finished. Cores 3 and 4
-have no init task of their own. `NeoTask_C5_Q1_Ini` runs `neo_OsShell_LastIniTaskProc`,
-which sets the start values of the long-period counters (note 07). The end hook of
-`NeoTask_C0_C1_IniEnd` runs `neo_OsShell_LastIniEndTaskProc`, which starts
-`NeoTable_Drv` relative, 50 µs from now; a comment insists it must be the last
-init step.
+spinlocks: each step starts only when the previous one has finished. A project can use more steps, for example
+an `Ini` and an `IniEnd` task per core, and a core without own init work needs no init task. At the end of the
+chain the shell runs two processes. `neo_OsShell_LastIniTaskProc` sets the start values of the long-period
+counters (note 07). `neo_OsShell_LastIniEndTaskProc` starts `NeoTable_Drv` relative, a short time from now. It
+must be the last init step, because from then on the rasters run.
 
 ##### Drive modes and re-initialisation
 After init the shell is in pre-drive. A request to change mode lands in
@@ -93,9 +88,9 @@ process compares the requested mode with the current one:
 
 - pre-drive → drive: switch the application part off, wait until no core is inside an
   application section (per-core flags set by `Asw_Enter`, note 10), run the
-  non-preemptive `NeoTask_C2_Q1_IniDrv` and wait for it, switch the application on;
-- post-drive → drive: the same, but `NeoTask_C2_Q1_ReIni` runs first, then
-  `NeoTask_C2_Q1_IniDrv`;
+  non-preemptive `IniDrv` task and wait for it, switch the application on;
+- post-drive → drive: the same, but the `ReIni` task runs first, then
+  the `IniDrv` task;
 - drive → post-drive and post-drive → pre-drive: only the state and a hook.
 
 ##### Shutdown by own tasks
@@ -122,25 +117,29 @@ The steps inside this sequence belong to the safety concept and are left out her
 > writes, as a part of the shutdown phase.
 
 ##### Background tasks
-One `NeoTask_C<n>_Q1_Bg` per core plus `NeoTask_C1_C1_neo_Dme_Bg`, all priority 0. They are
+One `NeoTask_C<n>_Q1_Bg` per core with the lowest priority, 0. They are
 basic tasks that run their list and terminate. `neo_OsShell_TriggerBg_Proc`, called in
-`NeoTask_C5_Q1_1ms`, re-activates each one that is `SUSPENDED`, so background work
-restarts at most once per millisecond and never piles up.
+a fast periodic task, re-activates each one that is `SUSPENDED`, so background work
+restarts at most once per period of that task and never piles up.
 
 ##### Event-activated tasks
-| Task | Priority, activations | Activated by |
-|------|----------------------|--------------|
-| `NeoTask_Event_SFD` | 7, 9, non-preemptive | RTE mode switches (state manager and secure diagnostics modes) |
-| `NeoTask_C5_Q1_OI` | 9, 40 | 52 RTE events: 4 data-received events, the rest operation-invoked events of crypto, authentication and key-management components |
-| `NeoTask_DSM_Clear`, `NeoTask_DSM_Reini` | 1 and 0; 1 and 2 | diagnostic management code (clear fault memory, re-init) |
-| `Neo_FrSyncnJob1..3_Task` | 9, 2 | FlexRay synchronised jobs |
-| `NeoTask_RailP_AdcSync` | 13, 1 | rail-pressure sampling |
+| Task | Activated by |
+|------|--------------|
+| `NeoTask_Event_ModeSwitch` (non-preemptive) | RTE mode switches |
+| a task with the role `OI`, `NeoTask_C<n>_Q1_OI` | RTE events: mostly operation-invoked events (a client calls a server), also data-received events |
+| `NeoTask_DSM_Clear`, `NeoTask_DSM_Reini` | diagnostic management code (clear fault memory, re-init) |
+| `NeoTask_FrSyncnJob1` and its siblings | FlexRay synchronised jobs |
+
+Events can come in bursts. So these tasks often have an activation limit above 1: the OS then
+queues the requests instead of refusing them.
 
 #### 3. Worked Example
-Calibration wake-up: `NeoTask_C0_Q1_CalWup_Ini` autostarts; the calibration package
-starts `NeoTable_CalWup` (50 µs delay). Its 10 ms point starts
-`NeoTask_C0_Q1_CalWup_10ms`, which chains through twelve tasks — 0Q1, 0C1, 1C1, 1Q1, 2C1,
-2Q1, 3C1, 3Q1, 4A1, 4Q1, 5A1, 5Q1 — visiting every OS-Application once per cycle.
+Calibration wake-up: the `CalWup_Ini` task autostarts; the calibration package
+starts `NeoTable_CalWup`. A point of this table starts
+a periodic `CalWup` task, which chains from task to task and visits every OS-Application once per cycle.
+If the training project had this mode, its four OS-Applications would give a chain of four tasks: XQ1, YQ1,
+YC1, ZQ1. Each step needs one `ChainTask` call, so there are three calls, and the last task ends with
+`TerminateTask`.
 
 #### 4. Elsewhere
 | Phase | Reference package | Textbook AUTOSAR |
