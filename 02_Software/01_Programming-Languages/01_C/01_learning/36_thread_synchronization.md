@@ -31,18 +31,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-sequenceDiagram
-    participant A as Thread A
-    participant M as counter in memory
-    participant B as Thread B
-    M-->>A: read 41
-    M-->>B: read 41
-    A->>M: write 42
-    B->>M: write 42
-    Note over M: two increments, one counted
-```
-*A lost update. `counter++` is three steps, and the second thread reads before the first has written.*
+![Without a lock two threads read 41 and both write 42. With a mutex the second thread waits and writes 43.](assets/36_thread_synchronization-lost-update.svg)
+*A lost update. `counter++` is three steps, and the second thread reads before the first has written. A mutex puts the threads in order.*
 
 **Race condition and data race.** A *race condition* means that the result depends on timing. A *data race* is a precise term of the standard
 (5.1.2.4): two threads access the same object, at least one writes, at least one access is not atomic, and nothing orders them. That is

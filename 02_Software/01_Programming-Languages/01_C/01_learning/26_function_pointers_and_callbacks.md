@@ -62,6 +62,9 @@ A function name turns into a pointer to the function almost everywhere (6.3.2.1)
 compatible with the function is undefined (6.3.2.3). A typical case is a comparison function written with `int *` parameters and
 cast to fit `qsort`. Write it with `const void *` parameters and convert inside.
 
+![The table stores function addresses. The same line in the loop runs a different function for each row.](assets/26_function_pointers_and_callbacks-dispatch-table.svg)
+*The table holds addresses, the loop calls them. A new step needs a new row and no new code in the loop.*
+
 **Three patterns**
 
 | Pattern | Who chooses the function | Example |

@@ -28,16 +28,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    H["log.head"] --> A["id 30<br/>next"]
-    A --> B["id 10<br/>next"]
-    B --> C["id 20<br/>next"]
-    C --> N["NULL"]
-    F["free_list"] --> P["unused node<br/>next"]
-    P --> N2["NULL"]
-```
-*Used and unused nodes come from one static array. The order of the list is in the pointers, not in the addresses.*
+![Node 30 is inserted between 20 and 40. The new node is linked to 40 before 20 is linked to the new node.](assets/30_abstract_data_types_and_linked_lists-insert.svg)
+*The order of the list is in the pointers, not in the addresses. Used and unused nodes can come from one static array.*
 
 **An abstract data type (ADT)** is described by what you can *do* with it: open a log, add an event, count the events. How the data is
 stored is a private matter of one `.c` file. In C an **opaque type** does this:

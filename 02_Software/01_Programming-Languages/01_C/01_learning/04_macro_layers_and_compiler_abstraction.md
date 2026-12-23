@@ -53,6 +53,9 @@ flowchart LR
 whole body. They do not help with **double evaluation**: `SQUARE(i++)` still increments twice, which is
 undefined behaviour. Only a function evaluates its argument once.
 
+![SQUARE_BAD(a + 1) becomes a + 1 * a + 1 and gives 7. With parentheses the result is 16.](assets/04_macro_layers_and_compiler_abstraction-text-replacement.svg)
+*A macro replaces text and knows no values. The parentheses keep the argument together.*
+
 **The two operators.** `#x` turns the argument into a string; `a ## b` joins two tokens into one. Both use
 the argument *as written*, before expansion, so a second level is needed to expand it first
 (6.10.3.1–6.10.3.3):

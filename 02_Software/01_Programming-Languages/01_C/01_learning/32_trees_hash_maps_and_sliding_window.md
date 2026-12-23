@@ -58,6 +58,9 @@ order and each one becomes the right child of the last: 7 levels, a linked list 
 harmless (1,000 random keys gave 20 levels in a test, the ideal is 10), but real data often arrives sorted. Balanced trees (red-black, AVL) repair the
 shape at each insertion and guarantee $\log n$.
 
+![Searching 60 in a balanced tree takes three looks. The same keys inserted in sorted order form a chain of seven.](assets/32_trees_hash_maps_and_sliding_window-search.svg)
+*Three looks in a balanced tree of seven keys. Sorted input turns the same tree into a list.*
+
 **Hash map.** A hash function turns the key into a slot number. In the best case one look is enough. Two different keys can get the
 same slot, a *collision*:
 

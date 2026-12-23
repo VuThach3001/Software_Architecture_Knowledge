@@ -30,13 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    C89["C89 / C90<br/>first standard"] --> C99["C99<br/>stdint, inline, //"]
-    C99 --> C11["C11<br/>atomics, static assert"]
-    C11 --> C17["C17<br/>corrections only"]
-    C17 --> C23["C23<br/>attributes, bool, nullptr"]
-```
+![Timeline from C89 to C23 with one typical line of code per edition.](assets/08_c99_subset_and_coding_rules-editions.svg)
 *Five editions. Most embedded projects fix one of them, usually C99 or C11, and switch parts of it off.*
 
 **What each edition brought**

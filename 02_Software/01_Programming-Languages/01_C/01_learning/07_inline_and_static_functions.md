@@ -47,6 +47,9 @@ drop the separate copy, or warn that it is never used. Rule of thumb: every func
 saved. For a two-line function that can be more than the work itself. *Inlining* puts the body in place of the call. The
 larger gain is often what follows: with constant arguments, whole branches vanish.
 
+![A normal call jumps to the function and back. After inlining the body stands in the caller.](assets/07_inline_and_static_functions-call-or-inline.svg)
+*A call jumps away and comes back. After inlining, only the body is left, in the place of the call.*
+
 **`inline` is not an order.** It suggests that calls be fast; how far that is followed is
 implementation-defined (6.7.4). At `-O2` compilers inline small functions without being asked, and at `-O0` GCC inlines
 nothing unless forced (`__attribute__((always_inline))`).

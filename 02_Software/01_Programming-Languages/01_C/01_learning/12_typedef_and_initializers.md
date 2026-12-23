@@ -66,6 +66,9 @@ in a typedef, except for function pointers, where the name makes the code readab
 (`typedef struct Motor Motor;` with the members only in the `.c` file). For plain structs it is a matter of style: the Linux kernel writes
 `struct x`, embedded projects mostly use typedefs. Stay with one style. C11 allows the same typedef twice in one scope (6.7); C99 does not.
 
+![When two struct members swap places, a positional initialiser gives wrong values, designated initialisers stay right.](assets/12_typedef_and_initializers-by-name.svg)
+*Someone swaps two members of the struct. The list by position is now wrong without an error, the list by name stays right.*
+
 **What an initialiser guarantees.** All members that the initialiser leaves out are set like static objects: zero, 0.0 or `NULL`
 (6.7.9). `Config c = { 0 };` therefore clears every member. Padding bytes between members are not guaranteed, so do not compare structures with `memcmp`.
 A local variable *without* an initialiser has an indeterminate value.

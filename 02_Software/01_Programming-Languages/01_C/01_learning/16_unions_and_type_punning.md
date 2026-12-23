@@ -37,6 +37,9 @@ status: draft
 **One place, several views.** Members are declared and accessed as in a struct, with `.` and `->`. A write to one member
 overwrites the others. An initialiser without a name sets the *first* member; `{ .f = 1.0f }` picks another (6.7.9).
 
+![The four bytes of a union are written as float 1.0 and read as an integer, then overwritten by an integer.](assets/16_unions_and_type_punning-same-bytes.svg)
+*The bytes stay the same, only the type used for reading decides what they mean (little-endian machine).*
+
 **A tagged union.** The union itself does not know which member is valid. Reading the wrong one gives a
 meaningless value and no error. So keep a *tag* next to it, and write tag and member together:
 

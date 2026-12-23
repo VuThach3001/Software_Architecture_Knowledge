@@ -70,6 +70,9 @@ lists them (2.4.3):
 
 If a handler calls something that may change `errno`, it saves `errno` first and restores it at the end.
 
+![Ctrl-C interrupts the loop. The handler sets stop to 1 and returns, the loop sees the flag and ends cleanly.](assets/34_signals-flag.svg)
+*The handler does one thing: it sets the flag. All the real work happens in the main loop.*
+
 **The safe pattern: set a flag, return.** The type is `volatile sig_atomic_t`. `sig_atomic_t` is read and written in one piece;
 `volatile` makes the main loop read it again each time. The guarantee covers a plain read and a plain write, not
 `flag++`. The range may be as small as −127 to 127. It is for a handler and the code it interrupts, *not* for two threads.

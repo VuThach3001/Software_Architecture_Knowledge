@@ -30,18 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    H["filter.h"] --> TU1
-    H --> TU2
-    M["main.c"] --> TU1["translation unit 1"]
-    F["filter.c"] --> TU2["translation unit 2"]
-    TU1 -->|"gcc -c"| O1["main.o<br/>needs Filter_Step"]
-    TU2 -->|"gcc -c"| O2["filter.o<br/>defines Filter_Step"]
-    O1 --> L["linker"]
-    O2 --> L
-    L --> P["program"]
-```
+![main.c and filter.c are compiled separately. The linker fills in the missing address of Filter_Step.](assets/09_multi_file_programs_and_make-compile-and-link.svg)
 *Each `.c` file is compiled alone. Only the linker sees all of them, and it knows names, not types.*
 
 **Translation unit.** The compiler works on one `.c` file together with everything it includes (5.1.1.1). It

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Five editions of C</title>
+<desc id="d">Timeline from C89 to C23 with one typical line of code per edition.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Five editions of C</text>
+<path d="M40,96 L920,96" stroke="#8aa3b5" stroke-width="5" stroke-linecap="round"/>
+<circle cx="115" cy="96" r="9" fill="#152f43"/>
+<text x="115" y="80" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">1989</text>
+<rect x="30" y="116" width="170" height="116" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="115" y="151.9" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">C89</text><text x="115" y="170.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">first standard</text><text x="115" y="189.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">prototypes</text><text x="115" y="208.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">const, volatile</text>
+<g class="s v0"><rect x="28" y="114" width="174" height="120" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<circle cx="297" cy="96" r="9" fill="#152f43"/>
+<text x="297" y="80" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">1999</text>
+<rect x="212" y="116" width="170" height="116" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="297" y="151.9" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">C99</text><text x="297" y="170.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">stdint.h</text><text x="297" y="189.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">inline, //</text><text x="297" y="208.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">.name = value</text>
+<g class="s v1"><rect x="210" y="114" width="174" height="120" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<circle cx="479" cy="96" r="9" fill="#152f43"/>
+<text x="479" y="80" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">2011</text>
+<rect x="394" y="116" width="170" height="116" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="479" y="151.9" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">C11</text><text x="479" y="170.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">_Static_assert</text><text x="479" y="189.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">_Atomic</text><text x="479" y="208.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">_Generic</text>
+<g class="s v2"><rect x="392" y="114" width="174" height="120" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<circle cx="661" cy="96" r="9" fill="#152f43"/>
+<text x="661" y="80" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">2018</text>
+<rect x="576" y="116" width="170" height="116" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="661" y="161.4" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">C17</text><text x="661" y="180.4" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">no new</text><text x="661" y="199.4" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">features</text>
+<g class="s v3"><rect x="574" y="114" width="174" height="120" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<circle cx="843" cy="96" r="9" fill="#152f43"/>
+<text x="843" y="80" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">2024</text>
+<rect x="758" y="116" width="170" height="116" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="843" y="151.9" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">C23</text><text x="843" y="170.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">bool, nullptr</text><text x="843" y="189.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">constexpr</text><text x="843" y="208.9" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">[[attributes]]</text>
+<g class="s v4"><rect x="756" y="114" width="174" height="120" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="30" y="256" width="898" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="479" y="289.44" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">int i;  for (i = 0; i &lt; n; i++) { ... }</text></g>
+<g class="s v1"><rect x="30" y="256" width="898" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="479" y="289.44" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">for (int i = 0; i &lt; n; i++) { ... }   // since C99</text></g>
+<g class="s v2"><rect x="30" y="256" width="898" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="479" y="289.44" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">_Static_assert(sizeof(Frame) == 8, "layout");</text></g>
+<g class="s v3"><rect x="30" y="256" width="898" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="479" y="289.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">the same language as C11</text></g>
+<g class="s v4"><rect x="30" y="256" width="898" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="479" y="289.44" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">bool ready = true;      /* no stdbool.h needed */</text></g>
+<rect x="24" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="375" r="11" fill="#152f43"/><text x="44" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="380" font-size="14" fill="#152f43" xml:space="preserve">C89: variables only at the start of a</text><text x="62" y="398" font-size="14" fill="#152f43" xml:space="preserve">block, no fixed-width types.</text>
+<rect x="332" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="375" r="11" fill="#152f43"/><text x="352" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="380" font-size="14" fill="#152f43" xml:space="preserve">C99: the big step for embedded</text><text x="370" y="398" font-size="14" fill="#152f43" xml:space="preserve">code.</text>
+<rect x="640" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="375" r="11" fill="#152f43"/><text x="660" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="380" font-size="14" fill="#152f43" xml:space="preserve">C11: checks by the compiler, atomics</text><text x="678" y="398" font-size="14" fill="#152f43" xml:space="preserve">for several threads.</text>
+<rect x="24" y="418" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="418" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="439" r="11" fill="#152f43"/><text x="44" y="444" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">C17: only corrections.</text>
+<rect x="332" y="418" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="418" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="439" r="11" fill="#152f43"/><text x="352" y="444" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="444" font-size="14" fill="#152f43" xml:space="preserve">C23: old macros become keywords.</text><text x="370" y="462" font-size="14" fill="#152f43" xml:space="preserve">Check that your compiler has it.</text>
+</svg>

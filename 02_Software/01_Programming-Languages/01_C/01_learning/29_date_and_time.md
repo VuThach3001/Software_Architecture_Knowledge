@@ -64,6 +64,9 @@ with Sunday = 0, and `tm_sec` may be 60 for a leap second. For `mktime`, set `tm
 **`mktime` also calculates.** It accepts values outside the normal range and puts them in order: 61 January becomes 1 March in a leap year. It
 ignores the `tm_wday` and `tm_yday` you pass and fills them in. That makes it the simplest way to add days or to find a weekday.
 
+![time_t 1700000000 is split into the fields of struct tm and printed as text. Year and month have an offset.](assets/29_date_and_time-time-to-fields.svg)
+*One moment in three forms: number, fields, text. `mktime` goes the other way and repairs the fields.*
+
 **Text.** `strftime` writes into *your* buffer and checks its size; it returns 0 if the text does not fit. Use `%Y-%m-%d %H:%M:%S` (ISO 8601 order: it sorts
 correctly as text). Avoid `ctime` and `asctime`: fixed English format, a newline at the end, and undefined behaviour for years after 9999.
 

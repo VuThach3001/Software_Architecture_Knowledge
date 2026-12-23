@@ -62,6 +62,9 @@ reads from left to right, and a library named before the object that needs it co
 has `--start-group … --end-group`. An archive does not store which other libraries it needs. Details are in
 [Object, archive, ELF, map, hex](../../../05_Build-System/01_Compilers-GCC/01_learning/04_object_archive_elf_map_hex.md).
 
+![A static library is copied into every program at link time. A shared library is loaded once and used by both programs.](assets/27_static_and_shared_libraries-copy-or-share.svg)
+*A static library is copied into each program, a shared library exists once. That also decides how a bug fix reaches the user.*
+
 **Shared library.** The program stores only the *name* of the library. The loader finds the file at start and connects the symbols. The library
 must work at any address, so it is compiled as **position-independent code** (`-fPIC`): jumps are relative, and external
 symbols go through a table that the loader fills. The code itself stays unchanged and can be shared between processes; each process gets its own

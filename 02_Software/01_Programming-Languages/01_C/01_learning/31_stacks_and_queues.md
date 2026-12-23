@@ -31,12 +31,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    ISR["Producer: interrupt<br/>writes head"] -->|"1. data, 2. head + 1"| B["Ring buffer<br/>slots 0 ... N-1"]
-    B -->|"1. data, 2. tail + 1"| T["Consumer: task<br/>writes tail"]
-```
-*A ring buffer between an interrupt and a task. Each index has exactly one writer; that is what makes a lock unnecessary.*
+![Four slots. head and tail only count up, the lowest two bits select the slot. After five writes and one read the ring is full.](assets/31_stacks_and_queues-ring.svg)
+*A ring buffer between an interrupt (producer) and a task (consumer). Each index has exactly one writer; that is what makes a lock unnecessary.*
 
 **Two rules of access.** A *stack* gives back the newest element first (LIFO): `push` and `pop` work at the same end. A
 *queue* gives back the oldest first (FIFO): `enqueue` at one end, `dequeue` at the other. This says nothing about

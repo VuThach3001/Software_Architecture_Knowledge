@@ -47,6 +47,9 @@ Start-up code copies `.data` from flash to RAM and clears `.bss` before `main`, 
 static objects to have their initial values before the program starts. So `static int a = 5;` costs flash *and* RAM,
 `static int b;` costs RAM only. Static variables are never on the heap or the stack.
 
+![Code, constants and start values are in flash. Start-up code copies .data to RAM and clears .bss, then main starts.](assets/03_sections_and_pragmas-startup.svg)
+*Before `main` starts, the start-up code copies `.data` from flash to RAM and clears `.bss`.*
+
 **Why name a section.** Fast code in tightly coupled memory, a RAM block that survives a reset, a
 calibration area that can be flashed alone, a table at a fixed address, data of one core or protection domain together.
 

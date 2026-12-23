@@ -46,6 +46,9 @@ With `#define BIT(n) (UINT32_C(1) << (n))` and a `uint32_t` variable `v`:
 
 *A mask is a number whose 1 bits select positions. Each operator treats the positions that are not selected as "leave unchanged".*
 
+![An 8-bit value is changed by OR, AND and XOR with a mask, then a three-bit field is read.](assets/14_bitwise_operators_and_masks-set-clear-toggle.svg)
+*Set, clear, toggle and read, on the same value. Only the positions selected by the mask change.*
+
 **Counting starts at 0.** Bit 0 is the least significant bit with the value 1, bit n has the value $2^n$. One hexadecimal digit is exactly four
 bits, so masks are written in hex: `0xF00` is bits 8 to 11.
 

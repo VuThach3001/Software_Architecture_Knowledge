@@ -55,6 +55,9 @@ child, the child's PID in the parent, −1 on error. The memory contents are equ
 stays unchanged in the other. The kernel copies a page only when somebody writes to it (*copy-on-write*), so `fork` is cheaper
 than it sounds.
 
+![After fork parent and child each have their own x. The child changes its copy to 9, the parent still prints 5.](assets/33_processes_and_ipc-fork.svg)
+*One call, two returns. After `fork` each process has its own `x`, and `waitpid` collects the ended child (the PID is an example).*
+
 **`exec` replaces the program.** `execvp("ls", argv)` loads another program into the *same* process. It returns only
 if it fails. A shell uses all three steps: `fork`, then `exec` in the child, `waitpid` in the parent.
 

@@ -51,6 +51,9 @@ variable lives in a register or on the stack like any other. Unlike a `#define`,
 scope and an address, but in C it is not a constant expression: it cannot size a file-scope array
 or label a `case`.
 
+![An interrupt changes a flag in memory. Without volatile the loop keeps testing an old copy in a CPU register.](assets/02_volatile_const_and_qualifiers-flag.svg)
+*Without `volatile` the loop tests an old copy in a register. With it, every pass reads the memory again.*
+
 **`volatile` is about the generated accesses.** Normally the compiler may keep a value in a
 register, merge two writes or drop a read whose result is unused. A volatile access is a *side
 effect*: it is carried out exactly as the abstract machine says and is not reordered against other

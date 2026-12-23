@@ -44,6 +44,9 @@ status: draft
 slows the program and disturbs short functions most. *Sampling* interrupts the program at a fixed rate and notes where it
 is. That costs little, but the times are statistical: a function with only a few samples is noise.
 
+![Every 10 milliseconds the profiler notes the running function. Ten samples estimate the share of each function.](assets/24_profiling_and_static_analysis-sampling.svg)
+*Ten samples in 100 ms (invented numbers). Six hits show the hot spot; a single hit proves little.*
+
 **gprof mixes both.** With `-pg` every function reports its call to a counter, and a sampler looks at the program counter,
 typically every 10 ms. The data goes to `gmon.out` when the program *exits normally*. Keep the limits in mind:
 inlined functions disappear from the profile, code in shared libraries is not covered, and threads are poorly supported. On

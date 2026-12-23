@@ -58,6 +58,9 @@ With optimisation, a variable can live in a register for a few instructions only
 functions have no frame of their own. If a bug disappears at `-O0`, suspect undefined behaviour or timing, not the
 compiler.
 
+![A program crashes on a null pointer. gdb shows the call stack and the pointer, the cause is a missing check.](assets/23_debugging_with_gcc_and_gdb-backtrace.svg)
+*Three commands lead from the crash to the cause: `run`, `bt` and `print`.*
+
 **The commands you need every day**
 
 | Command | Effect |

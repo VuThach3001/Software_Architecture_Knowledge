@@ -81,6 +81,9 @@ buf[0] = 1u;                  /* 3: use after free              */
 GCC 13 with `-Wall -O2` warns about all three, but only in such simple cases. Repairs: let the caller supply the buffer, make the object
 static (then it is shared by all callers), or return it by value.
 
+![A function returns the address of a local array. Its stack frame is released and the next call overwrites it.](assets/11_stack_heap_and_lifetime-dangling.svg)
+*Case 1 in pictures: the pointer survives, the object does not. The next call uses the same place on the stack.*
+
 **Heap rules**
 
 - Test the result: `malloc` returns `NULL` when nothing fits.

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Insert a node: first the new link, then the old one</title>
+<desc id="d">Node 30 is inserted between 20 and 40. The new node is linked to 40 before 20 is linked to the new node.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="480" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Insert a node: first the new link, then the old one</text>
+<rect x="28" y="64" width="904" height="94" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="77" width="894" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="101" width="894" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="125" width="894" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="92.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">Node *n = pool_take();   n-&gt;id = 30;</text>
+<text x="42" y="116.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">n-&gt;next = prev-&gt;next;</text>
+<text x="42" y="140.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">prev-&gt;next = n;</text>
+<rect x="50" y="206" width="90" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="95" y="240.4" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">10</text>
+<rect x="140" y="206" width="56" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="168" y="238.16" font-size="13" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">next</text>
+<rect x="290" y="206" width="90" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="335" y="240.4" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">20</text>
+<rect x="380" y="206" width="56" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="408" y="238.16" font-size="13" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">next</text>
+<rect x="640" y="206" width="90" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="685" y="240.4" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">40</text>
+<rect x="730" y="206" width="56" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="758" y="238.16" font-size="13" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">next</text>
+<text x="848" y="240" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">NULL</text>
+<path d="M199,234 L285,234" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M285,234 L275.0,239.5 L275.0,228.5 Z" fill="#375165"/>
+<path d="M789,234 L842,234" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M842,234 L832.0,239.5 L832.0,228.5 Z" fill="#375165"/>
+<g class="s v3"><path d="M439,234 L634,234" fill="none" stroke="#375165" stroke-width="3" stroke-linejoin="round"/><path d="M634,234 L624.0,239.5 L624.0,228.5 Z" fill="#375165"/></g>
+<text x="363" y="190" font-size="16" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">prev</text>
+<path d="M363,194 L363,204" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M363,204 L357.5,194.0 L368.5,194.0 Z" fill="#d9730d"/>
+<g class="s v4"><rect x="288" y="204" width="150" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="465" y="304" width="90" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="510" y="338.4" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">30</text></g>
+<g class="s v5"><rect x="555" y="304" width="56" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="583" y="336.16" font-size="13" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">next</text></g>
+<g class="s v0"><rect x="463" y="302" width="150" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M611,322 L690,322 L690,268" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M690,268 L695.5,278.0 L684.5,278.0 Z" fill="#d9730d"/></g>
+<g class="s v2"><path d="M405,262 L405,332 L460,332" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M460,332 L450.0,337.5 L450.0,326.5 Z" fill="#d9730d"/></g>
+<rect x="24" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="24" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="411" r="11" fill="#152f43"/><text x="44" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="416" font-size="14" fill="#152f43" xml:space="preserve">30 belongs after 20. prev</text><text x="62" y="434" font-size="14" fill="#152f43" xml:space="preserve">points to node 20.</text>
+<rect x="255" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="255" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="411" r="11" fill="#152f43"/><text x="275" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="416" font-size="14" fill="#152f43" xml:space="preserve">A free node gets the</text><text x="293" y="434" font-size="14" fill="#152f43" xml:space="preserve">value 30.</text>
+<rect x="486" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="486" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="411" r="11" fill="#152f43"/><text x="506" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="416" font-size="14" fill="#152f43" xml:space="preserve">The new node points to</text><text x="524" y="434" font-size="14" fill="#152f43" xml:space="preserve">40, as 20 does.</text>
+<rect x="717" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="717" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="411" r="11" fill="#152f43"/><text x="737" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="416" font-size="14" fill="#152f43" xml:space="preserve">Now 20 points to 30. The</text><text x="755" y="434" font-size="14" fill="#152f43" xml:space="preserve">other order would lose</text><text x="755" y="452" font-size="14" fill="#152f43" xml:space="preserve">40.</text>
+</svg>

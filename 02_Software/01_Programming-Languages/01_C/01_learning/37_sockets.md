@@ -66,6 +66,9 @@ length, a length field in front, or a separator such as a line end. And both cal
 | 0 | The other side has finished sending | – |
 | −1 | Error in `errno` | Error in `errno` |
 
+![Two messages travel as one stream of bytes. The length in front of each message lets the receiver find the borders.](assets/37_sockets-stream.svg)
+*TCP keeps the order of the bytes, not the borders of the messages. The length in front brings the borders back.*
+
 `send` succeeds when the kernel has the data. It does not say that the other program has read it.
 
 **Byte order.** Network headers are big-endian. `htons` and `htonl` convert 16-bit and 32-bit values from the CPU's order, `ntohs` and `ntohl` go

@@ -53,6 +53,9 @@ kept, therefore you control the loss:
 
 Sorting from large to small usually costs nothing. `offsetof` and `_Static_assert(sizeof(X) == 8, "layout");` make the assumption visible.
 
+![The same four members need 12 bytes in a poor order and 8 bytes sorted by size. Packed also needs 8, but misaligns b.](assets/15_packing_data_and_bit_fields-padding.svg)
+*The same four members in 12 or 8 bytes. `packed` also needs 8, but `b` loses its alignment.*
+
 **`packed` is not free.** `packed` is a compiler extension that removes the padding. The member `b` then stands at offset 1. A Cortex-M4 reads it with one unaligned load; for a Cortex-M0,
 which cannot do that, GCC generates four byte loads with shifts. The dangerous part: `uint32_t *p = &s->b;` loses the information "maybe unaligned", and `*p` may
 cause a fault. GCC warns with `-Waddress-of-packed-member`. Packing also does not solve the byte order.

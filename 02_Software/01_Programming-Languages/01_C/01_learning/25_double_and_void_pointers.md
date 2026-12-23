@@ -30,13 +30,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    PP["pp<br/>type int **"] -->|"*pp"| P["p<br/>type int *"]
-    P -->|"**pp or *p"| X["x<br/>type int"]
-    V["v<br/>type void *"] -.->|"address only,<br/>type unknown"| X
-```
-*A double pointer adds one step, and each step has a type. A void pointer keeps the address and forgets the type.*
+![use_spare gets the address of p and writes the address of spare into it. Afterwards p points to 9 instead of 5.](assets/25_double_and_void_pointers-change-the-pointer.svg)
+*A double pointer adds one step, and each step has a type. Here the function changes `p` itself, not the value behind it.*
 
 **Why a pointer to a pointer?** C passes arguments by value. A function that shall change the caller's `int` gets an `int *`; one that shall
 change the caller's *pointer* gets the address of that pointer:

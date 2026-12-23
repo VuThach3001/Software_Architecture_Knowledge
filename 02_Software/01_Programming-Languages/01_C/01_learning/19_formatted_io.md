@@ -92,6 +92,9 @@ that you expect. More traps:
 That is why the pair `fgets` + `sscanf` is preferred: a bad line is thrown away as a whole, and you may try several
 formats on the same text. `fscanf` stops in the middle and leaves the rest for the next call.
 
+![fgets takes a whole line into a buffer, sscanf interprets it. A bad line is already out of the way.](assets/19_formatted_io-fgets-sscanf.svg)
+*`fgets` takes the whole line, `sscanf` reads from the copy. A bad line cannot disturb the next one.*
+
 **Never use foreign text as the format.** In `printf(name)`, a `%s` or `%n` inside `name` is executed. Write
 `printf("%s", name)` or `fputs(name, stdout)`. GCC's `-Wformat`, part of `-Wall`, compares literal formats with the
 arguments, and `-Wformat=2` also reports formats that are not literals.

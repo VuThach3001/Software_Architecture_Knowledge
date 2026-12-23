@@ -57,6 +57,9 @@ comparison is never true and the loop never ends. `EOF` is not a character in th
 says "no character available"; `feof` and `ferror` tell why. Ask them *after* a failed read: `while (!feof(in))`
 runs one time too often.
 
+![The byte 0xFF stored in a signed char becomes minus one and looks like EOF. An int keeps 255 and EOF apart.](assets/18_character_and_string_io-eof.svg)
+*A `char` cannot hold both 255 and `EOF`. Where plain `char` is signed, the byte 0xFF ends the loop too early.*
+
 The functions of `<ctype.h>` have the same trap from the other side. `isspace` accepts only `EOF` and values that fit
 `unsigned char` (7.4), so write `isspace((unsigned char)ch)` for a `char`.
 

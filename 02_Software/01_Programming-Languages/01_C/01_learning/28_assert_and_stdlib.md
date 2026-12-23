@@ -49,6 +49,9 @@ assert(err == 0);                      /* right */
 (void)err;                             /* no "unused" warning */
 ```
 
+![An assert with a side effect works in the debug build. With NDEBUG the push is never executed.](assets/28_assert_and_stdlib-ndebug.svg)
+*The release build loses the push together with the check. Work never belongs inside an `assert`.*
+
 `_Static_assert(sizeof(Frame) == 8, "layout");` (macro `static_assert`) costs nothing at run time and cannot be forgotten in a test.
 Use it whenever the compiler knows the answer.
 

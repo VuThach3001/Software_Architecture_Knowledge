@@ -58,6 +58,9 @@ The keyword and the *place* of the declaration decide together:
 therefore be a constant (6.7.9). Without one, every object with static storage duration starts at zero. An automatic variable starts with
 an *indeterminate* value, and with an initialiser it is set again each time the declaration is reached.
 
+![Three calls of a function: the static counter reaches 3, the automatic variable is 1 each time.](assets/10_storage_classes_and_linkage-static-local.svg)
+*The static counter keeps its value between the calls. The automatic variable starts again each time.*
+
 Static objects are placed in `.data` or `.bss`, fixed by the linker. They are not on the heap, although some courses say so.
 A function with a static local is *not reentrant*: two tasks or a task and an interrupt that call it share one variable.
 

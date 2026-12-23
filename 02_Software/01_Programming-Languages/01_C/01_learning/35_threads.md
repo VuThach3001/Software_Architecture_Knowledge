@@ -38,6 +38,9 @@ status: draft
 needs no copying: a pointer is valid in every thread. The same fact is the danger. A wild pointer in one thread damages
 all of them, and two threads that use the same variable need rules ([note 36](36_thread_synchronization.md)).
 
+![A second thread sums one half of an array while the main thread sums the other half. Join waits and the results are added: 21.](assets/35_threads-shared-and-own.svg)
+*Both threads read the same array, but each has its own stack. `pthread_join` is the point where the results are safe to use.*
+
 **What threads are good for**
 - *Waiting without stopping:* one thread waits for the network while another serves the user.
 - *Using several cores:* split a calculation into independent parts.

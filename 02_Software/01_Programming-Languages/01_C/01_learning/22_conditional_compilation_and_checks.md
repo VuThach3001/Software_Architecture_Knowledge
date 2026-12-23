@@ -48,6 +48,9 @@ are dropped, together with their syntax errors. `#ifdef X` is short for `#if def
 `#warning`; GCC has had `#warning` for a long time as an extension. A macro can come from the source or from the
 command line: `-DBOARD=2`; `-DTRACE` alone defines it as 1.
 
+![With BOARD equal to 2 only one line survives. An unknown board stops the build with #error.](assets/22_conditional_compilation_and_checks-branches.svg)
+*One value decides which line the compiler gets. `#error` catches a value that nobody thought of.*
+
 **What `#if` can calculate.** Only integer constant expressions after macro replacement: arithmetic, comparisons,
 `&&`, `||`, `defined`. The preprocessor runs before types exist, so there is no `sizeof`, no cast and no variable.
 
