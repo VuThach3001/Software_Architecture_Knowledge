@@ -412,6 +412,7 @@ forbidden-terms list and a CI secret enforce this on every build.
 - 🟨 🔗 ✚ [Integration Recipes](05_Advanced-Topics/03_ECU-Software-Architecture/15_Integration-Recipes/)
 - 🟨 🔗 ✚ [Tool Inventory](05_Advanced-Topics/03_ECU-Software-Architecture/16_Tool-Inventory/)
 - 🟧 🔗 ✚ [Simulation and CI](05_Advanced-Topics/03_ECU-Software-Architecture/17_Simulation-and-CI/)
+- 🟨 🔗 ✚ [Mechanisms in Practice](05_Advanced-Topics/03_ECU-Software-Architecture/19_Mechanisms-in-Practice/)
 - **[Package Atlas](05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/)**
   - 🟧 🔗 ✚ [Application Supervisor](05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/)
   - 🟧 🔗 ✚ [Air System](05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/)
