@@ -61,6 +61,7 @@ static SPEC_REF: LazyLock<Regex> = LazyLock::new(|| regex(r"^(R[0-9]+(?:[.-][0-9
 static HTML_COMMENT: LazyLock<Regex> = LazyLock::new(|| regex(r"(?s)<!--.*?-->"));
 /// An image in Markdown, `![alt](target)`, or in HTML, `<img src="target">`.
 static IMAGE: LazyLock<Regex> = LazyLock::new(|| regex(r#"!\[[^\]]*\]\(\s*<?([^)\s>]*)|<img\b[^>]*?\bsrc\s*=\s*"([^"]*)""#));
+static WEB_URL: LazyLock<Regex> = LazyLock::new(|| regex(r"^https://[^\s/]+\.[^\s]+$"));
 static DOCUMENT: LazyLock<Regex> = LazyLock::new(|| regex(r"^[A-Za-z0-9_]+$"));
 
 /// The glossary card id of a term: `glossary-<abbr in kebab case>`.
@@ -534,8 +535,8 @@ fn check_note(context: &Context, topic: &TopicDir, note: &Note, ids: &mut HashMa
     if meta.title.trim().is_empty() {
         report.error(path, "title is empty");
     }
-    if meta.sources.spec.is_empty() && meta.sources.code.is_empty() {
-        report.error(path, "sources: a note cites at least one spec or code source");
+    if meta.sources.spec.is_empty() && meta.sources.code.is_empty() && meta.sources.refs.is_empty() {
+        report.error(path, "sources: a note cites at least one spec, code or ref source");
     }
     for spec in &meta.sources.spec {
         let what = format!("sources.spec {}", spec.document);
@@ -553,6 +554,14 @@ fn check_note(context: &Context, topic: &TopicDir, note: &Note, ids: &mut HashMa
     for code in &meta.sources.code {
         check_code_path(context, &code.package, &code.path, path, &format!("sources.code {}", code.path), report);
     }
+    for reference in &meta.sources.refs {
+        check_ref_title(&reference.title, path, "sources.ref", report);
+        if let Some(url) = &reference.url
+            && !WEB_URL.is_match(url)
+        {
+            report.error(path, format!("sources.ref {}: url \"{url}\" is not an https:// address", reference.title));
+        }
+    }
     for package in &meta.packages {
         if !context.is_package(package) {
             report.error(path, format!("packages: {package} is not a package of architecture.toml"));
@@ -568,6 +577,16 @@ fn check_note(context: &Context, topic: &TopicDir, note: &Note, ids: &mut HashMa
         report.warning(path, "a reviewed note has no Summary Section yet: write it from memory after practising");
     }
     Some(meta.id.clone())
+}
+
+/// A public source is named, and an AUTOSAR document is not passed off as
+/// one: those are cited as `spec`, with their release.
+fn check_ref_title(title: &str, path: &str, what: &str, report: &mut Report) {
+    if title.trim().is_empty() {
+        report.error(path, format!("{what}: title is empty"));
+    } else if title.to_ascii_uppercase().contains("AUTOSAR") {
+        report.error(path, format!("{what}: \"{title}\": an AUTOSAR document is cited as spec, with its release"));
+    }
 }
 
 /// The images of a note: each one a file of `01_learning/assets/` beside
@@ -778,18 +797,21 @@ fn check_practice(
 }
 
 fn check_item_source(context: &Context, source: &ItemSource, path: &str, what: &str, report: &mut Report) {
-    match (&source.spec, &source.code) {
-        (Some(spec), None) => check_spec_ref(context, spec, path, &format!("{what}: source"), report),
-        (None, Some(code)) => {
+    match (&source.spec, &source.code, &source.reference) {
+        (Some(spec), None, None) => check_spec_ref(context, spec, path, &format!("{what}: source"), report),
+        (None, Some(code), None) => {
             if source.section.is_some() {
-                report.error(path, format!("{what}: source: section goes with spec, not code"));
+                report.error(path, format!("{what}: source: section goes with spec or ref, not code"));
             }
             let package = code.split('/').next().unwrap_or_default();
             check_code_path(context, package, code, path, &format!("{what}: source"), report);
         }
+        (None, None, Some(title)) => check_ref_title(title, path, &format!("{what}: source.ref"), report),
         _ => report.error(
             path,
-            format!("{what}: source is either {{ spec = \"R19-11:SWS_OS\", section = \"7.3\" }} or {{ code = \"<package>/<path>\" }}"),
+            format!(
+                "{what}: source is one of {{ spec = \"R19-11:SWS_OS\", section = \"7.3\" }}, {{ code = \"<package>/<path>\" }} or {{ ref = \"ISO C11 (N1570)\", section = \"6.7.3\" }}"
+            ),
         ),
     }
 }

@@ -425,6 +425,40 @@ fn note_rules() {
 }
 
 #[test]
+fn public_sources() {
+    let dir = fixture();
+    let note = format!("{MAKE}/01_learning/01_dependency_driven_builds.md");
+    let practice = format!("{MAKE}/04_practice/01_dependency_driven_builds.toml");
+    let spec = "  spec:\n    - { release: R19-11, document: SWS_BSWGeneral, section: \"7.1\" }\n";
+    let code = "  code:\n    - { package: NeoOs, path: \"NeoOs/Os\" }\n";
+    edit(
+        &dir,
+        &note,
+        spec,
+        "  ref:\n    - { title: GNU make manual, section: \"2.3\", url: \"https://www.gnu.org/software/make/manual/\" }\n",
+    );
+    edit(&dir, &note, code, "");
+    edit(&dir, &practice, "{ code = \"NeoOs/Os\" }", "{ ref = \"GNU make manual\", section = \"2.3\" }");
+    let report = run(&dir);
+    assert!(report.items.is_empty(), "a public source is enough; found:\n{}", dump(&report));
+
+    edit(&dir, &note, "https://www.gnu.org", "http://www.gnu.org");
+    edit(&dir, &practice, "{ ref = \"GNU make manual\"", "{ code = \"NeoOs/Os\", ref = \"GNU make manual\"");
+    let report = run(&dir);
+    assert_error(&report, &note, "is not an https:// address");
+    assert_error(&report, &practice, "source is one of");
+
+    edit(&dir, &note, "title: GNU make manual", "title: AUTOSAR SWS_OS");
+    edit(&dir, &practice, "code = \"NeoOs/Os\", ref = \"GNU make manual\"", "ref = \" \"");
+    let report = run(&dir);
+    assert_error(&report, &note, "an AUTOSAR document is cited as spec");
+    assert_error(&report, &practice, "source.ref: title is empty");
+
+    edit(&dir, &note, "    - { title: AUTOSAR SWS_OS, section: \"2.3\", url: \"http://www.gnu.org/software/make/manual/\" }\n", "    []\n");
+    assert_error(&run(&dir), &note, "at least one spec, code or ref source");
+}
+
+#[test]
 fn note_warnings() {
     let dir = fixture();
     let note = format!("{MAKE}/01_learning/01_dependency_driven_builds.md");
@@ -534,11 +568,11 @@ rubric = ["One", "Two"]
     assert_error(&report, &file, "answer must be the index of an option, from 0 to 1");
     assert_error(&report, &file, "`back` is not used by mcq items");
     assert_error(&report, &file, "item make-cmake-q-0005: card items need `back`");
-    assert_error(&report, &file, "section goes with spec, not code");
+    assert_error(&report, &file, "section goes with spec or ref, not code");
     assert_error(&report, &file, "package Nope is not a package");
     assert_error(&report, &file, "id must be make-cmake-q-");
     assert_error(&report, &file, "an answer of 0 needs abs_tolerance");
-    assert_error(&report, &file, "source is either");
+    assert_error(&report, &file, "source is one of");
     assert_error(&report, &file, "id make-cmake-q-0001 is also used in");
     assert_error(&report, &file, "a rubric has 3 to 6 points, not 2");
     assert_error(&report, "09_orphan.toml", "a practice file has its note's file name");

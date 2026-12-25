@@ -249,6 +249,16 @@ pub struct CodeSource {
     pub symbols: Vec<String>,
 }
 
+/// A public document that is neither AUTOSAR nor the reference package: a
+/// language standard, POSIX, a tool's manual. `title` names it with its edition.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RefSource {
+    pub title: String,
+    pub section: Option<String>,
+    pub url: Option<String>,
+}
+
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Sources {
@@ -256,6 +266,8 @@ pub struct Sources {
     pub spec: Vec<SpecSource>,
     #[serde(default)]
     pub code: Vec<CodeSource>,
+    #[serde(default, rename = "ref")]
+    pub refs: Vec<RefSource>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -318,14 +330,16 @@ impl ItemStatus {
     }
 }
 
-/// Where an item comes from: `{ spec = "R19-11:SWS_OS", section = "7.3" }`
-/// or `{ code = "NeoOs/<path>" }`.
+/// Where an item comes from: `{ spec = "R19-11:SWS_OS", section = "7.3" }`,
+/// `{ code = "NeoOs/<path>" }` or `{ ref = "ISO C11 (N1570)", section = "6.7.3" }`.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ItemSource {
     pub spec: Option<String>,
     pub section: Option<String>,
     pub code: Option<String>,
+    #[serde(rename = "ref")]
+    pub reference: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

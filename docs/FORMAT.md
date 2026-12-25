@@ -54,7 +54,9 @@ it never renames or moves one. Every folder has a `README.md`.
 ```
 
 A topic is **linked** (`link = true`: it has notes about the reference package) or
-**reserved** (`link = false`: README only, notes come later).
+not (`link = false`): **reserved** while it has a README only, **general** once it has notes of
+general knowledge. Part 2 of such a note stays short: where the reference package shows the
+idea, or that this repository records no use of it there.
 
 ## `roadmap.toml`
 
@@ -197,7 +199,7 @@ What an alternative toolchain uses for the same job.
 ```
 
 - Front matter: `id`, `title`, `kind` (`concept`, `package`, `flow`, `tool`, `recipe`),
-  `sources` (at least one `spec` or `code` entry) and `status` (`draft`, `reviewed`,
+  `sources` (at least one `spec`, `code` or `ref` entry) and `status` (`draft`, `reviewed`,
   `retired`) are required; `packages` and `tags` are optional.
 - `id` is `<topic id>-n-<file stem in kebab case>` (**error** otherwise).
 - Headings: `# Cornell Notes` and `## Topic: <title>` first, nothing else before the
@@ -218,7 +220,11 @@ What an alternative toolchain uses for the same job.
 - **Sources.** `spec`: `release` (a folder of the AUTOSAR library), `document` (the file
   name without `AUTOSAR_` / `AUTOSAR_CP_` and `.pdf`), optional `section`. `code`: `package`
   (in `architecture.toml`, **error** otherwise), `path` inside the reference package,
-  optional `symbols`. With `local.toml`, `kb check` also checks that the document and the
+  optional `symbols`. `ref`: a public document that is neither, such as a language standard,
+  POSIX or a tool manual: `title` with its edition, optional `section` and `url`
+  (`https://`, **error** otherwise), e.g.
+  `- { title: "ISO C11 (draft N1570)", section: "6.7.3", url: "https://…" }`; an AUTOSAR
+  document is never a `ref` (**error**). With `local.toml`, `kb check` also checks that the document and the
   path exist (**warning**), and a local build makes them clickable.
 - More than about 1,500 words is a **warning**. Words are counted outside code, math and
   front matter.
@@ -336,7 +342,7 @@ a practice file without its note is an **error**); a note without a practice fil
 **warning**. Every item has `id` (`<topic id>-q-<anything>`), `type`, `status` (`draft`, `reviewed`,
 `flagged`, `retired`) and `prompt`; it may have `part` (1 to 4: the note part it practises),
 `explanation`, `hint`, `source` (`{ spec = "R19-11:SWS_OS", section = "7.3" }` or
-`{ code = "NeoOs/<path>" }`) and `tags`.
+`{ code = "NeoOs/<path>" }` or `{ ref = "ISO C11 (draft N1570)", section = "6.7.3" }`) and `tags`.
 
 | Type | Required | Optional | How it is checked |
 | --- | --- | --- | --- |
@@ -347,7 +353,7 @@ a practice file without its note is an **error**); a note without a practice fil
 | `card` | `back` | | Flashcard: I recall, flip, rate how it went. Half a minute in the day's plan. |
 
 A field that the item's type does not use is an **error**, and so is a `source` that is
-not exactly one of `spec` (with an optional `section`) or `code`.
+not exactly one of `spec` or `ref` (each with an optional `section`) or `code`.
 
 MCQ lint: an option "all of the above" or "none of the above" is an **error**; a correct
 option more than 1.5 times as long as the longest other option is a **warning**.
