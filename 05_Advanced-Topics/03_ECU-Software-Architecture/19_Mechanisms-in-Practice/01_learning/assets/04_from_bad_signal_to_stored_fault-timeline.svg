@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title description">
+  <title id="title">Debounce of the fault check FanDemo_TOilHi</title>
+  <desc id="description">An invented example over 600 milliseconds with one result every 20 milliseconds. The results are bad from 0 to 280 ms, except two good results at 60 and 120 ms. The count towards failed rises by 20 ms with each bad result and falls by 20 ms with each good one. It reaches the limit of 100 ms at 180 ms, and the verdict becomes failed. The status byte changes from 50 to 27 hexadecimal. The results are good from 300 ms. After 200 ms of good results, at 500 ms, the verdict becomes passed and the status byte is 26. If motion is allowed, a vertical line moves along the time axis and a ring marks each new verdict.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43; font-size: 16px }
+    .head { font-size: 27px; font-weight: 750 }
+    .label { font-weight: 700 }
+    .soft { fill: #375165; font-size: 15px }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 19px }
+    .bad { fill: #c23b32 }
+    .good { fill: #fff; stroke: #00796b; stroke-width: 3 }
+    .grid { stroke: #ccd9e1; stroke-width: 1.5 }
+    .limit { stroke: #436079; stroke-width: 1.5; stroke-dasharray: 6 5 }
+    .curve { fill: none; stroke-width: 4; stroke-linejoin: round }
+    .mark { fill: none; stroke: #152f43; stroke-width: 3; opacity: 0 }
+    .head-line { stroke: #152f43; stroke-width: 2.5; opacity: 0 }
+    @keyframes run {
+      0% { transform: translateX(0); opacity: .75 }
+      90% { transform: translateX(780px); opacity: .75 }
+      96%, 100% { transform: translateX(780px); opacity: 0 }
+    }
+    @keyframes hit1 { 0%, 26.9% { opacity: 0 } 27%, 40% { opacity: 1 } 46%, 100% { opacity: 0 } }
+    @keyframes hit2 { 0%, 74.9% { opacity: 0 } 75%, 90% { opacity: 1 } 96%, 100% { opacity: 0 } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .head-line { animation: run 10s linear infinite }
+      .one { animation: hit1 10s linear infinite }
+      .two { animation: hit2 10s linear infinite }
+    }
+  </style>
+  <rect width="1000" height="560" rx="20" fill="#f3f7fa"/>
+  <text class="head" x="34" y="46">From bad results to a verdict: FanDemo_TOilHi</text>
+  <rect class="bad" x="34" y="66" width="14" height="14"/><text class="soft" x="56" y="79">bad result</text>
+  <circle class="good" cx="157" cy="73" r="6.5"/><text class="soft" x="172" y="79">good result</text>
+  <text class="soft" x="966" y="79" text-anchor="end">invented values, one result every 20 ms</text>
+  <path class="grid" d="M180 104V496"/><text class="soft" x="180" y="520" text-anchor="middle">0</text>
+  <path class="grid" d="M310 104V496"/><text class="soft" x="310" y="520" text-anchor="middle">100</text>
+  <path class="grid" d="M440 104V496"/><text class="soft" x="440" y="520" text-anchor="middle">200</text>
+  <path class="grid" d="M570 104V496"/><text class="soft" x="570" y="520" text-anchor="middle">300</text>
+  <path class="grid" d="M700 104V496"/><text class="soft" x="700" y="520" text-anchor="middle">400</text>
+  <path class="grid" d="M830 104V496"/><text class="soft" x="830" y="520" text-anchor="middle">500</text>
+  <path class="grid" d="M960 104V496"/><text class="soft" x="960" y="520" text-anchor="middle">600</text>
+  <text class="soft" x="570" y="544" text-anchor="middle">time in ms</text>
+  <text class="label" x="34" y="131">Result</text>
+  <rect class="bad" x="173" y="118" width="14" height="14"/>
+  <rect class="bad" x="199" y="118" width="14" height="14"/>
+  <rect class="bad" x="225" y="118" width="14" height="14"/>
+  <circle class="good" cx="258" cy="125" r="6.5"/>
+  <rect class="bad" x="277" y="118" width="14" height="14"/>
+  <rect class="bad" x="303" y="118" width="14" height="14"/>
+  <circle class="good" cx="336" cy="125" r="6.5"/>
+  <rect class="bad" x="355" y="118" width="14" height="14"/>
+  <rect class="bad" x="381" y="118" width="14" height="14"/>
+  <rect class="bad" x="407" y="118" width="14" height="14"/>
+  <rect class="bad" x="433" y="118" width="14" height="14"/>
+  <rect class="bad" x="459" y="118" width="14" height="14"/>
+  <rect class="bad" x="485" y="118" width="14" height="14"/>
+  <rect class="bad" x="511" y="118" width="14" height="14"/>
+  <rect class="bad" x="537" y="118" width="14" height="14"/>
+  <circle class="good" cx="570" cy="125" r="6.5"/>
+  <circle class="good" cx="596" cy="125" r="6.5"/>
+  <circle class="good" cx="622" cy="125" r="6.5"/>
+  <circle class="good" cx="648" cy="125" r="6.5"/>
+  <circle class="good" cx="674" cy="125" r="6.5"/>
+  <circle class="good" cx="700" cy="125" r="6.5"/>
+  <circle class="good" cx="726" cy="125" r="6.5"/>
+  <circle class="good" cx="752" cy="125" r="6.5"/>
+  <circle class="good" cx="778" cy="125" r="6.5"/>
+  <circle class="good" cx="804" cy="125" r="6.5"/>
+  <circle class="good" cx="830" cy="125" r="6.5"/>
+  <circle class="good" cx="856" cy="125" r="6.5"/>
+  <circle class="good" cx="882" cy="125" r="6.5"/>
+  <circle class="good" cx="908" cy="125" r="6.5"/>
+  <circle class="good" cx="934" cy="125" r="6.5"/>
+  <circle class="good" cx="960" cy="125" r="6.5"/>
+  <path class="limit" d="M180 190H960 M180 340H960"/>
+  <text class="label" x="34" y="196">Failed limit</text><text class="label" x="34" y="270">Count</text><text class="label" x="34" y="346">Passed limit</text>
+  <path class="curve" stroke="#c23b32" d="M180 340 L206 310 L232 280 L258 310 L284 280 L310 250 L336 280 L362 250 L388 220 L414 190 L570 190"/>
+  <path class="curve" stroke="#00796b" d="M570 190 L596 205 L622 220 L648 235 L674 250 L700 265 L726 280 L752 295 L778 310 L804 325 L830 340 L960 340"/>
+  <rect x="417" y="203" width="150" height="27" rx="6" fill="#fff" stroke="#ccd9e1"/><text x="492" y="222" text-anchor="middle">count is 100 ms</text>
+  <rect x="282.2" y="303" width="170" height="27" rx="6" fill="#fff" stroke="#ccd9e1"/><text x="367.2" y="322" text-anchor="middle">good: 20 ms less</text>
+  <rect x="742.8" y="221" width="164" height="27" rx="6" fill="#fff" stroke="#ccd9e1"/><text x="824.8" y="240" text-anchor="middle">good for 200 ms</text>
+  <text class="label" x="34" y="396">Verdict</text>
+  <rect x="180" y="372" width="234" height="38" fill="#e0e0e0"/><text class="label" x="297" y="397" text-anchor="middle">none yet</text>
+  <rect x="414" y="372" width="416" height="38" fill="#ffd6d6"/><text class="label" x="622" y="397" text-anchor="middle">failed</text>
+  <rect x="830" y="372" width="130" height="38" fill="#d9f2d9"/><text class="label" x="895" y="397" text-anchor="middle">passed</text>
+  <text class="label" x="34" y="456">Status byte</text>
+  <rect x="180" y="432" width="234" height="38" fill="#fff" stroke="#ccd9e1"/><text class="mono" x="297" y="458" text-anchor="middle">50</text>
+  <rect x="414" y="432" width="416" height="38" fill="#fff" stroke="#ccd9e1"/><text class="mono" x="622" y="458" text-anchor="middle">27</text>
+  <rect x="830" y="432" width="130" height="38" fill="#fff" stroke="#ccd9e1"/><text class="mono" x="895" y="458" text-anchor="middle">26</text>
+  <text class="soft" x="34" y="476">(hexadecimal)</text>
+  <circle class="mark one" cx="414" cy="190" r="12"/><circle class="mark two" cx="830" cy="340" r="12"/>
+  <path class="head-line" d="M180 104V496"/>
+</svg>
