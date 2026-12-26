@@ -1212,8 +1212,8 @@ modules = 6
 [[package]]
 name = "NeoSwSACust"
 cluster = 19
-title = "Shared Software A"
-purpose = "Customer-shared application software (to verify)."
+title = "Shared Software Adapters"
+purpose = "Adapters between the supplier's application software and the shared software of the customer."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/01_NeoSwSACust.md"
 masked = true
 files = { arxml = 3, c = 119, h = 26, other = 1, xml = 290 }
@@ -1222,8 +1222,8 @@ modules = 119
 [[package]]
 name = "NeoSwSACust_Secu"
 cluster = 19
-title = "Shared Software A Security"
-purpose = "Security part of the customer-shared software (to verify)."
+title = "Shared Software Adapters, Security"
+purpose = "Security part of the customer-shared software, integrated by the supplier of the ECU."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/02_NeoSwSACust_Secu.md"
 masked = true
 files = { arxml = 3, c = 3, h = 4, xml = 2 }
@@ -1232,8 +1232,8 @@ modules = 3
 [[package]]
 name = "NeoSwSComVeh_Cust"
 cluster = 19
-title = "Shared Software Vehicle Communication"
-purpose = "Customer vehicle-communication replacement (to verify)."
+title = "Customer Part of the Vehicle Communication"
+purpose = "Customer-specific part of the vehicle communication: mostly configuration values and signal mapping."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/03_NeoSwSComVeh_Cust.md"
 masked = true
 files = { arxml = 11, c = 1, h = 3 }
@@ -1242,8 +1242,8 @@ modules = 3
 [[package]]
 name = "NeoSwSEBCust"
 cluster = 19
-title = "Shared Software EB"
-purpose = "Customer-shared software block (to verify)."
+title = "Third-Party Component as Source Code"
+purpose = "Software component of a third-party supplier for the customer, delivered as source code."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/04_NeoSwSEBCust.md"
 masked = true
 files = { arxml = 4, c = 40, h = 45 }
@@ -1252,8 +1252,8 @@ modules = 1
 [[package]]
 name = "NeoSwSITKCust"
 cluster = 19
-title = "Shared Software ITK"
-purpose = "Customer-shared software block (to verify)."
+title = "Third-Party Software with an AUTOSAR Adapter"
+purpose = "Software of a third-party supplier for the customer, delivered as source code with an AUTOSAR adapter."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/05_NeoSwSITKCust.md"
 masked = true
 files = { arxml = 6, c = 13, h = 32 }
@@ -1262,8 +1262,8 @@ modules = 2
 [[package]]
 name = "NeoSwSVectorCust"
 cluster = 19
-title = "Shared Software Vector"
-purpose = "Customer-shared software based on third-party BSW (to verify)."
+title = "Third-Party Modules with Configuration"
+purpose = "Modules of a third-party supplier for the customer, delivered as source code together with their configuration."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/06_NeoSwSVectorCust.md"
 masked = true
 files = { arxml = 3, c = 7, h = 18 }
@@ -1272,8 +1272,8 @@ modules = 2
 [[package]]
 name = "NeoSwSCust"
 cluster = 19
-title = "Shared Software"
-purpose = "Customer-shared software and replacement switches (to verify)."
+title = "Shared Software Library"
+purpose = "Prebuilt library of the customer with its descriptions, replacement switches and calibration data description."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/07_NeoSwSCust.md"
 masked = true
 files = { arxml = 4, c = 1, h = 2, other = 7, xml = 7 }
@@ -1282,8 +1282,8 @@ modules = 7
 [[package]]
 name = "NeoSwSCust_SIL"
 cluster = 19
-title = "Shared Software SIL"
-purpose = "Simulation part of the customer-shared software (to verify)."
+title = "Shared Software Library for the PC"
+purpose = "Version of the shared software for the virtual ECU: archive for the PC and linker headers."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/08_NeoSwSCust_SIL.md"
 masked = true
 files = { h = 2, other = 1 }
@@ -1292,8 +1292,8 @@ modules = 1
 [[package]]
 name = "NeoCmbEstCust"
 cluster = 19
-title = "Combustion Estimation Customer Variant"
-purpose = "Customer variant of combustion estimation (to verify)."
+title = "Customer Functions as Source Code"
+purpose = "Application functions for one customer, kept as source code beside the platform package."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/09_NeoCmbEstCust.md"
 masked = true
 files = { c = 4, h = 1, other = 4, xml = 17 }
@@ -1302,8 +1302,8 @@ modules = 6
 [[package]]
 name = "NeoDevExlCust"
 cluster = 19
-title = "Device Excel Customer Variant"
-purpose = "Customer device variant (to verify)."
+title = "Connections to Services"
+purpose = "Small components that connect functions of the customer with services of the supplier's software."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/10_NeoDevExlCust.md"
 masked = true
 files = { arxml = 1, c = 2, h = 1, xml = 4 }
