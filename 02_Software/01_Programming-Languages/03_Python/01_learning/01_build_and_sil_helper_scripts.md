@@ -11,7 +11,7 @@ sources:
     - { title: "Python 3.14 library reference", section: "re: Module contents", url: "https://docs.python.org/3.14/library/re.html" }
   code:
     - { package: NeoSIL_Tools, path: "NeoSIL_Tools/Common_SIL" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

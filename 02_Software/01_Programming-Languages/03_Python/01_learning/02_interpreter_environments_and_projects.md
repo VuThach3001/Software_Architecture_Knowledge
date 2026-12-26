@@ -14,7 +14,7 @@ sources:
   code:
     - { package: logs, path: "_neolog/neobuild/tool_vers.log" }
     - { package: root_files, path: "proj_properties.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

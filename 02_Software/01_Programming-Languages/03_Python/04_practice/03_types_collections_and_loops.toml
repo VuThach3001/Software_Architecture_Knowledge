@@ -3,7 +3,7 @@ note = "python-n-03-types-collections-and-loops"
 [[item]]
 id = "python-q-0301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`a = [1, 2]; b = a; b.append(3)`. What is `a`?"
 options = ["[1, 2]", "[1, 2, 3]", "[3]", "An error is raised"]
@@ -14,7 +14,7 @@ source = { ref = "Python 3.14 language reference", section = "3.1 Objects, value
 [[item]]
 id = "python-q-0302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What do `-7 // 2` and `-7 % 2` give in Python?"
 options = ["-3 and -1", "-3 and 1", "-4 and 1", "-4 and -1"]
@@ -25,7 +25,7 @@ source = { ref = "Python 3.14 library reference", section = "Built-in Types: Num
 [[item]]
 id = "python-q-0303"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`v = [2, 2, 3]`, then `for x in v:` with `if x == 2: v.remove(x)`. What is `v` afterwards?"
 options = ["[2, 3]", "[3]", "[2, 2, 3]", "It raises RuntimeError"]
@@ -35,7 +35,7 @@ explanation = "After the first removal the rest moves up, and the loop skips the
 [[item]]
 id = "python-q-0304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A script must compute the same 8-bit counter and the same signed 16-bit temperature as the ECU. What is different in Python, and what do you write?"
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["int has no fixed width", "Mask with 0xFF for the counter", "Sign: sub
 [[item]]
 id = "python-q-0305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which values count as false in an `if`?"
 back = "False, None, 0, 0.0 and every empty container or text. The text \"0\" counts as true."
@@ -56,7 +56,7 @@ back = "False, None, 0, 0.0 and every empty container or text. The text \"0\" co
 [[item]]
 id = "python-q-0306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `zip(a, b)` do if the lists differ in length?"
 back = "It stops silently at the end of the shorter one. zip(a, b, strict=True) raises ValueError."
@@ -64,7 +64,7 @@ back = "It stops silently at the end of the shorter one. zip(a, b, strict=True) 
 [[item]]
 id = "python-q-0307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How often can you loop over a generator expression?"
 back = "Once. After that it is empty, so a second sum() over it gives 0."

@@ -3,7 +3,7 @@ note = "python-n-11-hardware-access-and-micropython"
 [[item]]
 id = "python-q-1101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`serial.Serial(\"COM3\", timeout=0.1).read(100)` returns 37 bytes. What does that mean?"
 options = ["The port has a fault", "The message has exactly 37 bytes", "The other 63 bytes were lost", "After 0.1 s only 37 bytes had arrived"]
@@ -14,7 +14,7 @@ source = { ref = "pySerial documentation", section = "pySerial API: Classes" }
 [[item]]
 id = "python-q-1102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which clock fits a time limit of 2 s?"
 options = ["time.monotonic()", "time.time()", "datetime.now()", "time.localtime()"]
@@ -25,7 +25,7 @@ source = { ref = "Python 3.14 library reference", section = "time: Functions" }
 [[item]]
 id = "python-q-1103"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which line is allowed in a hard MicroPython interrupt handler?"
 options = ["values.append(raw)", "print(raw)", "buffer[index] = raw & 0xFF", "mean = raw * 0.5"]
@@ -36,7 +36,7 @@ source = { ref = "MicroPython documentation", section = "Writing interrupt handl
 [[item]]
 id = "python-q-1104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A colleague wants to switch a valve every 2 ms from a Python script on the PC, over USB. What do you answer, and what do you propose?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["No upper limit for the waiting time on a PC", "USB and other programs
 [[item]]
 id = "python-q-1105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `timeout=None` mean for a pySerial port?"
 back = "read waits until all requested bytes are there, if necessary forever."
@@ -58,7 +58,7 @@ back = "read waits until all requested bytes are there, if necessary forever."
 [[item]]
 id = "python-q-1106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the default of `is_extended_id` in `can.Message`?"
 back = "True. For an 11-bit identifier it must be set to False."
@@ -66,7 +66,7 @@ back = "True. For an 11-bit identifier it must be set to False."
 [[item]]
 id = "python-q-1107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `micropython.schedule(f, x)` do?"
 back = "It runs f(x) soon, outside the interrupt, where the limits of a handler do not apply."

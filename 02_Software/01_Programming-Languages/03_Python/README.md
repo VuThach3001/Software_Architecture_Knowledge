@@ -31,17 +31,17 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Th
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Build and SIL helper scripts](01_learning/01_build_and_sil_helper_scripts.md) · [practice](04_practice/01_build_and_sil_helper_scripts.toml) | `01_learning/01_build_and_sil_helper_scripts.md` | draft |
-| 02 | [Interpreter, environments and projects](01_learning/02_interpreter_environments_and_projects.md) · [practice](04_practice/02_interpreter_environments_and_projects.toml) | `01_learning/02_interpreter_environments_and_projects.md` | draft |
-| 03 | [Types, collections and loops](01_learning/03_types_collections_and_loops.md) · [practice](04_practice/03_types_collections_and_loops.toml) | `01_learning/03_types_collections_and_loops.md` | draft |
-| 04 | [Functions, modules and scope](01_learning/04_functions_modules_and_scope.md) · [practice](04_practice/04_functions_modules_and_scope.toml) | `01_learning/04_functions_modules_and_scope.md` | draft |
-| 05 | [Files, paths and text](01_learning/05_files_paths_and_text.md) · [practice](04_practice/05_files_paths_and_text.toml) | `01_learning/05_files_paths_and_text.md` | draft |
-| 06 | [Bytes, struct and hex files](01_learning/06_bytes_struct_and_hex_files.md) · [practice](04_practice/06_bytes_struct_and_hex_files.toml) | `01_learning/06_bytes_struct_and_hex_files.md` | draft |
-| 07 | [XML, ARXML, JSON and TOML](01_learning/07_xml_arxml_json_and_toml.md) · [practice](04_practice/07_xml_arxml_json_and_toml.toml) | `01_learning/07_xml_arxml_json_and_toml.md` | draft |
-| 08 | [Classes, data classes and type hints](01_learning/08_classes_dataclasses_and_type_hints.md) · [practice](04_practice/08_classes_dataclasses_and_type_hints.toml) | `01_learning/08_classes_dataclasses_and_type_hints.md` | draft |
-| 09 | [Errors, logging and command-line tools](01_learning/09_errors_logging_and_command_line_tools.md) · [practice](04_practice/09_errors_logging_and_command_line_tools.toml) | `01_learning/09_errors_logging_and_command_line_tools.md` | draft |
-| 10 | [Testing with pytest](01_learning/10_testing_with_pytest.md) · [practice](04_practice/10_testing_with_pytest.toml) | `01_learning/10_testing_with_pytest.md` | draft |
-| 11 | [Hardware access and MicroPython](01_learning/11_hardware_access_and_micropython.md) · [practice](04_practice/11_hardware_access_and_micropython.toml) | `01_learning/11_hardware_access_and_micropython.md` | draft |
+| 01 | [Build and SIL helper scripts](01_learning/01_build_and_sil_helper_scripts.md) · [practice](04_practice/01_build_and_sil_helper_scripts.toml) | `01_learning/01_build_and_sil_helper_scripts.md` | reviewed |
+| 02 | [Interpreter, environments and projects](01_learning/02_interpreter_environments_and_projects.md) · [practice](04_practice/02_interpreter_environments_and_projects.toml) | `01_learning/02_interpreter_environments_and_projects.md` | reviewed |
+| 03 | [Types, collections and loops](01_learning/03_types_collections_and_loops.md) · [practice](04_practice/03_types_collections_and_loops.toml) | `01_learning/03_types_collections_and_loops.md` | reviewed |
+| 04 | [Functions, modules and scope](01_learning/04_functions_modules_and_scope.md) · [practice](04_practice/04_functions_modules_and_scope.toml) | `01_learning/04_functions_modules_and_scope.md` | reviewed |
+| 05 | [Files, paths and text](01_learning/05_files_paths_and_text.md) · [practice](04_practice/05_files_paths_and_text.toml) | `01_learning/05_files_paths_and_text.md` | reviewed |
+| 06 | [Bytes, struct and hex files](01_learning/06_bytes_struct_and_hex_files.md) · [practice](04_practice/06_bytes_struct_and_hex_files.toml) | `01_learning/06_bytes_struct_and_hex_files.md` | reviewed |
+| 07 | [XML, ARXML, JSON and TOML](01_learning/07_xml_arxml_json_and_toml.md) · [practice](04_practice/07_xml_arxml_json_and_toml.toml) | `01_learning/07_xml_arxml_json_and_toml.md` | reviewed |
+| 08 | [Classes, data classes and type hints](01_learning/08_classes_dataclasses_and_type_hints.md) · [practice](04_practice/08_classes_dataclasses_and_type_hints.toml) | `01_learning/08_classes_dataclasses_and_type_hints.md` | reviewed |
+| 09 | [Errors, logging and command-line tools](01_learning/09_errors_logging_and_command_line_tools.md) · [practice](04_practice/09_errors_logging_and_command_line_tools.toml) | `01_learning/09_errors_logging_and_command_line_tools.md` | reviewed |
+| 10 | [Testing with pytest](01_learning/10_testing_with_pytest.md) · [practice](04_practice/10_testing_with_pytest.toml) | `01_learning/10_testing_with_pytest.md` | reviewed |
+| 11 | [Hardware access and MicroPython](01_learning/11_hardware_access_and_micropython.md) · [practice](04_practice/11_hardware_access_and_micropython.toml) | `01_learning/11_hardware_access_and_micropython.md` | reviewed |
 
 ## Map
 ```mermaid

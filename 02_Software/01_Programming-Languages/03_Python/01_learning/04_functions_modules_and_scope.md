@@ -9,7 +9,7 @@ sources:
     - { title: "Python 3.14 language reference", section: "5.3 Searching; 5.3.1 The module cache", url: "https://docs.python.org/3.14/reference/import.html" }
     - { title: "Python 3.14 documentation, Programming FAQ", section: "Core language", url: "https://docs.python.org/3.14/faq/programming.html" }
     - { title: "What's New in Python 3.15", section: "PEP 810: Explicit lazy imports", url: "https://docs.python.org/3/whatsnew/3.15.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

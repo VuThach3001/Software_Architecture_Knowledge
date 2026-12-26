@@ -3,7 +3,7 @@ note = "python-n-08-classes-dataclasses-and-type-hints"
 [[item]]
 id = "python-q-0801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`class Log: lines = []`. Two objects a and b; `a.lines.append(1)`. What is `b.lines`?"
 options = ["[]", "[1]", "None", "AttributeError"]
@@ -14,7 +14,7 @@ source = { ref = "Python 3.14 tutorial", section = "9.3.5 Class and Instance Var
 [[item]]
 id = "python-q-0802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`@dataclass class S: factor: float`. What does `S(factor=\"x\")` do when the program runs?"
 options = ["It raises TypeError", "It converts the text to a number", "It works; factor is the text x", "It prints a warning"]
@@ -25,7 +25,7 @@ source = { ref = "Python 3.14 library reference", section = "typing" }
 [[item]]
 id = "python-q-0803"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When does a class fit a `Protocol` with the method `write`?"
 options = ["When it has a matching write method", "When it inherits from the protocol", "When it is registered with @runtime_checkable", "When it is a data class"]
@@ -36,7 +36,7 @@ source = { ref = "Python 3.14 library reference", section = "typing: Nominal vs 
 [[item]]
 id = "python-q-0804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A function returns `(name, 0.5, -40, \"degC\", True)` and is used in twenty places. Which form do you choose instead, and what do you gain?"
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Data class with field names", "frozen for fixed values", "Checks in _
 [[item]]
 id = "python-q-0805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which three methods does `@dataclass` write by default?"
 back = "__init__, __repr__ and __eq__."
@@ -57,7 +57,7 @@ back = "__init__, __repr__ and __eq__."
 [[item]]
 id = "python-q-0806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `frozen=True` give besides protection against changes?"
 back = "A hash, so that the object can be a dict key or an element of a set (with the default eq=True)."
@@ -65,7 +65,7 @@ back = "A hash, so that the object can be a dict key or an element of a set (wit
 [[item]]
 id = "python-q-0807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you give a data class field an empty list as default?"
 back = "field(default_factory=list). A plain = [] is refused with ValueError."

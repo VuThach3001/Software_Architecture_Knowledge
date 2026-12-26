@@ -3,7 +3,7 @@ note = "python-n-02-interpreter-environments-and-projects"
 [[item]]
 id = "python-q-0201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the right way to use an environment `.venv` on another PC?"
 options = ["Copy the folder", "Commit the folder and check it out", "Copy it and run the activate script again", "Create it again from the lock file"]
@@ -14,7 +14,7 @@ source = { ref = "Python 3.14 library reference", section = "venv: Creating virt
 [[item]]
 id = "python-q-0202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`pyproject.toml` says `pytest>=8`. What decides which version a CI job installs with `uv sync --locked`?"
 options = ["The newest version on that day", "The entry in uv.lock", "Always version 8.0", "The version on the PC of the developer"]
@@ -25,7 +25,7 @@ source = { ref = "uv documentation", section = "Locking and syncing" }
 [[item]]
 id = "python-q-0203"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`hexinfo/__main__.py` contains `from . import core`. Which command works in the folder above `hexinfo`?"
 options = ["python -m hexinfo", "python hexinfo/__main__.py", "python hexinfo.py", "python -c hexinfo"]
@@ -36,7 +36,7 @@ source = { ref = "Python 3.14 library reference", section = "__main__: __main__.
 [[item]]
 id = "python-q-0204"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A script works on your PC and fails on the build server with `ModuleNotFoundError`. Which facts do you check first, and how do you prevent this in future?"
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Which interpreter: sys.executable", "Is the package in this environme
 [[item]]
 id = "python-q-0205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the difference between `dependencies` and `[dependency-groups]` in pyproject.toml?"
 back = "dependencies: needed to run the program, part of the package. Groups: tools for development such as pytest, never part of the published package."
@@ -57,7 +57,7 @@ back = "dependencies: needed to run the program, part of the package. Groups: to
 [[item]]
 id = "python-q-0206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why `python -m pip install` and not only `pip install`?"
 back = "It installs into exactly the interpreter that this `python` starts. A bare `pip` can belong to another one."
@@ -65,7 +65,7 @@ back = "It installs into exactly the interpreter that this `python` starts. A ba
 [[item]]
 id = "python-q-0207"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `if __name__ == \"__main__\":` separate?"
 back = "Started from imported: the block runs only when the file is started, not when another module imports it."

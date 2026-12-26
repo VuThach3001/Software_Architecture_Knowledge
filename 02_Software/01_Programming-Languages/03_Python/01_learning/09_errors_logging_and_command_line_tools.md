@@ -12,7 +12,7 @@ sources:
     - { title: "Python 3.14 library reference", section: "subprocess: Using the subprocess Module; Popen Objects", url: "https://docs.python.org/3.14/library/subprocess.html" }
   code:
     - { package: logs, path: "_neolog/problems_bak.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

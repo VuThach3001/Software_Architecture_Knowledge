@@ -9,7 +9,7 @@ sources:
     - { title: "Python 3.14 tutorial", section: "5 Data Structures", url: "https://docs.python.org/3.14/tutorial/datastructures.html" }
     - { title: "Python 3.14 tutorial", section: "15 Floating-Point Arithmetic: Issues and Limitations", url: "https://docs.python.org/3.14/tutorial/floatingpoint.html" }
     - { title: "Python 3.14 library reference", section: "collections: Counter objects; deque objects; defaultdict objects", url: "https://docs.python.org/3.14/library/collections.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

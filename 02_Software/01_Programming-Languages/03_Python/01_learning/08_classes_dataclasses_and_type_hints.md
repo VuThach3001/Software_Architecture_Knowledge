@@ -9,7 +9,7 @@ sources:
     - { title: "Python 3.14 library reference", section: "typing: Nominal vs structural subtyping; Protocols", url: "https://docs.python.org/3.14/library/typing.html" }
     - { title: "Python 3.14 library reference", section: "enum", url: "https://docs.python.org/3.14/library/enum.html" }
     - { title: "What's New in Python 3.14", section: "PEP 649 & PEP 749: Deferred evaluation of annotations", url: "https://docs.python.org/3.14/whatsnew/3.14.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

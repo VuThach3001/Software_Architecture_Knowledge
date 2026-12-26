@@ -3,7 +3,7 @@ note = "python-n-04-functions-modules-and-scope"
 [[item]]
 id = "python-q-0401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`def add(name, names=[]): names.append(name); return names`. What does the second call `add(\"b\")` return after `add(\"a\")`?"
 options = ["['b']", "['a', 'a']", "['b', 'b']", "['a', 'b']"]
@@ -14,7 +14,7 @@ source = { ref = "Python 3.14 tutorial", section = "4.9.1 Default Argument Value
 [[item]]
 id = "python-q-0402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`total = 0` at module level. A function contains only `total += 1`. What does a call do?"
 options = ["It adds 1 to the module variable", "It raises UnboundLocalError", "It raises NameError at the import", "It creates a local total with 1"]
@@ -25,7 +25,7 @@ source = { ref = "Python 3.14 language reference", section = "4.2 Naming and bin
 [[item]]
 id = "python-q-0403"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`f = [lambda: i for i in range(3)]`. What does `f[0]()` return?"
 options = ["0", "1", "2", "NameError"]
@@ -36,7 +36,7 @@ source = { ref = "Python 3.14 documentation, Programming FAQ", section = "Core l
 [[item]]
 id = "python-q-0404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Module `a` imports `b`, and `b` contains `from a import LIMIT`. Starting with `import a` fails. Explain why, and give two ways out."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["A module runs from top to bottom at the first import", "a is only hal
 [[item]]
 id = "python-q-0405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a single `*` in the parameter list do?"
 back = "All parameters after it can be given only by name, for example scale(raw, offset=5)."
@@ -57,7 +57,7 @@ back = "All parameters after it can be given only by name, for example scale(raw
 [[item]]
 id = "python-q-0406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What happens at the second `import` of the same module?"
 back = "Its code does not run again. Python takes the module from sys.modules."
@@ -65,7 +65,7 @@ back = "Its code does not run again. Python takes the module from sys.modules."
 [[item]]
 id = "python-q-0407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which order does Python search a name?"
 back = "Local, enclosing functions, global (this module), built-in. Then NameError."

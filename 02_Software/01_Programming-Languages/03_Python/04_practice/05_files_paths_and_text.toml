@@ -3,7 +3,7 @@ note = "python-n-05-files-paths-and-text"
 [[item]]
 id = "python-q-0501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A UTF-8 file with `25 °C` is read as Latin-1. What do you get?"
 options = ["UnicodeDecodeError", "25 C without the sign", "25 Â°C and no error", "25 °C, because Latin-1 has this sign"]
@@ -14,7 +14,7 @@ source = { ref = "Python 3.14 documentation, Unicode guide", section = "Reading 
 [[item]]
 id = "python-q-0502"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which call is true only if the *whole* text fits the pattern?"
 options = ["re.fullmatch", "re.match", "re.search", "re.findall"]
@@ -25,7 +25,7 @@ source = { ref = "Python 3.14 library reference", section = "re: Module contents
 [[item]]
 id = "python-q-0503"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`p.write_text(\"one\\ntwo\\n\", encoding=\"utf-8\")` runs on Windows. How many bytes does the file have?"
 options = ["8", "9", "12", "10"]
@@ -36,7 +36,7 @@ source = { ref = "Python 3.14 library reference", section = "Built-in Functions:
 [[item]]
 id = "python-q-0504"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Plan a script that reads a build log of 50 MB and reports the ten most frequent warnings. Name the steps and the traps."
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Line by line", "Encoding named, broken bytes replaced", "Regular expr
 [[item]]
 id = "python-q-0505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why write `encoding=\"utf-8\"` in every `open`?"
 back = "Up to Python 3.14 the default depends on the system, for example cp1252 on Windows. Only since 3.15 is it UTF-8 everywhere."
@@ -58,7 +58,7 @@ back = "Up to Python 3.14 the default depends on the system, for example cp1252 
 [[item]]
 id = "python-q-0506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Where does a relative path start?"
 back = "At the current folder of the process, not at the folder of the script. For that use Path(__file__).parent."
@@ -66,7 +66,7 @@ back = "At the current folder of the process, not at the folder of the script. F
 [[item]]
 id = "python-q-0507"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why `sorted(root.rglob(\"*.c\"))`?"
 back = "rglob gives the order of the file system. Sorted, the result is the same on every PC."

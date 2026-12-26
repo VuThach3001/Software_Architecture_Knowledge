@@ -12,7 +12,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/hexmod" }
     - { package: binaries, path: "_bin/neobuild" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "python-n-10-testing-with-pytest"
 [[item]]
 id = "python-q-1001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which function does pytest run as a test with its default settings?"
 options = ["def test_save() in test_frame.py", "def test_save() in frame.py", "def check_save() in test_frame.py", "def save_test() in test_frame.py"]
@@ -14,7 +14,7 @@ source = { ref = "pytest documentation", section = "Good Integration Practices: 
 [[item]]
 id = "python-q-1002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A fixture contains `p = open_port(); yield p; p.close()`. The test fails. What happens to the port?"
 options = ["It stays open", "It is closed only at the end of all tests", "It is closed after this test", "The fixture runs again"]
@@ -25,7 +25,7 @@ source = { ref = "pytest documentation", section = "How to use fixtures: Teardow
 [[item]]
 id = "python-q-1003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The CI job runs pytest in a wrong folder without tests. Which exit code does pytest give?"
 options = ["0", "5", "1", "2"]
@@ -36,7 +36,7 @@ source = { ref = "pytest documentation", section = "Exit codes" }
 [[item]]
 id = "python-q-1004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The function `read_temperature()` opens COM3 itself, sends a request, waits one second and returns a number. How do you make it testable without the device, and what do such tests not show?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Port as an argument", "Fake with prepared answers", "Waiting time rep
 [[item]]
 id = "python-q-1005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `tmp_path` give a test?"
 back = "An own empty folder as a pathlib.Path."
@@ -58,7 +58,7 @@ back = "An own empty folder as a pathlib.Path."
 [[item]]
 id = "python-q-1006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`module.py` says `from time import sleep`. Which name does the test replace?"
 back = "module.sleep: the name where it is used. Replacing time.sleep has no effect on it."
@@ -66,7 +66,7 @@ back = "module.sleep: the name where it is used. Replacing time.sleep has no eff
 [[item]]
 id = "python-q-1007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is `decode(encode(x)) == x` not enough?"
 back = "If both functions have the same mistake, for example the wrong byte order, it still passes. Add a frame with known bytes."

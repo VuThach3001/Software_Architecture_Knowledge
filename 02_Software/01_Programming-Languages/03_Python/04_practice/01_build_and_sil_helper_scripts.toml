@@ -3,7 +3,7 @@ note = "python-n-01-build-and-sil-helper-scripts"
 [[item]]
 id = "python-q-0101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A script prints `ERROR: file missing` and then ends normally. What does the build tool see?"
 options = ["A failed step, because of the word ERROR", "A failed step, because of the output on stdout", "A successful step, because the exit code is 0", "Nothing, until somebody reads the log"]
@@ -14,7 +14,7 @@ source = { ref = "Python 3.14 library reference", section = "sys: sys.exit" }
 [[item]]
 id = "python-q-0102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`subprocess.run([\"tool\", \"x\"])` without `check=True`. The tool ends with code 3. What happens?"
 options = ["The script goes on; returncode is 3", "CalledProcessError is raised", "The script ends with code 3", "FileNotFoundError is raised"]
@@ -25,7 +25,7 @@ source = { ref = "Python 3.14 library reference", section = "subprocess: Using t
 [[item]]
 id = "python-q-0103"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does a generator script compare the new text with the old file before writing?"
 options = ["Because Python cannot overwrite files", "To find mistakes in the template", "Because reading is faster than writing", "To keep the file time, so that less is compiled again"]
@@ -35,7 +35,7 @@ explanation = "Many build tools compare file times. A header with a new time mak
 [[item]]
 id = "python-q-0104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You take over a script that patches a description file in place, writes the date into it and ignores the results of the tools it calls. What do you change, and why?"
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Input and output are different files", "No date or other changing tex
 [[item]]
 id = "python-q-0105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which exit code does a Python script give after an exception that nobody catches?"
 back = "1. A normal end gives 0; argparse uses 2 for a wrong command line."
@@ -56,7 +56,7 @@ back = "1. A normal end gives 0; argparse uses 2 for a wrong command line."
 [[item]]
 id = "python-q-0106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why pass a command to `subprocess.run` as a list?"
 back = "Each entry is exactly one argument. Paths with spaces need no quotes, and no shell reads the text."
@@ -64,7 +64,7 @@ back = "Each entry is exactly one argument. Paths with spaces need no quotes, an
 [[item]]
 id = "python-q-0107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What are the Python scripts of `NeoSIL_Tools` for?"
 back = "They create a virtual ECU, patch its A2L description and run steps after the configuration. They are tools of the build."

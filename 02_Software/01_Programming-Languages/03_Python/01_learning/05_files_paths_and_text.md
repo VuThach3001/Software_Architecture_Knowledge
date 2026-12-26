@@ -13,7 +13,7 @@ sources:
   code:
     - { package: root_files, path: "build.log" }
     - { package: logs, path: "_neolog/neobuild" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

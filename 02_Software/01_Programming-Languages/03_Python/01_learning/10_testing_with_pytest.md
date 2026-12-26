@@ -11,7 +11,7 @@ sources:
     - { title: "pytest documentation", section: "How to monkeypatch/mock modules and environments", url: "https://docs.pytest.org/en/stable/how-to/monkeypatch.html" }
     - { title: "pytest documentation", section: "Exit codes", url: "https://docs.pytest.org/en/stable/reference/exit-codes.html" }
     - { title: "Python 3.14 library reference", section: "unittest.mock: Where to patch", url: "https://docs.python.org/3.14/library/unittest.mock.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

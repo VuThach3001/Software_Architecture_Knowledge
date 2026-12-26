@@ -10,7 +10,7 @@ sources:
     - { title: "MicroPython documentation", section: "Writing interrupt handlers", url: "https://docs.micropython.org/en/latest/reference/isr_rules.html" }
     - { title: "MicroPython documentation", section: "MicroPython on microcontrollers; Maximising MicroPython speed", url: "https://docs.micropython.org/en/latest/reference/constrained.html" }
     - { title: "MicroPython documentation", section: "MicroPython differences from CPython; mpremote", url: "https://docs.micropython.org/en/latest/genrst/index.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
