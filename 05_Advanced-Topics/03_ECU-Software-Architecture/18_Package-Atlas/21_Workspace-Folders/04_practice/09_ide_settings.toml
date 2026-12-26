@@ -3,7 +3,7 @@ note = "atlas-workspace-folders-n-09-ide-settings"
 [[item]]
 id = "atlas-workspace-folders-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You add a Java generator in a new module folder. Which file must list the folder?"
 options = ["`.project`", "`.projectNeoBuildTool`", "`.classpath`", "The pin file"]
@@ -13,7 +13,7 @@ explanation = "`.classpath` holds the source folders for the Java builder and it
 [[item]]
 id = "atlas-workspace-folders-q-0050"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the workspace have three project files?"
 options = ["Three Eclipse-based tools open the same folder", "Each core of the ECU needs one", "One file per build phase and one as backup", "One for each kind of user"]
@@ -23,7 +23,7 @@ explanation = "The workbench, the build tool and the RTE configuration generator
 [[item]]
 id = "atlas-workspace-folders-q-0051"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You copied a workspace to a new folder name, and the workbench shows errors for many paths. What do you check first, and why?"
 model_answer = "I check the name in .project. Tools store paths that start with the name of the project. If the name in the file does not fit to the folder, these paths can point to nothing. I give the project the same name as the folder and open it again."
@@ -32,7 +32,7 @@ rubric = ["Name in `.project`", "Paths start with the project name", "Same name 
 [[item]]
 id = "atlas-workspace-folders-q-0052"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is a nature in an Eclipse project?"
 back = "It says what kind of project the folder is and so switches on the right tools."
@@ -40,7 +40,7 @@ back = "It says what kind of project the folder is and so switches on the right 
 [[item]]
 id = "atlas-workspace-folders-q-0053"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you look when an Eclipse-based tool ends without a clear message?"
 back = "In `workspace.log` in the root folder, then in the log in `workspace/.metadata`."
@@ -48,7 +48,7 @@ back = "In `workspace.log` in the root folder, then in the log in `workspace/.me
 [[item]]
 id = "atlas-workspace-folders-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are the settings of a build stage, if not in the project files?"
 back = "In `NeoTOOLCONF/NeoMake`."

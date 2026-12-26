@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: TR_Methodology, section: "2.7.7" }
   code:
     - { package: configuration_output, path: "_neoout" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

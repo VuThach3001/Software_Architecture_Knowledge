@@ -3,7 +3,7 @@ note = "atlas-workspace-folders-n-05-logs"
 [[item]]
 id = "atlas-workspace-folders-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The build failed and you know nothing else. What do you open first?"
 options = ["The log of the compiler for one file", "The list of all commands", "The build status and the summary of `build.log`", "The report of the access checks"]
@@ -13,7 +13,7 @@ explanation = "First the status, then the first failed action, then the log of o
 [[item]]
 id = "atlas-workspace-folders-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Your ARXML file seems to have no effect on a stage of phase 2. Which folder shows what the action received?"
 options = ["`_neolog/neofw/debug`", "`_neolog/mtp`", "`_neolog/bsw`", "`_neolog/neobatch`"]
@@ -23,7 +23,7 @@ explanation = "It holds one file per action and kind of data, with the list of t
 [[item]]
 id = "atlas-workspace-folders-q-0027"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A list of messages contains the word ERROR, but the build passed. Explain this and say what you do."
 model_answer = "Each tool grades its messages by its own rule, and the result of the action decides if the build stops. I check if the same message is in the log of the last good build. If it is new, I read it and ask the owner of the tool or the module. If it is old, it is probably not the cause of my problem."
@@ -32,7 +32,7 @@ rubric = ["Each tool has its own grades", "The result of the action decides", "C
 [[item]]
 id = "atlas-workspace-folders-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is a `.ulf` file?"
 back = "A log in XML with one entry per message and a category such as INFO, WARN or ERROR."
@@ -40,7 +40,7 @@ back = "A log in XML with one entry per message and a category such as INFO, WAR
 [[item]]
 id = "atlas-workspace-folders-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is the exact command for one C file?"
 back = "In `_neolog/neobuild/All_Commands.log`."
@@ -48,7 +48,7 @@ back = "In `_neolog/neobuild/All_Commands.log`."
 [[item]]
 id = "atlas-workspace-folders-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which log do you compare when the same source gives another result?"
 back = "`tool_vers.log` of both builds. It shows the tools that were used."

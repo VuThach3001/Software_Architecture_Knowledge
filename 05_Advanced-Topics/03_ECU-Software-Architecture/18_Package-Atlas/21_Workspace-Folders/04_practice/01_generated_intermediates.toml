@@ -3,7 +3,7 @@ note = "atlas-workspace-folders-n-01-generated-intermediates"
 [[item]]
 id = "atlas-workspace-folders-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You delete `_neogen`. What must run again?"
 options = ["Phase 1 and then phase 2", "Phase 2 as a full rebuild", "Only the link and the stages after it", "Only the scripts after the build"]
@@ -13,7 +13,7 @@ explanation = "All stages of phase 2 write to `_neogen`. The input from phase 1 
 [[item]]
 id = "atlas-workspace-folders-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A search finds the header of a package a second time below `includes/project`. Which one do you edit?"
 options = ["The one in `includes/project`, because the compiler reads it", "Both, so that they stay equal", "None, a header is always generated", "The one in the package folder"]
@@ -23,7 +23,7 @@ explanation = "`includes/project` holds copies. The next build replaces them, so
 [[item]]
 id = "atlas-workspace-folders-q-0003"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The compiler uses a wrong version of a header. How do you find the reason with `_neogen`?"
 model_answer = "I read the order of the include folders in the option file of the compile group. Then I search the header in `includes/<stage>` in this order. The first hit is the one that the compiler takes, and the name of its folder tells which stage generated or copied it. Then I correct the source of this stage."
@@ -32,7 +32,7 @@ rubric = ["Order of the include path from the option file", "Search in `includes
 [[item]]
 id = "atlas-workspace-folders-q-0004"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the difference between `filegroup` and `module` in `_neogen/neobuild`?"
 back = "`filegroup` holds sources, headers, objects and option files of the program. `module/<stage>` is the working folder of the tools of one stage."
@@ -40,7 +40,7 @@ back = "`filegroup` holds sources, headers, objects and option files of the prog
 [[item]]
 id = "atlas-workspace-folders-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you see which ARXML files the RTE generator received?"
 back = "In the file lists in `_neogen/neobuild/module/rtegen`."
@@ -48,7 +48,7 @@ back = "In the file lists in `_neogen/neobuild/module/rtegen`."
 [[item]]
 id = "atlas-workspace-folders-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`includes/corecfg` is a copy of what?"
 back = "Of the headers in `_neoout`. The stage `coreproc` copies them."

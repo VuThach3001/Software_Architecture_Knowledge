@@ -56,16 +56,16 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [_neogen — the working folder of the software build](01_learning/01_generated_intermediates.md) · [practice](04_practice/01_generated_intermediates.toml) | `01_learning/01_generated_intermediates.md` | draft |
-| 02 | [_neoout — what the configuration process produced](01_learning/02_configuration_output.md) · [practice](04_practice/02_configuration_output.toml) | `01_learning/02_configuration_output.md` | draft |
-| 03 | [_neofwd — the converted schedule and the record of forwarded values](01_learning/03_forwarded_values.md) · [practice](04_practice/03_forwarded_values.toml) | `01_learning/03_forwarded_values.md` | draft |
-| 04 | [_bin — the results that leave the build](01_learning/04_binaries.md) · [practice](04_practice/04_binaries.toml) | `01_learning/04_binaries.md` | draft |
-| 05 | [_neolog — which log answers which question](01_learning/05_logs.md) · [practice](04_practice/05_logs.toml) | `01_learning/05_logs.md` | draft |
-| 06 | [_ci — reports about the source, made by the build server](01_learning/06_ci_reports.md) · [practice](04_practice/06_ci_reports.toml) | `01_learning/06_ci_reports.md` | draft |
-| 07 | [.buildframework — the memory of the build framework](01_learning/07_build_framework_state.md) · [practice](04_practice/07_build_framework_state.toml) | `01_learning/07_build_framework_state.md` | draft |
-| 08 | [.bin and .accessors — Java classes around the generators](01_learning/08_generator_classes_and_accessors.md) · [practice](04_practice/08_generator_classes_and_accessors.toml) | `01_learning/08_generator_classes_and_accessors.md` | draft |
-| 09 | [Project files of the workbench and the build tool](01_learning/09_ide_settings.md) · [practice](04_practice/09_ide_settings.toml) | `01_learning/09_ide_settings.md` | draft |
-| 10 | [Root files — what is delivered, which tools, what happened](01_learning/10_root_files.md) · [practice](04_practice/10_root_files.toml) | `01_learning/10_root_files.md` | draft |
+| 01 | [_neogen — the working folder of the software build](01_learning/01_generated_intermediates.md) · [practice](04_practice/01_generated_intermediates.toml) | `01_learning/01_generated_intermediates.md` | reviewed |
+| 02 | [_neoout — what the configuration process produced](01_learning/02_configuration_output.md) · [practice](04_practice/02_configuration_output.toml) | `01_learning/02_configuration_output.md` | reviewed |
+| 03 | [_neofwd — the converted schedule and the record of forwarded values](01_learning/03_forwarded_values.md) · [practice](04_practice/03_forwarded_values.toml) | `01_learning/03_forwarded_values.md` | reviewed |
+| 04 | [_bin — the results that leave the build](01_learning/04_binaries.md) · [practice](04_practice/04_binaries.toml) | `01_learning/04_binaries.md` | reviewed |
+| 05 | [_neolog — which log answers which question](01_learning/05_logs.md) · [practice](04_practice/05_logs.toml) | `01_learning/05_logs.md` | reviewed |
+| 06 | [_ci — reports about the source, made by the build server](01_learning/06_ci_reports.md) · [practice](04_practice/06_ci_reports.toml) | `01_learning/06_ci_reports.md` | reviewed |
+| 07 | [.buildframework — the memory of the build framework](01_learning/07_build_framework_state.md) · [practice](04_practice/07_build_framework_state.toml) | `01_learning/07_build_framework_state.md` | reviewed |
+| 08 | [.bin and .accessors — Java classes around the generators](01_learning/08_generator_classes_and_accessors.md) · [practice](04_practice/08_generator_classes_and_accessors.toml) | `01_learning/08_generator_classes_and_accessors.md` | reviewed |
+| 09 | [Project files of the workbench and the build tool](01_learning/09_ide_settings.md) · [practice](04_practice/09_ide_settings.toml) | `01_learning/09_ide_settings.md` | reviewed |
+| 10 | [Root files — what is delivered, which tools, what happened](01_learning/10_root_files.md) · [practice](04_practice/10_root_files.toml) | `01_learning/10_root_files.md` | reviewed |
 
 ### Who writes it, and may I touch it?
 | Folder | Who writes it | Build stage | Who reads it | Edit? | Delete? What must be built again |

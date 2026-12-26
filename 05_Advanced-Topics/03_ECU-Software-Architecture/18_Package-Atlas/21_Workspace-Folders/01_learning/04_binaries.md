@@ -10,7 +10,7 @@ sources:
     - { package: binaries, path: "_bin/neobuild" }
     - { package: binaries, path: "_bin/neobuild/filegroup" }
     - { package: binaries, path: "_bin/mtp" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

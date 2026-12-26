@@ -10,7 +10,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module" }
     - { package: generated_intermediates, path: "_neogen/mtp" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

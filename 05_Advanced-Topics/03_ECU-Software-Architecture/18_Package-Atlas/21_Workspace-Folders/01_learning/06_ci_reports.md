@@ -10,7 +10,7 @@ sources:
     - { package: ci_reports, path: "_ci/neo_sc_analyzer" }
     - { package: ci_reports, path: "_ci/_neo_unused_sysconst" }
     - { package: logs, path: "_neolog/neobatch/executeBatchStatus.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

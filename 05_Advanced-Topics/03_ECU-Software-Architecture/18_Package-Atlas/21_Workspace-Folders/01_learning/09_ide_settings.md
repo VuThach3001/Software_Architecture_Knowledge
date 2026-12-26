@@ -7,7 +7,7 @@ sources:
   code:
     - { package: ide_settings, path: ".project" }
     - { package: ide_settings, path: ".classpath" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -10,7 +10,7 @@ sources:
   code:
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
     - { package: build_framework_state, path: ".buildframework/default/persistence" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

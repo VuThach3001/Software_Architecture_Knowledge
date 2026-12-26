@@ -13,7 +13,7 @@ sources:
     - { package: root_files, path: "neoworkunit.db3" }
     - { package: root_files, path: ".neocm/neosnapshot.db3" }
     - { package: root_files, path: "NeoEcuResModel.xmi" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

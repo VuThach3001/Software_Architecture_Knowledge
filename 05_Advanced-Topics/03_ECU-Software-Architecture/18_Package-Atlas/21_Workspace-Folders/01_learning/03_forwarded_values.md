@@ -9,7 +9,7 @@ sources:
   code:
     - { package: forwarded_values, path: "_neofwd" }
     - { package: forwarded_values, path: "_neofwd/ecuc_configuration_values_fwd.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

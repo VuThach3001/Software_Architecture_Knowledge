@@ -10,7 +10,7 @@ sources:
     - { package: generator_classes_and_accessors, path: ".bin" }
     - { package: generator_classes_and_accessors, path: ".accessors/ecucvalues" }
     - { package: ide_settings, path: ".classpath" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

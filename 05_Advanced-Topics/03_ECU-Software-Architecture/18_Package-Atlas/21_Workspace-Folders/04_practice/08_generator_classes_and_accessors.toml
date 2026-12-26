@@ -3,7 +3,7 @@ note = "atlas-workspace-folders-n-08-generator-classes-and-accessors"
 [[item]]
 id = "atlas-workspace-folders-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to change a generator that is written in Java. What do you edit?"
 options = ["The class file in `.bin`", "The `.java` file in the module folder", "The class in `.accessors/ecucvalues`", "The C file in `_neoout`"]
@@ -13,7 +13,7 @@ explanation = "The source is in the package. The other three files are generated
 [[item]]
 id = "atlas-workspace-folders-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "After which change does an accessor class get a new method?"
 options = ["After a new value in `NeoConf`", "After a new C file in the module", "After another compiler version", "After a new parameter in the definition"]
@@ -23,7 +23,7 @@ explanation = "The accessors follow the parameter definitions. A changed value d
 [[item]]
 id = "atlas-workspace-folders-q-0045"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain the difference between `.bin` and `_bin`, and say who writes each of them."
 model_answer = ".bin holds class files of Java generators and checks. The Java builder of the workbench writes them, and they run on the build computer. _bin holds the results of the software build, for example the ELF, hex and A2L files. The link, asap2 and exectarget stages of phase 2 write them, and the program in them runs in the ECU."
@@ -32,7 +32,7 @@ rubric = ["`.bin`: Java classes for the computer", "`_bin`: program and descript
 [[item]]
 id = "atlas-workspace-folders-q-0046"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What are accessors?"
 back = "Generated Java classes with methods for each parameter of a module. The compiler finds a wrong name."
@@ -40,7 +40,7 @@ back = "Generated Java classes with methods for each parameter of a module. The 
 [[item]]
 id = "atlas-workspace-folders-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three views does an accessor class offer?"
 back = "This product, all variants, one post-build variant."
@@ -48,7 +48,7 @@ back = "This product, all variants, one post-build variant."
 [[item]]
 id = "atlas-workspace-folders-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`.accessors` is missing. How does it come back?"
 back = "With the next run of phase 1. The session that runs phase 1 writes it."

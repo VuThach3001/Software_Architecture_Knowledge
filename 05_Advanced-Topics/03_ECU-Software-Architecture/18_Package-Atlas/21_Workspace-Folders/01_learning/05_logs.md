@@ -11,7 +11,7 @@ sources:
     - { package: logs, path: "_neolog/neofw" }
     - { package: logs, path: "_neolog/bsw" }
     - { package: logs, path: "_neolog/problems_bak.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
