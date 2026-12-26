@@ -1,0 +1,78 @@
+note = "ecu-asw-application-architecture-n-06-system-variability-switches"
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0038"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "An engineer wants to compare two strategies in the vehicle without a new build. Which switch fits?"
+options = ["A system constant", "A calibration switch", "A linker option", "A predefined variant"]
+answer = 1
+explanation = "A calibration switch selects a branch by data. Both branches are already in the binary."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0039"
+status = "draft"
+part = 1
+type = "numeric"
+prompt = "Four independent system constants have two values each. How many different binaries are possible?"
+answer = 16
+answer_unit = "binaries"
+abs_tolerance = 0
+explanation = "2⁴ = 16."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0050"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "In the invented demo project 20 variables have a false condition. 19 of them are missing in the generated data file. What share is that, in percent?"
+answer = 95
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "19 / 20 = 0.95. Another component exports the last variable without a condition."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0041"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the callback in `NeoSSwtS_CbF` do?"
+options = ["It evaluates the conditions in the files of the description", "It writes the macros for the preprocessor", "It fills the memory block with data-set values at first use", "It removes unused switches from the binary"]
+answer = 2
+explanation = "The non-volatile block then starts with the values of the calibration data set."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0042"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A variable has a condition in the description, but the C code uses it without `#if`. What happens in the two possible cases?"
+model_answer = """
+If the condition is true, the data stage creates the variable and the code compiles. If the condition is false, the data stage removes the variable. The C code still uses the name, so the compiler reports an unknown name. The condition must therefore stand in the description and in the C code.
+"""
+rubric = ["True: variable exists, code compiles", "False: variable is removed by the data stage", "The compiler reports an unknown name", "The condition is needed in both places"]
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0043"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three stages of the build evaluate conditions?"
+back = "The data stage (variables), the RTE generator (AUTOSAR components, writes `Rte_SysCon_` macros) and the preprocessor (`#if` in C)."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0044"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What are the two possible sources of a software switch in `NeoSysVar`?"
+back = "The calibration data set or a block in non-volatile memory. One global calibration parameter selects the source."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0045"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Compile-time and run-time switch: what happens to unused code?"
+back = "Compile-time: it is not in the binary. Run-time: it stays in flash memory and a test runs each time."

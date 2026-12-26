@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From one wish for torque to set points for air and fuel</title>
+  <desc id="description">Invented values. The driver presses the pedal. The vehicle asks for 150 newton metres at the crankshaft soon and for 110 now. The coordinator adds 30 for the losses to both values and applies limits. The slow path uses 180 newton metres, 36 milligrams of fuel and a set point of 679 milligrams of air. The fast path uses 140 newton metres and gives 28 milligrams of fuel for this combustion. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One wish, two set points</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+  <path d="M32 85H472 M500 85H960" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="142" height="26" fill="#f3f7fa"/>
+  <rect x="498" y="70" width="152" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">ONE WISH</text>
+  <text class="small" x="500" y="90">TWO SPEEDS</text>
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <rect x="17" y="17" width="172" height="83" rx="10" fill="#cfe8ff"/>
+    <g transform="translate(17 17)"><path class="icon" transform="translate(0 -10)" d="M56 70 L112 34 M50 88 H124 M112 34 l12 10 L66 82"/></g>
+    <text class="small" x="17" y="126">DEMAND</text>
+    <text class="phase" x="17" y="152">Vehicle asks</text>
+    <text class="key" x="17" y="186">150 Nm</text>
+    <text class="body" x="17" y="214">wanted soon</text>
+    <text class="body" x="17" y="237">110 Nm wanted now</text>
+  </g>
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <rect x="17" y="17" width="172" height="83" rx="10" fill="#e6d9ff"/>
+    <g transform="translate(17 17)"><path class="icon" d="M38 24 H70 L92 42 H134 M38 60 H70 L92 42 M122 32 l12 10 l-12 10"/></g>
+    <text class="small" x="17" y="126">COORDINATE</text>
+    <text class="phase" x="17" y="152">Add and limit</text>
+    <text class="key" x="17" y="186">+30 Nm</text>
+    <text class="body" x="17" y="214">for engine losses</text>
+    <text class="body" x="17" y="237">to both values</text>
+  </g>
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <rect x="17" y="17" width="172" height="83" rx="10" fill="#d9f2d9"/>
+    <g transform="translate(17 17)"><circle class="icon" cx="86" cy="42" r="26"/><path class="icon" d="M86 42 V18 M86 42 L107 54 M86 42 L65 54"/></g>
+    <text class="small" x="17" y="126">SLOW PATH</text>
+    <text class="phase" x="17" y="152">Prepare the air</text>
+    <text class="key" x="17" y="186">679 mg air</text>
+    <text class="body" x="17" y="214">lead 180 Nm</text>
+    <text class="body" x="17" y="237">36 mg fuel soon</text>
+  </g>
+  <g transform="translate(754 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active fourth" width="206" height="256" rx="16"/>
+    <rect x="17" y="17" width="172" height="83" rx="10" fill="#ffe4b3"/>
+    <g transform="translate(17 17)"><path class="icon" d="M86 14 C74 34 64 44 64 54 a22 18 0 0 0 44 0 C108 44 98 34 86 14 Z"/></g>
+    <text class="small" x="17" y="126">FAST PATH</text>
+    <text class="phase" x="17" y="152">Dose the fuel</text>
+    <text class="key" x="17" y="186">28 mg fuel</text>
+    <text class="body" x="17" y="214">set 140 Nm</text>
+    <text class="body" x="17" y="237">for this combustion</text>
+  </g>
+  <path d="M135 398H857" stroke="#92a9ba" stroke-width="3"/>
+  <circle cx="135" cy="398" r="8" fill="#fff" stroke="#92a9ba" stroke-width="3"/>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle cx="369" cy="398" r="8" fill="#fff" stroke="#92a9ba" stroke-width="3"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle cx="603" cy="398" r="8" fill="#fff" stroke="#92a9ba" stroke-width="3"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle cx="857" cy="398" r="8" fill="#fff" stroke="#92a9ba" stroke-width="3"/>
+  <circle class="dot fourth" cx="857" cy="398" r="9"/>
+  <text class="body" x="500" y="448" text-anchor="middle">The air is prepared for 180 Nm while the fuel still follows 140 Nm.</text>
+</svg>
