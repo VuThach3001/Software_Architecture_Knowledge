@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Crc_Cfg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap/Crc_MemMap.h" }
     - { package: binaries, path: "_bin/neobuild/filegroup/interfaces/relocatable.map" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

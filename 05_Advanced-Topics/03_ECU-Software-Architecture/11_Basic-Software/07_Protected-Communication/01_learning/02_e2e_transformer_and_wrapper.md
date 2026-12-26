@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_E2EWP.c" }
     - { package: configuration_output, path: "_neoout/neo_E2EWP.h" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

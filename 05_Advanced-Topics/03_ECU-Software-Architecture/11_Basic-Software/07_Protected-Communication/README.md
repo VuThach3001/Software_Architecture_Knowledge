@@ -41,9 +41,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [CRC and E2E services](01_learning/01_crc_and_e2e_services.md) · [practice](04_practice/01_crc_and_e2e_services.toml) | `01_learning/01_crc_and_e2e_services.md` | draft |
-| 02 | [E2E transformer and wrapper](01_learning/02_e2e_transformer_and_wrapper.md) · [practice](04_practice/02_e2e_transformer_and_wrapper.toml) | `01_learning/02_e2e_transformer_and_wrapper.md` | draft |
-| 03 | [Secure onboard communication](01_learning/03_secure_onboard_communication.md) · [practice](04_practice/03_secure_onboard_communication.toml) | `01_learning/03_secure_onboard_communication.md` | draft |
+| 01 | [CRC and E2E services](01_learning/01_crc_and_e2e_services.md) · [practice](04_practice/01_crc_and_e2e_services.toml) | `01_learning/01_crc_and_e2e_services.md` | reviewed |
+| 02 | [E2E transformer and wrapper](01_learning/02_e2e_transformer_and_wrapper.md) · [practice](04_practice/02_e2e_transformer_and_wrapper.toml) | `01_learning/02_e2e_transformer_and_wrapper.md` | reviewed |
+| 03 | [Secure onboard communication](01_learning/03_secure_onboard_communication.md) · [practice](04_practice/03_secure_onboard_communication.toml) | `01_learning/03_secure_onboard_communication.md` | reviewed |
 
 ## In the Reference Package
 - `NeoE2EServices` (Crc, E2E, E2EXf, wrapper), `NeoSecServices/SecOC`.

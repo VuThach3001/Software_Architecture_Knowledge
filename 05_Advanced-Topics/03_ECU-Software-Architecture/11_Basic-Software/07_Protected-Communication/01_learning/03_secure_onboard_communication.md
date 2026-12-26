@@ -17,7 +17,7 @@ sources:
     - { package: configuration_output, path: "_neoout/SecOC_Prv_CryptIF.c" }
     - { package: configuration_output, path: "_neoout/SecOC_Prv_FreshIF.c" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

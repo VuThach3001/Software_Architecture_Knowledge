@@ -2,7 +2,7 @@ note = "ecu-bsw-protected-communication-n-01-crc-and-e2e-services"
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "An invented image contains a CRC-8 routine that no code calls. All CRC routines come from one generated C file. Why is the routine there?"
@@ -12,7 +12,7 @@ explanation = "The linker takes whole object files from the archive. All routine
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented project switches on only CRC-16, CRC-32 and CRC-64, all with the table method. How many bytes do the three tables take?"
@@ -23,7 +23,7 @@ explanation = "Each table has 256 entries of the CRC width: 256 × 2 + 256 × 4 
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0003"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "You want to know in which flash block a CRC routine ends up. Explain why neither Crc.c nor Crc_MemMap.h gives the final answer, and where you find it."
@@ -32,7 +32,7 @@ rubric = ["Crc_MemMap.h only requests a section", "The relocation list can move 
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0004"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two parameters decide about each CRC routine, and which methods can you choose?"
@@ -40,7 +40,7 @@ back = "An on/off switch and a method. The methods are table (default), runtime 
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the generated Crc.c contain no #if for the calculation method?"
@@ -48,7 +48,7 @@ back = "The template writes only the body of the chosen method. The other bodies
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A values file contains a value under a variation point. What must you check before you believe the value?"
@@ -56,7 +56,7 @@ back = "The condition on the system constant. If it is false, the value does not
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0007"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Which GCC and linker options remove unused functions even when they share an object file?"

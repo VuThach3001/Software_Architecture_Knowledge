@@ -2,7 +2,7 @@ note = "ecu-bsw-protected-communication-n-02-e2e-transformer-and-wrapper"
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The wrapper's object file contains constants and variables, but no function. Why?"
@@ -12,7 +12,7 @@ explanation = "The generated header holds inline functions. The compiler copies 
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented wrapper has 7 received and 3 transmitted messages. Per message it needs 8 + 2 bytes of constants. A check state takes 8 bytes and a protect state 1 byte. How many bytes of RAM does it need?"
@@ -23,7 +23,7 @@ explanation = "Only the states are in RAM: 7 × 8 + 3 × 1 = 59 bytes. The const
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0010"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Describe what the forwarder of the E2E transformer does before any transformer code is written, and why the module has two validate steps."
@@ -32,7 +32,7 @@ rubric = ["Reads the mappings in Xfrm", "Creates one container per suitable mapp
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which generated items does one received message need in the wrapper?"
@@ -40,7 +40,7 @@ back = "A configuration constant, a constant with the data position, a check sta
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "You do not find the wrapper settings of a message in the project configuration folder. Where do you look next in this package?"
@@ -48,7 +48,7 @@ back = "In the values file next to the network data in NeoComVeh/NeoComScl_NetMt
 
 [[item]]
 id = "ecu-bsw-protected-communication-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does this package's wrapper differ from the wrapper described in the E2E library specification?"
