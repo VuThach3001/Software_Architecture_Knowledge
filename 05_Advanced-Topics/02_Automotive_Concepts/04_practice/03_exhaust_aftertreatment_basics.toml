@@ -2,7 +2,7 @@ note = "automotive-concepts-n-03-exhaust-aftertreatment-basics"
 
 [[item]]
 id = "automotive-concepts-q-0017"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why can a normal diesel engine not remove NOx with a three-way catalyst?"
@@ -12,7 +12,7 @@ explanation = "CO and HC react with the free oxygen, so nothing is left to take 
 
 [[item]]
 id = "automotive-concepts-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An SCR catalyst must remove 2 mmol/s of NOx. One urea molecule gives two ammonia, and urea has 60 mg per mmol. How much pure urea is needed?"
@@ -22,7 +22,7 @@ explanation = "2 mmol/s of ammonia need 1 mmol/s of urea, which is 60 mg/s."
 
 [[item]]
 id = "automotive-concepts-q-0019"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An exhaust flow of 40 g/s must be heated by 250 K. The heat capacity is 1.1 J per gram and kelvin. Which heating power is needed?"
@@ -32,7 +32,7 @@ explanation = "40 × 1.1 × 250 = 11,000 W = 11 kW."
 
 [[item]]
 id = "automotive-concepts-q-0020"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Explain why a particulate filter needs regeneration and how the active form works."
@@ -41,7 +41,7 @@ rubric = ["Soot collects and the back pressure rises", "The ECU raises the exhau
 
 [[item]]
 id = "automotive-concepts-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does 'selective' mean in selective catalytic reduction?"
@@ -49,7 +49,7 @@ back = "The ammonia reacts with the NOx although much free oxygen is present."
 
 [[item]]
 id = "automotive-concepts-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is ammonia slip?"
@@ -57,7 +57,7 @@ back = "Ammonia that leaves the tailpipe unused, because more was dosed than the
 
 [[item]]
 id = "automotive-concepts-q-0023"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does the software use a model for exhaust temperatures?"
@@ -65,7 +65,7 @@ back = "It needs temperatures at places without a sensor, for example inside a c
 
 [[item]]
 id = "automotive-concepts-q-0024"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which package of the reference package manages the exhaust temperature?"

@@ -12,7 +12,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSMRdy" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDTR" }
     - { package: NeoDiaBas, path: "NeoDiaBas" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

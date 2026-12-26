@@ -2,7 +2,7 @@ note = "automotive-concepts-n-06-obd-legislation-basics"
 
 [[item]]
 id = "automotive-concepts-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The memory was cleared a minute ago and the lamp is off. Which information shows an inspector that this proves nothing yet?"
@@ -12,7 +12,7 @@ explanation = "After a clear the groups are 'not complete' until their monitors 
 
 [[item]]
 id = "automotive-concepts-q-0041"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A monitor has numerator 9 and denominator 24. What is its in-use ratio?"
@@ -22,7 +22,7 @@ explanation = "9 ÷ 24 = 0.375."
 
 [[item]]
 id = "automotive-concepts-q-0042"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The denominator of a monitor is 50. Take 0.336 as an example of a minimum ratio. Which numerator is needed at least?"
@@ -33,7 +33,7 @@ explanation = "0.336 × 50 = 16.8, so the next whole number is 17."
 
 [[item]]
 id = "automotive-concepts-q-0043"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why does the law ask for an in-use ratio in addition to the monitors?"
@@ -42,7 +42,7 @@ rubric = ["Narrow conditions can keep a monitor from running", "No result means 
 
 [[item]]
 id = "automotive-concepts-q-0044"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Pending or confirmed: what is the difference in the basic California rule?"
@@ -50,7 +50,7 @@ back = "Pending: found once, lamp off. Confirmed: found again before the end of 
 
 [[item]]
 id = "automotive-concepts-q-0045"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What must a driving cycle contain to count for the general denominator in California, in short?"
@@ -58,7 +58,7 @@ back = "At least 600 s since start, 300 s at 25 mph or more and 30 s of continuo
 
 [[item]]
 id = "automotive-concepts-q-0046"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does Euro 7 add to OBD?"
@@ -66,7 +66,7 @@ back = "On-board monitoring (OBM): the vehicle observes its exhaust emissions, n
 
 [[item]]
 id = "automotive-concepts-q-0047"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "A fault is pending. In the next trip the monitor does not run, because the trip is too short. What happens under the basic California rule?"

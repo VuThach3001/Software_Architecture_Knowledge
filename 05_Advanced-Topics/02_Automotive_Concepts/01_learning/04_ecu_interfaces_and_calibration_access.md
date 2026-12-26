@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoComPtc, path: "NeoComPtc/Xcp" }
     - { package: NeoCalSup, path: "NeoCalSup" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -53,12 +53,12 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). No
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Engine control basics](01_learning/01_engine_control_basics.md) · [practice](04_practice/01_engine_control_basics.toml) | `01_learning/01_engine_control_basics.md` | draft |
-| 02 | [Torque structure](01_learning/02_torque_structure.md) · [practice](04_practice/02_torque_structure.toml) | `01_learning/02_torque_structure.md` | draft |
-| 03 | [Exhaust after-treatment basics](01_learning/03_exhaust_aftertreatment_basics.md) · [practice](04_practice/03_exhaust_aftertreatment_basics.toml) | `01_learning/03_exhaust_aftertreatment_basics.md` | draft |
-| 04 | [ECU interfaces and calibration access](01_learning/04_ecu_interfaces_and_calibration_access.md) · [practice](04_practice/04_ecu_interfaces_and_calibration_access.toml) | `01_learning/04_ecu_interfaces_and_calibration_access.md` | draft |
-| 05 | [Functional safety and the monitoring concept](01_learning/05_functional_safety_monitoring_concept.md) · [practice](04_practice/05_functional_safety_monitoring_concept.toml) | `01_learning/05_functional_safety_monitoring_concept.md` | draft |
-| 06 | [OBD legislation basics](01_learning/06_obd_legislation_basics.md) · [practice](04_practice/06_obd_legislation_basics.toml) | `01_learning/06_obd_legislation_basics.md` | draft |
+| 01 | [Engine control basics](01_learning/01_engine_control_basics.md) · [practice](04_practice/01_engine_control_basics.toml) | `01_learning/01_engine_control_basics.md` | reviewed |
+| 02 | [Torque structure](01_learning/02_torque_structure.md) · [practice](04_practice/02_torque_structure.toml) | `01_learning/02_torque_structure.md` | reviewed |
+| 03 | [Exhaust after-treatment basics](01_learning/03_exhaust_aftertreatment_basics.md) · [practice](04_practice/03_exhaust_aftertreatment_basics.toml) | `01_learning/03_exhaust_aftertreatment_basics.md` | reviewed |
+| 04 | [ECU interfaces and calibration access](01_learning/04_ecu_interfaces_and_calibration_access.md) · [practice](04_practice/04_ecu_interfaces_and_calibration_access.toml) | `01_learning/04_ecu_interfaces_and_calibration_access.md` | reviewed |
+| 05 | [Functional safety and the monitoring concept](01_learning/05_functional_safety_monitoring_concept.md) · [practice](04_practice/05_functional_safety_monitoring_concept.toml) | `01_learning/05_functional_safety_monitoring_concept.md` | reviewed |
+| 06 | [OBD legislation basics](01_learning/06_obd_legislation_basics.md) · [practice](04_practice/06_obd_legislation_basics.toml) | `01_learning/06_obd_legislation_basics.md` | reviewed |
 
 ## In the Reference Package
 - Application packages under the combustion-engine and after-treatment clusters; see `03_ECU-Software-Architecture/12_Application-Software` and the Package Atlas.

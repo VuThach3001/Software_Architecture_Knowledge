@@ -15,7 +15,7 @@ sources:
     - { package: NeoTME, path: "NeoTME/NeoActMod_Q2Trq" }
     - { package: NeoTME, path: "NeoTME/NeoActMod_TrqCalc" }
     - { package: NeoEngDem, path: "NeoEngDem" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

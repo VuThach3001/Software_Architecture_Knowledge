@@ -12,7 +12,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoSftyHw" }
     - { package: NeoWdgS, path: "NeoWdgS" }
     - { package: NeoWdgSApl, path: "NeoWdgSApl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "automotive-concepts-n-04-ecu-interfaces-and-calibration-access"
 
 [[item]]
 id = "automotive-concepts-q-0025"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What happens in online calibration?"
@@ -12,7 +12,7 @@ explanation = "Emulation memory answers in place of the flash, so the change wor
 
 [[item]]
 id = "automotive-concepts-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A measurement has 24 variables of 2 bytes, sampled every 10 ms. A CAN frame carries 7 usable bytes. How many frames per second are needed?"
@@ -23,7 +23,7 @@ explanation = "Three variables fit into one frame. 24 ÷ 3 = 8 frames per sample
 
 [[item]]
 id = "automotive-concepts-q-0027"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The torque map says 4.0 Nm per mg. The software asks for 200 Nm of inner torque. The test bench result, with the engine losses added, is 190 Nm of inner torque. What is the correct map value?"
@@ -33,7 +33,7 @@ explanation = "The software injected 200 ÷ 4.0 = 50 mg. 190 ÷ 50 = 3.8 Nm per 
 
 [[item]]
 id = "automotive-concepts-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Name three differences between a development ECU and a series ECU, and explain why both should run the same code."
@@ -42,7 +42,7 @@ rubric = ["Parameters in RAM or in flash", "Extra hardware or none", "Open or re
 
 [[item]]
 id = "automotive-concepts-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the A2L file for?"
@@ -50,7 +50,7 @@ back = "It tells the tool the name, address, data type and conversion of each va
 
 [[item]]
 id = "automotive-concepts-q-0030"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Reference page and working page: what is the difference?"
@@ -58,7 +58,7 @@ back = "The reference page holds the original values in flash. The working page 
 
 [[item]]
 id = "automotive-concepts-q-0031"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does the ECU copy all measured values at one fixed moment, for example at the end of a task?"

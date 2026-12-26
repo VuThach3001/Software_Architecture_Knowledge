@@ -2,7 +2,7 @@ note = "automotive-concepts-n-05-functional-safety-monitoring-concept"
 
 [[item]]
 id = "automotive-concepts-q-0032"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which level of the E-Gas concept compares permissible and actual torque?"
@@ -12,7 +12,7 @@ explanation = "Level 2 asks whether the output of level 1 is still permissible."
 
 [[item]]
 id = "automotive-concepts-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 4 Nm per mg, 50 mg per ms. The energising time is 1.1 ms. Which actual torque does level 2 calculate?"
@@ -22,7 +22,7 @@ explanation = "1.1 × 50 = 55 mg, and 55 × 4 = 220 Nm."
 
 [[item]]
 id = "automotive-concepts-q-0034"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the FTTI is 400 ms, detection with debouncing takes 150 ms and the reaction 90 ms. How much reserve is left?"
@@ -32,7 +32,7 @@ explanation = "400 − 150 − 90 = 160 ms."
 
 [[item]]
 id = "automotive-concepts-q-0035"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why is level 2 alone not enough?"
@@ -41,7 +41,7 @@ rubric = ["Level 2 depends on the same controller", "It cannot report its own ab
 
 [[item]]
 id = "automotive-concepts-q-0036"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which three ratings lead to an ASIL?"
@@ -49,7 +49,7 @@ back = "Severity, exposure and controllability."
 
 [[item]]
 id = "automotive-concepts-q-0037"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Put in order and explain: failure, fault, error."
@@ -57,7 +57,7 @@ back = "Fault: the cause. Error: the wrong state inside. Failure: the lost funct
 
 [[item]]
 id = "automotive-concepts-q-0038"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does the torque comparison need a tolerance, and what happens if it is too large?"
@@ -65,7 +65,7 @@ back = "The two models never agree exactly. With no tolerance a healthy engine w
 
 [[item]]
 id = "automotive-concepts-q-0039"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What does AUTOSAR say about the E-Gas concept?"

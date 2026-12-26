@@ -13,7 +13,7 @@ sources:
     - { package: NeoSCRCat, path: "NeoSCRCat" }
     - { package: NeoDnoxCtl, path: "NeoDnoxCtl" }
     - { package: NeoDosCpt, path: "NeoDosCpt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

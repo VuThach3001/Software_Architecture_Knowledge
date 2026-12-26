@@ -2,7 +2,7 @@ note = "automotive-concepts-n-01-engine-control-basics"
 
 [[item]]
 id = "automotive-concepts-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What mainly sets the torque of a diesel engine at a given speed?"
@@ -12,7 +12,7 @@ explanation = "The diesel gets enough or more than enough air. The fuel mass dec
 
 [[item]]
 id = "automotive-concepts-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A four-stroke engine has 4 cylinders and turns at 3,000 rpm. How many combustions happen per second?"
@@ -23,7 +23,7 @@ explanation = "3,000 ÷ 60 = 50 turns per second. Each cylinder fires every seco
 
 [[item]]
 id = "automotive-concepts-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "One combustion uses 30 mg of fuel. Burning it completely needs 14.5 mg of air per mg. How much air is needed for lambda 1.4?"
@@ -33,7 +33,7 @@ explanation = "30 × 14.5 × 1.4 = 609 mg."
 
 [[item]]
 id = "automotive-concepts-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why does the software request the air earlier than it changes the fuel?"
@@ -42,7 +42,7 @@ rubric = ["Fuel reacts from combustion to combustion", "The turbocharger has to 
 
 [[item]]
 id = "automotive-concepts-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does lambda mean?"
@@ -50,7 +50,7 @@ back = "Real air mass divided by the air mass that is needed to burn all the fue
 
 [[item]]
 id = "automotive-concepts-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why are injection tasks crank-synchronous?"
@@ -58,7 +58,7 @@ back = "The injection must happen at a fixed piston position. So the task follow
 
 [[item]]
 id = "automotive-concepts-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are pilot, main and post injection for?"
@@ -66,7 +66,7 @@ back = "Pilot: prepares the combustion and makes it quieter. Main: produces the 
 
 [[item]]
 id = "automotive-concepts-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which package of the reference package converts between torque and fuel mass?"

@@ -16,7 +16,7 @@ sources:
     - { package: NeoInjVlv, path: "NeoInjVlv" }
     - { package: NeoFlSply, path: "NeoFlSply" }
     - { package: NeoEpm, path: "NeoEpm" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
