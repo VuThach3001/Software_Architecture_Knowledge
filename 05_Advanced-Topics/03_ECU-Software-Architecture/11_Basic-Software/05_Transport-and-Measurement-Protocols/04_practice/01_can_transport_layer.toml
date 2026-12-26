@@ -1,0 +1,66 @@
+note = "ecu-bsw-transport-and-measurement-protocols-n-01-can-transport-layer"
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A request has 300 bytes. How many consecutive frames follow the first frame on classic CAN with normal addressing?"
+answer = 42
+answer_unit = "frames"
+abs_tolerance = 0
+explanation = "The first frame carries 6 bytes. 294 bytes remain, and 294 / 7 = 42."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0029"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the reference package a first frame arrives on CAN. Which step has to wait for a cyclic task?"
+options = ["Copying the first 6 bytes", "Asking Dcm to accept the message", "Sending the flow control frame", "Finding the connection of the frame"]
+answer = 2
+explanation = "The receive interrupt accepts the message and copies the bytes. Flow control is sent by CanTp_MainFunction."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0030"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A 300-byte request needs 42 consecutive frames. The invented receiver uses BS 8 and STmin 10 ms. How long are all STmin pauses together, in milliseconds?"
+answer = 360
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The 42 frames form five blocks of 8 and one of 2. The pauses inside the blocks are 5 × 7 + 1 = 36, and 36 × 10 ms = 360 ms."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0031"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain where the bytes of a segmented request are stored while CanTp receives it, and why the free buffer does not limit the block size for a Dcm request."
+model_answer = "CanTp has no message buffer. It copies the payload of each frame through PduR into the buffer of Dcm. Dcm checks the total length when the first frame arrives. If it accepts, its buffer is large enough for the whole message, so each block can have the configured size."
+rubric = ["CanTp stores no payload", "Bytes go through PduR into the Dcm buffer", "Dcm checks the total length once, at the first frame"]
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0032"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three kinds of destination can a received transport message have behind PduR?"
+back = "Dcm for requests to this ECU, the gateway for another bus, or a complex driver when the ECU itself is the diagnostic client."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0033"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which question decides whether two N-SDUs may share one CanTp channel?"
+back = "Must both transfers be possible at the same time? A channel handles one transfer at a time, so overlapping transfers need their own channels."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0034"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why does a larger block size not shorten the STmin pauses?"
+back = "The wait for a flow control replaces one pause. With fewer blocks there are fewer flow controls, but more pauses between frames."
