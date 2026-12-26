@@ -555,7 +555,7 @@ modules = 7
 name = "NeoAirSnsr"
 cluster = 8
 title = "Air Sensors"
-purpose = "Device encapsulation of air-path sensors (pressure, temperature, mass flow)."
+purpose = "Device encapsulation of the sensors of the air path: air mass flow, charge air pressure, ambient pressure and humidity."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/01_NeoAirSnsr.md"
 files = { arxml = 3, c = 35, h = 31, other = 24, xml = 144 }
 modules = 42
@@ -564,7 +564,7 @@ modules = 42
 name = "NeoDALibEnhd"
 cluster = 8
 title = "Device Abstraction Library Enhanced"
-purpose = "Extended helper library for device abstraction (to verify)."
+purpose = "Generator that writes one copy of a helper function for each configured actuator; the function tells whether a tester controls the actuator."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/02_NeoDALibEnhd.md"
 files = { arxml = 2, neobam = 1, java = 7, other = 4, tpl = 3, xml = 1 }
 modules = 3
@@ -573,7 +573,7 @@ modules = 3
 name = "NeoDASrvLib"
 cluster = 8
 title = "Device Abstraction Service Library"
-purpose = "Service library used by device-abstraction packages (to verify)."
+purpose = "Library of single steps for device components, such as reading an input, range and noise checks, and offset correction."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/03_NeoDASrvLib.md"
 files = { c = 34, h = 36, other = 3, xml = 25 }
 modules = 22
@@ -582,7 +582,7 @@ modules = 22
 name = "NeoDELib"
 cluster = 8
 title = "Device Encapsulation Library"
-purpose = "Common functions of device encapsulation: signal conversion, plausibility, substitute values (to verify)."
+purpose = "Framework that builds standard sensors and actuators from templates, generators and common libraries, with a set of AUTOSAR component building blocks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/04_NeoDELib.md"
 files = { arxml = 230, neobam = 5, c = 86, h = 184, java = 17, other = 340, tpl = 7, xml = 64 }
 modules = 161
@@ -591,7 +591,7 @@ modules = 161
 name = "NeoEGSDia"
 cluster = 8
 title = "Exhaust-Gas Sensor Diagnosis"
-purpose = "Diagnosis of exhaust-gas sensors (to verify)."
+purpose = "Diagnosis of the signals of exhaust-gas sensors, with common building blocks for oxygen and NOx signals."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/05_NeoEGSDia.md"
 files = { c = 16, h = 5, other = 6, xml = 72 }
 modules = 17
@@ -600,7 +600,7 @@ modules = 17
 name = "NeoElDev"
 cluster = 8
 title = "Electrical Devices"
-purpose = "Device encapsulation of electrical devices."
+purpose = "Device encapsulation of the electrical supply: battery voltage with correction factors, and the standby supply."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/06_NeoElDev.md"
 files = { c = 4, h = 5, xml = 17 }
 modules = 7
@@ -609,7 +609,7 @@ modules = 7
 name = "NeoExhDvP"
 cluster = 8
 title = "Exhaust Devices Pressure"
-purpose = "Device encapsulation of exhaust pressure sensors (to verify)."
+purpose = "Device encapsulation of exhaust pressure sensors, such as a differential pressure sensor."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/07_NeoExhDvP.md"
 files = { c = 4, h = 7, xml = 24 }
 modules = 7
@@ -618,7 +618,7 @@ modules = 7
 name = "NeoExhDvT"
 cluster = 8
 title = "Exhaust Devices Temperature"
-purpose = "Device encapsulation of exhaust temperature sensors (to verify)."
+purpose = "Device encapsulation of exhaust temperature sensors, and a field with temperatures for other functions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/08_NeoExhDvT.md"
 files = { c = 8, h = 4, xml = 31 }
 modules = 10
@@ -627,7 +627,7 @@ modules = 10
 name = "NeoFlDev"
 cluster = 8
 title = "Fuel Devices"
-purpose = "Device encapsulation of fuel-system sensors and actuators."
+purpose = "Device encapsulation of the fuel level sensor and of the sensor for water in the fuel filter."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/09_NeoFlDev.md"
 files = { c = 5, h = 7, xml = 30 }
 modules = 8
@@ -636,7 +636,7 @@ modules = 8
 name = "NeoHEGN"
 cluster = 8
 title = "Heated Exhaust-Gas NOx Sensor"
-purpose = "Device encapsulation of NOx or lambda sensors (to verify)."
+purpose = "Device encapsulation of the heated NOx sensor with its lambda signal."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/10_NeoHEGN.md"
 files = { arxml = 2, c = 17, h = 4, other = 12, xml = 76 }
 modules = 18
@@ -644,8 +644,8 @@ modules = 18
 [[package]]
 name = "NeoOil"
 cluster = 8
-title = "NeoOil"
-purpose = "Oil level, pressure and quality functions."
+title = "Lubrication Devices"
+purpose = "Device encapsulation of the oil pressure and oil level sensors, and the control of the oil pressure."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/11_NeoOil.md"
 files = { arxml = 1, c = 17, h = 6, other = 3, xml = 55 }
 modules = 20
@@ -654,7 +654,7 @@ modules = 20
 name = "NeoPtDev"
 cluster = 8
 title = "Powertrain Devices"
-purpose = "Device encapsulation of powertrain sensors and actuators."
+purpose = "Device encapsulation of the starting system (starter, start signal)."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/12_NeoPtDev.md"
 files = { arxml = 1, c = 4, h = 2, other = 3, xml = 21 }
 modules = 7
@@ -663,7 +663,7 @@ modules = 7
 name = "NeoSCRDev"
 cluster = 8
 title = "SCR Devices"
-purpose = "Device encapsulation of the urea dosing system."
+purpose = "Device encapsulation of the sensors and heaters of the urea system."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/13_NeoSCRDev.md"
 files = { c = 13, h = 4, other = 1, xml = 69 }
 modules = 14
@@ -672,7 +672,7 @@ modules = 14
 name = "NeoTDev"
 cluster = 8
 title = "Temperature Devices"
-purpose = "Device encapsulation of temperature sensors."
+purpose = "Device encapsulation of temperature sensors and temperature models for coolant, oil and air."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/14_NeoTDev.md"
 files = { c = 42, h = 66, other = 3, xml = 208 }
 modules = 49
@@ -681,7 +681,7 @@ modules = 49
 name = "NeoThDev"
 cluster = 8
 title = "Thermal Devices"
-purpose = "Device encapsulation of thermal-system actuators."
+purpose = "Device encapsulation of the thermal system: fan, coolant valve and cabin heater."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/15_NeoThDev.md"
 files = { arxml = 1, c = 5, other = 4, xml = 22 }
 modules = 6
@@ -690,7 +690,7 @@ modules = 6
 name = "NeoVehDev"
 cluster = 8
 title = "Vehicle Devices"
-purpose = "Device encapsulation of vehicle sensors and switches."
+purpose = "Device encapsulation of the vehicle movement (speed, longitudinal and transverse acceleration), with shared data for the pedal signals."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/16_NeoVehDev.md"
 files = { c = 6, h = 2, other = 1, xml = 32 }
 modules = 10

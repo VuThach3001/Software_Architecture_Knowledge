@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-01-neoairsnsr"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The temperature of the charge air looks wrong. Which package do you open?"
+options = ["`NeoAirSnsr`", "`NeoTDev`", "`NeoAirMod`", "`NeoBstCtl`"]
+answer = 1
+explanation = "`NeoAirSnsr` holds air mass, pressure and humidity. The temperatures of the air are devices of `NeoTDev`."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The raw value of the charge air pressure is already wrong before `NeoCACDsP_DD`. Where do you look next?"
+options = ["In `NeoCACDsP_VD`, which filters the value", "In `NeoAirMod`, which models the pressure", "In `NeoConf/NeoDELib`, where the standard sensor is set up", "In `NeoEnvP_VD`, which delivers the reference"]
+answer = 2
+explanation = "The driver part reads the result of a generated standard sensor. That sensor is configured in `NeoConf/NeoDELib`."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0003"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why the air mass flow has processes in a time-based task and in the engine-synchronous tasks."
+model_answer = "The air flow pulses with the strokes of the engine. An average over a full segment of the crankshaft removes the pulses, so this part must run in an engine-synchronous task. Conversion status, checks and slow values do not depend on the angle, and a time-based task is enough for them."
+rubric = ["The flow pulses with the strokes", "The average needs a full segment, so it is engine-synchronous", "The other parts do not depend on the crank angle"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0004"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which four signals does `NeoAirSnsr` provide?"
+back = "Air mass flow, charge air pressure, ambient pressure and humidity. Temperatures are in `NeoTDev`."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is special about the library folders of `NeoAirSnsr`?"
+back = "They have no process of their own. The devices of the package call their functions, for example for an average or a range check."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does an engine controller measure ambient pressure and humidity?"
+back = "Both change with height and weather, and they change how much oxygen a given volume of air contains."
