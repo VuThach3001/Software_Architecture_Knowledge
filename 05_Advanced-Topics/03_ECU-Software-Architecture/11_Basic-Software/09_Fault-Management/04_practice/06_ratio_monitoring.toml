@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-06-ratio-monitoring"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0067"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a monitor starts with 8 / 20. Then come five normal drives, and it has a result in two of them. What is the new ratio?"
+answer = 0.4
+answer_unit = "ratio"
+abs_tolerance = 0.001
+explanation = "(8 + 2) / (20 + 5) = 10 / 25 = 0.4."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0068"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A monitor finishes 20 times in one driving cycle. By how much may its numerator grow under the public rules?"
+options = ["By 20", "By 1", "By 8", "By 2"]
+answer = 1
+explanation = "The numerator counts driving cycles, not results. So it grows by at most 1 per cycle."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0069"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "A group has the ratios 7/20, 18/40 and 9/10. Which counters stand for the group?"
+options = ["18 and 40", "7 and 20", "9 and 10", "34 and 70"]
+answer = 1
+explanation = "7/20 = 0.35 is the lowest ratio, 18/40 is 0.45 and 9/10 is 0.9."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0070"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Why does an asymmetric monitor have to report its numerator by a function call?"
+model_answer = "It needs more effort to find a fault than to see that all is well. A result good therefore does not prove that a fault could have been found. Only the monitor itself knows this, so it must report it. For a symmetric monitor, the tested event is enough."
+rubric = ["Finding a fault takes more effort than seeing a good state", "The result good is no proof", "Only the monitor knows if a fault could have been found"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0071"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does a ratio id refer to a FID in AUTOSAR?"
+back = "The FID shows which other faults can stop the monitor. So the ratio part can reuse the knowledge of the FiM."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0040"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What do numerator and denominator of an IUMPR ratio count?"
+back = "Numerator: cycles in which the monitor could have found a fault. Denominator: cycles that fulfil a standard driving profile."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0072"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which ratio stands for a monitoring group?"
+back = "The lowest one. The tester gets its numerator and denominator and calculates the ratio itself."

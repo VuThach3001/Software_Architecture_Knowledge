@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-07-autosar-adapter-for-dem-and-fim"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0082"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Event, up/down: limit to defect 7, ratio 3. The check has passed before, and its module sends only pre-failed reports. After how many reports is the verdict failed?"
+answer = 7
+answer_unit = "reports"
+abs_tolerance = 0
+explanation = "The count must reach 7 × 3 = 21, and each report adds 3. 21 / 3 = 7. A report failed would give the verdict at once."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0073"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A monitor filters its samples itself. Which report does the standard not allow for its event?"
+options = ["Failed", "Passed", "Pre-failed", "Both failed and passed"]
+answer = 2
+explanation = "With monitor-internal debouncing, the monitor reports only finished verdicts. Pre-failed and pre-passed are samples."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0074"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Where does the deferred work run when Dem calls go through the adapter?"
+options = ["In the report call", "In the main function of Dcm", "In the shutdown sequence only", "In native cyclic processes"]
+answer = 3
+explanation = "The native fault manager has its own processes in the task list. They capture freeze frames and work off the orders."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0045"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A module reports pre-failed for an event whose native method counts time. Why should it report in every period of its task?"
+model_answer = "The standard call has no parameter for the time. The adapter passes the period of the running task with each call. So the counted time fits the real time only if there is one report per period."
+rubric = ["The standard call has no time parameter", "The adapter passes one task period per call", "Counted and real time agree only with one report per period"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0046"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the difference between failed and pre-failed for a natively debounced event?"
+back = "Failed gives the verdict at once and skips the count. Pre-failed is one sample for the debouncing."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0047"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where is the Dem interface that the Dcm uses for reading?"
+back = "In NeoDSMApl, in the folder NeoDemDcmIf. The reporting side is in NeoDSMBas."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0075"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How many native checks does one AUTOSAR event create?"
+back = "One. The generated event id tells the adapter the number of this check and its debounce method."

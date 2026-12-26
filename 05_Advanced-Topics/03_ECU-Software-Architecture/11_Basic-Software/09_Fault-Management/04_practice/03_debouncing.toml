@@ -1,0 +1,67 @@
+note = "ecu-bsw-fault-management-n-03-debouncing"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0014"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Event, up/down: limit to defect 6, ratio 3. The check has passed before. How many bad samples in a row lead to the verdict failed?"
+answer = 6
+answer_unit = "samples"
+abs_tolerance = 0
+explanation = "The count must reach 6 × 3 = 18 and each bad sample adds 3. 18 / 3 = 6."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0015"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the ratio change in the up/down methods?"
+options = ["The time between two samples", "The weight of bad samples", "The number of memory entries", "The size of the counter word"]
+answer = 1
+explanation = "A bad sample moves the count by the ratio, a good sample by 1. So with ratio 2 two good samples cancel one bad sample."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0016"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Failed check, limit to OK 5, ratio 2. The samples are good, good, good, bad, good. What is the count after the last sample?"
+answer = 2
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "1, 2, 3, then 3 − 2 = 1, then 2."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0017"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The last verdict of a check is not failed. How many good samples does its first verdict passed need after a start?"
+options = ["One sample is enough", "As many as the limit to OK", "The sum of both limits", "As many as the limit to defect"]
+answer = 3
+explanation = "If a fault were present, this number of samples would have found it."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0018"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does a contrary sample do in the in-a-row methods?"
+back = "The count starts again from the beginning."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0080"
+status = "draft"
+part = 2
+type = "card"
+prompt = "When do you choose the small debounce word, and what does it cost?"
+back = "For checks with short limits, to save memory per check. The cost is a narrower range and a coarser resolution of time."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How is the debounce level calculated on the way to the verdict failed?"
+back = "Count × 100 / limit, rounded down. So 100 % means that the verdict is reached."

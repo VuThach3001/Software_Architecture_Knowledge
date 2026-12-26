@@ -1,0 +1,64 @@
+note = "ecu-bsw-fault-management-n-02-fault-checks"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0078"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "The fault level of a check is 100 %, debouncing is active, and the last verdict is not failed. What has happened?"
+options = ["The verdict failed has just been reached", "Bad samples have started, the verdict is still open", "The fault has healed and waits for a clear", "The check has just passed for the first time"]
+answer = 1
+explanation = "The level follows the bad sample at once. The verdict changes only when the debouncing is finished."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What happens to the state of a normal check at the next start?"
+options = ["The whole state is cleared", "The last verdict is cleared", "Only the fact tested is cleared", "Nothing in the state changes"]
+answer = 2
+explanation = "The last verdict stays, so a fault of yesterday still counts. Only for single checks does an option also clear the verdict."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the report function do if another report changed the state in the meantime?"
+options = ["It calculates again from the new state", "It writes its own result anyway", "It waits in the lock for the other core", "It sends the report to a slower task"]
+answer = 0
+explanation = "The comparison under the lock fails, so the function starts again with the new state."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0010"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the difference between fault level and debounce level?"
+back = "The fault level says how bad the fault is now. The debounce level says how far the debouncing has come."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0011"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the fact 'debouncing active' say about a check?"
+back = "Samples are being counted, but there is no new verdict yet. The last verdict stays valid."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0012"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why does 'failed since clear' stay after a check has passed again?"
+back = "It speaks about the whole time since the last clear, not about now. Only a clear request removes it."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0079"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A check has fault level 0 %, debouncing is active, and the last verdict is failed. Explain the situation and what can happen next."
+model_answer = "The monitor sees no fault now, so the level is 0 %. The last verdict was failed, and good samples are being counted. If enough good samples follow, the verdict becomes passed. If the fault comes back first, the count goes back and the verdict stays failed. In both cases 'failed since clear' stays until a clear request."
+rubric = ["The current sample is good", "The check is healing, the last verdict still counts", "Enough good samples give passed", "Bad samples stop the healing and the verdict stays failed"]

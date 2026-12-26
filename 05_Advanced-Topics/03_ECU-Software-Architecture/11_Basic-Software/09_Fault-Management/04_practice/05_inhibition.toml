@@ -1,0 +1,65 @@
+note = "ecu-bsw-fault-management-n-05-inhibition"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0028"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "A fault heals, but a function with a trip limit stays stopped. Why?"
+options = ["Its count of reasons is still above 0", "The scheduler has lost the request", "The memory entry is still pending", "It has no trip permission until the next trip"]
+answer = 3
+explanation = "Healing removes the reason, so the count is 0 again. The trip permission comes back only with the next trip."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0029"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "An invented system has 300 sources with 8 links each. How many links must a complete second calculation look at?"
+answer = 2400
+answer_unit = "links"
+abs_tolerance = 0
+explanation = "300 × 8 = 2,400. An update after one change touches only the 8 links of its source."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0030"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A link uses a limit without debouncing. When does the function stop?"
+options = ["At the verdict failed", "At the first bad sample", "At the next driving cycle", "At the lamp request"]
+answer = 1
+explanation = "The limit reacts to the running debouncing, so the first bad sample is enough."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0031"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Why does a function that depends on a signal quality not run directly after the start?"
+model_answer = "Every quality starts with the worst grade. The limits are reached, so the links are active. The function gets its permission after the producer has reported a good quality."
+rubric = ["The start value is the worst grade", "The link is active because the limit is reached", "The first good report releases the function"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0032"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why are links stored per source and not per function?"
+back = "A change then touches only the links of this source. The search for the reason of one stopped function is the expensive direction."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0033"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why is it useful to derive all permissions a second time in the background?"
+back = "The normal update works only with differences, so a mistake would stay. The second calculation starts from all sources."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0081"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the difference between the count of reasons and the trip permission of a function?"
+back = "The count goes back to 0 when the faults heal. The trip permission comes back only with the next trip. The function needs both."

@@ -1,0 +1,55 @@
+note = "ecu-bsw-fault-management-n-01-fault-management-architecture"
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which work is deferred to a cyclic task and not done in the report call?"
+options = ["Setting the new check state", "Capturing the freeze frame", "Placing the order in the memory", "Updating the function permissions"]
+answer = 1
+explanation = "A cyclic process captures the freeze frame. State, order and permissions change in the report call."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0063"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Invented project: the order process handles 5 of the 10 memory entries per call and runs every 100 ms. How long does one complete round take?"
+answer = 200
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "10 / 5 = 2 calls, and 2 × 100 ms = 200 ms."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0003"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain why the package updates permissions in the report call but moves the memory entry later."
+model_answer = "A function must stop quickly when its input is broken, so the permission changes at once. The memory entry matters only for the workshop, so it can wait. The report call stays short, because monitors can run in fast tasks on any core."
+rubric = ["A function has to stop quickly", "The memory entry is only needed later by a tester", "The report call must stay short"]
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0004"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is an order in the event memory?"
+back = "A set of flags in an entry, for example failed or passed. The reporter sets them and a later task works them off."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the environment RAM?"
+back = "A RAM area with check states, memory entries and ratios. It is saved as one block, normally at shutdown, and restored at the next start."
+
+[[item]]
+id = "ecu-bsw-fault-management-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does optimistic concurrency mean in the report function?"
+back = "Calculate without a lock. Then take a short lock, compare the old state, and write or start again."
