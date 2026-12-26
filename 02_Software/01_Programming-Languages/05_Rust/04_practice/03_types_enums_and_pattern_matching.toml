@@ -3,7 +3,7 @@ note = "rust-n-03-types-enums-and-pattern-matching"
 [[item]]
 id = "rust-q-0301"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is `300u32 as u8`?"
 answer = 44
@@ -15,7 +15,7 @@ source = { ref = "The Rust Reference", section = "Type cast expressions" }
 [[item]]
 id = "rust-q-0302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`let x: u8 = 250;` Which call returns `None`?"
 options = ["x.wrapping_add(10)", "x.saturating_add(10)", "x.checked_add(10)", "x.overflowing_add(10)"]
@@ -26,7 +26,7 @@ source = { ref = "The Rust Reference", section = "Overflow" }
 [[item]]
 id = "rust-q-0303"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A new variant is added to an enum. Which `match` does not help you to find the places that need a change?"
 options = ["One with an arm for each variant", "One with an arm `_ =>`", "One with guards and all variants", "One that returns a value"]
@@ -37,7 +37,7 @@ source = { ref = "The Rust Programming Language", section = "The match Control F
 [[item]]
 id = "rust-q-0304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A byte from the CAN bus shall become `enum Gear { Park, Reverse, Drive }`. Why is a conversion with `unsafe` (transmute) dangerous, and what do you write?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["An invalid enum value is undefined behaviour", "TryFrom with a match"
 [[item]]
 id = "rust-q-0305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a newtype?"
 back = "A struct with one field, such as struct Rpm(u16). Same size, but a type of its own: it cannot be mixed up with another u16, and it can have its own methods."
@@ -58,7 +58,7 @@ back = "A struct with one field, such as struct Rpm(u16). Same size, but a type 
 [[item]]
 id = "rust-q-0306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Size of `Option<&T>`, and why"
 back = "That of a pointer. A reference is never 0, so the compiler uses 0 for None. NonZeroU32 works the same way."
@@ -66,7 +66,7 @@ back = "That of a pointer. A reference is never 0, so the compiler uses 0 for No
 [[item]]
 id = "rust-q-0307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`if let` against `let … else`"
 back = "if let: do something only if the pattern fits. let … else: go on with the value, and leave the function or loop if it does not fit."

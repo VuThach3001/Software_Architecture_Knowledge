@@ -11,7 +11,7 @@ sources:
     - { title: "The Embedded Rust Book", section: "Collections; Tips for embedded C developers: Iterators vs Array Access", url: "https://docs.rust-embedded.org/book/collections/" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

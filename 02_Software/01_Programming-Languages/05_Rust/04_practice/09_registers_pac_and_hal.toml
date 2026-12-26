@@ -3,7 +3,7 @@ note = "rust-n-09-registers-pac-and-hal"
 [[item]]
 id = "rust-q-0901"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `write(|w| w.cen().set_bit())` do with the other fields of the register?"
 options = ["It leaves them unchanged", "It sets them all to 0", "It sets them to their reset value", "It reads them first"]
@@ -14,7 +14,7 @@ source = { ref = "Crate svd2rust", section = "read / modify / write API" }
 [[item]]
 id = "rust-q-0902"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `Peripherals::take()` return at the second call?"
 options = ["None", "The same set again", "A copy", "A panic"]
@@ -25,7 +25,7 @@ source = { ref = "Crate svd2rust", section = "Peripheral API" }
 [[item]]
 id = "rust-q-0903"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Each pin has two mode bits, 01 means output. Which value (decimal) has the mode register if only pin 5 is an output?"
 answer = 1024
@@ -37,7 +37,7 @@ source = { ref = "The Embedded Rust Book", section = "Memory Mapped Registers" }
 [[item]]
 id = "rust-q-0904"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The main loop calls `modify` on an output register, and an interrupt handler changes another bit of the same register. What can go wrong, and what are two solutions?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Read-change-write is not indivisible", "The change of the handler is 
 [[item]]
 id = "rust-q-0905"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "PAC and HAL"
 back = "PAC: a type for every register, generated from the SVD file, protects little. HAL: written by hand on top of it, with safe states, implements the embedded-hal traits."
@@ -58,7 +58,7 @@ back = "PAC: a type for every register, generated from the SVD file, protects li
 [[item]]
 id = "rust-q-0906"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is typestate?"
 back = "The state is a type parameter: Pin<Input>, Pin<Output>. A change uses up the old value and returns a new type. Wrong calls do not compile, and it costs nothing at run time."
@@ -66,7 +66,7 @@ back = "The state is a type parameter: Pin<Input>, Pin<Output>. A change uses up
 [[item]]
 id = "rust-q-0907"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Volatile in C and in Rust"
 back = "C: a property of the variable. Rust: a property of the single access, read_volatile and write_volatile. Neither gives synchronisation."

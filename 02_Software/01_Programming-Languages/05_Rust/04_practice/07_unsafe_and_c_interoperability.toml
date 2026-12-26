@@ -3,7 +3,7 @@ note = "rust-n-07-unsafe-and-c-interoperability"
 [[item]]
 id = "rust-q-0701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is still checked inside an `unsafe` block?"
 options = ["Nothing", "Borrows and types", "Lifetimes of raw pointers", "Data races"]
@@ -14,7 +14,7 @@ source = { ref = "The Rust Programming Language", section = "Unsafe Rust" }
 [[item]]
 id = "rust-q-0702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A panic arrives at the border of an `extern \"C\"` function that C has called. What happens?"
 options = ["C gets the value 0", "The panic goes through the C code", "The program is aborted", "Only the thread ends"]
@@ -25,7 +25,7 @@ source = { ref = "The Rust Reference", section = "Unwinding across FFI boundarie
 [[item]]
 id = "rust-q-0703"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`#[repr(C)] struct S { a: u8, b: u32, c: u8 }` on a 32-bit target. How many bytes?"
 answer = 12
@@ -37,7 +37,7 @@ source = { ref = "The Rust Reference", section = "The C representation" }
 [[item]]
 id = "rust-q-0704"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Write in words a safe wrapper for `uint8_t sum8(const uint8_t *data, size_t length)`. Which conditions does the C function have, and how does the wrapper fulfil them?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Pointer and length must match", "A slice guarantees both", "unsafe bl
 [[item]]
 id = "rust-q-0705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The five powers of `unsafe`"
 back = "Read or write through a raw pointer; call an unsafe function; access a static mut; implement an unsafe trait; read a field of a union."
@@ -58,7 +58,7 @@ back = "Read or write through a raw pointer; call an unsafe function; access a s
 [[item]]
 id = "rust-q-0706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`unsafe fn` against `unsafe { }`"
 back = "unsafe fn: the caller must fulfil the conditions under # Safety. unsafe { }: the author of the block promises to have fulfilled them."
@@ -66,7 +66,7 @@ back = "unsafe fn: the caller must fulfil the conditions under # Safety. unsafe 
 [[item]]
 id = "rust-q-0707"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you receive an `enum` from C?"
 back = "As an integer such as c_int, then TryFrom with a match. A Rust enum with an unlisted value is undefined behaviour."

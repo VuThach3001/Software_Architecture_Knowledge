@@ -3,7 +3,7 @@ note = "rust-n-08-no-std-and-bare-metal-startup"
 [[item]]
 id = "rust-q-0801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which type is missing in a program with only `core`?"
 options = ["Option", "AtomicU32", "A slice", "Vec"]
@@ -14,7 +14,7 @@ source = { ref = "The Embedded Rust Book", section = "A no_std Rust Environment"
 [[item]]
 id = "rust-q-0802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does the start-up code fill `.bss` in assembly?"
 options = ["Assembly is faster", "Rust may not touch its statics before they are valid", "Rust cannot write to fixed addresses", "The linker demands it"]
@@ -25,7 +25,7 @@ source = { ref = "The Embedonomicon", section = "Why don't we initialize .data a
 [[item]]
 id = "rust-q-0803"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which target fits a Cortex-R52?"
 options = ["armv8r-none-eabihf", "thumbv7em-none-eabihf", "thumbv6m-none-eabi", "armv7-unknown-linux-gnueabihf"]
@@ -36,7 +36,7 @@ source = { ref = "The rustc book", section = "Platform Support" }
 [[item]]
 id = "rust-q-0804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A `static COUNTER: AtomicU32 = AtomicU32::new(42)` has a random value after power-on, but the right one after loading with the debugger. What is missing, and why does the debugger hide it?"
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Copy of .data from flash to RAM", "Load address and run address diffe
 [[item]]
 id = "rust-q-0805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What do `cortex-m-rt` and `riscv-rt` provide?"
 back = "Start-up code, initialisation of .data and .bss, linker script, vector table and an entry attribute. You provide memory.x with the addresses."
@@ -57,7 +57,7 @@ back = "Start-up code, initialisation of .data and .bss, linker script, vector t
 [[item]]
 id = "rust-q-0806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What must every `no_std` program define exactly once?"
 back = "A function with #[panic_handler] and the signature fn(&PanicInfo) -> !. It may come from a crate."
@@ -65,7 +65,7 @@ back = "A function with #[panic_handler] and the signature fn(&PanicInfo) -> !. 
 [[item]]
 id = "rust-q-0807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Does debug information cost flash?"
 back = "No. It stays in the ELF file on the PC. debug = true is fine in a release build."

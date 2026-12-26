@@ -11,7 +11,7 @@ sources:
     - { title: "The Rust Edition Guide", section: "let chains in if and while", url: "https://doc.rust-lang.org/edition-guide/rust-2024/let-chains.html" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Platform_Types.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

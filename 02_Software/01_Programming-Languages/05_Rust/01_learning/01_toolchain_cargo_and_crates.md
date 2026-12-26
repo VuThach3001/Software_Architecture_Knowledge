@@ -12,7 +12,7 @@ sources:
     - { title: "The rustc book", section: "Platform Support", url: "https://doc.rust-lang.org/rustc/platform-support.html" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

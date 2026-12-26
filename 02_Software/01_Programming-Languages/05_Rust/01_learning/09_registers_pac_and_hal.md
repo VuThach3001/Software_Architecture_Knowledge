@@ -11,7 +11,7 @@ sources:
     - { title: "Crate embedded-hal 1.0", section: "Design goals; Companion crates; Platform agnostic drivers", url: "https://docs.rs/embedded-hal/" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/prj_linker_cmd.lcf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

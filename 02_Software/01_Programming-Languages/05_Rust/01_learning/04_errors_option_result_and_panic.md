@@ -12,7 +12,7 @@ sources:
     - { title: "The Embedded Rust Book", section: "Panicking", url: "https://docs.rust-embedded.org/book/start/panicking.html" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

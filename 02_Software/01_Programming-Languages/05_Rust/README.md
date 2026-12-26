@@ -36,17 +36,17 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Th
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Toolchain, Cargo and crates](01_learning/01_toolchain_cargo_and_crates.md) · [practice](04_practice/01_toolchain_cargo_and_crates.toml) | `01_learning/01_toolchain_cargo_and_crates.md` | draft |
-| 02 | [Ownership, borrowing and lifetimes](01_learning/02_ownership_borrowing_and_lifetimes.md) · [practice](04_practice/02_ownership_borrowing_and_lifetimes.toml) | `01_learning/02_ownership_borrowing_and_lifetimes.md` | draft |
-| 03 | [Types, enums and pattern matching](01_learning/03_types_enums_and_pattern_matching.md) · [practice](04_practice/03_types_enums_and_pattern_matching.toml) | `01_learning/03_types_enums_and_pattern_matching.md` | draft |
-| 04 | [Errors: Option, Result and panic](01_learning/04_errors_option_result_and_panic.md) · [practice](04_practice/04_errors_option_result_and_panic.toml) | `01_learning/04_errors_option_result_and_panic.md` | draft |
-| 05 | [Traits and generics](01_learning/05_traits_and_generics.md) · [practice](04_practice/05_traits_and_generics.toml) | `01_learning/05_traits_and_generics.md` | draft |
-| 06 | [Collections, iterators and closures](01_learning/06_collections_iterators_and_closures.md) · [practice](04_practice/06_collections_iterators_and_closures.toml) | `01_learning/06_collections_iterators_and_closures.md` | draft |
-| 07 | [Unsafe Rust and C interoperability](01_learning/07_unsafe_and_c_interoperability.md) · [practice](04_practice/07_unsafe_and_c_interoperability.toml) | `01_learning/07_unsafe_and_c_interoperability.md` | draft |
-| 08 | [no_std and bare-metal start-up](01_learning/08_no_std_and_bare_metal_startup.md) · [practice](04_practice/08_no_std_and_bare_metal_startup.toml) | `01_learning/08_no_std_and_bare_metal_startup.md` | draft |
-| 09 | [Registers, PAC and HAL](01_learning/09_registers_pac_and_hal.md) · [practice](04_practice/09_registers_pac_and_hal.toml) | `01_learning/09_registers_pac_and_hal.md` | draft |
-| 10 | [Interrupts and shared state](01_learning/10_interrupts_and_shared_state.md) · [practice](04_practice/10_interrupts_and_shared_state.toml) | `01_learning/10_interrupts_and_shared_state.md` | draft |
-| 11 | [Embedded async](01_learning/11_embedded_async.md) · [practice](04_practice/11_embedded_async.toml) | `01_learning/11_embedded_async.md` | draft |
+| 01 | [Toolchain, Cargo and crates](01_learning/01_toolchain_cargo_and_crates.md) · [practice](04_practice/01_toolchain_cargo_and_crates.toml) | `01_learning/01_toolchain_cargo_and_crates.md` | reviewed |
+| 02 | [Ownership, borrowing and lifetimes](01_learning/02_ownership_borrowing_and_lifetimes.md) · [practice](04_practice/02_ownership_borrowing_and_lifetimes.toml) | `01_learning/02_ownership_borrowing_and_lifetimes.md` | reviewed |
+| 03 | [Types, enums and pattern matching](01_learning/03_types_enums_and_pattern_matching.md) · [practice](04_practice/03_types_enums_and_pattern_matching.toml) | `01_learning/03_types_enums_and_pattern_matching.md` | reviewed |
+| 04 | [Errors: Option, Result and panic](01_learning/04_errors_option_result_and_panic.md) · [practice](04_practice/04_errors_option_result_and_panic.toml) | `01_learning/04_errors_option_result_and_panic.md` | reviewed |
+| 05 | [Traits and generics](01_learning/05_traits_and_generics.md) · [practice](04_practice/05_traits_and_generics.toml) | `01_learning/05_traits_and_generics.md` | reviewed |
+| 06 | [Collections, iterators and closures](01_learning/06_collections_iterators_and_closures.md) · [practice](04_practice/06_collections_iterators_and_closures.toml) | `01_learning/06_collections_iterators_and_closures.md` | reviewed |
+| 07 | [Unsafe Rust and C interoperability](01_learning/07_unsafe_and_c_interoperability.md) · [practice](04_practice/07_unsafe_and_c_interoperability.toml) | `01_learning/07_unsafe_and_c_interoperability.md` | reviewed |
+| 08 | [no_std and bare-metal start-up](01_learning/08_no_std_and_bare_metal_startup.md) · [practice](04_practice/08_no_std_and_bare_metal_startup.toml) | `01_learning/08_no_std_and_bare_metal_startup.md` | reviewed |
+| 09 | [Registers, PAC and HAL](01_learning/09_registers_pac_and_hal.md) · [practice](04_practice/09_registers_pac_and_hal.toml) | `01_learning/09_registers_pac_and_hal.md` | reviewed |
+| 10 | [Interrupts and shared state](01_learning/10_interrupts_and_shared_state.md) · [practice](04_practice/10_interrupts_and_shared_state.toml) | `01_learning/10_interrupts_and_shared_state.md` | reviewed |
+| 11 | [Embedded async](01_learning/11_embedded_async.md) · [practice](04_practice/11_embedded_async.toml) | `01_learning/11_embedded_async.md` | reviewed |
 
 ## Map
 ```mermaid

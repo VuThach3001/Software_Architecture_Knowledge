@@ -13,7 +13,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [NvM_MainFunction] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

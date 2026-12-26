@@ -3,7 +3,7 @@ note = "rust-n-06-collections-iterators-and-closures"
 [[item]]
 id = "rust-q-0601"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`v.iter().map(|x| println!(\"{x}\"));` What does this statement print?"
 options = ["Nothing", "The first element", "All elements", "It does not compile"]
@@ -14,7 +14,7 @@ source = { ref = "Rust standard library", section = "Module core::iter: Laziness
 [[item]]
 id = "rust-q-0602"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A test compares the printed content of a `HashMap` and fails now and then. What is the cause?"
 options = ["The map loses entries", "Printing is not atomic", "The hash of a number changes", "The order is random"]
@@ -25,7 +25,7 @@ source = { ref = "Rust standard library", section = "Module std::collections" }
 [[item]]
 id = "rust-q-0603"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`[18, 25, 21].windows(2).count()` gives how many pairs?"
 answer = 2
@@ -37,7 +37,7 @@ source = { ref = "Rust standard library", section = "Primitive type slice: windo
 [[item]]
 id = "rust-q-0604"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain `Fn`, `FnMut` and `FnOnce` with one example of a closure each. Which one should a function ask for that calls its argument in a loop?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Fn reads", "FnMut changes", "FnOnce gives away", "In a loop: FnMut"]
 [[item]]
 id = "rust-q-0605"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`iter()`, `iter_mut()`, `into_iter()`"
 back = "&T, collection unchanged. &mut T, elements can be changed. T, the collection is used up."
@@ -58,7 +58,7 @@ back = "&T, collection unchanged. &mut T, elements can be changed. T, the collec
 [[item]]
 id = "rust-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you turn a list of `Result`s into one `Result`?"
 back = "collect::<Result<Vec<_>, _>>(). It stops at the first error and returns it."
@@ -66,7 +66,7 @@ back = "collect::<Result<Vec<_>, _>>(). It stops at the first error and returns 
 [[item]]
 id = "rust-q-0607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which collections work without a heap?"
 back = "Arrays, slices and their iterators from core. Growing types with a fixed capacity come from the crate heapless; their push can fail."

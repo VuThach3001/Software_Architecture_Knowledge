@@ -3,7 +3,7 @@ note = "rust-n-10-interrupts-and-shared-state"
 [[item]]
 id = "rust-q-1001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `static S: RefCell<u32> = RefCell::new(0);` not compile?"
 options = ["RefCell needs a heap", "RefCell is not Sync", "new is not a const function", "A static must be mut"]
@@ -14,7 +14,7 @@ source = { ref = "The Rust Programming Language", section = "Extensible Concurre
 [[item]]
 id = "rust-q-1002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A handler writes data and then sets a flag; the main loop checks the flag and reads the data. Which orders fit?"
 options = ["Relaxed and Relaxed", "Acquire to write, Release to read", "Relaxed to write, SeqCst to read", "Release to write, Acquire to read"]
@@ -25,7 +25,7 @@ source = { ref = "Rust standard library", section = "Module core::sync::atomic" 
 [[item]]
 id = "rust-q-1003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A program protects data by switching interrupts off. It moves to a chip with two cores. What is true?"
 options = ["The protection is no longer enough", "Nothing changes", "The compiler reports an error", "The second core is stopped too"]
@@ -36,7 +36,7 @@ source = { ref = "The Embedded Rust Book", section = "Concurrency: Multiple Core
 [[item]]
 id = "rust-q-1004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why `with_interrupts_off` must restore the old state instead of switching interrupts on at the end. Use the example of a call from a handler."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["In a handler interrupts are already off", "Switching on would open th
 [[item]]
 id = "rust-q-1005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`Send` and `Sync`"
 back = "Send: may be handed over to another thread. Sync: may be used by several through &T. The compiler derives both from the fields."
@@ -57,7 +57,7 @@ back = "Send: may be handed over to another thread. Sync: may be used by several
 [[item]]
 id = "rust-q-1006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the token of a critical section?"
 back = "A value that exists only while interrupts are off. Mutex::borrow asks for it, so the data cannot be reached without the section."
@@ -65,7 +65,7 @@ back = "A value that exists only while interrupts are off. Mutex::borrow asks fo
 [[item]]
 id = "rust-q-1007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How does the ceiling work in RTIC?"
 back = "For each resource the highest priority of its users is known at compile time. lock blocks interrupts only up to this priority; more urgent ones still run."

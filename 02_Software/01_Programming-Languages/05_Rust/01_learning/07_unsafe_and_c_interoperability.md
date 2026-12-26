@@ -12,7 +12,7 @@ sources:
     - { title: "The Embedded Rust Book", section: "A little C with your Rust; A little Rust with your C", url: "https://docs.rust-embedded.org/book/interoperability/" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

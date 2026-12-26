@@ -10,7 +10,7 @@ sources:
     - { title: "Rust standard library", section: "Module core::cell", url: "https://doc.rust-lang.org/core/cell/" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
