@@ -1,0 +1,66 @@
+note = "ar-libraries-n-01-fixed-and-float-math"
+
+[[item]]
+id = "ar-libraries-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Mfx_Add_s16s16_s16 gets 30,000 and 5,000. What does the caller see?"
+options = ["32,767 and an error code", "−30,536 and no error", "32,767 and no error", "35,000 and a warning"]
+answer = 2
+explanation = "The function limits the result to the largest sint16. The library has no error reporting."
+
+[[item]]
+id = "ar-libraries-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "You calculate 300 × 400 / 500 with Mfx_Mul_s16s16_s16 and then Mfx_Div_s16s16_s16. Which value do you get?"
+answer = 65
+answer_unit = "raw value"
+abs_tolerance = 0
+explanation = "120,000 saturates to 32,767. 32,767 / 500 = 65.5, rounded toward zero to 65. Mfx_MulDiv would return the correct 240."
+
+[[item]]
+id = "ar-libraries-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The physical value −0.7 is converted to an integer with 8 fractional bits by an Mfl_Cvrt function. Which raw value results?"
+answer = -179
+answer_unit = "raw value"
+abs_tolerance = 0
+explanation = "−0.7 × 256 = −179.2. The conversion rounds toward zero, so the result is −179."
+
+[[item]]
+id = "ar-libraries-q-0004"
+status = "draft"
+part = 1
+type = "written"
+prompt = "A colleague replaces a signed division by 2 with a shift right by 1 to save time. Explain what changes and for which inputs."
+model_answer = "The division rounds toward zero, the shift rounds down. Positive values and even values give the same result. For odd negative values the shift result is one lower: −3 / 2 gives −1, but −3 shifted right by one gives −2."
+rubric = ["Division rounds toward zero", "Shift rounds down", "Only odd negative values differ", "Gives a correct example"]
+
+[[item]]
+id = "ar-libraries-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does Mfx_Div return when the divisor is zero?"
+back = "The largest value of the output type if the dividend is zero or positive, the smallest value if it is negative."
+
+[[item]]
+id = "ar-libraries-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between Mfx_MulDiv and Mfx_RMulDiv?"
+back = "MulDiv rounds toward zero. RMulDiv rounds off: from one half upwards it goes away from zero."
+
+[[item]]
+id = "ar-libraries-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the two float-to-integer conversions of the reference package return for NaN, when the result is signed?"
+back = "Mfl_FloatToIntCvrt returns 0. Mfl_Cvrt returns a limit of the type. The specification gives no rule for NaN in either section."

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">How a curve look-up finds its output</title>
+  <desc id="description">A curve has the axis 0, 100, 200, 400 and the values 50, 70, 110, 90. The input is 133. Step 1 estimates the start index 1. Step 2 finds that 133 lies between 100 and 200. Step 3 calculates the ratio 0.33. Step 4 mixes the values 70 and 110 and returns 83. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 17px }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .cell { fill: #fff; stroke: #223f56; stroke-width: 1.5 }
+    .hit { fill: #c2a9fa; stroke: #223f56; stroke-width: 1.5 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">How a curve look-up finds its output</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INPUT 133</text>
+
+  <path d="M32 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="182" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="140" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">DATA POINT SEARCH</text>
+  <text class="small" x="754" y="90">INTERPOLATION</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Estimate</text>
+    <rect x="8" y="54" width="190" height="83" rx="12" fill="#e6d9ff"/>
+    <rect class="cell" x="13" y="78" width="45" height="34"/>
+    <text class="mono" x="35.5" y="101" text-anchor="middle">0</text>
+    <rect class="hit" x="58" y="78" width="45" height="34"/>
+    <text class="mono" x="80.5" y="101" text-anchor="middle">100</text>
+    <rect class="cell" x="103" y="78" width="45" height="34"/>
+    <text class="mono" x="125.5" y="101" text-anchor="middle">200</text>
+    <rect class="cell" x="148" y="78" width="45" height="34"/>
+    <text class="mono" x="170.5" y="101" text-anchor="middle">400</text>
+    <text class="key" x="17" y="177">Start at 1</text>
+    <text class="body" x="17" y="210">133 × 4 / 400 = 1.33,</text>
+    <text class="body" x="17" y="233">cut to index 1.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Search</text>
+    <rect x="8" y="54" width="190" height="83" rx="12" fill="#e6d9ff"/>
+    <rect class="cell" x="13" y="68" width="45" height="34"/>
+    <text class="mono" x="35.5" y="91" text-anchor="middle">0</text>
+    <rect class="hit" x="58" y="68" width="45" height="34"/>
+    <text class="mono" x="80.5" y="91" text-anchor="middle">100</text>
+    <rect class="hit" x="103" y="68" width="45" height="34"/>
+    <text class="mono" x="125.5" y="91" text-anchor="middle">200</text>
+    <rect class="cell" x="148" y="68" width="45" height="34"/>
+    <text class="mono" x="170.5" y="91" text-anchor="middle">400</text>
+    <path d="M88 118L95 106L102 118Z" fill="#00796b"/>
+    <text class="mono" x="108" y="122">133</text>
+    <text class="key" x="17" y="177">Index 1</text>
+    <text class="body" x="17" y="210">133 lies between</text>
+    <text class="body" x="17" y="233">100 and 200.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Ratio</text>
+    <rect x="8" y="54" width="190" height="83" rx="12" fill="#e6d9ff"/>
+    <path d="M28 92H178" stroke="#223f56" stroke-width="3"/>
+    <path d="M28 92H77.5" stroke="#00796b" stroke-width="8"/>
+    <circle cx="28" cy="92" r="6" fill="#223f56"/><circle cx="178" cy="92" r="6" fill="#223f56"/>
+    <circle cx="77.5" cy="92" r="8" fill="#00796b"/>
+    <text class="mono" x="28" y="122" text-anchor="middle">100</text>
+    <text class="mono" x="77.5" y="76" text-anchor="middle">133</text>
+    <text class="mono" x="175" y="122" text-anchor="middle">200</text>
+    <text class="key" x="17" y="177">33 / 100 = 0.33</text>
+    <text class="body" x="17" y="210">How far from 100</text>
+    <text class="body" x="17" y="233">towards 200?</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Mix</text>
+    <rect x="8" y="54" width="198" height="83" rx="12" fill="#cfe8ff"/>
+    <path d="M50 122L164 70" stroke="#223f56" stroke-width="3"/>
+    <path d="M87.6 104.8V130" stroke="#00796b" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="50" cy="122" r="6" fill="#223f56"/><circle cx="164" cy="70" r="6" fill="#223f56"/>
+    <circle cx="87.6" cy="104.8" r="8" fill="#00796b"/>
+    <text class="mono" x="18" y="128">70</text>
+    <text class="mono" x="172" y="76">110</text>
+    <text class="mono" x="70" y="88">83</text>
+    <text class="key" x="17" y="177">Output 83</text>
+    <text class="body" x="17" y="210">70 + 0.33 × 40 = 83.2,</text>
+    <text class="body" x="17" y="233">cut to 83.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Axis 0, 100, 200, 400. Values 50, 70, 110, 90. Steps 1 to 3 can serve several curves.</text>
+</svg>

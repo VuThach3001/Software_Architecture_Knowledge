@@ -33,14 +33,28 @@ Standard libraries: fixed- and floating-point math, interpolation and bit handli
 - Interpolation (Ifx, Ifl)
 - Bit handling (Bfx)
 
+## Map
+```mermaid
+flowchart LR
+  A["Raw signal<br/>or status word"] --> B["03 · Bit handling<br/>Which bits do I need?"]
+  B --> C["01 · Fixed and float math<br/>Scale, add, divide, limit"]
+  C --> D["02 · Interpolation<br/>What does the curve say?"]
+  D --> E["Output value"]
+  classDef lib fill:#e6d9ff,color:#302448
+  classDef app fill:#cfe8ff,color:#152f43
+  class B,C,D lib
+  class A,E app
+```
+*A typical path of one value through the libraries. Many functions use only one or two of the steps.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Fixed and float math | `01_learning/01_fixed_and_float_math.md` | planned |
-| 02 | Interpolation | `01_learning/02_interpolation.md` | planned |
-| 03 | Bit handling | `01_learning/03_bit_handling.md` | planned |
+| 01 | [Fixed and float math](01_learning/01_fixed_and_float_math.md) · [practice](04_practice/01_fixed_and_float_math.toml) | `01_learning/01_fixed_and_float_math.md` | draft |
+| 02 | [Interpolation](01_learning/02_interpolation.md) · [practice](04_practice/02_interpolation.toml) | `01_learning/02_interpolation.md` | draft |
+| 03 | [Bit handling](01_learning/03_bit_handling.md) · [practice](04_practice/03_bit_handling.toml) | `01_learning/03_bit_handling.md` | draft |
 
 ## In the Reference Package
 - `NeoSrvLibs` implements Bfx, Efx, Ifl, Ifx, Mfl, Mfx with core-specific variants.
