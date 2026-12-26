@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-05-fuel-supply"
+
+[[item]]
+id = "ecu-function-map-q-0501"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which component decides whether the pre-supply pump runs and how much it delivers?"
+options = ["NeoPSP_DDCo", "NeoLPSys_PSet", "NeoPSPCtl_Co", "NeoMeUn_DDCo"]
+answer = 2
+explanation = "NeoPSPCtl_Co contains the pump logic. NeoPSP_DDCo only drives the pump, and NeoMeUn_DDCo belongs to the high-pressure side."
+
+[[item]]
+id = "ecu-function-map-q-0502"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A new function needs the filtered rail pressure. Which component offers it?"
+options = ["NeoRailP_VDCo", "NeoRailP_DDCo", "NeoPCV_DDCo", "NeoFuelP_VD"]
+answer = 0
+explanation = "NeoRailP_VDCo offers the filtered value to all readers. NeoRailP_DDCo samples the sensor, NeoPCV_DDCo drives a valve, and NeoFuelP_VD belongs to the low pressure."
+
+[[item]]
+id = "ecu-function-map-q-0503"
+type = "written"
+status = "draft"
+part = 3
+prompt = "The low fuel pressure stays below its desired value. Describe your way through the components."
+model_answer = "I start with the control of the low fuel pressure, NeoLPSys_PCtl. I check its two inputs: the desired pressure from NeoLPSys_PSet and the measured one from NeoFuelP_DD. If both are right, I follow the result to the pump logic NeoPSPCtl_Co, which also reads the fuel demand from NeoFlSys_FlDem. Then I check the driver NeoPSP_DDCo. If its command is right, the fault is outside the software."
+rubric = ["Starts at the pressure control", "Checks the desired and the measured pressure", "Follows the fuel flow to the pump logic and the driver", "Looks at pump, filter or pipe when the command is right"]
+
+[[item]]
+id = "ecu-function-map-q-0504"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which component knows the density of the fuel, and what does it need for it?"
+back = "NeoFlSply_FuDataLib. It uses the fuel temperature and the rail pressure."
+
+[[item]]
+id = "ecu-function-map-q-0505"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is the difference between NeoFlSys_FlDem and NeoFlSys_FlCons?"
+back = "FlDem calculates the fuel that the pre-supply pump must deliver. FlCons calculates the consumption for the display and other functions."
+
+[[item]]
+id = "ecu-function-map-q-0506"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which jobs of the high-pressure side have a workshop test in NeoFlSply?"
+back = "The delivery of the high-pressure pump, the build-up of high pressure, and the tightness of the system."

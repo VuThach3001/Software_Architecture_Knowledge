@@ -435,6 +435,7 @@ forbidden-terms list and a CI secret enforce this on every build.
   - 🟧 🔗 ✚ [Simulation Support](05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/)
   - 🟧 🔗 ✚ [Workspace Folders](05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/)
 - 🟨 🔗 ✚ [Mechanisms in Practice](05_Advanced-Topics/03_ECU-Software-Architecture/19_Mechanisms-in-Practice/)
+- 🟨 🔗 ✚ [Function Map](05_Advanced-Topics/03_ECU-Software-Architecture/20_Function-Map/)
 
 
 ---

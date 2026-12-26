@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-16-temperature-devices"
+
+[[item]]
+id = "ecu-function-map-q-1601"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A new function only needs to know how warm the engine is. Which component should it read?"
+options = ["`NeoCEngDsT_DD`", "`NeoOilSwmpT_VDMdl`", "`NeoAirSys_AirTemp`", "`NeoEngDa_TEng`"]
+answer = 3
+explanation = "`NeoEngDa_TEng` forms one engine temperature, mainly from the coolant. The others are a driver part, a model and the field of the intake air."
+
+[[item]]
+id = "ecu-function-map-q-1602"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which component collects all check results of the coolant sensor behind the engine and reports them?"
+options = ["`NeoCEngDsT_AdprInp`", "`NeoCEngDsT_Vd_DiagCoorr`", "`NeoCEngDsT_VDReplMdl`", "`NeoCEngDsT_Vld2Lcy`"]
+answer = 1
+explanation = "The diagnosis coordinator takes the results of the driver part and of the plausibility part. It reports to the fault management and informs the virtual device."
+
+[[item]]
+id = "ecu-function-map-q-1603"
+type = "written"
+status = "draft"
+part = 3
+prompt = "The injection team sees a strange engine temperature. Describe how you follow the value back to its cause."
+model_answer = """Start at `NeoEngDa_TEng`. Its main source is the coolant, but a second temperature can change the result, so compare it with the single temperatures. If the coolant temperature is strange too, go to the virtual device `NeoCEngDsT_VD`. It can offer a measured or a replaced value. `NeoCEngDsT_Vd_DiagCoorr` tells whether the sensor counts as good. With a fault, the replacement is expected and the fault is the topic. Without a fault, check the filtered measurement in `NeoCEngDsT_DD`. If the coolant temperature is fine, look at the second temperature, for example the oil in `NeoOilSwmpT_VD`."""
+rubric = ["Starts at the common engine temperature", "Compares it with the single temperatures", "Separates measured and replaced value", "Uses the diagnosis result before looking at the sensor"]
+
+[[item]]
+id = "ecu-function-map-q-1604"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Coolant behind the engine: what is the replacement model for, and what is the reference model for?"
+back = "`NeoCEngDsT_VDReplMdl` calculates a replacement temperature. `NeoCEngDsT_VdRefMdl` uses it to calculate the reference value for the plausibility diagnosis."
+
+[[item]]
+id = "ecu-function-map-q-1605"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two fields of temperatures does `NeoTDev` offer, and which components fill them?"
+back = "The engine temperatures from `NeoEngDa_TEng`, and the temperatures of the intake side from `NeoAirSys_AirTemp`."
+
+[[item]]
+id = "ecu-function-map-q-1606"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which sources can `NeoOilSwmpT_VD` choose from for the oil temperature?"
+back = "The combined oil sensor (`NeoOilCmbdSen_DD`), the oil temperature model (`NeoOilSwmpT_VDMdl`) and a simpler replacement model (`NeoOilSwmpT_VdMdlRepl`)."

@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-08-exhaust-model-temperature-and-catalysts"
+
+[[item]]
+id = "ecu-function-map-q-0801"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Many functions read flow, temperature and pressure of the exhaust gas from common fields. To which component do these fields belong?"
+options = ["`NeoExhMod_TstrCom`", "`NeoETCtl_Coorr`", "`NeoExhMod_Co`", "`NeoSCRCat_If`"]
+answer = 2
+explanation = "The fields belong to `NeoExhMod_Co`, with one position per place in the exhaust line. Other components, mainly `NeoExhMod_If`, write the single values into them."
+
+[[item]]
+id = "ecu-function-map-q-0802"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The injection receives a wrong request from the exhaust temperature control. Which component forms this request from the two loops?"
+options = ["`NeoETCtl_Coorr`", "`NeoETCtl_Rls`", "`NeoPFlt_TempDesVal`", "`NeoETCtl_Mon`"]
+answer = 0
+explanation = "`NeoETCtl_Coorr` reads the results of the outer and the inner loop and passes requests to the injection."
+
+[[item]]
+id = "ecu-function-map-q-0803"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The desired value in the exhaust temperature control is wrong. Describe the way back to the source with the names of the components."
+model_answer = "Start at `NeoETCtl_CalcTempDes`, which provides the desired temperature. It reads the wish of the filter from `NeoPFlt_TempDesVal`. This component reads exhaust values from the common fields of `NeoExhMod_Co`. Other components fill these fields, so the last step is `NeoExhMod_If` and the model or sensor value that it writes into the position."
+rubric = ["Starts at `NeoETCtl_CalcTempDes`", "Goes back to `NeoPFlt_TempDesVal`", "Names `NeoExhMod_Co` as the owner of the common fields", "Says that a model or sensor value fills the field, for example through `NeoExhMod_If`"]
+
+[[item]]
+id = "ecu-function-map-q-0804"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which component estimates whether water may still be in the exhaust pipe, and who needs this?"
+back = "`NeoExhMod_DewDetRels`. The heating of the exhaust gas sensors needs it, for example `NeoHegn_VdHtrCtrl`."
+
+[[item]]
+id = "ecu-function-map-q-0805"
+status = "draft"
+part = 2
+type = "card"
+prompt = "`NeoSCRCtl` sounds like the control of the dosing. What does the package really contain?"
+back = "Diagnostic data and support functions of the SCR system, for example tank and dosing values for a scan tool. The dosing control is in `NeoDnoxCtl`."
+
+[[item]]
+id = "ecu-function-map-q-0806"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which two components work together for the diagnosis of the particulate filter?"
+back = "`NeoPFlt_MonSotSim` models the soot from the engine. `NeoPFlt_MonEffPS` belongs to the diagnosis of the filter efficiency and reads this value."

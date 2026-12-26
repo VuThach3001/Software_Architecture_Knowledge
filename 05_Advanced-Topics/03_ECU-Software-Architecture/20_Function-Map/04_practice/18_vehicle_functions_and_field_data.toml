@@ -1,0 +1,59 @@
+note = "ecu-function-map-n-18-vehicle-functions-and-field-data"
+
+[[item]]
+id = "ecu-function-map-q-1801"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which component forms the total distance that many other functions read?"
+options = ["NeoEngDa_LRunIn", "NeoGlbDa_LSum", "NeoPIDA6_OdoCalc", "NeoVehFDE_RecBasc"]
+answer = 1
+explanation = "It sums up the distance from the vehicle speed. The other three components read its result."
+
+[[item]]
+id = "ecu-function-map-q-1802"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which component executes the instructions of a measurement job?"
+options = ["NeoFieDataCom_CmdHndlg", "NeoFieDataAcqn_CfgMgr", "NeoFieDataAcqn_MemMgr", "NeoFieDataAcqn_CmdHndlg"]
+answer = 3
+explanation = "The communication part checks received commands. The component in the acquisition part runs the instructions of the stored job."
+
+[[item]]
+id = "ecu-function-map-q-1803"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe the way of a measurement job through the field data package, from the received request to the sent result."
+model_answer = """
+NeoFieDataCom_PtcolLyr decodes the request, and NeoFieDataCom_CmdHndlg checks the command and passes it on.
+NeoFieDataAcqn_CfgMgr adds the job, NeoFieDataAcqn_MemMgr stores it and NeoFieDataAcqn_Sdl plans its execution.
+NeoFieDataAcqn_CmdHndlg runs the instructions and reads data with the sampling components. The result waits in a queue of
+NeoFieDataCom_DataHndlg until NeoFieDataCom_PtcolLyr sends it.
+"""
+rubric = ["Request is decoded and checked in the communication part", "Job is added, stored and planned", "Instructions are executed with sampled data", "Result is queued and sent"]
+
+[[item]]
+id = "ecu-function-map-q-1804"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What do NeoLAS_Adapt and NeoTAS_Adapt do with the values of their virtual devices?"
+back = "They provide the longitudinal or transverse acceleration to other functions and can correct it by a learned sensor offset."
+
+[[item]]
+id = "ecu-function-map-q-1805"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which package coordinates special vehicle modes, and which one holds vehicle-wide data such as the distance?"
+back = "NeoVehM coordinates the modes, in NeoCoVeh_ModeCoord. NeoVehC holds the vehicle-wide data."
+
+[[item]]
+id = "ecu-function-map-q-1806"
+type = "card"
+status = "draft"
+part = 3
+prompt = "On a new engine a distance statistic looks wrong. Why is it useful to look at the run-in distance as well?"
+back = "Both depend on NeoGlbDa_LSum. If both are wrong, the error is probably in the shared value or before it. If only one is wrong, look at its own component."

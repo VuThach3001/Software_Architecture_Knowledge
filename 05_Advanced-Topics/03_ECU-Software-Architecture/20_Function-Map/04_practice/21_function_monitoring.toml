@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-21-function-monitoring"
+
+[[item]]
+id = "ecu-function-map-q-2101"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which component adapts the fast bus signals to the inputs of the monitoring, for example for the subject torque?"
+options = ["`NeoMoFFrm_TxAdpr`", "`NeoMoFVehIfc_IfAdp1`", "`NeoMoFTrqAct_IfAdp`", "`NeoMoFRx_Adp`"]
+answer = 3
+explanation = "NeoMoFRx_Adp stands between the fast received frames and their readers, for example NeoMoFTrqPtd_Eng. NeoMoFFrm_TxAdpr works in the other direction."
+
+[[item]]
+id = "ecu-function-map-q-2102"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Many components belong to single injection corrections. Which component brings these corrections together?"
+options = ["`NeoMoFInjCalcET_Co`", "`NeoMoFInjDat_GetRailP`", "`NeoMoFInjQWC_Corr`", "`NeoMoFTrqLos_Co`"]
+answer = 0
+explanation = "All components of the correction group give their results to NeoMoFInjCalcET_Co, which coordinates them for the subject actual torque."
+
+[[item]]
+id = "ecu-function-map-q-2103"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The vehicle side changes how it sends the torque request. Describe the way of this data through the monitoring components, and say what the map cannot decide for you."
+model_answer = "The frame buffers are in NeoMoXFrm_RxFrFast, and NeoMoFFrm_RxFrFast provides the signals. NeoMoFRx_Adp adapts them. NeoMoFTrqPtd_Eng and NeoMoFOvR_Co read them. From NeoMoFTrqPtd_Eng the data goes on to NeoMoFTrqPtd_EngFlt and NeoMoFTrqCmp_Eng. The map only finds the components. The safety process of the project decides about a change."
+rubric = ["Starts with the fast received frames", "Names the receive adapter", "Follows the data to the torque components", "Says that the safety process decides about the change"]
+
+[[item]]
+id = "ecu-function-map-q-2104"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What are level 1, level 2 and level 3 in an engine controller?"
+back = "Level 1: the normal functions. Level 2: function monitoring, which looks at the work of level 1. Level 3: monitoring of the controller itself."
+
+[[item]]
+id = "ecu-function-map-q-2105"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do `MoF` and `MoX` mean in the component names of `NeoMo`?"
+back = "`MoF` is function monitoring and `MoX` is extended monitoring. The subject and the part follow in the name."
+
+[[item]]
+id = "ecu-function-map-q-2106"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does `NeoMo_Glbl` do for the other monitoring components?"
+back = "It holds the definitions and the state that all of them share. Most monitoring components read from it."

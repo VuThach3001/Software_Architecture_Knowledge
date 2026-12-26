@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-19-device-library-components"
+
+[[item]]
+id = "ecu-function-map-q-1901"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A sensor can be read as an analogue, a PWM or a SENT signal. Which component chooses the raw value that the rest of the chain uses?"
+options = ["`NeoDASwCpt_PhyCnvn`", "`NeoDASwCpt_SubFct`", "`NeoDASwCpt_ElecRawArbn`", "`NeoDASwCpt_DigPlausChk`"]
+answer = 2
+explanation = "The input blocks give their raw values to NeoDASwCpt_ElecRawArbn. It chooses one, has it smoothed and gives it to the conversion."
+
+[[item]]
+id = "ecu-function-map-q-1902"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A function, a workshop tester and a cleaning movement want to move the same actuator. Which component decides which set point counts?"
+options = ["`NeoDASwCpt_SpArbn`", "`NeoDASwCpt_GrdtLimn`", "`NeoDASwCpt_ActrOutpCnvn`", "`NeoDASwCpt_ActrCoorr`"]
+answer = 0
+explanation = "NeoDASwCpt_SpArbn receives the requests and gives one set point to the next block, for example the gradient limitation."
+
+[[item]]
+id = "ecu-function-map-q-1903"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A physical sensor value is noisy. Explain at which two places of the block chain it can be smoothed, and which blocks do the smoothing."
+model_answer = "The first place is NeoDASwCpt_ElecRawArbn, before the conversion. It calls the averaging filter, the jitter compensation and the low-pass filter for the raw value. The second place is NeoDASwCpt_PhyCnvn, after the conversion. It calls the averaging filter and the low-pass filter for the physical value. A comparison before and after the conversion shows which place fits."
+rubric = ["Names the raw value stage before the conversion", "Names the physical value stage after the conversion", "Says that separate filter blocks are called", "Says how to find the right place"]
+
+[[item]]
+id = "ecu-function-map-q-1904"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between a building block and a composition in the device library?"
+back = "A block does one small step and knows no device. A composition connects several blocks to one complete sensor or actuator."
+
+[[item]]
+id = "ecu-function-map-q-1905"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which way does an actuator request take after `NeoDASwCpt_ActrOutpCnvn`?"
+back = "This block makes a duty cycle and gives it to one of the power stage drivers: digital, PWM or half bridge."
+
+[[item]]
+id = "ecu-function-map-q-1906"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the last block of the sensor chain, `NeoDASwCpt_SubFct`, offer to the readers?"
+back = "The measured value or a substitute value, together with a quality that tells the reader what kind of value it is."

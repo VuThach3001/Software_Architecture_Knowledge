@@ -2478,6 +2478,18 @@ planned = ["01_why_a_change_has_no_effect", "02_raw_value_to_physical_value", "0
 packages = ["NeoComVeh", "NeoSigQly", "NeoDSMBas", "NeoDSMApl", "NeoDELib", "NeoDEDia", "NeoIoSrv", "NeoIoExtDev", "NeoSentStack", "NeoComDia", "NeoDiaBas", "NeoDiaApl", "NeoComEOL", "NeoBswLib"]
 
 [[topic]]
+id = "ecu-function-map"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/20_Function-Map"
+title = "Function Map"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_how_to_read_the_map", "02_air_path", "03_combustion_control", "04_combustion_estimation_glow_and_misfire", "05_fuel_supply", "06_injection_setpoints_and_system", "07_injection_hydraulics_and_corrections", "08_exhaust_model_temperature_and_catalysts", "09_dosing_control", "10_dosing_supply_heating_and_devices", "11_exhaust_sensor_signals", "12_exhaust_devices_and_sensor_diagnosis", "13_engine_coordination_and_start", "14_torque_and_engine_values", "15_oil_thermal_and_electrical_system", "16_temperature_devices", "17_powertrain_speed_and_driver_requests", "18_vehicle_functions_and_field_data", "19_device_library_components", "20_device_library_functions", "21_function_monitoring", "22_supervisor_services_and_switches"]
+packages = ["NeoAirMod", "NeoBstCtl", "NeoBstSet", "NeoAirSnsr", "NeoCmbCtl", "NeoTWCor", "NeoLamAd", "NeoCmbEst", "NeoGlwSys", "NeoMisfDet", "NeoFlSply", "NeoFlDev", "NeoInjSet", "NeoInjSys", "NeoInjHyd", "NeoInjCor", "NeoExhMod", "NeoExhMgT", "NeoPFlt", "NeoOxiCat", "NeoNSC", "NeoSCRCat", "NeoSCRCtl", "NeoDnoxCtl", "NeoSCRDev", "NeoIndcMngt", "NeoEGTaDet", "NeoEGSPM", "NeoEGSPrepn", "NeoEGSDia", "NeoHEGN", "NeoExhDvP", "NeoExhDvT", "NeoCoEng", "NeoEngDem", "NeoEngStrt", "NeoSysCo", "NeoTCE", "NeoTME", "NeoEngM", "NeoEngTmr", "NeoOil", "NeoThS", "NeoThDev", "NeoElSS", "NeoElDev", "NeoTDev", "NeoPwrTrn", "NeoSpdCtl", "NeoDrAs", "NeoPtDev", "NeoVehC", "NeoVehM", "NeoVehDev", "NeoFieDataMngt", "NeoDELib", "NeoDASrvLib", "NeoDALibEnhd", "NeoMo", "NeoESC", "NeoHESrv", "NeoSIA", "NeoSysVar"]
+
+[[topic]]
 id = "atlas-application-supervisor"
 path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor"
 title = "Application Supervisor"
