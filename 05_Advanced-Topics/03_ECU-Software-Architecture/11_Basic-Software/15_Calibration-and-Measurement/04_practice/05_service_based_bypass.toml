@@ -3,7 +3,7 @@ note = "ecu-bsw-calibration-and-measurement-n-05-service-based-bypass"
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do the generated task files call the wrapper instead of the process?"
 options = ["The linker replaces the symbol of the process", "The preprocessor swaps the name in these files", "The OS changes the task table at startup", "The process calls the wrapper at its own start"]
@@ -13,7 +13,7 @@ explanation = "A header defines each process name as its wrapper. It is only inc
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0033"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the task do while a service point waits for new data?"
 options = ["It sleeps until an event arrives", "It activates the background task", "It polls a counter in a loop", "It runs the next process first"]
@@ -23,7 +23,7 @@ explanation = "The wait is a loop inside the task. It ends when the counter chan
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0034"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A service point adds 250 µs to a task with a period of 5 ms. What share of the core is that, in percent?"
 answer = 5
@@ -34,7 +34,7 @@ explanation = "250 / 5,000 = 0.05."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0035"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the price and what is the benefit of the wait in a service point?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = [
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a service point?"
 back = "A call of a service function before or after a process. It exchanges data with the prototype."
@@ -58,7 +58,7 @@ back = "A call of a service function before or after a process. It exchanges dat
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0037"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What happens at a service point without an assigned raster?"
 back = "It looks up its id and then only calls the original process."
@@ -66,7 +66,7 @@ back = "It looks up its id and then only calls the original process."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0038"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Why do experiments often let the original process run?"
 back = "If an answer is lost, the output still gets a fresh value from the original."

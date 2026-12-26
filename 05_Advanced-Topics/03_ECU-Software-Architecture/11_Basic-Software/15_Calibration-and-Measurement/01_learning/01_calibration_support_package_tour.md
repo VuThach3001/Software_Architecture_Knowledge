@@ -14,7 +14,7 @@ sources:
     - { package: NeoCalSup, path: "NeoCalSup/neo_Distab/neo_Distab.h" }
     - { package: configuration_output, path: "_neoout" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

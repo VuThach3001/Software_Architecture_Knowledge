@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Cfg.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

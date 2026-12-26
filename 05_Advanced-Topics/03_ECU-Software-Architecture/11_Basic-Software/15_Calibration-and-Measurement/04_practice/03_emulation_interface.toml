@@ -3,7 +3,7 @@ note = "ecu-bsw-calibration-and-measurement-n-03-emulation-interface"
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0016"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who picks the RAM block on the request path of `neo_Dme`?"
 options = ["The tool, in a table", "The ECU software", "The linker, at build time", "The measurement task"]
@@ -13,7 +13,7 @@ explanation = "On the request path the ECU does everything. On the probe path th
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does a second change in the same flash block finish faster than the first?"
 options = ["The tool sends it with a higher priority", "The background task has more time left", "The block is already in RAM, so no copy is needed", "The client does not need to poll the state again"]
@@ -23,7 +23,7 @@ explanation = "The slow part is the copy of the block. It happens once."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0018"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A block has 8,192 bytes. The background task copies 64 bytes per step, plus one step each to reserve, check and write. How many steps does a two-byte change need?"
 answer = 131
@@ -34,7 +34,7 @@ explanation = "8,192 / 64 = 128, and 128 + 1 + 1 + 1 = 131."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0019"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A table holds one 64-bit, two 32-bit, two 16-bit and four 8-bit values, packed into 32-bit words. How many bytes are written?"
 answer = 24
@@ -45,7 +45,7 @@ explanation = "2 + 2 + 1 + 1 = 6 words of 4 bytes."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0020"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does data emulation mean?"
 back = "A RAM block answers instead of the flash block. The application does not notice it."
@@ -53,7 +53,7 @@ back = "A RAM block answers instead of the flash block. The application does not
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0021"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the state poll of a client do besides reporting?"
 back = "Before it reports finished, it invalidates the data cache of its own core, so this core reads the new value."
@@ -61,7 +61,7 @@ back = "Before it reports finished, it invalidates the data cache of its own cor
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does a changed constant reach the other cores?"
 back = "A small `neo_Dme` process in a periodic task on each core invalidates the local data cache. Each core follows within one period of this task."
@@ -69,7 +69,7 @@ back = "A small `neo_Dme` process in a periodic task on each core invalidates th
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is the task end hook a good place for a measurement copy?"
 back = "All processes of the task are done, so the values belong together."

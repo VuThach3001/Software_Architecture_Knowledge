@@ -3,7 +3,7 @@ note = "ecu-bsw-calibration-and-measurement-n-04-overlay-ram-and-data-sets"
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0024"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does a switch to the reference page do?"
 options = ["It copies the flash content back to RAM", "It returns all RAM blocks to the pool", "It writes the changed values into flash", "It disables the entries and keeps the RAM"]
@@ -13,7 +13,7 @@ explanation = "A page switch only changes enable bits. The RAM content stays."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is the entry enabled before the new bytes are written?"
 options = ["RAM and flash are equal then, so the switch is invisible", "The hardware refuses a write to RAM without an entry", "The copy from flash needs an enabled entry", "The tool needs the RAM address for its next request"]
@@ -23,7 +23,7 @@ explanation = "The redirection itself changes nothing. Only the small write chan
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0026"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented hardware: 48 KiB of overlay RAM and 10 entries. How large is one block in bytes?"
 answer = 4096
@@ -34,7 +34,7 @@ explanation = "49,152 / 10 = 4,915. The largest power of two below it is 4,096."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0027"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Blocks have 4 KiB. The cell at 0x9004_2A50 is redirected to the RAM block at 0x7000_7000. Find the RAM address and say if a parameter at 0x9004_3004 needs a new block."
 model_answer = """
@@ -52,7 +52,7 @@ rubric = [
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which three things does a redirection entry hold?"
 back = "A flash address, a RAM address and a mask."
@@ -60,7 +60,7 @@ back = "A flash address, a RAM address and a mask."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why must the block size be a power of two?"
 back = "The mask can only split an address at a bit."
@@ -68,7 +68,7 @@ back = "The mask can only split an address at a bit."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "When does a used RAM block become free again?"
 back = "Only when all changes are dropped together. Then all blocks return to the pool."
@@ -76,7 +76,7 @@ back = "Only when all changes are dropped together. Then all blocks return to th
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0031"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do you make many changes active together?"
 back = "Prepare them while the reference page is active, then switch the page. The other cores follow after their next cache invalidation."

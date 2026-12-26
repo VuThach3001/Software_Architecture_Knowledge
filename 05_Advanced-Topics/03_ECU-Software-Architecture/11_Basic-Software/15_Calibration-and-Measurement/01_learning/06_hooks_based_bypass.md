@@ -13,7 +13,7 @@ sources:
     - { package: NeoCalSup, path: "NeoCalSup/neo_SvbbProbe/neo_SvbbProbe_SpHbb.c" }
     - { package: NeoCalSup, path: "NeoCalSup/neo_SvbbProbe/neo_SvbbProbe_getHbbValue16.c" }
     - { package: NeoCalSup, path: "NeoCalSup/neo_BypAdapt/byp.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

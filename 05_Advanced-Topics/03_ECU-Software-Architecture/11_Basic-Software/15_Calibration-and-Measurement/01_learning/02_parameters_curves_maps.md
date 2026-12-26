@@ -15,7 +15,7 @@ sources:
     - { package: NeoSrvPT, path: "NeoSrvPT/NeoSrvX/neosrvx_autosar.h" }
     - { package: NeoSrvLibs, path: "NeoSrvLibs/Ifx/Ifx_Ipo_Inl.h" }
     - { package: binaries, path: "_bin/neobuild" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

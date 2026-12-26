@@ -3,7 +3,7 @@ note = "ecu-bsw-calibration-and-measurement-n-07-calibration-wake-up"
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0046"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What keeps the engine application silent in calibration wake-up?"
 options = ["Its tasks are suspended after each run", "The application mode never activates its tasks", "Its parameters are set to zero in RAM", "The other cores of the ECU stay off"]
@@ -13,7 +13,7 @@ explanation = "The application mode selects the tasks that start. The applicatio
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0047"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is a new start the way back to normal operation?"
 options = ["The schedule table can only run once", "The overlay RAM must be cleared first", "The application was never initialised", "The background task cannot be stopped"]
@@ -23,7 +23,7 @@ explanation = "Tasks, drivers and data would be in an unusual state. A new start
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0048"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented numbers: in the map of note 04 the cell at 3,000 rpm and 90 °C is also raised, from 210 to 220 Nm. The cell at 40 °C stays at 240 Nm. What is the result at 2,500 rpm and 65 °C?"
 answer = 202.5
@@ -34,7 +34,7 @@ explanation = "At 3,000 rpm: 240 + 0.5 x (220 - 240) = 230. At 2,000 rpm: 175. T
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0049"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented numbers: a counter starts at 7 and activates a 100 ms task when it reaches zero, then every twenty cycles. In which 5 ms cycle does the third activation happen?"
 answer = 47
@@ -45,7 +45,7 @@ explanation = "The activations come in the cycles 7, 27 and 47."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0050"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does an engineer need calibration wake-up?"
 back = "Changed values live in RAM and an ECU without supply does not answer a tool. In this mode the ECU runs without the engine application."
@@ -53,7 +53,7 @@ back = "Changed values live in RAM and an ECU without supply does not answer a t
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0051"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do all cores but one wait at startup?"
 back = "One core decides on the mode. The others wait, so all cores start in the same mode."
@@ -61,7 +61,7 @@ back = "One core decides on the mode. The others wait, so all cores start in the
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0052"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which calibration work goes on in calibration wake-up as in normal operation?"
 back = "The copy jobs, the cache handling on every core and the measurement copies at the task ends."

@@ -3,7 +3,7 @@ note = "ecu-bsw-calibration-and-measurement-n-02-parameters-curves-maps"
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why can the pointers to the parameter groups not redirect a parameter at run time in this package?"
 options = ["They are only used by the interpolation library", "They point to RAM copies that nobody updates", "They are created by the tool, not by the build", "They are constants in the application flash"]
@@ -13,7 +13,7 @@ explanation = "All 2,282 pointers lie in application flash. The redirection happ
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two maps in the same ECU have a different order of axes and counts in memory. What must a tool do?"
 options = ["Read the record layout of each map", "Use the layout of the first map in the file", "Ask the ECU for the order at run time", "Convert both maps to the shared axis form"]
@@ -23,7 +23,7 @@ explanation = "The generators use different layouts. The A2L record layout tells
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0010"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented map: `sint16`, layout count x, count y, axis x (5 points), axis y (4 points), values. How many bytes does it need?"
 answer = 62
@@ -34,7 +34,7 @@ explanation = "2 + 5 + 4 + 20 = 31 elements of 2 bytes."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0011"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The map of the note is read at 2,500 rpm and 65 °C. The cell at 3,000 rpm and 40 °C is raised by 40 Nm. By how many Nm does the result rise?"
 answer = 10
@@ -45,7 +45,7 @@ explanation = "The cell has the weight 0.5 x 0.5 = 0.25, and 0.25 x 40 = 10."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a record layout describe?"
 back = "The order and type of the parts in memory: counts, axis points and values."
@@ -53,7 +53,7 @@ back = "The order and type of the parts in memory: counts, axis points and value
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0013"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the difference between a shared axis and a fixed axis?"
 back = "A shared axis is an object of its own that several maps use. A fixed axis follows from a rule and needs no memory."
@@ -61,7 +61,7 @@ back = "A shared axis is an object of its own that several maps use. A fixed axi
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "How do you get the index of a map cell in the layout of the example?"
 back = "x index × number of y points + y index."
@@ -69,7 +69,7 @@ back = "x index × number of y points + y index."
 [[item]]
 id = "ecu-bsw-calibration-and-measurement-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the `_Get` macro of a map do?"
 back = "It calls the interpolation routine with the right addresses, so the application needs no layout knowledge."

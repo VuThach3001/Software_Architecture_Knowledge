@@ -46,13 +46,13 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name):
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Calibration support package tour](01_learning/01_calibration_support_package_tour.md) · [practice](04_practice/01_calibration_support_package_tour.toml) | `01_learning/01_calibration_support_package_tour.md` | draft |
-| 02 | [Parameters, curves and maps](01_learning/02_parameters_curves_maps.md) · [practice](04_practice/02_parameters_curves_maps.toml) | `01_learning/02_parameters_curves_maps.md` | draft |
-| 03 | [Emulation interface](01_learning/03_emulation_interface.md) · [practice](04_practice/03_emulation_interface.toml) | `01_learning/03_emulation_interface.md` | draft |
-| 04 | [Overlay RAM and data sets](01_learning/04_overlay_ram_and_data_sets.md) · [practice](04_practice/04_overlay_ram_and_data_sets.toml) | `01_learning/04_overlay_ram_and_data_sets.md` | draft |
-| 05 | [Service-based bypass](01_learning/05_service_based_bypass.md) · [practice](04_practice/05_service_based_bypass.toml) | `01_learning/05_service_based_bypass.md` | draft |
-| 06 | [Hooks-based bypass](01_learning/06_hooks_based_bypass.md) · [practice](04_practice/06_hooks_based_bypass.toml) | `01_learning/06_hooks_based_bypass.md` | draft |
-| 07 | [Calibration wake-up](01_learning/07_calibration_wake_up.md) · [practice](04_practice/07_calibration_wake_up.toml) | `01_learning/07_calibration_wake_up.md` | draft |
+| 01 | [Calibration support package tour](01_learning/01_calibration_support_package_tour.md) · [practice](04_practice/01_calibration_support_package_tour.toml) | `01_learning/01_calibration_support_package_tour.md` | reviewed |
+| 02 | [Parameters, curves and maps](01_learning/02_parameters_curves_maps.md) · [practice](04_practice/02_parameters_curves_maps.toml) | `01_learning/02_parameters_curves_maps.md` | reviewed |
+| 03 | [Emulation interface](01_learning/03_emulation_interface.md) · [practice](04_practice/03_emulation_interface.toml) | `01_learning/03_emulation_interface.md` | reviewed |
+| 04 | [Overlay RAM and data sets](01_learning/04_overlay_ram_and_data_sets.md) · [practice](04_practice/04_overlay_ram_and_data_sets.toml) | `01_learning/04_overlay_ram_and_data_sets.md` | reviewed |
+| 05 | [Service-based bypass](01_learning/05_service_based_bypass.md) · [practice](04_practice/05_service_based_bypass.toml) | `01_learning/05_service_based_bypass.md` | reviewed |
+| 06 | [Hooks-based bypass](01_learning/06_hooks_based_bypass.md) · [practice](04_practice/06_hooks_based_bypass.toml) | `01_learning/06_hooks_based_bypass.md` | reviewed |
+| 07 | [Calibration wake-up](01_learning/07_calibration_wake_up.md) · [practice](04_practice/07_calibration_wake_up.toml) | `01_learning/07_calibration_wake_up.md` | reviewed |
 
 ## In the Reference Package
 - `NeoCalSup` (emulation drivers, dynamic memory emulation, emulation-chip driver, service-based bypass, calibration wake-up); overlay RAM and data-set flash regions in the memory layout.

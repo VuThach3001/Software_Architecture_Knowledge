@@ -16,7 +16,7 @@ sources:
     - { package: NeoCalSup, path: "NeoCalSup/neo_Eec" }
     - { package: configuration_output, path: "_neoout/neo_Dme_Cfg_Prv.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/prj_linker_cmd.lcf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

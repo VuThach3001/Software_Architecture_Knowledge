@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_Svbb_Cfg.c" }
     - { package: NeoConf, path: "NeoConf/Rte/Rte/Rte_UserCfg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
