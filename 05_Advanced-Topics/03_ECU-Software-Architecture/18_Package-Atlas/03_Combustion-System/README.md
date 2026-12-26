@@ -43,12 +43,12 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoCmbCtl — cylinder pressure and closed-loop combustion control](01_learning/01_NeoCmbCtl.md) · [practice](04_practice/01_NeoCmbCtl.toml) | `01_learning/01_NeoCmbCtl.md` | draft |
-| 02 | [NeoCmbEst — cylinder pressure and combustion centre from models](01_learning/02_NeoCmbEst.md) · [practice](04_practice/02_NeoCmbEst.toml) | `01_learning/02_NeoCmbEst.md` | draft |
-| 03 | [NeoGlwSys — control and device part of the glow system](01_learning/03_NeoGlwSys.md) · [practice](04_practice/03_NeoGlwSys.toml) | `01_learning/03_NeoGlwSys.md` | draft |
-| 04 | [NeoLamAd — fuel quantity correction and smoke limitation](01_learning/04_NeoLamAd.md) · [practice](04_practice/04_NeoLamAd.toml) | `01_learning/04_NeoLamAd.md` | draft |
-| 05 | [NeoMisfDet — misfire detection for on-board diagnosis](01_learning/05_NeoMisfDet.md) · [practice](04_practice/05_NeoMisfDet.toml) | `01_learning/05_NeoMisfDet.md` | draft |
-| 06 | [NeoTWCor — correction of the crankshaft wheel](01_learning/06_NeoTWCor.md) · [practice](04_practice/06_NeoTWCor.toml) | `01_learning/06_NeoTWCor.md` | draft |
+| 01 | [NeoCmbCtl — cylinder pressure and closed-loop combustion control](01_learning/01_NeoCmbCtl.md) · [practice](04_practice/01_NeoCmbCtl.toml) | `01_learning/01_NeoCmbCtl.md` | reviewed |
+| 02 | [NeoCmbEst — cylinder pressure and combustion centre from models](01_learning/02_NeoCmbEst.md) · [practice](04_practice/02_NeoCmbEst.toml) | `01_learning/02_NeoCmbEst.md` | reviewed |
+| 03 | [NeoGlwSys — control and device part of the glow system](01_learning/03_NeoGlwSys.md) · [practice](04_practice/03_NeoGlwSys.toml) | `01_learning/03_NeoGlwSys.md` | reviewed |
+| 04 | [NeoLamAd — fuel quantity correction and smoke limitation](01_learning/04_NeoLamAd.md) · [practice](04_practice/04_NeoLamAd.toml) | `01_learning/04_NeoLamAd.md` | reviewed |
+| 05 | [NeoMisfDet — misfire detection for on-board diagnosis](01_learning/05_NeoMisfDet.md) · [practice](04_practice/05_NeoMisfDet.toml) | `01_learning/05_NeoMisfDet.md` | reviewed |
+| 06 | [NeoTWCor — correction of the crankshaft wheel](01_learning/06_NeoTWCor.md) · [practice](04_practice/06_NeoTWCor.toml) | `01_learning/06_NeoTWCor.md` | reviewed |
 
 ### Which package do I open?
 

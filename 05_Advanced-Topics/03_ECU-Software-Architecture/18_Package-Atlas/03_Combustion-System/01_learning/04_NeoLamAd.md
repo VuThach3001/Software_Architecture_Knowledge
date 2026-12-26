@@ -12,7 +12,7 @@ sources:
     - { package: NeoLamAd, path: "NeoLamAd/NeoFMO_CorValCalc" }
     - { package: NeoLamAd, path: "NeoLamAd/NeoSmkLim_AirMsSel" }
     - { package: NeoLamAd, path: "NeoLamAd/NeoSmkLim_InjMassLim" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

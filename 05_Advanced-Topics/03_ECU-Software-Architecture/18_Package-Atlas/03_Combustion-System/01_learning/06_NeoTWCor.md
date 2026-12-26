@@ -12,7 +12,7 @@ sources:
     - { package: NeoTWCor, path: "NeoTWCor/NeoTAA_Ctl" }
     - { package: NeoTWCor, path: "NeoTWCor/NeoTAA_Adap" }
     - { package: NeoTWCor, path: "NeoTWCor/NeoTWCor_GlbDef" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

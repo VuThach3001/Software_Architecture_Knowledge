@@ -3,7 +3,7 @@ note = "atlas-combustion-system-n-03-neoglwsys"
 [[item]]
 id = "atlas-combustion-system-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to see how the request for the glow plugs becomes an output signal. What do you open?"
 options = ["The state machine `NeoGlwCtl_StM`", "The device part `NeoGlwPlg`", "The power request `NeoGlwCtl_PwrCtl`", "The control part `NeoGlwCtl`"]
@@ -13,7 +13,7 @@ explanation = "The device part turns the request into a signal. The control part
 [[item]]
 id = "atlas-combustion-system-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The glow lamp stays on for too long. Which component do you open first?"
 options = ["`NeoGlwPlg_DD`", "`NeoGlwPlg_HwDrvr`", "`NeoGlwPlg_DD_DigIn`", "`NeoGlwCtl_ActrCtl`"]
@@ -23,7 +23,7 @@ explanation = "`NeoGlwCtl_ActrCtl` controls the lamp. The other three belong to 
 [[item]]
 id = "atlas-combustion-system-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Follow a glow request from the decision to the glow plug. Name the components in order."
 model_answer = "`NeoGlwCtl_StM` decides the phase. `NeoGlwCtl_PwrCtl` forms the request. `NeoGlwCtl_ActrCtl` hands it over to the device part. `NeoGlwPlg_DD` turns it into an output signal, which reaches the electronics through the IO services or through `NeoGlwPlg_HwDrvr`."
@@ -32,7 +32,7 @@ rubric = ["`NeoGlwCtl_StM`: phase", "`NeoGlwCtl_PwrCtl`: request", "`NeoGlwCtl_A
 [[item]]
 id = "atlas-combustion-system-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do `NeoGlwCtl` and `NeoGlwPlg` stand for?"
 back = "`NeoGlwCtl` is the control part of the glow system. `NeoGlwPlg` is the device part."
@@ -40,7 +40,7 @@ back = "`NeoGlwCtl` is the control part of the glow system. `NeoGlwPlg` is the d
 [[item]]
 id = "atlas-combustion-system-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is no part of `NeoGlwSys` engine-synchronous?"
 back = "The glow system must work while the engine stands still. Then there is no crank angle to follow."
@@ -48,7 +48,7 @@ back = "The glow system must work while the engine stands still. Then there is n
 [[item]]
 id = "atlas-combustion-system-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does glowing continue after the start?"
 back = "The combustion chamber is still cold. Glowing makes the combustion quieter and cleaner."

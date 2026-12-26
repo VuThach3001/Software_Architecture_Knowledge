@@ -14,7 +14,7 @@ sources:
     - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_Misfire" }
     - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_StcIfDSM" }
     - { package: NeoMisfDet, path: "NeoMisfDet/NeoMisfDet_Srv06" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

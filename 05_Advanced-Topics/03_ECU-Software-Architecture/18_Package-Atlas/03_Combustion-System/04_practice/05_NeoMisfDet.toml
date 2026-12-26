@@ -3,7 +3,7 @@ note = "atlas-combustion-system-n-05-neomisfdet"
 [[item]]
 id = "atlas-combustion-system-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to see how the results of the package reach the fault management. Which component do you open first?"
 options = ["`NeoMisfDet_StcIfDSM`", "`NeoMisfDet_Srv06`", "`NeoMisfDet_Lib`", "`__NeoMisfDet`"]
@@ -13,7 +13,7 @@ explanation = "`NeoMisfDet_StcIfDSM` is the main interface between the results a
 [[item]]
 id = "atlas-combustion-system-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the AUTOSAR Dem leave to the application?"
 options = ["The storage of a reported fault", "The filtering of misfires of several cylinders", "The support for Service $06", "The status byte of a fault"]
@@ -23,7 +23,7 @@ explanation = "SWS_DiagnosticEventManager 7.9.1 lists the misfire fault handling
 [[item]]
 id = "atlas-combustion-system-q-0027"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Follow a misfire result through the building blocks of `NeoMisfDet`, from the crankshaft to the fault memory."
 model_answer = "The signal part prepares the engine position from `NeoEpm`. The evaluation part judges the signal. The result part collects and summarises the results. The interface component reports to the fault management, which decides about the entry in the fault memory."
@@ -32,7 +32,7 @@ rubric = ["Signal part: prepares the value from `NeoEpm`", "Evaluation part: jud
 [[item]]
 id = "atlas-combustion-system-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is a misfire important for the emissions?"
 back = "Unburnt fuel goes into the exhaust. It raises the emissions and can damage the exhaust treatment."
@@ -40,7 +40,7 @@ back = "Unburnt fuel goes into the exhaust. It raises the emissions and can dama
 [[item]]
 id = "atlas-combustion-system-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `NeoMisfDet_Srv06` provide?"
 back = "The test results for the OBD service with the number 06."
@@ -48,7 +48,7 @@ back = "The test results for the OBD service with the number 06."
 [[item]]
 id = "atlas-combustion-system-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which order do you read the components of `NeoMisfDet`?"
 back = "Start with the interface to the fault management and go backwards along the chain."

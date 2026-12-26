@@ -14,7 +14,7 @@ sources:
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoPosMCCtl_Gov" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoPSC_Co" }
     - { package: NeoConf, path: "NeoConf/NeoCmbCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

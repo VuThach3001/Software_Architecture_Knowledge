@@ -14,7 +14,7 @@ sources:
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwCtl_ActrCtl" }
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwPlg_DD" }
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwPlg_HwDrvr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

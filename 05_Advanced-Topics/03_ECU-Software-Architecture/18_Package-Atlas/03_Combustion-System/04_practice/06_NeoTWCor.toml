@@ -3,7 +3,7 @@ note = "atlas-combustion-system-n-06-neotwcor"
 [[item]]
 id = "atlas-combustion-system-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `NeoTWCor` correct?"
 options = ["The torque of the engine", "The angles of the wheel teeth", "The start of the injection", "The weight of the fuel"]
@@ -13,7 +13,7 @@ explanation = "`TW` stands for trigger wheel, the toothed wheel on the crankshaf
 [[item]]
 id = "atlas-combustion-system-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The size of a stored tooth angle error looks wrong. Which component do you open first?"
 options = ["`NeoTAA_Ctl`", "`__NeoTAA`", "`NeoTAA_Adap`", "`NeoTWCor_GlbDef`"]
@@ -23,7 +23,7 @@ explanation = "`NeoTAA_Adap` calculates the errors and stores them. `NeoTAA_Ctl`
 [[item]]
 id = "atlas-combustion-system-q-0033"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why are the angle errors in the non-volatile memory and not in the calibration data?"
 model_answer = "Calibration data is the same for all vehicles of a type. The errors come from the production of one wheel, so they belong to one engine. The software finds them itself and must keep them after the end of a drive."
@@ -32,7 +32,7 @@ rubric = ["Calibration data is common for a type", "The errors belong to one sin
 [[item]]
 id = "atlas-combustion-system-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the correction table go back to `NeoEpm`?"
 back = "Then the engine position is already corrected, and all its readers profit without own work."
@@ -40,7 +40,7 @@ back = "Then the engine position is already corrected, and all its readers profi
 [[item]]
 id = "atlas-combustion-system-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do the letters `TAA` stand for?"
 back = "Tooth angle adaptation."
@@ -48,7 +48,7 @@ back = "Tooth angle adaptation."
 [[item]]
 id = "atlas-combustion-system-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do recording and calculation run in different tasks?"
 back = "The recording must follow the crankshaft. The calculation takes longer but is not urgent, so it runs in a slow task."
