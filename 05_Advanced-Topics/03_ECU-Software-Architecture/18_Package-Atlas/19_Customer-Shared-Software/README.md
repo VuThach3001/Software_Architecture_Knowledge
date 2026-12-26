@@ -101,16 +101,16 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoSwSACust](01_learning/01_NeoSwSACust.md) · [practice](04_practice/01_NeoSwSACust.toml) | `01_learning/01_NeoSwSACust.md` | draft |
-| 02 | [NeoSwSACust_Secu](01_learning/02_NeoSwSACust_Secu.md) · [practice](04_practice/02_NeoSwSACust_Secu.toml) | `01_learning/02_NeoSwSACust_Secu.md` | draft |
-| 03 | [NeoSwSComVeh_Cust](01_learning/03_NeoSwSComVeh_Cust.md) · [practice](04_practice/03_NeoSwSComVeh_Cust.toml) | `01_learning/03_NeoSwSComVeh_Cust.md` | draft |
-| 04 | [NeoSwSEBCust](01_learning/04_NeoSwSEBCust.md) · [practice](04_practice/04_NeoSwSEBCust.toml) | `01_learning/04_NeoSwSEBCust.md` | draft |
-| 05 | [NeoSwSITKCust](01_learning/05_NeoSwSITKCust.md) · [practice](04_practice/05_NeoSwSITKCust.toml) | `01_learning/05_NeoSwSITKCust.md` | draft |
-| 06 | [NeoSwSVectorCust](01_learning/06_NeoSwSVectorCust.md) · [practice](04_practice/06_NeoSwSVectorCust.toml) | `01_learning/06_NeoSwSVectorCust.md` | draft |
-| 07 | [NeoSwSCust](01_learning/07_NeoSwSCust.md) · [practice](04_practice/07_NeoSwSCust.toml) | `01_learning/07_NeoSwSCust.md` | draft |
-| 08 | [NeoSwSCust_SIL](01_learning/08_NeoSwSCust_SIL.md) · [practice](04_practice/08_NeoSwSCust_SIL.toml) | `01_learning/08_NeoSwSCust_SIL.md` | draft |
-| 09 | [NeoCmbEstCust](01_learning/09_NeoCmbEstCust.md) · [practice](04_practice/09_NeoCmbEstCust.toml) | `01_learning/09_NeoCmbEstCust.md` | draft |
-| 10 | [NeoDevExlCust](01_learning/10_NeoDevExlCust.md) · [practice](04_practice/10_NeoDevExlCust.toml) | `01_learning/10_NeoDevExlCust.md` | draft |
+| 01 | [NeoSwSACust](01_learning/01_NeoSwSACust.md) · [practice](04_practice/01_NeoSwSACust.toml) | `01_learning/01_NeoSwSACust.md` | reviewed |
+| 02 | [NeoSwSACust_Secu](01_learning/02_NeoSwSACust_Secu.md) · [practice](04_practice/02_NeoSwSACust_Secu.toml) | `01_learning/02_NeoSwSACust_Secu.md` | reviewed |
+| 03 | [NeoSwSComVeh_Cust](01_learning/03_NeoSwSComVeh_Cust.md) · [practice](04_practice/03_NeoSwSComVeh_Cust.toml) | `01_learning/03_NeoSwSComVeh_Cust.md` | reviewed |
+| 04 | [NeoSwSEBCust](01_learning/04_NeoSwSEBCust.md) · [practice](04_practice/04_NeoSwSEBCust.toml) | `01_learning/04_NeoSwSEBCust.md` | reviewed |
+| 05 | [NeoSwSITKCust](01_learning/05_NeoSwSITKCust.md) · [practice](04_practice/05_NeoSwSITKCust.toml) | `01_learning/05_NeoSwSITKCust.md` | reviewed |
+| 06 | [NeoSwSVectorCust](01_learning/06_NeoSwSVectorCust.md) · [practice](04_practice/06_NeoSwSVectorCust.toml) | `01_learning/06_NeoSwSVectorCust.md` | reviewed |
+| 07 | [NeoSwSCust](01_learning/07_NeoSwSCust.md) · [practice](04_practice/07_NeoSwSCust.toml) | `01_learning/07_NeoSwSCust.md` | reviewed |
+| 08 | [NeoSwSCust_SIL](01_learning/08_NeoSwSCust_SIL.md) · [practice](04_practice/08_NeoSwSCust_SIL.toml) | `01_learning/08_NeoSwSCust_SIL.md` | reviewed |
+| 09 | [NeoCmbEstCust](01_learning/09_NeoCmbEstCust.md) · [practice](04_practice/09_NeoCmbEstCust.toml) | `01_learning/09_NeoCmbEstCust.md` | reviewed |
+| 10 | [NeoDevExlCust](01_learning/10_NeoDevExlCust.md) · [practice](04_practice/10_NeoDevExlCust.toml) | `01_learning/10_NeoDevExlCust.md` | reviewed |
 
 ### Which package do I open?
 

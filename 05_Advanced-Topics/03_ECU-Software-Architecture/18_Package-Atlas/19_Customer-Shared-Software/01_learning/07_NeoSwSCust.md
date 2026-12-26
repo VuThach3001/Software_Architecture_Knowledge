@@ -11,7 +11,7 @@ sources:
     - { package: NeoSwSCust, path: "NeoSwSCust" }
     - { package: NeoSwSCust, path: "NeoSwSCust/NeoSwSCust_Common" }
     - { package: NeoConf, path: "NeoConf/NeoOSPCust" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

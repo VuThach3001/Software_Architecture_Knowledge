@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: TR_Methodology, section: "3.4.2.12" }
   code:
     - { package: NeoSwSVectorCust, path: "NeoSwSVectorCust" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

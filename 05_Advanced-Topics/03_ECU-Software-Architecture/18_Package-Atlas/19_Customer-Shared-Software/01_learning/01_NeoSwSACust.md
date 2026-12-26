@@ -10,7 +10,7 @@ sources:
     - { package: NeoSwSACust, path: "NeoSwSACust" }
     - { package: NeoSwSACust, path: "NeoSwSACust/__NeoSwSACust" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

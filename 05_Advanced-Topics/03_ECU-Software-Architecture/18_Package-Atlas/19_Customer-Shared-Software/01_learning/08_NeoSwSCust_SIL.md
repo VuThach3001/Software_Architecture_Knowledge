@@ -9,7 +9,7 @@ sources:
     - { package: NeoSIL_Tools, path: "NeoSIL_Tools/Common_SIL/vECU_Creator.py" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/sil_ecu_exclude.mwa" }
     - { package: NeoConf, path: "NeoConf/NeoVBsw/NeoVBswConf/lnkcmd.inv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

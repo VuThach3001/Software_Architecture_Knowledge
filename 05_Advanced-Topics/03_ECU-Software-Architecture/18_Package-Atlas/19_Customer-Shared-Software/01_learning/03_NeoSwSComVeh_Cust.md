@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoSwSComVeh_Cust, path: "NeoSwSComVeh_Cust" }
     - { package: NeoSwSComVeh_Cust, path: "NeoSwSComVeh_Cust/__NeoSwSComVeh_Cust" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

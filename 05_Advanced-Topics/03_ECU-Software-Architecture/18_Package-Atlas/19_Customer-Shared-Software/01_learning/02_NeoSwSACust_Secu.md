@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoSwSACust_Secu, path: "NeoSwSACust_Secu" }
     - { package: NeoConf, path: "NeoConf/NeoSwSACust_Secu" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

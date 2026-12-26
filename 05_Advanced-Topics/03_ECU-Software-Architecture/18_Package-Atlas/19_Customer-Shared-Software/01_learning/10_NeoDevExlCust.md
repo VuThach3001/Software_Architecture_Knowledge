@@ -8,7 +8,7 @@ sources:
     - { package: NeoDevExlCust, path: "NeoDevExlCust" }
     - { package: NeoDevExlCust, path: "NeoDevExlCust/__NeoDevExlCust" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

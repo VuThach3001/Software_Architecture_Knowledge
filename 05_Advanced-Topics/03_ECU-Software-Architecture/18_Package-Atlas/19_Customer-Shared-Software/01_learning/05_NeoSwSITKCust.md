@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoSwSITKCust, path: "NeoSwSITKCust/NeoSwSITKCust_Generic" }
     - { package: NeoSwSITKCust, path: "NeoSwSITKCust/NeoSwSITKCust_Classic" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

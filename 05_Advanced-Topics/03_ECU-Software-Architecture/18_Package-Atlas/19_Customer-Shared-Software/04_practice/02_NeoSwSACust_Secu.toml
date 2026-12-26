@@ -3,7 +3,7 @@ note = "atlas-customer-shared-software-n-02-neoswsacust-secu"
 [[item]]
 id = "atlas-customer-shared-software-q-0007"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who integrates `NeoSwSACust_Secu` into the software?"
 options = ["The customer", "The supplier of the ECU", "The supplier of the compiler", "The workshop"]
@@ -13,7 +13,7 @@ explanation = "The package is the part of the shared security software on the su
 [[item]]
 id = "atlas-customer-shared-software-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You suspect a weak point in a security part. What is the right first step?"
 options = ["Write a public ticket with all details", "Change the file and see what happens", "Use the security process of the company", "Ask in an open forum for a solution"]
@@ -23,7 +23,7 @@ explanation = "A weak point is reported through the security process. Public det
 [[item]]
 id = "atlas-customer-shared-software-q-0009"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name three general reasons to keep a security part in a package of its own."
 model_answer = "Access rights can be stricter than for the rest. A review has a clear border, because every change in the package needs a security review. A new delivery of other functions does not touch the package."
@@ -32,7 +32,7 @@ rubric = ["Stricter access rights", "Clear border for reviews", "Independent of 
 [[item]]
 id = "atlas-customer-shared-software-q-0010"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is the project part of `NeoSwSACust_Secu`?"
 back = "In `NeoConf`, in a folder with the name of the package."
@@ -40,7 +40,7 @@ back = "In `NeoConf`, in a folder with the name of the package."
 [[item]]
 id = "atlas-customer-shared-software-q-0011"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the page of `NeoSwSACust_Secu` leave out, and why?"
 back = "What the functions do and how they are configured. It is project information and could help an attacker."
@@ -48,7 +48,7 @@ back = "What the functions do and how they are configured. It is project informa
 [[item]]
 id = "atlas-customer-shared-software-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why do both the vehicle manufacturer and the ECU supplier have a part in security functions?"
 back = "Because the ECU has to fit the security concept of the whole vehicle."
