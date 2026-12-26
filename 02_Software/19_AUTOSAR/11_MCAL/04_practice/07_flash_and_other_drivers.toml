@@ -1,0 +1,65 @@
+note = "ar-mcal-n-07-flash-and-other-drivers"
+
+[[item]]
+id = "ar-mcal-q-0043"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Where do you look for the FlexRay driver of the reference package?"
+options = ["In the Mcal folder, beside Spi", "In the FlexRay stack, beside its interface", "In the memory package, beside Fls", "In the timer driver, beside its tables"]
+answer = 1
+explanation = "Drivers that serve one stack lie beside that stack. The MCAL layer is larger than the Mcal folder."
+
+[[item]]
+id = "ar-mcal-q-0044"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented example: a serial link sends frames of 22 bits plus a pause of 3 bits at 12.5 Mbit/s. How long is one frame time?"
+answer = 2
+answer_unit = "µs"
+abs_tolerance = 0.01
+explanation = "22 + 3 = 25 bits. 25 / 12.5 = 2 µs."
+
+[[item]]
+id = "ar-mcal-q-0045"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which task fits Ocu better than Pwm?"
+options = ["Dim a lamp with a constant duty", "Drive a fan at a fixed frequency", "Hold a valve at half power", "Start an ADC at one counter value"]
+answer = 3
+explanation = "Ocu reacts when a counter reaches a threshold. The other three tasks need a repeated pulse pattern."
+
+[[item]]
+id = "ar-mcal-q-0046"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A colleague finds a header Eep.h in the reference package and writes: 'This ECU stores its data in an external EEPROM.' How do you answer?"
+model_answer = "The name alone proves nothing. The header belongs to an adapter that keeps old EEPROM-style calls alive. It passes them to Fee, and Fee stores the data in flash. A search for a standard Eep driver finds none. The colleague should follow one call from the adapter downwards before drawing a conclusion."
+rubric = ["A file name does not prove a driver", "Eep.h belongs to an adapter for old calls", "The data goes to flash through Fee", "Next step: follow a call or search for the driver"]
+
+[[item]]
+id = "ar-mcal-q-0047"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between a foreground and a background RAM test?"
+back = "A foreground test finishes in one call. A background test does a small part in each cycle."
+
+[[item]]
+id = "ar-mcal-q-0048"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does one driver own all DMA channels?"
+back = "Several drivers need DMA. A central owner prevents two of them from taking the same channel."
+
+[[item]]
+id = "ar-mcal-q-0049"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does neo_Msc do?"
+back = "It sends switching bits and commands to the power-stage chips over a fast serial link, the microsecond channel."

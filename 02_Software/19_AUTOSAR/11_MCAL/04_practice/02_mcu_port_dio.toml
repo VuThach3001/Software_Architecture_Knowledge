@@ -1,0 +1,65 @@
+note = "ar-mcal-n-02-mcu-port-dio"
+
+[[item]]
+id = "ar-mcal-q-0008"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A pin must become a PWM output instead of a digital output. Which driver holds that setting?"
+options = ["Dio, because it owns the pin level", "Port, because it owns the pin function", "Pwm, because it creates the signal", "Mcu, because it owns the clock"]
+answer = 1
+explanation = "Port decides the function of every pin. Pwm creates the signal, but the signal reaches the pin only through the Port setting."
+
+[[item]]
+id = "ar-mcal-q-0009"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "An invented board configures 80 pin signals. 8 are digital outputs and 4 are digital inputs. What percentage of the signals is plain digital?"
+answer = 15
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "(8 + 4) / 80 = 12 / 80 = 15 %."
+
+[[item]]
+id = "ar-mcal-q-0010"
+status = "draft"
+part = 3
+type = "written"
+prompt = "An active-low enable pin gives a short pulse at every start. Which order of register writes causes it, and how do you fix it?"
+model_answer = "The code switches the pin to output first. The data register still holds 0 from reset, so the pin drives 0 and enables the stage. Write the initial level 1 to the data register first, then set the direction to output. The pin then never drives 0."
+rubric = ["Direction is set before the level", "The data register still holds the reset value 0", "Fix: write the level first, then the direction"]
+
+[[item]]
+id = "ar-mcal-q-0011"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does Mcu_Init do in the reference package?"
+options = ["It starts the PLL and waits for the lock", "It clears the RAM sections after a reset", "It sets the clock of every peripheral", "It checks and stores the configuration pointer"]
+answer = 3
+explanation = "The boot control has already set the clocks, so only the pointer check and the assignment remain."
+
+[[item]]
+id = "ar-mcal-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why is there no Dio_Init in the R19-11 Dio specification?"
+back = "The Port driver initialises the pins that Dio uses. The reference package adds its own Dio_Init to store a configuration pointer."
+
+[[item]]
+id = "ar-mcal-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Mcu_InitClock has returned. Is the PLL locked?"
+back = "Not necessarily. The function returns before the lock. Check the PLL status before you distribute the clock."
+
+[[item]]
+id = "ar-mcal-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Port_SetPinMode is called for a pin that is not configured as changeable. What happens in the reference package?"
+back = "The driver reports a development error. Only pins that are configured as changeable may change their mode."

@@ -1,0 +1,65 @@
+note = "ar-mcal-n-06-watchdog-driver"
+
+[[item]]
+id = "ar-mcal-q-0036"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What does Wdg_SetTriggerCondition(100) tell the watchdog driver?"
+options = ["Reset the chip after exactly 100 ms", "Service the hardware 100 times and stop", "Change the hardware timeout to 100 ms", "Keep servicing for the next 100 ms"]
+answer = 3
+explanation = "The trigger condition is a permission with a time limit. The driver services the hardware until it has run out."
+
+[[item]]
+id = "ar-mcal-q-0037"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented example: a driver services its hardware every 40 ms. The manager gives a trigger condition of 140 ms. How many services does this allow with integer division?"
+answer = 3
+answer_unit = "services"
+abs_tolerance = 0
+explanation = "140 / 40 = 3.5, and integer division drops the remainder. The 20 ms that are left buy nothing."
+
+[[item]]
+id = "ar-mcal-q-0038"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Several watchdog driver instances share the same fixed code. What do the generated functions of one instance add?"
+options = ["Their own copy of the service logic", "The data that belongs to this instance", "A check that the software is healthy", "A second permission for the other cores"]
+answer = 1
+explanation = "The generated functions are thin. They pass the variables and settings of their instance to the shared code."
+
+[[item]]
+id = "ar-mcal-q-0039"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A colleague raises a trigger condition from 100 ms to 120 ms to get more margin. The driver services every 25 ms and uses integer division. What changes, and what would you advise?"
+model_answer = "Nothing changes. 100 / 25 and 120 / 25 both give a counter of 4, because the driver drops the remainder of 20 ms. The permission still covers four services, so 100 ms. The next useful value is 125 ms, which gives a counter of 5. The condition should be a multiple of the service period."
+rubric = ["Both values give a counter of 4", "The remainder is dropped", "125 ms is the next value that adds a service", "Choose a multiple of the service period"]
+
+[[item]]
+id = "ar-mcal-q-0040"
+status = "draft"
+part = 3
+type = "card"
+prompt = "In the invented example the manager runs on core 1, and core 1 hangs. Why does healthy core 0 lose its watchdog too?"
+back = "The manager gives the permission for both cores. Without a new permission the counter of core 0 reaches 0 and the service stops."
+
+[[item]]
+id = "ar-mcal-q-0041"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the job of WdgIf?"
+back = "It passes each call to the right watchdog driver, selected by a device number."
+
+[[item]]
+id = "ar-mcal-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where are the variables of one watchdog driver instance, and where is the service logic?"
+back = "The variables, for example the counter, are in the generated file of the instance. The service logic exists once, in the fixed code of `Mcal/Wdg`."

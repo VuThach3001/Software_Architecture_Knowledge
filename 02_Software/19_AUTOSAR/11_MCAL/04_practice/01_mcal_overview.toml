@@ -1,0 +1,65 @@
+note = "ar-mcal-n-01-mcal-overview"
+
+[[item]]
+id = "ar-mcal-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "You find a complete driver in the MCAL source folder. What proves that the ECU uses it?"
+options = ["Its source file compiles without warnings", "Its header is included by another driver", "Its generated configuration defines channels", "Its folder is part of the delivery"]
+answer = 2
+explanation = "The fixed code may be delivered without being used. The generated configuration decides which channels exist."
+
+[[item]]
+id = "ar-mcal-q-0050"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The invented drive leaves Gpt without a configuration. What follows for the C files of this driver?"
+options = ["They are compiled and give empty objects", "They must be deleted from the source tree", "They get default channels from the generator", "They stop the build with an error message"]
+answer = 0
+explanation = "The generated switch says that the driver is not configured. The preprocessor then removes the code, and the object stays empty."
+
+[[item]]
+id = "ar-mcal-q-0051"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Invented numbers: a project has 9 standard drivers and 16 vendor extension folders. Two standard drivers and 4 extensions are not configured, and 2 more extension folders hold no driver. How many drivers are configured?"
+answer = 17
+answer_unit = "drivers"
+abs_tolerance = 0
+explanation = "Standard: 9 - 2 = 7. Extensions: 16 - 4 - 2 = 10. Together 17."
+
+[[item]]
+id = "ar-mcal-q-0004"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why must core 1 wait before it starts the drivers of the SPI chips? Name the drivers that must be ready and what each one adds."
+model_answer = "Core 0 must first initialise the SPI driver, which controls the SPI units. Port_Init must then connect the pins to these units. Core 0 signals this with a wait point, and only then may core 1 send commands. DMA is not needed for these first transfers, because the CPU moves the data itself before the OS runs."
+rubric = ["Names Spi as the driver that controls the units", "Names Port as the step that connects the pins", "Explains that the wait point orders the two cores"]
+
+[[item]]
+id = "ar-mcal-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "May one MCAL driver call another MCAL driver, according to the layered architecture?"
+back = "No. Horizontal interfaces are not allowed in the MCAL. Configurable notifications are the exception."
+
+[[item]]
+id = "ar-mcal-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can Mcu_Init run after Spi_Init and Adc_Init in the reference package?"
+back = "The boot control has already set the clocks. Mcu_Init does not need to start them."
+
+[[item]]
+id = "ar-mcal-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "When does a function belong in a complex driver instead of the MCAL?"
+back = "When it is not standardised and needs tight timing or special peripherals, for example injection control."

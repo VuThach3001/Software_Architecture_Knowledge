@@ -1,0 +1,65 @@
+note = "ar-mcal-n-05-spi-handler-driver"
+
+[[item]]
+id = "ar-mcal-q-0029"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A chip needs a command word and a data word while its chip select stays active. How do you configure this?"
+options = ["Two sequences with the same priority", "Two jobs in one interruptible sequence", "One job that contains both channels", "Two jobs on two hardware units"]
+answer = 2
+explanation = "The chip select belongs to the job. It stays active for all channels of one job, but not across two jobs."
+
+[[item]]
+id = "ar-mcal-q-0030"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A sequence has jobs with 3, 3 and 10 words of 16 bits. The bus runs at 2 Mbit/s. How long is the data phase? Ignore the chip-select delays."
+answer = 128
+answer_unit = "µs"
+abs_tolerance = 0
+explanation = "16 words x 16 bits = 256 bits. 256 bits / 2 Mbit/s = 128 µs."
+
+[[item]]
+id = "ar-mcal-q-0031"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The OS is running. Which event tells the Spi handler of the reference package that a job has been received?"
+options = ["The interrupt of the receive DMA channel", "The interrupt of the SPI hardware unit", "A cyclic main function of the driver", "A timer channel of the timer module"]
+answer = 0
+explanation = "The receive channel ends when the last word has arrived. Its DMA interrupt calls the handler. Only before the OS runs and at shutdown does the CPU poll."
+
+[[item]]
+id = "ar-mcal-q-0032"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Spi_SyncTransmit has returned E_OK, but the received data is wrong. Explain how this can happen and what the caller must check."
+model_answer = "E_OK only says that the driver accepted the request. The transfer itself can still fail after that. The caller must read Spi_GetSequenceResult and use the received data only when the sequence result is good."
+rubric = ["E_OK means the request was accepted", "The transfer can still have failed", "Check Spi_GetSequenceResult before using the data"]
+
+[[item]]
+id = "ar-mcal-q-0033"
+status = "draft"
+part = 1
+type = "card"
+prompt = "When may another sequence run in the middle of an interruptible sequence?"
+back = "Between two of its jobs. A job that is already running is never cut."
+
+[[item]]
+id = "ar-mcal-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Who must keep an external SPI buffer stable, and for how long?"
+back = "The user of the driver, until the transfer has finished."
+
+[[item]]
+id = "ar-mcal-q-0035"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why do the clients of the reference package use a transmit wrapper instead of Spi_AsyncTransmit?"
+back = "One call works in all phases. Before the OS runs it waits for the transfer, later it only queues the sequence."
