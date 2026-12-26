@@ -16,7 +16,7 @@ sources:
     - { package: NeoSecServices, path: "NeoSecServices/Csm" }
     - { package: NeoSecServices, path: "NeoSecServices/SecOC" }
     - { package: NeoConf, path: "NeoConf/NeoSecServices" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

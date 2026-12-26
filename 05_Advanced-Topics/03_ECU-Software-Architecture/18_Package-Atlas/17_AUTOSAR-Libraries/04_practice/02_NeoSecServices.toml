@@ -3,7 +3,7 @@ note = "atlas-autosar-libraries-n-02-neosecservices"
 [[item]]
 id = "atlas-autosar-libraries-q-0007"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which subject do you look up in `NeoSecuMgr` and not in `NeoSecServices`?"
 options = ["Secured messages", "Management of keys", "Secure boot", "Security events"]
@@ -13,7 +13,7 @@ explanation = "`NeoSecServices` holds modules with an AUTOSAR specification. AUT
 [[item]]
 id = "atlas-autosar-libraries-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which order does a crypto request pass the three layers?"
 options = ["`CryIf`, `Csm`, crypto driver", "`Csm`, `CryIf`, crypto driver", "`Csm`, crypto driver, `CryIf`", "Crypto driver, `CryIf`, `Csm`"]
@@ -23,7 +23,7 @@ explanation = "The service manager accepts the job, the interface finds the driv
 [[item]]
 id = "atlas-autosar-libraries-q-0009"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the forwarder of `SecOC` write entries into `Csm`, `CryIf` and the crypto driver?"
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Each layer of the crypto stack needs its own entry", "The message is 
 [[item]]
 id = "atlas-autosar-libraries-q-0010"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three techniques in `NeoSecServices` and one module for each"
 back = "Xpand templates (`Csm`), Java with FreeMarker templates (`KeyM`), ready C code (`neo_CCL`; `IdsM` is mostly C with a generated part)."
@@ -44,7 +44,7 @@ back = "Xpand templates (`Csm`), Java with FreeMarker templates (`KeyM`), ready 
 [[item]]
 id = "atlas-autosar-libraries-q-0011"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the folder `Crypto` hold, if both drivers have folders of their own?"
 back = "The common part: the parameter definition, general types and a forwarder for both drivers."
@@ -52,7 +52,7 @@ back = "The common part: the parameter definition, general types and a forwarder
 [[item]]
 id = "atlas-autosar-libraries-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which header does a project complete to connect a security module with the locks of the platform?"
 back = "`<Module>_Cfg_SchM.h`. It starts as a template in the package. The filled version is in `NeoConf/NeoSecServices/<Module>`."

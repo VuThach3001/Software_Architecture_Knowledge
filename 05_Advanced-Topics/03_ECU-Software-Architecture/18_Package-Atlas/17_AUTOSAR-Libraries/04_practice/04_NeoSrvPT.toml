@@ -3,7 +3,7 @@ note = "atlas-autosar-libraries-n-04-neosrvpt"
 [[item]]
 id = "atlas-autosar-libraries-q-0019"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to know whether a fixed-point service is forwarded to an AUTOSAR library. Which file do you open first?"
 options = ["`neosrvx_conf.h`", "`neosrvx_autosar.h`", "`Mfx_Cfg.h`", "`neosrvx_adapter.c`"]
@@ -13,7 +13,7 @@ explanation = "This header maps service names to AUTOSAR functions. The configur
 [[item]]
 id = "atlas-autosar-libraries-q-0020"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part of `NeoSrvPT` needs a cyclic process?"
 options = ["The filters in `NeoSrvX`", "The conversions in `NeoSrvF`", "The software timers in `NeoSrvB`", "The forwarding headers"]
@@ -23,7 +23,7 @@ explanation = "The timers need a common time base. A process with a fixed period
 [[item]]
 id = "atlas-autosar-libraries-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Compare how a project chooses the memory location of a function in `NeoSrvPT` and in `NeoSrvLibs`."
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["The choice exists per function in both packages", "NeoSrvPT: hand-mai
 [[item]]
 id = "atlas-autosar-libraries-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three modules of `NeoSrvPT`"
 back = "`NeoSrvB`: basics such as bits, counters, timers. `NeoSrvX`: fixed point. `NeoSrvF`: floating point."
@@ -44,7 +44,7 @@ back = "`NeoSrvB`: basics such as bits, counters, timers. `NeoSrvX`: fixed point
 [[item]]
 id = "atlas-autosar-libraries-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Main AUTOSAR targets of the forwarding headers of `NeoSrvX` and `NeoSrvF`"
 back = "`NeoSrvX`: `Ifx` and `Efx`. `NeoSrvF`: `Mfl` and `Ifl`."
@@ -52,7 +52,7 @@ back = "`NeoSrvX`: `Ifx` and `Efx`. `NeoSrvF`: `Mfl` and `Ifl`."
 [[item]]
 id = "atlas-autosar-libraries-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name two services of `NeoSrvPT` that are a reason to use it although `NeoSrvLibs` exists"
 back = "Examples: a curve or map behind one pointer, a software timer, a curve with a 16-bit axis and 32-bit values."

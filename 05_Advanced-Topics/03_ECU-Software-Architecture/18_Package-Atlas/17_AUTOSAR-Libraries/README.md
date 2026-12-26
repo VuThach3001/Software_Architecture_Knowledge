@@ -39,10 +39,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoE2EServices — CRC and end-to-end protection as generated libraries](01_learning/01_NeoE2EServices.md) · [practice](04_practice/01_NeoE2EServices.toml) | `01_learning/01_NeoE2EServices.md` | draft |
-| 02 | [NeoSecServices — the AUTOSAR security modules](01_learning/02_NeoSecServices.md) · [practice](04_practice/02_NeoSecServices.toml) | `01_learning/02_NeoSecServices.md` | draft |
-| 03 | [NeoSrvLibs — the AUTOSAR math libraries and two extensions](01_learning/03_NeoSrvLibs.md) · [practice](04_practice/03_NeoSrvLibs.toml) | `01_learning/03_NeoSrvLibs.md` | draft |
-| 04 | [NeoSrvPT — the powertrain service library and its AUTOSAR forwarding](01_learning/04_NeoSrvPT.md) · [practice](04_practice/04_NeoSrvPT.toml) | `01_learning/04_NeoSrvPT.md` | draft |
+| 01 | [NeoE2EServices — CRC and end-to-end protection as generated libraries](01_learning/01_NeoE2EServices.md) · [practice](04_practice/01_NeoE2EServices.toml) | `01_learning/01_NeoE2EServices.md` | reviewed |
+| 02 | [NeoSecServices — the AUTOSAR security modules](01_learning/02_NeoSecServices.md) · [practice](04_practice/02_NeoSecServices.toml) | `01_learning/02_NeoSecServices.md` | reviewed |
+| 03 | [NeoSrvLibs — the AUTOSAR math libraries and two extensions](01_learning/03_NeoSrvLibs.md) · [practice](04_practice/03_NeoSrvLibs.toml) | `01_learning/03_NeoSrvLibs.md` | reviewed |
+| 04 | [NeoSrvPT — the powertrain service library and its AUTOSAR forwarding](01_learning/04_NeoSrvPT.md) · [practice](04_practice/04_NeoSrvPT.toml) | `01_learning/04_NeoSrvPT.md` | reviewed |
 
 ### Which package do I open?
 

@@ -13,7 +13,7 @@ sources:
     - { package: NeoSrvPT, path: "NeoSrvPT/NeoSrvX/neosrvx_autosar.h" }
     - { package: NeoConf, path: "NeoConf/NeoSrvPT/neosrvx_conf.h" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

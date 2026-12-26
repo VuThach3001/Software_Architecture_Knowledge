@@ -14,7 +14,7 @@ sources:
     - { package: NeoE2EServices, path: "NeoE2EServices/E2EXf" }
     - { package: NeoE2EServices, path: "NeoE2EServices/neo_E2EProtnWrpr" }
     - { package: NeoConf, path: "NeoConf/NeoE2EServices" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

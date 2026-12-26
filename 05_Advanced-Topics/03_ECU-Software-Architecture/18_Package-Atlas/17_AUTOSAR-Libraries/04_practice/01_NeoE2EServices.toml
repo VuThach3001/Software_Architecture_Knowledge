@@ -3,7 +3,7 @@ note = "atlas-autosar-libraries-n-01-neoe2eservices"
 [[item]]
 id = "atlas-autosar-libraries-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to read the C code of a CRC function. Where is it?"
 options = ["In `NeoE2EServices/Crc`, as a hand-written C file", "In `NeoSrvLibs/Bfx`, with the other bit functions", "In `_neoout/Crc.c`, written by a generator", "In `NeoConf/NeoE2EServices/Crc`, beside the values"]
@@ -13,7 +13,7 @@ explanation = "The package holds templates only. The generator writes the C file
 [[item]]
 id = "atlas-autosar-libraries-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which module does the RTE call to reach the E2E library?"
 options = ["`E2EXf`", "`neo_E2EProtnWrpr`", "`Crc`", "`__NeoE2EServices`"]
@@ -23,7 +23,7 @@ explanation = "The transformer is made for the RTE. The wrapper serves glue code
 [[item]]
 id = "atlas-autosar-libraries-q-0003"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A colleague searches `NeoConf/NeoE2EServices` for a setting of one message and does not find it. Explain why this is possible and where to look next."
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Values come from several places and are merged", "Network data in Neo
 [[item]]
 id = "atlas-autosar-libraries-q-0004"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Four modules of `NeoE2EServices`"
 back = "`Crc` (check numbers), `E2E` (protect and check functions), `E2EXf` (transformer for the RTE), `neo_E2EProtnWrpr` (wrapper for glue code)."
@@ -44,7 +44,7 @@ back = "`Crc` (check numbers), `E2E` (protect and check functions), `E2EXf` (tra
 [[item]]
 id = "atlas-autosar-libraries-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who keeps the state (for example a counter) of an E2E-protected message?"
 back = "Not the library. The caller, the transformer or the wrapper supplies the state with each call."
@@ -52,7 +52,7 @@ back = "Not the library. The caller, the transformer or the wrapper supplies the
 [[item]]
 id = "atlas-autosar-libraries-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Role of `*.chk`, `*.xpt` and `*.ext` in a module of `NeoE2EServices`"
 back = "`*.chk`: rules of the validator. `*.xpt`: templates of the generated files. `*.ext`: helper functions for both."

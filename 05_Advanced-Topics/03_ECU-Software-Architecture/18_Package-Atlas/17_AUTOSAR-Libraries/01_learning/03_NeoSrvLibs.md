@@ -14,7 +14,7 @@ sources:
     - { package: NeoSrvLibs, path: "NeoSrvLibs/neo_SrvMT" }
     - { package: NeoConf, path: "NeoConf/NeoSrvLibs" }
     - { package: configuration_output, path: "_neoout/Mfx_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
