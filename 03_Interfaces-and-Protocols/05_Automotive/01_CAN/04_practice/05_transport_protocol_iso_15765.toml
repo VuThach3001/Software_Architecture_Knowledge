@@ -1,0 +1,77 @@
+note = "can-n-05-transport-protocol-iso-15765"
+
+[[item]]
+id = "can-q-0033"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A flow control frame starts with `30 04 F3`. What does the receiver ask for?"
+options = ["4 frames, then a new FC, with 300 µs pauses", "4 frames, then a new FC, with 243 ms pauses", "No limit of frames, with a pause of 4 ms", "Wait, and ask again after 4 frames"]
+answer = 0
+explanation = "Status 0 means continue, the block size is 4, and F3 is in the range F1 to F9, so 3 × 100 µs."
+
+[[item]]
+id = "can-q-0034"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A message of 50 bytes is sent with normal addressing in 8-byte frames. The block size is 3. How many flow control frames are needed?"
+answer = 3
+answer_unit = "frames"
+abs_tolerance = 0
+explanation = "The FF carries 6 bytes. 44 bytes remain: 44 / 7 = 6.3, so 7 CFs. Blocks of 3 + 3 + 1 need 3 FCs."
+
+[[item]]
+id = "can-q-0035"
+status = "draft"
+part = 1
+type = "numeric"
+prompt = "A message of 150 bytes is sent with normal addressing in 8-byte frames. What is the sequence number of the last consecutive frame?"
+answer = 5
+answer_unit = "(sequence number)"
+abs_tolerance = 0
+explanation = "144 bytes after the FF need 21 CFs. The numbers run 1 to 15, then 0, 1, 2 … The 21st CF has 21 modulo 16 = 5."
+
+[[item]]
+id = "can-q-0036"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented answer: `10 08 62 2A 11 4E 45 4F`, then `21 2D 37 CC CC CC CC CC`. How many bytes of the second frame are padding?"
+answer = 5
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "The length is 8. The FF carries 6 bytes, so the CF carries 2: 2D and 37. The other 5 bytes are padding. The text after 62 2A 11 is \"NEO-7\"."
+
+[[item]]
+id = "can-q-0037"
+status = "draft"
+part = 1
+type = "written"
+prompt = "A tester sends a request and sees only the first frame of the answer. After about one second the ECU gives up. What went wrong, and where do you look first?"
+model_answer = "The ECU sent the first frame and waited for a flow control frame. None arrived, so its timer N_Bs ended after 1,000 ms. Look for the flow control in the trace. Perhaps the tester did not send it, or used a wrong id or a wrong addressing format."
+rubric = ["The sender waits for flow control", "The timer is N_Bs", "Search the FC in the trace", "Check id and addressing of the FC"]
+
+[[item]]
+id = "can-q-0038"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What are the four frame types of ISO-TP and their first half bytes?"
+back = "0 single frame, 1 first frame, 2 consecutive frame, 3 flow control."
+
+[[item]]
+id = "can-q-0039"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which side runs N_Bs, and which side runs N_Cr?"
+back = "The sender runs N_Bs while it waits for a flow control. The receiver runs N_Cr while it waits for the next consecutive frame."
+
+[[item]]
+id = "can-q-0040"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a first frame that starts with `10 00` mean?"
+back = "An escape: the length does not fit into 12 bits. The real length follows in the next 4 bytes."

@@ -1,0 +1,77 @@
+note = "can-n-01-frame-arbitration-errors"
+
+[[item]]
+id = "can-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A node sends a recessive id bit and reads a dominant level. What does it do?"
+options = ["It sends an error flag", "It repeats the same bit", "It stops sending and listens", "It waits for the ACK slot"]
+answer = 2
+explanation = "Another node with a lower id is sending. During arbitration this is normal and not a bit error."
+
+[[item]]
+id = "can-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The invented ids 0x2B1, 0x2A7 and 0x2B4 start together. At which id bit (10 is the first, 0 the last) does 0x2B1 lose the arbitration?"
+answer = 4
+answer_unit = "bit number"
+abs_tolerance = 0
+explanation = "In binary: 0x2B1 = 01010110001, 0x2A7 = 01010100111, 0x2B4 = 01010110100. The first difference is at bit 4. 0x2A7 sends 0 there, the other two send 1 and stop."
+
+[[item]]
+id = "can-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A data frame has an 11-bit id and 4 data bytes. How many microseconds does it need at 250 kbit/s in the worst case, with all stuff bits and the 3 bits of intermission?"
+answer = 380
+answer_unit = "µs"
+abs_tolerance = 0
+explanation = "Without stuffing: 108 - 32 = 76 bits, plus 3 = 79. Stuffed part: 34 + 32 = 66 bits, (66 - 1) / 4 = 16 stuff bits. 79 + 16 = 95 bits of 4 µs each."
+
+[[item]]
+id = "can-q-0004"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A bus runs at 250 kbit/s. Six messages with 8 bytes come every 10 ms (135 bits each), and five messages with 4 bytes every 50 ms (95 bits each). What is the worst-case bus load?"
+answer = 36.2
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "6 × 135 × 100 = 81,000 and 5 × 95 × 20 = 9,500. The sum is 90,500 bit/s. Divided by 250,000 this is 36.2 %."
+
+[[item]]
+id = "can-q-0005"
+status = "draft"
+part = 1
+type = "written"
+prompt = "A single ECU is on the desk, without any other CAN node. It sends one frame. Describe what you see on the bus and why."
+model_answer = "The frame is repeated again and again. All bits are correct, but no other node drives the ACK slot, so it stays recessive. The sender finds an acknowledge error, sends an error flag and repeats the frame automatically. A second node that receives with the same bit rate ends the repetition."
+rubric = ["The same frame is repeated", "The ACK slot stays recessive", "It is an acknowledge error, not a wrong frame", "A second active node solves it"]
+
+[[item]]
+id = "can-q-0006"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which part of a classic frame is bit-stuffed?"
+back = "From the start of frame to the last CRC bit. The CRC delimiter, the ACK field and the end of frame have a fixed form."
+
+[[item]]
+id = "can-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a dominant ACK slot prove?"
+back = "At least one node received the frame correctly. It does not say which node, or that an application used the data."
+
+[[item]]
+id = "can-q-0008"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What are the five error types of CAN?"
+back = "Bit error, stuff error, CRC error, form error and acknowledge error."

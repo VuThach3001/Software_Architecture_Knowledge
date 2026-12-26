@@ -1,0 +1,76 @@
+note = "can-n-02-can-fd"
+
+[[item]]
+id = "can-q-0009"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why can the data phase of a CAN FD frame use a higher bit rate than the arbitration phase?"
+options = ["Only one node is sending in this phase", "The data bits are not checked by a CRC", "The receivers do not need to synchronise", "The cable is shorter for the data bits"]
+answer = 0
+explanation = "During arbitration and acknowledge several nodes send, so a bit must travel to the farthest node and back. In the data phase this is not needed."
+
+[[item]]
+id = "can-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An FD frame has an 11-bit id and 16 data bytes. Invented bit rates: 250 kbit/s and 1 Mbit/s. How long is it, with intermission and without normal stuff bits?"
+answer = 277
+answer_unit = "µs"
+abs_tolerance = 0.5
+explanation = "Slow: 17 + 12 = 29 bits × 4 µs = 116 µs. Fast: ESI 1 + DLC 4 + data 128 + stuff count 4 + CRC-17 17 + fixed stuff bits 6 + delimiter 1 = 161 bits × 1 µs. Together 277 µs."
+
+[[item]]
+id = "can-q-0011"
+status = "draft"
+part = 1
+type = "numeric"
+prompt = "You want to send 27 bytes in one CAN FD frame. How many padding bytes are needed?"
+answer = 5
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "Possible lengths are 24 and 32. The next larger one is 32 (DLC 13), so 32 - 27 = 5 bytes are padding."
+
+[[item]]
+id = "can-q-0012"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "On a bus with one old classic node, every frame with FDF recessive ends in an error. What happens?"
+options = ["The FD nodes lose the arbitration every time", "The frame has no ACK slot for classic nodes", "The FD nodes switch to the wrong slow bit rate", "The classic node misreads the frame and flags an error"]
+answer = 3
+explanation = "It does not know the format after FDF. It finds an error and destroys the frame for all nodes."
+
+[[item]]
+id = "can-q-0013"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Explain transmitter delay compensation to a colleague who knows classic CAN."
+model_answer = "A sender reads back its own bits to find bit errors. The bit returns only after the loop delay of the transceiver. In the fast phase this delay can be longer than the time to the sample point, so the sender would read the previous bit and report a false error. It therefore measures the delay in each frame and checks its own bits later, at a secondary sample point."
+rubric = ["The sender reads back its own bits", "The loop delay is long compared with a fast bit", "Without help a false bit error is found", "The check moves to a secondary sample point"]
+
+[[item]]
+id = "can-q-0014"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What do the bits FDF, BRS and ESI say when they are recessive?"
+back = "FDF: this is a CAN FD frame. BRS: the fast bit rate is used from here. ESI: the sender is error passive."
+
+[[item]]
+id = "can-q-0015"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which data lengths belong to the DLC codes 9 to 15 in CAN FD?"
+back = "12, 16, 20, 24, 32, 48 and 64 bytes."
+
+[[item]]
+id = "can-q-0016"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does an ISO CAN FD frame contain a stuff count?"
+back = "A bit error can create or remove a stuff bit and shift the bit stream, which weakens the CRC. The receiver compares the count with its own."
