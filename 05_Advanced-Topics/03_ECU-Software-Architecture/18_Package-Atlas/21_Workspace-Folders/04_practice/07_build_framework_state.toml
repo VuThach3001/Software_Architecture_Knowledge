@@ -1,0 +1,54 @@
+note = "atlas-workspace-folders-n-07-build-framework-state"
+
+[[item]]
+id = "atlas-workspace-folders-q-0037"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "An action of phase 1 failed. Where is its own log?"
+options = ["`.buildframework/default/actionLogging`", "`.buildframework/NeoBuildTool/actionLogging`", "`_neogen/neobuild/module`", "`_ci`"]
+answer = 0
+explanation = "`default` stands for the configuration process. `NeoBuildTool` belongs to phase 2."
+
+[[item]]
+id = "atlas-workspace-folders-q-0038"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Two actions run in the wrong order. Where do you correct this?"
+options = ["In `buildframework.cfg`", "In the files with the ending `.ser`", "In the manifest of the module", "In `_neolog/neofw`"]
+answer = 2
+explanation = "The framework calculates the plan from the manifests. A missing input or output there leads to a wrong order."
+
+[[item]]
+id = "atlas-workspace-folders-q-0039"
+type = "written"
+status = "draft"
+part = 2
+prompt = "How do you find out why action A must run before action B?"
+model_answer = "I open the plan buildframework.cfg of the phase. I search action B and read its inputs and predecessors. If an output of A is an input of B, the data sets the order. If A is only in the list of predecessors, somebody set the order explicitly in the manifest."
+rubric = ["Open the plan of the right phase", "Compare the outputs of A with the inputs of B", "Check the explicit predecessors"]
+
+[[item]]
+id = "atlas-workspace-folders-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `.buildframework/default` stand for?"
+back = "For phase 1, the configuration process."
+
+[[item]]
+id = "atlas-workspace-folders-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which files in `persistence` are not made for people?"
+back = "The `.ser` files. They store the state of the last run in a binary format."
+
+[[item]]
+id = "atlas-workspace-folders-q-0042"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where does the plan of the framework come from?"
+back = "From the build action manifests of the modules. The framework calculates it at the start of a run."
