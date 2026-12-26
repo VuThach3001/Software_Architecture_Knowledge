@@ -2,7 +2,7 @@ note = "ecu-asw-system-diagnosis-n-02-diagnostic-application"
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Where does the link between a DID and a plain signal of the list stand?"
@@ -12,7 +12,7 @@ explanation = "A list in the calibration data connects DIDs with signal numbers,
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A value must be calculated at the moment of the request. Which kind of signal fits?"
@@ -22,7 +22,7 @@ explanation = "A virtual signal calls a function and returns its result."
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The internal temperature is 250 with 0.1 °C per step. The external value has 1 °C per step and an offset of 40. How many external steps stand in the answer, as a decimal number?"
@@ -33,7 +33,7 @@ explanation = "250 × 0.1 + 40 = 65."
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0011"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A sensor wire is broken, but the tester shows a normal temperature. Explain why, and say what the component should offer to the workshop."
@@ -42,7 +42,7 @@ rubric = ["Name the substitute value", "Say why the component uses it", "Ask for
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can a pure measurement point not become a signal?"
@@ -50,7 +50,7 @@ back = "The software only writes it for the measurement tool. No C code may read
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which file shows after the build whether a new signal was accepted?"
@@ -58,7 +58,7 @@ back = "The report of the signal generator, `neosignals_report.txt`. It lists th
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is an ECUC fragment of a DID function?"

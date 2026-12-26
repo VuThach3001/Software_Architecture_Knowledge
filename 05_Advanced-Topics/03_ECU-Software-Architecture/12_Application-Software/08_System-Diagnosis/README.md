@@ -37,9 +37,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Al
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [System observer](01_learning/01_system_observer.md) · [practice](04_practice/01_system_observer.toml) | `01_learning/01_system_observer.md` | draft |
-| 02 | [Diagnostic application](01_learning/02_diagnostic_application.md) · [practice](04_practice/02_diagnostic_application.toml) | `01_learning/02_diagnostic_application.md` | draft |
-| 03 | [Fault management application side](01_learning/03_fault_management_application_side.md) · [practice](04_practice/03_fault_management_application_side.toml) | `01_learning/03_fault_management_application_side.md` | draft |
+| 01 | [System observer](01_learning/01_system_observer.md) · [practice](04_practice/01_system_observer.toml) | `01_learning/01_system_observer.md` | reviewed |
+| 02 | [Diagnostic application](01_learning/02_diagnostic_application.md) · [practice](04_practice/02_diagnostic_application.toml) | `01_learning/02_diagnostic_application.md` | reviewed |
+| 03 | [Fault management application side](01_learning/03_fault_management_application_side.md) · [practice](04_practice/03_fault_management_application_side.toml) | `01_learning/03_fault_management_application_side.md` | reviewed |
 
 ## In the Reference Package
 - `NeoSysCo`, `NeoDiaApl`, `NeoDSMApl`.

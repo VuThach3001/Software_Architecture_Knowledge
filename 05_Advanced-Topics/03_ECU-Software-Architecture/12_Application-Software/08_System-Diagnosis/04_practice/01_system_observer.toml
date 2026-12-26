@@ -2,7 +2,7 @@ note = "ecu-asw-system-diagnosis-n-01-system-observer"
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What does the system observer add to the verdict of a monitor?"
@@ -12,7 +12,7 @@ explanation = "The verdict only says passed or failed. The observer collects how
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A monitor stores its test result but never calls the observer. How can its result still reach a channel?"
@@ -22,7 +22,7 @@ explanation = "The adapter reads stored test results with their limits, normalis
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A monitor has an upper limit of 90 and a reference of 50. Its result is 74. How far is the result on the way from the reference to the limit?"
@@ -33,7 +33,7 @@ explanation = "(74 − 50) ÷ (90 − 50) = 24 ÷ 40 = 0.6, so 60 %. The normali
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0004"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain why the observer needs normalised values and what the values 0, 1 and 1.05 mean."
@@ -42,7 +42,7 @@ rubric = ["Say that different units cannot be compared", "Give the formula or de
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Is `NeoSysCo` a coordinator of the engine?"
@@ -50,7 +50,7 @@ back = "No. It holds observation functions for on-board diagnosis."
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Who connects the identifier of a result to a channel of the observer?"
@@ -58,7 +58,7 @@ back = "The project, with calibration data. The component only offers its result
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is a snapshot in an observer, and which question does it answer?"

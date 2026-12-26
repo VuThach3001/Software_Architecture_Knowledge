@@ -14,7 +14,7 @@ sources:
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoSignals_Std/neosignals_std_confrules.xml" }
     - { package: NeoConf, path: "NeoConf/NeoComDia/neobassvrappl_signals_confdata.xml" }
     - { package: configuration_output, path: "_neoout/neosignals_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

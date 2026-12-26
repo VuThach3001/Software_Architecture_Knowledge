@@ -2,7 +2,7 @@ note = "ecu-asw-system-diagnosis-n-03-fault-management-application-side"
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0015"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A component declares a new fault check. What is missing in its file, on purpose?"
@@ -12,7 +12,7 @@ explanation = "The generator creates a calibration parameter for the trouble cod
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0016"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Where do you find the final list of faults that stop a function?"
@@ -22,7 +22,7 @@ explanation = "The component file is only a proposal, and the project configurat
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A monitor runs every 100 ms and its debounce time is 500 ms. The first bad result comes at 200 ms, and all later results are bad. At which time does the verdict become failed?"
@@ -33,7 +33,7 @@ explanation = "Debouncing starts at 200 ms and lasts 500 ms: 200 + 500 = 700 ms.
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0018"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain how a fault check and a function can block each other, and which two lists help to find such a circle."
@@ -42,7 +42,7 @@ rubric = ["Say that the check stops the function", "Say that only the function c
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the code of a component not compile if a fault check has no description?"
@@ -50,7 +50,7 @@ back = "The generator creates the name from the description. Without it, the nam
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is an alias name for fault checks?"
@@ -58,7 +58,7 @@ back = "A name that stands for a group of checks. The project says which checks 
 
 [[item]]
 id = "ecu-asw-system-diagnosis-q-0021"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "How can a basic-software module that uses the Dem interface report into the same fault memory?"

@@ -15,7 +15,7 @@ sources:
     - { package: NeoSysCo, path: "NeoSysCo/NeoSysOba_TstrIf" }
     - { package: NeoDSMApl, path: "NeoDSMApl/NeoDTRObs/neodtrobs.c" }
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoEcuDiagAppl_DID/neoecudiagappl_did_manual.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

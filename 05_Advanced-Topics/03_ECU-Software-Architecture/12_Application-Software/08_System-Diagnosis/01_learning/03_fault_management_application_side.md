@@ -17,7 +17,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoDSMApl" }
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
     - { package: configuration_output, path: "_neoout/neodfes_dtc_man_auto_neoparvar.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
