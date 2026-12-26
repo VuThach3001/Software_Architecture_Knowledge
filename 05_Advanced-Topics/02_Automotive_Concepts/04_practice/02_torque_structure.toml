@@ -1,0 +1,74 @@
+note = "automotive-concepts-n-02-torque-structure"
+
+[[item]]
+id = "automotive-concepts-q-0009"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Traction control sends a torque request to stop the wheels from spinning. How should the coordinator combine it with the driver demand?"
+options = ["Take the sum of both", "Take the maximum of both", "Take the minimum of both", "Take the average of both"]
+answer = 2
+explanation = "The request means 'not more than', so the smaller value wins."
+
+[[item]]
+id = "automotive-concepts-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The clutch torque demand is 90 Nm, the auxiliaries take 15 Nm and the engine losses are 35 Nm. What is the inner torque?"
+answer = 140
+answer_unit = "Nm"
+explanation = "90 + 15 = 105 Nm at the crankshaft, and 105 + 35 = 140 Nm inside the engine."
+
+[[item]]
+id = "automotive-concepts-q-0011"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A cylinder gets 696 mg of air. The lowest allowed lambda is 1.2, and the fuel needs 14.5 mg of air per mg. One mg of fuel gives 4 Nm. Which inner torque does the smoke limit allow?"
+answer = 160
+answer_unit = "Nm"
+explanation = "696 ÷ (14.5 × 1.2) = 40 mg, and 40 × 4 = 160 Nm."
+
+[[item]]
+id = "automotive-concepts-q-0012"
+status = "draft"
+part = 1
+type = "written"
+prompt = "During a gear shift the set path goes down, but the lead path stays up. Explain why."
+model_answer = "The gearbox needs less torque only for a moment. The fuel follows the set path and can drop and return at once. The air follows the lead path. If the air was reduced too, it would be missing after the shift, because the turbocharger needs time. So the air stays ready."
+rubric = ["The reduction lasts only a short time", "Fuel is fast and follows the set path", "Air is slow and must be ready after the shift"]
+
+[[item]]
+id = "automotive-concepts-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What lies between crankshaft torque and inner torque?"
+back = "The losses of the engine itself: friction and pumping work."
+
+[[item]]
+id = "automotive-concepts-q-0014"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How does the ECU know the actual torque without a torque sensor?"
+back = "It calculates the torque from the fuel mass and the efficiency of the combustion."
+
+[[item]]
+id = "automotive-concepts-q-0015"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Absolute and relative torque request of a gearbox: what is the difference?"
+back = "Absolute: reduce or increase the torque TO a value. Relative: change it BY a value. The type is part of the interface."
+
+[[item]]
+id = "automotive-concepts-q-0016"
+status = "draft"
+part = 1
+type = "numeric"
+prompt = "A software stores the engine losses as the smallest possible crankshaft torque: −25 Nm. The inner torque is 145 Nm. What is the crankshaft torque?"
+answer = 120
+answer_unit = "Nm"
+explanation = "The stored value is negative, so it is added: 145 + (−25) = 120 Nm."
