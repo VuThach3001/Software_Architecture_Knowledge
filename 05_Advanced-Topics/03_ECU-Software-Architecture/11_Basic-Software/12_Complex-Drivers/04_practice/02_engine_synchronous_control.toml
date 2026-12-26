@@ -1,0 +1,65 @@
+note = "ecu-bsw-complex-drivers-n-02-engine-synchronous-control"
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which part decides at which angle the next event comes?"
+options = ["The sequence part of `NeoEpm`", "The task link of `NeoESC`", "An alarm of the OS", "The sample-time stack"]
+answer = 0
+explanation = "`NeoEpm` keeps the table of angles. `NeoESC` decides which task runs for the event."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "An event arrives while the previous chain still runs. What does the task link do?"
+options = ["It starts the pre-task a second time in parallel", "It drops the event and stores an error", "It counts the event and serves it after the chain", "It stops the chain and starts again"]
+answer = 2
+explanation = "At the end of the chain, the scheduler function triggers the pre-task directly, without a new software interrupt."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0045"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented engine: 2000 rpm, S0 is 84° before TDC. The cylinder has its TDC at 600°, and one increment is 6°. Which increment of the working cycle belongs to this event, before the offset is added?"
+answer = 86
+answer_unit = "increment number"
+abs_tolerance = 0
+explanation = "600 − 84 = 516°. 516 / 6 = 86."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0011"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain why an angle event is stored with a time stamp and an angle stamp instead of only starting the task."
+model_answer = "The interrupt and the task are separate, and they can be on different cores. The task can start late, because interrupts and other tasks run first. During this time the crankshaft turns further. With the stamps, the task calculates the position of the edge itself and not the position at its own start. The ring buffer also keeps several events in their order."
+rubric = ["The task may start later than the edge", "The engine turns further in the meantime", "Stamps describe the edge, not the task start", "The buffer keeps the order of events"]
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a chain in the task link?"
+back = "The pre-task plus the tasks that it starts. Only one chain runs at a time."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0046"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the advantage of two engine-synchronous tasks per cylinder, `NeoTask_SyncS1` and `NeoTask_SyncS0`?"
+back = "The earlier task prepares outputs that come early in the cycle. Work that can wait goes into the later task, which has fresher inputs."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which time step does `NeoTask_SyncPre` see on the sample-time stack?"
+back = "The time between its last two activations, taken from the time stamps of the OS. The first run gets 0."

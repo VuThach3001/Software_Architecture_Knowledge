@@ -1,0 +1,66 @@
+note = "ecu-bsw-complex-drivers-n-04-dosing-components"
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0022"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The device layer of the valve driver wants to start a pulse. What does it program first?"
+options = ["The complete pulse sequence", "An event for \"now\" that raises an interrupt", "An angle compare on the crankshaft", "A standard PWM channel of the MCAL"]
+answer = 1
+explanation = "The interrupt that follows then writes the real sequence."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0023"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Tick 0.5 µs. The interrupt reads 50,000 ticks, the fixed delay is 100 ticks, and the pulse lasts 3 ms. At which tick does the pulse end?"
+answer = 56100
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "3 ms are 6000 ticks. 50000 + 100 + 6000 = 56100."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0024"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A pulse lasts 5 ms. The peak phase is 2 ms. In the hold phase the low side is on for 40 % of the time. How long is the low side on in total?"
+answer = 3.2
+answer_unit = "ms"
+abs_tolerance = 0.001
+explanation = "2 ms peak + 40 % of 3 ms = 2 + 1.2 = 3.2 ms."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0025"
+status = "draft"
+part = 2
+type = "written"
+prompt = "In its periodic task, the valve driver evaluates the last pulse before it starts a new one. Explain the advantage of this order."
+model_answer = "The hardware layer converts the current samples, and the value layer evaluates them. It then calculates the actuation time. The device layer runs last and starts the pulse with this new value. With the opposite order, each new pulse would use results that are one cycle older."
+rubric = ["Samples of the last pulse are evaluated first", "The new actuation time uses the result", "The opposite order would use older results"]
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does a dosing valve not need engine-synchronous tasks?"
+back = "Only the length of the pulse matters, not its crank angle. So the work is planned in time."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does peak and hold mean?"
+back = "First a high current moves the valve quickly (peak). Then a PWM keeps a small current, which is enough to hold it open."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How can a driver find the real opening time of a valve without an extra sensor?"
+back = "The moving needle induces a voltage in the coil. This makes a small kink in the measured current curve."

@@ -1,0 +1,66 @@
+note = "ecu-bsw-complex-drivers-n-03-injector-valve-driver"
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0047"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What is the best moment to calculate the duration of a pulse, if the pressure changes quickly?"
+options = ["When the task stores the plan", "When the crank edge arrives", "When the pulse starts at the output", "After the wake-up, with the latest pressure"]
+answer = 3
+explanation = "The scheduling interrupt runs after the wake-up. The pressure value is then very fresh."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0016"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: 3000 rpm, desired start at 350°, lead time 1.0 ms. At which angle is the wake-up?"
+answer = 332
+answer_unit = "°"
+abs_tolerance = 0
+explanation = "3000 rpm is 18° per ms. 350 − 1.0 · 18 = 332°."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The wake-up at 336° is programmed for 12° per ms and a lead time of 1.5 ms. The engine now turns at 13° per ms. At which angle does the pulse start?"
+answer = 355.5
+answer_unit = "°"
+abs_tolerance = 0.01
+explanation = "The wake-up still comes at 336°. Then 336 + 1.5 · 13 = 355.5°, which is 1.5° later than planned."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0018"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Why is the start of an injection planned as an angle, but its length as a time?"
+model_answer = "The start must fit the position of the piston, so it is an angle. The fuel quantity depends on the opening time and the pressure. If the length were an angle, the opening time and the quantity would change with engine speed."
+rubric = ["Start belongs to the piston position", "Quantity depends on time and pressure", "An angle length would change with speed"]
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0019"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is an injection place?"
+back = "A record for one planned pulse. It collects the desired angle, the wake-up time, the start, the duration and the measured result. Then it is free again."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the wake-up interrupt read a captured time instead of the current time?"
+back = "The timer hardware stores the time at the angle match. The interrupt starts a little later, and its delay must not move the pulse."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0048"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can an injector driver divide its outputs into groups?"
+back = "Each group has its own interrupts and data, with the same code. Groups that share no data can run on different cores and rarely wait for each other."
