@@ -18,7 +18,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/relocatable.map" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

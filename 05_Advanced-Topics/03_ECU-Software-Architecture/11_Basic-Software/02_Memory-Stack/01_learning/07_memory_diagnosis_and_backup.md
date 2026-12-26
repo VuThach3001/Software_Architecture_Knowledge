@@ -11,7 +11,7 @@ sources:
     - { package: Mem, path: "Mem/neo_MemDiag" }
     - { package: Mem, path: "Mem/Fee/Fee_Pers.c" }
     - { package: Mem, path: "Mem/neo_MemBckp" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

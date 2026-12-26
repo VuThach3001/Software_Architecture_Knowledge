@@ -49,13 +49,13 @@ Read the general topic [Memory Stack](../../../../02_Software/19_AUTOSAR/09_Memo
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Memory package tour](01_learning/01_memory_package_tour.md) · [practice](04_practice/01_memory_package_tour.toml) | `01_learning/01_memory_package_tour.md` | draft |
-| 02 | [NV block configuration](01_learning/02_nv_block_configuration.md) · [practice](04_practice/02_nv_block_configuration.toml) | `01_learning/02_nv_block_configuration.md` | draft |
-| 03 | [NV jobs one function per file](01_learning/03_nv_jobs_one_function_per_file.md) · [practice](04_practice/03_nv_jobs_one_function_per_file.toml) | `01_learning/03_nv_jobs_one_function_per_file.md` | draft |
-| 04 | [Read all write all](01_learning/04_read_all_write_all.md) · [practice](04_practice/04_read_all_write_all.toml) | `01_learning/04_read_all_write_all.md` | draft |
-| 05 | [Flash emulation and file system layers](01_learning/05_flash_emulation_and_file_system_layers.md) · [practice](04_practice/05_flash_emulation_and_file_system_layers.toml) | `01_learning/05_flash_emulation_and_file_system_layers.md` | draft |
-| 06 | [Flash driver variants](01_learning/06_flash_driver_variants.md) · [practice](04_practice/06_flash_driver_variants.toml) | `01_learning/06_flash_driver_variants.md` | draft |
-| 07 | [Memory diagnosis and backup](01_learning/07_memory_diagnosis_and_backup.md) · [practice](04_practice/07_memory_diagnosis_and_backup.toml) | `01_learning/07_memory_diagnosis_and_backup.md` | draft |
+| 01 | [Memory package tour](01_learning/01_memory_package_tour.md) · [practice](04_practice/01_memory_package_tour.toml) | `01_learning/01_memory_package_tour.md` | reviewed |
+| 02 | [NV block configuration](01_learning/02_nv_block_configuration.md) · [practice](04_practice/02_nv_block_configuration.toml) | `01_learning/02_nv_block_configuration.md` | reviewed |
+| 03 | [NV jobs one function per file](01_learning/03_nv_jobs_one_function_per_file.md) · [practice](04_practice/03_nv_jobs_one_function_per_file.toml) | `01_learning/03_nv_jobs_one_function_per_file.md` | reviewed |
+| 04 | [Read all write all](01_learning/04_read_all_write_all.md) · [practice](04_practice/04_read_all_write_all.toml) | `01_learning/04_read_all_write_all.md` | reviewed |
+| 05 | [Flash emulation and file system layers](01_learning/05_flash_emulation_and_file_system_layers.md) · [practice](04_practice/05_flash_emulation_and_file_system_layers.toml) | `01_learning/05_flash_emulation_and_file_system_layers.md` | reviewed |
+| 06 | [Flash driver variants](01_learning/06_flash_driver_variants.md) · [practice](04_practice/06_flash_driver_variants.toml) | `01_learning/06_flash_driver_variants.md` | reviewed |
+| 07 | [Memory diagnosis and backup](01_learning/07_memory_diagnosis_and_backup.md) · [practice](04_practice/07_memory_diagnosis_and_backup.toml) | `01_learning/07_memory_diagnosis_and_backup.md` | reviewed |
 
 ## In the Reference Package
 - `Mem` contains NvM, MemIf, Fee, Fls, a legacy EEPROM adapter and small helper modules.

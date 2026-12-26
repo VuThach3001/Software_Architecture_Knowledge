@@ -2,7 +2,7 @@ note = "ecu-bsw-memory-stack-n-05-flash-emulation-and-file-system-layers"
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which layer of neo_FeeFs3 decides that an old row must be moved?"
@@ -12,7 +12,7 @@ explanation = "The row layer counts programmed bytes and moves the oldest row wh
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The newest copy of a double-storage block is damaged. What does the next read return?"
@@ -22,7 +22,7 @@ explanation = "Both sections hold the same version. For a normal block, the othe
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0031"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Use the invented layout: pages of 8 bytes, a 2-byte checksum and an 8-byte header. A double-storage block has 100 data bytes. How many bytes does one changed save program in both sections together?"
@@ -33,7 +33,7 @@ explanation = "100 + 2 = 102, rounded up to 104. With the 8-byte header this is 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0032"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented numbers: a file system has 120 blocks and a header of 8 bytes for each. How many bytes do these headers need in one section?"
@@ -44,7 +44,7 @@ explanation = "120 × 8 = 960."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0033"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the row layer do at startup?"
@@ -52,7 +52,7 @@ back = "It scans all rows and rebuilds the map from logical to physical rows. If
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0034"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "When does defragmentation have work to do?"
@@ -60,7 +60,7 @@ back = "When a section contains obsolete headers, for example after a software u
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A row moves after a certain number of programmed bytes. Why is it a bad idea to restart this counter at 0 after every reset?"

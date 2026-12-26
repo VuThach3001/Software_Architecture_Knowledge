@@ -18,7 +18,7 @@ sources:
     - { package: Mem, path: "Mem/NvM/NvM_MemIf.c" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg_RequestQueue_Types.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

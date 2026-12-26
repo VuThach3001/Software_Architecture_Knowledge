@@ -19,7 +19,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Fee_Prv_Cfg.h" }
     - { package: configuration_output, path: "_neoout/neo_FeeFs3_Prv_Cfg.h" }
     - { package: configuration_output, path: "_neoout/neo_FeeFs3_Prv_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

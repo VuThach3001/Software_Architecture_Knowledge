@@ -2,7 +2,7 @@ note = "ecu-bsw-memory-stack-n-07-memory-diagnosis-and-backup"
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why is a failed read of an NvM block not always a sign of a defect?"
@@ -12,7 +12,7 @@ explanation = "A new ECU has no data for the block yet. A diagnosis needs a rule
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A component saves the same unchanged data again and again. Which counter shows it?"
@@ -22,7 +22,7 @@ explanation = "NvM counts the write job when it starts. Fee programs nothing for
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A device can take 60,000,000,000 programmed bytes in total. Fee measures 40,000 bytes per driving cycle on average. How many driving cycles does it predict?"
@@ -33,7 +33,7 @@ explanation = "60,000,000,000 / 40,000 = 1,500,000."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Describe the way of a write error that happens during WriteAll until Dem knows about it."
@@ -42,7 +42,7 @@ rubric = ["Name the observer callback", "Name the direct write of an own block a
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "NVM_REQ_RESTORED_FROM_ROM means that the ECU works. Why can a diagnosis still treat it as a failure?"
@@ -50,7 +50,7 @@ back = "The ECU works with a default. The saved value is gone, for example a lea
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What must a restore check before it writes any block back?"
@@ -58,7 +58,7 @@ back = "The markers, the checksum over the copy, and whether the configuration o
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which principle do the backup layout and the file system share?"

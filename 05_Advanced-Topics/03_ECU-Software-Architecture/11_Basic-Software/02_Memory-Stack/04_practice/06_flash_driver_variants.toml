@@ -2,7 +2,7 @@ note = "ecu-bsw-memory-stack-n-06-flash-driver-variants"
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0054"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A memory can overwrite its pages directly. What can its driver put into the erase slot of the function table?"
@@ -12,7 +12,7 @@ explanation = "AUTOSAR callers can still request an erase. For them, the pages m
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "How does the package choose the flash driver for the device family?"
@@ -22,7 +22,7 @@ explanation = "All drivers are compiled, but only the files with the active defi
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0038"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The invented driver of the note programs 704 bytes at an address aligned to 256. It uses bursts of 256 bytes, then commands of 64 bytes. How many commands does it need?"
@@ -33,7 +33,7 @@ explanation = "2 bursts cover 512 bytes. The remaining 192 bytes need 3 commands
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0039"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A file system overwrites its areas and never requests an erase. You want to use it on a device that must erase sectors before programming. What must you check?"
@@ -42,7 +42,7 @@ rubric = ["State that pages cannot be overwritten without erase", "Say that the 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0040"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the Fls core do with a rest that is smaller than one page?"
@@ -50,7 +50,7 @@ back = "It copies the rest into a small buffer, fills it with the erased value a
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the virtual ECU use the same Fls core without real flash?"
@@ -58,7 +58,7 @@ back = "Its build fills the function table from a separate driver that simulates
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0042"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why can the duration of a flash job not be calculated from the configured limit of bytes per call?"

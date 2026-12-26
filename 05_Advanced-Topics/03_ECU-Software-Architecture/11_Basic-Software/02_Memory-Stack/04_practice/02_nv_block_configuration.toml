@@ -2,7 +2,7 @@ note = "ecu-bsw-memory-stack-n-02-nv-block-configuration"
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Invented numbers: a report speaks of 120 NV blocks, but the NvM table has 40 descriptors. What did the report most likely count?"
@@ -12,7 +12,7 @@ explanation = "A dataset block needs one Fee block per entry, and Fee also serve
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which number does the file system store in the header of a block in flash?"
@@ -22,7 +22,7 @@ explanation = "Fee numbers are positions in a generated table and can move. The 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Use the invented layout of the note: pages of 8 bytes, a 2-byte checksum and an 8-byte header per Fee block. A new dataset block has 5 entries of 30 bytes. How many bytes does it need in one section?"
@@ -33,7 +33,7 @@ explanation = "One entry: 30 + 2 = 32, which is already a multiple of 8, plus an
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "In a project, more blocks have the ReadAll flag than the WriteAll flag. Is this a configuration error? Explain."
@@ -42,7 +42,7 @@ rubric = ["Say that it is not an error", "Name NvM_WriteBlock as the other way t
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the reference package store a redundant NvM block?"
@@ -50,7 +50,7 @@ back = "As one Fee block with a double-storage flag. Fee writes both copies. The
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0051"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "When does the flag \"resistant to changed software\" matter in the standard?"
@@ -58,7 +58,7 @@ back = "Only when dynamic configuration is switched on for NvM and the stored co
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0014"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the purpose of the persistent id of a Fee block?"

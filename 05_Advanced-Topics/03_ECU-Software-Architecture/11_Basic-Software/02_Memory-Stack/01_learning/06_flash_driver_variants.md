@@ -12,7 +12,7 @@ sources:
     - { package: Mem, path: "Mem/Fls" }
     - { package: configuration_output, path: "_neoout/Fls_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Fls_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

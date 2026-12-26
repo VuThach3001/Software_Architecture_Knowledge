@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Fee_Cfg_BlockDefines.h" }
     - { package: configuration_output, path: "_neoout/neo_FeeFs3_Prv_Cfg.c" }
     - { package: Mem, path: "Mem/NvM/NvM_Prv_BlockDescriptor_Types.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

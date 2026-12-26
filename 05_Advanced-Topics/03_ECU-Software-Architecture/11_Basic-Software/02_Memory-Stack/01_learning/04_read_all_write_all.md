@@ -18,7 +18,7 @@ sources:
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Shutdown.c" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

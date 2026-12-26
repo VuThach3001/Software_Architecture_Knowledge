@@ -2,7 +2,7 @@ note = "ecu-bsw-memory-stack-n-03-nv-jobs-one-function-per-file"
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0015"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "When does the job loop in the NvM main function stop?"
@@ -12,7 +12,7 @@ explanation = "The loop runs through all states until the job is finished or a r
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0016"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A native block without a default value was never written. What is the result of NvM_ReadBlock?"
@@ -22,7 +22,7 @@ explanation = "Fee reports the block as inconsistent. With no default to restore
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented size: the stack of a job has 5 entries. In the trace of block 20 it holds read recovery, read and MemIf read at the same time. How many entries are still free?"
@@ -33,7 +33,7 @@ explanation = "Three of the 5 entries are used, so 2 are free."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Block 20 of the invented project has a ROM default and is selected for ReadAll and WriteAll. Explain why NVM_REQ_RESTORED_FROM_ROM appears at the first startup but not at the second."
@@ -42,7 +42,7 @@ rubric = ["Name the missing data as the first cause", "State that the block beco
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What happens when a state machine asks for another machine that is not enabled for this block?"
@@ -50,7 +50,7 @@ back = "The other machine is not pushed on the stack. The caller continues as if
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What must an owner avoid while its RAM block is being written with implicit synchronization?"
@@ -58,7 +58,7 @@ back = "Changing the RAM. NvM works on the same RAM block, so the stored data co
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does E_OK from NvM_ReadBlock tell you?"

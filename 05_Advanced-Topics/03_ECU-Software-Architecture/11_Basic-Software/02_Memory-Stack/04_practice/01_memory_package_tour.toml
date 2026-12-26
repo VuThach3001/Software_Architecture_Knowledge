@@ -2,7 +2,7 @@ note = "ecu-bsw-memory-stack-n-01-memory-package-tour"
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which component of the reference package is a client of Fee and passes by NvM and MemIf?"
@@ -12,7 +12,7 @@ explanation = "The legacy adapter calls Fee directly. The NvM adapter stands in 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The object file of a function contains code, but the function is missing from the map file. What is the most likely reason?"
@@ -22,7 +22,7 @@ explanation = "An emptied file has no code in the object. Here the code exists, 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0003"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented numbers: the build compiles 140 objects for the memory modules. 58 of them add no bytes to the image. How many objects contribute?"
@@ -33,7 +33,7 @@ explanation = "140 - 58 = 82."
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A source tree contains two file systems. A colleague says the ECU can fall back to the second one at run time. How do you check the claim?"
@@ -42,7 +42,7 @@ rubric = ["Look at the map and not only at the source tree", "Say what zero byte
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can the time per NvM job step not be calculated from the configuration of the reference package?"
@@ -50,7 +50,7 @@ back = "The main functions run in a background task. It has no fixed period, so 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does Fee keep its clients apart?"
@@ -58,7 +58,7 @@ back = "It has one job and one result per user. If several users wait, it serves
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name the two reasons why a compiled object can add nothing to the image."

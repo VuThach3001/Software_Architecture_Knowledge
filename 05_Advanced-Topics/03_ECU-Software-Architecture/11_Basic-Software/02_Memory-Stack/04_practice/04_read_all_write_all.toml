@@ -2,7 +2,7 @@ note = "ecu-bsw-memory-stack-n-04-read-all-write-all"
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A component changes its RAM block but never calls NvM_SetRamBlockStatus. The block has the WriteAll flag. What happens at shutdown?"
@@ -12,7 +12,7 @@ explanation = "\"Changed\" is a flag and not a comparison. Without the flag the 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Dynamic configuration is on, and the configuration id in flash differs from the compiled one. What does the standard ask for a block that is not resistant to changed software?"
@@ -22,7 +22,7 @@ explanation = "ReadAll loads defaults, whatever is stored. A resistant block is 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Six blocks are checked by WriteAll: two are valid and unchanged, two are valid and changed, one is changed but has no WriteAll flag, and one is the unchanged write monitor. How many blocks are written?"
@@ -33,7 +33,7 @@ explanation = "The two changed blocks with the flag, plus the write monitor, whi
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0025"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Why does the shutdown callout store the memory errors after NvM_WriteAll and not before it?"
@@ -42,7 +42,7 @@ rubric = ["Say that WriteAll itself can fail", "Explain the loss of errors that 
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the ECU phase change what a call of NvM_WriteBlock does?"
@@ -50,7 +50,7 @@ back = "The NvM adapter checks the phase. In normal operation the call returns a
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0027"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "In which order does ReadAll visit the blocks, and which block comes last in WriteAll?"
@@ -58,7 +58,7 @@ back = "ReadAll goes upwards from the lowest ID. WriteAll writes the configurati
 
 [[item]]
 id = "ecu-bsw-memory-stack-q-0028"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Supply is lost in the middle of WriteAll. What can you say about the stored blocks?"
