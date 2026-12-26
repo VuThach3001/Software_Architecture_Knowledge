@@ -13,7 +13,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDDRC/neoddrc_no_deb.c" }
     - { package: configuration_output, path: "_neoout/neodfc_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

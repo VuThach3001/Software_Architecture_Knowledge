@@ -16,7 +16,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoDSMBas/Det/Det_ErrorSaver.c" }
     - { package: configuration_output, path: "_neoout/Det_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Det_Cfg_SWCD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

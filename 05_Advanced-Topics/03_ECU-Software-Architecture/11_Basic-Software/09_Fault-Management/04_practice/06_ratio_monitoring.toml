@@ -2,7 +2,7 @@ note = "ecu-bsw-fault-management-n-06-ratio-monitoring"
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0067"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a monitor starts with 8 / 20. Then come five normal drives, and it has a result in two of them. What is the new ratio?"
@@ -13,7 +13,7 @@ explanation = "(8 + 2) / (20 + 5) = 10 / 25 = 0.4."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0068"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A monitor finishes 20 times in one driving cycle. By how much may its numerator grow under the public rules?"
@@ -23,7 +23,7 @@ explanation = "The numerator counts driving cycles, not results. So it grows by 
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0069"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "A group has the ratios 7/20, 18/40 and 9/10. Which counters stand for the group?"
@@ -33,7 +33,7 @@ explanation = "7/20 = 0.35 is the lowest ratio, 18/40 is 0.45 and 9/10 is 0.9."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0070"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Why does an asymmetric monitor have to report its numerator by a function call?"
@@ -42,7 +42,7 @@ rubric = ["Finding a fault takes more effort than seeing a good state", "The res
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0071"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does a ratio id refer to a FID in AUTOSAR?"
@@ -50,7 +50,7 @@ back = "The FID shows which other faults can stop the monitor. So the ratio part
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What do numerator and denominator of an IUMPR ratio count?"
@@ -58,7 +58,7 @@ back = "Numerator: cycles in which the monitor could have found a fault. Denomin
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0072"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which ratio stands for a monitoring group?"

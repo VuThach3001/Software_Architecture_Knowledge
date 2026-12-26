@@ -16,7 +16,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSCHED_Eval/neodsched_eval_proc.c" }
     - { package: configuration_output, path: "_neoout/neodinh_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neodinh_auto_pub.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

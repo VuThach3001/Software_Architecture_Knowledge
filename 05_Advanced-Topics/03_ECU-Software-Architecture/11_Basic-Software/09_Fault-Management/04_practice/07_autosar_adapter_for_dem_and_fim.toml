@@ -2,7 +2,7 @@ note = "ecu-bsw-fault-management-n-07-autosar-adapter-for-dem-and-fim"
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0082"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Event, up/down: limit to defect 7, ratio 3. The check has passed before, and its module sends only pre-failed reports. After how many reports is the verdict failed?"
@@ -13,7 +13,7 @@ explanation = "The count must reach 7 × 3 = 21, and each report adds 3. 21 / 3 
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0073"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A monitor filters its samples itself. Which report does the standard not allow for its event?"
@@ -23,7 +23,7 @@ explanation = "With monitor-internal debouncing, the monitor reports only finish
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0074"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Where does the deferred work run when Dem calls go through the adapter?"
@@ -33,7 +33,7 @@ explanation = "The native fault manager has its own processes in the task list. 
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0045"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A module reports pre-failed for an event whose native method counts time. Why should it report in every period of its task?"
@@ -42,7 +42,7 @@ rubric = ["The standard call has no time parameter", "The adapter passes one tas
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the difference between failed and pre-failed for a natively debounced event?"
@@ -50,7 +50,7 @@ back = "Failed gives the verdict at once and skips the count. Pre-failed is one 
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where is the Dem interface that the Dcm uses for reading?"
@@ -58,7 +58,7 @@ back = "In NeoDSMApl, in the folder NeoDemDcmIf. The reporting side is in NeoDSM
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0075"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How many native checks does one AUTOSAR event create?"

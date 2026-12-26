@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neodsm2autosar_dem_intevtid.h" }
     - { package: configuration_output, path: "_neoout/neodsm2autosar_dem_event_map_report.txt" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

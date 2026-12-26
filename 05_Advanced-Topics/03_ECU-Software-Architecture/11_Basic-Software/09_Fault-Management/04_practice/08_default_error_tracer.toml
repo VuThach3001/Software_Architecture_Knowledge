@@ -2,7 +2,7 @@ note = "ecu-bsw-fault-management-n-08-default-error-tracer"
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0049"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A journal has 16 places and its write pointer is 37. At which place is the newest record?"
@@ -13,7 +13,7 @@ explanation = "(37 − 1) mod 16 = 36 − 32 = 4."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What happens to a new kind of record when each recorder is full?"
@@ -23,7 +23,7 @@ explanation = "Det keeps the first kinds. The journal is a ring and overwrites t
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0051"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A module calls a function with an invalid parameter. Which recorder is made for this?"
@@ -33,7 +33,7 @@ explanation = "Det is for wrong calls between modules. The event memory is for f
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "The Det buffer is empty after a test. A colleague says that no module was called wrongly. What do you answer?"
@@ -42,7 +42,7 @@ rubric = ["Development checks are a build option of each module", "The buffer is
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does an application component report to Det?"
@@ -50,7 +50,7 @@ back = "Through a service port. The port adds module and instance, the caller pa
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0054"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three values has a record of the journal?"
@@ -58,7 +58,7 @@ back = "Kind, object and parameter."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the Det validation rule about forwarding check?"

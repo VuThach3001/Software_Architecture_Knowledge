@@ -14,7 +14,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDDRC/neoddrc_prot.h" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDem_Deb/neodem_deb_ddrc_artime.c" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-bsw-fault-management-n-09-obd-base-services"
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why do the services 03, 07 and 0A share one handler?"
@@ -12,7 +12,7 @@ explanation = "All three answer with a count and two bytes per trouble code. Onl
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0057"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Service 03 finds 4 confirmed trouble codes. How many data bytes does the answer have?"
@@ -23,7 +23,7 @@ explanation = "One byte for the count and 4 × 2 bytes for the codes: 1 + 8 = 9.
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0076"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A tester sends an unsupported service to all ECUs. What does the standard ask from the Dcm of an ECU without this service?"
@@ -33,7 +33,7 @@ explanation = "After a functional request, the negative code service not support
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0059"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Describe how service 04 works from the request to the positive answer."
@@ -42,7 +42,7 @@ rubric = ["The clear is requested in the first call", "The state is pending whil
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0060"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where are the handlers of the classic OBD services?"
@@ -50,7 +50,7 @@ back = "In NeoDiaBas. The Dcm service table leads to a generated adapter, and th
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0061"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How many PIDs can one request of service 01 contain?"
@@ -58,7 +58,7 @@ back = "1 to 6. Questions about supported PIDs cannot be mixed with data PIDs."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0077"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does a clear also reset the readiness?"

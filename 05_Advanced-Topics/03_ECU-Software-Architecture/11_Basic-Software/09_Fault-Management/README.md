@@ -53,15 +53,15 @@ other notes have seven each.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Fault management architecture](01_learning/01_fault_management_architecture.md) · [practice](04_practice/01_fault_management_architecture.toml) | `01_learning/01_fault_management_architecture.md` | draft |
-| 02 | [Fault checks](01_learning/02_fault_checks.md) · [practice](04_practice/02_fault_checks.toml) | `01_learning/02_fault_checks.md` | draft |
-| 03 | [Debouncing](01_learning/03_debouncing.md) · [practice](04_practice/03_debouncing.toml) | `01_learning/03_debouncing.md` | draft |
-| 04 | [Event memory and freeze frames](01_learning/04_event_memory_and_freeze_frames.md) · [practice](04_practice/04_event_memory_and_freeze_frames.toml) | `01_learning/04_event_memory_and_freeze_frames.md` | draft |
-| 05 | [Inhibition](01_learning/05_inhibition.md) · [practice](04_practice/05_inhibition.toml) | `01_learning/05_inhibition.md` | draft |
-| 06 | [Ratio monitoring](01_learning/06_ratio_monitoring.md) · [practice](04_practice/06_ratio_monitoring.toml) | `01_learning/06_ratio_monitoring.md` | draft |
-| 07 | [Autosar adapter for DEM and FIM](01_learning/07_autosar_adapter_for_dem_and_fim.md) · [practice](04_practice/07_autosar_adapter_for_dem_and_fim.toml) | `01_learning/07_autosar_adapter_for_dem_and_fim.md` | draft |
-| 08 | [Default error tracer](01_learning/08_default_error_tracer.md) · [practice](04_practice/08_default_error_tracer.toml) | `01_learning/08_default_error_tracer.md` | draft |
-| 09 | [OBD base services](01_learning/09_obd_base_services.md) · [practice](04_practice/09_obd_base_services.toml) | `01_learning/09_obd_base_services.md` | draft |
+| 01 | [Fault management architecture](01_learning/01_fault_management_architecture.md) · [practice](04_practice/01_fault_management_architecture.toml) | `01_learning/01_fault_management_architecture.md` | reviewed |
+| 02 | [Fault checks](01_learning/02_fault_checks.md) · [practice](04_practice/02_fault_checks.toml) | `01_learning/02_fault_checks.md` | reviewed |
+| 03 | [Debouncing](01_learning/03_debouncing.md) · [practice](04_practice/03_debouncing.toml) | `01_learning/03_debouncing.md` | reviewed |
+| 04 | [Event memory and freeze frames](01_learning/04_event_memory_and_freeze_frames.md) · [practice](04_practice/04_event_memory_and_freeze_frames.toml) | `01_learning/04_event_memory_and_freeze_frames.md` | reviewed |
+| 05 | [Inhibition](01_learning/05_inhibition.md) · [practice](04_practice/05_inhibition.toml) | `01_learning/05_inhibition.md` | reviewed |
+| 06 | [Ratio monitoring](01_learning/06_ratio_monitoring.md) · [practice](04_practice/06_ratio_monitoring.toml) | `01_learning/06_ratio_monitoring.md` | reviewed |
+| 07 | [Autosar adapter for DEM and FIM](01_learning/07_autosar_adapter_for_dem_and_fim.md) · [practice](04_practice/07_autosar_adapter_for_dem_and_fim.toml) | `01_learning/07_autosar_adapter_for_dem_and_fim.md` | reviewed |
+| 08 | [Default error tracer](01_learning/08_default_error_tracer.md) · [practice](04_practice/08_default_error_tracer.toml) | `01_learning/08_default_error_tracer.md` | reviewed |
+| 09 | [OBD base services](01_learning/09_obd_base_services.md) · [practice](04_practice/09_obd_base_services.toml) | `01_learning/09_obd_base_services.md` | reviewed |
 
 ## In the Reference Package
 - `NeoDSMBas` (fault checks, event memory, inhibition, ratio monitoring, debouncing, Det, adapter headers `dem.h` and `fim.h`), `NeoDSMApl`, `NeoDiaBas`.

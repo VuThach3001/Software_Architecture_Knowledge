@@ -15,7 +15,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDFES/neodfes_env.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDSMAux/neodsmaux_syc_postdrive.c" }
     - { package: configuration_output, path: "_neoout/neodfes_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

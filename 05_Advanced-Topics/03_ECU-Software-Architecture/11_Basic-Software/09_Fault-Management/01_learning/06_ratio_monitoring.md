@@ -13,7 +13,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDIUMPR/neodiumpr_init.c" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDIUMPR/neodiumpr_inf.c" }
     - { package: configuration_output, path: "_neoout/neodiumpr_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

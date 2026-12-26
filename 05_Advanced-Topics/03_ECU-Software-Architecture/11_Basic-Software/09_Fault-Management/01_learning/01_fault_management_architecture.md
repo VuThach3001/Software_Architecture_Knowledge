@@ -17,7 +17,7 @@ sources:
     - { package: NeoDiaBas, path: "NeoDiaBas" }
     - { package: Mem, path: "Mem/neo_EepAdaptDGS/neo_EepAdaptDGS_EnvRam.c" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-bsw-fault-management-n-03-debouncing"
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0014"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Event, up/down: limit to defect 6, ratio 3. The check has passed before. How many bad samples in a row lead to the verdict failed?"
@@ -13,7 +13,7 @@ explanation = "The count must reach 6 × 3 = 18 and each bad sample adds 3. 18 /
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0015"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the ratio change in the up/down methods?"
@@ -23,7 +23,7 @@ explanation = "A bad sample moves the count by the ratio, a good sample by 1. So
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Failed check, limit to OK 5, ratio 2. The samples are good, good, good, bad, good. What is the count after the last sample?"
@@ -34,7 +34,7 @@ explanation = "1, 2, 3, then 3 − 2 = 1, then 2."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The last verdict of a check is not failed. How many good samples does its first verdict passed need after a start?"
@@ -44,7 +44,7 @@ explanation = "If a fault were present, this number of samples would have found 
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0018"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does a contrary sample do in the in-a-row methods?"
@@ -52,7 +52,7 @@ back = "The count starts again from the beginning."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0080"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "When do you choose the small debounce word, and what does it cost?"
@@ -60,7 +60,7 @@ back = "For checks with short limits, to save memory per check. The cost is a na
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How is the debounce level calculated on the way to the verdict failed?"
