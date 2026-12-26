@@ -12,7 +12,7 @@ sources:
     - { package: NeoBstSet, path: "NeoBstSet/__NeoBstSet/neobstset_neoparvar.xml" }
     - { package: NeoBstSet, path: "NeoBstSet/NeoBstSet_AxisPoints/neobstset_axispoints_neoparvar.xml" }
     - { package: NeoBstCtl, path: "NeoBstCtl/__NeoBstCtl/neobstctl_neoparvar.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

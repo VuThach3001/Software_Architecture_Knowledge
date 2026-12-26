@@ -41,10 +41,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Air model](01_learning/01_air_model.md) · [practice](04_practice/01_air_model.toml) | `01_learning/01_air_model.md` | draft |
-| 02 | [Boost control](01_learning/02_boost_control.md) · [practice](04_practice/02_boost_control.toml) | `01_learning/02_boost_control.md` | draft |
-| 03 | [Boost setpoint](01_learning/03_boost_setpoint.md) · [practice](04_practice/03_boost_setpoint.toml) | `01_learning/03_boost_setpoint.md` | draft |
-| 04 | [Air sensors](01_learning/04_air_sensors.md) · [practice](04_practice/04_air_sensors.toml) | `01_learning/04_air_sensors.md` | draft |
+| 01 | [Air model](01_learning/01_air_model.md) · [practice](04_practice/01_air_model.toml) | `01_learning/01_air_model.md` | reviewed |
+| 02 | [Boost control](01_learning/02_boost_control.md) · [practice](04_practice/02_boost_control.toml) | `01_learning/02_boost_control.md` | reviewed |
+| 03 | [Boost setpoint](01_learning/03_boost_setpoint.md) · [practice](04_practice/03_boost_setpoint.toml) | `01_learning/03_boost_setpoint.md` | reviewed |
+| 04 | [Air sensors](01_learning/04_air_sensors.md) · [practice](04_practice/04_air_sensors.toml) | `01_learning/04_air_sensors.md` | reviewed |
 
 ## In the Reference Package
 - `NeoAirMod`, `NeoBstCtl`, `NeoBstSet`, `NeoAirSnsr`.

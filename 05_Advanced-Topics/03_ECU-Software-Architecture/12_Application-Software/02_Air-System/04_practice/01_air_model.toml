@@ -2,7 +2,7 @@ note = "ecu-asw-air-system-n-01-air-model"
 
 [[item]]
 id = "ecu-asw-air-system-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The manifold pressure is rising quickly. Why does the sensor at the pipe inlet show more air than the cylinders get?"
@@ -12,7 +12,7 @@ explanation = "The pipe volume stores air while the pressure rises. The stored p
 
 [[item]]
 id = "ecu-asw-air-system-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why can other packages use the results of the air model without knowing who calculates them?"
@@ -22,7 +22,7 @@ explanation = "The package defines the interfaces and the frame. The algorithm c
 
 [[item]]
 id = "ecu-asw-air-system-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: cylinder volume 0.6 litres, charge temperature 320 K, volumetric efficiency 0.9, manifold pressure 180 kPa. How much air does one filling contain? Use R = 0.287 J/(g·K)."
@@ -33,7 +33,7 @@ explanation = "0.9 × 180 × 0.6 ÷ (0.287 × 320) = 97.2 ÷ 91.84 = 1.058 g."
 
 [[item]]
 id = "ecu-asw-air-system-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Explain why an engine ECU uses an air model although an air mass sensor is fitted."
@@ -42,7 +42,7 @@ rubric = ["Name the different places of sensor and cylinder", "Explain the stora
 
 [[item]]
 id = "ecu-asw-air-system-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the volumetric efficiency?"
@@ -50,7 +50,7 @@ back = "The real air mass in the cylinder divided by the mass that would fill it
 
 [[item]]
 id = "ecu-asw-air-system-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which equation describes a pipe volume, and what kind of behaviour is it?"
@@ -58,7 +58,7 @@ back = "dp/dt = R · T / V · (ṁ_in − ṁ_out). It is an integrator: the pre
 
 [[item]]
 id = "ecu-asw-air-system-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do the axis-point folders fix, and when?"

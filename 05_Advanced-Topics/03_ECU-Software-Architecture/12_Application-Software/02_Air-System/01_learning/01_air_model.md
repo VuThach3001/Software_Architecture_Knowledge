@@ -12,7 +12,7 @@ sources:
     - { package: NeoAirMod, path: "NeoAirMod/__NeoAirMod/neoairmod_neoparvar.xml" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoAirMod_If/neoairmod_if.c" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoASMod_AxisPoints" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

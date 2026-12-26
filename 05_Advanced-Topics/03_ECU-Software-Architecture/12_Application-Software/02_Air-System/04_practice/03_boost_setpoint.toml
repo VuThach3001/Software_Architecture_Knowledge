@@ -2,7 +2,7 @@ note = "ecu-asw-air-system-n-03-boost-setpoint"
 
 [[item]]
 id = "ecu-asw-air-system-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does a set-point calculation apply the limits after the corrections?"
@@ -12,7 +12,7 @@ explanation = "The last operation has the last word. A minimum selection at the 
 
 [[item]]
 id = "ecu-asw-air-system-q-0016"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the axis-point file of `NeoBstSet` fix?"
@@ -22,7 +22,7 @@ explanation = "It holds constants for the compiler, which set the array sizes. T
 
 [[item]]
 id = "ecu-asw-air-system-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented base map at one speed: 160 Nm gives 150 kPa and 200 Nm gives 180 kPa. Which pressure does the software interpolate for 190 Nm?"
@@ -33,7 +33,7 @@ explanation = "150 + (190 − 160) ÷ (200 − 160) × (180 − 150) = 150 + 0.7
 
 [[item]]
 id = "ecu-asw-air-system-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the base value is 200 kPa. The compressor may raise the pressure to 2.4 times the ambient pressure, which is 75 kPa. Which set point results?"
@@ -44,7 +44,7 @@ explanation = "The limit is 2.4 × 75 = 180 kPa. min(200, 180) = 180 kPa."
 
 [[item]]
 id = "ecu-asw-air-system-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Describe the way from a torque demand to a boost pressure in physical steps."
@@ -53,7 +53,7 @@ rubric = ["Go from torque to fuel mass", "Go from fuel mass to air mass with lam
 
 [[item]]
 id = "ecu-asw-air-system-q-0020"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between a correction and a limit of the set point?"
@@ -61,7 +61,7 @@ back = "A correction keeps the wanted air mass when conditions change. A limit p
 
 [[item]]
 id = "ecu-asw-air-system-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does the maximum boost pressure fall at high altitude?"
@@ -69,7 +69,7 @@ back = "The compressor starts from thinner air. For the same absolute pressure i
 
 [[item]]
 id = "ecu-asw-air-system-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "You need one more support point in a set-point map. Is a new calibration data set enough?"

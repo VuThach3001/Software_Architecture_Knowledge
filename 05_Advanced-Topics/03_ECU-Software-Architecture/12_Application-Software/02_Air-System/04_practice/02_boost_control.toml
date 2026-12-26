@@ -2,7 +2,7 @@ note = "ecu-asw-air-system-n-02-boost-control"
 
 [[item]]
 id = "ecu-asw-air-system-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What does the integral part of the boost governor do?"
@@ -12,7 +12,7 @@ explanation = "The integral part keeps growing while an error exists. In steady 
 
 [[item]]
 id = "ecu-asw-air-system-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The turbocharger position follows its set point well, but the boost pressure does not. Where do you look first?"
@@ -22,7 +22,7 @@ explanation = "The inner loop does its work. The outer loop asks for the wrong p
 
 [[item]]
 id = "ecu-asw-air-system-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values as in the note: pre-control 60 %, governor 0.4 % per kPa and 0.8 % per kPa and second, step 25 ms. The integral part starts at zero. The error is 25 kPa. What is the output after the first step?"
@@ -33,7 +33,7 @@ explanation = "Proportional: 0.4 × 25 = 10 %. Integral: 0.8 × 25 × 0.025 = 0.
 
 [[item]]
 id = "ecu-asw-air-system-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain why the position loop runs in a faster raster than the boost loop."
@@ -42,7 +42,7 @@ rubric = ["Name the outer pressure loop and the inner position loop", "Name the 
 
 [[item]]
 id = "ecu-asw-air-system-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is compressor surge?"
@@ -50,7 +50,7 @@ back = "Air pushes back through the compressor wheel when the flow drops suddenl
 
 [[item]]
 id = "ecu-asw-air-system-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is anti-windup?"
@@ -58,7 +58,7 @@ back = "The integral part stops growing when the output has reached its limit. W
 
 [[item]]
 id = "ecu-asw-air-system-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do `NeoTCPrt_ChrgNoiDet` and `NeoTCPrt_ChrgNoiCtl` share the work?"

@@ -13,7 +13,7 @@ sources:
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_StdSensDd" }
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_StdSensVdLib/neodelib_stdsensvdlib.c" }
     - { package: NeoConf, path: "NeoConf/NeoDELib/NeoDELib_StdSens" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

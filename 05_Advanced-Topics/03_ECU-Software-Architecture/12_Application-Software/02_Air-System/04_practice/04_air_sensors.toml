@@ -2,7 +2,7 @@ note = "ecu-asw-air-system-n-04-air-sensors"
 
 [[item]]
 id = "ecu-asw-air-system-q-0023"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which job belongs to the virtual device (VD)?"
@@ -12,7 +12,7 @@ explanation = "The VD knows the signal: it checks, substitutes, filters and repo
 
 [[item]]
 id = "ecu-asw-air-system-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A component has \"DD\" in its name, but it reads no hardware. What can its job be?"
@@ -22,7 +22,7 @@ explanation = "Such an adapter takes the result of a generated component and wri
 
 [[item]]
 id = "ecu-asw-air-system-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented curve: p = 30 kPa + 0.1 kPa × N. The sensor sends N = 1450. Which pressure does the DD calculate?"
@@ -33,7 +33,7 @@ explanation = "30 + 0.1 × 1450 = 175 kPa."
 
 [[item]]
 id = "ecu-asw-air-system-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A filter uses new = old + (5 ÷ 20) × (input − old). The old output is 160 kPa and the input is 172 kPa. What is the new output?"
@@ -44,7 +44,7 @@ explanation = "160 + 0.25 × 12 = 163 kPa."
 
 [[item]]
 id = "ecu-asw-air-system-q-0032"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A sensor component can be written for one sensor or generated from a template. Compare the two ways and say when each one fits."
@@ -53,7 +53,7 @@ rubric = ["Describe the component written for one sensor", "Name a sensor with a
 
 [[item]]
 id = "ecu-asw-air-system-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a signal quality, and why does it travel with the value?"
@@ -61,7 +61,7 @@ back = "A status such as \"measured\", \"model\" or \"invalid\". The reader can 
 
 [[item]]
 id = "ecu-asw-air-system-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does a PT1 filter give, and what does it cost?"
@@ -69,7 +69,7 @@ back = "It smooths noise. It costs a delay, so the output lags behind a changing
 
 [[item]]
 id = "ecu-asw-air-system-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where are the components for the air temperatures?"
