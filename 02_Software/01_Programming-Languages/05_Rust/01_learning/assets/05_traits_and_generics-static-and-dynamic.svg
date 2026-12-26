@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Two ways to call a trait function</title>
+<desc id="d">Static dispatch: the compiler makes one copy of the generic function per type. Dynamic dispatch: one copy, and the call goes through a table.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="500" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Two ways to call a trait function</text>
+<rect x="28" y="66" width="430" height="112" rx="10" fill="#1d2b36"/><text x="42" y="86" font-size="12.5" fill="#9fb6c6" xml:space="preserve">static</text>
+<g class="s v0"><rect x="33" y="97" width="420" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="121" width="420" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="112.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">fn show&lt;S: Sensor&gt;(s: &amp;mut S) {</text>
+<text x="42" y="136.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    println!("{}", s.read());</text>
+<text x="42" y="160.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<rect x="500" y="66" width="430" height="112" rx="10" fill="#1d2b36"/><text x="514" y="86" font-size="12.5" fill="#9fb6c6" xml:space="preserve">dynamic</text>
+<g class="s v1"><rect x="505" y="97" width="420" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="505" y="121" width="420" height="22" rx="5" fill="#b85c00"/></g>
+<text x="514" y="112.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">fn show_dyn(s: &amp;mut dyn Sensor) {</text>
+<text x="514" y="136.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    println!("{}", s.read());</text>
+<text x="514" y="160.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<g class="s v3"><rect x="28" y="214" width="205" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="130.5" y="237.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">show::&lt;Coolant&gt;</text><text x="130.5" y="256.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">machine code</text></g>
+<g class="s v4"><rect x="26" y="212" width="209" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="253" y="214" width="205" height="56" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="355.5" y="237.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">show::&lt;Battery&gt;</text><text x="355.5" y="256.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">machine code</text></g>
+<g class="s v4"><rect x="251" y="212" width="209" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M130,184 L130,210" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M130,210 L124.5,200.0 L135.5,200.0 Z" fill="#375165"/></g>
+<g class="s v3"><path d="M355,184 L355,210" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M355,210 L349.5,200.0 L360.5,200.0 Z" fill="#375165"/></g>
+<rect x="28" y="316" width="205" height="48" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="130.5" y="344.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Coolant::read</text>
+<rect x="253" y="316" width="205" height="48" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="355.5" y="344.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Battery::read</text>
+<g class="s v3"><path d="M130,272 L130,312" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M130,312 L124.5,302.0 L135.5,302.0 Z" fill="#375165"/></g>
+<g class="s v3"><path d="M355,272 L355,312" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M355,312 L349.5,302.0 L360.5,302.0 Z" fill="#375165"/></g>
+<g class="s v5"><text x="500" y="208" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">s</text></g>
+<g class="s v5"><rect x="520" y="214" width="80" height="44" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="560" y="241.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">data</text><rect x="600" y="214" width="80" height="44" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="640" y="241.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">table</text></g>
+<g class="s v1"><rect x="518" y="212" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="598" y="212" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="598" y="212" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="500" y="316" width="140" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="335.55" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Battery</text><text x="570" y="354.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">the value</text></g>
+<g class="s v5"><path d="M560,260 L560,312" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M560,312 L554.5,302.0 L565.5,302.0 Z" fill="#375165"/></g>
+<g class="s v5"><rect x="720" y="214" width="210" height="60" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="825" y="239.55" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">table of Battery</text><text x="825" y="258.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">size, drop, read</text></g>
+<g class="s v2"><rect x="718" y="212" width="214" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M682,236 L716,236" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M716,236 L706.0,241.5 L706.0,230.5 Z" fill="#375165"/></g>
+<g class="s v5"><rect x="720" y="316" width="210" height="48" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="825" y="344.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Battery::read</text></g>
+<g class="s v2"><rect x="718" y="314" width="214" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><path d="M825,276 L825,312" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M825,312 L819.5,302.0 L830.5,302.0 Z" fill="#d9730d"/></g>
+<rect x="24" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="431" r="11" fill="#152f43"/><text x="44" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="436" font-size="14" fill="#152f43" xml:space="preserve">Generic function: you</text><text x="62" y="454" font-size="14" fill="#152f43" xml:space="preserve">write it once.</text>
+<rect x="255" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="255" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="431" r="11" fill="#152f43"/><text x="275" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="436" font-size="14" fill="#152f43" xml:space="preserve">The compiler makes one</text><text x="293" y="454" font-size="14" fill="#152f43" xml:space="preserve">copy per type. Each copy</text><text x="293" y="472" font-size="14" fill="#152f43" xml:space="preserve">calls its read directly.</text>
+<rect x="486" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="486" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="431" r="11" fill="#152f43"/><text x="506" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="436" font-size="14" fill="#152f43" xml:space="preserve">dyn: one copy only. The</text><text x="524" y="454" font-size="14" fill="#152f43" xml:space="preserve">reference has two</text><text x="524" y="472" font-size="14" fill="#152f43" xml:space="preserve">pointers: data and table.</text>
+<rect x="717" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="717" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="431" r="11" fill="#152f43"/><text x="737" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="436" font-size="14" fill="#152f43" xml:space="preserve">The call looks up read in</text><text x="755" y="454" font-size="14" fill="#152f43" xml:space="preserve">the table of the real type:</text><text x="755" y="472" font-size="14" fill="#152f43" xml:space="preserve">here Battery.</text>
+</svg>

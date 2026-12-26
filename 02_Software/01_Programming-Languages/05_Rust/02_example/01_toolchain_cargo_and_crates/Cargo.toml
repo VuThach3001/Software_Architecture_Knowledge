@@ -1,0 +1,12 @@
+[package]
+name = "crctool"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[features]
+hex-prefix = [] # off by default: cargo run --features hex-prefix -- TEXT
+
+[profile.release]
+overflow-checks = true # keep the check that only debug builds have by default

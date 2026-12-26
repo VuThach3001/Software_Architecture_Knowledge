@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">The question mark: go on, or leave at once</title>
+<desc id="d">A good line passes both question marks and returns Ok. With a wrong number parse returns an error, the question mark converts it and leaves the function.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v7{animation:kv7 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="470" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">The question mark: go on, or leave at once</text>
+<rect x="28" y="150" width="500" height="190" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="259" width="490" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="283" width="490" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="259" width="490" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="259" width="490" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="178.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">fn parse_line(line: &amp;str)</text>
+<text x="42" y="202.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        -&gt; Result&lt;u32, LimitError&gt; {</text>
+<text x="42" y="226.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    let (_, text) = line.split_once('=')</text>
+<text x="42" y="250.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        .ok_or(LimitError::NoSeparator)?;</text>
+<text x="42" y="274.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    let value = text.trim().parse()?;</text>
+<text x="42" y="298.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    Ok(value)</text>
+<text x="42" y="322.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<g class="s v4"><rect x="28" y="66" width="250" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="153" y="89.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">"temp = 85"</text><text x="153" y="108.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">line</text></g>
+<g class="s v5"><rect x="28" y="66" width="250" height="56" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="153" y="89.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">"temp = abc"</text><text x="153" y="108.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">line</text></g>
+<path d="M150,124 L150,148" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M150,148 L144.5,138.0 L155.5,138.0 Z" fill="#375165"/>
+<g class="s v0"><rect x="590" y="240" width="170" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="675" y="263.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Ok(85)</text><text x="675" y="282.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">from parse</text></g>
+<g class="s v0"><rect x="588" y="238" width="174" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M532,270 L586,270" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M586,270 L576.0,275.5 L576.0,264.5 Z" fill="#d9730d"/></g>
+<g class="s v5"><rect x="590" y="240" width="170" height="56" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="675" y="263.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Err(...)</text><text x="675" y="282.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">ParseIntError</text></g>
+<g class="s v2"><rect x="588" y="238" width="174" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><path d="M532,294 L674,294 L850,294 L850,130" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/><path d="M850,130 L855.5,140.0 L844.5,140.0 Z" fill="#2e7d32"/></g>
+<g class="s v3"><path d="M764,270 L850,270 L850,130" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/><path d="M850,130 L855.5,140.0 L844.5,140.0 Z" fill="#c62828"/></g>
+<g class="s v3"><text x="842" y="190" font-size="15" fill="#c62828" font-weight="700" text-anchor="end" xml:space="preserve">From</text></g>
+<g class="s v7"><rect x="740" y="66" width="190" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="835" y="91.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">caller</text><text x="835" y="110.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">waits</text></g>
+<g class="s v1"><rect x="740" y="66" width="190" height="60" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="835" y="91.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Ok(85)</text><text x="835" y="110.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">caller</text></g>
+<g class="s v1"><rect x="738" y="64" width="194" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="740" y="66" width="190" height="60" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="835" y="91.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Err(NotANumber)</text><text x="835" y="110.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">caller</text></g>
+<g class="s v3"><rect x="738" y="64" width="194" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="362" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="362" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="383" r="11" fill="#152f43"/><text x="44" y="388" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="388" font-size="14" fill="#152f43" xml:space="preserve">Good line: parse gives</text><text x="62" y="406" font-size="14" fill="#152f43" xml:space="preserve">Ok(85). ? takes the 85</text><text x="62" y="424" font-size="14" fill="#152f43" xml:space="preserve">out, and the function</text><text x="62" y="442" font-size="14" fill="#152f43" xml:space="preserve">goes on.</text>
+<rect x="255" y="362" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="362" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="383" r="11" fill="#152f43"/><text x="275" y="388" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="388" font-size="14" fill="#152f43" xml:space="preserve">The last line returns</text><text x="293" y="406" font-size="14" fill="#152f43" xml:space="preserve">Ok(85) to the caller.</text>
+<rect x="486" y="362" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="362" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="383" r="11" fill="#152f43"/><text x="506" y="388" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="388" font-size="14" fill="#152f43" xml:space="preserve">Bad line: parse gives an</text><text x="524" y="406" font-size="14" fill="#152f43" xml:space="preserve">Err. ? does not go on.</text>
+<rect x="717" y="362" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="362" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="383" r="11" fill="#152f43"/><text x="737" y="388" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="388" font-size="14" fill="#152f43" xml:space="preserve">? converts the error with</text><text x="755" y="406" font-size="14" fill="#152f43" xml:space="preserve">From and returns it.</text><text x="755" y="424" font-size="14" fill="#152f43" xml:space="preserve">Ok(value) never runs.</text>
+</svg>

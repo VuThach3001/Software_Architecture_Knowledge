@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">What cargo run does</title>
+<desc id="d">Cargo reads the manifest, calls rustc once for the library crate and once for the program crate, the linker joins them. After a change in main.rs only the program crate is compiled again.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:1}
+.v8{opacity:1}
+.v9{opacity:0}
+.v10{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v8{animation:kv8 13s linear infinite}
+@keyframes kv9{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v9{animation:kv9 13s linear infinite}
+@keyframes kv10{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v10{animation:kv10 13s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">What cargo run does</text>
+<rect x="28" y="66" width="190" height="62" rx="10" fill="#fff3b0" stroke="#8aa3b5" stroke-width="1.5"/><text x="123" y="92.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Cargo.toml</text><text x="123" y="111.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">what I want</text>
+<g class="s v0"><rect x="26" y="64" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="28" y="146" width="190" height="62" rx="10" fill="#fff3b0" stroke="#8aa3b5" stroke-width="1.5"/><text x="123" y="172.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Cargo.lock</text><text x="123" y="191.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">exact versions</text>
+<g class="s v0"><rect x="26" y="144" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<path d="M222,97 L262,122" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M262,122 L250.6,121.4 L256.4,112.0 Z" fill="#375165"/>
+<path d="M222,177 L262,152" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M262,152 L256.4,162.0 L250.6,152.6 Z" fill="#375165"/>
+<rect x="266" y="96" width="120" height="82" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="326" y="132.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">cargo</text><text x="326" y="151.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">plans the order</text>
+<g class="s v1"><rect x="264" y="94" width="124" height="86" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="28" y="268" width="190" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="123" y="294.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">src/lib.rs</text><text x="123" y="313.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">library crate</text>
+<g class="s v2"><rect x="26" y="266" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="266" y="268" width="120" height="62" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="326" y="294.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">src/main.rs</text><text x="326" y="313.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">program crate</text>
+<g class="s v3"><rect x="264" y="266" width="124" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="470" y="66" width="190" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="565" y="92.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">rustc</text><text x="565" y="111.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">library crate</text></g>
+<g class="s v2"><rect x="468" y="64" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="470" y="66" width="190" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="565" y="92.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">rustc</text><text x="565" y="111.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">program crate</text></g>
+<g class="s v3"><rect x="468" y="64" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="470" y="66" width="190" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="565" y="92.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">rustc</text><text x="565" y="111.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">waits</text></g>
+<g class="s v4"><rect x="470" y="66" width="190" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="565" y="92.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">rustc</text><text x="565" y="111.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">calls the linker</text></g>
+<g class="s v5"><path d="M390,120 L466,98" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M466,98 L457.9,106.1 L454.9,95.5 Z" fill="#d9730d"/></g>
+<g class="s v6"><rect x="470" y="170" width="190" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="565" y="196.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">libcrctool.rlib</text><text x="565" y="215.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">compiled library</text></g>
+<g class="s v2"><rect x="468" y="168" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><path d="M565,132 L565,166" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M565,166 L559.5,156.0 L570.5,156.0 Z" fill="#d9730d"/></g>
+<g class="s v7"><rect x="470" y="268" width="190" height="62" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="565" y="303.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">program, object code</text></g>
+<g class="s v3"><rect x="468" y="266" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M466,118 L446,118 L446,299 L466,299" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M466,299 L456.0,304.5 L456.0,293.5 Z" fill="#d9730d"/></g>
+<g class="s v8"><rect x="730" y="170" width="200" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="830" y="196.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">linker</text><text x="830" y="215.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">joins the crates</text></g>
+<g class="s v8"><rect x="728" y="168" width="204" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v8"><path d="M664,201 L726,201" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M726,201 L716.0,206.5 L716.0,195.5 Z" fill="#375165"/></g>
+<g class="s v8"><path d="M664,310 L705,310 L705,215 L726,215" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M726,215 L716.0,220.5 L716.0,209.5 Z" fill="#375165"/></g>
+<g class="s v8"><rect x="730" y="268" width="200" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="830" y="294.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">crctool</text><text x="830" y="313.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">&gt; F4</text></g>
+<g class="s v8"><rect x="728" y="266" width="204" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v8"><path d="M830,236 L830,264" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M830,264 L824.5,254.0 L835.5,254.0 Z" fill="#d9730d"/></g>
+<g class="s v9"><text x="565" y="254" font-size="13.5" fill="#2e7d32" font-weight="700" text-anchor="middle" xml:space="preserve">not compiled again</text></g>
+<rect x="24" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="375" r="11" fill="#152f43"/><text x="44" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="380" font-size="14" fill="#152f43" xml:space="preserve">Cargo reads what you want and</text><text x="62" y="398" font-size="14" fill="#152f43" xml:space="preserve">which versions were used.</text>
+<rect x="332" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="332" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="375" r="11" fill="#152f43"/><text x="352" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="380" font-size="14" fill="#152f43" xml:space="preserve">rustc compiles the library crate first.</text>
+<rect x="640" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v10"><rect x="640" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="375" r="11" fill="#152f43"/><text x="660" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="380" font-size="14" fill="#152f43" xml:space="preserve">Then the program crate. It uses the</text><text x="678" y="398" font-size="14" fill="#152f43" xml:space="preserve">finished library.</text>
+<rect x="24" y="418" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="24" y="418" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="439" r="11" fill="#152f43"/><text x="44" y="444" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">The linker makes one program, and</text><text x="62" y="462" font-size="14" fill="#152f43" xml:space="preserve">Cargo starts it.</text>
+<rect x="332" y="418" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v9"><rect x="332" y="418" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="439" r="11" fill="#152f43"/><text x="352" y="444" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="444" font-size="14" fill="#152f43" xml:space="preserve">You change main.rs: the library stays,</text><text x="370" y="462" font-size="14" fill="#152f43" xml:space="preserve">only the program is built again.</text>
+</svg>

@@ -1,0 +1,71 @@
+note = "rust-n-05-traits-and-generics"
+
+[[item]]
+id = "rust-q-0501"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does the compiler make of `fn f<S: Sensor>(s: &mut S)` that is called with three sensor types?"
+options = ["Three machine-code versions", "One version with a table", "One version with void pointers", "An interpreter loop"]
+answer = 0
+explanation = "Monomorphisation: one copy per type. That allows inlining and costs flash."
+source = { ref = "The Rust Programming Language", section = "Generic Data Types" }
+
+[[item]]
+id = "rust-q-0502"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You need one array with sensors of different types. What do you use?"
+options = ["impl Sensor", "A type parameter S", "&mut dyn Sensor", "const generics"]
+answer = 2
+explanation = "All elements of an array have one type. dyn hides the real type behind a data pointer and a table."
+source = { ref = "The Rust Programming Language", section = "Using Trait Objects to Abstract over Shared Behavior" }
+
+[[item]]
+id = "rust-q-0503"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is `impl Display for Vec<u8>` in your crate an error (E0117)?"
+options = ["Vec has a type parameter", "Display needs unsafe code", "Vec keeps its data on the heap", "Trait and type are both foreign"]
+answer = 3
+explanation = "Orphan rule: the trait or the type must be your own. Wrap the Vec in a newtype."
+source = { ref = "The Rust Reference", section = "Implementations" }
+
+[[item]]
+id = "rust-q-0504"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Static or dynamic dispatch for the drivers of an ECU with 32 KiB flash? Name one argument for each side and your rule."
+model_answer = """
+Static dispatch: the call can be inlined, there is no table, and errors are found while compiling; but each type gets its own copy, which can cost flash.
+Dynamic dispatch: one copy of the code, and different types in one list; but an indirect call, a second pointer, and usually no inlining. Rule: start with
+static dispatch, because each driver usually exists once, so there is only one copy. Use dyn for mixed lists, or when a measured program shows many large copies.
+"""
+rubric = ["Static: inlining, but one copy per type", "Dynamic: one copy, but indirect call", "A rule that is based on use or measurement"]
+
+[[item]]
+id = "rust-q-0505"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Associated type or type parameter of a trait?"
+back = "Associated type: the implementation chooses exactly one, as Iterator::Item. Type parameter: a type can implement the trait several times, as From<u8> and From<u16>."
+
+[[item]]
+id = "rust-q-0506"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `struct Buf<const N: usize>` allow?"
+back = "The size is part of the type. The buffer is inside the struct, needs no heap, and different sizes are different types."
+
+[[item]]
+id = "rust-q-0507"
+type = "card"
+status = "draft"
+part = 1
+prompt = "When does a trait not work with `dyn`?"
+back = "For example if a method returns Self, has its own type parameters, or if the trait has a constant. The compiler reports E0038."

@@ -1,0 +1,72 @@
+note = "rust-n-11-embedded-async"
+
+[[item]]
+id = "rust-q-1101"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`blink(&timer);` calls an `async fn` without `.await`. What happens?"
+options = ["It runs to its end", "It runs up to the first await", "It starts in the background", "Nothing except a warning"]
+answer = 3
+explanation = "The call only creates the future. It runs when somebody polls it."
+source = { ref = "Asynchronous Programming in Rust", section = "Async and Await" }
+
+[[item]]
+id = "rust-q-1102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A future returns `Poll::Pending`. What must it have done before?"
+options = ["Finished at least half of its work", "Called the executor directly", "Arranged for the waker to be called", "Switched the interrupts off"]
+answer = 2
+explanation = "Otherwise the executor never polls the task again, and it sleeps for ever."
+source = { ref = "Rust standard library", section = "Trait core::future::Future" }
+
+[[item]]
+id = "rust-q-1103"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "An `async fn` waits at four `.await`s, each of which is really not ready at first and is woken once. How often is the future polled until it is finished?"
+answer = 5
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "One poll starts it, and each of the four wake-ups causes one more."
+source = { ref = "Asynchronous Programming in Rust", section = "The Future Trait" }
+
+[[item]]
+id = "rust-q-1104"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A task with a 5 ms calculation is added to an Embassy program. Now another task reacts late to a button. Explain, and give two solutions."
+model_answer = """
+Tasks of one executor are cooperative: control goes back only at an .await that really waits. During the 5 ms no other task is polled, although its interrupt has already called the
+waker. Solutions: divide the calculation and give control back in between, for example with yield_now().await; or run the urgent task in an InterruptExecutor
+with a higher priority, which can interrupt the calculation. For very short reaction times handle the event in the interrupt itself.
+"""
+rubric = ["Cooperative: change only at .await", "The wake-up waits until the calculation ends", "Divide the calculation", "Second executor with higher priority"]
+
+[[item]]
+id = "rust-q-1105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does an `async fn` become?"
+back = "A state machine: a value with one state for each .await and with the variables that must survive it. Its size is known at compile time."
+
+[[item]]
+id = "rust-q-1106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What happens to a future that loses in `select`?"
+back = "It is dropped at the .await where it stood. Only Drop code still runs, so half-finished work can remain."
+
+[[item]]
+id = "rust-q-1107"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What in the reference package looks like a hand-written `poll`?"
+back = "The main functions of the BSW modules, such as NvM_MainFunction: called again and again, they go on where they stopped. There is no waker."

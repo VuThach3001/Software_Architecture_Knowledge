@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A task that sleeps without a stack of its own</title>
+<desc id="d">An executor polls a task, the task waits for a timer and returns Pending, the core sleeps, the interrupt wakes the task, and the second poll finishes it.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+.v4{opacity:0}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:1}
+.v8{opacity:1}
+.v9{opacity:0}
+.v10{opacity:0}
+.v11{opacity:0}
+.v12{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 16.07%{opacity:1} 16.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 15.6s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 15.6s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 15.6s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 15.6s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 82.73%{opacity:1} 83.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 15.6s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 82.73%{opacity:0} 83.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 15.6s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v6{animation:kv6 15.6s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 15.6s linear infinite}
+@keyframes kv8{0.00%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v8{animation:kv8 15.6s linear infinite}
+@keyframes kv9{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v9{animation:kv9 15.6s linear infinite}
+@keyframes kv10{0.00%{opacity:1} 16.07%{opacity:1} 16.67%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 82.73%{opacity:1} 83.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v10{animation:kv10 15.6s linear infinite}
+@keyframes kv11{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 82.73%{opacity:0} 83.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v11{animation:kv11 15.6s linear infinite}
+@keyframes kv12{0.00%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v12{animation:kv12 15.6s linear infinite}
+}
+</style>
+<rect width="960" height="500" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A task that sleeps without a stack of its own</text>
+<rect x="28" y="66" width="370" height="142" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="103" width="360" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="127" width="360" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="127" width="360" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="127" width="360" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="151" width="360" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v5"><rect x="33" y="175" width="360" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="94.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">async fn flash(timer: &amp;Timer) {</text>
+<text x="42" y="118.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    led(true);</text>
+<text x="42" y="142.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    delay(timer, 3).await;</text>
+<text x="42" y="166.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    led(false);</text>
+<text x="42" y="190.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<g class="s v0"><rect x="28" y="240" width="180" height="62" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="118" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">future</text><text x="118" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">state: start</text></g>
+<g class="s v6"><rect x="28" y="240" width="180" height="62" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="118" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">future</text><text x="118" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">state: at the await</text></g>
+<g class="s v7"><rect x="26" y="238" width="184" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="28" y="240" width="180" height="62" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="118" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">future</text><text x="118" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">state: running</text></g>
+<g class="s v5"><rect x="28" y="240" width="180" height="62" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="118" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">future</text><text x="118" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">finished</text></g>
+<g class="s v8"><rect x="228" y="240" width="170" height="62" rx="10" fill="#fff3b0" stroke="#8aa3b5" stroke-width="1.5"/><text x="313" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">LED</text><text x="313" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">on</text></g>
+<g class="s v0"><rect x="226" y="238" width="174" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v9"><rect x="228" y="240" width="170" height="62" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="313" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">LED</text><text x="313" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">off</text></g>
+<g class="s v4"><rect x="226" y="238" width="174" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v10"><rect x="470" y="66" width="180" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="560" y="91.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">executor</text><text x="560" y="110.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">polls</text></g>
+<g class="s v10"><rect x="468" y="64" width="184" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v11"><rect x="470" y="66" width="180" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="560" y="91.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">executor</text><text x="560" y="110.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">gets the answer</text></g>
+<g class="s v2"><rect x="470" y="66" width="180" height="60" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="560" y="91.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">executor</text><text x="560" y="110.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">core sleeps</text></g>
+<g class="s v2"><rect x="468" y="64" width="184" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="470" y="66" width="180" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="560" y="91.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">executor</text><text x="560" y="110.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">wakes up</text></g>
+<rect x="470" y="240" width="180" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="560" y="276.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">task flash</text>
+<g class="s v12"><rect x="468" y="238" width="184" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v10"><path d="M520,130 L520,236" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M520,236 L514.5,226.0 L525.5,226.0 Z" fill="#d9730d"/></g>
+<g class="s v10"><text x="530" y="188" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">poll</text></g>
+<g class="s v1"><path d="M600,236 L600,130" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/><path d="M600,130 L605.5,140.0 L594.5,140.0 Z" fill="#c62828"/></g>
+<g class="s v1"><text x="610" y="188" font-size="15" fill="#c62828" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">Pending</text></g>
+<g class="s v5"><path d="M600,236 L600,130" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/><path d="M600,130 L605.5,140.0 L594.5,140.0 Z" fill="#2e7d32"/></g>
+<g class="s v5"><text x="610" y="188" font-size="15" fill="#2e7d32" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">Ready(())</text></g>
+<g class="s v0"><rect x="750" y="240" width="180" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="840" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">timer</text><text x="840" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">tick 0</text></g>
+<g class="s v7"><rect x="750" y="240" width="180" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="840" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">timer</text><text x="840" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">alarm at 3, waker</text></g>
+<g class="s v1"><rect x="748" y="238" width="184" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="750" y="240" width="180" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="840" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">timer</text><text x="840" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">tick 3: interrupt</text></g>
+<g class="s v3"><rect x="748" y="238" width="184" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v9"><rect x="750" y="240" width="180" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="840" y="266.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">timer</text><text x="840" y="285.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">tick 3</text></g>
+<g class="s v1"><path d="M654,271 L746,271" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M746,271 L736.0,276.5 L736.0,265.5 Z" fill="#d9730d"/><text x="700" y="264" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">waker</text></g>
+<g class="s v3"><path d="M840,236 L840,96 L656,96" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M656,96 L666.0,90.5 L666.0,101.5 Z" fill="#d9730d"/></g>
+<g class="s v3"><text x="850" y="170" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">wake</text></g>
+<rect x="24" y="364" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="364" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="385" r="11" fill="#152f43"/><text x="44" y="390" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="390" font-size="14" fill="#152f43" xml:space="preserve">The executor polls the task for the</text><text x="62" y="408" font-size="14" fill="#152f43" xml:space="preserve">first time. The LED goes on.</text>
+<rect x="332" y="364" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="364" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="385" r="11" fill="#152f43"/><text x="352" y="390" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="390" font-size="14" fill="#152f43" xml:space="preserve">The delay is not over: the task stores</text><text x="370" y="408" font-size="14" fill="#152f43" xml:space="preserve">its waker and returns Pending.</text>
+<rect x="640" y="364" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="364" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="385" r="11" fill="#152f43"/><text x="660" y="390" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="390" font-size="14" fill="#152f43" xml:space="preserve">No task is ready: the core sleeps. The</text><text x="678" y="408" font-size="14" fill="#152f43" xml:space="preserve">future remembers its place.</text>
+<rect x="24" y="428" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="428" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="449" r="11" fill="#152f43"/><text x="44" y="454" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="454" font-size="14" fill="#152f43" xml:space="preserve">The timer interrupt calls wake: the</text><text x="62" y="472" font-size="14" fill="#152f43" xml:space="preserve">task is ready again.</text>
+<rect x="332" y="428" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="428" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="449" r="11" fill="#152f43"/><text x="352" y="454" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="454" font-size="14" fill="#152f43" xml:space="preserve">The second poll goes on right behind</text><text x="370" y="472" font-size="14" fill="#152f43" xml:space="preserve">the await. The LED goes off.</text>
+<rect x="640" y="428" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="640" y="428" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="449" r="11" fill="#152f43"/><text x="660" y="454" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">6</text><text x="678" y="454" font-size="14" fill="#152f43" xml:space="preserve">The end: Ready. The executor forgets</text><text x="678" y="472" font-size="14" fill="#152f43" xml:space="preserve">the task.</text>
+</svg>
