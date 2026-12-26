@@ -3,7 +3,7 @@ note = "atlas-rte-n-01-rte"
 [[item]]
 id = "atlas-rte-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You search for `Rte.c`. Where does it lie?"
 options = ["In the module folder `Rte/Rte`", "In `NeoConf/Rte`, beside the headers", "In `_neoout`, beside the plugin code", "In `src_files/rtegen` below `_neogen`"]
@@ -13,7 +13,7 @@ explanation = "The package holds only inputs. The generator writes `Rte.c`, `Rte
 [[item]]
 id = "atlas-rte-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A runnable sits in the wrong task. What do you change?"
 options = ["The process schedule", "The generated task body", "The template `Rte_UserCfg.h_tpl`", "The definition file in `Rte/Rte`"]
@@ -23,7 +23,7 @@ explanation = "`neortecfggen` turns the schedule into the task mapping of the RT
 [[item]]
 id = "atlas-rte-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder holds the generator of the plugin for sender-receiver communication?"
 options = ["`Rte_TimerStimulation`", "`Rte_Rips_SRCom`", "`NeoConf/__CONFIG`", "`Rte_Rips_CSSafety`"]
@@ -33,7 +33,7 @@ explanation = "Its Java classes and templates are in `Rte_Rips_SRCom`. The proje
 [[item]]
 id = "atlas-rte-q-0004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A colleague opens the package `Rte` to read how a component's `Rte_Read` works and finds nothing. Explain why, and say where to look."
 model_answer = """
@@ -53,7 +53,7 @@ rubric = [
 [[item]]
 id = "atlas-rte-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the package `Rte` contain?"
 back = "Parameter definitions, header templates, two plugins with a common part, and a timer helper. The RTE itself is generated."
@@ -61,7 +61,7 @@ back = "Parameter definitions, header templates, two plugins with a common part,
 [[item]]
 id = "atlas-rte-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three places hold the RTE inputs that a person edits?"
 back = "`NeoConf/Rte` (headers and plugin values), `NeoConf/__CONFIG` (ARXML: composition, extract, settings) and the process schedule in `NeoConf/NeoOsShell`."
@@ -69,7 +69,7 @@ back = "`NeoConf/Rte` (headers and plugin values), `NeoConf/__CONFIG` (ARXML: co
 [[item]]
 id = "atlas-rte-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which folder do you find the `SchM_<Module>.h` headers?"
 back = "In `_neogen/neobuild/filegroup/includes/rtegen`, beside the component headers. The same generator run writes them."

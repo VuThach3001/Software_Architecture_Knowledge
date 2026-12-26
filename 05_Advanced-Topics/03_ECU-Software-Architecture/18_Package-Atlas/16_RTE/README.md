@@ -19,7 +19,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Rte — the inputs of the generated runtime environment](01_learning/01_Rte.md) · [practice](04_practice/01_Rte.toml) | `01_learning/01_Rte.md` | draft |
+| 01 | [Rte — the inputs of the generated runtime environment](01_learning/01_Rte.md) · [practice](04_practice/01_Rte.toml) | `01_learning/01_Rte.md` | reviewed |
 
 ## In the Reference Package
 - Layer: rte.
