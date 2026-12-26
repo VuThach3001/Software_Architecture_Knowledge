@@ -17,7 +17,7 @@ sources:
     - { package: NeoCalSup, path: "NeoCalSup/neo_Dme/neo_Dme_WriteSub.c" }
     - { package: NeoCalSup, path: "NeoCalSup/neo_Dme/neo_Dme_Ovl.c" }
     - { package: NeoCalSup, path: "NeoCalSup/neo_Dme/neo_Dme_SetCalpage.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

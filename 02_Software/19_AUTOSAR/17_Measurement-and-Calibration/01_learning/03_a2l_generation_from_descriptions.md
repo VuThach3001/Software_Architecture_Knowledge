@@ -15,7 +15,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/asap2/damos_msr.a2ltpl" }
     - { package: configuration_output, path: "_neoout/Xcp_A2L.a2l" }
     - { package: logs, path: "_neolog/neobuild/module/asap2" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

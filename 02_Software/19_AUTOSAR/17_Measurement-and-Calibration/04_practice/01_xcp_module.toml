@@ -2,7 +2,7 @@ note = "ar-measurement-and-calibration-n-01-xcp-module"
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Two signals must come from the same calculation cycle. Which method gives this?"
@@ -12,7 +12,7 @@ explanation = "All entries of a DAQ list are copied at one event. Two commands a
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a DAQ list has 4 ODTs, its event comes every 5 ms and the prescaler is 10. How many frames per second does the list send?"
@@ -23,7 +23,7 @@ explanation = "One sample every 5 × 10 = 50 ms gives 20 samples per second. Eac
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0023"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "An engineer wants to measure 30 signals on the 10 ms event. Should they use one DAQ list or several, and how does the tool know what the ECU allows?"
@@ -32,7 +32,7 @@ rubric = ["One list for the raster", "More signals need more ODTs", "The maximum
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "ODT entry, ODT, DAQ list: what is the difference?"
@@ -40,7 +40,7 @@ back = "An ODT entry is one address and length. An ODT is the set of entries tha
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why must an XCP time stamp belong to the event and not to the arrival of the frame?"
@@ -48,7 +48,7 @@ back = "Sampling and sending are separate. A frame can wait in the queue, so the
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where in a 10 ms task does the reference package take its XCP sample?"
@@ -56,7 +56,7 @@ back = "In the end hook, after the task body. The sample shows the results of th
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "The DAQ queue has space for two frames and a sample needs three. What does the package store?"

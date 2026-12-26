@@ -48,9 +48,9 @@ seven practice items, note 02 has eight.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [XCP module](01_learning/01_xcp_module.md) · [practice](04_practice/01_xcp_module.toml) | `01_learning/01_xcp_module.md` | draft |
-| 02 | [Calibration parameters in components](01_learning/02_calibration_parameters_in_components.md) · [practice](04_practice/02_calibration_parameters_in_components.toml) | `01_learning/02_calibration_parameters_in_components.md` | draft |
-| 03 | [A2L generation from descriptions](01_learning/03_a2l_generation_from_descriptions.md) · [practice](04_practice/03_a2l_generation_from_descriptions.toml) | `01_learning/03_a2l_generation_from_descriptions.md` | draft |
+| 01 | [XCP module](01_learning/01_xcp_module.md) · [practice](04_practice/01_xcp_module.toml) | `01_learning/01_xcp_module.md` | reviewed |
+| 02 | [Calibration parameters in components](01_learning/02_calibration_parameters_in_components.md) · [practice](04_practice/02_calibration_parameters_in_components.toml) | `01_learning/02_calibration_parameters_in_components.md` | reviewed |
+| 03 | [A2L generation from descriptions](01_learning/03_a2l_generation_from_descriptions.md) · [practice](04_practice/03_a2l_generation_from_descriptions.toml) | `01_learning/03_a2l_generation_from_descriptions.md` | reviewed |
 
 ## In the Reference Package
 - `NeoComPtc/Xcp`, `NeoCalSup`, and the A2L steps of the post-build (`07_Post-Build`).

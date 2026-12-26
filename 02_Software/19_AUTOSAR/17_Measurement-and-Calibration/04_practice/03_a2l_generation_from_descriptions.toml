@@ -2,7 +2,7 @@ note = "ar-measurement-and-calibration-n-03-a2l-generation-from-descriptions"
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What is the last AUTOSAR artifact before the A2L generator starts?"
@@ -12,7 +12,7 @@ explanation = "The RTE generator writes McSupportData with all resolved properti
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented conversion: physical = 10 + 0.25 × internal. The A2L uses RAT_FUNC with COEFFS 0 1 c 0 0 0.25. Which value has c?"
@@ -23,7 +23,7 @@ explanation = "RAT_FUNC goes from physical to internal: internal = (physical −
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A calibration tool shows 230 instead of 75 °C for a parameter of the reference package. The A2L was generated without an error. What do you suspect, and how do you check it?"
@@ -32,7 +32,7 @@ rubric = ["Missing conversion method", "Identity conversion as silent default", 
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0018"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Constraint levels 0 and 1 both exist. Which one gives the normal limits in the A2L file?"
@@ -40,7 +40,7 @@ back = "Level 1 gives the normal limits. Level 0 gives the extended limits, whic
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "A unit is set on the type and a different one on the data element. Which one reaches the A2L file?"
@@ -48,7 +48,7 @@ back = "The one on the data element. A definition closer to the use overrides th
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do 128 parameter entries become 197 CHARACTERISTIC blocks?"
@@ -56,7 +56,7 @@ back = "Structures and arrays of structures are split into one block per element
 
 [[item]]
 id = "ar-measurement-and-calibration-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does an A2L file belong to exactly one build?"

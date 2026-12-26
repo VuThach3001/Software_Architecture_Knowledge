@@ -15,7 +15,7 @@ sources:
     - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_EventChannel.c" }
     - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_DaqEvent.c" }
     - { package: NeoComPtc, path: "NeoComPtc/Xcp/Xcp_Transmit.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
