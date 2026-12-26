@@ -1,0 +1,65 @@
+note = "ecu-integration-recipes-n-04-add-a-can-signal"
+
+[[item]]
+id = "ecu-integration-recipes-q-0022"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Com receives a signal and the raw variable is correct, but the application variable never changes. Where do you look first?"
+options = ["At the condition of the processing link", "At the bit position in the PDU", "At the identifier filter of the PDU", "At the byte order of the signal"]
+answer = 0
+explanation = "Position, order and filter work, because the raw value is correct. Only the link to the application is missing."
+
+[[item]]
+id = "ecu-integration-recipes-q-0023"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Why should you not correct a wrong bit position by hand in the database file of the bus?"
+options = ["The file is protected against changes", "Com ignores the position in this file", "The next import removes the correction", "The position is only a comment for people"]
+answer = 2
+explanation = "The database is a copy of the network matrix. The matrix must be corrected at its source."
+
+[[item]]
+id = "ecu-integration-recipes-q-0024"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "An invented signal has 0.5 % per bit on the network. The application variable has 0.1 % per bit. The raw value is 64 hex. What is the application value?"
+answer = 500
+answer_unit = "1"
+explanation = "64 hex = 100. 100 × 0.5 % = 50 %, and 50 / 0.1 = 500."
+
+[[item]]
+id = "ecu-integration-recipes-q-0025"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The frame is `00 00 5A 00 00 00 00 00`. The signal is in byte 2 (the first byte is byte 0) with 0.5 % per bit. Which duty does it request?"
+answer = 45
+answer_unit = "%"
+explanation = "5A hex = 90, and 90 × 0.5 % = 45 %."
+
+[[item]]
+id = "ecu-integration-recipes-q-0026"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which three containers describe a received signal on the network side?"
+back = "The signal (length, scaling), the signal instance (place in the PDU, byte order) and the network port (this ECU receives it)."
+
+[[item]]
+id = "ecu-integration-recipes-q-0027"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which three things on the application side cannot be imported from the network matrix?"
+back = "The application port with its variable, the processing link, and the evaluation: what happens for invalid values."
+
+[[item]]
+id = "ecu-integration-recipes-q-0028"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does an application component receive a network signal in this package?"
+back = "As a normal message. The signal layer writes the variable, and a generated description declares it."

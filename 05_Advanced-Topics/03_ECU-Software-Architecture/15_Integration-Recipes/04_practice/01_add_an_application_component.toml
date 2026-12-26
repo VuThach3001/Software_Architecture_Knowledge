@@ -1,0 +1,64 @@
+note = "ecu-integration-recipes-n-01-add-an-application-component"
+
+[[item]]
+id = "ecu-integration-recipes-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "The schedule file names a new process. Which second entry does the process need?"
+options = ["A line in the message list of the data stage", "A requirement in the configuration data", "A function entry in the A2L file", "A row in the inventory of the build"]
+answer = 1
+explanation = "The component states with NEO_PROCESS_REQUIRE that the process needs a task. The other three are results of the build, not inputs."
+
+[[item]]
+id = "ecu-integration-recipes-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which file is the proof that somebody calls the process?"
+options = ["The schedule file of the project", "The inventory `fileinfo.csv`", "The configuration data of the component", "The generated body of the task"]
+answer = 3
+explanation = "All other files only describe a wish or an input. The generated task body contains the call itself."
+
+[[item]]
+id = "ecu-integration-recipes-q-0003"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "FanDemo reads a message before the sender runs in the same 100 ms task. The temperature rises by 0.8 °C per second. How large is the error caused by the old value?"
+answer = 0.08
+answer_unit = "°C"
+explanation = "The value is about one cycle old: 0.8 °C/s × 0.1 s = 0.08 °C."
+
+[[item]]
+id = "ecu-integration-recipes-q-0004"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain why a legacy process needs two entries before it runs, and where each one is."
+model_answer = "The component says in its configuration data that the process needs a task (NEO_PROCESS_REQUIRE). The project says in the schedule file which task calls it, and at which place. The component knows what it needs, but only the project knows the order of all processes in a task. The generated task body shows that both entries fit together."
+rubric = ["Requirement in the configuration data of the component", "Process line in the schedule file of the project", "Component knows the need, project knows the order", "Proof: the call in the generated task body"]
+
+[[item]]
+id = "ecu-integration-recipes-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two headers does the build generate for a legacy component, and what is in them?"
+back = "`_dat.h` with parameters and system constants, and `_msg.h` with the message declarations. The message header can belong to a group of components."
+
+[[item]]
+id = "ecu-integration-recipes-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where do you see every sender and receiver of one message?"
+back = "In `neomsgcp_crossref.txt`, in the log folder of the data stage. The first part lists them for each message with priority and core, the second part for each task."
+
+[[item]]
+id = "ecu-integration-recipes-q-0007"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why do only five of the eight files of the example have a row in `fileinfo.csv`?"
+back = "The inventory belongs to the software build. Configuration data and fault descriptions are read earlier, by the configuration phase."

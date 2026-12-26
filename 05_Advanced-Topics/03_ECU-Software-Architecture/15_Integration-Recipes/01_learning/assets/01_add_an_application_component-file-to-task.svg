@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From the first file to the running function</title>
+  <desc id="description">Four steps for the invented component FanDemo. First the developer writes eight files. Then the data stage generates two headers. Then a line in the schedule file names the process. Last, the generated task body calls the process every 100 milliseconds. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 16px }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">From the first file to the running function</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED EXAMPLE</text>
+
+  <path d="M32 85H472 M520 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="128" height="26" fill="#f3f7fa"/>
+  <rect x="518" y="70" width="86" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">IT COMPILES</text>
+  <text class="small" x="520" y="90">IT RUNS</text>
+  <path d="M496 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Write</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M44 72H68L78 82V120H44Z M68 72V82H78" fill="#fff"/>
+      <path d="M87 72H111L121 82V120H87Z M111 72V82H121" fill="#fff"/>
+      <path d="M130 72H154L164 82V120H130Z M154 72V82H164" fill="#fff"/>
+      <path d="M52 96H70 M52 106H70 M95 96H113 M95 106H113 M138 96H156 M138 106H156"/>
+    </g>
+    <text class="key" x="17" y="177">8 files</text>
+    <text class="body" x="17" y="210">Code, headers and</text>
+    <text class="body" x="17" y="233">XML descriptions.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Generate</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <circle cx="66" cy="96" r="15" fill="#fff"/>
+      <circle cx="66" cy="96" r="5"/>
+      <path d="M66 75V81 M66 111V117 M45 96H51 M81 96H87"/>
+      <path d="M97 96H116 M109 89L116 96L109 103"/>
+      <path d="M126 72H150L160 82V120H126Z M150 72V82H160" fill="#8bbbe7"/>
+    </g>
+    <text class="key" x="17" y="177">2 headers</text>
+    <text class="body" x="17" y="210">For parameters and</text>
+    <text class="body" x="17" y="233">for messages.</text>
+  </g>
+
+  <g transform="translate(520 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Schedule</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e0e0e0"/>
+    <g class="icon">
+      <rect x="48" y="68" width="110" height="56" rx="6" fill="#fff"/>
+      <path d="M60 82H128 M60 110H118"/>
+      <path d="M60 96H146" stroke="#00796b" stroke-width="6"/>
+    </g>
+    <text class="key" x="17" y="177">1 line each</text>
+    <text class="body" x="17" y="210">The process is put</text>
+    <text class="body" x="17" y="233">into a task block.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Call</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#ffe4b3"/>
+    <g class="icon">
+      <circle cx="78" cy="96" r="24" fill="#fff"/>
+      <path d="M78 81V96L89 103"/>
+      <path d="M112 96H138 M130 88L138 96L130 104"/>
+      <path d="M150 84L170 96L150 108Z" fill="#00796b" stroke="#00796b"/>
+    </g>
+    <text class="key" x="17" y="177">Every 100 ms</text>
+    <text class="body" x="17" y="210">The task body calls</text>
+    <text class="mono" x="17" y="233">FanDemo_Proc()</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="623" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="623" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Check both halves: the object file for the left one, the generated task body for the right one.</text>
+</svg>

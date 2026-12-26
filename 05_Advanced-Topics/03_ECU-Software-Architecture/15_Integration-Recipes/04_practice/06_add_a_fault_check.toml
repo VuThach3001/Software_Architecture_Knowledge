@@ -1,0 +1,64 @@
+note = "ecu-integration-recipes-n-06-add-a-fault-check"
+
+[[item]]
+id = "ecu-integration-recipes-q-0036"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where does the constant with the name of a fault check come from?"
+options = ["From a header of the component", "From the calibration data", "From a header of the generator", "From the schedule file"]
+answer = 2
+explanation = "The generator collects all descriptions, numbers the checks and writes the names."
+
+[[item]]
+id = "ecu-integration-recipes-q-0037"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which part of a fault check is fixed at build time and not calibrated later?"
+options = ["The debounce method", "The trouble code", "The debounce limits", "The fault class"]
+answer = 0
+explanation = "Limits, code and class are calibration parameters that the generator creates from the base name."
+
+[[item]]
+id = "ecu-integration-recipes-q-0038"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A check needs 2,000 ms in a row. The process runs every 50 ms, but each report says that 100 ms have passed. After how many real milliseconds does the verdict come?"
+answer = 1000
+answer_unit = "ms"
+explanation = "2,000 / 100 = 20 reports. 20 × 50 ms = 1,000 ms."
+
+[[item]]
+id = "ecu-integration-recipes-q-0039"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain the circle between a check and a function, and how you find it."
+model_answer = "The check stops a function when it has failed. If this function is the only one that can test the check again, the check never becomes good. The function identifier has two lists: the checks that stop it and the checks that it delivers. If the same check is in both lists, there is a circle. A longer circle can go through several components."
+rubric = ["The failed check blocks the function", "Only this function can deliver a new result", "The check can never become good", "Compare the two lists of the function identifier"]
+
+[[item]]
+id = "ecu-integration-recipes-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "The four calls of a monitor, in order?"
+back = "Ask for permission, compare with the limit, report the result with the elapsed time, set the signal quality. Without permission: skip the check and reset the debouncing."
+
+[[item]]
+id = "ecu-integration-recipes-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why must you never write the number of a check into code or into a test?"
+back = "The generator assigns the numbers, so they can change with each build."
+
+[[item]]
+id = "ecu-integration-recipes-q-0042"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which list of sources of a function identifier is the valid one?"
+back = "The list in `neodsm_report.txt`. It shows the state after the project has changed the proposal of the component."
