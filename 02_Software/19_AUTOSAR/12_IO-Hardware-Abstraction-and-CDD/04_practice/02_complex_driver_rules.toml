@@ -2,7 +2,7 @@ note = "ar-io-hardware-abstraction-and-cdd-n-02-complex-driver-rules"
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A complex driver must store data in the standard memory stack. What does the guideline ask for?"
@@ -12,7 +12,7 @@ explanation = "NvM is the only way to the standard memory stack. Direct access i
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An engine runs at 3000 rpm. An interrupt reads the clock 50 µs after the camshaft edge. How large is the angle error of the crankshaft?"
@@ -23,7 +23,7 @@ explanation = "3000 * 360 / 60000 ms = 18° per ms. 50 µs are 0.05 ms, so the e
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0010"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Name two points where the complex drivers of the reference package differ from the guideline. Explain for one of them why this can be a problem."
@@ -32,7 +32,7 @@ rubric = ["Names one real difference", "Names a second real difference", "Explai
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which three reasons justify a complex driver?"
@@ -40,7 +40,7 @@ back = "Special function or timing needs, new technology without a standard modu
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "When may a complex driver access the hardware directly instead of using the MCAL?"
@@ -48,7 +48,7 @@ back = "When no MCAL module manages the resource, or when a special need such as
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "In which two ways does engine position data leave NeoEpm?"
@@ -56,7 +56,7 @@ back = "As global messages for most readers, and through the ports of an adapter
 
 [[item]]
 id = "ar-io-hardware-abstraction-and-cdd-q-0014"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why can the camshaft interrupt start late without making the measured position wrong?"

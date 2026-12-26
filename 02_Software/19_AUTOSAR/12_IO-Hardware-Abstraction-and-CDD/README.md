@@ -52,8 +52,8 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [IO hardware abstraction](01_learning/01_io_hardware_abstraction.md) · [practice](04_practice/01_io_hardware_abstraction.toml) | `01_learning/01_io_hardware_abstraction.md` | draft |
-| 02 | [Complex driver rules](01_learning/02_complex_driver_rules.md) · [practice](04_practice/02_complex_driver_rules.toml) | `01_learning/02_complex_driver_rules.md` | draft |
+| 01 | [IO hardware abstraction](01_learning/01_io_hardware_abstraction.md) · [practice](04_practice/01_io_hardware_abstraction.toml) | `01_learning/01_io_hardware_abstraction.md` | reviewed |
+| 02 | [Complex driver rules](01_learning/02_complex_driver_rules.md) · [practice](04_practice/02_complex_driver_rules.toml) | `01_learning/02_complex_driver_rules.md` | reviewed |
 
 ## In the Reference Package
 - IO hardware abstraction is replaced by IO services (`NeoIoSrv`) and device encapsulation; complex drivers include `NeoEpm`, `NeoInjVlv`, `NeoDosCpt`, `NeoESC`.

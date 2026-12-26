@@ -22,7 +22,7 @@ sources:
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Component_SWCD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
