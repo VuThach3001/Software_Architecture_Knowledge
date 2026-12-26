@@ -1,0 +1,66 @@
+note = "open-toolchain-ecu-platform-n-07-minimal-skeleton"
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0046"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The 20 ms task shall run every 50 ms. Which file of the skeleton changes?"
+options = ["app/SpdMon.c, the component", "rte/Rte_SpdMon.h, the header", "os/Os_Cfg.c, the task table", "mcal/Io_Mini.h, the boundary"]
+answer = 2
+explanation = "The task table is the only place that knows periods and offsets."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0047"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The filter computes (3 × old + raw + 2) / 4 in integers. The old value is 763 and raw is 1000. What is the new value?"
+answer = 822
+answer_unit = "raw"
+abs_tolerance = 0
+explanation = "3 × 763 = 2289. 2289 + 1002 = 3291. 3291 / 4 = 822.75, and the remainder is dropped."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0048"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A row of the task table has a pointer and two uint16. How large is a table of three rows on a 32-bit target?"
+answer = 24
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "4 + 2 + 2 = 8 bytes per row, and 3 × 8 = 24."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0049"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The lamp request is set at 50 ms, but the pin changes at 65 ms. Explain the gap."
+model_answer = "The 10 ms task writes the request into the RTE buffer at 50 ms. The 20 ms task drives the pin, and it runs at 5, 25, 45 and 65 ms because its offset is 5 ms. Its next run after 50 ms is at 65 ms."
+rubric = ["The request goes into an RTE buffer first", "The 20 ms task has offset 5 and runs at 45 and 65 ms", "The next run after 50 ms is at 65 ms"]
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0050"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What two jobs does the start-up code have for .data and .bss?"
+back = "Copy the start values of .data from flash to RAM, and clear .bss."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0051"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the calibration value have its own memory region?"
+back = "A tool can exchange this region alone, without touching the code."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0052"
+status = "draft"
+part = 3
+type = "card"
+prompt = "What was not proven by the build of the skeleton?"
+back = "That it runs on an Arm target. It was compiled for a PC only. The linker script was tried with a small test object, not with the skeleton."

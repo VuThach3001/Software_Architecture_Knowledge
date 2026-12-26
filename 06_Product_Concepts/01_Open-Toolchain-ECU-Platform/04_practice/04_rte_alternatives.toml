@@ -1,0 +1,75 @@
+note = "open-toolchain-ecu-platform-n-04-rte-alternatives"
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0024"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Where does AUTOSAR place the mapping from an RTE API name to its implementation?"
+options = ["In the linker script of the ECU", "In the task body of the OS", "In the ECU configuration values", "In the application header file"]
+answer = 3
+explanation = "SWS_RTE 5.2.6. Because of this, a macro, an inline function or a real function are all possible."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0025"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A 10 ms task with offset 0 writes a value. A 20 ms task with offset 5 ms reads it. The value changes at 50 ms. After how many milliseconds does the reader see it?"
+answer = 15
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The reader runs at 45 and 65 ms. 65 − 50 = 15."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0026"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Same tasks, but the reader now has offset 1 ms. What is the longest delay from a write that changes the value to the read?"
+answer = 11
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The reader runs at 1, 21, 41, 61 ms. A change at 50 ms is read at 61 ms, which is 11 ms later."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0027"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which case needs compatibility mode when the RTE generator changes?"
+options = ["Components delivered as source code", "Components delivered as object code", "Components with only one runnable", "Components that use no parameters"]
+answer = 1
+explanation = "Source code can always be compiled against the new header. Object code was built against an old contract header."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0028"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Name the three jobs of an RTE."
+back = "Names: a header per component. Data: buffers and their protection. Calls: task bodies that run the runnables in order."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0029"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which four lists does the minimum description for an own RTE generator hold?"
+back = "Components with runnables, ports with type and initial value, connections, and the map from runnable to task."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0030"
+status = "draft"
+part = 3
+type = "card"
+prompt = "When is a simple RTE buffer not enough?"
+back = "When no value may be lost, for example events. The writer is faster than the reader, so a queue is needed."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0031"
+status = "draft"
+part = 4
+type = "card"
+prompt = "How does Zephyr zbus differ from an RTE for the component?"
+back = "The component names the channel and calls the kernel's API. There is no header per component that hides the partner."

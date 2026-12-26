@@ -1,0 +1,76 @@
+note = "open-toolchain-ecu-platform-n-03-os-alternatives"
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0016"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "Three tasks have the FreeRTOS priorities 3, 2 and 1. Somebody copies the numbers into Zephyr. What is the result?"
+options = ["The order of urgency stays the same", "The order of urgency is turned around", "All three tasks get equal urgency", "Zephyr refuses to start the threads"]
+answer = 1
+explanation = "In FreeRTOS a larger number is more urgent. In Zephyr a smaller number is more urgent."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Tasks run every 10 ms, 20 ms and 100 ms and never fall on the same instant. A hardware counter is always set to the next due time. How many timer interrupts occur per second?"
+answer = 160
+answer_unit = "interrupts"
+abs_tolerance = 0
+explanation = "1000/10 + 1000/20 + 1000/100 = 100 + 50 + 10 = 160."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0018"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A kernel uses a periodic 1 ms tick. Each tick interrupt costs 2 µs (assumed). How much time per second does the tick need? Answer in milliseconds."
+answer = 2
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "1,000 ticks × 2 µs = 2,000 µs = 2 ms, or 0.2 % of one core."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0019"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which open kernel in the note reads its configuration from OIL or ARXML?"
+options = ["FreeRTOS, with its header", "Zephyr, with Kconfig", "Trampoline, with goil", "None of the three does"]
+answer = 2
+explanation = "The goil compiler of Trampoline accepts OIL and ARXML."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0020"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Someone wants to run a commercial RTE on FreeRTOS with a small adapter that offers ActivateTask. Explain the risk."
+model_answer = "The RTE relies on the behaviour of the AUTOSAR services, not only on their names. Activation counting, the priority ceiling of resources and the error codes must follow the standard. An adapter that only maps names works in simple tests and fails in special cases."
+rubric = ["The RTE expects OS objects and services of AUTOSAR", "Behaviour counts, not only the name", "Names one example such as activation counting, ceiling or error codes"]
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does static mean for an AUTOSAR OS?"
+back = "Tasks, interrupts, resources and alarms are configured before the build. A generator turns them into constant tables."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0022"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which four callbacks does each hardware counter need in the reference package?"
+back = "Set the next match, read the time, report the state, cancel."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0023"
+status = "draft"
+part = 4
+type = "card"
+prompt = "SAFERTOS is certified. What does that say about the free FreeRTOS kernel?"
+back = "Nothing. SAFERTOS is a separate product. A certificate holds for the named product and its manual."

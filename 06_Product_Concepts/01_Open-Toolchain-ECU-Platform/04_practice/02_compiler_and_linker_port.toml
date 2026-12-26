@@ -1,0 +1,64 @@
+note = "open-toolchain-ecu-platform-n-02-compiler-and-linker-port"
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0008"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "A library was built with word-size enums, the application with smallest enums. What happens on a PC when both are linked and run?"
+options = ["The compiler stops with an error", "The program crashes at once", "Fields after the enum are read wrongly", "The linker converts the structure"]
+answer = 2
+explanation = "All combinations linked without a message. The field before the enum was right, the enum and the field after it were wrong."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A structure holds a uint8, then an enum, then a uint16. The enum takes 4 bytes and is aligned to 4. What is the size of the structure?"
+answer = 12
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "The uint8 is at 0, the enum at 4, the uint16 at 8. The end is rounded up from 10 to a multiple of 4, which is 12."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0011"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does a MemMap header port more easily to Clang than to GCC?"
+options = ["Clang has a pragma that applies to a block", "Clang ignores all the section keywords", "GCC cannot place data in named sections", "GCC has no linker script language"]
+answer = 0
+explanation = "MemMap selects a section for all objects that follow. Clang documents a section pragma for that. GCC documents an attribute for single objects."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does ABI mean, and when does it matter most in a port?"
+back = "Application binary interface: type sizes, alignment and call rules. It matters as soon as one part arrives as object code."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which link step of the reference package has no direct GNU replacement, and why?"
+back = "The edit of references inside one named function. objcopy --redefine-sym renames a symbol in the whole file."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0014"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Which one-line guard protects a structure that is shared with a library?"
+back = "A _Static_assert on its size. It stops the compile if the layout differs."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0053"
+status = "draft"
+part = 2
+type = "card"
+prompt = "The processor reads the vector table by its address. Why does the table need KEEP in a GNU linker script?"
+back = "The linker does not see this use. With --gc-sections it may remove a section to which no kept code or data refers."

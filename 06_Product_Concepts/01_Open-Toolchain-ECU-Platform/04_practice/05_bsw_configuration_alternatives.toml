@@ -1,0 +1,66 @@
+note = "open-toolchain-ecu-platform-n-05-bsw-configuration-alternatives"
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0032"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "A signal table has an overlap of two bits. Why can a schema for single values not find it?"
+options = ["Each value is legal when seen alone", "A schema cannot describe integers", "Overlaps are allowed in one CAN frame", "The schema is read after the templates"]
+answer = 0
+explanation = "Start and length of each signal are in range. Only the combination of two signals is wrong, and that needs program code."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0033"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Three signals have 16, 4 and 1 bits and do not overlap. How many bits of the 64-bit frame stay free?"
+answer = 43
+answer_unit = "bits"
+abs_tolerance = 0
+explanation = "16 + 4 + 1 = 21 bits are used. 64 − 21 = 43."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0034"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The third byte of the frame is 0x15. The gear is in its lower four bits. Which gear is it?"
+answer = 5
+answer_unit = "gear"
+abs_tolerance = 0
+explanation = "0x15 AND 0x0F = 5. Bit 4 is also set, which is the brake signal."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0035"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Your tool chain has a step that adds derived values to the configuration. Which rule keeps the order of the steps simple, and why?"
+model_answer = "A step never changes its input file. It writes a new file with the derived values, and the next step reads both. A build system sorts by files, so the order follows from the names, and each step can be repeated alone."
+rubric = ["The step writes a new file and leaves its input alone", "A build system sorts by files", "The order follows without extra rules, or steps can be repeated"]
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0036"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which four parts does every configuration tool have?"
+back = "Schema, values, checks and templates."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0037"
+status = "draft"
+part = 1
+type = "card"
+prompt = "When is ARXML the better format for configuration values?"
+back = "When files are exchanged with suppliers or commercial tools."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0038"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What does cantools generate, and what does it not know?"
+back = "C functions to pack, unpack, encode and decode signals. It does not know timing, routing or gateways."
