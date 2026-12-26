@@ -74,7 +74,7 @@ numbers are **invented**:
 
 | Item | In the invented ECU |
 |---|---|
-| Receiver modules | 2, with 2 and 3 sensors |
+| Receiver modules | 3, with 1, 2 and 2 sensors |
 | Way of reception | Hardware for all 5. A software receiver on a timer input is the alternative |
 | Service of the receiver | Interrupt. DMA is an option of the driver |
 | Sensors with a pause pulse | 4 |
@@ -144,14 +144,14 @@ Two more periodic processes belong to `neo_SentIf`. The schedule report of a pro
 
 #### 3. Worked Example
 
-Decode one message with invented data. The nominal tick is 3 µs. This sensor is slow: its tick is
-3.3 µs. That is 10 % too long.
+Decode one message with invented data. The nominal tick is 5 µs. This sensor is slow: its tick is
+5.5 µs. That is 10 % too long.
 
-**Tick length.** The receiver measures 184.8 µs for the calibration pulse. $184.8 / 56 = 3.3$ µs.
+**Tick length.** The receiver measures 308 µs for the calibration pulse. $308 / 56 = 5.5$ µs.
 
-**First data nibble.** The receiver measures 56.1 µs. $56.1 / 3.3 = 17$ ticks. $17 - 12 = 5$.
+**First data nibble.** The receiver measures 93.5 µs. $93.5 / 5.5 = 17$ ticks. $17 - 12 = 5$.
 
-What if the receiver used the nominal tick? $56.1 / 3 = 18.7$, so about 19 ticks and the value 7. The
+What if the receiver used the nominal tick? $93.5 / 5 = 18.7$, so about 19 ticks and the value 7. The
 calibration pulse prevents this error.
 
 **All nibbles.** Status 0, data 5, A, 3, 7, 0, 2 and CRC 9 (the CRC value is assumed).
@@ -160,15 +160,15 @@ calibration pulse prevents this error.
 - Channel 2 uses the other three. Many formats send them in reverse order, so 2, 0, 7: 0x207 = 519.
 
 **Message length.** Eight nibbles have a base of $8 \times 12 = 96$ ticks. Their values add up to
-$0+5+10+3+7+0+2+9 = 36$. With calibration: $56 + 96 + 36 = 188$ ticks. That is $188 \times 3.3 = 620.4$ µs.
+$0+5+10+3+7+0+2+9 = 36$. With calibration: $56 + 96 + 36 = 188$ ticks. That is $188 \times 5.5 = 1034$ µs.
 
 **Physical value.** Assume a sensor with 8 steps per kelvin and an offset of 50 °C.
 $1443 / 8 - 50 = 130.4$ °C.
 
-**Age.** Assume a new message every 1 ms and an evaluation task with a period of 20 ms (invented). The value was measured
-before the message began, so it is already 0.62 ms old in the interrupt. The evaluation task may start just before the next
-message arrives, so add up to 1 ms. A reader in another task may start just before the next result is published, so add up to
-20 ms. Without run times this is at most $0.62 + 1 + 20 = 21.62$ ms. This is fine for a slow temperature. A fast pressure
+**Age.** Assume a new message every 2 ms and an evaluation task with a period of 20 ms (invented). The value was measured
+before the message began, so it is already 1.03 ms old in the interrupt. The evaluation task may start just before the next
+message arrives, so add up to 2 ms. A reader in another task may start just before the next result is published, so add up to
+20 ms. Without run times this is at most $1.03 + 2 + 20 = 23.03$ ms. This is fine for a slow temperature. A fast pressure
 signal needs a shorter way.
 
 #### 4. Elsewhere

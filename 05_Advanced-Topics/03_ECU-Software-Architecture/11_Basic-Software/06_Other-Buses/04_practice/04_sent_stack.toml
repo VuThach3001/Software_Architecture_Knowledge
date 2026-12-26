@@ -25,11 +25,11 @@ id = "ecu-bsw-other-buses-q-0026"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "A receiver measures 201.6 µs for the calibration pulse and 72 µs for a nibble. Which value does the nibble have?"
+prompt = "A receiver measures 252 µs for the calibration pulse and 90 µs for a nibble. Which value does the nibble have?"
 answer = 8
 answer_unit = "(nibble value)"
 abs_tolerance = 0
-explanation = "201.6 / 56 = 3.6 µs per tick. 72 / 3.6 = 20 ticks. 20 − 12 = 8."
+explanation = "252 / 56 = 4.5 µs per tick. 90 / 4.5 = 20 ticks. 20 − 12 = 8."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0027"
