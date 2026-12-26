@@ -2,7 +2,7 @@ note = "lin-n-01-lin-frame-and-schedule"
 
 [[item]]
 id = "lin-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Two responders have new data and both answer the same event-triggered header. What happens next?"
@@ -12,7 +12,7 @@ explanation = "LIN has no arbitration, so the responses collide. The commander t
 
 [[item]]
 id = "lin-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Calculate the protected identifier of the invented frame identifier 0x2A. Give the result as a decimal number."
@@ -24,7 +24,7 @@ explanation = "P0 = 0 xor 1 xor 0 xor 0 = 1. P1 = NOT (1 xor 1 xor 0 xor 1) = NO
 
 [[item]]
 id = "lin-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A frame has the protected identifier 0x6A and the data bytes 0x12, 0xC4, 0x7F (invented). Calculate the enhanced checksum. Give the result as a decimal number."
@@ -35,7 +35,7 @@ explanation = "0x6A + 0x12 = 0x7C. + 0xC4 = 0x140, minus 255 = 0x41. + 0x7F = 0x
 
 [[item]]
 id = "lin-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A frame has 2 data bytes. The bit rate is 16 kbit/s (invented). How long can the frame last at most, by the rule with the factor 1.4?"
@@ -45,7 +45,7 @@ explanation = "Nominal: 34 + 10 x (2 + 1) = 64 bits = 4 ms. Longest: 1.4 x 4 ms 
 
 [[item]]
 id = "lin-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "All bits of a frame look right on the oscilloscope, but one receiver reports a checksum error in every frame. What is the best first check?"
@@ -55,7 +55,7 @@ explanation = "The enhanced checksum also contains the protected identifier. If 
 
 [[item]]
 id = "lin-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Explain to a colleague why each LIN frame begins with a long break and the byte 0x55."
@@ -64,7 +64,7 @@ rubric = ["Break is longer than any low phase in a byte", "Every node can find t
 
 [[item]]
 id = "lin-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which identifiers carry the LIN diagnostic frames, and which checksum do they use?"
@@ -72,7 +72,7 @@ back = "0x3C for the master request and 0x3D for the slave response. Always 8 da
 
 [[item]]
 id = "lin-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does the go-to-sleep command look like?"
@@ -80,7 +80,7 @@ back = "Identifier 0x3C, first data byte 0x00, the other seven bytes 0xFF. Only 
 
 [[item]]
 id = "lin-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which condition must the slot of a LIN frame meet?"

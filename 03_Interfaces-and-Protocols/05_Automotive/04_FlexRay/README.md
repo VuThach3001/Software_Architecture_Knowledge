@@ -38,7 +38,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Cycle static and dynamic segments](01_learning/01_cycle_static_and_dynamic_segments.md) · [practice](04_practice/01_cycle_static_and_dynamic_segments.toml) | `01_learning/01_cycle_static_and_dynamic_segments.md` | draft |
+| 01 | [Cycle static and dynamic segments](01_learning/01_cycle_static_and_dynamic_segments.md) · [practice](04_practice/01_cycle_static_and_dynamic_segments.toml) | `01_learning/01_cycle_static_and_dynamic_segments.md` | reviewed |
 
 ## In the Reference Package
 - `NeoFrStack` (Fr, FrIf, FrNm, FrSM, FrTrcv) and `NeoOs/neo_FrOsSync`.

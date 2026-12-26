@@ -2,7 +2,7 @@ note = "sent-n-01-sent-frame-and-nibbles"
 
 [[item]]
 id = "sent-q-0001"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented sensor has a nominal tick of 5 µs. The calibration pulse lasts 296.8 µs and a data pulse 95.4 µs. Which value has this nibble?"
@@ -13,7 +13,7 @@ explanation = "Tick = 296.8 / 56 = 5.3 µs. 95.4 / 5.3 = 18 ticks. 18 - 12 = 6. 
 
 [[item]]
 id = "sent-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A short invented frame has three data nibbles: 3, C, 7. Calculate the CRC nibble with the recommended method (seed 5, extra step at the end). Give a decimal number."
@@ -24,7 +24,7 @@ explanation = "Old 5: table 3, 3 xor 3 = 0. Old 0: table 0, 0 xor C = C. Old C: 
 
 [[item]]
 id = "sent-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented pressure sensor sends raw 240 for 0 bar and raw 3840 for 12 bar. The data nibbles are 7, 0, 8, high nibble first. Which pressure is this?"
@@ -34,7 +34,7 @@ explanation = "0x708 = 1800. (3840 - 240) / 12 = 300 steps per bar. (1800 - 240)
 
 [[item]]
 id = "sent-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The calibration pulse of a sensor is 8 % too long in each frame, always by the same amount. What does a correct receiver do?"
@@ -44,7 +44,7 @@ explanation = "Up to 20 % difference from the nominal length is allowed. The lim
 
 [[item]]
 id = "sent-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A disturbance changes only the status nibble of a frame. What does the CRC show?"
@@ -54,7 +54,7 @@ explanation = "The CRC nibble is calculated from the data nibbles only. The stat
 
 [[item]]
 id = "sent-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why does a SENT receiver reject a frame if its calibration pulse differs by more than 1/64 from the one before, although the sensor clock may be wrong by 20 %?"
@@ -63,7 +63,7 @@ rubric = ["Slow clock error is removed by the measurement", "A jump is a sign of
 
 [[item]]
 id = "sent-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How long are a calibration pulse and a nibble pulse in SENT?"
@@ -71,7 +71,7 @@ back = "The calibration pulse has 56 ticks. A nibble pulse has 12 ticks plus the
 
 [[item]]
 id = "sent-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Where does the SENT slow channel travel, and how many frames does one message need?"
@@ -79,7 +79,7 @@ back = "In bits 2 and 3 of the status nibble. 16 frames in the short format, 18 
 
 [[item]]
 id = "sent-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the pause pulse of SENT good for?"

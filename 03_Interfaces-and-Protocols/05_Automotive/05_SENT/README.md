@@ -35,7 +35,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [SENT frame and nibbles](01_learning/01_sent_frame_and_nibbles.md) · [practice](04_practice/01_sent_frame_and_nibbles.toml) | `01_learning/01_sent_frame_and_nibbles.md` | draft |
+| 01 | [SENT frame and nibbles](01_learning/01_sent_frame_and_nibbles.md) · [practice](04_practice/01_sent_frame_and_nibbles.toml) | `01_learning/01_sent_frame_and_nibbles.md` | reviewed |
 
 ## In the Reference Package
 - `NeoSentStack` (driver, interface and adapter).

@@ -38,7 +38,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [LIN frame and schedule](01_learning/01_lin_frame_and_schedule.md) · [practice](04_practice/01_lin_frame_and_schedule.toml) | `01_learning/01_lin_frame_and_schedule.md` | draft |
+| 01 | [LIN frame and schedule](01_learning/01_lin_frame_and_schedule.md) · [practice](04_practice/01_lin_frame_and_schedule.toml) | `01_learning/01_lin_frame_and_schedule.md` | reviewed |
 
 ## In the Reference Package
 - `NeoLinStack` (Lin, LinIf, LinSM, LinTrcv).

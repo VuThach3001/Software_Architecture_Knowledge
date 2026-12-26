@@ -14,7 +14,7 @@ sources:
   ref:
     - { title: "FlexRay Communications System, Protocol Specification, Version 2.1 Revision A (2005)", section: "3.2.1, 4.2, 5.1, 7.2, 8.2, 8.3, 8.6, 8.8, 9.3.2.1.1, B.2, B.4.26" }
     - { title: "The Fully Networked Car, Geneva 2009: FlexRay presentation with the changes of version 3.0", url: "https://www.itu.int/dms_pub/itu-t/oth/06/1B/T061B00000200303PDFE.pdf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

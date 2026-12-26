@@ -12,7 +12,7 @@ sources:
     - { title: "SAE J2716, SENT: Single Edge Nibble Transmission for Automotive Applications (editions 2010 and 2016)" }
     - { title: "Microchip online documentation: SENT module, architectural overview", url: "https://onlinedocs.microchip.com/oxy/GUID-04B5982F-17EC-4A6E-B7FE-72DF0A5463B9-en-US-3/GUID-79285F85-F266-4CB4-95E2-A8EE7485EACC.html" }
     - { title: "Wikipedia: SENT (protocol)", url: "https://en.wikipedia.org/wiki/SENT_(protocol)" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

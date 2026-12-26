@@ -2,7 +2,7 @@ note = "flexray-n-01-cycle-static-and-dynamic-segments"
 
 [[item]]
 id = "flexray-q-0001"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented cycle has 3,000 macroticks: 45 static slots of 40 MT, 150 minislots of 7 MT and a symbol window of 50 MT. How many macroticks remain for the network idle time?"
@@ -13,7 +13,7 @@ explanation = "45 x 40 = 1,800. 150 x 7 = 1,050. 3,000 - 1,800 - 1,050 - 50 = 10
 
 [[item]]
 id = "flexray-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A frame has base cycle 6 and repetition 16. One cycle lasts 3 ms (invented). How much time lies between two transmissions?"
@@ -24,7 +24,7 @@ explanation = "It is sent in the cycles 6, 22, 38 and 54. The distance is 16 cyc
 
 [[item]]
 id = "flexray-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented dynamic segment has 30 minislots and begins with frame ID 50. Frame 50 needs 5 minislots and frame 52 needs 14. IDs 51 and 53 are empty. In which minislot does the counter reach ID 54? The first minislot has the number 1."
@@ -35,7 +35,7 @@ explanation = "ID 50 uses 1 to 5, ID 51 uses 6, ID 52 uses 7 to 20 and ID 53 use
 
 [[item]]
 id = "flexray-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "Same segment with 30 minislots. ID 54 comes at minislot 22, and its frame needs 10 minislots. What does the node do?"
@@ -45,7 +45,7 @@ explanation = "The latest start is 30 - 10 + 1 = 21. Minislot 22 is too late, so
 
 [[item]]
 id = "flexray-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Slot 7 already carries a frame with base cycle 1 and repetition 4. Which second frame can share this slot?"
@@ -55,7 +55,7 @@ explanation = "The first frame uses 1, 5, 9, 13 and so on. Base 2 with repetitio
 
 [[item]]
 id = "flexray-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "A colleague wants to put a brake control signal into the dynamic segment, because there is still room. What do you answer?"
@@ -64,7 +64,7 @@ rubric = ["Start depends on frames with lower IDs", "Latest start can be missed,
 
 [[item]]
 id = "flexray-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Microtick and macrotick: what is the difference?"
@@ -72,7 +72,7 @@ back = "A microtick is the step of the own clock of one node. A macrotick is the
 
 [[item]]
 id = "flexray-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How long is a slot without a frame in the static and in the dynamic segment?"
@@ -80,7 +80,7 @@ back = "A static slot keeps its full length. An empty dynamic slot lasts one min
 
 [[item]]
 id = "flexray-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which two clock corrections does a FlexRay node make?"

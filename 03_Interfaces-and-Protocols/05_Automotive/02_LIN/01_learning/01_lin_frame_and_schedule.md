@@ -14,7 +14,7 @@ sources:
   ref:
     - { title: "LIN Specification Package, Revision 2.2A (2010)", section: "2.3, 2.4, 2.6, 2.8, 6.3" }
     - { title: "ISO 17987-3:2025, Road vehicles: Local Interconnect Network (LIN), Part 3: Protocol specification" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
