@@ -68,13 +68,13 @@ The generated file `_neoout/LinIf_PBcfg.c` holds channels, frames and tables. Th
 
 | Item | Count (invented) |
 |---|---|
-| Channels, transceivers | 1 and 1, the ECU is master |
-| Application frames | 4: one sent, three received |
-| Schedule tables | 4: empty, normal, master request, slave response |
-| Entries in the normal table | 3 |
+| Channels, transceivers | 2 and 2, the ECU is master on both |
+| Application frames of channel 1 | 6: two sent, four received |
+| Schedule tables of channel 1 | 5: empty, normal, reduced, master request, slave response |
+| Entries in the normal table | 4 |
 
-Compare the frames with the tables. The normal table has three entries, each for another frame. So one of the
-four frames stands in no table. Such a frame never gets a header from the schedule.
+Always compare the frames with the tables. In this example, the four entries of the normal table can serve at most four of
+the six frames. A frame that stands in no running table never gets a header from the schedule.
 A frame list alone does not tell you the bus traffic.
 
 ##### Where it runs
@@ -139,7 +139,7 @@ table running? Is a one-time table in the way? Only then look at the driver.
 
 Trace one diagnostic request. Request and response each fit in one frame. The switching rules come from the package.
 All times are **invented**: the main functions run every 5 ms, a frame needs about 7 ms on the bus, and the wait of 120 ms is
-counted by a 10 ms process (12 calls). The normal table has three entries of 20, 20 and 30 ms, continues after an interruption,
+counted by a 10 ms process (12 calls). The normal table has four entries of 20, 20, 30 and 20 ms, continues after an interruption,
 and starts at 0 ms. All tasks run on time.
 
 | Time | Event |
@@ -148,14 +148,14 @@ and starts at 0 ms. All tasks run on time.
 | 40 ms | Entry 2 of the normal table is over. The request table starts, its one entry lasts 20 ms |
 | 50 ms | The status check reports the frame as sent. The counter starts |
 | 60 ms | The request table ends. Nothing is pending, so the normal table continues with entry 3 |
-| 90 ms | Entry 1 starts |
-| 110 ms | Entry 2 starts |
-| 130 ms | Entry 3 starts |
-| 160 ms | Entry 1 starts |
+| 90 ms | Entry 4 starts |
+| 110 ms | Entry 1 starts |
+| 130 ms | Entry 2 starts |
+| 150 ms | Entry 3 starts |
 | 170 ms | 12 calls of 10 ms are over. The slave-response table is requested |
-| 180 ms | Entry 1 is over. The response header goes out |
+| 180 ms | Entry 3 is over. The response header goes out |
 | 190 ms | The status check finds the response and passes it up |
-| 200 ms | The normal table continues with entry 2 |
+| 200 ms | The normal table continues with entry 4 |
 
 The answer arrives $190 - 24 = 166$ ms after the request. The wait costs 120 ms of that. The wait for
 entry ends costs $16 + 10 = 26$ ms. The two frames together cost only 20 ms.
