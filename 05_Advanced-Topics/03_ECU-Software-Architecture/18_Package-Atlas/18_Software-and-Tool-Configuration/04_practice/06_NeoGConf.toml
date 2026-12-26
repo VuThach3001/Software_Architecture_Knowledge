@@ -3,7 +3,7 @@ note = "atlas-software-and-tool-configuration-n-06-neogconf"
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You change a global constant in the NeoParVar file only. What can happen?"
 options = ["The compiler reports a missing header in each file", "The tool copies the new value to the ARXML file", "The change becomes active at the next start of the ECU", "The AUTOSAR tools still select the old variant"]
@@ -13,7 +13,7 @@ explanation = "The constants exist once per tool family. If only one copy change
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package holds a switch that a calibration engineer changes at run time?"
 options = ["`NeoSysVar`", "`NeoGConf`", "`NeoCELPrj`", "`NeoPrjFrame`"]
@@ -23,7 +23,7 @@ explanation = "Constants in `NeoGConf` are fixed after the build. Software switc
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0033"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why a changed constant needs both phases of the build."
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Phase 1: the configuration depends on the constant", "Phase 2: data, 
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three module folders of `NeoGConf`"
 back = "`NeoGConf_Sy` (NeoParVar), `NeoGConf_AR` (ARXML), `NeoGConf_LN` (long names of labels)."
@@ -44,7 +44,7 @@ back = "`NeoGConf_Sy` (NeoParVar), `NeoGConf_AR` (ARXML), `NeoGConf_LN` (long na
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two ARXML files of `NeoGConf_AR`"
 back = "One declares the constants (`…_con`), the other gives the values and the predefined variant (`…_val`)."
@@ -52,7 +52,7 @@ back = "One declares the constants (`…_con`), the other gives the values and t
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the ending `_SY` or `_SC` tell you, and what not?"
 back = "It tells you that the name is a build constant. It does not tell you where the constant is defined."

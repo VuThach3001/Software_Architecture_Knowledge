@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoPrjFrame, path: "NeoPrjFrame" }
     - { package: logs, path: "_neolog/neofw/debug" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

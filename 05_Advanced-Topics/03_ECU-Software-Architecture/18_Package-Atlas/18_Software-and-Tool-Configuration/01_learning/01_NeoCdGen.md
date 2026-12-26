@@ -10,7 +10,7 @@ sources:
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen" }
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen_Simulink" }
     - { package: NeoCdGen, path: "NeoCdGen/__NeoCdGen/neocdgen.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

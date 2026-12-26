@@ -11,7 +11,7 @@ sources:
     - { package: NeoCELPrj, path: "NeoCELPrj/CommonNeoCELPrj" }
     - { package: NeoCELPrj, path: "NeoCELPrj/Conversion_NeoCELPrj" }
     - { package: NeoConf, path: "NeoConf/Common" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

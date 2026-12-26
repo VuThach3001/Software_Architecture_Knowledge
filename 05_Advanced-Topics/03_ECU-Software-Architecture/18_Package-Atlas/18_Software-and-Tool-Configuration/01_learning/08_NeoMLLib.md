@@ -11,7 +11,7 @@ sources:
     - { package: NeoMLLib, path: "NeoMLLib/NeoMLLib_NeuralNet" }
     - { package: NeoMLLib, path: "NeoMLLib/NeoMLLib_Ilrn" }
     - { package: NeoConf, path: "NeoConf/NeoMLLib/neomllib_conf.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

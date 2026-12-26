@@ -3,7 +3,7 @@ note = "atlas-software-and-tool-configuration-n-09-neotoolconf"
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A component needs a special compiler option. Which folder says whether this is allowed?"
 options = ["`NeoTOOLCONF/ToolConfig/ConfProcess`", "`NeoTOOLCONF/A2LmergerTmplt`", "`NeoTOOLCONF/ToolConfig/CompileGroups`", "`NeoConf/NeoCel_NeoConf`"]
@@ -13,7 +13,7 @@ explanation = "`CompileGroups` holds the list of permitted options. The other fo
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0050"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is the version of a tool fixed?"
 options = ["In `NeoTOOLCONF/NeoMake`", "In a file in the root folder", "In `NeoGConf/NeoGConf_AR`", "In `NeoConf/__CONFIG`"]
@@ -23,7 +23,7 @@ explanation = "`NeoTOOLCONF` holds settings and templates. The installer of the 
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0051"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do you decide if a setting belongs to `NeoConf`, `NeoGConf` or `NeoTOOLCONF`? Give one example for each."
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Criterion: the reader", "`NeoConf` for modules", "`NeoGConf` for buil
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0052"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Role of `NeoDatGen`"
 back = "Templates for the syntax and the pragmas of generated data."
@@ -44,7 +44,7 @@ back = "Templates for the syntax and the pragmas of generated data."
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0053"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Role of `AGI`"
 back = "Interface descriptions for the A2L file, one folder per access path of a measurement tool."
@@ -52,7 +52,7 @@ back = "Interface descriptions for the A2L file, one folder per access path of a
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do you do before and after a change in a template of `NeoDatGen`?"
 back = "Compare the generated files, because the template acts on many components."

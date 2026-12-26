@@ -11,7 +11,7 @@ sources:
     - { package: NeoGConf, path: "NeoGConf/NeoGConf_AR" }
     - { package: NeoGConf, path: "NeoGConf/NeoGConf_LN" }
     - { package: NeoConf, path: "NeoConf/__CONFIG" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

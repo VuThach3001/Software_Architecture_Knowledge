@@ -14,7 +14,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/Mcal" }
     - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_NetMtrx" }
     - { package: configuration_output, path: "_neoout" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

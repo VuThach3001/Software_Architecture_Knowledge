@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoCELLCY, path: "NeoCELLCY" }
     - { package: NeoCELLCY, path: "NeoCELLCY/NeoCELLCY_Hdr/neoptcel_locking.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

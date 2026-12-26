@@ -3,7 +3,7 @@ note = "atlas-software-and-tool-configuration-n-07-neoprjframe"
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to change a setting of the build. Which folder is right?"
 options = ["`NeoPrjFrame/__NeoPrjFrame`", "`NeoTOOLCONF/NeoMake`", "`NeoGConf/NeoGConf_LN`", "`NeoCELPrj/CommonNeoCELPrj`"]
@@ -13,7 +13,7 @@ explanation = "`NeoPrjFrame` holds no settings. The project settings of the buil
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which question does the architecture description answer?"
 options = ["Which signals does a component send?", "In which task does a process run?", "Which components belong together?", "Which constant selects a variant?"]
@@ -23,7 +23,7 @@ explanation = "It is a tree of components with versions. Signals are in the comp
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0039"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Compare the project frame with the top-level composition."
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Composition: instances and connections for the RTE", "Frame: packages
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two files of `NeoPrjFrame`"
 back = "The architecture description (tree of components) and the description of the top component with empty lists of imports and exports."
@@ -44,7 +44,7 @@ back = "The architecture description (tree of components) and the description of
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why should nobody edit the architecture description by hand?"
 back = "A tool generates it. The next export replaces the file."
@@ -52,7 +52,7 @@ back = "A tool generates it. The next export replaces the file."
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which data does the architecture description hold per component?"
 back = "Name, kind, references to sub-components, version and data of the configuration management."

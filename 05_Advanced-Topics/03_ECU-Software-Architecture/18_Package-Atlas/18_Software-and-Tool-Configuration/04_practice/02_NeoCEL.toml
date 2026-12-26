@@ -3,7 +3,7 @@ note = "atlas-software-and-tool-configuration-n-02-neocel"
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0007"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to know the header that defines `uint16`. Which package do you open?"
 options = ["`NeoCEL`", "`NeoCELLCY`", "`NeoCel`", "`NeoCELPrj`"]
@@ -13,7 +13,7 @@ explanation = "`NeoCel` (cluster Infrastructure) holds base types and compiler k
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Somebody changes the factor of a conversion in the catalogue. What can change after the next build?"
 options = ["The shown value, and raw data that the build calculates", "Only the value that the calibration tool shows", "The size of each variable that uses the conversion", "The order in which the generated runnables are called"]
@@ -23,7 +23,7 @@ explanation = "The A2L file gets the new factor. The data stage also uses it to 
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0009"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does `NeoCEL` hold the conversions in two formats, and what is the risk?"
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Two description formats for two kinds of components", "Each tool chai
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0010"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Three parts of a linear conversion method"
 back = "Factor, offset and unit."
@@ -44,7 +44,7 @@ back = "Factor, offset and unit."
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0011"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does a project add its own conversion?"
 back = "In `NeoCELPrj` or in the description of the component. `NeoCEL` is a delivery and is treated as read only."
@@ -52,7 +52,7 @@ back = "In `NeoCELPrj` or in the description of the component. `NeoCEL` is a del
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Content of `NeoCEL_Compu` and `NeoCEL_CompuTxt`"
 back = "`NeoCEL_Compu`: conversions with factor and offset, and units. `NeoCEL_CompuTxt`: tables from a number to a text."

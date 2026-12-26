@@ -10,7 +10,7 @@ sources:
     - { package: NeoCEL, path: "NeoCEL/NeoCEL_Compu" }
     - { package: NeoCEL, path: "NeoCEL/NeoCEL_ArCompu" }
     - { package: NeoCEL, path: "NeoCEL/NeoCEL_Const" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

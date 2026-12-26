@@ -3,7 +3,7 @@ note = "atlas-software-and-tool-configuration-n-03-neocellcy"
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do the lock names in `neoptcel_locking.h` lead?"
 options = ["To a lock of its own in the same header", "To the exclusive areas in `NeoConf`", "To macros of the package `NeoCdGen`", "To the lock services of `neo_BswSrv`"]
@@ -13,7 +13,7 @@ explanation = "The header only maps older names. The real services are in `NeoBs
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to find the users of the older lock names. What do you search for?"
 options = ["The lock names in the C files", "The name of the header in the includes", "The package name in the schedule", "The entries in the A2L file"]
@@ -23,7 +23,7 @@ explanation = "Components get the header through a common header. So a search fo
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A colleague writes a new platform module and uses an older lock name, because it compiles. What do you recommend, and why?"
 model_answer = """
@@ -35,7 +35,7 @@ rubric = ["Use the service in `NeoBswLib`", "The old name exists for compatibili
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two contents of `NeoCELLCY`"
 back = "A header with older lock names, and conversion data for diagnosis test results."
@@ -43,7 +43,7 @@ back = "A header with older lock names, and conversion data for diagnosis test r
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does one entry of the conversion data for test results connect?"
 back = "An internal conversion with the identifier that a diagnostic tester knows, plus factor, offset and a description."
@@ -51,7 +51,7 @@ back = "An internal conversion with the identifier that a diagnostic tester know
 [[item]]
 id = "atlas-software-and-tool-configuration-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Purpose of a compatibility header"
 back = "Old callers keep the old name, and the header maps it to the new service."

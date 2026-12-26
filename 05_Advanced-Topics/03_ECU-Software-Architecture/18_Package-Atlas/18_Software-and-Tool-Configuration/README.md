@@ -46,15 +46,15 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoCdGen — the runtime that generated code calls](01_learning/01_NeoCdGen.md) · [practice](04_practice/01_NeoCdGen.toml) | `01_learning/01_NeoCdGen.md` | draft |
-| 02 | [NeoCEL — shared conversions, units and constants](01_learning/02_NeoCEL.md) · [practice](04_practice/02_NeoCEL.toml) | `01_learning/02_NeoCEL.md` | draft |
-| 03 | [NeoCELLCY — a small supplement to the element library](01_learning/03_NeoCELLCY.md) · [practice](04_practice/03_NeoCELLCY.toml) | `01_learning/03_NeoCELLCY.md` | draft |
-| 04 | [NeoCELPrj — project elements and the old basic headers](01_learning/04_NeoCELPrj.md) · [practice](04_practice/04_NeoCELPrj.toml) | `01_learning/04_NeoCELPrj.md` | draft |
-| 05 | [NeoConf — where the values of the project are](01_learning/05_NeoConf.md) · [practice](04_practice/05_NeoConf.toml) | `01_learning/05_NeoConf.md` | draft |
-| 06 | [NeoGConf — global constants that select what is built](01_learning/06_NeoGConf.md) · [practice](04_practice/06_NeoGConf.toml) | `01_learning/06_NeoGConf.md` | draft |
-| 07 | [NeoPrjFrame — the root of the component tree](01_learning/07_NeoPrjFrame.md) · [practice](04_practice/07_NeoPrjFrame.toml) | `01_learning/07_NeoPrjFrame.md` | draft |
-| 08 | [NeoMLLib — run a small trained model in the ECU](01_learning/08_NeoMLLib.md) · [practice](04_practice/08_NeoMLLib.toml) | `01_learning/08_NeoMLLib.md` | draft |
-| 09 | [NeoTOOLCONF — settings and templates for the build tools](01_learning/09_NeoTOOLCONF.md) · [practice](04_practice/09_NeoTOOLCONF.toml) | `01_learning/09_NeoTOOLCONF.md` | draft |
+| 01 | [NeoCdGen — the runtime that generated code calls](01_learning/01_NeoCdGen.md) · [practice](04_practice/01_NeoCdGen.toml) | `01_learning/01_NeoCdGen.md` | reviewed |
+| 02 | [NeoCEL — shared conversions, units and constants](01_learning/02_NeoCEL.md) · [practice](04_practice/02_NeoCEL.toml) | `01_learning/02_NeoCEL.md` | reviewed |
+| 03 | [NeoCELLCY — a small supplement to the element library](01_learning/03_NeoCELLCY.md) · [practice](04_practice/03_NeoCELLCY.toml) | `01_learning/03_NeoCELLCY.md` | reviewed |
+| 04 | [NeoCELPrj — project elements and the old basic headers](01_learning/04_NeoCELPrj.md) · [practice](04_practice/04_NeoCELPrj.toml) | `01_learning/04_NeoCELPrj.md` | reviewed |
+| 05 | [NeoConf — where the values of the project are](01_learning/05_NeoConf.md) · [practice](04_practice/05_NeoConf.toml) | `01_learning/05_NeoConf.md` | reviewed |
+| 06 | [NeoGConf — global constants that select what is built](01_learning/06_NeoGConf.md) · [practice](04_practice/06_NeoGConf.toml) | `01_learning/06_NeoGConf.md` | reviewed |
+| 07 | [NeoPrjFrame — the root of the component tree](01_learning/07_NeoPrjFrame.md) · [practice](04_practice/07_NeoPrjFrame.toml) | `01_learning/07_NeoPrjFrame.md` | reviewed |
+| 08 | [NeoMLLib — run a small trained model in the ECU](01_learning/08_NeoMLLib.md) · [practice](04_practice/08_NeoMLLib.toml) | `01_learning/08_NeoMLLib.md` | reviewed |
+| 09 | [NeoTOOLCONF — settings and templates for the build tools](01_learning/09_NeoTOOLCONF.md) · [practice](04_practice/09_NeoTOOLCONF.toml) | `01_learning/09_NeoTOOLCONF.md` | reviewed |
 
 ### Which package do I open?
 

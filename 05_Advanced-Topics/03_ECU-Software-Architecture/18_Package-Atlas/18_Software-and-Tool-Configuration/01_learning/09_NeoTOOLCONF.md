@@ -12,7 +12,7 @@ sources:
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/AGI" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/A2LmergerTmplt" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
