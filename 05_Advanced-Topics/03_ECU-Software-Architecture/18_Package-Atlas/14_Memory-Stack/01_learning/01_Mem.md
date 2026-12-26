@@ -17,7 +17,7 @@ sources:
     - { package: configuration_output, path: "_neoout/NvM_Report.txt" }
     - { package: configuration_output, path: "_neoout/Fee_Prv_Cfg.h" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

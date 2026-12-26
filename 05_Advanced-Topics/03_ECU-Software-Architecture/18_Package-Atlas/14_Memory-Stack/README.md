@@ -19,7 +19,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Mem — the package for data that survives power-off](01_learning/01_Mem.md) · [practice](04_practice/01_Mem.toml) | `01_learning/01_Mem.md` | draft |
+| 01 | [Mem — the package for data that survives power-off](01_learning/01_Mem.md) · [practice](04_practice/01_Mem.toml) | `01_learning/01_Mem.md` | reviewed |
 
 ## In the Reference Package
 - Layer: services.
