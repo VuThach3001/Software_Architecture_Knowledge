@@ -107,18 +107,19 @@ As with the events, the AUTOSAR file shows only a part. The other FIDs come from
 | Trigger | Dem calls a FiM function | The native fault report calls the inhibition update directly |
 | Conditions for a link | 4 masks | Finer limits, for example "half failed", "not tested" or "until the next trip" |
 | Sources | Events and components | Fault checks and also the quality of signals |
-| Counter | Counts up, 0 means permitted | Counts down from `1000` hex |
+| Counter | 0 means permitted | The same idea: a count of active reasons |
+| Permission for the trip | Not known | An extra condition beside the count |
 
 The update in `neodinh_updt_dfc.c` is economical. It compares the old and the new state of one fault
 check and stops if no condition has changed. Otherwise it walks only through the links of this fault
 check.
 
-##### Permission is one bit test
+##### Two conditions, one answer
 
-Each FID has one 16-bit status word. Bits 0 to 12 hold the counter and bit 13 holds the permission for
-the current trip. A **trip** is roughly one driving cycle. The counter starts at `1000` hex, which means
-"no reason to stop". Each active reason subtracts 1. So bit 12 is 1 only while no reason is active, and
-the query tests bits 12 and 13 together. No comparison with zero is needed.
+Each FID has a small status with two parts: the count of active reasons and the permission for the current
+trip. A **trip** is roughly one driving cycle. A function may run only when no reason is active and the
+permission for the trip is there. Both parts are stored together, so one query reads a consistent pair. The
+query only reads stored states, so it is cheap enough for a fast task.
 
 > [!IMPORTANT]
 > A design rule for every FiM: set your variable to FALSE before the query. The query returns `E_NOT_OK` when the
@@ -127,15 +128,16 @@ the query tests bits 12 and 13 together. No comparison with zero is needed.
 
 #### 3. Worked Example
 
-Two faults, A and B, both inhibit the function "closed-loop pressure control". The trip bit stays 1.
+Two faults, A and B, both inhibit the function "closed-loop pressure control". The permission for the
+trip is there all the time.
 
-| Time | Change | Standard counter | Native counter | Bit 12 | Function may run |
-|---|---|---|---|---|---|
-| 0 s | none | 0 | `1000` | 1 | yes |
-| 2 s | A fails | 1 | `0FFF` | 0 | no |
-| 3 s | B fails | 2 | `0FFE` | 0 | no |
-| 5 s | A passes | 1 | `0FFF` | 0 | no |
-| 8 s | B passes | 0 | `1000` | 1 | yes |
+| Time | Change | Active reasons | Function may run |
+|---|---|---|---|
+| 0 s | none | 0 | yes |
+| 2 s | A fails | 1 | no |
+| 3 s | B fails | 2 | no |
+| 5 s | A passes | 1 | no |
+| 8 s | B passes | 0 | yes |
 
 The function is blocked from 2 s to 8 s, so for 6 s. With a single flag, the pass of A at 5 s would
 have released the function while B was still present.

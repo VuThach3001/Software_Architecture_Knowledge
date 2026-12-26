@@ -15,11 +15,11 @@ id = "ar-diagnostic-stack-q-0037"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "Invented project: the first pending response is due at 40 ms. Each following one comes 4.99 s later. How many pending responses does a routine of 7 s cause?"
+prompt = "Invented project: the first pending response is due at 30 ms. Each following one comes 4.98 s later. How many pending responses does a routine of 7 s cause?"
 answer = 2
 answer_unit = "responses"
 abs_tolerance = 0
-explanation = "They are due at 0.04 s and 5.03 s. The next one would come at 10.02 s, after the routine has ended."
+explanation = "They are due at 0.03 s and 5.01 s. The next one would come at 9.99 s, after the routine has ended."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0010"

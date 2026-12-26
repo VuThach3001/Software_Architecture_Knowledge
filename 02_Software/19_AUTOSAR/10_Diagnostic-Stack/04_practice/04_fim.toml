@@ -11,15 +11,15 @@ answer = 1
 explanation = "As soon as the event has a result in this cycle, the FID of the monitor is inhibited."
 
 [[item]]
-id = "ar-diagnostic-stack-q-0023"
+id = "ar-diagnostic-stack-q-0040"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "The native inhibition counter of a FID starts at 4096 (1000 hex) and now shows 4091. How many reasons to stop are active?"
-answer = 5
+prompt = "Three faults, A, B and C, inhibit one function. No reason is active at the start. Then A fails, B fails, A passes and C fails. How many reasons are active now?"
+answer = 2
 answer_unit = "reasons"
 abs_tolerance = 0
-explanation = "Each active reason subtracts 1, so 4096 − 4091 = 5. Bit 12 is 0 and the function is inhibited."
+explanation = "The count goes 1, 2, 1, 2. B and C are still active, so the function stays inhibited."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0024"
@@ -49,12 +49,12 @@ prompt = "What is the start order of Dem and FiM in the standard?"
 back = "Dem_PreInit, restored NvM data, FiM_Init, then Dem_Init, which calls FiM_DemInit."
 
 [[item]]
-id = "ar-diagnostic-stack-q-0027"
+id = "ar-diagnostic-stack-q-0041"
 status = "draft"
 part = 2
 type = "card"
-prompt = "Why does the native query of the reference package need no comparison with zero?"
-back = "The counter starts at 1000 hex and counts down. Bit 12 is 1 only while no reason is active, so one bit test is enough."
+prompt = "Which two conditions must be true before the reference package gives a normal function its permission?"
+back = "No reason to stop is active, and the permission for the current trip is there."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0028"

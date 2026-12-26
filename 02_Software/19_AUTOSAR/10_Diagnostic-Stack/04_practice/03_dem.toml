@@ -49,12 +49,12 @@ prompt = "Which status byte does a DTC have right after a clear, and which bits 
 back = "50 hex. Bits 4 and 6 are set: no verdict since the clear and no verdict in this cycle."
 
 [[item]]
-id = "ar-diagnostic-stack-q-0020"
+id = "ar-diagnostic-stack-q-0039"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How does the reference package use the 16 bits of an event id?"
-back = "The low 12 bits are the number of the fault check. The high 4 bits tell the native debounce methods apart (0 to 7) and are 8 for all other checks."
+prompt = "What does an event id tell the adapter of the reference package?"
+back = "The number of the fault check and its debounce method. So the adapter needs no search in a table."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0021"

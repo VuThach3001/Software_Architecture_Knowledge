@@ -97,9 +97,8 @@ the byte is `50` hex: only bits 4 and 6 are set.
 
 The functions with Dem names are in `NeoDSMBas/NeoDSM2AUTOSAR`. They translate each call for the native
 fault manager. Its basic unit is the **fault check**, and each AUTOSAR event becomes one fault check. The
-low 12 bits of the 16-bit event id are the number of the fault check. The high 4 bits only tell the eight
-native debounce methods apart (0 to 7). All other checks have the value 8. The numbers are sorted by
-method, so the adapter finds the method from the number range.
+generator chooses the event ids. An id already tells the adapter two things: the number of the fault check and
+its debounce method. So the adapter needs no search in a table.
 
 | Debounce method behind a check | Who filters the samples |
 |---|---|
@@ -119,8 +118,8 @@ use the native ones.
 | Status processing | Monitor status at once in the call, UDS status later (7.7.1.2) | One report call updates check state, memory entry and inhibition. Freeze-frame data follows in a cyclic task. The UDS byte is computed when someone reads it. |
 | Functions that Dcm reads from | Part of the Dem | Same names, but in another package: `NeoDSMApl/NeoDemDcmIf` |
 
-Follow a report through the code. `neodsm2autosar_dem.c` splits the event id and finds the
-debounce method. A failed event without Dem debouncing goes straight to the native report in
+Follow a report through the code. `neodsm2autosar_dem.c` takes the check number and the
+debounce method from the event id. A failed event without Dem debouncing goes straight to the native report in
 `NeoDSMBas/NeoDFC/neodfc_report.c`. This function calculates the new state, updates the event memory and then
 updates the function permissions, all in the same call.
 

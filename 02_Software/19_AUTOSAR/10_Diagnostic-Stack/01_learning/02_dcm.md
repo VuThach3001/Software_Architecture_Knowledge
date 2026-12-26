@@ -146,19 +146,19 @@ project gives:
 #### 3. Worked Example
 
 The values are those of the training project. A routine needs **12 s**. The session is the default one, with
-P2 = 50 ms and P2\* = 5 s. The protocol row also holds an adjustment of 10 ms for each time, so that the message
+P2 = 50 ms and P2\* = 5 s. The protocol row also holds an adjustment of 20 ms (invented) for each time, so that the message
 leaves early (7.3.4.6).
 
-1. The first `78` is due at 50 − 10 = **40 ms**.
-2. When its transmission is confirmed, the timer restarts with 5,000 − 10 = 4,990 ms.
-3. The next ones follow at 5.03 s and 10.02 s. The fourth would come at 15.01 s, but the routine is
+1. The first `78` is due at 50 − 20 = **30 ms**.
+2. When its transmission is confirmed, the timer restarts with 5,000 − 20 = 4,980 ms.
+3. The next ones follow at 5.01 s and 9.99 s. The fourth would come at 14.97 s, but the routine is
    ready before that.
 
 The tester sees **three** pending responses and then the final answer at about 12 s. This ignores bus
 time and the 10 ms grid of the main function.
 
 What if the routine never ends? After 10 pending responses the next timeout ends the request with a
-general reject, NRC `10` (7.5.1.8). The time is 0.04 + 10 · 4.99 = **49.94 s**. The tester is not left waiting
+general reject, NRC `10` (7.5.1.8). The time is 0.03 + 10 · 4.98 = **49.83 s**. The tester is not left waiting
 forever.
 
 Now a check instead of a calculation. A tester in the default session sends `2E`,
