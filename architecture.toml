@@ -204,7 +204,7 @@ modules = 2
 name = "NeoCmbCtl"
 cluster = 3
 title = "Combustion Control"
-purpose = "Controls combustion quantities such as start of combustion or air-fuel ratio targets (to verify)."
+purpose = "Cylinder pressure evaluation and closed-loop control, per cylinder, of the centre of combustion and the inner torque."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/01_NeoCmbCtl.md"
 files = { neobam = 1, c = 34, h = 87, other = 9, xml = 113 }
 modules = 45
@@ -213,7 +213,7 @@ modules = 45
 name = "NeoCmbEst"
 cluster = 3
 title = "Combustion Estimation"
-purpose = "Estimates combustion quantities that are not measured directly."
+purpose = "Cylinder pressure model for requested crank angles, and the centre of combustion estimated from the crankshaft speed."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/02_NeoCmbEst.md"
 files = { c = 4, h = 11, other = 4, xml = 17 }
 modules = 10
@@ -222,7 +222,7 @@ modules = 10
 name = "NeoGlwSys"
 cluster = 3
 title = "Glow System"
-purpose = "Glow-plug control for cold start and post-glow."
+purpose = "Glow system for the cold start and the time after it: control part, and device part for the glow electronics."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/03_NeoGlwSys.md"
 files = { c = 6, h = 32, other = 1, xml = 36 }
 modules = 8
@@ -231,7 +231,7 @@ modules = 8
 name = "NeoLamAd"
 cluster = 3
 title = "Lambda Adaptation"
-purpose = "Adapts fuel or air quantities from the measured oxygen content."
+purpose = "Interfaces for the fuel quantity correction, and the smoke limitation."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/04_NeoLamAd.md"
 files = { c = 6, h = 30, xml = 29 }
 modules = 12
@@ -240,7 +240,7 @@ modules = 12
 name = "NeoMisfDet"
 cluster = 3
 title = "Misfire Detection"
-purpose = "Detects misfires from crank-speed variations for OBD."
+purpose = "Misfire detection from the crankshaft speed for on-board diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/05_NeoMisfDet.md"
 files = { c = 22, h = 35, xml = 84 }
 modules = 24
@@ -248,8 +248,8 @@ modules = 24
 [[package]]
 name = "NeoTWCor"
 cluster = 3
-title = "Torque Correction"
-purpose = "Corrections between requested and produced inner torque (to verify)."
+title = "Toothed Wheel Correction"
+purpose = "Learns and corrects the tooth angle errors of the crankshaft wheel."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/06_NeoTWCor.md"
 files = { c = 3, h = 9, xml = 14 }
 modules = 6
