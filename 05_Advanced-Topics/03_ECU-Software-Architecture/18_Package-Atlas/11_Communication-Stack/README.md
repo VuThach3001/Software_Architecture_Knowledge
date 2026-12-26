@@ -61,16 +61,16 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoCanStack — the CAN bus modules, from the controller to network management](01_learning/01_NeoCanStack.md) · [practice](04_practice/01_NeoCanStack.toml) | `01_learning/01_NeoCanStack.md` | draft |
-| 02 | [NeoComCo — who needs the bus, and why](01_learning/02_NeoComCo.md) · [practice](04_practice/02_NeoComCo.toml) | `01_learning/02_NeoComCo.md` | draft |
-| 03 | [NeoComDia — the diagnostic communication manager](01_learning/03_NeoComDia.md) · [practice](04_practice/03_NeoComDia.toml) | `01_learning/03_NeoComDia.md` | draft |
-| 04 | [NeoComEOL — end-of-line and workshop test sequences](01_learning/04_NeoComEOL.md) · [practice](04_practice/04_NeoComEOL.toml) | `01_learning/04_NeoComEOL.md` | draft |
-| 05 | [NeoComPtc — transport layers, XCP and the diagnostic adapter](01_learning/05_NeoComPtc.md) · [practice](04_practice/05_NeoComPtc.toml) | `01_learning/05_NeoComPtc.md` | draft |
-| 06 | [NeoComServices — Com, PduR and the bus-independent services](01_learning/06_NeoComServices.md) · [practice](04_practice/06_NeoComServices.toml) | `01_learning/06_NeoComServices.md` | draft |
-| 07 | [NeoComVeh — the vehicle layer and the network database](01_learning/07_NeoComVeh.md) · [practice](04_practice/07_NeoComVeh.toml) | `01_learning/07_NeoComVeh.md` | draft |
-| 08 | [NeoFrStack — the FlexRay bus modules](01_learning/08_NeoFrStack.md) · [practice](04_practice/08_NeoFrStack.toml) | `01_learning/08_NeoFrStack.md` | draft |
-| 09 | [NeoLinStack — the LIN bus modules with their transport layer](01_learning/09_NeoLinStack.md) · [practice](04_practice/09_NeoLinStack.toml) | `01_learning/09_NeoLinStack.md` | draft |
-| 10 | [NeoSentStack — receiving digital sensors with SENT](01_learning/10_NeoSentStack.md) · [practice](04_practice/10_NeoSentStack.toml) | `01_learning/10_NeoSentStack.md` | draft |
+| 01 | [NeoCanStack — the CAN bus modules, from the controller to network management](01_learning/01_NeoCanStack.md) · [practice](04_practice/01_NeoCanStack.toml) | `01_learning/01_NeoCanStack.md` | reviewed |
+| 02 | [NeoComCo — who needs the bus, and why](01_learning/02_NeoComCo.md) · [practice](04_practice/02_NeoComCo.toml) | `01_learning/02_NeoComCo.md` | reviewed |
+| 03 | [NeoComDia — the diagnostic communication manager](01_learning/03_NeoComDia.md) · [practice](04_practice/03_NeoComDia.toml) | `01_learning/03_NeoComDia.md` | reviewed |
+| 04 | [NeoComEOL — end-of-line and workshop test sequences](01_learning/04_NeoComEOL.md) · [practice](04_practice/04_NeoComEOL.toml) | `01_learning/04_NeoComEOL.md` | reviewed |
+| 05 | [NeoComPtc — transport layers, XCP and the diagnostic adapter](01_learning/05_NeoComPtc.md) · [practice](04_practice/05_NeoComPtc.toml) | `01_learning/05_NeoComPtc.md` | reviewed |
+| 06 | [NeoComServices — Com, PduR and the bus-independent services](01_learning/06_NeoComServices.md) · [practice](04_practice/06_NeoComServices.toml) | `01_learning/06_NeoComServices.md` | reviewed |
+| 07 | [NeoComVeh — the vehicle layer and the network database](01_learning/07_NeoComVeh.md) · [practice](04_practice/07_NeoComVeh.toml) | `01_learning/07_NeoComVeh.md` | reviewed |
+| 08 | [NeoFrStack — the FlexRay bus modules](01_learning/08_NeoFrStack.md) · [practice](04_practice/08_NeoFrStack.toml) | `01_learning/08_NeoFrStack.md` | reviewed |
+| 09 | [NeoLinStack — the LIN bus modules with their transport layer](01_learning/09_NeoLinStack.md) · [practice](04_practice/09_NeoLinStack.toml) | `01_learning/09_NeoLinStack.md` | reviewed |
+| 10 | [NeoSentStack — receiving digital sensors with SENT](01_learning/10_NeoSentStack.md) · [practice](04_practice/10_NeoSentStack.toml) | `01_learning/10_NeoSentStack.md` | reviewed |
 
 ### Which package do I open?
 The names are close to each other. This table separates them.

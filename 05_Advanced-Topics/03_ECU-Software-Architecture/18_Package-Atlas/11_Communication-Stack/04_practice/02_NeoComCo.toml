@@ -3,7 +3,7 @@ note = "atlas-communication-stack-n-02-neocomco"
 [[item]]
 id = "atlas-communication-stack-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the main job of `NeoComCo`?"
 options = ["It routes PDUs between two networks for ComM", "It converts signals into physical values", "It aligns software processes with the FlexRay clock", "It turns reasons for bus use into requests to ComM"]
@@ -13,7 +13,7 @@ explanation = "It coordinates the demand for communication. Routing is done by P
 [[item]]
 id = "atlas-communication-stack-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You search the state machine for wake-up reasons in `NeoNmAppl_Std` and find only templates. Where is the C code?"
 options = ["In `_neoout/neonmappl_std_comm_lcfg.c`", "In `NeoCanStack/CanNm`", "In `NeoComServices/ComM`", "In `NeoConf/NeoComCo`"]
@@ -23,7 +23,7 @@ explanation = "The module is generated completely. Its values come from the netw
 [[item]]
 id = "atlas-communication-stack-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which module decides about the content of the network-management message?"
 options = ["`CanNm`", "`NeoNmAppl_Adpr`", "`NeoNmAppl_UsrData`", "`Nm`"]
@@ -33,7 +33,7 @@ explanation = "The standard modules send and receive the message. The project mo
 [[item]]
 id = "atlas-communication-stack-q-0011"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain the difference between `NeoComCo` and ComM. Why does the project need both?"
 model_answer = "ComM is the AUTOSAR module: it keeps a state machine per channel, takes requests from users and tells the state managers to open or close the network. It does not know the reasons. `NeoComCo` is project code: it collects demands from application functions, applies rules, chooses the ComM user and reports the reason in the network-management message. So the standard module stays free of project rules."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "atlas-communication-stack-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two \"coordinators\": `NeoComCo` and `NeoComScl_Coor`"
 back = "`NeoComCo` coordinates the *demand* for communication. `NeoComScl_Coor` (in `NeoComVeh`) coordinates the *timing* of data with the bus."
@@ -55,7 +55,7 @@ back = "`NeoComCo` coordinates the *demand* for communication. `NeoComScl_Coor` 
 [[item]]
 id = "atlas-communication-stack-q-0013"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Four working modules of `NeoComCo`"
 back = "`NeoComCo_Lyr` (collects demands), `NeoNmAppl_Std` (wake-up states, callbacks), `NeoNmAppl_Adpr` (older interface), `NeoNmAppl_UsrData` (message content)."
@@ -63,7 +63,7 @@ back = "`NeoComCo_Lyr` (collects demands), `NeoNmAppl_Std` (wake-up states, call
 [[item]]
 id = "atlas-communication-stack-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "ComM user"
 back = "A caller that may request a communication mode. ComM combines the requests of all users of a channel."

@@ -14,7 +14,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoComDia" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_Dsd.c" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

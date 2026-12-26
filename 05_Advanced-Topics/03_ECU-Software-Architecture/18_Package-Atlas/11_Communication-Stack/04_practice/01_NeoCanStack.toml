@@ -3,7 +3,7 @@ note = "atlas-communication-stack-n-01-neocanstack"
 [[item]]
 id = "atlas-communication-stack-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to read the C code of the CAN driver. Where do you find it?"
 options = ["In `NeoCanStack/neo_Can`, one C file per service", "In `_neoout/Can.c`, generated from a template of `neo_Can`", "In `NeoConf/NeoCanStack/Can`, next to the values", "In `Mcal`, together with the other hardware drivers"]
@@ -13,7 +13,7 @@ explanation = "`neo_Can` holds no C file. The template `neo_CanMcan_Src_c.xpt` b
 [[item]]
 id = "atlas-communication-stack-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A long diagnostic message on CAN is joined wrongly. Which folder do you open first?"
 options = ["`NeoCanStack/CanIf`", "`NeoCanStack/CanSM`", "`NeoComPtc/CanTp`", "`NeoComServices/Com`"]
@@ -23,7 +23,7 @@ explanation = "`NeoCanStack` works on single frames. Joining frames to a long me
 [[item]]
 id = "atlas-communication-stack-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoConf/NeoCanStack` has no folder for `CanSM`. Where are its values?"
 options = ["In `NeoComVeh/NeoComScl_NetMtrx`", "In `NeoComServices/ComM`", "In `NeoIoExtDev`", "In `NeoComCo/NeoNmAppl_Std`"]
@@ -33,7 +33,7 @@ explanation = "The general switches of the stack and the values per bus are stor
 [[item]]
 id = "atlas-communication-stack-q-0004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The CAN network does not go online. Which modules do you check, in which order, and what does each one tell you?"
 model_answer = "First ComM in `NeoComServices`: does any user request the network? Then `CanSM`: did it receive the request, and in which state is it, for example in bus-off recovery? Then `CanIf` and the driver: is the controller started and are the PDUs switched on? In parallel `CanTrcv`: is the transceiver in normal mode? `CanTrcv` depends on the device driver in `NeoIoExtDev`."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "atlas-communication-stack-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Five modules of `NeoCanStack`"
 back = "`neo_Can` (driver), `CanIf` (interface), `CanSM` (start, stop, bus-off), `CanNm` (network management), `CanTrcv` (transceiver)."
@@ -55,7 +55,7 @@ back = "`neo_Can` (driver), `CanIf` (interface), `CanSM` (start, stop, bus-off),
 [[item]]
 id = "atlas-communication-stack-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does `CanNm` receive its messages here?"
 back = "`CanIf` calls a function in `NeoComCo`, and this function passes the message on to `CanNm`."
@@ -63,7 +63,7 @@ back = "`CanIf` calls a function in `NeoComCo`, and this function passes the mes
 [[item]]
 id = "atlas-communication-stack-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package drives the chip that contains the CAN transceiver?"
 back = "`NeoIoExtDev`. `CanTrcv` calls its driver for the external device."

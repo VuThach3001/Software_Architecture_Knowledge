@@ -15,7 +15,7 @@ sources:
     - { package: NeoComVeh, path: "NeoComVeh/NeoComVehPduRAcs_Gatewy" }
     - { package: NeoConf, path: "NeoConf/NeoComVeh/NeoComScl_NetMtrx" }
     - { package: configuration_output, path: "_neoout/NeoComScl_Appl_SubSystemProc.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

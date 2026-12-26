@@ -17,7 +17,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoComServices" }
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/Com_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

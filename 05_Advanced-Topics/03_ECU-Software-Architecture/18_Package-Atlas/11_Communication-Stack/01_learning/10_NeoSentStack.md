@@ -14,7 +14,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoSentStack" }
     - { package: configuration_output, path: "_neoout/neo_SentDrv_report.txt" }
     - { package: configuration_output, path: "_neoout/neo_SentIf_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

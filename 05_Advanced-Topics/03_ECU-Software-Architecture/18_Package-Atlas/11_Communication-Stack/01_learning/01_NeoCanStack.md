@@ -16,7 +16,7 @@ sources:
     - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_NetMtrx" }
     - { package: configuration_output, path: "_neoout/Can.c" }
     - { package: configuration_output, path: "_neoout/CanIf_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

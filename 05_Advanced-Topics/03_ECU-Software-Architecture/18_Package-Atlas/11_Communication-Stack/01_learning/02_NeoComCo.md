@@ -15,7 +15,7 @@ sources:
     - { package: NeoComVeh, path: "NeoComVeh/NeoComScl_NetMtrx" }
     - { package: configuration_output, path: "_neoout/neocomco_lyr_commusrif_cfg.c" }
     - { package: configuration_output, path: "_neoout/neonmappl_std_nm_lcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -16,7 +16,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoComPtc" }
     - { package: configuration_output, path: "_neoout/CanTp_Cfg.c" }
     - { package: configuration_output, path: "_neoout/neo_DiagAdapt_Auto_NeoConf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

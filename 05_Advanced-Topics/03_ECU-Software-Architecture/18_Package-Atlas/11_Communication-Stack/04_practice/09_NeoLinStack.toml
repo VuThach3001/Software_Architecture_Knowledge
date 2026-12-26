@@ -3,7 +3,7 @@ note = "atlas-communication-stack-n-09-neolinstack"
 [[item]]
 id = "atlas-communication-stack-q-0057"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file prefix leads you to the LIN transport layer?"
 options = ["`LinSM_`", "`CanTp_`", "`LinIf_Tp_`", "`LinTrcv_`"]
@@ -13,7 +13,7 @@ explanation = "The transport layer is a part of the folder `LinIf`. Its public h
 [[item]]
 id = "atlas-communication-stack-q-0058"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "BswM wants another schedule table. Which module does it call?"
 options = ["`LinIf`", "`Lin`", "`PduR`", "`LinSM`"]
@@ -23,7 +23,7 @@ explanation = "`LinSM` takes the request, passes it to `LinIf` and reports the r
 [[item]]
 id = "atlas-communication-stack-q-0059"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which module would you miss if you compare `NeoLinStack` with `NeoCanStack`?"
 options = ["A network management module", "A state manager module", "A transceiver module", "An interface module"]
@@ -33,7 +33,7 @@ explanation = "The LIN master decides alone when the bus sleeps, so there is no 
 [[item]]
 id = "atlas-communication-stack-q-0060"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why are there two driver folders, `Lin` and `neo_Lin`, but only one manifest that generates them?"
 model_answer = "`Lin` holds the part that AUTOSAR describes: the API, the standard parameters and the generation. `neo_Lin` holds what depends on the LIN controller in the chip: extra parameters and the channel code. Both together are one driver and must fit together, so the workflow in `Lin` expands the templates of both. If the controller changes, only `neo_Lin` must be replaced."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "atlas-communication-stack-q-0061"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the LIN package contain that the CAN package does not?"
 back = "Its transport layer: LinTp is a part of `LinIf`."
@@ -55,7 +55,7 @@ back = "Its transport layer: LinTp is a part of `LinIf`."
 [[item]]
 id = "atlas-communication-stack-q-0062"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Schedule table"
 back = "List of LIN frames with a delay for each. The master follows it and sends one header after the other."
@@ -63,7 +63,7 @@ back = "List of LIN frames with a delay for each. The master follows it and send
 [[item]]
 id = "atlas-communication-stack-q-0063"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does `LinIf` learn that a frame is complete?"
 back = "It asks the driver for the state of the frame in its cyclic main function."

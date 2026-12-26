@@ -3,7 +3,7 @@ note = "atlas-communication-stack-n-07-neocomveh"
 [[item]]
 id = "atlas-communication-stack-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The network matrix changes. Which package do you change first?"
 options = ["`NeoComServices`", "`NeoCanStack`", "`NeoComCo`", "`NeoComVeh`"]
@@ -13,7 +13,7 @@ explanation = "`NeoComVeh` stores the network data. Its generators derive the va
 [[item]]
 id = "atlas-communication-stack-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which tool derives the values for Com, PduR and the bus interfaces from the database?"
 options = ["`neo_Nds`", "`neo_NeoComScl`", "`NeoComScl_IfFct`", "`neo_ComStackCdd`"]
@@ -23,7 +23,7 @@ explanation = "`neo_Nds` defines the database and forwards values to the AUTOSAR
 [[item]]
 id = "atlas-communication-stack-q-0045"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the difference between `NeoComScl_*` and `NeoComCIL_*`?"
 options = ["`NeoComScl_*` is for CAN; `NeoComCIL_*` is for FlexRay and LIN", "`NeoComScl_*` is mostly generated; `NeoComCIL_*` adapts by hand", "`NeoComScl_*` only receives; `NeoComCIL_*` only sends signals", "`NeoComScl_*` is a tool; `NeoComCIL_*` is its configuration"]
@@ -33,7 +33,7 @@ explanation = "The signal layer copies and converts all signals from generated c
 [[item]]
 id = "atlas-communication-stack-q-0046"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe the way of a received signal from Com to the application in this package."
 model_answer = "Com holds the raw value after reception. A generated copy function reads it into a variable. A generated conversion gives it a physical unit and a status. Monitoring results are taken into account. A process of the signal layer calls these steps in the task that fits the bus. If the application needs another form, a function in `NeoComCIL_Adapt` changes it. The application reads a global message."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "atlas-communication-stack-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two jobs of `NeoComVeh`"
 back = "Build time: network database and generators for the stack. Run time: copy, convert and check signals between Com and the application."
@@ -55,7 +55,7 @@ back = "Build time: network database and generators for the stack. Run time: cop
 [[item]]
 id = "atlas-communication-stack-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are the values of `CanSM`, `FrIf`, `ComM` and Com?"
 back = "Mostly in `NeoComVeh/NeoComScl_NetMtrx`, not in `NeoConf`."
@@ -63,7 +63,7 @@ back = "Mostly in `NeoComVeh/NeoComScl_NetMtrx`, not in `NeoConf`."
 [[item]]
 id = "atlas-communication-stack-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "When is the complex router used instead of PduR?"
 back = "When a route needs more than PduR offers. It is a complex driver above PduR, in `NeoComVehPduRAcs_Gatewy`."

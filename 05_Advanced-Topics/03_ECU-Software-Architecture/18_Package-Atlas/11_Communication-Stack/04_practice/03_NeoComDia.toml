@@ -3,7 +3,7 @@ note = "atlas-communication-stack-n-03-neocomdia"
 [[item]]
 id = "atlas-communication-stack-q-0015"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A tester request is refused because the session is wrong. Which folder contains this check?"
 options = ["`DcmDspUDS_DID`", "`DcmCore_DslDsd`", "`NeoODXCore`", "`neo_DiagAdapt`"]
@@ -13,7 +13,7 @@ explanation = "DSL and DSD know the session and check whether a service is allow
 [[item]]
 id = "atlas-communication-stack-q-0016"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the project add its own reaction to a Dcm event without changing the core?"
 options = ["In `DcmCore_DslDsd_Appl`, the filled callouts", "In `_neoout/Dcm_Lcfg_Dsd.c`, the service table", "In `__Dcm`, the templates of the generator", "In `NeoI14229Appl_Std`, the old service layer"]
@@ -23,7 +23,7 @@ explanation = "The templates for the callouts are in `__Dcm`; the project's fill
 [[item]]
 id = "atlas-communication-stack-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoDiaBas` contains OBD services outside Dcm. How can Dcm reach them?"
 options = ["Through PduR to the event memory in `NeoDSMBas`", "Through `DcmDspUDS_RDBI` to functions in `NeoDiaApl`", "Through `NeoComCo` to the state managers of the bus", "Through `neo_DiagAdapt` to the services in `NeoDiaBas`"]
@@ -33,7 +33,7 @@ explanation = "The adapter in `NeoComPtc` connects Dcm's service table with thes
 [[item]]
 id = "atlas-communication-stack-q-0018"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A data identifier returns a wrong value. Describe how you find the function that supplies the value."
 model_answer = "Open the generated table `_neoout/Dcm_Lcfg_DspUds.c` and look for the entry of the data identifier. It names the read function. This function is mostly in `NeoDiaApl`, and its configuration is a small values file next to the code. Only if the entry itself is wrong, look at the configuration: base values in `__NeoComDia`, additions in `NeoConf/NeoComDia`, or the values file in `NeoDiaApl`."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "atlas-communication-stack-q-0019"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "DSL, DSD, DSP"
 back = "DSL: sessions and timing. DSD: finds and checks the service. DSP: does the work of the service."
@@ -55,7 +55,7 @@ back = "DSL: sessions and timing. DSD: finds and checks the service. DSP: does t
 [[item]]
 id = "atlas-communication-stack-q-0020"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three owners of the Dcm configuration"
 back = "`NeoComDia/__NeoComDia` (base), `NeoDiaApl` (product data and routines, next to the code), `NeoConf/NeoComDia` (additions of the project)."
@@ -63,7 +63,7 @@ back = "`NeoComDia/__NeoComDia` (base), `NeoDiaApl` (product data and routines, 
 [[item]]
 id = "atlas-communication-stack-q-0021"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are fault codes stored: `NeoComDia` or another package?"
 back = "Another package: `NeoDSMBas`. Dcm only asks it and sends the answer to the tester."

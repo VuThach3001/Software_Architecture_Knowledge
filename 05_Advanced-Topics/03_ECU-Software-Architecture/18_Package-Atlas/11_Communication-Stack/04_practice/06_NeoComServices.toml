@@ -3,7 +3,7 @@ note = "atlas-communication-stack-n-06-neocomservices"
 [[item]]
 id = "atlas-communication-stack-q-0036"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package holds both Com and PduR?"
 options = ["`NeoComVeh`", "`NeoCanStack`", "`NeoComServices`", "`NeoComPtc`"]
@@ -13,7 +13,7 @@ explanation = "All bus-independent AUTOSAR services of communication are in `Neo
 [[item]]
 id = "atlas-communication-stack-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A new signal is added to a message. In which package do you make the change?"
 options = ["`NeoComVeh`, in the network data", "`NeoComServices`, in the folder `Com`", "`NeoConf/NeoComServices`, in a new folder", "`NeoComServices`, in the folder `PduR`"]
@@ -23,7 +23,7 @@ explanation = "The code of Com knows no signal of the vehicle. Its values are de
 [[item]]
 id = "atlas-communication-stack-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `neo_ComStackCdd` produce?"
 options = ["The routing tables that PduR reads at run time", "Headers with PDU numbers for complex drivers", "A driver for buses that AUTOSAR does not know", "The list of ComM users for the application"]
@@ -33,7 +33,7 @@ explanation = "It has no C code. It generates `Cdd_<driver>_Up_Cbk.h`, so a comp
 [[item]]
 id = "atlas-communication-stack-q-0039"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Nm is in `NeoComServices`, but `CanNm` is in `NeoCanStack`. Explain this split."
 model_answer = "Nm is an interface that is the same for all buses. It passes calls from ComM to the module of the right bus and passes notifications back. `CanNm` implements the network-management protocol of CAN: messages, timers and states. The rule of the packages is: what depends on the bus type belongs to the bus package, what does not belongs to `NeoComServices`. ComM and `CanSM` are split in the same way."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "atlas-communication-stack-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Six AUTOSAR modules in `NeoComServices`"
 back = "Com, PduR, IpduM, LdCom, ComM, Nm."
@@ -55,7 +55,7 @@ back = "Com, PduR, IpduM, LdCom, ComM, Nm."
 [[item]]
 id = "atlas-communication-stack-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "When does PduR run?"
 back = "In the context of its caller. It has no periodic function in a task."
@@ -63,7 +63,7 @@ back = "In the context of its caller. It has no periodic function in a task."
 [[item]]
 id = "atlas-communication-stack-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package adds protection to a PDU: `NeoComServices`?"
 back = "No. SecOC is in `NeoSecServices` and end-to-end protection in `NeoE2EServices`. PduR only leads the PDU there."

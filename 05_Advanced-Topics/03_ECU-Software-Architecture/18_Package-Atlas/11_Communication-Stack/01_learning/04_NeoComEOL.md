@@ -14,7 +14,7 @@ sources:
     - { package: NeoComEOL, path: "NeoComEOL/NeoBasSvrAppl_StSdTSel" }
     - { package: NeoConf, path: "NeoConf/NeoComDia" }
     - { package: configuration_output, path: "_neoout/neobassvrappl_stsdtsel_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

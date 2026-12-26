@@ -16,7 +16,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoLinStack" }
     - { package: configuration_output, path: "_neoout/LinIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/LinIf_Tp_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

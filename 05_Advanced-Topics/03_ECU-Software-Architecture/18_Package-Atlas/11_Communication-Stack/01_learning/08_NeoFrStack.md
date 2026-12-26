@@ -16,7 +16,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoFrStack/FrTrcv" }
     - { package: configuration_output, path: "_neoout/FrIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neocomscl_coor_auto_fr.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
