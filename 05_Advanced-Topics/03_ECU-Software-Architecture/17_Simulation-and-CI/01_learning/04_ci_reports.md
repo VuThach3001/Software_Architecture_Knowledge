@@ -11,7 +11,7 @@ sources:
     - { package: logs, path: "_neolog/neobuild/build_status.log" }
     - { package: logs, path: "_neolog/neobatch/executeBatchStatus.log" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

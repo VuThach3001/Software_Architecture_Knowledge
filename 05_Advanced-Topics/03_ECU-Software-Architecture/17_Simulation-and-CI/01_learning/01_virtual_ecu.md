@@ -11,7 +11,7 @@ sources:
     - { package: NeoVBsw, path: "NeoVBsw/vOS/vOsGenerate/VOSGenerate_Task.java", symbols: [SortByTaskname] }
     - { package: NeoVBsw, path: "NeoVBsw/vOS/vOsGenerate/VOsGenerateConstantContainer.java" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSimEnv/silver_sil.zip" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

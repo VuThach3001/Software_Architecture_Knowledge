@@ -2,7 +2,7 @@ note = "ecu-simulation-and-ci-n-04-ci-reports"
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which kind of output should a build server use for its yes-or-no decision?"
@@ -12,7 +12,7 @@ explanation = "A status is small and clear. The other outputs are for people and
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0023"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the comparison report in the _ci folder show?"
@@ -22,7 +22,7 @@ explanation = "It compares the project tree with the platform tree, file by file
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A new report has 9 findings. The reviewed reference has 7 findings, and 6 of them appear again. How many findings are new?"
@@ -33,7 +33,7 @@ explanation = "9 in the new report minus 6 known ones = 3. One old finding is go
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A team uses the line number as the key to compare findings with the reference. What goes wrong, and what is a better key?"
@@ -42,7 +42,7 @@ rubric = ["Line numbers move with every edit", "Old findings look new", "Use nam
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between \"the script ran to its end\" and \"the check found nothing\"?"
@@ -50,7 +50,7 @@ back = "The first is only about the tool. The second is about the result. You mu
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is a text search for unused switches only a first hint?"
@@ -58,7 +58,7 @@ back = "A tool can put a name together at build time. Such a switch is used, but
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0028"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the build server learn which job comes after the build?"

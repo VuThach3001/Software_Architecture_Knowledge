@@ -2,7 +2,7 @@ note = "ecu-simulation-and-ci-n-03-sil-build-scripts"
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0015"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "You changed one file of the virtual BSW. The ECU build is up to date. Which target is enough?"
@@ -12,7 +12,7 @@ explanation = "The vecu target runs only the PC part and uses the finished ECU b
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0016"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why does the patch script remove comments before it applies a patch?"
@@ -22,7 +22,7 @@ explanation = "A changed comment in the original would otherwise move or break t
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An ECU build takes 90 minutes and the PC part 30 minutes. You run full once and vecu three times. How many minutes is this in total?"
@@ -33,7 +33,7 @@ explanation = "full = 90 + 30 = 120. Three times vecu = 90. Total 210."
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0018"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Explain why the PC build uses the generated code of the ECU build and does not generate its own."
@@ -42,7 +42,7 @@ rubric = ["Same generated files mean same configuration", "A second run could gi
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where does the PC build put its files, and why?"
@@ -50,7 +50,7 @@ back = "In a second workspace beside the first one, with _SIL at the end of its 
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "The patched copy is the same as last time. Why does the script restore the old file time?"
@@ -58,7 +58,7 @@ back = "The build tool decides by file time. With the old time it sees no change
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0021"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name three things the PC build changes compared with the ECU build."

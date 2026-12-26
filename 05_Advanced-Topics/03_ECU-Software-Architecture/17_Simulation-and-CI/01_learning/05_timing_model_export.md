@@ -11,7 +11,7 @@ sources:
     - { package: logs, path: "_neolog/mtp/e2a/e2a.log" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

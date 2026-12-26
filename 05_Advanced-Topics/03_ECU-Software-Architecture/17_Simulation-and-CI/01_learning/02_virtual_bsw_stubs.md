@@ -13,7 +13,7 @@ sources:
     - { package: NeoVBsw, path: "NeoVBsw/vEcu/vEcu_ReplaceFunctions.pl" }
     - { package: NeoVBsw, path: "NeoVBsw/vSimHooks/vSimHooks.c" }
     - { package: NeoConf, path: "NeoConf/NeoVBsw/NeoVBswConf/vSimHooks_Cfg_confdata.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

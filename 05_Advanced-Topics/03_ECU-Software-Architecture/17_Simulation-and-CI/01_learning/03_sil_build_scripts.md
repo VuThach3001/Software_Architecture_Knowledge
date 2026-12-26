@@ -12,7 +12,7 @@ sources:
     - { package: NeoVBsw, path: "NeoVBsw/vEcu/vEcu_execVecuScripts.bat" }
     - { package: NeoVBsw, path: "NeoVBsw/vEcu/vEcu_execVecuPostBuildScript.bat" }
     - { package: NeoConf, path: "NeoConf/NeoVBsw/NeoVBswConf/lnkcmd.inv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

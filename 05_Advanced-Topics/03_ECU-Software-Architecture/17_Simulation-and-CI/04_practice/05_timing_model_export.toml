@@ -2,7 +2,7 @@ note = "ecu-simulation-and-ci-n-05-timing-model-export"
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which information does the exported model of the reference package contain?"
@@ -12,7 +12,7 @@ explanation = "Structure, core and priority are in the model. Periods, execution
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0030"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does the export start from the ELF file and not from the source code?"
@@ -22,7 +22,7 @@ explanation = "After the link, unused functions are gone, inlining is done and a
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0031"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Task L (4 ms of work) is interrupted by task H (period 5 ms, 1 ms of work). Both start together. What is the response time of L?"
@@ -33,7 +33,7 @@ explanation = "R = 4 gives one interruption: 4 + 1 = 5. With R = 5, ceil(5 / 5) 
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0032"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Somebody wants to use the exported model for a timing analysis. What is missing, and where in the package can it come from?"
@@ -42,7 +42,7 @@ rubric = ["Periods, from the OS overview file", "Execution times, measured on th
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0033"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is a \"runnable\" in this AMALTHEA model?"
@@ -50,7 +50,7 @@ back = "Every C function in the program. In AUTOSAR the word means only a functi
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "AUTOSAR timing extensions and an exported model: what does each one say?"
@@ -58,7 +58,7 @@ back = "The timing extensions say what shall be true. The exported model shows w
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0035"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "The core load is 57 %. What does this not tell you?"

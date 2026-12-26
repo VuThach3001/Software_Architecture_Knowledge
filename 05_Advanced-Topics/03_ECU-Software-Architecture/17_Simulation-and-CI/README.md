@@ -39,11 +39,11 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Virtual ECU](01_learning/01_virtual_ecu.md) · [practice](04_practice/01_virtual_ecu.toml) | `01_learning/01_virtual_ecu.md` | draft |
-| 02 | [Virtual BSW stubs](01_learning/02_virtual_bsw_stubs.md) · [practice](04_practice/02_virtual_bsw_stubs.toml) | `01_learning/02_virtual_bsw_stubs.md` | draft |
-| 03 | [SIL build scripts](01_learning/03_sil_build_scripts.md) · [practice](04_practice/03_sil_build_scripts.toml) | `01_learning/03_sil_build_scripts.md` | draft |
-| 04 | [CI reports](01_learning/04_ci_reports.md) · [practice](04_practice/04_ci_reports.toml) | `01_learning/04_ci_reports.md` | draft |
-| 05 | [Timing model export](01_learning/05_timing_model_export.md) · [practice](04_practice/05_timing_model_export.toml) | `01_learning/05_timing_model_export.md` | draft |
+| 01 | [Virtual ECU](01_learning/01_virtual_ecu.md) · [practice](04_practice/01_virtual_ecu.toml) | `01_learning/01_virtual_ecu.md` | reviewed |
+| 02 | [Virtual BSW stubs](01_learning/02_virtual_bsw_stubs.md) · [practice](04_practice/02_virtual_bsw_stubs.toml) | `01_learning/02_virtual_bsw_stubs.md` | reviewed |
+| 03 | [SIL build scripts](01_learning/03_sil_build_scripts.md) · [practice](04_practice/03_sil_build_scripts.toml) | `01_learning/03_sil_build_scripts.md` | reviewed |
+| 04 | [CI reports](01_learning/04_ci_reports.md) · [practice](04_practice/04_ci_reports.toml) | `01_learning/04_ci_reports.md` | reviewed |
+| 05 | [Timing model export](01_learning/05_timing_model_export.md) · [practice](04_practice/05_timing_model_export.toml) | `01_learning/05_timing_model_export.md` | reviewed |
 
 ## In the Reference Package
 - `NeoVBsw`, `NeoVecuSup`, `NeoSIL_Tools`, `_ci`; a model in AMALTHEA format is exported from the ELF. It holds structure, cores and priorities, but no periods and no execution times (note 05).

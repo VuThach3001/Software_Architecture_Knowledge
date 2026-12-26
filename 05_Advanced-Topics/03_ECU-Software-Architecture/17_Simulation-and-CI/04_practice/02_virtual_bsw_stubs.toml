@@ -2,7 +2,7 @@ note = "ecu-simulation-and-ci-n-02-virtual-bsw-stubs"
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "In the simulation build, how does the original digital input driver get a pin level?"
@@ -12,7 +12,7 @@ explanation = "The hook runs first. Then the original line reads the register, w
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Two receivers in the router table fit the same request. What does the router do?"
@@ -22,7 +22,7 @@ explanation = "The search does not stop at a match. It goes on to the end mark a
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A router table has 60 rows. The drivers send 250 requests per simulated millisecond. How many row comparisons does this need per simulated millisecond?"
@@ -33,7 +33,7 @@ explanation = "Every request walks through the whole table: 60 x 250 = 15,000."
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "You can cut the simulation at the driver interface or at the register. Compare both ways."
@@ -42,7 +42,7 @@ rubric = ["High cut is simple but skips the driver", "Low cut runs the original 
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Stub, fake, model: what is the difference?"
@@ -50,7 +50,7 @@ back = "A stub returns a fixed answer. A fake works in a simple way. A model beh
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A script replaces a function without changing its callers. How?"
@@ -58,7 +58,7 @@ back = "It renames the original function and adds a new function with the old na
 
 [[item]]
 id = "ecu-simulation-and-ci-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which way of changing the software needs no new build?"
