@@ -1,0 +1,65 @@
+note = "ecu-bsw-memory-stack-n-02-nv-block-configuration"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0050"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Invented numbers: a report speaks of 120 NV blocks, but the NvM table has 40 descriptors. What did the report most likely count?"
+options = ["The descriptors of all block types", "The RAM blocks loaded by ReadAll", "The Fee blocks of all clients", "The pages of one flash section"]
+answer = 2
+explanation = "A dataset block needs one Fee block per entry, and Fee also serves other clients than NvM. So the Fee table is longer than the NvM table."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which number does the file system store in the header of a block in flash?"
+options = ["The 16-bit persistent id", "The NvM block ID", "The Fee block number", "The descriptor index"]
+answer = 0
+explanation = "Fee numbers are positions in a generated table and can move. The persistent id stays the same."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Use the invented layout of the note: pages of 8 bytes, a 2-byte checksum and an 8-byte header per Fee block. A new dataset block has 5 entries of 30 bytes. How many bytes does it need in one section?"
+answer = 200
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "One entry: 30 + 2 = 32, which is already a multiple of 8, plus an 8-byte header = 40 bytes. Five entries need 5 × 40 = 200 bytes."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0011"
+status = "draft"
+part = 2
+type = "written"
+prompt = "In a project, more blocks have the ReadAll flag than the WriteAll flag. Is this a configuration error? Explain."
+model_answer = "No. A block without the WriteAll flag can be written with NvM_WriteBlock when its owner decides. An error log is an example. It is loaded at startup so that the data can be read, but a new entry is stored at the moment of the event and not at shutdown."
+rubric = ["Say that it is not an error", "Name NvM_WriteBlock as the other way to save", "Give an example such as an error log"]
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the reference package store a redundant NvM block?"
+back = "As one Fee block with a double-storage flag. Fee writes both copies. The standard describes two NV blocks with two block numbers."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0051"
+status = "draft"
+part = 2
+type = "card"
+prompt = "When does the flag \"resistant to changed software\" matter in the standard?"
+back = "Only when dynamic configuration is switched on for NvM and the stored configuration id differs from the compiled one. A block without the flag then gets its defaults."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0014"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the purpose of the persistent id of a Fee block?"
+back = "It identifies the data in flash across software updates, even when the Fee block numbers move."
