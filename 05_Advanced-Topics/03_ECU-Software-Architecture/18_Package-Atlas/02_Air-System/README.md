@@ -40,9 +40,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoAirMod — the model of the air path](01_learning/01_NeoAirMod.md) · [practice](04_practice/01_NeoAirMod.toml) | `01_learning/01_NeoAirMod.md` | draft |
-| 02 | [NeoBstCtl — control of the boost pressure](01_learning/02_NeoBstCtl.md) · [practice](04_practice/02_NeoBstCtl.toml) | `01_learning/02_NeoBstCtl.md` | draft |
-| 03 | [NeoBstSet — the set point of the boost pressure](01_learning/03_NeoBstSet.md) · [practice](04_practice/03_NeoBstSet.toml) | `01_learning/03_NeoBstSet.md` | draft |
+| 01 | [NeoAirMod — the model of the air path](01_learning/01_NeoAirMod.md) · [practice](04_practice/01_NeoAirMod.toml) | `01_learning/01_NeoAirMod.md` | reviewed |
+| 02 | [NeoBstCtl — control of the boost pressure](01_learning/02_NeoBstCtl.md) · [practice](04_practice/02_NeoBstCtl.toml) | `01_learning/02_NeoBstCtl.md` | reviewed |
+| 03 | [NeoBstSet — the set point of the boost pressure](01_learning/03_NeoBstSet.md) · [practice](04_practice/03_NeoBstSet.toml) | `01_learning/03_NeoBstSet.md` | reviewed |
 
 ### Which package do I open?
 

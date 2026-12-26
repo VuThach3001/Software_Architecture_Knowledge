@@ -10,7 +10,7 @@ sources:
     - { package: NeoAirMod, path: "NeoAirMod/__NeoAirMod" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoAirMod_If" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoASMod_AxisPoints" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

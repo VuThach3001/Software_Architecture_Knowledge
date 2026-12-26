@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoBstSet, path: "NeoBstSet/__NeoBstSet" }
     - { package: NeoBstSet, path: "NeoBstSet/NeoBstSet_AxisPoints" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

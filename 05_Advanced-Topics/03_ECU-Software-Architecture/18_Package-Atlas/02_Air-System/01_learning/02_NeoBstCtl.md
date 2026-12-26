@@ -11,7 +11,7 @@ sources:
     - { package: NeoBstCtl, path: "NeoBstCtl/NeoTCPrt_ChrgNoiDet" }
     - { package: NeoBstCtl, path: "NeoBstCtl/NeoTCPrt_ChrgNoiCtl" }
     - { package: NeoBstCtl, path: "NeoBstCtl/NeoBstCtl_IfAdpr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "atlas-air-system-n-03-neobstset"
 [[item]]
 id = "atlas-air-system-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An engineer wants another pressure at one point of a set-point map. What is needed?"
 options = ["A new axis-point constant in the package", "A new value in the calibration data", "A new entry in the schedule file", "A new include line in the header"]
@@ -13,7 +13,7 @@ explanation = "Map values are calibration data. Only the number of points is fix
 [[item]]
 id = "atlas-air-system-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file shows the kind of task in which a set-point block runs?"
 options = ["`neobstset_neoparvar.xml`", "`neobstset.h`", "`neobstset_axispoints_neoparvar.xml`", "`neobstctl.h`"]
@@ -23,7 +23,7 @@ explanation = "The schedule of the package is in `neobstset_neoparvar.xml`. The 
 [[item]]
 id = "atlas-air-system-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The boost pressure is too low. How do you decide between `NeoBstSet` and `NeoBstCtl`?"
 model_answer = "Compare the set point with the measured pressure. If the set point itself is too low, look at the blocks and data of `NeoBstSet`. If the set point is right and the measured pressure does not follow, look at the closed loop in `NeoBstCtl` and then at the actuator."
@@ -32,7 +32,7 @@ rubric = ["Compare set point and measured pressure", "Wrong set point: `NeoBstSe
 [[item]]
 id = "atlas-air-system-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the folder `NeoBstSet_AxisPoints` hold?"
 back = "Constants for the number of support points of each curve and map. It does not hold the values."
@@ -40,7 +40,7 @@ back = "Constants for the number of support points of each curve and map. It doe
 [[item]]
 id = "atlas-air-system-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is the border between `NeoBstSet` and `NeoBstCtl`?"
 back = "`NeoBstSet` stands for the wanted pressure, `NeoBstCtl` for the loop that reaches it. They share the coordinator of the pressure control."
@@ -48,7 +48,7 @@ back = "`NeoBstSet` stands for the wanted pressure, `NeoBstCtl` for the loop tha
 [[item]]
 id = "atlas-air-system-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a set point?"
 back = "The goal of a control: the value that the controlled quantity shall reach. Here it is the wanted boost pressure."
