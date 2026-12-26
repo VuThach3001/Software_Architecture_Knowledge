@@ -1,0 +1,76 @@
+note = "uds-and-obd-n-02-obd-modes-and-readiness"
+
+[[item]]
+id = "uds-and-obd-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A petrol car answers `41 01 00 07 E1 21`. How many supported groups are not complete? Count the groups of byte B and of byte D."
+answer = 2
+answer_unit = "groups"
+abs_tolerance = 0
+explanation = "B = 0000 0111: three groups are supported and bits 4 to 6 are 0, so they are complete. D = 0010 0001: bits 0 and 5 are set, so catalyst and oxygen sensor are not complete."
+
+[[item]]
+id = "uds-and-obd-q-0011"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The answer to service 01, PID 0C is `41 0C 1A F0`. What is the engine speed?"
+answer = 1724
+answer_unit = "rpm"
+abs_tolerance = 0
+explanation = "A = 0x1A = 26 and B = 0xF0 = 240. (256 × 26 + 240) / 4 = 6,896 / 4 = 1,724 rpm."
+
+[[item]]
+id = "uds-and-obd-q-0012"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which trouble code has the two bytes `92 34`?"
+options = ["P1234", "B1234", "C1234", "U1234"]
+answer = 1
+explanation = "9 = 1001. The two upper bits 10 give the letter B, the next two bits 01 give 1. The rest is 234."
+
+[[item]]
+id = "uds-and-obd-q-0013"
+status = "draft"
+part = 3
+type = "written"
+prompt = "An ECU answers `41 20 00 02 10 01` to the request `01 20`. Which PIDs does it support in this block, and what does the tester do next? Show the way."
+model_answer = "The four bytes stand for the PIDs 21 to 40, highest bit first. The first byte covers 21 to 28 and is empty. The second byte covers 29 to 30: 02 = 0000 0010 is its seventh bit, so PID 2F. The third byte covers 31 to 38: 10 = 0001 0000 is its fourth bit, so PID 34. The fourth byte covers 39 to 40: 01 is its last bit, so PID 40. PID 40 asks for the next block, so the tester sends 01 40."
+rubric = ["The block starts at PID 21", "PID 2F is found", "PID 34 is found", "The last bit leads to the request 01 40"]
+
+[[item]]
+id = "uds-and-obd-q-0014"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Somebody clears the memory just before an inspection. What still shows that a fault was there?"
+options = ["The confirmed code in service 03", "The freeze frame in service 02", "The permanent code in service 0A", "The pending code in service 07"]
+answer = 2
+explanation = "Service 04 clears confirmed and pending codes and the freeze frame. The ECU removes a permanent code only after its own tests have shown that the fault is gone."
+
+[[item]]
+id = "uds-and-obd-q-0015"
+status = "draft"
+part = 1
+type = "card"
+prompt = "PID 01: what does a 1 mean in byte C, and what in byte D?"
+back = "Byte C: the group is supported. Byte D: the group is not complete. In D, 0 is the good value, but only if the bit in C is 1."
+
+[[item]]
+id = "uds-and-obd-q-0016"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which services read pending, confirmed and permanent trouble codes?"
+back = "07 pending, 03 confirmed, 0A permanent."
+
+[[item]]
+id = "uds-and-obd-q-0017"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a freeze frame, and which service reads it?"
+back = "Operating values, for example speed and temperature, stored together with a fault. Service 02 reads it."

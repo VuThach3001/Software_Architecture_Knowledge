@@ -1,0 +1,87 @@
+note = "xcp-n-01-commands-daq-and-stim"
+
+[[item]]
+id = "xcp-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A trace shows a packet from the slave that starts with `FE 25`. What is it?"
+options = ["The command DISCONNECT", "An error: access is locked", "A DTO with the packet identifier FE", "A positive response with data 25"]
+answer = 1
+explanation = "From the slave, FE marks an error and the second byte is the error code. 25 means that the resource is locked. FE is DISCONNECT only when the master sends it."
+
+[[item]]
+id = "xcp-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Low byte first. An invented DTO is `03 B0 04 0C 1C 6E`: PID, 2 bytes time stamp, 2 bytes speed with 0.25 rpm per bit, 1 byte temperature. What is the speed?"
+answer = 1795
+answer_unit = "rpm"
+abs_tolerance = 0
+explanation = "The speed bytes are 0C 1C. Low byte first this is 0x1C0C = 7,180. 7,180 × 0.25 = 1,795 rpm."
+
+[[item]]
+id = "xcp-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A time stamp has 2 bytes and 0.1 ms per tick. Two DTOs that follow each other carry the times 0xFF6A and 0x0032. How much time lies between them?"
+answer = 20
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The counter has started again at 0. 0x10000 + 0x0032 − 0xFF6A = 200 ticks, and 200 × 0.1 ms = 20 ms."
+
+[[item]]
+id = "xcp-q-0004"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "On classic CAN a DAQ list samples three signals of 4 bytes. Each DTO has 1 byte PID, only the first DTO of a sample has a time stamp of 2 bytes, and one DTO holds at most 8 bytes. The sample period is 50 ms. How many packet bytes per second does the list need?"
+answer = 340
+answer_unit = "bytes/s"
+abs_tolerance = 0
+explanation = "Each DTO has room for one signal. The first has 1 + 2 + 4 = 7 bytes, the other two have 1 + 4 = 5 bytes. This is 17 bytes per sample, and 20 samples per second give 340 bytes per second."
+
+[[item]]
+id = "xcp-q-0005"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Two values must come from the same calculation cycle. Which set-up is right?"
+options = ["Two SHORT_UPLOAD commands, sent quickly", "Two DAQ lists on two different events", "One UPLOAD after each SET_MTA command", "One DAQ list with both values on one event"]
+answer = 3
+explanation = "All ODTs of a DAQ list are sampled at the same event. Commands arrive when the tool sends them, so the two reads can fall into different cycles."
+
+[[item]]
+id = "xcp-q-0006"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The tool must record a 4-byte signal at the invented address 0x00ABCF38. The slave uses low byte first. Write the WRITE_DAQ command, explain its bytes, and say which command must come before it."
+model_answer = "The command is E1 FF 04 00 38 CF AB 00. E1 is the code of WRITE_DAQ. FF means that no single bit is selected. 04 is the length in bytes. 00 is the address extension. Then the address follows with the low byte first. Before it, SET_DAQ_PTR (E2) must select the list, the ODT and the entry. In a dynamic set-up the memory for them must be allocated first."
+rubric = ["Code E1 and length 04 are right", "Address bytes in the order 38 CF AB 00", "SET_DAQ_PTR selects the entry before", "Allocation comes first in a dynamic set-up"]
+
+[[item]]
+id = "xcp-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "XCP: what do the first bytes FF, FE, FD and FC from the slave mean?"
+back = "FF positive response, FE error, FD event, FC service request. Smaller values are DTOs with measured data."
+
+[[item]]
+id = "xcp-q-0008"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between DAQ and STIM?"
+back = "DAQ sends measured values from the ECU to the tool. STIM sends values from the tool to the ECU, which writes them into its variables at an event. A bypass uses both."
+
+[[item]]
+id = "xcp-q-0009"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why must the A2L file belong to exactly the same build as the software?"
+back = "XCP knows only addresses. The A2L file maps names to addresses, and a new build can move the variables."

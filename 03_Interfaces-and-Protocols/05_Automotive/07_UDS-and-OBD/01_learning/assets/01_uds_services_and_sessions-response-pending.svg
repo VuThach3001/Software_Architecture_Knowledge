@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title description">
+  <title id="title">A routine that needs more time than P2</title>
+  <desc id="description">An invented example, not to scale. At 0 ms the tester sends 31 01 3A 01. The window P2 is open until 40 ms. At 35 ms the ECU sends 7F 31 78, response pending. This opens the longer window P2 star until 3035 ms. At 1900 ms the ECU sends the positive answer 71 01 3A 01. The three messages are highlighted one after the other.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .h { font-size: 27px; font-weight: 750 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px; fill: #436079 }
+    .lane { font-size: 19px; font-weight: 700 }
+    .body { font-size: 16px; fill: #375165 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 20px; font-weight: 700 }
+    .win { font-size: 17px; font-weight: 700 }
+    .mid { text-anchor: middle }
+    .card { fill: #fff; stroke: #ccd9e1; stroke-width: 1.5 }
+    .arrow { fill: none; stroke: #223f56; stroke-width: 3 }
+    .on { fill: none; stroke: #00796b; stroke-width: 4.5; opacity: 0 }
+    @keyframes follow { 0%, 30% { opacity: 1 } 34%, 97% { opacity: 0 } 100% { opacity: 1 } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .on { animation: follow 9s linear infinite }
+      .b { animation-delay: -6s }
+      .c { animation-delay: -3s }
+    }
+  </style>
+  <rect width="1000" height="450" rx="20" fill="#f3f7fa"/>
+  <text class="h" x="34" y="46">A routine that needs more time than P2</text>
+  <text class="small" x="966" y="44" text-anchor="end">INVENTED, NOT TO SCALE</text>
+
+  <text class="lane" x="34" y="150">Tester</text>
+  <text class="lane" x="34" y="290">ECU</text>
+  <path d="M110 144H966 M110 284H966" stroke="#a9becd" stroke-width="2.5"/>
+
+  <rect x="190" y="164" width="200" height="38" rx="8" fill="#fff3b0"/>
+  <text class="win mid" x="280" y="189">P2 = 40 ms</text>
+  <rect x="370" y="222" width="580" height="38" rx="8" fill="#e6d9ff"/>
+  <text class="win" x="396" y="247">P2* = 3,000 ms</text>
+
+  <path class="arrow" d="M190 144V272"/><path d="M182 268L190 284L198 268Z" fill="#223f56"/>
+  <path class="arrow" d="M370 284V156"/><path d="M362 160L370 144L378 160Z" fill="#223f56"/>
+  <path class="arrow" d="M740 284V156"/><path d="M732 160L740 144L748 160Z" fill="#223f56"/>
+
+  <rect class="card" x="110" y="76" width="176" height="50" rx="10"/>
+  <text class="mono mid" x="198" y="108">31 01 3A 01</text>
+  <rect class="card" x="300" y="302" width="160" height="50" rx="10"/>
+  <text class="mono mid" x="380" y="334">7F 31 78</text>
+  <rect class="card" x="652" y="302" width="176" height="50" rx="10"/>
+  <text class="mono mid" x="740" y="334">71 01 3A 01</text>
+
+  <text class="body" x="298" y="108">0 ms · start the routine</text>
+  <text class="body mid" x="380" y="378">35 ms · please wait</text>
+  <text class="body mid" x="740" y="378">1,900 ms · started</text>
+  <text class="body mid" x="500" y="424">The pending response comes before P2 ends. It opens the longer window P2*.</text>
+
+  <rect class="on" x="104" y="70" width="188" height="62" rx="13"/>
+  <rect class="on" x="186" y="160" width="208" height="46" rx="10"/>
+  <rect class="on b" x="294" y="296" width="172" height="62" rx="13"/>
+  <rect class="on b" x="366" y="218" width="588" height="46" rx="10"/>
+  <rect class="on c" x="646" y="296" width="188" height="62" rx="13"/>
+</svg>
