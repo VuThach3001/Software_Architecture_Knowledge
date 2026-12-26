@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-labelledby="title description">
+  <title id="title">One SENT frame as a pulse train</title>
+  <desc id="description">A frame of 320 ticks. The calibration pulse has 56 ticks. Then come the status nibble 8 with 20 ticks, the data nibbles 5, B, 4, B, 4 and A with 17, 23, 16, 23, 16 and 22 ticks, the CRC nibble 9 with 21 ticks and the pause pulse with 106 ticks. Each pulse is as long as 12 ticks plus its value. A cursor runs along the frame.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 600 }
+    .body { font-size: 17px; fill: #375165 }
+    .key { font-size: 18px; font-weight: 700 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 17px }
+    .mid { text-anchor: middle }
+    .wave { fill: none; stroke: #223f56; stroke-width: 2.6; stroke-linejoin: round }
+    .cursor { stroke: #b3261e; stroke-width: 3; opacity: 0 }
+    .box { stroke: #778fa0; stroke-width: 1.2 }
+    @keyframes run { 0% { transform: translateX(0); opacity: 1 } 90% { transform: translateX(920px); opacity: 1 } 92%, 100% { transform: translateX(920px); opacity: 0 } }
+    @media screen and (prefers-reduced-motion: no-preference) { .cursor { animation: run 10s linear infinite } }
+  </style>
+  <rect width="1000" height="400" rx="20" fill="#f3f7fa"/>
+  <text x="40" y="44" font-size="27" font-weight="750">One SENT frame as a pulse train</text>
+  <rect class="box" x="40" y="112" width="161" height="152" fill="#e0e0e0"/>
+  <text class="key mid" x="120.5" y="142">Calibration</text>
+  <text class="small mid" x="120.5" y="288">56</text>
+  <rect class="box" x="201" y="112" width="57.5" height="152" fill="#e6d9ff"/>
+  <text class="key mid" x="229.8" y="142">8</text>
+  <text class="small mid" x="229.8" y="288">20</text>
+  <rect class="box" x="258.5" y="112" width="48.9" height="152" fill="#cfe8ff"/>
+  <text class="key mid" x="282.9" y="142">5</text>
+  <text class="small mid" x="282.9" y="288">17</text>
+  <rect class="box" x="307.4" y="112" width="66.1" height="152" fill="#cfe8ff"/>
+  <text class="key mid" x="340.4" y="142">B</text>
+  <text class="small mid" x="340.4" y="288">23</text>
+  <rect class="box" x="373.5" y="112" width="46" height="152" fill="#cfe8ff"/>
+  <text class="key mid" x="396.5" y="142">4</text>
+  <text class="small mid" x="396.5" y="288">16</text>
+  <rect class="box" x="419.5" y="112" width="66.1" height="152" fill="#d9f2d9"/>
+  <text class="key mid" x="452.6" y="142">B</text>
+  <text class="small mid" x="452.6" y="288">23</text>
+  <rect class="box" x="485.6" y="112" width="46" height="152" fill="#d9f2d9"/>
+  <text class="key mid" x="508.6" y="142">4</text>
+  <text class="small mid" x="508.6" y="288">16</text>
+  <rect class="box" x="531.6" y="112" width="63.2" height="152" fill="#d9f2d9"/>
+  <text class="key mid" x="563.2" y="142">A</text>
+  <text class="small mid" x="563.2" y="288">22</text>
+  <rect class="box" x="594.9" y="112" width="60.4" height="152" fill="#ffe4b3"/>
+  <text class="key mid" x="625.1" y="142">9</text>
+  <text class="small mid" x="625.1" y="288">21</text>
+  <rect class="box" x="655.2" y="112" width="304.8" height="152" fill="#e0e0e0"/>
+  <text class="key mid" x="807.6" y="142">Pause</text>
+  <text class="small mid" x="807.6" y="288">106</text>
+  <path class="wave" d="M26 176H40V240H54.4V176H201V240H215.4V176H258.5V240H272.9V176H307.4V240H321.8V176H373.5V240H387.9V176H419.5V240H433.9V176H485.6V240H500V176H531.6V240H546V176H594.9V240H609.2V176H655.2V240H669.6V176H960V240H974.4"/>
+  <path d="M203 104V94H256.5V104" stroke="#436079" stroke-width="2" fill="none"/>
+  <text class="small mid" x="229.8" y="84">Status</text>
+  <path d="M260.5 104V94H417.5V104" stroke="#436079" stroke-width="2" fill="none"/>
+  <text class="small mid" x="339" y="84">Channel 1: 0x5B4</text>
+  <path d="M421.5 104V94H592.9V104" stroke="#436079" stroke-width="2" fill="none"/>
+  <text class="small mid" x="507.2" y="84">Channel 2: 0xA4B</text>
+  <path d="M596.9 104V94H653.2V104" stroke="#436079" stroke-width="2" fill="none"/>
+  <text class="small mid" x="625.1" y="84">CRC</text>
+  <text class="small" x="960" y="312" text-anchor="end">numbers = ticks from falling edge to falling edge</text>
+  <text class="body" x="40" y="346">Ticks − 12 = value. 23 − 12 = 11 = B. The value is in the length, not in the voltage.</text>
+  <text class="body" x="40" y="374">Channel 2 comes with its low nibble first: B, 4, A is read as 0xA4B.</text>
+  <path class="cursor" d="M40 106V270"/>
+</svg>

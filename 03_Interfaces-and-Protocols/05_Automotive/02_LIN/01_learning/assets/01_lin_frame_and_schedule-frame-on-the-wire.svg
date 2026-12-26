@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="372" viewBox="0 0 1000 372" role="img" aria-labelledby="title description">
+  <title id="title">One LIN frame on the wire</title>
+  <desc id="description">The commander sends the header: a break of 13 low bits and one high bit, the sync byte 0x55 and the protected identifier 0xA3. One responder sends the response: the data bytes 0x6E, 0x90, 0x05 and 0xF1 and the checksum 0x66. The frame has 84 bits. A cursor runs along the wave and the node that is sending is highlighted.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 600 }
+    .body { font-size: 17px; fill: #375165 }
+    .key { font-size: 18px; font-weight: 700 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 17px }
+    .mid { text-anchor: middle }
+    .wave { fill: none; stroke: #223f56; stroke-width: 2.6; stroke-linejoin: round }
+    .cursor { stroke: #b3261e; stroke-width: 3; opacity: 0 }
+    .box { stroke: #778fa0; stroke-width: 1.2 }
+    @keyframes run { 0% { transform: translateX(0); opacity: 1 } 88% { transform: translateX(920px); opacity: 1 } 90%, 100% { transform: translateX(920px); opacity: 0 } }
+    @keyframes hd { 0%, 35% { opacity: 1 } 36%, 100% { opacity: .55 } }
+    @keyframes rs { 0%, 35% { opacity: .55 } 36%, 88% { opacity: 1 } 90%, 100% { opacity: .55 } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .cursor { animation: run 10s linear infinite }
+      .hd { animation: hd 10s linear infinite }
+      .rs { animation: rs 10s linear infinite }
+    }
+  </style>
+  <rect width="1000" height="372" rx="20" fill="#f3f7fa"/>
+  <text x="40" y="44" font-size="27" font-weight="750">One LIN frame on the wire</text>
+  <g class="hd"><rect x="40" y="66" width="369.4" height="40" rx="8" fill="#1f5f8b"/><text class="key mid" x="226.2" y="92" style="fill:#fff">Commander sends the header: 34 bits</text></g>
+  <g class="rs"><rect x="415.4" y="66" width="544.6" height="40" rx="8" fill="#2e6b3a"/><text class="key mid" x="686.2" y="92" style="fill:#fff">Responder sends the response: 50 bits</text></g>
+  <rect class="box" x="40" y="124" width="153.3" height="140" fill="#e0e0e0"/>
+  <text class="small mid" x="116.7" y="146">Break</text>
+  <rect class="box" x="193.3" y="124" width="109.5" height="140" fill="#e0e0e0"/>
+  <text class="small mid" x="248.1" y="146">Sync 0x55</text>
+  <rect class="box" x="302.9" y="124" width="109.5" height="140" fill="#cfe8ff"/>
+  <text class="small mid" x="357.6" y="146">PID 0xA3</text>
+  <rect class="box" x="412.4" y="124" width="109.5" height="140" fill="#d9f2d9"/>
+  <text class="small mid" x="467.1" y="146">Data 0x6E</text>
+  <rect class="box" x="521.9" y="124" width="109.5" height="140" fill="#d9f2d9"/>
+  <text class="small mid" x="576.7" y="146">Data 0x90</text>
+  <rect class="box" x="631.4" y="124" width="109.5" height="140" fill="#d9f2d9"/>
+  <text class="small mid" x="686.2" y="146">Data 0x05</text>
+  <rect class="box" x="741" y="124" width="109.5" height="140" fill="#d9f2d9"/>
+  <text class="small mid" x="795.7" y="146">Data 0xF1</text>
+  <rect class="box" x="850.5" y="124" width="109.5" height="140" fill="#ffe4b3"/>
+  <text class="small mid" x="905.2" y="146">Check 0x66</text>
+  <path class="wave" d="M26 172H40V240H182.4V172H193.3V240H204.3V172H215.2V240H226.2V172H237.1V240H248.1V172H259V240H270V172H281V240H291.9V172H302.9V240H313.8V172H335.7V240H368.6V172H379.5V240H390.5V172H412.4V240H434.3V172H467.1V240H478.1V172H500V240H511V172H521.9V240H576.7V172H587.6V240H609.5V172H631.4V240H642.4V172H653.3V240H664.3V172H675.2V240H730V172H741V240H751.9V172H762.9V240H795.7V172H850.5V240H872.4V172H894.3V240H916.2V172H938.1V240H949V172H974"/>
+  <path d="M193.3 270V288M281 270V288M193.3 280H281" stroke="#b3261e" stroke-width="2" fill="none"/>
+  <text class="small" x="193.3" y="308" style="fill:#8c1d18">8 bit times: the responder measures them</text>
+  <text class="body" x="40" y="346">High = 1, low = 0. The lowest bit of each byte comes first. At 10 kbit/s the 84 bits last 8.4 ms.</text>
+  <path class="cursor" d="M40 118V268"/>
+</svg>

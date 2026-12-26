@@ -1,0 +1,86 @@
+note = "sent-n-01-sent-frame-and-nibbles"
+
+[[item]]
+id = "sent-q-0001"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented sensor has a nominal tick of 5 µs. The calibration pulse lasts 296.8 µs and a data pulse 95.4 µs. Which value has this nibble?"
+answer = 6
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "Tick = 296.8 / 56 = 5.3 µs. 95.4 / 5.3 = 18 ticks. 18 - 12 = 6. The nominal tick would give 19.08 ticks and the wrong value 7."
+
+[[item]]
+id = "sent-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A short invented frame has three data nibbles: 3, C, 7. Calculate the CRC nibble with the recommended method (seed 5, extra step at the end). Give a decimal number."
+answer = 1
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "Old 5: table 3, 3 xor 3 = 0. Old 0: table 0, 0 xor C = C. Old C: table F, F xor 7 = 8. Extra step: table[8] = 1. The older method would give 8."
+
+[[item]]
+id = "sent-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented pressure sensor sends raw 240 for 0 bar and raw 3840 for 12 bar. The data nibbles are 7, 0, 8, high nibble first. Which pressure is this?"
+answer = 5.2
+answer_unit = "bar"
+explanation = "0x708 = 1800. (3840 - 240) / 12 = 300 steps per bar. (1800 - 240) / 300 = 5.2 bar."
+
+[[item]]
+id = "sent-q-0004"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The calibration pulse of a sensor is 8 % too long in each frame, always by the same amount. What does a correct receiver do?"
+options = ["It uses the measured tick and accepts the frames.", "It rejects the frames, because the limit is 1/64.", "It reads the nibbles with the nominal tick.", "It waits for a pause pulse to correct the tick."]
+answer = 0
+explanation = "Up to 20 % difference from the nominal length is allowed. The limit of 1/64 is for the difference between two calibration pulses in a row."
+
+[[item]]
+id = "sent-q-0005"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A disturbance changes only the status nibble of a frame. What does the CRC show?"
+options = ["An error in every case", "An error in 15 of 16 cases", "Nothing, the CRC still fits", "An error only in the enhanced format"]
+answer = 2
+explanation = "The CRC nibble is calculated from the data nibbles only. The status nibble is not protected by it."
+
+[[item]]
+id = "sent-q-0006"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Why does a SENT receiver reject a frame if its calibration pulse differs by more than 1/64 from the one before, although the sensor clock may be wrong by 20 %?"
+model_answer = "The error of 20 % is constant or changes slowly, for example with the temperature. The receiver removes it when it measures the calibration pulse. A sudden change from one frame to the next does not come from the clock but from a disturbed edge. The tick would then be wrong. For the longest nibble with 27 ticks, 1/64 is already 0.42 ticks. A larger error could give the next number."
+rubric = ["Slow clock error is removed by the measurement", "A jump is a sign of a disturbed edge", "A wrong tick gives wrong nibbles", "1/64 of 27 ticks is just below half a tick"]
+
+[[item]]
+id = "sent-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How long are a calibration pulse and a nibble pulse in SENT?"
+back = "The calibration pulse has 56 ticks. A nibble pulse has 12 ticks plus the value, so 12 to 27 ticks."
+
+[[item]]
+id = "sent-q-0008"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Where does the SENT slow channel travel, and how many frames does one message need?"
+back = "In bits 2 and 3 of the status nibble. 16 frames in the short format, 18 frames in the enhanced format."
+
+[[item]]
+id = "sent-q-0009"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the pause pulse of SENT good for?"
+back = "It fills each frame up to the same length, so the values arrive at equal distances. It is optional."

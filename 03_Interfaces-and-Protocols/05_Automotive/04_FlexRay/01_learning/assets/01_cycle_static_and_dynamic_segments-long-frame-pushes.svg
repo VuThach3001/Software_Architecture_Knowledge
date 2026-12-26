@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title description">
+  <title id="title">A long frame pushes another one into the next cycle</title>
+  <desc id="description">The dynamic segment has 40 minislots. In cycle 10 frame 71 uses the minislots 1 to 4 and the long frame 73 uses 6 to 25. Number 76 comes at minislot 28, after its latest start 24, so it is not sent. The short frame 77 uses 29 to 32. In cycle 11 frame 73 is not sent, and frame 76 uses the minislots 9 to 25. A cursor runs through both cycles.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 600 }
+    .body { font-size: 17px; fill: #375165 }
+    .key { font-size: 18px; font-weight: 700 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 17px }
+    .mid { text-anchor: middle }
+    .wave { fill: none; stroke: #223f56; stroke-width: 2.6; stroke-linejoin: round }
+    .cursor { stroke: #b3261e; stroke-width: 3; opacity: 0 }
+    .box { stroke: #778fa0; stroke-width: 1.2 }
+    .wait { fill: none; stroke: #b3261e; stroke-width: 4 }
+    @keyframes c1 { 0% { transform: translateX(0); opacity: 1 } 45% { transform: translateX(920px); opacity: 1 } 46%, 100% { transform: translateX(920px); opacity: 0 } }
+    @keyframes c2 { 0%, 49% { transform: translateX(0); opacity: 0 } 50% { transform: translateX(0); opacity: 1 } 95% { transform: translateX(920px); opacity: 1 } 96%, 100% { transform: translateX(920px); opacity: 0 } }
+    @keyframes blink { 0%, 30% { opacity: .45 } 32%, 100% { opacity: 1 } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .one { animation: c1 12s linear infinite }
+      .two { animation: c2 12s linear infinite }
+      .late { animation: blink 12s linear infinite }
+    }
+  </style>
+  <rect width="1000" height="420" rx="20" fill="#f3f7fa"/>
+  <text x="40" y="44" font-size="27" font-weight="750">A long frame pushes another one into the next cycle</text>
+  <text class="key" x="40" y="88">Cycle 10</text>
+  <text class="body" x="130" y="88">Frames 71, 73, 76 and 77 are ready.</text>
+  <rect class="box" x="40" y="104" width="92" height="56" fill="#cfe8ff"/>
+  <text class="key mid" x="86" y="138">71</text>
+  <rect class="box" x="132" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="143.5" y="138">72</text>
+  <rect class="box" x="155" y="104" width="460" height="56" fill="#ffd6d6"/>
+  <text class="key mid" x="385" y="138">73: 200 bytes, 20 minislots</text>
+  <rect class="box" x="615" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="626.5" y="138">74</text>
+  <rect class="box" x="638" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="649.5" y="138">75</text>
+  <rect class="box" x="661" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="672.5" y="138">76</text>
+  <rect class="box" x="684" y="104" width="92" height="56" fill="#d9f2d9"/>
+  <text class="key mid" x="730" y="138">77</text>
+  <rect class="box" x="776" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="787.5" y="138">78</text>
+  <rect class="box" x="799" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="810.5" y="138">79</text>
+  <rect class="box" x="822" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="833.5" y="138">80</text>
+  <rect class="box" x="845" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="856.5" y="138">81</text>
+  <rect class="box" x="868" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="879.5" y="138">82</text>
+  <rect class="box" x="891" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="902.5" y="138">83</text>
+  <rect class="box" x="914" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="925.5" y="138">84</text>
+  <rect class="box" x="937" y="104" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="948.5" y="138">85</text>
+  <path d="M592 96V176" stroke="#152f43" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text class="small" x="584" y="184" text-anchor="end">Latest start of 76: minislot 24</text>
+  <g class="late"><rect class="wait" x="661" y="104" width="23" height="56"/>
+  <text class="small" x="651" y="184" style="fill:#8c1d18">76 comes at minislot 28: too late</text></g>
+  <path class="cursor one" d="M40 98V166"/>
+  <text class="key" x="40" y="246">Cycle 11</text>
+  <text class="body" x="130" y="246">Frame 73 has nothing to send. Number 76 comes at minislot 9.</text>
+  <rect class="box" x="40" y="262" width="92" height="56" fill="#cfe8ff"/>
+  <text class="key mid" x="86" y="296">71</text>
+  <rect class="box" x="132" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="143.5" y="296">72</text>
+  <rect class="box" x="155" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="166.5" y="296">73</text>
+  <rect class="box" x="178" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="189.5" y="296">74</text>
+  <rect class="box" x="201" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="212.5" y="296">75</text>
+  <rect class="box" x="224" y="262" width="391" height="56" fill="#ffe4b3"/>
+  <text class="key mid" x="419.5" y="296">76: 160 bytes, 17 minislots</text>
+  <rect class="box" x="615" y="262" width="92" height="56" fill="#d9f2d9"/>
+  <text class="key mid" x="661" y="296">77</text>
+  <rect class="box" x="707" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="718.5" y="296">78</text>
+  <rect class="box" x="730" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="741.5" y="296">79</text>
+  <rect class="box" x="753" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="764.5" y="296">80</text>
+  <rect class="box" x="776" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="787.5" y="296">81</text>
+  <rect class="box" x="799" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="810.5" y="296">82</text>
+  <rect class="box" x="822" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="833.5" y="296">83</text>
+  <rect class="box" x="845" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="856.5" y="296">84</text>
+  <rect class="box" x="868" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="879.5" y="296">85</text>
+  <rect class="box" x="891" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="902.5" y="296">86</text>
+  <rect class="box" x="914" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="925.5" y="296">87</text>
+  <rect class="box" x="937" y="262" width="23" height="56" fill="#ffffff"/>
+  <text class="small mid" x="948.5" y="296">88</text>
+  <path d="M592 254V326" stroke="#152f43" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path class="cursor two" d="M40 256V324"/>
+  <text class="body" x="40" y="360">A number without a frame lasts one minislot (white). A frame makes the counter wait.</text>
+  <text class="body" x="40" y="388">All numbers are invented. One minislot is 12 µs, so the segment lasts 480 µs.</text>
+</svg>

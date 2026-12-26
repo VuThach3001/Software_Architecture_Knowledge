@@ -1,0 +1,87 @@
+note = "lin-n-01-lin-frame-and-schedule"
+
+[[item]]
+id = "lin-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Two responders have new data and both answer the same event-triggered header. What happens next?"
+options = ["The node with the lower identifier wins and the other one stops.", "Both nodes repeat their response in the same slot.", "The commander asks each of them with its own header.", "The commander sends the go-to-sleep command."]
+answer = 2
+explanation = "LIN has no arbitration, so the responses collide. The commander then uses the collision table, which has one unconditional frame per responder."
+
+[[item]]
+id = "lin-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Calculate the protected identifier of the invented frame identifier 0x2A. Give the result as a decimal number."
+answer = 106
+answer_unit = "decimal"
+abs_tolerance = 0
+hint = "0x2A = 10 1010 in binary, so ID1, ID3 and ID5 are 1."
+explanation = "P0 = 0 xor 1 xor 0 xor 0 = 1. P1 = NOT (1 xor 1 xor 0 xor 1) = NOT 1 = 0. Bits 7 to 0 are 0 1 10 1010 = 0x6A = 106."
+
+[[item]]
+id = "lin-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A frame has the protected identifier 0x6A and the data bytes 0x12, 0xC4, 0x7F (invented). Calculate the enhanced checksum. Give the result as a decimal number."
+answer = 63
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "0x6A + 0x12 = 0x7C. + 0xC4 = 0x140, minus 255 = 0x41. + 0x7F = 0xC0. Inverted: 0x3F = 63."
+
+[[item]]
+id = "lin-q-0004"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A frame has 2 data bytes. The bit rate is 16 kbit/s (invented). How long can the frame last at most, by the rule with the factor 1.4?"
+answer = 5.6
+answer_unit = "ms"
+explanation = "Nominal: 34 + 10 x (2 + 1) = 64 bits = 4 ms. Longest: 1.4 x 4 ms = 5.6 ms."
+
+[[item]]
+id = "lin-q-0005"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "All bits of a frame look right on the oscilloscope, but one receiver reports a checksum error in every frame. What is the best first check?"
+options = ["The slot length in the schedule table", "Classic or enhanced checksum on both sides", "The length of the wake-up signal", "The pull-up resistor of the commander"]
+answer = 1
+explanation = "The enhanced checksum also contains the protected identifier. If the two sides use different models, each frame is rejected although the bits are right."
+
+[[item]]
+id = "lin-q-0006"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Explain to a colleague why each LIN frame begins with a long break and the byte 0x55."
+model_answer = "The break has at least 13 low bits. A normal byte has at most nine low bits in a row, so a break cannot be confused with data, and each node finds the start of a frame. The byte 0x55 gives a regular change of low and high with five falling edges. A responder with an imprecise clock measures the 8 bit times between the first and the fifth falling edge and calculates the bit time of the commander."
+rubric = ["Break is longer than any low phase in a byte", "Every node can find the start again", "0x55 gives regular edges", "The responder measures the bit time of the commander"]
+
+[[item]]
+id = "lin-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which identifiers carry the LIN diagnostic frames, and which checksum do they use?"
+back = "0x3C for the master request and 0x3D for the slave response. Always 8 data bytes and the classic checksum."
+
+[[item]]
+id = "lin-q-0008"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does the go-to-sleep command look like?"
+back = "Identifier 0x3C, first data byte 0x00, the other seven bytes 0xFF. Only the commander sends it."
+
+[[item]]
+id = "lin-q-0009"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which condition must the slot of a LIN frame meet?"
+back = "It is a multiple of the time base and longer than the jitter plus 1.4 times the nominal frame time."

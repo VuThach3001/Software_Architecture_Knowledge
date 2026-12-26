@@ -1,0 +1,87 @@
+note = "flexray-n-01-cycle-static-and-dynamic-segments"
+
+[[item]]
+id = "flexray-q-0001"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented cycle has 3,000 macroticks: 45 static slots of 40 MT, 150 minislots of 7 MT and a symbol window of 50 MT. How many macroticks remain for the network idle time?"
+answer = 100
+answer_unit = "MT"
+abs_tolerance = 0
+explanation = "45 x 40 = 1,800. 150 x 7 = 1,050. 3,000 - 1,800 - 1,050 - 50 = 100."
+
+[[item]]
+id = "flexray-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A frame has base cycle 6 and repetition 16. One cycle lasts 3 ms (invented). How much time lies between two transmissions?"
+answer = 48
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "It is sent in the cycles 6, 22, 38 and 54. The distance is 16 cycles x 3 ms = 48 ms, also from cycle 54 to cycle 6 of the next round."
+
+[[item]]
+id = "flexray-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented dynamic segment has 30 minislots and begins with frame ID 50. Frame 50 needs 5 minislots and frame 52 needs 14. IDs 51 and 53 are empty. In which minislot does the counter reach ID 54? The first minislot has the number 1."
+answer = 22
+answer_unit = "minislot"
+abs_tolerance = 0
+explanation = "ID 50 uses 1 to 5, ID 51 uses 6, ID 52 uses 7 to 20 and ID 53 uses 21. So ID 54 comes at 22."
+
+[[item]]
+id = "flexray-q-0004"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "Same segment with 30 minislots. ID 54 comes at minislot 22, and its frame needs 10 minislots. What does the node do?"
+options = ["It sends the first part now and the rest in the next cycle.", "It sends the frame and shortens the network idle time.", "It takes the free time of the static segment.", "It stays silent and tries again in the next cycle."]
+answer = 3
+explanation = "The latest start is 30 - 10 + 1 = 21. Minislot 22 is too late, so the frame waits."
+
+[[item]]
+id = "flexray-q-0005"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Slot 7 already carries a frame with base cycle 1 and repetition 4. Which second frame can share this slot?"
+options = ["Base cycle 1, repetition 2", "Base cycle 2, repetition 4", "Base cycle 5, repetition 8", "Base cycle 0, repetition 1"]
+answer = 1
+explanation = "The first frame uses 1, 5, 9, 13 and so on. Base 2 with repetition 4 uses 2, 6, 10. The other three options also use cycle 5."
+
+[[item]]
+id = "flexray-q-0006"
+status = "draft"
+part = 1
+type = "written"
+prompt = "A colleague wants to put a brake control signal into the dynamic segment, because there is still room. What do you answer?"
+model_answer = "In the dynamic segment the start of a frame depends on the frames with lower IDs. If they are long, the counter reaches our number after the latest start, and the frame waits for a later cycle. This can happen several times in a row. A static slot has a fixed time in each cycle and does not depend on other nodes. A control signal therefore belongs in the static segment. The dynamic segment is for diagnosis, calibration and rare events."
+rubric = ["Start depends on frames with lower IDs", "Latest start can be missed, so the frame waits", "A static slot has a fixed time", "Names a suitable use of the dynamic segment"]
+
+[[item]]
+id = "flexray-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Microtick and macrotick: what is the difference?"
+back = "A microtick is the step of the own clock of one node. A macrotick is the common unit of the cluster, and each node builds it from a whole number of its microticks."
+
+[[item]]
+id = "flexray-q-0008"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How long is a slot without a frame in the static and in the dynamic segment?"
+back = "A static slot keeps its full length. An empty dynamic slot lasts one minislot."
+
+[[item]]
+id = "flexray-q-0009"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which two clock corrections does a FlexRay node make?"
+back = "Offset correction moves the start of the cycle, in the network idle time of odd cycles. Rate correction makes the own cycle a few microticks longer or shorter."
