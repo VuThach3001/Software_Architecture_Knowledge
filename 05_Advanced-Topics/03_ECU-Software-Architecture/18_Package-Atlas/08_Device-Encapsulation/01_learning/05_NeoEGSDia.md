@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: TR_AIDesignPatternsCatalogue, section: "3.4" }
   code:
     - { package: NeoEGSDia, path: "NeoEGSDia/__NeoEGSDia" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -11,7 +11,7 @@ sources:
     - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VD" }
     - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VDModel" }
     - { package: NeoPtDev, path: "NeoPtDev/NeoT50_DD" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

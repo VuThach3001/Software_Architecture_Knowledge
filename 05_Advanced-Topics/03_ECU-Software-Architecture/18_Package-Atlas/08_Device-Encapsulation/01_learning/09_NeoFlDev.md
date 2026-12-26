@@ -12,7 +12,7 @@ sources:
     - { package: NeoFlDev, path: "NeoFlDev/NeoFlLvl_VDPlaus" }
     - { package: NeoFlDev, path: "NeoFlDev/NeoFlFWLvl_DD" }
     - { package: NeoFlDev, path: "NeoFlDev/NeoFlFWLvl_VD" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

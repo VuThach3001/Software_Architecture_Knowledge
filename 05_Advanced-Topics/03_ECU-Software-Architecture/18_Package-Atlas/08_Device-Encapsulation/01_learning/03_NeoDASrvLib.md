@@ -12,7 +12,7 @@ sources:
     - { package: NeoDASrvLib, path: "NeoDASrvLib/NeoDASrvLib_DiagRngChk" }
     - { package: NeoDASrvLib, path: "NeoDASrvLib/NeoDASrvLib_OffsDetrmRefZero" }
     - { package: NeoDASrvLib, path: "NeoDASrvLib/NeoDASrvLib_ClnVrfy" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

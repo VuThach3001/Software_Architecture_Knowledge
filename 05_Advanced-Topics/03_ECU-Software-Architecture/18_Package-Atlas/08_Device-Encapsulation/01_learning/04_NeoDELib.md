@@ -17,7 +17,7 @@ sources:
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_GlbScripts" }
     - { package: NeoDELib, path: "NeoDELib/__NeoDASwCpt" }
     - { package: NeoConf, path: "NeoConf/NeoDELib" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

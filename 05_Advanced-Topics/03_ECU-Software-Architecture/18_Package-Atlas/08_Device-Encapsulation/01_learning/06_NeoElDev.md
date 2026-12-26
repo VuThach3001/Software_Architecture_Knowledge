@@ -10,7 +10,7 @@ sources:
     - { package: NeoElDev, path: "NeoElDev/NeoBattU_DD" }
     - { package: NeoElDev, path: "NeoElDev/NeoBattU_VD" }
     - { package: NeoElDev, path: "NeoElDev/__NeoBattU" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

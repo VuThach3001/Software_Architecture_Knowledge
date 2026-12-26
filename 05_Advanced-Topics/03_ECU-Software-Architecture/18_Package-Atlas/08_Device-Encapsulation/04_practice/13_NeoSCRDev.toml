@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-13-neoscrdev"
 [[item]]
 id = "atlas-device-encapsulation-q-0073"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to change the driver of the dosing valve. Which package do you open?"
 options = ["`NeoSCRDev`", "`NeoDosCpt`", "`NeoHEGN`", "`NeoTDev`"]
@@ -13,7 +13,7 @@ explanation = "`NeoSCRDev` holds sensors and heaters. The drivers of the dosing 
 [[item]]
 id = "atlas-device-encapsulation-q-0074"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part of `NeoSCRDev` chooses between the measured pressure and the model?"
 options = ["The driver part of the sensor", "The device of the tank sensor", "The interface of the sensor", "The heater sequence"]
@@ -23,7 +23,7 @@ explanation = "The interface provides the filtered and the unfiltered pressure f
 [[item]]
 id = "atlas-device-encapsulation-q-0075"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name the jobs of `NeoSCRDev`, `NeoDosCpt` and `NeoDnoxCtl`, and say who asks for heating."
 model_answer = "`NeoSCRDev` encapsulates the sensors and heaters of the urea system. `NeoDosCpt` drives the dosing components, such as the dosing valve and the pump. `NeoDnoxCtl` coordinates the system. It asks for heating, and `NeoSCRDev` carries it out."
@@ -32,7 +32,7 @@ rubric = ["`NeoSCRDev`: sensors and heaters", "`NeoDosCpt`: dosing components", 
 [[item]]
 id = "atlas-device-encapsulation-q-0076"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three values can the tank sensor of `NeoSCRDev` deliver?"
 back = "Level, temperature and concentration of the urea solution."
@@ -40,7 +40,7 @@ back = "Level, temperature and concentration of the urea solution."
 [[item]]
 id = "atlas-device-encapsulation-q-0077"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does a urea system need heaters?"
 back = "The solution freezes at about minus 11 °C."
@@ -48,7 +48,7 @@ back = "The solution freezes at about minus 11 °C."
 [[item]]
 id = "atlas-device-encapsulation-q-0078"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the heater sequence do?"
 back = "It turns the wanted heating power into a duty cycle for each heater, and calculates the real power from current and voltage."

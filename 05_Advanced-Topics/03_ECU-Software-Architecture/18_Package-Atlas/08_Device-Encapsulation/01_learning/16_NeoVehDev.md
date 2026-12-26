@@ -12,7 +12,7 @@ sources:
     - { package: NeoVehDev, path: "NeoVehDev/NeoLAS_Adapt" }
     - { package: NeoVehDev, path: "NeoVehDev/NeoTAS_VD" }
     - { package: NeoVehDev, path: "NeoVehDev/NeoTAS_Adapt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-14-neotdev"
 [[item]]
 id = "atlas-device-encapsulation-q-0079"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Your function only needs to know how warm the engine is. Which source is the best one?"
 options = ["`NeoCEngDsT_DD`", "`NeoEngDa_TEng`", "`NeoOilSwmpT_VD`", "`NeoEnvT_DD`"]
@@ -13,7 +13,7 @@ explanation = "`NeoEngDa_TEng` provides one general engine temperature. The sour
 [[item]]
 id = "atlas-device-encapsulation-q-0080"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do you find in a folder with the ending `_VDReplMdl`?"
 options = ["The curve of the sensor", "The check of the wiring", "The entry in the schedule", "A model for the temperature"]
@@ -23,7 +23,7 @@ explanation = "`ReplMdl` stands for replacement model. It calculates the tempera
 [[item]]
 id = "atlas-device-encapsulation-q-0081"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A folder is called `NeoOilSwmpT_VD`. Explain how you read this name and what you expect in the folder."
 model_answer = "The first part is the device: the temperature of the oil in the sump. The `T` stands for temperature. The ending `_VD` means virtual device. So the folder takes the measured temperature or a model value, decides which one is valid, and provides the result for other functions."
@@ -32,7 +32,7 @@ rubric = ["First part: the device, oil in the sump", "`T` is the temperature", "
 [[item]]
 id = "atlas-device-encapsulation-q-0082"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which temperatures are not in `NeoTDev`?"
 back = "Exhaust temperatures are in `NeoExhDvT`. The fuel temperature belongs to the fuel system."
@@ -40,7 +40,7 @@ back = "Exhaust temperatures are in `NeoExhDvT`. The fuel temperature belongs to
 [[item]]
 id = "atlas-device-encapsulation-q-0083"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is the code when a `.c` file of `NeoTDev` looks almost empty?"
 back = "In a private header with the ending `_priv.h`. The `.c` file includes it several times, once for each device of the same kind."
@@ -48,7 +48,7 @@ back = "In a private header with the ending `_priv.h`. The `.c` file includes it
 [[item]]
 id = "atlas-device-encapsulation-q-0084"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why can a model replace a temperature sensor for a while?"
 back = "Temperatures change slowly and follow known quantities such as load, speed and time."

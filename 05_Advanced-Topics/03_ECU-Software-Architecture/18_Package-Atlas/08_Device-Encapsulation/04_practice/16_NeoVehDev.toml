@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-16-neovehdev"
 [[item]]
 id = "atlas-device-encapsulation-q-0091"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The longitudinal acceleration shows a small constant value on a flat road at constant speed. Which folder should remove it?"
 options = ["`NeoVehV_VD`", "`NeoLAS_Adapt`", "`NeoTAS_Adapt`", "`NeoTAS_VD`"]
@@ -13,7 +13,7 @@ explanation = "A constant deviation is an offset. `NeoLAS_Adapt` learns it for t
 [[item]]
 id = "atlas-device-encapsulation-q-0092"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does `NeoVehDev` have no folder with the ending `_DD`?"
 options = ["All its signals are models", "The signals arrive as physical values", "The driver parts are generated", "The package only holds headers"]
@@ -23,7 +23,7 @@ explanation = "The communication has already converted the raw value of the mess
 [[item]]
 id = "atlas-device-encapsulation-q-0093"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain how the software can judge a longitudinal acceleration sensor although it has only one."
 model_answer = "The change of the vehicle speed over time is also an acceleration. The software compares it with the value of the sensor. On average both must be the same. A constant difference is the offset, for example from a tilted sensor, and the learning part stores and corrects it."
@@ -32,7 +32,7 @@ rubric = ["The change of speed is an acceleration", "It is compared with the sen
 [[item]]
 id = "atlas-device-encapsulation-q-0094"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`LAS` and `TAS`"
 back = "`LAS`: longitudinal acceleration sensor, along the road. `TAS`: transverse acceleration sensor, across the road."
@@ -40,7 +40,7 @@ back = "`LAS`: longitudinal acceleration sensor, along the road. `TAS`: transver
 [[item]]
 id = "atlas-device-encapsulation-q-0095"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do the `__` folders of `NeoVehDev` contain?"
 back = "Shared headers and data for the signals of the accelerator pedal and the brake."
@@ -48,7 +48,7 @@ back = "Shared headers and data for the signals of the accelerator pedal and the
 [[item]]
 id = "atlas-device-encapsulation-q-0096"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you add a new vehicle signal that comes from the bus?"
 back = "First in the network data of `NeoComVeh`. The device component comes after that."

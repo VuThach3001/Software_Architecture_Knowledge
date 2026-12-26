@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-15-neothdev"
 [[item]]
 id = "atlas-device-encapsulation-q-0085"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A function needs the drive level at which the fan works at the moment. Which package provides it?"
 options = ["`NeoThDev`", "`NeoThS`", "`NeoTDev`", "`NeoComVeh`"]
@@ -13,7 +13,7 @@ explanation = "`NeoThDev` encapsulates the fan and turns the reported speed into
 [[item]]
 id = "atlas-device-encapsulation-q-0086"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which device of `NeoThDev` keeps data for the next trip?"
 options = ["The fan", "The cabin heater", "The coolant valve", "None of them"]
@@ -23,7 +23,7 @@ explanation = "The valve stores for example the number of its position changes. 
 [[item]]
 id = "atlas-device-encapsulation-q-0087"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain what is different when the fan is connected by a bus and not by a power stage of the ECU."
 model_answer = "With a power stage the ECU creates the output and measures the electrical state itself. A fan on a bus has its own electronics. The ECU receives the real speed and a state in messages. The device component reads the status of the message and converts the speed into a drive level."
@@ -32,7 +32,7 @@ rubric = ["The electronics are in the fan", "The ECU receives speed and state in
 [[item]]
 id = "atlas-device-encapsulation-q-0088"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three devices does `NeoThDev` support?"
 back = "Fan, coolant valve and heater of the cabin."
@@ -40,7 +40,7 @@ back = "Fan, coolant valve and heater of the cabin."
 [[item]]
 id = "atlas-device-encapsulation-q-0089"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoThDev` or `NeoThS`?"
 back = "`NeoThDev`: the devices. `NeoThS`: functions of the thermal system."
@@ -48,7 +48,7 @@ back = "`NeoThDev`: the devices. `NeoThS`: functions of the thermal system."
 [[item]]
 id = "atlas-device-encapsulation-q-0090"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Does `NeoThDev` decide how much cooling the engine needs?"
 back = "No. It encapsulates the devices. The decision belongs to the functions of the thermal system."

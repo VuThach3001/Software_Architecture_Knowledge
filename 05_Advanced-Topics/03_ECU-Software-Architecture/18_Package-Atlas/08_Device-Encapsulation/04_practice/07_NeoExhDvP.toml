@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-07-neoexhdvp"
 [[item]]
 id = "atlas-device-encapsulation-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You need a pressure from the exhaust side for a new function. Which value do you take?"
 options = ["The raw value of the analogue input", "The output of the virtual device", "The output of the driver part", "The output of the generated sensor"]
@@ -13,7 +13,7 @@ explanation = "Only the virtual device provides the corrected and filtered value
 [[item]]
 id = "atlas-device-encapsulation-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The pressure is slightly wrong even when no gas flows. Which folder do you open?"
 options = ["The folder with the driver part", "The folder with the axis points", "The folder with the offset calculation", "The folder with the shared headers"]
@@ -23,7 +23,7 @@ explanation = "A wrong value at zero is an offset. A separate folder calculates 
 [[item]]
 id = "atlas-device-encapsulation-q-0039"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why an offset matters more for a differential pressure sensor than for a sensor of the full pressure."
 model_answer = "The offset is a fixed error that exists even when the real value is zero. A pressure difference can be very small, so the same error is a large part of the value. For a full pressure the value is much larger, and the error is a small part of it."
@@ -32,7 +32,7 @@ rubric = ["An offset is an error at zero", "The pressure difference can be small
 [[item]]
 id = "atlas-device-encapsulation-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoExhDvP` and `NeoExhDvT`"
 back = "`NeoExhDvP`: pressure sensors in the exhaust. `NeoExhDvT`: temperature sensors in the exhaust."
@@ -40,7 +40,7 @@ back = "`NeoExhDvP`: pressure sensors in the exhaust. `NeoExhDvT`: temperature s
 [[item]]
 id = "atlas-device-encapsulation-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the folder with the axis points hold?"
 back = "Only data: axis points that several maps and curves of the package share."
@@ -48,7 +48,7 @@ back = "Only data: axis points that several maps and curves of the package share
 [[item]]
 id = "atlas-device-encapsulation-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does a project select the parts of `NeoExhDvP`?"
 back = "With system constants when the software is built. The package has no folder in `NeoConf`. Only a standard sensor has an entry there, in `NeoConf/NeoDELib`."

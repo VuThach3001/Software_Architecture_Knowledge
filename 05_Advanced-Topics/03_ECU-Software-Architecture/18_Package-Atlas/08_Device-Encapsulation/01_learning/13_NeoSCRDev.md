@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: TR_AIDesignPatternsCatalogue, section: "3.4" }
   code:
     - { package: NeoSCRDev, path: "NeoSCRDev/__NeoSCRDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

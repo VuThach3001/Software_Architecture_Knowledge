@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-09-neofldev"
 [[item]]
 id = "atlas-device-encapsulation-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder uses the fuel consumption to judge the fuel level?"
 options = ["`NeoFlLvl_DD`", "`NeoFlLvl_VDPlaus`", "`NeoFlFWLvl_VD`", "`NeoFlFWLvl_DD`"]
@@ -13,7 +13,7 @@ explanation = "`NeoFlLvl_VDPlaus` is the plausibility of the level. The consumpt
 [[item]]
 id = "atlas-device-encapsulation-q-0050"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you look for the temperature of the fuel?"
 options = ["In `NeoFlFWLvl_DD` of this package", "In the packages of the fuel system", "In the adapter of `NeoExhDvT`", "In `NeoFlLvl_VD` of this package"]
@@ -23,7 +23,7 @@ explanation = "`NeoFlDev` only holds the fuel level and the water sensor. Pressu
 [[item]]
 id = "atlas-device-encapsulation-q-0051"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain how the software can check the fuel level although it has only one level sensor."
 model_answer = "It uses a second source of information: the fuel consumption that `NeoFlSply` calculates. The level in the tank and the used fuel belong together, so one can be compared with the other. The folder `NeoFlLvl_VDPlaus` does this."
@@ -32,7 +32,7 @@ rubric = ["The second source is the calculated consumption", "It comes from `Neo
 [[item]]
 id = "atlas-device-encapsulation-q-0052"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`FlLvl` and `FlFWLvl`"
 back = "`FlLvl`: fuel level in the tank. `FlFWLvl`: water level in the fuel filter."
@@ -40,7 +40,7 @@ back = "`FlLvl`: fuel level in the tank. `FlFWLvl`: water level in the fuel filt
 [[item]]
 id = "atlas-device-encapsulation-q-0053"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which inputs can the water sensor have?"
 back = "A digital or an analogue one. A value in the calibration data selects the kind."
@@ -48,7 +48,7 @@ back = "A digital or an analogue one. A value in the calibration data selects th
 [[item]]
 id = "atlas-device-encapsulation-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is water in the fuel filter a problem?"
 back = "Water collects at the bottom of the filter. It must be drained before it reaches the injection system."

@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-03-neodasrvlib"
 [[item]]
 id = "atlas-device-encapsulation-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The noise check of one sensor reacts too early. Where do you correct this?"
 options = ["In the class file of `NeoDASrvLib_DiagNoise`", "In a project folder of `NeoConf/NeoDASrvLib`", "In the calibration data of the sensor device", "In the fault management of the ECU"]
@@ -13,7 +13,7 @@ explanation = "The library knows no device. Limits belong to the device that cal
 [[item]]
 id = "atlas-device-encapsulation-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You write a driver for a special sensor by hand and need a range check. What fits best?"
 options = ["Generate a whole standard sensor", "Call the range check of `NeoDASrvLib`", "Copy the code from another device", "Add a template to `NeoDALibEnhd`"]
@@ -23,7 +23,7 @@ explanation = "`NeoDASrvLib` offers single steps for such components. `NeoDELib`
 [[item]]
 id = "atlas-device-encapsulation-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two sensors use the same noise check of `NeoDASrvLib` in different tasks. Explain why they do not disturb each other."
 model_answer = "The function has no data of its own. Each sensor owns a structure with its counters and filter values and passes a pointer to it. The code is shared, the data is not. Each caller also passes the sample time of its own task, so the times are right in both."
@@ -32,7 +32,7 @@ rubric = ["Each caller owns its own data structure", "The function receives a po
 [[item]]
 id = "atlas-device-encapsulation-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is a *class* in `NeoDASrvLib`?"
 back = "A C structure with the data of one use, plus functions that receive a pointer to it, usually called `self`."
@@ -40,7 +40,7 @@ back = "A C structure with the data of one use, plus functions that receive a po
 [[item]]
 id = "atlas-device-encapsulation-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do some steps of `NeoDASrvLib` exist in several files?"
 back = "The files differ in number format or unit. You take the one that fits the signal and need no conversion."
@@ -48,7 +48,7 @@ back = "The files differ in number format or unit. You take the one that fits th
 [[item]]
 id = "atlas-device-encapsulation-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoDASrvLib` or `NeoDELib`?"
 back = "`NeoDASrvLib`: single steps, you decide the order. `NeoDELib`: a complete device from a list of features."

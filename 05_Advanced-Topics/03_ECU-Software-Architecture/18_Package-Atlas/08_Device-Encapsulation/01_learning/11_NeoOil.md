@@ -15,7 +15,7 @@ sources:
     - { package: NeoOil, path: "NeoOil/NeoOilPCtl_PidCtrl" }
     - { package: NeoOil, path: "NeoOil/NeoOilPCtl_CoorrPrioEnerVal" }
     - { package: NeoConf, path: "NeoConf/NeoOil" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

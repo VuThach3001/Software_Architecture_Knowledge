@@ -110,22 +110,22 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoAirSnsr — air mass, air pressure and humidity as physical values](01_learning/01_NeoAirSnsr.md) · [practice](04_practice/01_NeoAirSnsr.toml) | `01_learning/01_NeoAirSnsr.md` | draft |
-| 02 | [NeoDALibEnhd — one helper function for each configured actuator](01_learning/02_NeoDALibEnhd.md) · [practice](04_practice/02_NeoDALibEnhd.toml) | `01_learning/02_NeoDALibEnhd.md` | draft |
-| 03 | [NeoDASrvLib — a tool box of single steps for devices](01_learning/03_NeoDASrvLib.md) · [practice](04_practice/03_NeoDASrvLib.toml) | `01_learning/03_NeoDASrvLib.md` | draft |
-| 04 | [NeoDELib — the framework that builds standard sensors and actuators](01_learning/04_NeoDELib.md) · [practice](04_practice/04_NeoDELib.toml) | `01_learning/04_NeoDELib.md` | draft |
-| 05 | [NeoEGSDia — checking the signals of exhaust-gas sensors](01_learning/05_NeoEGSDia.md) · [practice](04_practice/05_NeoEGSDia.toml) | `01_learning/05_NeoEGSDia.md` | draft |
-| 06 | [NeoElDev — battery voltage and standby supply](01_learning/06_NeoElDev.md) · [practice](04_practice/06_NeoElDev.toml) | `01_learning/06_NeoElDev.md` | draft |
-| 07 | [NeoExhDvP — exhaust pressure as a checked value](01_learning/07_NeoExhDvP.md) · [practice](04_practice/07_NeoExhDvP.toml) | `01_learning/07_NeoExhDvP.md` | draft |
-| 08 | [NeoExhDvT — exhaust temperatures and the temperature field](01_learning/08_NeoExhDvT.md) · [practice](04_practice/08_NeoExhDvT.toml) | `01_learning/08_NeoExhDvT.md` | draft |
-| 09 | [NeoFlDev — fuel level and water in the fuel filter](01_learning/09_NeoFlDev.md) · [practice](04_practice/09_NeoFlDev.toml) | `01_learning/09_NeoFlDev.md` | draft |
-| 10 | [NeoHEGN — the NOx sensor with its lambda signal](01_learning/10_NeoHEGN.md) · [practice](04_practice/10_NeoHEGN.toml) | `01_learning/10_NeoHEGN.md` | draft |
-| 11 | [NeoOil — oil pressure, oil level and the pressure control](01_learning/11_NeoOil.md) · [practice](04_practice/11_NeoOil.toml) | `01_learning/11_NeoOil.md` | draft |
-| 12 | [NeoPtDev — starter and start signal](01_learning/12_NeoPtDev.md) · [practice](04_practice/12_NeoPtDev.toml) | `01_learning/12_NeoPtDev.md` | draft |
-| 13 | [NeoSCRDev — sensors and heaters of the urea system](01_learning/13_NeoSCRDev.md) · [practice](04_practice/13_NeoSCRDev.toml) | `01_learning/13_NeoSCRDev.md` | draft |
-| 14 | [NeoTDev — temperatures of coolant, oil and air](01_learning/14_NeoTDev.md) · [practice](04_practice/14_NeoTDev.toml) | `01_learning/14_NeoTDev.md` | draft |
-| 15 | [NeoThDev — fan, coolant valve and cabin heater](01_learning/15_NeoThDev.md) · [practice](04_practice/15_NeoThDev.toml) | `01_learning/15_NeoThDev.md` | draft |
-| 16 | [NeoVehDev — vehicle speed and acceleration](01_learning/16_NeoVehDev.md) · [practice](04_practice/16_NeoVehDev.toml) | `01_learning/16_NeoVehDev.md` | draft |
+| 01 | [NeoAirSnsr — air mass, air pressure and humidity as physical values](01_learning/01_NeoAirSnsr.md) · [practice](04_practice/01_NeoAirSnsr.toml) | `01_learning/01_NeoAirSnsr.md` | reviewed |
+| 02 | [NeoDALibEnhd — one helper function for each configured actuator](01_learning/02_NeoDALibEnhd.md) · [practice](04_practice/02_NeoDALibEnhd.toml) | `01_learning/02_NeoDALibEnhd.md` | reviewed |
+| 03 | [NeoDASrvLib — a tool box of single steps for devices](01_learning/03_NeoDASrvLib.md) · [practice](04_practice/03_NeoDASrvLib.toml) | `01_learning/03_NeoDASrvLib.md` | reviewed |
+| 04 | [NeoDELib — the framework that builds standard sensors and actuators](01_learning/04_NeoDELib.md) · [practice](04_practice/04_NeoDELib.toml) | `01_learning/04_NeoDELib.md` | reviewed |
+| 05 | [NeoEGSDia — checking the signals of exhaust-gas sensors](01_learning/05_NeoEGSDia.md) · [practice](04_practice/05_NeoEGSDia.toml) | `01_learning/05_NeoEGSDia.md` | reviewed |
+| 06 | [NeoElDev — battery voltage and standby supply](01_learning/06_NeoElDev.md) · [practice](04_practice/06_NeoElDev.toml) | `01_learning/06_NeoElDev.md` | reviewed |
+| 07 | [NeoExhDvP — exhaust pressure as a checked value](01_learning/07_NeoExhDvP.md) · [practice](04_practice/07_NeoExhDvP.toml) | `01_learning/07_NeoExhDvP.md` | reviewed |
+| 08 | [NeoExhDvT — exhaust temperatures and the temperature field](01_learning/08_NeoExhDvT.md) · [practice](04_practice/08_NeoExhDvT.toml) | `01_learning/08_NeoExhDvT.md` | reviewed |
+| 09 | [NeoFlDev — fuel level and water in the fuel filter](01_learning/09_NeoFlDev.md) · [practice](04_practice/09_NeoFlDev.toml) | `01_learning/09_NeoFlDev.md` | reviewed |
+| 10 | [NeoHEGN — the NOx sensor with its lambda signal](01_learning/10_NeoHEGN.md) · [practice](04_practice/10_NeoHEGN.toml) | `01_learning/10_NeoHEGN.md` | reviewed |
+| 11 | [NeoOil — oil pressure, oil level and the pressure control](01_learning/11_NeoOil.md) · [practice](04_practice/11_NeoOil.toml) | `01_learning/11_NeoOil.md` | reviewed |
+| 12 | [NeoPtDev — starter and start signal](01_learning/12_NeoPtDev.md) · [practice](04_practice/12_NeoPtDev.toml) | `01_learning/12_NeoPtDev.md` | reviewed |
+| 13 | [NeoSCRDev — sensors and heaters of the urea system](01_learning/13_NeoSCRDev.md) · [practice](04_practice/13_NeoSCRDev.toml) | `01_learning/13_NeoSCRDev.md` | reviewed |
+| 14 | [NeoTDev — temperatures of coolant, oil and air](01_learning/14_NeoTDev.md) · [practice](04_practice/14_NeoTDev.toml) | `01_learning/14_NeoTDev.md` | reviewed |
+| 15 | [NeoThDev — fan, coolant valve and cabin heater](01_learning/15_NeoThDev.md) · [practice](04_practice/15_NeoThDev.toml) | `01_learning/15_NeoThDev.md` | reviewed |
+| 16 | [NeoVehDev — vehicle speed and acceleration](01_learning/16_NeoVehDev.md) · [practice](04_practice/16_NeoVehDev.toml) | `01_learning/16_NeoVehDev.md` | reviewed |
 
 ### Which package do I open?
 

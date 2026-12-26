@@ -11,7 +11,7 @@ sources:
     - { package: NeoDALibEnhd, path: "NeoDALibEnhd/NeoDALibEnhd_MultiInstnSrv" }
     - { package: NeoDALibEnhd, path: "NeoDALibEnhd/__NeoDALibEnhd" }
     - { package: NeoConf, path: "NeoConf/NeoDALibEnhd" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

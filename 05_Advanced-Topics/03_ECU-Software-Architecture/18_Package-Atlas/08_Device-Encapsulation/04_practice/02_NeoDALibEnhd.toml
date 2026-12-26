@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-02-neodalibenhd"
 [[item]]
 id = "atlas-device-encapsulation-q-0007"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A new actuator needs the flag \"a tester controls it\". What do you change first?"
 options = ["The template in `NeoDALibEnhd_ActrStAts`", "The generated C file in `_neoout`", "The list of devices in `NeoConf/NeoDALibEnhd`", "The Java classes of the generator"]
@@ -13,7 +13,7 @@ explanation = "The list of devices is project data. Template and generator stay 
 [[item]]
 id = "atlas-device-encapsulation-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The new file was generated and compiled, but the flag never changes. What is the most likely reason?"
 options = ["The process is missing in the schedule file", "The template has no placeholder", "The manifest names the wrong Java class", "The library was not linked twice"]
@@ -23,7 +23,7 @@ explanation = "The generator writes the function. The entry in the schedule of `
 [[item]]
 id = "atlas-device-encapsulation-q-0009"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Compare how `NeoDALibEnhd` and `NeoDASrvLib` serve many devices with one function."
 model_answer = "`NeoDALibEnhd` generates one copy of the function for each device, with the names of the device inside the code. `NeoDASrvLib` has one function for all devices. Each device passes a pointer to its own data. The first way needs a generator and a project list, the second needs neither."
@@ -32,7 +32,7 @@ rubric = ["`NeoDALibEnhd`: one generated copy per device", "`NeoDASrvLib`: one f
 [[item]]
 id = "atlas-device-encapsulation-q-0010"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which question does the function of `NeoDALibEnhd` answer?"
 back = "Is a tester controlling this actuator at the moment? It combines several kinds of intervention into one flag for each device."
@@ -40,7 +40,7 @@ back = "Is a tester controlling this actuator at the moment? It combines several
 [[item]]
 id = "atlas-device-encapsulation-q-0011"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does a search for `.c` files in `NeoDALibEnhd` find nothing?"
 back = "The code is a template with the ending `.ct`. The C files are created in `_neoout` by the build."
@@ -48,7 +48,7 @@ back = "The code is a template with the ending `.ct`. The C files are created in
 [[item]]
 id = "atlas-device-encapsulation-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the `.neobam` file of `NeoDALibEnhd` do?"
 back = "It is the build action manifest. It tells the build tool that the generator exists, and what the generator reads and creates."

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoThDev, path: "NeoThDev/NeoFan_DD" }
     - { package: NeoThDev, path: "NeoThDev/__NeoThDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

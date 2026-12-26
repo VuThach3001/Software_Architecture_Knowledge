@@ -14,7 +14,7 @@ sources:
     - { package: NeoTDev, path: "NeoTDev/NeoEngDa_TEng" }
     - { package: NeoTDev, path: "NeoTDev/NeoEnvT_DD" }
     - { package: NeoTDev, path: "NeoTDev/NeoIntkAirT_AdprOutp" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

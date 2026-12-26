@@ -12,7 +12,7 @@ sources:
     - { package: NeoAirSnsr, path: "NeoAirSnsr/NeoCACDsP_DD" }
     - { package: NeoAirSnsr, path: "NeoAirSnsr/NeoEnvP_VD" }
     - { package: NeoAirSnsr, path: "NeoAirSnsr/__NeoAirSnsr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

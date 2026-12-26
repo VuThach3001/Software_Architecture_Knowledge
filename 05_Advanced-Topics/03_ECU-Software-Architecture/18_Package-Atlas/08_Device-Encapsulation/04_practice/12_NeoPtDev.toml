@@ -3,7 +3,7 @@ note = "atlas-device-encapsulation-n-12-neoptdev"
 [[item]]
 id = "atlas-device-encapsulation-q-0067"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The driver wants a start, but the starter does not turn. The wish is visible in `NeoT50_DD`. Which package do you open next?"
 options = ["`NeoElDev`", "`NeoPwrTrn`", "`NeoTDev`", "`NeoDELib`"]
@@ -13,7 +13,7 @@ explanation = "`NeoPtDev` reports the wish. The control of the starter in `NeoPw
 [[item]]
 id = "atlas-device-encapsulation-q-0068"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder tells the other functions that the starter is active?"
 options = ["`NeoT50_DD`", "`NeoStrt_DD`", "`NeoStrt_VDModel`", "`NeoEngDa_TEng`"]
@@ -23,7 +23,7 @@ explanation = "`NeoStrt_VDModel` provides the activity of the starter. `NeoStrt_
 [[item]]
 id = "atlas-device-encapsulation-q-0069"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain the separation of work between `NeoPtDev` and `NeoPwrTrn` during a start."
 model_answer = "`NeoPtDev` is the device layer. It reads the start signal, observes the power stages and reports the status and the diagnosis. `NeoPwrTrn` contains the starter control. It decides whether and when the starter runs. The status then goes from `NeoPtDev` to many other functions."
@@ -32,7 +32,7 @@ rubric = ["`NeoPtDev` reads the signal and observes the device", "`NeoPwrTrn` de
 [[item]]
 id = "atlas-device-encapsulation-q-0070"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is terminal 50?"
 back = "The traditional name of the start signal in a car. It says that the driver wants the starter to turn."
@@ -40,7 +40,7 @@ back = "The traditional name of the start signal in a car. It says that the driv
 [[item]]
 id = "atlas-device-encapsulation-q-0071"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Does `NeoPtDev` contain gearbox sensors?"
 back = "No. In spite of its name it encapsulates the starting system: start signal and starter."
@@ -48,7 +48,7 @@ back = "No. In spite of its name it encapsulates the starting system: start sign
 [[item]]
 id = "atlas-device-encapsulation-q-0072"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do so many functions read the starter status?"
 back = "While the starter turns the engine, the battery voltage drops and the speed is uneven. Many functions behave differently then."
