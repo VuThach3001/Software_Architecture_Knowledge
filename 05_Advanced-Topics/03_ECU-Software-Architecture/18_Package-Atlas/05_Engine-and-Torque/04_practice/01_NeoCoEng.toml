@@ -1,0 +1,54 @@
+note = "atlas-engine-and-torque-n-01-neocoeng"
+
+[[item]]
+id = "atlas-engine-and-torque-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You must find out how a wish for another operating mode gets selected. Which folder do you open?"
+options = ["`NeoCoEng_StEng`", "`NeoEngDa_PwrEng`", "`NeoCoEOM_Co`", "`NeoCoEng_StAdpr`"]
+answer = 2
+explanation = "The prefix `NeoCoEOM_` stands for the engine operating mode, and the `Co` component selects one demand."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A new function shall be able to ask for an operating mode. Where does the work start?"
+options = ["In the list in `NeoConf/NeoCoEng`", "In the state machine `NeoCoEng_StEng`", "In the generated header in `_neoout`", "In the schedule of `NeoCoEOM_Lib`"]
+answer = 0
+explanation = "The functions that can ask for a mode are configuration. Generated files are never edited by hand."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0003"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A build error comes from the generator in `NeoCoEng_NeoConf`, but nobody changed `NeoCoEng`. Where else do you look, and why?"
+model_answer = "The generator serves several packages. NeoEngStrt, NeoTME and NeoSysCo describe their lists in the same form. The cause can be a changed configuration file of one of them in NeoConf."
+rubric = ["The generator serves several packages", "Names at least one other user, for example NeoEngStrt or NeoTME", "Look at the configuration files in NeoConf"]
+
+[[item]]
+id = "atlas-engine-and-torque-q-0004"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is the difference between engine state and operating mode?"
+back = "The state says whether the engine stands, starts, runs or stops. The mode says in which way it runs."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `NeoCoEng_StAdpr` do?"
+back = "It translates the engine state for functions that read an older, coarser state signal."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What is `NeoCoEOM_Lib` for?"
+back = "Readers call it to compare operating modes and to blend values during a mode change."
