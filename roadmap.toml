@@ -2466,6 +2466,18 @@ planned = ["01_virtual_ecu", "02_virtual_bsw_stubs", "03_sil_build_scripts", "04
 packages = ["NeoVBsw", "NeoVecuSup", "NeoSIL_Tools"]
 
 [[topic]]
+id = "ecu-mechanisms-in-practice"
+path = "05_Advanced-Topics/03_ECU-Software-Architecture/19_Mechanisms-in-Practice"
+title = "Mechanisms in Practice"
+group = "ECU Software Architecture"
+zone = "advanced"
+priority = "required"
+link = true
+added = true
+planned = ["01_why_a_change_has_no_effect", "02_raw_value_to_physical_value", "03_signal_quality_and_substitute_values", "04_from_bad_signal_to_stored_fault", "05_find_what_blocks_a_function", "06_analog_sensor_step_by_step", "07_sent_sensor_from_the_data_sheet", "08_actuator_with_position_control", "09_power_stage_faults_and_test_pulses", "10_smart_chip_registers_and_start_up", "11_tester_values_and_routines", "12_actuator_and_end_of_line_tests", "13_obd_values_and_support_bits", "14_share_data_between_tasks_and_cores"]
+packages = ["NeoComVeh", "NeoSigQly", "NeoDSMBas", "NeoDSMApl", "NeoDELib", "NeoDEDia", "NeoIoSrv", "NeoIoExtDev", "NeoSentStack", "NeoComDia", "NeoDiaBas", "NeoDiaApl", "NeoComEOL", "NeoBswLib"]
+
+[[topic]]
 id = "atlas-application-supervisor"
 path = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor"
 title = "Application Supervisor"

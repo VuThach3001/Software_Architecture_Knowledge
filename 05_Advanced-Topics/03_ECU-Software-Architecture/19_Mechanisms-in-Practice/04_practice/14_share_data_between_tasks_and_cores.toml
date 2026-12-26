@@ -1,0 +1,92 @@
+note = "ecu-mechanisms-in-practice-n-14-share-data-between-tasks-and-cores"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1401"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Two tasks on two different cores change the same three variables. Which protection is right?"
+options = ["Each task locks the interrupts of its core", "Both tasks take the same OS resource", "Both use the same spinlock with interrupt lock", "All three variables become `volatile`"]
+answer = 2
+explanation = "An interrupt lock and an OS resource work on one core only. `volatile` protects no group."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1402"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A writer on core X writes data and then sets a \"ready\" flag. A reader on core Y waits for the flag. What is needed besides `volatile`?"
+options = ["Nothing, `volatile` also orders the cores", "A barrier on the writer side and on the reader side", "A barrier on the writer side is enough", "An interrupt lock on the reader side"]
+answer = 1
+explanation = "The writer needs the barrier between data and flag, the reader between flag and data."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1403"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A counter pair uses unsigned 32-bit counters. The order counter has overflowed and shows 2. The done counter shows 4,294,967,290. How many orders are open?"
+answer = 8
+answer_unit = "orders"
+tolerance = 0.001
+explanation = "2 − 4,294,967,290 + 4,294,967,296 = 8."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1404"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Core X publishes a value exactly every 20 ms. A task on core Y copies it at its start and runs for 6 ms. How old can the published value be at the end of the task?"
+answer = 26
+answer_unit = "ms"
+tolerance = 0.001
+explanation = "At most 20 ms at the copy, plus 6 ms run time."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1405"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Explain the retry with a counter: what do the writer and the reader do, and which conditions must be true?"
+model_answer = """The writer makes the counter odd, writes the group and makes the counter even again. The reader reads the counter, copies the group and reads the counter again. It accepts the copy only if both numbers are equal and even. Otherwise it tries again, with a limited number of tries. There must be exactly one writer. Between two cores, barriers keep the order of counter and data on both sides. The reader must not use the data before the check."""
+rubric = ["Odd during the change, even after it", "Same and even counter before and after the copy", "Exactly one writer", "Barriers on both sides", "Limited tries, data used only after the check"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1406"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is a torn group?"
+back = "Several values belong together, but the reader gets a mixture of new and old values because it reads while the writer is not finished."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1407"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which access is indivisible on a 32-bit Arm core without any lock?"
+back = "One read or one write of an aligned value of 8, 16 or 32 bits. `x++` is a read and a write, so it is not indivisible."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1408"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why do you lock the interrupts of your own core before you take a spinlock?"
+back = "Otherwise an interrupt of the same core could want the lock too. It waits for the task, and the task waits for the end of the interrupt: a deadlock."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1409"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Name two things that `volatile` does not give."
+back = "It gives no order that other cores must see, no complete group and no safe `x++`. It only makes the compiler do each access."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1410"
+type = "card"
+status = "draft"
+part = 3
+prompt = "Why does a counter pair need no lock?"
+back = "Each counter has exactly one writer, so no update gets lost. The other side only reads it and calculates the unsigned difference."

@@ -1,0 +1,85 @@
+note = "ecu-mechanisms-in-practice-n-02-raw-value-to-physical-value"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0201"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Invented signal `Demo_TAmb`: 0.5 °C per bit, offset -40 °C. The internal value has 0.1 °C per bit and offset 0. Which internal value belongs to the raw value 100?"
+answer = 100
+answer_unit = "(internal value)"
+abs_tolerance = 0
+explanation = "Multiplier 0.5 / 0.1 = 5, summand -40 / 0.1 = -400. 100 x 5 - 400 = 100, which is 10.0 °C."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0202"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A timer value is internal x 255 / 1000. The internal value is 600. The product is stored in a uint16 before the division, and the division cuts off. Which wrong timer value do you get?"
+answer = 21
+answer_unit = "(timer value)"
+abs_tolerance = 0
+explanation = "600 x 255 = 153000. In 16 bits 153000 - 2 x 65536 = 21928 remains. 21928 / 1000 = 21. The right result is 153."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0203"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The internal value is wrong by the same difference at two different raw values. What is wrong?"
+options = ["The factor", "The byte order", "The sign", "The offset"]
+answer = 3
+explanation = "A wrong offset moves the whole line. A wrong factor gives an error that changes with the value."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0204"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A build should calculate internal = raw x 5 - 400. You measure -200 at raw 50 and 0 at raw 100. Which multiplier does this build really use?"
+answer = 4
+answer_unit = "(internal steps per bit)"
+abs_tolerance = 0
+explanation = "(0 - (-200)) / (100 - 50) = 200 / 50 = 4. The summand is 0 - 100 x 4 = -400, so only the factor is wrong."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0205"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A sender converts an internal value into the raw value of `Demo_FanSpdReq` (range 0 to 200, 254 = error, 255 = not available). Why must it limit the result, and how does it send \"no value\"?"
+model_answer = "A value that is too large could become 254 or 255 after the conversion. The receiver would read it as error or not available. So the sender limits the result to 200, the last normal raw value. \"No value\" is a decision and not a result of the calculation: the sender checks the state of its source and writes 255 on purpose."
+rubric = ["A too large value could become a special raw value", "Limit to 200", "255 is written on purpose, not calculated"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0206"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Integer code: why multiply first and divide last?"
+back = "An early division cuts off the fraction, and the later multiplication cannot bring it back. Example: 450 / 1000 x 255 gives 0, but 450 x 255 / 1000 gives 114."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0207"
+status = "draft"
+part = 2
+type = "card"
+prompt = "An 8-bit signal is right up to raw 127. From raw 128 on, the internal value is too low by 256 x multiplier. What is the cause?"
+back = "The sign: an unsigned byte is read as signed. In the reverse case, positive values are right and negative values are too high by 256 x multiplier."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0208"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Raw, physical and internal value: what are they?"
+back = "Raw: the integer on the bus or in a register. Physical: the value with a unit. Internal: the integer in the application variable, with its own factor and offset."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0209"
+status = "draft"
+part = 4
+type = "card"
+prompt = "Which part of the conversion does AUTOSAR Com do, and which part does it not do?"
+back = "Com corrects the byte order and extends the sign. It does not scale with factor and offset. With an RTE, the RTE can do this."
