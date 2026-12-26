@@ -14,7 +14,7 @@ sources:
     - { package: NeoCELLCY, path: "NeoCELLCY/NeoCELLCY_Hdr/neoptcel_locking.h" }
     - { package: NeoSrvPT, path: "NeoSrvPT/NeoSrvF/neosrvf_limit_inl.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

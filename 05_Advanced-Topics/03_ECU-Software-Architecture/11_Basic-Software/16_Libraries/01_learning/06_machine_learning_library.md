@@ -14,7 +14,7 @@ sources:
     - { package: NeoMLLib, path: "NeoMLLib/NeoMLLib_Lib/neomllib_lib_actvnfcts_inl.h" }
     - { package: NeoMLLib, path: "NeoMLLib/NeoMLLib_Lib/neomllib_lib_readflatbuf.c" }
     - { package: NeoConf, path: "NeoConf/NeoMLLib/neomllib_conf.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

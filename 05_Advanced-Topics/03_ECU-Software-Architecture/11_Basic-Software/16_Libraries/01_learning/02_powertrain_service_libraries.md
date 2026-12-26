@@ -15,7 +15,7 @@ sources:
     - { package: NeoSrvPT, path: "NeoSrvPT/NeoSrvX/neosrvx_ipocurve_inl.h" }
     - { package: NeoSrvPT, path: "NeoSrvPT/NeoSrvF/neosrvf_pt1.c" }
     - { package: NeoConf, path: "NeoConf/NeoSrvPT/neosrvx_conf.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

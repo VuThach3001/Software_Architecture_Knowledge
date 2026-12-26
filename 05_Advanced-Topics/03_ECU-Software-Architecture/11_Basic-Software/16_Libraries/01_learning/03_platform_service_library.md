@@ -17,7 +17,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswLibAdapt" }
     - { package: configuration_output, path: "_neoout/neo_BswSrv_Cfg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/project/Icu_Cfg_SchM.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

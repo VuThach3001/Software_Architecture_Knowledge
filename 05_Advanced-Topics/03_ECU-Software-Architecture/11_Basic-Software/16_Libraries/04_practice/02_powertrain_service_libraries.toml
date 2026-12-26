@@ -3,7 +3,7 @@ note = "ecu-bsw-libraries-n-02-powertrain-service-libraries"
 [[item]]
 id = "ecu-bsw-libraries-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the name `IpoMap_S16S16_S8` tell you?"
 options = ["Three inputs, no result", "Two sint8 inputs, sint16 result", "One sint16 input, two results", "Two sint16 inputs, sint8 result"]
@@ -13,7 +13,7 @@ explanation = "The order is function, inputs, result."
 [[item]]
 id = "ecu-bsw-libraries-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the price of a block function that takes only one pointer?"
 options = ["The compiler cannot check the layout", "The map can have only one axis", "The values must all be 32 bits wide", "The function has to run from RAM"]
@@ -23,7 +23,7 @@ explanation = "The function trusts the fixed order in memory. A wrong layout giv
 [[item]]
 id = "ecu-bsw-libraries-q-0011"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A map block of 16-bit words contains Nx, Ny, the X axis, the Y axis and the values. Nx = 4 and Ny = 5. At which word (counted from 0) do the values start?"
 answer = 11
@@ -34,7 +34,7 @@ explanation = "2 length words + 4 + 5 axis words = word 11."
 [[item]]
 id = "ecu-bsw-libraries-q-0012"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A 16-bit-word map block has Nx = 2 and Ny = 2. The axes are X: 0, 100 and Y: 0, 10. The values are 10, 30, 50, 90. What is the result for X = 50 and Y = 5?"
 answer = 45
@@ -45,7 +45,7 @@ explanation = "Values of the first X point come first. Along Y: 20 and 70. Halfw
 [[item]]
 id = "ecu-bsw-libraries-q-0013"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A company changes from its old math library to the AUTOSAR libraries. Explain what a forwarding layer does, and give one advantage and one disadvantage."
 model_answer = "A forwarding layer maps the old function name to the new function. The callers stay unchanged, so the change needs no work in every component. The disadvantage is an extra layer: there are two names for one function, and macros do not check types."
@@ -54,7 +54,7 @@ rubric = ["Maps the old name to the new function", "Callers stay unchanged", "A 
 [[item]]
 id = "ecu-bsw-libraries-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three modules make up `NeoSrvPT`?"
 back = "`NeoSrvB` for bits, memory and counters, `NeoSrvF` for float functions, `NeoSrvX` for fixed-point functions."
@@ -62,7 +62,7 @@ back = "`NeoSrvB` for bits, memory and counters, `NeoSrvF` for float functions, 
 [[item]]
 id = "ecu-bsw-libraries-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does one old name bring 104 functions into the image?"
 back = "They all are in one adapter file, and the linker takes the whole object file."
@@ -70,7 +70,7 @@ back = "They all are in one adapter file, and the linker takes the whole object 
 [[item]]
 id = "ecu-bsw-libraries-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Why is a 31-bit ratio useful in 32-bit curves?"
 back = "The rounding error of a 16-bit ratio is multiplied by the large difference of the values and becomes visible."

@@ -48,13 +48,13 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name):
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Math libraries](01_learning/01_math_libraries.md) · [practice](04_practice/01_math_libraries.toml) | `01_learning/01_math_libraries.md` | draft |
-| 02 | [Powertrain service libraries](01_learning/02_powertrain_service_libraries.md) · [practice](04_practice/02_powertrain_service_libraries.toml) | `01_learning/02_powertrain_service_libraries.md` | draft |
-| 03 | [Platform service library](01_learning/03_platform_service_library.md) · [practice](04_practice/03_platform_service_library.toml) | `01_learning/03_platform_service_library.md` | draft |
-| 04 | [Code generator runtime](01_learning/04_code_generator_runtime.md) · [practice](04_practice/04_code_generator_runtime.toml) | `01_learning/04_code_generator_runtime.md` | draft |
-| 05 | [Conversion and element libraries](01_learning/05_conversion_and_element_libraries.md) · [practice](04_practice/05_conversion_and_element_libraries.toml) | `01_learning/05_conversion_and_element_libraries.md` | draft |
-| 06 | [Machine learning library](01_learning/06_machine_learning_library.md) · [practice](04_practice/06_machine_learning_library.toml) | `01_learning/06_machine_learning_library.md` | draft |
-| 07 | [Signal quality](01_learning/07_signal_quality.md) · [practice](04_practice/07_signal_quality.toml) | `01_learning/07_signal_quality.md` | draft |
+| 01 | [Math libraries](01_learning/01_math_libraries.md) · [practice](04_practice/01_math_libraries.toml) | `01_learning/01_math_libraries.md` | reviewed |
+| 02 | [Powertrain service libraries](01_learning/02_powertrain_service_libraries.md) · [practice](04_practice/02_powertrain_service_libraries.toml) | `01_learning/02_powertrain_service_libraries.md` | reviewed |
+| 03 | [Platform service library](01_learning/03_platform_service_library.md) · [practice](04_practice/03_platform_service_library.toml) | `01_learning/03_platform_service_library.md` | reviewed |
+| 04 | [Code generator runtime](01_learning/04_code_generator_runtime.md) · [practice](04_practice/04_code_generator_runtime.toml) | `01_learning/04_code_generator_runtime.md` | reviewed |
+| 05 | [Conversion and element libraries](01_learning/05_conversion_and_element_libraries.md) · [practice](04_practice/05_conversion_and_element_libraries.toml) | `01_learning/05_conversion_and_element_libraries.md` | reviewed |
+| 06 | [Machine learning library](01_learning/06_machine_learning_library.md) · [practice](04_practice/06_machine_learning_library.toml) | `01_learning/06_machine_learning_library.md` | reviewed |
+| 07 | [Signal quality](01_learning/07_signal_quality.md) · [practice](04_practice/07_signal_quality.toml) | `01_learning/07_signal_quality.md` | reviewed |
 
 ## In the Reference Package
 - `NeoSrvLibs` (Bfx, Efx, Ifl, Ifx, Mfl, Mfx; about 1,000 C files), `NeoSrvPT`, `NeoBswLib/neo_BswSrv`, `NeoCdGen`, `NeoCEL`, `NeoCELLCY`, `NeoCELPrj`, `NeoMLLib`, `NeoSigQly`.

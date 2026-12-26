@@ -14,7 +14,7 @@ sources:
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen/codegen_srv_controller.h" }
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen_Simulink/codegen_simulink_mul_s32_s32_s32_sr10_sat.c" }
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen_Simulink/codegen_simulink_div_s16s32.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "ecu-bsw-libraries-n-04-code-generator-runtime"
 [[item]]
 id = "ecu-bsw-libraries-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `sr10` mean in `mul_s32_s32_s32_sr10_sat`?"
 options = ["The result has 10 bits", "The function has 10 variants", "The product is shifted right by 10 bits", "The inputs are rounded to 10 digits"]
@@ -13,7 +13,7 @@ explanation = "The 64-bit product is shifted right by 10 bits, which is a divisi
 [[item]]
 id = "ecu-bsw-libraries-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "All 102 Simulink helper functions are compiled, but none is in the image. Why?"
 options = ["The linker finds no reference to them", "They are compiled for another processor", "The archive step deletes unused files", "They are replaced by macros at run time"]
@@ -23,7 +23,7 @@ explanation = "The only calls are in code that the preprocessor removes in this 
 [[item]]
 id = "ecu-bsw-libraries-q-0027"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "What does `mul_s32_s32_s32_sr10_sat(-3000, 500)` return?"
 answer = -1465
@@ -34,7 +34,7 @@ explanation = "The product is -1,500,000. Divided by 1,024 it is -1,464.8. The s
 [[item]]
 id = "ecu-bsw-libraries-q-0028"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "What does `Add_NOLIMIT_s16s16_s16(20000, 20000)` return?"
 answer = -25536
@@ -45,7 +45,7 @@ explanation = "The sum is 40,000. The cast keeps the low 16 bits: 40,000 - 65,53
 [[item]]
 id = "ecu-bsw-libraries-q-0029"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why a code generator calls a runtime library instead of writing all code itself. Say who fixes the names and who decides what is behind them."
 model_answer = "Many blocks need the same longer code, such as a limited addition or a filter with a state. The generator writes a call to a function with a fixed name. The generator fixes the names and their meaning. The project provides the implementation, so the same model can be used in another project."
@@ -54,7 +54,7 @@ rubric = ["Common code is not written again for each block", "The generator fixe
 [[item]]
 id = "ecu-bsw-libraries-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the state of an integrator macro live?"
 back = "In a structure of the generated code. The macro gets a pointer to it."
@@ -62,7 +62,7 @@ back = "In a structure of the generated code. The macro gets a pointer to it."
 [[item]]
 id = "ecu-bsw-libraries-q-0031"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does a missing `_sat` in a helper name mean?"
 back = "The result is not limited. Only the low bits are kept."
@@ -70,7 +70,7 @@ back = "The result is not limited. Only the low bits are kept."
 [[item]]
 id = "ecu-bsw-libraries-q-0032"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the header for limited additions hold 216 macros?"
 back = "Two inputs and one result, each with one of six integer types: 6 × 6 × 6."

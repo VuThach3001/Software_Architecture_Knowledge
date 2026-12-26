@@ -16,7 +16,7 @@ sources:
     - { package: NeoSrvLibs, path: "NeoSrvLibs/__Mfx_STC/Mfx_Assembly_Optimization.h" }
     - { package: configuration_output, path: "_neoout/Mfx_Cfg.h" }
     - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay/neo_MemLay_Cfg_Relocation_Fix.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
