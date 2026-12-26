@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-09-dosing-control"
+
+[[item]]
+id = "ecu-function-map-q-0901"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which component coordinates the states of the hydraulic dosing system, for example filling, pressure build-up and emptying?"
+options = ["`NeoPFC_Main`", "`NeoCoSCR_Main`", "`NeoUDC_Main`", "`NeoSCRMon_Idle`"]
+answer = 1
+explanation = "`NeoCoSCR_Main` is the state machine. The components with `NeoSCRMon` in the name each evaluate one state and report to it."
+
+[[item]]
+id = "ecu-function-map-q-0902"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which component turns a requested mass flow into single injections with an opening time?"
+options = ["`NeoUDC_QntIfc`", "`NeoUDC_QntyFb`", "`NeoPFC_PGovr`", "`NeoUDC_MetCtrl`"]
+answer = 3
+explanation = "`NeoUDC_QntIfc` forms the request, `NeoUDC_MetCtrl` divides it into injections, and `NeoUDC_Main` sends the result to the valve driver."
+
+[[item]]
+id = "ecu-function-map-q-0903"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The opening time of the dosing valve looks too long. Which components do you check, and why can a wrong pressure be the cause?"
+model_answer = "Start at `NeoUDC_Main` and go back to `NeoUDC_MetCtrl`. Compare the request from `NeoUDC_QntIfc` with the opening time. If the request is right, check the adjustment factor from `NeoCoornMet_SysAdjmt`. This factor uses the pressure from `NeoUrPSnsr_If`, so a wrong pressure changes the opening time although the request is right. `NeoUDC_QntyFb` shows what was really dosed."
+rubric = ["Goes from `NeoUDC_Main` back to `NeoUDC_MetCtrl`", "Checks the request from `NeoUDC_QntIfc`", "Checks the factor from `NeoCoornMet_SysAdjmt`", "Explains that the factor depends on the pressure"]
+
+[[item]]
+id = "ecu-function-map-q-0904"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the components with `NeoSCRMon` in the name do, and to whom do they report?"
+back = "Almost every one evaluates one state of the dosing system. They report to the state machine `NeoCoSCR_Main`, which changes the state."
+
+[[item]]
+id = "ecu-function-map-q-0905"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Who regulates the pressure of the urea solution while the system doses, and where does the measured pressure come from?"
+back = "`NeoPFC_PGovr` regulates it. The pressure comes from `NeoUrPSnsr_If`."
+
+[[item]]
+id = "ecu-function-map-q-0906"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the software know how hot the tip of the dosing valve is?"
+back = "It estimates it. `NeoUDC_TMdlDosVlv` uses values such as the exhaust gas flow and the coolant temperature, and `NeoUDC_CoPr` uses the result for the protection of the valve."

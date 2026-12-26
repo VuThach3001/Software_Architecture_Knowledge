@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-02-air-path"
+
+[[item]]
+id = "ecu-function-map-q-0201"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which component publishes the checked air mass flow that the smoke limitation and other areas read?"
+options = ["The sensor interface `NeoAFS_SnsrIf`", "The virtual device `NeoAFS_VD`", "The device driver `NeoAFS_DD`", "The plausibility check `NeoAFS_VDPlaus`"]
+answer = 1
+explanation = "The interface stores raw data, the driver converts them, and the virtual device publishes the checked value for all readers."
+
+[[item]]
+id = "ecu-function-map-q-0202"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which component compares the pressure sensors of the air system with each other?"
+options = ["`NeoBstMon_Pipe`", "`NeoAirMod_If`", "`NeoEnvP_VD`", "`NeoAirDvP_PSnsrDiag`"]
+answer = 3
+explanation = "It compares the sensors. The small `NeoCrssChkAirP_...` components only report the result for one sensor each."
+
+[[item]]
+id = "ecu-function-map-q-0203"
+type = "written"
+status = "draft"
+part = 3
+prompt = "The charge pressure looks wrong in a measurement. Which components do you open, and in which order?"
+model_answer = "I open NeoCACDsP_VD first, because it owns the checked charge pressure. Then I go back to NeoCACDsP_DD to see if the measured value is already wrong. I compare with the ambient pressure from NeoEnvP_VD. Last I look at the readers, such as NeoAFS_VD or NeoSmkLim_InjMassLim, but only to see who uses the wrong value."
+rubric = ["Starts at the owner of the value, the virtual device", "Goes back to the device driver", "Compares with the ambient pressure", "Treats the readers as consequences, not as causes"]
+
+[[item]]
+id = "ecu-function-map-q-0204"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Name the way of the air mass signal through its components, from the raw data to the checked value."
+back = "`NeoAFS_SnsrIf` (raw data) → `NeoAFS_DD` (air mass flow) → `NeoAFS_VD` (checked value for all readers)."
+
+[[item]]
+id = "ecu-function-map-q-0205"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which two components divide the work of the charger noise protection, and how?"
+back = "`NeoTCPrt_ChrgNoiDet` detects the situation. `NeoTCPrt_ChrgNoiCtl` requests actuator positions that avoid the noise."
+
+[[item]]
+id = "ecu-function-map-q-0206"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `NeoAirMod_If` do for other areas?"
+back = "It is the interface of the air model. It adapts model values for other areas, for example the oxygen mass flow after the intake manifold."

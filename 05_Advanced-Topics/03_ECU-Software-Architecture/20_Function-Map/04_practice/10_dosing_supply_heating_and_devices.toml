@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-10-dosing-supply-heating-and-devices"
+
+[[item]]
+id = "ecu-function-map-q-1001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Several heaters want electrical power at the same time. Which component shares the power between them?"
+options = ["`NeoUHC_PwrMng`", "`NeoUHC_SnsrInfo`", "`NeoUHtrTnk_DD`", "`NeoUHC_HydRels`"]
+answer = 0
+explanation = "`NeoUHC_PwrMng` receives the wishes and passes the allowed power to the heater sequence. The drivers only realise it."
+
+[[item]]
+id = "ecu-function-map-q-1002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Other functions need the pressure of the urea solution. Which component offers it, from the sensor or from the model?"
+options = ["`NeoUrPSnsr_Dd`", "`NeoUrPSnsr_VdMdl`", "`NeoUrPSnsr_If`", "`NeoUrTLCSnsr_Vd`"]
+answer = 2
+explanation = "`NeoUrPSnsr_If` reads the measured pressure and the estimated pressure and offers one value. The tank sensor delivers level, temperature and concentration."
+
+[[item]]
+id = "ecu-function-map-q-1003"
+status = "draft"
+part = 3
+type = "written"
+prompt = "The tank heater gets too little power. Why is `NeoUHC_PwrMng` a good place to start, and where do you go from there?"
+model_answer = "`NeoUHC_PwrMng` is in the middle of the chain. Its input is the wish and its output is the power that the heaters may use. If the wish is too small, go back to `NeoUHC_HeatrPwrCtrlTank`, `NeoUHC_HeatrCtrlTank` and the sensor values. If only the output is small, the power was shared in another way. If both are right, go forward to `NeoUrHeatr_Seq` and `NeoUHtrTnk_DD`."
+rubric = ["Says that the component is in the middle of the chain", "Compares wish and output", "Names the way back to the tank functions and the sensor", "Names the way forward to the sequence and the driver"]
+
+[[item]]
+id = "ecu-function-map-q-1004"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three values does `NeoUrTLCSnsr_Vd` provide?"
+back = "Level, temperature and concentration of the urea solution in the tank."
+
+[[item]]
+id = "ecu-function-map-q-1005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the components with SCRPOD in the name have in common?"
+back = "Each belongs to the diagnosis of one subject of the dosing system, for example a pump, a valve or a heater. All of them report to the fault check `NeoDFC`."
+
+[[item]]
+id = "ecu-function-map-q-1006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does `NeoUrHeatr_Seq` do between the power management and the heater drivers?"
+back = "It turns the wanted power into a duty cycle for each heater. The drivers return the measured current and voltage."

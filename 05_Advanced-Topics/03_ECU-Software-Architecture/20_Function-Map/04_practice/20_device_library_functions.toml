@@ -1,0 +1,54 @@
+note = "ecu-function-map-n-20-device-library-functions"
+
+[[item]]
+id = "ecu-function-map-q-2001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which component forms the value of a standard sensor for all readers, with substitute value and quality?"
+options = ["`NeoDELib_StdSensDd`", "`NeoDELib_StdSensVdLib`", "`NeoDELib_StdSensVdMonLib`", "`NeoDELib_GlbSrvDdReadFil`"]
+answer = 1
+explanation = "NeoDELib_StdSensVdLib is the virtual device stage. NeoDELib_StdSensDd stands before it: it checks and converts the raw value."
+
+[[item]]
+id = "ecu-function-map-q-2002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A function shall use a sensor that the calibration selects by a number. Which component offers this service?"
+options = ["`NeoDELib_GlbDefAc`", "`NeoDELib_GlbSrvFloat`", "`NeoDELib_GlbArAdpr`", "`NeoDELib_GlbSrvSnsrSeln`"]
+answer = 3
+explanation = "NeoDELib_GlbSrvSnsrSeln collects sensor values and gives the one with the wanted number to the caller."
+
+[[item]]
+id = "ecu-function-map-q-2003"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A flap with position control moves too slowly. In which order do you walk through the library functions, and why do you not change the library first?"
+model_answer = "First check the set point: NeoDELib_ElecActrCoorrLib chooses it, and the set point filter and the gradient limitation can make it slow. Then check the controller: the input stage prepares the values, NeoDELib_ElecActrVdPosnGovrLib calls NeoDELib_ElecActrGovrLib, and an output ramp can slow it down. The deviation monitoring shows how long the position stays away. The library is shared by all devices of the class, so a change there affects all of them. The calibration of the one flap is the safer place."
+rubric = ["Starts with the set point", "Names filter or gradient limitation as a possible cause", "Goes on to the position controller", "Says that all devices of the class share the library"]
+
+[[item]]
+id = "ecu-function-map-q-2004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which three classes of devices does `NeoDELib` support?"
+back = "Standard sensors, standard actuators, and electric actuators with a position controller."
+
+[[item]]
+id = "ecu-function-map-q-2005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between `NeoDELib` and `NeoDASrvLib`?"
+back = "NeoDELib supports complete generated devices, stage by stage. NeoDASrvLib offers single steps, which hand-written devices can call too."
+
+[[item]]
+id = "ecu-function-map-q-2006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why do some stages of `NeoDELib`, such as `NeoDELib_ElecActrCoorr`, have no finished C file in their folder?"
+back = "They hold a template. Their C code is generated from it for each device. The generated code calls the shared function in the library folder of the stage."

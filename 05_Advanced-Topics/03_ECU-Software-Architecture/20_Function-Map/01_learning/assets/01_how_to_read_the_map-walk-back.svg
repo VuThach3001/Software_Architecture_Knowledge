@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title description">
+  <title id="title">Walk back from a wrong result to its source</title>
+  <desc id="description">An invented fault. Five components in a row: raw coolant value, checked coolant value, engine temperature, glow phase and glow power. The raw value and the checked value are right. The engine temperature, the glow phase and the glow power are wrong. The search starts at the glow power on the right and goes to the left. The engine temperature is the first wrong value, so its component is the place to look. If motion is allowed, a marker moves from the right to the left and stops at the engine temperature.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43; font-size: 16px }
+    .head { font-size: 26px; font-weight: 750 }
+    .soft { fill: #375165; font-size: 15px }
+    .name { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 15px }
+    .label { font-weight: 700 }
+    .box { stroke: #436079; stroke-width: 1.5 }
+    .arrow { stroke: #436079; stroke-width: 2.5; fill: none }
+    .ring { fill: none; stroke: #c23b32; stroke-width: 5 }
+    @keyframes back { 0%, 12% { transform: translateX(380px) } 30%, 42% { transform: translateX(190px) } 60%, 100% { transform: translateX(0) } }
+    @media screen and (prefers-reduced-motion: no-preference) { .ring { animation: back 9s ease-in-out infinite } }
+  </style>
+  <rect width="1000" height="360" rx="20" fill="#f3f7fa"/>
+  <text class="head" x="34" y="48">Walk back to the first wrong value</text>
+  <text class="soft" x="966" y="48" text-anchor="end">invented fault</text>
+  <rect class="box" x="34" y="100" width="172" height="80" rx="10" fill="#cfe8ff"/>
+  <text class="name" x="120" y="134" text-anchor="middle">NeoCEngDsT_DD</text><text class="soft" x="120" y="161" text-anchor="middle">raw value</text>
+  <rect x="70" y="200" width="100" height="34" rx="8" fill="#d9f2d9"/><text class="label" x="120" y="223" text-anchor="middle">right</text>
+  <path class="arrow" d="M206 140h15m-7 -6l7 6l-7 6"/>
+  <rect class="box" x="224" y="100" width="172" height="80" rx="10" fill="#cfe8ff"/>
+  <text class="name" x="310" y="134" text-anchor="middle">NeoCEngDsT_VD</text><text class="soft" x="310" y="161" text-anchor="middle">checked value</text>
+  <rect x="260" y="200" width="100" height="34" rx="8" fill="#d9f2d9"/><text class="label" x="310" y="223" text-anchor="middle">right</text>
+  <path class="arrow" d="M396 140h15m-7 -6l7 6l-7 6"/>
+  <rect class="box" x="414" y="100" width="172" height="80" rx="10" fill="#cfe8ff"/>
+  <text class="name" x="500" y="134" text-anchor="middle">NeoEngDa_TEng</text><text class="soft" x="500" y="161" text-anchor="middle">engine temperature</text>
+  <rect x="450" y="200" width="100" height="34" rx="8" fill="#ffd6d6"/><text class="label" x="500" y="223" text-anchor="middle">wrong</text>
+  <path class="arrow" d="M586 140h15m-7 -6l7 6l-7 6"/>
+  <rect class="box" x="604" y="100" width="172" height="80" rx="10" fill="#cfe8ff"/>
+  <text class="name" x="690" y="134" text-anchor="middle">NeoGlwCtl_StM</text><text class="soft" x="690" y="161" text-anchor="middle">glow phase</text>
+  <rect x="640" y="200" width="100" height="34" rx="8" fill="#ffd6d6"/><text class="label" x="690" y="223" text-anchor="middle">wrong</text>
+  <path class="arrow" d="M776 140h15m-7 -6l7 6l-7 6"/>
+  <rect class="box" x="794" y="100" width="172" height="80" rx="10" fill="#cfe8ff"/>
+  <text class="name" x="880" y="134" text-anchor="middle">NeoGlwCtl_PwrCtl</text><text class="soft" x="880" y="161" text-anchor="middle">glow power</text>
+  <rect x="830" y="200" width="100" height="34" rx="8" fill="#ffd6d6"/><text class="label" x="880" y="223" text-anchor="middle">wrong</text>
+  <rect class="ring" x="408" y="94" width="184" height="146" rx="14"/>
+  <path class="arrow" d="M880 280H510m9 -7l-9 7l9 7"/><text class="soft" x="695" y="270" text-anchor="middle">direction of the search</text>
+  <text class="label" x="500" y="316" text-anchor="middle">Inputs right, output wrong: look into this component</text>
+</svg>
