@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title description">
+  <title id="title">One second of exhaust on its way to the tailpipe</title>
+  <desc id="description">Invented values for one second. The engine delivers 1.00 millimole of NOx, 0.9 as NO and 0.1 as nitrogen dioxide, and 1.0 milligram of soot. The oxidation catalyst raises nitrogen dioxide from 0.1 to 0.5 millimole, and the sum of NOx stays. The filter lowers soot from 1.0 to 0.01 milligram. The dosing valve adds 0.95 millimole of ammonia from 88 milligrams of urea solution. The SCR catalyst lowers NOx from 1.00 to 0.05 millimole. The five highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 17px; font-weight: 700 }
+    .key { font-size: 22px; font-weight: 750 }
+    .body { font-size: 15px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 17% { opacity: 1 }
+      20%, 97% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active { animation: follow 10s linear infinite }
+      .second { animation-delay: -8s }
+      .third { animation-delay: -6s }
+      .fourth { animation-delay: -4s }
+      .fifth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="420" rx="20" fill="#f3f7fa"/>
+  <text x="33" y="48" font-size="27" font-weight="750">One second of exhaust on its way to the tailpipe</text>
+  <text class="small" x="967" y="46" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+
+  <g transform="translate(33 84)">
+    <rect class="step" width="172" height="240" rx="16"/><rect class="active" width="172" height="240" rx="16"/>
+    <text class="phase" x="15" y="34">1. Engine out</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#e0e0e0"/>
+    <g class="icon"><path d="M56 118V84H72V72H104V84H118V118Z"/><path d="M80 72V62H96V72"/><path d="M118 96H132" stroke="#00796b"/><circle cx="88" cy="99" r="9"/></g>
+    <text class="key" x="15" y="170">1.00 mmol</text>
+    <text class="body" x="15" y="200">of NOx: 0.9 NO,</text>
+    <text class="body" x="15" y="222">0.1 NO₂. Soot: 1.0 mg</text>
+  </g>
+  <g transform="translate(224 84)">
+    <rect class="step" width="172" height="240" rx="16"/><rect class="active second" width="172" height="240" rx="16"/>
+    <text class="phase" x="15" y="34">2. Oxidation cat.</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#d9f2d9"/>
+    <g class="icon"><rect x="56" y="70" width="60" height="46" rx="8" fill="#fff"/><path d="M56 82H116M56 93H116M56 104H116"/><path d="M36 93H50M122 93H138M132 87L138 93L132 99" stroke="#00796b"/></g>
+    <text class="key" x="15" y="170">0.1 → 0.5</text>
+    <text class="body" x="15" y="200">mmol of NO₂. The</text>
+    <text class="body" x="15" y="222">sum of NOx stays</text>
+  </g>
+  <g transform="translate(415 84)">
+    <rect class="step" width="172" height="240" rx="16"/><rect class="active third" width="172" height="240" rx="16"/>
+    <text class="phase" x="15" y="34">3. Soot filter</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#d9f2d9"/>
+    <g class="icon"><rect x="54" y="70" width="64" height="46" rx="6" fill="#fff"/><path d="M54 82H104M68 93H118M54 104H104"/><g fill="#223f56" stroke="none"><circle cx="44" cy="80" r="3.5"/><circle cx="38" cy="93" r="3.5"/><circle cx="46" cy="106" r="3.5"/></g><path d="M124 93H138" stroke="#00796b"/></g>
+    <text class="key" x="15" y="170">1.0 → 0.01</text>
+    <text class="body" x="15" y="200">mg of soot. The</text>
+    <text class="body" x="15" y="222">walls hold 99 %</text>
+  </g>
+  <g transform="translate(606 84)">
+    <rect class="step" width="172" height="240" rx="16"/><rect class="active fourth" width="172" height="240" rx="16"/>
+    <text class="phase" x="15" y="34">4. Dosing</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#fff3b0"/>
+    <g class="icon"><path d="M44 112H128"/><path d="M78 60H94V78L86 86L78 78Z" fill="#fff"/><path d="M86 90V102M78 90L70 102M94 90L102 102" stroke="#00796b"/></g>
+    <text class="key" x="15" y="170">0 → 0.95</text>
+    <text class="body" x="15" y="200">mmol of ammonia,</text>
+    <text class="body" x="15" y="222">from 88 mg solution</text>
+  </g>
+  <g transform="translate(797 84)">
+    <rect class="step" width="172" height="240" rx="16"/><rect class="active fifth" width="172" height="240" rx="16"/>
+    <text class="phase" x="15" y="34">5. SCR catalyst</text>
+    <rect x="15" y="52" width="142" height="80" rx="12" fill="#d9f2d9"/>
+    <g class="icon"><rect x="56" y="70" width="60" height="46" rx="8" fill="#fff"/><path d="M72 70V116M86 70V116M100 70V116"/><path d="M36 93H50M122 93H138M132 87L138 93L132 99" stroke="#00796b"/></g>
+    <text class="key" x="15" y="170">1.00 → 0.05</text>
+    <text class="body" x="15" y="200">mmol of NOx. The</text>
+    <text class="body" x="15" y="222">rest is nitrogen</text>
+  </g>
+
+  <path d="M119 350H893" stroke="#a9becd" stroke-width="3"/>
+  <path d="M885 343L897 350L885 357" fill="none" stroke="#a9becd" stroke-width="3"/>
+  <text x="500" y="390" class="body" text-anchor="middle" style="font-size:16px">Cards 2 and 3 do not remove NOx. Only the ammonia of card 4 lets card 5 turn it into nitrogen.</text>
+</svg>
