@@ -15,7 +15,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoSysB/neo_SyC_States" }
     - { package: NeoConf, path: "NeoConf/NeoSysB/neo_T15" }
     - { package: configuration_output, path: "_neoout/neo_SyC_States_Report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

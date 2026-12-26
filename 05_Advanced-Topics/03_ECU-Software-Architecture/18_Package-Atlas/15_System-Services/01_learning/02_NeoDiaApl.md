@@ -13,7 +13,7 @@ sources:
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoBasSvrAppl_RdSg" }
     - { package: NeoConf, path: "NeoConf/NeoComDia/neobassvrappl_signals_confdata.xml" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

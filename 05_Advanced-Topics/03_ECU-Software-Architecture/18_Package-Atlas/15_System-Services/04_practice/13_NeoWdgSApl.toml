@@ -3,7 +3,7 @@ note = "atlas-system-services-n-13-neowdgsapl"
 [[item]]
 id = "atlas-system-services-q-0074"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part of `NeoWdgSApl` never becomes code in the ECU?"
 options = ["`neo_WdgSConfAdapt`", "`neo_WdgAlv`", "`neo_WdgDeadline`", "The files in `_neoout`"]
@@ -13,7 +13,7 @@ explanation = "`neo_WdgSConfAdapt` consists of forwarders, a check and a report.
 [[item]]
 id = "atlas-system-services-q-0075"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which folder of `NeoConf` do you find the common configuration of the watchdog stack?"
 options = ["`NeoConf/NeoWdgSApl/neo_WdgSConfAdapt`", "`NeoConf/NeoESM/EcuM`", "`NeoConf/NeoWdgSApl/neo_WdgAlv`", "`NeoConf/NeoWdgS/neo_WdgSConfAdapt`"]
@@ -23,7 +23,7 @@ explanation = "The module belongs to `NeoWdgSApl`, but its input is stored under
 [[item]]
 id = "atlas-system-services-q-0076"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the advantage of one common configuration for WdgM, WdgIf and the driver? What is a forwarder?"
 model_answer = "The values of these modules depend on each other. With one input they always agree, and a check can test the whole at once. A forwarder is a program of the configuration step: it reads the common input and creates the values for one other module. It does nothing at run time."
@@ -37,7 +37,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0077"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Alive supervision and deadline supervision"
 back = "Alive: does it run often enough? Deadline: how much time passes between two points?"
@@ -45,7 +45,7 @@ back = "Alive: does it run often enough? Deadline: how much time passes between 
 [[item]]
 id = "atlas-system-services-q-0078"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`neo_WdgAlv` and `neo_WdgDeadline`"
 back = "They are generators for functions that report checkpoints for tasks. `WdgM` evaluates the reports."
@@ -53,7 +53,7 @@ back = "They are generators for functions that report checkpoints for tasks. `Wd
 [[item]]
 id = "atlas-system-services-q-0079"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Five modules that receive values from `neo_WdgSConfAdapt`"
 back = "`WdgM`, `WdgIf`, the watchdog driver, `neo_WdgAlv` and `neo_WdgDeadline`."

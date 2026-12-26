@@ -3,7 +3,7 @@ note = "atlas-system-services-n-02-neodiaapl"
 [[item]]
 id = "atlas-system-services-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A tester shall read a new value of the product with a UDS data identifier. Where do you add the read function?"
 options = ["In `NeoComDia/DcmDspUDS_RDBI`", "In `NeoDiaBas/NeoI15031_Std`", "In `NeoDiaApl/NeoEcuDiagAppl_DID`", "In `NeoDSMApl/NeoDemDcmIf`"]
@@ -13,7 +13,7 @@ explanation = "`NeoComDia` holds the protocol of the service. The function that 
 [[item]]
 id = "atlas-system-services-q-0015"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You wrote the read function, but Dcm does not know the identifier. What is probably missing?"
 options = ["The ECUC fragment next to the C file", "The entry in the init list of EcuM", "A new OBD handler in `NeoDiaBas`", "A rule in the configuration of BswM"]
@@ -23,7 +23,7 @@ explanation = "The Dcm generator learns about identifiers from the `*_ecucvalues
 [[item]]
 id = "atlas-system-services-q-0016"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Separate `NeoDiaApl`, `NeoDiaBas` and `NeoDiaSrv` with one sentence each."
 model_answer = "`NeoDiaApl` is the product side of UDS: the functions behind data identifiers and routines. `NeoDiaBas` is the generic base: OBD service handlers and the lists of signals, actuator values, adjustment values and engine tests. `NeoDiaSrv` is the project-specific part of `NeoDiaBas`: hooks and extensions that `NeoDiaBas` calls."
@@ -36,7 +36,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoEcuDiagAppl_*` and `NeoBasSvrAppl_*`"
 back = "The first group was written for Dcm. The second comes from an older service layer; Dcm functions and end-of-line tests still call it."
@@ -44,7 +44,7 @@ back = "The first group was written for Dcm. The second comes from an older serv
 [[item]]
 id = "atlas-system-services-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoConf` has no folder `NeoDiaApl`. Where are the project values?"
 back = "In `NeoConf/NeoComDia`, and in the ECUC fragments next to the code."
@@ -52,7 +52,7 @@ back = "In `NeoConf/NeoComDia`, and in the ECUC fragments next to the code."
 [[item]]
 id = "atlas-system-services-q-0019"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which task do most functions of `NeoDiaApl` run?"
 back = "In the cyclic task of Dcm, because Dcm calls them. The data can belong to another core, so they must be read consistently."

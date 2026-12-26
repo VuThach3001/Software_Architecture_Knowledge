@@ -18,7 +18,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas/__NeoDSMBas" }
     - { package: NeoConf, path: "NeoConf/NeoDSMBas/Det" }
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

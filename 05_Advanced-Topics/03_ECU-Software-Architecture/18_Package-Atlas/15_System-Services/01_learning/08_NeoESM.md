@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoESM/EcuM/EcuM_Common_EcucValues.arxml" }
     - { package: NeoConf, path: "NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

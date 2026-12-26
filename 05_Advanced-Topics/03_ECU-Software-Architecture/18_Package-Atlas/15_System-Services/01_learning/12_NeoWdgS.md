@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoWdgS/WdgM" }
     - { package: configuration_output, path: "_neoout/WdgM_Cfg.c" }
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

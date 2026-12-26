@@ -14,7 +14,7 @@ sources:
     - { package: NeoDSMApl, path: "NeoDSMApl/NeoDTRObs" }
     - { package: NeoConf, path: "NeoConf/NeoDSMApl" }
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

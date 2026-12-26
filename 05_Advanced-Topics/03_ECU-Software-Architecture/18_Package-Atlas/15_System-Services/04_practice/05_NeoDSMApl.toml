@@ -3,7 +3,7 @@ note = "atlas-system-services-n-05-neodsmapl"
 [[item]]
 id = "atlas-system-services-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Dcm selects trouble codes and filters them by status. Which folder holds the functions that it calls?"
 options = ["`NeoDSMBas/NeoDSM2AUTOSAR`", "`NeoDSMApl/NeoDemDcmIf`", "`NeoDiaApl/NeoEcuDiagAppl_DID`", "`NeoDSMBas/NeoDFC`"]
@@ -13,7 +13,7 @@ explanation = "The Dem interface is divided into two parts. Reporting is in `Neo
 [[item]]
 id = "atlas-system-services-q-0033"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A setting of one fault check has another value than its component describes. What do you read first?"
 options = ["`neodsm_report.txt` in `_neoout`", "`neodsmapl.h` in `__NeoDSMApl`", "`Det_Cfg.h` in `_neoout`", "`Dcm_Lcfg_Dsd.c` in `_neoout`"]
@@ -23,7 +23,7 @@ explanation = "Three levels are merged: component, package and project. The repo
 [[item]]
 id = "atlas-system-services-q-0034"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which data does the fault manager itself not know, so that it must ask `NeoDSMApl`? Name two kinds and the folders."
 model_answer = "The manager does not know which environment data shall be saved with a fault: `NeoDSMEnv` collects them. It also does not know the vehicle and the choices of the project: `NeoDSM_NeoConf` holds central settings, fault classes and callbacks that give base data of the vehicle."
@@ -36,7 +36,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoDiagSt`"
 back = "Tells other control units by a bus message that a fault state has changed."
@@ -44,7 +44,7 @@ back = "Tells other control units by a bus message that a fault state has change
 [[item]]
 id = "atlas-system-services-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three levels of fault check settings"
 back = "Component: its own `*_confdata.xml`. Package: `NeoDSMApl`. Project: `NeoConf/NeoDSMApl`."
@@ -52,7 +52,7 @@ back = "Component: its own `*_confdata.xml`. Package: `NeoDSMApl`. Project: `Neo
 [[item]]
 id = "atlas-system-services-q-0037"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Job of the observer folders in `NeoDSMApl`"
 back = "They read the fault manager and show additional status data or views of the memory, for example for a measurement tool."

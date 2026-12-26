@@ -75,19 +75,19 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoBSMM — the mode manager with its rules](01_learning/01_NeoBSMM.md) · [practice](04_practice/01_NeoBSMM.toml) | `01_learning/01_NeoBSMM.md` | draft |
-| 02 | [NeoDiaApl — what a tester reads and starts in this product](01_learning/02_NeoDiaApl.md) · [practice](04_practice/02_NeoDiaApl.toml) | `01_learning/02_NeoDiaApl.md` | draft |
-| 03 | [NeoDiaBas — OBD service handlers and the lists behind diagnosis](01_learning/03_NeoDiaBas.md) · [practice](04_practice/03_NeoDiaBas.toml) | `01_learning/03_NeoDiaBas.md` | draft |
-| 04 | [NeoDiaSrv — the project part of the diagnostic base](01_learning/04_NeoDiaSrv.md) · [practice](04_practice/04_NeoDiaSrv.toml) | `01_learning/04_NeoDiaSrv.md` | draft |
-| 05 | [NeoDSMApl — the project side of fault management](01_learning/05_NeoDSMApl.md) · [practice](04_practice/05_NeoDSMApl.toml) | `01_learning/05_NeoDSMApl.md` | draft |
-| 06 | [NeoDSMBas — the native fault manager and its AUTOSAR adapter](01_learning/06_NeoDSMBas.md) · [practice](04_practice/06_NeoDSMBas.toml) | `01_learning/06_NeoDSMBas.md` | draft |
+| 01 | [NeoBSMM — the mode manager with its rules](01_learning/01_NeoBSMM.md) · [practice](04_practice/01_NeoBSMM.toml) | `01_learning/01_NeoBSMM.md` | reviewed |
+| 02 | [NeoDiaApl — what a tester reads and starts in this product](01_learning/02_NeoDiaApl.md) · [practice](04_practice/02_NeoDiaApl.toml) | `01_learning/02_NeoDiaApl.md` | reviewed |
+| 03 | [NeoDiaBas — OBD service handlers and the lists behind diagnosis](01_learning/03_NeoDiaBas.md) · [practice](04_practice/03_NeoDiaBas.toml) | `01_learning/03_NeoDiaBas.md` | reviewed |
+| 04 | [NeoDiaSrv — the project part of the diagnostic base](01_learning/04_NeoDiaSrv.md) · [practice](04_practice/04_NeoDiaSrv.toml) | `01_learning/04_NeoDiaSrv.md` | reviewed |
+| 05 | [NeoDSMApl — the project side of fault management](01_learning/05_NeoDSMApl.md) · [practice](04_practice/05_NeoDSMApl.toml) | `01_learning/05_NeoDSMApl.md` | reviewed |
+| 06 | [NeoDSMBas — the native fault manager and its AUTOSAR adapter](01_learning/06_NeoDSMBas.md) · [practice](04_practice/06_NeoDSMBas.toml) | `01_learning/06_NeoDSMBas.md` | reviewed |
 | 07 | [NeoOs — the operating system package](01_learning/07_NeoOs.md) · [practice](04_practice/07_NeoOs.toml) | `01_learning/07_NeoOs.md` | reviewed |
-| 08 | [NeoESM — the ECU state manager](01_learning/08_NeoESM.md) · [practice](04_practice/08_NeoESM.toml) | `01_learning/08_NeoESM.md` | draft |
-| 09 | [NeoSigQly — one set of words for signal quality](01_learning/09_NeoSigQly.md) · [practice](04_practice/09_NeoSigQly.toml) | `01_learning/09_NeoSigQly.md` | draft |
-| 10 | [NeoSysA — adapters from system control to older names](01_learning/10_NeoSysA.md) · [practice](04_practice/10_NeoSysA.toml) | `01_learning/10_NeoSysA.md` | draft |
-| 11 | [NeoSysB — system control, from terminal 15 to power-off](01_learning/11_NeoSysB.md) · [practice](04_practice/11_NeoSysB.toml) | `01_learning/11_NeoSysB.md` | draft |
-| 12 | [NeoWdgS — watchdog manager and watchdog interface](01_learning/12_NeoWdgS.md) · [practice](04_practice/12_NeoWdgS.toml) | `01_learning/12_NeoWdgS.md` | draft |
-| 13 | [NeoWdgSApl — common configuration and generated reports for the watchdog stack](01_learning/13_NeoWdgSApl.md) · [practice](04_practice/13_NeoWdgSApl.toml) | `01_learning/13_NeoWdgSApl.md` | draft |
+| 08 | [NeoESM — the ECU state manager](01_learning/08_NeoESM.md) · [practice](04_practice/08_NeoESM.toml) | `01_learning/08_NeoESM.md` | reviewed |
+| 09 | [NeoSigQly — one set of words for signal quality](01_learning/09_NeoSigQly.md) · [practice](04_practice/09_NeoSigQly.toml) | `01_learning/09_NeoSigQly.md` | reviewed |
+| 10 | [NeoSysA — adapters from system control to older names](01_learning/10_NeoSysA.md) · [practice](04_practice/10_NeoSysA.toml) | `01_learning/10_NeoSysA.md` | reviewed |
+| 11 | [NeoSysB — system control, from terminal 15 to power-off](01_learning/11_NeoSysB.md) · [practice](04_practice/11_NeoSysB.toml) | `01_learning/11_NeoSysB.md` | reviewed |
+| 12 | [NeoWdgS — watchdog manager and watchdog interface](01_learning/12_NeoWdgS.md) · [practice](04_practice/12_NeoWdgS.toml) | `01_learning/12_NeoWdgS.md` | reviewed |
+| 13 | [NeoWdgSApl — common configuration and generated reports for the watchdog stack](01_learning/13_NeoWdgSApl.md) · [practice](04_practice/13_NeoWdgSApl.toml) | `01_learning/13_NeoWdgSApl.md` | reviewed |
 
 ### Which package do I open?
 The names are close to each other. This table separates them.

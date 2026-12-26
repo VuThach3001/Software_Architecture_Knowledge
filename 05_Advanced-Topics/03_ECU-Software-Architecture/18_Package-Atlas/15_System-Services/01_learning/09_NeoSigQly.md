@@ -12,7 +12,7 @@ sources:
     - { package: NeoSigQly, path: "NeoSigQly/NeoSigQly_Srv", symbols: [NeoSigQly_Set, NeoSigQly_GetPermission, NeoSigQly_Copy] }
     - { package: NeoSigQly, path: "NeoSigQly/__NeoSigQly" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data/neosigqly_srv_dat.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

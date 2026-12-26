@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoBSMM/BswM/BswM_Appl.c" }
     - { package: configuration_output, path: "_neoout/BswM_Cfg_RL.c" }
     - { package: configuration_output, path: "_neoout/BswM_Report.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

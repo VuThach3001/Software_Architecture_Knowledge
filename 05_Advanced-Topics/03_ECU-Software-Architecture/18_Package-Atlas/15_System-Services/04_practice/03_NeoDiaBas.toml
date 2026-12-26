@@ -3,7 +3,7 @@ note = "atlas-system-services-n-03-neodiabas"
 [[item]]
 id = "atlas-system-services-q-0020"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A component has a new value that testers shall read as a signal. What does its developer do?"
 options = ["Writes a new service handler in `NeoDiaBas`", "Adds an entry to the `*_confdata.xml` of the component", "Edits `neosignals_auto_conf.c` in `_neoout`", "Adds a hook function in `NeoDiaSrv`"]
@@ -13,7 +13,7 @@ explanation = "The list of signals is generated from entries of the components. 
 [[item]]
 id = "atlas-system-services-q-0021"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A workshop changes a correction value, and the ECU keeps it after power-off. Which part of `NeoDiaBas` is that?"
 options = ["`NeoSignals_Std`, the signals", "`NeoATS_Std`, the actuator values", "`NeoETC_Std`, the engine tests", "`NeoAVS_Std`, the adjustment values"]
@@ -23,7 +23,7 @@ explanation = "Adjustment values are stored corrections. Actuator values are rep
 [[item]]
 id = "atlas-system-services-q-0022"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A new project needs different content in the response of one OBD service. Why should you not simply change the handler in `NeoDiaBas`? What do you do instead?"
 model_answer = "`NeoDiaBas` is the generic part and is meant to be the same in every project. A change there would be lost or would cause conflicts with the next version. The project part belongs to `NeoDiaSrv`: open the mirror folder with `Extd` in its name and change the hook or extension there. Values without code are in `NeoConf/NeoDiaBas`."
@@ -36,7 +36,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Signals, ATS, AVS, ETC"
 back = "Signals: readable values. ATS: actuator values, replaced for a short time. AVS: stored adjustment values. ETC: engine tests with start, stop and result."
@@ -44,7 +44,7 @@ back = "Signals: readable values. ATS: actuator values, replaced for a short tim
 [[item]]
 id = "atlas-system-services-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is there a folder `NeoI15031_srv37` and none for service `07`?"
 back = "The services `03`, `07` and `0A` all read trouble codes, so they share one handler folder."
@@ -52,7 +52,7 @@ back = "The services `03`, `07` and `0A` all read trouble codes, so they share o
 [[item]]
 id = "atlas-system-services-q-0025"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who calls an OBD handler of `NeoDiaBas`?"
 back = "Dcm, through the generated adapter `neo_DiagAdapt` in `NeoComPtc`."

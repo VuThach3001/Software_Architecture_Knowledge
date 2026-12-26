@@ -3,7 +3,7 @@ note = "atlas-system-services-n-04-neodiasrv"
 [[item]]
 id = "atlas-system-services-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `Extd` in a folder name of `NeoDiaSrv` tell you?"
 options = ["The folder extends the folder with the same name in `NeoDiaBas`", "The folder is an external library from a supplier", "The folder is only used in the extended session", "The folder holds services with extended addressing"]
@@ -13,7 +13,7 @@ explanation = "`NeoATSExtd_Std` belongs to `NeoATS_Std`, `NeoI15031Extd_srv1` to
 [[item]]
 id = "atlas-system-services-q-0027"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the values that configure `NeoDiaSrv`. `NeoConf` has no folder with this name. Where do you look?"
 options = ["In `NeoConf/NeoDSMApl`", "In `NeoConf/NeoComEOL`", "In `NeoConf/NeoDiaBas`", "In `NeoConf/NeoBSMM`"]
@@ -23,7 +23,7 @@ explanation = "The base and its project part are configured together. The genera
 [[item]]
 id = "atlas-system-services-q-0028"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain the idea of a hook and why it helps when several projects use the same code."
 model_answer = "A hook is a function with a fixed name that the generic code calls and the project writes. The generic code stays unchanged, so all projects can take a new version of it. The differences are in one known place. The price is that both parts must fit together, so the package has a check of the versions."
@@ -36,7 +36,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is the name `NeoDiaSrv` misleading?"
 back = "It sounds like diagnostic services for applications. It is the project part of `NeoDiaBas`: hooks and extensions."
@@ -44,7 +44,7 @@ back = "It sounds like diagnostic services for applications. It is the project p
 [[item]]
 id = "atlas-system-services-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You miss the code of an OBD service in `NeoDiaBas`. What next?"
 back = "Open the mirror folder in `NeoDiaSrv`. The handler of service `02`, for example, is there."
@@ -52,7 +52,7 @@ back = "Open the mirror folder in `NeoDiaSrv`. The handler of service `02`, for 
 [[item]]
 id = "atlas-system-services-q-0031"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In which context does a hook of `NeoDiaSrv` run?"
 back = "In the context of the service that calls it, so for a tester request in the context of Dcm. Separate from the hooks, the package has a few cyclic processes of its own."

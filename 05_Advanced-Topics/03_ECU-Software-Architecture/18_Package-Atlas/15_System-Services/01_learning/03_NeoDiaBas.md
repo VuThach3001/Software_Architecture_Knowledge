@@ -15,7 +15,7 @@ sources:
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoETC_Std" }
     - { package: NeoConf, path: "NeoConf/NeoDiaBas" }
     - { package: configuration_output, path: "_neoout/neosignals_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

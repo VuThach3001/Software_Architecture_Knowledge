@@ -12,7 +12,7 @@ sources:
     - { package: NeoWdgSApl, path: "NeoWdgSApl/neo_WdgAlv" }
     - { package: NeoConf, path: "NeoConf/NeoWdgS/neo_WdgSConfAdapt/neo_WdgSConfAdapt_EcucValues.arxml" }
     - { package: configuration_output, path: "_neoout/neo_WdgSConfAdapt_Report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

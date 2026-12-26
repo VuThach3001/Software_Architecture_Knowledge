@@ -3,7 +3,7 @@ note = "atlas-system-services-n-08-neoesm"
 [[item]]
 id = "atlas-system-services-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to know whether driver A is initialised before module B. Which file answers this fastest?"
 options = ["`EcuM_Startup.c` in `NeoESM/EcuM`", "`EcuM_Cfg_Startup.c` in `_neoout`", "`EcuM_Callout_Stubs.c` in `NeoConf`", "`EcuM_Cfg_SynchPoint.c` in `_neoout`"]
@@ -13,7 +13,7 @@ explanation = "The init lists are generated into `EcuM_Cfg_Startup.c`, in the or
 [[item]]
 id = "atlas-system-services-q-0045"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An init function in the list before the OS tries to use a lock of the OS. What is wrong?"
 options = ["Nothing: the lock is prepared by the start code", "The lock works, but only on the first core", "The OS does not run yet, so its services are not available", "The list runs in a task, so the lock blocks itself"]
@@ -23,7 +23,7 @@ explanation = "EcuM runs this list before it calls `StartOS`. No task and no loc
 [[item]]
 id = "atlas-system-services-q-0046"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "EcuM and `NeoSysB` share the end of the driving cycle. Who does what?"
 model_answer = "`NeoSysB` decides. Its state machine `neo_SyC_States` watches terminal 15 and the users that keep the ECU awake, and it starts the shutdown. EcuM carries out the last phase with its generated shutdown calls and the callouts of the project. In this phase it also calls parts of `NeoSysB`, for example the relay control in `neo_MRly`."
@@ -36,7 +36,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`EcuM_Init` and `EcuM_StartupTwo`"
 back = "`EcuM_Init` runs before the OS and starts it. `EcuM_StartupTwo` continues after the OS has started."
@@ -44,7 +44,7 @@ back = "`EcuM_Init` runs before the OS and starts it. `EcuM_StartupTwo` continue
 [[item]]
 id = "atlas-system-services-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the project add its own code to the start?"
 back = "In `EcuM_Callout_Stubs.c` in `NeoConf/NeoESM/EcuM`, made from the sample in `NeoESM/EcuM`."
@@ -52,7 +52,7 @@ back = "In `EcuM_Callout_Stubs.c` in `NeoConf/NeoESM/EcuM`, made from the sample
 [[item]]
 id = "atlas-system-services-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoESM` and `NeoBSMM`"
 back = "`NeoESM` holds EcuM: start, wakeup, shutdown. `NeoBSMM` holds BswM: rules that switch modes, here for communication."

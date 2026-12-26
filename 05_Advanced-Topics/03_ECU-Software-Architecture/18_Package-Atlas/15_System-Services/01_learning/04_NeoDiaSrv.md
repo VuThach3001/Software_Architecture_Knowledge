@@ -14,7 +14,7 @@ sources:
     - { package: NeoDiaSrv, path: "NeoDiaSrv/__NeoDiaSrv" }
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoAVS_Std" }
     - { package: NeoConf, path: "NeoConf/NeoDiaBas" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

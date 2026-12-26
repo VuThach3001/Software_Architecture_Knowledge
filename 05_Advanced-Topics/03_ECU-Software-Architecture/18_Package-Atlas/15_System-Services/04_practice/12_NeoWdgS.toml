@@ -3,7 +3,7 @@ note = "atlas-system-services-n-12-neowdgs"
 [[item]]
 id = "atlas-system-services-q-0068"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the C code of the watchdog interface in `NeoWdgS/WdgIf` and find only a header and templates. Why?"
 options = ["The interface is part of `WdgM.c`", "The interface is delivered as a library", "The C code is generated into `_neoout`", "The C code is stored in `NeoConf`"]
@@ -13,7 +13,7 @@ explanation = "`WdgIf` depends on the configured drivers, so its code comes from
 [[item]]
 id = "atlas-system-services-q-0069"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package holds the driver that triggers the hardware watchdog?"
 options = ["`NeoWdgS`", "`Mcal`", "`NeoWdgSApl`", "`NeoESM`"]
@@ -23,7 +23,7 @@ explanation = "The drivers are part of the microcontroller abstraction. `NeoWdgS
 [[item]]
 id = "atlas-system-services-q-0070"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is a hardware watchdog alone not enough to supervise a program with many tasks?"
 model_answer = "A hardware watchdog only sees that it is triggered in time. If one task still triggers it, another task can hang and nobody notices. The Watchdog Manager lets the supervised functions report checkpoints and compares them with the configuration. The driver keeps triggering only while the manager renews the trigger condition."
@@ -37,7 +37,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0071"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoWdgS` and `NeoWdgSApl`"
 back = "`NeoWdgS`: the standard modules WdgM and WdgIf. `NeoWdgSApl`: common configuration for the stack and generated functions that report checkpoints."
@@ -45,7 +45,7 @@ back = "`NeoWdgS`: the standard modules WdgM and WdgIf. `NeoWdgSApl`: common con
 [[item]]
 id = "atlas-system-services-q-0072"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Checkpoint"
 back = "A point in the program at which the supervised function calls the Watchdog Manager."
@@ -53,7 +53,7 @@ back = "A point in the program at which the supervised function calls the Watchd
 [[item]]
 id = "atlas-system-services-q-0073"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How can an application component report a checkpoint?"
 back = "Through a port. The generated `WdgM_Cfg_SWCD.arxml` describes the ports for the RTE."

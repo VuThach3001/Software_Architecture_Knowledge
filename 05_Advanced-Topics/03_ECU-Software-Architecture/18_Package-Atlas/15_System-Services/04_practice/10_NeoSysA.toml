@@ -3,7 +3,7 @@ note = "atlas-system-services-n-10-neosysa"
 [[item]]
 id = "atlas-system-services-q-0080"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An older message shows a wrong state of terminal 15. Where is the cause probably?"
 options = ["In `NeoSysA`, in the settings of the adapter", "In `neo_T15` in `NeoSysB` or its configuration", "In the init list of EcuM", "In the rules of BswM"]
@@ -13,7 +13,7 @@ explanation = "The adapter takes the state from `neo_T15` and offers it under th
 [[item]]
 id = "atlas-system-services-q-0081"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part of `NeoSysA` also passes requests back to `NeoSysB`?"
 options = ["The adapter for terminal 15", "The adapter for the main relay", "The adapter for system control", "The collector headers"]
@@ -23,7 +23,7 @@ explanation = "It offers older functions that ask for more or less time after ig
 [[item]]
 id = "atlas-system-services-q-0058"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You write a new component that needs the state of the ECU. Do you use `NeoSysA` or `NeoSysB`? Give reasons."
 model_answer = "Use `NeoSysB` directly. `NeoSysA` exists for functions that already use the older names. A new user would make the adapter necessary for a longer time. The adapter also adds one more step between the decision and the user, and it knows nothing that `NeoSysB` does not know."
@@ -36,7 +36,7 @@ rubric = [
 [[item]]
 id = "atlas-system-services-q-0082"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The report of `neo_SyC_States` shows `NeoSysA` as a user that keeps the ECU awake. What does that mean?"
 back = "A function with an older name asked for more time. All such functions share this one user, so the report does not show which one it was."
@@ -44,7 +44,7 @@ back = "A function with an older name asked for more time. All such functions sh
 [[item]]
 id = "atlas-system-services-q-0060"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part of `NeoSysA` is not an adapter?"
 back = "The recorder for the time after ignition off. It collects information about this time and stores it."
@@ -52,7 +52,7 @@ back = "The recorder for the time after ignition off. It collects information ab
 [[item]]
 id = "atlas-system-services-q-0061"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do the cyclic functions of `NeoSysA` run later than those of `NeoSysB` in the same task?"
 back = "So the older messages follow the new state in the same cycle."

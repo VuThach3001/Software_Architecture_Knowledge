@@ -12,7 +12,7 @@ sources:
     - { package: NeoSysB, path: "NeoSysB/neo_T15" }
     - { package: NeoSysB, path: "NeoSysB/neo_MRly" }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_States" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
