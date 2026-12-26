@@ -1,0 +1,72 @@
+note = "ecu-bsw-mcal-n-01-mcal-package-tour"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Many C files of the MCAL give an empty object. What makes them empty?"
+options = [
+  "The build script leaves these files out of the list",
+  "The linker removes all their functions at the end",
+  "The preprocessor conditions in the files are false",
+  "The generator deletes the content before the build",
+]
+answer = 2
+explanation = "All files are compiled. Conditions on driver, family and options remove the content."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented numbers: the hand-written MCAL parts have 60,000 bytes, the generated parts 140,000 bytes. What is the hand-written share in percent?"
+answer = 30
+answer_unit = "%"
+abs_tolerance = 0.2
+explanation = "60,000 / (60,000 + 140,000) = 60,000 / 200,000 = 30 %."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0003"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Is the sentence \"most of the MCAL is generated\" true for the invented project of the note? Explain with the program images of the timer module."
+model_answer = "It is true for bytes: 100,000 of 150,000 bytes are generated, about 67 %. But 60,000 of these bytes are program images for the timer module. Without them the hand-written share is 50,000 of 90,000 bytes, about 56 %. So most of the logic is hand-written."
+rubric = [
+  "Says that the answer depends on what is counted",
+  "Names the large program images of the timer module",
+  "States that without them the hand-written part is more than half",
+]
+
+[[item]]
+id = "ecu-bsw-mcal-q-0004"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which three places feed the MCAL in the image?"
+back = "The package `Mcal` (sources and generators), `NeoConf` (values and lock functions) and `_neoout` (generated tables and headers)."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the code of one driver lie in the flash areas of several cores?"
+back = "A generated relocation list places single functions, not drivers. Each function goes near the core that calls it most."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What do the five adapters `neo_IoMcuAdc`, `Dio`, `Icu`, `Pwm` and `Spi` do?"
+back = "They connect the MCAL drivers with the I/O services above."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0007"
+status = "draft"
+part = 4
+type = "card"
+prompt = "Name one advantage and one disadvantage of keeping two chip families in one source tree."
+back = "Advantage: shared logic is maintained once. Disadvantage: each reader must know which half is active."

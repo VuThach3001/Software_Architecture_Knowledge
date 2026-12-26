@@ -1,0 +1,72 @@
+note = "ecu-bsw-mcal-n-06-spi"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0036"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "How does a caller on core 1 start the SPI handler on core 2?"
+options = [
+  "It calls the handler and waits for the result",
+  "It sends a message through the RTE to core 2",
+  "It starts a DMA copy of one dummy byte",
+  "It activates an operating system task there",
+]
+answer = 2
+explanation = "The done interrupt of the DMA channel belongs to core 2 and runs the handler there."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0037"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A running sequence with priority 0 has three jobs of 50 µs. At 60 µs a sequence with priority 1 (one job of 20 µs) is requested. The first one can be interrupted. When is the second one finished, in µs?"
+answer = 120
+answer_unit = "µs"
+abs_tolerance = 0.5
+explanation = "The second job of the first sequence ends at 100 µs. Then the new job runs until 120 µs."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0038"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Before start-up is finished, the SPI driver uses a word that stores the owner core, and not only the common lock. Why?"
+model_answer = "Synchronous transfers during start-up can be long, and all cores initialise at the same time. If the common lock was held for the whole transfer, all other drivers would wait. The word keeps other cores out of SPI, and the common lock is only held to change it."
+rubric = [
+  "Transfers during start-up are synchronous and long",
+  "The common lock is used by many drivers",
+  "The lock is held only for the change of the word",
+]
+
+[[item]]
+id = "ecu-bsw-mcal-q-0039"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What fixes the core on which the handler of an SPI unit runs?"
+back = "The DMA receive channel of the unit. Its interrupt group belongs to one core."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0040"
+status = "draft"
+part = 2
+type = "card"
+prompt = "When is the end notification of a job called?"
+back = "After the next job has been started. The bus is busy again while user code runs."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which priority does a sequence have that may not be interrupted?"
+back = "The priority of its first job, until its last job is done."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0042"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What is the simple alternative to one driver for all cores?"
+back = "Each SPI unit belongs to one core. Other cores send a message to the owner."

@@ -1,0 +1,72 @@
+note = "ecu-bsw-mcal-n-02-driver-file-pattern-and-device-variants"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What selects the microcontroller for all MCAL drivers?"
+options = [
+  "One CPU type parameter of the Mcu configuration",
+  "A separate device parameter in every driver",
+  "The folder on the include path of the compiler",
+  "A device number that is read during start-up",
+]
+answer = 0
+explanation = "Mcu looks up the CPU type and passes family, device, type and sub-type to the generators and to C."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented driver has 15 C files. One is for the other family, one is for the PC simulation, three need an option that is not configured. How many files have content?"
+answer = 10
+answer_unit = "files"
+abs_tolerance = 0
+explanation = "15 - 1 - 1 - 3 = 10."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0010"
+status = "draft"
+part = 3
+type = "written"
+prompt = "You want to read an unknown driver of the package. In which order do you open the files, and why?"
+model_answer = "First the generated configuration header, to see which switches are on. Then I check the active family. Only then I read the C files that belong to this family. Otherwise I may study code that is empty in this build."
+rubric = [
+  "Starts with the generated configuration header",
+  "Checks the family before reading C files",
+  "Reason: inactive code can look important",
+]
+
+[[item]]
+id = "ecu-bsw-mcal-q-0011"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why do outdated device names in the machine header all get one value that no real entry has?"
+back = "Old comparisons with these names still compile, but their branch is never taken."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does a driver include the right register header without knowing the device?"
+back = "It includes a macro from the generated `neo_Reg_Cfg.h`. The macro holds the header name for this device."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Where does the device choice take effect twice?"
+back = "Once in the generators, which check wishes against the chip, and once in the compiler through `#if`."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0014"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What is the alternative to `#if` for device variants, and what is its disadvantage?"
+back = "The build compiles only the folder of one device. Shared logic is then duplicated in several folders."
