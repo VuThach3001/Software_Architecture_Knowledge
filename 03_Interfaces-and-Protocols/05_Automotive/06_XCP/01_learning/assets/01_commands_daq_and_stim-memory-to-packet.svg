@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title description">
+  <title id="title">From two memory cells to one DAQ packet</title>
+  <desc id="description">An invented example. At an event, the ECU writes the packet identifier 00 and the time 40 1F. It then copies two bytes, 20 17, from address 0x00ABCD10 and one byte, 75, from address 0x00ABCD24. The packet of six bytes is decoded as 0.800 seconds, 1480 rpm and 18.5 degrees Celsius. The four parts are highlighted one after the other.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .h { font-size: 27px; font-weight: 750 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px; fill: #436079 }
+    .name { font-size: 18px; font-weight: 700 }
+    .body { font-size: 16px; fill: #375165 }
+    .byte { font-family: ui-monospace, Consolas, monospace; font-size: 26px; font-weight: 700; text-anchor: middle }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 16px; fill: #375165 }
+    .val { font-size: 21px; font-weight: 750; text-anchor: middle }
+    .mid { text-anchor: middle }
+    .card { fill: #fff; stroke: #ccd9e1; stroke-width: 1.5 }
+    .link { fill: none; stroke: #8aa3b5; stroke-width: 2.5 }
+    .on { fill: none; stroke: #00796b; stroke-width: 4.5; opacity: 0 }
+    @keyframes follow { 0%, 22% { opacity: 1 } 26%, 97% { opacity: 0 } 100% { opacity: 1 } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .on { animation: follow 8s linear infinite }
+      .b { animation-delay: -6s }
+      .c { animation-delay: -4s }
+      .d { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="470" rx="20" fill="#f3f7fa"/>
+  <text class="h" x="34" y="46">From two memory cells to one DAQ packet</text>
+  <text class="small" x="966" y="44" text-anchor="end">INVENTED VALUES</text>
+
+  <text class="small" x="34" y="84">INSIDE THE ECU, AT THE EVENT</text>
+  <rect class="card" x="34" y="98" width="196" height="92" rx="12"/>
+  <text class="name" x="52" y="130">ODT number</text>
+  <text class="body" x="52" y="156">list 0, ODT 0</text>
+  <rect class="card" x="250" y="98" width="200" height="92" rx="12"/>
+  <text class="name" x="268" y="130">ECU clock</text>
+  <text class="body" x="268" y="156">0.1 ms per tick</text>
+  <rect class="card" x="470" y="98" width="256" height="92" rx="12"/>
+  <text class="name" x="488" y="130">Demo_nMotor</text>
+  <text class="mono" x="488" y="156">0x00ABCD10, 2 bytes</text>
+  <rect class="card" x="746" y="98" width="220" height="92" rx="12"/>
+  <text class="name" x="764" y="130">Demo_TAmb</text>
+  <text class="mono" x="764" y="156">0x00ABCD24, 1 byte</text>
+
+  <path class="link" d="M176 190V244 M350 190V244 M598 190V244 M856 190V244"/>
+  <path d="M169 236L176 248L183 236Z M343 236L350 248L357 236Z M591 236L598 248L605 236Z M849 236L856 248L863 236Z" fill="#8aa3b5"/>
+
+  <text class="small" x="34" y="228">ON THE BUS</text>
+  <g stroke="#6f8798" stroke-width="1.5">
+    <rect x="34" y="250" width="196" height="66" rx="8" fill="#e0e0e0"/>
+    <rect x="250" y="250" width="100" height="66" fill="#fff3b0"/>
+    <rect x="350" y="250" width="100" height="66" fill="#fff3b0"/>
+    <rect x="470" y="250" width="128" height="66" fill="#cfe8ff"/>
+    <rect x="598" y="250" width="128" height="66" fill="#cfe8ff"/>
+    <rect x="746" y="250" width="220" height="66" rx="8" fill="#d9f2d9"/>
+  </g>
+  <text class="byte" x="132" y="292">00</text>
+  <text class="byte" x="300" y="292">40</text>
+  <text class="byte" x="400" y="292">1F</text>
+  <text class="byte" x="534" y="292">20</text>
+  <text class="byte" x="662" y="292">17</text>
+  <text class="byte" x="856" y="292">75</text>
+
+  <text class="body mid" x="132" y="342">byte 0</text>
+  <text class="body mid" x="350" y="342">bytes 1 and 2</text>
+  <text class="body mid" x="598" y="342">bytes 3 and 4</text>
+  <text class="body mid" x="856" y="342">byte 5</text>
+  <text class="val" x="132" y="378">ODT 0</text>
+  <text class="val" x="350" y="378">0.800 s</text>
+  <text class="val" x="598" y="378">1,480 rpm</text>
+  <text class="val" x="856" y="378">18.5 °C</text>
+  <text class="body mid" x="350" y="404">0x1F40 = 8,000</text>
+  <text class="body mid" x="598" y="404">0x1720 = 5,920</text>
+  <text class="body mid" x="856" y="404">0x75 = 117</text>
+  <text class="body mid" x="500" y="446">Low byte first: the bytes 20 17 mean 0x1720. The A2L file gives the scaling.</text>
+
+  <rect class="on" x="28" y="92" width="208" height="322" rx="14"/>
+  <rect class="on b" x="244" y="92" width="212" height="322" rx="14"/>
+  <rect class="on c" x="464" y="92" width="268" height="322" rx="14"/>
+  <rect class="on d" x="740" y="92" width="232" height="322" rx="14"/>
+</svg>

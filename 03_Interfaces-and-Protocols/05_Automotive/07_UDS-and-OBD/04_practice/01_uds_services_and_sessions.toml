@@ -1,0 +1,87 @@
+note = "uds-and-obd-n-01-uds-services-and-sessions"
+
+[[item]]
+id = "uds-and-obd-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The ECU answers `7F 2E 31`. What does this say?"
+options = ["Service 7F is not supported in this session", "Service 31 has failed with the reason 2E", "Service 2E is refused: request out of range", "Service 2E needs more time for its answer"]
+answer = 2
+explanation = "7F marks a negative answer. The second byte is the requested service, the third byte the reason. 31 means request out of range."
+
+[[item]]
+id = "uds-and-obd-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A session change is answered with `50 03 00 64 00 C8`. How long is P2* in milliseconds?"
+answer = 2000
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The first two bytes after 50 03 are P2 = 0x0064 = 100 ms. P2* is 0x00C8 = 200 with a unit of 10 ms, so 2,000 ms."
+
+[[item]]
+id = "uds-and-obd-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented fan speed has 0.5 rpm per bit. The answer is `62 2A 10 0B B8`. What is the speed?"
+answer = 1500
+answer_unit = "rpm"
+abs_tolerance = 0
+explanation = "The data bytes are 0B B8, high byte first: 0x0BB8 = 3,000. 3,000 × 0.5 = 1,500 rpm."
+
+[[item]]
+id = "uds-and-obd-q-0004"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Three trouble codes have the status bytes 2C, 50 and AF. The tester sends `19 02 04`. How many trouble codes are in the answer?"
+answer = 2
+answer_unit = "trouble codes"
+abs_tolerance = 0
+explanation = "Mask 04 selects bit 2, pendingDTC. 2C = 0010 1100 and AF = 1010 1111 have this bit, 50 = 0101 0000 does not."
+
+[[item]]
+id = "uds-and-obd-q-0005"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A tester sends `3E 80` every two seconds and never gets an answer. Which statement is right?"
+options = ["The session has already ended", "The ECU does not know the service", "P2 is too short for this service", "Bit 7 asks for no positive answer"]
+answer = 3
+explanation = "80 is sub-function 00 with bit 7 set. The ECU accepts the request, starts S3 again and sends no positive answer."
+
+[[item]]
+id = "uds-and-obd-q-0006"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Decode the status byte 68 bit by bit. What does a mechanic learn from it, and what should happen next?"
+model_answer = "68 is 0110 1000. Bit 3 is set: the fault is confirmed. Bit 5 is set: the test failed at least once since the last clear. Bit 6 is set: the test has no result yet in this operation cycle. Bit 0 is not set, so the last result is not \"failed\". The fault was real earlier, but nobody knows yet if it is present today. The mechanic should create the conditions in which the test runs and then read the status again."
+rubric = ["Bits 3, 5 and 6 are found", "Confirmed is separated from present now", "No result in this cycle yet", "Let the test run, then read again"]
+
+[[item]]
+id = "uds-and-obd-q-0007"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the timer S3, and how does a tester keep a session alive?"
+back = "S3 is the time without a request after which the ECU returns to the default session, 5 s. The tester sends TesterPresent (3E) before it ends."
+
+[[item]]
+id = "uds-and-obd-q-0008"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does NRC 78 mean, and which time limit follows?"
+back = "Response pending: the request is accepted, but the ECU needs more time. The longer limit P2* starts. The ECU may repeat the message."
+
+[[item]]
+id = "uds-and-obd-q-0009"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does a tester send `85 02` and `28 01 01` before it programs an ECU?"
+back = "85 02 stops the update of trouble codes and their status. 28 01 01 stops the sending of normal messages, so the bus is free. Both end with the return to the default session."
