@@ -1,0 +1,69 @@
+note = "atlas-communication-stack-n-10-neosentstack"
+
+[[item]]
+id = "atlas-communication-stack-q-0064"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Through which modules does a SENT value reach the application?"
+options = ["`neo_SentDrv`, PduR, then a signal of Com", "`neo_SentDrv`, `neo_SentIf`, then a reader in `NeoDELib`", "`neo_SentIf`, `CanIf`, then the vehicle layer", "`neo_SentAdapt`, `LdCom`, then a port of the RTE"]
+answer = 1
+explanation = "SENT is an input for one sensor. No module of the bus stacks takes part."
+
+[[item]]
+id = "atlas-communication-stack-q-0065"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want an overview of all configured SENT sensors. Which file is the fastest way?"
+options = ["`_neoout/neo_SentDrv_report.txt`", "`NeoSentStack/__NeoSentStack`", "`NeoComVeh/NeoComScl_NetMtrx`", "`_neoout/Com_Model_Export.arxml`"]
+answer = 0
+explanation = "The generator writes a readable report with the sensors and their settings. The network data has no SENT sensors."
+
+[[item]]
+id = "atlas-communication-stack-q-0066"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Old code calls a SENT function by a name that is not in the interface. Where is it mapped?"
+options = ["In `neo_SentDrv`", "In `neo_DiagLib`", "In `neo_ComDrv`", "In `neo_SentAdapt`"]
+answer = 3
+explanation = "The module is one header that maps older function names to the present ones."
+
+[[item]]
+id = "atlas-communication-stack-q-0067"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Is `NeoSentStack` a communication stack? Give one reason for and two against."
+model_answer = "For: SENT is a protocol with frames, a checksum and a status, so reception needs a driver and an interface like a bus. Against: it connects one sensor to one input and has no addresses, so there is nothing to route: PduR, Com and network management are not used. Its users are device functions, and in the architecture it behaves like an analog input. AUTOSAR R19-11 has no module for it, so it is a complex driver."
+rubric = [
+  "For: a protocol with frames and a checksum",
+  "Against: point-to-point, nothing to route",
+  "Against: users are sensor functions, not network signals",
+  "Classified as a complex driver",
+]
+
+[[item]]
+id = "atlas-communication-stack-q-0068"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Fast and slow data in SENT"
+back = "Fast: the measured value in every message. Slow: spread over many messages, for example the identification of the sensor."
+
+[[item]]
+id = "atlas-communication-stack-q-0069"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`neo_SentDrv` and `neo_SentIf`"
+back = "`neo_SentDrv`: registers, interrupts, raw messages. `neo_SentIf`: channel values, slow messages and status for the user."
+
+[[item]]
+id = "atlas-communication-stack-q-0070"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where are the project values of SENT?"
+back = "In `NeoConf/NeoSentStack`. No network database is involved."

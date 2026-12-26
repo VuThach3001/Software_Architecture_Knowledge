@@ -764,7 +764,7 @@ modules = 5
 name = "NeoComCo"
 cluster = 11
 title = "Communication Coordinator"
-purpose = "Network-management application adapters and communication coordination."
+purpose = "Collects the reasons that need a bus and turns them into communication requests; network-management application adapters."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/02_NeoComCo.md"
 files = { arxml = 5, neobam = 3, c = 3, h = 7, other = 8, tpl = 16, xml = 9 }
 modules = 5
@@ -783,7 +783,7 @@ modules = 42
 name = "NeoComEOL"
 cluster = 11
 title = "End-of-Line Communication"
-purpose = "End-of-line and service routines."
+purpose = "End-of-line and workshop test sequences, started by diagnostic routines."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/04_NeoComEOL.md"
 files = { neobam = 1, c = 72, h = 199, other = 5, xml = 96 }
 modules = 70
@@ -792,7 +792,7 @@ modules = 70
 name = "NeoComPtc"
 cluster = 11
 title = "Communication Protocols"
-purpose = "Transport layers and the measurement protocol."
+purpose = "Transport layers for CAN and FlexRay, the measurement protocol XCP, and the adapter between Dcm and the OBD services."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/05_NeoComPtc.md"
 autosar = ["CanTp", "FrArTp", "Xcp"]
 files = { arxml = 18, neobam = 6, c = 82, h = 43, other = 91, tpl = 30, xml = 7 }
@@ -802,7 +802,7 @@ modules = 8
 name = "NeoComServices"
 cluster = 11
 title = "Communication Services"
-purpose = "Signal-level communication and communication management."
+purpose = "Com, PDU router, IPDU multiplexer, large data Com, network-management interface and communication manager."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/06_NeoComServices.md"
 autosar = ["Com", "ComM", "PduR", "Nm", "LdCom", "IpduM"]
 files = { arxml = 19, neobam = 8, c = 168, h = 29, java = 23, other = 146, tpl = 123, xml = 1 }
@@ -812,7 +812,7 @@ modules = 8
 name = "NeoComVeh"
 cluster = 11
 title = "Vehicle Communication"
-purpose = "Vehicle-specific communication layers built from the network matrix."
+purpose = "Vehicle-specific communication layers and the network database with the generators that derive the configuration of the stack."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/07_NeoComVeh.md"
 files = { arxml = 60, neobam = 11, c = 15, h = 46, java = 6, other = 307, tpl = 212, xml = 33 }
 modules = 19
@@ -831,9 +831,9 @@ modules = 5
 name = "NeoLinStack"
 cluster = 11
 title = "LIN Stack"
-purpose = "LIN driver, interface, state manager and transceiver."
+purpose = "LIN driver, interface with the LIN transport layer, state manager and transceiver."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/09_NeoLinStack.md"
-autosar = ["Lin", "LinIf", "LinSM", "LinTrcv"]
+autosar = ["Lin", "LinIf", "LinTp", "LinSM", "LinTrcv"]
 files = { arxml = 11, neobam = 4, c = 44, h = 17, java = 15, other = 82, tpl = 47 }
 modules = 5
 
