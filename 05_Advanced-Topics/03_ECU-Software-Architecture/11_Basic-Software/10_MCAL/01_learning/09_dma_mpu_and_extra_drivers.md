@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_Dma_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neo_Dma_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Isr_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

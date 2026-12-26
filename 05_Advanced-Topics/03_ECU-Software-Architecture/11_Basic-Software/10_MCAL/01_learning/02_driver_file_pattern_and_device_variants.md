@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Mcu_Cfg_Machine.h" }
     - { package: configuration_output, path: "_neoout/neo_Reg_Cfg.h" }
     - { package: configuration_output, path: "_neoout/neo_Msc_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

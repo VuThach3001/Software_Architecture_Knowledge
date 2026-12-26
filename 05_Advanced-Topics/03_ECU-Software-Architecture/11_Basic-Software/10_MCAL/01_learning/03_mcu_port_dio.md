@@ -15,7 +15,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/Mcal/Port" }
     - { package: configuration_output, path: "_neoout/Port_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/Port_Report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

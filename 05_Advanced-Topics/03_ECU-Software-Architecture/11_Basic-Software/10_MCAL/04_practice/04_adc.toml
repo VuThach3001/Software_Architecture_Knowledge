@@ -2,7 +2,7 @@ note = "ecu-bsw-mcal-n-04-adc"
 
 [[item]]
 id = "ecu-bsw-mcal-q-0064"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Some ADC units need no ADC interrupt. Why?"
@@ -17,7 +17,7 @@ explanation = "A DMA channel or a processor of the timer module takes the result
 
 [[item]]
 id = "ecu-bsw-mcal-q-0023"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A driver stores 16 samples per DMA block. One interrupt costs 3 µs. How much CPU time per block does DMA save against one interrupt per sample?"
@@ -28,7 +28,7 @@ explanation = "16 interrupts become 1. 15 × 3 µs = 45 µs."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0024"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A motor driver wants one current value at a fixed point of its PWM period. Which four resources does it ask for?"
@@ -42,7 +42,7 @@ rubric = [
 
 [[item]]
 id = "ecu-bsw-mcal-q-0025"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which three paths can an ADC result take in the reference package?"
@@ -50,7 +50,7 @@ back = "Interrupt and copy to RAM, DMA to a buffer, or a direct register read by
 
 [[item]]
 id = "ecu-bsw-mcal-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the difference between the background unit and the other units?"
@@ -58,7 +58,7 @@ back = "The background unit has a channel list and one result register per chann
 
 [[item]]
 id = "ecu-bsw-mcal-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the common lock protect in the ADC result interrupt, and what not?"
@@ -66,7 +66,7 @@ back = "It protects the state of a group. The copy loop for the results runs wit
 
 [[item]]
 id = "ecu-bsw-mcal-q-0028"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "A small ADC scans all channels in one sequence. How can one current still be sampled at an exact point of the PWM period?"

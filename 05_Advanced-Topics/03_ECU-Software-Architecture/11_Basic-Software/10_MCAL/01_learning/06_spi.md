@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Spi_PBcfg_HwDpdt.c" }
     - { package: configuration_output, path: "_neoout/Spi_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_Dma_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

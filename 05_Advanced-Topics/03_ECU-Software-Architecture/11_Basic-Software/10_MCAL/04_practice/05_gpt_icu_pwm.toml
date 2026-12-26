@@ -2,7 +2,7 @@ note = "ecu-bsw-mcal-n-05-gpt-icu-pwm"
 
 [[item]]
 id = "ecu-bsw-mcal-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A PWM channel has no start offset. Which function writes its start period and duty into the timer registers?"
@@ -17,7 +17,7 @@ explanation = "The Pwm generator forwards the start values to `neo_Gtm`. Without
 
 [[item]]
 id = "ecu-bsw-mcal-q-0030"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented numbers: a PWM has 2,000 ticks of 500 ns. A new duty is written when the counter is at 1,500. After how many µs does it take effect?"
@@ -28,7 +28,7 @@ explanation = "2,000 - 1,500 = 500 ticks. 500 × 500 ns = 250 µs."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Why does the driver block the copy from shadow to active registers before it writes a new period and pulse?"
@@ -41,7 +41,7 @@ rubric = [
 
 [[item]]
 id = "ecu-bsw-mcal-q-0032"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Eight channels share the register with the enable bits. Why is no lock needed?"
@@ -49,7 +49,7 @@ back = "The register takes a two-bit command per channel, and one command means 
 
 [[item]]
 id = "ecu-bsw-mcal-q-0065"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name three destinations of a PWM signal from the timer module."
@@ -57,7 +57,7 @@ back = "A pin of the microcontroller, the serial link to the power stages, or th
 
 [[item]]
 id = "ecu-bsw-mcal-q-0034"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does each PWM channel have its own state variable and not one array?"
@@ -65,7 +65,7 @@ back = "The linker can then place each state in RAM near the core that uses the 
 
 [[item]]
 id = "ecu-bsw-mcal-q-0035"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "A PWM output must stop at once. Which AUTOSAR function helps?"

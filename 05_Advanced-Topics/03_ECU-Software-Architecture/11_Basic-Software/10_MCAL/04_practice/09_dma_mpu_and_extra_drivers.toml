@@ -2,7 +2,7 @@ note = "ecu-bsw-mcal-n-09-dma-mpu-and-extra-drivers"
 
 [[item]]
 id = "ecu-bsw-mcal-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What decides on which core the end of a DMA transfer is handled?"
@@ -17,7 +17,7 @@ explanation = "Eight channels share one interrupt, and each interrupt is assigne
 
 [[item]]
 id = "ecu-bsw-mcal-q-0058"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "In which group is DMA channel 29, if a group has eight channels and counting starts at 0?"
@@ -28,7 +28,7 @@ explanation = "29 = 3 × 8 + 5, so it is group 3."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0059"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A new driver on core 4 takes a DMA channel whose group belongs to core 2. The data is correct in the first test. What is the disadvantage?"
@@ -41,7 +41,7 @@ rubric = [
 
 [[item]]
 id = "ecu-bsw-mcal-q-0060"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the handler of a DMA group do?"
@@ -49,7 +49,7 @@ back = "It checks its eight channels in order. If a channel with a function has 
 
 [[item]]
 id = "ecu-bsw-mcal-q-0061"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is a linked DMA channel?"
@@ -57,7 +57,7 @@ back = "A channel that starts when another channel is done, without software."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0062"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do Port and `neo_Msc` have a lock of their own?"
@@ -65,7 +65,7 @@ back = "A core that holds the common lock stops many drivers. A lock of its own 
 
 [[item]]
 id = "ecu-bsw-mcal-q-0063"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is most of `neo_Mpu` generated code?"

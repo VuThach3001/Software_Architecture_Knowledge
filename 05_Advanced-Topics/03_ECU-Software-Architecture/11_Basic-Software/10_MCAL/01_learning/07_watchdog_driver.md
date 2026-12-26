@@ -12,7 +12,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/Mcal/Wdg" }
     - { package: configuration_output, path: "_neoout/Wdg_<vi>_<instance>_Cfg.c" }
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

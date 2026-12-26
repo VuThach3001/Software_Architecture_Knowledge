@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_Gtm_Cfg.h" }
     - { package: configuration_output, path: "_neoout/neo_Gtm_PBcfg.h" }
     - { package: configuration_output, path: "_neoout/neo_Gtm_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

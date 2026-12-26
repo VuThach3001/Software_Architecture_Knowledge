@@ -2,7 +2,7 @@ note = "ecu-bsw-mcal-n-07-watchdog-driver"
 
 [[item]]
 id = "ecu-bsw-mcal-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does a generated one-line function of a watchdog instance add to the shared function?"
@@ -17,7 +17,7 @@ explanation = "The shared code knows no instance. The wrapper passes the pointer
 
 [[item]]
 id = "ecu-bsw-mcal-q-0044"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented numbers: 3 instances, 600 bytes of shared code, 150 bytes of wrapper code each. How many bytes of code does this save against 3 full copies of 600 bytes?"
@@ -28,7 +28,7 @@ explanation = "Shared: 600 + 3 × 150 = 1,050. Copies: 1,800. 1,800 - 1,050 = 75
 
 [[item]]
 id = "ecu-bsw-mcal-q-0045"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "In general, a driver can use a lock across cores or switch off local interrupts. Which danger does each one handle?"
@@ -41,7 +41,7 @@ rubric = [
 
 [[item]]
 id = "ecu-bsw-mcal-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do names of a driver with several instances contain a vendor number and a short text?"
@@ -49,7 +49,7 @@ back = "AUTOSAR requires it, so that several drivers of one kind can be linked w
 
 [[item]]
 id = "ecu-bsw-mcal-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does `WdgIf` find the right instance?"
@@ -57,7 +57,7 @@ back = "It has a generated table with function pointers. The device number selec
 
 [[item]]
 id = "ecu-bsw-mcal-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which files must change when the driver supports a new chip family?"
@@ -65,7 +65,7 @@ back = "Only the shared family files with the register access. The common logic 
 
 [[item]]
 id = "ecu-bsw-mcal-q-0049"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "When is separate generated code per instance better than shared code?"

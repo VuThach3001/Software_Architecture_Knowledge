@@ -56,15 +56,15 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Ea
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [MCAL package tour](01_learning/01_mcal_package_tour.md) · [practice](04_practice/01_mcal_package_tour.toml) | `01_learning/01_mcal_package_tour.md` | draft |
-| 02 | [Driver file pattern and device variants](01_learning/02_driver_file_pattern_and_device_variants.md) · [practice](04_practice/02_driver_file_pattern_and_device_variants.toml) | `01_learning/02_driver_file_pattern_and_device_variants.md` | draft |
-| 03 | [MCU port DIO](01_learning/03_mcu_port_dio.md) · [practice](04_practice/03_mcu_port_dio.toml) | `01_learning/03_mcu_port_dio.md` | draft |
-| 04 | [ADC](01_learning/04_adc.md) · [practice](04_practice/04_adc.toml) | `01_learning/04_adc.md` | draft |
-| 05 | [GPT ICU PWM](01_learning/05_gpt_icu_pwm.md) · [practice](04_practice/05_gpt_icu_pwm.toml) | `01_learning/05_gpt_icu_pwm.md` | draft |
-| 06 | [SPI](01_learning/06_spi.md) · [practice](04_practice/06_spi.toml) | `01_learning/06_spi.md` | draft |
-| 07 | [Watchdog driver](01_learning/07_watchdog_driver.md) · [practice](04_practice/07_watchdog_driver.toml) | `01_learning/07_watchdog_driver.md` | draft |
-| 08 | [Generic timer module driver](01_learning/08_generic_timer_module_driver.md) · [practice](04_practice/08_generic_timer_module_driver.toml) | `01_learning/08_generic_timer_module_driver.md` | draft |
-| 09 | [DMA MPU and extra drivers](01_learning/09_dma_mpu_and_extra_drivers.md) · [practice](04_practice/09_dma_mpu_and_extra_drivers.toml) | `01_learning/09_dma_mpu_and_extra_drivers.md` | draft |
+| 01 | [MCAL package tour](01_learning/01_mcal_package_tour.md) · [practice](04_practice/01_mcal_package_tour.toml) | `01_learning/01_mcal_package_tour.md` | reviewed |
+| 02 | [Driver file pattern and device variants](01_learning/02_driver_file_pattern_and_device_variants.md) · [practice](04_practice/02_driver_file_pattern_and_device_variants.toml) | `01_learning/02_driver_file_pattern_and_device_variants.md` | reviewed |
+| 03 | [MCU port DIO](01_learning/03_mcu_port_dio.md) · [practice](04_practice/03_mcu_port_dio.toml) | `01_learning/03_mcu_port_dio.md` | reviewed |
+| 04 | [ADC](01_learning/04_adc.md) · [practice](04_practice/04_adc.toml) | `01_learning/04_adc.md` | reviewed |
+| 05 | [GPT ICU PWM](01_learning/05_gpt_icu_pwm.md) · [practice](04_practice/05_gpt_icu_pwm.toml) | `01_learning/05_gpt_icu_pwm.md` | reviewed |
+| 06 | [SPI](01_learning/06_spi.md) · [practice](04_practice/06_spi.toml) | `01_learning/06_spi.md` | reviewed |
+| 07 | [Watchdog driver](01_learning/07_watchdog_driver.md) · [practice](04_practice/07_watchdog_driver.toml) | `01_learning/07_watchdog_driver.md` | reviewed |
+| 08 | [Generic timer module driver](01_learning/08_generic_timer_module_driver.md) · [practice](04_practice/08_generic_timer_module_driver.toml) | `01_learning/08_generic_timer_module_driver.md` | reviewed |
+| 09 | [DMA MPU and extra drivers](01_learning/09_dma_mpu_and_extra_drivers.md) · [practice](04_practice/09_dma_mpu_and_extra_drivers.toml) | `01_learning/09_dma_mpu_and_extra_drivers.md` | reviewed |
 | 10 | Port pin maps | `01_learning/10_port_pin_maps.md` | planned |
 
 ## In the Reference Package

@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
     - { package: binaries, path: "_bin/neobuild/filegroup/interfaces/relocatable.map" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

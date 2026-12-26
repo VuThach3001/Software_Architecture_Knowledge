@@ -2,7 +2,7 @@ note = "ecu-bsw-mcal-n-06-spi"
 
 [[item]]
 id = "ecu-bsw-mcal-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "How does a caller on core 1 start the SPI handler on core 2?"
@@ -17,7 +17,7 @@ explanation = "The done interrupt of the DMA channel belongs to core 2 and runs 
 
 [[item]]
 id = "ecu-bsw-mcal-q-0037"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A running sequence with priority 0 has three jobs of 50 µs. At 60 µs a sequence with priority 1 (one job of 20 µs) is requested. The first one can be interrupted. When is the second one finished, in µs?"
@@ -28,7 +28,7 @@ explanation = "The second job of the first sequence ends at 100 µs. Then the ne
 
 [[item]]
 id = "ecu-bsw-mcal-q-0038"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Before start-up is finished, the SPI driver uses a word that stores the owner core, and not only the common lock. Why?"
@@ -41,7 +41,7 @@ rubric = [
 
 [[item]]
 id = "ecu-bsw-mcal-q-0039"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What fixes the core on which the handler of an SPI unit runs?"
@@ -49,7 +49,7 @@ back = "The DMA receive channel of the unit. Its interrupt group belongs to one 
 
 [[item]]
 id = "ecu-bsw-mcal-q-0040"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "When is the end notification of a job called?"
@@ -57,7 +57,7 @@ back = "After the next job has been started. The bus is busy again while user co
 
 [[item]]
 id = "ecu-bsw-mcal-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which priority does a sequence have that may not be interrupted?"
@@ -65,7 +65,7 @@ back = "The priority of its first job, until its last job is done."
 
 [[item]]
 id = "ecu-bsw-mcal-q-0042"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "What is the simple alternative to one driver for all cores?"

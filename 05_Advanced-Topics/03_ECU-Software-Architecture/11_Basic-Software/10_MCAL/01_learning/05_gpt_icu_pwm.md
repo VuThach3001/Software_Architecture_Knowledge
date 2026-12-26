@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Pwm_Report.txt" }
     - { package: configuration_output, path: "_neoout/Icu_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_Gtm_PBcfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
