@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">switch without break: the program falls through</title>
+<desc id="d">cmd is 1. The switch jumps to case 1 and calls start. The break is missing, so it runs on into case 2 and calls stop as well.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="480" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">switch without break: the program falls through</text>
+<rect x="28" y="66" width="420" height="278" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="79" width="410" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="104.6" width="410" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="130.2" width="410" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="155.8" width="410" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="181.4" width="410" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="207" width="410" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="232.6" width="410" height="23.6" rx="5" fill="#b85c00"/></g>
+<text x="42" y="95.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">switch (cmd) {</text>
+<text x="42" y="121.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">case 1:</text>
+<text x="42" y="147.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    start();</text>
+<text x="42" y="172.72" font-size="16" fill="#9fd3a8" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    // break is missing</text>
+<text x="42" y="198.32" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">case 2:</text>
+<text x="42" y="223.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    stop();</text>
+<text x="42" y="249.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    break;</text>
+<text x="42" y="275.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">default:</text>
+<text x="42" y="300.72" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    report();</text>
+<text x="42" y="326.32" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<rect x="540" y="80" width="170" height="60" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="625" y="116.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">cmd = 1</text>
+<text x="740" y="180" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">motor</text>
+<g class="s v0"><rect x="640" y="192" width="200" height="86" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="740" y="242.68" font-size="24" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">off</text></g>
+<g class="s v1"><rect x="640" y="192" width="200" height="86" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="740" y="242.68" font-size="24" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">running</text></g>
+<g class="s v1"><rect x="638" y="190" width="204" height="90" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="640" y="192" width="200" height="86" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="740" y="233.43" font-size="24" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">off</text><text x="740" y="251.93" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">that was not wanted</text></g>
+<g class="s v2"><rect x="638" y="190" width="204" height="90" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><text x="740" y="320" font-size="15" fill="#375165" text-anchor="middle" xml:space="preserve">Write [[fallthrough]]; if you really mean it.</text></g>
+<rect x="24" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="411" r="11" fill="#152f43"/><text x="44" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="416" font-size="14" fill="#152f43" xml:space="preserve">cmd is 1: the switch</text><text x="62" y="434" font-size="14" fill="#152f43" xml:space="preserve">jumps to case 1.</text>
+<rect x="255" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="411" r="11" fill="#152f43"/><text x="275" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="416" font-size="14" fill="#152f43" xml:space="preserve">start() runs.</text>
+<rect x="486" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="411" r="11" fill="#152f43"/><text x="506" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="416" font-size="14" fill="#152f43" xml:space="preserve">No break: the next case</text><text x="524" y="434" font-size="14" fill="#152f43" xml:space="preserve">runs too, and the motor</text><text x="524" y="452" font-size="14" fill="#152f43" xml:space="preserve">stops again.</text>
+<rect x="717" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="411" r="11" fill="#152f43"/><text x="737" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="416" font-size="14" fill="#152f43" xml:space="preserve">break leaves the switch.</text><text x="755" y="434" font-size="14" fill="#152f43" xml:space="preserve">default was never asked.</text>
+</svg>

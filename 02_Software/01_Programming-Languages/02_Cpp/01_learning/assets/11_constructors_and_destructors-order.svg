@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Built last, taken down first</title>
+<desc id="d">Object a is created, then object b. At the closing brace b is destroyed first, then a, without any call in the code.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+.v7{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v7{animation:kv7 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="460" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Built last, taken down first</text>
+<rect x="28" y="66" width="300" height="158" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="106.2" width="290" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="133.4" width="290" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="187.8" width="290" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="187.8" width="290" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="97.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{</text>
+<text x="42" y="124.24" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    Led a{13};</text>
+<text x="42" y="151.44" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    Blinker b{a};</text>
+<text x="42" y="178.64" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    b.run();</text>
+<text x="42" y="205.84" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="520" y="92" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">objects on the stack</text>
+<g class="s v4"><rect x="410" y="236" width="220" height="66" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="520" y="266.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">a</text><text x="520" y="284.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">alive</text></g>
+<g class="s v0"><rect x="408" y="234" width="224" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="410" y="236" width="220" height="66" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="520" y="266.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">a</text><text x="520" y="284.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">gone</text></g>
+<g class="s v3"><rect x="408" y="234" width="224" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="410" y="150" width="220" height="66" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="520" y="180.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">b</text><text x="520" y="198.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">alive</text></g>
+<g class="s v1"><rect x="408" y="148" width="224" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="410" y="150" width="220" height="66" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="520" y="180.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">b</text><text x="520" y="198.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">gone</text></g>
+<g class="s v2"><rect x="408" y="148" width="224" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><text x="700" y="130" font-size="17" fill="#2e7d32" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">Led::Led</text></g>
+<g class="s v7"><text x="700" y="174" font-size="17" fill="#2e7d32" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">Blinker::Blinker</text></g>
+<g class="s v5"><text x="700" y="218" font-size="17" fill="#b71c1c" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">Blinker::~Blinker</text></g>
+<g class="s v3"><text x="700" y="262" font-size="17" fill="#b71c1c" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">Led::~Led</text></g>
+<rect x="24" y="352" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="352" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="373" r="11" fill="#152f43"/><text x="44" y="378" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="378" font-size="14" fill="#152f43" xml:space="preserve">The constructor of a runs.</text>
+<rect x="255" y="352" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="352" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="373" r="11" fill="#152f43"/><text x="275" y="378" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="378" font-size="14" fill="#152f43" xml:space="preserve">The constructor of b runs.</text><text x="293" y="396" font-size="14" fill="#152f43" xml:space="preserve">It may use a.</text>
+<rect x="486" y="352" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="352" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="373" r="11" fill="#152f43"/><text x="506" y="378" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="378" font-size="14" fill="#152f43" xml:space="preserve">Closing brace: the</text><text x="524" y="396" font-size="14" fill="#152f43" xml:space="preserve">destructor of b runs first.</text>
+<rect x="717" y="352" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="352" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="373" r="11" fill="#152f43"/><text x="737" y="378" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="378" font-size="14" fill="#152f43" xml:space="preserve">Then the destructor of a.</text><text x="755" y="396" font-size="14" fill="#152f43" xml:space="preserve">The same happens with</text><text x="755" y="414" font-size="14" fill="#152f43" xml:space="preserve">return and with an</text><text x="755" y="432" font-size="14" fill="#152f43" xml:space="preserve">exception.</text>
+</svg>

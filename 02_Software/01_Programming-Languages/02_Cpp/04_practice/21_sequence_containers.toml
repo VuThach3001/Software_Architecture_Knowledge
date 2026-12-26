@@ -1,0 +1,71 @@
+note = "cpp-n-21-sequence-containers"
+
+[[item]]
+id = "cpp-q-2101"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`int *p = &v[0]; v.push_back(1);` When may `*p` still be used?"
+options = ["Always, v[0] never moves", "Only if the capacity did not change", "Never after a push_back", "Only if v is a local variable"]
+answer = 1
+explanation = "A new block is taken when size exceeds capacity; then all pointers, references and iterators are invalid. With enough reserved capacity they stay valid."
+source = { ref = "ISO C++17 (draft N4659)", section = "[vector.modifiers]" }
+
+[[item]]
+id = "cpp-q-2102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You need up to 32 log entries, without heap, and always access the newest by index. Which type fits?"
+options = ["`std::list<Entry>`", "`std::deque<Entry>`", "`std::vector<Entry>`", "`std::array<Entry, 32>`"]
+answer = 3
+explanation = "The upper limit is known, so the memory can be static. A counter or a ring index gives the current position."
+
+[[item]]
+id = "cpp-q-2103"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "A vector starts with capacity 0 and doubles when it is full (1, 2, 4, …). How many allocations do 100 `push_back` calls cause without `reserve`?"
+answer = 8
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "Capacities 1, 2, 4, 8, 16, 32, 64, 128: eight blocks. reserve(100) needs one."
+
+[[item]]
+id = "cpp-q-2104"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A colleague uses `std::list` for 1,000 sensor values 'because inserting in the middle is O(1)'. What do you answer?"
+model_answer = """
+O(1) is only the insertion at a known iterator. Finding the place costs O(n), and each step follows a pointer that the cache cannot
+foresee. Each element also needs its own heap block with two extra pointers. In a vector the insertion moves up to 1,000 small values, which
+is one fast block copy. So the vector is normally faster and smaller here; measure if in doubt. A list is right when iterators must stay
+valid or when large parts are moved from one list to another.
+"""
+rubric = ["O(1) only with an iterator at the place", "Walking there is O(n)", "Cache and heap cost per node", "Vector moves one block", "Names a good use of a list"]
+
+[[item]]
+id = "cpp-q-2105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`reserve(n)` and `resize(n)`"
+back = "reserve only takes memory, size stays. resize changes the number of elements and creates or destroys them."
+
+[[item]]
+id = "cpp-q-2106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which sequence container keeps all iterators valid when you insert?"
+back = "std::list (and std::forward_list). Only the iterator of an erased element becomes invalid."
+
+[[item]]
+id = "cpp-q-2107"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is special about `std::vector<bool>`?"
+back = "It packs bits. v[i] returns a proxy object, not a bool reference, and there is no pointer to an element."

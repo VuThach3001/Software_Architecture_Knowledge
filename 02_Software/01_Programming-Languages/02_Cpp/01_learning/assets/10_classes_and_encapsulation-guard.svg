@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">The class guards its rule: low &lt; high</title>
+<desc id="d">The user calls set_limits. Good values pass the check and are stored. 90 and 80 are refused, the old limits stay. Direct access to the private data does not compile.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="440" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">The class guards its rule: low &lt; high</text>
+<g class="s v0"><rect x="36" y="140" width="230" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="151" y="174.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">set_limits(low, high)</text></g>
+<g class="s v1"><rect x="36" y="140" width="230" height="60" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="151" y="174.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">set_limits(70, 85)</text></g>
+<g class="s v2"><rect x="36" y="140" width="230" height="60" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="151" y="174.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">set_limits(90, 80)</text></g>
+<g class="s v3"><rect x="36" y="140" width="230" height="60" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="151" y="174.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">h.low_ = 90</text></g>
+<rect x="420" y="70" width="500" height="240" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="438" y="98" font-size="17" fill="#152f43" font-weight="700" xml:space="preserve">class Hysteresis</text>
+<rect x="440" y="130" width="170" height="80" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="525" y="165.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">low &lt; high ?</text><text x="525" y="184.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">public function</text>
+<g class="s v4"><rect x="438" y="128" width="174" height="84" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="700" y="114" width="196" height="170" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="716" y="138" font-size="14" fill="#375165" xml:space="preserve">private</text>
+<g class="s v0"><rect x="716" y="150" width="164" height="50" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="798" y="180.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">low_ = 80</text></g>
+<g class="s v0"><rect x="716" y="214" width="164" height="50" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="798" y="244.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">high_ = 90</text></g>
+<g class="s v5"><rect x="716" y="150" width="164" height="50" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="798" y="180.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">low_ = 70</text></g>
+<g class="s v1"><rect x="714" y="148" width="168" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="716" y="214" width="164" height="50" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="798" y="244.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">high_ = 85</text></g>
+<g class="s v1"><rect x="714" y="212" width="168" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M270,170 L436,170" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M436,170 L426.0,175.5 L426.0,164.5 Z" fill="#375165"/></g>
+<g class="s v1"><path d="M614,170 L696,170" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M696,170 L686.0,175.5 L686.0,164.5 Z" fill="#375165"/></g>
+<g class="s v2"><path d="M644,159 L666,181 M666,159 L644,181" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v3"><path d="M270,170 L340,170 L340,250 L410,250" fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6 5" stroke-linejoin="round"/><path d="M410,250 L400.0,255.5 L400.0,244.5 Z" fill="#c62828"/></g>
+<g class="s v3"><path d="M413,239 L435,261 M435,239 L413,261" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v1"><text x="525" y="240" font-size="16" fill="#2e7d32" font-weight="700" text-anchor="middle" xml:space="preserve">true</text></g>
+<g class="s v2"><text x="525" y="240" font-size="16" fill="#b71c1c" font-weight="700" text-anchor="middle" xml:space="preserve">false</text></g>
+<rect x="24" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="371" r="11" fill="#152f43"/><text x="44" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="376" font-size="14" fill="#152f43" xml:space="preserve">The user reaches the data</text><text x="62" y="394" font-size="14" fill="#152f43" xml:space="preserve">only through functions.</text>
+<rect x="255" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="371" r="11" fill="#152f43"/><text x="275" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="376" font-size="14" fill="#152f43" xml:space="preserve">set_limits(70, 85) fits the</text><text x="293" y="394" font-size="14" fill="#152f43" xml:space="preserve">rule and is stored.</text>
+<rect x="486" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="371" r="11" fill="#152f43"/><text x="506" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="376" font-size="14" fill="#152f43" xml:space="preserve">set_limits(90, 80) breaks</text><text x="524" y="394" font-size="14" fill="#152f43" xml:space="preserve">it: false, the old values</text><text x="524" y="412" font-size="14" fill="#152f43" xml:space="preserve">stay.</text>
+<rect x="717" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="371" r="11" fill="#152f43"/><text x="737" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="376" font-size="14" fill="#152f43" xml:space="preserve">h.low_ = 90 does not</text><text x="755" y="394" font-size="14" fill="#152f43" xml:space="preserve">even compile: private.</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Find key 50: tree or hash table</title>
+<desc id="d">In the tree of a map the search goes from the root to the key with one comparison per level. In an unordered map a calculation gives the bucket directly.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:0}
+.v5{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="480" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Find key 50: tree or hash table</text>
+<path d="M240,92 L130,172" stroke="#8aa3b5" stroke-width="2.4"/>
+<path d="M240,92 L350,172" stroke="#8aa3b5" stroke-width="2.4"/>
+<path d="M130,172 L70,252" stroke="#8aa3b5" stroke-width="2.4"/>
+<path d="M130,172 L190,252" stroke="#8aa3b5" stroke-width="2.4"/>
+<path d="M350,172 L300,252" stroke="#8aa3b5" stroke-width="2.4"/>
+<path d="M350,172 L410,252" stroke="#8aa3b5" stroke-width="2.4"/>
+<g class="s v0"><path d="M240,92 L350,172" stroke="#d9730d" stroke-width="5"/></g>
+<g class="s v1"><path d="M350,172 L300,252" stroke="#d9730d" stroke-width="5"/></g>
+<rect x="212" y="70" width="56" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="240" y="97.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">40</text>
+<g class="s v2"><rect x="210" y="68" width="60" height="48" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="102" y="150" width="56" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="130" y="177.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">20</text>
+<rect x="322" y="150" width="56" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="350" y="177.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">60</text>
+<g class="s v3"><rect x="320" y="148" width="60" height="48" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="42" y="230" width="56" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="70" y="257.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">10</text>
+<rect x="162" y="230" width="56" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="190" y="257.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">30</text>
+<rect x="272" y="230" width="56" height="44" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="300" y="257.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">50</text>
+<g class="s v4"><rect x="270" y="228" width="60" height="48" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="382" y="230" width="56" height="44" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="410" y="257.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">70</text>
+<text x="240" y="312" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">sorted: a loop delivers 10, 20, 30, ...</text>
+<g class="s v5"><rect x="520" y="78" width="180" height="56" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="101.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">50 % 8 = 2</text><text x="610" y="120.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">hash, much simplified</text></g>
+<g class="s v5"><rect x="518" y="76" width="184" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="520" y="162" font-size="14" fill="#375165" xml:space="preserve">buckets</text>
+<rect x="520" y="172" width="52" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="546" y="199.55" font-size="13" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">40</text><text x="546" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">0</text><rect x="572" y="172" width="52" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="598" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">1</text><rect x="624" y="172" width="52" height="46" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="650" y="199.55" font-size="13" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">10,50</text><text x="650" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">2</text><rect x="676" y="172" width="52" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="702" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">3</text><rect x="728" y="172" width="52" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="754" y="199.55" font-size="13" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">20,60</text><text x="754" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">4</text><rect x="780" y="172" width="52" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="806" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">5</text><rect x="832" y="172" width="52" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="858" y="199.55" font-size="13" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">30,70</text><text x="858" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">6</text><rect x="884" y="172" width="52" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="910" y="234" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">7</text>
+<g class="s v5"><rect x="622" y="170" width="56" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M650,138 L650,166" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M650,166 L644.5,156.0 L655.5,156.0 Z" fill="#d9730d"/></g>
+<rect x="24" y="372" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="24" y="372" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="393" r="11" fill="#152f43"/><text x="44" y="398" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="398" font-size="14" fill="#152f43" xml:space="preserve">std::map: 50 is greater</text><text x="62" y="416" font-size="14" fill="#152f43" xml:space="preserve">than 40, go right.</text>
+<rect x="255" y="372" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="255" y="372" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="393" r="11" fill="#152f43"/><text x="275" y="398" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="398" font-size="14" fill="#152f43" xml:space="preserve">50 is less than 60, go left.</text>
+<rect x="486" y="372" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="486" y="372" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="393" r="11" fill="#152f43"/><text x="506" y="398" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="398" font-size="14" fill="#152f43" xml:space="preserve">Found after three nodes.</text><text x="524" y="416" font-size="14" fill="#152f43" xml:space="preserve">A thousand keys need</text><text x="524" y="434" font-size="14" fill="#152f43" xml:space="preserve">about ten.</text>
+<rect x="717" y="372" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="717" y="372" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="393" r="11" fill="#152f43"/><text x="737" y="398" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="398" font-size="14" fill="#152f43" xml:space="preserve">std::unordered_map: the</text><text x="755" y="416" font-size="14" fill="#152f43" xml:space="preserve">hash gives the bucket at</text><text x="755" y="434" font-size="14" fill="#152f43" xml:space="preserve">once, but there is no</text><text x="755" y="452" font-size="14" fill="#152f43" xml:space="preserve">order.</text>
+</svg>

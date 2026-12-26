@@ -1,0 +1,70 @@
+note = "cpp-n-17-exceptions-and-error-handling"
+
+[[item]]
+id = "cpp-q-1701"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`try { int x = 10 / n; } catch (...) { }` with `int n = 0`. What does the standard say?"
+options = ["The catch block runs", "x becomes 0", "std::range_error is thrown", "The behaviour is undefined"]
+answer = 3
+explanation = "An integer division by zero throws nothing. Test n before the division, and throw yourself if you want an exception."
+
+[[item]]
+id = "cpp-q-1702"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which order of handlers is right for `std::out_of_range`, `std::exception` and `...`?"
+options = ["`...`, exception, out_of_range", "exception, out_of_range, `...`", "out_of_range, exception, `...`", "Any order, the best match is chosen"]
+answer = 2
+explanation = "The first handler that fits is taken. The derived class must come before its base, and `...` must be last."
+source = { ref = "ISO C++17 (draft N4659)", section = "[except.handle]" }
+
+[[item]]
+id = "cpp-q-1703"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A function marked `noexcept` throws. What happens?"
+options = ["std::terminate is called", "The exception is ignored", "The caller's handler runs", "The function returns 0"]
+answer = 0
+explanation = "noexcept is a promise that the compiler does not prove. Breaking it ends the program."
+
+[[item]]
+id = "cpp-q-1704"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Your firmware is built with `-fno-exceptions`. How do you report (a) a timeout of an I2C read, (b) 'no entry for this id' and (c) a constructor that cannot work? Give a tool for each and the reason."
+model_answer = """
+(a) An enum class status, or std::expected with value and error, marked [[nodiscard]]: the caller needs the reason and must not ignore it.
+(b) std::optional or a pointer that may be null: 'not found' is a normal result without further reason. (c) A constructor cannot return a
+code, so keep it trivial and move the risky part to a function start() with a status, or make the constructor private and use a factory
+function that returns std::optional<T>.
+"""
+rubric = ["Status code or expected for the timeout", "[[nodiscard]]", "optional for 'not found'", "start() with a status or a factory function"]
+
+[[item]]
+id = "cpp-q-1705"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is stack unwinding?"
+back = "After a throw the program leaves function after function until a handler fits, and destroys all local objects on the way."
+
+[[item]]
+id = "cpp-q-1706"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Basic and strong exception guarantee"
+back = "Basic: no leak and all objects valid, but content may have changed. Strong: after an exception everything is as before the call."
+
+[[item]]
+id = "cpp-q-1707"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why catch by `const` reference?"
+back = "A copy would be sliced to the type in the handler, so the derived what() would be lost. A reference keeps the real object."

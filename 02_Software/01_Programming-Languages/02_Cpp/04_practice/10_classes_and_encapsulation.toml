@@ -1,0 +1,70 @@
+note = "cpp-n-10-classes-and-encapsulation"
+
+[[item]]
+id = "cpp-q-1001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`void show(const Sensor &s) { std::cout << s.value(); }` does not compile, although `value()` is public. What is the usual reason?"
+options = ["`value()` is not marked `const`", "`value()` must be `static`", "References cannot call functions", "`show` must be a friend"]
+answer = 0
+explanation = "Through a reference to const only const member functions can be called. A reading function should promise it: `int value() const`."
+source = { ref = "ISO C++17 (draft N4659)", section = "[class.this]" }
+
+[[item]]
+id = "cpp-q-1002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which member function can be given to a C library as an ordinary function pointer?"
+options = ["Every public one", "A `const` one", "A `static` one", "A `friend` one"]
+answer = 2
+explanation = "A static member function has no hidden this parameter, so its type is a plain function type. (A friend is not a member at all.)"
+
+[[item]]
+id = "cpp-q-1003"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A class has two `std::int32_t`, one `bool`, four non-virtual functions and one static `int`. What does `sizeof` give on a target with 4-byte alignment for int32_t?"
+answer = 12
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "4 + 4 + 1 + 3 bytes of padding. Functions and static members are not stored in the object."
+
+[[item]]
+id = "cpp-q-1004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A class `Range` has `low` and `high` and offers `set_low()` and `set_high()`. Why does this fail to protect the rule low < high, and what would you offer instead?"
+model_answer = """
+Each setter sees only one value. To move the range from 10..20 to 30..40 the user must call them in the right order, and between the calls
+the rule can be broken; each setter must either refuse a legal change or accept a broken state. Offer one operation,
+set_limits(low, high), which checks both values together, changes both or none, and reports a refusal. The data stays private.
+"""
+rubric = ["Rule concerns both values together", "Broken state between two calls", "One function that sets both", "Changes both or none", "Data stays private"]
+
+[[item]]
+id = "cpp-q-1005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is a class invariant?"
+back = "A condition on the data that holds before and after every public call, for example size <= capacity. Private data makes sure that only member functions can break it."
+
+[[item]]
+id = "cpp-q-1006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`struct` or `class`: the technical difference, and the usual convention"
+back = "Only the default access (and default inheritance): public for struct, private for class. Convention: struct for free values, class when an invariant must hold."
+
+[[item]]
+id = "cpp-q-1007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Is friendship mutual, transitive or inherited?"
+back = "None of the three. The class grants access to exactly the functions or classes it names."

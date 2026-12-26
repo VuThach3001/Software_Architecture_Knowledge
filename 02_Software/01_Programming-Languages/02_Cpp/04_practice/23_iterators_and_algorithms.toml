@@ -1,0 +1,69 @@
+note = "cpp-n-23-iterators-and-algorithms"
+
+[[item]]
+id = "cpp-q-2301"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`std::vector<int> v{1, 2, 3, 2}; std::remove(v.begin(), v.end(), 2);` What is `v.size()` now?"
+options = ["1", "2", "3", "4"]
+answer = 3
+explanation = "remove only moves elements inside the range and returns the new logical end. The size changes with v.erase(new_end, v.end())."
+
+[[item]]
+id = "cpp-q-2302"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`std::vector<double> v{0.5, 0.5, 0.5};` What does `std::accumulate(v.begin(), v.end(), 0)` return?"
+options = ["0", "1", "1.5", "2"]
+answer = 0
+explanation = "The start value 0 is an int, so each partial sum is cut to int: 0 + 0.5 becomes 0 every time. Write 0.0."
+source = { ref = "ISO C++17 (draft N4659)", section = "[accumulate]" }
+
+[[item]]
+id = "cpp-q-2303"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does `std::sort(l.begin(), l.end())` not compile for a `std::list<int> l`?"
+options = ["A list is sorted already", "A list has no end()", "Its iterators cannot jump by n", "Its elements are constant"]
+answer = 2
+explanation = "std::sort needs random access iterators; those of a list are bidirectional. Use l.sort()."
+
+[[item]]
+id = "cpp-q-2304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Which algorithm do you use for: (a) is any sensor above the limit, (b) index of the largest value, (c) median of 101 values, (d) copy all valid samples to a second vector? Give one trap for (d)."
+model_answer = """
+(a) std::any_of with a lambda. (b) std::max_element, then subtract begin(). (c) std::nth_element with begin() + 50, on a copy if the order
+must stay. (d) std::copy_if with std::back_inserter. Trap: with target.begin() of an empty vector the algorithm writes outside, because it
+cannot make the container larger.
+"""
+rubric = ["any_of", "max_element minus begin", "nth_element", "copy_if with back_inserter", "Trap: no room in the target"]
+
+[[item]]
+id = "cpp-q-2305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does the iterator `end()` point to?"
+back = "One past the last element. It may be compared, but never read. For an empty container begin() == end()."
+
+[[item]]
+id = "cpp-q-2306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `std::lower_bound(first, last, x)` return, and what does it require?"
+back = "The first element that is not less than x, or last. The range must be sorted by the same comparison."
+
+[[item]]
+id = "cpp-q-2307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Erase-remove idiom in one line, and its C++20 form"
+back = "v.erase(std::remove_if(v.begin(), v.end(), pred), v.end()); C++20: std::erase_if(v, pred);"

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Why is 1 / 2 zero?</title>
+<desc id="d">Both operands are int, so the division is an int division with the result 0. Only then is the result converted to double. With 1.0 the other operand is converted first and the result is 0.5.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:0}
+.v7{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v7{animation:kv7 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="440" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Why is 1 / 2 zero?</text>
+<rect x="28" y="66" width="330" height="79.6" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="79" width="320" height="26.8" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="79" width="320" height="26.8" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="79" width="320" height="26.8" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="107.8" width="320" height="26.8" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.16" font-size="18" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">double r = 1 / 2;</text>
+<text x="42" y="126.96" font-size="18" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">double s = 1.0 / 2;</text>
+<g class="s v4"><rect x="420" y="76" width="130" height="64" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="485" y="105.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="485" y="124.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">int</text></g>
+<g class="s v0"><rect x="418" y="74" width="134" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="620" y="76" width="130" height="64" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="685" y="105.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="685" y="124.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">int</text></g>
+<g class="s v0"><rect x="618" y="74" width="134" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="420" y="76" width="130" height="64" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="485" y="105.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1.0</text><text x="485" y="124.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">double</text></g>
+<g class="s v3"><rect x="620" y="76" width="130" height="64" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="685" y="105.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">2.0</text><text x="685" y="124.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">double, converted</text></g>
+<g class="s v3"><rect x="618" y="74" width="134" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<path d="M485,144 L550,186" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M550,186 L538.6,185.2 L544.6,176.0 Z" fill="#375165"/>
+<path d="M685,144 L620,186" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M620,186 L625.4,176.0 L631.4,185.2 Z" fill="#375165"/>
+<g class="s v4"><rect x="500" y="190" width="170" height="56" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="585" y="223.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">int division</text></g>
+<g class="s v1"><rect x="498" y="188" width="174" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="500" y="190" width="170" height="56" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="585" y="223.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">double division</text></g>
+<g class="s v5"><path d="M674,218 L736,218" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M736,218 L726.0,223.5 L726.0,212.5 Z" fill="#375165"/></g>
+<g class="s v6"><rect x="740" y="190" width="80" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="780" y="225.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v1"><rect x="738" y="188" width="84" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="740" y="190" width="80" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="780" y="225.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0.5</text></g>
+<g class="s v3"><rect x="738" y="188" width="84" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><path d="M780,250 L780,278" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M780,278 L774.5,268.0 L785.5,268.0 Z" fill="#375165"/></g>
+<g class="s v2"><rect x="700" y="282" width="160" height="40" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="780" y="307.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r = 0.0</text></g>
+<g class="s v2"><rect x="698" y="280" width="164" height="44" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="700" y="282" width="160" height="40" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="780" y="307.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">s = 0.5</text></g>
+<rect x="24" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="371" r="11" fill="#152f43"/><text x="44" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="376" font-size="14" fill="#152f43" xml:space="preserve">The compiler looks only</text><text x="62" y="394" font-size="14" fill="#152f43" xml:space="preserve">at the operands: int and</text><text x="62" y="412" font-size="14" fill="#152f43" xml:space="preserve">int.</text>
+<rect x="255" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="371" r="11" fill="#152f43"/><text x="275" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="376" font-size="14" fill="#152f43" xml:space="preserve">So it divides integers: the</text><text x="293" y="394" font-size="14" fill="#152f43" xml:space="preserve">result is 0.</text>
+<rect x="486" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="371" r="11" fill="#152f43"/><text x="506" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="376" font-size="14" fill="#152f43" xml:space="preserve">Only now does 0 become</text><text x="524" y="394" font-size="14" fill="#152f43" xml:space="preserve">a double: r is 0.0.</text>
+<rect x="717" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="371" r="11" fill="#152f43"/><text x="737" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="376" font-size="14" fill="#152f43" xml:space="preserve">With 1.0 the 2 is</text><text x="755" y="394" font-size="14" fill="#152f43" xml:space="preserve">converted first. The result</text><text x="755" y="412" font-size="14" fill="#152f43" xml:space="preserve">is 0.5.</text>
+</svg>

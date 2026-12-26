@@ -5,7 +5,7 @@ The languages of embedded work; C first, then the languages around it for toolin
 | Topic | Priority | Reference package |
 |-------|----------|-------------------|
 | [C](01_C/) | 🟨 Required | 🔗 linked |
-| [C++](02_Cpp/) | 🟧 Recommended | reserved |
+| [C++](02_Cpp/) | 🟧 Recommended | general |
 | [Python](03_Python/) | 🟧 Recommended | 🔗 linked |
 | [Assembly](04_Assembly/) | ⬜ Optional | 🔗 linked |
 | [Rust](05_Rust/) | ⬜ Optional | reserved |

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A stream remembers that reading failed</title>
+<desc id="d">The text 12 abc 7 is read into an int. 12 works. At abc the stream enters the fail state and n becomes 0. Every further read does nothing until clear is called.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:0}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+}
+</style>
+<rect width="960" height="530" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A stream remembers that reading failed</text>
+<rect x="28" y="66" width="330" height="158" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="79" width="320" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="106.2" width="320" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="133.4" width="320" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="160.6" width="320" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="187.8" width="320" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="97.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">in &gt;&gt; n;</text>
+<text x="42" y="124.24" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">in &gt;&gt; n;</text>
+<text x="42" y="151.44" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">in &gt;&gt; n;</text>
+<text x="42" y="178.64" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">in.clear();</text>
+<text x="42" y="205.84" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">in &gt;&gt; word &gt;&gt; n;</text>
+<text x="420" y="90" font-size="14" fill="#375165" xml:space="preserve">text in the stream</text>
+<rect x="420" y="100" width="60" height="54" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="450" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text><rect x="480" y="100" width="60" height="54" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="510" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="540" y="100" width="60" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve"> </text><rect x="600" y="100" width="60" height="54" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="630" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">a</text><rect x="660" y="100" width="60" height="54" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="690" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">b</text><rect x="720" y="100" width="60" height="54" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="750" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">c</text><rect x="780" y="100" width="60" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve"> </text><rect x="840" y="100" width="60" height="54" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="870" y="134" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">7</text>
+<g class="s v0"><rect x="418" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="478" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="598" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="658" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="718" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="598" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="658" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="718" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="838" y="98" width="64" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><path d="M540,196 L540,160" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M540,160 L545.5,170.0 L534.5,170.0 Z" fill="#d9730d"/></g>
+<g class="s v5"><path d="M600,196 L600,160" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M600,160 L605.5,170.0 L594.5,170.0 Z" fill="#d9730d"/></g>
+<g class="s v4"><path d="M900,196 L900,160" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M900,160 L905.5,170.0 L894.5,170.0 Z" fill="#d9730d"/></g>
+<text x="660" y="226" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">arrow: next character to read</text>
+<g class="s v0"><rect x="440" y="250" width="190" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="292.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">n = 12</text></g>
+<g class="s v5"><rect x="440" y="250" width="190" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="292.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">n = 0</text></g>
+<g class="s v4"><rect x="440" y="250" width="190" height="70" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="292.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">n = 7</text></g>
+<g class="s v6"><rect x="690" y="250" width="190" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="292.04" font-size="22" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">good</text></g>
+<g class="s v3"><rect x="688" y="248" width="194" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="690" y="250" width="190" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="283.54" font-size="22" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">eof</text><text x="785" y="300.54" font-size="12" fill="#375165" text-anchor="middle" xml:space="preserve">end of the text, not a failure</text></g>
+<g class="s v7"><rect x="690" y="250" width="190" height="70" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="785" y="292.04" font-size="22" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">fail</text></g>
+<g class="s v1"><rect x="688" y="248" width="194" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="415" r="11" fill="#152f43"/><text x="44" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="420" font-size="14" fill="#152f43" xml:space="preserve">12 is a number: n = 12, the state is</text><text x="62" y="438" font-size="14" fill="#152f43" xml:space="preserve">good.</text>
+<rect x="332" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="415" r="11" fill="#152f43"/><text x="352" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="420" font-size="14" fill="#152f43" xml:space="preserve">abc is not a number: n = 0, the state</text><text x="370" y="438" font-size="14" fill="#152f43" xml:space="preserve">is fail.</text>
+<rect x="640" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="415" r="11" fill="#152f43"/><text x="660" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="420" font-size="14" fill="#152f43" xml:space="preserve">Every further read is skipped, even</text><text x="678" y="438" font-size="14" fill="#152f43" xml:space="preserve">without a message.</text>
+<rect x="24" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="479" r="11" fill="#152f43"/><text x="44" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="484" font-size="14" fill="#152f43" xml:space="preserve">clear() makes the state good. The text</text><text x="62" y="502" font-size="14" fill="#152f43" xml:space="preserve">abc is still waiting.</text>
+<rect x="332" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="479" r="11" fill="#152f43"/><text x="352" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="484" font-size="14" fill="#152f43" xml:space="preserve">Read the word away, then 7 can be</text><text x="370" y="502" font-size="14" fill="#152f43" xml:space="preserve">read.</text>
+</svg>
