@@ -3,7 +3,7 @@ note = "assembly-n-04-data-processing-and-memory-access"
 [[item]]
 id = "assembly-q-0401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "r0 = 0x20000000. Which instruction loads from 0x20000000 and leaves r0 = 0x20000004?"
 options = ["`ldr r1, [r0, #4]`", "`ldr r1, [r0], #4`", "`ldr r1, [r0, #4]!`", "`ldr r1, [r0, r0]`"]
@@ -14,7 +14,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which constant can NOT be part of a single T32 `mov` or `mvn`?"
 options = ["`0x00AB0000`", "`0xAB00AB00`", "`0xFFFFFF00`", "`0x00012345`"]
@@ -25,7 +25,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0403"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An `int16_t` in memory has the value -2. You load it with `ldrh` instead of `ldrsh`. What is in the register?"
 options = ["-2", "254", "65534", "0xFFFFFFFE"]
@@ -35,7 +35,7 @@ explanation = "ldrh fills the upper half with zeros: 0x0000FFFE = 65534."
 [[item]]
 id = "assembly-q-0404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "At address 0x0000100A stands `ldr r2, [pc, #8]`. Calculate the address of the constant. Then explain why the literal pool must not stand in the middle of running code."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["PC = address + 4 = 0x100E", "Rounded down to 0x100C", "Result 0x1014"
 [[item]]
 id = "assembly-q-0405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which loads and stores always need an aligned address on Armv7-M?"
 back = "`ldm`, `stm`, `push`, `pop`, `ldrd`, `strd`, `ldrex`, `strex` (word forms: a multiple of 4). `ldr`, `ldrh`, `str`, `strh` may be unaligned in normal memory by default."
@@ -56,7 +56,7 @@ back = "`ldm`, `stm`, `push`, `pop`, `ldrd`, `strd`, `ldrex`, `strex` (word form
 [[item]]
 id = "assembly-q-0406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`bfi r2, r1, #4, #2`"
 back = "Copy the lowest 2 bits of r1 into bits 5..4 of r2. All other bits of r2 stay."
@@ -64,7 +64,7 @@ back = "Copy the lowest 2 bits of r1 into bits 5..4 of r2. All other bits of r2 
 [[item]]
 id = "assembly-q-0407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `udiv` return for a division by zero on a Cortex-M4?"
 back = "0, as long as `CCR.DIV_0_TRP` is clear (the reset value). If the bit is set, the core raises a UsageFault."

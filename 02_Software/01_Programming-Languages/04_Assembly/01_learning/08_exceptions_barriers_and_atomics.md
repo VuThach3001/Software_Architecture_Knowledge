@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoOs, path: "NeoOs/Os", symbols: [OsRTATarget] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Main", symbols: [neo_Main_SyncAllCores] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

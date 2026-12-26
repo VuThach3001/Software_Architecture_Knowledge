@@ -3,7 +3,7 @@ note = "assembly-n-06-calls-stack-and-aapcs"
 [[item]]
 id = "assembly-q-0601"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which registers may a function change without saving them first?"
 options = ["r4 to r7", "r0 to r3 and r12", "r8, r10 and r11", "r4 to r11"]
@@ -14,7 +14,7 @@ source = { ref = "Procedure Call Standard for the Arm Architecture (AAPCS32, 202
 [[item]]
 id = "assembly-q-0602"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`void f(uint32_t a, uint64_t b);` Where is b?"
 options = ["In r1 and r2", "On the stack", "In r2 and r3", "In r0 and r1"]
@@ -25,7 +25,7 @@ source = { ref = "Procedure Call Standard for the Arm Architecture (AAPCS32, 202
 [[item]]
 id = "assembly-q-0603"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A function begins with `push {r4, r5, lr}` and `sub sp, #4`. Where is its fifth argument now?"
 options = ["At `[sp, #16]`", "At `[sp, #4]`", "At `[sp, #12]`", "At `[sp]`"]
@@ -35,7 +35,7 @@ explanation = "At entry it was at [sp]. 12 bytes of push and 4 bytes of filler m
 [[item]]
 id = "assembly-q-0604"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "This function does not return to its caller: `work: mov r4, r0` · `bl helper` · `adds r0, r0, r4` · `bx lr`. Find the two errors and correct the function."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["bl destroys LR", "r4 must be preserved", "push {r4, lr} at the start"
 [[item]]
 id = "assembly-q-0605"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a leaf function, and why is it cheap?"
 back = "It calls no other function. LR stays valid in the register, and with r0 to r3 and r12 it often needs no stack."
@@ -56,7 +56,7 @@ back = "It calls no other function. LR stays valid in the register, and with r0 
 [[item]]
 id = "assembly-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Stack alignment rule of the AAPCS32"
 back = "SP is always a multiple of 4, and a multiple of 8 at a call through a public interface."
@@ -64,7 +64,7 @@ back = "SP is always a multiple of 4, and a multiple of 8 at a call through a pu
 [[item]]
 id = "assembly-q-0607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How does a function return a structure of 12 bytes?"
 back = "In memory. The caller passes the address of the place in r0 as a hidden first argument."

@@ -3,7 +3,7 @@ note = "assembly-n-07-inline-assembly-and-intrinsics"
 [[item]]
 id = "assembly-q-0701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the clobber `\"memory\"` tell GCC?"
 options = ["The statement must run exactly once", "The statement changes the flags", "The processor must finish all writes", "The statement may read or write other memory"]
@@ -14,7 +14,7 @@ source = { ref = "Using the GNU Compiler Collection (GCC 10.3)", section = "6.47
 [[item]]
 id = "assembly-q-0702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An output is written before the last input is read. Which constraint is right?"
 options = ["`\"=r\"`", "`\"=&r\"`", "`\"r\"`", "`\"=m\"`"]
@@ -25,7 +25,7 @@ source = { ref = "Using the GNU Compiler Collection (GCC 10.3)", section = "6.47
 [[item]]
 id = "assembly-q-0703"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You need the upper 32 bits of a 32 x 32 bit product. What do you try first?"
 options = ["C with a cast to `uint64_t`", "Inline assembly with `umull`", "A separate assembly file", "A `naked` function"]
@@ -35,7 +35,7 @@ explanation = "GCC produces umull from plain C. The C version is portable and ch
 [[item]]
 id = "assembly-q-0704"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Explain why this reads a wrong value sometimes: `asm volatile (\"ldrex %0, [%1]\" : \"=r\" (v) : \"r\" (p)); v++; asm volatile (\"strex %0, %2, [%1]\" : \"=&r\" (fail) : \"r\" (p), \"r\" (v));` Give two better ways."
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Compiler can insert code between two asm statements", "A store in bet
 [[item]]
 id = "assembly-q-0705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `volatile` at an extended asm do?"
 back = "GCC does not remove the statement when its outputs are unused and does not move it out of a loop. It does not order other code around it."
@@ -58,7 +58,7 @@ back = "GCC does not remove the statement when its outputs are unused and does n
 [[item]]
 id = "assembly-q-0706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Intrinsic: definition and advantage"
 back = "A function name that the compiler replaces by an instruction. It has C types, the compiler picks the registers and can optimise around it."
@@ -66,7 +66,7 @@ back = "A function name that the compiler replaces by an instruction. It has C t
 [[item]]
 id = "assembly-q-0707"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which asm form is safe in a `naked` function?"
 back = "Only basic asm, without operands. The compiler writes no entry and exit code, so your code must also do the return."

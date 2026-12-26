@@ -3,7 +3,7 @@ note = "assembly-n-08-exceptions-barriers-and-atomics"
 [[item]]
 id = "assembly-q-0801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which registers does a Cortex-M4 without floating-point context stack at an exception?"
 options = ["r0-r12, LR, PC", "r4-r11 and LR", "r0-r3, r12, LR, PC, xPSR", "only PC and xPSR"]
@@ -14,7 +14,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`strex r3, r2, [r0]` leaves r3 = 1. What does it mean?"
 options = ["Nothing was stored, try again", "The value was stored", "The address was not aligned", "The old value was 1"]
@@ -25,7 +25,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0803"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You write a buffer and then a flag that another core reads. Which instruction belongs between them?"
 options = ["`isb`", "`nop`", "`cpsid i`", "`dmb`"]
@@ -36,7 +36,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Compare what happens at an IRQ on a Cortex-M4 and on a Cortex-R52 (AArch32, EL1) up to the first line of the C handler."
 model_answer = """
@@ -52,7 +52,7 @@ rubric = ["M: hardware stacks eight words", "M: address in the table, EXC_RETURN
 [[item]]
 id = "assembly-q-0805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`EXC_RETURN` = 0xFFFFFFFD"
 back = "Return to thread code, with the frame on the process stack (PSP), without floating-point registers."
@@ -60,7 +60,7 @@ back = "Return to thread code, with the frame on the process stack (PSP), withou
 [[item]]
 id = "assembly-q-0806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `lock_irq` return the old PRIMASK?"
 back = "So that `unlock_irq` can restore it. An inner lock would otherwise switch the interrupts on while the outer one still needs them off."
@@ -68,7 +68,7 @@ back = "So that `unlock_irq` can restore it. An inner lock would otherwise switc
 [[item]]
 id = "assembly-q-0807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`dsb` or `dmb`: when is the stronger one needed?"
 back = "`dmb` only orders memory accesses. `dsb` waits until they are finished; use it when the next step is no memory access, for example sleep, or before `isb`."

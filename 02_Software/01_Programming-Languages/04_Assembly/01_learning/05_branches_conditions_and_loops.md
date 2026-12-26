@@ -9,7 +9,7 @@ sources:
     - { title: "ARM Cortex-R Series (Armv7-R) Programmer's Guide (DEN0042)", section: "6.1.2 Conditional execution; 15.4.1 Loop termination", url: "https://documentation-service.arm.com/static/684be32a3f793d5d7b223563" }
   code:
     - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

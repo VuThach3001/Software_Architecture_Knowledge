@@ -12,7 +12,7 @@ sources:
     - { title: "Semihosting for AArch32 and AArch64 (Arm ABI)", section: "The semihosting interface; SYS_WRITE0; SYS_EXIT", url: "https://github.com/ARM-software/abi-aa/blob/main/semihosting/semihosting.rst" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_Main", symbols: [NEO_MAIN_STACK_INIT, neo_Main_SwitchToEL1] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "assembly-n-05-branches-conditions-and-loops"
 [[item]]
 id = "assembly-q-0501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int32_t a, b; if (a > b)`: which condition belongs to \"greater\" after `cmp a, b`?"
 options = ["`gt`", "`hi`", "`hs`", "`pl`"]
@@ -14,7 +14,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0502"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "r0 = 0xFFFFFFFF. After `cmp r0, #3` which branch is taken?"
 options = ["`bgt` and `bhi`", "`bgt` and `bls`", "`blt` and `bls`", "`blt` and `bhi`"]
@@ -25,7 +25,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0503"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "`tbb [pc, r0]` stands at 0x200, r0 = 1, and the table begins with the bytes `03 05 07`. Where does the program continue?"
 options = ["0x209", "0x20A", "0x20E", "0x20C"]
@@ -36,7 +36,7 @@ source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", sectio
 [[item]]
 id = "assembly-q-0504"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Write in T32 assembly the body of `uint32_t count_bits(uint32_t x)`: it counts the bits that are 1. x is in r0, the result goes to r0. Explain your loop end."
 model_answer = """
@@ -57,7 +57,7 @@ rubric = ["Counter starts at 0", "Lowest bit is isolated and added", "Logical sh
 [[item]]
 id = "assembly-q-0505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`itte ge`: how many instructions, and when do they run?"
 back = "Three. The first two run if GE is true, the third one if it is false (LT)."
@@ -65,7 +65,7 @@ back = "Three. The first two run if GE is true, the third one if it is false (LT
 [[item]]
 id = "assembly-q-0506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does the compiler test the opposite condition for `if (a == b) { ... }`?"
 back = "It jumps *over* the block when the condition is false: `cmp`, then `bne` to the end of the block."
@@ -73,7 +73,7 @@ back = "It jumps *over* the block when the condition is false: `cmp`, then `bne`
 [[item]]
 id = "assembly-q-0507"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Loop that counts down: which two instructions close it?"
 back = "`subs r1, r1, #1` and `bne 1b`. `subs` sets Z at zero, so no `cmp` is needed."

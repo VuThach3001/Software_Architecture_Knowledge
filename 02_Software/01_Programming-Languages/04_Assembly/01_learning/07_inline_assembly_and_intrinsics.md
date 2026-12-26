@@ -10,7 +10,7 @@ sources:
     - { title: "CMSIS-Core (Cortex-M)", section: "Intrinsic Functions for CPU Instructions; Core Register Access", url: "https://arm-software.github.io/CMSIS_6/latest/Core/group__intrinsic__CPU__gr.html" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

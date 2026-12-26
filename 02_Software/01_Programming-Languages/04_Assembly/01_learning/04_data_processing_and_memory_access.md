@@ -9,7 +9,7 @@ sources:
     - { title: "Using as (GNU Binutils)", section: "9.4.4 ARM Machine Directives (.ltorg); 9.4.5 Opcodes (LDR =, ADR)", url: "https://sourceware.org/binutils/docs/as/" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

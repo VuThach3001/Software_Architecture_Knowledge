@@ -10,7 +10,7 @@ sources:
     - { title: "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section: "A4.2.2 Use of labels in UAL instruction syntax; B1.5.6 Exception entry behavior; B3.2.18 BFAR", url: "https://developer.arm.com/documentation/ddi0403/latest" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

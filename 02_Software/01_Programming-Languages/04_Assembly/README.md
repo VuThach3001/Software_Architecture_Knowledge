@@ -34,14 +34,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Reset and startup assembly](01_learning/01_reset_and_startup_assembly.md) · [practice](04_practice/01_reset_and_startup_assembly.toml) | `01_learning/01_reset_and_startup_assembly.md` | draft |
-| 02 | [Reading disassembly and map](01_learning/02_reading_disassembly_and_map.md) · [practice](04_practice/02_reading_disassembly_and_map.toml) | `01_learning/02_reading_disassembly_and_map.md` | draft |
-| 03 | [Registers and instruction sets](01_learning/03_registers_and_instruction_sets.md) · [practice](04_practice/03_registers_and_instruction_sets.toml) | `01_learning/03_registers_and_instruction_sets.md` | draft |
-| 04 | [Data processing and memory access](01_learning/04_data_processing_and_memory_access.md) · [practice](04_practice/04_data_processing_and_memory_access.toml) | `01_learning/04_data_processing_and_memory_access.md` | draft |
-| 05 | [Branches, conditions and loops](01_learning/05_branches_conditions_and_loops.md) · [practice](04_practice/05_branches_conditions_and_loops.toml) | `01_learning/05_branches_conditions_and_loops.md` | draft |
-| 06 | [Calls, stack and AAPCS](01_learning/06_calls_stack_and_aapcs.md) · [practice](04_practice/06_calls_stack_and_aapcs.toml) | `01_learning/06_calls_stack_and_aapcs.md` | draft |
-| 07 | [Inline assembly and intrinsics](01_learning/07_inline_assembly_and_intrinsics.md) · [practice](04_practice/07_inline_assembly_and_intrinsics.toml) | `01_learning/07_inline_assembly_and_intrinsics.md` | draft |
-| 08 | [Exceptions, barriers and atomics](01_learning/08_exceptions_barriers_and_atomics.md) · [practice](04_practice/08_exceptions_barriers_and_atomics.toml) | `01_learning/08_exceptions_barriers_and_atomics.md` | draft |
+| 01 | [Reset and startup assembly](01_learning/01_reset_and_startup_assembly.md) · [practice](04_practice/01_reset_and_startup_assembly.toml) | `01_learning/01_reset_and_startup_assembly.md` | reviewed |
+| 02 | [Reading disassembly and map](01_learning/02_reading_disassembly_and_map.md) · [practice](04_practice/02_reading_disassembly_and_map.toml) | `01_learning/02_reading_disassembly_and_map.md` | reviewed |
+| 03 | [Registers and instruction sets](01_learning/03_registers_and_instruction_sets.md) · [practice](04_practice/03_registers_and_instruction_sets.toml) | `01_learning/03_registers_and_instruction_sets.md` | reviewed |
+| 04 | [Data processing and memory access](01_learning/04_data_processing_and_memory_access.md) · [practice](04_practice/04_data_processing_and_memory_access.toml) | `01_learning/04_data_processing_and_memory_access.md` | reviewed |
+| 05 | [Branches, conditions and loops](01_learning/05_branches_conditions_and_loops.md) · [practice](04_practice/05_branches_conditions_and_loops.toml) | `01_learning/05_branches_conditions_and_loops.md` | reviewed |
+| 06 | [Calls, stack and AAPCS](01_learning/06_calls_stack_and_aapcs.md) · [practice](04_practice/06_calls_stack_and_aapcs.toml) | `01_learning/06_calls_stack_and_aapcs.md` | reviewed |
+| 07 | [Inline assembly and intrinsics](01_learning/07_inline_assembly_and_intrinsics.md) · [practice](04_practice/07_inline_assembly_and_intrinsics.toml) | `01_learning/07_inline_assembly_and_intrinsics.md` | reviewed |
+| 08 | [Exceptions, barriers and atomics](01_learning/08_exceptions_barriers_and_atomics.md) · [practice](04_practice/08_exceptions_barriers_and_atomics.toml) | `01_learning/08_exceptions_barriers_and_atomics.md` | reviewed |
 
 ## Map
 
