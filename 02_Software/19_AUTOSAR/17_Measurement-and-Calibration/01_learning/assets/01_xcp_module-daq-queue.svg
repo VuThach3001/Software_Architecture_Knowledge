@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">A full queue drops a whole sample</title>
+  <desc id="description">Invented example. A queue has six slots and one sample needs three frames. The bus stops before 0 milliseconds and works again from 120 milliseconds. Sample 1 at 0 milliseconds and sample 2 at 50 milliseconds are stored. Sample 3 at 100 milliseconds finds no free slot and is dropped. Sample 4 at 150 milliseconds is stored in the empty queue. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .tag { font-size: 15px; font-weight: 700 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .job { stroke: #223f56; stroke-width: 2 }
+    .slot { stroke: #a9becd; stroke-width: 2; stroke-dasharray: 5 4 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">A full queue drops a whole sample</text>
+  <text class="small" x="966" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+  <text class="body" x="34" y="84">One sample needs three frames (a, b, c). The bus is down until 120 ms.</text>
+
+  <g transform="translate(32 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">1. First sample</text>
+    <rect class="job" x="17" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="44" y="79" text-anchor="middle">1a</text>
+    <rect class="job" x="81" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="108" y="79" text-anchor="middle">1b</text>
+    <rect class="job" x="145" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="172" y="79" text-anchor="middle">1c</text>
+    <rect class="slot" x="17" y="100" width="54" height="38" rx="7" fill="#fff"/>
+    <rect class="slot" x="81" y="100" width="54" height="38" rx="7" fill="#fff"/>
+    <rect class="slot" x="145" y="100" width="54" height="38" rx="7" fill="#fff"/>
+    <text class="key" x="17" y="183">0 ms</text>
+    <text class="body" x="17" y="214">Three frames wait.</text>
+    <text class="body" x="17" y="237">Three slots are free.</text>
+  </g>
+
+  <g transform="translate(272 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active second" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">2. Second sample</text>
+    <rect class="job" x="17" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="44" y="79" text-anchor="middle">1a</text>
+    <rect class="job" x="81" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="108" y="79" text-anchor="middle">1b</text>
+    <rect class="job" x="145" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="172" y="79" text-anchor="middle">1c</text>
+    <rect class="job" x="17" y="100" width="54" height="38" rx="7" fill="#d9f2d9"/>
+    <text class="tag" x="44" y="125" text-anchor="middle">2a</text>
+    <rect class="job" x="81" y="100" width="54" height="38" rx="7" fill="#d9f2d9"/>
+    <text class="tag" x="108" y="125" text-anchor="middle">2b</text>
+    <rect class="job" x="145" y="100" width="54" height="38" rx="7" fill="#d9f2d9"/>
+    <text class="tag" x="172" y="125" text-anchor="middle">2c</text>
+    <text class="key" x="17" y="183">50 ms</text>
+    <text class="body" x="17" y="214">Six frames wait.</text>
+    <text class="body" x="17" y="237">The queue is full.</text>
+  </g>
+
+  <g transform="translate(512 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active third" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">3. No space</text>
+    <rect class="job" x="17" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="44" y="79" text-anchor="middle">1a</text>
+    <rect class="job" x="81" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="108" y="79" text-anchor="middle">1b</text>
+    <rect class="job" x="145" y="54" width="54" height="38" rx="7" fill="#cfe8ff"/>
+    <text class="tag" x="172" y="79" text-anchor="middle">1c</text>
+    <rect class="job" x="17" y="100" width="54" height="38" rx="7" fill="#d9f2d9"/>
+    <text class="tag" x="44" y="125" text-anchor="middle">2a</text>
+    <rect class="job" x="81" y="100" width="54" height="38" rx="7" fill="#d9f2d9"/>
+    <text class="tag" x="108" y="125" text-anchor="middle">2b</text>
+    <rect class="job" x="145" y="100" width="54" height="38" rx="7" fill="#d9f2d9"/>
+    <text class="tag" x="172" y="125" text-anchor="middle">2c</text>
+    <text class="key" x="17" y="183">100 ms</text>
+    <text class="body" x="17" y="214">Sample 3 is dropped</text>
+    <text class="body" x="17" y="237">as a whole.</text>
+  </g>
+
+  <g transform="translate(752 108)">
+    <rect class="step" width="216" height="260" rx="16"/>
+    <rect class="active fourth" width="216" height="260" rx="16"/>
+    <text class="phase" x="17" y="34">4. Bus is back</text>
+    <rect class="job" x="17" y="54" width="54" height="38" rx="7" fill="#ffe4b3"/>
+    <text class="tag" x="44" y="79" text-anchor="middle">4a</text>
+    <rect class="job" x="81" y="54" width="54" height="38" rx="7" fill="#ffe4b3"/>
+    <text class="tag" x="108" y="79" text-anchor="middle">4b</text>
+    <rect class="job" x="145" y="54" width="54" height="38" rx="7" fill="#ffe4b3"/>
+    <text class="tag" x="172" y="79" text-anchor="middle">4c</text>
+    <rect class="slot" x="17" y="100" width="54" height="38" rx="7" fill="#fff"/>
+    <rect class="slot" x="81" y="100" width="54" height="38" rx="7" fill="#fff"/>
+    <rect class="slot" x="145" y="100" width="54" height="38" rx="7" fill="#fff"/>
+    <text class="key" x="17" y="183">150 ms</text>
+    <text class="body" x="17" y="214">The queue was sent.</text>
+    <text class="body" x="17" y="237">Sample 4 is stored.</text>
+  </g>
+
+  <path d="M140 398H860" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="140" cy="398" r="6"/><circle cx="380" cy="398" r="6"/><circle cx="620" cy="398" r="6"/><circle cx="860" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="140" cy="398" r="9"/>
+  <circle class="dot second" cx="380" cy="398" r="9"/>
+  <circle class="dot third" cx="620" cy="398" r="9"/>
+  <circle class="dot fourth" cx="860" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The tool sees the time stamps 0, 50 and 150 ms. The gap shows the lost sample.</text>
+</svg>
