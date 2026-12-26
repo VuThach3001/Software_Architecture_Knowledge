@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From a torque request to a fuel quantity</title>
+  <desc id="description">Invented numbers. The driver asks for 200 newton metres at the crankshaft. Adding 20 newton metres of drag loss gives 220 newton metres of inner torque. A gear change limits only the fast path to 150, the slow path stays at 220. The torque model turns 150 newton metres into 37.5 milligrams of fuel. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .bar { font-size: 15px; font-weight: 700 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .slow { fill: #8bbbe7 }
+    .fast { fill: #1674ae }
+    .loss { fill: #f0b48a }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">From a torque request to a fuel quantity</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED NUMBERS</text>
+
+  <path d="M32 85H472 M500 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="152" height="26" fill="#f3f7fa"/>
+  <rect x="498" y="70" width="220" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">ONE REQUEST</text>
+  <text class="small" x="500" y="90">DURING A GEAR SHIFT</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Demand</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M70 119H136"/>
+      <path d="M88 119L113 72L130 81L105 119Z" fill="#fff"/>
+      <path d="M146 78C154 88 154 100 146 110 M140 109L146 111L149 105"/>
+    </g>
+    <text class="key" x="17" y="177">200 Nm</text>
+    <text class="body" x="17" y="210">Wish of the driver</text>
+    <text class="body" x="17" y="233">at the crankshaft.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Inner torque</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <rect class="fast" x="27" y="92" width="138" height="26"/>
+    <rect class="loss" x="165" y="92" width="14" height="26"/>
+    <text class="bar" x="35" y="110" style="fill:#fff">200</text>
+    <text class="bar" x="179" y="82" text-anchor="end">+ 20</text>
+    <text class="key" x="17" y="177">220 Nm</text>
+    <text class="body" x="17" y="210">Add the drag loss</text>
+    <text class="body" x="17" y="233">of the engine.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Two paths</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <rect class="slow" x="27" y="65" width="152" height="26"/>
+    <rect class="fast" x="27" y="100" width="104" height="26"/>
+    <text class="bar" x="35" y="83">Slow 220</text>
+    <text class="bar" x="35" y="118" style="fill:#fff">Fast 150</text>
+    <text class="key" x="17" y="177">150 Nm</text>
+    <text class="body" x="17" y="210">The limit lowers</text>
+    <text class="body" x="17" y="233">only the fast path.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Fuel quantity</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M96 64H118V88H112V104L107 110L102 104V88H96Z" fill="#fff"/>
+      <path d="M107 116V129 M96 114L88 126 M118 114L126 126" stroke="#1674ae"/>
+    </g>
+    <text class="key" x="17" y="177">37.5 mg</text>
+    <text class="body" x="17" y="210">150 Nm divided by</text>
+    <text class="body" x="17" y="233">4 Nm per mg.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The slow path keeps the air ready for 220 Nm. After the shift the fast path can return at once.</text>
+</svg>
