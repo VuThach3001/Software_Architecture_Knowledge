@@ -1,0 +1,76 @@
+note = "ecu-bsw-libraries-n-03-platform-service-library"
+
+[[item]]
+id = "ecu-bsw-libraries-q-0017"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why is suspending interrupts not enough for an exclusive area on a multi-core processor?"
+options = ["Interrupts cannot be suspended there", "The other cores continue to run", "Suspending clears the shared data", "The scheduler ignores the setting"]
+answer = 1
+explanation = "Interrupt suspension works on the own core only. Another core can still touch the data."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0018"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does a core do between two attempts to get a lock that another core owns?"
+options = ["It writes its number into the lock word", "It gives up and returns an error code", "It restores its interrupts", "It releases the lock of the other core"]
+answer = 2
+explanation = "So a long wait does not block the interrupts of the waiting core all the time."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0019"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The low 8 bits of a lock word hold core number + 1. The higher bits hold the nesting depth. Core 4 has taken the lock three times (depth 2). What is the lock word as a decimal number?"
+answer = 517
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "Owner 5, depth 2: 2 × 256 + 5 = 517, or 0x205."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0020"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A plain copy moves 30 bytes. Both addresses are divisible by 4. It uses 32-bit reads first, then 16-bit reads, then bytes. How many reads are needed?"
+answer = 8
+answer_unit = "reads"
+abs_tolerance = 0
+explanation = "7 × 4 bytes = 28 and 1 × 2 bytes = 2. That is 8 reads."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe how a call of `SchM_Enter` in a BSW module can reach a lock of the platform library."
+model_answer = "The module calls its own SchM_Enter function for the exclusive area. A small header for the module contains this function as an inline function. Its body calls a lock service of the library, which suspends the interrupts of the core and then writes the lock word."
+rubric = ["The module only uses the SchM name", "A header per module contains the function", "The body calls the lock service of the library", "The service suspends interrupts and takes the lock word"]
+
+[[item]]
+id = "ecu-bsw-libraries-q-0022"
+type = "card"
+status = "draft"
+part = 3
+prompt = "Why is the owner number the core number plus one?"
+back = "Zero means that the lock is free. Core 0 therefore needs another number."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why does a lock word of 4 bytes occupy a larger memory block?"
+back = "For an atomic access, the processor watches memory in blocks of a fixed size. Two locks in one block would disturb each other."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does a fixed rank of locks prevent a deadlock?"
+back = "All cores take locks in the same order. So two cores can never wait for each other's lock."

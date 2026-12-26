@@ -1,0 +1,76 @@
+note = "ecu-bsw-libraries-n-05-conversion-and-element-libraries"
+
+[[item]]
+id = "ecu-bsw-libraries-q-0033"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where can you find the formula of a conversion method after the build?"
+options = ["In the program code of the image", "In the A2L file for the calibration tool", "In the start-up code of the processor", "In a table in the RAM of the ECU"]
+answer = 1
+explanation = "Only raw numbers reach the image. The formula and the unit go to the calibration tool."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0034"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What does the part `om40` in a conversion name mean?"
+options = ["Up to 40 raw steps", "Resolution of 40", "Rule number 40", "Offset minus 40"]
+answer = 3
+explanation = "The letter o stands for offset and the letter m for minus."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0035"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A `uint8` temperature has a resolution of 0.5 °C and an offset of -40 °C. A constant of 21.4 °C is rounded to the nearest raw value. What is the raw value?"
+answer = 123
+answer_unit = "raw"
+abs_tolerance = 0
+explanation = "80 + 2 × 21.4 = 122.8, rounded to 123."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0036"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "The same temperature has the raw value 200. What is the physical value?"
+answer = 60
+answer_unit = "°C"
+abs_tolerance = 0.01
+explanation = "0.5 × 200 - 40 = 60 °C."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0037"
+type = "written"
+status = "draft"
+part = 3
+prompt = "100 °C shall be stored in a `uint8` with resolution 0.5 °C and offset -40 °C. Compare a limiting conversion with a plain cast."
+model_answer = "The raw value would be 280, which is above 255. A limiting conversion stores 255, which is read as 87.5 °C. A plain cast keeps the low 8 bits, 24, which is read as -28 °C. The limited value is wrong by a small amount and still hot. The cast turns hot into cold."
+rubric = ["Raw value 280 is outside the range", "Limited: 255, or 87.5 °C", "Cast: 24, or -28 °C", "The cast result is misleading, the limited one is close"]
+
+[[item]]
+id = "ecu-bsw-libraries-q-0038"
+type = "card"
+status = "draft"
+part = 2
+prompt = "In which direction does a numeric rule in the NeoParVar format convert?"
+back = "From the physical value to the raw value."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0039"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Name and coefficients of a conversion differ. Which one is right?"
+back = "The coefficients. The name is only a short form and may be rounded."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0040"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why are conversions kept in a central library?"
+back = "So that components use the same resolution and unit for the same kind of signal."
