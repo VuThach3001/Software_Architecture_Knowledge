@@ -12,7 +12,7 @@ sources:
     - { package: NeoESVlv, path: "NeoESVlv/NeoESVSys_CtrlSt" }
     - { package: NeoESVlv, path: "NeoESVlv/NeoESVPs_Hw" }
     - { package: NeoConf, path: "NeoConf/NeoESVlv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

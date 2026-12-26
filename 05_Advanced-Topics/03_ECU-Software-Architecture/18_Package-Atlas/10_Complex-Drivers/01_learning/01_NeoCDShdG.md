@@ -10,7 +10,7 @@ sources:
     - { package: NeoCDShdG, path: "NeoCDShdG" }
     - { package: NeoCDShdG, path: "NeoCDShdG/NeoCDShdG_GTMLib" }
     - { package: NeoConf, path: "NeoConf/NeoCDShdG" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

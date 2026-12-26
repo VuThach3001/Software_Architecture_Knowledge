@@ -13,7 +13,7 @@ sources:
     - { package: NeoDosCpt, path: "NeoDosCpt/NeoUDosVlv_VD" }
     - { package: NeoDosCpt, path: "NeoDosCpt/NeoUDosVlv_HD" }
     - { package: NeoConf, path: "NeoConf/NeoDosCpt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

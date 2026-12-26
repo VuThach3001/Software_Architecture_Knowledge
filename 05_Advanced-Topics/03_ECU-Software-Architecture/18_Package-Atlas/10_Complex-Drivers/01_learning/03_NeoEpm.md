@@ -13,7 +13,7 @@ sources:
     - { package: NeoEpm, path: "NeoEpm/NeoEpmSyn_CrSPos" }
     - { package: NeoEpm, path: "NeoEpm/NeoEpmSeq_EveHndlr" }
     - { package: NeoConf, path: "NeoConf/NeoEpm" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

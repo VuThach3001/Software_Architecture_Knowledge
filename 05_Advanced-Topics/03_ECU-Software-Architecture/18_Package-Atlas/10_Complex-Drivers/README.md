@@ -55,11 +55,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoCDShdG — the shared timer library of the complex drivers](01_learning/01_NeoCDShdG.md) · [practice](04_practice/01_NeoCDShdG.toml) | `01_learning/01_NeoCDShdG.md` | draft |
-| 02 | [NeoDosCpt — drivers for the actuators of a dosing system](01_learning/02_NeoDosCpt.md) · [practice](04_practice/02_NeoDosCpt.toml) | `01_learning/02_NeoDosCpt.md` | draft |
-| 03 | [NeoEpm — where is the crankshaft, and how fast does it turn](01_learning/03_NeoEpm.md) · [practice](04_practice/03_NeoEpm.toml) | `01_learning/03_NeoEpm.md` | draft |
-| 04 | [NeoESVlv — a valve driver that learns the switching times of its valve](01_learning/04_NeoESVlv.md) · [practice](04_practice/04_NeoESVlv.toml) | `01_learning/04_NeoESVlv.md` | draft |
-| 05 | [NeoInjVlv — from a planned injection to an exact pulse at the injector](01_learning/05_NeoInjVlv.md) · [practice](04_practice/05_NeoInjVlv.toml) | `01_learning/05_NeoInjVlv.md` | draft |
+| 01 | [NeoCDShdG — the shared timer library of the complex drivers](01_learning/01_NeoCDShdG.md) · [practice](04_practice/01_NeoCDShdG.toml) | `01_learning/01_NeoCDShdG.md` | reviewed |
+| 02 | [NeoDosCpt — drivers for the actuators of a dosing system](01_learning/02_NeoDosCpt.md) · [practice](04_practice/02_NeoDosCpt.toml) | `01_learning/02_NeoDosCpt.md` | reviewed |
+| 03 | [NeoEpm — where is the crankshaft, and how fast does it turn](01_learning/03_NeoEpm.md) · [practice](04_practice/03_NeoEpm.toml) | `01_learning/03_NeoEpm.md` | reviewed |
+| 04 | [NeoESVlv — a valve driver that learns the switching times of its valve](01_learning/04_NeoESVlv.md) · [practice](04_practice/04_NeoESVlv.toml) | `01_learning/04_NeoESVlv.md` | reviewed |
+| 05 | [NeoInjVlv — from a planned injection to an exact pulse at the injector](01_learning/05_NeoInjVlv.md) · [practice](04_practice/05_NeoInjVlv.toml) | `01_learning/05_NeoInjVlv.md` | reviewed |
 
 ### Which package do I open?
 

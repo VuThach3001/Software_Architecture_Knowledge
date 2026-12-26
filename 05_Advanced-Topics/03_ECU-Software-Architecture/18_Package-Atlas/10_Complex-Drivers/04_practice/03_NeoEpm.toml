@@ -3,7 +3,7 @@ note = "atlas-complex-drivers-n-03-neoepm"
 [[item]]
 id = "atlas-complex-drivers-q-0015"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The engine speed looks right, but the absolute position is not valid. Which folder group do you open first?"
 options = ["`NeoEpmSeq_*`", "`NeoEpmSyn_*`", "`NeoEpmHAgClk_*`", "`NeoEpmRRS_*`"]
@@ -13,7 +13,7 @@ explanation = "The synchronisation group turns the counter of the teeth into an 
 [[item]]
 id = "atlas-complex-drivers-q-0016"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do the start angles of the engine-synchronous tasks come from?"
 options = ["From the injection planning", "From the timer driver in `Mcal`", "From the sequence group of `NeoEpm`", "From the drivers of the output stages"]
@@ -23,7 +23,7 @@ explanation = "`NeoEpmSeq_*` holds the sequence of angle events and starts the t
 [[item]]
 id = "atlas-complex-drivers-q-0017"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is `NeoEpm` different from the other drivers in this cluster?"
 options = ["It gets no set points, because it is a sensor driver", "It has no interrupts, because it only polls", "It uses no timer channels, because it only counts", "It serves one package, because its data is private"]
@@ -33,7 +33,7 @@ explanation = "It delivers position and speed to nearly all packages. The projec
 [[item]]
 id = "atlas-complex-drivers-q-0018"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Follow one crank edge from the sensor to a task that starts at an angle. Name the four stations."
 model_answer = "A small program in the timer module stores time and angle of the edge. The crank interrupt looks for the gap, counts and adjusts the angle clock. At a selected edge it sends an event to `NeoTask_SyncPre`. There the position is calculated, and the sequence part starts the next angle-based task."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "atlas-complex-drivers-q-0019"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Angle clock"
 back = "Fine angle steps between two teeth, made in the timer module. Outputs can compare against it as they do against time."
@@ -55,7 +55,7 @@ back = "Fine angle steps between two teeth, made in the timer module. Outputs ca
 [[item]]
 id = "atlas-complex-drivers-q-0020"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which hardware does `NeoEpm` own?"
 back = "The timer inputs of the crank and camshaft sensors and the angle clock."
@@ -63,7 +63,7 @@ back = "The timer inputs of the crank and camshaft sensors and the angle clock."
 [[item]]
 id = "atlas-complex-drivers-q-0021"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do other complex drivers use `NeoEpm`?"
 back = "They call it to convert a time into an angle and back, and they read speed and state of the synchronisation."

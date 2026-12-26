@@ -14,7 +14,7 @@ sources:
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjVlv_ProgInj" }
     - { package: NeoConf, path: "NeoConf/NeoInjVlv" }
     - { package: configuration_output, path: "_neoout/NeoInjVlv_PBCfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
