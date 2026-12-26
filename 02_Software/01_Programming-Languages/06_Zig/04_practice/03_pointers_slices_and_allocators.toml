@@ -1,0 +1,74 @@
+note = "zig-n-03-pointers-slices-and-allocators"
+
+[[item]]
+id = "zig-q-0301"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which type describes several `u16` together with their number at run time?"
+options = ["`*u16`", "`[*]u16`", "`[]u16`", "`?*u16`"]
+answer = 2
+explanation = "A slice is a pointer and a length. [*]u16 points to an unknown number of elements, *u16 to exactly one, and ?*u16 to one or none."
+source = { ref = "Zig Language Reference 0.17.1", section = "Slices" }
+
+[[item]]
+id = "zig-q-0302"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`const a = [_]u8{ 1, 2, 3, 4, 5 }; const s = a[1..4];` What is `s.len`?"
+answer = 3
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "The end of the range is not included: the slice contains the elements 1, 2 and 3 with the values 2, 3, 4."
+source = { ref = "Zig Language Reference 0.17.1", section = "Slices" }
+
+[[item]]
+id = "zig-q-0303"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A function returns a slice of its local array. What does Zig do?"
+options = ["It moves the array to the heap", "It gives no guarantee: the slice points to dead memory", "It copies the array to the caller", "It extends the life of the array to the end of the program"]
+answer = 1
+explanation = "Zig does not track lifetimes. Return a copy made with an allocator, return the array by value, or let the caller pass the buffer."
+source = { ref = "Zig Language Reference 0.17.1", section = "Memory" }
+
+[[item]]
+id = "zig-q-0304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why do library functions in Zig take an allocator as a parameter? Name three situations in which the caller chooses a different one, and one mistake that this design does not prevent."
+model_answer = """
+The function does not decide where memory comes from, and the reader sees in the signature that it allocates. A device with fixed RAM passes
+a FixedBufferAllocator on a static array. A program that handles one request after the other passes an ArenaAllocator and frees everything
+at once. A test passes std.testing.allocator, which reports leaks. A PC program passes a general allocator. The design does not prevent the
+use of memory after it was freed, and nobody checks at compile time that the caller frees the result.
+"""
+rubric = ["The caller decides about the memory", "Allocation is visible in the signature", "Fixed buffer for a device", "Arena for a common end of life", "Testing allocator for leaks", "Use after free or a forgotten free is still possible"]
+source = { ref = "Zig Language Reference 0.17.1", section = "Choosing an Allocator" }
+
+[[item]]
+id = "zig-q-0305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which call frees what `gpa.create(T)` returned, and which what `gpa.alloc(T, n)` returned?"
+back = "`gpa.destroy(pointer)` for `create`, `gpa.free(slice)` for `alloc`."
+
+[[item]]
+id = "zig-q-0306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `std.testing.checkAllAllocationFailures` do?"
+back = "It runs a function many times and lets a different allocation fail each time. It finds leaks and crashes on the error paths."
+
+[[item]]
+id = "zig-q-0307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why can `?*T` have the same size as `*T`?"
+back = "A normal pointer is never 0, so the address 0 can stand for `null`. No extra byte is needed."

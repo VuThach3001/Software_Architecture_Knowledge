@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" width="960" height="432" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">One computer builds for several targets</title>
+<desc id="d">The same two source files are built on a Windows PC for Windows, for 64-bit Arm Linux and for 32-bit Arm Linux. Only the target option changes.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 7.8s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 7.8s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v2{animation:kv2 7.8s linear infinite}
+@keyframes kv3{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v3{animation:kv3 7.8s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 7.8s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v5{animation:kv5 7.8s linear infinite}
+}
+</style>
+<rect width="960" height="432" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">One computer builds for several targets</text>
+<rect x="28" y="64" width="500" height="116.8" rx="10" fill="#1d2b36"/><text x="42" y="84" font-size="12.5" fill="#9fb6c6" xml:space="preserve">on the PC</text>
+<g class="s v0"><rect x="33" y="95" width="490" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="120.6" width="490" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="146.2" width="490" height="23.6" rx="5" fill="#b85c00"/></g>
+<text x="42" y="111.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">zig build</text>
+<text x="42" y="137.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">zig build -Dtarget=aarch64-linux-musl</text>
+<text x="42" y="163.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">zig build -Dtarget=arm-linux-musleabihf</text>
+<rect x="28" y="206" width="130" height="50" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="93" y="235.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">main.zig</text>
+<rect x="28" y="272" width="130" height="50" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="93" y="301.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">filter.c</text>
+<rect x="212" y="206" width="316" height="116" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="370" y="251.4" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">zig</text><text x="370" y="270.4" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">Zig compiler, Clang, linker</text><text x="370" y="289.4" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">sources of the C libraries</text>
+<path d="M160,231 L209,231" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M209,231 L199.0,236.5 L199.0,225.5 Z" fill="#375165"/>
+<path d="M160,297 L209,297" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M209,297 L199.0,302.5 L199.0,291.5 Z" fill="#375165"/>
+<g class="s v3"><rect x="660" y="84" width="270" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="795" y="114.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Windows PC</text><text x="795" y="133.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">cfilter.exe, MinGW</text></g>
+<g class="s v0"><rect x="658" y="82" width="274" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><path d="M530,264 L594,264 L594,119 L657,119" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M657,119 L647.0,124.5 L647.0,113.5 Z" fill="#d9730d"/></g>
+<g class="s v4"><rect x="660" y="174" width="270" height="70" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="795" y="204.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">64-bit Arm, Linux</text><text x="795" y="223.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">ELF 64-bit, musl</text></g>
+<g class="s v1"><rect x="658" y="172" width="274" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="660" y="174" width="270" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="795" y="214.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">64-bit Arm, Linux</text></g>
+<g class="s v1"><path d="M530,264 L594,264 L594,209 L657,209" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M657,209 L647.0,214.5 L647.0,203.5 Z" fill="#d9730d"/></g>
+<g class="s v2"><rect x="660" y="264" width="270" height="70" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="795" y="294.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">32-bit Arm, Linux</text><text x="795" y="313.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">ELF 32-bit, musl</text></g>
+<g class="s v2"><rect x="658" y="262" width="274" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="660" y="264" width="270" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="795" y="304.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">32-bit Arm, Linux</text></g>
+<g class="s v2"><path d="M530,264 L594,264 L594,299 L657,299" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M657,299 L647.0,304.5 L647.0,293.5 Z" fill="#d9730d"/></g>
+<rect x="24" y="360" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="360" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="381" r="11" fill="#152f43"/><text x="44" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="386" font-size="14" fill="#152f43" xml:space="preserve">Without an option: a program for this</text><text x="62" y="404" font-size="14" fill="#152f43" xml:space="preserve">PC.</text>
+<rect x="332" y="360" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="360" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="381" r="11" fill="#152f43"/><text x="352" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="386" font-size="14" fill="#152f43" xml:space="preserve">aarch64-linux-musl: the same sources</text><text x="370" y="404" font-size="14" fill="#152f43" xml:space="preserve">for a 64-bit Arm board.</text>
+<rect x="640" y="360" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="360" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="381" r="11" fill="#152f43"/><text x="660" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="386" font-size="14" fill="#152f43" xml:space="preserve">arm-linux-musleabihf: for a 32-bit</text><text x="678" y="404" font-size="14" fill="#152f43" xml:space="preserve">Arm board.</text>
+</svg>

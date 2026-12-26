@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" width="960" height="412" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">zig build runs only the steps that changed</title>
+<desc id="d">Four builds of the same project. Unchanged steps come from the cache, changed ones and everything after them run again.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="412" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">zig build runs only the steps that changed</text>
+<text x="30" y="82" font-size="14" fill="#375165" xml:space="preserve">Terminal</text>
+<rect x="30" y="90" width="330" height="124.4" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="35" y="103" width="320" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="35" y="128.6" width="320" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="35" y="154.2" width="320" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="35" y="179.8" width="320" height="23.6" rx="5" fill="#b85c00"/></g>
+<text x="44" y="119.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">zig build</text>
+<text x="44" y="145.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">zig build</text>
+<text x="44" y="171.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">zig build -Dversion=1.2.0</text>
+<text x="44" y="196.72" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">zig build -Dversion=1.2.0</text>
+<text x="30" y="246" font-size="14" fill="#152f43" xml:space="preserve">ran</text>
+<rect x="60" y="233" width="26" height="16" rx="4" fill="#ffe4b3" stroke="#8aa3b5"/>
+<text x="106" y="246" font-size="14" fill="#152f43" xml:space="preserve">from the cache</text>
+<rect x="210" y="233" width="26" height="16" rx="4" fill="#d9f2d9" stroke="#8aa3b5"/>
+<rect x="400" y="76" width="150" height="50" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="475" y="105.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">-Dversion</text>
+<g class="s v2"><rect x="398" y="74" width="154" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="400" y="246" width="150" height="50" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="475" y="275.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">src/*.zig</text>
+<g class="s v3"><rect x="398" y="244" width="154" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="400" y="150" width="150" height="74" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="475" y="182.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">options</text><text x="475" y="201.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">runs</text></g>
+<g class="s v4"><rect x="398" y="148" width="154" height="78" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="400" y="150" width="150" height="74" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="475" y="182.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">options</text><text x="475" y="201.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">cached</text></g>
+<g class="s v6"><rect x="600" y="190" width="150" height="74" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="675" y="222.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">compile</text><text x="675" y="241.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">runs</text></g>
+<g class="s v6"><rect x="598" y="188" width="154" height="78" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="600" y="190" width="150" height="74" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="675" y="222.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">compile</text><text x="675" y="241.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">cached</text></g>
+<g class="s v6"><rect x="800" y="190" width="136" height="74" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="868" y="222.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">install</text><text x="868" y="241.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">runs</text></g>
+<g class="s v6"><rect x="798" y="188" width="140" height="78" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="800" y="190" width="136" height="74" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="868" y="222.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">install</text><text x="868" y="241.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">cached</text></g>
+<path d="M475,128 L475,147" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M475,147 L469.5,137.0 L480.5,137.0 Z" fill="#375165"/>
+<path d="M552,187 L574,187 L574,215 L597,215" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M597,215 L587.0,220.5 L587.0,209.5 Z" fill="#375165"/>
+<path d="M552,271 L574,271 L574,240 L597,240" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M597,240 L587.0,245.5 L587.0,234.5 Z" fill="#375165"/>
+<path d="M752,227 L797,227" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M797,227 L787.0,232.5 L787.0,221.5 Z" fill="#375165"/>
+<rect x="24" y="322" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="322" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="343" r="11" fill="#152f43"/><text x="44" y="348" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="348" font-size="14" fill="#152f43" xml:space="preserve">First build: the cache is</text><text x="62" y="366" font-size="14" fill="#152f43" xml:space="preserve">empty, so every step</text><text x="62" y="384" font-size="14" fill="#152f43" xml:space="preserve">runs.</text>
+<rect x="255" y="322" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="322" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="343" r="11" fill="#152f43"/><text x="275" y="348" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="348" font-size="14" fill="#152f43" xml:space="preserve">Nothing changed: all</text><text x="293" y="366" font-size="14" fill="#152f43" xml:space="preserve">steps come from the</text><text x="293" y="384" font-size="14" fill="#152f43" xml:space="preserve">cache.</text>
+<rect x="486" y="322" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="322" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="343" r="11" fill="#152f43"/><text x="506" y="348" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="348" font-size="14" fill="#152f43" xml:space="preserve">New option value: every</text><text x="524" y="366" font-size="14" fill="#152f43" xml:space="preserve">step that depends on it</text><text x="524" y="384" font-size="14" fill="#152f43" xml:space="preserve">runs again.</text>
+<rect x="717" y="322" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="322" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="343" r="11" fill="#152f43"/><text x="737" y="348" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="348" font-size="14" fill="#152f43" xml:space="preserve">Only crc8.zig changed:</text><text x="755" y="366" font-size="14" fill="#152f43" xml:space="preserve">the options stay cached.</text>
+</svg>

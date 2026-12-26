@@ -1,0 +1,73 @@
+note = "zig-n-04-comptime"
+
+[[item]]
+id = "zig-q-0401"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "How do you write a generic container type in Zig?"
+options = ["A struct with the keyword generic", "A macro that is expanded for each type", "A file per type, made by the build", "A function that takes a type and returns a struct"]
+answer = 3
+explanation = "Types are values at compile time, so an ordinary function can take one and return another."
+source = { ref = "Zig Language Reference 0.17.1", section = "Generic Data Structures" }
+
+[[item]]
+id = "zig-q-0402"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`const table = makeTable();` stands at file level. When does `makeTable` run?"
+options = ["While the program is compiled", "At the start of main", "At the first access to table", "When the build script calls it"]
+answer = 0
+explanation = "Expressions at file level are always evaluated at compile time. No keyword is needed."
+source = { ref = "Zig Language Reference 0.17.1", section = "Compile-Time Expressions" }
+
+[[item]]
+id = "zig-q-0403"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A loop at compile time ends with \"evaluation exceeded 1000 backwards branches\". What is the right step, if the loop is correct?"
+options = ["Build in the mode fast", "Raise the limit with @setEvalBranchQuota", "Replace for by inline for", "Mark the function as export"]
+answer = 1
+explanation = "The limit protects against endless loops in the compiler. The builtin raises it for this evaluation."
+source = { ref = "Zig Language Reference 0.17.1", section = "@setEvalBranchQuota" }
+
+[[item]]
+id = "zig-q-0404"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Compare a configuration check written with `#if … #error` in C and one written in a `comptime` block in Zig. Name two advantages of Zig and one job that still needs a generator."
+model_answer = """
+Both stop the build with a message. The preprocessor sees only integers and macros: it does not know types, sizes or constants of the
+language, and an undefined name silently counts as 0. The Zig block is normal code: it can use typed constants, sizeOf, loops and functions,
+and a wrong name is an error. It also sits next to the declaration that it checks. Compile-time code cannot read files or start programs, so
+data from an ARXML file or a spreadsheet still needs a generator, for example a step of build.zig.
+"""
+rubric = ["Both stop the build", "Zig checks typed values and sizes, not only macros", "A wrong name is an error, not 0", "Normal functions and loops can be used", "Reading external files still needs a generator"]
+source = { ref = "Zig Language Reference 0.17.1", section = "comptime" }
+
+[[item]]
+id = "zig-q-0405"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is the C counterpart of `@compileError(\"text\")`?"
+back = "`#error text`. In Zig it counts only if the compiler really evaluates this branch, so it can stand inside a normal `if`."
+
+[[item]]
+id = "zig-q-0406"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does a loop over the fields of a struct need `inline for`?"
+back = "The list of field types exists only in the compiler. `inline for` is unrolled there: one copy of the body per field, each with its own type."
+
+[[item]]
+id = "zig-q-0407"
+type = "card"
+status = "draft"
+part = 1
+prompt = "A generic Zig function has a mistake that concerns only `f32`. When do you see it?"
+back = "At the first use with `f32`. Generic code is checked only for the types it is really used with."

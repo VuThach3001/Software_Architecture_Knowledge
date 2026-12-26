@@ -1,0 +1,4 @@
+# build output of zig build
+.zig-cache/
+zig-out/
+zig-pkg/
