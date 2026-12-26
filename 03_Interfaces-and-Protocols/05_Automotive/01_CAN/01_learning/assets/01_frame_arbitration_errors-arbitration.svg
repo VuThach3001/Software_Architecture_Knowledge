@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530" role="img" aria-labelledby="title description">
+  <title id="title">Bitwise arbitration of three CAN identifiers</title>
+  <desc id="description">Nodes A, B and C start together with the invented identifiers 0x120, 0x1A4 and 0x3C0. A cursor moves over the start bit and the 11 identifier bits. At id bit 9 node C sends recessive but reads dominant, so it stops. At id bit 7 node B stops for the same reason. The bus line equals the bits of node A, which continues with its frame.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .head { font-size: 16px; font-weight: 700; fill: #436079 }
+    .name { font-size: 19px; font-weight: 700 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 700 }
+    .bit { font-family: ui-monospace, Consolas, monospace; font-size: 18px; font-weight: 700 }
+    .body { font-size: 17px; fill: #375165 }
+    .stop { font-size: 16px; font-weight: 700; fill: #a3271d }
+    .wave { fill: none; stroke: #1674ae; stroke-width: 3.5; stroke-linejoin: round }
+    .win { stroke: #00796b }
+    .idle { fill: none; stroke: #92a9ba; stroke-width: 2.5; stroke-dasharray: 5 6 }
+    .grid { stroke: #dbe5eb; stroke-width: 1.2 }
+    .cursor { fill: #ffe4b3; opacity: 0 }
+    @keyframes walk { from { transform: translateX(0) } to { transform: translateX(744px) } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .cursor { opacity: .75; animation: walk 12s steps(12, end) infinite }
+    }
+  </style>
+  <rect width="1000" height="530" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="44" font-size="27" font-weight="750">The lowest identifier keeps the bus</text>
+  <rect x="184" y="62" width="776" height="396" rx="14" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+  <rect class="cursor" x="200" y="66" width="62" height="388" rx="8"/>
+  <g class="grid">
+    <path d="M200 104V452"/>
+    <path d="M262 104V452"/>
+    <path d="M324 104V452"/>
+    <path d="M386 104V452"/>
+    <path d="M448 104V452"/>
+    <path d="M510 104V452"/>
+    <path d="M572 104V452"/>
+    <path d="M634 104V452"/>
+    <path d="M696 104V452"/>
+    <path d="M758 104V452"/>
+    <path d="M820 104V452"/>
+    <path d="M882 104V452"/>
+    <path d="M944 104V452"/>
+  </g>
+  <text class="head" x="231" y="90" text-anchor="middle">SOF</text>
+  <text class="head" x="293" y="90" text-anchor="middle">10</text>
+  <text class="head" x="355" y="90" text-anchor="middle">9</text>
+  <text class="head" x="417" y="90" text-anchor="middle">8</text>
+  <text class="head" x="479" y="90" text-anchor="middle">7</text>
+  <text class="head" x="541" y="90" text-anchor="middle">6</text>
+  <text class="head" x="603" y="90" text-anchor="middle">5</text>
+  <text class="head" x="665" y="90" text-anchor="middle">4</text>
+  <text class="head" x="727" y="90" text-anchor="middle">3</text>
+  <text class="head" x="789" y="90" text-anchor="middle">2</text>
+  <text class="head" x="851" y="90" text-anchor="middle">1</text>
+  <text class="head" x="913" y="90" text-anchor="middle">0</text>
+  <text class="head" x="34" y="90">Id bit</text>
+  <text class="name" x="34" y="136">Node A</text>
+  <text class="mono" x="34" y="160">0x120</text>
+  <path class="wave win" d="M200 162H262H324H386V116H448V162H510H572V116H634V162H696H758H820H882H944"/>
+  <text class="bit" x="231" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="293" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="355" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="417" y="145" text-anchor="middle">1</text>
+  <text class="bit" x="479" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="541" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="603" y="145" text-anchor="middle">1</text>
+  <text class="bit" x="665" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="727" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="789" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="851" y="145" text-anchor="middle">0</text>
+  <text class="bit" x="913" y="145" text-anchor="middle">0</text>
+  <text class="name" x="34" y="218">Node B</text>
+  <text class="mono" x="34" y="242">0x1A4</text>
+  <path class="wave" d="M200 244H262H324H386V198H448H510"/>
+  <text class="bit" x="231" y="227" text-anchor="middle">0</text>
+  <text class="bit" x="293" y="227" text-anchor="middle">0</text>
+  <text class="bit" x="355" y="227" text-anchor="middle">0</text>
+  <text class="bit" x="417" y="227" text-anchor="middle">1</text>
+  <text class="bit" x="479" y="227" text-anchor="middle">1</text>
+  <path class="idle" d="M510 198H944"/>
+  <rect x="452" y="192" width="54" height="58" rx="10" fill="none" stroke="#c0392b" stroke-width="3"/>
+  <text class="stop" x="522" y="227">sends 1, reads 0: stops and listens</text>
+  <text class="name" x="34" y="300">Node C</text>
+  <text class="mono" x="34" y="324">0x3C0</text>
+  <path class="wave" d="M200 326H262H324V280H386"/>
+  <text class="bit" x="231" y="309" text-anchor="middle">0</text>
+  <text class="bit" x="293" y="309" text-anchor="middle">0</text>
+  <text class="bit" x="355" y="309" text-anchor="middle">1</text>
+  <path class="idle" d="M386 280H944"/>
+  <rect x="328" y="274" width="54" height="58" rx="10" fill="none" stroke="#c0392b" stroke-width="3"/>
+  <text class="stop" x="398" y="309">sends 1, reads 0: stops and listens</text>
+  <path d="M184 366H960" stroke="#a9becd" stroke-width="1.5"/>
+  <text class="name" x="34" y="406">Bus</text>
+  <text class="mono" x="34" y="430">= 0x120</text>
+  <path class="wave win" d="M200 432H262H324H386V386H448V432H510H572V386H634V432H696H758H820H882H944"/>
+  <text class="bit" x="231" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="293" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="355" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="417" y="415" text-anchor="middle">1</text>
+  <text class="bit" x="479" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="541" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="603" y="415" text-anchor="middle">1</text>
+  <text class="bit" x="665" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="727" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="789" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="851" y="415" text-anchor="middle">0</text>
+  <text class="bit" x="913" y="415" text-anchor="middle">0</text>
+  <text class="body" x="34" y="489">High line: 1, recessive. Low line: 0, dominant. The bus is low as soon as one node sends 0.</text>
+  <text class="body" x="34" y="514">Node A never sees a difference, so it goes on with its frame. Nodes B and C try again after it.</text>
+</svg>

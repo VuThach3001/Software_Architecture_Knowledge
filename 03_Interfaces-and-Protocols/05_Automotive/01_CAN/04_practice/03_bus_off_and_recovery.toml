@@ -1,0 +1,77 @@
+note = "can-n-03-bus-off-and-recovery"
+
+[[item]]
+id = "can-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The TEC of a node is 0. Then 3 frames fail, 10 frames succeed and 2 frames fail. What is the TEC?"
+answer = 30
+answer_unit = "points"
+abs_tolerance = 0
+explanation = "3 × 8 = 24, then 24 - 10 = 14, then 14 + 2 × 8 = 30."
+
+[[item]]
+id = "can-q-0018"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The TEC of an invented node is 100, and from now on every attempt fails with a bit error. After how many attempts is the node in bus-off?"
+answer = 20
+answer_unit = "attempts"
+abs_tolerance = 0
+explanation = "256 - 100 = 156. 156 / 8 = 19.5, so the 20th attempt brings the TEC to 260."
+
+[[item]]
+id = "can-q-0019"
+status = "draft"
+part = 1
+type = "numeric"
+prompt = "What is the shortest time that a controller needs for 128 times 11 recessive bits on an idle bus with 250 kbit/s?"
+answer = 5.632
+answer_unit = "ms"
+abs_tolerance = 0.05
+explanation = "128 × 11 = 1,408 bits. One bit lasts 4 µs, so 5,632 µs = 5.632 ms."
+
+[[item]]
+id = "can-q-0020"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which of these situations alone can never bring a node to bus-off?"
+options = ["A short circuit between the two bus wires", "It is the only node that is awake on the bus", "It sends with a wrong bit rate", "Its transmit stage changes single bits"]
+answer = 1
+explanation = "It gets acknowledge errors and becomes error passive at 128. Then these errors no longer count, as long as nobody else answers."
+
+[[item]]
+id = "can-q-0021"
+status = "draft"
+part = 1
+type = "written"
+prompt = "Why does the software use a short waiting time for the first bus-offs and a long one later?"
+model_answer = "A short disturbance, such as a loose contact, should cost little time, so the node returns quickly. If bus-off comes again and again, the defect is probably permanent. Each return then disturbs the other nodes. A long wait leaves them most of the bus time."
+rubric = ["Short faults should heal quickly", "Repeated bus-off points to a permanent defect", "Every return disturbs the other nodes", "The long wait protects the rest of the bus"]
+
+[[item]]
+id = "can-q-0022"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between the error flags of an error-active and an error-passive node?"
+back = "Error active: six dominant bits, which destroy the frame for all. Error passive: six recessive bits, which cannot disturb the frame of another node."
+
+[[item]]
+id = "can-q-0023"
+status = "draft"
+part = 1
+type = "card"
+prompt = "At which counter values does a node become error passive and bus-off?"
+back = "Error passive: TEC or REC is 128 or more. Bus-off: TEC is 256 or more. The REC alone never leads to bus-off."
+
+[[item]]
+id = "can-q-0024"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What share of failed attempts keeps the TEC in balance?"
+back = "One in nine: one failure adds 8, and eight successes take 8 away. With more failures the TEC rises."

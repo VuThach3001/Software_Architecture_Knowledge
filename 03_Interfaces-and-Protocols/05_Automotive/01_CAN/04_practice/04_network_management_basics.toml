@@ -1,0 +1,76 @@
+note = "can-n-04-network-management-basics"
+
+[[item]]
+id = "can-q-0025"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A node no longer needs the bus. How do the other nodes learn this?"
+options = ["It sends a sleep command to all nodes", "It asks the master node for permission", "It clears the DLC of its messages", "It stops sending its own NM messages"]
+answer = 3
+explanation = "In AUTOSAR NM silence means that there is no need. The node keeps listening in ready sleep."
+
+[[item]]
+id = "can-q-0026"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "All values are invented. NM timeout 1,200 ms, wait time 600 ms, the same in all nodes. Node X releases the bus at 1.600 s. The last NM message on the bus is sent by node Y at 2.875 s. Y releases at 2.950 s. When does X reach bus sleep?"
+answer = 4.675
+answer_unit = "s"
+abs_tolerance = 0.001
+explanation = "Only the last NM message counts: 2.875 + 1.200 = 4.075 s prepare bus sleep, + 0.600 = 4.675 s bus sleep."
+
+[[item]]
+id = "can-q-0027"
+status = "draft"
+part = 1
+type = "numeric"
+prompt = "A node woke the bus itself, and its NM message contains requests for partial networks. No other control bit is set. What is the value of the control byte, as a decimal number?"
+answer = 80
+answer_unit = "(decimal)"
+abs_tolerance = 0
+explanation = "Bit 4 (active wake-up) is 16 and bit 6 (partial networks) is 64. 16 + 64 = 80 = 0x50."
+
+[[item]]
+id = "can-q-0028"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The request byte for partial networks is 0x50, and the mask of a node is 0x0F. What does the node do with this NM message?"
+options = ["It must stay awake for bit 4", "It ignores it for its timeout", "It goes to repeat message", "It answers with its own mask"]
+answer = 1
+explanation = "0x50 AND 0x0F = 0. No requested group belongs to this node, so the message does not restart its NM timeout."
+
+[[item]]
+id = "can-q-0029"
+status = "draft"
+part = 3
+type = "written"
+prompt = "In a trace, two nodes fall asleep together. 100 ms later one frame of a third node wakes them, and this repeats. Which node do you examine, and what do you look for?"
+model_answer = "Examine the third node, which was still awake. Compare its NM timeout and its wait time with those of the others. If one of them is longer, it still sends application messages after the others are asleep, and any traffic wakes their transceivers. All nodes need the same two times."
+rubric = ["The third node is the suspect", "Compare NM timeout and wait time", "Late application messages wake the others", "The times must be equal in all nodes"]
+
+[[item]]
+id = "can-q-0030"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between ready sleep and prepare bus sleep?"
+back = "Ready sleep: this node needs nothing, but others still do. The bus is awake. Prepare bus sleep: nobody needs the bus. The last frames leave, then it is quiet."
+
+[[item]]
+id = "can-q-0031"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a passive wake-up?"
+back = "Traffic on the bus wakes the node through its transceiver. The node has no own need and follows the others."
+
+[[item]]
+id = "can-q-0032"
+status = "draft"
+part = 4
+type = "card"
+prompt = "How does direct OSEK NM organise the nodes?"
+back = "As a logical ring. Each node passes a ring message to the next one. The bus sleeps when all nodes in the ring agree."

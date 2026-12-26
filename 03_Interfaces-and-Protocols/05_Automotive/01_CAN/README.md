@@ -28,22 +28,40 @@ CAN and CAN FD: frames, arbitration and errors, bus-off and recovery, network ma
 <sub>Links from the [Embedded Engineering Roadmap](../../../Embedded-Engineering-Roadmap.md) by Meysam Parvizi, CC BY-SA 4.0.</sub>
 
 ## Key Concepts
-- Frames, identifiers and arbitration
-- CAN FD
-- Error counters and bus-off
-- Network management
-- ISO 15765-2 transport protocol
+- Dominant and recessive level, the data frame, bit stuffing
+- Bitwise arbitration, acknowledge and the five error types
+- CAN FD: two bit rates, up to 64 bytes, stronger checksum
+- Error counters, error passive, bus-off and recovery
+- Network management: how all nodes sleep and wake together
+- ISO 15765-2 transport protocol: long messages in small frames
+
+## Map
+```mermaid
+flowchart TB
+  A["01 · Frame, arbitration, errors<br/>How does one frame cross the bus?"] --> B["02 · CAN FD<br/>How do more bytes fit in?"]
+  A --> C["03 · Bus-off and recovery<br/>What if a node fails again and again?"]
+  A --> D["04 · Network management<br/>When may the whole bus sleep?"]
+  A --> E["05 · Transport protocol<br/>How do long messages travel?"]
+  B --> E
+  classDef wire fill:#cfe8ff,color:#17324d
+  classDef node fill:#ffe4b3,color:#4a3300
+  classDef msg fill:#d9f2d9,color:#193c2c
+  class A,B wire
+  class C,D node
+  class E msg
+```
+*Start with note 01. The other notes need its frame, its error flag and its bit counts.*
 
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Each note has eight practice items in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Frame arbitration errors | `01_learning/01_frame_arbitration_errors.md` | planned |
-| 02 | CAN FD | `01_learning/02_can_fd.md` | planned |
-| 03 | Bus off and recovery | `01_learning/03_bus_off_and_recovery.md` | planned |
-| 04 | Network management basics | `01_learning/04_network_management_basics.md` | planned |
-| 05 | Transport protocol ISO 15765 | `01_learning/05_transport_protocol_iso_15765.md` | planned |
+| 01 | [CAN frame, arbitration and errors](01_learning/01_frame_arbitration_errors.md) · [practice](04_practice/01_frame_arbitration_errors.toml) | `01_learning/01_frame_arbitration_errors.md` | draft |
+| 02 | [CAN FD](01_learning/02_can_fd.md) · [practice](04_practice/02_can_fd.toml) | `01_learning/02_can_fd.md` | draft |
+| 03 | [Bus-off and recovery](01_learning/03_bus_off_and_recovery.md) · [practice](04_practice/03_bus_off_and_recovery.toml) | `01_learning/03_bus_off_and_recovery.md` | draft |
+| 04 | [Network management basics](01_learning/04_network_management_basics.md) · [practice](04_practice/04_network_management_basics.toml) | `01_learning/04_network_management_basics.md` | draft |
+| 05 | [Transport protocol ISO 15765-2](01_learning/05_transport_protocol_iso_15765.md) · [practice](04_practice/05_transport_protocol_iso_15765.toml) | `01_learning/05_transport_protocol_iso_15765.md` | draft |
 
 ## In the Reference Package
 - `NeoCanStack` (`neo_Can` for the M_CAN controller, CanIf, CanSM, CanNm, CanTrcv), `NeoComPtc` (CanTp), `NeoComServices` (Com, PduR, Nm).
