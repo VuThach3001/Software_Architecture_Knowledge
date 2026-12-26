@@ -10,7 +10,7 @@ sources:
     - { package: NeoThDev, path: "NeoThDev" }
     - { package: NeoElSS, path: "NeoElSS" }
     - { package: NeoElDev, path: "NeoElDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

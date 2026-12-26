@@ -9,7 +9,7 @@ sources:
     - { package: NeoTDev, path: "NeoTDev/NeoEngDa_TEng" }
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwCtl_StM" }
     - { package: NeoGlwSys, path: "NeoGlwSys/NeoGlwCtl_PwrCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

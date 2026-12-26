@@ -9,7 +9,7 @@ sources:
     - { package: NeoTME, path: "NeoTME" }
     - { package: NeoEngM, path: "NeoEngM" }
     - { package: NeoEngTmr, path: "NeoEngTmr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

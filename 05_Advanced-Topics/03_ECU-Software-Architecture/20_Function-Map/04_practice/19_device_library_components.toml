@@ -2,7 +2,7 @@ note = "ecu-function-map-n-19-device-library-components"
 
 [[item]]
 id = "ecu-function-map-q-1901"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A sensor can be read as an analogue, a PWM or a SENT signal. Which component chooses the raw value that the rest of the chain uses?"
@@ -12,7 +12,7 @@ explanation = "The input blocks give their raw values to NeoDASwCpt_ElecRawArbn.
 
 [[item]]
 id = "ecu-function-map-q-1902"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A function, a workshop tester and a cleaning movement want to move the same actuator. Which component decides which set point counts?"
@@ -22,7 +22,7 @@ explanation = "NeoDASwCpt_SpArbn receives the requests and gives one set point t
 
 [[item]]
 id = "ecu-function-map-q-1903"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A physical sensor value is noisy. Explain at which two places of the block chain it can be smoothed, and which blocks do the smoothing."
@@ -31,7 +31,7 @@ rubric = ["Names the raw value stage before the conversion", "Names the physical
 
 [[item]]
 id = "ecu-function-map-q-1904"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between a building block and a composition in the device library?"
@@ -39,7 +39,7 @@ back = "A block does one small step and knows no device. A composition connects 
 
 [[item]]
 id = "ecu-function-map-q-1905"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which way does an actuator request take after `NeoDASwCpt_ActrOutpCnvn`?"
@@ -47,7 +47,7 @@ back = "This block makes a duty cycle and gives it to one of the power stage dri
 
 [[item]]
 id = "ecu-function-map-q-1906"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the last block of the sensor chain, `NeoDASwCpt_SubFct`, offer to the readers?"

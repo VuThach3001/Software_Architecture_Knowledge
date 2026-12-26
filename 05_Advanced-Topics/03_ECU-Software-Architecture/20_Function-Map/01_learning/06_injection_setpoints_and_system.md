@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoInjSet, path: "NeoInjSet" }
     - { package: NeoInjSys, path: "NeoInjSys" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

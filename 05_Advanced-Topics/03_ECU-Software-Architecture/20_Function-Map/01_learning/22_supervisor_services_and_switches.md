@@ -9,7 +9,7 @@ sources:
     - { package: NeoHESrv, path: "NeoHESrv" }
     - { package: NeoSysVar, path: "NeoSysVar" }
     - { package: NeoSIA, path: "NeoSIA" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

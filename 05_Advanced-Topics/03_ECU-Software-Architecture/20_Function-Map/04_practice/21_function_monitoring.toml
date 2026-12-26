@@ -2,7 +2,7 @@ note = "ecu-function-map-n-21-function-monitoring"
 
 [[item]]
 id = "ecu-function-map-q-2101"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which component adapts the fast bus signals to the inputs of the monitoring, for example for the subject torque?"
@@ -12,7 +12,7 @@ explanation = "NeoMoFRx_Adp stands between the fast received frames and their re
 
 [[item]]
 id = "ecu-function-map-q-2102"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Many components belong to single injection corrections. Which component brings these corrections together?"
@@ -22,7 +22,7 @@ explanation = "All components of the correction group give their results to NeoM
 
 [[item]]
 id = "ecu-function-map-q-2103"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The vehicle side changes how it sends the torque request. Describe the way of this data through the monitoring components, and say what the map cannot decide for you."
@@ -31,7 +31,7 @@ rubric = ["Starts with the fast received frames", "Names the receive adapter", "
 
 [[item]]
 id = "ecu-function-map-q-2104"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are level 1, level 2 and level 3 in an engine controller?"
@@ -39,7 +39,7 @@ back = "Level 1: the normal functions. Level 2: function monitoring, which looks
 
 [[item]]
 id = "ecu-function-map-q-2105"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do `MoF` and `MoX` mean in the component names of `NeoMo`?"
@@ -47,7 +47,7 @@ back = "`MoF` is function monitoring and `MoX` is extended monitoring. The subje
 
 [[item]]
 id = "ecu-function-map-q-2106"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does `NeoMo_Glbl` do for the other monitoring components?"

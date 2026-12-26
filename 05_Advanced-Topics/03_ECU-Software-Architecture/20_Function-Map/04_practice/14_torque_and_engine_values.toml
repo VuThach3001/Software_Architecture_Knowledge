@@ -3,7 +3,7 @@ note = "ecu-function-map-n-14-torque-and-engine-values"
 [[item]]
 id = "ecu-function-map-q-1401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component calculates how much torque remains for the main injection?"
 options = ["`NeoCnvSet_TrqPoI32Calc`", "`NeoCnvSet_TrqMICalc`", "`NeoActMod_TrqCalc`", "`NeoCoETS_TrqCalc`"]
@@ -13,7 +13,7 @@ explanation = "It takes the fast torque and the shares of the pilot and post inj
 [[item]]
 id = "ecu-function-map-q-1402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The display shows a wrong remaining distance to the next oil service. Which component calculates this value?"
 options = ["`NeoOilCtl_OvrFill`", "`NeoSLmpCtl_PrepnOil`", "`NeoOilQl_ParSet`", "`NeoOilLfT_Cal`"]
@@ -23,7 +23,7 @@ explanation = "`NeoOilLfT_Cal` calculates the remaining distance and time. `NeoO
 [[item]]
 id = "ecu-function-map-q-1403"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "On the test bench the engine makes less torque than requested, but the actual torque on the network fits the demand. Why does the network not show the error, and which components do you check?"
 model_answer = "The network value is a model value. NeoActMod_TrqCalc takes the inner torque from NeoActMod_Q2Trq, which multiplies the quantity from NeoInjCtl_qCo by the efficiency from NeoCnvSet_Trq2Q. The same efficiency was used to turn the wanted torque into fuel, so an error in it cancels out. I compare the efficiency with the measurement and check the base map of NeoPhyMod_GenCur and the correction of NeoPhyMod_CalcCor. If they fit, I look behind the desired quantity, at the injection."
@@ -32,7 +32,7 @@ rubric = ["Says that the actual torque is a model value", "Explains that the sam
 [[item]]
 id = "ecu-function-map-q-1404"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the difference between `NeoPthLead_TrqCalc` and `NeoPthSet_TrqCalc`?"
 back = "The lead path is the slow torque value and leads the air. The set path is the fast torque value and sets the fuel."
@@ -40,7 +40,7 @@ back = "The lead path is the slow torque value and leads the air. The set path i
 [[item]]
 id = "ecu-function-map-q-1405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component gives the off-times in `NeoEngTmr` their common clock, and who uses it?"
 back = "`NeoTiOff_VdClk`. `NeoTiOff_VdTiEngOff` and `NeoTiOff_VdTiStrtEndOff` read it."
@@ -48,7 +48,7 @@ back = "`NeoTiOff_VdClk`. `NeoTiOff_VdTiEngOff` and `NeoTiOff_VdTiStrtEndOff` re
 [[item]]
 id = "ecu-function-map-q-1406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the torque model help the temperature models of coolant and oil?"
 back = "`NeoPhyMod_PwrEntryCalc` estimates the heat that the engine gives to the coolant. The models for coolant and oil temperature read this value."

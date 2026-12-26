@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoInjHyd, path: "NeoInjHyd" }
     - { package: NeoInjCor, path: "NeoInjCor" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

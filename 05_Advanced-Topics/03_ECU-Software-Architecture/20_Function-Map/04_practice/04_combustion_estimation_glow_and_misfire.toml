@@ -3,7 +3,7 @@ note = "ecu-function-map-n-04-combustion-estimation-glow-and-misfire"
 [[item]]
 id = "ecu-function-map-q-0401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The glow plugs are heated in the right phase, but the heating power is not what you expect. Which component calculates it?"
 options = ["`NeoGlwCtl_StM`", "`NeoGlwPlg_DD_DigIn`", "`NeoGlwPlg_HwDrvr`", "`NeoGlwCtl_PwrCtl`"]
@@ -13,7 +13,7 @@ explanation = "The state machine decides the phase. `NeoGlwCtl_PwrCtl` calculate
 [[item]]
 id = "ecu-function-map-q-0402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component connects the misfire statistics with the fault management?"
 options = ["`NeoMisfDet_StcMisc`", "`NeoMisfDet_StcIfDSM`", "`NeoMisfDet_CmnMisc`", "`NeoMisfDet_SigSeln`"]
@@ -23,7 +23,7 @@ explanation = "`NeoMisfDet_StcExh` counts, and `NeoMisfDet_StcIfDSM` is the inte
 [[item]]
 id = "ecu-function-map-q-0403"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The glow lamp stays on too long. Explain which components you check, and why the device part is not among them."
 model_answer = "NeoGlwCtl_ActrCtl controls the lamp and its time, so I measure the lamp status there. If the status is right, I search on the way to the instrument cluster. If it is wrong, I check the inputs of this component: the phase and the engine temperature from the state machine NeoGlwCtl_StM, and the ambient pressure. Then I go back to the inputs of the state machine. The device part drives the plugs and reads their feedback. It does not decide the time of the lamp."
@@ -32,7 +32,7 @@ rubric = ["Starts at the component that controls the lamp", "Goes forward if the
 [[item]]
 id = "ecu-function-map-q-0404"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name the three components of the cylinder pressure model and their jobs."
 back = "`NeoCmbPMdl_InjChartc` describes the planned injections, `NeoCmbPMdl_PCalcn` calculates the pressure, and `NeoCmbPMdl_Adpr` collects the requested angles and hands out the pressures."
@@ -40,7 +40,7 @@ back = "`NeoCmbPMdl_InjChartc` describes the planned injections, `NeoCmbPMdl_PCa
 [[item]]
 id = "ecu-function-map-q-0405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the difference between `NeoGlwCtl` and `NeoGlwPlg` in a component name?"
 back = "`NeoGlwCtl` is the control part: phase, power, request and lamp. `NeoGlwPlg` is the device part: output, hardware access and feedback."
@@ -48,7 +48,7 @@ back = "`NeoGlwCtl` is the control part: phase, power, request and lamp. `NeoGlw
 [[item]]
 id = "ecu-function-map-q-0406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two learning functions does the misfire detection have, and what does each one learn?"
 back = "`NeoMisfDet_SegTiAdpn` learns the errors of the crankshaft wheel. `NeoMisfDet_DnAdpn` learns corrections for the prepared signal."

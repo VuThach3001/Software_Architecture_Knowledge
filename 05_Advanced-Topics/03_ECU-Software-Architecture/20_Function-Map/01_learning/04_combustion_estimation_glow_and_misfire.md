@@ -8,7 +8,7 @@ sources:
     - { package: NeoCmbEst, path: "NeoCmbEst" }
     - { package: NeoGlwSys, path: "NeoGlwSys" }
     - { package: NeoMisfDet, path: "NeoMisfDet" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

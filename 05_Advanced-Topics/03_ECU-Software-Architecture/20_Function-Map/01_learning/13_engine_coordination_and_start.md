@@ -9,7 +9,7 @@ sources:
     - { package: NeoEngStrt, path: "NeoEngStrt" }
     - { package: NeoEngDem, path: "NeoEngDem" }
     - { package: NeoSysCo, path: "NeoSysCo" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

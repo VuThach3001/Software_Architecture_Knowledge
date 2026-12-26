@@ -6,7 +6,7 @@ packages: [NeoMo]
 sources:
   code:
     - { package: NeoMo, path: "NeoMo" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

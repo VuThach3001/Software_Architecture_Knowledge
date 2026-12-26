@@ -9,7 +9,7 @@ sources:
     - { package: NeoAirMod, path: "NeoAirMod" }
     - { package: NeoBstCtl, path: "NeoBstCtl" }
     - { package: NeoBstSet, path: "NeoBstSet" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

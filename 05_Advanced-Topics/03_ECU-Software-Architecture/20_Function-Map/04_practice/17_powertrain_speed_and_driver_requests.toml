@@ -3,7 +3,7 @@ note = "ecu-function-map-n-17-powertrain-speed-and-driver-requests"
 [[item]]
 id = "ecu-function-map-q-1701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A function must know whether engine and wheels are connected. Which component provides this?"
 options = ["`NeoPT_TrqRat`", "`NeoTra_GearInfo`", "`NeoPT_SetData`", "`NeoPT_Grip`"]
@@ -13,7 +13,7 @@ explanation = "`NeoPT_Grip` reports the connection. The torque ratio and the gea
 [[item]]
 id = "ecu-function-map-q-1702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component tells the start functions which starting device is active?"
 options = ["`NeoStrt_VDModel`", "`NeoStrtCtl_StA`", "`NeoStrt_DD`", "`NeoT50_DD`"]
@@ -23,7 +23,7 @@ explanation = "`NeoStrtCtl_StA` controls the starter, and `NeoStrt_DD` reads the
 [[item]]
 id = "ecu-function-map-q-1703"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The driver asks for a start, but the starter does not turn. Explain why you begin at `NeoStrtCtl_StA` and how you continue."
 model_answer = "NeoStrtCtl_StA stands in the middle of the chain, so one look at its command splits the search. If there is no command, I go back to its inputs: the request to start the engine from NeoCoPOM_OpMode, the request to use the starter from NeoComScl_NetMtrx and the engine state from NeoCoEng_StEng. If the command is there, I go forward to the device: NeoStrt_DD returns the state and the diagnosis of the power stages, and NeoT50_DD reads the electrical start signal."
@@ -32,7 +32,7 @@ rubric = ["Says that the component is in the middle of the chain", "Without a co
 [[item]]
 id = "ecu-function-map-q-1704"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component corrects the torque at idle, and where does its result go?"
 back = "`NeoLIGov_PGovr`, the proportional part of the idle governor. Its torque goes to the torque coordination in `NeoCoETS_TrqCalc`."
@@ -40,7 +40,7 @@ back = "`NeoLIGov_PGovr`, the proportional part of the idle governor. Its torque
 [[item]]
 id = "ecu-function-map-q-1705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `NeoCoPOM_OpMode` pass on to the engine and the starter?"
 back = "The operating strategy: whether the engine shall start or stop, and with which starting device."
@@ -48,7 +48,7 @@ back = "The operating strategy: whether the engine shall start or stop, and with
 [[item]]
 id = "ecu-function-map-q-1706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the package `NeoDrAs` contribute, although its name means driver assistance?"
 back = "Only the inclination of the road as an angle, from `NeoACCI_FrcRoad`. It contains no cruise control."

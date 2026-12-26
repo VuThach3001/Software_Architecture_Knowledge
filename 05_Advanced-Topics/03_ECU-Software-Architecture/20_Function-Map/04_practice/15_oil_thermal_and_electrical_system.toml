@@ -3,7 +3,7 @@ note = "ecu-function-map-n-15-oil-thermal-and-electrical-system"
 [[item]]
 id = "ecu-function-map-q-1501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component selects the final command for the oil pump from several sources?"
 options = ["NeoOilPCtl_PidCtrl", "NeoOilPCtl_PreCtrl", "NeoOilPCtl_CoorrPrioEnerVal", "NeoOilPCtl_PrepnEnvCdn"]
@@ -13,7 +13,7 @@ explanation = "The controller, the start function, the emergency function and th
 [[item]]
 id = "ecu-function-map-q-1502"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component gives the start-stop function one thermal answer?"
 options = ["NeoCoTS_EnaSSE", "NeoTSDa_tClnt", "NeoRadSht_Logic", "NeoCoESS_RcptMng"]
@@ -23,7 +23,7 @@ explanation = "It combines temperatures and ambient pressure, and the engine coo
 [[item]]
 id = "ecu-function-map-q-1503"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The pump command for the oil pressure looks wrong. Describe the path that you follow through the components, from the command back to the sensor."
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Starts at the component that selects the command", "Asks which source
 [[item]]
 id = "ecu-function-map-q-1504"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which jobs do NeoElDev and NeoElSS have in the electrical system?"
 back = "NeoElDev measures: it provides the battery voltage and checks the standby supply. NeoElSS decides: it calculates generator torque and requests to the engine."
@@ -44,7 +44,7 @@ back = "NeoElDev measures: it provides the battery voltage and checks the standb
 [[item]]
 id = "ecu-function-map-q-1505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does NeoBattU_VD add to the value of NeoBattU_DD?"
 back = "It filters and checks the battery voltage and calculates correction factors. Functions that drive actuators use these factors."
@@ -52,7 +52,7 @@ back = "It filters and checks the battery voltage and calculates correction fact
 [[item]]
 id = "ecu-function-map-q-1506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does NeoFan_DD get its input, and who in the electrical supply uses its output?"
 back = "It gets the reported fan speed from the vehicle network. NeoCoESS_RecupUReq uses the drive level to form a voltage request."

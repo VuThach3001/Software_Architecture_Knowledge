@@ -9,7 +9,7 @@ sources:
     - { package: NeoSpdCtl, path: "NeoSpdCtl" }
     - { package: NeoDrAs, path: "NeoDrAs" }
     - { package: NeoPtDev, path: "NeoPtDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

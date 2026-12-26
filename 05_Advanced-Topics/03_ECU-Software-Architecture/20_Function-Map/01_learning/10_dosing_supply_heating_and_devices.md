@@ -9,7 +9,7 @@ sources:
     - { package: NeoSCRDev, path: "NeoSCRDev" }
     - { package: NeoIndcMngt, path: "NeoIndcMngt" }
     - { package: NeoEGTaDet, path: "NeoEGTaDet" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

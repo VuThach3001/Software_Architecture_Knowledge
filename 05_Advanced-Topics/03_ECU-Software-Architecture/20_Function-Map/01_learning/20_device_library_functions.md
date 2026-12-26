@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoDELib, path: "NeoDELib" }
     - { package: NeoDASrvLib, path: "NeoDASrvLib" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

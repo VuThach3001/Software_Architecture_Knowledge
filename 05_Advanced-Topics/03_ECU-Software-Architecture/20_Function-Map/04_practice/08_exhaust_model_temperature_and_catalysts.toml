@@ -2,7 +2,7 @@ note = "ecu-function-map-n-08-exhaust-model-temperature-and-catalysts"
 
 [[item]]
 id = "ecu-function-map-q-0801"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Many functions read flow, temperature and pressure of the exhaust gas from common fields. To which component do these fields belong?"
@@ -12,7 +12,7 @@ explanation = "The fields belong to `NeoExhMod_Co`, with one position per place 
 
 [[item]]
 id = "ecu-function-map-q-0802"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The injection receives a wrong request from the exhaust temperature control. Which component forms this request from the two loops?"
@@ -22,7 +22,7 @@ explanation = "`NeoETCtl_Coorr` reads the results of the outer and the inner loo
 
 [[item]]
 id = "ecu-function-map-q-0803"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The desired value in the exhaust temperature control is wrong. Describe the way back to the source with the names of the components."
@@ -31,7 +31,7 @@ rubric = ["Starts at `NeoETCtl_CalcTempDes`", "Goes back to `NeoPFlt_TempDesVal`
 
 [[item]]
 id = "ecu-function-map-q-0804"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which component estimates whether water may still be in the exhaust pipe, and who needs this?"
@@ -39,7 +39,7 @@ back = "`NeoExhMod_DewDetRels`. The heating of the exhaust gas sensors needs it,
 
 [[item]]
 id = "ecu-function-map-q-0805"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "`NeoSCRCtl` sounds like the control of the dosing. What does the package really contain?"
@@ -47,7 +47,7 @@ back = "Diagnostic data and support functions of the SCR system, for example tan
 
 [[item]]
 id = "ecu-function-map-q-0806"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two components work together for the diagnosis of the particulate filter?"

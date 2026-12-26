@@ -3,7 +3,7 @@ note = "ecu-function-map-n-01-how-to-read-the-map"
 [[item]]
 id = "ecu-function-map-q-0101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You need the coolant temperature that all other functions use, already checked. Which component gives it?"
 options = ["The one with the ending _DD", "The one with __ in front", "The one with the ending _VD", "The one with the ending _StM"]
@@ -13,7 +13,7 @@ explanation = "The virtual device publishes the checked value, or a substitute. 
 [[item]]
 id = "ecu-function-map-q-0102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A component stands in the map. What do you know about the project in front of you?"
 options = ["The software contains the component", "The project uses the component", "The component is switched on", "The component has no calibration"]
@@ -23,7 +23,7 @@ explanation = "The software supports more devices and variants than one engine h
 [[item]]
 id = "ecu-function-map-q-0103"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The glow time looks wrong. Explain how you use the map to find the cause, and where you stop."
 model_answer = "I start with the component that decides about the glow phases, the state machine. I look at its inputs in the column 'Works with' and measure them. If the engine temperature is wrong, I go to its owner, then to the checked coolant value and to the raw value. I stop at the first component whose inputs are right and whose output is wrong."
@@ -32,7 +32,7 @@ rubric = ["Starts at the component with the result", "Follows the inputs backwar
 [[item]]
 id = "ecu-function-map-q-0104"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How many owners and how many readers can a message have?"
 back = "Exactly one owner, and any number of readers."
@@ -40,7 +40,7 @@ back = "Exactly one owner, and any number of readers."
 [[item]]
 id = "ecu-function-map-q-0105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the ending `_Co` in a component name usually mean?"
 back = "A coordinator: it chooses or orders the requests of other functions."
@@ -48,7 +48,7 @@ back = "A coordinator: it chooses or orders the requests of other functions."
 [[item]]
 id = "ecu-function-map-q-0106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the map, what is the difference between 'from' and 'to'?"
 back = "'from' names a component that gives an input. 'to' names a component that needs the result."

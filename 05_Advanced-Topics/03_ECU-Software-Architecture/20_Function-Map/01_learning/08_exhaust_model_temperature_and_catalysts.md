@@ -12,7 +12,7 @@ sources:
     - { package: NeoNSC, path: "NeoNSC" }
     - { package: NeoSCRCat, path: "NeoSCRCat" }
     - { package: NeoSCRCtl, path: "NeoSCRCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "ecu-function-map-n-07-injection-hydraulics-and-corrections"
 [[item]]
 id = "ecu-function-map-q-0701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component calculates how long the current of an injection stays on?"
 options = ["NeoInjVlv_CalcET", "NeoInjVlv_ProgInj", "NeoInjVlv_InjRls", "NeoInjVlv_AddBal"]
@@ -13,7 +13,7 @@ explanation = "NeoInjVlv_CalcET calculates the duration. ProgInj programs the st
 [[item]]
 id = "ecu-function-map-q-0702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component corrects the quantity because an earlier injection caused a pressure wave?"
 options = ["NeoInjHyd_BPP", "NeoInjHyd_CFA", "NeoQWC_Co", "NeoIVAdj_Co"]
@@ -23,7 +23,7 @@ explanation = "`NeoQWC_Co` handles pressure waves. `NeoInjHyd_BPP` handles the p
 [[item]]
 id = "ecu-function-map-q-0703"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "After a repair at the crankshaft, the balancing correction of one cylinder is large. Which components do you check, and in which order?"
 model_answer = "I start with NeoFBC_Equal, which calculates the correction. Then I go back to NeoFBC_WheelLrn, because it prepares the speed and learns the errors of the toothed wheel. These errors may not fit after the repair. The crankshaft segments and their times come from NeoEpmCrS_Seg. Only if the measurement is fine, I go forward to NeoInjVlv_AddBal, which shares the correction among the injections."
@@ -32,7 +32,7 @@ rubric = ["Starts at the balancing component", "Checks the wheel learning before
 [[item]]
 id = "ecu-function-map-q-0704"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which role does NeoInjHyd_NCA have among the learning functions?"
 back = "It is the centre: it adjusts the closing time of the needle, gives the learning functions the operating point and collects their results."
@@ -40,7 +40,7 @@ back = "It is the centre: it adjusts the closing time of the needle, gives the l
 [[item]]
 id = "ecu-function-map-q-0705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which three groups of effects change the injected mass although the time is the same?"
 back = "Physics (pressures, fuel temperature, waves), the single injector (tolerance and ageing), and differences between the cylinders."
@@ -48,7 +48,7 @@ back = "Physics (pressures, fuel temperature, waves), the single injector (toler
 [[item]]
 id = "ecu-function-map-q-0706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Way of a balancing correction: which components stand between the crankshaft signal and the single injections?"
 back = "NeoFBC_WheelLrn prepares the speed, NeoFBC_Equal calculates the correction for each cylinder, NeoInjVlv_AddBal shares it among the injections."

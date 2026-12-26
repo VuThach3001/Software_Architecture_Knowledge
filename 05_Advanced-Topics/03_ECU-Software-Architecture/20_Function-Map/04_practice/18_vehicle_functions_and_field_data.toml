@@ -3,7 +3,7 @@ note = "ecu-function-map-n-18-vehicle-functions-and-field-data"
 [[item]]
 id = "ecu-function-map-q-1801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component forms the total distance that many other functions read?"
 options = ["NeoEngDa_LRunIn", "NeoGlbDa_LSum", "NeoPIDA6_OdoCalc", "NeoVehFDE_RecBasc"]
@@ -13,7 +13,7 @@ explanation = "It sums up the distance from the vehicle speed. The other three c
 [[item]]
 id = "ecu-function-map-q-1802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component executes the instructions of a measurement job?"
 options = ["NeoFieDataCom_CmdHndlg", "NeoFieDataAcqn_CfgMgr", "NeoFieDataAcqn_MemMgr", "NeoFieDataAcqn_CmdHndlg"]
@@ -23,7 +23,7 @@ explanation = "The communication part checks received commands. The component in
 [[item]]
 id = "ecu-function-map-q-1803"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe the way of a measurement job through the field data package, from the received request to the sent result."
 model_answer = """
@@ -37,7 +37,7 @@ rubric = ["Request is decoded and checked in the communication part", "Job is ad
 [[item]]
 id = "ecu-function-map-q-1804"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do NeoLAS_Adapt and NeoTAS_Adapt do with the values of their virtual devices?"
 back = "They provide the longitudinal or transverse acceleration to other functions and can correct it by a learned sensor offset."
@@ -45,7 +45,7 @@ back = "They provide the longitudinal or transverse acceleration to other functi
 [[item]]
 id = "ecu-function-map-q-1805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package coordinates special vehicle modes, and which one holds vehicle-wide data such as the distance?"
 back = "NeoVehM coordinates the modes, in NeoCoVeh_ModeCoord. NeoVehC holds the vehicle-wide data."
@@ -53,7 +53,7 @@ back = "NeoVehM coordinates the modes, in NeoCoVeh_ModeCoord. NeoVehC holds the 
 [[item]]
 id = "ecu-function-map-q-1806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "On a new engine a distance statistic looks wrong. Why is it useful to look at the run-in distance as well?"
 back = "Both depend on NeoGlbDa_LSum. If both are wrong, the error is probably in the shared value or before it. If only one is wrong, look at its own component."

@@ -8,7 +8,7 @@ sources:
     - { package: NeoCmbCtl, path: "NeoCmbCtl" }
     - { package: NeoTWCor, path: "NeoTWCor" }
     - { package: NeoLamAd, path: "NeoLamAd" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

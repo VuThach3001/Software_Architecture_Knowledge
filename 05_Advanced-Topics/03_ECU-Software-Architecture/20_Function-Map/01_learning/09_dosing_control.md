@@ -6,7 +6,7 @@ packages: [NeoDnoxCtl]
 sources:
   code:
     - { package: NeoDnoxCtl, path: "NeoDnoxCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

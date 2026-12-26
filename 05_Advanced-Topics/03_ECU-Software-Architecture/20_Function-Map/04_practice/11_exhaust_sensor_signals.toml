@@ -3,7 +3,7 @@ note = "ecu-function-map-n-11-exhaust-sensor-signals"
 [[item]]
 id = "ecu-function-map-q-1101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A control function needs the lambda value at the engine outlet. Which component offers it?"
 options = ["`NeoEGSSig_PMSnsr`", "`NeoEGSSig_O2AirAdpn`", "`NeoEGSSig_EngDs`", "`NeoEGSPMIf_OutpSig`"]
@@ -13,7 +13,7 @@ explanation = "`NeoEGSSig_EngDs` belongs to the components that offer values by 
 [[item]]
 id = "ecu-function-map-q-1102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component turns the messages of the soot sensor electronics into single values?"
 options = ["`NeoEGSPMIf_InpSigScu`", "`NeoEGSPMIf_InpSigEcu`", "`NeoEGSPMCoor_StMac`", "`NeoEGSPMSrv_Tstr`"]
@@ -23,7 +23,7 @@ explanation = "`NeoEGSPMIf_InpSigScu` receives the messages of the sensor electr
 [[item]]
 id = "ecu-function-map-q-1103"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The NOx value in front of the SCR catalyst looks wrong. Describe the way upstream through the components and what each step tells you."
 model_answer = """Start at `NeoEGSSig_Scr`, which offers the value for this place to the SCR package. It shows which sensor serves the place. Next compare with `NeoEGSSig_NoxSig`, the prepared value per sensor. If both agree, go on to the device component `NeoHegn_VdNoxAcq`, which delivers the concentration. It also reads the learned offset from `NeoEGSSig_NoxOffsAdpn`, so check the correction too. The first component in which the value is already wrong is the place to work on."""
@@ -32,7 +32,7 @@ rubric = ["Starts with the component for the place", "Goes on to the value per s
 [[item]]
 id = "ecu-function-map-q-1104"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which two views of a NOx or oxygen signal does `NeoEGSPrepn` offer, and who should read which?"
 back = "By sensor: the corrected value of one sensor, for diagnosis and devices. By place: the value at a point of the exhaust line, for control functions."
@@ -40,7 +40,7 @@ back = "By sensor: the corrected value of one sensor, for diagnosis and devices.
 [[item]]
 id = "ecu-function-map-q-1105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do the two coordination components of the soot sensor share their work?"
 back = "`NeoEGSPMCoor_Cdn` forms the requests to change the state. `NeoEGSPMCoor_StMac` runs the state machine and reports the current state."
@@ -48,7 +48,7 @@ back = "`NeoEGSPMCoor_Cdn` forms the requests to change the state. `NeoEGSPMCoor
 [[item]]
 id = "ecu-function-map-q-1106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Through which component does the soot sensor package give its results to other packages, and who is a main reader?"
 back = "Through `NeoEGSPMIf_OutpSig`. A main reader is the particulate filter package, with `NeoPFlt_MonEffPS`."

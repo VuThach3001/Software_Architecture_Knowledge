@@ -3,7 +3,7 @@ note = "ecu-function-map-n-13-engine-coordination-and-start"
 [[item]]
 id = "ecu-function-map-q-1301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component selects one operating mode from all collected wishes?"
 options = ["`NeoCoEng_StEng`", "`NeoCoEOM_Trans`", "`NeoCoEOM_Co`", "`NeoEngStrt_StrtCoor`"]
@@ -13,7 +13,7 @@ explanation = "`NeoCoEOM_Trans` only collects the wishes. `NeoCoEOM_Co` decides,
 [[item]]
 id = "ecu-function-map-q-1302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The start torque reaches the torque path with a wrong course over time, but its basic value is right. Which component do you open?"
 options = ["`NeoStSys_StrtRmp`", "`NeoStSys_StrtBas`", "`NeoEngStrt_StrtEnd`", "`NeoEngReq_SoftShOff`"]
@@ -23,7 +23,7 @@ explanation = "`NeoStSys_StrtBas` gives the basic value. `NeoStSys_StrtRmp` shap
 [[item]]
 id = "ecu-function-map-q-1303"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The engine runs by itself, but other functions still see the state \"starting\". Describe your way through the map."
 model_answer = "I begin at the owner of the state, NeoCoEng_StEng, and check whether the event \"end of start\" arrives from NeoEngStrt_StrtEnd. If the state is correct, the fault lies behind it, for example in the adapter NeoCoEng_StAdpr. If the event is missing, I open NeoEngStrt_StrtEnd and check its inputs: the speed from NeoEpm_Spd, the type of start from NeoEngStrt_StrtCoor and the temperature from NeoEngStrt_StrtSysRels. I repair the first component with right inputs and a wrong output."
@@ -32,7 +32,7 @@ rubric = ["Begins at the owner of the state", "Checks the event from the end-of-
 [[item]]
 id = "ecu-function-map-q-1304"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the job of `NeoCoEng_StAdpr`?"
 back = "It translates the engine state of `NeoCoEng_StEng` into older signals and publishes how long the engine has been in a state."
@@ -40,7 +40,7 @@ back = "It translates the engine state of `NeoCoEng_StEng` into older signals an
 [[item]]
 id = "ecu-function-map-q-1305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do all functions change from one operating mode to the next without a jump?"
 back = "They blend with one central ramp. `NeoCoEOM_RmpCalc` calculates it, and `NeoCoEOM_Lib` offers the functions for blending."
@@ -48,7 +48,7 @@ back = "They blend with one central ramp. `NeoCoEOM_RmpCalc` calculates it, and 
 [[item]]
 id = "ecu-function-map-q-1306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two groups of components does `NeoSysCo` have, and in which order does data pass them?"
 back = "First `NeoSysDiag_...`: it collects results of monitors. Then `NeoSysOba_...`: it analyses them over many drives and prepares them for the tester."

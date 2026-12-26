@@ -3,7 +3,7 @@ note = "ecu-function-map-n-03-combustion-control"
 [[item]]
 id = "ecu-function-map-q-0301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component offers one inner torque per cylinder to the torque controller, whatever the source is?"
 options = ["`NeoCmbSig_CoorrTq`", "`NeoCpp_TqInr`", "`NeoTrqInrCtl_Par`", "`NeoPSC_Co`"]
@@ -13,7 +13,7 @@ explanation = "`NeoCpp_TqInr` is one of the sources. The signal coordinator stan
 [[item]]
 id = "ecu-function-map-q-0302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to know how the software finds the centre of the main combustion from the released heat. Which component do you open?"
 options = ["`NeoPosMCCtl_Gov`", "`NeoCpp_PFeat`", "`NeoCpp_HeatRels`", "`NeoPosnCmb_Mc`"]
@@ -23,7 +23,7 @@ explanation = "`NeoCpp_HeatRels` adds up the heat and finds the centre. `NeoPosn
 [[item]]
 id = "ecu-function-map-q-0303"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The centre of combustion of one cylinder does not follow its desired value. Describe how you walk through the map."
 model_answer = "I start at the controller NeoPosMCCtl_Gov. I check the desired value from NeoPosnCmb_Mc and the actual value from NeoCmbSig_CoorrAg. For the actual value I find out which source the project uses, the cylinder pressure or an estimate, and walk back on this way. If both inputs are right, I look at the correction that goes to the injection."
@@ -32,7 +32,7 @@ rubric = ["Starts at the controller of the centre", "Checks the desired value an
 [[item]]
 id = "ecu-function-map-q-0304"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the job of `NeoPSC_Co`?"
 back = "It coordinates the controllers for the centre of combustion and the inner torque, and gives them the desired torque."
@@ -40,7 +40,7 @@ back = "It coordinates the controllers for the centre of combustion and the inne
 [[item]]
 id = "ecu-function-map-q-0305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the package `NeoTWCor` learn, and which two components do the main work?"
 back = "It learns the angle errors of the teeth of the crankshaft wheel. `NeoTAA_Ctl` controls the sequence, `NeoTAA_Adap` learns the values."
@@ -48,7 +48,7 @@ back = "It learns the angle errors of the teeth of the crankshaft wheel. `NeoTAA
 [[item]]
 id = "ecu-function-map-q-0306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the smoke limitation `NeoSmkLim_InjMassLim` get its air mass, and who needs its result?"
 back = "The air mass is chosen by `NeoSmkLim_AirMsSel`. The result goes to the limit of the injection quantity (`NeoInjCrv_QntLim`) and to the torque side (`NeoEngReq_SmkLimCalc`)."

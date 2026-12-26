@@ -37,28 +37,28 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name):
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [How to read the function map](01_learning/01_how_to_read_the_map.md) · [practice](04_practice/01_how_to_read_the_map.toml) | `01_learning/01_how_to_read_the_map.md` | draft |
-| 02 | [Air path](01_learning/02_air_path.md) · [practice](04_practice/02_air_path.toml) | `01_learning/02_air_path.md` | draft |
-| 03 | [Combustion control](01_learning/03_combustion_control.md) · [practice](04_practice/03_combustion_control.toml) | `01_learning/03_combustion_control.md` | draft |
-| 04 | [Combustion estimation, glow and misfire](01_learning/04_combustion_estimation_glow_and_misfire.md) · [practice](04_practice/04_combustion_estimation_glow_and_misfire.toml) | `01_learning/04_combustion_estimation_glow_and_misfire.md` | draft |
-| 05 | [Fuel supply](01_learning/05_fuel_supply.md) · [practice](04_practice/05_fuel_supply.toml) | `01_learning/05_fuel_supply.md` | draft |
-| 06 | [Injection set points and injection system](01_learning/06_injection_setpoints_and_system.md) · [practice](04_practice/06_injection_setpoints_and_system.toml) | `01_learning/06_injection_setpoints_and_system.md` | draft |
-| 07 | [Injection hydraulics and corrections](01_learning/07_injection_hydraulics_and_corrections.md) · [practice](04_practice/07_injection_hydraulics_and_corrections.toml) | `01_learning/07_injection_hydraulics_and_corrections.md` | draft |
-| 08 | [Exhaust model, temperature and catalysts](01_learning/08_exhaust_model_temperature_and_catalysts.md) · [practice](04_practice/08_exhaust_model_temperature_and_catalysts.toml) | `01_learning/08_exhaust_model_temperature_and_catalysts.md` | draft |
-| 09 | [Dosing control](01_learning/09_dosing_control.md) · [practice](04_practice/09_dosing_control.toml) | `01_learning/09_dosing_control.md` | draft |
-| 10 | [Dosing supply, heating and devices](01_learning/10_dosing_supply_heating_and_devices.md) · [practice](04_practice/10_dosing_supply_heating_and_devices.toml) | `01_learning/10_dosing_supply_heating_and_devices.md` | draft |
-| 11 | [Exhaust sensor signals](01_learning/11_exhaust_sensor_signals.md) · [practice](04_practice/11_exhaust_sensor_signals.toml) | `01_learning/11_exhaust_sensor_signals.md` | draft |
-| 12 | [Exhaust devices and sensor diagnosis](01_learning/12_exhaust_devices_and_sensor_diagnosis.md) · [practice](04_practice/12_exhaust_devices_and_sensor_diagnosis.toml) | `01_learning/12_exhaust_devices_and_sensor_diagnosis.md` | draft |
-| 13 | [Engine coordination and start](01_learning/13_engine_coordination_and_start.md) · [practice](04_practice/13_engine_coordination_and_start.toml) | `01_learning/13_engine_coordination_and_start.md` | draft |
-| 14 | [Torque and engine values](01_learning/14_torque_and_engine_values.md) · [practice](04_practice/14_torque_and_engine_values.toml) | `01_learning/14_torque_and_engine_values.md` | draft |
-| 15 | [Oil, thermal and electrical system](01_learning/15_oil_thermal_and_electrical_system.md) · [practice](04_practice/15_oil_thermal_and_electrical_system.toml) | `01_learning/15_oil_thermal_and_electrical_system.md` | draft |
-| 16 | [Temperature devices](01_learning/16_temperature_devices.md) · [practice](04_practice/16_temperature_devices.toml) | `01_learning/16_temperature_devices.md` | draft |
-| 17 | [Powertrain, speed and driver requests](01_learning/17_powertrain_speed_and_driver_requests.md) · [practice](04_practice/17_powertrain_speed_and_driver_requests.toml) | `01_learning/17_powertrain_speed_and_driver_requests.md` | draft |
-| 18 | [Vehicle functions and field data](01_learning/18_vehicle_functions_and_field_data.md) · [practice](04_practice/18_vehicle_functions_and_field_data.toml) | `01_learning/18_vehicle_functions_and_field_data.md` | draft |
-| 19 | [Device library: components](01_learning/19_device_library_components.md) · [practice](04_practice/19_device_library_components.toml) | `01_learning/19_device_library_components.md` | draft |
-| 20 | [Device library: functions](01_learning/20_device_library_functions.md) · [practice](04_practice/20_device_library_functions.toml) | `01_learning/20_device_library_functions.md` | draft |
-| 21 | [Function monitoring](01_learning/21_function_monitoring.md) · [practice](04_practice/21_function_monitoring.toml) | `01_learning/21_function_monitoring.md` | draft |
-| 22 | [Supervisor, services and switches](01_learning/22_supervisor_services_and_switches.md) · [practice](04_practice/22_supervisor_services_and_switches.toml) | `01_learning/22_supervisor_services_and_switches.md` | draft |
+| 01 | [How to read the function map](01_learning/01_how_to_read_the_map.md) · [practice](04_practice/01_how_to_read_the_map.toml) | `01_learning/01_how_to_read_the_map.md` | reviewed |
+| 02 | [Air path](01_learning/02_air_path.md) · [practice](04_practice/02_air_path.toml) | `01_learning/02_air_path.md` | reviewed |
+| 03 | [Combustion control](01_learning/03_combustion_control.md) · [practice](04_practice/03_combustion_control.toml) | `01_learning/03_combustion_control.md` | reviewed |
+| 04 | [Combustion estimation, glow and misfire](01_learning/04_combustion_estimation_glow_and_misfire.md) · [practice](04_practice/04_combustion_estimation_glow_and_misfire.toml) | `01_learning/04_combustion_estimation_glow_and_misfire.md` | reviewed |
+| 05 | [Fuel supply](01_learning/05_fuel_supply.md) · [practice](04_practice/05_fuel_supply.toml) | `01_learning/05_fuel_supply.md` | reviewed |
+| 06 | [Injection set points and injection system](01_learning/06_injection_setpoints_and_system.md) · [practice](04_practice/06_injection_setpoints_and_system.toml) | `01_learning/06_injection_setpoints_and_system.md` | reviewed |
+| 07 | [Injection hydraulics and corrections](01_learning/07_injection_hydraulics_and_corrections.md) · [practice](04_practice/07_injection_hydraulics_and_corrections.toml) | `01_learning/07_injection_hydraulics_and_corrections.md` | reviewed |
+| 08 | [Exhaust model, temperature and catalysts](01_learning/08_exhaust_model_temperature_and_catalysts.md) · [practice](04_practice/08_exhaust_model_temperature_and_catalysts.toml) | `01_learning/08_exhaust_model_temperature_and_catalysts.md` | reviewed |
+| 09 | [Dosing control](01_learning/09_dosing_control.md) · [practice](04_practice/09_dosing_control.toml) | `01_learning/09_dosing_control.md` | reviewed |
+| 10 | [Dosing supply, heating and devices](01_learning/10_dosing_supply_heating_and_devices.md) · [practice](04_practice/10_dosing_supply_heating_and_devices.toml) | `01_learning/10_dosing_supply_heating_and_devices.md` | reviewed |
+| 11 | [Exhaust sensor signals](01_learning/11_exhaust_sensor_signals.md) · [practice](04_practice/11_exhaust_sensor_signals.toml) | `01_learning/11_exhaust_sensor_signals.md` | reviewed |
+| 12 | [Exhaust devices and sensor diagnosis](01_learning/12_exhaust_devices_and_sensor_diagnosis.md) · [practice](04_practice/12_exhaust_devices_and_sensor_diagnosis.toml) | `01_learning/12_exhaust_devices_and_sensor_diagnosis.md` | reviewed |
+| 13 | [Engine coordination and start](01_learning/13_engine_coordination_and_start.md) · [practice](04_practice/13_engine_coordination_and_start.toml) | `01_learning/13_engine_coordination_and_start.md` | reviewed |
+| 14 | [Torque and engine values](01_learning/14_torque_and_engine_values.md) · [practice](04_practice/14_torque_and_engine_values.toml) | `01_learning/14_torque_and_engine_values.md` | reviewed |
+| 15 | [Oil, thermal and electrical system](01_learning/15_oil_thermal_and_electrical_system.md) · [practice](04_practice/15_oil_thermal_and_electrical_system.toml) | `01_learning/15_oil_thermal_and_electrical_system.md` | reviewed |
+| 16 | [Temperature devices](01_learning/16_temperature_devices.md) · [practice](04_practice/16_temperature_devices.toml) | `01_learning/16_temperature_devices.md` | reviewed |
+| 17 | [Powertrain, speed and driver requests](01_learning/17_powertrain_speed_and_driver_requests.md) · [practice](04_practice/17_powertrain_speed_and_driver_requests.toml) | `01_learning/17_powertrain_speed_and_driver_requests.md` | reviewed |
+| 18 | [Vehicle functions and field data](01_learning/18_vehicle_functions_and_field_data.md) · [practice](04_practice/18_vehicle_functions_and_field_data.toml) | `01_learning/18_vehicle_functions_and_field_data.md` | reviewed |
+| 19 | [Device library: components](01_learning/19_device_library_components.md) · [practice](04_practice/19_device_library_components.toml) | `01_learning/19_device_library_components.md` | reviewed |
+| 20 | [Device library: functions](01_learning/20_device_library_functions.md) · [practice](04_practice/20_device_library_functions.toml) | `01_learning/20_device_library_functions.md` | reviewed |
+| 21 | [Function monitoring](01_learning/21_function_monitoring.md) · [practice](04_practice/21_function_monitoring.toml) | `01_learning/21_function_monitoring.md` | reviewed |
+| 22 | [Supervisor, services and switches](01_learning/22_supervisor_services_and_switches.md) · [practice](04_practice/22_supervisor_services_and_switches.toml) | `01_learning/22_supervisor_services_and_switches.md` | reviewed |
 
 ## In the Reference Package
 - The map covers 63 packages of the clusters 01 to 08 in the [Package Atlas](../18_Package-Atlas/README.md), and the components in them that contain C code, with the few exceptions named below.

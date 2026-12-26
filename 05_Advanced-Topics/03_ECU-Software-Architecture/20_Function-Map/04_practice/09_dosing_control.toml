@@ -2,7 +2,7 @@ note = "ecu-function-map-n-09-dosing-control"
 
 [[item]]
 id = "ecu-function-map-q-0901"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which component coordinates the states of the hydraulic dosing system, for example filling, pressure build-up and emptying?"
@@ -12,7 +12,7 @@ explanation = "`NeoCoSCR_Main` is the state machine. The components with `NeoSCR
 
 [[item]]
 id = "ecu-function-map-q-0902"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which component turns a requested mass flow into single injections with an opening time?"
@@ -22,7 +22,7 @@ explanation = "`NeoUDC_QntIfc` forms the request, `NeoUDC_MetCtrl` divides it in
 
 [[item]]
 id = "ecu-function-map-q-0903"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The opening time of the dosing valve looks too long. Which components do you check, and why can a wrong pressure be the cause?"
@@ -31,7 +31,7 @@ rubric = ["Goes from `NeoUDC_Main` back to `NeoUDC_MetCtrl`", "Checks the reques
 
 [[item]]
 id = "ecu-function-map-q-0904"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do the components with `NeoSCRMon` in the name do, and to whom do they report?"
@@ -39,7 +39,7 @@ back = "Almost every one evaluates one state of the dosing system. They report t
 
 [[item]]
 id = "ecu-function-map-q-0905"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Who regulates the pressure of the urea solution while the system doses, and where does the measured pressure come from?"
@@ -47,7 +47,7 @@ back = "`NeoPFC_PGovr` regulates it. The pressure comes from `NeoUrPSnsr_If`."
 
 [[item]]
 id = "ecu-function-map-q-0906"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the software know how hot the tip of the dosing valve is?"

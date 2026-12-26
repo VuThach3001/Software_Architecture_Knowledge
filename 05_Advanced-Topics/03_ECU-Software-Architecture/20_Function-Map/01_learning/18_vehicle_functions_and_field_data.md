@@ -9,7 +9,7 @@ sources:
     - { package: NeoVehC, path: "NeoVehC" }
     - { package: NeoVehM, path: "NeoVehM" }
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

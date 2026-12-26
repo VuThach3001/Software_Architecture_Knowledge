@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoEGSPM, path: "NeoEGSPM" }
     - { package: NeoEGSPrepn, path: "NeoEGSPrepn" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

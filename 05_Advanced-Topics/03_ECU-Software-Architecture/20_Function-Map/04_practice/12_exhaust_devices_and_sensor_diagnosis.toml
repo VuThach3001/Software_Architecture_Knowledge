@@ -3,7 +3,7 @@ note = "ecu-function-map-n-12-exhaust-devices-and-sensor-diagnosis"
 [[item]]
 id = "ecu-function-map-q-1201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component calculates mass flows from the measured concentration and the exhaust gas flow?"
 options = ["`NeoHegn_VdNoxAcq`", "`NeoHegn_VdNoxMflow`", "`NeoEGSDNox_NoxDyn`", "`NeoHegn_VdHtrCtrl`"]
@@ -13,7 +13,7 @@ explanation = "`NeoHegn_VdNoxAcq` delivers the concentration. `NeoHegn_VdNoxMflo
 [[item]]
 id = "ecu-function-map-q-1202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A function wants to select an exhaust temperature from an array by index. Which component fills this array?"
 options = ["`NeoExh_TMon`", "`NeoExhDvT_IfAdpr`", "`NeoTPFltDs_DD`", "`NeoExh_TFld`"]
@@ -23,7 +23,7 @@ explanation = "`NeoExh_TFld` collects the temperatures in one field. `NeoExh_TMo
 [[item]]
 id = "ecu-function-map-q-1203"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The differential pressure of the particulate filter shows a constant shift. Which components do you compare, in which order, and why?"
 model_answer = """Start with the published value in `NeoPPFltDiff_VD`; the field in `NeoExh_TFld` only collects it. Then look at the two inputs of `NeoPPFltDiff_VD`: the measured pressure from `NeoPPFltDiff_DD` and the offset from `NeoPPFltDiff_VDOfsCalc`. If the measured pressure is already shifted, the sensor signal is the topic and the offset should compensate it. If the measured pressure is fine, the offset is the suspect. A constant shift fits to the offset, a wrong slope would fit to the conversion."""
@@ -32,7 +32,7 @@ rubric = ["Starts at the published value", "Names the measured pressure as an in
 [[item]]
 id = "ecu-function-map-q-1204"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How does the job of `NeoEGSDia` differ from the job of `NeoHEGN`?"
 back = "`NeoHEGN` is the device: it turns the messages of the NOx sensor into values. `NeoEGSDia` judges NOx and oxygen signals that others use, and reports to the fault management."
@@ -40,7 +40,7 @@ back = "`NeoHEGN` is the device: it turns the messages of the NOx sensor into va
 [[item]]
 id = "ecu-function-map-q-1205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You open `NeoEGSDia` for the first time. With which kind of component do you start, and why?"
 back = "With the service components (`Srv`): common, NOx and oxygen. They collect the inputs and values that the diagnosis components of their group use."
@@ -48,7 +48,7 @@ back = "With the service components (`Srv`): common, NOx and oxygen. They collec
 [[item]]
 id = "ecu-function-map-q-1206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which way does the zero offset of a NOx signal take from its calculation back to the sensor device?"
 back = "`NeoEGSDNox_NoxOffs` determines it, `NeoEGSSig_NoxOffsAdpn` stores it, and `NeoHegn_VdNoxAcq` reads it."

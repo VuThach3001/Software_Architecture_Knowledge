@@ -2,7 +2,7 @@ note = "ecu-function-map-n-20-device-library-functions"
 
 [[item]]
 id = "ecu-function-map-q-2001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which component forms the value of a standard sensor for all readers, with substitute value and quality?"
@@ -12,7 +12,7 @@ explanation = "NeoDELib_StdSensVdLib is the virtual device stage. NeoDELib_StdSe
 
 [[item]]
 id = "ecu-function-map-q-2002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A function shall use a sensor that the calibration selects by a number. Which component offers this service?"
@@ -22,7 +22,7 @@ explanation = "NeoDELib_GlbSrvSnsrSeln collects sensor values and gives the one 
 
 [[item]]
 id = "ecu-function-map-q-2003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A flap with position control moves too slowly. In which order do you walk through the library functions, and why do you not change the library first?"
@@ -31,7 +31,7 @@ rubric = ["Starts with the set point", "Names filter or gradient limitation as a
 
 [[item]]
 id = "ecu-function-map-q-2004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which three classes of devices does `NeoDELib` support?"
@@ -39,7 +39,7 @@ back = "Standard sensors, standard actuators, and electric actuators with a posi
 
 [[item]]
 id = "ecu-function-map-q-2005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between `NeoDELib` and `NeoDASrvLib`?"
@@ -47,7 +47,7 @@ back = "NeoDELib supports complete generated devices, stage by stage. NeoDASrvLi
 
 [[item]]
 id = "ecu-function-map-q-2006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do some stages of `NeoDELib`, such as `NeoDELib_ElecActrCoorr`, have no finished C file in their folder?"

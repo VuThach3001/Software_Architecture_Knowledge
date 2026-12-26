@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoFlSply, path: "NeoFlSply" }
     - { package: NeoFlDev, path: "NeoFlDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

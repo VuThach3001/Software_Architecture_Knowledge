@@ -3,7 +3,7 @@ note = "ecu-function-map-n-22-supervisor-services-and-switches"
 [[item]]
 id = "ecu-function-map-q-2201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component tells a function how much time has passed since its task last ran?"
 options = ["NeoESC_Stack", "NeoESC_TaskLink", "NeoHESrv_Lib", "NeoSSwtS_CbF"]
@@ -13,7 +13,7 @@ explanation = "It keeps the sample time of each running task. NeoESC_TaskLink st
 [[item]]
 id = "ecu-function-map-q-2202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A function needs the highest value of all cylinders of a bank. Which component offers this?"
 options = ["NeoSSwtS", "NeoHESrv_RCVnsync", "NeoESC_TaskLink", "NeoHESrv_Lib"]
@@ -23,7 +23,7 @@ explanation = "The library combines values of banks or cylinders into minimum, m
 [[item]]
 id = "ecu-function-map-q-2203"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A filter in an engine-synchronous function reacts too fast at high engine speed. Which components do you check, and which two questions do you keep apart?"
 model_answer = """
@@ -36,7 +36,7 @@ rubric = ["Sample time from NeoESC_Stack instead of a fixed time", "Segment time
 [[item]]
 id = "ecu-function-map-q-2204"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the difference between NeoSSwtS and NeoSSwtS_CbF?"
 back = "NeoSSwtS reads and writes software switches for the functions. NeoSSwtS_CbF fills the stored switch block with values from the calibration data set."
@@ -44,7 +44,7 @@ back = "NeoSSwtS reads and writes software switches for the functions. NeoSSwtS_
 [[item]]
 id = "ecu-function-map-q-2205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two subjects share the package NeoSIA?"
 back = "The immobiliser part of the engine control unit, and the access protection for memory ranges."
@@ -52,7 +52,7 @@ back = "The immobiliser part of the engine control unit, and the access protecti
 [[item]]
 id = "ecu-function-map-q-2206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why do engine-synchronous functions need a service for the sample time?"
 back = "Their tasks follow the crank angle, so the time between two runs changes with the engine speed. Filters and integrators need the real time."

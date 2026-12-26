@@ -3,7 +3,7 @@ note = "ecu-function-map-n-06-injection-setpoints-and-system"
 [[item]]
 id = "ecu-function-map-q-0601"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which component decides which injections belong to a combustion?"
 options = ["NeoInjCrv_QntLim", "NeoInjCrv_Co", "NeoInjCtl_qCo", "NeoInjSys_CtlQnt"]
@@ -13,7 +13,7 @@ explanation = "NeoInjCrv_Co is the injection coordinator. The other three handle
 [[item]]
 id = "ecu-function-map-q-0602"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A function needs the total of all injected fuel. Which component is the source?"
 options = ["NeoInjCrv_MI1", "NeoInjCrv_PiISet", "NeoInjSys_Co", "NeoInjSys_CtlQnt"]
@@ -23,7 +23,7 @@ explanation = "NeoInjSys_CtlQnt adds up the quantities. The fuel consumption, fo
 [[item]]
 id = "ecu-function-map-q-0603"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The main injection of a cold engine starts at a wrong angle. How do you find out whether the temperature or the correction is wrong?"
 model_answer = "I look at the final angle in NeoInjCrv_MI1 and at the correction from NeoInjCrv_MI1Cor. The correction uses the temperatures that NeoInjSys_Co selects. If the selected temperature is wrong, I go back to its source NeoEngDa_TEng. The pilot correction reads the same selected value, so it is probably wrong too. If the temperature is right and only the main injection is wrong, the fault is in its correction."
@@ -32,7 +32,7 @@ rubric = ["Starts at the final angle of the main injection", "Goes back to the c
 [[item]]
 id = "ecu-function-map-q-0604"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do the endings `Set`, `Cor` and `AddCor` mean for the injection set points?"
 back = "`Set`: base values. `Cor`: corrections for the environment. `AddCor`: further corrections."
@@ -40,7 +40,7 @@ back = "`Set`: base values. `Cor`: corrections for the environment. `AddCor`: fu
 [[item]]
 id = "ecu-function-map-q-0605"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does NeoInjSys_Co do for the other injection components?"
 back = "It selects the engine and air temperatures once, so that all corrections work with the same values."
@@ -48,7 +48,7 @@ back = "It selects the engine and air temperatures once, so that all corrections
 [[item]]
 id = "ecu-function-map-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which two streams meet at the single injections?"
 back = "The quantity from the torque model, and the pattern with its set points from the injection coordinator and the set point components."

@@ -6,7 +6,7 @@ packages: [NeoDELib]
 sources:
   code:
     - { package: NeoDELib, path: "NeoDELib" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
