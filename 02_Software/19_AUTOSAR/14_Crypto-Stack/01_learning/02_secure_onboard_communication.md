@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/SecOC_Prv.c" }
     - { package: configuration_output, path: "_neoout/SecOC_Prv_CryptIF.c" }
     - { package: configuration_output, path: "_neoout/SecOC_Prv_FreshIF.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

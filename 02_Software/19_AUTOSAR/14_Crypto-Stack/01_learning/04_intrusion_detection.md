@@ -16,7 +16,7 @@ sources:
     - { package: NeoSecServices, path: "NeoSecServices/IdsM/IdsM_Prv_Inl_RateLimitationFilters.h" }
     - { package: NeoSecServices, path: "NeoSecServices/IdsM/IdsM_Prv_ForwardQualifiedSecurityEvent.c" }
     - { package: NeoSecServices, path: "NeoSecServices/IdsM/idsm/templates/IdsM_Prv_ApplyFilterChain_c.ftl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ar-crypto-stack-n-02-secure-onboard-communication"
 
 [[item]]
 id = "ar-crypto-stack-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which item goes into the MAC computation but never travels on the bus?"
@@ -12,7 +12,7 @@ explanation = "Both sides know the Data ID from their configuration. It ties the
 
 [[item]]
 id = "ar-crypto-stack-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: four freshness bits are sent. The receiver stored counter 0x4F and gets the bits 0x2. Which complete counter does the method from Annex A build? Give the decimal value."
@@ -23,7 +23,7 @@ explanation = "0x2 is not larger than 0xF, so the upper part grows from 0x4 to 0
 
 [[item]]
 id = "ar-crypto-stack-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a 20-byte authentic I-PDU is sent with 4 freshness bits, 36 MAC bits and no header. How long is the secured I-PDU in bytes?"
@@ -34,7 +34,7 @@ explanation = "4 + 36 = 40 bits, or 5 bytes, follow the 20 bytes of data."
 
 [[item]]
 id = "ar-crypto-stack-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "An attacker records a valid secured message and sends it again one minute later. Explain step by step why the receiver drops it."
@@ -43,7 +43,7 @@ rubric = ["The MAC covers the complete freshness value", "The receiver builds a 
 
 [[item]]
 id = "ar-crypto-stack-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Does SecOC hide the content of a message?"
@@ -51,7 +51,7 @@ back = "No. It proves origin, integrity and freshness. The data stays readable o
 
 [[item]]
 id = "ar-crypto-stack-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between the build counter and the verify counter on the receive side?"
@@ -59,7 +59,7 @@ back = "The build counter counts attempts that never reached a check, for exampl
 
 [[item]]
 id = "ar-crypto-stack-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why set the verify result to \"not verified\" before calling Csm?"
@@ -67,7 +67,7 @@ back = "If the call returns early or never writes a result, the message is still
 
 [[item]]
 id = "ar-crypto-stack-q-0015"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Why can E2E protection not replace SecOC?"

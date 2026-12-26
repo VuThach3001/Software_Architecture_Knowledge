@@ -17,7 +17,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_CryptoHSM.c" }
     - { package: configuration_output, path: "_neoout/neo_CryptoHSM_ProcessJob.c" }
     - { package: configuration_output, path: "_neoout/neo_CryptoHSM_Prv.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

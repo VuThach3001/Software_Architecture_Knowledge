@@ -2,7 +2,7 @@ note = "ar-crypto-stack-n-04-intrusion-detection"
 
 [[item]]
 id = "ar-crypto-stack-q-0023"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A sensor reports an event with context data. An event buffer is free, but no context data buffer is large enough. What does IdsM do?"
@@ -12,7 +12,7 @@ explanation = "The event itself is worth more than its details. It continues wit
 
 [[item]]
 id = "ar-crypto-stack-q-0024"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "numeric"
 prompt = "A forward-every-nth filter uses n = 4. The sensor reports 14 events. How many events pass the filter?"
@@ -23,7 +23,7 @@ explanation = "The first event always passes. Events 1, 5, 9 and 13 pass."
 
 [[item]]
 id = "ar-crypto-stack-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: aggregated events arrive with counts 5, 2 and 8 within one threshold interval. The threshold is 12. Which count does the forwarded event carry?"
@@ -34,7 +34,7 @@ explanation = "The sums are 5, 7 and 15. Only the third event passes, and it kee
 
 [[item]]
 id = "ar-crypto-stack-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "List what one call of IdsM_MainFunction does, in order. Why does it try to send twice?"
@@ -43,7 +43,7 @@ rubric = ["Send waiting messages first", "Internal events before sensor events",
 
 [[item]]
 id = "ar-crypto-stack-q-0027"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between an SEv and a QSEv?"
@@ -51,7 +51,7 @@ back = "An SEv is one report from a sensor. A QSEv is an event that passed its f
 
 [[item]]
 id = "ar-crypto-stack-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Does IdsM stop an attack?"
@@ -59,7 +59,7 @@ back = "No. It collects, filters and forwards observations. A backend judges the
 
 [[item]]
 id = "ar-crypto-stack-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why do IdsM's internal events have their own buffers?"

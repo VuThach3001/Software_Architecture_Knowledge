@@ -2,7 +2,7 @@ note = "ar-crypto-stack-n-03-key-manager"
 
 [[item]]
 id = "ar-crypto-stack-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "KeyM_Update has written a new key, and the session is still open. A SecOC job uses this key now. What happens?"
@@ -12,7 +12,7 @@ explanation = "Setting a key element makes the key invalid. It becomes valid aga
 
 [[item]]
 id = "ar-crypto-stack-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: six keys are updated without NvM storage and the session is finalized. An update takes 3 background calls, finalizing takes 2, and the background function runs every 5 ms. How long do all calls take in ms?"
@@ -23,7 +23,7 @@ explanation = "6 * 3 + 2 = 20 background calls. 20 * 5 ms = 100 ms."
 
 [[item]]
 id = "ar-crypto-stack-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A tool checks only the return values of KeyM_Update and KeyM_Finalize and reports success. Why is that not enough, and what should the tool do?"
@@ -32,7 +32,7 @@ rubric = ["The return value accepts the request only", "The callback reports the
 
 [[item]]
 id = "ar-crypto-stack-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a key handler in KeyM?"
@@ -40,7 +40,7 @@ back = "A set of project-written callbacks. They check requests and unpack a man
 
 [[item]]
 id = "ar-crypto-stack-q-0020"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "KeyM_SetCertificate or KeyM_ServiceCertificate: which one installs a root certificate?"
@@ -48,7 +48,7 @@ back = "KeyM_ServiceCertificate. KeyM_SetCertificate only stores a presented cer
 
 [[item]]
 id = "ar-crypto-stack-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "In which direction does KeyM check a certificate chain, and why?"
@@ -56,7 +56,7 @@ back = "From the root down to the target. Each signature is checked with the pub
 
 [[item]]
 id = "ar-crypto-stack-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which module calculates a key exchange, and what does KeyM contribute?"

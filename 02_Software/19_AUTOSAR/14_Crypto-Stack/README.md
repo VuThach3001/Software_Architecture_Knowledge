@@ -51,10 +51,10 @@ note 02 has eight, note 03 has seven and note 04 has seven.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Csm, CryIf and the crypto driver](01_learning/01_csm_cryif_crypto_driver.md) · [practice](04_practice/01_csm_cryif_crypto_driver.toml) | `01_learning/01_csm_cryif_crypto_driver.md` | draft |
-| 02 | [Secure onboard communication](01_learning/02_secure_onboard_communication.md) · [practice](04_practice/02_secure_onboard_communication.toml) | `01_learning/02_secure_onboard_communication.md` | draft |
-| 03 | [Key manager](01_learning/03_key_manager.md) · [practice](04_practice/03_key_manager.toml) | `01_learning/03_key_manager.md` | draft |
-| 04 | [Intrusion detection](01_learning/04_intrusion_detection.md) · [practice](04_practice/04_intrusion_detection.toml) | `01_learning/04_intrusion_detection.md` | draft |
+| 01 | [Csm, CryIf and the crypto driver](01_learning/01_csm_cryif_crypto_driver.md) · [practice](04_practice/01_csm_cryif_crypto_driver.toml) | `01_learning/01_csm_cryif_crypto_driver.md` | reviewed |
+| 02 | [Secure onboard communication](01_learning/02_secure_onboard_communication.md) · [practice](04_practice/02_secure_onboard_communication.toml) | `01_learning/02_secure_onboard_communication.md` | reviewed |
+| 03 | [Key manager](01_learning/03_key_manager.md) · [practice](04_practice/03_key_manager.toml) | `01_learning/03_key_manager.md` | reviewed |
+| 04 | [Intrusion detection](01_learning/04_intrusion_detection.md) · [practice](04_practice/04_intrusion_detection.toml) | `01_learning/04_intrusion_detection.md` | reviewed |
 
 ## In the Reference Package
 - `NeoSecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM).

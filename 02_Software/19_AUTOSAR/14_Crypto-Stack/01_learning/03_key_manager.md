@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/KeyM_Prv_x509.c" }
     - { package: configuration_output, path: "_neoout/neo_CryptoHSM_KeyElementSet.c" }
     - { package: configuration_output, path: "_neoout/neo_CryptoHSM_KeySetValid.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

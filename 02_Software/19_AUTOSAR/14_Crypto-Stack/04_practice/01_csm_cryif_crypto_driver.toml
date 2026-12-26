@@ -2,7 +2,7 @@ note = "ar-crypto-stack-n-01-csm-cryif-crypto-driver"
 
 [[item]]
 id = "ar-crypto-stack-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A synchronous job is requested while its driver object is busy with another job. What does the caller see?"
@@ -12,7 +12,7 @@ explanation = "Only asynchronous jobs may wait in the Csm queue. A synchronous j
 
 [[item]]
 id = "ar-crypto-stack-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: Csm_MainFunction runs at 0, 10, 20 ms and so on. A job takes 3 ms in the driver. An asynchronous job arrives at 4 ms, is the only waiting job and finds the driver busy until 6 ms. How many milliseconds after its request does its callback come?"
@@ -23,7 +23,7 @@ explanation = "The job stays in the queue until the main function at 10 ms. It e
 
 [[item]]
 id = "ar-crypto-stack-q-0003"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Highest waiting priority is 5. A synchronous job with priority 5 is requested and the driver object is idle. Compare what R19-11 says with what the reference package does."
@@ -32,7 +32,7 @@ rubric = ["Standard: refused when lower", "Package: refused when lower or equal"
 
 [[item]]
 id = "ar-crypto-stack-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a channel in the crypto stack?"
@@ -40,7 +40,7 @@ back = "The path from one Csm queue through CryIf to one driver object."
 
 [[item]]
 id = "ar-crypto-stack-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Csm_MacVerify returned E_OK for a synchronous job. Is the MAC correct?"
@@ -48,7 +48,7 @@ back = "Not known yet. E_OK says that the job ran. The separate verify result sa
 
 [[item]]
 id = "ar-crypto-stack-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "The hardware driver has two extra cyclic functions for asynchronous jobs. What does each one do?"
@@ -56,7 +56,7 @@ back = "The first starts the registered jobs. The second polls for results and c
 
 [[item]]
 id = "ar-crypto-stack-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does the UPDATE step of an active job skip the Csm queue?"
