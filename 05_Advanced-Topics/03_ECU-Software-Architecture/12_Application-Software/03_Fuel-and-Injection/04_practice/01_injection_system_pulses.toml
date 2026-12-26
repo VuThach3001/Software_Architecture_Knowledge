@@ -1,0 +1,66 @@
+note = "ecu-asw-fuel-and-injection-n-01-injection-system-pulses"
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0044"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which package turns the quantity and start of a pulse into a duration and passes the plan to the driver?"
+options = ["`NeoInjSet`", "`NeoTME`", "`NeoInjHyd`", "`NeoInjVlv`"]
+answer = 2
+explanation = "`NeoInjHyd` belongs to the application software. `NeoInjSet` gives set points, `NeoTME` is the torque model, and `NeoInjVlv` is the driver."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0002"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: 3,000 rpm (18° per ms), main start at 350°, pilot start 1.5 ms earlier. At which angle does the pilot start?"
+answer = 323
+answer_unit = "°"
+abs_tolerance = 0.1
+explanation = "1.5 ms · 18° per ms = 27°. 350° − 27° = 323°."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the demand is 30 mg and the pilot gets 3 mg. Both pulses give the same torque per mg. How much does the main injection get?"
+answer = 27
+answer_unit = "mg"
+abs_tolerance = 0.01
+explanation = "30 − 3 = 27 mg."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0045"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A demand can be split by mass or by torque. Explain both ways and say when the split by mass is exact."
+model_answer = "By mass, the pilot quantity is subtracted from the demand and the rest is the main quantity. By torque, the torque of the pilot is taken away first and the rest is converted into a mass. The split by mass is exact only if 1 mg gives the same torque in both pulses."
+rubric = ["Mass: demand minus pilot", "Torque: take away the pilot torque, convert the rest", "Mass is exact only with equal torque per mg"]
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does a pilot injection do?"
+back = "It burns first and warms the cylinder. The main injection then ignites quickly and burns more softly, so the engine is less noisy."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0046"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Early or late engine-synchronous event: what is the compromise when a pulse is planned?"
+back = "Early: much time until the pulse, but older input values. Late: fresh input values, but little time until the pulse."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0047"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why must the division of work between two events be checked at the highest engine speed?"
+back = "Lead time and pilot distance are times. At a higher speed they cover a larger angle, so the wake-up comes earlier than a late event."

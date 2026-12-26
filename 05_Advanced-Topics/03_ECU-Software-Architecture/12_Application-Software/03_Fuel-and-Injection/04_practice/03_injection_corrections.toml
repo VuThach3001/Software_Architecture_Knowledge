@@ -1,0 +1,66 @@
+note = "ecu-asw-fuel-and-injection-n-03-injection-corrections"
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0051"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why must the balancing corrections of all cylinders add up to zero?"
+options = ["The engine torque must not change", "The pump cannot deliver more fuel", "The memory holds only small values", "The pilot must keep its quantity"]
+answer = 0
+explanation = "Balancing makes the cylinders equal. The total torque is the job of the torque functions."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0016"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: learned value 1.00, measured value 0.90, learning part k = 0.1. What is the new learned value?"
+answer = 0.99
+answer_unit = "-"
+abs_tolerance = 0.0001
+explanation = "1.00 + 0.1 · (0.90 − 1.00) = 0.99."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0052"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: the speed rises of three cylinders are 28, 31 and 31 rpm. A cylinder gets 3 % more fuel for each rpm that it is below the average. The main set point is 50 mg. How large is the corrected main quantity of the first cylinder?"
+answer = 53
+answer_unit = "mg"
+abs_tolerance = 0.01
+explanation = "The average is 30 rpm. The first cylinder is 2 rpm below it: 2 · 3 % = 6 %. 50 · 1.06 = 53 mg."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0053"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Why must the errors of the toothed wheel be known before the cylinders are balanced?"
+model_answer = "The engine speed is measured with the teeth. A tooth that is too wide looks like a slow engine at the same place in every turn. The balancing would then change the fuel to correct an error of the wheel."
+rubric = ["Speed is measured with the teeth", "A tooth error looks like a speed error", "Balancing would correct the wheel, not the fuel"]
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0019"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the difference between tolerance and drift?"
+back = "Tolerance: new parts differ from the first day. Drift: one part changes over its life, for example by wear or deposits."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0020"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which three rules protect a learning function?"
+back = "Learn only in suitable conditions, reject implausible measurements, and limit the learned value."
+
+[[item]]
+id = "ecu-asw-fuel-and-injection-q-0021"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What must happen in the workshop after an injector is replaced?"
+back = "The code of the new injector must be entered, and the learned values of the old one must be reset."
