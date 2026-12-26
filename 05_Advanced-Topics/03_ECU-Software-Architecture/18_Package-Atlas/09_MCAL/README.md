@@ -19,7 +19,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Mcal — the microcontroller driver package](01_learning/01_Mcal.md) · [practice](04_practice/01_Mcal.toml) | `01_learning/01_Mcal.md` | draft |
+| 01 | [Mcal — the microcontroller driver package](01_learning/01_Mcal.md) · [practice](04_practice/01_Mcal.toml) | `01_learning/01_Mcal.md` | reviewed |
 
 ## In the Reference Package
 - Layer: mcal.

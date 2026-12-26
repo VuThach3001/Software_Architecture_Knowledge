@@ -16,7 +16,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoIoSrv" }
     - { package: configuration_output, path: "_neoout/Mcu_Cfg_Machine.h" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

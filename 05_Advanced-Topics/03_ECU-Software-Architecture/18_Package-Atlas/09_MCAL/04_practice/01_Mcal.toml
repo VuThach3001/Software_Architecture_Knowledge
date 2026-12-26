@@ -3,7 +3,7 @@ note = "atlas-mcal-n-01-mcal"
 [[item]]
 id = "atlas-mcal-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A complex driver needs a channel of the timer module. Where is the channel requested?"
 options = ["In the C sources of `neo_Gtm`", "In the generated header in `_neoout`", "In a values file of the complex driver", "In the values file of `Gpt`"]
@@ -13,7 +13,7 @@ explanation = "Each user asks for its channel in its own values file. The genera
 [[item]]
 id = "atlas-mcal-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the CAN driver and the flash driver. Which packages do you open?"
 options = ["`NeoCanStack` and `Mem`", "`Mcal` for both of them", "`NeoIoSrv` and `Mcal`", "`Mcal` and `NeoCanStack`"]
@@ -23,7 +23,7 @@ explanation = "The bus drivers lie in the package of their stack, and the flash 
 [[item]]
 id = "atlas-mcal-q-0003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do the `neo_IoMcu*` folders do?"
 options = ["They replace the `Port` driver at start-up", "They hold the register headers of the chip", "They simulate the drivers on a PC", "They map I/O signals to driver channels"]
@@ -33,7 +33,7 @@ explanation = "They connect `NeoIoSrv` to drivers such as Adc, Dio, Icu and Pwm,
 [[item]]
 id = "atlas-mcal-q-0004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A PWM output shows the wrong period. In which order do you open the files, and why?"
 model_answer = """
@@ -53,7 +53,7 @@ rubric = [
 [[item]]
 id = "atlas-mcal-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which nine AUTOSAR drivers are in `Mcal`?"
 back = "Adc, Dio, Gpt, Icu, Mcu, Port, Pwm, Spi and Wdg. Every folder that starts with `neo_` is an addition."
@@ -61,7 +61,7 @@ back = "Adc, Dio, Gpt, Icu, Mcu, Port, Pwm, Spi and Wdg. Every folder that start
 [[item]]
 id = "atlas-mcal-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are the lock functions of an MCAL driver, and who writes them?"
 back = "In `NeoConf/Mcal/<Module>/X_Cfg_SchM.h`. The project writes them by hand."
@@ -69,7 +69,7 @@ back = "In `NeoConf/Mcal/<Module>/X_Cfg_SchM.h`. The project writes them by hand
 [[item]]
 id = "atlas-mcal-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which generated file tells all drivers what chip they run on?"
 back = "`_neoout/Mcu_Cfg_Machine.h`. It follows from one parameter of the `Mcu` configuration."
