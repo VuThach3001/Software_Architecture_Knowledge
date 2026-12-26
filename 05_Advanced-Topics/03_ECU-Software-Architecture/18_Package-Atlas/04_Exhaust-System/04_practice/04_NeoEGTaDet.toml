@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-04-neoegtadet"
+
+[[item]]
+id = "atlas-exhaust-system-q-0019"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does emission law mean by tampering?"
+options = ["A fault that comes from ageing", "A change that makes a vehicle break the emission law", "A software update by the manufacturer", "A wrong measurement in a laboratory"]
+answer = 1
+explanation = "Tampering is the switching off or changing of a system, so that the vehicle no longer fulfils the law."
+
+[[item]]
+id = "atlas-exhaust-system-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You need the legal background of `NeoEGTaDet`. Where do you look?"
+options = ["In the folder `NeoConf`", "In the topic Exhaust Aftertreatment", "In the topic Memory Stack", "In the page of `NeoExhMod`"]
+answer = 1
+explanation = "The topic Exhaust Aftertreatment holds the legal background with links to the texts."
+
+[[item]]
+id = "atlas-exhaust-system-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Name layers that protect a vehicle against tampering, and say where `NeoEGTaDet` belongs."
+model_answer = "Access control decides who may change software. Integrity checks show whether software is original. Protected communication shows whether a message is real. Functions in the application software are one more layer, and `NeoEGTaDet` belongs to it. No layer is enough alone."
+rubric = ["Access and integrity of software", "Protected communication", "Function in the application: `NeoEGTaDet`"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the name `NeoEGTaDet` mean?"
+back = "Exhaust-gas tampering detection."
+
+[[item]]
+id = "atlas-exhaust-system-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why does the page of `NeoEGTaDet` not describe the function?"
+back = "The repository is public. Details of a protection would mainly help those who want to avoid it."
+
+[[item]]
+id = "atlas-exhaust-system-q-0024"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why do a few changed vehicles matter?"
+back = "Without emission control, one vehicle can emit as much as many normal vehicles."

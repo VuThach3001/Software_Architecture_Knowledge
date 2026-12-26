@@ -258,7 +258,7 @@ modules = 6
 name = "NeoDnoxCtl"
 cluster = 4
 title = "DeNOx Control"
-purpose = "Coordinates NOx reduction: SCR dosing demand and NOx targets."
+purpose = "Control of the SCR dosing system: operating states, dosing quantity, pressure and heating, with diagnosis and service functions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/01_NeoDnoxCtl.md"
 files = { arxml = 1, c = 70, h = 23, other = 28, xml = 250 }
 modules = 74
@@ -266,8 +266,8 @@ modules = 74
 [[package]]
 name = "NeoEGSPM"
 cluster = 4
-title = "Exhaust-Gas Sensor Power Management"
-purpose = "Heater and power management of exhaust-gas sensors (to verify)."
+title = "Soot Sensor"
+purpose = "Soot sensor (particulate matter): signals, model, control and diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/02_NeoEGSPM.md"
 files = { arxml = 1, c = 24, other = 19, xml = 101 }
 modules = 25
@@ -276,7 +276,7 @@ modules = 25
 name = "NeoEGSPrepn"
 cluster = 4
 title = "Exhaust-Gas Sensor Preparation"
-purpose = "Prepares exhaust-gas sensor signals for the application (to verify)."
+purpose = "Prepares the NOx and oxygen signals of exhaust-gas sensors and offers them for each place in the exhaust line."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/03_NeoEGSPrepn.md"
 files = { c = 11, h = 1, other = 2, xml = 63 }
 modules = 12
@@ -285,7 +285,7 @@ modules = 12
 name = "NeoEGTaDet"
 cluster = 4
 title = "Exhaust-Gas Tampering Detection"
-purpose = "Detects manipulation of the after-treatment system (to verify)."
+purpose = "Tampering detection for the exhaust system, with emission law as background."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/04_NeoEGTaDet.md"
 files = { c = 1, h = 1, other = 1, xml = 5 }
 modules = 2
@@ -294,7 +294,7 @@ modules = 2
 name = "NeoExhMgT"
 cluster = 4
 title = "Exhaust Temperature Management"
-purpose = "Requests heating measures to reach and keep after-treatment temperatures."
+purpose = "Control of the exhaust temperature: desired value, control, coordination of the outputs and monitoring."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/05_NeoExhMgT.md"
 files = { c = 8, h = 32, xml = 40 }
 modules = 13
@@ -303,7 +303,7 @@ modules = 13
 name = "NeoExhMod"
 cluster = 4
 title = "Exhaust Model"
-purpose = "Models temperatures and flows along the exhaust line."
+purpose = "Models temperatures, flows and composition of the exhaust gas along the exhaust line."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/06_NeoExhMod.md"
 files = { c = 12, h = 28, other = 2, xml = 60 }
 modules = 16
@@ -312,7 +312,7 @@ modules = 16
 name = "NeoIndcMngt"
 cluster = 4
 title = "Inducement Management"
-purpose = "Driver warnings and performance limits required when the SCR system is not working."
+purpose = "Prepares status information for the driver inducement that emission law requires."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/07_NeoIndcMngt.md"
 files = { c = 2, other = 2, xml = 8 }
 modules = 3
@@ -321,7 +321,7 @@ modules = 3
 name = "NeoNSC"
 cluster = 4
 title = "NOx Storage Catalyst"
-purpose = "Loading, regeneration and diagnosis of a NOx storage catalyst."
+purpose = "Shared definitions and a service function for a NOx storage catalyst."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/08_NeoNSC.md"
 files = { c = 1, h = 5, xml = 5 }
 modules = 3
@@ -330,7 +330,7 @@ modules = 3
 name = "NeoOxiCat"
 cluster = 4
 title = "Oxidation Catalyst"
-purpose = "Monitoring and models of the diesel oxidation catalyst."
+purpose = "Model values for an oxidation catalyst, and a service value for a diagnostic tester."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/09_NeoOxiCat.md"
 files = { c = 3, h = 7, xml = 12 }
 modules = 5
@@ -339,7 +339,7 @@ modules = 5
 name = "NeoPFlt"
 cluster = 4
 title = "Particulate Filter"
-purpose = "Soot loading, regeneration control and diagnosis of the particulate filter."
+purpose = "Functions for a particulate filter: desired temperatures, soot model, diagnosis, driver information and service values."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/10_NeoPFlt.md"
 files = { c = 6, h = 19, other = 1, xml = 28 }
 modules = 10
@@ -348,7 +348,7 @@ modules = 10
 name = "NeoSCRCat"
 cluster = 4
 title = "SCR Catalyst"
-purpose = "Models and monitoring of the SCR catalyst (ammonia storage, efficiency)."
+purpose = "Interfaces and helper functions for an SCR catalyst: NOx signals, efficiency values, service values and a diagnosis part."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/11_NeoSCRCat.md"
 files = { c = 4, h = 4, other = 3, xml = 13 }
 modules = 5
@@ -357,7 +357,7 @@ modules = 5
 name = "NeoSCRCtl"
 cluster = 4
 title = "SCR Control"
-purpose = "Controls urea dosing into the SCR catalyst."
+purpose = "Diagnostic data and support functions of the SCR system."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/12_NeoSCRCtl.md"
 files = { c = 6, h = 3, xml = 20 }
 modules = 7
