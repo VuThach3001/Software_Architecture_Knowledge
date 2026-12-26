@@ -2,7 +2,7 @@ note = "ecu-bsw-complex-drivers-n-01-engine-position-management"
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why is the crank wheel with one gap not enough to know the engine position?"
@@ -12,7 +12,7 @@ explanation = "The gap appears twice in 720°. The camshaft turns once per cycle
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The driver finds the absolute position while pulses are already programmed as raw angles. What does it change?"
@@ -22,7 +22,7 @@ explanation = "The raw counter is never reset. The absolute angle is the raw ang
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The raw angle at an edge is 3100° and the offset is 140°. Which absolute position between 0° and 720° is this?"
@@ -33,7 +33,7 @@ explanation = "3100 − 140 = 2960. 2960 − 4 · 720 = 80°."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0043"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented angle clock with 100 ticks per degree. The engine turns at 1500 rpm. How many ticks must the angle clock add per millisecond?"
@@ -44,7 +44,7 @@ explanation = "1500 · 360 / 60000 = 9° per ms. 9 · 100 = 900 ticks per ms."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the angle clock?"
@@ -52,7 +52,7 @@ back = "A digital phase-locked loop in the timer module. It fills the space betw
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which work for a crank edge is done in hardware, in the interrupt and in the task?"
@@ -60,7 +60,7 @@ back = "Hardware: store time and angle. Interrupt: gap check, count, set the ang
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is the gap harder to find at low speed, and what helps?"

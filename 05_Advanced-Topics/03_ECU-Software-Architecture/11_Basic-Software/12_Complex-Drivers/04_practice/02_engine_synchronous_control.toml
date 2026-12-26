@@ -2,7 +2,7 @@ note = "ecu-bsw-complex-drivers-n-02-engine-synchronous-control"
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which part decides at which angle the next event comes?"
@@ -12,7 +12,7 @@ explanation = "`NeoEpm` keeps the table of angles. `NeoESC` decides which task r
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "An event arrives while the previous chain still runs. What does the task link do?"
@@ -22,7 +22,7 @@ explanation = "At the end of the chain, the scheduler function triggers the pre-
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented engine: 2000 rpm, S0 is 84° before TDC. The cylinder has its TDC at 600°, and one increment is 6°. Which increment of the working cycle belongs to this event, before the offset is added?"
@@ -33,7 +33,7 @@ explanation = "600 − 84 = 516°. 516 / 6 = 86."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain why an angle event is stored with a time stamp and an angle stamp instead of only starting the task."
@@ -42,7 +42,7 @@ rubric = ["The task may start later than the edge", "The engine turns further in
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is a chain in the task link?"
@@ -50,7 +50,7 @@ back = "The pre-task plus the tasks that it starts. Only one chain runs at a tim
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the advantage of two engine-synchronous tasks per cylinder, `NeoTask_SyncS1` and `NeoTask_SyncS0`?"
@@ -58,7 +58,7 @@ back = "The earlier task prepares outputs that come early in the cycle. Work tha
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which time step does `NeoTask_SyncPre` see on the sample-time stack?"

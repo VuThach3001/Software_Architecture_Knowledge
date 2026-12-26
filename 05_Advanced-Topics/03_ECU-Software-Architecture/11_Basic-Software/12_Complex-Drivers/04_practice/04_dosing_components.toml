@@ -2,7 +2,7 @@ note = "ecu-bsw-complex-drivers-n-04-dosing-components"
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The device layer of the valve driver wants to start a pulse. What does it program first?"
@@ -12,7 +12,7 @@ explanation = "The interrupt that follows then writes the real sequence."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0023"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Tick 0.5 µs. The interrupt reads 50,000 ticks, the fixed delay is 100 ticks, and the pulse lasts 3 ms. At which tick does the pulse end?"
@@ -23,7 +23,7 @@ explanation = "3 ms are 6000 ticks. 50000 + 100 + 6000 = 56100."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A pulse lasts 5 ms. The peak phase is 2 ms. In the hold phase the low side is on for 40 % of the time. How long is the low side on in total?"
@@ -34,7 +34,7 @@ explanation = "2 ms peak + 40 % of 3 ms = 2 + 1.2 = 3.2 ms."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0025"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "In its periodic task, the valve driver evaluates the last pulse before it starts a new one. Explain the advantage of this order."
@@ -43,7 +43,7 @@ rubric = ["Samples of the last pulse are evaluated first", "The new actuation ti
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does a dosing valve not need engine-synchronous tasks?"
@@ -51,7 +51,7 @@ back = "Only the length of the pulse matters, not its crank angle. So the work i
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does peak and hold mean?"
@@ -59,7 +59,7 @@ back = "First a high current moves the valve quickly (peak). Then a PWM keeps a 
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0028"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How can a driver find the real opening time of a valve without an extra sensor?"

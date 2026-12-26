@@ -12,7 +12,7 @@ sources:
     - { package: NeoDosCpt, path: "NeoDosCpt" }
     - { package: NeoESVlv, path: "NeoESVlv" }
     - { package: Mcal, path: "Mcal/neo_Gtm" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

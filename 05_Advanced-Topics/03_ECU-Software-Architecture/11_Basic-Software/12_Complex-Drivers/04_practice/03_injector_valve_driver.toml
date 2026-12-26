@@ -2,7 +2,7 @@ note = "ecu-bsw-complex-drivers-n-03-injector-valve-driver"
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What is the best moment to calculate the duration of a pulse, if the pressure changes quickly?"
@@ -12,7 +12,7 @@ explanation = "The scheduling interrupt runs after the wake-up. The pressure val
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 3000 rpm, desired start at 350°, lead time 1.0 ms. At which angle is the wake-up?"
@@ -23,7 +23,7 @@ explanation = "3000 rpm is 18° per ms. 350 − 1.0 · 18 = 332°."
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The wake-up at 336° is programmed for 12° per ms and a lead time of 1.5 ms. The engine now turns at 13° per ms. At which angle does the pulse start?"
@@ -34,7 +34,7 @@ explanation = "The wake-up still comes at 336°. Then 336 + 1.5 · 13 = 355.5°,
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0018"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why is the start of an injection planned as an angle, but its length as a time?"
@@ -43,7 +43,7 @@ rubric = ["Start belongs to the piston position", "Quantity depends on time and 
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is an injection place?"
@@ -51,7 +51,7 @@ back = "A record for one planned pulse. It collects the desired angle, the wake-
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the wake-up interrupt read a captured time instead of the current time?"
@@ -59,7 +59,7 @@ back = "The timer hardware stores the time at the angle match. The interrupt sta
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can an injector driver divide its outputs into groups?"

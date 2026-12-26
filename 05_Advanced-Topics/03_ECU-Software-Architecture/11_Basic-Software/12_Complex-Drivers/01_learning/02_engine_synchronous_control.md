@@ -13,7 +13,7 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack.c" }
     - { package: NeoConf, path: "NeoConf/NeoConfAr/NeoESC_Ladp" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched", symbols: [NeoTask_SyncPre, NeoTask_SyncS0, NeoTask_SyncS1] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

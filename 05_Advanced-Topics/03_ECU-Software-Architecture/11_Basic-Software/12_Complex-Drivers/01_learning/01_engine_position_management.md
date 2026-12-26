@@ -12,7 +12,7 @@ sources:
     - { package: NeoEpm, path: "NeoEpm/NeoEpmHAgClk_Gen" }
     - { package: NeoEpm, path: "NeoEpm/NeoEpmSyn_CrSPos" }
     - { package: NeoEpm, path: "NeoEpm/NeoEpmCrS_Spd" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

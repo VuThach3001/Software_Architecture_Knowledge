@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoESVlv, path: "NeoESVlv" }
     - { package: NeoCDShdG, path: "NeoCDShdG/NeoCDShdG_GTMLib" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

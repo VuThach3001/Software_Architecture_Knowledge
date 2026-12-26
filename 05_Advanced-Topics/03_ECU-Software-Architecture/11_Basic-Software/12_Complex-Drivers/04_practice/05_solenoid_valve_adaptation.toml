@@ -2,7 +2,7 @@ note = "ecu-bsw-complex-drivers-n-05-solenoid-valve-adaptation"
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A measurement of the switching delay is outside the plausible range. What should an adaptation do?"
@@ -12,7 +12,7 @@ explanation = "Using and learning are separate. A disturbed value must not be le
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0051"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which influence on the switching delay cannot be calculated from measured values in advance?"
@@ -22,7 +22,7 @@ explanation = "Voltage and temperature can be measured. The tolerance of one sin
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0052"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: expected delay 3.0 ms, measured delay 3.8 ms, old offset 0.4 ms. The driver takes over one quarter of the remaining difference. What is the new offset?"
@@ -33,7 +33,7 @@ explanation = "3.8 − 3.0 − 0.4 = 0.4 ms are missing. 0.4 + 0.25 · 0.4 = 0.5
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A calculation runs in a fixed period, and the pulses of the actuator come at irregular moments. How do both work together without a common clock?"
@@ -42,7 +42,7 @@ rubric = ["The task publishes a complete parameter set", "A lock protects the co
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0033"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is adaptation?"
@@ -50,7 +50,7 @@ back = "The driver measures a real property, for example the switching delay of 
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0054"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why does an adaptation take over only a part of the measured difference?"
@@ -58,7 +58,7 @@ back = "Every measurement has noise. A small step averages over several cycles, 
 
 [[item]]
 id = "ecu-bsw-complex-drivers-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why should a driver not learn two properties of a valve at the same moment?"
