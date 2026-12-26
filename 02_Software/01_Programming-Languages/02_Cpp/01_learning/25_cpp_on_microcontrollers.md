@@ -11,7 +11,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "Per.7, Per.11, CP.200", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

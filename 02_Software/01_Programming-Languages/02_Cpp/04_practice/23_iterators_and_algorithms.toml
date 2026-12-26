@@ -3,7 +3,7 @@ note = "cpp-n-23-iterators-and-algorithms"
 [[item]]
 id = "cpp-q-2301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`std::vector<int> v{1, 2, 3, 2}; std::remove(v.begin(), v.end(), 2);` What is `v.size()` now?"
 options = ["1", "2", "3", "4"]
@@ -13,7 +13,7 @@ explanation = "remove only moves elements inside the range and returns the new l
 [[item]]
 id = "cpp-q-2302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`std::vector<double> v{0.5, 0.5, 0.5};` What does `std::accumulate(v.begin(), v.end(), 0)` return?"
 options = ["0", "1", "1.5", "2"]
@@ -24,7 +24,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[accumulate]" }
 [[item]]
 id = "cpp-q-2303"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `std::sort(l.begin(), l.end())` not compile for a `std::list<int> l`?"
 options = ["A list is sorted already", "A list has no end()", "Its iterators cannot jump by n", "Its elements are constant"]
@@ -34,7 +34,7 @@ explanation = "std::sort needs random access iterators; those of a list are bidi
 [[item]]
 id = "cpp-q-2304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which algorithm do you use for: (a) is any sensor above the limit, (b) index of the largest value, (c) median of 101 values, (d) copy all valid samples to a second vector? Give one trap for (d)."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["any_of", "max_element minus begin", "nth_element", "copy_if with back
 [[item]]
 id = "cpp-q-2305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the iterator `end()` point to?"
 back = "One past the last element. It may be compared, but never read. For an empty container begin() == end()."
@@ -55,7 +55,7 @@ back = "One past the last element. It may be compared, but never read. For an em
 [[item]]
 id = "cpp-q-2306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `std::lower_bound(first, last, x)` return, and what does it require?"
 back = "The first element that is not less than x, or last. The range must be sorted by the same comparison."
@@ -63,7 +63,7 @@ back = "The first element that is not less than x, or last. The range must be so
 [[item]]
 id = "cpp-q-2307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Erase-remove idiom in one line, and its C++20 form"
 back = "v.erase(std::remove_if(v.begin(), v.end(), pred), v.end()); C++20: std::erase_if(v, pred);"

@@ -3,7 +3,7 @@ note = "cpp-n-04-expressions-and-conversions"
 [[item]]
 id = "cpp-q-0401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int ms = 3'000'000; std::int64_t us = ms * 1000;` with a 32-bit int. What is wrong?"
 options = ["int64_t cannot hold the result", "The product is calculated in int and overflows", "The digit separators are not allowed here", "Nothing: the target type decides"]
@@ -13,7 +13,7 @@ explanation = "Both operands are int, so the multiplication is an int multiplica
 [[item]]
 id = "cpp-q-0402"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the value of `-17 % 5` in C++?"
 answer = -2
@@ -24,7 +24,7 @@ explanation = "Division truncates towards zero: -17 / 5 = -3, and -17 - (-3 * 5)
 [[item]]
 id = "cpp-q-0403"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which cast turns an `enum class` value into its number?"
 options = ["`const_cast`", "`dynamic_cast`", "`reinterpret_cast`", "`static_cast`"]
@@ -34,7 +34,7 @@ explanation = "It is a conversion with a defined meaning, checked at compile tim
 [[item]]
 id = "cpp-q-0404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`for (std::size_t i = 0; i < v.size() - 1; ++i)` crashes for an empty vector. Explain it and write a correct condition."
 model_answer = """
@@ -46,7 +46,7 @@ rubric = ["size() is unsigned", "0 - 1 wraps to a huge number", "The loop runs o
 [[item]]
 id = "cpp-q-0405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why avoid the C cast `(T)x` in C++?"
 back = "It takes whichever of const_cast, static_cast or reinterpret_cast compiles. After a change elsewhere it can silently become a dangerous one, and it is hard to search for."
@@ -54,7 +54,7 @@ back = "It takes whichever of const_cast, static_cast or reinterpret_cast compil
 [[item]]
 id = "cpp-q-0406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Precedence or evaluation order: which decides whether `a()` or `b()` runs first in `a() + b()`?"
 back = "Neither: the order is open. Precedence only groups operands. Guaranteed left first: `&&`, `||`, `,`, `?:`, and since C++17 `<<`, `>>`, `[]`."
@@ -62,7 +62,7 @@ back = "Neither: the order is open. Precedence only groups operands. Guaranteed 
 [[item]]
 id = "cpp-q-0407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which type is `std::uint8_t a, b; a + b` calculated?"
 back = "In int: both operands are promoted first. So 200 + 100 gives 300, and only an assignment to uint8_t cuts it to 44."

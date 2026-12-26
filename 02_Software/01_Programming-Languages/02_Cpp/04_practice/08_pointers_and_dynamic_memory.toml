@@ -3,7 +3,7 @@ note = "cpp-n-08-pointers-and-dynamic-memory"
 [[item]]
 id = "cpp-q-0801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int *const p = &x;` Which statement is an error?"
 options = ["`*p = 5;`", "`p = &y;`", "`int z = *p;`", "`if (p == &x) {}`"]
@@ -13,7 +13,7 @@ explanation = "Read from right to left: p is a constant pointer to int. The poin
 [[item]]
 id = "cpp-q-0802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does plain `new T` do if there is no memory, with exceptions enabled?"
 options = ["It returns nullptr", "It waits for free memory", "It returns a smaller block", "It throws std::bad_alloc"]
@@ -24,7 +24,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[expr.new]" }
 [[item]]
 id = "cpp-q-0803"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`std::uint32_t *p` holds the address 0x2000'0010. How many bytes higher is the address `p + 3`?"
 answer = 12
@@ -35,7 +35,7 @@ explanation = "Pointer arithmetic counts elements: 3 * sizeof(std::uint32_t) = 3
 [[item]]
 id = "cpp-q-0804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Your team wants to allow `new` in a controller that must run for months. Which risks do you name, and which three alternatives do you offer?"
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Time not predictable", "Fragmentation", "Reaction to a failed allocat
 [[item]]
 id = "cpp-q-0805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why `nullptr` and not `NULL`?"
 back = "`NULL` is an integer constant in C++, so it can select an overload for int. `nullptr` has its own type and converts only to pointers (and to bool in a condition)."
@@ -56,7 +56,7 @@ back = "`NULL` is an integer constant in C++, so it can select an overload for i
 [[item]]
 id = "cpp-q-0806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does placement new do, and how is the object destroyed?"
 back = "It runs the constructor in memory that you provide, without allocating. You call the destructor yourself: `p->~T();`. No delete."
@@ -64,7 +64,7 @@ back = "It runs the constructor in memory that you provide, without allocating. 
 [[item]]
 id = "cpp-q-0807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which calls belong together: new, new[], malloc?"
 back = "new with delete, new[] with delete[], malloc with free. Every other pairing is undefined behaviour."

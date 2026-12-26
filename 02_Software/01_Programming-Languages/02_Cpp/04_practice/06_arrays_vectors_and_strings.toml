@@ -3,7 +3,7 @@ note = "cpp-n-06-arrays-vectors-and-strings"
 [[item]]
 id = "cpp-q-0601"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`void f(int a[8]) { std::cout << sizeof a; }` on a 32-bit CPU with a 4-byte int. What is printed?"
 options = ["32, eight times four bytes", "4, the size of a pointer", "8, the number of elements", "Nothing: it does not compile"]
@@ -13,7 +13,7 @@ explanation = "An array parameter is a pointer; the 8 has no effect. A std::arra
 [[item]]
 id = "cpp-q-0602"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A vector starts empty and doubles its capacity from 1 when it is full. How many old elements are moved in total while you add 20 elements with push_back?"
 answer = 31
@@ -24,7 +24,7 @@ explanation = "Growth from 1, 2, 4, 8 and 16 full elements: 1 + 2 + 4 + 8 + 16 =
 [[item]]
 id = "cpp-q-0603"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which use of `std::string_view` is safe?"
 options = ["As a parameter of a function that only reads the text", "As a class member that is set from a local string", "As a return value that views a local `std::string`", "As a variable that is set from `a + b` of two strings"]
@@ -34,7 +34,7 @@ explanation = "The caller's text lives longer than the call. In the other cases 
 [[item]]
 id = "cpp-q-0604"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int &first = v[0]; v.push_back(7); std::cout << first;` works in most tests and fails now and then. Explain why, and give two repairs."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Reallocation when size equals capacity", "Reference becomes invalid",
 [[item]]
 id = "cpp-q-0605"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`v[i]` or `v.at(i)`: what is the difference?"
 back = "`[]` does not check; an index outside the range is undefined behaviour. `at` checks and throws std::out_of_range."
@@ -55,7 +55,7 @@ back = "`[]` does not check; an index outside the range is undefined behaviour. 
 [[item]]
 id = "cpp-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`reserve(10)` or `resize(10)`: what is the difference?"
 back = "reserve only provides memory; size stays as it is. resize changes the number of elements and fills new ones with 0 (or a given value)."
@@ -63,7 +63,7 @@ back = "reserve only provides memory; size stays as it is. resize changes the nu
 [[item]]
 id = "cpp-q-0607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why `std::isdigit(static_cast<unsigned char>(c))`?"
 back = "The function accepts only values of unsigned char and EOF. A signed char with a value above 127 would be negative: undefined behaviour."

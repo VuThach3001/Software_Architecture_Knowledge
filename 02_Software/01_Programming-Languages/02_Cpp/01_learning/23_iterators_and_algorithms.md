@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "ES.1, SL.1, P.3", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoSrvLibs, path: "NeoSrvLibs" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

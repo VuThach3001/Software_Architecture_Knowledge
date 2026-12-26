@@ -3,7 +3,7 @@ note = "cpp-n-02-namespaces-and-linkage"
 [[item]]
 id = "cpp-q-0201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which of these brings exactly one name into the current scope?"
 options = ["`using namespace adc;`", "`namespace a = adc;`", "`using adc::read;`", "`namespace { int read(); }`"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[namespace.udecl]" }
 [[item]]
 id = "cpp-q-0202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A file with `using namespace std;` and a global `int count;` stops compiling after a new `#include`. What is the most likely reason?"
 options = ["The global needs more memory now", "The new header made `std::count` visible too", "A header may only be included once", "`count` became a keyword"]
@@ -24,7 +24,7 @@ explanation = "The directive makes every std name visible that any header declar
 [[item]]
 id = "cpp-q-0203"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Two .cpp files each define a different helper `struct Item` with a constructor. The program behaves strangely. What is the clean cure?"
 options = ["Declare both structures `static`", "Put both into the same header", "Compile the files in another order", "Put each into an unnamed namespace"]
@@ -34,7 +34,7 @@ explanation = "Two different classes with one name break the one-definition rule
 [[item]]
 id = "cpp-q-0204"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A colleague wants to put `using namespace drv;` at the end of a driver header 'to save typing'. Give your arguments against it and an alternative."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Affects all including files", "Cannot be undone by them", "Clash or d
 [[item]]
 id = "cpp-q-0205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is argument-dependent lookup?"
 back = "For an unqualified call the compiler also searches the namespaces of the argument types. This is why `std::cout << s` finds `std::operator<<`."
@@ -56,7 +56,7 @@ back = "For an unqualified call the compiler also searches the namespaces of the
 [[item]]
 id = "cpp-q-0206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Unnamed namespace or `static`: what is the difference?"
 back = "Both give internal linkage to functions and variables. Only the unnamed namespace also works for types."
@@ -64,7 +64,7 @@ back = "Both give internal linkage to functions and variables. Only the unnamed 
 [[item]]
 id = "cpp-q-0207"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which linkage has `const int size = 8;` at namespace scope in C++, and in C?"
 back = "C++: internal, so it may stand in a header. C: external. `inline constexpr` (C++17) gives one shared object."

@@ -3,7 +3,7 @@ note = "cpp-n-15-virtual-functions-and-interfaces"
 [[item]]
 id = "cpp-q-1501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The base has `virtual int get() const;`. The derived class writes `int get() override;`. What happens?"
 options = ["The derived version overrides it", "The base version is hidden silently", "Both versions run", "The compiler reports an error"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[class.virtual]" }
 [[item]]
 id = "cpp-q-1502"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The constructor of Base calls the virtual function `id()`. An object of Derived is created, which overrides `id()`. Which version runs?"
 options = ["Derived::id, because the object is a Derived", "Base::id, because Derived is not built yet", "Neither: the program ends", "Both, first Base then Derived"]
@@ -24,7 +24,7 @@ explanation = "During the base constructor the object has the type Base. Its der
 [[item]]
 id = "cpp-q-1503"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A class on a 32-bit CPU has one `std::int32_t` and three virtual functions. How large is one object?"
 answer = 8
@@ -35,7 +35,7 @@ explanation = "4 bytes of data and one pointer to the vtable. The number of virt
 [[item]]
 id = "cpp-q-1504"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Compare a virtual interface and a template parameter for a driver that is chosen when the program is built. Name an advantage of each and give a recommendation."
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Virtual: choice at run time, one version of the code", "Cost: vptr, t
 [[item]]
 id = "cpp-q-1505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which destructor does a class with virtual functions need?"
 back = "Either public and virtual, so that delete through the base works, or protected and non-virtual, so that it is forbidden."
@@ -58,7 +58,7 @@ back = "Either public and virtual, so that delete through the base works, or pro
 [[item]]
 id = "cpp-q-1506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a pure virtual function?"
 back = "One declared with `= 0`. It makes the class abstract: no objects, and derived classes stay abstract until they override it."
@@ -66,7 +66,7 @@ back = "One declared with `= 0`. It makes the class abstract: no objects, and de
 [[item]]
 id = "cpp-q-1507"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What happens step by step in a virtual call?"
 back = "Load the vtable pointer from the object, load the function address from the table, branch to it. Two loads and one indirect branch."

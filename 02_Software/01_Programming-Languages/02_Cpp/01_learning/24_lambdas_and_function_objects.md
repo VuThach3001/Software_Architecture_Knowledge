@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Driver_Arm.c", symbols: [Os_Cbk_Set_SystemTimer] }
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

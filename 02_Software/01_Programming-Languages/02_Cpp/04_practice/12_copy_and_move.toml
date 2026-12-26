@@ -3,7 +3,7 @@ note = "cpp-n-12-copy-and-move"
 [[item]]
 id = "cpp-q-1201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`Buffer b = a;` Which function runs?"
 options = ["The copy assignment operator", "The default constructor, then the copy assignment", "The move constructor", "The copy constructor"]
@@ -13,7 +13,7 @@ explanation = "b does not exist before this line, so it is a construction. Assig
 [[item]]
 id = "cpp-q-1202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A class has a user-written destructor and no other special functions. What does `T b = std::move(a);` do?"
 options = ["It copies, because no move constructor is generated", "It moves each member in turn", "It does not compile", "It calls the destructor of a first"]
@@ -24,7 +24,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[class.copy.ctor]" }
 [[item]]
 id = "cpp-q-1203"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A vector with doubling capacity (1, 2, 4, 8 ...) grows to 8 elements by emplace_back. The element type has a noexcept move. How many moves happen in total?"
 answer = 7
@@ -35,7 +35,7 @@ explanation = "Growth moves 1, 2 and 4 old elements: 7. New elements are built i
 [[item]]
 id = "cpp-q-1204"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A class owns memory through a raw pointer and has only a constructor and a destructor. Describe what goes wrong in `{ T a{5}; T b = a; }` and give the two best repairs."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Only the address is copied", "Two owners, double delete", "Rule of ze
 [[item]]
 id = "cpp-q-1205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Rule of zero and rule of five"
 back = "Zero: use members that manage themselves and write none of the five special functions. Five: if you write a destructor for a resource, decide about both copies and both moves too."
@@ -57,7 +57,7 @@ back = "Zero: use members that manage themselves and write none of the five spec
 [[item]]
 id = "cpp-q-1206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why mark a move constructor `noexcept`?"
 back = "A growing std::vector moves its elements only if the move cannot throw. Otherwise it copies them (if copying is possible)."
@@ -65,7 +65,7 @@ back = "A growing std::vector moves its elements only if the move cannot throw. 
 [[item]]
 id = "cpp-q-1207"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why not write `return std::move(result);` for a local variable?"
 back = "It prevents the compiler from building result directly at the caller. Plain `return result;` is elided or moved automatically."

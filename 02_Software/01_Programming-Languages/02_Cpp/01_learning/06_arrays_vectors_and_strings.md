@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "I.13, SL.con.1, SL.con.2, SL.str.1, SL.str.2", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

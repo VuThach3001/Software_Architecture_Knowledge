@@ -9,7 +9,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "R.1, R.20-R.24, R.30-R.37, CP.20", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

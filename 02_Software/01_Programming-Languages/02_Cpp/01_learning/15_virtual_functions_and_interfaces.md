@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "C.35, C.82, C.121, C.127, C.128, C.140", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Driver_Arm.c", symbols: [Os_Cbk_Set_SystemTimer] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

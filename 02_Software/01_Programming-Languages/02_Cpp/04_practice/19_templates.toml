@@ -3,7 +3,7 @@ note = "cpp-n-19-templates"
 [[item]]
 id = "cpp-q-1901"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A class template is declared in `buf.h`, its member functions are defined in `buf.cpp`. `main.cpp` uses `Buf<int>`. What happens?"
 options = ["It works, as for a normal class", "The compiler rejects buf.cpp", "The linker reports undefined references", "main.cpp uses a version for void"]
@@ -13,7 +13,7 @@ explanation = "While compiling main.cpp the bodies are not visible, and in buf.c
 [[item]]
 id = "cpp-q-1902"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`template <typename T> T add(T a, T b);` Why does `add(1, 2.5)` not compile?"
 options = ["T would be int and double at once", "A template cannot take double", "The arguments must be variables", "The return type is missing"]
@@ -24,7 +24,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[temp.deduct.call]" }
 [[item]]
 id = "cpp-q-1903"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "How large is `RingBuffer<std::uint16_t, 8>` from the worked example on a CPU with a 4-byte `std::size_t`?"
 answer = 24
@@ -35,7 +35,7 @@ explanation = "8 x 2 = 16 bytes of data, plus head_ and count_ with 4 bytes each
 [[item]]
 id = "cpp-q-1904"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The flash is nearly full. The map file shows 14 versions of `Queue<T, N>::push`. Explain how they arise and give three ways to reduce them."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["One instantiation per combination of T and N", "Fewer different sizes
 [[item]]
 id = "cpp-q-1905"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is instantiation?"
 back = "The compiler creates a concrete function or class from a template for one set of arguments. It happens at compile time and only for combinations that are used."
@@ -56,7 +56,7 @@ back = "The compiler creates a concrete function or class from a template for on
 [[item]]
 id = "cpp-q-1906"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a concept (C++20) do?"
 back = "It names requirements for a type, checked at the call. Error messages become short, and overloads can be selected by properties of a type."
@@ -64,7 +64,7 @@ back = "It names requirements for a type, checked at the call. Error messages be
 [[item]]
 id = "cpp-q-1907"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is a function template better than the macro MAX(a, b)?"
 back = "Arguments are evaluated once, types are checked, and it is a real function with a scope and a name in the debugger."

@@ -35,31 +35,31 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Th
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Program structure and compilation](01_learning/01_program_structure_and_compilation.md) · [practice](04_practice/01_program_structure_and_compilation.toml) | `01_learning/01_program_structure_and_compilation.md` | draft |
-| 02 | [Namespaces and linkage](01_learning/02_namespaces_and_linkage.md) · [practice](04_practice/02_namespaces_and_linkage.toml) | `01_learning/02_namespaces_and_linkage.md` | draft |
-| 03 | [Types, variables and initialisation](01_learning/03_types_variables_and_initialization.md) · [practice](04_practice/03_types_variables_and_initialization.toml) | `01_learning/03_types_variables_and_initialization.md` | draft |
-| 04 | [Expressions, operators and conversions](01_learning/04_expressions_and_conversions.md) · [practice](04_practice/04_expressions_and_conversions.toml) | `01_learning/04_expressions_and_conversions.md` | draft |
-| 05 | [Control flow](01_learning/05_control_flow.md) · [practice](04_practice/05_control_flow.toml) | `01_learning/05_control_flow.md` | draft |
-| 06 | [Arrays, vectors and strings](01_learning/06_arrays_vectors_and_strings.md) · [practice](04_practice/06_arrays_vectors_and_strings.toml) | `01_learning/06_arrays_vectors_and_strings.md` | draft |
-| 07 | [Functions and overloading](01_learning/07_functions_and_overloading.md) · [practice](04_practice/07_functions_and_overloading.toml) | `01_learning/07_functions_and_overloading.md` | draft |
-| 08 | [Pointers and dynamic memory](01_learning/08_pointers_and_dynamic_memory.md) · [practice](04_practice/08_pointers_and_dynamic_memory.toml) | `01_learning/08_pointers_and_dynamic_memory.md` | draft |
-| 09 | [References and value categories](01_learning/09_references_and_value_categories.md) · [practice](04_practice/09_references_and_value_categories.toml) | `01_learning/09_references_and_value_categories.md` | draft |
-| 10 | [Classes and encapsulation](01_learning/10_classes_and_encapsulation.md) · [practice](04_practice/10_classes_and_encapsulation.toml) | `01_learning/10_classes_and_encapsulation.md` | draft |
-| 11 | [Constructors and destructors](01_learning/11_constructors_and_destructors.md) · [practice](04_practice/11_constructors_and_destructors.toml) | `01_learning/11_constructors_and_destructors.md` | draft |
-| 12 | [Copy and move](01_learning/12_copy_and_move.md) · [practice](04_practice/12_copy_and_move.toml) | `01_learning/12_copy_and_move.md` | draft |
-| 13 | [Operator overloading](01_learning/13_operator_overloading.md) · [practice](04_practice/13_operator_overloading.toml) | `01_learning/13_operator_overloading.md` | draft |
-| 14 | [Inheritance and composition](01_learning/14_inheritance_and_composition.md) · [practice](04_practice/14_inheritance_and_composition.toml) | `01_learning/14_inheritance_and_composition.md` | draft |
-| 15 | [Virtual functions and interfaces](01_learning/15_virtual_functions_and_interfaces.md) · [practice](04_practice/15_virtual_functions_and_interfaces.toml) | `01_learning/15_virtual_functions_and_interfaces.md` | draft |
-| 16 | [RAII and smart pointers](01_learning/16_raii_and_smart_pointers.md) · [practice](04_practice/16_raii_and_smart_pointers.toml) | `01_learning/16_raii_and_smart_pointers.md` | draft |
-| 17 | [Exceptions and error handling](01_learning/17_exceptions_and_error_handling.md) · [practice](04_practice/17_exceptions_and_error_handling.toml) | `01_learning/17_exceptions_and_error_handling.md` | draft |
-| 18 | [Streams and files](01_learning/18_streams_and_files.md) · [practice](04_practice/18_streams_and_files.toml) | `01_learning/18_streams_and_files.md` | draft |
-| 19 | [Templates and generic programming](01_learning/19_templates.md) · [practice](04_practice/19_templates.toml) | `01_learning/19_templates.md` | draft |
-| 20 | [constexpr and compile-time computation](01_learning/20_constexpr_and_compile_time.md) · [practice](04_practice/20_constexpr_and_compile_time.toml) | `01_learning/20_constexpr_and_compile_time.md` | draft |
-| 21 | [Sequence containers](01_learning/21_sequence_containers.md) · [practice](04_practice/21_sequence_containers.toml) | `01_learning/21_sequence_containers.md` | draft |
-| 22 | [Associative containers and adaptors](01_learning/22_associative_containers_and_adaptors.md) · [practice](04_practice/22_associative_containers_and_adaptors.toml) | `01_learning/22_associative_containers_and_adaptors.md` | draft |
-| 23 | [Iterators and algorithms](01_learning/23_iterators_and_algorithms.md) · [practice](04_practice/23_iterators_and_algorithms.toml) | `01_learning/23_iterators_and_algorithms.md` | draft |
-| 24 | [Lambdas and function objects](01_learning/24_lambdas_and_function_objects.md) · [practice](04_practice/24_lambdas_and_function_objects.toml) | `01_learning/24_lambdas_and_function_objects.md` | draft |
-| 25 | [C++ on microcontrollers](01_learning/25_cpp_on_microcontrollers.md) · [practice](04_practice/25_cpp_on_microcontrollers.toml) | `01_learning/25_cpp_on_microcontrollers.md` | draft |
+| 01 | [Program structure and compilation](01_learning/01_program_structure_and_compilation.md) · [practice](04_practice/01_program_structure_and_compilation.toml) | `01_learning/01_program_structure_and_compilation.md` | reviewed |
+| 02 | [Namespaces and linkage](01_learning/02_namespaces_and_linkage.md) · [practice](04_practice/02_namespaces_and_linkage.toml) | `01_learning/02_namespaces_and_linkage.md` | reviewed |
+| 03 | [Types, variables and initialisation](01_learning/03_types_variables_and_initialization.md) · [practice](04_practice/03_types_variables_and_initialization.toml) | `01_learning/03_types_variables_and_initialization.md` | reviewed |
+| 04 | [Expressions, operators and conversions](01_learning/04_expressions_and_conversions.md) · [practice](04_practice/04_expressions_and_conversions.toml) | `01_learning/04_expressions_and_conversions.md` | reviewed |
+| 05 | [Control flow](01_learning/05_control_flow.md) · [practice](04_practice/05_control_flow.toml) | `01_learning/05_control_flow.md` | reviewed |
+| 06 | [Arrays, vectors and strings](01_learning/06_arrays_vectors_and_strings.md) · [practice](04_practice/06_arrays_vectors_and_strings.toml) | `01_learning/06_arrays_vectors_and_strings.md` | reviewed |
+| 07 | [Functions and overloading](01_learning/07_functions_and_overloading.md) · [practice](04_practice/07_functions_and_overloading.toml) | `01_learning/07_functions_and_overloading.md` | reviewed |
+| 08 | [Pointers and dynamic memory](01_learning/08_pointers_and_dynamic_memory.md) · [practice](04_practice/08_pointers_and_dynamic_memory.toml) | `01_learning/08_pointers_and_dynamic_memory.md` | reviewed |
+| 09 | [References and value categories](01_learning/09_references_and_value_categories.md) · [practice](04_practice/09_references_and_value_categories.toml) | `01_learning/09_references_and_value_categories.md` | reviewed |
+| 10 | [Classes and encapsulation](01_learning/10_classes_and_encapsulation.md) · [practice](04_practice/10_classes_and_encapsulation.toml) | `01_learning/10_classes_and_encapsulation.md` | reviewed |
+| 11 | [Constructors and destructors](01_learning/11_constructors_and_destructors.md) · [practice](04_practice/11_constructors_and_destructors.toml) | `01_learning/11_constructors_and_destructors.md` | reviewed |
+| 12 | [Copy and move](01_learning/12_copy_and_move.md) · [practice](04_practice/12_copy_and_move.toml) | `01_learning/12_copy_and_move.md` | reviewed |
+| 13 | [Operator overloading](01_learning/13_operator_overloading.md) · [practice](04_practice/13_operator_overloading.toml) | `01_learning/13_operator_overloading.md` | reviewed |
+| 14 | [Inheritance and composition](01_learning/14_inheritance_and_composition.md) · [practice](04_practice/14_inheritance_and_composition.toml) | `01_learning/14_inheritance_and_composition.md` | reviewed |
+| 15 | [Virtual functions and interfaces](01_learning/15_virtual_functions_and_interfaces.md) · [practice](04_practice/15_virtual_functions_and_interfaces.toml) | `01_learning/15_virtual_functions_and_interfaces.md` | reviewed |
+| 16 | [RAII and smart pointers](01_learning/16_raii_and_smart_pointers.md) · [practice](04_practice/16_raii_and_smart_pointers.toml) | `01_learning/16_raii_and_smart_pointers.md` | reviewed |
+| 17 | [Exceptions and error handling](01_learning/17_exceptions_and_error_handling.md) · [practice](04_practice/17_exceptions_and_error_handling.toml) | `01_learning/17_exceptions_and_error_handling.md` | reviewed |
+| 18 | [Streams and files](01_learning/18_streams_and_files.md) · [practice](04_practice/18_streams_and_files.toml) | `01_learning/18_streams_and_files.md` | reviewed |
+| 19 | [Templates and generic programming](01_learning/19_templates.md) · [practice](04_practice/19_templates.toml) | `01_learning/19_templates.md` | reviewed |
+| 20 | [constexpr and compile-time computation](01_learning/20_constexpr_and_compile_time.md) · [practice](04_practice/20_constexpr_and_compile_time.toml) | `01_learning/20_constexpr_and_compile_time.md` | reviewed |
+| 21 | [Sequence containers](01_learning/21_sequence_containers.md) · [practice](04_practice/21_sequence_containers.toml) | `01_learning/21_sequence_containers.md` | reviewed |
+| 22 | [Associative containers and adaptors](01_learning/22_associative_containers_and_adaptors.md) · [practice](04_practice/22_associative_containers_and_adaptors.toml) | `01_learning/22_associative_containers_and_adaptors.md` | reviewed |
+| 23 | [Iterators and algorithms](01_learning/23_iterators_and_algorithms.md) · [practice](04_practice/23_iterators_and_algorithms.toml) | `01_learning/23_iterators_and_algorithms.md` | reviewed |
+| 24 | [Lambdas and function objects](01_learning/24_lambdas_and_function_objects.md) · [practice](04_practice/24_lambdas_and_function_objects.toml) | `01_learning/24_lambdas_and_function_objects.md` | reviewed |
+| 25 | [C++ on microcontrollers](01_learning/25_cpp_on_microcontrollers.md) · [practice](04_practice/25_cpp_on_microcontrollers.toml) | `01_learning/25_cpp_on_microcontrollers.md` | reviewed |
 
 ## Map
 ```mermaid

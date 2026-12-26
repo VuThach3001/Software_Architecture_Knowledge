@@ -3,7 +3,7 @@ note = "cpp-n-07-functions-and-overloading"
 [[item]]
 id = "cpp-q-0701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`void f(long); void f(double);` What happens with `f(5);`?"
 options = ["f(long), because 5 is a whole number", "f(double), because it can hold every int", "The call is ambiguous and does not compile", "The function declared first is taken"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[over.ics.rank]" }
 [[item]]
 id = "cpp-q-0702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `log(\"text\")` choose `log(bool)` over `log(const std::string &)`?"
 options = ["A bool is smaller than a string", "A pointer converts to bool without a constructor", "A literal can never become a std::string", "References are not considered for literals"]
@@ -24,7 +24,7 @@ explanation = "Pointer to bool is a standard conversion. const char * to std::st
 [[item]]
 id = "cpp-q-0703"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `inline` guarantee for a function in a header?"
 options = ["The call is replaced by the body", "The function uses no stack", "The function is visible in one file only", "It may be defined in several translation units"]
@@ -34,7 +34,7 @@ explanation = "It is a permission of the one-definition rule. Whether the code i
 [[item]]
 id = "cpp-q-0704"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Choose the parameter types for `print_report(report, sink)`: the report is large and only read; the sink is optional and gets the output. Give reasons, and say what you would return for 'writing failed'."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["const reference for the large input", "Pointer for the optional objec
 [[item]]
 id = "cpp-q-0705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The four ranks of argument conversion, best first"
 back = "Exact match, promotion (char to int, float to double), standard conversion (int to double, pointer to bool), user-defined conversion (constructor or conversion operator)."
@@ -55,7 +55,7 @@ back = "Exact match, promotion (char to int, float to double), standard conversi
 [[item]]
 id = "cpp-q-0706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You change a default argument in a library header. Which code sees the new value?"
 back = "Only callers that are compiled again. The value is inserted at each call, not inside the function."
@@ -63,7 +63,7 @@ back = "Only callers that are compiled again. The value is inserted at each call
 [[item]]
 id = "cpp-q-0707"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Can two functions differ only in their return type?"
 back = "No. The return type is not part of overload resolution, so the second declaration is an error."

@@ -9,7 +9,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "ES.20, ES.21, ES.23, Enum.3", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Platform_Types.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

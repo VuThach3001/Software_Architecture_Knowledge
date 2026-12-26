@@ -9,7 +9,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "R.3, R.11, ES.47, ES.65", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

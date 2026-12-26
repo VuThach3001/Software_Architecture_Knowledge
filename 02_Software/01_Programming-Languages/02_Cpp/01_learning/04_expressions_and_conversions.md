@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "ES.40-ES.49, ES.100-ES.103", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

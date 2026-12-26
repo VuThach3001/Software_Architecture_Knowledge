@@ -9,7 +9,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "C.1-C.4, C.8, C.9, C.131, Con.2", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

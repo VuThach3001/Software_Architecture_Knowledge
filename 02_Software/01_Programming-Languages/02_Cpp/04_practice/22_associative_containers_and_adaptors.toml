@@ -3,7 +3,7 @@ note = "cpp-n-22-associative-containers-and-adaptors"
 [[item]]
 id = "cpp-q-2201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`std::map<std::string, int> m;` is empty. What is `m.size()` after `if (m[\"x\"] == 0) { }`?"
 options = ["0", "1", "The program throws", "It does not compile"]
@@ -13,7 +13,7 @@ explanation = "operator[] creates a missing key with the value 0. Use find() or 
 [[item]]
 id = "cpp-q-2202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You must print all keys from 100 to 200 in rising order, often. Which container fits?"
 options = ["`std::unordered_map`", "`std::priority_queue`", "`std::stack`", "`std::map`"]
@@ -23,7 +23,7 @@ explanation = "A tree is sorted: start at lower_bound(100) and stop after 200. A
 [[item]]
 id = "cpp-q-2203"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `std::queue<T, std::vector<T>>` fail when you call `pop()`?"
 options = ["A vector has no pop_front", "A vector is not a container", "A vector cannot hold T", "A vector is too slow for a queue"]
@@ -33,7 +33,7 @@ explanation = "queue::pop calls pop_front of the container. deque and list have 
 [[item]]
 id = "cpp-q-2204"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A CAN gateway maps 200 fixed message ids to handler indices. It has no heap. Compare a std::unordered_map, a sorted constexpr array and a direct index table for 11-bit ids."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["unordered_map needs heap and has a bad worst case", "Sorted array in 
 [[item]]
 id = "cpp-q-2205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which two things does `std::unordered_map` need for an own key type?"
 back = "operator== and a hash function (specialised std::hash or a template argument). Equal keys must give equal hash values."
@@ -55,7 +55,7 @@ back = "operator== and a hash function (specialised std::hash or a template argu
 [[item]]
 id = "cpp-q-2206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you get a `priority_queue` with the smallest element first?"
 back = "std::priority_queue<T, std::vector<T>, std::greater<T>>"
@@ -63,7 +63,7 @@ back = "std::priority_queue<T, std::vector<T>, std::greater<T>>"
 [[item]]
 id = "cpp-q-2207"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`m.insert({k, v})` and `m[k] = v` when k exists already"
 back = "insert changes nothing and returns false in the second member. m[k] = v overwrites the value."

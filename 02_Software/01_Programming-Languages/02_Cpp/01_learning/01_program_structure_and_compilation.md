@@ -10,7 +10,7 @@ sources:
     - { title: "Itanium C++ ABI", section: "5.1 External Names (a.k.a. Mangling)", url: "https://itanium-cxx-abi.github.io/cxx-abi/abi.html" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

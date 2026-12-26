@@ -3,7 +3,7 @@ note = "cpp-n-24-lambdas-and-function-objects"
 [[item]]
 id = "cpp-q-2401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int a = 1; auto f = [a] { return a; }; a = 5; std::cout << f();` What is printed?"
 options = ["1", "5", "0", "It does not compile"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[expr.prim.lambda.capture
 [[item]]
 id = "cpp-q-2402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which lambda can be passed to `void on_irq(void (*cb)())`?"
 options = ["`[&count] { ++count; }`", "`[this] { run(); }`", "`[] { g_flag = true; }`", "`[count]() mutable { ++count; }`"]
@@ -24,7 +24,7 @@ explanation = "Only a lambda without capture converts to a function pointer. The
 [[item]]
 id = "cpp-q-2403"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A function stores `[&]` with a local variable in a timer and returns. The timer fires later. What happens?"
 options = ["The variable is kept alive by the lambda", "The compiler reports an error", "The lambda sees the last value", "The behaviour is undefined"]
@@ -34,7 +34,7 @@ explanation = "The captured reference points to a variable that no longer exists
 [[item]]
 id = "cpp-q-2404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A UART driver should call a handler for each received byte. Compare a template parameter, a function pointer with context and std::function for a target with 64 KiB of flash and no heap."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Template: inlined, fixed at build time", "Pointer plus context: small
 [[item]]
 id = "cpp-q-2405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the compiler generate for a lambda?"
 back = "A class without a name, with the captured variables as members and an operator() that is const by default, and one object of it."
@@ -56,7 +56,7 @@ back = "A class without a name, with the captured variables as members and an op
 [[item]]
 id = "cpp-q-2406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `mutable` do in a lambda?"
 back = "It lets the body change the variables captured by copy. The originals outside stay as they are."
@@ -64,7 +64,7 @@ back = "It lets the body change the variables captured by copy. The originals ou
 [[item]]
 id = "cpp-q-2407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When is `[&]` safe?"
 back = "When the lambda is used only while all captured variables live, for example as an argument of std::sort. Not when it is stored."

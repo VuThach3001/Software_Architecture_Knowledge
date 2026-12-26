@@ -3,7 +3,7 @@ note = "cpp-n-05-control-flow"
 [[item]]
 id = "cpp-q-0501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why can it be useful to leave out `default` in a switch over an `enum class`?"
 options = ["The switch then needs no `break`", "The compiler warns when an enumerator has no case", "The code becomes faster with each case", "`default` is not allowed for an enum class"]
@@ -14,7 +14,7 @@ source = { ref = "GCC manual", section = "Warning Options" }
 [[item]]
 id = "cpp-q-0502"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`for (std::size_t i = n - 1; i >= 0; --i)` never ends. Which header is correct?"
 options = ["`for (std::size_t i = n; i >= 0; --i)`", "`for (std::size_t i = n - 1; i > 0; --i)`", "`for (std::size_t i = n; i-- > 0;)`", "`for (std::size_t i = n; --i > 0;)`"]
@@ -24,7 +24,7 @@ explanation = "The comparison sees n ... 1, the body n-1 ... 0. It also works fo
 [[item]]
 id = "cpp-q-0503"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You want to double every element of `std::vector<int> v`. Which loop does it?"
 options = ["`for (auto &x : v) x *= 2;`", "`for (auto x : v) x *= 2;`", "`for (const auto &x : v) x *= 2;`", "`for (const auto x : v) x *= 2;`"]
@@ -34,7 +34,7 @@ explanation = "Only the plain reference reaches the elements. Without & a copy i
 [[item]]
 id = "cpp-q-0504"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A driver waits with `while (!done) {}`; `done` is a plain global bool that an interrupt sets. The release build hangs. Explain it and improve the wait."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Compiler may read the variable only once", "volatile or std::atomic",
 [[item]]
 id = "cpp-q-0505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `if (auto it = m.find(k); it != m.end())` gain?"
 back = "`it` exists only inside the if statement and its else branch (C++17). The name does not leak into the rest of the function."
@@ -55,7 +55,7 @@ back = "`it` exists only inside the if statement and its else branch (C++17). Th
 [[item]]
 id = "cpp-q-0506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you mark an intended fall-through in a switch?"
 back = "With `[[fallthrough]];` as the last statement of the case (C++17). -Wextra then warns about every unmarked one."
@@ -63,7 +63,7 @@ back = "With `[[fallthrough]];` as the last statement of the case (C++17). -Wext
 [[item]]
 id = "cpp-q-0507"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`break` stands in a switch that stands in a loop. What does it leave?"
 back = "Only the switch. To leave the loop too, move the loop into a function and return."

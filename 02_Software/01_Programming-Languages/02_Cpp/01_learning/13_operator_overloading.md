@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "C.160-C.168", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

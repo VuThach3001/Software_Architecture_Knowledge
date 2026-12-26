@@ -3,7 +3,7 @@ note = "cpp-n-13-operator-overloading"
 [[item]]
 id = "cpp-q-1301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which operator must be a member function?"
 options = ["`operator+`", "`operator[]`", "`operator==`", "`operator<<`"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[over.oper]" }
 [[item]]
 id = "cpp-q-1302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the declaration `T operator++(int);` describe?"
 options = ["An increment by a given number", "The prefix form `++x`", "A conversion from int", "The postfix form `x++`"]
@@ -24,7 +24,7 @@ explanation = "The unnamed int only marks the postfix form. It returns the old v
 [[item]]
 id = "cpp-q-1303"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why should `&&` not be overloaded?"
 options = ["Its precedence changes", "It must return an int", "Both sides are then always evaluated", "The compiler forbids it for classes"]
@@ -34,7 +34,7 @@ explanation = "An overloaded && is a normal function call, so the short circuit 
 [[item]]
 id = "cpp-q-1304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A function takes `(double speed, double distance)`, and callers mix up the two. Design a protection with strong types, and say what it costs at run time."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Own type for each quantity", "explicit constructor", "Only operations
 [[item]]
 id = "cpp-q-1305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is `operator+` usually a free function and not a member?"
 back = "Both operands are then treated alike: conversions work on the left side too. It is built on the member `+=`."
@@ -56,7 +56,7 @@ back = "Both operands are then treated alike: conversions work on the left side 
 [[item]]
 id = "cpp-q-1306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `auto operator<=>(const T &) const = default;` give you?"
 back = "All six comparisons, member by member in the order of declaration (C++20). A hand-written <=> does not bring `==`; write that too."
@@ -64,7 +64,7 @@ back = "All six comparisons, member by member in the order of declaration (C++20
 [[item]]
 id = "cpp-q-1307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why `explicit operator bool()`?"
 back = "`if (x)` works, but x does not turn into a number by itself, so `int n = x;` or `x + y` does not compile."

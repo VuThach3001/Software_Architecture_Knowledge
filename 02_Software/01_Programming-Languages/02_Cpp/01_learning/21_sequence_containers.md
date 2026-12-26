@@ -9,7 +9,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "SL.con.1, SL.con.2, SL.con.3", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: configuration_output, path: "_neoout/NvM_Cfg_RequestQueue.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "Con.5, ES.31, F.4, P.5", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

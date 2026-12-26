@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "ES.70-ES.79", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Driver_Arm.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

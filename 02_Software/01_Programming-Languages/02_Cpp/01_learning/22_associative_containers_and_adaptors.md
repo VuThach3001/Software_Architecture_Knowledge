@@ -9,7 +9,7 @@ sources:
     - { title: "ISO C++20 (draft N4861)", section: "[map.overview] (contains)", url: "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2020/n4861.pdf" }
   code:
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

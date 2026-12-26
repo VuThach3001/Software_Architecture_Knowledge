@@ -3,7 +3,7 @@ note = "cpp-n-11-constructors-and-destructors"
 [[item]]
 id = "cpp-q-1101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A class declares `int a_; int b_;`. The constructor has the list `: b_{5}, a_{b_}`. What does `a_` contain?"
 options = ["5, because b_ comes first in the list", "0, the default for an int", "An indeterminate value", "Nothing: it does not compile"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[class.base.init]" }
 [[item]]
 id = "cpp-q-1102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which member can only be initialised in the initialiser list (or at its declaration)?"
 options = ["A `const int`", "An `int`", "A `std::string`", "A `bool`"]
@@ -24,7 +24,7 @@ explanation = "A const member cannot be assigned in the body. The same holds for
 [[item]]
 id = "cpp-q-1103"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The constructor of class T throws after two of its three members are built. Which destructors run?"
 options = ["The destructor of T, then the members", "Only the destructor of T", "None at all", "Those of the two finished members"]
@@ -34,7 +34,7 @@ explanation = "The T object never existed, so ~T does not run. Completed members
 [[item]]
 id = "cpp-q-1104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A global `Uart uart1{115200};` configures the hardware in its constructor. It works on one board and not on another. What can be wrong, and how do you redesign the class?"
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Constructor runs before main", "Clock or pins not ready yet", "Order 
 [[item]]
 id = "cpp-q-1105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `explicit` on a constructor prevent?"
 back = "The use as an implicit conversion. With `explicit Buffer(int)`, a call `send(100)` for `send(const Buffer &)` no longer compiles."
@@ -56,7 +56,7 @@ back = "The use as an implicit conversion. With `explicit Buffer(int)`, a call `
 [[item]]
 id = "cpp-q-1106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When does the compiler generate a default constructor?"
 back = "Only if the class declares no constructor at all. `T() = default;` brings it back. It leaves an int member without initialiser indeterminate."
@@ -64,7 +64,7 @@ back = "Only if the class declares no constructor at all. `T() = default;` bring
 [[item]]
 id = "cpp-q-1107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which order are local objects of one block destroyed?"
 back = "In the reverse order of their construction, at the end of the block, also when it is left by return, break or an exception."

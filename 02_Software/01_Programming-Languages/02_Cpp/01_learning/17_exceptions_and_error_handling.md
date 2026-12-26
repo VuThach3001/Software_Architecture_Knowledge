@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
     - { package: NeoConf, path: "NeoConf/NeoDSMBas/Det", symbols: [Det_ErrorSaver] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

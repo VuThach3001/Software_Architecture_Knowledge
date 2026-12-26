@@ -10,7 +10,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "SL.io.1, SL.io.2, SL.io.3, SL.io.50", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

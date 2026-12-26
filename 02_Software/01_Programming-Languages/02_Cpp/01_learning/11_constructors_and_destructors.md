@@ -9,7 +9,7 @@ sources:
     - { title: "C++ Core Guidelines", section: "C.30, C.31, C.41-C.51", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_Main" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

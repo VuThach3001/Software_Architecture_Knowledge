@@ -3,7 +3,7 @@ note = "cpp-n-09-references-and-value-categories"
 [[item]]
 id = "cpp-q-0901"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which expression is an lvalue?"
 options = ["`a + b`", "`std::move(a)`", "`\"text\"`", "`i++`"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C++17 (draft N4659)", section = "[basic.lval]" }
 [[item]]
 id = "cpp-q-0902"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`const std::string s = \"abc\"; std::string t = std::move(s);` What happens?"
 options = ["s is copied, because it is const", "s is emptied and t owns its text", "The line does not compile", "t refers to the same memory as s"]
@@ -24,7 +24,7 @@ explanation = "std::move gives a const rvalue. The move constructor needs a non-
 [[item]]
 id = "cpp-q-0903"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which line leaves a dangling reference?"
 options = ["`const std::string &s = make_string();`", "`const int &m = std::max(20, 30);`", "`int m = std::max(20, 30);`", "`const int &m = 30;`"]
@@ -34,7 +34,7 @@ explanation = "max returns a reference to one of its parameters, which refer to 
 [[item]]
 id = "cpp-q-0904"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain to a C programmer why `void store(Buffer &&b) { data_ = b; }` still copies, and how to correct it."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["A named variable is an lvalue", "Copy assignment is selected", "std::
 [[item]]
 id = "cpp-q-0905"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int &r = x; r = y;` What happens?"
 back = "The value of y is copied into x. A reference cannot be redirected after its initialisation."
@@ -55,7 +55,7 @@ back = "The value of y is copied into x. A reference cannot be redirected after 
 [[item]]
 id = "cpp-q-0906"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What may you do with an object after `std::move(obj)` was passed on?"
 back = "Assign a new value or destroy it. Its content is valid but unspecified, so do not rely on reading it."
@@ -63,7 +63,7 @@ back = "Assign a new value or destroy it. Its content is valid but unspecified, 
 [[item]]
 id = "cpp-q-0907"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What do `T &`, `const T &` and `T &&` accept?"
 back = "`T &`: named, non-const objects. `const T &`: everything. `T &&`: temporaries and std::move(x). In a template with deduced T, `T &&` accepts both kinds."
