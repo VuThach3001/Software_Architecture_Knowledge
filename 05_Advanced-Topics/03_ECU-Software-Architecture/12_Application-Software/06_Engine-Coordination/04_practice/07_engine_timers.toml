@@ -2,7 +2,7 @@ note = "ecu-asw-engine-coordination-n-07-engine-timers"
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0074"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why can a software counter alone not measure a long engine-off time?"
@@ -12,7 +12,7 @@ explanation = "Program code does not run while the ECU sleeps. A hardware timer 
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0070"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which advantage has one common clock for several off-times?"
@@ -22,7 +22,7 @@ explanation = "Each stop watch only notes the clock value of its event. The cloc
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the clock shows 5,000 s when the engine stops. The ECU stays awake for 120 s, sleeps for 3,600 s and has been awake again for 30 s. Which engine-off time results?"
@@ -33,7 +33,7 @@ explanation = "The clock shows 5,000 + 120 + 3,600 + 30 = 8,750 s. 8,750 − 5,0
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0071"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A task adds its short period to a sum in whole seconds. Explain the problem and the solution with a fine counter."
@@ -42,7 +42,7 @@ rubric = ["Say that a single step would be cut to zero", "Describe the carry of 
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0072"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why should an off-time carry a status?"
@@ -50,7 +50,7 @@ back = "The time source can fail. The status tells the reader whether the time i
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0073"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which package has the job of the hardware timer for the sleep time?"
@@ -58,7 +58,7 @@ back = "`NeoSysB`, in its folder `neo_SyC_Rtc`."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0049"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "What is the weak point of a wall clock for off-times?"

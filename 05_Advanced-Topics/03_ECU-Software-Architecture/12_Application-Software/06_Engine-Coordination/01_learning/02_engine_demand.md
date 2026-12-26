@@ -12,7 +12,7 @@ sources:
     - { package: NeoEngDem, path: "NeoEngDem/NeoEngReq_TPMod/neoengreq_tpmod.c" }
     - { package: NeoSpdCtl, path: "NeoSpdCtl/NeoLIGov_PGovr/neoligov_pgovr.c" }
     - { package: NeoTCE, path: "NeoTCE/NeoCoETS_TrqCalc/neocoets_trqcalc.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

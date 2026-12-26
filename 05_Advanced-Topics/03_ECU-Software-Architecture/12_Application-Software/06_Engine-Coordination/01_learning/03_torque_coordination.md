@@ -12,7 +12,7 @@ sources:
     - { package: NeoTCE, path: "NeoTCE/NeoPthLead_TrqCalc/neopthlead_trqcalc.c" }
     - { package: NeoTCE, path: "NeoTCE/NeoPthSet_TrqCalc/neopthset_trqcalc.c" }
     - { package: NeoTCE, path: "NeoTCE/NeoPthSet_OvrRunCoord" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

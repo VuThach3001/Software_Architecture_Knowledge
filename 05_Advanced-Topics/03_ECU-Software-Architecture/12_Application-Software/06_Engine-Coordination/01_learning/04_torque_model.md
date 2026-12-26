@@ -12,7 +12,7 @@ sources:
     - { package: NeoTME, path: "NeoTME/NeoPhyMod_CalcCor/neophymod_calccor.c" }
     - { package: NeoTME, path: "NeoTME/NeoActMod_Q2Trq/neoactmod_q2trq.c" }
     - { package: NeoTME, path: "NeoTME/NeoTME_SrvLib/neotme_srvlib.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

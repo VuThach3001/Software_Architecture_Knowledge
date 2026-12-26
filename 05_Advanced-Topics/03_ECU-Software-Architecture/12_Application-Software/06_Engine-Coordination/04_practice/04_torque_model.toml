@@ -2,7 +2,7 @@ note = "ecu-asw-engine-coordination-n-04-torque-model"
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The correction factor of the efficiency falls from 1.0 to 0.9. What happens to the quantity for the same torque?"
@@ -12,7 +12,7 @@ explanation = "Quantity is torque divided by efficiency. A smaller efficiency me
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why must the lead path and the set path use the same picture of the engine?"
@@ -22,7 +22,7 @@ explanation = "With equal torques both conversions must give the same quantity. 
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0058"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: inner set torque 180 Nm, efficiency of the base map 5 Nm per mg, correction factor 0.9. Which set quantity results?"
@@ -33,7 +33,7 @@ explanation = "Efficiency 5 × 0.9 = 4.5 Nm per mg. 180 ÷ 4.5 = 40 mg."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0059"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A torque model searches one map in both directions. Which property must the map have, and why?"
@@ -42,7 +42,7 @@ rubric = ["Name the strictly rising curve", "Describe the backward search in the
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does efficiency mean in the note about the torque model?"
@@ -50,7 +50,7 @@ back = "Torque per fuel quantity, in Nm per mg. It is not the thermal efficiency
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0060"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A signal is called \"actual torque\". Is it a measured value?"
@@ -58,7 +58,7 @@ back = "Usually not. It is a model value: efficiency times quantity."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0061"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "The correction factor of a torque model is wrong. Why does the backward direction not show it?"

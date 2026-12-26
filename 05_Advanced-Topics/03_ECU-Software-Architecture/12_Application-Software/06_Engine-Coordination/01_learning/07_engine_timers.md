@@ -10,7 +10,7 @@ sources:
     - { package: NeoEngTmr, path: "NeoEngTmr/NeoTiOff_VdClk/neotioff_vdclk.c" }
     - { package: NeoEngTmr, path: "NeoEngTmr/NeoTiOff_VdTiEngOff/neotioff_vdtiengoff.c" }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_Rtc" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

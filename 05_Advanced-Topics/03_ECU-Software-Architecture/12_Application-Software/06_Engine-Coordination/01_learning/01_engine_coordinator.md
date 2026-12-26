@@ -15,7 +15,7 @@ sources:
     - { package: NeoCoEng, path: "NeoCoEng/NeoCoEOM_SwtNSync/neocoeom_swtnsync.c" }
     - { package: NeoCoEng, path: "NeoCoEng/NeoCoEOM_Lib" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoCoPOM_OpMode" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

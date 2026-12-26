@@ -14,7 +14,7 @@ sources:
     - { package: NeoEngStrt, path: "NeoEngStrt" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoStrtCtl_StA/neostrtctl_sta.c" }
     - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VD" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

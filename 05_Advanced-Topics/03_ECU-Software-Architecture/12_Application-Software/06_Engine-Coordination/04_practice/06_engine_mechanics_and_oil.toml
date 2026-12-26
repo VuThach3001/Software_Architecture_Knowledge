@@ -2,7 +2,7 @@ note = "ecu-asw-engine-coordination-n-06-engine-mechanics-and-oil"
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0036"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What is the main advantage of a feedforward value?"
@@ -12,7 +12,7 @@ explanation = "Feedforward predicts the actuator value from the operating point.
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does a virtual device give to the application?"
@@ -22,7 +22,7 @@ explanation = "The readers do not need to know which sensor or substitute the va
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0066"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: feedforward 35 %, proportional gain 8 % per bar, desired pressure 3.5 bar, measured 3.0 bar, integral part 3 %. Which actuator value results?"
@@ -33,7 +33,7 @@ explanation = "8 × 0.5 = 4 %. 35 + 4 + 3 = 42 %."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0067"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In steady operation the integral part of a pressure controller stays at 6 %. What does this say about the feedforward?"
@@ -42,7 +42,7 @@ rubric = ["See that the deviation is zero", "Conclude that the feedforward is wr
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0040"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "In which package do you find the oil temperature?"
@@ -50,7 +50,7 @@ back = "In `NeoTDev`, together with the other temperatures."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0068"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why must the integral part wait while the actuator is at its limit?"
@@ -58,7 +58,7 @@ back = "It would grow without effect, and the pressure would overshoot later. Th
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0069"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does a signal quality next to a value tell the reader?"

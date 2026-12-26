@@ -10,7 +10,7 @@ sources:
     - { package: NeoOil, path: "NeoOil/NeoOilP_VD/neooilp_vd.c" }
     - { package: NeoOil, path: "NeoOil/NeoOilLvl_VD/neooillvl_vd.c" }
     - { package: NeoEngM, path: "NeoEngM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

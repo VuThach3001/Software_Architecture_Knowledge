@@ -2,7 +2,7 @@ note = "ecu-asw-engine-coordination-n-05-engine-start"
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What is a release in an engine start?"
@@ -12,7 +12,7 @@ explanation = "A request says that somebody wants a start. A release says that t
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which component reports the end of start?"
@@ -22,7 +22,7 @@ explanation = "It reports \"start detected\" and \"end of start\". The engine st
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0062"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented curve: the start torque is 80 Nm at −10 °C and 50 Nm at 30 °C. Which start torque does linear interpolation give at 10 °C?"
@@ -33,7 +33,7 @@ explanation = "10 °C lies halfway between the two points: (80 + 50) ÷ 2 = 65 N
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0063"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "What is the advantage of a start torque compared with a separate start quantity?"
@@ -42,7 +42,7 @@ rubric = ["Say that the same chain to the injectors is used", "Say that there is
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0033"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between a failed start and a stall?"
@@ -50,7 +50,7 @@ back = "A failed start never reaches the end of start. A stall is an engine that
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0064"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name two reasons why a cold engine needs more fuel for the start."
@@ -58,7 +58,7 @@ back = "Thick oil causes more friction, and a part of the fuel does not burn in 
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0065"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What should happen to the torque at the end of start?"

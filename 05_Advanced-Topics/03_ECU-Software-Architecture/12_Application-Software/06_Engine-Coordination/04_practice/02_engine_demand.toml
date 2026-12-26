@@ -2,7 +2,7 @@ note = "ecu-asw-engine-coordination-n-02-engine-demand"
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What is the difference between a demand and a limit?"
@@ -12,7 +12,7 @@ explanation = "Both are expressed as torque. The demand says what is wanted, the
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why must the correction of an idle governor act on the fast demand?"
@@ -22,7 +22,7 @@ explanation = "The fast path can change the torque with the next combustion. Air
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: desired idle speed 750 rpm, actual speed 710 rpm, gain 0.2 Nm per rpm, bounds 0 to 25 Nm. Which torque does the proportional governor add?"
@@ -33,7 +33,7 @@ explanation = "0.2 × (750 − 710) = 8 Nm. This lies inside the bounds."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0011"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The driver accelerates and the engine turns far above idle speed. What would happen without a lower bound of the idle governor, and why?"
@@ -42,7 +42,7 @@ rubric = ["See that the speed error is negative", "Conclude that the governor to
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How do you get inner torque from crankshaft torque?"
@@ -50,7 +50,7 @@ back = "Add the drag loss: inner torque = crankshaft torque + drag loss."
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does `NeoEngDem` mostly contain: demands or limits?"
@@ -58,7 +58,7 @@ back = "Mostly limits and special cases, for example a smoke-related torque limi
 
 [[item]]
 id = "ecu-asw-engine-coordination-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A signal name starts with the prefix of one package. How do you find out who writes it?"
