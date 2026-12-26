@@ -1,0 +1,55 @@
+note = "ecu-bsw-protected-communication-n-02-e2e-transformer-and-wrapper"
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The wrapper's object file contains constants and variables, but no function. Why?"
+options = ["Its functions are inline and become part of their callers", "The linker moved its functions to another flash block", "The generator writes functions only for received data", "Its functions are macros in the E2E library header"]
+answer = 0
+explanation = "The generated header holds inline functions. The compiler copies their body into the calling file, so the wrapper's own object keeps only the data."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented wrapper has 7 received and 3 transmitted messages. Per message it needs 8 + 2 bytes of constants. A check state takes 8 bytes and a protect state 1 byte. How many bytes of RAM does it need?"
+answer = 59
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "Only the states are in RAM: 7 × 8 + 3 × 1 = 59 bytes. The constants stay in flash."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0010"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Describe what the forwarder of the E2E transformer does before any transformer code is written, and why the module has two validate steps."
+model_answer = "The forwarder finds the container of the E2E transformer in the general transformer module Xfrm. It goes through the mappings of signals to transformers and uses those with end-to-end properties. For each one it creates a container with profile, header size, buffer mode and, for received signals, state machine settings. It also writes the buffer size and function references back into Xfrm. The first validate step checks the input of the forwarder. The second one checks the values that the forwarder created, before the templates use them."
+rubric = ["Reads the mappings in Xfrm", "Creates one container per suitable mapping", "Enters function references back in Xfrm", "First validation checks the forwarder's input", "Second validation checks the created values"]
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0011"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which generated items does one received message need in the wrapper?"
+back = "A configuration constant, a constant with the data position, a check state and three inline functions: init, new data note and read."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "You do not find the wrapper settings of a message in the project configuration folder. Where do you look next in this package?"
+back = "In the values file next to the network data in NeoComVeh/NeoComScl_NetMtrx. It sets values for several modules, among them the wrapper, the E2E library and the CRC library."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does this package's wrapper differ from the wrapper described in the E2E library specification?"
+back = "The standard one belongs to a software component and also wraps Rte_Read and Rte_Write. This one is a single module for the ECU, wraps only the library and works on finished message bytes."
