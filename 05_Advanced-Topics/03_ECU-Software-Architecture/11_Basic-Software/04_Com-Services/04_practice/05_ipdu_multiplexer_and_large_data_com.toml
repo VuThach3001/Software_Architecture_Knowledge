@@ -1,0 +1,66 @@
+note = "ecu-bsw-com-services-n-05-ipdu-multiplexer-and-large-data-com"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0030"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "IpduM receives a PDU whose selector is not in its table. What happens?"
+options = ["Only the static part is delivered, if there is one", "The last known layout is delivered once more", "Com gets all layouts with their start values", "The whole PDU is sent back to the CAN interface"]
+answer = 0
+explanation = "The search finds no entry, so no dynamic part is passed on. The static part does not depend on the selector."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0031"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "Invented numbers: three multiplexed PDUs have 4, 8 and 2 dynamic layouts. Two of them also have a static part. How many PDUs does Com get from them?"
+answer = 16
+answer_unit = "PDUs"
+abs_tolerance = 0
+explanation = "4 + 8 + 2 = 14 dynamic parts, plus 2 static parts, gives 16."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0032"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented sender transmits a multiplexed PDU every 20 ms and goes through 6 layouts in a fixed round. How often does one layout arrive?"
+answer = 120
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "6 x 20 ms = 120 ms. The static part arrives with every frame, so every 20 ms."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0033"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Compare a Com signal and an LdCom PDU: unit, storage in the module, and way to the application in this package."
+model_answer = "A Com signal is some bits inside a PDU. Com stores the PDU and the unpacked signal, and the vehicle layer reads it. An LdCom PDU is one block without signals. LdCom stores nothing and calls RTE callbacks, which copy the data."
+rubric = ["Signal versus whole PDU", "Com stores, LdCom does not", "Vehicle layer versus RTE callbacks"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is a selector field?"
+back = "A few bits in a multiplexed PDU. They say which layout the dynamic part has in this frame."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0064"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which job of IpduM needs its main functions, and which one does not?"
+back = "Containers need them, because a container can be unpacked or sent later. A received multiplexed PDU is split inside the receive indication."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0036"
+status = "draft"
+part = 3
+type = "card"
+prompt = "One frame with a dynamic and a static part arrives. How many receive indications does Com get?"
+back = "Two. IpduM reports each part as a PDU of its own."

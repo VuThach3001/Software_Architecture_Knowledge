@@ -1,0 +1,66 @@
+note = "ecu-bsw-com-services-n-02-com"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What happens inside `Com_SendSignal` for a direct PDU in this package?"
+options = ["PduR is called before the function returns", "The signal waits in a queue for the RTE", "The value is packed and an event flag is set", "FrIf copies the frame into the controller"]
+answer = 2
+explanation = "Send processing is deferred. Only the send main function calls PduR, in its next run or after the minimum delay."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0009"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented PDU has a period of 80 ms. The Com send main function and the converting process both run every 10 ms. How many of 16 calls really convert the value?"
+answer = 2
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "80 / 10 = 8 ticks per period, so 16 calls cover two periods. Com_IsTxScheduled answers yes only for the last tick of each period."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0059"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The invented PDU Demo_Cmd has a minimum delay of 20 ms. A second trigger comes 8 ms after the last transmission. How long must Com still wait before the delay is over?"
+answer = 12
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "20 - 8 = 12 ms. After that, the next send main function calls PduR."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0011"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Com sends a triggered signal in a direct PDU. Describe what happens until PduR is called, and name two reasons why this can take longer than one call."
+model_answer = "Com_SendSignal packs the value into the PDU buffer and sets an event flag. It does not call PduR. The next send main function sees the flag and calls PduR, so the PDU waits up to one main-function period. If the PDU has a minimum delay and it still runs since the last transmission, Com waits until it is over."
+rubric = ["Value is packed, flag is set", "PduR is called only from the send main function", "Wait of up to one period", "Minimum delay can add to it"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0012"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does deferred reception mean in Com?"
+back = "Com_RxIndication only copies the bytes and sets a flag. The receive main function unpacks the signals later."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What can a PDU callout do on the receive side?"
+back = "It runs before the signals are unpacked. If it answers FALSE, Com does not unpack this PDU."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0014"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Which bytes go into a FlexRay frame: those at the time of the request, or later ones?"
+back = "For an immediate PDU, FrIf copies the bytes at the request. For a normal PDU, FrIf fetches them later through Com_TriggerTransmit."

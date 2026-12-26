@@ -1,0 +1,68 @@
+note = "ecu-bsw-com-services-n-06-network-matrix-to-configuration"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which question is answered by the signal mapping and not by the network matrix?"
+options = ["Which frame carries the signal", "Which node sends the signal", "Which application value it belongs to", "Which bit position the signal has"]
+answer = 2
+explanation = "The matrix describes the bus. The mapping links a network signal to a variable of the application."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0038"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Where should you count the Com signals of the program?"
+options = ["In the forwarded values file", "In the merged Com model export", "In the network file of each bus", "In the signal mapping file"]
+answer = 1
+explanation = "Several forwarders write to the same containers, so the forwarded file repeats them. The export holds the merged model."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0039"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A signal grows from 8 to 10 bits. What is its new largest raw value?"
+answer = 1023
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "2^10 - 1 = 1,023. With 8 bits it was 255."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0040"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The manifest of the database tool lists 29 actions: 1 validates, 3 generate documentation and the rest forward. How many forwarders are there?"
+answer = 25
+answer_unit = "actions"
+abs_tolerance = 0
+explanation = "29 - 1 - 3 = 25. Each one derives values for one target."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0041"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A signal of the network matrix does not reach the application. Describe a search against the data flow."
+model_answer = "Look for the raw value in the generated copy function. If it exists, the conversion is the place to look. If not, search the Com model export. If the signal is there, the mapping is missing. If not, search the network file. If it is there, check the forwarder and the overrides. If it is missing there too, the import or the matrix is the cause."
+rubric = ["Generated code first", "Then the Com model export", "Then the network file", "A conclusion at each stage"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why can a receive PDU have a Com callout although no network matrix asks for it?"
+back = "The signal-layer generator needs the callout and forwards it into the Com configuration."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0043"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which two tools read the network files?"
+back = "neo_Nds derives the values for the AUTOSAR modules. neo_NeoComScl generates the signal layer and forwards callouts and timeouts to Com."
