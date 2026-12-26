@@ -1,0 +1,76 @@
+note = "ecu-bsw-other-buses-n-04-sent-stack"
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0024"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What is the calibration pulse of a SENT message for?"
+options = ["It tells the receiver how long one tick really is.", "It asks the sensor to send its next measured value.", "It protects the data nibbles against bit errors.", "It shows which channel of the sensor comes first."]
+answer = 0
+explanation = "The pulse always has 56 ticks. Its measured length divided by 56 gives the real tick of this sensor."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0025"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why does a cyclic process look for silent SENT sensors in this package?"
+options = ["The interrupts are switched off after each message.", "The CRC of a message is calculated only in a task.", "A callback may run only in a task and not in an interrupt.", "A sensor that sends nothing cannot cause an interrupt."]
+answer = 3
+explanation = "The interrupts need edges. Only a clock can notice that nothing has arrived."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0026"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A receiver measures 252 µs for the calibration pulse and 90 µs for a nibble. Which value does the nibble have?"
+answer = 8
+answer_unit = "(nibble value)"
+abs_tolerance = 0
+explanation = "252 / 56 = 4.5 µs per tick. 90 / 4.5 = 20 ticks. 20 − 12 = 8."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0027"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A message has a status nibble 0, six data nibbles that are all 4, a CRC nibble 6 and no pause pulse. How long is it in ticks?"
+answer = 182
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "Calibration 56, eight nibbles with 12 ticks each make 96, and the values add up to 6 × 4 + 6 = 30. Together 182."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0028"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Follow a temperature from the SENT wire to a consumer on another core in the reference package. Name the context of each step."
+model_answer = "The receiver hardware measures the edges and checks the message. The data interrupt stores it and calls the callback. The callback reads the raw number and filters it, still in the interrupt. A copy function brings it into the periodic evaluation task. That task calculates the temperature, checks it and publishes it at its end. Other tasks, also on other cores, copy the result at their own start."
+rubric = ["Hardware measures the ticks", "The data interrupt stores and calls the callback", "Filter runs in the interrupt", "The evaluation task calculates and checks the temperature", "Copy functions pass the value between tasks and cores"]
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0029"
+status = "draft"
+part = 1
+type = "card"
+prompt = "How long is one SENT nibble?"
+back = "12 ticks plus its value, so 12 to 27 ticks."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0040"
+status = "draft"
+part = 2
+type = "card"
+prompt = "A SENT sensor sends slow messages, but the driver has no buffer for them. Is this a mistake?"
+back = "Not necessarily. Perhaps nobody needs these messages. Without a buffer they cost no RAM and no run time."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0031"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the periodic process of neo_SentIf for slow messages do?"
+back = "It puts the last slow message of each sensor into a table with one place for each message id."

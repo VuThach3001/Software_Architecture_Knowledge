@@ -1,0 +1,65 @@
+note = "ecu-bsw-other-buses-n-05-serial-links-to-companion-chips"
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0032"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "neo_Msc_Transmit returned E_OK. What does the caller know?"
+options = ["The companion chip has executed the command.", "The answer of the chip is ready in the buffer.", "The command was accepted for transmission.", "The frame has left the microcontroller."]
+answer = 2
+explanation = "In normal operation the function only puts the command into a queue. The result is read later with neo_Msc_GetCmdResult."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0041"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "You find the source folder of the chip-to-chip driver neo_C2c. What proves that a project uses the driver?"
+options = ["Its functions have an address in the linker map.", "Its C files are compiled without any message.", "Its types offer a fast speed and four queues.", "Its folder lies beside the folder of the SPI driver."]
+answer = 0
+explanation = "Folder, types and object files exist in every project. Only code that is configured and needed gets an address in the program."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0034"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The handler is busy until 60 µs. R1 (priority 0, 60 µs), W1 (priority 1, 5 µs) and W2 (priority 1, 5 µs) wait in the queues, in this order of arrival. When does R1 start? Enter microseconds."
+answer = 70
+answer_unit = "µs"
+abs_tolerance = 0
+explanation = "Priority 1 goes first: W1 from 60 to 65 µs and W2 from 65 to 70 µs. Then R1 starts."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0035"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain the difference between signals and commands on the microsecond channel."
+model_answer = "Signals switch loads. They are output levels of timers or port bits and travel as bits of a data frame, which the hardware sends again and again. Software does nothing for each change and the chip gives no answer. Commands write settings or read faults. Software starts them one by one, they wait in a queue with priorities, and the chip can answer on the return line."
+rubric = ["Signals switch loads", "Hardware sends signals repeatedly", "Commands write settings or read faults", "Software starts commands through a queue", "Only commands can have an answer"]
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which command does the handler of neo_Msc take next?"
+back = "The oldest one in the queue with the highest priority. A command on the wire is never interrupted."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0037"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why is the fault information of a companion chip about one task period old?"
+back = "The driver process reads the answers of its last requests and then requests the next read. The result is used one run later."
+
+[[item]]
+id = "ecu-bsw-other-buses-q-0038"
+status = "draft"
+part = 4
+type = "card"
+prompt = "Name one advantage and one disadvantage of a separate pin for each switching signal."
+back = "Advantage: easy to measure, only standard drivers. Disadvantage: more pins and wires on the board."

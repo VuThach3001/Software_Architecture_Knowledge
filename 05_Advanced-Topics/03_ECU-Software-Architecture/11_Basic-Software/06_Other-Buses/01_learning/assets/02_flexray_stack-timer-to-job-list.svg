@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One FlexRay job, from timer to job list</title>
+  <desc id="description">Four steps repeat for each job. This invented example has two jobs in each FlexRay cycle. First, the absolute timer of the FlexRay controller reaches the time of the next job. Second, an interrupt counts the timer events of this cycle and activates task 1 or task 2. Third, the task runs the job list, which first sets the timer for the following job. Fourth, the job list reads received frames, confirms sent frames and prepares the frames of the next job. The timer then starts the sequence again. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One FlexRay job, from timer to job list</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED: 2 JOBS PER CYCLE</text>
+
+  <path d="M32 85H238 M266 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="112" height="26" fill="#f3f7fa"/>
+  <rect x="264" y="70" width="116" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">BUS TIME</text>
+  <text class="small" x="266" y="90">SOFTWARE</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Timer fires</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <circle cx="103" cy="97" r="29" fill="#fff"/>
+      <path d="M103 78V97L117 106 M98 62H108 M103 62V68"/>
+    </g>
+    <text class="key" x="17" y="177">Job time</text>
+    <text class="body" x="17" y="210">The controller knows</text>
+    <text class="body" x="17" y="233">the global time.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Interrupt</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#fff3b0"/>
+    <g class="icon">
+      <path d="M72 66L52 99H68L60 125L86 91H69L78 66Z" fill="#fff"/>
+      <path d="M98 96H112 M106 89L113 96L106 103"/>
+      <rect x="124" y="77" width="38" height="14" rx="4" fill="#fff"/>
+      <rect x="124" y="101" width="38" height="14" rx="4" fill="#fff"/>
+    </g>
+    <text class="key" x="17" y="177">1st or 2nd</text>
+    <text class="body" x="17" y="210">Count in this cycle,</text>
+    <text class="body" x="17" y="233">activate that task.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Set next timer</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <path d="M40 96H166"/>
+      <circle cx="62" cy="96" r="9" fill="#00796b" stroke="#00796b"/>
+      <circle cx="103" cy="96" r="9" fill="#fff"/>
+      <circle cx="144" cy="96" r="9" fill="#fff"/>
+      <path d="M62 80C70 64 94 64 101 78 M92 76L102 80L105 69"/>
+    </g>
+    <text class="key" x="17" y="177">First action</text>
+    <text class="body" x="17" y="210">The task runs the job</text>
+    <text class="body" x="17" y="233">list, which plans ahead.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Move frames</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <rect x="40" y="76" width="42" height="40" rx="5" fill="#fff"/>
+      <rect x="132" y="76" width="42" height="40" rx="5" fill="#fff"/>
+      <path d="M94 87H120 M113 80L120 87L113 94 M120 107H94 M101 100L94 107L101 114"/>
+    </g>
+    <text class="key" x="17" y="177">Rx, then Tx</text>
+    <text class="body" x="17" y="210">Read, confirm, then</text>
+    <text class="body" x="17" y="233">prepare the next job.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Step 3 prepares the next round. No schedule table of the operating system is involved.</text>
+</svg>
