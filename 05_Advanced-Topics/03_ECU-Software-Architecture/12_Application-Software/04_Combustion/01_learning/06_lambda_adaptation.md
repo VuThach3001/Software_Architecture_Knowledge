@@ -11,7 +11,7 @@ sources:
     - { package: NeoLamAd, path: "NeoLamAd/NeoFMO_CorValCalc/neofmo_corvalcalc.c" }
     - { package: NeoLamAd, path: "NeoLamAd/NeoSmkLim_InjMassLim/neosmklim_injmasslim.c" }
     - { package: NeoEngDem, path: "NeoEngDem/NeoEngReq_SmkLimCalc/neoengreq_smklimcalc.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-asw-combustion-n-06-lambda-adaptation"
 
 [[item]]
 id = "ecu-asw-combustion-q-0036"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What is the difference between a control loop and an adaptation?"
@@ -12,7 +12,7 @@ explanation = "The adaptation stores a slow correction and applies it at once th
 
 [[item]]
 id = "ecu-asw-combustion-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which second subject has its place in `NeoLamAd`, next to the interfaces for the fuel correction?"
@@ -22,7 +22,7 @@ explanation = "The groups `NeoFMA` and `NeoFMO` are interfaces for correction si
 
 [[item]]
 id = "ecu-asw-combustion-q-0038"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 580 mg of air, 14.5 mg of air per mg of fuel, smallest wanted λ = 1.25. What is the largest fuel mass?"
@@ -33,7 +33,7 @@ explanation = "580 / (1.25 × 14.5) = 580 / 18.125 = 32 mg."
 
 [[item]]
 id = "ecu-asw-combustion-q-0039"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the injector delivers 4 mg too much. The learned offset starts at 0 mg, and each step moves it by half of the remaining difference. How large is the offset after 3 steps?"
@@ -44,7 +44,7 @@ explanation = "0 → 2 → 3 → 3.5 mg."
 
 [[item]]
 id = "ecu-asw-combustion-q-0040"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "The smoke limit is needed as a fuel quantity and as a torque. Why is the fuel quantity alone not enough?"
@@ -53,7 +53,7 @@ rubric = ["Say that the torque functions work with torque", "Describe the wrong 
 
 [[item]]
 id = "ecu-asw-combustion-q-0041"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How do you calculate the real fuel mass from air mass and λ?"
@@ -61,7 +61,7 @@ back = "Real fuel mass = air mass / (λ × L), where L is the air demand of the 
 
 [[item]]
 id = "ecu-asw-combustion-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does a correction signal have a component of its own as an interface?"
@@ -69,7 +69,7 @@ back = "It gives the signal a fixed name, a fixed unit and one owner. The reader
 
 [[item]]
 id = "ecu-asw-combustion-q-0043"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Textbook relation: the air mass signal is too high. What happens to a fuel limit that is calculated from it?"

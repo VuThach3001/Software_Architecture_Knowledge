@@ -13,7 +13,7 @@ sources:
     - { package: NeoCmbEst, path: "NeoCmbEst/NeoCmbPosn_CalcPosn/neocmbposn_calcposn.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl" }
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjHyd_BPP/neoinjhyd_bpp.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

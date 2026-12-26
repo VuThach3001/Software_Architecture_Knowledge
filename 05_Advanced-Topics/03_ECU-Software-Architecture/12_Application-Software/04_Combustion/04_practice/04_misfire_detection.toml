@@ -2,7 +2,7 @@ note = "ecu-asw-combustion-n-04-misfire-detection"
 
 [[item]]
 id = "ecu-asw-combustion-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does the calculation use the square of the crankshaft speed?"
@@ -12,7 +12,7 @@ explanation = "E = ½ J ω². So a change of ω² is proportional to the missing
 
 [[item]]
 id = "ecu-asw-combustion-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Who decides if a reported misfire is stored as a confirmed fault?"
@@ -22,7 +22,7 @@ explanation = "The monitor reports its result. The rules for confirming, storing
 
 [[item]]
 id = "ecu-asw-combustion-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the inertia is 0.2 kg·m². ω² falls from 40,000 to 36,000 rad²/s² between two segments. How large is the energy change, as a positive number?"
@@ -33,7 +33,7 @@ explanation = "½ × 0.2 × (36,000 − 40,000) = −400 J. The crankshaft lost 
 
 [[item]]
 id = "ecu-asw-combustion-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "After one misfire the engine turns more slowly and every following segment time is longer than before. Why is only one segment suspicious?"
@@ -42,7 +42,7 @@ rubric = ["Say that the change between segments is evaluated", "Say that the ene
 
 [[item]]
 id = "ecu-asw-combustion-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a segment time?"
@@ -50,7 +50,7 @@ back = "The time for the crank angle that belongs to one combustion."
 
 [[item]]
 id = "ecu-asw-combustion-q-0058"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two mistakes can a misfire monitor make, and what improves both at once?"
@@ -58,7 +58,7 @@ back = "It can miss a real misfire, or it can call a healthy combustion a misfir
 
 [[item]]
 id = "ecu-asw-combustion-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which three effects disturb the detection of a misfire from the crankshaft speed?"

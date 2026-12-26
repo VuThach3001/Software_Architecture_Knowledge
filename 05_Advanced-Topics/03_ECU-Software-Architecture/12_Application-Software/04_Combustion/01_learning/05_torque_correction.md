@@ -10,7 +10,7 @@ sources:
     - { package: NeoTWCor, path: "NeoTWCor/NeoTAA_Ctl/neotaa_ctl.c" }
     - { package: NeoTWCor, path: "NeoTWCor/NeoTAA_Adap/neotaa_adap.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

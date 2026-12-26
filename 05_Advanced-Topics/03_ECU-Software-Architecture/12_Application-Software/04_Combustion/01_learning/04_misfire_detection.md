@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoMisfDet, path: "NeoMisfDet" }
     - { package: NeoEpm, path: "NeoEpm" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

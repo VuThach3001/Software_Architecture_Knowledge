@@ -38,12 +38,12 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Al
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Combustion control](01_learning/01_combustion_control.md) · [practice](04_practice/01_combustion_control.toml) | `01_learning/01_combustion_control.md` | draft |
-| 02 | [Combustion estimation](01_learning/02_combustion_estimation.md) · [practice](04_practice/02_combustion_estimation.toml) | `01_learning/02_combustion_estimation.md` | draft |
-| 03 | [Glow system](01_learning/03_glow_system.md) · [practice](04_practice/03_glow_system.toml) | `01_learning/03_glow_system.md` | draft |
-| 04 | [Misfire detection](01_learning/04_misfire_detection.md) · [practice](04_practice/04_misfire_detection.toml) | `01_learning/04_misfire_detection.md` | draft |
-| 05 | [Torque correction: the toothed-wheel correction behind it](01_learning/05_torque_correction.md) · [practice](04_practice/05_torque_correction.toml) | `01_learning/05_torque_correction.md` | draft |
-| 06 | [Lambda adaptation](01_learning/06_lambda_adaptation.md) · [practice](04_practice/06_lambda_adaptation.toml) | `01_learning/06_lambda_adaptation.md` | draft |
+| 01 | [Combustion control](01_learning/01_combustion_control.md) · [practice](04_practice/01_combustion_control.toml) | `01_learning/01_combustion_control.md` | reviewed |
+| 02 | [Combustion estimation](01_learning/02_combustion_estimation.md) · [practice](04_practice/02_combustion_estimation.toml) | `01_learning/02_combustion_estimation.md` | reviewed |
+| 03 | [Glow system](01_learning/03_glow_system.md) · [practice](04_practice/03_glow_system.toml) | `01_learning/03_glow_system.md` | reviewed |
+| 04 | [Misfire detection](01_learning/04_misfire_detection.md) · [practice](04_practice/04_misfire_detection.toml) | `01_learning/04_misfire_detection.md` | reviewed |
+| 05 | [Torque correction: the toothed-wheel correction behind it](01_learning/05_torque_correction.md) · [practice](04_practice/05_torque_correction.toml) | `01_learning/05_torque_correction.md` | reviewed |
+| 06 | [Lambda adaptation](01_learning/06_lambda_adaptation.md) · [practice](04_practice/06_lambda_adaptation.toml) | `01_learning/06_lambda_adaptation.md` | reviewed |
 
 ## In the Reference Package
 - `NeoCmbCtl`, `NeoCmbEst`, `NeoGlwSys`, `NeoMisfDet`, `NeoTWCor`, `NeoLamAd`.

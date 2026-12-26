@@ -2,7 +2,7 @@ note = "ecu-asw-combustion-n-02-combustion-estimation"
 
 [[item]]
 id = "ecu-asw-combustion-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does the estimation look at one frequency of the crankshaft speed?"
@@ -12,7 +12,7 @@ explanation = "The ripple with the combustion frequency carries the information 
 
 [[item]]
 id = "ecu-asw-combustion-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which component of `NeoCmbEst` belongs to the backward way?"
@@ -22,7 +22,7 @@ explanation = "Its job is the centre of combustion from the crankshaft speed. Th
 
 [[item]]
 id = "ecu-asw-combustion-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: four speed samples per combustion are 1,492, 1,500, 1,508 and 1,500 rpm. The cosine wave is 1, 0, −1, 0 and the sine part is zero. What is the amplitude of the ripple?"
@@ -33,7 +33,7 @@ explanation = "Cosine part: (1,492 − 1,508) / 4 = −4 rpm. The amplitude is t
 
 [[item]]
 id = "ecu-asw-combustion-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "`NeoInjHyd` asks the pressure model for the cylinder pressure at an injection. Why can a measurement not replace the model here?"
@@ -42,7 +42,7 @@ rubric = ["Say that the value is needed before the injection", "Say that a senso
 
 [[item]]
 id = "ecu-asw-combustion-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between the backward and the forward way of estimation?"
@@ -50,7 +50,7 @@ back = "Backward: from the effect (speed ripple) to the last combustion. Forward
 
 [[item]]
 id = "ecu-asw-combustion-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three building blocks does a textbook model of the cylinder pressure have?"
@@ -58,7 +58,7 @@ back = "The start state (air mass and temperature), the compression along the kn
 
 [[item]]
 id = "ecu-asw-combustion-q-0014"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Why is the estimation from the speed harder at high engine speed?"

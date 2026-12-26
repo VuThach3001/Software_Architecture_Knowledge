@@ -12,7 +12,7 @@ sources:
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoCmbSig_CoorrAg/neocmbsig_coorrag.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoPosnCmb_Mc/neoposncmb_mc.c" }
     - { package: NeoCmbCtl, path: "NeoCmbCtl/NeoPosMCCtl_Gov/neoposmcctl_gov.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-asw-combustion-n-05-torque-correction"
 
 [[item]]
 id = "ecu-asw-combustion-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the package `NeoTWCor` correct?"
@@ -12,7 +12,7 @@ explanation = "Its components learn and correct the toothed wheel. The torque co
 
 [[item]]
 id = "ecu-asw-combustion-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What is the advantage of a wheel correction that is applied once, at the source of the tooth times?"
@@ -22,7 +22,7 @@ explanation = "The work is done once. The price is that a wrong correction would
 
 [[item]]
 id = "ecu-asw-combustion-q-0031"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the engine turns at 1,500 rpm, which is 9° per millisecond. A tooth sits 0.045° too late. How large is the time error?"
@@ -33,7 +33,7 @@ explanation = "0.045 / 9 = 0.005 ms = 5 µs."
 
 [[item]]
 id = "ecu-asw-combustion-q-0054"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A tooth time contains the wheel error, the ripple of the combustions, a slow speed change and noise. How does a textbook method find the wheel error?"
@@ -42,7 +42,7 @@ rubric = ["Choose a quiet moment", "Compare with the time of an exact tooth", "A
 
 [[item]]
 id = "ecu-asw-combustion-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why is an angle error stored and not a time error?"
@@ -50,7 +50,7 @@ back = "The angle is a property of the wheel. The time error changes with the en
 
 [[item]]
 id = "ecu-asw-combustion-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why should the recording of tooth times and the calculation of the wheel error be separated?"
@@ -58,7 +58,7 @@ back = "The recording must follow the teeth. The calculation has no hurry and ca
 
 [[item]]
 id = "ecu-asw-combustion-q-0035"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can the wheel error be learned at all?"

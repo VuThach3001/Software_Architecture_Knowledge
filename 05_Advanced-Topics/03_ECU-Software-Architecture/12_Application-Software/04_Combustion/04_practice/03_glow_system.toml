@@ -2,7 +2,7 @@ note = "ecu-asw-combustion-n-03-glow-system"
 
 [[item]]
 id = "ecu-asw-combustion-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A project uses other electronics to switch the glow plugs. Which part of `NeoGlwSys` should change?"
@@ -12,7 +12,7 @@ explanation = "The control part says what it wants. The device part translates t
 
 [[item]]
 id = "ecu-asw-combustion-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does a low-voltage glow plug need pulse-width modulation?"
@@ -22,7 +22,7 @@ explanation = "After the quick heating, the average voltage must be lower than t
 
 [[item]]
 id = "ecu-asw-combustion-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a glow plug shall be heated as if it had a constant 5 V. The battery has 12.5 V. Which duty cycle is needed, in percent?"
@@ -33,7 +33,7 @@ explanation = "(5 / 12.5)² = 0.4² = 0.16 = 16 %."
 
 [[item]]
 id = "ecu-asw-combustion-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The battery voltage drops while the starter turns. What happens to the heating power if the duty cycle stays the same, and what can the driver do?"
@@ -42,7 +42,7 @@ rubric = ["Say that the power falls", "Name the square of the voltage", "Say tha
 
 [[item]]
 id = "ecu-asw-combustion-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which phases of glowing do textbooks name?"
@@ -50,7 +50,7 @@ back = "Pre-glow, ready, start glow, post-glow and intermediate glow."
 
 [[item]]
 id = "ecu-asw-combustion-q-0051"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why can the electrical energy stand for the temperature of a glow plug?"
@@ -58,7 +58,7 @@ back = "The plug normally has no temperature sensor. A certain energy belongs to
 
 [[item]]
 id = "ecu-asw-combustion-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why should a measurement at a PWM output start at a fixed point of the period?"
