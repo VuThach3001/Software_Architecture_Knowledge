@@ -709,7 +709,7 @@ modules = 29
 name = "NeoCDShdG"
 cluster = 10
 title = "Complex Driver Shared Generic Timer"
-purpose = "Helper functions shared by complex drivers that use the generic timer module (to verify)."
+purpose = "Library of timer functions for complex drivers: event lists for outputs and inputs, and the programs that execute them in the timer module."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/01_NeoCDShdG.md"
 files = { c = 2, h = 6, other = 2, xml = 2 }
 modules = 2
@@ -718,7 +718,7 @@ modules = 2
 name = "NeoDosCpt"
 cluster = 10
 title = "Dosing Components"
-purpose = "Complex driver for the urea dosing pump and valve."
+purpose = "Complex driver for the actuators of the dosing system in the exhaust after-treatment."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/02_NeoDosCpt.md"
 files = { arxml = 2, neobam = 3, c = 23, h = 30, other = 8, xml = 64 }
 modules = 24
@@ -736,7 +736,7 @@ modules = 63
 name = "NeoESVlv"
 cluster = 10
 title = "Electric Solenoid Valve"
-purpose = "Drive and adaptation of solenoid valves (to verify)."
+purpose = "Complex driver for a solenoid valve of the high-pressure fuel supply, with adaptation of its switching times."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/04_NeoESVlv.md"
 files = { c = 15, h = 25, other = 10, xml = 59 }
 modules = 19

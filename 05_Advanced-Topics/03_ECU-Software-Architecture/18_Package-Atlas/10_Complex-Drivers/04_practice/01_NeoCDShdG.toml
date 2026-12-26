@@ -1,0 +1,69 @@
+note = "atlas-complex-drivers-n-01-neocdshdg"
+
+[[item]]
+id = "atlas-complex-drivers-q-0001"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A pulse of the dosing valve has a wrong length. Why is `NeoCDShdG` probably not the first package to open?"
+options = ["It has no source code of its own", "It gets ready times from the calling driver", "It is used only during the startup", "It works only with the camshaft input"]
+answer = 1
+explanation = "The library executes the events that it receives. The times come from the calling driver, here `NeoDosCpt`."
+
+[[item]]
+id = "atlas-complex-drivers-q-0002"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which complex driver has its own program for the timer core and does not use the library?"
+options = ["`NeoInjVlv`", "`NeoESVlv`", "`NeoDosCpt`", "`NeoEpm`"]
+answer = 3
+explanation = "`NeoEpm` collects sensor edges with its own program. The library even calls `NeoEpm` to convert between time and angle."
+
+[[item]]
+id = "atlas-complex-drivers-q-0003"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "What is in the folder `NeoConf/NeoCDShdG`?"
+options = ["The registration of the two timer programs", "The start angles of all injections", "The list of the output stages of the board", "The tasks in which the library functions run"]
+answer = 0
+explanation = "The values belong to `neo_Gtm`. They tell the timer driver which programs it must load."
+
+[[item]]
+id = "atlas-complex-drivers-q-0004"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Explain the difference between a PWM driver and the event list of `NeoCDShdG`, and name the parts that work together for one event."
+model_answer = "A PWM driver repeats a pulse with a period and a duty. An event list holds single events, and each one has its own time or crank angle. The calling driver writes the event with a library function. A small program in the timer module reads the list and loads the output channel. The CPU is not needed at the moment of the edge."
+rubric = [
+  "PWM repeats one pulse with period and duty",
+  "Each event in the list has its own time or angle",
+  "The calling driver writes the event through the library",
+  "A program in the timer module executes the list without the CPU",
+]
+
+[[item]]
+id = "atlas-complex-drivers-q-0005"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does `NeoCDShdG` own?"
+back = "No channel and no actuator. It brings the event functions and two programs for the small cores of the timer module."
+
+[[item]]
+id = "atlas-complex-drivers-q-0006"
+type = "card"
+status = "draft"
+part = 2
+prompt = "In which context do the functions of `NeoCDShdG` run?"
+back = "In the task or interrupt of the calling driver. The package has no process of its own."
+
+[[item]]
+id = "atlas-complex-drivers-q-0007"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which driver of `Mcal` is below `NeoCDShdG`?"
+back = "`neo_Gtm`, the timer driver. It is not a standard MCAL module."
