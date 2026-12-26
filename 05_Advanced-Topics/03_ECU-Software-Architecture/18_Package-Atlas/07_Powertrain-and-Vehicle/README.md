@@ -67,14 +67,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoDrAs — the slope of the road for the application](01_learning/01_NeoDrAs.md) · [practice](04_practice/01_NeoDrAs.toml) | `01_learning/01_NeoDrAs.md` | draft |
-| 02 | [NeoElSS — the electrical supply as a system](01_learning/02_NeoElSS.md) · [practice](04_practice/02_NeoElSS.toml) | `01_learning/02_NeoElSS.md` | draft |
-| 03 | [NeoFieDataMngt — statistics about the use of the product](01_learning/03_NeoFieDataMngt.md) · [practice](04_practice/03_NeoFieDataMngt.toml) | `01_learning/03_NeoFieDataMngt.md` | draft |
-| 04 | [NeoPwrTrn — what the engine software knows about the powertrain](01_learning/04_NeoPwrTrn.md) · [practice](04_practice/04_NeoPwrTrn.toml) | `01_learning/04_NeoPwrTrn.md` | draft |
-| 05 | [NeoSpdCtl — desired engine speeds and a part of the governor](01_learning/05_NeoSpdCtl.md) · [practice](04_practice/05_NeoSpdCtl.toml) | `01_learning/05_NeoSpdCtl.md` | draft |
-| 06 | [NeoThS — thermal information for other functions](01_learning/06_NeoThS.md) · [practice](04_practice/06_NeoThS.toml) | `01_learning/06_NeoThS.md` | draft |
-| 07 | [NeoVehC — data that belongs to the whole vehicle](01_learning/07_NeoVehC.md) · [practice](04_practice/07_NeoVehC.toml) | `01_learning/07_NeoVehC.md` | draft |
-| 08 | [NeoVehM — wheel torque, engine load and special modes](01_learning/08_NeoVehM.md) · [practice](04_practice/08_NeoVehM.toml) | `01_learning/08_NeoVehM.md` | draft |
+| 01 | [NeoDrAs — the slope of the road for the application](01_learning/01_NeoDrAs.md) · [practice](04_practice/01_NeoDrAs.toml) | `01_learning/01_NeoDrAs.md` | reviewed |
+| 02 | [NeoElSS — the electrical supply as a system](01_learning/02_NeoElSS.md) · [practice](04_practice/02_NeoElSS.toml) | `01_learning/02_NeoElSS.md` | reviewed |
+| 03 | [NeoFieDataMngt — statistics about the use of the product](01_learning/03_NeoFieDataMngt.md) · [practice](04_practice/03_NeoFieDataMngt.toml) | `01_learning/03_NeoFieDataMngt.md` | reviewed |
+| 04 | [NeoPwrTrn — what the engine software knows about the powertrain](01_learning/04_NeoPwrTrn.md) · [practice](04_practice/04_NeoPwrTrn.toml) | `01_learning/04_NeoPwrTrn.md` | reviewed |
+| 05 | [NeoSpdCtl — desired engine speeds and a part of the governor](01_learning/05_NeoSpdCtl.md) · [practice](04_practice/05_NeoSpdCtl.toml) | `01_learning/05_NeoSpdCtl.md` | reviewed |
+| 06 | [NeoThS — thermal information for other functions](01_learning/06_NeoThS.md) · [practice](04_practice/06_NeoThS.toml) | `01_learning/06_NeoThS.md` | reviewed |
+| 07 | [NeoVehC — data that belongs to the whole vehicle](01_learning/07_NeoVehC.md) · [practice](04_practice/07_NeoVehC.toml) | `01_learning/07_NeoVehC.md` | reviewed |
+| 08 | [NeoVehM — wheel torque, engine load and special modes](01_learning/08_NeoVehM.md) · [practice](04_practice/08_NeoVehM.toml) | `01_learning/08_NeoVehM.md` | reviewed |
 
 ### Which package do I open?
 

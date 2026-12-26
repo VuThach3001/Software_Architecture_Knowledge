@@ -3,7 +3,7 @@ note = "atlas-powertrain-and-vehicle-n-03-neofiedatamngt"
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You found an error in a generated `_cfg` file of the planning part in `_neoout`. What do you change?"
 options = ["The generated file itself", "The configuration or the template", "The basic library", "The network data"]
@@ -13,7 +13,7 @@ explanation = "Files in `_neoout` are results. The next build writes them again.
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part can work without the framework of this package?"
 options = ["The communication part", "The acquisition part", "The basic statistics", "The planning part `Sdl`"]
@@ -23,7 +23,7 @@ explanation = "`NeoVehFDE_RecBasc` and its library follow a path of their own."
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The package mixes two styles of components. Name both and say how you recognise them in a folder."
 model_answer = "The framework consists of AUTOSAR software components with ports and runnables. Their folders have a `*_SWCD.arxml` file. The basic statistics have the older form with processes and messages. Their folders have a `*_neoparvar.xml` file."
@@ -32,7 +32,7 @@ rubric = ["AUTOSAR components with `*_SWCD.arxml`", "Older form with `*_neoparva
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is field data good for?"
 back = "It shows how a product is really used. This helps to check assumptions and to design the next generation."
@@ -40,7 +40,7 @@ back = "It shows how a product is really used. This helps to check assumptions a
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Into which groups is `NeoFieDataMngt` divided?"
 back = "Acquisition, communication, basic statistics and generators. The first two form the framework."
@@ -48,7 +48,7 @@ back = "Acquisition, communication, basic statistics and generators. The first t
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which ARXML result of the package describes how its components are connected?"
 back = "The composition that its generator writes to `_neoout`."

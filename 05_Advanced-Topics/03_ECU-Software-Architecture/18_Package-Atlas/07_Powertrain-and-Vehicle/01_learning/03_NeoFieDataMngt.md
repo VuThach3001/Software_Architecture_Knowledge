@@ -12,7 +12,7 @@ sources:
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt/NeoVehFDE_RecBasc" }
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt/__NeoFieDataMngt" }
     - { package: NeoConf, path: "NeoConf/NeoFieDataMngt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "atlas-powertrain-and-vehicle-n-05-neospdctl"
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to change the behaviour of the cruise control. Is `NeoSpdCtl` the right package?"
 options = ["Yes, in `NeoSpdCtl_Adpr`", "Yes, in `NeoLIGov_PGovr`", "No, it is about the engine speed", "No, it is about gearbox speed"]
@@ -13,7 +13,7 @@ explanation = "The name means the speed of the engine. The package has no functi
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the output of `NeoLIGov_PGovr`?"
 options = ["A torque", "A desired speed", "A gear", "An injection quantity"]
@@ -23,7 +23,7 @@ explanation = "The governor turns a speed difference into a torque. `NeoTCE` coo
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0027"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why are the desired speed and the governor separate components?"
 model_answer = "The desired speed answers which speed is wanted. The governor answers how the speed is reached. Each part can be changed without the other. Many readers need only the desired speed and do not control anything."
@@ -32,7 +32,7 @@ rubric = ["Which speed is wanted", "How the speed is reached", "Many readers use
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do `LIGov` and `HLSDem` stand for?"
 back = "`LIGov` is the governor for low idle. `HLSDem` is the demand for the high and the low speed."
@@ -40,7 +40,7 @@ back = "`LIGov` is the governor for low idle. `HLSDem` is the demand for the hig
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is an adapter such as `NeoSpdCtl_Adpr` good for?"
 back = "It provides a value from one interface under the name and in the unit that the application expects."
@@ -48,7 +48,7 @@ back = "It provides a value from one interface under the name and in the unit th
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a governor compare, and what does it ask for?"
 back = "It compares the desired with the actual speed and asks for more or less torque."

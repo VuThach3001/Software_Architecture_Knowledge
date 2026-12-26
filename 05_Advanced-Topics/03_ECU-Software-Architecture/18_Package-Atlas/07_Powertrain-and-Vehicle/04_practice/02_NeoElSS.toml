@@ -3,7 +3,7 @@ note = "atlas-powertrain-and-vehicle-n-02-neoelss"
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0007"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The value of the battery voltage looks wrong everywhere. Which package do you open first?"
 options = ["`NeoElSS`", "`NeoElDev`", "`NeoCoEng`", "`NeoThDev`"]
@@ -13,7 +13,7 @@ explanation = "`NeoElDev` encapsulates the device and provides the voltage. `Neo
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder calculates the torque that the generator takes from the engine?"
 options = ["`NeoCoESS_RcptMng`", "`NeoBatt_DataAcq`", "`NeoCoESS_RecupUReq`", "`NeoAlt_Demand`"]
@@ -23,7 +23,7 @@ explanation = "`Alt` is the alternator, another word for generator."
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0009"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain how `NeoElDev` and `NeoElSS` share the electrical supply, with one example for each."
 model_answer = "`NeoElDev` encapsulates the device. It provides the battery voltage and correction factors. `NeoElSS` treats the supply as a system. It provides the torque of the generator, a wish for the engine speed and the energy management."
@@ -32,7 +32,7 @@ rubric = ["`NeoElDev`: device, battery voltage", "`NeoElSS`: system level", "An 
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0010"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is a generator interesting for the engine software?"
 back = "It is a load on the crankshaft. More electrical power means more torque."
@@ -40,7 +40,7 @@ back = "It is a load on the crankshaft. More electrical power means more torque.
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0011"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `NeoCoESS_RecupUReq` do?"
 back = "It collects the requests of other functions for the supply voltage and passes them to the energy management."
@@ -48,7 +48,7 @@ back = "It collects the requests of other functions for the supply voltage and p
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Does `NeoElSS` set the idle speed?"
 back = "No. It expresses a wish and does not set the engine speed itself."

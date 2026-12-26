@@ -14,7 +14,7 @@ sources:
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoTra_GearInfo" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoCoPOM_OpMode" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoStrtCtl_StA" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

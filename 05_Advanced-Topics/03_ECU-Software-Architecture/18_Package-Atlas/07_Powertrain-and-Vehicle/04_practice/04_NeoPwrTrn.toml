@@ -3,7 +3,7 @@ note = "atlas-powertrain-and-vehicle-n-04-neopwrtrn"
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0019"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A function needs the ratio between engine torque and wheel torque. Which folder owns this value?"
 options = ["`NeoPT_Grip`", "`NeoTra_GearInfo`", "`NeoPtCoornSpd_CmbEng`", "`NeoPT_TrqRat`"]
@@ -13,7 +13,7 @@ explanation = "`NeoPT_TrqRat` provides the torque ratio. `NeoPT_Grip` says wheth
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0020"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the code that drives the starter as a device. Where is it?"
 options = ["`NeoPtDev`", "`NeoPwrTrn`", "`NeoEngStrt`", "`NeoSpdCtl`"]
@@ -23,7 +23,7 @@ explanation = "`NeoPwrTrn` decides from the view of the powertrain. The device i
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three packages take part in the start of the engine. Name them with the question each one answers."
 model_answer = "`NeoPwrTrn` answers whether the powertrain wants the engine to run and whether the starter may work. `NeoEngStrt` answers how the engine itself starts and stops. `NeoPtDev` answers how the starter is driven as a device."
@@ -32,7 +32,7 @@ rubric = ["`NeoPwrTrn`: wish of the powertrain", "`NeoEngStrt`: start and stop o
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does *grip* mean in `NeoPT_Grip`?"
 back = "The state of the connection between engine and wheels."
@@ -40,7 +40,7 @@ back = "The state of the connection between engine and wheels."
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which four groups of functions has the powertrain coordinator of AUTOSAR?"
 back = "Operation mode, torque, speed and ratio."
@@ -48,7 +48,7 @@ back = "Operation mode, torque, speed and ratio."
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does a function read the gear from `NeoTra_GearInfo` and not from the network signal?"
 back = "One owner gives one definition for all readers. When the source changes, the readers stay as they are."

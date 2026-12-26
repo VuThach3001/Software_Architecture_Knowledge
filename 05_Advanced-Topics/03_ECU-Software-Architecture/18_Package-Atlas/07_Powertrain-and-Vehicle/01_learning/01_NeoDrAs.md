@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoDrAs, path: "NeoDrAs/NeoACCI_FrcRoad" }
     - { package: NeoDrAs, path: "NeoDrAs/__NeoDrAs" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

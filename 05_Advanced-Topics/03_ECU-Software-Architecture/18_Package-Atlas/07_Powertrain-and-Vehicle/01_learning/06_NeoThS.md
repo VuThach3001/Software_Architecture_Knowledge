@@ -10,7 +10,7 @@ sources:
     - { package: NeoThS, path: "NeoThS/NeoCoTS_EnaSSE" }
     - { package: NeoThS, path: "NeoThS/NeoTSDa_tClnt" }
     - { package: NeoThS, path: "NeoThS/__NeoThS" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "atlas-powertrain-and-vehicle-n-08-neovehm"
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you find the vehicle speed?"
 options = ["`NeoVehM`", "`NeoVehC`", "`NeoPwrTrn`", "`NeoVehDev`"]
@@ -13,7 +13,7 @@ explanation = "`NeoVehDev` in the device cluster provides speed and acceleration
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `NeoVMD_CalcTrqRat` provide?"
 options = ["The ratio of the gearbox", "A load value of the engine", "The torque at the clutch", "The desired wheel torque"]
@@ -23,7 +23,7 @@ explanation = "The name is misleading. The torque ratio is in `NeoPT_TrqRat` of 
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0045"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoVehM` has two subjects that share no data. Name them with one folder each, and compare their speed."
 model_answer = "The first subject is the vehicle motion, for example the desired wheel torque in `NeoCoVMD_TrqDesCoord`. The second is the coordination of special modes in `NeoCoVeh_ModeCoord`. The motion runs in faster tasks, because a torque request changes all the time. Modes change rarely, so a slow task is enough."
@@ -32,7 +32,7 @@ rubric = ["Vehicle motion with a fitting folder", "Special modes with `NeoCoVeh_
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0046"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is the torque at the wheels a good common language?"
 back = "It does not depend on the gear."
@@ -40,7 +40,7 @@ back = "It does not depend on the gear."
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do `VMD` and `CoVeh` stand for?"
 back = "Vehicle motion demand, and vehicle coordinator."
@@ -48,7 +48,7 @@ back = "Vehicle motion demand, and vehicle coordinator."
 [[item]]
 id = "atlas-powertrain-and-vehicle-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is a slow task enough for `NeoCoVeh_ModeCoord`?"
 back = "A mode of the vehicle changes rarely. A torque request changes all the time."

@@ -11,7 +11,7 @@ sources:
     - { package: NeoVehM, path: "NeoVehM/NeoVMD_CalcTrqRat" }
     - { package: NeoVehM, path: "NeoVehM/NeoCoVeh_ModeCoord" }
     - { package: NeoVehM, path: "NeoVehM/__NeoCoVeh" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

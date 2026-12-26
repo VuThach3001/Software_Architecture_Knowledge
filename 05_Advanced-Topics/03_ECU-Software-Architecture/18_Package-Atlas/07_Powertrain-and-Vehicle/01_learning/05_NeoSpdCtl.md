@@ -11,7 +11,7 @@ sources:
     - { package: NeoSpdCtl, path: "NeoSpdCtl/NeoHLSDem_NMaxPTCoord" }
     - { package: NeoSpdCtl, path: "NeoSpdCtl/NeoLIGov_PGovr" }
     - { package: NeoSpdCtl, path: "NeoSpdCtl/__NeoSpdCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
