@@ -1141,7 +1141,7 @@ modules = 4
 name = "NeoCEL"
 cluster = 18
 title = "Conversion and Element Library"
-purpose = "Common element library (to verify)."
+purpose = "Common element library: conversions, units and shared constants, as legacy descriptions and as ARXML."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/02_NeoCEL.md"
 files = { arxml = 2, xml = 3 }
 modules = 5
@@ -1149,8 +1149,8 @@ modules = 5
 [[package]]
 name = "NeoCELLCY"
 cluster = 18
-title = "Element Library Lifecycle"
-purpose = "Lifecycle variant of the element library (to verify)."
+title = "Element Library Supplement"
+purpose = "Small supplement to the element library: conversions of diagnosis test results and older lock names."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/03_NeoCELLCY.md"
 files = { h = 1, xml = 2 }
 modules = 2
@@ -1159,7 +1159,7 @@ modules = 2
 name = "NeoCELPrj"
 cluster = 18
 title = "Element Library Project"
-purpose = "Project part of the element library (to verify)."
+purpose = "Project elements: conversions, units, fixed constants, common structures and basic headers."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/04_NeoCELPrj.md"
 files = { h = 5, other = 1, xml = 16 }
 modules = 17
@@ -1177,7 +1177,7 @@ modules = 88
 name = "NeoGConf"
 cluster = 18
 title = "Global Configuration"
-purpose = "Global system constants and conditions."
+purpose = "Global system constants for the build, for both tool families, and long names of labels."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/06_NeoGConf.md"
 files = { arxml = 2, xml = 2 }
 modules = 3
@@ -1186,7 +1186,7 @@ modules = 3
 name = "NeoPrjFrame"
 cluster = 18
 title = "Project Frame"
-purpose = "Project frame and build settings (to verify)."
+purpose = "Root of the component tree: the project frame with a generated description of packages and older components."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/07_NeoPrjFrame.md"
 files = { xml = 2 }
 modules = 1
@@ -1195,7 +1195,7 @@ modules = 1
 name = "NeoMLLib"
 cluster = 18
 title = "Machine Learning Library"
-purpose = "Inference functions for small models."
+purpose = "Inference functions for small models, and a table that learns at run time."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/08_NeoMLLib.md"
 files = { c = 9, h = 36, other = 4, xml = 6 }
 modules = 7

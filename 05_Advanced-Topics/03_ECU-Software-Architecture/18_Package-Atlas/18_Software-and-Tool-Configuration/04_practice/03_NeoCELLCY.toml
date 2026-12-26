@@ -1,0 +1,57 @@
+note = "atlas-software-and-tool-configuration-n-03-neocellcy"
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0013"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where do the lock names in `neoptcel_locking.h` lead?"
+options = ["To a lock of its own in the same header", "To the exclusive areas in `NeoConf`", "To macros of the package `NeoCdGen`", "To the lock services of `neo_BswSrv`"]
+answer = 3
+explanation = "The header only maps older names. The real services are in `NeoBswLib`."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0014"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want to find the users of the older lock names. What do you search for?"
+options = ["The lock names in the C files", "The name of the header in the includes", "The package name in the schedule", "The entries in the A2L file"]
+answer = 0
+explanation = "Components get the header through a common header. So a search for its name in the includes finds almost nobody."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0015"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A colleague writes a new platform module and uses an older lock name, because it compiles. What do you recommend, and why?"
+model_answer = """
+Use the lock service of NeoBswLib directly. The older name is only a mapping for existing code. It adds one more step
+for each reader, and the module would depend on the common header of older components.
+"""
+rubric = ["Use the service in `NeoBswLib`", "The old name exists for compatibility", "A reader or the include chain gets longer"]
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0016"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Two contents of `NeoCELLCY`"
+back = "A header with older lock names, and conversion data for diagnosis test results."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0017"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does one entry of the conversion data for test results connect?"
+back = "An internal conversion with the identifier that a diagnostic tester knows, plus factor, offset and a description."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0018"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Purpose of a compatibility header"
+back = "Old callers keep the old name, and the header maps it to the new service."
