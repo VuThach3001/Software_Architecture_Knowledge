@@ -2,7 +2,7 @@ note = "ecu-end-to-end-flows-n-05-nv-data-write-to-flash"
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A breakpoint in `NvM_WriteBlock` never stops for a learned injector value. Why?"
@@ -12,7 +12,7 @@ explanation = "The learning component stores its blocks through the legacy adapt
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which write makes a new record valid?"
@@ -22,7 +22,7 @@ explanation = "Fee writes the data first. Only the header makes the record valid
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented block: 20 bytes of data and a 2-byte checksum, rounded up to pages of 8 bytes, plus 2 header pages. How many bytes are programmed?"
@@ -33,7 +33,7 @@ explanation = "20 + 2 = 22, rounded up to 24 bytes = 3 pages. With 2 header page
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A factor is stored with 16,384 steps for 1.0. Which raw value belongs to 0.75?"
@@ -44,7 +44,7 @@ explanation = "0.75 × 16,384 = 12,288."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0034"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does an accepted write request prove?"
@@ -52,7 +52,7 @@ back = "Only that the request is in the queue. The job result comes later."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0035"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Where do the two ways to the flash join?"
@@ -60,7 +60,7 @@ back = "At Fee. The legacy adapter calls it directly, NvM reaches it through Mem
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which task does the work for the emulated EEPROM in normal operation?"

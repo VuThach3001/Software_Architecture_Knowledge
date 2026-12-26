@@ -2,7 +2,7 @@ note = "ecu-end-to-end-flows-n-01-sensor-to-actuator"
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What starts the step from the ADC result buffer to `NeoCEngDsT_DD`?"
@@ -12,7 +12,7 @@ explanation = "The interrupt only stores the result. The device component reads 
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: ADC scan every 2 ms, two waits for a 100 ms task, one combustion distance of 40 ms. What is the longest age of the temperature, without filters and run times?"
@@ -23,7 +23,7 @@ explanation = "2 + 100 + 100 + 40 = 242 ms."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented curve: factor 1 at 20 °C and 0 at 100 °C. Which factor does the interpolation give at 60 °C?"
@@ -34,7 +34,7 @@ explanation = "(100 − 60) ÷ (100 − 20) = 0.5."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0080"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "The coolant temperature in the global message is right, but the injection works with another temperature. Which places do you check?"
@@ -43,7 +43,7 @@ rubric = ["`NeoEngDa_TEng` stands between coolant and injection", "Check which m
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0081"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do you find out whether a message changes the core between its writer and its reader?"
@@ -51,7 +51,7 @@ back = "Look into `neomsgcp_adaptrefs.txt`. The suffix of a copy names the prior
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why may the temperature be 200 ms old, but the start of the pulse needs a timer?"
@@ -59,7 +59,7 @@ back = "The coolant changes very slowly. The crank angle changes by 12° in each
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0082"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can a system fix the start of a pulse early and its duration late?"

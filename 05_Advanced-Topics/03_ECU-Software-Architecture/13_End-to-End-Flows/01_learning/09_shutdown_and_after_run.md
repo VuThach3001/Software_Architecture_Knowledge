@@ -15,7 +15,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Shutdown.c" }
     - { package: Mem, path: "Mem/neo_EepAdaptDGS/neo_EepAdaptDGS_SycAdapt.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

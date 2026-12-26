@@ -2,7 +2,7 @@ note = "ecu-end-to-end-flows-n-03-can-signal-application-to-bus"
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0015"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The Com buffer still holds the old value, 50 ms after the application has changed it. The period is 100 ms. What is most likely?"
@@ -12,7 +12,7 @@ explanation = "The conversion function asks Com first and converts a periodic PD
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0016"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "When are the bytes of a CAN frame taken from the Com buffer?"
@@ -22,7 +22,7 @@ explanation = "The call chain from Com to `Can_Write` copies the bytes. A later 
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented scaling: factor 0.5, offset −40. Which raw value is sent for 25 °C?"
@@ -33,7 +33,7 @@ explanation = "(25 + 40) ÷ 0.5 = 130."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The main function runs every 5 ms and the period of a PDU is 200 ms (invented). In how many of the rounds of one period is the conversion skipped?"
@@ -44,7 +44,7 @@ explanation = "200 ÷ 5 = 40 rounds. One converts, 39 skip."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What sets the rhythm of a periodic frame?"
@@ -52,7 +52,7 @@ back = "The period in the configuration of Com. The application only leaves a va
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0079"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the suffix of a message copy tell you?"
@@ -60,7 +60,7 @@ back = "The priority and the core of the task that owns the copy."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0021"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What happens to a second request when the transmit buffer is still full?"

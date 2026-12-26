@@ -2,7 +2,7 @@ note = "ecu-end-to-end-flows-n-06-process-from-schedule-to-task"
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which of these files may an integrator edit to move a process to another task?"
@@ -12,7 +12,7 @@ explanation = "All the others are generated again in the next build."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0038"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which part of the system decides that a fast periodic task really runs with its period?"
@@ -22,7 +22,7 @@ explanation = "The body has no time in it. The schedule table activates the task
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0039"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A filter needs 40 calls to settle. The process moves from the 10 ms to the 20 ms task (invented). How long does the filter take now?"
@@ -33,7 +33,7 @@ explanation = "40 × 20 = 800 ms. Before it was 400 ms."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0040"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A process needs 30 µs and runs every 5 ms (invented). Which share of the core does it use?"
@@ -44,7 +44,7 @@ explanation = "30 ÷ 5,000 = 0.006 = 0.6 %."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the converter write a position into the name of each entry?"
@@ -52,7 +52,7 @@ back = "The order of containers in an ECUC file is not a safe carrier. The numbe
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the schedule extension make from one old process?"
@@ -60,7 +60,7 @@ back = "A runnable with a symbol, and an event that names the task. The RTE gene
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do you find the stage that lost a process?"

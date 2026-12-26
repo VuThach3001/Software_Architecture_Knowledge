@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

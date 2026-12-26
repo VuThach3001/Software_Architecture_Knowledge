@@ -24,7 +24,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Fee_Report.txt" }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_States" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-end-to-end-flows-n-07-calibration-parameter-to-a2l-and-hex"
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why does the A2L step need the ELF file?"
@@ -12,7 +12,7 @@ explanation = "The template has a placeholder for the address. Only the linker k
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0045"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The value in the generated C file and the value in the delivered hex differ. What is the usual reason?"
@@ -22,7 +22,7 @@ explanation = "With a dataset, the data step after the link writes its values in
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0046"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented scaling: 0.001 per bit. Which raw value belongs to the factor 0.35?"
@@ -33,7 +33,7 @@ explanation = "0.35 ÷ 0.001 = 350."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0047"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented curve: a 16-bit point count, then 5 axis points and 5 values with 16 bits each. How many bytes does it need?"
@@ -44,7 +44,7 @@ explanation = "2 + 5 × 2 + 5 × 2 = 22 bytes."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0048"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The tool shows a value ten times too large, but the engine works correctly. What is wrong, and what must the engineer not do?"
@@ -53,7 +53,7 @@ rubric = ["The A2L does not fit the hex", "The bytes in the ECU are right", "Do 
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0049"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What do the hex and the A2L carry?"
@@ -61,7 +61,7 @@ back = "The hex carries bytes at addresses. The A2L carries the meaning: name, a
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does a parameter inside a group get its address?"
@@ -69,7 +69,7 @@ back = "It is the address of the group structure plus the offset inside the stru
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0051"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do the C data and the A2L template agree?"

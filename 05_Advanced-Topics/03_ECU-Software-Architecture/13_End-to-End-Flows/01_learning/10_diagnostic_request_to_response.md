@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.c" }
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoEcuDiagAppl_DID" }
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoSignals_Std" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

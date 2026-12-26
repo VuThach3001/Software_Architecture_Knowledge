@@ -19,7 +19,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neodfes_dtc_man_auto_neoparvar.xml" }
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

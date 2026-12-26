@@ -2,7 +2,7 @@ note = "ecu-end-to-end-flows-n-04-fault-to-dtc-to-tester"
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What has the monitor caused when its report call returns with the verdict \"failed\"?"
@@ -12,7 +12,7 @@ explanation = "Debouncing, verdict and order happen in the call. The entry follo
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0077"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A fault is detected correctly, but the tester shows the wrong trouble code. Which place do you check first?"
@@ -22,7 +22,7 @@ explanation = "The code is a parameter, so it is data and not C code. The check 
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented monitor: it runs every 50 ms and needs 200 ms of a bad result. The first bad result is at 0 ms. When does the verdict fall?"
@@ -33,7 +33,7 @@ explanation = "The runs are at 0, 50, 100, 150 and 200 ms. At 200 ms the time is
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "In a status byte only the bits 0, 1, 2 and 5 are set. What is the decimal value?"
@@ -44,7 +44,7 @@ explanation = "1 + 2 + 4 + 32 = 39, which is 27 in hex."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The live value shows 90 °C and the stored value of the fault shows 4.92 V (invented). Explain why both can be right."
@@ -53,7 +53,7 @@ rubric = ["Stored value: measured at the moment of the fault", "Live value: subs
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does `NeoDemDcmIf` do?"
@@ -61,7 +61,7 @@ back = "It offers the standard Dem functions that Dcm calls, and reads the state
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0028"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the report call only place an order?"
@@ -69,7 +69,7 @@ back = "The memory work takes time. It runs in other tasks, so the monitor's tas
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does a standard AUTOSAR module report its fault here?"
@@ -77,7 +77,7 @@ back = "It calls `Dem_SetEventStatus`. The adapter `NeoDSM2AUTOSAR` translates t
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0078"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented memory: 20 entries. The order process runs every 50 ms and works on 5 entries per call. The verdict falls at 80 ms. What is the latest time for the new state of the entry?"

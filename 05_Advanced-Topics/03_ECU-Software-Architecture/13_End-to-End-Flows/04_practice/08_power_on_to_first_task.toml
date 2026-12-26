@@ -2,7 +2,7 @@ note = "ecu-end-to-end-flows-n-08-power-on-to-first-task"
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Where does the learned injector factor become a variable of its function?"
@@ -12,7 +12,7 @@ explanation = "The adapter fills the RAM block before the OS. The function reads
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What starts the first cyclic task?"
@@ -22,7 +22,7 @@ explanation = "The end of the init chain starts `NeoTable_Drv`. Its expiry point
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0054"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented times: `StartOS` at 60 ms, all init tasks together 25 ms, then 5 ms to the first 10 ms round. When does this first round start after power-on?"
@@ -33,7 +33,7 @@ explanation = "60 + 25 + 5 = 90 ms."
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0055"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The engine turns with 600 rpm. How long do 240° of crank angle take?"
@@ -44,7 +44,7 @@ explanation = "One turn takes 60,000 ÷ 600 = 100 ms. 100 × 240 ÷ 360 = 66.7 m
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the idea of two init tasks, Ini and IniEnd?"
@@ -52,7 +52,7 @@ back = "In the first round each component sets its own start values. In the seco
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the order in the driver init list express?"
@@ -60,7 +60,7 @@ back = "The dependencies. A driver can only use what stands above it: flash driv
 
 [[item]]
 id = "ecu-end-to-end-flows-q-0058"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A variable is right after IniEnd, but wrong in the first round. What do you search for?"

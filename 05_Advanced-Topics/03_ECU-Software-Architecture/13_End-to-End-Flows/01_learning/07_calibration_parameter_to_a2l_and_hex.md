@@ -17,7 +17,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/hexmod" }
     - { package: binaries, path: "_bin/neobuild" }
     - { package: logs, path: "_neolog/neobuild/module/asap2" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

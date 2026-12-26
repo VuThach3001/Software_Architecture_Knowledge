@@ -17,7 +17,7 @@ sources:
     - { package: NeoInjHyd, path: "NeoInjHyd" }
     - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_DD" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -19,7 +19,7 @@ sources:
     - { package: NeoComVeh, path: "NeoComVeh/NeoComCIL_Adapt" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/neomsgcp/neomsgcp_copy.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -18,7 +18,7 @@ sources:
     - { package: NeoInjVlv, path: "NeoInjVlv" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
