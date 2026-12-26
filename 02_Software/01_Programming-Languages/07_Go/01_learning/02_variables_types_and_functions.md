@@ -9,7 +9,7 @@ sources:
     - { title: "Effective Go", section: "Control structures; Functions; Constants", url: "https://go.dev/doc/effective_go" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Platform_Types.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

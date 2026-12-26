@@ -3,7 +3,7 @@ note = "go-n-07-structs-and-embedding"
 [[item]]
 id = "go-q-0701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`type Sensor struct { Device; Unit string }`, and `go.mod` says `go 1.22`. Which literal compiles?"
 options = ["`Sensor{Name: \"a\", Unit: \"V\"}`", "`Sensor{Device: Device{Name: \"a\"}, Unit: \"V\"}`", "`Sensor{Device.Name: \"a\", Unit: \"V\"}`", "`Sensor(Device{Name: \"a\"}, \"V\")`"]
@@ -14,7 +14,7 @@ source = { ref = "Go specification", section = "Struct types" }
 [[item]]
 id = "go-q-0702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`json.Marshal` returns `{}` for `struct { max int }{85}`. Why?"
 options = ["The tag is missing", "JSON cannot hold int", "The field is not exported", "The struct is not a pointer"]
@@ -24,7 +24,7 @@ explanation = "Other packages see only fields with a capital letter. Name it Max
 [[item]]
 id = "go-q-0703"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How many bytes does `struct { a uint8; b uint16; c uint8 }` need?"
 answer = 6
@@ -35,7 +35,7 @@ explanation = "a at 0, padding at 1, b at 2 and 3, c at 4, padding at 5, because
 [[item]]
 id = "go-q-0704"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A colleague from C++ says: 'Sensor embeds Device, so I can pass a Sensor wherever a Device is needed.' Correct this and show the Go way."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Composition, not a subtype", "Pass s.Device", "Interface for common b
 [[item]]
 id = "go-q-0705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why should struct literals name their fields?"
 back = "The order then does not matter, new fields do not break the code, and two fields of the same type cannot be swapped by mistake."
@@ -56,7 +56,7 @@ back = "The order then does not matter, new fields do not break the code, and tw
 [[item]]
 id = "go-q-0706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When does `a == b` compile for structs?"
 back = "When all fields are comparable: no slice, map or function inside."
@@ -64,7 +64,7 @@ back = "When all fields are comparable: no slice, map or function inside."
 [[item]]
 id = "go-q-0707"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is `struct{}` used for?"
 back = "A value without memory: for sets, map[K]struct{}, and for pure signals, chan struct{}."

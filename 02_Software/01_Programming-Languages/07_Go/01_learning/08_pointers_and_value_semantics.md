@@ -11,7 +11,7 @@ sources:
     - { title: "Go documentation", section: "A Guide to the Go Garbage Collector", url: "https://go.dev/doc/gc-guide" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, P2VAR] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

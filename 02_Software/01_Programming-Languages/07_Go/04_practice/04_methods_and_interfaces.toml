@@ -3,7 +3,7 @@ note = "go-n-04-methods-and-interfaces"
 [[item]]
 id = "go-q-0401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `func (i int) Double() int` not compile?"
 options = ["int is defined in another package", "Methods must have a parameter", "The name must start small", "A receiver must be a pointer"]
@@ -14,7 +14,7 @@ source = { ref = "Go specification", section = "Method declarations" }
 [[item]]
 id = "go-q-0402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`func (p *Port) Write(b []byte) (int, error)` exists. Which assignment to `var w io.Writer` compiles?"
 options = ["`w = Port{}`", "`w = &Port{}`", "`w = Port.Write`", "`w = *Port{}`"]
@@ -24,7 +24,7 @@ explanation = "Write has a pointer receiver, so only *Port has it in its method 
 [[item]]
 id = "go-q-0403"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A function with result type `error` returns a nil pointer of type `*MyError`. The caller tests `err != nil`. What is the result?"
 options = ["false", "A panic", "true", "A compile error"]
@@ -35,7 +35,7 @@ source = { ref = "Go FAQ", section = "Why is my nil error value not equal to nil
 [[item]]
 id = "go-q-0404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You use a library type `serial.Port` with ten methods, of which you need only Read and Write. How do you write your code so that it can be tested without a serial port?"
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Small interface at the place of use, or io.ReadWriter", "Library type
 [[item]]
 id = "go-q-0405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How does a Go type declare that it implements an interface?"
 back = "Not at all. If it has all the methods, it fits."
@@ -56,7 +56,7 @@ back = "Not at all. If it has all the methods, it fits."
 [[item]]
 id = "go-q-0406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What must a type have so that `fmt.Println` prints it as your own text?"
 back = "The method String() string (interface fmt.Stringer)."
@@ -64,7 +64,7 @@ back = "The method String() string (interface fmt.Stringer)."
 [[item]]
 id = "go-q-0407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`v := x.(T)` and `v, ok := x.(T)`"
 back = "Both take the concrete value out of an interface. The first panics if the type is wrong, the second sets ok to false."

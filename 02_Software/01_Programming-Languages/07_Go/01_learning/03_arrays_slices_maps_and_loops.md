@@ -10,7 +10,7 @@ sources:
     - { title: "Go 1.22 release notes", section: "Changes to the language", url: "https://go.dev/doc/go1.22" }
   code:
     - { package: configuration_output, path: "_neoout/NvM_Cfg_RequestQueue.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

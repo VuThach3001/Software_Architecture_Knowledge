@@ -3,7 +3,7 @@ note = "go-n-06-testing"
 [[item]]
 id = "go-q-0601"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which function does `go test` run as a test?"
 options = ["`func testClamp(t *testing.T)` in limit_test.go", "`func TestClamp(t *testing.T)` in limit.go", "`func TestClamp(t *testing.T)` in limit_test.go", "`func Clamp_test(t *testing.T)` in limit_test.go"]
@@ -14,7 +14,7 @@ source = { ref = "Go standard library", section = "Package testing" }
 [[item]]
 id = "go-q-0602"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "After `t.Errorf(...)` in a test function, what happens?"
 options = ["The test function goes on", "The test function ends", "All other tests are skipped", "The program panics"]
@@ -24,7 +24,7 @@ explanation = "Errorf marks the test as failed and continues. Fatalf ends the te
 [[item]]
 id = "go-q-0603"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`for i := range v { j := rand.Intn(len(v) - 1); v[i], v[j] = v[j], v[i] }` What is wrong if v has one element?"
 options = ["Nothing, it stays as it is", "The loop never ends", "The element is lost", "rand.Intn(0) panics"]
@@ -34,7 +34,7 @@ explanation = "The argument of Intn must be greater than 0. Also, the last index
 [[item]]
 id = "go-q-0604"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You test a parser for a frame of 1 length byte, up to 8 data bytes and 1 check byte. List six table cases and say what a fuzz test adds."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Borders 0 and 8", "Length too large", "Input too short or empty", "Wr
 [[item]]
 id = "go-q-0605"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `t.TempDir()` give you?"
 back = "An own empty folder for this test. It is deleted automatically at the end, also after a failure."
@@ -55,7 +55,7 @@ back = "An own empty folder for this test. It is deleted automatically at the en
 [[item]]
 id = "go-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you run only the sub-test `above` of `TestClamp`?"
 back = "go test -run TestClamp/above"
@@ -63,7 +63,7 @@ back = "go test -run TestClamp/above"
 [[item]]
 id = "go-q-0607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `go test` sometimes print `(cached)`?"
 back = "Neither the code nor the used files have changed since the last success, so the old result is shown. -count=1 forces a new run."

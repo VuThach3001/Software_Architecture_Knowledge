@@ -11,7 +11,7 @@ sources:
     - { title: "Go standard library", section: "Package math/rand/v2", url: "https://pkg.go.dev/math/rand/v2" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

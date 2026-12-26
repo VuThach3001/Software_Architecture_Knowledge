@@ -10,7 +10,7 @@ sources:
     - { title: "Go FAQ", section: "Why is my nil error value not equal to nil?", url: "https://go.dev/doc/faq" }
   code:
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Driver_Arm.c", symbols: [Os_Cbk_Set_SystemTimer] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

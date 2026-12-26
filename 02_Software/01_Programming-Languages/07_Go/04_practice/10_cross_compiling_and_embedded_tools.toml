@@ -3,7 +3,7 @@ note = "go-n-10-cross-compiling-and-embedded-tools"
 [[item]]
 id = "go-q-1001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which settings build a program for a 64-bit Raspberry Pi OS on a Windows PC?"
 options = ["`GOOS=arm GOARCH=linux`", "`GOOS=linux GOARCH=arm64`", "`GOOS=linux GOARCH=amd64`", "`GOOS=windows GOARCH=arm64`"]
@@ -14,7 +14,7 @@ source = { ref = "Go documentation", section = "Installing Go from source" }
 [[item]]
 id = "go-q-1002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When does cross-compiling a Go program need a C cross-compiler as well?"
 options = ["When a used package contains C code (cgo)", "Always when the target is ARM", "When goroutines are used", "When the program reads files"]
@@ -24,7 +24,7 @@ explanation = "Pure Go needs no C tools. With cgo the C parts must be compiled a
 [[item]]
 id = "go-q-1003"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The files `io_linux.go` and `io_other.go` both define `func open()`. What must `io_other.go` contain?"
 options = ["`#ifndef linux`", "`package other`", "`import \"!linux\"`", "`//go:build !linux`"]
@@ -34,7 +34,7 @@ explanation = "The ending _other has no meaning for the tool. Without the build 
 [[item]]
 id = "go-q-1004"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Your product has a Cortex-M4 controller and an embedded Linux gateway with 256 MiB of RAM. For which software would you propose Go, for which not? Give reasons."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Gateway: yes, with reasons", "PC tools: yes", "Cortex-M4: no, because
 [[item]]
 id = "go-q-1005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you put a version number into a Go program at build time?"
 back = "go build -ldflags=\"-X main.version=1.2.0\"; it sets the string variable version of package main."
@@ -56,7 +56,7 @@ back = "go build -ldflags=\"-X main.version=1.2.0\"; it sets the string variable
 [[item]]
 id = "go-q-1006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `CGO_ENABLED=0` do?"
 back = "It switches off C code in the build. On Linux the program then needs no shared libraries and starts on a very small system."
@@ -64,7 +64,7 @@ back = "It switches off C code in the build. On Linux the program then needs no 
 [[item]]
 id = "go-q-1007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is TinyGo?"
 back = "A second Go compiler, based on LLVM, for microcontrollers and WebAssembly. Package machine gives access to pins; parts of the standard library are missing or limited."

@@ -11,7 +11,7 @@ sources:
     - { title: "Go documentation", section: "Organizing a Go module", url: "https://go.dev/doc/modules/layout" }
   code:
     - { package: Mem, path: "Mem/NvM/nvm" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -12,7 +12,7 @@ sources:
     - { title: "TinyGo documentation", section: "Overview; Language support", url: "https://tinygo.org/docs/" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

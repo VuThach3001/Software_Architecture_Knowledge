@@ -3,7 +3,7 @@ note = "go-n-03-arrays-slices-maps-and-loops"
 [[item]]
 id = "go-q-0301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is `x := []int{1, 2, 3}`?"
 options = ["An array of three elements", "An array of unknown length", "A pointer to an array", "A slice of length three"]
@@ -14,7 +14,7 @@ source = { ref = "Go specification", section = "Composite literals" }
 [[item]]
 id = "go-q-0302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`a := [4]int{1, 2, 3, 4}; s := a[:2]; s = append(s, 9)`. What is a now?"
 options = ["[1 2 3 4]", "[1 2 9 4]", "[1 2 9 3 4]", "[9 1 2 3 4]"]
@@ -24,7 +24,7 @@ explanation = "s has capacity 4, so append writes into the array behind it: a[2]
 [[item]]
 id = "go-q-0303"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`m := map[string]int{}`. What happens with `n := m[\"x\"]`?"
 options = ["n is 0, and m stays empty", "n is 0, and m has one entry", "The program panics", "n is nil"]
@@ -34,7 +34,7 @@ explanation = "A missing key reads as the zero value and creates nothing (unlike
 [[item]]
 id = "go-q-0304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`func add(list []string, s string) { list = append(list, s) }` The caller's list does not grow. Explain why and correct the function."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Slice header is copied", "append gives a new header", "Return the sli
 [[item]]
 id = "go-q-0305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which three values form a slice?"
 back = "A pointer to the first element, the length, and the capacity up to the end of the array behind it."
@@ -55,7 +55,7 @@ back = "A pointer to the first element, the length, and the capacity up to the e
 [[item]]
 id = "go-q-0306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the third index in `a[1:3:3]` do?"
 back = "It limits the capacity (here to 3 - 1 = 2), so that the next append takes a new array and does not overwrite a."
@@ -63,7 +63,7 @@ back = "It limits the capacity (here to 3 - 1 = 2), so that the next append take
 [[item]]
 id = "go-q-0307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In which order does `range` step through a map?"
 back = "In no defined order; it differs from run to run. Collect the keys and sort them for stable output."

@@ -11,7 +11,7 @@ sources:
     - { title: "Go standard library", section: "Package bufio: Scanner", url: "https://pkg.go.dev/bufio" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

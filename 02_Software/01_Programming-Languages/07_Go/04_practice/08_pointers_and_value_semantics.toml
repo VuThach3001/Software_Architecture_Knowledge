@@ -3,7 +3,7 @@ note = "go-n-08-pointers-and-value-semantics"
 [[item]]
 id = "go-q-0801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`func f(a [3]int) { a[0] = 9 }` and `x := [3]int{1, 2, 3}; f(x)`. What is `x[0]` afterwards?"
 options = ["9", "0", "1", "It does not compile"]
@@ -13,7 +13,7 @@ explanation = "An array is a value; the function gets a copy of all three elemen
 [[item]]
 id = "go-q-0802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A function returns `&c` for a local variable c. What is true in Go?"
 options = ["c is moved to the heap and stays valid", "The pointer is invalid after the return", "The compiler reports an error", "c must be created with new"]
@@ -24,7 +24,7 @@ source = { ref = "Go FAQ", section = "Pointers and Allocation" }
 [[item]]
 id = "go-q-0803"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`func (c Counter) Inc() { c.n++ }` is called three times on the same variable that starts at 0. What is `n`?"
 options = ["3", "1", "Not defined", "0"]
@@ -34,7 +34,7 @@ explanation = "A value receiver gets a copy each time. The method needs a pointe
 [[item]]
 id = "go-q-0804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "'Pointers are faster, so all my methods have pointer parameters.' Discuss this for a struct of 24 bytes and for one of 4 KiB."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Small copy is cheap", "Pointer may cause a heap allocation", "Large s
 [[item]]
 id = "go-q-0805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When does a method need a pointer receiver?"
 back = "When it changes the object, or when the object must not be copied (for example because it contains a mutex). For large structs it also saves the copy."
@@ -56,7 +56,7 @@ back = "When it changes the object, or when the object must not be copied (for e
 [[item]]
 id = "go-q-0806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which command shows what escapes to the heap?"
 back = "go build -gcflags=-m"
@@ -64,7 +64,7 @@ back = "go build -gcflags=-m"
 [[item]]
 id = "go-q-0807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Name three things a C pointer can do and a Go pointer cannot"
 back = "Arithmetic (p + 1), free conversion to another pointer type, and pointing to memory that was released."

@@ -11,7 +11,7 @@ sources:
     - { title: "Go standard library", section: "Package encoding/binary", url: "https://pkg.go.dev/encoding/binary" }
   code:
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

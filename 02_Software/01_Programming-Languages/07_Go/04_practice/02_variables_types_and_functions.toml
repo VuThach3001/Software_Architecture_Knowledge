@@ -3,7 +3,7 @@ note = "go-n-02-variables-types-and-functions"
 [[item]]
 id = "go-q-0201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Where is `count := 0` not allowed?"
 options = ["Inside a loop", "At package level", "Inside an if statement", "In a function with results"]
@@ -14,7 +14,7 @@ source = { ref = "Go specification", section = "Short variable declarations" }
 [[item]]
 id = "go-q-0202"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`var x uint8 = 250; x += 10`. What is the value of x?"
 answer = 4
@@ -25,7 +25,7 @@ explanation = "260 - 256 = 4. Integer overflow wraps around in Go; it is defined
 [[item]]
 id = "go-q-0203"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`for i := 0; i < 3; i++ { defer fmt.Print(i) }` What does the function print at its end?"
 options = ["012", "333", "222", "210"]
@@ -35,7 +35,7 @@ explanation = "Each defer stores the value of i at that moment: 0, 1, 2. The cal
 [[item]]
 id = "go-q-0204"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An outer `var err error` stays nil although a call inside an `if` block fails. The line is `n, err := f.Read(buf)`. Explain the cause and give a correction."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = [":= declares in the current block", "The outer variable is hidden", "U
 [[item]]
 id = "go-q-0205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Zero values of int, string, bool, pointer and slice"
 back = "0, \"\", false, nil, nil"
@@ -56,7 +56,7 @@ back = "0, \"\", false, nil, nil"
 [[item]]
 id = "go-q-0206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `len(\"°C\")` return, and why?"
 back = "3. len counts bytes, and the degree sign needs two bytes in UTF-8. utf8.RuneCountInString returns 2."
@@ -64,7 +64,7 @@ back = "3. len counts bytes, and the degree sign needs two bytes in UTF-8. utf8.
 [[item]]
 id = "go-q-0207"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `iota` do?"
 back = "Inside a const block it counts the lines from 0. It is used for enumerations and bit masks (1 << iota)."

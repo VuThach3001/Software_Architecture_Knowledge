@@ -3,7 +3,7 @@ note = "go-n-01-toolchain-packages-and-modules"
 [[item]]
 id = "go-q-0101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A file starts with `package apple` and contains `func main()`. What happens with `go build` in this folder?"
 options = ["It compiles, but gives no program", "It fails: main is not allowed here", "It writes a program called apple", "It renames the package to main"]
@@ -14,7 +14,7 @@ source = { ref = "Go specification", section = "Program execution" }
 [[item]]
 id = "go-q-0102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which command installs a tool from another module (Go 1.18 or later)?"
 options = ["`go get example.com/tool`", "`go install example.com/tool@latest`", "`go mod tidy example.com/tool`", "`go build example.com/tool -i`"]
@@ -24,7 +24,7 @@ explanation = "go get only changes the dependencies in go.mod since Go 1.18. go 
 [[item]]
 id = "go-q-0103"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In package `bus` there is `type frame struct { ID int }`. Who can use the name `frame`?"
 options = ["Every package that imports bus", "Only the file that defines it", "All files of package bus", "All packages of the module"]
@@ -34,7 +34,7 @@ explanation = "A small first letter means: private to the package. The capital l
 [[item]]
 id = "go-q-0104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Sketch the folders of a module with two programs `flash` and `trace` that share a protocol package which other projects must not use. Name the package line of each folder."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["go.mod in the root", "One folder with package main per program", "Sha
 [[item]]
 id = "go-q-0105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Module and package in Go"
 back = "Package: all .go files of one folder. Module: a tree of packages with a go.mod, published and versioned together."
@@ -55,7 +55,7 @@ back = "Package: all .go files of one folder. Module: a tree of packages with a 
 [[item]]
 id = "go-q-0106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How is a name exported in Go?"
 back = "By a capital first letter. Everything else is private to the package."
@@ -63,7 +63,7 @@ back = "By a capital first letter. Everything else is private to the package."
 [[item]]
 id = "go-q-0107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `go vet` do?"
 back = "It reports code that compiles but is probably wrong, for example a Printf format that does not match its arguments."

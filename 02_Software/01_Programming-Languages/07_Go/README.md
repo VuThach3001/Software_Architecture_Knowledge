@@ -24,16 +24,16 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Th
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Toolchain, packages and modules](01_learning/01_toolchain_packages_and_modules.md) · [practice](04_practice/01_toolchain_packages_and_modules.toml) | `01_learning/01_toolchain_packages_and_modules.md` | draft |
-| 02 | [Variables, types and functions](01_learning/02_variables_types_and_functions.md) · [practice](04_practice/02_variables_types_and_functions.toml) | `01_learning/02_variables_types_and_functions.md` | draft |
-| 03 | [Arrays, slices, maps and loops](01_learning/03_arrays_slices_maps_and_loops.md) · [practice](04_practice/03_arrays_slices_maps_and_loops.toml) | `01_learning/03_arrays_slices_maps_and_loops.md` | draft |
-| 04 | [Own types, methods and interfaces](01_learning/04_methods_and_interfaces.md) · [practice](04_practice/04_methods_and_interfaces.toml) | `01_learning/04_methods_and_interfaces.md` | draft |
-| 05 | [Errors and files](01_learning/05_errors_and_files.md) · [practice](04_practice/05_errors_and_files.toml) | `01_learning/05_errors_and_files.md` | draft |
-| 06 | [Testing](01_learning/06_testing.md) · [practice](04_practice/06_testing.toml) | `01_learning/06_testing.md` | draft |
-| 07 | [Structs and embedding](01_learning/07_structs_and_embedding.md) · [practice](04_practice/07_structs_and_embedding.toml) | `01_learning/07_structs_and_embedding.md` | draft |
-| 08 | [Pointers and value semantics](01_learning/08_pointers_and_value_semantics.md) · [practice](04_practice/08_pointers_and_value_semantics.toml) | `01_learning/08_pointers_and_value_semantics.md` | draft |
-| 09 | [Goroutines and channels](01_learning/09_goroutines_and_channels.md) · [practice](04_practice/09_goroutines_and_channels.toml) | `01_learning/09_goroutines_and_channels.md` | draft |
-| 10 | [Cross-compiling and Go around embedded products](01_learning/10_cross_compiling_and_embedded_tools.md) · [practice](04_practice/10_cross_compiling_and_embedded_tools.toml) | `01_learning/10_cross_compiling_and_embedded_tools.md` | draft |
+| 01 | [Toolchain, packages and modules](01_learning/01_toolchain_packages_and_modules.md) · [practice](04_practice/01_toolchain_packages_and_modules.toml) | `01_learning/01_toolchain_packages_and_modules.md` | reviewed |
+| 02 | [Variables, types and functions](01_learning/02_variables_types_and_functions.md) · [practice](04_practice/02_variables_types_and_functions.toml) | `01_learning/02_variables_types_and_functions.md` | reviewed |
+| 03 | [Arrays, slices, maps and loops](01_learning/03_arrays_slices_maps_and_loops.md) · [practice](04_practice/03_arrays_slices_maps_and_loops.toml) | `01_learning/03_arrays_slices_maps_and_loops.md` | reviewed |
+| 04 | [Own types, methods and interfaces](01_learning/04_methods_and_interfaces.md) · [practice](04_practice/04_methods_and_interfaces.toml) | `01_learning/04_methods_and_interfaces.md` | reviewed |
+| 05 | [Errors and files](01_learning/05_errors_and_files.md) · [practice](04_practice/05_errors_and_files.toml) | `01_learning/05_errors_and_files.md` | reviewed |
+| 06 | [Testing](01_learning/06_testing.md) · [practice](04_practice/06_testing.toml) | `01_learning/06_testing.md` | reviewed |
+| 07 | [Structs and embedding](01_learning/07_structs_and_embedding.md) · [practice](04_practice/07_structs_and_embedding.toml) | `01_learning/07_structs_and_embedding.md` | reviewed |
+| 08 | [Pointers and value semantics](01_learning/08_pointers_and_value_semantics.md) · [practice](04_practice/08_pointers_and_value_semantics.toml) | `01_learning/08_pointers_and_value_semantics.md` | reviewed |
+| 09 | [Goroutines and channels](01_learning/09_goroutines_and_channels.md) · [practice](04_practice/09_goroutines_and_channels.toml) | `01_learning/09_goroutines_and_channels.md` | reviewed |
+| 10 | [Cross-compiling and Go around embedded products](01_learning/10_cross_compiling_and_embedded_tools.md) · [practice](04_practice/10_cross_compiling_and_embedded_tools.toml) | `01_learning/10_cross_compiling_and_embedded_tools.md` | reviewed |
 
 ## Map
 ```mermaid
