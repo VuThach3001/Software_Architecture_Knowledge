@@ -12,7 +12,7 @@ sources:
     - { package: NeoCB, path: "NeoCB/NEOCBGEN" }
     - { package: NeoCB, path: "NeoCB/NeoCBTr_Post" }
     - { package: NeoConf, path: "NeoConf/NeoCB/FlashConfig" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

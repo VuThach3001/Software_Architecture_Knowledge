@@ -13,7 +13,7 @@ sources:
     - { package: NeoCalSup, path: "NeoCalSup/neo_Eec" }
     - { package: NeoCalSup, path: "NeoCalSup/neo_Svbb" }
     - { package: NeoConf, path: "NeoConf/NeoCalSup" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -26,14 +26,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoBootCtrl — builds the first software stage of the ECU](01_learning/01_NeoBootCtrl.md) · [practice](04_practice/01_NeoBootCtrl.toml) | `01_learning/01_NeoBootCtrl.md` | draft |
-| 02 | [NeoBswLib — platform services from core entry to reset](01_learning/02_NeoBswLib.md) · [practice](04_practice/02_NeoBswLib.toml) | `01_learning/02_NeoBswLib.md` | draft |
-| 03 | [NeoCalSup — calibration support behind the tool access](01_learning/03_NeoCalSup.md) · [practice](04_practice/03_NeoCalSup.toml) | `01_learning/03_NeoCalSup.md` | draft |
-| 04 | [NeoCB — application side of the customer boot block](01_learning/04_NeoCB.md) · [practice](04_practice/04_NeoCB.toml) | `01_learning/04_NeoCB.md` | draft |
-| 05 | [NeoCel — base types, compiler abstraction and memory mapping](01_learning/05_NeoCel.md) · [practice](04_practice/05_NeoCel.toml) | `01_learning/05_NeoCel.md` | draft |
-| 06 | [NeoPartnMgr — queues between tasks, cores and programs](01_learning/06_NeoPartnMgr.md) · [practice](04_practice/06_NeoPartnMgr.toml) | `01_learning/06_NeoPartnMgr.md` | draft |
-| 07 | [NeoSecuMgr — platform side of the ECU security](01_learning/07_NeoSecuMgr.md) · [practice](04_practice/07_NeoSecuMgr.toml) | `01_learning/07_NeoSecuMgr.md` | draft |
-| 08 | [NeoSftyHw — safety mechanisms close to the hardware](01_learning/08_NeoSftyHw.md) · [practice](04_practice/08_NeoSftyHw.toml) | `01_learning/08_NeoSftyHw.md` | draft |
+| 01 | [NeoBootCtrl — builds the first software stage of the ECU](01_learning/01_NeoBootCtrl.md) · [practice](04_practice/01_NeoBootCtrl.toml) | `01_learning/01_NeoBootCtrl.md` | reviewed |
+| 02 | [NeoBswLib — platform services from core entry to reset](01_learning/02_NeoBswLib.md) · [practice](04_practice/02_NeoBswLib.toml) | `01_learning/02_NeoBswLib.md` | reviewed |
+| 03 | [NeoCalSup — calibration support behind the tool access](01_learning/03_NeoCalSup.md) · [practice](04_practice/03_NeoCalSup.toml) | `01_learning/03_NeoCalSup.md` | reviewed |
+| 04 | [NeoCB — application side of the customer boot block](01_learning/04_NeoCB.md) · [practice](04_practice/04_NeoCB.toml) | `01_learning/04_NeoCB.md` | reviewed |
+| 05 | [NeoCel — base types, compiler abstraction and memory mapping](01_learning/05_NeoCel.md) · [practice](04_practice/05_NeoCel.toml) | `01_learning/05_NeoCel.md` | reviewed |
+| 06 | [NeoPartnMgr — queues between tasks, cores and programs](01_learning/06_NeoPartnMgr.md) · [practice](04_practice/06_NeoPartnMgr.toml) | `01_learning/06_NeoPartnMgr.md` | reviewed |
+| 07 | [NeoSecuMgr — platform side of the ECU security](01_learning/07_NeoSecuMgr.md) · [practice](04_practice/07_NeoSecuMgr.toml) | `01_learning/07_NeoSecuMgr.md` | reviewed |
+| 08 | [NeoSftyHw — safety mechanisms close to the hardware](01_learning/08_NeoSftyHw.md) · [practice](04_practice/08_NeoSftyHw.toml) | `01_learning/08_NeoSftyHw.md` | reviewed |
 
 ## In the Reference Package
 - Layer: services.

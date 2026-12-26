@@ -3,7 +3,7 @@ note = "atlas-infrastructure-n-06-neopartnmgr"
 [[item]]
 id = "atlas-infrastructure-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the package `NeoPartnMgr` offer to its users?"
 options = ["A queue between one writer and one reader", "The start and stop of OS partitions", "A state machine for partition modes", "A memory protection set per partition"]
@@ -13,7 +13,7 @@ explanation = "The name suggests management, but the package contains only the q
 [[item]]
 id = "atlas-infrastructure-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A queue needs more space. Where do you begin the change?"
 options = ["In the C file of `NeoPartnMgr_Fifo`", "In the project utility in `NeoConf/NeoPartnMgr`", "In the OS configuration of the IOC", "In the configuration of the queue's user"]
@@ -23,7 +23,7 @@ explanation = "The package owns only the algorithm. Descriptor and buffer belong
 [[item]]
 id = "atlas-infrastructure-q-0033"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two tasks in different OS-Applications of one OS must exchange data. Which mechanism do you consider first, and when would you choose `NeoPartnMgr_Fifo` instead?"
 model_answer = """
@@ -43,7 +43,7 @@ rubric = [
 [[item]]
 id = "atlas-infrastructure-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the project add for `NeoPartnMgr` in `NeoConf`?"
 back = "A small utility, one C file and one header, with the common start pattern for both sides of a queue."
@@ -51,7 +51,7 @@ back = "A small utility, one C file and one header, with the common start patter
 [[item]]
 id = "atlas-infrastructure-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two meanings of 'partition' around `NeoPartnMgr`"
 back = "A separately built program on the same controller, or an OS-Application with its own memory rights."
@@ -59,7 +59,7 @@ back = "A separately built program on the same controller, or an OS-Application 
 [[item]]
 id = "atlas-infrastructure-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who runs the functions of `NeoPartnMgr_Fifo`?"
 back = "The caller. The package has no task and no cyclic process, and no service waits. The caller must handle the case 'queue is full'."

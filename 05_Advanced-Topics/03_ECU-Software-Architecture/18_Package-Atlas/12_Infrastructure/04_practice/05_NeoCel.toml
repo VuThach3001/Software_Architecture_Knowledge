@@ -3,7 +3,7 @@ note = "atlas-infrastructure-n-05-neocel"
 [[item]]
 id = "atlas-infrastructure-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the resolution and unit of a temperature signal. Where do you start?"
 options = ["In `NeoCel/Platform`", "In `NeoCEL` (cluster 18)", "In `NeoCel/Compiler`", "In `NeoCel/EcuC`"]
@@ -13,7 +13,7 @@ explanation = "Conversions and units are the subject of `NeoCEL`. `NeoCel` in cl
 [[item]]
 id = "atlas-infrastructure-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Your project needs an additional compiler keyword macro. Which file do you change?"
 options = ["`Compiler.h` in `_neoout`", "The `Compiler.h` template in `NeoCel`", "`compiler_cfg.h` in `NeoConf`", "`Std_Types.h` in `_neoout`"]
@@ -23,7 +23,7 @@ explanation = "The configuration header is the place for project macros. Files i
 [[item]]
 id = "atlas-infrastructure-q-0027"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why are the MemMap headers generated later than `Std_Types.h` and `Compiler.h`?"
 model_answer = """
@@ -42,7 +42,7 @@ rubric = [
 [[item]]
 id = "atlas-infrastructure-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do you tell `NeoCel` and `NeoCEL` apart?"
 back = "`NeoCel` (cluster 12): how code is compiled and placed. `NeoCEL` (all capitals after Neo, cluster 18): how numbers are converted and named."
@@ -50,7 +50,7 @@ back = "`NeoCel` (cluster 12): how code is compiled and placed. `NeoCEL` (all ca
 [[item]]
 id = "atlas-infrastructure-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder of `NeoCel` holds settings of the whole ECU, and which ones?"
 back = "`EcuC`: the collection of PDUs, the partitions and general switches. It is the AUTOSAR module for settings that belong to no single BSW module."
@@ -58,7 +58,7 @@ back = "`EcuC`: the collection of PDUs, the partitions and general switches. It 
 [[item]]
 id = "atlas-infrastructure-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is `Platform_Types.h` not found in the package `NeoCel`?"
 back = "The package holds only its template. The build generates the header for the chosen chip into `_neoout`."

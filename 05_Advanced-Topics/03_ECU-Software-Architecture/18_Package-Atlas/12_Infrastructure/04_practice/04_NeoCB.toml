@@ -3,7 +3,7 @@ note = "atlas-infrastructure-n-04-neocb"
 [[item]]
 id = "atlas-infrastructure-q-0019"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does CB stand for in the package name `NeoCB`?"
 options = ["Common base", "Callback", "Customer boot block", "Configuration builder"]
@@ -13,7 +13,7 @@ explanation = "The package is the application side of the boot block that is mad
 [[item]]
 id = "atlas-infrastructure-q-0020"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder of the package turns the project's list of flash blocks into C tables?"
 options = ["`FlashConfig`", "`__NeoCB`", "`NeoCBIfc_Eep`", "`NeoCBTr_Eep`"]
@@ -23,7 +23,7 @@ explanation = "`FlashConfig` has the generator and the static access code. `__Ne
 [[item]]
 id = "atlas-infrastructure-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the application's workspace need a package about a bootloader, although the bootloader is a separate program?"
 model_answer = """
@@ -42,7 +42,7 @@ rubric = [
 [[item]]
 id = "atlas-infrastructure-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two inputs of `FlashConfig` come from other packages?"
 back = "The place of the boot block from `NeoBootCtrl`, and the memory layout from `neo_MemLay` in `NeoBswLib`."
@@ -50,7 +50,7 @@ back = "The place of the boot block from `NeoBootCtrl`, and the memory layout fr
 [[item]]
 id = "atlas-infrastructure-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`NeoBootCtrl` or `NeoCB`: which one do you open?"
 back = "`NeoBootCtrl` for the first software stage after reset. `NeoCB` for the flash blocks and the hand-over data around the customer bootloader."
@@ -58,7 +58,7 @@ back = "`NeoBootCtrl` for the first software stage after reset. `NeoCB` for the 
 [[item]]
 id = "atlas-infrastructure-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does AUTOSAR describe the border between application and bootloader?"
 back = "In the Dcm (SWS_DiagnosticCommunicationManager 7.5.4.1): the application prepares the change and jumps. The bootloader itself is outside the standard."

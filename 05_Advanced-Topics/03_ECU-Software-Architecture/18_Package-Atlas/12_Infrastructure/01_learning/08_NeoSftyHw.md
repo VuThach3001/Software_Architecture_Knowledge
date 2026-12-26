@@ -13,7 +13,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_MpuCntxtWrpr" }
     - { package: NeoConf, path: "NeoConf/NeoSftyHw" }
     - { package: NeoMo, path: "NeoMo/NeoMoExe_Co" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

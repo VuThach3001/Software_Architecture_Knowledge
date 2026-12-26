@@ -15,7 +15,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswLibAdapt" }
     - { package: NeoConf, path: "NeoConf/NeoBswLib" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

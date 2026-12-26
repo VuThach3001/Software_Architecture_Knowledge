@@ -10,7 +10,7 @@ sources:
     - { package: NeoPartnMgr, path: "NeoPartnMgr/NeoPartnMgr_Fifo", symbols: [NeoPartnMgr_Fifo_Enqueue, NeoPartnMgr_Fifo_Dequeue] }
     - { package: NeoConf, path: "NeoConf/NeoPartnMgr/NeoPartnMgr_Fifo" }
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_InstLyr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

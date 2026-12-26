@@ -3,7 +3,7 @@ note = "atlas-infrastructure-n-01-neobootctrl"
 [[item]]
 id = "atlas-infrastructure-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two projects use the same hardware, but their boot stages behave differently. Which generated output do you compare first?"
 options = ["The hex files of the code parts", "The `neo_NeoBootCtrl_Report.txt` files", "The reset vectors of `neo_Reset`", "The `.hxt` templates of the package"]
@@ -13,7 +13,7 @@ explanation = "The code parts come from fixed templates. The difference starts i
 [[item]]
 id = "atlas-infrastructure-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file in `NeoBootCtrl` tells the build that there is a generate action?"
 options = ["The `.hxt` template of the code part", "The JSON file of the device", "The parameter definition in ARXML", "The `_NEOBAM.arxml` manifest"]
@@ -23,7 +23,7 @@ explanation = "The manifest declares the actions of a package. The parameter def
 [[item]]
 id = "atlas-infrastructure-q-0003"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why `NeoBootCtrl` contains no C source, although it builds a program that runs on the ECU."
 model_answer = """
@@ -42,7 +42,7 @@ rubric = [
 [[item]]
 id = "atlas-infrastructure-q-0004"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Generator folder of `neo_NeoBootCtrl`: what is in `devices`, `hxt`, `hexgen` and `templates`?"
 back = "`devices`: device data as JSON. `hxt`: binary templates of the boot code. `hexgen`: Java classes that compute the configuration hex. `templates`: FreeMarker templates for headers and the report."
@@ -50,7 +50,7 @@ back = "`devices`: device data as JSON. `hxt`: binary templates of the boot code
 [[item]]
 id = "atlas-infrastructure-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two packages use an export of `NeoBootCtrl` at build time, and for what?"
 back = "`NeoBswLib` (module `neo_Reset`): lists of resets and traps. `NeoCB` (`FlashConfig`): data about the boot block. Both avoid a second hand-written list."
@@ -58,7 +58,7 @@ back = "`NeoBswLib` (module `neo_Reset`): lists of resets and traps. `NeoCB` (`F
 [[item]]
 id = "atlas-infrastructure-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does AUTOSAR Classic say about the boot stage?"
 back = "It does not specify it. The EcuM only offers functions to select and read a boot target (SWS_ECUStateManager 7.11.1)."

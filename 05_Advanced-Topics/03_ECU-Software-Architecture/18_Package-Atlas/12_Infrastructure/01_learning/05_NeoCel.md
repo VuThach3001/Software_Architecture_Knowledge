@@ -16,7 +16,7 @@ sources:
     - { package: NeoCel, path: "NeoCel/EcuC" }
     - { package: NeoCel, path: "NeoCel/neo_ArxmlGen" }
     - { package: NeoConf, path: "NeoConf/NeoCel_NeoConf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

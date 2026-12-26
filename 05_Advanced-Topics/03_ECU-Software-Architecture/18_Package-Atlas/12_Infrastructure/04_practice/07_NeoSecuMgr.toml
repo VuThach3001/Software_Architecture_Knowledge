@@ -3,7 +3,7 @@ note = "atlas-infrastructure-n-07-neosecumgr"
 [[item]]
 id = "atlas-infrastructure-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the AUTOSAR module `CryIf`. Which package do you open?"
 options = ["`NeoSecuMgr`", "`NeoSIA`", "`NeoSecServices`", "`NeoSftyHw`"]
@@ -13,7 +13,7 @@ explanation = "The crypto stack with AUTOSAR names is in `NeoSecServices`. `NeoS
 [[item]]
 id = "atlas-infrastructure-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to understand the basic mechanism of a subject in `NeoSecuMgr`. Which folder do you open first?"
 options = ["The folder of the subject that ends in `Appl`", "The folder of the subject that ends in `Core`", "The collecting folder `__NeoSecuMgr`", "The start folder `NeoSecuMgr_Init`"]
@@ -23,7 +23,7 @@ explanation = "`Core` marks the basic function and `Appl` its use closer to the 
 [[item]]
 id = "atlas-infrastructure-q-0039"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why a controller with an HSM needs driver software on the normal cores."
 model_answer = """
@@ -42,7 +42,7 @@ rubric = [
 [[item]]
 id = "atlas-infrastructure-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three packages about security: who does what?"
 back = "`NeoSecuMgr`: HSM driver and platform functions. `NeoSecServices`: AUTOSAR crypto stack, SecOC, KeyM, IdsM. `NeoSIA`: immobiliser and access protection for memory ranges."
@@ -50,7 +50,7 @@ back = "`NeoSecuMgr`: HSM driver and platform functions. `NeoSecServices`: AUTOS
 [[item]]
 id = "atlas-infrastructure-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Header endings in `NeoSecuMgr`: `_pub.h`, `_prot.h`, `_inf.h`, `_priv.h`"
 back = "`_pub.h`: for everybody. `_prot.h`: for related modules. `_inf.h`: what the module itself imports. `_priv.h`: only for the module itself."
@@ -58,7 +58,7 @@ back = "`_pub.h`: for everybody. `_prot.h`: for related modules. `_inf.h`: what 
 [[item]]
 id = "atlas-infrastructure-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is a search in the ARXML configuration not enough for `NeoSecuMgr`?"
 back = "A large part of its configuration is C code: `…_cfg.h` and `…_cfg.c` in `NeoConf/NeoSecuMgr`."

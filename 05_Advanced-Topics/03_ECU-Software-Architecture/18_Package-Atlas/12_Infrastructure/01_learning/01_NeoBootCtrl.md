@@ -11,7 +11,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoBootCtrl/neo_NeoBootCtrl" }
     - { package: configuration_output, path: "_neoout/neo_NeoBootCtrl_Report.txt" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Reset" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

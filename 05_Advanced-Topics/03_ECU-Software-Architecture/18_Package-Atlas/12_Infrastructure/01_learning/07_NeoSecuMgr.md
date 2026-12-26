@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
     - { package: NeoConf, path: "NeoConf/NeoSecuMgr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
