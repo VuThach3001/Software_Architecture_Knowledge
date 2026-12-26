@@ -69,11 +69,11 @@ belong to the **invented** training project of [note 01](01_fault_management_arc
 So an AUTOSAR module could also address a native check, because all checks have an event id. A text report in
 `_neoout` shows which event became which check. It is the fastest way from a Dem event to the native data.
 
-##### At run time: split the id
+##### At run time: from the event to the check
 
-An event id has 16 bits. The low 12 bits are the check number, the high 4 bits the debounce method (0 to 7
-for the native ones, 8 for all others). The method is part of the id, so the adapter reads no table to find
-it.
+An event id already tells the adapter two things: the number of the check and its debounce method. The
+generator built it that way. So the adapter does not search in a table, and the translation costs almost no
+time.
 
 ##### Four kinds of report
 
@@ -97,8 +97,7 @@ Two details follow from the code:
 ##### Resetting the debouncing
 
 `Dem_ResetEventDebounceStatus` has two orders in the standard: *freeze* the count or *reset* it (SWS Dem
-7.7.3.4). The adapter forwards the call to the debounce method behind the event, if there is one. The number
-range tells it which method that is.
+7.7.3.4). The adapter forwards the call to the debounce method behind the event, if there is one.
 
 ##### Who does the work
 
@@ -120,12 +119,14 @@ parts in two packages: reporting in `NeoDSMBas`, reading in `NeoDSMApl`.
 
 #### 3. Worked Example
 
-An invented event `Event_Demo` has the check number 700. The number is a training value. The method table gives
-"event, up/down" with a large counter for it, which is method 3.
+An invented event `Event_Demo` has the check number 70. The number is a training value. Its debounce method is
+"event, up/down" with a large counter.
 
-**Building the id:** 3 × 4,096 + 700 = 12,288 + 700 = 12,988, or `32BC` hex.
+**At build time**, the generator puts the number and the method into the id and writes the id into a header under the
+name `Event_Demo`. The module uses only the name.
 
-**Splitting it again:** the high digit is 3, so the method is 3. The low part is `2BC` hex = 700.
+**At run time**, the module calls `Dem_SetEventStatus` with this name. The adapter takes the number and the method from
+the id and calls the native function for *up/down*.
 
 The parameters are those of note 03: limit to defect 4, limit to OK 5, ratio 2. The check has passed before.
 

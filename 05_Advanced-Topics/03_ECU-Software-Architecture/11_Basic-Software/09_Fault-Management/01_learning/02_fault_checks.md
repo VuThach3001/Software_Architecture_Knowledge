@@ -21,9 +21,9 @@ status: draft
 ## Topic: Fault checks
 
 ### Cue Column
-- What do the eight bits of a check state say?
+- Which facts belong to the state of a check?
 - What is the difference between the fault level and the debounce level?
-- Which bit is cleared at every start, and which ones stay?
+- Which fact is cleared at every start, and which ones stay?
 - What does the report function do when two cores report at the same time?
 
 ### Notes Section
@@ -47,36 +47,36 @@ topic explains the event and its status byte.
 
 #### 2. In the Reference Package
 
-Each fault check has a number, a debounce method and one state byte. The byte is not the
-status byte of the diagnostic protocol UDS. That one is calculated from this byte and other flags when a
+Each fault check has a number, a debounce method and a small state. The state is not the
+status byte of the diagnostic protocol UDS. That one is calculated from this state and other flags when a
 tester asks.
 
-##### The state byte
+##### The facts in the state
 
-| Bits | Name in words | Meaning |
-|---|---|---|
-| 0–1 | fault level | 0, 1, 2, 3 for 0 %, 25 %, 50 %, 100 % |
-| 2 | debouncing active | Samples are being counted, there is no new verdict yet. |
-| 3 | tested | There was a verdict in this cycle. |
-| 4 | last verdict failed | The result of the last finished debouncing |
-| 5 | passed since clear | At least one "passed" since the memory was cleared |
-| 6 | full level seen | The fault level has reached 100 %. A finished "passed" clears the bit. |
-| 7 | failed since clear | At least one "failed" since the memory was cleared |
+| Fact | Meaning |
+|---|---|
+| Fault level | How bad the fault is now, in a few stages |
+| Debouncing active | Samples are being counted, there is no new verdict yet. |
+| Tested | There was a verdict in this cycle. |
+| Last verdict failed | The result of the last finished debouncing |
+| Passed since clear | At least one "passed" since the memory was cleared |
+| Failed since clear | At least one "failed" since the memory was cleared |
 
-Some more facts per check are in separate bit fields, one bit per check. Examples are "has a memory entry"
-and "failed in this driving cycle".
+These facts are stored together. So one comparison shows whether another report has changed the state in the
+meantime. A few more facts per check are kept apart from the state. Examples are "has a memory entry" and
+"failed in this driving cycle".
 
 ##### Two levels, two questions
 
-A report carries two numbers from 0 to 15:
+A report carries two levels. This note gives both in percent:
 
-- The **fault level** says how bad the fault is now. 8 or more counts as a fault. The four stages in the
-  state byte are the upper two bits of this number, so 15 becomes stage 3.
-- The **debounce level** says how far the debouncing has come. 15 is a finished "failed", 0 is a finished
+- The **fault level** says how bad the fault is now. 0 % is no fault and 100 % is the full fault. From a
+  fixed level on, a report counts as a bad sample.
+- The **debounce level** says how far the debouncing has come. 100 % is a finished "failed", 0 % is a finished
   "passed", and all values between are "not decided yet".
 
-A yes-or-no monitor uses only the ends of the fault level: 0 or 15. A monitor with a graded result can
-report 8 for "half failed". Some functions can then continue with a restriction (note 05).
+A yes-or-no monitor uses only the ends of the fault level: 0 % or 100 %. A monitor with a graded result can
+also report "half failed". Some functions can then continue with a restriction (note 05).
 
 ##### One report, step by step
 
@@ -94,7 +94,7 @@ permissions follow a moment later, so they are derived a second time in the back
 
 ##### Start of a new cycle
 
-The state bytes survive the power-off in the environment RAM (note 01). At the start, only the bit *tested*
+The states survive the power-off in the environment RAM (note 01). At the start, only the fact *tested*
 is cleared for every check. The last verdict stays. So a pump that was broken yesterday counts as broken in
 the first millisecond of today, and nobody has to wait for the first new sample. For single checks, an
 option also clears the old verdict at the start.
@@ -104,25 +104,25 @@ start, while the *test failed* bit can be stored.
 
 #### 3. Worked Example
 
-`PumpPress_High` is invented, like all its values. It uses only the fault levels 0 and 15. Its state byte
-starts at `28` hex: tested (8) and passed since clear (20 hex).
+`PumpPress_High` is invented, like all its values. It uses only the fault levels 0 % and 100 %. It was tested
+in this cycle and has only passed since the last clear.
 
-| Event | Fault level | Last verdict failed | Active | State byte |
+| Event | Fault level | Debouncing active | Last verdict failed | Failed since clear |
 |---|---|---|---|---|
-| Before the fault | 0 | 0 | 0 | `28` |
-| First bad sample, 0 ms | 3 | 0 | 1 | `6F` |
-| Verdict "failed", 50 ms | 3 | 1 | 0 | `FB` |
-| First good sample, 1,000 ms | 0 | 1 | 1 | `FC` |
-| Verdict "passed", 1,040 ms | 0 | 0 | 0 | `A8` |
+| Before the fault | 0 % | no | no | no |
+| First bad sample, 0 ms | 100 % | **yes** | no | no |
+| Verdict "failed", 100 ms | 100 % | no | **yes** | **yes** |
+| First good sample, 1,000 ms | 0 % | **yes** | yes | yes |
+| Verdict "passed", 1,080 ms | 0 % | no | no | yes |
 
-Check the second row: 3 (level) + 4 (active) + 8 (tested) + 20 hex (passed since clear) + 40 hex (full
-level seen) = `6F` hex. The first bad sample already sets the bit *full level seen*. The bit *last verdict
-failed* waits for the debouncing.
+Compare the columns. The fault level follows each sample at once. The last verdict waits for the
+debouncing, so the two disagree in the second and in the fourth row. In both rows the fact *debouncing
+active* explains the difference.
 
-In the last row the byte is not `28` again. Bit 7 stays set, because the check has failed since the last
-clear. Only a clear request removes it.
+Now compare the first and the last row. They are not the same: *failed since clear* stays, because the check
+has failed since the last clear. Only a clear request removes it.
 
-All four changes happen in the monitor's own call, so in our example in the 10 ms task of the monitor.
+All four changes happen in the monitor's own call, so in our example in the 20 ms task of the monitor.
 
 #### 4. Elsewhere
 

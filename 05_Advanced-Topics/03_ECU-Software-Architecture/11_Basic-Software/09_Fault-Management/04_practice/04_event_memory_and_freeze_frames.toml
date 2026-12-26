@@ -36,7 +36,7 @@ id = "ecu-bsw-fault-management-q-0024"
 status = "draft"
 part = 3
 type = "written"
-prompt = "Why is the entry of the example still pending at 1,040 ms, although the check has passed?"
+prompt = "Why is the entry of the example still pending at 1,080 ms, although the check has passed?"
 model_answer = "A passed verdict sets only the order passed. Healing is counted when a driving cycle is closed, and only for a clean cycle. The current cycle had a failure, so it is not clean."
 rubric = ["Passed does not change the entry to healed at once", "Healing is counted per driving cycle", "A cycle with a failure is not clean"]
 

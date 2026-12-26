@@ -1,15 +1,15 @@
 note = "ecu-bsw-fault-management-n-07-autosar-adapter-for-dem-and-fim"
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0042"
+id = "ecu-bsw-fault-management-q-0082"
 status = "draft"
 part = 3
 type = "numeric"
-prompt = "An event id has debounce method 2 in its high 4 bits and check number 600. What is the id as a decimal number?"
-answer = 8792
-answer_unit = "id"
+prompt = "Event, up/down: limit to defect 7, ratio 3. The check has passed before, and its module sends only pre-failed reports. After how many reports is the verdict failed?"
+answer = 7
+answer_unit = "reports"
 abs_tolerance = 0
-explanation = "2 × 4,096 + 600 = 8,192 + 600 = 8,792."
+explanation = "The count must reach 7 × 3 = 21, and each report adds 3. 21 / 3 = 7. A report failed would give the verdict at once."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0073"
@@ -62,4 +62,4 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "How many native checks does one AUTOSAR event create?"
-back = "One. The generated event id contains the number of this check and its debounce method."
+back = "One. The generated event id tells the adapter the number of this check and its debounce method."

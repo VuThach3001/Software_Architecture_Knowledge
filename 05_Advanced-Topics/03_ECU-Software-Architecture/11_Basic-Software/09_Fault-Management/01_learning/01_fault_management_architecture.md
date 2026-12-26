@@ -135,19 +135,19 @@ late because they are calculated from all the others.
 
 The notes 02 to 05 follow one fault check through this chain. The check is **invented**, and so are all its
 values. It is called `PumpPress_High` and reports that a pump pressure is too high. We assume that its
-monitor runs every 10 ms. The other periods are those of the training project. The first bad sample comes at 0 ms.
+monitor runs every 20 ms. The other periods are those of the training project. The first bad sample comes at 0 ms.
 
 | Time | Step | Where | Note |
 |---|---|---|---|
-| 0 ms | First bad sample, debouncing starts | task of the monitor | 03 |
-| 50 ms | Verdict "failed", order in the memory | task of the monitor | 02, 03 |
-| 50 ms | Two more functions lose their permission | task of the monitor | 05 |
-| by 70 ms | Freeze frame of the failure captured | freeze-frame process | 04 |
-| by 250 ms | Entry becomes *pending* | order process | 04 |
-| 1,040 ms | Verdict "passed", permissions return | task of the monitor | 03, 05 |
+| 0 ms | First bad sample, debouncing starts, a first function stops | task of the monitor | 03, 05 |
+| 100 ms | Verdict "failed", order in the memory | task of the monitor | 02, 03 |
+| 100 ms | Two more functions lose their permission | task of the monitor | 05 |
+| by 120 ms | Freeze frame of the failure captured | freeze-frame process | 04 |
+| by 300 ms | Entry becomes *pending* | order process | 04 |
+| 1,080 ms | Verdict "passed", permissions return, except after a trip limit | task of the monitor | 03, 05 |
 
 The two upper limits assume that the tasks run on time and that not many faults appear together. The entry
-stays in the memory after 1,040 ms. It needs several driving cycles to disappear (note 04).
+stays in the memory after 1,080 ms. It needs several driving cycles to disappear (note 04).
 
 #### 4. Elsewhere
 

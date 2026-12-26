@@ -61,7 +61,7 @@ The native methods come from three yes-or-no choices.
 |---|---|---|
 | What is counted | time | events, so the number of samples |
 | What a contrary sample does | *in a row*: the count starts again | *up/down*: the count goes back a little |
-| Size of the counter | large, 32 bits | small, 16 bits |
+| Size of the counter | large | small |
 
 The three choices give 2 × 2 × 2 = 8 methods. Which one fits depends on the monitor:
 
@@ -76,19 +76,21 @@ The generated configuration sorts the numbers of the fault checks by method. So 
 method. Some checks have no native debouncing: they use the AUTOSAR methods, or the monitor delivers a finished
 verdict.
 
-A table with nine function pointers selects the method: eight for the methods and one for "no debouncing".
-The index is stored together with the check number, so the choice costs one table access.
+A table of function pointers selects the method. It has one more entry for "no debouncing". The adapter and the
+report function get the method together with the check number, so the choice costs one table access.
 
 ##### One word per check
 
-The large counter is one 32-bit word: three flags and 29 bits for the count. The small counter has the same
-three flags and 13 bits. The flags are "last verdict failed", "tested" and "first test running".
+Each check with a native debounce method has one word for its debouncing. It holds the count and a few flags, for
+example "last verdict failed". The project chooses between a large and a small word:
 
 | | Large | Small |
 |---|---|---|
-| Memory per check | 4 bytes | 2 bytes |
+| Memory per check | more | less |
+| Range of the count | wide | narrow |
 | Resolution of time | fine | coarse |
-| All count bits at 1 | "not counting" | "not counting" |
+
+The small word saves memory. It fits checks with short limits that need no fine resolution of time.
 
 Flags and count are in one word, so one comparison is enough to see whether another report came in between
 (note 02).
@@ -116,10 +118,10 @@ the check count as tested. A check that starts with the verdict "failed" uses it
 
 ##### Progress as one number
 
-The debounce level from 0 to 15 (note 02) is calculated from the count.
+The debounce level from 0 % to 100 % (note 02) is calculated from the count.
 
-- On the way to "failed": count × 15 / limit, rounded down.
-- On the way to "passed": 15 − count × 15 / limit.
+- On the way to "failed": count × 100 / limit, rounded down.
+- On the way to "passed": 100 − count × 100 / limit.
 
 Other parts use this number without knowing the method. The event memory compares it with a calibrated limit
 to reserve a place early (note 04).
@@ -135,34 +137,34 @@ counter over several cycles, for monitors that run only once per drive.
 
 #### 3. Worked Example
 
-The invented check `PumpPress_High` uses *event, up/down*. The invented parameters are: limit to defect 4,
+The invented check `PumpPress_High` uses *event, up/down*. Its monitor runs every 20 ms. The invented parameters are: limit to defect 4,
 limit to OK 5, ratio 2. So "failed" needs a count of 4 × 2 = 8.
 
 **From passed to failed.** One good sample disturbs the series.
 
-| Time | Sample | Count | Level = count × 15 / 8 | Verdict |
+| Time | Sample | Count | Level = count × 100 / 8 | Verdict |
 |---|---|---|---|---|
-| 0 ms | bad | 2 | 3 | open |
-| 10 ms | bad | 4 | 7 | open |
-| 20 ms | good | 3 | 5 | open |
-| 30 ms | bad | 5 | 9 | open |
-| 40 ms | bad | 7 | 13 | open |
-| 50 ms | bad | 9 ≥ 8 | 15 | **failed** |
+| 0 ms | bad | 2 | 25 % | open |
+| 20 ms | bad | 4 | 50 % | open |
+| 40 ms | good | 3 | 37 % | open |
+| 60 ms | bad | 5 | 62 % | open |
+| 80 ms | bad | 7 | 87 % | open |
+| 100 ms | bad | 9 ≥ 8 | 100 % | **failed** |
 
-Without the good sample at 20 ms, the fourth bad sample at 30 ms would have reached 8. One good sample cost
-two periods, so 20 ms.
+Without the good sample at 40 ms, the fourth bad sample at 60 ms would have reached 8. One good sample cost
+two periods, so 40 ms.
 
 **From failed to passed.** The pressure is normal again from 1,000 ms.
 
-| Time | Sample | Count | Level = 15 − count × 15 / 5 | Verdict |
+| Time | Sample | Count | Level = 100 − count × 100 / 5 | Verdict |
 |---|---|---|---|---|
-| 1,000 ms | good | 1 | 12 | still failed |
-| 1,010 ms | good | 2 | 9 | still failed |
-| 1,020 ms | good | 3 | 6 | still failed |
-| 1,030 ms | good | 4 | 3 | still failed |
-| 1,040 ms | good | 5 ≥ 5 | 0 | **passed** |
+| 1,000 ms | good | 1 | 80 % | still failed |
+| 1,020 ms | good | 2 | 60 % | still failed |
+| 1,040 ms | good | 3 | 40 % | still failed |
+| 1,060 ms | good | 4 | 20 % | still failed |
+| 1,080 ms | good | 5 ≥ 5 | 0 % | **passed** |
 
-A bad sample at 1,020 ms would subtract 2. The count would be 0, and the healing would start from the
+A bad sample at 1,040 ms would subtract 2. The count would be 0, and the healing would start from the
 beginning. Everything here happens in the task of the monitor.
 
 #### 4. Elsewhere

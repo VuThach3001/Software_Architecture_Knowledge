@@ -51,12 +51,12 @@ prompt = "What does a contrary sample do in the in-a-row methods?"
 back = "The count starts again from the beginning."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0019"
+id = "ecu-bsw-fault-management-q-0080"
 status = "draft"
 part = 2
 type = "card"
-prompt = "How large are the two kinds of debounce counters?"
-back = "Large: a 32-bit word with 29 bits for the count. Small: a 16-bit word with 13 bits. Both have three flags."
+prompt = "When do you choose the small debounce word, and what does it cost?"
+back = "For checks with short limits, to save memory per check. The cost is a narrower range and a coarser resolution of time."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0020"
@@ -64,4 +64,4 @@ status = "draft"
 part = 2
 type = "card"
 prompt = "How is the debounce level calculated on the way to the verdict failed?"
-back = "Count × 15 / limit, rounded down. So 15 means that the verdict is reached."
+back = "Count × 100 / limit, rounded down. So 100 % means that the verdict is reached."

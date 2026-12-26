@@ -145,22 +145,23 @@ A driving cycle ends in two steps:
 
 #### 3. Worked Example
 
-`PumpPress_High` and all values here are invented. The periods are those of the training project in
-[note 01](01_fault_management_architecture.md). Its class needs 2 failed cycles to confirm, 3 clean cycles
-to switch the lamp off and 40 warm-up cycles to delete. The shadow limit is level 8.
+`PumpPress_High` is invented. The periods are those of the training project in
+[note 01](01_fault_management_architecture.md). For its class we take the usual numbers of the public
+OBD rules: 2 failed cycles to confirm, 3 clean cycles to switch the lamp off and 40 warm-up cycles to delete.
+The shadow limit is an invented debounce level of 60 %.
 
 **Within the first cycle** (sample times from note 03):
 
 | Time | What happens | Where |
 |---|---|---|
-| 30 ms | Level 9 ≥ 8: the reporter creates a shadow entry | task of the monitor |
-| by 50 ms | First freeze frame | data process, every 20 ms |
-| 50 ms | Verdict "failed": the reporter sets the order | task of the monitor |
-| by 70 ms | Freeze frame is captured again | data process |
-| by 250 ms | Entry becomes *pending* | order process, 2 calls of 100 ms |
-| 1,040 ms | Verdict "passed": order "passed" | task of the monitor |
+| 60 ms | Level 62 % ≥ 60 %: the reporter creates a shadow entry | task of the monitor |
+| by 80 ms | First freeze frame | data process, every 20 ms |
+| 100 ms | Verdict "failed": the reporter sets the order | task of the monitor |
+| by 120 ms | Freeze frame is captured again | data process |
+| by 300 ms | Entry becomes *pending* | order process, 2 calls of 100 ms |
+| 1,080 ms | Verdict "passed": order "passed" | task of the monitor |
 
-The entry stays *pending* after 1,040 ms. The cycle had a failure, so it is not clean.
+The entry stays *pending* after 1,080 ms. The cycle had a failure, so it is not clean.
 
 **Over the driving cycles.** Each row shows the entry after its cycle was closed:
 

@@ -39,18 +39,19 @@ flowchart LR
   B["Signal quality changed"] --> U
   C["Lamp state changed"] --> U
   U --> L["Links of this source only"]
-  L --> W["Status word of each function"]
-  W --> P{"Bits 12 and 13 set?"}
+  L --> W["Status of each function"]
+  W --> P{"No reason active and trip permission there?"}
   P -- yes --> R["Function may run"]
   P -- no --> N["Function uses its fallback"]
 ```
-*A change walks from the source to the functions. A function only reads its own status word.*
+*A change walks from the source to the functions. A function only reads its own status.*
 
 **Inhibition** stops a function when its inputs or actuators have a fault. Each function has a number, the
 function identifier (FID). A **link** connects a source with a FID and has a condition. The topic
-[Diagnostic Stack](../../../../../02_Software/19_AUTOSAR/10_Diagnostic-Stack/README.md) explains the status word
-with its counter. Short reminder: the counter in bits 0 to 12 starts at `1000` hex and goes down by 1 for each
-active reason. Bit 13 is the permission for the current **trip**, which is roughly one driving cycle.
+[Diagnostic Stack](../../../../../02_Software/19_AUTOSAR/10_Diagnostic-Stack/README.md) explains the status
+of a function. Short reminder: it holds a count of the active reasons and a permission for the current **trip**,
+which is roughly one driving cycle. The function needs a count of 0 and the trip permission. A
+monitor under the scheduler also needs its release (see below).
 
 #### 2. In the Reference Package
 
@@ -76,14 +77,14 @@ A link of a fault check has a limit. The limits combine a few simple ideas:
 
 | Idea | Choices |
 |---|---|
-| Fault level (note 02) | 100 %, at least 50 %, at least 25 %, or always |
+| Fault level (note 02) | only the full fault, or already a partial one |
 | Debouncing | wait for the verdict, or act on the first bad sample |
 | Test state | also stop while not tested, only when tested, or ignore |
 | Duration | until healed, or until the next trip |
 | Lamp | only while the warning lamp is requested by this fault |
 
-Not every combination exists. The update function translates the old and the new check state into two bit
-patterns, one bit per limit. The difference of both patterns shows which limits have changed. If nothing has
+Not every combination exists. The update function translates the old and the new check state into two sets
+of active limits. The difference of both sets shows which limits have changed. If nothing has
 changed, it does not touch any link.
 
 Two results are easy to miss:
@@ -94,15 +95,15 @@ Two results are easy to miss:
 
 ##### Reversible and trip limits
 
-A normal limit lowers the counter, and healing raises it again. A **trip limit** also clears bit 13. Healing
-raises the counter, but bit 13 stays 0 until the next trip. At the change of the trip, a separate bit 14 is
-prepared first and then copied to bit 13. If the fault is still there at this moment, bit 14 is cleared and
-the next trip starts without permission.
+A normal limit adds a reason, and healing removes it again. A **trip limit** also takes away the permission for
+the trip. Healing removes the reason, but the trip permission comes back only with the next trip. At the change
+of the trip, the new permission is prepared first and then taken over. If the fault is still there at this
+moment, the next trip starts without permission.
 
 ##### Signal quality as a source
 
-A **signal quality** is a value from 0 to 15 for one signal. Higher means worse. A link becomes active when the
-quality reaches its limit. At the start every quality is 15, the worst value. A function that depends on a
+A **signal quality** is a grade for one signal. A higher grade means worse. A link becomes active when the
+quality reaches its limit. At the start every quality has the worst grade. A function that depends on a
 signal therefore waits until its producer has reported for the first time.
 
 This separates two questions. A fault check says "something is broken". A quality says "this value is a
@@ -136,20 +137,20 @@ The invented check `PumpPress_High` has three links in this example. The functio
 | B · leak test | 100 %, debounced |
 | C · learning of pump values | 100 %, debounced, trip limit |
 
-No other source is active. Every status word starts with counter `1000` and trip bit 1. The times come from
-note 03.
+No other source is active. Every function starts with 0 reasons and with the trip permission. The times come
+from note 03. The number in the table is the count of active reasons.
 
 | Time | Event | A | B | C |
 |---|---|---|---|---|
-| 0 ms | first bad sample | **stopped** `0FFF` | runs `1000` | runs `1000` |
-| 20 ms | one good sample, count still above 0 | stopped `0FFF` | runs `1000` | runs `1000` |
-| 50 ms | verdict "failed" | stopped `0FFF` | **stopped** `0FFF` | **stopped** `0FFF`, trip bit 0 |
-| 1,000 ms | first good sample | stopped `0FFF` | stopped `0FFF` | stopped `0FFF` |
-| 1,040 ms | verdict "passed" | **runs** `1000` | **runs** `1000` | stopped: `1000`, trip bit 0 |
-| next trip | trip bits renewed | runs | runs | **runs** |
+| 0 ms | first bad sample | **stopped**, 1 | runs, 0 | runs, 0 |
+| 40 ms | one good sample, debounce count still above 0 | stopped, 1 | runs, 0 | runs, 0 |
+| 100 ms | verdict "failed" | stopped, 1 | **stopped**, 1 | **stopped**, 1, no trip permission |
+| 1,000 ms | first good sample | stopped, 1 | stopped, 1 | stopped, 1, no trip permission |
+| 1,080 ms | verdict "passed" | **runs**, 0 | **runs**, 0 | stopped, 0, no trip permission |
+| next trip | trip permission renewed | runs, 0 | runs, 0 | **runs**, 0 |
 
-All changes up to 1,040 ms happen in the report call of the monitor, so in its 10 ms task. The
-functions see the change at their next query, on any core. A was stopped for 1,040 ms and B for 990 ms.
+All changes up to 1,080 ms happen in the report call of the monitor, so in its 20 ms task. The
+functions see the change at their next query, on any core. A was stopped for 1,080 ms and B for 980 ms.
 
 Compare this with the event memory: in the training project the entry follows up to 200 ms later (note 04). The permission does not
 wait for it.

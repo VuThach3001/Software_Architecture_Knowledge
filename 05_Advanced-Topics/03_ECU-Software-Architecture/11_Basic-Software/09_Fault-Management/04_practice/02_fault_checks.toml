@@ -1,25 +1,24 @@
 note = "ecu-bsw-fault-management-n-02-fault-checks"
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0007"
+id = "ecu-bsw-fault-management-q-0078"
 status = "draft"
 part = 3
-type = "numeric"
-prompt = "A state byte is 6F hex. What is the fault level in bits 0 and 1, as a number from 0 to 3?"
-answer = 3
-answer_unit = "level"
-abs_tolerance = 0
-explanation = "6F hex ends with the bits 1111. Bits 0 and 1 are both 1, so the level is 3, which means 100 %."
+type = "mcq"
+prompt = "The fault level of a check is 100 %, debouncing is active, and the last verdict is not failed. What has happened?"
+options = ["The verdict failed has just been reached", "Bad samples have started, the verdict is still open", "The fault has healed and waits for a clear", "The check has just passed for the first time"]
+answer = 1
+explanation = "The level follows the bad sample at once. The verdict changes only when the debouncing is finished."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0008"
 status = "draft"
 part = 2
 type = "mcq"
-prompt = "What happens to the state byte of a normal check at the next start?"
-options = ["The whole byte is cleared to 0", "The last verdict is cleared", "Only the bit tested is cleared", "Nothing in the byte changes"]
+prompt = "What happens to the state of a normal check at the next start?"
+options = ["The whole state is cleared", "The last verdict is cleared", "Only the fact tested is cleared", "Nothing in the state changes"]
 answer = 2
-explanation = "The last verdict stays, so a fault of yesterday still counts. Only for single checks does an option also clear the verdict. The full-level bit can be tidied up after a passed check."
+explanation = "The last verdict stays, so a fault of yesterday still counts. Only for single checks does an option also clear the verdict."
 
 [[item]]
 id = "ecu-bsw-fault-management-q-0009"
@@ -44,7 +43,7 @@ id = "ecu-bsw-fault-management-q-0011"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What does the bit debouncing active say in the state byte?"
+prompt = "What does the fact 'debouncing active' say about a check?"
 back = "Samples are being counted, but there is no new verdict yet. The last verdict stays valid."
 
 [[item]]
@@ -52,14 +51,14 @@ id = "ecu-bsw-fault-management-q-0012"
 status = "draft"
 part = 3
 type = "card"
-prompt = "Why is bit 7 still set after a check has passed again?"
-back = "It means failed since the last clear. Only a clear request removes it."
+prompt = "Why does 'failed since clear' stay after a check has passed again?"
+back = "It speaks about the whole time since the last clear, not about now. Only a clear request removes it."
 
 [[item]]
-id = "ecu-bsw-fault-management-q-0013"
+id = "ecu-bsw-fault-management-q-0079"
 status = "draft"
 part = 3
 type = "written"
-prompt = "A state byte is FB hex. What does it tell you about the check?"
-model_answer = "FB hex is 1111 1011. Bits 0 and 1 give level 3, so the fault level is 100 %. Bit 2 is 0, so no debouncing is running. The check was tested in this cycle and the last verdict is failed. Since the last clear it has passed at least once and failed at least once."
-rubric = ["Fault level 3, which means 100 %", "Debouncing is not active", "Tested, and the last verdict is failed", "Both passed and failed since the last clear"]
+prompt = "A check has fault level 0 %, debouncing is active, and the last verdict is failed. Explain the situation and what can happen next."
+model_answer = "The monitor sees no fault now, so the level is 0 %. The last verdict was failed, and good samples are being counted. If enough good samples follow, the verdict becomes passed. If the fault comes back first, the count goes back and the verdict stays failed. In both cases 'failed since clear' stays until a clear request."
+rubric = ["The current sample is good", "The check is healing, the last verdict still counts", "Enough good samples give passed", "Bad samples stop the healing and the verdict stays failed"]

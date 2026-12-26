@@ -124,7 +124,7 @@ A developer reads the journal in the debugger. All values are invented. The size
 
 The records from new to old are at the places 2, 1, 0, 7, 6, 5, 4, 3.
 
-The newest record says: kind "check state and entry disagree", object = check 700, parameter = entry 4. The
+The newest record says: kind "check state and entry disagree", object = check 70, parameter = entry 4. The
 fault manager has already repaired the data. The question for the developer is what could have changed them:
 
 - Was the software stopped in the debugger between two steps of an update?
@@ -135,7 +135,7 @@ Then look at the Det buffer. If it is empty, no module built with checks has rep
 last start. Both recorders together give more than each one alone.
 
 > [!NOTE]
-> The pointer has 8 bits. After 255 it starts again at 0. If its value is below the size, you cannot tell from
+> The pointer has a limited range. After its largest value it starts again at 0. If its value is below the size, you cannot tell from
 > the pointer alone if the ring was already full. Look for empty records.
 
 #### 4. Elsewhere

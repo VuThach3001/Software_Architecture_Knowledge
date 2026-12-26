@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">One fault report and its consequences</title>
-  <desc id="description">An invented fault check with a 10 millisecond monitor. Step 1: a bad sample at 0 milliseconds starts the debouncing with a count of 2 of 8. Step 2: at 50 milliseconds the count passes 8, the verdict is failed and an order is placed in the event memory. Step 3: in the same call the permission counter of a function goes from 1000 to 0FFF hex. Step 4: other tasks follow. One process captures the freeze frame by 70 milliseconds, another one moves the entry to pending by 250 milliseconds. The four highlights repeat in order.</desc>
+  <desc id="description">An invented fault check with a 20 millisecond monitor. Step 1: a bad sample at 0 milliseconds starts the debouncing with a count of 2 of 8. Step 2: at 100 milliseconds the count passes 8, the verdict is failed and an order is placed in the event memory. Step 3: in the same call the count of active reasons of a function goes from 0 to 1, so it stops. Step 4: other tasks follow. One process captures the freeze frame by 120 milliseconds, another one moves the entry to pending by 300 milliseconds. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
@@ -61,7 +61,7 @@
       <path d="M166 89H128 M137 81L128 89L137 97"/>
     </g>
     <text class="key" x="17" y="177">Failed: 9 ≥ 8</text>
-    <text class="body" x="17" y="210">50 ms. State and</text>
+    <text class="body" x="17" y="210">100 ms. State and</text>
     <text class="body" x="17" y="233">order in one lock.</text>
   </g>
 
@@ -74,7 +74,7 @@
       <circle cx="103" cy="96" r="30" fill="#fff"/>
       <path d="M82 117L124 75" stroke="#b03a3a" stroke-width="6"/>
     </g>
-    <text class="key" x="17" y="177">1000 → 0FFF</text>
+    <text class="key" x="17" y="177">Reasons 0 → 1</text>
     <text class="body" x="17" y="210">Same call, just after</text>
     <text class="body" x="17" y="233">the lock is released.</text>
   </g>
@@ -92,8 +92,8 @@
       <path d="M146 83V96L156 102"/>
     </g>
     <text class="key" x="17" y="177">Frame, entry</text>
-    <text class="body" x="17" y="210">Frame: by 70 ms</text>
-    <text class="body" x="17" y="233">Entry: by 250 ms</text>
+    <text class="body" x="17" y="210">Frame: by 120 ms</text>
+    <text class="body" x="17" y="233">Entry: by 300 ms</text>
   </g>
 
   <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
