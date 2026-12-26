@@ -11,7 +11,7 @@ sources:
     - { package: NeoE2EServices, path: "NeoE2EServices/E2E" }
     - { package: configuration_output, path: "_neoout/E2E.h" }
     - { package: configuration_output, path: "_neoout/E2E_SM.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

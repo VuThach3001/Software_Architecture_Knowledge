@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Crc.h" }
     - { package: configuration_output, path: "_neoout/Crc_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Crc_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

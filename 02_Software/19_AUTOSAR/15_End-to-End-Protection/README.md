@@ -48,9 +48,9 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [CRC library](01_learning/01_crc_library.md) · [practice](04_practice/01_crc_library.toml) | `01_learning/01_crc_library.md` | draft |
-| 02 | [E2E profiles and state machine](01_learning/02_e2e_profiles_and_state_machine.md) · [practice](04_practice/02_e2e_profiles_and_state_machine.toml) | `01_learning/02_e2e_profiles_and_state_machine.md` | draft |
-| 03 | [E2E transformer](01_learning/03_e2e_transformer.md) · [practice](04_practice/03_e2e_transformer.toml) | `01_learning/03_e2e_transformer.md` | draft |
+| 01 | [CRC library](01_learning/01_crc_library.md) · [practice](04_practice/01_crc_library.toml) | `01_learning/01_crc_library.md` | reviewed |
+| 02 | [E2E profiles and state machine](01_learning/02_e2e_profiles_and_state_machine.md) · [practice](04_practice/02_e2e_profiles_and_state_machine.toml) | `01_learning/02_e2e_profiles_and_state_machine.md` | reviewed |
+| 03 | [E2E transformer](01_learning/03_e2e_transformer.md) · [practice](04_practice/03_e2e_transformer.toml) | `01_learning/03_e2e_transformer.md` | reviewed |
 
 ## In the Reference Package
 - `NeoE2EServices` (Crc, E2E, E2EXf, wrapper).

@@ -2,7 +2,7 @@ note = "ar-end-to-end-protection-n-03-e2e-transformer"
 
 [[item]]
 id = "ar-end-to-end-protection-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Rte_Read reports the E2E transformer code 0x43. What did the RTE do with the received bytes?"
@@ -12,7 +12,7 @@ explanation = "0x43 is a soft error (0x01 to 0x7F), so the chain continues. The 
 
 [[item]]
 id = "ar-end-to-end-protection-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A serializer output of 30 bytes is protected with profile 4 (12-byte header). How many bytes does COM get?"
@@ -23,7 +23,7 @@ explanation = "The transformer adds the header length to the input length: 30 + 
 
 [[item]]
 id = "ar-end-to-end-protection-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "An E2E transformer module is part of a project. Describe how you find out whether the project really protects its data with it."
@@ -32,7 +32,7 @@ rubric = ["Looks for functions per data element", "Uses the report or configurat
 
 [[item]]
 id = "ar-end-to-end-protection-q-0018"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What do the high and the low hexadecimal digit of an E2E transformer return code tell you?"
@@ -40,7 +40,7 @@ back = "High digit: state of the state machine. Low digit: result of the current
 
 [[item]]
 id = "ar-end-to-end-protection-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why must the first transformer on the sender side work out of place?"
@@ -48,7 +48,7 @@ back = "It must not change the component's own data, so it writes its output to 
 
 [[item]]
 id = "ar-end-to-end-protection-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the protection wrapper of the reference package differ from the standard wrapper?"
@@ -56,7 +56,7 @@ back = "The standard wrapper calls the E2E library and the RTE. The wrapper of t
 
 [[item]]
 id = "ar-end-to-end-protection-q-0021"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Name one advantage and one condition of the transformer route compared with a protection wrapper."

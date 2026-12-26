@@ -2,7 +2,7 @@ note = "ar-end-to-end-protection-n-01-crc-library"
 
 [[item]]
 id = "ar-end-to-end-protection-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A second ECU computes CRC-8 with polynomial 0x1D over the same bytes, but its results never match yours. What is the best first test?"
@@ -12,7 +12,7 @@ explanation = "The check value over 123456789 shows whether the start value, ref
 
 [[item]]
 id = "ar-end-to-end-protection-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Crc_CalculateCRC8 (XOR value 0xFF) returned 0xD9 for the first part of the data. You pass 0xD9 with Crc_IsFirstCall = FALSE. Which register value does the routine continue with? Answer in decimal."
@@ -23,7 +23,7 @@ explanation = "0xD9 XOR 0xFF = 0x26 = 38. The routine first undoes the final XOR
 
 [[item]]
 id = "ar-end-to-end-protection-q-0003"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented project keeps only the CRC-8, CRC-16 and CRC-64 table routines with 256 entries each. How many bytes do the three tables take?"
@@ -34,7 +34,7 @@ explanation = "256 × 1 + 256 × 2 + 256 × 8 = 256 + 512 + 2,048 = 2,816 bytes.
 
 [[item]]
 id = "ar-end-to-end-protection-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "The data to protect lies in two separate buffers. Explain how to get one CRC over both with the AUTOSAR routine, and why the caller may pass the intermediate result unchanged."
@@ -43,7 +43,7 @@ rubric = ["First call with TRUE", "Second call with the earlier result and FALSE
 
 [[item]]
 id = "ar-end-to-end-protection-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which five parameters must match before two CRC routines give the same result?"
@@ -51,7 +51,7 @@ back = "Polynomial, start value, input reflection, result reflection and XOR val
 
 [[item]]
 id = "ar-end-to-end-protection-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Who reports damaged data when a CRC does not match?"
@@ -59,7 +59,7 @@ back = "The caller. The CRC library only returns a number and has no error repor
 
 [[item]]
 id = "ar-end-to-end-protection-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A CRC routine is in the linked image of a project. Does that prove that something uses it?"
