@@ -3,7 +3,7 @@ note = "ecu-compiler-and-linker-n-07-linker-file-anatomy"
 [[item]]
 id = "ecu-compiler-and-linker-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are the load images (initial values) of all initialised RAM sections placed in the reference package?"
 options = ["In a program flash block, as `ROM(...)` twins of the RAM sections", "In the data-set flash, next to the calibration data", "In `RAM_ALL_TCMB`, copied there by the boot stage", "Nowhere: initialised data is set by generated init code"]
@@ -33,7 +33,7 @@ explanation = "Memory protection describes a region by a start and an end addres
 [[item]]
 id = "ecu-compiler-and-linker-q-0084"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: a region has 40 KiB (40,960 bytes). Shared data need 8,000 bytes and the blocks of two OS-Applications 12,000 and 16,000 bytes. How many bytes does the `_free` section get, without alignment gaps?"
 answer = 4960
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-compiler-and-linker-q-0053"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe the layout of one RAM region in the absolute linker file, from its start marker to its end, and say what each part is for."
 model_answer = """
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-compiler-and-linker-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Kinds of memory regions in `prj_linker_cmd.lcf`"
 back = "Reset vector; program flash ASW0–5; data-set flash DS0–5; overlay RAM; shared RAM; TCM-A and TCM-C per core; shared TCM-B; system RAM ×2; small flash and RAM regions with a fixed purpose; `must_be_empty`."

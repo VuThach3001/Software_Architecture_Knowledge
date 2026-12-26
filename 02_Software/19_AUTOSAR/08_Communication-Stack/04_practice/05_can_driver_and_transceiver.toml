@@ -48,7 +48,7 @@ back = "Request and establish STANDBY first, then request SLEEP on hardware that
 
 [[item]]
 id = "ar-communication-stack-q-0067"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "An invented bus has five transmit handles but only one transceiver. Why is that no contradiction?"

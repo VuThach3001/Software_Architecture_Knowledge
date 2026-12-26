@@ -48,7 +48,7 @@ back = "A frame confirmation concerns one CAN transfer. The transport confirmati
 
 [[item]]
 id = "ar-communication-stack-q-0068"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two generated settings tell you the frame capacity that CanTp can use?"

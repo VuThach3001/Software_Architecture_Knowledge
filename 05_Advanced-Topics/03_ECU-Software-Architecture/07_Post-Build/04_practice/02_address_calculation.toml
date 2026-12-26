@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0108"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: the ELF gives 1,000 ADX elements. The merge drops 10 that are not unique, the mapping files add 40 and the extra ADX files 50. How many elements does the final ADX have?"
 answer = 1080
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0013"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe how the final ADX of the reference package is built and name the later steps that read it."
 model_answer = """

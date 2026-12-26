@@ -33,7 +33,7 @@ explanation = "An action that creates data must run before an action that reads 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0063"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented demo build phase 1 runs from 9:25 to 9:55 and phase 2 from 10:00 to 10:40. What percentage of the end-to-end time (9:25 to 10:40) is phase 1?"
 answer = 40

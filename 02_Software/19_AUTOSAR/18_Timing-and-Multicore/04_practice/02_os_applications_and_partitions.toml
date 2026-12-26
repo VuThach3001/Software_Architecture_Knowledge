@@ -68,7 +68,7 @@ back = "Sender-receiver only; 1:1, N:1 and unqueued N:M. Queued (IocSend/IocRece
 [[item]]
 id = "ar-timing-and-multicore-q-0028"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented ECU has four cores with three OS-Applications each. Every OS-Application implements its own partition. How many `EcucPartition` containers do the `OsAppEcucPartitionRef` references point to?"
 answer = 12
@@ -78,7 +78,7 @@ abs_tolerance = 0
 [[item]]
 id = "ar-timing-and-multicore-q-0018"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A schedule table on core 2 activates tasks on three cores. List the OS rules that make this legal and the one rule that limits where the table may live."
 model_answer = """

@@ -13,7 +13,7 @@ explanation = "A `SwSystemconst` is an operand of variant conditions (GST 7.6.7)
 [[item]]
 id = "ecu-description-formats-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which binding time do almost all `SW-SYSCOND` conditions in the package's ARXML use?"
 options = ["Code-generation time", "Pre-compile time", "Link time", "Post-build"]
@@ -33,7 +33,7 @@ explanation = "Each `_dat.h` defines the constant only if it is undefined and ra
 [[item]]
 id = "ecu-description-formats-q-0069"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented project has 30 guarded system-constant definitions of 12 distinct names in its data headers. On average, how many headers define each name?"
 answer = 2.5
@@ -59,7 +59,7 @@ rubric = ["System constant = operand / selector", "Variation point with formula 
 [[item]]
 id = "ecu-description-formats-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "System constants: AUTOSAR side vs MSR side in the package"
 back = "ARXML: declarations (`SW-SYSTEMCONST`), value sets, predefined variants and variation points, in separate files per package. MSR: declarations with their values in the neoparvar files, and `SW-SYSCOND` conditions."
@@ -67,7 +67,7 @@ back = "ARXML: declarations (`SW-SYSTEMCONST`), value sets, predefined variants 
 [[item]]
 id = "ecu-description-formats-q-0031"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do conditions sit in a neoparvar file?"
 back = "Mostly on references: variables, accessed variables, services and calibration parameters. The component's interface changes with the variant."

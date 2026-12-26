@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_Init, BswM_MainFunction, BswM_RequestMode] }
     - { package: configuration_output, path: "_neoout", symbols: [BswM_Cfg_General.h, BswM_Cfg_AC.h, BswM_Cfg_MRP.h, BswM_PBcfg.c, BswM_PBcfg.h, BSWM_IMMEDIATE, BSWM_TRIGGER, BSWM_CONDITION] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

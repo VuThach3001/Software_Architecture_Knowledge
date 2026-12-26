@@ -53,7 +53,7 @@ rubric = [
 [[item]]
 id = "compilers-gcc-q-0043"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: a full build compiles 6,000 translation units in 800 seconds. On average, how many units per second is that?"
 answer = 7.5

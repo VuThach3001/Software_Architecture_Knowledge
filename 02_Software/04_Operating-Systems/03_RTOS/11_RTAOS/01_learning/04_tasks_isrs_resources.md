@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "4.5.3, 7.1.1, 7.1.2.1, 7.7, 7.7.3.2, 7.7.3.3, 7.9.2, 7.9.22, 7.11, 10.2.17, 10.2.22, 10.2.31" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTaskSchedule, OsTaskActivation, OsIsrCategory, OsResourceProperty, OsUseResScheduler, NeoRes_COOP_ASW0] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

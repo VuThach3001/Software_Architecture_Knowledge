@@ -3,7 +3,7 @@ note = "ecu-compiler-and-linker-n-05-assemble-compile-archive"
 [[item]]
 id = "ecu-compiler-and-linker-q-0090"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the build delete a few members when it makes `_reduced_rtaos.a` from `RTAOS.a`?"
 options = ["The project supplies its own version of these functions", "The generator marks unused alarm services for deletion", "The archive would otherwise be too large for the linker", "The debug sections of these members are not readable"]
@@ -23,7 +23,7 @@ explanation = "A group is searched repeatedly; with plain archive lists a member
 [[item]]
 id = "ecu-compiler-and-linker-q-0091"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An archive has 100 members, but the relocatable map's module summary names only 70 of them (invented numbers). What does that mean for the other 30?"
 options = ["They contribute nothing on this target and were not linked", "They failed to compile and were replaced by stubs", "They were merged into the OS archive before linking", "They are linked but hidden by the map options"]
@@ -33,7 +33,7 @@ explanation = "An archive member is linked only if it resolves a needed symbol. 
 [[item]]
 id = "ecu-compiler-and-linker-q-0092"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: a compile group has 6,000 files and needs 800 s. How many files per second is that?"
 answer = 7.5
@@ -64,7 +64,7 @@ rubric = [
 [[item]]
 id = "ecu-compiler-and-linker-q-0038"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The three archives `libgen` builds"
 back = "`_prj_link_archive.a` (6,552 objects), `_prj_neoos.a` (23 OS-extension objects), `_reduced_rtaos.a` (RTA-OS library minus a few members)."
@@ -72,7 +72,7 @@ back = "`_prj_link_archive.a` (6,552 objects), `_prj_neoos.a` (23 OS-extension o
 [[item]]
 id = "ecu-compiler-and-linker-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The six actions of `build.compile`, in order"
 back = "assemble → precompile (version and saturation checks) → compile (two C groups) → postcompile → libgen (archives) → neosafe compile-compare (optional comparison of objects)."

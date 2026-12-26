@@ -13,7 +13,7 @@ explanation = "The performance log has a start time and duration per action; `bu
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0064"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented demo build `corepost.dsmplausibility` starts at 10:17. Which action's end decides that?"
 options = ["`data.msrdatavalidate`", "`data.msra2lgen`", "`data.data`", "`rtegen.codegen.rtegen`"]
@@ -33,7 +33,7 @@ explanation = "Only the longest chain of dependent actions fixes the wall-clock 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0065"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented demo build the data stage's actions add up to 26 minutes but the stage lasts 12 minutes of wall clock. How many minutes does the overlap save?"
 answer = 14
@@ -43,7 +43,7 @@ tolerance = 0.05
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0066"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Adding up the `Time taken` lines of `build.log` gives 54 minutes for the invented demo build, but it really takes 40 minutes. Explain why."
 model_answer = """

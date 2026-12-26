@@ -48,7 +48,7 @@ back = "An NvRequireComSpec on the port can define an initial value."
 
 [[item]]
 id = "ar-software-components-and-vfb-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do shared parameter prototypes alone fail to establish a parameter port?"

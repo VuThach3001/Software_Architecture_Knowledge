@@ -12,7 +12,7 @@ explanation = "Trace the call that survives preprocessing and follow the include
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented native component declares 8 required ports. Four use trigger interfaces, one uses a client-server interface and the rest use sender-receiver interfaces. How many belong to the last group?"
@@ -23,7 +23,7 @@ explanation = "8 - 4 - 1 = 3 declared sender-receiver ports. Check variation poi
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0057"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In the example of the note, a breakpoint in NeoTask_CZ_Q1_Ini catches native initialization but misses monitor setup. Which two event-to-symbol paths explain this?"

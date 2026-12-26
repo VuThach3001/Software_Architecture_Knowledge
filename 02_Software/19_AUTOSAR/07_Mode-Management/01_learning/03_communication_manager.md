@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoComServices, path: "NeoComServices/ComM", symbols: [ComM_RequestComMode, ComM_CommunicationAllowed, ComM_EcuM_WakeUpIndication] }
     - { package: configuration_output, path: "_neoout", symbols: [ComM_Cfg_Internal.h, ComM_PBcfg.c, neonmappl_std_comm_lcfg.c, NeoNmAppl_Std_Proc_Ini, neocomco_lyr_commusrif_cfg.c] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

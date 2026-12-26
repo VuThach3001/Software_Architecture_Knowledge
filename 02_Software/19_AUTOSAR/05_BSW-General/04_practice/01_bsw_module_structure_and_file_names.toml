@@ -80,7 +80,7 @@ back = "Package folder `NeoCanStack/CanIf` (delivered sources, BSWMD, templates)
 [[item]]
 id = "ar-bsw-general-q-0064"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented output folder holds 40 `*_PBcfg.c` files and 2 `*_Lcfg.c` files. How many post-build sources are there per link-time source?"
 answer = 20

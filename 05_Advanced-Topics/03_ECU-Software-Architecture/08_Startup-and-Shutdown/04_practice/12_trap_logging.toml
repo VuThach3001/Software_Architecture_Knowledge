@@ -3,7 +3,7 @@ note = "ecu-startup-and-shutdown-n-12-trap-logging"
 [[item]]
 id = "ecu-startup-and-shutdown-q-0089"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who calls `neo_TrapLog_Handler` when a trap occurs?"
 options = ["The OS `ProtectionHook` after a memory protection fault", "The exception handling of `neo_Reset`, as its log callback", "The EcuM, from its error hook during the UP phase", "A cyclic task, when it polls the trap status"]
@@ -34,7 +34,7 @@ explanation = "`neo_TrapLog_Update_RamMirror_Ini` needs the NvM data (the ring b
 [[item]]
 id = "ecu-startup-and-shutdown-q-0132"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented example: a trap log is a ring buffer with 3 instances, the newest at index 0. It is empty, and then five traps happen in five starts, numbered 1 to 5. Which trap is at index 2 afterwards?"
 answer = 3

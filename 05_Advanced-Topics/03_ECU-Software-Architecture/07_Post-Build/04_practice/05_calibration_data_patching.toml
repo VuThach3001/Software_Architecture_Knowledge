@@ -13,7 +13,7 @@ explanation = "Patching works on the image with A2L facts only: address, layout,
 [[item]]
 id = "ecu-post-build-q-0111"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The options of a calibration data processor in the mode \"DCM to hex\" name no dataset. What does the step do with the hex?"
 options = ["It wrote corrected values for all limit messages", "It wrote the values of a dataset into the hex", "Nothing; it acted as a consistency check", "It rewrote the axes so that all points rise"]

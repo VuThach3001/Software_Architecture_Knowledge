@@ -14,7 +14,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h", symbols: [neo_BswSrv_GetLockCommon, neo_BswSrv_GetLockNonest] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

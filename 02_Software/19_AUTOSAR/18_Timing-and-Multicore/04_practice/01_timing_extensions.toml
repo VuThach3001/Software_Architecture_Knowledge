@@ -70,7 +70,7 @@ abs_tolerance = 0
 [[item]]
 id = "ar-timing-and-multicore-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which kind of timing constraint do the reference package's `*_EOC.arxml` files contain?"
 options = ["Latency constraints on event chains", "Only execution-order constraints", "Periodic event triggering per task", "Execution-time budgets per runnable"]

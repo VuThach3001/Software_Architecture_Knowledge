@@ -36,7 +36,7 @@ source = { spec = "R19-11:SWS_OS", section = "7.9.30" }
 [[item]]
 id = "os-fundamentals-q-0027"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: 9 OS resources are configured, 3 of them internal. What value does the generated `NEO_NUM_RESOURCES` have?"
 answer = 6

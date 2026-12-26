@@ -36,7 +36,7 @@ source = { spec = "R19-11:TPS_SystemTemplate", section = "2" }
 [[item]]
 id = "ar-methodology-and-templates-q-0058"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: a component of an ECU Extract exchanges 12 data elements. 8 stay inside the ECU, the others go to a bus. How many need a mapping to a system signal?"
 answer = 4
@@ -80,7 +80,7 @@ back = "System Extract: one subsystem's share, still with compositions, a requir
 [[item]]
 id = "ar-methodology-and-templates-q-0032"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the reference package's bus communication matrix come from?"
 back = "Mostly not from the ECU Extract: it arrives as ready-made configuration values, one `*_EcucValues.arxml` per bus, in `NeoComVeh/NeoComScl_NetMtrx`."

@@ -13,7 +13,7 @@ explanation = "Priorities, periods, cores and schedule tables stay in the OS val
 [[item]]
 id = "ecu-os-and-scheduling-q-0057"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does an `Event <component> :: <event>` line stand for?"
 options = ["An OS event that the task waits for with `WaitEvent`", "A diagnostic event reported to the Dem module", "An RTE event whose runnable is called at that position", "An expiry point of a schedule table in the OS values"]
@@ -23,7 +23,7 @@ explanation = "An `Event` entry selects a runnable through its RTE event. A `Pro
 [[item]]
 id = "ecu-os-and-scheduling-q-0058"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What kind of work typically sits in a `TaskEndHook` block?"
 options = ["Raster counters of the scheduling extension", "Measurement sampling and starting a twin task", "Task chaining calls", "Error hook handlers"]
@@ -33,7 +33,7 @@ explanation = "Calibration-tool event channels, display-table sampling, and proc
 [[item]]
 id = "ecu-os-and-scheduling-q-0143"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: the task bodies of a schedule file hold 200 `Process` and 20 `Event` lines. All are built and none is filtered out. How many calls do the generated task bodies contain for them?"
 answer = 220
@@ -44,7 +44,7 @@ explanation = "Both kinds of line lead to one direct C call at their position: 2
 [[item]]
 id = "ecu-os-and-scheduling-q-0060"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Top-level blocks of the schedule file"
 back = "`Task` (TaskBody + TaskEndHook), `Isr` (Process or IsrEntity), `BswModuleInstance` (a BSW module such as `Com` with its BSW implementation)."
@@ -68,7 +68,7 @@ back = "Text file, line order, legacy processes first-class — vs ARXML `RteEve
 [[item]]
 id = "ecu-os-and-scheduling-q-0063"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A colleague moves a process from `NeoTask_CX_Q1_1ms` to `NeoTask_CX_Q1_2ms` in the schedule file. What can go wrong, and how would you check it?"
 model_answer = """

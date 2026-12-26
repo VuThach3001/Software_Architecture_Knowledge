@@ -90,7 +90,7 @@ back = "Only one activation may be pending. An activation that arrives while the
 [[item]]
 id = "os-fundamentals-q-0026"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which parameters of an OS configuration show the task model of a project?"
 back = "`OsEvent` (without events all tasks are basic), `OsTaskSchedule` (FULL or NON), `OsTaskPriority` (0 is the lowest) and `OsTaskActivation` (how many requests can queue). In the reference package the tasks are basic, most are FULL, and most allow one activation."

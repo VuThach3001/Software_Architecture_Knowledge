@@ -92,7 +92,7 @@ rubric = [
 [[item]]
 id = "ar-mode-management-q-0039"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented ECU of the note, the BswM only switches communication. Which kind of action does it use most often?"
 options = ["EcuM shutdown target", "I-PDU group switch", "RTE start and stop", "ComM allow communication"]

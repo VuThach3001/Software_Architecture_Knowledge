@@ -48,7 +48,7 @@ back = "The RTE initializes its variables. The plugin start calls then precede r
 
 [[item]]
 id = "ar-rte-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where do you see whether a plugin supports implicit read and write, and what does this not tell you?"

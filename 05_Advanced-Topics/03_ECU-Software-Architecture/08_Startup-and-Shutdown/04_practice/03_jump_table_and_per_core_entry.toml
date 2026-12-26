@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_OS", section = "7.9.4" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do the slave cores wait right before calling `EcuM_Init`?"
 options = ["`neo_Main_SyncAllCores`", "`neo_MemLay_RamInitSync`", "`Os_StartCoreGate`", "`EcuM_Synch_Point_01`"]
@@ -59,7 +59,7 @@ rubric = ["One byte per core in a 64-bit word", "Wait until the word equals the 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two barriers and one gate in `neo_Main_Core<n>`"
 back = "1. `neo_Main_SyncAllCores` (reset info ready). 2. `neo_MemLay_RamInitSync` (all RAM initialised). Then `Os_StartCoreGate`: the master passes, the other cores wait until the master's `StartCore` releases them."
@@ -75,7 +75,7 @@ back = "Only after caching does `GetCoreID()` work, and later start-up code (OS 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the jump table decouple?"
 back = "A boot stage only needs to find the table; it never needs the entry functions' names or addresses."

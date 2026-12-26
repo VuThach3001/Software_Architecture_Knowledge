@@ -63,7 +63,7 @@ back = "Classic: embedded ECUs with hard real-time and safety constraints. Adapt
 [[item]]
 id = "ar-layered-architecture-q-0032"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How can you see whether a Classic project uses service-oriented communication?"
 back = "Look for the modules it needs (Ethernet interface, TCP/IP, socket adaptor, service discovery) and for their configuration in the generated output."

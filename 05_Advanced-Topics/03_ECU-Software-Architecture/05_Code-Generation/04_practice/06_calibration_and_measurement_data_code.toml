@@ -3,7 +3,7 @@ note = "ecu-code-generation-n-06-calibration-and-measurement-data-code"
 [[item]]
 id = "ecu-code-generation-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which data-stage action takes the longest?"
 options = ["`data.eos`", "`data.msrdatavalidate`", "`data.data`", "`data.neoparvalospgen`"]
@@ -23,7 +23,7 @@ explanation = "Each constant is guarded: define if absent, otherwise compare and
 [[item]]
 id = "ecu-code-generation-q-0040"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does a feature's calibration parameter block and its pointer live in `_merged_dat.c`?"
 options = ["Both in `.bss.envram`", "Block in `.pta_data…`, pointer in `.data.pta_vect…`", "Block in default `.data`, pointer in `.rodata`", "Both in `.caldata_epk`"]
@@ -33,7 +33,7 @@ explanation = "One pair per feature: the parameter structure in a read-only `.pt
 [[item]]
 id = "ecu-code-generation-q-0065"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented demo build the data stage's five actions take 120 s, 600 s, 360 s, 60 s and 420 s. How many minutes is that in total?"
 answer = 26
@@ -43,7 +43,7 @@ abs_tolerance = 0.1
 [[item]]
 id = "ecu-code-generation-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three C files written by the data stage"
 back = "`_merged_dat.c` (all definitions and initial values), `pta_vect.c` (pointer-table type blocks), `_epk.c` (data-set identifier string, read only via the A2L)."

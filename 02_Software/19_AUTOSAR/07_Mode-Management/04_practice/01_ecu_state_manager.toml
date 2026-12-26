@@ -80,7 +80,7 @@ rubric = [
 [[item]]
 id = "ar-mode-management-q-0037"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented ECU stores its wakeup sources as a bit mask, one bit per source, starting at bit 0. The fourth source reports a wakeup. Which decimal mask value does it set?"
 answer = 8
@@ -91,7 +91,7 @@ explanation = "The fourth source uses bit 3, and 2 to the power of 3 is 8."
 [[item]]
 id = "ar-mode-management-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part of the reference package plays the role of the RUN and POST_RUN states?"
 options = ["The action lists of the BswM", "The DRIVE and POSTDRIVE states of system control", "The start and stop hooks of the OS shell", "The init and shutdown lists of the EcuM"]

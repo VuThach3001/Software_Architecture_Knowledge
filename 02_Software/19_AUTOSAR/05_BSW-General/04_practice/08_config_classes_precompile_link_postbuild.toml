@@ -80,7 +80,7 @@ back = "Only as a hint: `_Cfg.h` alone → pre-compile; `_Lcfg.c` → link time;
 [[item]]
 id = "ar-bsw-general-q-0068"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An invented ECU has 3 variants that are bound post-build. 8 modules have post-build data, one structure per module and variant. How many structures are flashed?"
 answer = 24

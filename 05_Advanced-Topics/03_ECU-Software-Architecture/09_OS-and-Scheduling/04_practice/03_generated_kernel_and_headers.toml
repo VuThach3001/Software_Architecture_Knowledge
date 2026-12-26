@@ -13,7 +13,7 @@ explanation = "The post-process script copies `neo_OsArSchedExtn_OsConfigExport_
 [[item]]
 id = "ecu-os-and-scheduling-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the link of the reference package take from the OS generator?"
 options = ["Only the assembler files", "The library `RTAOS.a`", "Only `Os_Cfg.c`", "All generated C files, compiled in the data stage"]
@@ -33,7 +33,7 @@ explanation = "With one object per service, a static library contributes only wh
 [[item]]
 id = "ecu-os-and-scheduling-q-0020"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Outputs of the OS generation in `corepost`"
 back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `neo_OsShell_Cfg.h` from the post-process) in `includes/corepost`; kernel C and port assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_neolog`."
@@ -49,7 +49,7 @@ back = "Read the AutoConf post-process data → write `neo_OsShell_Cfg.h` → co
 [[item]]
 id = "ecu-os-and-scheduling-q-0134"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do the `NEO_NUM_*` macros in `Os_Cfg.h` tell you, and what do they leave out?"
 back = "The number of tasks, ISRs, resources, counters, alarms, schedule tables, applications and cores in the kernel. Left out: category 1 ISRs and internal resources. Counters and alarms include those that the export added for the RTE."
@@ -57,7 +57,7 @@ back = "The number of tasks, ISRs, resources, counters, alarms, schedule tables,
 [[item]]
 id = "ecu-os-and-scheduling-q-0135"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: a project configures 40 ISRs, and `Os_Cfg.h` counts 28. How many category 1 ISRs does the project have?"
 answer = 12

@@ -43,7 +43,7 @@ abs_tolerance = 0.5
 [[item]]
 id = "ecu-compiler-and-linker-q-0013"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why the reference package promotes a handful of diagnostics to errors by number instead of using a general \"warnings as errors\" switch."
 model_answer = """
@@ -70,7 +70,7 @@ back = "Language, target, optimisation, sections, diagnostics, debug and reprodu
 [[item]]
 id = "ecu-compiler-and-linker-q-0015"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do `-globalcheck` and `-argcheck` buy the reference package?"
 back = "The linker compares how a global or a function is declared in different files. It can report a mismatch that the compiler cannot see, because the compiler reads one file at a time."

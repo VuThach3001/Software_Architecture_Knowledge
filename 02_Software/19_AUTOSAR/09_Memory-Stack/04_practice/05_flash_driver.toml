@@ -12,7 +12,7 @@ explanation = "Idle reports the current activity. The job result records the out
 
 [[item]]
 id = "ar-memory-stack-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A 32-byte range begins at byte offset 2,032 in a region with 2,048-byte sectors and a sector-aligned base. How many bytes are in the smallest whole-sector range covering it?"
@@ -40,7 +40,7 @@ back = "It is the first byte after the range. A complete final page ends immedia
 
 [[item]]
 id = "ar-memory-stack-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How many 8-byte pages fit in one 2,048-byte sector?"
@@ -48,7 +48,7 @@ back = "256 pages."
 
 [[item]]
 id = "ar-memory-stack-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the processing mode of a flash driver, normal or fast, change?"

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsTaskPriority, OsTaskSchedule, OsTaskActivation, OsEvent] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [TASK, TerminateTask] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

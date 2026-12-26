@@ -3,7 +3,7 @@ note = "ecu-workspace-and-build-pipeline-n-07-project-tool-pinning"
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0051"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A `CUSTOM_TOOL` pin in the tools `.ini` differs from the build tool's baseline. What does the build do?"
 options = ["Warns in pre-processing and goes on; the build stays productive", "Stops in pre-processing with an error until the pin matches the baseline", "Silently ignores the pin and uses the baseline version instead", "Continues but marks the build non-productive so it cannot be released"]
@@ -33,7 +33,7 @@ explanation = "TPS_GenericStructureTemplate 10.2.3: a build action refers to its
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0068"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented `tool_details.json` lists 48 distinct tool-and-version pairs for 40 distinct tools. How many extra versions (beyond one per tool) are present?"
 answer = 8

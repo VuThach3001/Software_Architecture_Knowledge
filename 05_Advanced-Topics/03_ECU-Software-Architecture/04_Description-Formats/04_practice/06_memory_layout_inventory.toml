@@ -33,7 +33,7 @@ explanation = "SWS_MemoryMapping 7.2 covers how code and data are put into named
 [[item]]
 id = "ecu-description-formats-q-0071"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented inventory has 200 lines and becomes a linker command file of 24,000 lines. By what factor does preprocessing expand it?"
 answer = 120
@@ -67,7 +67,7 @@ back = "`NeoConf/NeoBswLib/neo_MemLay/group.inv` (347 lines, section groups → 
 [[item]]
 id = "ecu-description-formats-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which action preprocesses the inventories, and with which include path?"
 back = "`build.link.linkerpreproc`: the compiler suite's preprocessor, with the header folders of every generation stage (project, corecfg, rtegen, data, neomsgcp, corepost, armemmap, neortecfggen, swtrace)."

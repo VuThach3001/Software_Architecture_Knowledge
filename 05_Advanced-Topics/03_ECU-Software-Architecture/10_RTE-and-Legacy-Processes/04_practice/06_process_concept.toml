@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-06-process-concept"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A breakpoint in the monitor hits only once, at the end of startup. Which file shows the separate periodic call to inspect next?"
@@ -12,7 +12,7 @@ explanation = "The cyclic entry sits between runnable hooks in NeoTask_CY_Q1_100
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A two-second trace on core Y starts just after a cyclic call and includes one clear request. If cyclic calls are exactly 100 ms apart, how many hits belong to the cyclic process alone?"
@@ -23,7 +23,7 @@ explanation = "The preceding call is outside the window. The next 20 calls fall 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A trace contains only NeoDemo_Mon_Proc_Ini. How would you distinguish a misplaced breakpoint from a missing cyclic call?"
@@ -48,7 +48,7 @@ back = "CODE_SECTION selects the part to include. Section 2 initializes, section
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "In the example, the prototype of the clear function has no arguments. How would you establish which core calls it?"

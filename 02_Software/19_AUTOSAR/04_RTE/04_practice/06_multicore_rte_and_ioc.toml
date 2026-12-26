@@ -48,7 +48,7 @@ back = "Data is available. It cannot establish when the consumer ran."
 
 [[item]]
 id = "ar-rte-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the reader suffix of an IOC function such as `IocRead_Rte_Rx_000999_0` (invented) fail to identify?"

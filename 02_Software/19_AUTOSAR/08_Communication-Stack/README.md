@@ -77,17 +77,17 @@ Each draft has three exercises and three flashcards in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [PDU concept and stack overview](01_learning/01_pdu_concept_and_stack_overview.md) · [practice](04_practice/01_pdu_concept_and_stack_overview.toml) | `01_learning/01_pdu_concept_and_stack_overview.md` | draft |
-| 02 | [Com](01_learning/02_com.md) · [practice](04_practice/02_com.toml) | `01_learning/02_com.md` | draft |
+| 01 | [PDU concept and stack overview](01_learning/01_pdu_concept_and_stack_overview.md) · [practice](04_practice/01_pdu_concept_and_stack_overview.toml) | `01_learning/01_pdu_concept_and_stack_overview.md` | reviewed |
+| 02 | [Com](01_learning/02_com.md) · [practice](04_practice/02_com.toml) | `01_learning/02_com.md` | reviewed |
 | 03 | [PDU Router](01_learning/03_pdu_router.md) · [practice](04_practice/03_pdu_router.toml) | `01_learning/03_pdu_router.md` | draft |
 | 04 | [CAN interface](01_learning/04_can_interface.md) · [practice](04_practice/04_can_interface.toml) | `01_learning/04_can_interface.md` | draft |
-| 05 | [CAN driver and transceiver](01_learning/05_can_driver_and_transceiver.md) · [practice](04_practice/05_can_driver_and_transceiver.toml) | `01_learning/05_can_driver_and_transceiver.md` | draft |
-| 06 | [CAN state manager](01_learning/06_can_state_manager.md) · [practice](04_practice/06_can_state_manager.toml) | `01_learning/06_can_state_manager.md` | draft |
-| 07 | [Network management](01_learning/07_network_management.md) · [practice](04_practice/07_network_management.toml) | `01_learning/07_network_management.md` | draft |
-| 08 | [CAN transport layer](01_learning/08_can_transport_layer.md) · [practice](04_practice/08_can_transport_layer.toml) | `01_learning/08_can_transport_layer.md` | draft |
-| 09 | [I-PDU multiplexer and Large Data COM](01_learning/09_ipdu_multiplexer_and_large_data_com.md) · [practice](04_practice/09_ipdu_multiplexer_and_large_data_com.toml) | `01_learning/09_ipdu_multiplexer_and_large_data_com.md` | draft |
-| 10 | [LIN stack](01_learning/10_lin_stack.md) · [practice](04_practice/10_lin_stack.toml) | `01_learning/10_lin_stack.md` | draft |
-| 11 | [FlexRay stack](01_learning/11_flexray_stack.md) · [practice](04_practice/11_flexray_stack.toml) | `01_learning/11_flexray_stack.md` | draft |
+| 05 | [CAN driver and transceiver](01_learning/05_can_driver_and_transceiver.md) · [practice](04_practice/05_can_driver_and_transceiver.toml) | `01_learning/05_can_driver_and_transceiver.md` | reviewed |
+| 06 | [CAN state manager](01_learning/06_can_state_manager.md) · [practice](04_practice/06_can_state_manager.toml) | `01_learning/06_can_state_manager.md` | reviewed |
+| 07 | [Network management](01_learning/07_network_management.md) · [practice](04_practice/07_network_management.toml) | `01_learning/07_network_management.md` | reviewed |
+| 08 | [CAN transport layer](01_learning/08_can_transport_layer.md) · [practice](04_practice/08_can_transport_layer.toml) | `01_learning/08_can_transport_layer.md` | reviewed |
+| 09 | [I-PDU multiplexer and Large Data COM](01_learning/09_ipdu_multiplexer_and_large_data_com.md) · [practice](04_practice/09_ipdu_multiplexer_and_large_data_com.toml) | `01_learning/09_ipdu_multiplexer_and_large_data_com.md` | reviewed |
+| 10 | [LIN stack](01_learning/10_lin_stack.md) · [practice](04_practice/10_lin_stack.toml) | `01_learning/10_lin_stack.md` | reviewed |
+| 11 | [FlexRay stack](01_learning/11_flexray_stack.md) · [practice](04_practice/11_flexray_stack.toml) | `01_learning/11_flexray_stack.md` | reviewed |
 
 ## In the Reference Package
 - Trace a transmit request from `NeoComServices` into `NeoCanStack` with the generated routing tables in `_neoout`. The [overview](01_learning/01_pdu_concept_and_stack_overview.md) shows which identifiers to follow.

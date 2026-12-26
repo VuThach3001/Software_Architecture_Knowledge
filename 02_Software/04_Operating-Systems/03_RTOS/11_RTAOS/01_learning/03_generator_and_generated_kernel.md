@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost", symbols: [Os.h, Os_Cfg.h, Ioc.h, Os_ConfigInterrupts.h] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/corepost/libs", symbols: [RTAOS.a] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

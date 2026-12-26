@@ -14,7 +14,7 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.2" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0050"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the reference package start the slave cores before `EcuM_AL_DriverInitOne`?"
 options = ["StartOS requires every core to be running before it", "The bootloader expects all cores to be released early", "The slave cores run parts of the init list in parallel", "Early start saves stack RAM on the master core"]
@@ -24,7 +24,7 @@ explanation = "With early slave start, each core runs its own DriverInitOne list
 [[item]]
 id = "ecu-startup-and-shutdown-q-0051"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the example of the note, why does the second core wait at wait point 1 before it initialises its external chips?"
 options = ["It needs NvM data that the start-up core reads with NvM_ReadAll", "It must wait until the OS has started scheduling", "It must wait until terminal 15 has been debounced", "It reaches them over the serial bus that the start-up core initialises first"]
@@ -34,7 +34,7 @@ explanation = "The start-up core sets point 1 after the base drivers, including 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0128"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: the DriverInitOne lists have 40 calls on the start-up core, 10 on the second core and 3 on the third. What share of all calls runs on the start-up core (percent, rounded)?"
 answer = 75
@@ -45,7 +45,7 @@ explanation = "40 / (40 + 10 + 3) = 40 / 53 = 0.755. You get such numbers by cou
 [[item]]
 id = "ecu-startup-and-shutdown-q-0053"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Compare where `NvM_ReadAll` and the communication stacks are initialised in the AUTOSAR standard and in the reference package, and name one benefit and one cost."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["Standard: UP phase via BswM", "Reference package: pre-OS in DriverIni
 [[item]]
 id = "ecu-startup-and-shutdown-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The `EcuM_Init` sequence in the reference package"
 back = "Phase START_PREOS → DriverInitZero → DeterminePbConfiguration and post-build steps → `StartCore` for all OS cores → DriverInitOne on every core → reset reason to wakeup source, default shutdown target → SwitchOsAppMode (hook) → StartOS(default app mode)."

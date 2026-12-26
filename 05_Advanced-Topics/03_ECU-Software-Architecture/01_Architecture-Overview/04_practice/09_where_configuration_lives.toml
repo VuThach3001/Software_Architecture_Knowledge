@@ -23,7 +23,7 @@ explanation = "The `.neosched` schedule lists processes per task body; the `_neo
 [[item]]
 id = "ecu-architecture-overview-q-0069"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder holds the system constants that select variants at compile time?"
 options = ["`NeoConf/__CONFIG`", "`NeoGConf`", "`NeoTOOLCONF`", "`_neofwd`"]

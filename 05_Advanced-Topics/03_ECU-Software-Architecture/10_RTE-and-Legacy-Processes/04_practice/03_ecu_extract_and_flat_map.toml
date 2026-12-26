@@ -12,7 +12,7 @@ explanation = "SWC-TO-ECU-MAPPING groups instance references under a deployment 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A reverse lookup in an invented flat map keeps only the 2 of 5 parameter descriptors with an upstream reference. How many valid ECU-side descriptors would the filter drop?"
@@ -23,7 +23,7 @@ explanation = "The other 5 - 2 = 3 still have ECU-side targets. A missing upstre
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0015"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In the example project, a viewer shows an empty flat map after loading the generated file. How would you test whether the original descriptors were lost?"
@@ -40,7 +40,7 @@ back = "Keep the complete context of the instance reference so the identical loc
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Do the five configured implementation mappings of the example imply five distinct instances or competing implementations?"

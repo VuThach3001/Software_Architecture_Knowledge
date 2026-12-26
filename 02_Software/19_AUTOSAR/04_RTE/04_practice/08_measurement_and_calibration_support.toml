@@ -12,7 +12,7 @@ explanation = "The generated description links model data with its implementatio
 
 [[item]]
 id = "ar-rte-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented description has 20 parameter and 150 variable instances as direct entries. How many direct entries are there in total?"
@@ -48,7 +48,7 @@ back = "An asynchronous observer may need a stable location that would otherwise
 
 [[item]]
 id = "ar-rte-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which change is visible in the updated measurement description after OS processing?"

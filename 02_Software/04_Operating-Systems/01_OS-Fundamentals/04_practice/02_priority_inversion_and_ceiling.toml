@@ -82,7 +82,7 @@ back = "1) Spinning on a lock held by a preempted task of the same core: same-co
 [[item]]
 id = "os-fundamentals-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which locks does the reference package use, and for what?"
 back = "OS resources: one standard resource per OS-Application, used by the RTE for task notifications, and internal ones for cooperative groups of slow rasters, with Schedule() between runnables. Otherwise the RTE uses a core-local interrupt lock, and BSW exclusive areas use library spinlocks."

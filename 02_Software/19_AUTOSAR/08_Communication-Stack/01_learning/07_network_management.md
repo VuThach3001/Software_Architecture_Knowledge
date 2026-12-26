@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Nm_Cfg.h" }
     - { package: NeoCanStack, path: "NeoCanStack/CanNm/CanNm_NetworkRequest.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanNm/CanNm.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

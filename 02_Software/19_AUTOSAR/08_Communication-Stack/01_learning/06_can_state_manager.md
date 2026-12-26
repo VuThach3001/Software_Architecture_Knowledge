@@ -12,7 +12,7 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/CanSM/CanSM_Main.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanSM/CanSM_ControllerBusoff.c" }
     - { package: configuration_output, path: "_neoout/CanSM_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

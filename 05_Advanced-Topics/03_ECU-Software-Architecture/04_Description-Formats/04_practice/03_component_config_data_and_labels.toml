@@ -13,7 +13,7 @@ explanation = "869 files carry `OS` items, mostly `NEO_PROCESS_REQUIRE`; `DSM` f
 [[item]]
 id = "ecu-description-formats-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The task schedule names a process that no component requires with `NEO_PROCESS_REQUIRE`. What happens?"
 options = ["The generator warns and ignores it", "The build stops with an error", "The RTE creates a new task for it", "The process runs in the idle task"]
@@ -33,7 +33,7 @@ explanation = "TPS_GenericStructureTemplate 4.5: special data groups carry tool 
 [[item]]
 id = "ecu-description-formats-q-0065"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented example: a generator keeps the states of all fault checks in an array of `uint16` at `0x70002000`. The label of one fault check belongs to element 12. How many bytes after the start of the array is its address?"
 answer = 24
@@ -44,7 +44,7 @@ hint = "Index times the size of one element."
 [[item]]
 id = "ecu-description-formats-q-0066"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Explain what a label is, why the linker often knows the same object under another name, and how the build connects the two."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["Label = A2L name seen by the tool", "Structure member or array elemen
 [[item]]
 id = "ecu-description-formats-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`*_confdata.xml`: count, structure, value kinds"
 back = "1,330 files (1,241 in function packages, 89 in `NeoConf`); MSR-SW `CONF-SPEC` with nested `CONF-ITEM`s; text values `VT` and numbers `VF`."
@@ -75,7 +75,7 @@ back = "515 `*_neospecdata.xml`, 512 `*_neospecdoc.xml`, 129 `*_xdd*.xml`: diagn
 [[item]]
 id = "ecu-description-formats-q-0067"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`mapping_h_c.adx`: what is in it?"
 back = "Pairs of a linker name and an A2L label, written by the data stage. Both names can be equal, or the linker name is a member of a structure and the label is shorter."

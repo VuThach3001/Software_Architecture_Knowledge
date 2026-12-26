@@ -13,7 +13,7 @@ explanation = "Status first, then the summary line of the first action that did 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0059"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A tool's own log has an entry marked ERROR. What decides whether the build stops?"
 options = ["The result of the action that ran the tool", "The highest severity found in any log file", "The number of ERROR entries in all logs", "The severity that the compiler gives the entry"]
@@ -33,7 +33,7 @@ explanation = "`build_cmds.log` records the commands; the per-unit `.c.log` hold
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0067"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented build log has 2,000 warning lines. Four kinds of compiler warnings occur 700 + 400 + 300 + 100 times. What percentage of the lines is that?"
 answer = 75

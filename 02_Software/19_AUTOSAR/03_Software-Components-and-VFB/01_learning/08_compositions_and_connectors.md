@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

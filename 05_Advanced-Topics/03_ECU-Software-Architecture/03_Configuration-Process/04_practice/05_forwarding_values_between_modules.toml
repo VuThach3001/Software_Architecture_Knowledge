@@ -33,7 +33,7 @@ explanation = "TPS_ECUConfiguration 2.3.7 (derived parameter specification). Spl
 [[item]]
 id = "ecu-configuration-process-q-0072"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented project with three cores: a trap logger writes two kinds of record into NvM. For each kind it forwards one block per core and one common block. How many blocks are forwarded?"
 answer = 8
@@ -44,7 +44,7 @@ explanation = "2 kinds × (3 + 1) = 8. With another number of cores the forwarde
 [[item]]
 id = "ecu-configuration-process-q-0041"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe what `NvM_ForwardServiceNeeds` does, step by step, and why it keeps an error check for duplicate names."
 model_answer = """
@@ -66,7 +66,7 @@ rubric = [
 [[item]]
 id = "ecu-configuration-process-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does ComM's forwarder write into other modules?"
 back = "Declared: into NvM the block length and RAM address of ComM's own block (only when a project configures one), into Com a notification and the user callback header, into the description generator module entries and data types. Which of them are written depends on the project."
@@ -82,7 +82,7 @@ back = "A forward variant of external I/O device drivers: the driver registers i
 [[item]]
 id = "ecu-configuration-process-q-0044"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`FWD-STATE=DELETED`"
 back = "An administrative mark on a container in the forwarded file : a forwarder removed a container that a values file had contributed, e.g. the NvM block of a sensor that the project does not use. The block is in the values file but not in the generated configuration."

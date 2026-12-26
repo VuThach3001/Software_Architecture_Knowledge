@@ -34,7 +34,7 @@ explanation = "12 names should be deleted, but 1,000 - 989 = 11 are gone. One na
 [[item]]
 id = "ecu-post-build-q-0110"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented numbers: an A2L has 300 FUNCTION blocks before the extension run and 351 after it. How many groups did the run add?"
 answer = 51

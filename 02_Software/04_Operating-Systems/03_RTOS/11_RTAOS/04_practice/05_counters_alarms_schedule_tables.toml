@@ -88,7 +88,7 @@ back = "Activate a task, set an event, call an alarm callback (SC1 only), increm
 [[item]]
 id = "rtaos-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Counters and schedule tables of the reference package"
 back = "Hardware counters with 1 ns ticks (SystemTimer, AlarmTimer) and software counters for the RTE; one schedule table per operating mode on SystemTimer (drive, calibration wake-up, shutdown). The drive table repeats."

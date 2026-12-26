@@ -3,7 +3,7 @@ note = "ecu-code-generation-n-05-trace-instrumentation"
 [[item]]
 id = "ecu-code-generation-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "VFB tracing is switched off. Why do the hook macros of `Rte_Hook.h` then cost nothing at run time?"
 options = ["The linker removes them as dead code", "The trace switch turns them into empty statements", "They are only used in the simulation build", "The compiler inlines them into one call"]
@@ -23,7 +23,7 @@ explanation = "The `.t1p` project file stays in `_neogen/neobuild/module/corepos
 [[item]]
 id = "ecu-code-generation-q-0064"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented tracer configuration keeps a buffer of 500 entries on each of 4 cores. How many trace entries is that in total?"
 answer = 2000
@@ -57,7 +57,7 @@ back = "`Rte_Hook[_<client>].h`: declares or defines the trace hook functions th
 [[item]]
 id = "ecu-code-generation-q-0037"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A developer needs one more stopwatch. Describe the change and what the next build regenerates."
 model_answer = """

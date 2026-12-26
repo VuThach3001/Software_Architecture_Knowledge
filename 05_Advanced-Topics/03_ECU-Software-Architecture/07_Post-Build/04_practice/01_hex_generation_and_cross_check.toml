@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0107"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented application has 1,000,000 bytes of data. How many data records with 32 bytes each does its hex file need?"
 answer = 31250
@@ -63,7 +63,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Linker hex of the reference package: name, tool, record size"
 back = "`_neogen/neobuild/module/build/<project>_linker.hex`, written by Green Hills `gsrec` with 32-byte Intel HEX records, RAM sections skipped."

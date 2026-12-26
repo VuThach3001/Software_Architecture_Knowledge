@@ -36,7 +36,7 @@ source = { spec = "R19-11:SWS_OS", section = "7.9.22" }
 [[item]]
 id = "rtos-basics-q-0030"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The OS values of a project contain no `OsEvent` container. How many of its tasks are extended tasks?"
 options = ["None: without events no task can wait", "Six: one per core", "Twelve: one per OS-Application", "All of them, because the RTE generates them"]
@@ -47,7 +47,7 @@ source = { code = "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
 [[item]]
 id = "rtos-basics-q-0031"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: 15 ISRs are configured, 5 of them category 1. How many ISRs can call OS services such as ActivateTask?"
 answer = 10
@@ -94,7 +94,7 @@ back = "STANDARD: taken with GetResource, priority ceiling while held. INTERNAL:
 [[item]]
 id = "rtos-basics-q-0032"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do you count the OS objects of a project, and what do you look at besides the number?"
 back = "Count the containers in Os_EcucValues.arxml. Tasks: OsEvent (basic or extended) and OsTaskSchedule. ISRs: category 1 or 2. Resources: standard or internal. Counters: hardware or software, and the tick length. Schedule tables: duration and driving counter."

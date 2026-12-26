@@ -79,7 +79,7 @@ back = "A named critical section declared in the module description; used throug
 [[item]]
 id = "ar-bsw-general-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where are init and main functions called in the reference package?"
 back = "Inits: `EcuM_AL_DriverInitOne` in `_neoout/EcuM_Cfg_Startup.c`, many through a generated wrapper; configuration pointers (or NULL_PTR, e.g. for CanIf) from `ModuleInitPtrPB` in the EcuM configuration. Main functions: generated task bodies `_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_<Core>_<Period>.c`."

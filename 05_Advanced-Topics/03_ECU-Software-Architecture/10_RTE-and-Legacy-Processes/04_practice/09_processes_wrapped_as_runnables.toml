@@ -12,7 +12,7 @@ explanation = "Read SYMBOL on the selected runnable and check the direct call be
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0050"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The monitor event has a 0.1 second period and task position 3. How many complete nominal periods span one second?"
@@ -23,7 +23,7 @@ explanation = "One second divided by 0.1 seconds gives ten intervals. Position 3
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0051"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The monitor has initialization position 9 and cyclic position 3. Can those numbers determine which call executes first?"
@@ -32,7 +32,7 @@ rubric = ["Name both tasks", "Explain the local scope of position", "Use an inde
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A prefix search finds an InitEvent and an external trigger. Which one initializes the example component NeoDemo_Mon?"
@@ -40,7 +40,7 @@ back = "The external trigger targets the monitor initialization in NeoTask_CX_Q1
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do you confirm the mapping to position 3 after finding two similar calls in the 100 ms task?"

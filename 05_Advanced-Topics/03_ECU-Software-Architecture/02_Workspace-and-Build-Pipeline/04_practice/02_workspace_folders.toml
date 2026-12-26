@@ -23,7 +23,7 @@ explanation = "One folder per producer makes the include path an ordered list of
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0062"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented workspace has these sizes after one full build: `_neogen` 6 GB, `_neolog` 2 GB, `_neoout` 1 GB and `_bin` 3 GB. What share of these four (in %) is `_neogen`?"
 answer = 50
@@ -56,7 +56,7 @@ rubric = [
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the leading `_` of a workspace folder signal?"
 back = "Generated output: the folder is rewritten by a build and must not be edited by hand (`_neoout`, `_neofwd`, `_neogen`, `_bin`, `_neolog`). Before you delete `_bin` or `_neolog`, save the results and logs that you still need."

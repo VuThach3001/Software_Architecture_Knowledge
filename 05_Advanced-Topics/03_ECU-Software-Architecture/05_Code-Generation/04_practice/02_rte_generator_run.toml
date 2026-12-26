@@ -13,7 +13,7 @@ explanation = "Only the generation phase runs; the `includes/rte_contract` folde
 [[item]]
 id = "ecu-code-generation-q-0062"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In an invented project the RTE generator writes 14 C files: `Rte.c`, `Rte_Lib.c` and one body per OS task. How many task bodies is that?"
 answer = 12
@@ -33,7 +33,7 @@ explanation = "`corepost.rtaos` reads `iocNeeds.arxml` and fills the IOC buffer 
 [[item]]
 id = "ecu-code-generation-q-0012"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In a project with many legacy processes, one RTE warning is often far more frequent than all others. What does it say?"
 options = ["A port is connected to nothing", "An RTE event has no task mapping", "A component type has no ports", "A data item lacks MC-support"]
@@ -51,7 +51,7 @@ back = "A BSW module description of the generated RTE, an MC-support (measuremen
 [[item]]
 id = "ecu-code-generation-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Header pairs written per component type and per BSW module"
 back = "Component: `Rte_<Comp>.h` (application header) and `Rte_<Comp>_Type.h` (types). BSW module: `SchM_<Mod>.h` and `SchM_<Mod>_Type.h`."

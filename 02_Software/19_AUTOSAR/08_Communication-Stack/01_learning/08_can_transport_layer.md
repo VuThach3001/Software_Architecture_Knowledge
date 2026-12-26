@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/CanTp_Cfg.c" }
     - { package: configuration_output, path: "_neoout/CanTp_Cfg.h" }
     - { package: configuration_output, path: "_neoout/PduR_CanTp.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

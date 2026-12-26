@@ -23,7 +23,7 @@ explanation = "The receive and send functions are runnables of the scheduling ex
 [[item]]
 id = "ecu-code-generation-q-0066"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented `neomsgcp_copy.c` has 40 receive functions, and 34 of them are empty. What percentage actually copies something?"
 answer = 15
@@ -33,7 +33,7 @@ abs_tolerance = 0.1
 [[item]]
 id = "ecu-code-generation-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Four access macros per bit message in `<module>_msg.h`"
 back = "Read it, set it, clear it, put a value into it. Ten bit messages therefore need 40 macros."
@@ -49,7 +49,7 @@ back = "RTE data consistency (SWS_RTE 4.2.6, mechanisms 4.2.6.4) and implicit co
 [[item]]
 id = "ecu-code-generation-q-0051"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Messages versus RTE in the compiled code"
 back = "About 1,040 compiled C files include a `_msg.h`, about 380 an `Rte_…` header (among them the RTE's own files): most data still flows as messages."

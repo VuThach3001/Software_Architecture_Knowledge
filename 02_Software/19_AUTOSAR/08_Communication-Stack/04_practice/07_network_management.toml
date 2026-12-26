@@ -48,7 +48,7 @@ back = "Ready Sleep once the repeat interval ends."
 
 [[item]]
 id = "ar-communication-stack-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What evidence settles whether the channels of a configuration use the Nm coordinator?"

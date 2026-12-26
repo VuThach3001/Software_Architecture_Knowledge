@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTaskPriority, NeoTable_Drv, NeoRes_COOP_ASW0] }
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c", symbols: [NEO_OSSHELL_RELOAD_VAL_R20MS_CTR] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

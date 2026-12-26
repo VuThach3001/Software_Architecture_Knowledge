@@ -13,7 +13,7 @@ explanation = "The schedule file still names the old event, which no component d
 [[item]]
 id = "ecu-os-and-scheduling-q-0114"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the task list, what does the schedule value `NeoRes_COOP_ASW0` for `NeoTask_CY_Q1_100ms` mean?"
 options = ["It is scheduled by a schedule table named ASW0", "It shares an internal resource with other slow tasks", "It runs on core Y only during a cooperative mode", "It is non-preemptive towards every other task"]
@@ -23,7 +23,7 @@ explanation = "Tasks holding the same internal resource do not preempt each othe
 [[item]]
 id = "ecu-os-and-scheduling-q-0115"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the reduced schedule file?"
 options = ["The schedule as actually built, after unrequired entries are filtered out", "A shortened schedule for the calibration wake-up mode", "A diff between two builds", "The schedule file without comments"]
@@ -33,7 +33,7 @@ explanation = "It keeps the tasks and ISRs, but lists only the processes and eve
 [[item]]
 id = "ecu-os-and-scheduling-q-0148"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented report: 40 processes have `n times` = 1, 8 have 2 and 3 have 4. How many process calls does the schedule contain?"
 answer = 68

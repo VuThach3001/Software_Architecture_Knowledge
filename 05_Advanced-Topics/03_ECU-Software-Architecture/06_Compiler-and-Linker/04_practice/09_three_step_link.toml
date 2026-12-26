@@ -13,7 +13,7 @@ explanation = "The reference editor redirects references in listed functions fro
 [[item]]
 id = "ecu-compiler-and-linker-q-0066"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why must reference editing happen before the absolute link?"
 options = ["References are still relocations to symbols, not encoded addresses", "The absolute link deletes every symbol from the ELF", "The editor cannot read files that contain debug data", "The map file is only written by the relocatable link"]
@@ -33,7 +33,7 @@ explanation = "All objects were merged in step 1; step 3 only places the single 
 [[item]]
 id = "ecu-compiler-and-linker-q-0094"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented demo build the relocatable link takes 20 s, the reference edit 5 s and the absolute link 20 s. How many seconds do the three link steps take together?"
 answer = 45
@@ -70,7 +70,7 @@ back = "1 relocatable: `rel_linker_cmd.lcf` + 11 archives → `relocatable.elf`.
 [[item]]
 id = "ecu-compiler-and-linker-q-0071"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is `.VarEd_Info` in the final ELF?"
 back = "A section the reference editor adds: the whole instruction file embedded, so the ELF records which references were redirected."

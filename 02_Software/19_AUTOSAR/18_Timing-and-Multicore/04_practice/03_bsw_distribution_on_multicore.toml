@@ -60,7 +60,7 @@ back = "One BswM per BSW partition, configured by its own BswMConfig with a part
 [[item]]
 id = "ar-timing-and-multicore-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three mechanisms can stand behind `SchM_Enter_<Module>` in the reference package, and which of them protects across cores?"
 back = "The common lock of the neo_BswSrv library, a non-nesting lock per object from the same library, or suspension of the core's own interrupts. The two library locks work across cores; interrupt suspension protects only on its own core."

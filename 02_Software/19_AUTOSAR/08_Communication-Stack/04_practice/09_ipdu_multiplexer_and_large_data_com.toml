@@ -48,7 +48,7 @@ back = "Advance from the current header by its size plus the payload length it d
 
 [[item]]
 id = "ar-communication-stack-q-0069"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two settings of an LdComIPdu entry tell you which LdCom functions to follow?"

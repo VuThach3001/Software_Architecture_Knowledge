@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [Os_StartCoreGate, Os_AwaitStartup] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Ioc.h", symbols: [IocWrite_, IocRead_] }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsNumberOfCores, OsApplicationCoreRef] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

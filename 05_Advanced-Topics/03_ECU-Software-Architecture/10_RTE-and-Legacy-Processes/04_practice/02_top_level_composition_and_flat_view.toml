@@ -12,7 +12,7 @@ explanation = "CONTEXT-COMPONENT-REF selects the prototype. The port reference t
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented flat view contains 7 assembly connectors and three delegation connectors. How many connector elements should an unfiltered XML count return?"
@@ -23,7 +23,7 @@ explanation = "Count each connector once, including those with variation points.
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In the example project, a viewer reports 12 missing provider contexts in the generated flat view. What would you load, and how would you check the result?"
@@ -48,7 +48,7 @@ back = "Follow the delegation connector from its outer port to the inner prototy
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0012"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why can a generated connector have both endpoints outside its own file?"

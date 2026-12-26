@@ -12,7 +12,7 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
     - { package: NeoESC, path: "NeoESC/NeoESC_TaskLink/neoesc_tasklink_SWCD.arxml" }
     - { package: configuration_output, path: "_neoout/NvM_General_Cfg_SWCD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

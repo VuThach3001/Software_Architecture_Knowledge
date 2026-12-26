@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -82,7 +82,7 @@ back = "Both hardware/environment problems reported to Dem. Production errors me
 [[item]]
 id = "ar-bsw-general-q-0066"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two places in the reference package can hold a development error after `Det_ReportError`?"
 back = "The RAM buffer of Det, with a filter for duplicate reports, and the project hook `Det_ErrorSaver`, which counts the reports and keeps the first and the last one."

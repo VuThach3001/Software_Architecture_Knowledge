@@ -13,7 +13,7 @@ explanation = "The export adds `OsTaskPeriod` and RTE counters and alarms to the
 [[item]]
 id = "ecu-os-and-scheduling-q-0065"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does an `OsTaskMapping` entry in the extension's own values do?"
 options = ["Maps a runnable to a task position", "Maps a task to a core", "Maps a real task to a core-free virtual task", "Maps a task to a schedule table"]
@@ -33,7 +33,7 @@ explanation = "The extension writes the hook function; the RTE task body calls i
 [[item]]
 id = "ecu-os-and-scheduling-q-0144"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: the schedule file has 21 `Task` blocks. How many lists for start hook, body and end hook does the converter write in total?"
 answer = 63
@@ -52,7 +52,7 @@ back = "Schedule file → converter → forward ECUC values → extension (prepa
 [[item]]
 id = "ecu-os-and-scheduling-q-0069"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the kernel have more counters and alarms than the OS values?"
 back = "The scheduling extension's OS export adds the objects that the RTE needs for time-outs, plus `OsTaskPeriod`. The kernel is built from the export, not from the hand-written OS values."
@@ -68,7 +68,7 @@ back = "`OsConfigCheck` and `NeoSchedCheck`: check that tasks, events and ISRs i
 [[item]]
 id = "ecu-os-and-scheduling-q-0071"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Explain why the reference package needs generated software-component descriptions for legacy processes."
 model_answer = """

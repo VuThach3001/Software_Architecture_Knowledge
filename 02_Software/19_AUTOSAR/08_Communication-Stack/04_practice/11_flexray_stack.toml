@@ -48,7 +48,7 @@ back = "The PDU was updated. Its numeric value may be identical to the previous 
 
 [[item]]
 id = "ar-communication-stack-q-0070"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "An invented configuration allows at most four PDUs per frame. What does this maximum establish?"

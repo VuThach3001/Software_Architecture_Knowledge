@@ -23,7 +23,7 @@ explanation = "100 divided by 10 gives ten periods. A sample can miss intermedia
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0039"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The monitor reads 40 while a watch on the base shows 41. Which sequence explains this, and where would you sample to test it?"
@@ -48,7 +48,7 @@ back = "The build runs gvared on the relocatable image. It redirects selected va
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Is a watch at the end of the cyclic writer enough to identify what the 10 ms task publishes?"

@@ -11,7 +11,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Com_EOC.arxml", symbols: [Com_BswModuleTiming, EOC_T_xxms] }
     - { package: NeoDELib, path: "NeoDELib", symbols: [ECU-TIMING] }
     - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

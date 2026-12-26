@@ -36,7 +36,7 @@ source = { spec = "R19-11:SWS_OS", section = "7.10.6" }
 [[item]]
 id = "rtaos-q-0071"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which files does the OS tool write to `_neogen/neobuild/filegroup/src_files/corepost` in the reference package?"
 options = ["Kernel C and port assembler files", "The public headers `Os.h` and `Ioc.h`", "The compiled kernel library `RTAOS.a`", "The task bodies, one C file per task"]
@@ -83,7 +83,7 @@ back = "Public headers for callers (Os.h, Ioc.h); configuration C with constant 
 [[item]]
 id = "rtaos-q-0024"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who runs the OS generator in the reference package, in which stage, and what does the link use?"
 back = "The scheduling extension's post-process script calls rtaosgen (RTA-OS 12.3.0) in the corepost stage; the tool compiles the kernel itself into RTAOS.a, and the link uses a reduced copy of that library, not the generated C files."

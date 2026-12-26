@@ -48,7 +48,7 @@ back = "Redundancy keeps two NV copies of one logical value for recovery. A data
 
 [[item]]
 id = "ar-memory-stack-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "NvM works on one job at a time. Does that imply that only one request can wait?"

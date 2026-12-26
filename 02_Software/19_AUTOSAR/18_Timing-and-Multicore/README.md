@@ -40,9 +40,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Timing extensions](01_learning/01_timing_extensions.md) · [practice](04_practice/01_timing_extensions.toml) | `01_learning/01_timing_extensions.md` | draft |
+| 01 | [Timing extensions](01_learning/01_timing_extensions.md) · [practice](04_practice/01_timing_extensions.toml) | `01_learning/01_timing_extensions.md` | reviewed |
 | 02 | [OS applications and partitions](01_learning/02_os_applications_and_partitions.md) · [practice](04_practice/02_os_applications_and_partitions.toml) | `01_learning/02_os_applications_and_partitions.md` | reviewed |
-| 03 | [BSW distribution on multicore](01_learning/03_bsw_distribution_on_multicore.md) · [practice](04_practice/03_bsw_distribution_on_multicore.toml) | `01_learning/03_bsw_distribution_on_multicore.md` | draft |
+| 03 | [BSW distribution on multicore](01_learning/03_bsw_distribution_on_multicore.md) · [practice](04_practice/03_bsw_distribution_on_multicore.toml) | `01_learning/03_bsw_distribution_on_multicore.md` | reviewed |
 
 ## Map
 ```mermaid

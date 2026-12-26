@@ -79,7 +79,7 @@ back = "`KEEP()` protects a section from `--gc-sections`; `NOLOAD` reserves spac
 [[item]]
 id = "compilers-gcc-q-0026"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How the reference package gets its linker file"
 back = "Generated in `build.link.linkerpreproc`: the C preprocessor runs twice over the memory-layout inventories in `NeoConf/NeoBswLib/neo_MemLay` — `group.inv` gives `rel_linker_cmd.lcf` (sections only) for the relocatable link, `locate.inv` gives `prj_linker_cmd.lcf` with the memory regions for the absolute link."

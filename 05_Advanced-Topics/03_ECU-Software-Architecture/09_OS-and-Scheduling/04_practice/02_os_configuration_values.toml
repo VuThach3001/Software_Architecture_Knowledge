@@ -13,7 +13,7 @@ explanation = "SC2 adds timing protection to the basic OS. SC3 adds memory prote
 [[item]]
 id = "ecu-os-and-scheduling-q-0010"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does a configuration with only basic tasks need no `OsEvent`?"
 options = ["Events are added by the RTE export", "Basic tasks run to their end and never wait", "Events are configured in `neo_OsShell`", "Events are not allowed in multicore systems"]
@@ -32,7 +32,7 @@ answer_unit = "ms"
 [[item]]
 id = "ecu-os-and-scheduling-q-0132"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: 15 ISRs are configured, 5 of them category 1. How many ISRs does the generated `Os_Cfg.h` count?"
 answer = 10
@@ -43,7 +43,7 @@ explanation = "The header counts only the category 2 ISRs, because category 1 IS
 [[item]]
 id = "ecu-os-and-scheduling-q-0133"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do you find the number of tasks, ISRs and resources in `Os_EcucValues.arxml`?"
 back = "Count the containers: each `OsTask`, `OsIsr` or `OsResource` is one object. For ISRs also look at the category, for resources at the property (standard or internal), because the generated header counts only category 2 ISRs and standard resources."
@@ -51,7 +51,7 @@ back = "Count the containers: each `OsTask`, `OsIsr` or `OsResource` is one obje
 [[item]]
 id = "ecu-os-and-scheduling-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What the export adds to the OS values"
 back = "`OsTaskPeriod` for every cyclic task, plus counters and alarms for RTE time-outs. So the kernel has more counters and alarms than the project file."
@@ -67,7 +67,7 @@ back = "Start-up, shutdown and error hook. The task-switch hooks and the protect
 [[item]]
 id = "ecu-os-and-scheduling-q-0016"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does an internal resource such as `NeoRes_COOP_ASW0` change in the behaviour of the slow tasks of one core?"
 model_answer = """

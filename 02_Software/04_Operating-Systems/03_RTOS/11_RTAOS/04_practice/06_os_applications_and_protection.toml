@@ -36,7 +36,7 @@ source = { spec = "R19-11:SWS_OS", section = "7.7.1.2" }
 [[item]]
 id = "rtaos-q-0073"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: 21 tasks and 15 ISRs in 4 OS-Applications. How many task and ISR references do the 4 containers hold together?"
 answer = 36

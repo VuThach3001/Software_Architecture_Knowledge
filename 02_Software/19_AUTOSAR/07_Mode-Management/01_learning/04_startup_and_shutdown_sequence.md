@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout", symbols: [EcuM_Cfg_Startup.c, EcuM_Cfg_Shutdown.c, NvM_ReadAll, NvM_WriteAll] }
     - { package: NeoConf, path: "NeoConf/SWAdp/swadp.c", symbols: [Rte_Start] }
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [ShutdownOS, ShutdownAllCores] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

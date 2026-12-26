@@ -23,7 +23,7 @@ explanation = "Every region ends with a `_free` section that takes the remaining
 [[item]]
 id = "ecu-compiler-and-linker-q-0075"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is the ELF several times the size of the hex file the link step writes?"
 options = ["It carries non-loaded sections such as debug information and comments", "The hex format compresses the code and data", "The ELF stores every section twice, once per load address", "The hex file only contains the RAM sections"]
@@ -33,7 +33,7 @@ explanation = "`.comment`, `.debug_info`, `.debug_str`, `.debug_line` and `.VarE
 [[item]]
 id = "ecu-compiler-and-linker-q-0085"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: a flash block has 400 KiB (409,600 bytes); its `_free` section is 26,624 bytes. What percentage of the block is used (one decimal)?"
 answer = 93.5
@@ -43,7 +43,7 @@ abs_tolerance = 0.1
 [[item]]
 id = "ecu-compiler-and-linker-q-0086"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented addresses: a symbol runs from `0x20004a10` to `0x20004a3f` (inclusive). What is its size in bytes?"
 answer = 48
@@ -73,7 +73,7 @@ rubric = [
 [[item]]
 id = "ecu-compiler-and-linker-q-0079"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Seven parts of the final map"
 back = "Header; Image Summary (output sections); Module Summary (group → output section); symbols sorted numerically; symbols sorted alphabetically; Global Cross Reference; Linker section map."

@@ -23,7 +23,7 @@ explanation = "The scheduling extension reads the schedule file and writes the O
 [[item]]
 id = "atlas-system-services-q-0008"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented ECU has four cores, and each core has two OS-Applications. How many OS-Applications does its OS configuration hold?"
 answer = 8
@@ -70,7 +70,7 @@ back = "`Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` in `_neogen/neobuil
 [[item]]
 id = "atlas-system-services-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Kinds of OS objects in the OS configuration of the reference package"
 back = "In `NeoConf/NeoOs/Os/Os_EcucValues.arxml`: tasks, ISRs, resources, OS-Applications, counters, alarms, schedule tables. The OS tool reads the export of the scheduling extension, which can add counters and alarms."

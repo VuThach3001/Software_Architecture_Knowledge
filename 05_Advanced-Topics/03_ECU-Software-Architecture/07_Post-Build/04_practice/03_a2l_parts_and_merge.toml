@@ -33,7 +33,7 @@ explanation = "TR_Methodology 3.6.1.29 takes support data, the map, the flat map
 [[item]]
 id = "ecu-post-build-q-0109"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: the template holds 900 characteristics, the merged A2L 1,100. How many characteristics come from the other parts?"
 answer = 200
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0021"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "List the A2L parts of the reference package and the three things `asap2.a2lmerge` does with them."
 model_answer = """
@@ -65,7 +65,7 @@ rubric = [
 [[item]]
 id = "ecu-post-build-q-0022"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Merge duplicates in an A2L: which differences does the merger report?"
 back = "Objects in both the platform part and the customer snippet that differ: upper or lower limits, conversion coefficients, function versions. Warnings, not errors; log `a2lmerger.log`. A limit warning can be only rounding."
@@ -73,7 +73,7 @@ back = "Objects in both the platform part and the customer snippet that differ: 
 [[item]]
 id = "ecu-post-build-q-0023"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`_internal_org.a2l` vs `_merged.a2l`"
 back = "`_bin/neobuild/<project>_internal_org.a2l`: header + data-stage template with addresses. `_neogen/neobuild/module/asap2/<project>_merged.a2l`: after adding RTE, measurement-copy and interface parts and the snippets."

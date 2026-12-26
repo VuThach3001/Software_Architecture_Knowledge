@@ -60,10 +60,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [ECU state manager](01_learning/01_ecu_state_manager.md) · [practice](04_practice/01_ecu_state_manager.toml) | `01_learning/01_ecu_state_manager.md` | draft |
-| 02 | [BSW mode manager](01_learning/02_bsw_mode_manager.md) · [practice](04_practice/02_bsw_mode_manager.toml) | `01_learning/02_bsw_mode_manager.md` | draft |
-| 03 | [Communication manager](01_learning/03_communication_manager.md) · [practice](04_practice/03_communication_manager.toml) | `01_learning/03_communication_manager.md` | draft |
-| 04 | [Startup and shutdown sequence](01_learning/04_startup_and_shutdown_sequence.md) · [practice](04_practice/04_startup_and_shutdown_sequence.toml) | `01_learning/04_startup_and_shutdown_sequence.md` | draft |
+| 01 | [ECU state manager](01_learning/01_ecu_state_manager.md) · [practice](04_practice/01_ecu_state_manager.toml) | `01_learning/01_ecu_state_manager.md` | reviewed |
+| 02 | [BSW mode manager](01_learning/02_bsw_mode_manager.md) · [practice](04_practice/02_bsw_mode_manager.toml) | `01_learning/02_bsw_mode_manager.md` | reviewed |
+| 03 | [Communication manager](01_learning/03_communication_manager.md) · [practice](04_practice/03_communication_manager.toml) | `01_learning/03_communication_manager.md` | reviewed |
+| 04 | [Startup and shutdown sequence](01_learning/04_startup_and_shutdown_sequence.md) · [practice](04_practice/04_startup_and_shutdown_sequence.toml) | `01_learning/04_startup_and_shutdown_sequence.md` | reviewed |
 
 ## In the Reference Package
 - `NeoESM` (EcuM), `NeoBSMM` (BswM), `NeoComServices/ComM`.

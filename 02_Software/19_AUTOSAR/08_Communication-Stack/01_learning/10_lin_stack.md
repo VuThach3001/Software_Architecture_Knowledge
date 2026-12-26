@@ -17,7 +17,7 @@ sources:
     - { package: configuration_output, path: "_neoout/LinIf_Tp_PBcfg.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: configuration_output, path: "_neoout/LinIf_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

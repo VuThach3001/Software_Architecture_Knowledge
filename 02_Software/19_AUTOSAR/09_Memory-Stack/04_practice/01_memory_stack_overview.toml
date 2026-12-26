@@ -23,7 +23,7 @@ explanation = "The difference is six milliseconds. Each millisecond contains 1,0
 
 [[item]]
 id = "ar-memory-stack-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "After the next startup, EcuM reports an older shutdown time than the one you saw being measured. Describe three checks that find out where the new value was lost."
@@ -32,7 +32,7 @@ rubric = ["Check the RAM value before the save", "Capture the write result of bl
 
 [[item]]
 id = "ar-memory-stack-q-0004"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three identifiers locate a block such as the shutdown block across NvM and MemIf? Give the invented values of the note."
@@ -56,7 +56,7 @@ back = "EEPROM Abstraction (Ea) and the EEPROM driver."
 
 [[item]]
 id = "ar-memory-stack-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "In the reference package, NvM_ReadAll has just read the shutdown block successfully. Where is the saved shutdown time now?"

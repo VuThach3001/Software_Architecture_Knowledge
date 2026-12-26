@@ -57,7 +57,7 @@ rubric = ["Block may be erased or incomplete", "Patterns show that a complete bl
 [[item]]
 id = "ecu-startup-and-shutdown-q-0104"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which hex part of boot control holds the project's own settings?"
 back = "The configuration part, which is computed from the project's values. The code parts are copied from the templates for the device; which optional parts are used also depends on the project."

@@ -24,7 +24,7 @@ explanation = "Only the start-up core calls BswM_Init; every core calls SchM_Ini
 [[item]]
 id = "ecu-startup-and-shutdown-q-0067"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who starts the RTE in this project?"
 options = ["An action list of the BswM rules", "`EcuM_StartupTwo` on the master", "`EcuM_Init` right before StartOS", "A process in the first init task"]
@@ -34,7 +34,7 @@ explanation = "`Rte_Start_Proc` is an early process of the first init task, so t
 [[item]]
 id = "ecu-startup-and-shutdown-q-0130"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: the BswM has one port for CAN with 4 rules, one for LIN with 2 rules and one for diagnostics with 2 rules. All ports are immediate. How many rules does the BswM evaluate at once when the CAN state manager reports a new state?"
 answer = 4
@@ -45,7 +45,7 @@ explanation = "An immediate request evaluates only the rules that use this port,
 [[item]]
 id = "ecu-startup-and-shutdown-q-0069"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Compare the role of the BswM in the AUTOSAR standard with its role in the reference package."
 model_answer = """

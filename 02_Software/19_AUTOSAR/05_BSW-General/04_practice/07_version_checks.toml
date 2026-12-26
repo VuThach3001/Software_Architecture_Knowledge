@@ -82,7 +82,7 @@ back = "vendorID, moduleID, sw_major_version, sw_minor_version, sw_patch_version
 [[item]]
 id = "ar-bsw-general-q-0067"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which version check does `BswM_Init` make at run time in the reference package?"
 back = "It accepts the post-build configuration only if the module id, vendor id and SW major/minor version stored in it match BswM's own published information. That guards against data generated for another BswM version."

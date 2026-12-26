@@ -23,7 +23,7 @@ explanation = "The A2L names an EPK string and its address; the tool reads that 
 [[item]]
 id = "ecu-post-build-q-0117"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The build stops in the last stage, `writeback`. What do you find in `_bin/neobuild`?"
 options = ["Nothing, because this stage copies the files", "Only the ELF and the map of the link", "The files of this build, written by the stages before", "The files of the build before this one"]
@@ -33,7 +33,7 @@ explanation = "Link, `asap2` and `exectarget` write their results directly to `_
 [[item]]
 id = "ecu-post-build-q-0114"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented demo build the actions after the link run from 10:34:00 to 10:40:00. How many seconds is that?"
 answer = 360
@@ -70,7 +70,7 @@ back = "`interfaces/`: ELF, map, relocatable ELF and map, `reloc_vared.elf` (ref
 [[item]]
 id = "ecu-post-build-q-0115"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What are the `.dla` and `.dnm` files next to the ELF?"
 back = "Debugger files of the Green Hills tools. `.dla` archives the debug files of the objects; `.dnm` is the debug symbol table that tells the debugger what to load from it."

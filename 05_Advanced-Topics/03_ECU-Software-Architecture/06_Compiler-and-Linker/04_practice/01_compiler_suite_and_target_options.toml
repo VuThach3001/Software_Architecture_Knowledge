@@ -33,7 +33,7 @@ explanation = "The OS generator builds its 109 C files into `RTAOS.a` itself; th
 [[item]]
 id = "ecu-compiler-and-linker-q-0083"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: a function has 1,000 Thumb instructions. 700 of them have 16 bits, the others have 32 bits. How many bytes of code is that?"
 answer = 2600

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, OsApplication, OsAppMode] }
     - { package: NeoOs, path: "NeoOs/Os/Os_EcucParamDef_confrules.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

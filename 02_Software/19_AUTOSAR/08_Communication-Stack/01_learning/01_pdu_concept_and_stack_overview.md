@@ -26,7 +26,7 @@ sources:
     - { package: configuration_output, path: "_neoout/CanIf_Cfg.h" }
     - { package: configuration_output, path: "_neoout/CanIf_PBcfg.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_Transmit.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Can_Cfg.h" }
     - { package: configuration_output, path: "_neoout/CanTrcv_Cfg.h" }
     - { package: NeoCanStack, path: "NeoCanStack/CanTrcv/CanTrcv_OpMode.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

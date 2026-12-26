@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-04-task-naming-core-partition-raster"
 [[item]]
 id = "ecu-os-and-scheduling-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which OS-Application owns `NeoTask_CZ_A1_10ms` (invented; the letter Z stands for the core number)?"
 options = ["`NeoApp_Z_Q_1`", "`NeoApp_A_Z_1`", "`NeoApp_Z_A_1`", "`NeoApp_1_A_Z`"]
@@ -13,7 +13,7 @@ explanation = "Core Z, partition A, instance 1."
 [[item]]
 id = "ecu-os-and-scheduling-q-0026"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What raster does `2x5ms` in a task name stand for?"
 options = ["10 ms", "2.5 ms", "2 ms and 5 ms", "25 ms"]
@@ -23,7 +23,7 @@ explanation = "`NeoTask_CX_Q1_2x5ms` has a period of 0.0025 s."
 [[item]]
 id = "ecu-os-and-scheduling-q-0027"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which information is NOT encoded in a task name such as `NeoTask_CZ_Q1_10ms`?"
 options = ["Priority", "Core", "Partition", "Raster"]
@@ -33,7 +33,7 @@ explanation = "Priority comes from the configuration; a project may even give th
 [[item]]
 id = "ecu-os-and-scheduling-q-0136"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: 21 tasks, of which 2 are engine-synchronous tasks with functional names. How many tasks show their core in the name?"
 answer = 19
@@ -52,7 +52,7 @@ back = "`NeoTask_C<core 0-5>_<partition Q/C/A><instance 1>_<raster or role>`; th
 [[item]]
 id = "ecu-os-and-scheduling-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Virtual tasks"
 back = "The scheduling extension maps each real task to a core-free virtual task (`NeoTask_CX_Q1_1ms` → `NeoTask_1ms`); virtual task settings (generic ones shipped with the extension, others added or overridden by the project) give event type, cycle and measurement raster once for all."
@@ -60,7 +60,7 @@ back = "The scheduling extension maps each real task to a core-free virtual task
 [[item]]
 id = "ecu-os-and-scheduling-q-0031"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Tasks without a core prefix"
 back = "Engine-synchronous tasks (SyncFirst, SyncIni, SyncPre, SyncS0, SyncS1, NeoEpmNoSync), DSM clear/re-init, FlexRay sync jobs, `NeoTask_ReIniModeM`, `NeoTask_Event_ModeSwitch`. Each exists once in the system; look up the owner in the OS values."

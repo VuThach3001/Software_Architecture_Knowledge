@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/LdCom_Model_Export.arxml" }
     - { package: NeoComServices, path: "NeoComServices/LdCom/LdCom_Transmit.c" }
     - { package: NeoComServices, path: "NeoComServices/LdCom/LdCom_Receive.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

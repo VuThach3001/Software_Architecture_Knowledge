@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-06-target-port-layer"
 [[item]]
 id = "ecu-os-and-scheduling-q-0041"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the target-port folder `neo_Os<Device>R52GHS` contain?"
 options = ["Precompiled kernel libraries for the port", "Assembler start-up code for each core", "Scripts that start the OS generator or GUI, plus metadata", "Hardware-counter drivers for the timers"]
@@ -49,7 +49,7 @@ back = "Category 1 handlers (they run without the OS) · the per-core cross-core
 [[item]]
 id = "ecu-os-and-scheduling-q-0122"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Chain from the system timer to the 1 ms task of core X"
 back = "Compare match → `NeoIsr_neo_OsShell_SystemTimer` → `Os_AdvanceCounter_SystemTimer()` → expiry point of `NeoTable_Drv` is due → `NeoTask_CX_Q1_1ms` is activated → `Os_Cbk_Set_SystemTimer()` programs the next match → dispatch after the ISR."
@@ -57,7 +57,7 @@ back = "Compare match → `NeoIsr_neo_OsShell_SystemTimer` → `Os_AdvanceCounte
 [[item]]
 id = "ecu-os-and-scheduling-q-0047"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Compare a hardware counter with a 1 ms tick ISR driving a software counter. Why does the reference package use hardware counters with 1 ns ticks?"
 model_answer = """
@@ -76,7 +76,7 @@ rubric = [
 [[item]]
 id = "ecu-os-and-scheduling-q-0140"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`SystemTimer` counts 1 ns ticks. A schedule table is started with an invented delay of 20 µs. How many ticks is this?"
 answer = 20000

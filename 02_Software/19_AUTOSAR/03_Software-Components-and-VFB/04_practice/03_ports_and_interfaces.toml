@@ -12,7 +12,7 @@ explanation = "Both instances use one port declaration. The connector selects th
 
 [[item]]
 id = "ar-software-components-and-vfb-q-0061"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented component has 20 required ports. Seven use sender-receiver interfaces and three use client-server interfaces. How many use the remaining trigger category?"

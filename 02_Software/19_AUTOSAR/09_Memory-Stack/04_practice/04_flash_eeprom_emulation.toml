@@ -23,7 +23,7 @@ explanation = "Three pages hold 48 bytes. Subtract the 37 payload bytes."
 
 [[item]]
 id = "ar-memory-stack-q-0035"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A file system keeps two sections and writes the block header after the data. Power fails while the data of a block is being programmed. Which value does the block hold afterwards, and why?"
@@ -48,7 +48,7 @@ back = "Fee must be able to write immediate data without erasing first. Preparin
 
 [[item]]
 id = "ar-memory-stack-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "In an invented layout, a row of 2,048 physical bytes offers only 2,000 logical bytes. What uses the rest?"
@@ -56,7 +56,7 @@ back = "The row's own management data: here a 24-byte header at the start and a 
 
 [[item]]
 id = "ar-memory-stack-q-0033"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "In an invented project, Fee block 84 is 150 bytes long. Why does the reference package still give the next block number 85?"

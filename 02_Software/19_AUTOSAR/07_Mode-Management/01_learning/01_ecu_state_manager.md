@@ -11,7 +11,7 @@ sources:
     - { package: NeoESM, path: "NeoESM/EcuM", symbols: [EcuM_MainFunction.c, EcuM_RequestRUN.c, EcuM_SetState.c] }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg.h", symbols: [ECUM_CFG_MODE_HANDLING, ECUM_SLEEP_SUPPORT_ENABLE, ECUM_NUM_OF_WKP_SOURCES, ECUM_CFG_NUM_RESET_MODES] }
     - { package: configuration_output, path: "_neoout/EcuM_PBcfg.c", symbols: [ECUM_SHUTDOWN_TARGET_OFF] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

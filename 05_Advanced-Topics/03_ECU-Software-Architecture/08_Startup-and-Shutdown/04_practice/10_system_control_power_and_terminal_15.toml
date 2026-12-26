@@ -33,7 +33,7 @@ explanation = "From WAIT the ECU goes either to PREPARE_DRIVE (drive requested) 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0131"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: 20 users can prolong the after-run, and each user is one bit in a bitfield. How many bytes does the bitfield of one state need?"
 answer = 3
@@ -44,7 +44,7 @@ explanation = "One byte holds 8 users. 20 / 8 = 2.5, so 3 bytes are needed."
 [[item]]
 id = "ecu-startup-and-shutdown-q-0077"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Compare how the AUTOSAR EcuM-Flex and the reference package keep the ECU awake after the ignition is switched off."
 model_answer = """

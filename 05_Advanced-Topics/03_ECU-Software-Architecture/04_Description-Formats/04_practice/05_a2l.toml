@@ -43,7 +43,7 @@ tolerance = 0.001
 [[item]]
 id = "ecu-description-formats-q-0037"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe how the final A2L of the reference package is assembled, from the descriptions to `_bin/neobuild`."
 model_answer = """
@@ -60,7 +60,7 @@ rubric = ["MSR parts from the data stage", "AUTOSAR part from McSupportData", "A
 [[item]]
 id = "ecu-description-formats-q-0070"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three kinds of axes of a curve or map in an A2L"
 back = "`STD_AXIS`: the points are stored together with the curve or map. `COM_AXIS`: a reference to a shared axis-point object (`AXIS_PTS`). `FIX_AXIS`: fixed points that are not stored as data."
@@ -68,7 +68,7 @@ back = "`STD_AXIS`: the points are stored together with the curve or map. `COM_A
 [[item]]
 id = "ecu-description-formats-q-0039"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The four stages of the A2L in `_bin/neobuild`"
 back = "`_internal_org.a2l`: before the parts are merged. `_internal.a2l`: all parts, input of the calibration check. Extended A2L: functions grouped by package, edits of the project. `<project>.a2l`: final file, with one more block for hook tools."
@@ -76,7 +76,7 @@ back = "`_internal_org.a2l`: before the parts are merged. `_internal.a2l`: all p
 [[item]]
 id = "ecu-description-formats-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`IF_DATA` and `.aml`"
 back = "`IF_DATA` blocks carry data for one tool or one interface, for example how to measure an object over XCP. An A2ML (`.aml`) definition gives the blocks their type. In the package these definitions are under `NeoTOOLCONF/AGI`, one set per access path."

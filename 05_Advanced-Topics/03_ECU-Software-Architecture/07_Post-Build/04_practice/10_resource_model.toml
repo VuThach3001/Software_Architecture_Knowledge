@@ -23,7 +23,7 @@ explanation = "The analysis sets the hex checksum in the XMI, so every model can
 [[item]]
 id = "ecu-post-build-q-0105"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented numbers: 1,200,000 of 2,000,000 bytes of RAM are used. The local RAM of core 0 has 60,000 bytes free and the shared RAM 736,000 bytes. How many bytes are free in the only other area, the local RAM of core 1?"
 answer = 4000
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0116"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented numbers: an ELF-to-AMALTHEA run finds 1,000 access links and adds 990 of them to the model. How many were ignored?"
 answer = 10
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-post-build-q-0078"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented example: a map-file summary says 800 KB of RAM are free. Why is that not enough to decide whether a new 6 KB function fits, and what does a resource model add?"
 model_answer = """
@@ -70,7 +70,7 @@ back = "`_bin/mtp/e2a/<project>.amxmi`: AMALTHEA model from the ELF (runnables, 
 [[item]]
 id = "ecu-post-build-q-0106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the results summary of the resource analysis contain?"
 back = "Three areas: RAM, application code area and dataset area. For each one it gives used bytes, total, use in percent and a status. It does not say where the free bytes are; the model does."

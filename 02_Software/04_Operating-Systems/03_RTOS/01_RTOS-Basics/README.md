@@ -39,7 +39,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | # | Note | File | Status |
 |---|------|------|--------|
 | 01 | [RTOS objects](01_learning/01_rtos_objects.md) · [practice](04_practice/01_rtos_objects.toml) | `01_learning/01_rtos_objects.md` | reviewed |
-| 02 | [Rate monotonic and rasters](01_learning/02_rate_monotonic_and_rasters.md) · [practice](04_practice/02_rate_monotonic_and_rasters.toml) | `01_learning/02_rate_monotonic_and_rasters.md` | draft |
+| 02 | [Rate monotonic and rasters](01_learning/02_rate_monotonic_and_rasters.md) · [practice](04_practice/02_rate_monotonic_and_rasters.toml) | `01_learning/02_rate_monotonic_and_rasters.md` | reviewed |
 | 03 | [Timing and response time](01_learning/03_timing_and_response_time.md) · [practice](04_practice/03_timing_and_response_time.toml) | `01_learning/03_timing_and_response_time.md` | reviewed |
 
 ## Map

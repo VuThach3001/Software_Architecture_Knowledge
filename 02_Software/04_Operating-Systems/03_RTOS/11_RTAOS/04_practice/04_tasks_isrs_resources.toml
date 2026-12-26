@@ -84,7 +84,7 @@ back = "A resource taken automatically while a task runs (OsResourceProperty = I
 [[item]]
 id = "rtaos-q-0072"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A project has only basic tasks, some tasks with two activations, and several tasks per priority. Which OSEK conformance class is this, and why?"
 back = "BCC2. No events: a basic class (BCC). Queued activations and shared priorities need the \"2\" classes. The reference package has this structure."

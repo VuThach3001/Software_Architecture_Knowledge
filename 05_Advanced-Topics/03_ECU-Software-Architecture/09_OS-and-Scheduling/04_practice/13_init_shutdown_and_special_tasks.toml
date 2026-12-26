@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-13-init-shutdown-and-special-tasks"
 [[item]]
 id = "ecu-os-and-scheduling-q-0097"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What starts `NeoTable_Drv` in normal operation?"
 options = ["Autostart in `NEO_POWERTRAIN_OPERATION`", "The ECU state manager after `StartOS`", "The end hook of the last init task", "The first fast raster task"]
@@ -13,7 +13,7 @@ explanation = "`neo_OsShell_LastIniEndTaskProc` calls `StartScheduleTableRel` as
 [[item]]
 id = "ecu-os-and-scheduling-q-0098"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why can the init steps on different cores never overlap?"
 options = ["They share a spinlock", "Each init task ends with `ChainTask` to the next one", "They all run on the same core", "They have strictly falling priorities"]
@@ -33,7 +33,7 @@ explanation = "The OS shell brings its own shutdown tasks and the table `NeoTabl
 [[item]]
 id = "ecu-os-and-scheduling-q-0147"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented project with 6 OS-Applications: the calibration wake-up 10 ms chain visits each of them once. How many `ChainTask` calls does one cycle need?"
 answer = 5
@@ -44,7 +44,7 @@ explanation = "Six tasks run one after the other. The first five end with `Chain
 [[item]]
 id = "ecu-os-and-scheduling-q-0101"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Pre-drive → drive switch"
 back = "`NeoTask_ReIniModeM`: application off → wait until no core is inside `Asw_Enter`/`Asw_Exit` → run the non-preemptive `IniDrv` task → application on → hook."
@@ -52,7 +52,7 @@ back = "`NeoTask_ReIniModeM`: application off → wait until no core is inside `
 [[item]]
 id = "ecu-os-and-scheduling-q-0102"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Background tasks"
 back = "Basic tasks at priority 0, one `NeoTask_C<n>_Q1_Bg` per core; re-activated by `neo_OsShell_TriggerBg_Proc` in a fast periodic task when `SUSPENDED`."
@@ -60,7 +60,7 @@ back = "Basic tasks at priority 0, one `NeoTask_C<n>_Q1_Bg` per core; re-activat
 [[item]]
 id = "ecu-os-and-scheduling-q-0103"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Event-activated tasks"
 back = "`NeoTask_Event_ModeSwitch` (RTE mode switches, non-preemptive) · tasks with the role `OI` (mostly RTE operation-invoked events) · DSM clear/re-init · FlexRay sync jobs. Their activation limit is often above 1, because events come in bursts."

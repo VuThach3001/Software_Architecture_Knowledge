@@ -33,7 +33,7 @@ explanation = "A folder's time stamp changes whenever a file is added to it; as 
 [[item]]
 id = "make-cmake-q-0019"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented numbers: 750 of the 1,000 dependency files of a build list `NvM_Cfg.h`. What share of all units would a time-stamp build recompile after that header is rewritten (percent)?"
 answer = 75

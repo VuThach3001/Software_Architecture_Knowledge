@@ -11,7 +11,7 @@ sources:
     - { package: NeoComServices, path: "NeoComServices/Com/Com_ReceiveSignal.c" }
     - { package: NeoComServices, path: "NeoComServices/Com/Com_RxIndication.c" }
     - { package: configuration_output, path: "_neoout/Com_Model_Export.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

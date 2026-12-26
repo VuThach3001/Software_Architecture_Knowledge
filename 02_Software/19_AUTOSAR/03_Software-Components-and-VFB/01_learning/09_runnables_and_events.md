@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Component_SWCD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

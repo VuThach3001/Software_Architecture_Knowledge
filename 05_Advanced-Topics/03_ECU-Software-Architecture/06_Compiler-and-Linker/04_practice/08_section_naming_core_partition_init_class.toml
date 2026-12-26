@@ -3,7 +3,7 @@ note = "ecu-compiler-and-linker-n-08-section-naming-core-partition-init-class"
 [[item]]
 id = "ecu-compiler-and-linker-q-0057"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In `.bss.SHRAM0_NEOAPP_0_Q_1_BSS_DATA_SWRESET`, what does `SWRESET` say?"
 options = ["The section is cleared after every reset", "The section survives software resets", "The section belongs to the software-reset handler", "The section is only used before the OS starts"]
@@ -23,7 +23,7 @@ explanation = "Default sections such as `.bss.a4..name` are picked up by the rel
 [[item]]
 id = "ecu-compiler-and-linker-q-0059"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `NEOAPP_4_A_1` in a section name identify?"
 options = ["An OS-Application that runs on core 4", "The fourth OS-Application of all cores", "Alignment 4 in address space A", "The fourth flash block of core 1"]
@@ -33,7 +33,7 @@ explanation = "The name follows `NEOAPP_<core>_<letter>_1`: the first digit is t
 [[item]]
 id = "ecu-compiler-and-linker-q-0095"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented ECU has four cores with three OS-Applications each. How many partition names `NEOAPP_<core>_<letter>_1` can appear in section names?"
 answer = 12
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-compiler-and-linker-q-0061"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The invented variable `Demo_Sync_u64` is declared in a MemMap block for `SYSRAM0` but ends up in `SYSRAM1`. Explain how, and how you would find this out."
 model_answer = """

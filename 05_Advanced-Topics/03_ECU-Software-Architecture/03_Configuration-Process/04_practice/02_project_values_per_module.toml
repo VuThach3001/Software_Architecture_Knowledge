@@ -33,7 +33,7 @@ explanation = "There is no `NeoConf/NeoComServices/ComM` folder; ComM values are
 [[item]]
 id = "ecu-configuration-process-q-0071"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented project: the supplier file defines 2 NvM blocks. The project file defines 3, two of them with the same names as the supplier's. Other values files add 8 blocks, forwarders add 10 and mark 1 block of a values file as deleted. How many blocks does the generated configuration have?"
 answer = 20
@@ -44,7 +44,7 @@ explanation = "Containers with the same name are merged, so supplier and project
 [[item]]
 id = "ecu-configuration-process-q-0014"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "You need to know every NvM block the generator used. Why is `NeoConf/Mem/NvM/NvM_EcucValues.arxml` the wrong place to look, and where do you look instead?"
 model_answer = """

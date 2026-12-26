@@ -3,7 +3,7 @@ note = "ecu-workspace-and-build-pipeline-n-01-from-sources-to-a-flashable-image"
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0060"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which stage has the largest summed action time in the invented demo build?"
 options = ["Compile (about 6,600 C units to object files)", "RTE generation (RTE code, task files, MemMap headers)", "Data (descriptions validated, turned into code and A2L)", "Link (relocatable link, reference adaptation, hex)"]
@@ -53,7 +53,7 @@ rubric = [
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0061"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented demo build the data stage takes 26 of the 54 minutes of summed action time. What percentage of the action time is that?"
 answer = 48

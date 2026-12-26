@@ -11,7 +11,7 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
     - { package: configuration_output, path: "_neoout/Platform_Types.arxml" }
     - { package: configuration_output, path: "_neoout/PlatformBase_Types.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

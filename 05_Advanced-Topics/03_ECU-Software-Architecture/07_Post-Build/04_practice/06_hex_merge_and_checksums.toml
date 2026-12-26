@@ -43,7 +43,7 @@ explanation = "The checksum must cover the final bytes, so it comes after the co
 [[item]]
 id = "ecu-post-build-q-0112"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented sizes: a hex file with 32-byte records has 4.8 MB of text for 2.0 MB of data. How many characters per data byte is that, to one decimal?"
 answer = 2.4
@@ -82,7 +82,7 @@ back = "Block B: its link to C changes, so its bytes change, although its code i
 [[item]]
 id = "ecu-post-build-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Build switch that selects the hex treatment"
 back = "`HEX_TREATMENT` in `NeoTOOLCONF/NeoMake/swbuild_config.xml`; the hex tool's XML configurations are generated from `*.XT` templates into `_neogen/neobuild/module/hexmod`."

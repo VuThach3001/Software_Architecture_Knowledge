@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-12-engine-synchronous-tasks"
 [[item]]
 id = "ecu-os-and-scheduling-q-0089"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the crank path get `NeoTask_SyncPre` started on another core?"
 options = ["It calls `ActivateTask` from the crank ISR", "It sets an OS event that the pre-task waits for", "It raises a software interrupt on the target core", "It starts a schedule table synchronised to angle"]
@@ -13,7 +13,7 @@ explanation = "`CE_NeoESC_ActivateSyncPre` raises `NeoIsr_NeoESC_SyncPreSwActv`;
 [[item]]
 id = "ecu-os-and-scheduling-q-0131"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is a fixed 10 ms budget a poor description of the time that a segment task has?"
 options = ["The segment gets shorter as the engine speeds up", "The segment task always runs in the lowest priority", "The crank interrupt runs on a core without an OS", "The RTE cannot start a task by an external trigger"]
@@ -23,7 +23,7 @@ explanation = "The work per segment stays about the same, but the time between t
 [[item]]
 id = "ecu-os-and-scheduling-q-0091"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How is the next pending sync task found after `NeoTask_SyncS1` ends?"
 options = ["The last task of the chain calls the task-link scheduler", "The crank interrupt activates `NeoTask_SyncPre` once more", "The 1 ms task of this core looks into the FIFO each time", "The OS idle callback reads the queue of the task link"]
@@ -44,7 +44,7 @@ explanation = "50 rev/s, two segments per revolution (720° / 4 = 180°), so 100
 [[item]]
 id = "ecu-os-and-scheduling-q-0093"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Sync task set"
 back = "SyncPre (every angle event, decides) · SyncS0/SyncS1 (segment types) · SyncFirst (first segment) · SyncIni (position re-init) · NeoEpmNoSync (not synchronised, measurement) · follow-up tasks (chained; the last one runs the scheduler). All on one core, usually above the 10 ms raster."
@@ -52,7 +52,7 @@ back = "SyncPre (every angle event, decides) · SyncS0/SyncS1 (segment types) ·
 [[item]]
 id = "ecu-os-and-scheduling-q-0094"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Sample-time stack"
 back = "Many task bodies push their time step at start and pop it at end (`NeoESC/NeoESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
@@ -60,7 +60,7 @@ back = "Many task bodies push their time step at start and pop it at end (`NeoES
 [[item]]
 id = "ecu-os-and-scheduling-q-0095"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Inputs of `RE_NeoESC_Proc`"
 back = "Type of the last engine-position interrupt, system sub-state (drive/post-drive), time since drive start → decides which sync tasks to enqueue."
@@ -68,7 +68,7 @@ back = "Type of the last engine-position interrupt, system sub-state (drive/post
 [[item]]
 id = "ecu-os-and-scheduling-q-0096"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why the reference package serialises sync tasks through a FIFO and chained tasks instead of letting each angle event activate its task directly."
 model_answer = """

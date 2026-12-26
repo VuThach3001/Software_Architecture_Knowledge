@@ -12,7 +12,7 @@ explanation = "Within the named service, match the exact variable reference and 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented example: of 10 imported references, three are services, two are system constants and one is a calibration parameter. One remaining variable matches the adapter. How many variables still need a provider search?"
@@ -40,7 +40,7 @@ back = "The declarations describe a name and type. Check the current import and 
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does stopping at the first export interface miss NeoSrc_tiRun?"
@@ -48,7 +48,7 @@ back = "The first export has no variable references. The second has five, includ
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do three adapter functions selecting __C6_1 give a different count from the two declared WRITE services?"

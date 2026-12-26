@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-07-processes-and-rasters"
 [[item]]
 id = "ecu-os-and-scheduling-q-0048"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the training project, what starts the 100 ms task `NeoTask_CY_Q1_100ms`?"
 options = ["An expiry point of `NeoTable_Drv`", "An OS alarm on `SystemTimer`", "A chain from `NeoTask_CY_Q1_50ms`", "A down-counter near the end of a 10 ms task"]
@@ -13,7 +13,7 @@ explanation = "Rasters of 20 ms and above come from `neo_OsShell_ActivateLongPer
 [[item]]
 id = "ecu-os-and-scheduling-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why are the 10 ms tasks spread over several offsets of the 10 ms cycle?"
 options = ["Because each core has its own schedule table", "Because the timer cannot fire twice in a millisecond", "To lower the peak load in any one millisecond", "To give each core its own 10 ms phase"]
@@ -23,7 +23,7 @@ explanation = "Spreading avoids all 10 ms work landing in the same slot as the f
 [[item]]
 id = "ecu-os-and-scheduling-q-0141"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A repeating 10 ms schedule table activates a 1 ms, a 5 ms and a 2.5 ms task, all starting at offset 0. How many expiry points does it need?"
 answer = 12
@@ -52,7 +52,7 @@ back = "A `void f(void)` function with no own timing; the schedule specification
 [[item]]
 id = "ecu-os-and-scheduling-q-0053"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three levels of raster activation"
 back = "1. `NeoTable_Drv` (rasters up to 10 ms). 2. Long-period counter in one fast periodic task (20 ms–1 s). 3. A process at the end of a slow task activates its twin on another core."
@@ -60,7 +60,7 @@ back = "1. `NeoTable_Drv` (rasters up to 10 ms). 2. Long-period counter in one f
 [[item]]
 id = "ecu-os-and-scheduling-q-0142"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do the long-period counters have different start values?"
 back = "The start value decides in which 10 ms slot a raster runs for the first time. With different values the slow tasks fall into different slots, so the load is spread. Invented example: 1 for 20 ms (slots 1, 3, 5 …) and 2 for 100 ms (slots 2, 12, 22 …) never meet."
@@ -68,7 +68,7 @@ back = "The start value decides in which 10 ms slot a raster runs for the first 
 [[item]]
 id = "ecu-os-and-scheduling-q-0055"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name one advantage and one risk of activating all slow rasters from a counter inside one fast task (here a 10 ms task) instead of from the schedule table."
 model_answer = """

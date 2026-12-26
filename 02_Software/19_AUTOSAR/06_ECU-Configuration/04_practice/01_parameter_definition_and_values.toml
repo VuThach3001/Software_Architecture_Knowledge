@@ -36,7 +36,7 @@ source = { spec = "R19-11:TPS_ECUConfiguration", section = "2.3.4.3.1" }
 [[item]]
 id = "ar-ecu-configuration-q-0033"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented module definition has 40 parameters: 15 enumerations, 12 integers, 9 booleans, and the rest are strings. How many strings does it define?"
 answer = 4

@@ -12,7 +12,7 @@ explanation = "Follow each OS application to OsApplicationCoreRef. Different app
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0062"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented route inventory contains 9 IOC objects. Five stay on core Z, and all others have different sending and receiving cores. How many are cross-core objects?"
@@ -23,7 +23,7 @@ explanation = "9 - 5 = 4. Count each communication container once, even though i
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0063"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A consumer on core Y sees an old value on Rte_Rx_000000. How would you separate a skipped write from a late read?"
@@ -40,7 +40,7 @@ back = "It can obtain the latest available sample. Earlier values may already ha
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0065"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why would breakpoints on a pull callback and an IOC function both miss a route such as Rte_Rx_000001 in the example?"

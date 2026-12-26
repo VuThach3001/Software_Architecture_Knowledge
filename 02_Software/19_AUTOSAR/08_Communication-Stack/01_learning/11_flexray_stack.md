@@ -16,7 +16,7 @@ sources:
     - { package: NeoFrStack, path: "NeoFrStack/Fr/Fr.c" }
     - { package: NeoFrStack, path: "NeoFrStack/FrSM/FrSM.c" }
     - { package: NeoFrStack, path: "NeoFrStack/FrNm/FrNm.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/Rte/Rte/Rte_UserCfg.h", symbols: [RTE_RESOURCE_IMPL] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h", symbols: [neo_BswSrv_GetLockCommon, neo_BswSrv_SuspendCoreLocalInt] }
     - { package: NeoConf, path: "NeoConf/NeoComPtc/CanTp/CanTp_Cfg_SchM.h", symbols: [SchM_Enter_CanTp_EXCLUSIVE_AREA] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

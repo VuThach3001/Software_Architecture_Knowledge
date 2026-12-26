@@ -3,7 +3,7 @@ note = "rtaos-n-07-multicore-and-ioc"
 [[item]]
 id = "rtaos-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The master core calls StartOS with NEO_MODE_A, a slave core with DONOTCARE. Which mode does the slave core run in?"
 options = ["NEO_MODE_A, as on the master", "OSDEFAULTAPPMODE, the fallback", "No mode: StartOS loops forever", "Each core keeps its own mode"]
@@ -85,7 +85,7 @@ back = "Unqueued: last-is-best data semantics, IocWrite_/IocRead_. Queued: FIFO 
 [[item]]
 id = "rtaos-q-0056"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does Os_StartCoreGate do in the reference package?"
 back = "It is a macro for the RTA-OS service Os_AwaitStartup: the master core passes at once, the other cores wait until its StartCore releases them. A gate, not a barrier where all cores meet; the real meetings are inside StartOS."

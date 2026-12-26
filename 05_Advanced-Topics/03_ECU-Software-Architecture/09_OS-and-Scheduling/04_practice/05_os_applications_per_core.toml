@@ -3,7 +3,7 @@ note = "ecu-os-and-scheduling-n-05-os-applications-per-core"
 [[item]]
 id = "ecu-os-and-scheduling-q-0033"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the training project of the note, `SystemTimer` and the schedule tables are on core X, partition `Q`. Which OS-Application owns them?"
 options = ["`NeoApp_Y_Q_1`", "`NeoApp_Y_C_1`", "`NeoApp_X_Q_1`", "`NeoApp_Z_Q_1`"]
@@ -23,7 +23,7 @@ explanation = "The application keeps privileged mode, but its writes are restric
 [[item]]
 id = "ecu-os-and-scheduling-q-0137"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In a table of tasks and ISRs per core, one core has very few tasks but most of the ISRs. What does this core mainly do?"
 options = ["It serves peripherals", "It runs the slow rasters", "It runs the background work", "It starts the other cores"]
@@ -33,7 +33,7 @@ explanation = "ISRs react to timers, converters and bus controllers. A core with
 [[item]]
 id = "ecu-os-and-scheduling-q-0138"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented project: 15 ISRs, 9 of them on core Z. What share of all ISRs does core Z serve?"
 answer = 60
@@ -44,7 +44,7 @@ explanation = "9 / 15 = 0.60."
 [[item]]
 id = "ecu-os-and-scheduling-q-0037"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "OS-Applications of the reference package"
 back = "Named `NeoApp_<core>_<partition letter>_1`; one core can have several. Each one references its core (`OsApplicationCoreRef`) and its own `EcucPartition` (`OsAppEcucPartitionRef`)."
@@ -52,7 +52,7 @@ back = "Named `NeoApp_<core>_<partition letter>_1`; one core can have several. E
 [[item]]
 id = "ecu-os-and-scheduling-q-0139"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do you find the work split between the cores from the OS values?"
 back = "Every OS-Application references one core and lists its tasks, ISRs, counters and schedule tables. Count these references per OS-Application and add them up per core. Many ISRs and few tasks: the core serves peripherals. The core of the system timer also owns the schedule tables."

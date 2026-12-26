@@ -2,7 +2,7 @@ note = "ecu-rte-and-legacy-processes-n-05-rte-plugins-in-use"
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0025"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Two plugin families appear in the generation log. What shows that a particular explicit write uses one of them?"
@@ -12,7 +12,7 @@ explanation = "Follow the write body in Rte.c to the plugin call. A generator in
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented example: one plugin family supplies 6 FreeMarker templates and another supplies 9. How many templates would an inventory of both families count before selection?"
@@ -24,7 +24,7 @@ explanation = "There are 6 + 9 = 15 available templates. To identify a selected 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0073"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A trace reaches the return hook of an explicit write wrapper that calls a plugin. Has the plugin finished the write? How would you find out, and how would you check the outcome?"
 model_answer = "The hook alone does not tell. Read the wrapper in Rte.c and compare the position of the return hook with the plugin call. If the hook stands before the call, the write may not have started. Inspect the result after the write returns. If the caller asks for feedback, match the access suffix to the separate Rte_Feedback operation and trace its entry and result."
@@ -41,14 +41,14 @@ back = "R19-11 marks the plugin requirements in SWS_RTE chapter 7 as draft. Chec
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0074"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Can a confirmed explicit write through a plugin establish that an implicit write uses the same path?"
 back = "No. Explicit and implicit access are separate capabilities of a plugin. Read the capabilities in its configuration values and follow the generated implicit access separately."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where can you distinguish a lifecycle call of a plugin from a transfer?"

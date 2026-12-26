@@ -12,7 +12,7 @@ explanation = "The two ports lie on opposite sides of one composition boundary."
 
 [[item]]
 id = "ar-software-components-and-vfb-q-0062"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented file contains 50 assembly records and 42 distinct provider endpoint pairs. How many records remain after reserving one per distinct pair?"

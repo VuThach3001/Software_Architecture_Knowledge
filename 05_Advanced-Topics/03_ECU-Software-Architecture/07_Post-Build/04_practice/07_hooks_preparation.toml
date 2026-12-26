@@ -34,7 +34,7 @@ explanation = "3 x 48 + 5,000 = 5,144 bytes. 5,144 / 8,192 = 62.8 %."
 [[item]]
 id = "ecu-post-build-q-0113"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "In the invented demo build the actions after the link take 360 s, and the hooks preparation takes 120 s of them. What share is that, in percent?"
 answer = 33.3

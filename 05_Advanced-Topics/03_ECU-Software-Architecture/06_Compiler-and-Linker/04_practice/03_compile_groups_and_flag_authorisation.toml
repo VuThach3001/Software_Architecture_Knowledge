@@ -13,7 +13,7 @@ explanation = "`--gliwa_t1 y` adds one macro to the command; all other flags are
 [[item]]
 id = "ecu-compiler-and-linker-q-0018"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A project adds a flag that is not on the authorisation list. What does the abstraction tool do?"
 options = ["A warning in the group log, and the compile goes on", "The build stops before the compile stage begins", "The flag is silently dropped from the command", "The flag is used only for the assembly group"]
@@ -33,7 +33,7 @@ explanation = "`LINKER_INV_ABS_…` is for preprocessing the locate inventory; `
 [[item]]
 id = "ecu-compiler-and-linker-q-0087"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented authorisation list has 5 device types with six tasks each. How many task entries is that?"
 answer = 30
@@ -43,7 +43,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-compiler-and-linker-q-0088"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A device type is missing from the flag authorisation list. What do the logs of a build for this device show, and what would make the check useful again?"
 model_answer = """
