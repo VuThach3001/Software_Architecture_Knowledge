@@ -2,7 +2,7 @@ note = "ecu-bsw-can-stack-n-02-can-driver"
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the interrupt handler clear the flag before it reads the FIFO?"
@@ -10,7 +10,7 @@ back = "A frame that arrives during the loop sets the flag again. So a new inter
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0055"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "A controller clock of 40 MHz shall give 500 kbit/s. Which number of time quanta per bit is not possible?"
@@ -20,7 +20,7 @@ explanation = "40,000,000 / (500,000 x 15) = 5.33. The prescaler must be a whole
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0056"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The controller clock is 60 MHz, the bit rate 500 kbit/s, and a bit has 12 time quanta (invented values). Which prescaler do you need?"
@@ -31,7 +31,7 @@ explanation = "60,000,000 / (500,000 x 12) = 10."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0057"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A bit has 10 time quanta: 1 synchronisation, 4 propagation, 2 phase 1 and 3 phase 2 (invented values). Where is the sample point in percent?"
@@ -42,7 +42,7 @@ explanation = "(1 + 4 + 2) / 10 = 70 %."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0058"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain how the message RAM of an M_CAN controller differs from fixed mailboxes, and what the configuration must decide."
@@ -51,7 +51,7 @@ rubric = ["One block of RAM instead of fixed mailboxes", "Areas for filters, rec
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0059"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "The receive loop reads the fill level of the FIFO only once. What is the advantage?"
@@ -59,7 +59,7 @@ back = "It handles a fixed number of frames, so the time in one interrupt has an
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0060"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Can the mode indication reach CanSM before `Can_SetControllerMode` returns?"

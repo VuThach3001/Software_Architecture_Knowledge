@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/CanTrcv_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/CanTrcv_Cfg.c" }
     - { package: NeoIoExtDev, path: "NeoIoExtDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

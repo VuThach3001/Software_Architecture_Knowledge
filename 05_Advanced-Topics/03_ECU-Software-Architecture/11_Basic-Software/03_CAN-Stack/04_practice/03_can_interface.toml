@@ -2,7 +2,7 @@ note = "ecu-bsw-can-stack-n-03-can-interface"
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0015"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "A PDU waits in the CanIf buffer with value 5. The upper layer sends the same PDU with value 6. What reaches the bus?"
@@ -12,7 +12,7 @@ explanation = "A PDU is stored only once. The second request overwrites the data
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which waiting PDU does CanIf send first after a transmit confirmation?"
@@ -20,7 +20,7 @@ back = "The one with the lowest CAN id among the entries for this hardware objec
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0061"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented bus has 6 full transmit objects and 2 basic ones. The basic objects have buffers of 5 and 3 places, one place per PDU. How many transmit PDUs does this serve?"
@@ -31,7 +31,7 @@ explanation = "Each full object carries one PDU: 6 + 5 + 3 = 14."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0062"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "After a start, an ECU receives frames but every transmit request returns `E_NOT_OK`. Which CanIf state explains this, and who normally ends it?"
@@ -40,7 +40,7 @@ rubric = ["PDU mode is Tx offline", "Reception works and transmission is blocked
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0063"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A basic receive object has a sorted list of 60 ids. How many compares does a binary search need at most?"
@@ -50,7 +50,7 @@ explanation = "Each compare halves the rest. 2 to the power of 6 is 64, so 6 com
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0064"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do the PDUs of CanTp need a small configured length?"
@@ -58,7 +58,7 @@ back = "A transport frame may be short. A fixed minimum of 8 bytes would drop va
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0065"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why has a full transmit object no software buffer?"

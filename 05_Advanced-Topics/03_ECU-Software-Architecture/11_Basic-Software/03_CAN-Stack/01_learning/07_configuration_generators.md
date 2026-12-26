@@ -20,7 +20,7 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/neo_Can/neo_CanMcan.neobam" }
     - { package: configuration_output, path: "_neoout/CanSM_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/NeoCanStack_Report.csv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

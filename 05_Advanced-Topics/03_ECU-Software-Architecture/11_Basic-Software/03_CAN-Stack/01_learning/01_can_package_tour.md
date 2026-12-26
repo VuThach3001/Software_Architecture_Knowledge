@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/CanIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/PduR_dLoIf.c" }
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

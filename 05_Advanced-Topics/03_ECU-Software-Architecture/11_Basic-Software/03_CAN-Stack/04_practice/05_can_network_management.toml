@@ -2,7 +2,7 @@ note = "ecu-bsw-can-stack-n-05-can-network-management"
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between normal operation and ready sleep?"
@@ -10,7 +10,7 @@ back = "In normal operation the node needs the bus and sends NM frames. In ready
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0035"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "A bus stays awake too long. What do you look for in the trace?"
@@ -18,7 +18,7 @@ back = "The sender of the last NM frame. That node kept the bus awake."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0072"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented network has an NM timeout of 3,000 ms and a wait before bus sleep of 2,000 ms. The last NM frame is seen at 20.0 s. At what time in seconds does the bus sleep?"
@@ -29,7 +29,7 @@ explanation = "20.0 + 3.0 + 2.0 = 25.0 s, plus small delays of the main function
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0073"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A cycle time for immediate NM frames is configured, and the number of immediate frames is 0. How does the node start?"
@@ -39,7 +39,7 @@ explanation = "The fast phase needs both values. With 0 immediate frames it does
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0074"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The message cycle of an invented network is 400 ms. Somebody proposes an NM timeout of 800 ms. What is the problem, and what would be better?"
@@ -48,7 +48,7 @@ rubric = ["One lost frame already brings the next one to the limit", "A timeout 
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0075"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "In the receive path of this package, a user function can stand between CanIf and CanNm. What is its purpose?"
@@ -58,7 +58,7 @@ explanation = "One CanIf entry covers a whole block of ids. The user function so
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0076"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "When does CanNm restart its NM timeout after a frame arrives?"

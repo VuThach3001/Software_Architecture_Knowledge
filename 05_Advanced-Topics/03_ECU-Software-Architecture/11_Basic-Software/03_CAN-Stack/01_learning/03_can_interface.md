@@ -14,7 +14,7 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_Controller.c", symbols: [CanIf_SetControllerMode, CanIf_ControllerModeIndication] }
     - { package: configuration_output, path: "_neoout/CanIf_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/CanIf_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

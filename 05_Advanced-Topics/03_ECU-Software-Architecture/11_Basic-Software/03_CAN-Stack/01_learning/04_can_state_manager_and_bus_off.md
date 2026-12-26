@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Can.c", symbols: [Can_MainFunction_BusOff] }
     - { package: configuration_output, path: "_neoout/CanSM_PBcfg.c" }
     - { package: NeoBSMM, path: "NeoBSMM/BswM/BswM_CanSM.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

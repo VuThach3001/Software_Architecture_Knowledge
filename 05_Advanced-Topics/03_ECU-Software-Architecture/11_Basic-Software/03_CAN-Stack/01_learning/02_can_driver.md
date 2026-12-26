@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Can.c", symbols: [Can_Write, Can_SetControllerMode, Can_MainFunction_BusOff] }
     - { package: configuration_output, path: "_neoout/Can_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Can_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -48,13 +48,13 @@ Each note has seven practice items in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [CAN package tour](01_learning/01_can_package_tour.md) · [practice](04_practice/01_can_package_tour.toml) | `01_learning/01_can_package_tour.md` | draft |
-| 02 | [CAN driver](01_learning/02_can_driver.md) · [practice](04_practice/02_can_driver.toml) | `01_learning/02_can_driver.md` | draft |
-| 03 | [CAN interface](01_learning/03_can_interface.md) · [practice](04_practice/03_can_interface.toml) | `01_learning/03_can_interface.md` | draft |
-| 04 | [CAN state manager and bus off](01_learning/04_can_state_manager_and_bus_off.md) · [practice](04_practice/04_can_state_manager_and_bus_off.toml) | `01_learning/04_can_state_manager_and_bus_off.md` | draft |
-| 05 | [CAN network management](01_learning/05_can_network_management.md) · [practice](04_practice/05_can_network_management.toml) | `01_learning/05_can_network_management.md` | draft |
-| 06 | [CAN transceiver](01_learning/06_can_transceiver.md) · [practice](04_practice/06_can_transceiver.toml) | `01_learning/06_can_transceiver.md` | draft |
-| 07 | [Configuration generators](01_learning/07_configuration_generators.md) · [practice](04_practice/07_configuration_generators.toml) | `01_learning/07_configuration_generators.md` | draft |
+| 01 | [CAN package tour](01_learning/01_can_package_tour.md) · [practice](04_practice/01_can_package_tour.toml) | `01_learning/01_can_package_tour.md` | reviewed |
+| 02 | [CAN driver](01_learning/02_can_driver.md) · [practice](04_practice/02_can_driver.toml) | `01_learning/02_can_driver.md` | reviewed |
+| 03 | [CAN interface](01_learning/03_can_interface.md) · [practice](04_practice/03_can_interface.toml) | `01_learning/03_can_interface.md` | reviewed |
+| 04 | [CAN state manager and bus off](01_learning/04_can_state_manager_and_bus_off.md) · [practice](04_practice/04_can_state_manager_and_bus_off.toml) | `01_learning/04_can_state_manager_and_bus_off.md` | reviewed |
+| 05 | [CAN network management](01_learning/05_can_network_management.md) · [practice](04_practice/05_can_network_management.toml) | `01_learning/05_can_network_management.md` | reviewed |
+| 06 | [CAN transceiver](01_learning/06_can_transceiver.md) · [practice](04_practice/06_can_transceiver.toml) | `01_learning/06_can_transceiver.md` | reviewed |
+| 07 | [Configuration generators](01_learning/07_configuration_generators.md) · [practice](04_practice/07_configuration_generators.toml) | `01_learning/07_configuration_generators.md` | reviewed |
 
 ## In the Reference Package
 - `NeoCanStack`: `neo_Can` (M_CAN controller driver, delivered as a template), CanIf, CanSM, CanNm, CanTrcv.

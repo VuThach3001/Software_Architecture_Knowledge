@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/CanNm_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/CanNm_Cfg_Internal.h" }
     - { package: NeoComCo, path: "NeoComCo/NeoNmAppl_UsrData/neonmappl_usrdata.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

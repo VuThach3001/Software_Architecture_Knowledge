@@ -2,7 +2,7 @@ note = "ecu-bsw-can-stack-n-07-configuration-generators"
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0043"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which kind of action changes the configuration but writes no C code?"
@@ -12,7 +12,7 @@ explanation = "Forwarders add or change values. Validators only read them. Gener
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0045"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A CanIf value in the generated table is wrong. The project folder of CanIf looks correct. Where can the value come from, and how do you search?"
@@ -21,7 +21,7 @@ rubric = ["Another package forwards values into CanIf", "Find the actions that c
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which pair uses Java classes with FreeMarker templates?"
@@ -31,7 +31,7 @@ explanation = "CanNm and CanTrcv use Java and FreeMarker. The driver, CanIf and 
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which generated file do you open first to look up a CAN driver or CanIf setting?"
@@ -39,7 +39,7 @@ back = "The CSV report of the CAN stack in the output folder. It lists the setti
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0049"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why do validators run before generators?"
@@ -47,7 +47,7 @@ back = "A bad configuration then stops the build before any code is written from
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0082"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented waiting time of 0.6 s is configured. The main function runs every 20 ms. Which number does the generator write into the C table?"
@@ -58,7 +58,7 @@ explanation = "(0.6 × 1000) / (0.02 × 1000) = 600 / 20 = 30."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0083"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "A time of 0.205 s is converted into 10 ms ticks. What must you watch?"

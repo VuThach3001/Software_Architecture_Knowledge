@@ -2,7 +2,7 @@ note = "ecu-bsw-can-stack-n-04-can-state-manager-and-bus-off"
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What still works during the L1 or L2 wait?"
@@ -10,7 +10,7 @@ back = "Reception. The PDU mode is Tx offline, so only transmission is blocked."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0066"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What does CanSM do first after a bus-off, by the standard and in this package?"
@@ -20,7 +20,7 @@ explanation = "The controller is restarted at once. Only transmission waits for 
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0067"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented CanSM runs every 20 ms. Its timer gets the first tick in the activation that detects the bus-off. The wait is 30 ticks. After how many milliseconds is it over?"
@@ -31,7 +31,7 @@ explanation = "30 ticks span 29 periods: 29 × 20 ms = 580 ms."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0068"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain why bus-off recovery has a short and a long waiting time, and when CanSM changes from one to the other."
@@ -40,7 +40,7 @@ rubric = ["Short wait for short disturbances", "Long wait when the fault stays, 
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0069"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "General CAN knowledge: a restarted controller must see 128 times 11 recessive bits. How long is that at 250 kbit/s in milliseconds?"
@@ -51,7 +51,7 @@ explanation = "128 × 11 = 1,408 bits. 1,408 / 250,000 s = 5.632 ms."
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0070"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two ways does the standard offer to decide that the bus is healthy after a bus-off?"
@@ -59,7 +59,7 @@ back = "No new bus-off for the TxEnsured time, or a real transmit confirmation. 
 
 [[item]]
 id = "ecu-bsw-can-stack-q-0071"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why must TxEnsured be longer than the period of the fastest cyclic PDU?"
