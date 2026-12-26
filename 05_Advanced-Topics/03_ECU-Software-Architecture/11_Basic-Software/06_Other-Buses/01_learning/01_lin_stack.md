@@ -17,7 +17,7 @@ sources:
     - { package: NeoLinStack, path: "NeoLinStack/LinIf/LinTp_Prv.h" }
     - { package: NeoBSMM, path: "NeoBSMM/BswM/BswM_Prv_AC.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

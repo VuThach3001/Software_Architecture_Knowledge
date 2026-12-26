@@ -2,7 +2,7 @@ note = "ecu-bsw-other-buses-n-02-flexray-stack"
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0008"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What starts the FlexRay job list in normal operation of the reference package?"
@@ -12,7 +12,7 @@ explanation = "The interrupt counts the timer events of the cycle and activates 
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why do the main functions of Com, IpduM and SecOC for transmission run before the job list in the task of the transmission job?"
@@ -22,7 +22,7 @@ explanation = "The job list collects the frames. Com packs the signals just befo
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented structure: jobs are numbered from 0 to 127, with two jobs per cycle. Which job number belongs to the second timer interrupt of cycle 41?"
@@ -33,7 +33,7 @@ explanation = "41 × 2 = 82 is the first job of the cycle. The second one is 83.
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0011"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The job list is lost in cycle 63 of 0 to 63. FrIf_SyncJob adds two cycles. In which cycle does it start to search for the next job?"
@@ -44,7 +44,7 @@ explanation = "(63 + 2) mod 64 = 1."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Compare the start of the job list in the standard with the reference package. What does the package gain from its way?"
@@ -53,7 +53,7 @@ rubric = ["Standard: interrupt routine of the timer", "A separate high-priority 
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "In which order does FrIf_JobListExec work?"
@@ -61,7 +61,7 @@ back = "Read and compare the time, set the timer for the next job, receive, conf
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Invented numbers: how can 25 message buffers serve 40 frames?"
@@ -69,7 +69,7 @@ back = "With buffer multiplexing. One buffer serves several frames at different 
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a FlexRay job?"

@@ -2,7 +2,7 @@ note = "ecu-bsw-other-buses-n-03-flexray-os-synchronisation"
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0039"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Work in the package needs the FlexRay time. How does it get this time without a coupled OS schedule table?"
@@ -12,7 +12,7 @@ explanation = "The FlexRay controller has its own timer. Its interrupt activates
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The FlexRay timer interrupts stop. What happens to the FlexRay tasks after the time-out?"
@@ -22,7 +22,7 @@ explanation = "After the time-out a process in a fast periodic task activates al
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The OS clock and the bus clock differ by 50 ppm. After how many seconds has a 5 ms task moved through its whole period against the bus?"
@@ -33,7 +33,7 @@ explanation = "50 ppm is 0.05 ms per second. 5 / 0.05 = 100 s."
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0019"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A pattern has 4,000 macroticks. The bus time at the next sync task will be 3,900 and the wanted time is 100. How many macroticks long is the shorter way?"
@@ -44,7 +44,7 @@ explanation = "The plain difference is 3,800. The other way round is 4,000 − 3
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0020"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A test engineer reports that a value sent over FlexRay is sometimes fresh and sometimes almost one task period old, although nothing changed in the software. The OS time is not coupled to the bus time. Explain the effect."
@@ -53,7 +53,7 @@ rubric = ["Two independent clocks", "No synchronisation between them", "The posi
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between implicit and explicit synchronisation of an OS schedule table?"
@@ -61,7 +61,7 @@ back = "Implicit: the global time itself is the counter of the table. Explicit: 
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does a FlexRay task know who started it?"
@@ -69,7 +69,7 @@ back = "The starter writes a mark into a small queue next to each activation. Th
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0023"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three places show whether neo_FrOsSync is active in a build?"

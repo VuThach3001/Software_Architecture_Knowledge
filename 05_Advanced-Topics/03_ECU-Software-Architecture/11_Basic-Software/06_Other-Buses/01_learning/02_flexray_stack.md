@@ -15,7 +15,7 @@ sources:
     - { package: NeoFrStack, path: "NeoFrStack/FrIf/FrIf.c" }
     - { package: NeoFrStack, path: "NeoFrStack/Fr/neo_Fr.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

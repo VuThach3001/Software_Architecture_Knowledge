@@ -14,7 +14,7 @@ sources:
     - { package: NeoSentStack, path: "NeoSentStack/neo_SentIf/neo_SentIf_GetChData.c" }
     - { package: NeoSentStack, path: "NeoSentStack/neo_SentIf" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

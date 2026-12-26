@@ -13,7 +13,7 @@ sources:
     - { package: NeoOs, path: "NeoOs/neo_FrOsSync/neo_FrOsSync_Types.h" }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
     - { package: configuration_output, path: "_neoout/neocomscl_coor_auto_fr.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

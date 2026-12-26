@@ -50,11 +50,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [LIN stack](01_learning/01_lin_stack.md) · [practice](04_practice/01_lin_stack.toml) | `01_learning/01_lin_stack.md` | draft |
-| 02 | [FlexRay stack](01_learning/02_flexray_stack.md) · [practice](04_practice/02_flexray_stack.toml) | `01_learning/02_flexray_stack.md` | draft |
-| 03 | [FlexRay–OS synchronisation](01_learning/03_flexray_os_synchronisation.md) · [practice](04_practice/03_flexray_os_synchronisation.toml) | `01_learning/03_flexray_os_synchronisation.md` | draft |
-| 04 | [SENT stack](01_learning/04_sent_stack.md) · [practice](04_practice/04_sent_stack.toml) | `01_learning/04_sent_stack.md` | draft |
-| 05 | [Serial links to companion chips](01_learning/05_serial_links_to_companion_chips.md) · [practice](04_practice/05_serial_links_to_companion_chips.toml) | `01_learning/05_serial_links_to_companion_chips.md` | draft |
+| 01 | [LIN stack](01_learning/01_lin_stack.md) · [practice](04_practice/01_lin_stack.toml) | `01_learning/01_lin_stack.md` | reviewed |
+| 02 | [FlexRay stack](01_learning/02_flexray_stack.md) · [practice](04_practice/02_flexray_stack.toml) | `01_learning/02_flexray_stack.md` | reviewed |
+| 03 | [FlexRay–OS synchronisation](01_learning/03_flexray_os_synchronisation.md) · [practice](04_practice/03_flexray_os_synchronisation.toml) | `01_learning/03_flexray_os_synchronisation.md` | reviewed |
+| 04 | [SENT stack](01_learning/04_sent_stack.md) · [practice](04_practice/04_sent_stack.toml) | `01_learning/04_sent_stack.md` | reviewed |
+| 05 | [Serial links to companion chips](01_learning/05_serial_links_to_companion_chips.md) · [practice](04_practice/05_serial_links_to_companion_chips.toml) | `01_learning/05_serial_links_to_companion_chips.md` | reviewed |
 
 ## In the Reference Package
 - Bus stacks: `NeoLinStack`, `NeoFrStack` and `NeoSentStack`.

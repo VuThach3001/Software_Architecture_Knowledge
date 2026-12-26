@@ -15,7 +15,7 @@ sources:
     - { package: Mcal, path: "Mcal/neo_Msc/neo_Msc_St_Msc.c" }
     - { package: Mcal, path: "Mcal/neo_C2c/neo_C2c_Types.h" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Isr_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

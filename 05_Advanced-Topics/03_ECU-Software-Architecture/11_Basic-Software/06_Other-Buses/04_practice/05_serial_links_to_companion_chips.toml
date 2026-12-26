@@ -2,7 +2,7 @@ note = "ecu-bsw-other-buses-n-05-serial-links-to-companion-chips"
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0032"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "neo_Msc_Transmit returned E_OK. What does the caller know?"
@@ -12,7 +12,7 @@ explanation = "In normal operation the function only puts the command into a que
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "You find the source folder of the chip-to-chip driver neo_C2c. What proves that a project uses the driver?"
@@ -22,7 +22,7 @@ explanation = "Folder, types and object files exist in every project. Only code 
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0034"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The handler is busy until 60 µs. R1 (priority 0, 60 µs), W1 (priority 1, 5 µs) and W2 (priority 1, 5 µs) wait in the queues, in this order of arrival. When does R1 start? Enter microseconds."
@@ -33,7 +33,7 @@ explanation = "Priority 1 goes first: W1 from 60 to 65 µs and W2 from 65 to 70 
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0035"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain the difference between signals and commands on the microsecond channel."
@@ -42,7 +42,7 @@ rubric = ["Signals switch loads", "Hardware sends signals repeatedly", "Commands
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which command does the handler of neo_Msc take next?"
@@ -50,7 +50,7 @@ back = "The oldest one in the queue with the highest priority. A command on the 
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is the fault information of a companion chip about one task period old?"
@@ -58,7 +58,7 @@ back = "The driver process reads the answers of its last requests and then reque
 
 [[item]]
 id = "ecu-bsw-other-buses-q-0038"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Name one advantage and one disadvantage of a separate pin for each switching signal."
