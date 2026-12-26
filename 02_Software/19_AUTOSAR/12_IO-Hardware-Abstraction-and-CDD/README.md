@@ -27,13 +27,33 @@ IO hardware abstraction between components and drivers, and the rules for comple
 - IO hardware abstraction
 - Complex device drivers: when and how
 
+## Map
+```mermaid
+flowchart TB
+  Q{"Can the MCAL drivers<br/>serve the hardware?"}
+  Q -->|"yes"| A["01 · IO hardware abstraction<br/>one port per ECU signal"]
+  Q -->|"no, special timing<br/>or functions"| B["02 · Complex driver<br/>direct hardware access"]
+  A --> M["MCAL drivers"]
+  B --> H["Microcontroller hardware"]
+  M --> H
+  classDef ask fill:#e0e0e0,color:#222222
+  classDef ecu fill:#d9f2d9,color:#193c2c
+  classDef cdd fill:#fff3b0,color:#4a3f10
+  classDef mcal fill:#ffd6d6,color:#512321
+  class Q ask
+  class A ecu
+  class B cdd
+  class M,H mcal
+```
+*Two ways from the application to the hardware. The normal way uses the MCAL. The complex driver is the exception that needs a reason.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Io hardware abstraction | `01_learning/01_io_hardware_abstraction.md` | planned |
-| 02 | Complex driver rules | `01_learning/02_complex_driver_rules.md` | planned |
+| 01 | [IO hardware abstraction](01_learning/01_io_hardware_abstraction.md) · [practice](04_practice/01_io_hardware_abstraction.toml) | `01_learning/01_io_hardware_abstraction.md` | draft |
+| 02 | [Complex driver rules](01_learning/02_complex_driver_rules.md) · [practice](04_practice/02_complex_driver_rules.toml) | `01_learning/02_complex_driver_rules.md` | draft |
 
 ## In the Reference Package
 - IO hardware abstraction is replaced by IO services (`NeoIoSrv`) and device encapsulation; complex drivers include `NeoEpm`, `NeoInjVlv`, `NeoDosCpt`, `NeoESC`.
