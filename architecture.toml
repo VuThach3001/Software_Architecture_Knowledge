@@ -850,7 +850,7 @@ modules = 4
 name = "NeoBootCtrl"
 cluster = 12
 title = "Boot Control"
-purpose = "Boot control blocks that tell the boot stage which software is valid and where it starts."
+purpose = "Generators and device templates that build the first software stage, boot control, from the project's settings."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/01_NeoBootCtrl.md"
 files = { arxml = 3, java = 44, other = 86, tpl = 5 }
 modules = 2
@@ -859,7 +859,7 @@ modules = 2
 name = "NeoBswLib"
 cluster = 12
 title = "BSW Library"
-purpose = "Platform services: per-core main entry, memory layout, reset handling, platform service functions."
+purpose = "Platform services: per-core main entry, memory layout, reset and exception handling, trap log, locks, memory functions and FIFO."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/02_NeoBswLib.md"
 files = { arxml = 18, c = 32, h = 54, java = 80, other = 26, tpl = 41 }
 modules = 8
@@ -868,7 +868,7 @@ modules = 8
 name = "NeoCalSup"
 cluster = 12
 title = "Calibration Support"
-purpose = "Calibration emulation, overlay RAM, bypass and calibration wake-up."
+purpose = "Calibration emulation with overlay RAM, measurement tables, bypass and calibration wake-up."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/03_NeoCalSup.md"
 files = { arxml = 30, c = 134, h = 59, java = 94, other = 21, tpl = 44, xml = 1 }
 modules = 12
@@ -876,8 +876,8 @@ modules = 12
 [[package]]
 name = "NeoCB"
 cluster = 12
-title = "Common Base"
-purpose = "Common base definitions and generators shared by many packages (to verify)."
+title = "Customer Boot Block"
+purpose = "Application side of the customer boot block: description of the flash blocks, build check and hand-over of programming data."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/04_NeoCB.md"
 files = { arxml = 6, neobam = 3, c = 6, h = 31, java = 3, other = 8, tpl = 4, xml = 7 }
 modules = 7
@@ -885,8 +885,8 @@ modules = 7
 [[package]]
 name = "NeoCel"
 cluster = 12
-title = "Compiler Abstraction and Element Library"
-purpose = "Base types, compiler abstraction and MemMap templates used by every package (to verify)."
+title = "Compiler Abstraction and Base Types"
+purpose = "Templates for base types, compiler abstraction and MemMap headers, the EcuC module and shared description elements."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_NeoCel.md"
 autosar = ["Std_Types", "Platform_Types", "Compiler", "MemMap"]
 files = { arxml = 17, h = 2, other = 40, tpl = 18 }
@@ -896,7 +896,7 @@ modules = 11
 name = "NeoPartnMgr"
 cluster = 12
 title = "Partition Manager"
-purpose = "Data exchange and state handling between OS partitions."
+purpose = "Queues for data exchange between tasks, cores and separately built programs."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/06_NeoPartnMgr.md"
 files = { c = 1, h = 1 }
 modules = 1
@@ -914,7 +914,7 @@ modules = 13
 name = "NeoSftyHw"
 cluster = 12
 title = "Safety Hardware"
-purpose = "Hardware safety tests, MPU context wrapper, program-flow checks, shut-off paths and the external watchdog."
+purpose = "Hardware safety tests, error handling, program-flow checks, shut-off paths, MPU context wrapper and the external watchdog."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/08_NeoSftyHw.md"
 files = { arxml = 68, neobam = 15, c = 54, h = 62, java = 46, other = 27, tpl = 58 }
 modules = 31
