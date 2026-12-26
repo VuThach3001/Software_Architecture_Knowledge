@@ -10,7 +10,7 @@ sources:
     - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_Init, BswM_RequestMode, BswM_CanSM_CurrentState, BswM_MainFunction] }
     - { package: NeoConf, path: "NeoConf/NeoBSMM/BswM" }
     - { package: configuration_output, path: "_neoout", symbols: [BswM_Cfg_General.h, BswM_PBcfg.c] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

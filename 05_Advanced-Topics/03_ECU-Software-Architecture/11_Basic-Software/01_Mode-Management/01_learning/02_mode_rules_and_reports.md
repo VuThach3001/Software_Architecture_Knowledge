@@ -11,7 +11,7 @@ sources:
     - { package: NeoBSMM, path: "NeoBSMM/neo_BswM_ConfigTools" }
     - { package: NeoComServices, path: "NeoComServices/Com", symbols: [Com_IpduGroupStart, Com_TxConfirmation, Com_MainFunctionTx] }
     - { package: configuration_output, path: "_neoout", symbols: [BswM_Report.html, BswM_PBcfg.c] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

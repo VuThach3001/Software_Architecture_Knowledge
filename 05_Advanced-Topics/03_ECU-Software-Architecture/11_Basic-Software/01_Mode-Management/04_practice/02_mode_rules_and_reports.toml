@@ -3,7 +3,7 @@ note = "ecu-bsw-mode-management-n-02-mode-rules-and-reports"
 [[item]]
 id = "ecu-bsw-mode-management-q-0013"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the \"Tx flag\" of a bus used for?"
 back = "The signal code reads it and prepares a frame only while the flag is set. Callouts in the action lists set and clear it."
@@ -11,7 +11,7 @@ back = "The signal code reads it and prepares a frame only while the flag is set
 [[item]]
 id = "ecu-bsw-mode-management-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the invented example, bus A reports full communication for the first time. What does rule 1 start?"
 options = ["All frames, including the application frames", "Reception and the network-management frames", "Reception only, all sending stays stopped", "The application frames, but no reception"]
@@ -21,7 +21,7 @@ explanation = "The list of rule 1 starts the Rx group and the NM Tx group and en
 [[item]]
 id = "ecu-bsw-mode-management-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A rule reads two ports without initial values. Only one of them has received a request. What does the BswM do with the rule?"
 options = ["It evaluates the rule and takes FALSE for the empty port", "It runs the false list of the rule in the main function", "It reports an error and removes the rule until a reset", "It does not evaluate the rule, one port is undefined"]
@@ -31,7 +31,7 @@ explanation = "A rule with an undefined condition is not arbitrated (SWS_BSWMode
 [[item]]
 id = "ecu-bsw-mode-management-q-0039"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An invented project has 9 rules and 5 ports. The report tool draws one graph per rule, one per port and one overview. How many graphs do you expect?"
 answer = 15
@@ -42,7 +42,7 @@ explanation = "9 + 5 + 1 = 15."
 [[item]]
 id = "ecu-bsw-mode-management-q-0040"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Trace the start of the application frames on bus A of the example ECU, from the state manager to the last action. Name the task of each step."
 model_answer = """
@@ -57,7 +57,7 @@ rubric = ["Full communication and rule 1 in the 10 ms task", "NM frame in the 20
 [[item]]
 id = "ecu-bsw-mode-management-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You read an unknown rule table. Which question do you ask for every rule that starts a PDU group?"
 back = "Which rule stops the same group again? A start without a partner leaves the group running in the wrong bus state."
@@ -65,7 +65,7 @@ back = "Which rule stops the same group again? A start without a partner leaves 
 [[item]]
 id = "ecu-bsw-mode-management-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Why do triggered lists run again after a bus-off that has healed?"
 back = "During the bus-off the rules for full communication became false. When the bus is full again, their result changes from false to true, and this change starts the lists."

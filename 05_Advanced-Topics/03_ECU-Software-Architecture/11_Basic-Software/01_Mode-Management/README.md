@@ -45,10 +45,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Mode manager package](01_learning/01_mode_manager_package.md) · [practice](04_practice/01_mode_manager_package.toml) | `01_learning/01_mode_manager_package.md` | draft |
-| 02 | [Mode rules and reports](01_learning/02_mode_rules_and_reports.md) · [practice](04_practice/02_mode_rules_and_reports.toml) | `01_learning/02_mode_rules_and_reports.md` | draft |
-| 03 | [Communication manager channels](01_learning/03_communication_manager_channels.md) · [practice](04_practice/03_communication_manager_channels.toml) | `01_learning/03_communication_manager_channels.md` | draft |
-| 04 | [Partition manager](01_learning/04_partition_manager.md) · [practice](04_practice/04_partition_manager.toml) | `01_learning/04_partition_manager.md` | draft |
+| 01 | [Mode manager package](01_learning/01_mode_manager_package.md) · [practice](04_practice/01_mode_manager_package.toml) | `01_learning/01_mode_manager_package.md` | reviewed |
+| 02 | [Mode rules and reports](01_learning/02_mode_rules_and_reports.md) · [practice](04_practice/02_mode_rules_and_reports.toml) | `01_learning/02_mode_rules_and_reports.md` | reviewed |
+| 03 | [Communication manager channels](01_learning/03_communication_manager_channels.md) · [practice](04_practice/03_communication_manager_channels.toml) | `01_learning/03_communication_manager_channels.md` | reviewed |
+| 04 | [Partition manager](01_learning/04_partition_manager.md) · [practice](04_practice/04_partition_manager.toml) | `01_learning/04_partition_manager.md` | reviewed |
 
 ## In the Reference Package
 - `NeoBSMM/BswM` is a generic rule engine. Its rules and ports come from the packages that own the buses (`NeoComVeh`) and the diagnostics (`NeoComDia`).

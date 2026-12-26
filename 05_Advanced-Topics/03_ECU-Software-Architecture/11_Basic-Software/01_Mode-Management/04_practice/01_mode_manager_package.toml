@@ -3,7 +3,7 @@ note = "ecu-bsw-mode-management-n-01-mode-manager-package"
 [[item]]
 id = "ecu-bsw-mode-management-q-0007"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the BswM lock protect here, and what does it not protect?"
 back = "It protects the in-progress flag and the request queue, also across cores. It is not held while action lists run."
@@ -11,7 +11,7 @@ back = "It protects the in-progress flag and the request queue, also across core
 [[item]]
 id = "ecu-bsw-mode-management-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do the BswM rules come from in the reference package?"
 options = ["From the C code in `NeoBSMM/BswM`", "From the project folder of the BswM", "From the packages that own a bus or service", "From the EcuM configuration and its init lists"]
@@ -21,7 +21,7 @@ explanation = "`NeoComVeh` supplies the rules of the buses and `NeoComDia` those
 [[item]]
 id = "ecu-bsw-mode-management-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A BswM port is configured without an initial mode. What does the standard demand directly after `BswM_Init`?"
 options = ["No rule with this port is arbitrated until it got a request", "Every rule with this port runs once with the value zero", "Every rule with this port runs in the next main function", "The rules with this port are removed from the configuration"]
@@ -31,7 +31,7 @@ explanation = "A port without a value is undefined, and a rule with an undefined
 [[item]]
 id = "ecu-bsw-mode-management-q-0033"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "An invented ECU has 5 tasks that call one BswM. Each task makes only one request at a time. How many places must the queue have, so that every overlapping request fits?"
 answer = 4
@@ -42,7 +42,7 @@ explanation = "In the worst case one request is served and the other 5 - 1 = 4 w
 [[item]]
 id = "ecu-bsw-mode-management-q-0034"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Core 1 is serving a request for bus A when core 2 reports a new state of bus B. Describe what happens until all actions are done, and on which core they run."
 model_answer = """
@@ -56,7 +56,7 @@ rubric = ["Core 2 only queues its request and returns", "The groups of bus B are
 [[item]]
 id = "ecu-bsw-mode-management-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why must the integrator know every caller of the BswM?"
 back = "An action list runs in the task of the caller that is already inside. So each calling task needs enough time for all lists, also for those of other requesters."
@@ -64,7 +64,7 @@ back = "An action list runs in the task of the caller that is already inside. So
 [[item]]
 id = "ecu-bsw-mode-management-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two jobs does `BswM_MainFunction` have in this package?"
 back = "It evaluates rules with a deferred port, as the standard demands. It also serves requests that are still waiting in the queue."

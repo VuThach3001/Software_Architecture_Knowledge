@@ -3,7 +3,7 @@ note = "ecu-bsw-mode-management-n-04-partition-manager"
 [[item]]
 id = "ecu-bsw-mode-management-q-0023"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the package `NeoPartnMgr` contain?"
 options = ["A scheduler that starts and stops partitions", "A byte queue between separated software parts", "A table with the memory rights of all cores", "A monitor that restarts a failed partition"]
@@ -13,7 +13,7 @@ explanation = "Its only component is a queue for one writer and one reader. It s
 [[item]]
 id = "ecu-bsw-mode-management-q-0024"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does the writer update its index only after it has copied the packet?"
 options = ["So that the buffer can stay completely full", "So that the index needs no complement", "So that two writers can share the queue", "So that the reader never sees half a packet"]
@@ -23,7 +23,7 @@ explanation = "The index is the last, single 32-bit write. Until then the new pa
 [[item]]
 id = "ecu-bsw-mode-management-q-0025"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "An invented queue has 25 elements. Each has a 4-byte header and 4 bytes of data, and one byte always stays free. How large is the buffer?"
 answer = 201
@@ -34,7 +34,7 @@ explanation = "25 x (4 + 4) + 1 = 201 bytes."
 [[item]]
 id = "ecu-bsw-mode-management-q-0026"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "An invented 4 ms task writes one element per run into a queue of 15 elements. After how many ms without a reader is the queue full?"
 answer = 60
@@ -45,7 +45,7 @@ explanation = "15 elements x 4 ms = 60 ms."
 [[item]]
 id = "ecu-bsw-mode-management-q-0027"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A new task shall also send results to the reader of one of these queues. Which design fits, and why does it need no lock?"
 model_answer = """
@@ -58,7 +58,7 @@ rubric = ["A separate queue for the new writer", "One writer and one reader per 
 [[item]]
 id = "ecu-bsw-mode-management-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why are write info and read info two separate structures?"
 back = "Each can lie in memory that only its owner may write. The other side only reads it, so the queue works across protection borders."
@@ -66,7 +66,7 @@ back = "Each can lie in memory that only its owner may write. The other side onl
 [[item]]
 id = "ecu-bsw-mode-management-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the queue detect a damaged index?"
 back = "The 32-bit index word holds the 16-bit index and its complement. Every operation checks both halves and the range first."
@@ -74,7 +74,7 @@ back = "The 32-bit index word holds the 16-bit index and its complement. Every o
 [[item]]
 id = "ecu-bsw-mode-management-q-0030"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "What does the enqueue function do when the queue is full, and who judges the data?"
 back = "It returns \"not enough space\" and does not wait. The queue only transports the data. Judging them is the task of its user."

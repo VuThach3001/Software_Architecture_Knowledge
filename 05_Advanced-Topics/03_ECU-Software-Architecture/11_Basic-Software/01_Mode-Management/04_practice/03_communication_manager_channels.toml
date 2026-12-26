@@ -3,7 +3,7 @@ note = "ecu-bsw-mode-management-n-03-communication-manager-channels"
 [[item]]
 id = "ecu-bsw-mode-management-q-0015"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you look to find out which bus a software function wakes?"
 options = ["In the calibration masks of the project layer", "In the action lists of the BswM rules", "In the C code of the ComM package", "In the init list of the state manager"]
@@ -13,7 +13,7 @@ explanation = "Each function owns one demand bit. A calibration mask per bit say
 [[item]]
 id = "ecu-bsw-mode-management-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the ComM learn the real mode of a bus in the reference package?"
 options = ["The BswM forwards it by an action", "The bus state manager indicates it", "It polls the bus state manager cyclically", "It reads the received NM user data"]
@@ -23,7 +23,7 @@ explanation = "Each channel main function asks the bus state manager for its mod
 [[item]]
 id = "ecu-bsw-mode-management-q-0044"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Invented channel with NM variant LIGHT: minimum full time 2 s, light timeout 3 s. A function requests the bus for 0.5 s only. About how long does the channel stay on?"
 answer = 5
@@ -34,7 +34,7 @@ explanation = "The minimum time keeps the channel in network requested until 2 s
 [[item]]
 id = "ecu-bsw-mode-management-q-0045"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Same invented channel (minimum full time 2 s, light timeout 3 s), but the function keeps its request for 6 s. About how long does the channel stay on?"
 answer = 9
@@ -45,7 +45,7 @@ explanation = "The minimum time is already over when the request ends. Only the 
 [[item]]
 id = "ecu-bsw-mode-management-q-0046"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain the two levels of a communication request in the reference package, and name one consequence."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["One demand bit per function, without a bus name", "A cyclic process c
 [[item]]
 id = "ecu-bsw-mode-management-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is it harmless that the user requests are repeated cyclically?"
 back = "The ComM changes its user counters only when the request of a user differs from the stored one."
@@ -67,7 +67,7 @@ back = "The ComM changes its user counters only when the request of a user diffe
 [[item]]
 id = "ecu-bsw-mode-management-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which NM variant ends the communication with a timeout in the ComM, and which one with network management?"
 back = "LIGHT uses the light timeout of the ComM. FULL and PASSIVE are synchronised by network management."
@@ -75,7 +75,7 @@ back = "LIGHT uses the light timeout of the ComM. FULL and PASSIVE are synchroni
 [[item]]
 id = "ecu-bsw-mode-management-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is a partial network cluster, and how do other nodes learn that it is needed?"
 back = "A group of functions in several ECUs that is switched on and off together. Each cluster has one bit in the NM user data."

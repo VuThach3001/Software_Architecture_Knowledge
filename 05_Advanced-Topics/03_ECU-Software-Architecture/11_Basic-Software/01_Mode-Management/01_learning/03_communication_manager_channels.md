@@ -11,7 +11,7 @@ sources:
     - { package: NeoComCo, path: "NeoComCo" }
     - { package: NeoComVeh, path: "NeoComVeh" }
     - { package: configuration_output, path: "_neoout", symbols: [ComM_Cfg_Internal.h, ComM_PBcfg.c] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

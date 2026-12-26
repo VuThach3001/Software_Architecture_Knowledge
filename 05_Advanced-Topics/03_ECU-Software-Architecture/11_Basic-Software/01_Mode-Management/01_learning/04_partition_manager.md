@@ -12,7 +12,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoPartnMgr/NeoPartnMgr_Fifo" }
     - { package: NeoSftyHw, path: "NeoSftyHw" }
     - { package: configuration_output, path: "_neoout", symbols: [neof_NeoSftyHw_InstLyr_InstCfg.c, neof_NeoSftyHw_InstLyr_InstCfg.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
