@@ -1313,7 +1313,7 @@ modules = 3
 name = "NeoSIL_Tools"
 cluster = 20
 title = "SIL Tools"
-purpose = "Scripts that build and patch a virtual ECU."
+purpose = "Python scripts on the build PC that prepare, connect and document the build of the virtual ECU."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/01_NeoSIL_Tools.md"
 files = { other = 9 }
 modules = 1
@@ -1322,7 +1322,7 @@ modules = 1
 name = "NeoVecuSup"
 cluster = 20
 title = "Virtual ECU Support"
-purpose = "Support code for running the software as a virtual ECU."
+purpose = "Support library of the virtual ECU: a router between drivers and models, and helpers for the PC."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/02_NeoVecuSup.md"
 files = { arxml = 1, neobam = 1, c = 5, h = 14, java = 1, other = 2, tpl = 2 }
 modules = 9
@@ -1330,8 +1330,8 @@ modules = 9
 [[package]]
 name = "NeoVBsw"
 cluster = 20
-title = "Virtual BSW"
-purpose = "Stubs of basic-software modules for software-in-the-loop."
+title = "Virtual Basic Software"
+purpose = "Virtual basic software for the PC: scheduler, virtual drivers and buses, and models of the hardware around the software."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/03_NeoVBsw.md"
 files = { c = 229, h = 164, java = 67, other = 115, tpl = 2, xml = 12 }
 modules = 78
