@@ -1,0 +1,88 @@
+note = "ecu-end-to-end-flows-n-10-diagnostic-request-to-response"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0067"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which module does CanIf call for a received diagnostic frame?"
+options = ["CanTp", "PduR", "Dcm", "Com"]
+answer = 0
+explanation = "The callback table of CanIf leads directly to CanTp. PduR comes after it, with complete messages."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0068"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A trace shows `7F 22 78` and then the right answer to the same request. What does it mean?"
+options = ["The tester has sent the request twice", "The first answer was damaged on the bus", "The identifier is not known to the ECU", "The ECU needed more time for the answer"]
+answer = 3
+explanation = "The code 78 means: request received, response pending. The real answer follows."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0069"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented scaling: 1 °C per bit, offset −40. The response byte is `64` in hex. Which temperature is it?"
+answer = 60
+answer_unit = "°C"
+abs_tolerance = 0
+explanation = "64 in hex is 100. 100 − 40 = 60 °C."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0070"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "An invented identifier needs three calls of the 10 ms main function. What is the longest time from the request in the buffer to the start of the third call?"
+answer = 30
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The first call comes after at most 10 ms, and two more periods follow: 10 + 2 × 10 = 30 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0071"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three searches lead from a request to a variable?"
+back = "The service in the service table, the DID in the DID table, and the signal in the lists of the read function."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0074"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three places in the schedule work on one request on CAN?"
+back = "The receive interrupt copies the request into the Dcm buffer. The main function of Dcm works on it. The main function of CanTp sends the answer."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0073"
+status = "draft"
+part = 2
+type = "card"
+prompt = "The answer has the right format but an old number. Where do you look?"
+back = "At the application variable itself. Dcm only reads it at this moment."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0075"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented list: 100 entries, 25 per call. An identifier stands at position 80, counted from zero. Each of three questions searches again, and each new search starts in the next call. How many calls does the answer need?"
+answer = 12
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "80 ÷ 25 = 3.2, so the entry is in slice 4. Three searches need 3 × 4 = 12 calls."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0076"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "A long list makes answers slow, because each of three questions searches again. Which change removes the repeated work?"
+options = ["Double the time limit P2 of the session", "Remember the position after the first search", "Send the pending response in the first call", "Move the signal to the end of the list"]
+answer = 1
+explanation = "With the position, the second and the third question are answered at once. A longer limit only hides the delay."

@@ -1,0 +1,67 @@
+note = "ecu-end-to-end-flows-n-06-process-from-schedule-to-task"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0037"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which of these files may an integrator edit to move a process to another task?"
+options = ["The task body in C", "The schedule file", "The component description in `_neoout`", "The ECUC values in `_neofwd`"]
+answer = 1
+explanation = "All the others are generated again in the next build."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0038"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which part of the system decides that a fast periodic task really runs with its period?"
+options = ["The ending of the process name", "The runnable in the component description", "The position number in the ECUC values", "An expiry point of the schedule table"]
+answer = 3
+explanation = "The body has no time in it. The schedule table activates the task."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0039"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A filter needs 40 calls to settle. The process moves from the 10 ms to the 20 ms task (invented). How long does the filter take now?"
+answer = 800
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "40 × 20 = 800 ms. Before it was 400 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0040"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A process needs 30 µs and runs every 5 ms (invented). Which share of the core does it use?"
+answer = 0.6
+answer_unit = "%"
+abs_tolerance = 0.001
+explanation = "30 ÷ 5,000 = 0.006 = 0.6 %."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the converter write a position into the name of each entry?"
+back = "The order of containers in an ECUC file is not a safe carrier. The number keeps the order of the lines."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0042"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does the schedule extension make from one old process?"
+back = "A runnable with a symbol, and an event that names the task. The RTE generator then treats it like AUTOSAR code."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0043"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How do you find the stage that lost a process?"
+back = "Search for its complete name from the schedule file to the task body. The first file without the name marks the stage."

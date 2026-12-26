@@ -1,0 +1,67 @@
+note = "ecu-end-to-end-flows-n-02-can-signal-bus-to-application"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which is the last step that runs inside the CAN interrupt for a normal deferred PDU?"
+options = ["Com copies the bytes and sets a flag", "Com unpacks all signals of the PDU", "The conversion applies factor and offset", "The message send step publishes the value"]
+answer = 0
+explanation = "For a deferred PDU, Com only copies the bytes and sets a flag. The main function unpacks later."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "The signal buffer of Com is new, but the raw variable of the vehicle layer is old. What is the best next step?"
+options = ["Check the acceptance filter of the controller", "Check the length of the PDU in CanIf", "Check the task and the switch of this PDU", "Check the bit rate on the bus"]
+answer = 2
+explanation = "The first old copy marks the step that did not run. Here it is the copy step of the vehicle layer."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented scaling: factor 0.5, offset −40. The raw value is 170. What is the temperature?"
+answer = 45
+answer_unit = "°C"
+abs_tolerance = 0.01
+explanation = "170 × 0.5 − 40 = 45 °C."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0011"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented path: frame 0.2 ms, 5 ms task, 10 ms task, reader in a 20 ms task. What is the longest time to the reader, without run times?"
+answer = 35.2
+answer_unit = "ms"
+abs_tolerance = 0.05
+explanation = "0.2 + 5 + 10 + 20 = 35.2 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the first question for a wrong received value?"
+back = "Which copy is the first wrong one? Read the copies from the bus to the reader."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Where do the factor and the offset of a received signal stand?"
+back = "In the generated conversion file of its PDU, in `_neoout`. It belongs to the vehicle layer, not to Com."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which copies of a received value exist?"
+back = "PDU buffer, signal buffer of Com, raw variable, application value, global message and the private copy of the reader's task."
