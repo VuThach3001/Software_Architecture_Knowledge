@@ -2,7 +2,7 @@ note = "ar-libraries-n-01-fixed-and-float-math"
 
 [[item]]
 id = "ar-libraries-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Mfx_Add_s16s16_s16 gets 30,000 and 5,000. What does the caller see?"
@@ -12,7 +12,7 @@ explanation = "The function limits the result to the largest sint16. The library
 
 [[item]]
 id = "ar-libraries-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "You calculate 300 × 400 / 500 with Mfx_Mul_s16s16_s16 and then Mfx_Div_s16s16_s16. Which value do you get?"
@@ -23,7 +23,7 @@ explanation = "120,000 saturates to 32,767. 32,767 / 500 = 65.5, rounded toward 
 
 [[item]]
 id = "ar-libraries-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The physical value −0.7 is converted to an integer with 8 fractional bits by an Mfl_Cvrt function. Which raw value results?"
@@ -34,7 +34,7 @@ explanation = "−0.7 × 256 = −179.2. The conversion rounds toward zero, so t
 
 [[item]]
 id = "ar-libraries-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "A colleague replaces a signed division by 2 with a shift right by 1 to save time. Explain what changes and for which inputs."
@@ -43,7 +43,7 @@ rubric = ["Division rounds toward zero", "Shift rounds down", "Only odd negative
 
 [[item]]
 id = "ar-libraries-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does Mfx_Div return when the divisor is zero?"
@@ -51,7 +51,7 @@ back = "The largest value of the output type if the dividend is zero or positive
 
 [[item]]
 id = "ar-libraries-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between Mfx_MulDiv and Mfx_RMulDiv?"
@@ -59,7 +59,7 @@ back = "MulDiv rounds toward zero. RMulDiv rounds off: from one half upwards it 
 
 [[item]]
 id = "ar-libraries-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do the two float-to-integer conversions of the reference package return for NaN, when the result is signed?"

@@ -2,7 +2,7 @@ note = "ar-libraries-n-03-bit-handling"
 
 [[item]]
 id = "ar-libraries-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Data is 0x93 and the mask is 0x94. Which call returns TRUE?"
@@ -12,7 +12,7 @@ explanation = "Bits 7 and 4 are set, bit 2 is not. TstBitLnMask needs one mask b
 
 [[item]]
 id = "ar-libraries-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A 16-bit word holds 0x00F0. You call Bfx_PutBits_u16u8u8u16(&Word, 8, 3, 5). Which decimal value does the word hold now?"
@@ -23,7 +23,7 @@ explanation = "The pattern 5 moves to bit 8: 0x0500. Combined with 0x00F0 this g
 
 [[item]]
 id = "ar-libraries-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "What does Bfx_GetBits return for data 0x3C5A, start bit 4 and length 5? Answer in decimal."
@@ -34,7 +34,7 @@ explanation = "0x3C5A shifted right by 4 is 0x03C5. The lowest five bits of 0xC5
 
 [[item]]
 id = "ar-libraries-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Two tasks of different priority each set their own bit in one shared word with Bfx_SetBit. Explain how a bit can get lost and name one solution."
@@ -43,7 +43,7 @@ rubric = ["Read, change and write are separate steps", "Interruption between rea
 
 [[item]]
 id = "ar-libraries-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between a shift and a rotation?"
@@ -51,7 +51,7 @@ back = "A shift drops the bits that leave the word and fills with zeros. A rotat
 
 [[item]]
 id = "ar-libraries-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does Bfx_SetBit_u8u8(&Data, 9) do in the reference package?"
@@ -59,7 +59,7 @@ back = "Nothing visible. The mask is cut to 8 bits and becomes 0. Data stays unc
 
 [[item]]
 id = "ar-libraries-q-0021"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the linked image of the reference package contain no Bfx function?"

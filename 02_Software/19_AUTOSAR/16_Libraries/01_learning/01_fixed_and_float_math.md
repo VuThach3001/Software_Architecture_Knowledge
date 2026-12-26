@@ -16,7 +16,7 @@ sources:
     - { package: NeoSrvPT, path: "NeoSrvPT" }
     - { package: configuration_output, path: "_neoout/Mfx_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Mfl_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

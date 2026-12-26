@@ -52,9 +52,9 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Fixed and float math](01_learning/01_fixed_and_float_math.md) · [practice](04_practice/01_fixed_and_float_math.toml) | `01_learning/01_fixed_and_float_math.md` | draft |
-| 02 | [Interpolation](01_learning/02_interpolation.md) · [practice](04_practice/02_interpolation.toml) | `01_learning/02_interpolation.md` | draft |
-| 03 | [Bit handling](01_learning/03_bit_handling.md) · [practice](04_practice/03_bit_handling.toml) | `01_learning/03_bit_handling.md` | draft |
+| 01 | [Fixed and float math](01_learning/01_fixed_and_float_math.md) · [practice](04_practice/01_fixed_and_float_math.toml) | `01_learning/01_fixed_and_float_math.md` | reviewed |
+| 02 | [Interpolation](01_learning/02_interpolation.md) · [practice](04_practice/02_interpolation.toml) | `01_learning/02_interpolation.md` | reviewed |
+| 03 | [Bit handling](01_learning/03_bit_handling.md) · [practice](04_practice/03_bit_handling.toml) | `01_learning/03_bit_handling.md` | reviewed |
 
 ## In the Reference Package
 - `NeoSrvLibs` implements Bfx, Efx, Ifl, Ifx, Mfl, Mfx with core-specific variants.

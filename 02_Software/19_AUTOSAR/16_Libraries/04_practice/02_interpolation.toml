@@ -2,7 +2,7 @@ note = "ar-libraries-n-02-interpolation"
 
 [[item]]
 id = "ar-libraries-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A curve ends at breakpoint 400. The input is 500. What does the integrated curve function return?"
@@ -12,7 +12,7 @@ explanation = "There is no extrapolation. The output is held at the last value."
 
 [[item]]
 id = "ar-libraries-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Axis 0, 100, 200, 400 and values 50, 70, 110, 90. What is the output for input 300?"
@@ -23,7 +23,7 @@ explanation = "300 lies halfway between 200 and 400. Halfway between 110 and 90 
 
 [[item]]
 id = "ar-libraries-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Use the map of the note: X axis 1,000 and 2,000, Y axis 10, 20, 30, values 100, 140, 160, 120, 180, 220 with the Y values of one X point stored together. What is the output for X = 1,500 and Y = 25?"
@@ -34,7 +34,7 @@ explanation = "Along Y: halfway between 140 and 160 is 150, halfway between 180 
 
 [[item]]
 id = "ar-libraries-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Six curves share one engine speed axis and are read in the same function. Describe how you would call the Ifx functions and why."
@@ -43,7 +43,7 @@ rubric = ["One data point search for the axis", "Result holds index and ratio", 
 
 [[item]]
 id = "ar-libraries-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which two numbers does a data point search return?"
@@ -51,7 +51,7 @@ back = "The index of the breakpoint at or below the input, and the ratio: the po
 
 [[item]]
 id = "ar-libraries-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the reference package keep index and ratio consistent for another reader?"
@@ -59,7 +59,7 @@ back = "The structure is aligned to 4 bytes and copied as one 32-bit value."
 
 [[item]]
 id = "ar-libraries-q-0014"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "What happens when a map is stored in the wrong order?"

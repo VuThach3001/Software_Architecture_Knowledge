@@ -11,7 +11,7 @@ sources:
     - { package: NeoSrvLibs, path: "NeoSrvLibs/neo_Bfx<Device>" }
     - { package: NeoSrvPT, path: "NeoSrvPT" }
     - { package: configuration_output, path: "_neoout/Bfx_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -14,7 +14,7 @@ sources:
     - { package: NeoSrvLibs, path: "NeoSrvLibs/Ifl/Ifl_DPSearch_f32.c" }
     - { package: NeoSrvPT, path: "NeoSrvPT" }
     - { package: configuration_output, path: "_neoout/Ifx_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
