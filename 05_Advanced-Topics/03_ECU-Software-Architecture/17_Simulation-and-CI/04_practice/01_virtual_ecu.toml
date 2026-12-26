@@ -1,0 +1,65 @@
+note = "ecu-simulation-and-ci-n-01-virtual-ecu"
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which parts of the ECU software does the virtual ECU of this note replace?"
+options = ["The application and the RTE", "The RTE and the communication stack", "The scheduler and the hardware", "The basic software above the drivers"]
+answer = 2
+explanation = "Application, RTE and basic software stay original, and so do many drivers. The scheduler and the hardware are new."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A task in the virtual ECU activates a second task. When does the second task run?"
+options = ["At once, inside the first task", "After the first task, by priority", "In the next simulated millisecond", "In parallel, on another PC thread"]
+answer = 0
+explanation = "The generated Os_ActivateTask calls the task body directly, like a normal function."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A simulation covers 600 s of driving and needs 240 s on the PC. What is the real-time factor?"
+answer = 2.5
+answer_unit = "(no unit)"
+abs_tolerance = 0.01
+explanation = "Simulated time divided by PC time: 600 / 240 = 2.5."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A race between two cores appears in the vehicle, but never in the virtual ECU. Explain why, and say where you would test it."
+model_answer = "The virtual ECU runs all tasks in one thread. Each task runs to its end, and the order inside a step is always the same. So two tasks can never overlap, and a race cannot happen. The test needs the real controller, for example on a HIL system, where the cores really work at the same time."
+rubric = ["One thread, tasks run to their end", "The order is fixed and repeatable", "Test on the real controller"]
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the virtual operating system save the start values of RAM at the first call?"
+back = "The library stays loaded during a reset, so nothing would clear the variables. The saved values are copied back at each reset."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Name the four states of the virtual operating system."
+back = "INIT, RUN, SHUTDOWN_WAIT and ECUOFF. After loading, it starts in ECUOFF and waits for the ignition or a wake-up signal."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0007"
+status = "draft"
+part = 2
+type = "card"
+prompt = "A test passes on the PC. What does this say, and what does it not say?"
+back = "It says that the source code does the right thing. It says nothing about execution time, preemption, hardware protection or the binary for the target."

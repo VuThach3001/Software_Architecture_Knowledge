@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One simulated millisecond of a virtual ECU</title>
+  <desc id="description">An illustrative step in four parts. The simulator calls the scheduler function of the virtual ECU once per millisecond. The simulated hardware sets an input pin to one. An original task reads the pin through the original driver, which finds the value in a RAM copy of the register. The task switches a lamp output on, and the driver passes the new level to the model outside. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 23px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One simulated millisecond of a virtual ECU</text>
+  <text class="small" x="34" y="88" style="fill:#436079">ONE CALL OF THE SCHEDULER FUNCTION, FROM LEFT TO RIGHT</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Simulator calls</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#e0e0e0"/>
+    <g class="icon">
+      <circle cx="107" cy="96" r="29" fill="#fff"/>
+      <path d="M107 78V96L120 104"/>
+    </g>
+    <text class="key" x="17" y="177">t = 41 → 42 ms</text>
+    <text class="body" x="17" y="210">One call moves the</text>
+    <text class="body" x="17" y="233">ECU one step on.</text>
+  </g>
+  <g transform="translate(273 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active second" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Set the inputs</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#fff3b0"/>
+    <g class="icon">
+      <path d="M39 113H86V80H132V113H175"/>
+    </g>
+    <text class="key" x="17" y="177">pin model = 1</text>
+    <text class="body" x="17" y="210">Simulated hardware</text>
+    <text class="body" x="17" y="233">runs before the tasks.</text>
+  </g>
+  <g transform="translate(514 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active third" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Run original tasks</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <rect x="36" y="74" width="60" height="43" rx="6" fill="#fff"/>
+      <path d="M47 87H84 M47 97H76 M47 107H68"/>
+      <rect x="126" y="74" width="54" height="43" rx="6" fill="#ffd6d6"/>
+      <path d="M100 95H120 M113 88L120 95L113 102"/>
+    </g>
+    <text class="key" x="17" y="177">register = 1</text>
+    <text class="body" x="17" y="210">The driver reads a</text>
+    <text class="body" x="17" y="233">register held in RAM.</text>
+  </g>
+  <g transform="translate(755 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Pass outputs on</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <circle cx="107" cy="89" r="20" fill="#fff3b0"/>
+      <path d="M98 110H116 M100 118H114 M72 89H80 M134 89H142 M83 65L89 71 M131 65L125 71"/>
+    </g>
+    <text class="key" x="17" y="177">lamp = 1</text>
+    <text class="body" x="17" y="210">The router gives the</text>
+    <text class="body" x="17" y="233">level to the model.</text>
+  </g>
+  <rect x="32" y="392" width="937" height="56" rx="14" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+  <text x="54" y="426" font-size="17">Time stands still between two calls: a slow PC makes the simulation late, but not wrong.</text>
+</svg>

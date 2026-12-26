@@ -1,0 +1,65 @@
+note = "ecu-simulation-and-ci-n-05-timing-model-export"
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0029"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which information does the exported model of the reference package contain?"
+options = ["The period of each task", "The execution time of each function", "The core and priority of each task", "The deadline of each task"]
+answer = 2
+explanation = "Structure, core and priority are in the model. Periods, execution times and requirements are not."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0030"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Why does the export start from the ELF file and not from the source code?"
+options = ["The ELF file shows what was really linked", "The ELF file is smaller than the source", "The ELF file contains the task periods", "The ELF file is easier to read for people"]
+answer = 0
+explanation = "After the link, unused functions are gone, inlining is done and all addresses are fixed."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0031"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Task L (4 ms of work) is interrupted by task H (period 5 ms, 1 ms of work). Both start together. What is the response time of L?"
+answer = 5
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "R = 4 gives one interruption: 4 + 1 = 5. With R = 5, ceil(5 / 5) = 1, so the value stays at 5 ms."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0032"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Somebody wants to use the exported model for a timing analysis. What is missing, and where in the package can it come from?"
+model_answer = "The model has no activation: periods must be added, and the OS overview file has a cycle value for each task. It has no execution times: they must be measured on the target. It also has no timing requirements, so the limits must be added before the result can be judged."
+rubric = ["Periods, from the OS overview file", "Execution times, measured on the target", "Limits or requirements to compare with"]
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0033"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a \"runnable\" in this AMALTHEA model?"
+back = "Every C function in the program. In AUTOSAR the word means only a function that the RTE calls."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "AUTOSAR timing extensions and an exported model: what does each one say?"
+back = "The timing extensions say what shall be true. The exported model shows what is in the program."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0035"
+status = "draft"
+part = 3
+type = "card"
+prompt = "The core load is 57 %. What does this not tell you?"
+back = "It does not tell you when a task is finished. For this you need the response time, which includes interruptions."
