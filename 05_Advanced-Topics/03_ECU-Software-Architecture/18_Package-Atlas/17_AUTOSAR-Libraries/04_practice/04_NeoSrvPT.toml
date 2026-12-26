@@ -1,0 +1,58 @@
+note = "atlas-autosar-libraries-n-04-neosrvpt"
+
+[[item]]
+id = "atlas-autosar-libraries-q-0019"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want to know whether a fixed-point service is forwarded to an AUTOSAR library. Which file do you open first?"
+options = ["`neosrvx_conf.h`", "`neosrvx_autosar.h`", "`Mfx_Cfg.h`", "`neosrvx_adapter.c`"]
+answer = 1
+explanation = "This header maps service names to AUTOSAR functions. The configuration header chooses the location of a function and the processor family. No hit is not yet a no: a block function calls another service that is forwarded."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0020"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which part of `NeoSrvPT` needs a cyclic process?"
+options = ["The filters in `NeoSrvX`", "The conversions in `NeoSrvF`", "The software timers in `NeoSrvB`", "The forwarding headers"]
+answer = 2
+explanation = "The timers need a common time base. A process with a fixed period increments it. All other services run in the caller."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0021"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Compare how a project chooses the memory location of a function in `NeoSrvPT` and in `NeoSrvLibs`."
+model_answer = """
+In both packages the project can choose the location for each function. In NeoSrvPT this is a header that somebody maintains
+by hand in NeoConf/NeoSrvPT, one per module. In NeoSrvLibs the choice is a configuration value in NeoConf/NeoSrvLibs, and a
+generator writes the header into _neoout.
+"""
+rubric = ["The choice exists per function in both packages", "NeoSrvPT: hand-maintained header in NeoConf", "NeoSrvLibs: configuration value and generated header"]
+
+[[item]]
+id = "atlas-autosar-libraries-q-0022"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three modules of `NeoSrvPT`"
+back = "`NeoSrvB`: basics such as bits, counters, timers. `NeoSrvX`: fixed point. `NeoSrvF`: floating point."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0023"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Main AUTOSAR targets of the forwarding headers of `NeoSrvX` and `NeoSrvF`"
+back = "`NeoSrvX`: `Ifx` and `Efx`. `NeoSrvF`: `Mfl` and `Ifl`."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0024"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Name two services of `NeoSrvPT` that are a reason to use it although `NeoSrvLibs` exists"
+back = "Examples: a curve or map behind one pointer, a software timer, a curve with a 16-bit axis and 32-bit values."

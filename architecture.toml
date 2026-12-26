@@ -1113,7 +1113,7 @@ modules = 9
 name = "NeoSrvLibs"
 cluster = 17
 title = "Service Libraries"
-purpose = "AUTOSAR math, interpolation and bit-handling libraries."
+purpose = "AUTOSAR math, interpolation and bit-handling libraries, with extensions for ramps, buffers and matrix mathematics."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/03_NeoSrvLibs.md"
 autosar = ["Bfx", "Efx", "Ifl", "Ifx", "Mfl", "Mfx"]
 files = { arxml = 22, neobam = 1, c = 1000, h = 137, java = 1, other = 53, tpl = 12 }
@@ -1123,7 +1123,7 @@ modules = 30
 name = "NeoSrvPT"
 cluster = 17
 title = "Powertrain Service Libraries"
-purpose = "Powertrain-specific service functions: filters, debounce, ramps (to verify)."
+purpose = "Powertrain service functions: filters, controllers, curves and maps, timers and bit access, partly forwarded to the AUTOSAR libraries."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/04_NeoSrvPT.md"
 files = { c = 209, h = 97, xml = 4 }
 modules = 4
