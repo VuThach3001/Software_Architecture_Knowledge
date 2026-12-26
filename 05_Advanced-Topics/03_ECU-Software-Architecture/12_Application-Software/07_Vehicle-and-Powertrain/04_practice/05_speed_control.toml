@@ -1,0 +1,65 @@
+note = "ecu-asw-vehicle-and-powertrain-n-05-speed-control"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0029"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which speed does the package `NeoSpdCtl` work with?"
+options = ["The vehicle speed", "The wheel speed", "The engine speed", "The fan speed"]
+answer = 2
+explanation = "The package holds the desired engine speed at idle and the idle governor."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0030"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Several functions wish for a higher idle speed. Which wish wins in general?"
+options = ["The highest one", "The lowest one", "The newest one", "The mean value"]
+answer = 0
+explanation = "The highest wish fulfils all the other wishes too."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0031"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: error 25 rpm, integral gain 0.4 Nm per (rpm · s), sample time 0.02 s, integral part before the step 2.0 Nm. What is the integral part after the step?"
+answer = 2.2
+answer_unit = "Nm"
+abs_tolerance = 0.001
+explanation = "2.0 + 0.4 × 25 × 0.02 = 2.2 Nm."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0032"
+status = "draft"
+part = 3
+type = "written"
+prompt = "What happens in a controller with a proportional part only, when the engine needs a constant torque to hold its speed?"
+model_answer = "The output is proportional to the error. At zero error the output is zero, so it cannot deliver the constant torque. The speed settles below the set speed, where the error is just large enough. An integral part removes this error, because it keeps its value at zero error."
+rubric = ["Connect the output with the error", "See that zero error gives zero torque", "Conclude that an error remains", "Name the integral part as the solution"]
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0033"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What do the proportional and the integral part do?"
+back = "The proportional part reacts at once to the error. The integral part adds up the error until nothing is left."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0034"
+status = "draft"
+part = 3
+type = "card"
+prompt = "What is wind-up?"
+back = "The integral part keeps growing although the output cannot follow. The controlled value overshoots later."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0035"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the output of a cruise control in the AUTOSAR chassis domain?"
+back = "A target acceleration, not an engine torque."

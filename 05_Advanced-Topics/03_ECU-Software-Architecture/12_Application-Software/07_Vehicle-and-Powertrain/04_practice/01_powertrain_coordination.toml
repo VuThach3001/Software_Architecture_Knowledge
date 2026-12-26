@@ -1,0 +1,67 @@
+note = "ecu-asw-vehicle-and-powertrain-n-01-powertrain-coordination"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Who carries out the chosen gear ratio in the AUTOSAR description?"
+options = ["The engine", "The powertrain coordinator", "The transmission system", "The stability control"]
+answer = 2
+explanation = "The coordinator chooses the ratio. The realization belongs to the transmission system."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0072"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why is one gear number not enough during a shift?"
+options = ["Each core needs a private copy", "Engaged and wanted gear differ", "The gear number is a mean value", "The axle ratio changes as well"]
+answer = 1
+explanation = "A function that prepares the next gear needs the wanted gear. A function that converts torque needs the engaged gear."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a wheel turns with 60 rad/s, the gear ratio is 1.4 and the axle ratio is 3.0. What is the angular speed of the engine with a closed connection?"
+answer = 252
+answer_unit = "rad/s"
+abs_tolerance = 0.1
+explanation = "60 × 1.4 × 3.0 = 252 rad/s."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0004"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values, no losses: the engine gives 200 Nm and the total ratio changes from 4.0 to 3.2. Which engine torque keeps the wheel torque constant after the shift?"
+answer = 250
+answer_unit = "Nm"
+abs_tolerance = 0.1
+explanation = "Wheel torque before: 200 × 4.0 = 800 Nm. After: 800 / 3.2 = 250 Nm."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0005"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which four questions does a powertrain coordinator answer?"
+back = "Operating mode, torque, speed and ratio."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0073"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which question does `NeoPT_Grip` answer?"
+back = "Are engine and wheels connected?"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0074"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does more engine torque do when the clutch is open?"
+back = "It only accelerates the engine, not the vehicle."

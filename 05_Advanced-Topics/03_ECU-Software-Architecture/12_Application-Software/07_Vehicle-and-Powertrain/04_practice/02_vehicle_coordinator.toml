@@ -1,0 +1,65 @@
+note = "ecu-asw-vehicle-and-powertrain-n-02-vehicle-coordinator"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0008"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What does the package `NeoVehC` mostly contain?"
+options = ["Common data such as the distance", "The mode coordination of the vehicle", "The cruise control and its state machine", "Drivers for the wheel speed sensors"]
+answer = 0
+explanation = "The mode coordination is in `NeoVehM`, in the component `NeoCoVeh_ModeCoord`. `NeoVehC` provides the distance, a run-in distance and other vehicle-wide data."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why is a slow task enough for the vehicle modes?"
+options = ["The result is not used by others", "The modes are stored in ROM", "Vehicle modes change only rarely", "The code is generated from a model"]
+answer = 2
+explanation = "Vehicle modes change rarely, some only once. The operating mode of the engine changes much more often."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: a function runs every 10 ms and the speed is 36 km/h. How many millimetres are added per call?"
+answer = 100
+answer_unit = "mm"
+abs_tolerance = 0.1
+explanation = "36 km/h = 10 m/s. 10 m/s × 0.010 s = 0.1 m = 100 mm."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0075"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A sum counts whole metres. Each call adds 0.3 m. Explain the problem and a solution with integers."
+model_answer = "0.3 m is cut to 0, so the sum never grows. A second variable keeps the remainder in a finer unit, for example millimetres. Each call adds to the remainder. When it reaches one metre, the sum grows by one and the remainder is reduced by 1,000 mm. Nothing is lost."
+rubric = ["Name the cut to zero", "Introduce a remainder in a finer unit", "Explain the carry into the sum", "State that the rest is kept"]
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Name three typical jobs of a vehicle coordinator."
+back = "Provide common data, decide the vehicle mode, and collect requests into one answer."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0013"
+status = "draft"
+part = 1
+type = "card"
+prompt = "At which level does AUTOSAR place the coordination of vehicle energy and operating modes?"
+back = "At the vehicle level. It is not in the scope of the powertrain interfaces."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0014"
+status = "draft"
+part = 3
+type = "card"
+prompt = "Why is a 32-bit float a bad sum for a long distance in metres?"
+back = "It has about seven decimal digits. At a large sum the distance between two numbers is several metres, so a small step changes nothing."

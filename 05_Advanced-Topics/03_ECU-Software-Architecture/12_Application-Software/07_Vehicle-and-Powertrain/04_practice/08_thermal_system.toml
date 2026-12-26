@@ -1,0 +1,67 @@
+note = "ecu-asw-vehicle-and-powertrain-n-08-thermal-system"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0050"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "What is the difference between `NeoThS` and `NeoThDev`?"
+options = ["Liquid side and air side", "Old code and generated code", "System level and device level", "Fast tasks and slow tasks"]
+answer = 2
+explanation = "`NeoThS` answers questions at system level. `NeoThDev` knows single devices, for example a fan."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0051"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "Why is a hysteresis used for a temperature limit?"
+options = ["It makes the sensor more accurate", "It avoids switching at each small change", "It cools the engine more quickly", "It saves the value over a power cycle"]
+answer = 1
+explanation = "Two different thresholds for on and off keep the state stable when the temperature moves around the limit."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0052"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented values: an engine gives 36 kW to a coolant flow of 2.0 kg/s with 3.6 kJ/(kg·K). How much does the coolant temperature rise?"
+answer = 5
+answer_unit = "K"
+abs_tolerance = 0.01
+explanation = "36 / (2.0 × 3.6) = 5 K."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0053"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "The power of a fan grows with the third power of its speed. Which share of the full power does it need at 60 % speed?"
+answer = 21.6
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "0.6³ = 0.216 = 21.6 %."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0054"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which two opposite goals does a thermal system have?"
+back = "Warm up fast to reduce friction and fuel, and never get too hot."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0081"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does `NeoCoTS_EnaSSE` do?"
+back = "It gives the start-stop function one answer to one question: is there a thermal reason to keep the engine running?"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0056"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does a thermal valve get a virtual device?"
+back = "Functions ask for a share from 0 to 100 %. Only the virtual device knows the angles and the type of the valve."
