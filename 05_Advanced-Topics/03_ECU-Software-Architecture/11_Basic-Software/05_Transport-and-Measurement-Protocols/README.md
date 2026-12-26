@@ -43,10 +43,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [CAN transport layer](01_learning/01_can_transport_layer.md) · [practice](04_practice/01_can_transport_layer.toml) | `01_learning/01_can_transport_layer.md` | draft |
-| 02 | [FlexRay transport layer](01_learning/02_flexray_transport_layer.md) · [practice](04_practice/02_flexray_transport_layer.toml) | `01_learning/02_flexray_transport_layer.md` | draft |
-| 03 | [XCP module](01_learning/03_xcp_module.md) · [practice](04_practice/03_xcp_module.toml) | `01_learning/03_xcp_module.md` | draft |
-| 04 | [Diagnostic adaptation](01_learning/04_diagnostic_adaptation.md) · [practice](04_practice/04_diagnostic_adaptation.toml) | `01_learning/04_diagnostic_adaptation.md` | draft |
+| 01 | [CAN transport layer](01_learning/01_can_transport_layer.md) · [practice](04_practice/01_can_transport_layer.toml) | `01_learning/01_can_transport_layer.md` | reviewed |
+| 02 | [FlexRay transport layer](01_learning/02_flexray_transport_layer.md) · [practice](04_practice/02_flexray_transport_layer.toml) | `01_learning/02_flexray_transport_layer.md` | reviewed |
+| 03 | [XCP module](01_learning/03_xcp_module.md) · [practice](04_practice/03_xcp_module.toml) | `01_learning/03_xcp_module.md` | reviewed |
+| 04 | [Diagnostic adaptation](01_learning/04_diagnostic_adaptation.md) · [practice](04_practice/04_diagnostic_adaptation.toml) | `01_learning/04_diagnostic_adaptation.md` | reviewed |
 
 ## In the Reference Package
 - `NeoComPtc`: CanTp, FrArTp, Xcp and diagnostic adaptation.

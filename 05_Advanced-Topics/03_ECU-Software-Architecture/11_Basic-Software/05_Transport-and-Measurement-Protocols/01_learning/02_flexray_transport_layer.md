@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/FrArTp_Cfg.c" }
     - { package: configuration_output, path: "_neoout/FrArTp_Cfg.h" }
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

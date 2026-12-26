@@ -2,7 +2,7 @@ note = "ecu-bsw-transport-and-measurement-protocols-n-03-xcp-module"
 
 [[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0021"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How can you find the code of one XCP command in the package?"
@@ -10,7 +10,7 @@ back = "There is one file per command. Its name starts with Xcp_Cmd."
 
 [[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0040"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What starts the transmission of XCP packets when the transport is FlexRay?"
@@ -20,7 +20,7 @@ explanation = "The bus works by a schedule. FrIf calls the transport part from i
 
 [[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0041"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a sample has 6 packets of 24 bytes, and the queue shall hold 3 samples. How many bytes do the packets need?"
@@ -31,7 +31,7 @@ explanation = "3 × 6 × 24 = 432 bytes."
 
 [[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0042"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A recording needs 20 CAN frames per sample. One frame takes 0.222 ms at 500 kbit/s. The event comes every 20 ms. How high is the bus load of the recording, in percent?"
@@ -42,7 +42,7 @@ explanation = "20 × 0.222 ms = 4.44 ms in every 20 ms. 4.44 / 20 = 22.2 %."
 
 [[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Follow a measured signal from the event in a task to the bus. Name the steps and the part of the module that does each one."
@@ -51,7 +51,7 @@ rubric = ["The event copies the signals into the queue", "The protocol part offe
 
 [[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which part of a recording usually needs the most RAM, and why?"
@@ -59,7 +59,7 @@ back = "The queue. It stores whole packets, and it must hold more than one sampl
 
 [[item]]
 id = "ecu-bsw-transport-and-measurement-protocols-q-0045"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can XCP get a new bus without a change of its command files?"

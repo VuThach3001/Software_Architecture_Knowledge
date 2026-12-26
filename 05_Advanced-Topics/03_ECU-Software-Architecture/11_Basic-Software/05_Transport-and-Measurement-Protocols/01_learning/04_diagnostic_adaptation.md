@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_Dsl.c" }
     - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd/Dcm_Dsd_StateMachine.c" }
     - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd_Appl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

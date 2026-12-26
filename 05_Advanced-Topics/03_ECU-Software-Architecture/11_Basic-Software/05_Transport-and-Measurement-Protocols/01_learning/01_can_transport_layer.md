@@ -18,7 +18,7 @@ sources:
     - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd/Dcm_Dsl_StartOfReception.c" }
     - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd/Dcm_Dsl_CopyRxData.c" }
     - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd/Dcm_Dsl_RxIndication.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
