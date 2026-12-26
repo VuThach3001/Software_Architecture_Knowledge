@@ -6,7 +6,7 @@ packages: [NeoEGTaDet]
 sources:
   code:
     - { package: NeoEGTaDet, path: "NeoEGTaDet" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

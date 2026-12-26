@@ -2,7 +2,7 @@ note = "ecu-asw-exhaust-aftertreatment-n-06-nox-storage-catalyst"
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0032"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does the lambda sensor behind a storage catalyst stay near 1 for some time in the rich phase?"
@@ -12,7 +12,7 @@ explanation = "Released NOx and stored oxygen react with the rich gas. When the 
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A storage catalyst holds 40 mmol of NOx. How much CO is needed to reduce it to nitrogen, without any stored oxygen?"
@@ -23,7 +23,7 @@ explanation = "Two NOx need five CO, so 40 × 2.5 = 100 mmol."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Describe the two phases of a NOx storage catalyst and the chemistry in each."
@@ -32,7 +32,7 @@ rubric = ["Lean: NO becomes NO₂", "Lean: storage as nitrate", "Rich: release o
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0035"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does sulphur reduce the storage capacity?"
@@ -40,7 +40,7 @@ back = "It forms barium sulphate, which is more stable than the nitrate. A norma
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0036"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does a rich phase need coordination with the engine functions?"
@@ -48,7 +48,7 @@ back = "Air, exhaust gas recirculation and injection change together, and the to
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the subject of `NeoNSC`, and where is the model of the exhaust gas?"

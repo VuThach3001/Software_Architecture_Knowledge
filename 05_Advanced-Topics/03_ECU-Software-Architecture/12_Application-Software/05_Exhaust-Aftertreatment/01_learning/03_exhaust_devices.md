@@ -8,7 +8,7 @@ sources:
     - { package: NeoExhDvP, path: "NeoExhDvP" }
     - { package: NeoExhDvT, path: "NeoExhDvT" }
     - { package: NeoSCRDev, path: "NeoSCRDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-asw-exhaust-aftertreatment-n-02-exhaust-temperature-management"
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The heat in the exhaust stays the same, but the gas flow falls. What happens to the gas temperature?"
@@ -12,7 +12,7 @@ explanation = "The temperature rise is the heat flow divided by mass flow and he
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0008"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 40 g/s of exhaust with 1.1 J/(g·K) should become 50 K hotter. How much heat per second is needed?"
@@ -23,7 +23,7 @@ explanation = "40 × 1.1 × 50 = 2200 W = 2.2 kW."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Explain why a cascade of two loops controls the temperature of a catalyst brick better than one controller."
@@ -32,7 +32,7 @@ rubric = ["The brick is slow", "The inner loop controls the fast gas temperature
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0010"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does exhaust temperature management need a coordinator?"
@@ -40,7 +40,7 @@ back = "Several devices can ask for different temperatures at the same time, but
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Where is the difference between heating by late combustion and by fuel on the oxidation catalyst?"
@@ -48,7 +48,7 @@ back = "Late combustion heats everything behind the cylinder. Fuel on the oxidat
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which package has the exhaust temperature as its subject, and which one contains the model of the exhaust gas?"

@@ -6,7 +6,7 @@ packages: [NeoOxiCat]
 sources:
   code:
     - { package: NeoOxiCat, path: "NeoOxiCat" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

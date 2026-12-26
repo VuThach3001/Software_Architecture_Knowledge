@@ -6,7 +6,7 @@ packages: [NeoIndcMngt]
 sources:
   code:
     - { package: NeoIndcMngt, path: "NeoIndcMngt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

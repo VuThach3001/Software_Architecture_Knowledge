@@ -8,7 +8,7 @@ sources:
     - { package: NeoSCRCat, path: "NeoSCRCat" }
     - { package: NeoSCRCtl, path: "NeoSCRCtl" }
     - { package: NeoDnoxCtl, path: "NeoDnoxCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

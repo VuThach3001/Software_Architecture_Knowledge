@@ -8,7 +8,7 @@ sources:
     - { package: NeoDnoxCtl, path: "NeoDnoxCtl" }
     - { package: NeoSCRDev, path: "NeoSCRDev" }
     - { package: NeoDosCpt, path: "NeoDosCpt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

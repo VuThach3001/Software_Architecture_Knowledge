@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoExhMgT, path: "NeoExhMgT" }
     - { package: NeoExhMod, path: "NeoExhMod" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -6,7 +6,7 @@ packages: [NeoExhMod]
 sources:
   code:
     - { package: NeoExhMod, path: "NeoExhMod" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

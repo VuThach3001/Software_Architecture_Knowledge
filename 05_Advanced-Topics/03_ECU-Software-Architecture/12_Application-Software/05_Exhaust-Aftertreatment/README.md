@@ -59,17 +59,17 @@ Part 2 is short on purpose: it names packages, their purpose and kinds of buildi
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Exhaust model](01_learning/01_exhaust_model.md) · [practice](04_practice/01_exhaust_model.toml) | `01_learning/01_exhaust_model.md` | draft |
-| 02 | [Exhaust temperature management](01_learning/02_exhaust_temperature_management.md) · [practice](04_practice/02_exhaust_temperature_management.toml) | `01_learning/02_exhaust_temperature_management.md` | draft |
-| 03 | [Exhaust devices](01_learning/03_exhaust_devices.md) · [practice](04_practice/03_exhaust_devices.toml) | `01_learning/03_exhaust_devices.md` | draft |
-| 04 | [Oxidation catalyst](01_learning/04_oxidation_catalyst.md) · [practice](04_practice/04_oxidation_catalyst.toml) | `01_learning/04_oxidation_catalyst.md` | draft |
-| 05 | [Particulate filter](01_learning/05_particulate_filter.md) · [practice](04_practice/05_particulate_filter.toml) | `01_learning/05_particulate_filter.md` | draft |
-| 06 | [NOx storage catalyst](01_learning/06_nox_storage_catalyst.md) · [practice](04_practice/06_nox_storage_catalyst.toml) | `01_learning/06_nox_storage_catalyst.md` | draft |
-| 07 | [SCR catalyst and control](01_learning/07_scr_catalyst_and_control.md) · [practice](04_practice/07_scr_catalyst_and_control.toml) | `01_learning/07_scr_catalyst_and_control.md` | draft |
-| 08 | [Dosing control](01_learning/08_dosing_control.md) · [practice](04_practice/08_dosing_control.toml) | `01_learning/08_dosing_control.md` | draft |
-| 09 | [Exhaust gas sensors](01_learning/09_exhaust_gas_sensors.md) · [practice](04_practice/09_exhaust_gas_sensors.toml) | `01_learning/09_exhaust_gas_sensors.md` | draft |
-| 10 | [Inducement](01_learning/10_inducement.md) · [practice](04_practice/10_inducement.toml) | `01_learning/10_inducement.md` | draft |
-| 11 | [Tampering detection](01_learning/11_tampering_detection.md) · [practice](04_practice/11_tampering_detection.toml) | `01_learning/11_tampering_detection.md` | draft |
+| 01 | [Exhaust model](01_learning/01_exhaust_model.md) · [practice](04_practice/01_exhaust_model.toml) | `01_learning/01_exhaust_model.md` | reviewed |
+| 02 | [Exhaust temperature management](01_learning/02_exhaust_temperature_management.md) · [practice](04_practice/02_exhaust_temperature_management.toml) | `01_learning/02_exhaust_temperature_management.md` | reviewed |
+| 03 | [Exhaust devices](01_learning/03_exhaust_devices.md) · [practice](04_practice/03_exhaust_devices.toml) | `01_learning/03_exhaust_devices.md` | reviewed |
+| 04 | [Oxidation catalyst](01_learning/04_oxidation_catalyst.md) · [practice](04_practice/04_oxidation_catalyst.toml) | `01_learning/04_oxidation_catalyst.md` | reviewed |
+| 05 | [Particulate filter](01_learning/05_particulate_filter.md) · [practice](04_practice/05_particulate_filter.toml) | `01_learning/05_particulate_filter.md` | reviewed |
+| 06 | [NOx storage catalyst](01_learning/06_nox_storage_catalyst.md) · [practice](04_practice/06_nox_storage_catalyst.toml) | `01_learning/06_nox_storage_catalyst.md` | reviewed |
+| 07 | [SCR catalyst and control](01_learning/07_scr_catalyst_and_control.md) · [practice](04_practice/07_scr_catalyst_and_control.toml) | `01_learning/07_scr_catalyst_and_control.md` | reviewed |
+| 08 | [Dosing control](01_learning/08_dosing_control.md) · [practice](04_practice/08_dosing_control.toml) | `01_learning/08_dosing_control.md` | reviewed |
+| 09 | [Exhaust gas sensors](01_learning/09_exhaust_gas_sensors.md) · [practice](04_practice/09_exhaust_gas_sensors.toml) | `01_learning/09_exhaust_gas_sensors.md` | reviewed |
+| 10 | [Inducement](01_learning/10_inducement.md) · [practice](04_practice/10_inducement.toml) | `01_learning/10_inducement.md` | reviewed |
+| 11 | [Tampering detection](01_learning/11_tampering_detection.md) · [practice](04_practice/11_tampering_detection.toml) | `01_learning/11_tampering_detection.md` | reviewed |
 
 ## In the Reference Package
 - `NeoExhMod`, `NeoExhMgT`, `NeoExhDvP`, `NeoExhDvT`, `NeoOxiCat`, `NeoPFlt`, `NeoNSC`, `NeoSCRCat`, `NeoSCRCtl`, `NeoSCRDev`, `NeoDnoxCtl`, `NeoDosCpt`, `NeoEGSDia`, `NeoEGSPM`, `NeoEGSPrepn`, `NeoHEGN`, `NeoIndcMngt`, `NeoEGTaDet`.

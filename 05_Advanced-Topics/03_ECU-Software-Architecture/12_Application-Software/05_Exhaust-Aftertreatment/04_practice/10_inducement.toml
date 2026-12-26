@@ -2,7 +2,7 @@ note = "ecu-asw-exhaust-aftertreatment-n-10-inducement"
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0058"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What is the purpose of an inducement?"
@@ -12,7 +12,7 @@ explanation = "NOx control has a cost for the user and a benefit for everybody. 
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0059"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented vehicle: the engine produces 30 mg/s of NOx, and a working SCR system removes 90 %. How many vehicles with a working system emit as much as one without?"
@@ -23,7 +23,7 @@ explanation = "With SCR 3 mg/s are left. 30 ÷ 3 = 10."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0060"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Compare an OBD lamp, a limp-home mode and an inducement. What does each protect?"
@@ -32,7 +32,7 @@ rubric = ["OBD lamp: broken part, workshop", "Limp-home: technical risk", "Induc
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0061"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which two stages does Annex XIII of Regulation (EU) No 582/2011 know for heavy-duty vehicles (version of 1 July 2013)?"
@@ -40,7 +40,7 @@ back = "Low-level inducement, which reduces the maximum engine torque by 25 %, a
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0062"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does Euro 7 require for vehicles with a reagent?"
@@ -48,7 +48,7 @@ back = "A low-reagent driver warning system: Article 4(6)(f), defined in Article
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0063"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why must the design of an inducement function allow for changes?"

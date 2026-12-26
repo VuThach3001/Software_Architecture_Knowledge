@@ -2,7 +2,7 @@ note = "ecu-asw-exhaust-aftertreatment-n-03-exhaust-devices"
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A resistor sensor and its ADC use the same supply voltage. The voltage falls by 2 %. What happens to the calculated temperature?"
@@ -12,7 +12,7 @@ explanation = "The measurement is ratiometric. The signal and the reference chan
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0014"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented pressure sensor: 25 kPa per volt, 0 kPa at 0.5 V. It reads 0.58 V without gas flow and 1.30 V with gas flow. What is the corrected pressure?"
@@ -23,7 +23,7 @@ explanation = "Offset: (0.58 − 0.5) × 25 = 2 kPa. Reading: (1.30 − 0.5) × 
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "What does device encapsulation mean, and what happens when a sensor is replaced by another type?"
@@ -32,7 +32,7 @@ rubric = ["Electrical details are hidden", "Functions see a physical value", "On
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does a differential pressure sensor over a filter need an offset correction?"
@@ -40,7 +40,7 @@ back = "The measured pressures are small, so a small offset is a large relative 
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do the endings DD and VD of a component name mean?"
@@ -48,7 +48,7 @@ back = "DD is the device driver, which knows the hardware. VD is the virtual dev
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0018"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which package wraps the devices of the SCR system, and which one is the complex driver of the dosing system?"

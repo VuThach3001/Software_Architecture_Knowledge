@@ -2,7 +2,7 @@ note = "ecu-asw-exhaust-aftertreatment-n-05-particulate-filter"
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The pressure difference over a filter doubles. Which additional value does the software need before it can conclude anything about the soot?"
@@ -12,7 +12,7 @@ explanation = "The pressure difference grows with the soot load and with the gas
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0027"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a filter holds 6 g of soot. The engine adds 4 g per hour, and NO₂ burns 1.5 g per hour. How much soot is there after 3 hours?"
@@ -23,7 +23,7 @@ explanation = "6 + 3 × (4 − 1.5) = 13.5 g."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why is a good estimate of the soot load important? Discuss a value that is too low and a value that is too high."
@@ -32,7 +32,7 @@ rubric = ["Too low: too much soot and heat", "Danger for the ceramic", "Too high
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What becomes of the NO₂ that burns soot?"
@@ -40,7 +40,7 @@ back = "It becomes NO: C + 2 NO₂ → CO₂ + 2 NO. The sum of NOx does not cha
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0030"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is ash, and why is it a problem for the pressure model?"
@@ -48,7 +48,7 @@ back = "Remains of metals from the engine oil. It cannot burn, stays in the filt
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the subject of `NeoPFlt`, and which package contains the devices for exhaust pressure?"

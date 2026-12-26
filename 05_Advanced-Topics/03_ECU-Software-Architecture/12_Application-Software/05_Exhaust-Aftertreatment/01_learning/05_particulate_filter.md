@@ -7,7 +7,7 @@ sources:
   code:
     - { package: NeoPFlt, path: "NeoPFlt" }
     - { package: NeoExhDvP, path: "NeoExhDvP" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

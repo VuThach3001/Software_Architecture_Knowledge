@@ -6,7 +6,7 @@ packages: [NeoNSC]
 sources:
   code:
     - { package: NeoNSC, path: "NeoNSC" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

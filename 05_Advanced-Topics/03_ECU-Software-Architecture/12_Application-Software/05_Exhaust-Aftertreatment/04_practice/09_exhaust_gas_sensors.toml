@@ -2,7 +2,7 @@ note = "ecu-asw-exhaust-aftertreatment-n-09-exhaust-gas-sensors"
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0051"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What does the first chamber of a NOx sensor do?"
@@ -12,7 +12,7 @@ explanation = "Free oxygen would hide the small amount from the NOx. So it is re
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0052"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented NOx sensor: offset 0.05 µA, slope 0.004 µA per ppm. It delivers 0.41 µA. What is the concentration?"
@@ -23,7 +23,7 @@ explanation = "(0.41 − 0.05) ÷ 0.004 = 90 ppm."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0053"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "How does a resistive soot sensor work, and why does it give only one result per cycle?"
@@ -32,7 +32,7 @@ rubric = ["Two electrodes that do not touch", "Soot forms conducting bridges", "
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0054"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why is the zirconium dioxide of an exhaust-gas sensor heated?"
@@ -40,7 +40,7 @@ back = "Oxygen ions can move through it only when it is hot, and the measurement
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0055"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why is fresh air useful for a lambda sensor?"
@@ -48,7 +48,7 @@ back = "Dry air always contains 20.9 % oxygen. The true value is known, so an er
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does PM in `NeoEGSPM` stand for, and what is the subject of the package?"
@@ -56,7 +56,7 @@ back = "Particulate matter. The package is about the soot sensor."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which general pattern do the packages for exhaust-gas sensors follow?"

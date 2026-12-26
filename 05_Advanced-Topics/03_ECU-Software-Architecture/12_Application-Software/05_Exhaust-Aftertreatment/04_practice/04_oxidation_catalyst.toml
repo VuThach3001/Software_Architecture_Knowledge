@@ -2,7 +2,7 @@ note = "ecu-asw-exhaust-aftertreatment-n-04-oxidation-catalyst"
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The gas before an oxidation catalyst has 0.9 mmol/s of NO and 0.1 mmol/s of NO₂. What is true behind it?"
@@ -12,7 +12,7 @@ explanation = "The catalyst changes NO into NO₂. It does not remove NOx, so th
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0020"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "How much oxygen (O₂) do 0.8 mmol/s of CO need for complete oxidation?"
@@ -23,7 +23,7 @@ explanation = "CO + ½ O₂ → CO₂. So 0.8 ÷ 2 = 0.4 mmol/s."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Name three ways in which an oxidation catalyst helps the devices behind it."
@@ -32,7 +32,7 @@ rubric = ["NO₂ burns soot", "NO₂ helps the SCR reaction or the NOx storage",
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the light-off temperature of a catalyst?"
@@ -40,7 +40,7 @@ back = "The temperature at which it converts 50 % of a gas."
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0023"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does the share of NO₂ fall again at high temperature?"
@@ -48,7 +48,7 @@ back = "The reaction between NO and NO₂ can run in both directions. Hot NO₂ 
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0024"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What makes an oxidation catalyst age?"
@@ -56,7 +56,7 @@ back = "Heat lets the metal particles grow together, and sulphur and ash cover t
 
 [[item]]
 id = "ecu-asw-exhaust-aftertreatment-q-0025"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the subject of `NeoOxiCat`, and which kind of building block does it mainly contain?"

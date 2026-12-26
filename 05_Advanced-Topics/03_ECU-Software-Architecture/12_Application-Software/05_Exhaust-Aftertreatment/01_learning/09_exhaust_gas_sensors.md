@@ -9,7 +9,7 @@ sources:
     - { package: NeoEGSPrepn, path: "NeoEGSPrepn" }
     - { package: NeoEGSDia, path: "NeoEGSDia" }
     - { package: NeoEGSPM, path: "NeoEGSPM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
