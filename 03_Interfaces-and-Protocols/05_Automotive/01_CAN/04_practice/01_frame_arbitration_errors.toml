@@ -2,7 +2,7 @@ note = "can-n-01-frame-arbitration-errors"
 
 [[item]]
 id = "can-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A node sends a recessive id bit and reads a dominant level. What does it do?"
@@ -12,7 +12,7 @@ explanation = "Another node with a lower id is sending. During arbitration this 
 
 [[item]]
 id = "can-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The invented ids 0x2B1, 0x2A7 and 0x2B4 start together. At which id bit (10 is the first, 0 the last) does 0x2B1 lose the arbitration?"
@@ -23,7 +23,7 @@ explanation = "In binary: 0x2B1 = 01010110001, 0x2A7 = 01010100111, 0x2B4 = 0101
 
 [[item]]
 id = "can-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A data frame has an 11-bit id and 4 data bytes. How many microseconds does it need at 250 kbit/s in the worst case, with all stuff bits and the 3 bits of intermission?"
@@ -34,7 +34,7 @@ explanation = "Without stuffing: 108 - 32 = 76 bits, plus 3 = 79. Stuffed part: 
 
 [[item]]
 id = "can-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A bus runs at 250 kbit/s. Six messages with 8 bytes come every 10 ms (135 bits each), and five messages with 4 bytes every 50 ms (95 bits each). What is the worst-case bus load?"
@@ -45,7 +45,7 @@ explanation = "6 × 135 × 100 = 81,000 and 5 × 95 × 20 = 9,500. The sum is 90
 
 [[item]]
 id = "can-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "A single ECU is on the desk, without any other CAN node. It sends one frame. Describe what you see on the bus and why."
@@ -54,7 +54,7 @@ rubric = ["The same frame is repeated", "The ACK slot stays recessive", "It is a
 
 [[item]]
 id = "can-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which part of a classic frame is bit-stuffed?"
@@ -62,7 +62,7 @@ back = "From the start of frame to the last CRC bit. The CRC delimiter, the ACK 
 
 [[item]]
 id = "can-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does a dominant ACK slot prove?"
@@ -70,7 +70,7 @@ back = "At least one node received the frame correctly. It does not say which no
 
 [[item]]
 id = "can-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are the five error types of CAN?"

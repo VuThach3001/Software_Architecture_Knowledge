@@ -11,7 +11,7 @@ sources:
     - { package: NeoComServices, path: "NeoComServices/Nm/Nm_NetworkRequest.c" }
   ref:
     - { title: "ISO 17356-5:2006, Open interface for embedded automotive applications, Part 5: OSEK/VDX Network Management" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

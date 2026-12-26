@@ -2,7 +2,7 @@ note = "can-n-02-can-fd"
 
 [[item]]
 id = "can-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why can the data phase of a CAN FD frame use a higher bit rate than the arbitration phase?"
@@ -12,7 +12,7 @@ explanation = "During arbitration and acknowledge several nodes send, so a bit m
 
 [[item]]
 id = "can-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An FD frame has an 11-bit id and 16 data bytes. Invented bit rates: 250 kbit/s and 1 Mbit/s. How long is it, with intermission and without normal stuff bits?"
@@ -23,7 +23,7 @@ explanation = "Slow: 17 + 12 = 29 bits × 4 µs = 116 µs. Fast: ESI 1 + DLC 4 +
 
 [[item]]
 id = "can-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "numeric"
 prompt = "You want to send 27 bytes in one CAN FD frame. How many padding bytes are needed?"
@@ -34,7 +34,7 @@ explanation = "Possible lengths are 24 and 32. The next larger one is 32 (DLC 13
 
 [[item]]
 id = "can-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "On a bus with one old classic node, every frame with FDF recessive ends in an error. What happens?"
@@ -44,7 +44,7 @@ explanation = "It does not know the format after FDF. It finds an error and dest
 
 [[item]]
 id = "can-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Explain transmitter delay compensation to a colleague who knows classic CAN."
@@ -53,7 +53,7 @@ rubric = ["The sender reads back its own bits", "The loop delay is long compared
 
 [[item]]
 id = "can-q-0014"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What do the bits FDF, BRS and ESI say when they are recessive?"
@@ -61,7 +61,7 @@ back = "FDF: this is a CAN FD frame. BRS: the fast bit rate is used from here. E
 
 [[item]]
 id = "can-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which data lengths belong to the DLC codes 9 to 15 in CAN FD?"
@@ -69,7 +69,7 @@ back = "12, 16, 20, 24, 32, 48 and 64 bytes."
 
 [[item]]
 id = "can-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does an ISO CAN FD frame contain a stuff count?"

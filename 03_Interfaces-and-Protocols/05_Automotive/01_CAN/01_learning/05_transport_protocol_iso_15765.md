@@ -13,7 +13,7 @@ sources:
     - { title: "ISO 15765-2, Road vehicles: Diagnostic communication over Controller Area Network, Part 2: Transport protocol and network layer services" }
     - { title: "Python package for UDS, knowledge base: Diagnostics over CAN", url: "https://uds.readthedocs.io/en/latest/pages/knowledge_base/can.html" }
     - { title: "Linux kernel documentation, ISO 15765-2 (ISO-TP)", url: "https://docs.kernel.org/networking/iso15765-2.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

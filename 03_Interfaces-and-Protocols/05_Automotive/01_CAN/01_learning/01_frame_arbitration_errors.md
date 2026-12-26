@@ -11,7 +11,7 @@ sources:
     - { title: "CAN Specification 2.0 (1991), Part B", section: "2, 3.2, 6, 7, 10" }
     - { title: "ISO 11898-1, Road vehicles: Controller area network, data link layer" }
     - { title: "ISO 11898-2, Road vehicles: Controller area network, high-speed physical medium attachment" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

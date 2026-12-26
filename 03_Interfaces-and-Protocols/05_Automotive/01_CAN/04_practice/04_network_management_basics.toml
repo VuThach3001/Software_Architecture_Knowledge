@@ -2,7 +2,7 @@ note = "can-n-04-network-management-basics"
 
 [[item]]
 id = "can-q-0025"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A node no longer needs the bus. How do the other nodes learn this?"
@@ -12,7 +12,7 @@ explanation = "In AUTOSAR NM silence means that there is no need. The node keeps
 
 [[item]]
 id = "can-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All values are invented. NM timeout 1,200 ms, wait time 600 ms, the same in all nodes. Node X releases the bus at 1.600 s. The last NM message on the bus is sent by node Y at 2.875 s. Y releases at 2.950 s. When does X reach bus sleep?"
@@ -23,7 +23,7 @@ explanation = "Only the last NM message counts: 2.875 + 1.200 = 4.075 s prepare 
 
 [[item]]
 id = "can-q-0027"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "numeric"
 prompt = "A node woke the bus itself, and its NM message contains requests for partial networks. No other control bit is set. What is the value of the control byte, as a decimal number?"
@@ -34,7 +34,7 @@ explanation = "Bit 4 (active wake-up) is 16 and bit 6 (partial networks) is 64. 
 
 [[item]]
 id = "can-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The request byte for partial networks is 0x50, and the mask of a node is 0x0F. What does the node do with this NM message?"
@@ -44,7 +44,7 @@ explanation = "0x50 AND 0x0F = 0. No requested group belongs to this node, so th
 
 [[item]]
 id = "can-q-0029"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In a trace, two nodes fall asleep together. 100 ms later one frame of a third node wakes them, and this repeats. Which node do you examine, and what do you look for?"
@@ -53,7 +53,7 @@ rubric = ["The third node is the suspect", "Compare NM timeout and wait time", "
 
 [[item]]
 id = "can-q-0030"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between ready sleep and prepare bus sleep?"
@@ -61,7 +61,7 @@ back = "Ready sleep: this node needs nothing, but others still do. The bus is aw
 
 [[item]]
 id = "can-q-0031"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a passive wake-up?"
@@ -69,7 +69,7 @@ back = "Traffic on the bus wakes the node through its transceiver. The node has 
 
 [[item]]
 id = "can-q-0032"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "How does direct OSEK NM organise the nodes?"

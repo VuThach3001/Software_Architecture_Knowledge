@@ -2,7 +2,7 @@ note = "can-n-05-transport-protocol-iso-15765"
 
 [[item]]
 id = "can-q-0033"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A flow control frame starts with `30 04 F3`. What does the receiver ask for?"
@@ -12,7 +12,7 @@ explanation = "Status 0 means continue, the block size is 4, and F3 is in the ra
 
 [[item]]
 id = "can-q-0034"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A message of 50 bytes is sent with normal addressing in 8-byte frames. The block size is 3. How many flow control frames are needed?"
@@ -23,7 +23,7 @@ explanation = "The FF carries 6 bytes. 44 bytes remain: 44 / 7 = 6.3, so 7 CFs. 
 
 [[item]]
 id = "can-q-0035"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "numeric"
 prompt = "A message of 150 bytes is sent with normal addressing in 8-byte frames. What is the sequence number of the last consecutive frame?"
@@ -34,7 +34,7 @@ explanation = "144 bytes after the FF need 21 CFs. The numbers run 1 to 15, then
 
 [[item]]
 id = "can-q-0036"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented answer: `10 08 62 2A 11 4E 45 4F`, then `21 2D 37 CC CC CC CC CC`. How many bytes of the second frame are padding?"
@@ -45,7 +45,7 @@ explanation = "The length is 8. The FF carries 6 bytes, so the CF carries 2: 2D 
 
 [[item]]
 id = "can-q-0037"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "A tester sends a request and sees only the first frame of the answer. After about one second the ECU gives up. What went wrong, and where do you look first?"
@@ -54,7 +54,7 @@ rubric = ["The sender waits for flow control", "The timer is N_Bs", "Search the 
 
 [[item]]
 id = "can-q-0038"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are the four frame types of ISO-TP and their first half bytes?"
@@ -62,7 +62,7 @@ back = "0 single frame, 1 first frame, 2 consecutive frame, 3 flow control."
 
 [[item]]
 id = "can-q-0039"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which side runs N_Bs, and which side runs N_Cr?"
@@ -70,7 +70,7 @@ back = "The sender runs N_Bs while it waits for a flow control. The receiver run
 
 [[item]]
 id = "can-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does a first frame that starts with `10 00` mean?"

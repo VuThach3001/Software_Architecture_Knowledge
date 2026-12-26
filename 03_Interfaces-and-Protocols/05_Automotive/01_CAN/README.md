@@ -57,11 +57,11 @@ Each note has eight practice items in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [CAN frame, arbitration and errors](01_learning/01_frame_arbitration_errors.md) · [practice](04_practice/01_frame_arbitration_errors.toml) | `01_learning/01_frame_arbitration_errors.md` | draft |
-| 02 | [CAN FD](01_learning/02_can_fd.md) · [practice](04_practice/02_can_fd.toml) | `01_learning/02_can_fd.md` | draft |
-| 03 | [Bus-off and recovery](01_learning/03_bus_off_and_recovery.md) · [practice](04_practice/03_bus_off_and_recovery.toml) | `01_learning/03_bus_off_and_recovery.md` | draft |
-| 04 | [Network management basics](01_learning/04_network_management_basics.md) · [practice](04_practice/04_network_management_basics.toml) | `01_learning/04_network_management_basics.md` | draft |
-| 05 | [Transport protocol ISO 15765-2](01_learning/05_transport_protocol_iso_15765.md) · [practice](04_practice/05_transport_protocol_iso_15765.toml) | `01_learning/05_transport_protocol_iso_15765.md` | draft |
+| 01 | [CAN frame, arbitration and errors](01_learning/01_frame_arbitration_errors.md) · [practice](04_practice/01_frame_arbitration_errors.toml) | `01_learning/01_frame_arbitration_errors.md` | reviewed |
+| 02 | [CAN FD](01_learning/02_can_fd.md) · [practice](04_practice/02_can_fd.toml) | `01_learning/02_can_fd.md` | reviewed |
+| 03 | [Bus-off and recovery](01_learning/03_bus_off_and_recovery.md) · [practice](04_practice/03_bus_off_and_recovery.toml) | `01_learning/03_bus_off_and_recovery.md` | reviewed |
+| 04 | [Network management basics](01_learning/04_network_management_basics.md) · [practice](04_practice/04_network_management_basics.toml) | `01_learning/04_network_management_basics.md` | reviewed |
+| 05 | [Transport protocol ISO 15765-2](01_learning/05_transport_protocol_iso_15765.md) · [practice](04_practice/05_transport_protocol_iso_15765.toml) | `01_learning/05_transport_protocol_iso_15765.md` | reviewed |
 
 ## In the Reference Package
 - `NeoCanStack` (`neo_Can` for the M_CAN controller, CanIf, CanSM, CanNm, CanTrcv), `NeoComPtc` (CanTp), `NeoComServices` (Com, PduR, Nm).

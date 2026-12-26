@@ -15,7 +15,7 @@ sources:
     - { title: "CAN in Automation, CAN FD: the basic idea", url: "https://can-cia.org/can-knowledge/can-fd-the-basic-idea" }
     - { title: "CAN in Automation, Cyclic redundancy check in CAN frames", url: "https://can-cia.org/can-knowledge/cyclic-redundancy-check-crc-in-can-frames" }
     - { title: "Linux kernel documentation, SocketCAN", section: "Transmitter Delay Compensation", url: "https://docs.kernel.org/networking/can.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
