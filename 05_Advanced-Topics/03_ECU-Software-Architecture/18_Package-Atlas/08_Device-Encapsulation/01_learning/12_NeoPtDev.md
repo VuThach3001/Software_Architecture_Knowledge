@@ -37,10 +37,9 @@ General topic: [Engine coordination](../../../12_Application-Software/06_Engine-
 
 ##### Purpose
 The name `NeoPtDev` means *powertrain devices*. This sounds like gearbox and clutch, but the content is narrower: it
-encapsulates the **starting system**. This includes the start signal of the driver and the starter with its power
-stages.
+encapsulates the **starting system**. This includes the start signal and the starter with its power stages.
 
-The package does not decide about a start. It reports the wish, follows the command and reports what really happened.
+The package does not decide about a start. It reports the start signal, follows the command and reports what really happened.
 
 ##### Position
 Cluster *Device Encapsulation*. The control of the starter is in `NeoPwrTrn`, so the two packages exchange most values
@@ -48,7 +47,7 @@ with each other.
 
 ```mermaid
 flowchart LR
-    KEY["Start signal:<br/>wire or bus"] --> T["NeoT50_DD"]
+    KEY["Start signal"] --> T["NeoT50_DD"]
     T --> PT["NeoPwrTrn:<br/>starter control"]
     PT -->|"command"| VD["NeoStrt_VD"]
     PS["Power stages"] -->|"diagnosis"| DD["NeoStrt_DD"]
@@ -60,13 +59,13 @@ flowchart LR
     class T,PT,VD,DD,M,USE app
     class KEY,PS ecu
 ```
-*The signal of the driver enters on the left. The decision is made in another package, and the result comes back to
+*The start signal enters on the left. The decision is made in another package, and the result comes back to
 this one.*
 
 ##### Folder tree
 | Folder | Role |
 |---|---|
-| `NeoT50_DD` | Reads the start signal of the driver, from a wire or from a bus |
+| `NeoT50_DD` | Reads the start signal. Depending on the variant, this is the wish of the driver (from a wire or a bus) or the electrical signal that switches the starter on |
 | `NeoStrt_VD` | Forms the state of the power stages from the command and checks whether the feedback fits |
 | `NeoStrt_DD` | Reads the diagnosis of the power stages |
 | `NeoStrt_VDModel` | Tells the other functions whether the starter is active |
@@ -85,7 +84,7 @@ services.
 ##### Interfaces in and out
 - **In**: the start signal, the command from the starter control in `NeoPwrTrn`, the feedback of the power stages, the
   battery voltage from `NeoElDev`.
-- **Out**: the start signal, for `NeoPwrTrn`, `NeoCoEng`, `NeoEngStrt` and others.
+- **Out**: the start signal, for the starter control in `NeoPwrTrn`.
 - **Out**: the starter activity. `NeoEngStrt`, `NeoCoEng`, `NeoEngM`, `NeoEpm`, `NeoGlwSys` and `NeoESVlv` are among
   the readers.
 
@@ -94,8 +93,8 @@ The last list is long for a good reason. Many functions behave differently while
 ##### Scheduling
 All parts run in the same cyclic task. The order in one cycle is: the start signal, the starter activity in
 `NeoStrt_VDModel`, the control in `NeoPwrTrn`, then `NeoStrt_VD` and `NeoStrt_DD`. So the devices of the starter see the
-command of the same cycle. The start signal is also read once during the initialisation, because a start wish can
-exist before the first cycle.
+command of the same cycle. If the start signal is the wish of the driver, it is also read once during the
+initialisation, because the wish can exist before the first cycle.
 
 ##### AUTOSAR mapping
 The start and stop management belongs to the coordination of the powertrain in the AUTOSAR example architecture

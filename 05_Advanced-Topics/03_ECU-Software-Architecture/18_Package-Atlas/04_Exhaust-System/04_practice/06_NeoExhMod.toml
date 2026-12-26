@@ -35,7 +35,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Which folder of `NeoExhMod` puts single values into field values?"
-back = "`NeoExhMod_Co`, the collection."
+back = "`NeoExhMod_If`, the interface. `NeoExhMod_Co` sets the start values of the fields."
 
 [[item]]
 id = "atlas-exhaust-system-q-0035"

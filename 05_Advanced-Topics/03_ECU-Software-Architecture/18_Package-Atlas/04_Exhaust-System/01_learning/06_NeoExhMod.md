@@ -51,8 +51,8 @@ flowchart LR
     ENG["NeoEpm, NeoInjSys,<br/>NeoAirSnsr: engine and air"] --> MOD["Models"]
     TMP["NeoExhDvT, NeoTDev:<br/>measured temperatures"] --> MOD
     LIB["Library"] --> MOD
-    MOD --> COL["Collection:<br/>field values"]
     MOD --> IF["Interface"]
+    IF --> COL["Field values"]
     COL --> S["NeoHEGN, NeoEGSPrepn,<br/>NeoEGSPM: sensors"]
     COL --> C["NeoExhMgT, NeoPFlt,<br/>NeoOxiCat, NeoDnoxCtl"]
     IF --> E["NeoCoEng:<br/>engine coordination"]
@@ -63,15 +63,15 @@ flowchart LR
     class ENG,MOD,LIB,COL,IF,C,S,E app
     class TMP ecu
 ```
-*Many models feed one collection. A small interface serves the coordination of the engine. Readers do not need to know
+*The interface writes the results of many models into common fields. It also forms status values for the coordination of the engine. Readers do not need to know
 which model delivers a value.*
 
 ##### Folder tree
 | Group | Role |
 |---|---|
 | Model folders | Emissions of the engine, temperature of the pipes, start values of the temperatures, lambda, and similar subjects |
-| Collection (`NeoExhMod_Co`) | Puts single values into field values |
-| Interface (`NeoExhMod_If`) | Forms status values for other packages, such as the engine coordination |
+| Coordination (`NeoExhMod_Co`) | Sets the start values of the common fields and prepares the fuel quantities for the models |
+| Interface (`NeoExhMod_If`) | Writes single model and sensor values into the common fields, and forms status values for other packages, such as the engine coordination |
 | Library (`NeoExhMod_Lib`) | Functions that several models share |
 | Support for sensors | Information about water in the pipe and about the time since the engine stopped |
 | Tester communication | Values for a diagnostic tester |

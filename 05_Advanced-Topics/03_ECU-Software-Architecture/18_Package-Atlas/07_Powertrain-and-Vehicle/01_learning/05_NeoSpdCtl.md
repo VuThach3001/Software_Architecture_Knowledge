@@ -48,7 +48,7 @@ flowchart LR
     SRC["Speed wishes,<br/>for example from<br/>NeoComVeh"] --> LOW["NeoSpdCtl_Adpr:<br/>desired idle speed"]
     SRC --> GOV["NeoLIGov_PGovr:<br/>proportional part"]
     EPM["NeoEpm:<br/>engine speed"] --> GOV
-    DEM["NeoEngDem:<br/>engine demands"] <--> UPP["NeoHLSDem_NMaxPTCoord:<br/>upper desired speed"]
+    DEM["NeoEngDem:<br/>engine demands"] --> UPP["NeoHLSDem_NMaxPTCoord:<br/>upper desired speed"]
     GOV -->|"torque"| TQC["NeoTCE:<br/>torque coordination"]
     LOW --> USE["Many readers"]
     classDef app fill:#cfe8ff,color:#152f43
@@ -86,7 +86,8 @@ For debugging, the message headers in `_neogen` are useful. They show under whic
 
 ##### Interfaces in and out
 - **In**: speed wishes and parameters, for example from `NeoComVeh`. The actual engine speed comes from `NeoEpm`.
-- **Both ways**: the upper engine speed is exchanged with `NeoEngDem`.
+- **In**: the highest engine speed that the engine accepts, from `NeoEngDem`. In some variants `NeoEngDem` also reads the
+  resulting upper speed.
 - **Out**: desired idle speed, for `NeoCoEng`, `NeoEngStrt`, `NeoEngM`, `NeoFlSply`, `NeoPwrTrn` and others.
 - **Out**: torque of the governor, for `NeoTCE`.
 

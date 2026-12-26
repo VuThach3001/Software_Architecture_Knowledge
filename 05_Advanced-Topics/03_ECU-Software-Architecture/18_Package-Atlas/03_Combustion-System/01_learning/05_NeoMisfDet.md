@@ -69,7 +69,8 @@ flowchart LR
 |---|---|
 | Signal folders | Prepare the signal from the crankshaft |
 | Evaluation folders | Judge the signal |
-| `NeoMisfDet_Misfire` and result folders | Collect and summarise the results |
+| `NeoMisfDet_Misfire` | Evaluates misfires for diesel engines and reports the result |
+| Result folders | Collect and summarise the results |
 | `NeoMisfDet_StcIfDSM` | Main interface between the results and the fault management |
 | `NeoMisfDet_Srv06` | Provides the test results for the OBD service with the number 06 |
 | `NeoMisfDet_Lib` | Functions that several components of the package share |
