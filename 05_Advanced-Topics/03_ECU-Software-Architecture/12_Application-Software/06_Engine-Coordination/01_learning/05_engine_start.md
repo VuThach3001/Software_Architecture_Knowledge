@@ -13,7 +13,7 @@ sources:
     - { package: NeoEngStrt, path: "NeoEngStrt/NeoEngStrt_StrtEnd/neoengstrt_strtend.c" }
     - { package: NeoEngStrt, path: "NeoEngStrt" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoStrtCtl_StA/neostrtctl_sta.c" }
-    - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VD" }
+    - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VDModel" }
 status: reviewed
 ---
 
@@ -81,7 +81,7 @@ flowchart LR
     C --> E["NeoEngStrt_StrtEnd<br/>detect end"]
     E --> S["NeoCoEng_StEng<br/>engine state"]
     O --> A["NeoStrtCtl_StA<br/>starter control"]
-    A --> D["NeoStrt_VD<br/>starter status"]
+    A --> D["NeoStrt_VDModel<br/>starter status"]
     classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
     class O,C,R,I,E,S,A,D app
 ```
@@ -95,7 +95,7 @@ flowchart LR
 | `NeoEngStrt_StrtEnd` | Reports "start detected" and "end of start" |
 | `NeoStSys_...` folders | Provide the start torque |
 | `NeoStrtCtl_StA` | Controls the starting device |
-| `NeoStrt_VD` | Provides the status of the starting device to other functions |
+| `NeoStrt_VDModel` | Tells other functions whether the starting device is active |
 
 The release conditions and their thresholds are project data and are left out here.
 

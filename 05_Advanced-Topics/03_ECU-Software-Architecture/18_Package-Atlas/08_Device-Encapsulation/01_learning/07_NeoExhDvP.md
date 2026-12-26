@@ -89,8 +89,8 @@ of this package.
 ##### Interfaces in and out
 - **In**: the measured pressure and its status. The package also reads engine state, temperatures and ambient
   conditions from `NeoCoEng`, `NeoTDev`, `NeoAirSnsr` and `NeoExhDvT`.
-- **Out**: the corrected and filtered pressure with a signal quality. `NeoExhDvT` and `NeoHEGN` read values of this
-  package, and so do functions of the exhaust system.
+- **Out**: the corrected and filtered pressure with a signal quality. `NeoExhDvT` reads values of this package, and so do
+  functions of the exhaust system. Some readers exist only in some variants.
 - **Both ways**: a few values are stored in non-volatile memory, so they are available again after the next start.
 
 ##### Scheduling

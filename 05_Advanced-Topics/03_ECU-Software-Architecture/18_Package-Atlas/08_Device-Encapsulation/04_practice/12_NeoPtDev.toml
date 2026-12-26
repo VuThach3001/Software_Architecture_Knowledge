@@ -5,10 +5,10 @@ id = "atlas-device-encapsulation-q-0067"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "The driver wants a start, but the starter does not turn. The wish is visible in `NeoT50_DD`. Which package do you open next?"
+prompt = "The driver wants a start, but the starter does not turn. `NeoStrt_VD` gets no command. Which package do you open next?"
 options = ["`NeoElDev`", "`NeoPwrTrn`", "`NeoTDev`", "`NeoDELib`"]
 answer = 1
-explanation = "`NeoPtDev` reports the wish. The control of the starter in `NeoPwrTrn` decides about the command."
+explanation = "`NeoPtDev` only follows the command. The control of the starter in `NeoPwrTrn` decides about it."
 
 [[item]]
 id = "atlas-device-encapsulation-q-0068"

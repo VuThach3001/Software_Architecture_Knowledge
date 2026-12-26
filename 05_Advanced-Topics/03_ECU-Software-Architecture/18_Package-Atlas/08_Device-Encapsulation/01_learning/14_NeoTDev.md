@@ -52,7 +52,7 @@ flowchart LR
     IN["Analogue inputs,<br/>bus signals"] --> DD["Driver parts,<br/>such as NeoCEngDsT_DD"]
     LIB["NeoDELib:<br/>standard sensors"] --> AD["NeoIntkAirT_AdprOutp"]
     DD --> VD["Virtual devices,<br/>such as NeoCEngDsT_VD"]
-    MD["Models,<br/>such as<br/>NeoCEngDsT_VDReplMdl"] --> VD
+    MD["Models and other<br/>temperatures"] --> VD
     VD --> ENG["NeoEngDa_TEng:<br/>one engine temperature"]
     ENG --> USE["NeoEngStrt, NeoInjSet,<br/>NeoCmbCtl and others"]
     VD --> USE2["NeoEngM, NeoThS,<br/>NeoOil"]
@@ -62,7 +62,8 @@ flowchart LR
     class DD,LIB,AD,VD,MD,ENG,USE,USE2,USE3 app
     class IN ecu
 ```
-*A model stands beside each important sensor. One component makes a general engine temperature from the results.*
+*If a sensor fails, the virtual device uses a substitute. Depending on the variant, this is a model value or another
+temperature. One component makes a general engine temperature from the results.*
 
 ##### Folder tree
 The package has many folders, but the names follow a scheme: **device**, then **job**.
