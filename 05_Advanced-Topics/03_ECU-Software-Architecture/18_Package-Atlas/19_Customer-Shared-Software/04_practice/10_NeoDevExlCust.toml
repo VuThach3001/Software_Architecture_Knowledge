@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-10-neodevexlcust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0055"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A function of the library shall report a finished result to a service of the supplier. Where does the call belong?"
+options = ["Into an In adapter", "Into `NeoDevExlCust`", "Into the library archive", "Into `NeoSwSCust_SIL`"]
+answer = 1
+explanation = "`NeoDevExlCust` connects customer functions with services. An adapter only copies and converts values."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0056"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which file describes the interface of the connection in the AUTOSAR style?"
+options = ["`*_neoparvar.xml`", "`*_confdata.xml`", "`*_swc.arxml`", "`*_dat.h`"]
+answer = 2
+explanation = "A component description holds the ports and runnables. The other files belong to the older style."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0057"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A new connection is needed. Explain how you decide between `NeoSwSACust` and `NeoDevExlCust`, with one example for each."
+model_answer = "I look at the other side. If the value only has to appear under another name, it is an adapter in `NeoSwSACust`, for example a temperature in another unit. If a function of the supplier has to be called, it is a connection in `NeoDevExlCust`, for example a result that is reported when a calculation has finished."
+rubric = ["The partner decides: variable or service", "Adapter: copy and convert a value", "Connection: call a service function"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0058"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two styles stand side by side in `NeoDevExlCust`?"
+back = "The older style with global values, system constants and the schedule, and the AUTOSAR style with ports and runnables."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0059"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is a wrapper?"
+back = "A small component between two parts. It translates calls, so neither part has to change."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0060"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What decides in each style which parts exist?"
+back = "In the older style the system constants with `#if`. In the AUTOSAR style the component description, where a variation point can test a system constant too."

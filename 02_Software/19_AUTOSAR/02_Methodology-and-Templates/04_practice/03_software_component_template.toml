@@ -34,14 +34,14 @@ explanation = "SWCT chapter 7: SwcInternalBehavior holds runnable entities and t
 source = { spec = "R19-11:TPS_SoftwareComponentTemplate", section = "7.2" }
 
 [[item]]
-id = "ar-methodology-and-templates-q-0020"
+id = "ar-methodology-and-templates-q-0057"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many assembly connectors does the reference package's ARXML declare (rounded to the nearest hundred)?"
-answer = 700
+prompt = "An invented composition has 3 child components. Each child has 2 required ports, and each required port gets one assembly connector. How many assembly connectors does the composition need?"
+answer = 6
 answer_unit = "connectors"
-tolerance = 0.05
+abs_tolerance = 0
 
 [[item]]
 id = "ar-methodology-and-templates-q-0021"

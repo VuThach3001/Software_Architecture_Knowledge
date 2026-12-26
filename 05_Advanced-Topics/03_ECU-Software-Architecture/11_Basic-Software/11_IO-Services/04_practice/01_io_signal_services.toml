@@ -1,0 +1,65 @@
+note = "ecu-bsw-io-services-n-01-io-signal-services"
+
+[[item]]
+id = "ecu-bsw-io-services-q-0001"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A set call for a digital signal returned E_OK, but no pin changed. The signal is on the empty driver. What is true?"
+options = ["The driver has queued the request for later.", "The driver accepts every call and does nothing.", "The driver has reported the missing pin to Det.", "The driver waits until the hardware is present."]
+answer = 1
+explanation = "The empty driver returns E_OK for a write and has no hardware behind it. The device type in the signal table shows this."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0002"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Which part of the signal table row selects the driver at run time?"
+options = ["The local id of the signal", "The inversion function", "The name of the signal", "The device type index"]
+answer = 3
+explanation = "The device type is the index into the device table. The local id is only the number of the signal inside its driver."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0003"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented periods: a request is ready in a 200 ms task. It then passes a 10 ms, a 30 ms and a 2 ms task that are not synchronised. What is the longest wait after the decision? Enter milliseconds and ignore run times."
+answer = 42
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Each following task adds at most one period: 10 + 30 + 2 = 42 ms."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0004"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Explain what 'a signal is defined once' means in the package, and what the forwarder does."
+model_answer = "The signal is one container in the configuration of its signal service. It holds the name, the direction, the connected device and pin, the inversion and the diagnosis settings. During the build, the forwarder reads the connected device and creates a matching signal container in the configuration of that driver. If diagnosis is configured, it also gives the signals to the diagnosis service. So nobody enters the same signal by hand in several modules."
+rubric = ["One container in the signal service holds the definition", "The connected-to text names device and pin", "The forwarder creates the container of the device driver", "The forwarder also feeds the diagnosis service", "No second manual entry is needed"]
+
+[[item]]
+id = "ecu-bsw-io-services-q-0005"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does the device table of the digital service contain?"
+back = "One pointer per driver. Each points to a structure with four functions: get, set, switch off, set direction."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0006"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is the difference between the requests 'set' and 'switch off'?"
+back = "Set gives the signal a logical value, for normal control. Switch off wants the stage off, whatever was requested before, for example for protection."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0007"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "An output moves from an external chip to a microcontroller pin. What changes?"
+back = "The connected-to text in the configuration and the generated table row. The callers and their code stay the same."

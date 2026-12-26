@@ -1,0 +1,55 @@
+note = "ecu-asw-exhaust-aftertreatment-n-11-tampering-detection"
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0064"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A workshop removes the particulate filter of a vehicle. Which word of Euro 7 fits?"
+options = ["Defeat device", "Manipulation device", "Tampering", "Type approval"]
+answer = 2
+explanation = "Tampering is the inactivation or modification of a system. The two device words describe elements of the design by the manufacturer."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0065"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented fleet: 200 vehicles, each engine makes 1.0 mg/s of soot, a filter holds 99 %. In 4 vehicles the filter is missing. How much soot leaves the whole fleet?"
+answer = 5.96
+answer_unit = "mg/s"
+abs_tolerance = 0.02
+explanation = "196 × 0.01 + 4 × 1.0 = 1.96 + 4.0 = 5.96 mg/s."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0066"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "Euro 7 asks for protection against tampering but also for access of independent companies. Explain this conflict of goals."
+model_answer = "A closed system is easy to protect. But independent companies need information and tools to make replacement parts and to repair vehicles. If the manufacturer could refuse everything with the word tampering, there would be no competition. So the regulation allows a refusal only if it is a proportionate measure."
+rubric = ["Protection works best in a closed system", "Independent parts and repairs need information", "Tampering must not become an excuse", "A refusal must be proportionate"]
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0067"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is the difference between a defeat device and tampering?"
+back = "A defeat device is an element of the design, so the manufacturer is responsible. Tampering inactivates or modifies a system of a vehicle, for example in a workshop."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0068"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What must a manufacturer do under Euro 7 when a weak point for tampering is found?"
+back = "Take all possible measures to remove it, for example with a software update: Article 4(8)."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0069"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Which US law forbids both tampering and the sale of parts that bypass emission control?"
+back = "The Clean Air Act, section 203(a)(3), also 42 U.S.C. 7522."

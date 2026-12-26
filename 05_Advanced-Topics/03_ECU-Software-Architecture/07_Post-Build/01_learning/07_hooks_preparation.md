@@ -23,7 +23,7 @@ status: reviewed
 - Why can hooks be added to a *finished* binary, and what must the build prepare for that?
 - What does AUTOSAR's preparation level 1 change in the RTE code?
 - Which kinds of build results does the preparation read, and what does it hand over?
-- Why is this the slowest post-link action?
+- Why does this step take a long time?
 - How do you decide whether a prototype fits into the prepared space?
 
 ### Notes Section
@@ -136,8 +136,8 @@ methods the project prepares is project data and is not listed here.
 > ([note 08](08_signature.md)).
 
 #### 3. Worked Example
-**Why does the step take so long?** The post-link actions run from 14:58:01 to 15:07:49, 588
-seconds. The hooks preparation takes 346 s of them, **59 %**. It has to read the complete
+**Why does the step take so long?** In the invented [demo build](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md), the actions after the link
+take 360 seconds. The hooks preparation takes 120 s of them, **33 %**, more than any other. It has to read the complete
 debug information and combine it with the A2L, the schedule and the RTE. If a build needs
 no bypass, a project can save this time by leaving the step out.
 

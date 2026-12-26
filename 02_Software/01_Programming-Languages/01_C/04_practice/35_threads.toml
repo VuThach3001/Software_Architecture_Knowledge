@@ -3,7 +3,7 @@ note = "c-n-35-threads"
 [[item]]
 id = "c-q-3501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which of these does each thread have for itself?"
 options = ["The heap", "Its stack", "Open files", "Global variables"]
@@ -13,7 +13,7 @@ explanation = "Threads share the address space and the open files. Stack, regist
 [[item]]
 id = "c-q-3502"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`main` returns while two joinable threads are still working. What happens?"
 options = ["`main` waits until both have ended", "Both continue as detached threads", "Only the older thread is stopped", "The process ends and both are stopped"]
@@ -23,7 +23,7 @@ explanation = "Returning from main is like calling exit. Join the threads first,
 [[item]]
 id = "c-q-3503"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "80 % of a program can run in parallel. How many times faster is it at most on 4 cores (Amdahl's law)?"
 answer = 2.5
@@ -33,7 +33,7 @@ explanation = "1 / (0.2 + 0.8 / 4) = 1 / 0.4 = 2.5."
 [[item]]
 id = "c-q-3504"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Four threads are started in a loop with `pthread_create(&t[i], NULL, work, &i)`. Explain the error and give a correct version in words."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["All threads get the same address", "main changes the value meanwhile"
 [[item]]
 id = "c-q-3505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do pthread functions report an error?"
 back = "They return the error number and do not set errno. Print it with strerror(err), not with perror."
@@ -55,7 +55,7 @@ back = "They return the error number and do not set errno. Print it with strerro
 [[item]]
 id = "c-q-3506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Two things that `pthread_join` guarantees when it returns"
 back = "The thread has ended, and everything it wrote is visible to the caller without a lock."
@@ -63,7 +63,7 @@ back = "The thread has ended, and everything it wrote is visible to the caller w
 [[item]]
 id = "c-q-3507"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Three differences between a POSIX thread and a task in the reference package"
 back = "Tasks are fixed at build time, stay on one core, and run to the end at each activation instead of waiting."

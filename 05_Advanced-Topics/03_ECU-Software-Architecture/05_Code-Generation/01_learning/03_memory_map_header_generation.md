@@ -67,13 +67,13 @@ Memory Mapping Header* and *Generate SWC Memory Mapping Header* (TR_Methodology 
 
 ```mermaid
 flowchart TB
-    subgraph SWC["Components: rtegen.conf.neortecfggen, 2 s inside a 4 min run"]
+    subgraph SWC["Components: rtegen.conf.neortecfggen"]
         direction LR
         RM["AUTOSAR model + OS-Application<br/>of every component instance"] --> RG["neortecfggen"]
         RG --> RH["1,072 Component_MemMap.h<br/>includes/neortecfggen"]
         RH --> RC["NeoRteCfgGen_MemMap.h<br/>includes/project"]
     end
-    subgraph BSW["BSW modules: rtegen.codegen.armemmap, 1 min 34 s"]
+    subgraph BSW["BSW modules: rtegen.codegen.armemmap"]
         direction LR
         BM["565 ARXML files<br/>BSWMD memory sections"] --> AG["template engine"]
         TP["14 templates: NeoCel/MemMap profiles<br/>+ platform and customer pragma configs"] --> AG
@@ -90,7 +90,7 @@ flowchart TB
 pragmas; the component route renames keywords and leaves placement to one central header.*
 
 ##### BSW modules: `rtegen.codegen.armemmap`
-The action runs last in the `rtegen` stage and took 1 min 34 s. It collects 14 template
+The action runs last in the `rtegen` stage. It collects 14 template
 files in `_neogen/neobuild/module/rtegen/neoara2ltemplates`. Six come from `NeoCel/MemMap`: the
 generic template, its utilities and pragma profiles (a generic one and one per device
 family, `MemMap_ArPragmaPf_<Device>`, one of them in a Green Hills variant). The other
@@ -99,32 +99,32 @@ and for HighTec) and a second "updater" template set; the copy lists next to the
 (`*_templates_files_copied.lst`) record which group each file belongs to. Its in-house template engine (an Eclipse application;
 options in `_neogen/neobuild/module/rtegen/opt/neoara2l_memmap.opt`) then:
 
-1. loads 565 ARXML files (76 s; schema warnings are printed but tolerated);
+1. loads 565 ARXML files (schema warnings are printed but tolerated), the longest step;
 2. collects the memory sections of every BSW module description;
-3. runs the templates once per module (about 9 s; the tool reports 85 s for the whole generation);
+3. runs the templates once per module;
 4. writes 269 headers to `_neogen/neobuild/filegroup/includes/armemmap` and their list to
    `_neogen/neobuild/module/rtegen/armemmap_h_files.lst`.
 
-Each header is one `#if defined … #elif … #error` chain. Over all 269 files there are
-2,010 start keywords and 3,948 `#pragma ghs section` lines. 3,626 of those lines select the
+Each header is one `#if defined … #elif … #error` chain with
+`#pragma ghs section` lines. Most of those lines select the
 compiler's *default* section: the module's code and data stay where the compiler puts
-them and the linker file decides by section name. The other 322 lines, spread over only 69
-headers, name a real section. They serve data that needs a special place: variables that
-are initialised only after certain resets, data for one cluster, core or RAM
-(`.bss.CLSTR.…`, `.bss.CORE…`, `.bss.SYSRAM…`), calibration constants and some code. The RTE's own header `Rte_MemMap.h` is one of the 269.
+them and the linker file decides by section name. The other lines
+name a real section. They serve data that needs a special place: variables that
+are initialised only after certain resets, data for one core or RAM
+(for example `.bss.CORE…` and `.bss.SYSRAM…`), calibration constants and some code. The RTE's own header `Rte_MemMap.h` is one of the 269.
 
 ##### Components: inside `rtegen.conf.neortecfggen`
 The RTE configuration generator of [note 01](01_rte_configuration_generation.md) writes
-1,072 component headers in about two seconds, at the end of its run. They differ from the
+1,072 component headers at the end of its run. They differ from the
 BSW headers in two ways:
 
 - **Code only.** Each header maps just the component's `START_SEC_CODE` and
   `STOP_SEC_CODE` keyword (in two spellings, upper and mixed case).
 - **No pragma.** The keyword is renamed to one that names the OS-Applications whose tasks
-  run the component, for example `NEORTECFGGEN_START_SEC_NeoApp_1_Q_1_NeoApp_2_Q_1_CODE`,
-  and the header includes the central `NeoRteCfgGen_MemMap.h`. 17 different
-  OS-Application combinations occur: 448 components run in one OS-Application, 501 in two,
-  115 in three and eight in four to twelve.
+  run the component, for example `NEORTECFGGEN_START_SEC_AppA_AppB_CODE` (`AppA` and `AppB` are invented),
+  and the header includes the central `NeoRteCfgGen_MemMap.h`. A component whose processes run in
+  several OS-Applications gets all their names. Three OS-Applications can give up to
+  2³ − 1 = 7 different combinations.
 
 The central header lives with the package headers in `includes/project` and has one branch
 for every such keyword. A branch can select a code section for its combination of
@@ -141,7 +141,7 @@ generated headers stay as they are.
 
 The last one is a task for the integrator. A module description and the pragma configuration
 are two inputs from two people, and this message says that they do not fit together yet.
-On the component side, `neortecfggen` warns five times that two descriptions produce a header
+On the component side, `neortecfggen` warns when two descriptions produce a header
 of the same name.
 
 ##### How the compile consumes them

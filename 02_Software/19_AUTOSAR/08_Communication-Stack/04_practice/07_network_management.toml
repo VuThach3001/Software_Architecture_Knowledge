@@ -48,8 +48,8 @@ back = "Ready Sleep once the repeat interval ends."
 
 [[item]]
 id = "ar-communication-stack-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
-prompt = "What evidence settles whether the two channels in the reference package use the Nm coordinator?"
-back = "The generated Nm_Cfg.h disables coordinator support. The presence of CAN and FlexRay entries alone cannot establish coordination."
+prompt = "What evidence settles whether the channels of a configuration use the Nm coordinator?"
+back = "The switch for coordinator support in the generated Nm_Cfg.h. The presence of CAN and FlexRay entries alone cannot establish coordination."

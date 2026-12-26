@@ -5,10 +5,10 @@ id = "ecu-os-and-scheduling-q-0041"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What do the target-port folders `neo_Os<Device>R52GHS` and `neo_Os<Device>M4GHS` contain?"
+prompt = "What does the target-port folder `neo_Os<Device>R52GHS` contain?"
 options = ["Precompiled kernel libraries for the port", "Assembler start-up code for each core", "Scripts that start the OS generator or GUI, plus metadata", "Hardware-counter drivers for the timers"]
 answer = 2
-explanation = "No C at all: two batch scripts and a MetaInfo file per port. Port code is generated in `corepost`."
+explanation = "No C at all: two batch scripts and a MetaInfo file. Port code is generated in `corepost`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0042"
@@ -51,8 +51,8 @@ id = "ecu-os-and-scheduling-q-0122"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Chain from the system timer to the 1 ms task of core 1"
-back = "Compare match → `NeoIsr_neo_OsShell_SystemTimer` → `Os_AdvanceCounter_SystemTimer()` → expiry point of `NeoTable_Drv` is due → `NeoTask_C1_Q1_1ms` is activated → `Os_Cbk_Set_SystemTimer()` programs the next match → dispatch after the ISR."
+prompt = "Chain from the system timer to the 1 ms task of core X"
+back = "Compare match → `NeoIsr_neo_OsShell_SystemTimer` → `Os_AdvanceCounter_SystemTimer()` → expiry point of `NeoTable_Drv` is due → `NeoTask_CX_Q1_1ms` is activated → `Os_Cbk_Set_SystemTimer()` programs the next match → dispatch after the ISR."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0047"
@@ -63,23 +63,23 @@ prompt = "Compare a hardware counter with a 1 ms tick ISR driving a software cou
 model_answer = """
 A tick ISR interrupts every core period even when nothing is due, and its resolution is the tick (1 ms). A
 hardware counter lets the OS program the compare register for the next due expiry only, so interrupts happen
-only when something must run, and offsets can be finer than the tick (2.5 ms, 50 µs start delay). With 1 ns
+only when something must run, and offsets can be finer than the tick (for example 2.5 ms). With 1 ns
 ticks offsets are written directly in nanoseconds. The cost is a driver with set/now/state/cancel callbacks.
 """
 rubric = [
   "Tick ISR fires periodically even when idle",
   "Hardware counter interrupts only at due expiries",
-  "Finer offsets possible (2.5 ms, 50 µs)",
+  "Finer offsets possible (for example 2.5 ms)",
   "Needs driver callbacks",
 ]
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0121"
+id = "ecu-os-and-scheduling-q-0140"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "`SystemTimer` counts 1 ns ticks. How many ticks is the 50 µs delay used when the drive schedule table is started?"
-answer = 50000
+prompt = "`SystemTimer` counts 1 ns ticks. A schedule table is started with an invented delay of 20 µs. How many ticks is this?"
+answer = 20000
 answer_unit = "ticks"
 abs_tolerance = 0
-explanation = "50 µs / 1 ns = 50,000; the code divides 50,000 ns by the tick duration."
+explanation = "20 µs / 1 ns = 20,000."

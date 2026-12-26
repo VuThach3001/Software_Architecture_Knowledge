@@ -11,15 +11,15 @@ answer = 2
 explanation = "Both instances use one port declaration. The connector selects the instance that supplies the reading."
 
 [[item]]
-id = "ar-software-components-and-vfb-q-0014"
-status = "draft"
+id = "ar-software-components-and-vfb-q-0061"
+status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "Of 24 required ports, six use sender-receiver interfaces and two use client-server interfaces. How many use the remaining trigger category?"
-answer = 16
+prompt = "An invented component has 20 required ports. Seven use sender-receiver interfaces and three use client-server interfaces. How many use the remaining trigger category?"
+answer = 10
 answer_unit = "ports"
 abs_tolerance = 0
-explanation = "Subtract six and two from the 24 required ports."
+explanation = "Subtract seven and three from the 20 required ports."
 
 [[item]]
 id = "ar-software-components-and-vfb-q-0015"

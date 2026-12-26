@@ -1,0 +1,65 @@
+note = "ecu-bsw-diagnostic-communication-n-01-package-tour"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0001"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "In the reference package, which package holds most of the C functions that read single data elements?"
+options = ["NeoComDia", "NeoDiaApl", "NeoComEOL", "NeoComPtc"]
+answer = 1
+explanation = "NeoDiaApl holds the hand-written read functions of the product. NeoComDia holds the generic protocol code."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0054"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented project: the data table has 25 rows, and 20 of them point to functions in NeoDiaApl. What share is this?"
+answer = 80
+answer_unit = "%"
+abs_tolerance = 0
+explanation = "20 / 25 = 0.8, so 80 %."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0055"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Explain why NeoComDia contains more code than one project runs."
+model_answer = "Besides the Dcm core and the UDS services, the package holds an OBD implementation. It is an alternative to the OBD code in NeoDiaBas, and the service table decides which one is called. The package also holds generators, documentation tools and older layers. These help to build the software but do not run in the ECU."
+rubric = ["The OBD folders in Dcm are an alternative solution", "Generators and documentation tools are part of the package", "Files on disk are not the same as active code"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0056"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A callout file is much longer than its template. What does this tell you when you analyse an unexpected response?"
+options = ["The generator has failed and must run again", "The callout is never called by the core", "The file may hold product logic, so read it", "The template is the code that really runs"]
+answer = 2
+explanation = "A filled callout can change the standard behaviour. It can even hold a state machine of the project."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0005"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is a callout?"
+back = "A function that a module calls but does not implement. The product must supply it."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0006"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is the job of neo_DiagAdapt in NeoComPtc?"
+back = "It is the adapter between Dcm and the OBD functions in NeoDiaBas."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0007"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which generated file connects data identifiers with their read functions?"
+back = "Dcm_Lcfg_DspUds.c in _neoout."

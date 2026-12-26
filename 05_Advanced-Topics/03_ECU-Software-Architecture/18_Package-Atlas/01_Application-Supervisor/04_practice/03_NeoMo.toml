@@ -1,0 +1,54 @@
+note = "atlas-application-supervisor-n-03-neomo"
+
+[[item]]
+id = "atlas-application-supervisor-q-0013"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which level of the three-level safety concept is in `NeoMo`?"
+options = ["Level 1, the function", "Level 2, function monitoring", "Level 3, controller monitoring", "Level 2 and level 3 together"]
+answer = 1
+explanation = "`NeoMo` holds function monitoring. The controller is monitored by `NeoSftyHw`."
+
+[[item]]
+id = "atlas-application-supervisor-q-0014"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know which monitors a task calls, and in which order. Where do you look first?"
+options = ["In the generated tables of `NeoMo_Inst`", "In the ASCET model of the monitor", "In the configuration in `NeoConf/NeoSftySrv`", "In the header of `NeoMo_Glbl`"]
+answer = 2
+explanation = "The dispatcher is generated from this configuration. The schedule file mostly shows the dispatcher events, not the monitors."
+
+[[item]]
+id = "atlas-application-supervisor-q-0015"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A developer changes `_neoout/neomoexe_co.c` by hand to add a monitor. Explain why this is wrong and what the right way is."
+model_answer = "The file is output of the generator in `NeoMoExe_Co`, so the next build overwrites the change. The right way is an entry in the configuration in `NeoConf/NeoSftySrv/NeoMoExe_Co`. From the same data the generator also makes the descriptions that the RTE generator needs, so all parts stay consistent."
+rubric = ["The file is generated and will be overwritten", "The change belongs in the configuration in `NeoConf/NeoSftySrv`", "Other outputs come from the same data and must fit"]
+
+[[item]]
+id = "atlas-application-supervisor-q-0016"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the letter F mean in a folder name such as `NeoMoFTrqCmp_Eng`?"
+back = "Function monitoring. After it come the subject (torque comparison) and the part (engine)."
+
+[[item]]
+id = "atlas-application-supervisor-q-0017"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does `NeoMo` have its own arithmetic library?"
+back = "So that a fault in a library of level 1 is not also in level 2."
+
+[[item]]
+id = "atlas-application-supervisor-q-0018"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "In which package is level 3, the monitoring of the controller?"
+back = "In `NeoSftyHw`, cluster Infrastructure."

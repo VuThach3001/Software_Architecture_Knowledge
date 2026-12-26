@@ -1,0 +1,69 @@
+note = "atlas-complex-drivers-n-02-neodoscpt"
+
+[[item]]
+id = "atlas-complex-drivers-q-0008"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know why the dosing valve gets a request. Which package do you open?"
+options = ["`NeoDosCpt`", "`NeoCDShdG`", "`NeoDnoxCtl`", "`NeoDEDia`"]
+answer = 2
+explanation = "The control of the dosing system makes the request. `NeoDosCpt` only turns it into a pulse."
+
+[[item]]
+id = "atlas-complex-drivers-q-0009"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A dosing driver needs another analog signal. Where is this signal configured?"
+options = ["In `NeoConf/NeoDosCpt`, as values for the analog service", "In `NeoDnoxCtl`, next to the request", "In the header that is generated for the driver", "In the script of the timer library"]
+answer = 0
+explanation = "The driver brings the values for its neighbours in its own configuration folder. The analog signal belongs to `neo_IoSigAdc`."
+
+[[item]]
+id = "atlas-complex-drivers-q-0010"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which folder contains the interrupts of the valve driver?"
+options = ["`NeoUDosVlv_DD`", "`NeoCDShdG_GTMLib`", "`NeoUDosVlv_VD`", "`NeoUDosVlv_HD`"]
+answer = 3
+explanation = "`_HD` is the hardware layer. It writes the timer events and contains the interrupts. The library has no interrupt of its own."
+
+[[item]]
+id = "atlas-complex-drivers-q-0011"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why does the dosing valve need a complex driver? Use the hardware parts that take part in one pulse."
+model_answer = "A pulse has more than one current phase, and the current must be sampled at exact moments. The timer switches the output stage, a fast converter samples the current, and DMA copies the samples to memory. An interrupt programs the pulse. A standard PWM or ADC driver controls only one of these parts, so one driver must own them together."
+rubric = [
+  "The pulse has several current phases",
+  "The timer switches the output stage",
+  "A fast converter and DMA collect the current samples",
+  "One driver must coordinate the parts, which a standard driver does not do",
+]
+
+[[item]]
+id = "atlas-complex-drivers-q-0012"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Three layers of the valve driver in `NeoDosCpt`"
+back = "`_DD`: mode and start of a pulse. `_VD`: evaluation and actuation time. `_HD`: timer events and interrupts."
+
+[[item]]
+id = "atlas-complex-drivers-q-0013"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does `NeoDosCpt` give back to the dosing control?"
+back = "The state of the actuators and the measured results."
+
+[[item]]
+id = "atlas-complex-drivers-q-0014"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Who evaluates the electrical state of the output stages in `NeoDosCpt`?"
+back = "The components that end in `_ElecDiag`. The pump families call the common power-stage function of `NeoDEDia` for this."

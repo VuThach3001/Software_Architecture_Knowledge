@@ -118,8 +118,8 @@ drawing conclusions from the implementation.
 #### 2. In the Reference Package
 
 In the reference package, follow `NeoESC/NeoESC_Stack/neoesc_stack.c` through `neoesc_stack_inf.h` to the
-generated `Rte_neoesc_stack.h`. The header defines two `Rte_DRead` macros and three `Rte_Call` macros
-that map shorter names to component-specific names. All five expanded names appear in `Rte.c`. Following
+generated `Rte_neoesc_stack.h`. The header defines `Rte_DRead` and `Rte_Call` macros
+that map shorter names to component-specific names. The expanded names appear in `Rte.c`. Following
 the expanded name connects a source-level call to its generated target. The header establishes the
 mapping for this build. A count of macros alone says nothing about how many calls execute in one cycle.
 

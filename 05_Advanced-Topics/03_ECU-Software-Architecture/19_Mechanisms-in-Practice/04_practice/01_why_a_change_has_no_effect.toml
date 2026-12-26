@@ -1,0 +1,73 @@
+note = "ecu-mechanisms-in-practice-n-01-why-a-change-has-no-effect"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0101"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Your change has no effect. Which of the six questions saves the most time as the first one?"
+options = ["Is the file known to the build?", "Is something blocking the function?", "Did the entry survive the generator?", "Do I read the right copy?"]
+answer = 2
+explanation = "Question 3 is in the middle of the chain. If the generated file contains the change, questions 1 and 2 are answered too. If not, the cause is before the generator's output."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0102"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "The generated code contains both your new value and the old value. What is the most likely reason?"
+options = ["The file is not in the file list of the build.", "The value has two sources for two situations.", "The reader's task has an old copy of the message.", "The software was not flashed after the build."]
+answer = 1
+explanation = "The generator has read the change, so the file is known. The old value comes from a second place. Read the branch around each of them."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0103"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented example: `FanDemo_rReq` has 0.1 % per bit. The substitute value shall be 40 %. Which integer do you search in the generated code?"
+answer = 400
+answer_unit = "(internal value)"
+abs_tolerance = 0
+explanation = "40 / 0.1 = 400."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0104"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "In the FanDemo example the generated code contains 400, but `FanDemo_rReq` stays at 300 when the PDU stops. Explain the cause, and name a test that proves it without a new build."
+model_answer = "The value has two sources. The change was made in the evaluation, which works when a frame arrives with the raw value 254 or 255. When the PDU stops, the time-out branch runs, and it writes the start value of the variable, still 300. Proof: send a frame with raw value 255. FanDemo_rReq then becomes 400. For the repair, the start value must be changed too."
+rubric = ["Names the two sources: evaluation and start value", "Says that the stopped PDU runs only the time-out branch", "Proof: send raw 255 (or 254) and see 400"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0105"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How can a deliberate mistake prove whether the build reads a file?"
+back = "Write a syntax error into the file and build. If the build is still successful, nobody has read the file. Remove the mistake afterwards."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0106"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is the difference between \"built\" and \"active\"?"
+back = "Built: the code is in the image. Active: it runs. A switch label, a label read only at start, a calibration data set or another branch can stand between both."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0107"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Give three reasons why a generator can drop an entry that it has read."
+back = "A condition is false in this variant, another entry has a higher priority, or a name in the entry is unknown."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0108"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why use a marker value such as 29873 for a test change?"
+back = "It fits the data type but exists nowhere else, so a search in the generated files shows clearly where the change arrived."

@@ -77,4 +77,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The project's ECU extract"
-back = "`NeoConf/__CONFIG/config_ecu_extr.arxml`: 68 component-to-implementation mappings and three sender-receiver-to-signal mappings; `config_sys_extr.arxml` holds the system side."
+back = "`NeoConf/__CONFIG/config_ecu_extr.arxml`: component-to-implementation mappings and sender-receiver-to-signal mappings; `config_sys_extr.arxml` holds the system side."

@@ -13,7 +13,7 @@ sources:
   code:
     - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_MultiStackTrace.c" }
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_MultiStackTrace/neo_MultiStackTrace_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -33,16 +33,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart TB
-    A["sum(3)"] -->|"calls"| B["sum(2)"] -->|"calls"| C["sum(1)"] -->|"calls"| D["sum(0) = 0<br/>base case"]
-    D -.->|"0"| C
-    C -.->|"1 + 0 = 1"| B
-    B -.->|"2 + 1 = 3"| A
-    A -.-> R["3 + 3 = 6"]
-```
-*Going down, every call waits for the next one. The work is done on the way back. At the deepest point, all four calls
-have a frame on the stack.*
+![sum(3) calls sum(2), sum(1) and sum(0). Four frames wait on the stack, then the results come back: 0, 1, 3, 6.](assets/21_recursion-frames.svg)
+*Going down, every call waits for the next one. The work is done on the way back. At the deepest point, all four calls have a frame on the stack.*
 
 **Two parts.** A recursive function calls itself, directly or through another function. It needs a **base case** that
 answers without a further call, and a **step** that makes the problem smaller, so that the base case is really

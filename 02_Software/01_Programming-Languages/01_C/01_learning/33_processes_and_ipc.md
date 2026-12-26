@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication] }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/iocNeeds.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -55,6 +55,9 @@ child, the child's PID in the parent, −1 on error. The memory contents are equ
 stays unchanged in the other. The kernel copies a page only when somebody writes to it (*copy-on-write*), so `fork` is cheaper
 than it sounds.
 
+![After fork parent and child each have their own x. The child changes its copy to 9, the parent still prints 5.](assets/33_processes_and_ipc-fork.svg)
+*One call, two returns. After `fork` each process has its own `x`, and `waitpid` collects the ended child (the PID is an example).*
+
 **`exec` replaces the program.** `execvp("ls", argv)` loads another program into the *same* process. It returns only
 if it fails. A shell uses all three steps: `fork`, then `exec` in the child, `waitpid` in the parent.
 
@@ -98,9 +101,9 @@ Not used. The target has an operating system of the OSEK family: tasks instead o
 ([Tasks, scheduling and preemption](../../../04_Operating-Systems/01_OS-Fundamentals/01_learning/01_tasks_scheduling_and_preemption.md)).
 No program is loaded or copied at run time, so there is nothing to `fork`.
 
-Two ideas have a counterpart. Twelve *OS-Applications* form the protection domains, two on each core
+Two ideas have a counterpart. *OS-Applications* form the protection domains, each bound to one core
 ([OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md)).
-Data crosses their borders through the IOC of the OS, with 31 generated channels
+Data crosses their borders through the IOC of the OS, with generated functions for each channel
 ([Cross-core communication](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes/01_learning/11_cross_core_communication.md)).
 Take care with the word: a *process* in that package is a C function called from a task, not an address space.
 

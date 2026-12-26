@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_neoesc_stack.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -111,10 +111,10 @@ cases. Decide how to recover using the operation's effect on the server.
 
 #### 2. In the Reference Package
 
-In the reference package, `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml` contains six synchronous call
+In the reference package, `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml` contains synchronous call
 points, each with a variation point. Each operation reference selects a required port and an operation.
-The same description contains eight operation invocation events on the providing side. These counts
-describe the source model. In the inspected `Rte_neoesc_stack.h`, three `Rte_Call` macros match three of
+The same description contains operation invocation events on the providing side. Both
+describe the source model. In the generated `Rte_neoesc_stack.h`, each `Rte_Call` macro matches one of
 the modeled client port and operation pairs. Count client calls separately from server events when
 reviewing a component that plays both roles.
 

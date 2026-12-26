@@ -11,12 +11,12 @@ answer = 1
 explanation = "The generated description links model data with its implementation representation."
 
 [[item]]
-id = "ar-rte-q-0044"
+id = "ar-rte-q-0049"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "How many direct entries are there across the 128 parameter and 1,163 variable instances?"
-answer = 1291
+prompt = "An invented description has 20 parameter and 150 variable instances as direct entries. How many direct entries are there in total?"
+answer = 170
 answer_unit = "entries"
 abs_tolerance = 0
 explanation = "Add the two top-level counts. Recursive counting also includes nested elements."
@@ -52,4 +52,4 @@ status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which change is visible in the updated measurement description after OS processing?"
-back = "It contains twelve Os_Ioc_ symbols absent from the original description."
+back = "It contains Os_Ioc_ symbols absent from the original description."

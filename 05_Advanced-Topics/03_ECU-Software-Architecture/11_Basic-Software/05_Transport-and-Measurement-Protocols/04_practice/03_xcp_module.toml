@@ -1,0 +1,66 @@
+note = "ecu-bsw-transport-and-measurement-protocols-n-03-xcp-module"
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0021"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How can you find the code of one XCP command in the package?"
+back = "There is one file per command. Its name starts with Xcp_Cmd."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0040"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "What starts the transmission of XCP packets when the transport is FlexRay?"
+options = ["The main function of XCP in a cyclic task", "The event call at the end of the task", "A receive interrupt of the FlexRay driver", "The job list of the FlexRay interface"]
+answer = 3
+explanation = "The bus works by a schedule. FrIf calls the transport part from its job list, so the PDU is ready before the slot."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0041"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: a sample has 6 packets of 24 bytes, and the queue shall hold 3 samples. How many bytes do the packets need?"
+answer = 432
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "3 × 6 × 24 = 432 bytes."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0042"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A recording needs 20 CAN frames per sample. One frame takes 0.222 ms at 500 kbit/s. The event comes every 20 ms. How high is the bus load of the recording, in percent?"
+answer = 22.2
+answer_unit = "%"
+abs_tolerance = 0.3
+explanation = "20 × 0.222 ms = 4.44 ms in every 20 ms. 4.44 / 20 = 22.2 %."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0043"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Follow a measured signal from the event in a task to the bus. Name the steps and the part of the module that does each one."
+model_answer = "The event in the task copies the signal into the queue. The protocol part offers the oldest packet to the transport part. The transport part copies it into a free PDU and confirms it, so the next packet follows. Then the PDU goes to the bus interface, and the transmit confirmation makes it free again."
+rubric = ["The event copies the signals into the queue", "The protocol part offers the oldest packet", "The transport part copies it into a free PDU", "The bus interface sends it and the confirmation frees the PDU"]
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0044"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which part of a recording usually needs the most RAM, and why?"
+back = "The queue. It stores whole packets, and it must hold more than one sample."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0045"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why can XCP get a new bus without a change of its command files?"
+back = "The protocol part does not know the bus. It calls the transport part through a table of functions."

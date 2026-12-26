@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoVBsw, path: "NeoVBsw" }
     - { package: configuration_output, path: "_neoout", symbols: [Xcp_Cfg.h, XcpOnEth_Cfg.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -66,6 +66,9 @@ length, a length field in front, or a separator such as a line end. And both cal
 | 0 | The other side has finished sending | – |
 | −1 | Error in `errno` | Error in `errno` |
 
+![Two messages travel as one stream of bytes. The length in front of each message lets the receiver find the borders.](assets/37_sockets-stream.svg)
+*TCP keeps the order of the bytes, not the borders of the messages. The length in front brings the borders back.*
+
 `send` succeeds when the kernel has the data. It does not say that the other program has read it.
 
 **Byte order.** Network headers are big-endian. `htons` and `htonl` convert 16-bit and 32-bit values from the CPU's order, `ntohs` and `ntohl` go
@@ -92,8 +95,8 @@ different: `shutdown` with `SHUT_RDWR` does *not* free it. Writing to a closed c
 > the content matters.
 
 #### 2. In the Reference Package
-Not used on the target. Its networks are CAN, FlexRay and LIN, and the package has no TCP/IP module and no socket adaptor. Ethernet appears
-only as stubs in `NeoVBsw` for the virtual ECU, and XCP on Ethernet is switched off
+The networks are signal-based: CAN, FlexRay and LIN. Sockets would need more modules: an Ethernet interface, TCP/IP and a socket
+adaptor. For the virtual ECU, `NeoVBsw` has Ethernet stubs
 ([Classic versus Adaptive Platform](../../../19_AUTOSAR/01_Layered-Architecture/01_learning/04_classic_vs_adaptive.md)).
 
 The layers do a similar job there: the software sends a PDU by its number, and the modules below know the bus and the frame

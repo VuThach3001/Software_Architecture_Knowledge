@@ -1,0 +1,76 @@
+note = "ecu-asw-combustion-n-06-lambda-adaptation"
+
+[[item]]
+id = "ecu-asw-combustion-q-0036"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "What is the difference between a control loop and an adaptation?"
+options = ["A loop uses a sensor, an adaptation never does", "A loop reacts now, an adaptation remembers", "A loop corrects the air, an adaptation the fuel", "A loop is slow, an adaptation is always faster"]
+answer = 1
+explanation = "The adaptation stores a slow correction and applies it at once the next time."
+
+[[item]]
+id = "ecu-asw-combustion-q-0037"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Which second subject has its place in `NeoLamAd`, next to the interfaces for the fuel correction?"
+options = ["The control of the glow plugs", "The errors of the toothed wheel", "The detection of a misfire", "The smoke limitation"]
+answer = 3
+explanation = "The groups `NeoFMA` and `NeoFMO` are interfaces for correction signals. The group `NeoSmkLim` is the smoke limitation."
+
+[[item]]
+id = "ecu-asw-combustion-q-0038"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: 580 mg of air, 14.5 mg of air per mg of fuel, smallest wanted λ = 1.25. What is the largest fuel mass?"
+answer = 32
+answer_unit = "mg"
+abs_tolerance = 0.05
+explanation = "580 / (1.25 × 14.5) = 580 / 18.125 = 32 mg."
+
+[[item]]
+id = "ecu-asw-combustion-q-0039"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: the injector delivers 4 mg too much. The learned offset starts at 0 mg, and each step moves it by half of the remaining difference. How large is the offset after 3 steps?"
+answer = 3.5
+answer_unit = "mg"
+abs_tolerance = 0.01
+explanation = "0 → 2 → 3 → 3.5 mg."
+
+[[item]]
+id = "ecu-asw-combustion-q-0040"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "The smoke limit is needed as a fuel quantity and as a torque. Why is the fuel quantity alone not enough?"
+model_answer = "The torque functions work with torque. If only the injector limited the fuel, they would expect a torque that the engine cannot deliver. So the limit is also expressed as a torque and both sides match."
+rubric = ["Say that the torque functions work with torque", "Describe the wrong expectation without the conversion", "Say that the limit is also expressed as a torque"]
+
+[[item]]
+id = "ecu-asw-combustion-q-0041"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "How do you calculate the real fuel mass from air mass and λ?"
+back = "Real fuel mass = air mass / (λ × L), where L is the air demand of the fuel."
+
+[[item]]
+id = "ecu-asw-combustion-q-0056"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why does a correction signal have a component of its own as an interface?"
+back = "It gives the signal a fixed name, a fixed unit and one owner. The readers do not need to know how a value is calculated."
+
+[[item]]
+id = "ecu-asw-combustion-q-0043"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "Textbook relation: the air mass signal is too high. What happens to a fuel limit that is calculated from it?"
+back = "It allows too much fuel, and the real λ falls below the wanted value."

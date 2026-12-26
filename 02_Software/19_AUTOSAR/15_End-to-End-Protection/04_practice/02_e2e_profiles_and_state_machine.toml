@@ -1,0 +1,65 @@
+note = "ar-end-to-end-protection-n-02-e2e-profiles-and-state-machine"
+
+[[item]]
+id = "ar-end-to-end-protection-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A gateway forwards the wrong message. Its bytes are undamaged and it is protected with profile 2. What lets the receiver notice?"
+options = ["The CRC of the bus controller", "The counter, because it must be different", "The length of the message", "The data ID, because it is part of the CRC"]
+answer = 3
+explanation = "The receiver computes the CRC with its own data ID list. The foreign message was built with another list, so the CRC does not match, at the latest in one of the next cycles."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0009"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Profile 2 with an invented initial tolerance of 5. The last valid counter is 14. The next valid message has counter 1. How many lost messages does the check report?"
+answer = 2
+answer_unit = "messages"
+abs_tolerance = 0
+explanation = "The step is 1 − 14 + 16 = 3. The messages with counters 15 and 0 are missing, so 3 − 1 = 2 are lost. A step of 3 is within the tolerance."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0010"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Profile 2 has an invented initial tolerance of 12. The last valid counter is 9. At the next check a message with a correct CRC and counter 6 arrives. Which status results?"
+options = ["OKSOMELOST", "REPEATED", "WRONGSEQUENCE", "WRONGCRC"]
+answer = 0
+explanation = "The check raises the tolerance to 13. The step is 6 − 9 + 16 = 13, so it is accepted. The backward step looks like 12 lost messages."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0011"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "The state machine reports VALID, but the status of the current message is WRONGCRC. May the receiver use the new bytes? Explain what each of the two results says."
+model_answer = "No. The status describes this one message, and its bytes are damaged or belong to another message. The state describes the last few checks and still tolerates this single error. The receiver should keep the last good value and use new data only when the state is VALID and the message status is good."
+rubric = ["Does not use the new bytes", "Status describes one message", "State describes a window of checks", "Names a reaction, such as keeping the last good value"]
+
+[[item]]
+id = "ar-end-to-end-protection-q-0012"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Profile 2: where are the CRC and the counter, and where is the data ID?"
+back = "CRC in byte 0, counter in the low half of byte 1. The data ID is not transmitted. The counter selects it from a list of 16."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0013"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why must the receiver call the E2E check even when no message arrived?"
+back = "Only a regular check can notice missing or late messages. It then reports NONEWDATA."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0023"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why must a profile status go through its mapping function before it reaches the E2E state machine?"
+back = "The numbers differ. In R19-11, 0x01 means \"no new data\" for profile 5, but \"repeated\" in the common status."

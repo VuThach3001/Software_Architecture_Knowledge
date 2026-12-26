@@ -1,0 +1,68 @@
+note = "ecu-bsw-safety-n-01-three-level-monitoring-in-the-package"
+
+[[item]]
+id = "ecu-bsw-safety-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which question does level 3 answer?"
+options = ["What should the output value be?", "Is the level-1 output plausible?", "Can the controller be trusted?", "Is the driver request legal?"]
+answer = 2
+explanation = "Level 1 computes, level 2 judges the result, level 3 judges the controller that runs level 2."
+
+[[item]]
+id = "ecu-bsw-safety-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which package of the reference package holds function monitoring (level 2)?"
+options = ["`NeoSftyHw`", "`NeoMo`", "`NeoWdgS`", "`NeoWdgSApl`"]
+answer = 1
+explanation = "53 of the 65 folders in NeoMo start with NeoMoF; the F marks function monitoring."
+
+[[item]]
+id = "ecu-bsw-safety-q-0003"
+type = "numeric"
+status = "reviewed"
+part = 2
+prompt = "Invented heater: full power 2,000 W, level-2 demand 61 %, margin 150 W. What is the permissible power in W?"
+answer = 1370
+answer_unit = "W"
+abs_tolerance = 0.5
+
+[[item]]
+id = "ecu-bsw-safety-q-0004"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Why must level 2 read its inputs on its own path and use its own code?"
+model_answer = """
+If level 2 used the same input variable as level 1, a wrong input would make both levels agree on the same wrong output.
+The same holds for shared code: one software fault would be in both results. The comparison only has a value when the two
+sides can fail independently.
+"""
+rubric = ["A shared wrong input deceives both levels", "Shared code shares its faults", "Comparison needs independent sides"]
+
+[[item]]
+id = "ecu-bsw-safety-q-0005"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What do level 2 and level 3 do with the output?"
+back = "They do not steer it. They give or take away the permission."
+
+[[item]]
+id = "ecu-bsw-safety-q-0006"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Is the E-Gas monitoring concept part of AUTOSAR?"
+back = "No. AUTOSAR describes how its features can support it, but the concept comes from an industry working group."
+
+[[item]]
+id = "ecu-bsw-safety-q-0007"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which generated file shows the dispatcher functions of level 2 and level 3?"
+back = "`_neoout/neomoexe_co.c`, written by the generator in `NeoMo/NeoMoExe_Co`."

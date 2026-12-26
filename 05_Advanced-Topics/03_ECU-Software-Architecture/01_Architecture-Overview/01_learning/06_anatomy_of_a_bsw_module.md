@@ -132,7 +132,7 @@ process `_neoout` holds 17 `NvM_*` files: configuration C and headers, a generat
 > In the reference package the BSW module description is **generated** by
 > `NvM_GenerateArxml`, not shipped as a fixed file: `NvM_Static_Cfg_BSWMD.arxml` holds the
 > implementation and 51 module entries, `NvM_Cfg_BSWMD.arxml` the internal behaviour (the
-> main function as schedulable entity, 38 called entities) and measurement data types.
+> main function as schedulable entity, and the called entities) and measurement data types.
 > Why it is generated rather than shipped is not stated (to verify).
 
 #### 3. Worked Example
@@ -152,7 +152,7 @@ sequenceDiagram
   J->>O: NvM_Cfg_*.c/h, BSWMD, SWCD, report
   Note over F,O: later: rtegen reads the SWCD and BSWMD, compile builds static plus generated code
 ```
-*One module through the configuration process. The action logs show this order in this run: both forwarders, then GenerateArxml, GenerateCode and Export, all within 40 s (13:56–13:57).*
+*One module through the configuration process. The action logs show this order: both forwarders, then GenerateArxml, GenerateCode and Export.*
 
 Adding an NV block shows every part at work: the block is a new container in
 `NeoConf/Mem/NvM/NvM_EcucValues.arxml` (or, for a software component, an NV block need that

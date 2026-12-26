@@ -10,7 +10,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rule 17.1" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -30,13 +30,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    C["Caller<br/>f(3, 10.0, 20.0, 30.0)"] -->|"promoted values,<br/>no count, no types"| F["f(int count, ...)"]
-    F --> S["va_start"] --> A["va_arg(ap, double)<br/>count times"] --> E["va_end"]
-```
-*The callee receives values without a description. Count and types must come from somewhere else: a first argument, a
-format string or an end marker.*
+![mean(3, 10.0, 20.0, 30.0): ap moves from argument to argument while the sum grows, the result is 20.](assets/20_variadic_functions-va-arg.svg)
+*The callee receives values without a description. Count and types must come from somewhere else: a first argument, a format string or an end marker.*
 
 **What the dots mean.** A parameter list that ends in `, ...` accepts any further arguments. The compiler checks only
 the named parameters. In C11 there must be at least one of them, and the dots come last. C23 also allows `f(...)`.

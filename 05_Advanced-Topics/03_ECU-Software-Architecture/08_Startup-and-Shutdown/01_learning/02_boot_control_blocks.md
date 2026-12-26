@@ -80,11 +80,11 @@ flowchart TB
 *The package turns device templates plus project values into hex parts; only the configuration part holds project settings, and the reset lists flow on to `neo_Reset`.*
 
 ##### Purpose
-`NeoBootCtrl` (one module, `neo_NeoBootCtrl`, 137 files) builds the first software stage of
-the ECU. It contains no C source at all: 44 Java classes (configuration
+`NeoBootCtrl` (one module, `neo_NeoBootCtrl`) builds the first software stage of
+the ECU. It contains no C source at all: Java classes (configuration
 readers, a hex generator, a linker for the parts, a memory manager, a report writer), a
 set of `*.hxt` hex templates per supported device, device description JSON files and
-five FreeMarker templates (three headers, the report and a hex copy script).
+FreeMarker templates (three headers, the report and a hex copy script).
 
 ##### The hex parts
 Generation writes several hex files to `_neoout`. The main ones are:
@@ -101,8 +101,9 @@ More code parts exist for optional functions. Each code part is copied from the 
 for the selected device. The configuration hex is different: it is computed from the
 project's values.
 
-This split is the point of the design. Two projects with the same device get the same
-bytes for the code parts. A difference between them can only sit in the configuration.
+This split is the point of the design. The code parts are not compiled per project: they are copied
+from the templates. What a project decides itself sits in the configuration. Two projects can still
+differ in the code parts, for example if they use other optional functions or another package version.
 
 ##### The configuration block
 What does a project set? The values cover four areas:

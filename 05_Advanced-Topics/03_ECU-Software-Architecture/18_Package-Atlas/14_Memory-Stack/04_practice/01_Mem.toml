@@ -1,0 +1,75 @@
+note = "atlas-memory-stack-n-01-mem"
+
+[[item]]
+id = "atlas-memory-stack-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which folder decides where the data of a block lies in flash?"
+options = ["`NvM`, with its block table", "`MemIf`, with the device number", "`neo_FeeFs3`, the file system", "`Fls`, with its job state"]
+answer = 2
+explanation = "Fee handles jobs and users. The layout of the data is the work of the file system below it."
+
+[[item]]
+id = "atlas-memory-stack-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "An older function stores a value. A breakpoint in `NvM_WriteBlock` never stops. What is the likely reason?"
+options = ["The EEPROM adapter calls Fee directly", "MemIf writes the value without NvM", "The value is stored by the RTE", "Fls skips NvM for short data"]
+answer = 0
+explanation = "`neo_EepAdaptDGS` has its own block list and queue. It enters the stack at Fee and skips NvM and MemIf."
+
+[[item]]
+id = "atlas-memory-stack-q-0003"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A BSW module needs its own NV block. Where can it declare the block?"
+options = ["In the C sources of `Mem/NvM`", "In a values file in its own `NeoConf` folder", "In the generated `NvM_Cfg.c`", "In the folder of the file system"]
+answer = 1
+explanation = "The configuration process merges the values files of all modules before NvM generates its table."
+
+[[item]]
+id = "atlas-memory-stack-q-0004"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A BSW module calls `NvM_WriteBlock` in normal operation. Name the folders of `Mem` that the job passes, in order, and say what each one adds."
+model_answer = """
+`neo_NvmAdpr` gets the call first and adapts it to the phase of the ECU. `NvM` puts the job in its queue and runs
+the write steps of the block. `MemIf` selects the memory device. `Fee` handles the job for this user.
+The file system `neo_FeeFs3` finds the place in flash. `Fls` cuts the write into pieces, and the
+device driver sends the commands to the hardware. Main functions in a background task do the work after
+the call has returned.
+"""
+rubric = [
+  "Order: adapter, NvM, MemIf, Fee, file system, Fls, device driver",
+  "NvM works with blocks and a queue",
+  "The file system decides the place in flash",
+  "The work happens later, in main functions of a background task",
+]
+
+[[item]]
+id = "atlas-memory-stack-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which folders of `Mem` are AUTOSAR modules?"
+back = "`NvM`, `MemIf`, `Fee` and `Fls`. The folders that start with `neo_` are additions: adapters, file systems, device drivers and support."
+
+[[item]]
+id = "atlas-memory-stack-q-0006"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which file shows the switch between Fee and the selected file system?"
+back = "`Mem/Fee/Fee_Prv_FsIf.h`. The selection itself is in the generated `_neoout/Fee_Prv_Cfg.h`."
+
+[[item]]
+id = "atlas-memory-stack-q-0007"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which module turns a failed memory job into a diagnostic event?"
+back = "`neo_MemDiag`. It observes the finished jobs and reports to Dem."

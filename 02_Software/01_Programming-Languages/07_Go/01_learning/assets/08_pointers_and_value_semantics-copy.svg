@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">What does a function change through its parameter?</title>
+<desc id="d">byValue gets a copy of the struct. Its number is separate, but the slice in the copy points to the same array. byPointer changes the original.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:1}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:0}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">What does a function change through its parameter?</text>
+<text x="40" y="88" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">main: c</text>
+<text x="660" y="88" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">in the function: c</text>
+<g class="s v0"><rect x="40" y="100" width="260" height="50" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="170" y="130.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Limit = 85</text></g>
+<g class="s v1"><rect x="40" y="100" width="260" height="50" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="170" y="130.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Limit = 0</text></g>
+<g class="s v1"><rect x="38" y="98" width="264" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="40" y="160" width="260" height="50" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="170" y="189.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Names: pointer, len 2</text>
+<g class="s v2"><rect x="660" y="100" width="260" height="50" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="130.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Limit = 85</text></g>
+<g class="s v3"><rect x="660" y="100" width="260" height="50" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="130.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Limit = 99</text></g>
+<g class="s v4"><rect x="658" y="98" width="264" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="660" y="160" width="260" height="50" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="189.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Names: pointer, len 2</text></g>
+<g class="s v1"><rect x="660" y="100" width="260" height="50" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="129.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">address of main's c</text></g>
+<g class="s v1"><path d="M656,125 L306,125" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M306,125 L316.0,119.5 L316.0,130.5 Z" fill="#d9730d"/></g>
+<path d="M170,212 L170,298 L376,298" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M376,298 L366.0,303.5 L366.0,292.5 Z" fill="#375165"/>
+<g class="s v0"><path d="M790,212 L790,298 L584,298" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M584,298 L594.0,292.5 L594.0,303.5 Z" fill="#375165"/></g>
+<text x="480" y="266" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">array behind Names</text>
+<g class="s v5"><rect x="380" y="276" width="100" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="430" y="303.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"a"</text><rect x="480" y="276" width="100" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="530" y="303.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"b"</text></g>
+<g class="s v6"><rect x="380" y="276" width="100" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="430" y="303.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"X"</text><rect x="480" y="276" width="100" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="530" y="303.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"b"</text></g>
+<g class="s v7"><rect x="378" y="274" width="104" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="24" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="421" r="11" fill="#152f43"/><text x="44" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="426" font-size="14" fill="#152f43" xml:space="preserve">byValue gets a copy.</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">Limit is copied, the array</text><text x="62" y="462" font-size="14" fill="#152f43" xml:space="preserve">behind Names is shared.</text>
+<rect x="255" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="255" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="421" r="11" fill="#152f43"/><text x="275" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">c.Limit = 99 changes only</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">the copy.</text>
+<rect x="486" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v7"><rect x="486" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="421" r="11" fill="#152f43"/><text x="506" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">c.Names[0] = "X" goes to</text><text x="524" y="444" font-size="14" fill="#152f43" xml:space="preserve">the shared array: main</text><text x="524" y="462" font-size="14" fill="#152f43" xml:space="preserve">sees it.</text>
+<rect x="717" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="717" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="421" r="11" fill="#152f43"/><text x="737" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">byPointer gets the</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">address: Limit of the</text><text x="755" y="462" font-size="14" fill="#152f43" xml:space="preserve">original becomes 0.</text>
+</svg>

@@ -80,9 +80,9 @@ prompt = "Content of Std_VersionInfoType"
 back = "vendorID, moduleID, sw_major_version, sw_minor_version, sw_patch_version."
 
 [[item]]
-id = "ar-bsw-general-q-0055"
+id = "ar-bsw-general-q-0067"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "State of version checks in the reference package"
-back = "Most modules declare AR 4.5, about 14 still 4.2; of 183 files with AR-release comparisons, 88 have all of them commented out (e.g. the CanSM check in `BswM_CanSM.h`). `BswM_Init` checks at run time that the post-build configuration carries BswM's own ids and SW major/minor version."
+prompt = "Which version check does `BswM_Init` make at run time in the reference package?"
+back = "It accepts the post-build configuration only if the module id, vendor id and SW major/minor version stored in it match BswM's own published information. That guards against data generated for another BswM version."

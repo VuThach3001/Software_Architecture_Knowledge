@@ -31,15 +31,15 @@ answer = 0
 explanation = "A folder's time stamp changes whenever a file is added to it; as a normal prerequisite it would make every object out of date again and again."
 
 [[item]]
-id = "make-cmake-q-0004"
+id = "make-cmake-q-0019"
 type = "numeric"
 status = "reviewed"
 part = 3
-prompt = "In the reference package, 4,965 of 6,577 dependency files list `NvM_Cfg.h`. What share of all units would a time-stamp build recompile after that header is rewritten (percent, rounded)?"
+prompt = "Invented numbers: 750 of the 1,000 dependency files of a build list `NvM_Cfg.h`. What share of all units would a time-stamp build recompile after that header is rewritten (percent)?"
 answer = 75
 answer_unit = "%"
 tolerance = 0.03
-explanation = "4,965 / 6,577 ≈ 0.755, about 75 %."
+explanation = "750 / 1,000 = 0.75, so 75 %."
 
 [[item]]
 id = "make-cmake-q-0005"

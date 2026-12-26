@@ -1,0 +1,65 @@
+note = "ecu-bsw-complex-drivers-n-05-solenoid-valve-adaptation"
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0050"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A measurement of the switching delay is outside the plausible range. What should an adaptation do?"
+options = ["Keep the stored offset and use it", "Set the stored offset back to zero", "Learn the value with a larger step", "Stop all pulses until the next start"]
+answer = 0
+explanation = "Using and learning are separate. A disturbed value must not be learned, but the old offset is still the best estimate."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0051"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Which influence on the switching delay cannot be calculated from measured values in advance?"
+options = ["The supply voltage", "The coil temperature", "The production tolerance", "The battery load"]
+answer = 2
+explanation = "Voltage and temperature can be measured. The tolerance of one single valve must be learned."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0052"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: expected delay 3.0 ms, measured delay 3.8 ms, old offset 0.4 ms. The driver takes over one quarter of the remaining difference. What is the new offset?"
+answer = 0.5
+answer_unit = "ms"
+abs_tolerance = 0.001
+explanation = "3.8 − 3.0 − 0.4 = 0.4 ms are missing. 0.4 + 0.25 · 0.4 = 0.5 ms."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0053"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "A calculation runs in a fixed period, and the pulses of the actuator come at irregular moments. How do both work together without a common clock?"
+model_answer = "The task writes a complete set of parameters and copies it under a lock. The interrupt takes the newest complete set when it programs a pulse. In the other direction, the interrupts provide a pulse counter and measurements, which the task reads in its next run. So neither side waits for the next step of the other, and nobody sees a half-written set."
+rubric = ["The task publishes a complete parameter set", "A lock protects the copy", "The interrupt uses the newest set", "Counter and measurements go back to the task"]
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0033"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is adaptation?"
+back = "The driver measures a real property, for example the switching delay of a valve, and remembers the difference to the expected value."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0054"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "Why does an adaptation take over only a part of the measured difference?"
+back = "Every measurement has noise. A small step averages over several cycles, but learning takes longer."
+
+[[item]]
+id = "ecu-bsw-complex-drivers-q-0055"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why should a driver not learn two properties of a valve at the same moment?"
+back = "With two changes at once, nobody can tell which one had which effect."

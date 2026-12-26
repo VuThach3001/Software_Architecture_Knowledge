@@ -1,0 +1,76 @@
+note = "ecu-bsw-libraries-n-01-math-libraries"
+
+[[item]]
+id = "ecu-bsw-libraries-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Why does nearly every public function of the math libraries have its own C file?"
+options = ["Every function needs its own version number", "The linker takes whole object files from an archive", "The compiler can inline only one function per file", "The standard forbids files with two functions"]
+answer = 1
+explanation = "With one function per file an unused function stays out of the image. The standard recommends the split, it does not forbid other layouts."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "An `Mfx` function is set to \"fast\" in the generated configuration, but it is not on the relocation list of the link step. Where does it run from in this package?"
+options = ["From RAM, because of the setting", "From both memories in turn", "From flash, the list decides", "From the memory of its caller"]
+answer = 2
+explanation = "The setting only selects the name of a memory section. A general rule of the link step puts these sections into flash. Only functions on the list run from RAM."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0003"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A PT1 filter is called every 10 ms. Its time constant is 200 ms. `Efx` stores the reciprocal of the time constant as 2^32 divided by the time in microseconds. Which whole number is stored (fraction cut off)?"
+answer = 21474
+answer_unit = "raw"
+abs_tolerance = 1
+explanation = "200 ms = 200,000 µs. 4,294,967,296 / 200,000 = 21,474.8, cut to 21,474."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0004"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "The weight of the old output is 60,000 (scaled by 65,536), the gain is 1.0, the old output is 0 and the input is 2,000. The filter uses the current input. What does the output function return after the first call?"
+answer = 168
+answer_unit = "raw"
+abs_tolerance = 0.5
+explanation = "(65,536 - 60,000) × 2,000 = 11,072,000. Divided by 65,536 this is 168.9. The output is cut to 168."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0005"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Name the three source layers of a library function and say what each one does."
+model_answer = "The public file holds the function and selects its memory section. The inline body in a header contains the algorithm. The device variant replaces some inline bodies with faster ones for the target processor, while the public name stays the same."
+rubric = ["Public file with the function and the memory section", "Inline body with the algorithm", "Device variant for the target processor", "The public name does not change"]
+
+[[item]]
+id = "ecu-bsw-libraries-q-0006"
+type = "card"
+status = "reviewed"
+part = 3
+prompt = "How do `Efx_PT1Calc` and `Efx_PT1Typ1Calc` differ?"
+back = "The first uses the previous input, as the standard says. The second uses the current input, so its output comes one call earlier."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0007"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does `Bfx` have no function of its own in the image?"
+back = "All its functions are inline. The compiler puts the code into the caller."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0008"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What do the last letters x and l mean in `Mfx` and `Mfl`?"
+back = "x stands for fixed point, l for floating point."

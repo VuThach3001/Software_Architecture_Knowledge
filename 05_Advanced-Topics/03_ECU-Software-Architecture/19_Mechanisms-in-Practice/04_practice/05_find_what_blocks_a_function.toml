@@ -1,0 +1,84 @@
+note = "ecu-mechanisms-in-practice-n-05-find-what-blocks-a-function"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0501"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A check has the verdict failed and blocks a function. Then the check is faded out, and the part is repaired during the fade-out. What happens to the function?"
+options = ["It is released when the fade-out starts", "It stays blocked until the check runs again and passes", "It is released as soon as the part is repaired", "It stays blocked until somebody clears the memory"]
+answer = 1
+explanation = "A fade-out holds back new verdicts, also a passed one. The old verdict failed stays, and so does the reason."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0502"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "An invented function has two reasons. Reason A is active from 200 ms to 1,500 ms, reason B from 900 ms to 2,600 ms. For how many ms is the function blocked?"
+answer = 2400
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "The count is above 0 from 200 ms to 2,600 ms, because the reasons overlap. 2,600 - 200 = 2,400 ms."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0503"
+type = "numeric"
+status = "reviewed"
+part = 2
+prompt = "An invented check has its first bad result at 1,000 ms, the verdict failed at 1,150 ms, the first good result at 4,000 ms and the verdict passed at 4,250 ms. A link has the limit 'failed, without debounce'. For how many ms does it block the function?"
+answer = 3250
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Without debounce the link is active from the first bad result, but it ends only with the verdict passed: 4,250 - 1,000 = 3,250 ms."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0504"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You repaired one fault, and its check has passed. The function is still blocked. What do you look at first?"
+options = ["The trouble code of the repaired fault", "The freeze frame of the repaired fault", "The debounce time of the check", "The number of active reasons"]
+answer = 3
+explanation = "Permission needs 0 active reasons. If the count is still 1 or more, another source blocks the function."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0505"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "A function is blocked, but the tester shows no stored fault. Explain how this is possible and how you find the source."
+model_answer = "The source can be a signal quality. The provider marks the value as bad or as a replacement, and the link blocks the function. The fault of the same cause can be held back, because the diagnosis is faded out at this moment. So nothing is stored. To find it, measure the permission and the count, read the final list of sources in the report, and measure the state of each source. Then go to the provider of the bad value and ask why it has no good value."
+rubric = ["A quality can block without a stored fault", "The fade-out holds back the fault report", "Uses count and final list", "Goes from the source to the provider"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0506"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why does the permission need a counter and not one flag?"
+back = "Reasons overlap. With one flag, the first repair would release the function while a second reason is still active."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0507"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Fault is held back, value is marked bad: which question does each one answer?"
+back = "Held back: may we blame a part now? The conditions of the diagnosis decide. Marked bad: can we use this value now? The provider decides."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0508"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does a monitor ask for permission before it runs?"
+back = "Another fault can make its result wrong. If a sensor supply is broken, the checks of its sensors are blocked. So the memory shows the cause and not many effects."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0509"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Name the steps of the search from a blocked function back to the source."
+back = "Permission, count of active reasons, final list in the report, state of each source, one step back to the signal, provider or monitor. Repeat until all reasons are explained."

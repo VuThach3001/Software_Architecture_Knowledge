@@ -3,7 +3,7 @@ note = "c-n-03-sections-and-pragmas"
 [[item]]
 id = "c-q-0301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Where does `static uint32_t limit = 100;` need memory on a microcontroller?"
 options = ["In RAM only", "In flash only", "In both RAM and flash", "On the heap, in RAM"]
@@ -13,7 +13,7 @@ explanation = "It goes to .data: the variable lives in RAM, and start-up code co
 [[item]]
 id = "c-q-0302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "By the C standard, what does a compiler do with a `#pragma` it does not recognise?"
 options = ["It reports an error", "It ignores it", "It passes it to the linker", "It is undefined behaviour"]
@@ -24,7 +24,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.10.6" }
 [[item]]
 id = "c-q-0303"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A program has `static uint8_t a[1000];` and `static uint8_t b[200] = {1};`. How many bytes of flash do the initial values need (no compression)?"
 answer = 200
@@ -35,7 +35,7 @@ explanation = "a is in .bss and is only cleared; b is in .data, and all 200 byte
 [[item]]
 id = "c-q-0304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "You add `__attribute__((section(\".noinit\")))` to a variable. What else must be true for it to keep its value over a watchdog reset?"
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Linker script places the section in RAM", "Start-up code does not cle
 [[item]]
 id = "c-q-0305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Section attribute versus section pragma"
 back = "An attribute applies to one declaration. A pragma switches the section for everything that follows, until it is switched back."
@@ -57,7 +57,7 @@ back = "An attribute applies to one declaration. A pragma switches the section f
 [[item]]
 id = "c-q-0306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does C have the `_Pragma` operator?"
 back = "A macro cannot expand to a #pragma line. `_Pragma(\"…\")` (C99) can stand in a macro body."
@@ -65,7 +65,7 @@ back = "A macro cannot expand to a #pragma line. `_Pragma(\"…\")` (C99) can st
 [[item]]
 id = "c-q-0307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does the reference package guard against a mistyped placement pragma?"
 back = "Unknown and malformed pragmas are errors on the compile command, and each MemMap header ends in an #error for an unknown keyword."

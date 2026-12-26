@@ -47,9 +47,9 @@ prompt = "What is the difference between a frame confirmation and a transport co
 back = "A frame confirmation concerns one CAN transfer. The transport confirmation reports the result for the full N-SDU."
 
 [[item]]
-id = "ar-communication-stack-q-0048"
-status = "draft"
+id = "ar-communication-stack-q-0068"
+status = "reviewed"
 part = 2
 type = "card"
-prompt = "What limits the frame capacity used in the reference package example?"
-back = "The generated CanTp configuration limits an N-PDU to eight bytes and has CAN FD support disabled."
+prompt = "Which two generated settings tell you the frame capacity that CanTp can use?"
+back = "The maximum N-PDU length and the switch for CAN FD support, both in _neoout/CanTp_Cfg.h. With Classic CAN a frame has at most eight data bytes."

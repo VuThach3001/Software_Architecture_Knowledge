@@ -1,0 +1,65 @@
+note = "ecu-asw-combustion-n-01-combustion-control"
+
+[[item]]
+id = "ecu-asw-combustion-q-0001"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "What is the centre of combustion?"
+options = ["The crank angle of the highest pressure", "The crank angle at which the main injection starts", "The crank angle at which half of the heat is released", "The crank angle at which the piston turns"]
+answer = 2
+explanation = "It is a point on the curve of the summed heat, not on the pressure curve."
+
+[[item]]
+id = "ecu-asw-combustion-q-0044"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "What does anti-windup do in a controller with an integral part?"
+options = ["It stops the integral part at a limit of the output", "It lets the integral part grow until the next start", "It passes the full correction to another cylinder", "It changes the desired centre of combustion"]
+answer = 0
+explanation = "An integral part that grows behind a limit would need a long time to return."
+
+[[item]]
+id = "ecu-asw-combustion-q-0003"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: the summed heat is 300 J at 6° and 700 J at 10° after TDC. The total heat is 1,000 J. At which angle after TDC is the centre of combustion? Interpolate linearly."
+answer = 8
+answer_unit = "°"
+abs_tolerance = 0.05
+explanation = "Half of the heat is 500 J. 6° + 4° × (500 − 300) / 400 = 8°."
+
+[[item]]
+id = "ecu-asw-combustion-q-0045"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Name the steps from the voltage of a cylinder pressure sensor to the centre of combustion."
+model_answer = "The pressure is sampled at fixed crank angles, so the volume of each sample is known. The offset of the sensor is removed. The heat of each step is calculated from pressure and volume, and the steps are added up. The centre is the angle at which half of the sum is reached."
+rubric = ["Sample at crank angles", "Remove the offset", "Heat of each step, added up", "Angle at half of the sum"]
+
+[[item]]
+id = "ecu-asw-combustion-q-0005"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Which two features does combustion control take from the cylinder pressure?"
+back = "The centre of combustion (from the heat) and the inner torque (from the work on the piston)."
+
+[[item]]
+id = "ecu-asw-combustion-q-0046"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which correction of the injection fits to the centre of combustion, and which one to the inner torque?"
+back = "The start of the injection moves the centre. The quantity changes the torque."
+
+[[item]]
+id = "ecu-asw-combustion-q-0047"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why is it good practice to put a component between the signal sources and the controllers?"
+back = "The controllers read one signal only. Only this component knows if the value was measured or estimated."

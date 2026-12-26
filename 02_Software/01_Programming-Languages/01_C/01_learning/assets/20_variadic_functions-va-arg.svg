@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">va_arg walks through the unnamed arguments</title>
+<desc id="d">mean(3, 10.0, 20.0, 30.0): ap moves from argument to argument while the sum grows, the result is 20.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">va_arg walks through the unnamed arguments</text>
+<rect x="28" y="70" width="400" height="238" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="155" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="203" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="203" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="203" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="227" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="251" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">double mean(int count, ...)</text>
+<text x="42" y="122.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{</text>
+<text x="42" y="146.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    va_list ap;  double sum = 0.0;</text>
+<text x="42" y="170.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    va_start(ap, count);</text>
+<text x="42" y="194.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    for (int i = 0; i &lt; count; i++)</text>
+<text x="42" y="218.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        sum += va_arg(ap, double);</text>
+<text x="42" y="242.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    va_end(ap);</text>
+<text x="42" y="266.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    return sum / count;</text>
+<text x="42" y="290.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="460" y="88" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">mean(3, 10.0, 20.0, 30.0)</text>
+<rect x="460" y="108" width="117" height="56" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="518.5" y="142.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3</text><rect x="577" y="108" width="117" height="56" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="635.5" y="142.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">10.0</text><rect x="694" y="108" width="117" height="56" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="752.5" y="142.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">20.0</text><rect x="811" y="108" width="117" height="56" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="869.5" y="142.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">30.0</text>
+<g class="s v1"><rect x="575" y="106" width="121" height="60" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="692" y="106" width="121" height="60" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="809" y="106" width="121" height="60" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="518" y="184" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">count</text>
+<g class="s v0"><path d="M578,236 L578,200" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M578,200 L583.5,210.0 L572.5,210.0 Z" fill="#d9730d"/></g>
+<g class="s v0"><text x="578" y="254" font-size="17" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">ap</text></g>
+<g class="s v1"><path d="M694,236 L694,170" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M694,170 L699.5,180.0 L688.5,180.0 Z" fill="#d9730d"/></g>
+<g class="s v1"><text x="694" y="254" font-size="17" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">ap</text></g>
+<g class="s v2"><path d="M811,236 L811,170" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M811,170 L816.5,180.0 L805.5,180.0 Z" fill="#d9730d"/></g>
+<g class="s v2"><text x="811" y="254" font-size="17" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">ap</text></g>
+<g class="s v3"><path d="M926,236 L926,170" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M926,170 L931.5,180.0 L920.5,180.0 Z" fill="#d9730d"/></g>
+<g class="s v3"><text x="918" y="254" font-size="17" fill="#d9730d" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">ap</text></g>
+<g class="s v0"><rect x="460" y="270" width="468" height="54" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="694" y="303.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 0</text></g>
+<g class="s v1"><rect x="460" y="270" width="468" height="54" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="694" y="303.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 10</text></g>
+<g class="s v2"><rect x="460" y="270" width="468" height="54" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="694" y="303.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 30</text></g>
+<g class="s v3"><rect x="460" y="270" width="468" height="54" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="694" y="303.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">sum = 60</text></g>
+<g class="s v4"><rect x="460" y="270" width="468" height="54" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="694" y="303.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">return 60 / 3 = 20</text></g>
+<g class="s v4"><rect x="458" y="268" width="472" height="58" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="375" r="11" fill="#152f43"/><text x="44" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="380" font-size="14" fill="#152f43" xml:space="preserve">va_start: ap stands before the first</text><text x="62" y="398" font-size="14" fill="#152f43" xml:space="preserve">unnamed argument.</text>
+<rect x="332" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="375" r="11" fill="#152f43"/><text x="352" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="380" font-size="14" fill="#152f43" xml:space="preserve">va_arg gives 10.0 as double and</text><text x="370" y="398" font-size="14" fill="#152f43" xml:space="preserve">moves on.</text>
+<rect x="640" y="354" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="354" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="375" r="11" fill="#152f43"/><text x="660" y="380" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="380" font-size="14" fill="#152f43" xml:space="preserve">The next one: 20.0. The sum is 30.</text>
+<rect x="24" y="418" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="418" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="439" r="11" fill="#152f43"/><text x="44" y="444" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">count says: this is the last one. The</text><text x="62" y="462" font-size="14" fill="#152f43" xml:space="preserve">sum is 60.</text>
+<rect x="332" y="418" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="418" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="439" r="11" fill="#152f43"/><text x="352" y="444" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="444" font-size="14" fill="#152f43" xml:space="preserve">va_end, then the result: 60 / 3 = 20.</text>
+</svg>

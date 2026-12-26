@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -112,11 +112,11 @@ channels can reveal accidental sharing even when both sets of ports are connecte
 #### 2. In the Reference Package
 
 Read the `TYPE-TREF` destination on each prototype in `NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml`.
-In this file, 35 reference application types, 22 service types, 22 complex driver types and 12 ECU
-abstraction types. These four counts cover all 91 prototypes in the file.
+In this file, the prototypes reference application types, service types, complex driver types and ECU
+abstraction types.
 
 One application reference resolves to the type declared in `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml`.
-That type has 19 runnable declarations before variant selection. It is a useful check on the meaning of
+That type has many runnable declarations. It is a useful check on the meaning of
 atomicity. A single leaf in the hierarchy can offer many entry points.
 
 #### 3. Worked Example

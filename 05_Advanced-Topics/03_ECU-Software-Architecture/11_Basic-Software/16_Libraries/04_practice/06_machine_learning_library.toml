@@ -1,0 +1,76 @@
+note = "ecu-bsw-libraries-n-06-machine-learning-library"
+
+[[item]]
+id = "ecu-bsw-libraries-q-0041"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What must change in the runtime code when a network gets new weights but keeps its layer types?"
+options = ["Nothing, weights are data", "The loop over the layers", "The activation functions", "The list of error codes"]
+answer = 0
+explanation = "The model is a block of data. The same runtime executes it."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0042"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does an input index below zero mean in a layer entry?"
+options = ["The layer is switched off", "The model data is damaged", "It reads the network input", "The layer has no bias values"]
+answer = 2
+explanation = "Other values are places in the work memory of the caller."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0043"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A dense layer has two inputs (3 and 2) and one neuron with the weights 0.5 and -1 and the bias 2. The activation is ReLU. What is the output?"
+answer = 1.5
+answer_unit = "output"
+abs_tolerance = 0.001
+explanation = "0.5 × 3 - 1 × 2 + 2 = 1.5. ReLU keeps positive values."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0044"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "How many bytes do the weights and biases of a dense layer with 8 inputs and 4 neurons need, stored as 32-bit floats?"
+answer = 144
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "8 × 4 weights + 4 biases = 36 floats. 36 × 4 bytes = 144 bytes."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0045"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Which memory does the caller of the neural network runtime provide, and why is this a good rule for a library?"
+model_answer = "The caller passes pointers to the model, the inputs, the work memory, the persistent memory and the outputs. The library has no variables of its own. So several networks can use the same code at the same time without disturbing each other."
+rubric = ["Work memory for results between layers", "Persistent memory for the state of recurrent layers", "The library has no variables of its own", "Several callers can use the same code"]
+
+[[item]]
+id = "ecu-bsw-libraries-q-0046"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "How does the data format let an older model work with a newer runtime?"
+back = "A missing field has the offset zero or lies behind the end of the offset list. The runtime then knows that the field does not exist."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0047"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is the difference between training and inference?"
+back = "Training finds the weights, usually on a PC. Inference only calculates the outputs with fixed weights."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0048"
+type = "card"
+status = "reviewed"
+part = 4
+prompt = "Why must the scaling of the inputs stay together with the model?"
+back = "The weights fit only to the scaled inputs of the training. Another unit gives wrong outputs without an error."

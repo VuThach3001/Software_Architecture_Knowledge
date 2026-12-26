@@ -10,8 +10,8 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/CanIf/CanIf_EOC.arxml", symbols: [BSW-MODULE-TIMING, EXECUTION-ORDER-CONSTRAINT] }
     - { package: configuration_output, path: "_neoout/Com_EOC.arxml", symbols: [Com_BswModuleTiming, EOC_T_xxms] }
     - { package: NeoDELib, path: "NeoDELib", symbols: [ECU-TIMING] }
-    - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [NeoTask_C2_Q1_10ms] }
-status: draft
+    - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
+status: reviewed
 ---
 
 # Cornell Notes
@@ -113,37 +113,33 @@ implicit sender-receiver communication (constr_4558). LET goes back to the Giott
 
 ```mermaid
 flowchart TB
-    PK["46 EOC files in package folders"] --> CP["configuration process"]
-    CP --> OUT["91 EOC files written to _neoout"]
-    PK --> V["26 BswModuleTiming, 8 SwcTiming, 93 EcuTiming"]
+    PK["EOC files in package folders"] --> CP["configuration process"]
+    CP --> OUT["EOC files written to _neoout"]
+    PK --> V["BswModuleTiming, SwcTiming, EcuTiming"]
     OUT --> V
-    V --> C["495 execution-order constraints, no other constraint type"]
+    V --> C["execution-order constraints"]
     C -.->|"consumer: to verify"| T["order of calls in generated task bodies"]
     classDef bsw fill:#e6d9ff,stroke:#333
     classDef rte fill:#ffe4b3,stroke:#333
     class PK,CP,OUT,V,C bsw
     class T rte
 ```
-*The reference package uses exactly one part of TIMEX: execution order. Deadlines and latencies live elsewhere.*
+*The reference package uses one part of TIMEX: execution order. Deadlines and latencies live elsewhere.*
 
-- 137 files end in `_EOC.arxml`: 46 in package folders and 91 written to `_neoout` by the
-  configuration process (the BSW generation log `_neolog/bsw/oaw.log` names templates such as
-  `Com_EOC_arxml`). 127 hold one timing view each; 10 generated ones are empty shells.
-- Views: 26 `BswModuleTiming` (for example `NeoCanStack/CanIf/CanIf_EOC.arxml`, one constraint on
-  CanIf's init entity), 8 `SwcTiming` (four adapter components under `NeoConf/ConfAr`, two in
-  `NeoESC`, two in `NeoFieDataMngt`) and 93 `EcuTiming` (23 in the device-encapsulation library `NeoDELib`, 66 generated into
-  `_neoout`, the rest in `NeoSysB` and `NeoOs`).
-- 126 of the 127 views hold the 495 `EXECUTION-ORDER-CONSTRAINT`s (one view in `NeoSentStack` is
-  empty). No ARXML file in the package uses a latency, age, synchronization, offset,
-  execution-time or event-triggering constraint. Of the 180 constraints that state `IS-EVENT`,
-  128 order *events* and 52 *executable entities*. 47 files put variation points on constraints,
-  conditions on system constants: 39 files bind them at pre-compile time, 9 at code-generation
-  time (one file uses both).
-- `_neoout/Com_EOC.arxml` orders three receive main functions before three transmit main functions,
-  one pair per bus. The generated task bodies place the pairs in different tasks (a 10 ms task on
-  core 2, a 5 ms task on core 5, and for FlexRay two separate job tasks on core 2); inside
-  `NeoTask_C2_Q1_10ms` the receive call does come before the transmit call. Which tool reads the
-  EOC files is not visible in the build lists (to verify).
+- Files that end in `_EOC.arxml` lie in package folders. The configuration process writes more of
+  them to `_neoout` (the BSW generation log `_neolog/bsw/oaw.log` names templates such as
+  `Com_EOC_arxml`). A file usually holds one timing view.
+- Three kinds of view occur. `BswModuleTiming` belongs to one module, for example
+  `NeoCanStack/CanIf/CanIf_EOC.arxml` with a constraint on CanIf's init entity. `SwcTiming` belongs to
+  a component, for example an adapter under `NeoConf/NeoConfAr`. `EcuTiming` sees the whole ECU, for
+  example in the device-encapsulation library `NeoDELib`.
+- A constraint can order *events* or *executable entities*; the attribute `IS-EVENT` says which.
+  Variation points on a constraint, with conditions on system constants, let one file serve several
+  variants.
+- `_neoout/Com_EOC.arxml` orders the receive main functions of Com before the transmit main
+  functions. The generated task bodies show the result: inside one task, the receive call comes
+  before the transmit call. Which tool reads the EOC files is not visible in the build lists (to
+  verify).
 - Deadlines are checked at run time by measurement instead:
   [Runtime and stack measurement](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/14_runtime_and_stack_measurement.md).
   Where the EOC files sit among the package's ARXML kinds:

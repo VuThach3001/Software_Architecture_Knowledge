@@ -1,0 +1,74 @@
+note = "ar-crypto-stack-n-02-secure-onboard-communication"
+
+[[item]]
+id = "ar-crypto-stack-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Which item goes into the MAC computation but never travels on the bus?"
+options = ["The authentic I-PDU", "The lowest freshness bits", "The Data ID", "The highest MAC bits"]
+answer = 2
+explanation = "Both sides know the Data ID from their configuration. It ties the MAC to one message and costs no bus load."
+
+[[item]]
+id = "ar-crypto-stack-q-0009"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: four freshness bits are sent. The receiver stored counter 0x4F and gets the bits 0x2. Which complete counter does the method from Annex A build? Give the decimal value."
+answer = 82
+answer_unit = "counter value"
+abs_tolerance = 0
+explanation = "0x2 is not larger than 0xF, so the upper part grows from 0x4 to 0x5. The result is 0x52 = 5 * 16 + 2 = 82."
+
+[[item]]
+id = "ar-crypto-stack-q-0010"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: a 20-byte authentic I-PDU is sent with 4 freshness bits, 36 MAC bits and no header. How long is the secured I-PDU in bytes?"
+answer = 25
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "4 + 36 = 40 bits, or 5 bytes, follow the 20 bytes of data."
+
+[[item]]
+id = "ar-crypto-stack-q-0011"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "An attacker records a valid secured message and sends it again one minute later. Explain step by step why the receiver drops it."
+model_answer = "The receiver takes the freshness bits from the message and builds a complete freshness value that is newer than the last accepted one. It computes the check with this value. The recorded MAC was computed with the old value. The two do not match, so the verification fails and SecOC drops the message."
+rubric = ["The MAC covers the complete freshness value", "The receiver builds a newer value than the stored one", "The recorded MAC belongs to the old value", "The verification fails and the message is dropped"]
+
+[[item]]
+id = "ar-crypto-stack-q-0012"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Does SecOC hide the content of a message?"
+back = "No. It proves origin, integrity and freshness. The data stays readable on the bus."
+
+[[item]]
+id = "ar-crypto-stack-q-0013"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is the difference between the build counter and the verify counter on the receive side?"
+back = "The build counter counts attempts that never reached a check, for example because Csm was busy. The verify counter counts checks that ran and failed."
+
+[[item]]
+id = "ar-crypto-stack-q-0014"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why set the verify result to \"not verified\" before calling Csm?"
+back = "If the call returns early or never writes a result, the message is still treated as not trusted."
+
+[[item]]
+id = "ar-crypto-stack-q-0015"
+status = "reviewed"
+part = 4
+type = "card"
+prompt = "Why can E2E protection not replace SecOC?"
+back = "The E2E checksum uses no secret, so an attacker can compute it too. E2E finds random errors. SecOC finds forged, changed and replayed messages."

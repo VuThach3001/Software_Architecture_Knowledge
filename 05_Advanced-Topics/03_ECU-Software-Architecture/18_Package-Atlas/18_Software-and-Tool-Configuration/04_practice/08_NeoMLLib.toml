@@ -1,0 +1,58 @@
+note = "atlas-software-and-tool-configuration-n-08-neomllib"
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0043"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which module of `NeoMLLib` can change its own values while the ECU runs?"
+options = ["`NeoMLLib_Ilrn`", "`NeoMLLib_Svm`", "`NeoMLLib_NeuralNet`", "`NeoMLLib_BinDcsnTree`"]
+answer = 0
+explanation = "It is a table that adapts. The other modules only calculate with a finished model."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0044"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Who provides the working memory for a calculation?"
+options = ["The memory stack", "The library itself", "The OS at start-up", "The calling component"]
+answer = 3
+explanation = "The library owns no data of a model. The caller passes model data, inputs and memory."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0045"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A component wants to use a small neural network. Name the parts that the component must supply and the checks that it must do."
+model_answer = """
+The component supplies the model data in the expected format, the inputs and the working memory. After the call, it
+checks the error code before it uses the output. It also needs a measured run time, because the calculation runs in
+its own process.
+"""
+rubric = ["Model data in the format of the schema", "Inputs and memory", "Check the error code", "Measure the run time"]
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0046"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Training and inference"
+back = "Training finds the numbers of a model, usually on a computer. Inference calculates an output with these numbers."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0047"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Four kinds of models in `NeoMLLib`"
+back = "Neural network as a sequence of layers, multilayer perceptron, support vector machine, binary decision tree."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0048"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where do you read how the data of a model is stored?"
+back = "In the schema file (`.txt`, FlatBuffers format) of the model module. For the neural network: in the reader functions of the layer headers."

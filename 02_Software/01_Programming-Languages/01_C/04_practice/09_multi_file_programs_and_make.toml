@@ -3,7 +3,7 @@ note = "c-n-09-multi-file-programs-and-make"
 [[item]]
 id = "c-q-0901"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`main.c` includes `filter.h` and calls `Filter_Step`, but `filter.o` is missing on the link command. Who reports it, and how?"
 options = ["The preprocessor: file not found", "The compiler: implicit declaration", "The linker: undefined reference", "Nobody: the call does nothing"]
@@ -13,7 +13,7 @@ explanation = "The header gives the compiler all it needs. Only the linker looks
 [[item]]
 id = "c-q-0902"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A makefile has the rule `$(OBJS): $(SRCS)` for ten sources. One `.c` file is edited. What does make compile?"
 options = ["All ten files", "Only the edited file", "Nothing, it only links", "The edited file and main.c"]
@@ -24,7 +24,7 @@ source = { ref = "GNU make manual", section = "Pattern Rules" }
 [[item]]
 id = "c-q-0903"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A program has `a.c`, `b.c` and `c.c`. `util.h` is included by `a.c` and `c.c`. The makefile uses the `.d` files of `-MMD`. After a full build, `util.h` is saved. How many files does make compile?"
 answer = 2
@@ -35,7 +35,7 @@ explanation = "The dependency files list util.h for a.o and c.o. Both are compil
 [[item]]
 id = "c-q-0904"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A colleague adds a member in the middle of a structure in a header. The makefile knows only the `.c` files. The build succeeds, but the program reads wrong values. Explain why, and how to repair the makefile."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Header is not a prerequisite", "Old objects keep the old structure la
 [[item]]
 id = "c-q-0905"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Translation unit"
 back = "One .c file together with everything it includes. The compiler sees only this; other files are known through declarations."
@@ -57,7 +57,7 @@ back = "One .c file together with everything it includes. The compiler sees only
 [[item]]
 id = "c-q-0906"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In a make recipe: `$@` and `$<`"
 back = "`$@` is the target, `$<` is the first prerequisite."
@@ -65,7 +65,7 @@ back = "`$@` is the target, `$<` is the first prerequisite."
 [[item]]
 id = "c-q-0907"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When does make run the recipe of a rule?"
 back = "When the target does not exist or is older than one of its prerequisites. Changed flags do not count."

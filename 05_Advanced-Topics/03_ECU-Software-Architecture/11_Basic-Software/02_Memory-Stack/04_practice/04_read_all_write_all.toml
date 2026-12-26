@@ -1,0 +1,65 @@
+note = "ecu-bsw-memory-stack-n-04-read-all-write-all"
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0022"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A component changes its RAM block but never calls NvM_SetRamBlockStatus. The block has the WriteAll flag. What happens at shutdown?"
+options = ["WriteAll compares RAM and flash and saves it", "WriteAll reports NVM_REQ_NOT_OK for the block", "WriteAll skips the block and the value is lost", "WriteAll restores the default of the block"]
+answer = 2
+explanation = "\"Changed\" is a flag and not a comparison. Without the flag the block does not take part."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0052"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Dynamic configuration is on, and the configuration id in flash differs from the compiled one. What does the standard ask for a block that is not resistant to changed software?"
+options = ["Its default data is loaded", "Its stored data is loaded", "It is skipped without a result", "It is written back unchanged"]
+answer = 0
+explanation = "ReadAll loads defaults, whatever is stored. A resistant block is loaded normally. With dynamic configuration off, the difference is ignored."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0024"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Six blocks are checked by WriteAll: two are valid and unchanged, two are valid and changed, one is changed but has no WriteAll flag, and one is the unchanged write monitor. How many blocks are written?"
+answer = 3
+answer_unit = "blocks"
+abs_tolerance = 0
+explanation = "The two changed blocks with the flag, plus the write monitor, which is always written."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0025"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Why does the shutdown callout store the memory errors after NvM_WriteAll and not before it?"
+model_answer = "Errors can happen during WriteAll. If the error block were saved first, these errors would only exist in RAM and would be lost when the power goes off. The later direct write includes them, and they can be reported after the next start."
+rubric = ["Say that WriteAll itself can fail", "Explain the loss of errors that exist only in RAM", "Mention the report after the next start"]
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0026"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does the ECU phase change what a call of NvM_WriteBlock does?"
+back = "The NvM adapter checks the phase. In normal operation the call returns at once. In shutdown it loops until the memory is idle. During initialization it is rejected with E_NOT_OK, unless writing is allowed. An allowed write also loops."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0027"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "In which order does ReadAll visit the blocks, and which block comes last in WriteAll?"
+back = "ReadAll goes upwards from the lowest ID. WriteAll writes the configuration id last."
+
+[[item]]
+id = "ecu-bsw-memory-stack-q-0028"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "Supply is lost in the middle of WriteAll. What can you say about the stored blocks?"
+back = "Each block is complete, but some are new and some are old. NvM gives no guarantee across blocks, so values that must match belong in one block."

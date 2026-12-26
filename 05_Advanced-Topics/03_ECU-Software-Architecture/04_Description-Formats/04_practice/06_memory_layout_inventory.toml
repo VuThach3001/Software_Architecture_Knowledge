@@ -31,12 +31,12 @@ answer = 0
 explanation = "SWS_MemoryMapping 7.2 covers how code and data are put into named sections; the linker script is left to the integrator."
 
 [[item]]
-id = "ecu-description-formats-q-0044"
+id = "ecu-description-formats-q-0071"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "`locate.inv` has 787 lines and becomes a linker command file of 105,849 lines. By what factor does preprocessing expand it (rounded)?"
-answer = 134
+prompt = "An invented inventory has 200 lines and becomes a linker command file of 24,000 lines. By what factor does preprocessing expand it?"
+answer = 120
 answer_unit = "times"
 tolerance = 0.02
 
@@ -70,7 +70,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Which action preprocesses the inventories, and with which include path?"
-back = "`build.link.linkerpreproc` (15 s): the compiler suite's preprocessor, with the header folders of every generation stage (project, corecfg, rtegen, data, neomsgcp, corepost, armemmap, neortecfggen, swtrace)."
+back = "`build.link.linkerpreproc`: the compiler suite's preprocessor, with the header folders of every generation stage (project, corecfg, rtegen, data, neomsgcp, corepost, armemmap, neortecfggen, swtrace)."
 
 [[item]]
 id = "ecu-description-formats-q-0048"

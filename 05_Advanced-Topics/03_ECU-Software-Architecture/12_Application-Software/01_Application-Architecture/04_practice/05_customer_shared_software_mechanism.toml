@@ -1,0 +1,67 @@
+note = "ecu-asw-application-architecture-n-05-customer-shared-software-mechanism"
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0031"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "The system constant of a signal says that the library produces it. Which adapter is needed?"
+options = ["An *In* adapter that fills the library name", "No adapter, because the library writes the own name", "Both adapters, one before and one after the library", "An *Out* adapter that fills the own name"]
+answer = 3
+explanation = "The library writes its own name. The *Out* adapter copies the value to the name that the other functions read. An *In* adapter works in the other direction."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0032"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "What is the main reason to deliver object code and not source code?"
+options = ["The object code runs faster on the target", "The content of the functions stays private", "The integrator can still change the compiler options", "The interface agreement is no longer needed"]
+answer = 1
+explanation = "Object code hides how the function works. The price is that compiler, options and data types must be agreed before."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0033"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented signal: the own value has 0.1 °C per bit, the library value has 1 °C per bit and an offset of −40 °C. Which library number belongs to an own value of 650?"
+answer = 105
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "650 is 65 °C. (650 + 400) / 10 = 105, and 105 − 40 = 65 °C."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0034"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "A library function takes over the job of an own function. Explain why the readers of the signal do not have to change."
+model_answer = """
+The readers depend on the name of the variable and not on the component that writes it. A system constant says that the library produces the signal. The own producer is left out or bypassed. The *Out* adapter converts the library value and writes the own variable name, so the readers find it at the same place.
+"""
+rubric = ["Readers depend on the variable name", "The own producer is left out or bypassed", "The *Out* adapter writes the own name", "A system constant selects the producer"]
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0035"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "In which order are the four groups called inside a task?"
+back = "Own functions, *In* adapters, library functions, *Out* adapters. Later own functions already see the new result."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0036"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which jobs does an adapter have, and which job does it not have?"
+back = "It reads one name, converts unit or scaling and writes the other name. It contains no control function."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0037"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does AUTOSAR prepare an object-code component?"
+back = "The partner compiles it against the application header from the contract phase. The compatibility mode fixes the data structures, and the object code is linked with the RTE later."

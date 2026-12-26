@@ -1,0 +1,63 @@
+note = "ecu-bsw-security-n-06-secure-debug-and-feature-activation"
+
+[[item]]
+id = "ecu-bsw-security-q-0036"
+status = "reviewed"
+part = 3
+type = "mcq"
+prompt = "A permission has a valid signature, but it contains the random number of an earlier session. What should the ECU do?"
+options = ["Accept it, because the signature is valid.", "Accept it only for reading.", "Ask the tool to sign it again.", "Refuse it, because it is not fresh."]
+answer = 3
+explanation = "The signature proves the author only. The number shows that the permission was made for another session."
+
+[[item]]
+id = "ecu-bsw-security-q-0037"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "An ECU allows 3 wrong responses and then waits 10 minutes. How many attempts are possible per day at most?"
+answer = 432
+answer_unit = "attempts"
+abs_tolerance = 0
+explanation = "A day has 144 periods of 10 minutes: 3 × 144 = 432."
+
+[[item]]
+id = "ecu-bsw-security-q-0038"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "Name the four facts that the ECU in the example checks before it opens, and say why the signature alone is not enough."
+model_answer = "It checks the signature, the device identity, the fresh number and the requested scope. The signature proves who wrote the permission. It does not show that the permission fits this device, this session and this action."
+rubric = ["Signature, device, number and scope", "The signature proves only the author", "A valid permission can belong to another device or session"]
+
+[[item]]
+id = "ecu-bsw-security-q-0039"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is a challenge-response procedure?"
+back = "One side sends a fresh random number. The other computes an answer with its key. The key is never sent, and a recorded answer is useless later."
+
+[[item]]
+id = "ecu-bsw-security-q-0040"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "How do UDS services 0x27 and 0x29 differ in idea?"
+back = "0x27: a seed and a matching key. 0x29: a certificate and the proof that the tester owns its private key."
+
+[[item]]
+id = "ecu-bsw-security-q-0041"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why should a feature token name one vehicle or ECU?"
+back = "Otherwise a token bought once would activate the feature everywhere."
+
+[[item]]
+id = "ecu-bsw-security-q-0042"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why is debug access tied to the life cycle of a device?"
+back = "Development needs it open, the field needs it closed. Moving forward is simple and moving back must be impossible."

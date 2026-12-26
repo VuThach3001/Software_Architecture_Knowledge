@@ -3,7 +3,7 @@ note = "c-n-06-fixed-point-arithmetic"
 [[item]]
 id = "c-q-0601"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A `uint16` signal has a resolution of 0.01 km/h and offset 0. What is the largest speed it can carry, in km/h?"
 answer = 655.35
@@ -14,7 +14,7 @@ explanation = "65,535 x 0.01 km/h = 655.35 km/h."
 [[item]]
 id = "c-q-0602"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Two Q15 values, raw 16384 and raw 8192, are multiplied and shifted right by 15. What is the raw Q15 result?"
 answer = 4096
@@ -25,7 +25,7 @@ explanation = "0.5 x 0.25 = 0.125; 16384 x 8192 = 134217728, shifted by 15 is 40
 [[item]]
 id = "c-q-0603"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`uint16_t raw` holds a 12-bit ADC value. What does `raw / 4096 * 20000` return?"
 options = ["The voltage, rounded down", "Always 0", "The voltage, rounded to nearest", "An overflow for large values"]
@@ -35,7 +35,7 @@ explanation = "raw is at most 4095, so the integer division gives 0 first. Multi
 [[item]]
 id = "c-q-0604"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which operation on two fixed-point values needs equal resolutions?"
 options = ["Multiplication", "Division", "Addition", "None of them does"]
@@ -45,7 +45,7 @@ explanation = "Adding or comparing raw values only makes sense on the same scale
 [[item]]
 id = "c-q-0605"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does control software usually saturate a result instead of letting it wrap? Give one example."
 model_answer = """
@@ -59,7 +59,7 @@ rubric = ["Wrapping gives a value far from the true one", "Effect on a control l
 [[item]]
 id = "c-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Formula from raw to physical value"
 back = "physical = raw x resolution + offset"
@@ -67,7 +67,7 @@ back = "physical = raw x resolution + offset"
 [[item]]
 id = "c-q-0607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do `-1 / 2` and `-1 >> 1` differ?"
 back = "The division truncates towards zero: 0. The shift is implementation-defined; the usual arithmetic shift gives -1."
@@ -75,7 +75,7 @@ back = "The division truncates towards zero: 0. The shift is implementation-defi
 [[item]]
 id = "c-q-0608"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "`Mfx`, `Ifx`, `Mfl`, `Ifl`"
 back = "AUTOSAR libraries: maths fixed-point, interpolation fixed-point, maths floating-point, interpolation floating-point."

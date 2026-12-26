@@ -1,0 +1,65 @@
+note = "ecu-bsw-can-stack-n-06-can-transceiver"
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0036"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "CanTrcv_SetOpMode returns E_OK. What does that prove?"
+options = ["The transceiver has reached the new mode", "The request has been stored", "The device has confirmed the command", "CanSM has received the indication"]
+answer = 1
+explanation = "The main function sends the command later and reads the mode back. Only the indication proves the change."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0042"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What does a transceiver do that the controller does not?"
+back = "It turns bits into voltages on the two bus wires, and it has modes that save power."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0077"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "CanSM and CanTrcv need four activations of an invented 20 ms task to reach a mode. How many milliseconds lie between the first and the fourth activation?"
+answer = 60
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Between four activations there are three periods: 3 × 20 ms = 60 ms."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0078"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Explain when a transceiver channel gets the type CDD, and why CanTrcv does not access such a device directly."
+model_answer = "The type CDD fits when the transceiver is one function inside a larger device, for example a system basis chip. Another driver owns that device. Two drivers that write to the same device would disturb each other, so CanTrcv calls the owner through a generated table of functions."
+rubric = ["The transceiver is part of a larger device", "Another driver owns the device, so there is one place for all accesses", "CanTrcv calls it through a function table"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0079"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Which event proves that the transceiver has reached the requested mode?"
+options = ["The return value of the mode request", "The next call of the main function", "The mode indication after the read-back", "The first frame received by the controller"]
+answer = 2
+explanation = "CanTrcv reads the mode back and compares it. The indication follows only when both agree."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0080"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which three transceiver modes does the standard know, and what must you check for a real device?"
+back = "NORMAL, STANDBY and SLEEP. Check in the data sheet that the device really has the configured modes, above all the initial mode."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0081"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "How many rounds of the ComM, CanSM and CanTrcv main functions lead from start-up to \"no communication\", and why?"
+back = "Three: one for NORMAL, one for STANDBY and one to reach the final state."

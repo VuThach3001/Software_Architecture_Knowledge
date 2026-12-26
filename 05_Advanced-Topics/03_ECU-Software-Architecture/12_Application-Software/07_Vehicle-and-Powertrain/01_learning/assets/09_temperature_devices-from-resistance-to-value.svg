@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From the resistance of a thermistor to one temperature</title>
+  <desc id="description">Four steps with invented values. A thermistor has 333 ohms. A voltage divider with a 1,000 ohm resistor turns this into 1.25 volts. The device driver uses a curve to get about 79 degrees Celsius. The virtual device chooses this value and gives it to all functions. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">From a resistance to one temperature</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+
+  <path d="M32 85H472 M500 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="122" height="26" fill="#f3f7fa"/>
+  <rect x="498" y="70" width="112" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">HARDWARE</text>
+  <text class="small" x="500" y="90">SOFTWARE</text>
+  <path d="M486 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Thermistor</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <path d="M36 96H66 M140 96H170"/>
+      <rect x="66" y="83" width="74" height="26" rx="4" fill="#fff"/>
+      <path d="M72 122H84L132 70"/>
+    </g>
+    <text class="key" x="17" y="177">333 Ω</text>
+    <text class="body" x="17" y="210">Warm coolant: the</text>
+    <text class="body" x="17" y="233">resistance is low.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Voltage divider</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <path d="M103 60V65 M103 86V105 M103 126V131 M103 95H142"/>
+      <rect x="92" y="65" width="22" height="21" rx="3" fill="#fff"/>
+      <rect x="92" y="105" width="22" height="21" rx="3" fill="#fff"/>
+      <circle cx="149" cy="95" r="6" fill="#00796b" stroke="none"/>
+    </g>
+    <text class="key" x="17" y="177">1.25 V</text>
+    <text class="body" x="17" y="210">1,000 Ω to 5 V.</text>
+    <text class="body" x="17" y="233">The ADC reads it.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Device driver</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <path d="M52 64V124H156"/>
+      <path d="M60 70C68 98 98 112 150 116"/>
+      <circle cx="82" cy="100" r="6" fill="#00796b" stroke="none"/>
+    </g>
+    <text class="key" x="17" y="177">79 °C</text>
+    <text class="body" x="17" y="210">A stored curve turns</text>
+    <text class="body" x="17" y="233">volts into degrees.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Virtual device</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <circle cx="62" cy="95" r="15" fill="#fff"/>
+      <path d="M77 95H142 M100 95L142 71 M100 95L142 119"/>
+      <circle cx="151" cy="71" r="7" fill="#fff"/><circle cx="151" cy="95" r="7" fill="#fff"/><circle cx="151" cy="119" r="7" fill="#fff"/>
+    </g>
+    <text class="key" x="17" y="177">One value</text>
+    <text class="body" x="17" y="210">All functions read</text>
+    <text class="body" x="17" y="233">the same 79 °C.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">A different sensor changes steps 1 to 3. The functions behind step 4 stay as they are.</text>
+</svg>

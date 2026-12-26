@@ -1,0 +1,72 @@
+note = "ecu-bsw-mcal-n-09-dma-mpu-and-extra-drivers"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0057"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "What decides on which core the end of a DMA transfer is handled?"
+options = [
+  "The core that has started the transfer",
+  "The interrupt group of the DMA channel",
+  "The RAM area that receives the data",
+  "The priority of the requesting device",
+]
+answer = 1
+explanation = "Eight channels share one interrupt, and each interrupt is assigned to one core."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0058"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "In which group is DMA channel 29, if a group has eight channels and counting starts at 0?"
+answer = 3
+answer_unit = "group number"
+abs_tolerance = 0
+explanation = "29 = 3 × 8 + 5, so it is group 3."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0059"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "A new driver on core 4 takes a DMA channel whose group belongs to core 2. The data is correct in the first test. What is the disadvantage?"
+model_answer = "The end interrupt arrives on core 2. The handler must pass the work to core 4, or both cores share data under a lock. This costs time and makes the timing harder to analyse. A free channel in a group of core 4 avoids it."
+rubric = [
+  "Interrupt arrives on core 2",
+  "Extra step or lock between cores",
+  "Better: channel in a group of core 4",
+]
+
+[[item]]
+id = "ecu-bsw-mcal-q-0060"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does the handler of a DMA group do?"
+back = "It checks its eight channels in order. If a channel with a function has its interrupt request flag set, it clears the flag and calls the function."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0061"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is a linked DMA channel?"
+back = "A channel that starts when another channel is done, without software."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0062"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why do Port and `neo_Msc` have a lock of their own?"
+back = "A core that holds the common lock stops many drivers. A lock of its own delays only users of this driver."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0063"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why is most of `neo_Mpu` generated code?"
+back = "The allowed address ranges depend on the linker areas of the project."

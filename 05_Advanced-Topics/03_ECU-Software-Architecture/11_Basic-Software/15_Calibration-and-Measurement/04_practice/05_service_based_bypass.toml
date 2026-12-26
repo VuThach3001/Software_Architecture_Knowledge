@@ -1,0 +1,72 @@
+note = "ecu-bsw-calibration-and-measurement-n-05-service-based-bypass"
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0032"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "How do the generated task files call the wrapper instead of the process?"
+options = ["The linker replaces the symbol of the process", "The preprocessor swaps the name in these files", "The OS changes the task table at startup", "The process calls the wrapper at its own start"]
+answer = 1
+explanation = "A header defines each process name as its wrapper. It is only included when `RTE_CORE` is defined."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0033"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does the task do while a service point waits for new data?"
+options = ["It sleeps until an event arrives", "It activates the background task", "It polls a counter in a loop", "It runs the next process first"]
+answer = 2
+explanation = "The wait is a loop inside the task. It ends when the counter changes or a time limit is over."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0034"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A service point adds 250 µs to a task with a period of 5 ms. What share of the core is that, in percent?"
+answer = 5
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "250 / 5,000 = 0.05."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0035"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "What is the price and what is the benefit of the wait in a service point?"
+model_answer = """
+The wait happens inside the task. It delays the rest of the task and all tasks with lower priority on the core.
+In return the answer of the prototype is used in the same cycle, so the control loop gets no extra dead time.
+"""
+rubric = [
+  "The rest of the task is delayed",
+  "Tasks with lower priority on the core are delayed",
+  "The value is used in the same cycle",
+]
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0036"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is a service point?"
+back = "A call of a service function before or after a process. It exchanges data with the prototype."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0037"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What happens at a service point without an assigned raster?"
+back = "It looks up its id and then only calls the original process."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0038"
+type = "card"
+status = "reviewed"
+part = 3
+prompt = "Why do experiments often let the original process run?"
+back = "If an answer is lost, the output still gets a fresh value from the original."

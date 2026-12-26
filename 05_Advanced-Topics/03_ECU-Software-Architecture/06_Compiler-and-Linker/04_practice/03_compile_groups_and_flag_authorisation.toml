@@ -15,7 +15,7 @@ id = "ecu-compiler-and-linker-q-0018"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "A project adds a flag that is not on the authorisation list. What happens in this build?"
+prompt = "A project adds a flag that is not on the authorisation list. What does the abstraction tool do?"
 options = ["A warning in the group log, and the compile goes on", "The build stops before the compile stage begins", "The flag is silently dropped from the command", "The flag is used only for the assembly group"]
 answer = 0
 explanation = "The check is advisory: every unlisted add flag gives a `not found in authorized add flag list` warning, and the command still contains it."
@@ -31,31 +31,31 @@ answer = 0
 explanation = "`LINKER_INV_ABS_…` is for preprocessing the locate inventory; `LINKER_REL_…` for the relocatable link."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0020"
+id = "ecu-compiler-and-linker-q-0087"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The authorisation list has 21 device types with six tasks each. How many task entries is that?"
-answer = 126
+prompt = "An invented authorisation list has 5 device types with six tasks each. How many task entries is that?"
+answer = 30
 answer_unit = "tasks"
 abs_tolerance = 0
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0021"
+id = "ecu-compiler-and-linker-q-0088"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Why does every link of the reference package print warnings about unauthorised flags, and what would make the check useful again?"
+prompt = "A device type is missing from the flag authorisation list. What do the logs of a build for this device show, and what would make the check useful again?"
 model_answer = """
-The authorisation list holds allowed add and delete flags per device type and task, but the device this project
-builds for is not one of its 21 entries, and the listed flags are GCC-style. So every flag the project adds — the
-start symbol, warnings, linker diagnostics, `-D__ghs__` — is reported as not authorised, and the delete flags too.
+The authorisation list holds allowed add and delete flags per device type and task. If the device is missing, no flag
+of the project can match an entry. So every flag the project adds, for example the start symbol or a macro, is
+reported as not authorised, and the delete flags too.
 Because the check only warns, the build goes on and the warnings become noise. Adding the device with its expected
 flags (or making unlisted flags an error once it is complete) would turn the warnings back into a signal.
 """
 rubric = [
   "List is organised by device type and task",
-  "This device is missing from the list",
+  "A missing device has no matching entries",
   "Every added or deleted flag is therefore reported",
   "Check only warns, so the noise hides real deviations",
   "Fix: add the device and its flags, then enforce",

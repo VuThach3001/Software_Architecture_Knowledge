@@ -22,3 +22,4 @@ The reference package end to end: architecture, workspace and build chain, confi
 | [Tool Inventory](16_Tool-Inventory/) | 🟨 Required | 🔗 linked |
 | [Simulation and CI](17_Simulation-and-CI/) | 🟧 Recommended | 🔗 linked |
 | [Package Atlas](18_Package-Atlas/) (group) | – | 21 of 21 topics linked |
+| [Mechanisms in Practice](19_Mechanisms-in-Practice/) | 🟨 Required | 🔗 linked |

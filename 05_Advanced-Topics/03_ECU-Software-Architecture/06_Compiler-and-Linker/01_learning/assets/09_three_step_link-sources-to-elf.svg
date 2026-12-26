@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d">
   <title id="t">From compile groups to a linked ELF in the reference package</title>
-  <desc id="d">Eight numbered steps in two rows, read like a snake: 1 three compile groups produce 6,575 objects; 2 libgen builds three archives, and eight prebuilt libraries join them; 3 the two memory-layout inventories are preprocessed into two linker files; 4 the relocatable link forms and sizes the section groups; 5 the reference editor rewrites about 16,000 variable references to message copies; 6 the absolute link places every group in a memory region and writes the ELF and the map; 7 the hex file is written twice by two tools and compared; 8 the post-build steps take over. Each step lights up in turn, 1.5 seconds per step, and the cycle repeats.</desc>
+  <desc id="d">Eight numbered steps in two rows, read like a snake: 1 three compile groups produce 6,575 objects; 2 libgen builds three archives, and eight prebuilt libraries join them; 3 the two memory-layout inventories are preprocessed into two linker files; 4 the relocatable link forms and sizes the section groups; 5 the reference editor rewrites variable references to message copies; 6 the absolute link places every group in a memory region and writes the ELF and the map; 7 the hex file is written twice by two tools and compared; 8 the post-build steps take over. Each step lights up in turn, 1.5 seconds per step, and the cycle repeats.</desc>
   <style>
     .box { stroke: #555; stroke-width: 1.5; rx: 10; }
     .cmp { fill: #cfe8ff; }
@@ -35,7 +35,6 @@
   <text class="sub" x="32" y="82">3 groups via the</text>
   <text class="sub" x="32" y="100">abstraction tool</text>
   <text class="sub" x="32" y="118">6,575 objects</text>
-  <text class="sub" x="32" y="136">18 min 41 s</text>
 
   <rect class="box arc" x="260" y="30" width="200" height="120"/>
   <text class="num" x="272" y="54">2</text>
@@ -43,7 +42,6 @@
   <text class="sub" x="272" y="82">project, OS ext.,</text>
   <text class="sub" x="272" y="100">reduced RTA-OS</text>
   <text class="sub" x="272" y="118">+ 8 prebuilt libs</text>
-  <text class="sub" x="272" y="136">5 s</text>
 
   <rect class="box inv" x="500" y="30" width="200" height="120"/>
   <text class="num" x="512" y="54">3</text>
@@ -51,7 +49,6 @@
   <text class="sub" x="512" y="82">group.inv  -&gt; rel</text>
   <text class="sub" x="512" y="100">locate.inv -&gt; prj</text>
   <text class="sub" x="512" y="118">C preprocessor</text>
-  <text class="sub" x="512" y="136">15 s</text>
 
   <rect class="box lnk" x="740" y="30" width="200" height="120"/>
   <text class="num" x="752" y="54">4</text>
@@ -59,24 +56,21 @@
   <text class="sub" x="752" y="82">-relobj, no addresses</text>
   <text class="sub" x="752" y="100">groups formed + sized</text>
   <text class="sub" x="752" y="118">relocatable.elf</text>
-  <text class="sub" x="752" y="136">31 s</text>
 
   <!-- row 2: right to left -->
   <rect class="box adp" x="740" y="240" width="200" height="120"/>
   <text class="num" x="752" y="264">5</text>
   <text class="lbl" x="772" y="264">Reference edit</text>
   <text class="sub" x="752" y="292">gvared + adaptrefs</text>
-  <text class="sub" x="752" y="310">~16,000 refs to</text>
+  <text class="sub" x="752" y="310">references to</text>
   <text class="sub" x="752" y="328">message copies</text>
-  <text class="sub" x="752" y="346">4.5 s</text>
 
   <rect class="box lnk" x="500" y="240" width="200" height="120"/>
   <text class="num" x="512" y="264">6</text>
   <text class="lbl" x="532" y="264">Absolute link</text>
   <text class="sub" x="512" y="292">one input ELF</text>
-  <text class="sub" x="512" y="310">47 regions, addresses</text>
+  <text class="sub" x="512" y="310">regions, addresses</text>
   <text class="sub" x="512" y="328">ELF + map</text>
-  <text class="sub" x="512" y="346">22 s</text>
 
   <rect class="box out" x="260" y="240" width="200" height="120"/>
   <text class="num" x="272" y="264">7</text>
@@ -84,7 +78,6 @@
   <text class="sub" x="272" y="292">gsrec + objcopy</text>
   <text class="sub" x="272" y="310">compare:</text>
   <text class="sub" x="272" y="328">files are equal</text>
-  <text class="sub" x="272" y="346">6 s</text>
 
   <rect class="box out" x="20"  y="240" width="200" height="120"/>
   <text class="num" x="32" y="264">8</text>

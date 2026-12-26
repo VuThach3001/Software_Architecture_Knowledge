@@ -89,7 +89,7 @@ level 2023.1.4), installed as a pinned tool folder `c:/toolbase/greenhills_arm/<
 | Program | Role in the build | Seen in |
 |---|---|---|
 | `ccarm` | Driver: compiles 6,574 C files and assembles one `.s` file, updates archives, preprocesses the two linker inventories, runs both links | compile, libgen, link |
-| `ax` | Archiver: deletes eight objects from the OS archive | libgen |
+| `ax` | Archiver: deletes a few objects from the OS archive | libgen |
 | `elxr` | Linker, started by `ccarm`; its messages appear as `[elxr]` | link |
 | `gvared` | Rewrites variable references inside the relocatable ELF | link, middle step |
 | `gsrec` | Turns the ELF into an Intel HEX file | hexgen |
@@ -100,9 +100,8 @@ the two ("Two files are same" in `hexcomparereport.log`). Using an independent t
 re-derive an output is a cheap check that the vendor's converter did not drop anything.
 
 ##### Target options
-The target is the `<Device>` microcontroller with six Arm Cortex-R52 cores arranged in three
-clusters of two (the linker file defines peripheral symbols for `CLUSTER_0` … `CLUSTER_2`,
-`CORE_0` and `CORE_1`). The compile options file names the target with one generic key,
+The target is the `<Device>` microcontroller with several Arm Cortex-R52 cores. The
+compile options file names the target with one generic key,
 `--cpu_type`, whose value encodes the device type and its core variant. The command written
 for the compiler expands it into four target options:
 
@@ -117,10 +116,7 @@ for the compiler expands it into four target options:
 With `-fsingle` (meaning as in the Green Hills build manual for Arm, floating-point options),
 `double` arithmetic always becomes a software call, so a stray `double` constant in `float`
 code is expensive; whether the device's FPU could do double precision in hardware is not
-visible in the package (to verify). The relocatable link's options file also sets
-`--spfp_math_lib_enable yes`. The abstraction tool's user guide says this adds
-`-lspfpmath` only for a few older compiler suites of other device families; the link command
-of this build contains no such switch, so here the key has no effect.
+visible in the package (to verify).
 
 ##### Two compile paths
 - **Everything except the OS kernel**: generated and hand-written C from all packages,
@@ -128,7 +124,7 @@ of this build contains no such switch, so here the key has no effect.
   ([note 03](03_compile_groups_and_flag_authorisation.md)).
 - **The OS kernel**: in the `corepost` stage the RTA-OS generator writes 109 C files to
   `_neogen/neobuild/filegroup/src_files/corepost` and builds them itself into
-  `_neogen/neobuild/module/corepost/libs/RTAOS.a` (1.6 MB, with a signature file next to it). The
+  `_neogen/neobuild/module/corepost/libs/RTAOS.a`. The
   build only takes that archive and trims it ([note 05](05_assemble_compile_archive.md)).
   Which options the OS build uses is not visible in the compile logs (to verify in the OS
   build's own log).

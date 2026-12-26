@@ -72,8 +72,8 @@ gantt
   Vector tables, core gate       :b3, after b2, 1s
   section EcuM_Init (pre-OS)
   PB config and slave start      :c1, after b3, 1s
-  DriverInitOne core 0           :c2, after c1, 8s
-  DriverInitOne cores 1 to 5     :c3, after c1, 5s
+  DriverInitOne master core      :c2, after c1, 8s
+  DriverInitOne other cores      :c3, after c1, 5s
   Synch point and StartOS        :c4, after c2, 1s
   section OS running
   StartupHook and StartupTwo     :d1, after c4, 1s
@@ -84,32 +84,33 @@ gantt
 
 ##### `EcuM_Init` in this project
 The EcuM is the NeoESM package's `EcuM` (`NeoESM/EcuM`), configured to multicore with six OS
-cores, start-up core 0, and the option to start slave cores early. The sequence:
+cores, one start-up core, and the option to start slave cores early. The sequence:
 
-1. Master: set the phase to START_PREOS. `EcuM_AL_SetProgrammableInterrupts` is called
-   only if `ECUM_INTERRUPTS_ENABLE` is set; it is `FALSE` here, so the stub in
-   `NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c` is not called.
-2. Every core: `EcuM_AL_DriverInitZero`, generated empty in `_neoout/EcuM_Cfg_Startup.c`.
+1. Master: set the phase to START_PREOS. If a project enables it, the callout
+   `EcuM_AL_SetProgrammableInterrupts` follows
+   (`NeoConf/NeoESM/EcuM/EcuM_Callout_Stubs.c`).
+2. Every core: `EcuM_AL_DriverInitZero`, generated into `_neoout/EcuM_Cfg_Startup.c`.
 3. Master: `EcuM_DeterminePbConfiguration` and the post-build steps of the standard.
-4. Master: `EcuM_Prv_StartSlaveCores` (`NeoESM/EcuM/EcuM_Prv.c`) loops over all OS core ids
-   0 to 5, calls `StartCore` for each and calls `EcuM_ErrorHook` if one fails. This is
+4. Master: `EcuM_Prv_StartSlaveCores` (`NeoESM/EcuM/EcuM_Prv.c`) loops over all OS core
+   ids, calls `StartCore` for each and calls `EcuM_ErrorHook` if one fails. This is
    *before* driver init, unlike the standard's order, because the slave cores carry part
-   of the init list (switch "slave core earlier start" on).
+   of the init list.
 5. `EcuM_AL_DriverInitOne` on **every** core, with a core-specific list.
 6. Master: map the MCU reset reason to a wakeup source (note 05), set the default
    shutdown target and mark the EcuM as initialised.
-7. Every core: `EcuM_SwitchOsAppMode` (empty stub, its comment names the calibration
-   wake-up, note 08), then `EcuM_Prv_StartOS`: `StartOS` with the default application
+7. Every core: `EcuM_SwitchOsAppMode`, the hook in which a project can choose another
+   application mode (note 08), then `EcuM_Prv_StartOS`: `StartOS` with the default application
    mode of the post-build configuration.
 
 The standard leaves init errors to the modules: each one reports and reacts on its own, and
-the EcuM ignores the results (7.11.3). With "startup duration" on, the EcuM measures
+the EcuM ignores the results (7.11.3). With the option "startup duration" the EcuM measures
 `DriverInitZero`, `DeterminePbConfiguration` and `DriverInitOne` per core with
 `EcuM_GetTicks` and keeps them in microseconds.
 
 ##### What the init lists contain
-The list is generated into `_neoout/EcuM_Cfg_Startup.c`. Core 0 has 123 calls, core 1
-has 31 and cores 2 to 5 have 6 each. The table shows the rough order on core 0. It leaves
+The list is generated into `_neoout/EcuM_Cfg_Startup.c`, one part per core. Count the calls in each part to see
+how the work is split. In an **invented** project with three cores, the start-up core has 40 calls, the second core 10 and
+the third 3: the start-up core does 40 of 53 calls, about 75 %. The table shows the rough order on the start-up core. It leaves
 out the safety and security modules, which have their own places in the list:
 
 | Block | Examples |
@@ -128,18 +129,18 @@ out the safety and security modules, which have their own places in the list:
 ##### How cores wait for each other
 ```mermaid
 sequenceDiagram
-  participant C0 as Core 0
-  participant C1 as Core 1
-  participant C2 as Cores 2..5
+  participant C0 as Start-up core
+  participant C1 as Second core
+  participant C2 as Other cores
   C0->>C0: base drivers incl. SPI, DMA
   C1->>C1: start of its own list
   C1-->>C0: wait point 1
   C0->>C1: set 1 (SPI ready)
-  C1->>C1: external power, injector stage chips
+  C1->>C1: external chips on the SPI bus
   C0->>C0: NvM_Init, I/O diagnosis
   C1->>C0: set 2 (chips ready)
-  C2->>C2: calibration and data-management core init
-  C1->>C1: calibration and data-management core init
+  C2->>C2: own short list
+  C1->>C1: rest of its own list
   C0->>C0: T15, comm stacks, NvM_ReadAll
   C0->>C1: set 3
   C0->>C2: set 3
@@ -147,32 +148,31 @@ sequenceDiagram
 ```
 *Wait points are one-way signals between list positions; the final synch point is a barrier for all six cores.*
 
-Core 1 waits for point 1 because its external chips are reached over the serial
-peripheral bus that core 0 initialises. Core 0 waits for point 2 because terminal 15 and
-the power functions need those chips. All other cores wait for point 3, then
+The picture shows the principle with two cores that depend on each other. The second core waits for point 1 because its external chips are reached over the serial
+peripheral bus that the start-up core initialises. The start-up core waits for point 2 because a later
+driver in its list needs those chips. All other cores wait for point 3, then
 `EcuM_Synch_Point_01` lets everybody continue to `StartOS` together.
 
 > [!NOTE]
-> `NvM_ReadAll` and the communication stacks run *before the OS* here, and the BswM's init
-> list is empty. The standard places them in the UP phase (7.1.2, 7.3.7). With the early
+> `NvM_ReadAll` and the communication stacks run *before the OS* here. The standard places them in the UP phase (7.1.2, 7.3.7). With the early
 > place, stored data is ready before the first task runs. In return, all this code must do
 > without OS services: it cannot wait for an event, and it cannot use a task or an alarm.
 
 #### 3. Worked Example
-Adding a new driver that needs NvM data: put its init after `NvM_ReadAll` in core 0's
+Adding a new driver that needs NvM data: put its init after `NvM_ReadAll` in the start-up core's
 list (it is pre-OS, so no OS services and no waiting on tasks). If it only needs the
-SPI and runs on core 1, place it between `wait_1` and `set_2`, and make sure core 0
+SPI and runs on the second core, place it between `wait_1` and `set_2`, and make sure the start-up core
 does not need it before `wait_2`.
 
 #### 4. Elsewhere
 
 | Item | AUTOSAR standard | Reference package |
 |---|---|---|
-| Init Block 0 | DET, drivers without configuration | Generated empty |
-| Init Block I | MCU, port, GPT, watchdog … | 123 calls on core 0, lists on all cores |
+| Init Block 0 | DET, drivers without configuration | Generated list, for all cores |
+| Init Block I | MCU, port, GPT, watchdog … | One generated list per core, the longest on the start-up core |
 | Slave start | After Init Block I | Before Init Block I |
 | `NvM_ReadAll`, comm stacks | UP phase, through BswM | Pre-OS, in Init Block I |
-| BswM driver init list | Recommended | Not used (0 entries) |
+| Rest of the BSW init | BswM driver init list recommended | EcuM init list |
 
 **Related**
 - [AUTOSAR mode management (general)](../../../../02_Software/19_AUTOSAR/07_Mode-Management/README.md)

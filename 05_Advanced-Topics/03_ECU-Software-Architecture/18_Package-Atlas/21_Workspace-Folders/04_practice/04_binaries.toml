@@ -1,0 +1,54 @@
+note = "atlas-workspace-folders-n-04-binaries"
+
+[[item]]
+id = "atlas-workspace-folders-q-0019"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A colleague wants to debug the program with source lines. Which file is needed?"
+options = ["The hex file", "The A2L file", "The map file", "The ELF file"]
+answer = 3
+explanation = "The ELF file contains symbols and debug information. The hex file has only bytes and addresses."
+
+[[item]]
+id = "atlas-workspace-folders-q-0020"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know which object file brings a function. What do you open?"
+options = ["The map file of the first link step", "The final A2L file of the build", "The hex file for the flash tool", "The model for the checks in `_bin/mtp`"]
+answer = 0
+explanation = "The first link step still knows each object and its sections. Its map file shows them."
+
+[[item]]
+id = "atlas-workspace-folders-q-0021"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why must the hex file, the A2L file and the ELF file come from the same build?"
+model_answer = "The A2L file and the ELF file describe addresses in the program. In another build, functions and labels can lie at other addresses. Then the calibration tool writes to the wrong place, and the debugger shows wrong lines. So I store and hand out the files as one set."
+rubric = ["A2L and ELF contain addresses", "Addresses can change with each build", "Consequence for calibration or debugging", "Store the files as one set"]
+
+[[item]]
+id = "atlas-workspace-folders-q-0022"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which stages write the ELF, the final hex and the final A2L file to `_bin/neobuild`?"
+back = "The link writes the ELF file, `exectarget` the final hex and A2L files. `writeback` only enters the results into the workspace database."
+
+[[item]]
+id = "atlas-workspace-folders-q-0023"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What is in `_bin/mtp`?"
+back = "A model made from the ELF file after the build. Access and allocation checks use it."
+
+[[item]]
+id = "atlas-workspace-folders-q-0024"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do you do with `_bin` before a rebuild?"
+back = "Copy the complete set of files if somebody still needs it. The rebuild cleans the old results first."

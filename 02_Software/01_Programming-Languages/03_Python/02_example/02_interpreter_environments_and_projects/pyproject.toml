@@ -1,0 +1,10 @@
+# A project without a [build-system] table: it is run from its folder and not installed.
+[project]
+name = "hexinfo"
+version = "0.1.0"
+description = "Counts the data bytes of an Intel HEX text"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]

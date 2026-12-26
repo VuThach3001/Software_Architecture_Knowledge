@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "What does the link of the reference package take from the OS generator?"
-options = ["Only the assembler files", "The library `RTAOS.a`", "Only `Os_Cfg.c`", "All 102 C files, compiled in the data stage"]
+options = ["Only the assembler files", "The library `RTAOS.a`", "Only `Os_Cfg.c`", "All generated C files, compiled in the data stage"]
 answer = 1
 explanation = "The corepost link list names only the library; the OS tool compiles the kernel itself."
 
@@ -36,7 +36,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Outputs of the OS generation in `corepost`"
-back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `neo_OsShell_Cfg.h` from the post-process) in `includes/corepost`; 102 C and 7 assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_neolog`."
+back = "Headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h` (plus `neo_OsShell_Cfg.h` from the post-process) in `includes/corepost`; kernel C and port assembler files in `src_files/corepost`; `RTAOS.a` in `module/corepost/libs`; `Configuration Summary.html` in `_neolog`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0021"
@@ -47,23 +47,23 @@ prompt = "Steps of `neo_OsArSchedExtn_PostProcess.pl`"
 back = "Read the AutoConf post-process data → write `neo_OsShell_Cfg.h` → copy OS and EcuC exports to `os_postproc` → write the options file → call `rtaosgen`."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0022"
+id = "ecu-os-and-scheduling-q-0134"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "`OS_NUM_*` values in `Os_Cfg.h`"
-back = "97 tasks, 55 ISRs, 12 resources, 6 counters, 3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks, 13 trusted functions."
+prompt = "What do the `NEO_NUM_*` macros in `Os_Cfg.h` tell you, and what do they leave out?"
+back = "The number of tasks, ISRs, resources, counters, alarms, schedule tables, applications and cores in the kernel. Left out: category 1 ISRs and internal resources. Counters and alarms include those that the export added for the RTE."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0023"
+id = "ecu-os-and-scheduling-q-0135"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "`Os_Cfg.h` counts 55 ISRs although 80 are configured. How many ISRs are not counted?"
-answer = 25
+prompt = "Invented numbers: a project configures 40 ISRs, and `Os_Cfg.h` counts 28. How many category 1 ISRs does the project have?"
+answer = 12
 answer_unit = "1"
 abs_tolerance = 0
-explanation = "The 25 category 1 ISRs (traps and one external interrupt) bypass the OS and are not counted."
+explanation = "Category 1 ISRs bypass the OS and are not counted: 40 - 28 = 12."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0024"

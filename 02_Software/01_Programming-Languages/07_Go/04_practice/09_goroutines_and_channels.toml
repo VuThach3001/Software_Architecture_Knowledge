@@ -1,0 +1,70 @@
+note = "go-n-09-goroutines-and-channels"
+
+[[item]]
+id = "go-q-0901"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`func main() { go fmt.Println(\"hi\") }` What is printed?"
+options = ["Always hi", "Often nothing", "An error about a deadlock", "hi, after main has waited"]
+answer = 1
+explanation = "main returns at once and ends the program. Nobody waits for the goroutine; use a WaitGroup or a channel."
+
+[[item]]
+id = "go-q-0902"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "What does `v, ok := <-ch` return for a closed, empty channel of int?"
+options = ["0 and false", "It waits for ever", "It panics", "The last value and true"]
+answer = 0
+explanation = "Receiving from a closed channel never waits. After the buffered values come zero values with ok = false. Sending would panic."
+source = { ref = "Go specification", section = "Receive operator" }
+
+[[item]]
+id = "go-q-0903"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A worker does `result <- v` on a channel without buffer. The caller has given up after a time limit. What happens to the worker?"
+options = ["It ends with an error", "The value is thrown away", "It waits for ever", "The runtime cancels it"]
+answer = 2
+explanation = "This is a goroutine leak. Remedy: make(chan T, 1), or a select with ctx.Done() around the send."
+
+[[item]]
+id = "go-q-0904"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "A gateway polls 20 devices over the network, each with a time limit of 200 ms, and prints a summary. Describe goroutines, channels, the end of the program and one possible mistake."
+model_answer = """
+One goroutine per device. Each gets a context with a time limit of 200 ms and sends one result, value or error, into a common channel. A WaitGroup counts
+them; an extra goroutine waits and closes the channel, or main receives exactly 20 results. main reads until the end and prints the
+summary, so nothing is lost. Mistakes: writing results into a shared map without a mutex (data race), forgetting the time limit so that
+one device blocks everything, or leaving a goroutine behind that still wants to send.
+"""
+rubric = ["One goroutine per device", "context with time limit", "Results over a channel, clear end", "A real mistake: race, leak or missing limit"]
+
+[[item]]
+id = "go-q-0905"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Who closes a channel?"
+back = "The sender, when nothing more will come. With several senders, one place that waits for all of them. A send on a closed channel panics."
+
+[[item]]
+id = "go-q-0906"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `go test -race` find?"
+back = "Accesses of two goroutines to the same variable without synchronisation, at least one of them writing, if they happen during the run."
+
+[[item]]
+id = "go-q-0907"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Channel or mutex?"
+back = "Channel: hand over data, divide work, signal. Mutex: protect a shared state such as a counter or a cache."

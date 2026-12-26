@@ -1,0 +1,66 @@
+note = "ecu-bsw-com-services-n-01-com-services-package-tour"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0001"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Which route carries almost all received Com signals to the application in the reference package?"
+options = ["The RTE, through Rte_Read", "The generated vehicle layer", "LdCom, through callbacks", "The mode manager's rules"]
+answer = 1
+explanation = "Both routes exist, but the generated vehicle layer makes nearly all Com_ReceiveSignal calls. LdCom has no signals."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0002"
+status = "reviewed"
+part = 2
+type = "numeric"
+prompt = "Invented numbers: a configuration has 50 receive signals. The vehicle layer reads 38 of them by name, and the RTE reads 2 others. How many signals have no read call?"
+answer = 10
+answer_unit = "signals"
+abs_tolerance = 0
+explanation = "50 - (38 + 2) = 10. This is no error by itself. A matrix also describes signals that this ECU does not need, and a callout can use the whole PDU."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0003"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented times: a value waits at most 4 ms for the converting task and at most 20 ms for the reading task. The tasks are independent. What is the largest total waiting time, without run time?"
+answer = 24
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Both waits can be at their maximum in the same transfer: 4 + 20 = 24 ms."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0004"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "A periodic function reads an old value, but the Com signal buffer already holds the new one. Where do you look next, and in which order?"
+model_answer = "Compare the raw value, the global message and the reader's own copy, in this order. An old raw value points to the copy step in the communication task. An old global with a new raw value points to the conversion or to the send step at the end of that task. An old reader's copy with a new global means that the reading task has not started again since the update."
+rubric = ["Raw value first", "Then the global message", "Then the reader's own copy", "Each stage is linked to its task"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0005"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which package holds Com, PduR, IpduM, LdCom, Nm and ComM?"
+back = "NeoComServices. NeoComVeh holds the vehicle layer, and NeoComCo holds the network demand and the network-management adapters."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0006"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "What do the two numbers in the ending `__C<n>_<m>` of a message copy mean?"
+back = "The first is the priority, the second is the core number of the task that owns the copy. That task fills it at its start and reads it until its end."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0007"
+status = "reviewed"
+part = 4
+type = "card"
+prompt = "How do you find out quickly whether a project moves its signals through the RTE?"
+back = "Count the Com_ReceiveSignal and Com_SendSignal calls in the generated Rte.c, then compare with the same calls in other generated files."

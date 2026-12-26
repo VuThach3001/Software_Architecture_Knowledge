@@ -1,0 +1,79 @@
+note = "assembly-n-05-branches-conditions-and-loops"
+
+[[item]]
+id = "assembly-q-0501"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`int32_t a, b; if (a > b)`: which condition belongs to \"greater\" after `cmp a, b`?"
+options = ["`gt`", "`hi`", "`hs`", "`pl`"]
+answer = 0
+explanation = "Signed comparisons use gt, ge, lt, le. hi, hs, lo, ls are for unsigned numbers."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "A7.3" }
+
+[[item]]
+id = "assembly-q-0502"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "r0 = 0xFFFFFFFF. After `cmp r0, #3` which branch is taken?"
+options = ["`bgt` and `bhi`", "`bgt` and `bls`", "`blt` and `bls`", "`blt` and `bhi`"]
+answer = 3
+explanation = "Signed, r0 is -1 and less than 3. Unsigned, it is the largest number and higher than 3."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "A7.3" }
+
+[[item]]
+id = "assembly-q-0503"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "`tbb [pc, r0]` stands at 0x200, r0 = 1, and the table begins with the bytes `03 05 07`. Where does the program continue?"
+options = ["0x209", "0x20A", "0x20E", "0x20C"]
+answer = 2
+explanation = "The table begins at 0x204. Entry 1 is 5; 0x204 + 2 * 5 = 0x20E."
+source = { ref = "ARMv7-M Architecture Reference Manual (Arm DDI 0403D)", section = "A7.7.182" }
+
+[[item]]
+id = "assembly-q-0504"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Write in T32 assembly the body of `uint32_t count_bits(uint32_t x)`: it counts the bits that are 1. x is in r0, the result goes to r0. Explain your loop end."
+model_answer = """
+movs r1, #0
+1: cbz r0, 2f
+ands r2, r0, #1
+add r1, r1, r2
+lsrs r0, r0, #1
+b 1b
+2: mov r0, r1
+bx lr
+
+The loop adds the lowest bit to r1 and shifts x to the right. cbz leaves it as soon as x is 0, so x = 0 gives 0
+without a round, and small numbers need few rounds.
+"""
+rubric = ["Counter starts at 0", "Lowest bit is isolated and added", "Logical shift right by one", "Correct result for x = 0", "Result in r0 and return with bx lr"]
+
+[[item]]
+id = "assembly-q-0505"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`itte ge`: how many instructions, and when do they run?"
+back = "Three. The first two run if GE is true, the third one if it is false (LT)."
+
+[[item]]
+id = "assembly-q-0506"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does the compiler test the opposite condition for `if (a == b) { ... }`?"
+back = "It jumps *over* the block when the condition is false: `cmp`, then `bne` to the end of the block."
+
+[[item]]
+id = "assembly-q-0507"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Loop that counts down: which two instructions close it?"
+back = "`subs r1, r1, #1` and `bne 1b`. `subs` sets Z at zero, so no `cmp` is needed."

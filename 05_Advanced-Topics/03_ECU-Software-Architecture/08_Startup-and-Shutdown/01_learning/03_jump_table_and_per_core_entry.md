@@ -32,9 +32,9 @@ status: reviewed
 ```mermaid
 flowchart LR
   BS["Boot stage knows one address"] --> JT["Jump table"]
-  JT --> E0["Entry core 0 (master)"]
-  JT --> E1["Entry core 1"]
-  JT --> En["Entry core n"]
+  JT --> E0["Entry of the master core"]
+  JT --> E1["Entry of the second core"]
+  JT --> En["Entry of core n"]
   E0 --> SC["StartCore for slaves"]
   E1 --> OS["StartOS on every core"]
   En --> OS
@@ -64,10 +64,10 @@ never needs to know symbol names, only where the table is.
 ```mermaid
 sequenceDiagram
   participant B as Boot chain
-  participant C0 as Core 0 (master)
-  participant Cn as Cores 1..5
-  B->>C0: jump via table entry 0
-  B->>Cn: jump via table entries 1..5
+  participant C0 as Master core
+  participant Cn as Other cores
+  B->>C0: start in neo_Main_Core0
+  B->>Cn: start in the entry function of each core
   C0->>C0: early RAM, stacks, exception vectors
   Cn->>Cn: early RAM, stacks, exception vectors
   C0->>C0: evaluate the reset information
@@ -88,15 +88,12 @@ sequenceDiagram
 ##### The jump table
 `NeoConf/NeoBswLib/neo_Main/neo_Main_Cfg_<Device>.c` defines `neo_Main_JumpTable_cau32`: one 32-bit
 address per available core, from `neo_Main_Core0` up to `neo_Main_Core5`, the size set
-by the number of available cores (6 here, so 24 bytes). The memory layout publishes the
-table in the info table of the application block (note 01), and places it like any other
-constant. The header `NeoBswLib/neo_Main/neo_Main.h` also declares
-`neo_Main_EarlyCore<n>` and `neo_Main_AfterBootCore<n>` functions; this project's
-configuration defines only the `neo_Main_Core<n>` entries (the others look like hooks for
-other boot concepts, to verify).
+by the number of available cores (6 here, so 24 bytes). Such a table lets a boot stage start
+each core without knowing the names of the functions. Note 01 shows in general how a boot stage
+can find a table.
 
 The entry functions are compiled into their own code section (`.text.Main`, set with a
-compiler section pragma), so the linker can place them deliberately. Cores 1 to 5 are
+compiler section pragma), so the linker can place them deliberately. The slave entries are
 declared `noreturn` and 32-byte aligned.
 
 ##### What every core does
@@ -121,7 +118,7 @@ non-trusted applications to run non-privileged, where the hardware supports it
 (SWS_OS 7.7.4). So the level must be right before the OS takes over.
 
 ##### What only the master core does
-Some work exists once per ECU, not once per core. Core 0 does it for all:
+Some work exists once per ECU, not once per core. The master core does it for all:
 
 - **Reset information.** `neo_Reset_Init` and `neo_Reset_Adapter` run before barrier 1,
   because every core needs the result for its own RAM initialisation (note 05).
@@ -134,7 +131,7 @@ cores initialise the same unit, the second one destroys the work of the first.
 ##### The OS core gate
 `Os_StartCoreGate` is a macro for `Os_AwaitStartup` in the generated OS header
 (`_neogen/neobuild/filegroup/includes/corepost/Os.h`); the OS source shown in
-`_neogen/neobuild/filegroup/src_files/corepost/Os_StartCores.c` implements it. Core 0 returns at
+`_neogen/neobuild/filegroup/src_files/corepost/Os_StartCores.c` implements it. The master returns at
 once. Every other core waits until the master has called `StartCore` for it. The master does
 that in `EcuM_Init` (`EcuM_Prv_StartSlaveCores`, note 07). This is the master–slave
 emulation that SWS_OS 7.9.4 asks for on hardware that starts all cores at once (`SWS_Os_00578`).
@@ -154,10 +151,10 @@ section so they are valid before the normal RAM init.
 > core that is activated but never calls it may let the system hang.
 
 #### 3. Worked Example
-Follow core 3 and core 0 through a start. **All times are invented**, counted from the
+Follow the master core and one slave core through a start. **All times are invented**, counted from the
 jump into the entry functions.
 
-| Step | Core 0 | Core 3 |
+| Step | Master | Slave |
 |---|---|---|
 | Early RAM, stacks, vectors | 0 to 2 ms | 0 to 1 ms |
 | Evaluate the reset information | 2 to 3 ms | – |
@@ -168,10 +165,10 @@ jump into the entry functions.
 | OS core gate | passes at 9 ms | waits from 8 ms |
 | `EcuM_Init` | starts at 9 ms, calls `StartCore` at 10 ms | starts at 10 ms |
 
-Core 3 works for 1 + 2 + 1 = 4 ms and waits for 2 + 2 + 2 = 6 ms. Making its code faster
+The slave works for 1 + 2 + 1 = 4 ms and waits for 2 + 2 + 2 = 6 ms. Making its code faster
 changes nothing, it would only wait longer. To shorten the start, look for the core that
-arrives last at each barrier: 1 ms less for the RAM of core 0 brings every core to
-`EcuM_Init` 1 ms earlier. There, core 3 runs its short part of the init list (note 07) and
+arrives last at each barrier: 1 ms less for the RAM of the master brings every core to
+`EcuM_Init` 1 ms earlier. There, the slave runs its short part of the init list (note 07) and
 calls `StartOS`.
 
 #### 4. Elsewhere
@@ -180,7 +177,7 @@ calls `StartOS`.
 |---|---|---|
 | AUTOSAR OS example (SWS_OS 7.9.4) | One `main` with `switch (GetCoreID())` | `StartCore` from the master |
 | Typical multicore MCU SDK | Vendor startup file per core, then `main` | Master writes a core's boot address register |
-| Reference package | `neo_Main_Core<n>` via jump table | All cores run up to `Os_StartCoreGate`; the master's `StartCore` (inside `EcuM_Init`) releases each one |
+| Reference package | `neo_Main_Core<n>`, listed in a jump table | All cores run up to `Os_StartCoreGate`; the master's `StartCore` (inside `EcuM_Init`) releases each one |
 | SMP Linux | One kernel entry | Secondary CPUs started by firmware calls (e.g. PSCI) |
 
 **Related**

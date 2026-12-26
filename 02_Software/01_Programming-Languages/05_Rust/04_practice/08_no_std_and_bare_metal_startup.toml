@@ -1,0 +1,71 @@
+note = "rust-n-08-no-std-and-bare-metal-startup"
+
+[[item]]
+id = "rust-q-0801"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which type is missing in a program with only `core`?"
+options = ["Option", "AtomicU32", "A slice", "Vec"]
+answer = 3
+explanation = "Vec is in alloc and needs an allocator. The others are in core."
+source = { ref = "The Embedded Rust Book", section = "A no_std Rust Environment" }
+
+[[item]]
+id = "rust-q-0802"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does the start-up code fill `.bss` in assembly?"
+options = ["Assembly is faster", "Rust may not touch its statics before they are valid", "Rust cannot write to fixed addresses", "The linker demands it"]
+answer = 1
+explanation = "Before .data and .bss are ready the statics do not have their values, and a pointer to the first symbol may not cover the whole section."
+source = { ref = "The Embedonomicon", section = "Why don't we initialize .data and .bss using Rust" }
+
+[[item]]
+id = "rust-q-0803"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which target fits a Cortex-R52?"
+options = ["armv8r-none-eabihf", "thumbv7em-none-eabihf", "thumbv6m-none-eabi", "armv7-unknown-linux-gnueabihf"]
+answer = 0
+explanation = "The Cortex-R52 is an Armv8-R core. thumbv7em is Cortex-M4 and M7, thumbv6m is Cortex-M0."
+source = { ref = "The rustc book", section = "Platform Support" }
+
+[[item]]
+id = "rust-q-0804"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A `static COUNTER: AtomicU32 = AtomicU32::new(42)` has a random value after power-on, but the right one after loading with the debugger. What is missing, and why does the debugger hide it?"
+model_answer = """
+The copy of .data from flash to RAM is missing or uses wrong addresses. In the ELF file the variable has a load address in flash and a run address in RAM; the start-up
+code must copy it. After power-on RAM holds random values. A debugger may write directly to the RAM address, or the value is still there from the last run, so
+the error does not show. Check: the symbols of the linker script, the loop in the start-up code, and a start without the debugger.
+"""
+rubric = ["Copy of .data from flash to RAM", "Load address and run address differ", "RAM is random after power-on, the debugger fills it"]
+
+[[item]]
+id = "rust-q-0805"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What do `cortex-m-rt` and `riscv-rt` provide?"
+back = "Start-up code, initialisation of .data and .bss, linker script, vector table and an entry attribute. You provide memory.x with the addresses."
+
+[[item]]
+id = "rust-q-0806"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What must every `no_std` program define exactly once?"
+back = "A function with #[panic_handler] and the signature fn(&PanicInfo) -> !. It may come from a crate."
+
+[[item]]
+id = "rust-q-0807"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Does debug information cost flash?"
+back = "No. It stays in the ELF file on the PC. debug = true is fine in a release build."

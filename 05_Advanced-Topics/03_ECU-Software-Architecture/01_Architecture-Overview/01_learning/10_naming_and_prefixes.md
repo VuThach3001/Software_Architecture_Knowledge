@@ -77,12 +77,12 @@ flowchart TD
 
 The vendor prefix behaves like an AUTOSAR module abbreviation: `neo_MemLib` names its
 files `neo_MemLib_*.c` and its functions `neo_MemLib_…`. Java generator packages use the
-same name in lower case without underscores (`rbamembckp`), and Java classes in
+same name in lower case without underscores (`neomembckp`), and Java classes in
 camel case (`NeoMemBckpAction`).
 
 > [!NOTE]
-> In this knowledge base the vendor prefixes are used as names only. What the letters
-> stand for is not needed to read the code and is not written here.
+> The vendor prefixes are only names. You do not need to know an abbreviation behind them
+> to read the code.
 
 ##### Application and device encapsulation
 Function names are compact abbreviations in mixed case, joined by underscores:

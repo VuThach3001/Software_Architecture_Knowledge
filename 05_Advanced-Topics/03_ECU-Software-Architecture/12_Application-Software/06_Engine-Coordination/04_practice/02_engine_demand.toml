@@ -1,0 +1,65 @@
+note = "ecu-asw-engine-coordination-n-02-engine-demand"
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "What is the difference between a demand and a limit?"
+options = ["A demand is a speed, a limit is a torque", "A demand is slow, a limit is always fast", "A demand comes from the driver, a limit from the gearbox", "A demand asks for a torque, a limit gives the maximum"]
+answer = 3
+explanation = "Both are expressed as torque. The demand says what is wanted, the limit what is allowed at most."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0052"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Why must the correction of an idle governor act on the fast demand?"
+options = ["The speed can fall within a few combustions", "The slow demand is only used at full load", "The drag loss is part of the fast demand only", "The driver demand uses only the slow path"]
+answer = 0
+explanation = "The fast path can change the torque with the next combustion. Air needs many engine cycles."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0010"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: desired idle speed 750 rpm, actual speed 710 rpm, gain 0.2 Nm per rpm, bounds 0 to 25 Nm. Which torque does the proportional governor add?"
+answer = 8
+answer_unit = "Nm"
+abs_tolerance = 0.01
+explanation = "0.2 × (750 − 710) = 8 Nm. This lies inside the bounds."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0011"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "The driver accelerates and the engine turns far above idle speed. What would happen without a lower bound of the idle governor, and why?"
+model_answer = "The speed error becomes strongly negative. The proportional governor would then calculate a large negative torque. Added to the demand, it would cancel the torque that the driver asked for. The lower bound cuts the governor torque, so the wish of the driver remains."
+rubric = ["See that the speed error is negative", "Conclude that the governor torque becomes negative", "Explain that it works against the driver demand", "Name the lower bound as the solution"]
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0012"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "How do you get inner torque from crankshaft torque?"
+back = "Add the drag loss: inner torque = crankshaft torque + drag loss."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0013"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does `NeoEngDem` mostly contain: demands or limits?"
+back = "Mostly limits and special cases, for example a smoke-related torque limit and a torque ramp for a soft switch-off."
+
+[[item]]
+id = "ecu-asw-engine-coordination-q-0014"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "A signal name starts with the prefix of one package. How do you find out who writes it?"
+back = "Look for the writer in the generated cross reference. The prefix shows who owns the interface, not who writes the value."

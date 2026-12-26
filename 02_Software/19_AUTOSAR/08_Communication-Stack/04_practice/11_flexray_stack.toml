@@ -47,9 +47,9 @@ prompt = "What does a set update bit establish for a packed PDU?"
 back = "The PDU was updated. Its numeric value may be identical to the previous one."
 
 [[item]]
-id = "ar-communication-stack-q-0066"
-status = "draft"
+id = "ar-communication-stack-q-0070"
+status = "reviewed"
 part = 2
 type = "card"
-prompt = "What does the maximum of ten PDUs per frame establish in the inspected configuration?"
+prompt = "An invented configuration allows at most four PDUs per frame. What does this maximum establish?"
 back = "It gives a packing limit. The configured mapping determines how many PDUs occupy a particular frame."

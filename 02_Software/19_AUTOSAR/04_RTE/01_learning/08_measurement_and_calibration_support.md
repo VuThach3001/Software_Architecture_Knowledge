@@ -109,15 +109,15 @@ top-level populations. A recursive count also includes nested elements and answe
 #### 2. In the Reference Package
 
 Under `_neogen/neobuild/module`, open `rtegen/Rte_McSupportData.arxml`. Count only direct
-`MC-DATA-INSTANCE` children. There are 128 under `MC-PARAMETER-INSTANCES` and 1,163 under
+`MC-DATA-INSTANCE` children, separately under `MC-PARAMETER-INSTANCES` and under
 `MC-VARIABLE-INSTANCES`.
 
-Compare `rtegen/iocNeeds.arxml` with `corepost/Rte_McSupportData_updated.arxml`. The IOC input has 12
-measurement descriptor references. The updated description contains 12 `Os_Ioc_` symbols absent from the
+Compare `rtegen/iocNeeds.arxml` with `corepost/Rte_McSupportData_updated.arxml`. The IOC input has
+measurement descriptor references. For each of them the updated description contains an `Os_Ioc_` symbol absent from the
 original. This gives a concrete reason to check which generation stage supplied the file.
 
 For the component's perspective, look under `_neogen/neobuild/filegroup/includes/rtegen`. The application
-header `Rte_neoesc_tasklink.h` defines six `Rte_CData_` macros. Follow the expansions into the generated
+header `Rte_neoesc_tasklink.h` defines `Rte_CData_` macros. Follow the expansions into the generated
 `Rte.c` to investigate how the component obtains its settings.
 
 #### 3. Worked Example

@@ -12,19 +12,19 @@ One package page per package of the RTE cluster: purpose, position, folder tree,
 - 🔗 Links:
 
 ## Key Concepts
-- Rte — RTE configuration and generator inputs.
+- Rte — Inputs of the RTE generation: parameter definitions, header templates, RTE plugins and a timer helper. The RTE itself is generated.
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Rte | `01_learning/01_Rte.md` | planned |
+| 01 | [Rte — the inputs of the generated runtime environment](01_learning/01_Rte.md) · [practice](04_practice/01_Rte.toml) | `01_learning/01_Rte.md` | reviewed |
 
 ## In the Reference Package
 - Layer: rte.
 - `Rte`: 6 module folders; 10 arxml, 2 c, 2 h, 46 java, 26 tpl.
-- Package pages: [Rte](./)
+- Package pages: [Rte](01_learning/01_Rte.md)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

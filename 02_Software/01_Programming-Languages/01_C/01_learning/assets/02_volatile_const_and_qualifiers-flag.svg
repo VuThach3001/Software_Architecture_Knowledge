@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">volatile: look into memory every time</title>
+<desc id="d">An interrupt changes a flag in memory. Without volatile the loop keeps testing an old copy in a CPU register.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="470" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">volatile: look into memory every time</text>
+<rect x="28" y="70" width="300" height="214" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="83" width="290" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="227" width="290" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="83" width="290" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="83" width="290" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">while (ready == 0) {</text>
+<text x="42" y="122.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    /* wait */</text>
+<text x="42" y="146.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="42" y="170.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="194.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">void Button_ISR(void)</text>
+<text x="42" y="218.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{</text>
+<text x="42" y="242.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    ready = 1;</text>
+<text x="42" y="266.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="362" y="86" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">int ready;</text>
+<text x="455" y="112" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">CPU register</text>
+<text x="825" y="112" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">memory: ready</text>
+<g class="s v0"><rect x="750" y="120" width="150" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="825" y="155.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v4"><rect x="750" y="120" width="150" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="825" y="155.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1</text></g>
+<g class="s v1"><rect x="748" y="118" width="154" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><path d="M745,148 L535,148" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M535,148 L545.0,142.5 L545.0,153.5 Z" fill="#375165"/><text x="640" y="141" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">read</text></g>
+<text x="362" y="238" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">volatile int ready;</text>
+<text x="455" y="264" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">CPU register</text>
+<text x="825" y="264" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">memory: ready</text>
+<g class="s v0"><rect x="750" y="272" width="150" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="825" y="307.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v4"><rect x="750" y="272" width="150" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="825" y="307.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1</text></g>
+<g class="s v1"><rect x="748" y="270" width="154" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><path d="M745,300 L535,300" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M535,300 L545.0,294.5 L545.0,305.5 Z" fill="#375165"/><text x="640" y="293" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">read</text></g>
+<rect x="380" y="120" width="150" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="455" y="155.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text>
+<g class="s v5"><rect x="380" y="272" width="150" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="455" y="307.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v6"><rect x="380" y="272" width="150" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="455" y="307.04" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1</text></g>
+<g class="s v6"><text x="640" y="136" font-size="15" fill="#c62828" font-weight="700" text-anchor="middle" xml:space="preserve">no new read</text></g>
+<g class="s v6"><path d="M629,145 L651,167 M651,145 L629,167" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v6"><path d="M745,300 L535,300" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M535,300 L545.0,294.5 L545.0,305.5 Z" fill="#375165"/><text x="640" y="293" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">read again</text></g>
+<g class="s v3"><path d="M629,322 L637,331 L652,312" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="s v2"><rect x="378" y="118" width="154" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="378" y="270" width="154" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="401" r="11" fill="#152f43"/><text x="44" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="406" font-size="14" fill="#152f43" xml:space="preserve">The loop reads ready: 0.</text><text x="62" y="424" font-size="14" fill="#152f43" xml:space="preserve">It waits.</text>
+<rect x="255" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="401" r="11" fill="#152f43"/><text x="275" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="406" font-size="14" fill="#152f43" xml:space="preserve">The interrupt writes 1</text><text x="293" y="424" font-size="14" fill="#152f43" xml:space="preserve">into memory.</text>
+<rect x="486" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="401" r="11" fill="#152f43"/><text x="506" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="406" font-size="14" fill="#152f43" xml:space="preserve">Without volatile the</text><text x="524" y="424" font-size="14" fill="#152f43" xml:space="preserve">compiler may test the old</text><text x="524" y="442" font-size="14" fill="#152f43" xml:space="preserve">copy for ever.</text>
+<rect x="717" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="401" r="11" fill="#152f43"/><text x="737" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="406" font-size="14" fill="#152f43" xml:space="preserve">With volatile every test</text><text x="755" y="424" font-size="14" fill="#152f43" xml:space="preserve">reads memory: 1, the</text><text x="755" y="442" font-size="14" fill="#152f43" xml:space="preserve">loop ends.</text>
+</svg>

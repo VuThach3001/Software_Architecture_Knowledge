@@ -132,7 +132,7 @@ atlas = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Wor
 name = "NeoESC"
 cluster = 1
 title = "Engine Synchronous Control"
-purpose = "Runs functions synchronously to crank angle: angle-based tasks and events derived from engine position (to verify)."
+purpose = "Starts the engine-synchronous tasks for the events of the engine position package and gives the application tasks their sample time."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/01_NeoESC.md"
 files = { arxml = 13, c = 2, h = 4, java = 1, other = 9 }
 modules = 3
@@ -140,8 +140,8 @@ modules = 3
 [[package]]
 name = "NeoHESrv"
 cluster = 1
-title = "Hybrid and Engine Services"
-purpose = "Services shared by engine functions, such as common states and helpers (to verify)."
+title = "Bank and Multi-ECU Helpers"
+purpose = "Helpers for engines with several cylinder banks or two control units: functions that combine bank or cylinder values, and macros that build bank-specific names."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/02_NeoHESrv.md"
 files = { c = 2, h = 7, other = 1, xml = 8 }
 modules = 4
@@ -149,8 +149,8 @@ modules = 4
 [[package]]
 name = "NeoMo"
 cluster = 1
-title = "Monitoring"
-purpose = "Function and controller monitoring of the three-level safety concept: checks torque and other safety-relevant paths independently."
+title = "Function Monitoring"
+purpose = "Function monitoring, level 2 of the three-level safety concept: checks torque and other safety-relevant paths with its own calculation."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/03_NeoMo.md"
 files = { arxml = 22, neobam = 2, c = 205, h = 53, java = 27, other = 11, tpl = 8, xml = 129 }
 modules = 65
@@ -158,8 +158,8 @@ modules = 65
 [[package]]
 name = "NeoSIA"
 cluster = 1
-title = "Immobiliser and Access"
-purpose = "Immobiliser handshake and access control to engine start."
+title = "Immobiliser and Access Protection"
+purpose = "Immobiliser part of the engine control unit, and access protection for memory ranges."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/04_NeoSIA.md"
 files = { arxml = 5, neobam = 1, c = 8, h = 16, other = 5, xml = 13 }
 modules = 7
@@ -168,7 +168,7 @@ modules = 7
 name = "NeoSysVar"
 cluster = 1
 title = "System Variability"
-purpose = "Software switches that select function variants of the application at build or calibration time."
+purpose = "Software switches: small values that functions read at run time, from the data set or from non-volatile memory, to select a variant."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/01_Application-Supervisor/01_learning/05_NeoSysVar.md"
 files = { neobam = 1, c = 3, h = 8, other = 6, xml = 4 }
 modules = 3
@@ -177,7 +177,7 @@ modules = 3
 name = "NeoAirMod"
 cluster = 2
 title = "Air Model"
-purpose = "Physical model of the air path: masses, pressures and temperatures in intake and exhaust manifolds."
+purpose = "Model of the air path (masses, pressures and temperatures), interfaces to its values, and monitoring of the air path."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/01_NeoAirMod.md"
 files = { c = 5, h = 14, other = 2, xml = 21 }
 modules = 11
@@ -186,7 +186,7 @@ modules = 11
 name = "NeoBstCtl"
 cluster = 2
 title = "Boost Control"
-purpose = "Closed-loop control of boost pressure through the turbocharger actuator."
+purpose = "Closed-loop control of the boost pressure through the turbocharger actuator, and protection against noise in the charge-air path."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/02_NeoBstCtl.md"
 files = { c = 3, h = 9, xml = 12 }
 modules = 6
@@ -195,7 +195,7 @@ modules = 6
 name = "NeoBstSet"
 cluster = 2
 title = "Boost Setpoint"
-purpose = "Computes the boost-pressure setpoint from operating point and limits."
+purpose = "Set point of the boost pressure: its building blocks, their schedule and the sizes of their maps."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/02_Air-System/01_learning/03_NeoBstSet.md"
 files = { h = 2, xml = 3 }
 modules = 2
@@ -204,7 +204,7 @@ modules = 2
 name = "NeoCmbCtl"
 cluster = 3
 title = "Combustion Control"
-purpose = "Controls combustion quantities such as start of combustion or air-fuel ratio targets (to verify)."
+purpose = "Cylinder pressure evaluation and closed-loop control, per cylinder, of the centre of combustion and the inner torque."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/01_NeoCmbCtl.md"
 files = { neobam = 1, c = 34, h = 87, other = 9, xml = 113 }
 modules = 45
@@ -213,7 +213,7 @@ modules = 45
 name = "NeoCmbEst"
 cluster = 3
 title = "Combustion Estimation"
-purpose = "Estimates combustion quantities that are not measured directly."
+purpose = "Cylinder pressure model for requested crank angles, and the centre of combustion estimated from the crankshaft speed."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/02_NeoCmbEst.md"
 files = { c = 4, h = 11, other = 4, xml = 17 }
 modules = 10
@@ -222,7 +222,7 @@ modules = 10
 name = "NeoGlwSys"
 cluster = 3
 title = "Glow System"
-purpose = "Glow-plug control for cold start and post-glow."
+purpose = "Glow system for the cold start and the time after it: control part, and device part for the glow electronics."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/03_NeoGlwSys.md"
 files = { c = 6, h = 32, other = 1, xml = 36 }
 modules = 8
@@ -231,7 +231,7 @@ modules = 8
 name = "NeoLamAd"
 cluster = 3
 title = "Lambda Adaptation"
-purpose = "Adapts fuel or air quantities from the measured oxygen content."
+purpose = "Interfaces for the fuel quantity correction, and the smoke limitation."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/04_NeoLamAd.md"
 files = { c = 6, h = 30, xml = 29 }
 modules = 12
@@ -240,7 +240,7 @@ modules = 12
 name = "NeoMisfDet"
 cluster = 3
 title = "Misfire Detection"
-purpose = "Detects misfires from crank-speed variations for OBD."
+purpose = "Misfire detection from the crankshaft speed for on-board diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/05_NeoMisfDet.md"
 files = { c = 22, h = 35, xml = 84 }
 modules = 24
@@ -248,8 +248,8 @@ modules = 24
 [[package]]
 name = "NeoTWCor"
 cluster = 3
-title = "Torque Correction"
-purpose = "Corrections between requested and produced inner torque (to verify)."
+title = "Toothed Wheel Correction"
+purpose = "Learns and corrects the tooth angle errors of the crankshaft wheel."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/03_Combustion-System/01_learning/06_NeoTWCor.md"
 files = { c = 3, h = 9, xml = 14 }
 modules = 6
@@ -258,7 +258,7 @@ modules = 6
 name = "NeoDnoxCtl"
 cluster = 4
 title = "DeNOx Control"
-purpose = "Coordinates NOx reduction: SCR dosing demand and NOx targets."
+purpose = "Control of the SCR dosing system: operating states, dosing quantity, pressure and heating, with diagnosis and service functions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/01_NeoDnoxCtl.md"
 files = { arxml = 1, c = 70, h = 23, other = 28, xml = 250 }
 modules = 74
@@ -266,8 +266,8 @@ modules = 74
 [[package]]
 name = "NeoEGSPM"
 cluster = 4
-title = "Exhaust-Gas Sensor Power Management"
-purpose = "Heater and power management of exhaust-gas sensors (to verify)."
+title = "Soot Sensor"
+purpose = "Soot sensor (particulate matter): signals, model, control and diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/02_NeoEGSPM.md"
 files = { arxml = 1, c = 24, other = 19, xml = 101 }
 modules = 25
@@ -276,7 +276,7 @@ modules = 25
 name = "NeoEGSPrepn"
 cluster = 4
 title = "Exhaust-Gas Sensor Preparation"
-purpose = "Prepares exhaust-gas sensor signals for the application (to verify)."
+purpose = "Prepares the NOx and oxygen signals of exhaust-gas sensors and offers them for each place in the exhaust line."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/03_NeoEGSPrepn.md"
 files = { c = 11, h = 1, other = 2, xml = 63 }
 modules = 12
@@ -285,7 +285,7 @@ modules = 12
 name = "NeoEGTaDet"
 cluster = 4
 title = "Exhaust-Gas Tampering Detection"
-purpose = "Detects manipulation of the after-treatment system (to verify)."
+purpose = "Tampering detection for the exhaust system, with emission law as background."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/04_NeoEGTaDet.md"
 files = { c = 1, h = 1, other = 1, xml = 5 }
 modules = 2
@@ -294,7 +294,7 @@ modules = 2
 name = "NeoExhMgT"
 cluster = 4
 title = "Exhaust Temperature Management"
-purpose = "Requests heating measures to reach and keep after-treatment temperatures."
+purpose = "Control of the exhaust temperature: desired value, control, coordination of the outputs and monitoring."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/05_NeoExhMgT.md"
 files = { c = 8, h = 32, xml = 40 }
 modules = 13
@@ -303,7 +303,7 @@ modules = 13
 name = "NeoExhMod"
 cluster = 4
 title = "Exhaust Model"
-purpose = "Models temperatures and flows along the exhaust line."
+purpose = "Models temperatures, flows and composition of the exhaust gas along the exhaust line."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/06_NeoExhMod.md"
 files = { c = 12, h = 28, other = 2, xml = 60 }
 modules = 16
@@ -312,7 +312,7 @@ modules = 16
 name = "NeoIndcMngt"
 cluster = 4
 title = "Inducement Management"
-purpose = "Driver warnings and performance limits required when the SCR system is not working."
+purpose = "Prepares status information for the driver inducement that emission law requires."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/07_NeoIndcMngt.md"
 files = { c = 2, other = 2, xml = 8 }
 modules = 3
@@ -321,7 +321,7 @@ modules = 3
 name = "NeoNSC"
 cluster = 4
 title = "NOx Storage Catalyst"
-purpose = "Loading, regeneration and diagnosis of a NOx storage catalyst."
+purpose = "Shared definitions and a service function for a NOx storage catalyst."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/08_NeoNSC.md"
 files = { c = 1, h = 5, xml = 5 }
 modules = 3
@@ -330,7 +330,7 @@ modules = 3
 name = "NeoOxiCat"
 cluster = 4
 title = "Oxidation Catalyst"
-purpose = "Monitoring and models of the diesel oxidation catalyst."
+purpose = "Model values for an oxidation catalyst, and a service value for a diagnostic tester."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/09_NeoOxiCat.md"
 files = { c = 3, h = 7, xml = 12 }
 modules = 5
@@ -339,7 +339,7 @@ modules = 5
 name = "NeoPFlt"
 cluster = 4
 title = "Particulate Filter"
-purpose = "Soot loading, regeneration control and diagnosis of the particulate filter."
+purpose = "Functions for a particulate filter: desired temperatures, soot model, diagnosis, driver information and service values."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/10_NeoPFlt.md"
 files = { c = 6, h = 19, other = 1, xml = 28 }
 modules = 10
@@ -348,7 +348,7 @@ modules = 10
 name = "NeoSCRCat"
 cluster = 4
 title = "SCR Catalyst"
-purpose = "Models and monitoring of the SCR catalyst (ammonia storage, efficiency)."
+purpose = "Interfaces and helper functions for an SCR catalyst: NOx signals, efficiency values, service values and a diagnosis part."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/11_NeoSCRCat.md"
 files = { c = 4, h = 4, other = 3, xml = 13 }
 modules = 5
@@ -357,7 +357,7 @@ modules = 5
 name = "NeoSCRCtl"
 cluster = 4
 title = "SCR Control"
-purpose = "Controls urea dosing into the SCR catalyst."
+purpose = "Diagnostic data and support functions of the SCR system."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/04_Exhaust-System/01_learning/12_NeoSCRCtl.md"
 files = { c = 6, h = 3, xml = 20 }
 modules = 7
@@ -366,7 +366,7 @@ modules = 7
 name = "NeoCoEng"
 cluster = 5
 title = "Engine Coordinator"
-purpose = "Coordinates engine operating states and modes."
+purpose = "Owner of the engine state and of the operating mode, which most functions around the engine read."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/01_NeoCoEng.md"
 files = { arxml = 1, neobam = 1, c = 34, h = 57, other = 11, xml = 80 }
 modules = 24
@@ -375,7 +375,7 @@ modules = 24
 name = "NeoEngDem"
 cluster = 5
 title = "Engine Demand"
-purpose = "Collects engine demands and limits (to verify)."
+purpose = "Demands of the engine itself on torque and speed, for example for a smooth stop and for special modes."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/02_NeoEngDem.md"
 files = { c = 6, h = 9, other = 1, xml = 27 }
 modules = 8
@@ -384,7 +384,7 @@ modules = 8
 name = "NeoEngM"
 cluster = 5
 title = "Engine Mechanics"
-purpose = "Engine mechanics: friction, speed and related quantities (to verify)."
+purpose = "Functions around the engine mechanics, grouped by role: lubrication, crankcase and oil service."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/03_NeoEngM.md"
 files = { c = 10, h = 16, other = 2, xml = 44 }
 modules = 15
@@ -393,7 +393,7 @@ modules = 15
 name = "NeoEngStrt"
 cluster = 5
 title = "Engine Start"
-purpose = "Start and stop coordination of the engine."
+purpose = "Coordinates the start on engine level: start torque, start events, and a new start during a stop."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/04_NeoEngStrt.md"
 files = { c = 12, h = 2, other = 12, xml = 45 }
 modules = 14
@@ -402,7 +402,7 @@ modules = 14
 name = "NeoEngTmr"
 cluster = 5
 title = "Engine Timers"
-purpose = "Engine running times and timers."
+purpose = "Total running time of the engine and the times that engine and vehicle were off."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/05_NeoEngTmr.md"
 files = { arxml = 3, c = 7, h = 4, other = 2, xml = 33 }
 modules = 9
@@ -410,8 +410,8 @@ modules = 9
 [[package]]
 name = "NeoSysCo"
 cluster = 5
-title = "System Coordinator"
-purpose = "System observer and coordinator of system-level states (to verify)."
+title = "System Observer"
+purpose = "Observer for on-board diagnosis: collects results of monitors and prepares them for the tester."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/06_NeoSysCo.md"
 files = { arxml = 1, c = 10, h = 9, other = 8, xml = 25 }
 modules = 13
@@ -420,7 +420,7 @@ modules = 13
 name = "NeoTCE"
 cluster = 5
 title = "Torque Coordination Engine"
-purpose = "Coordinates torque requests along the torque path."
+purpose = "Torque coordination of the engine: converts demands to inner torque and forms one value for the slow and one for the fast path."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/07_NeoTCE.md"
 files = { c = 5, other = 4, xml = 17 }
 modules = 6
@@ -429,7 +429,7 @@ modules = 6
 name = "NeoTME"
 cluster = 5
 title = "Torque Model Engine"
-purpose = "Torque model of the engine: conversion between torque and injection quantity."
+purpose = "Torque model of the engine: conversion between torque and injection quantity in both directions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/05_Engine-and-Torque/01_learning/08_NeoTME.md"
 files = { neobam = 1, c = 20, h = 25, other = 7, xml = 54 }
 modules = 29
@@ -438,7 +438,7 @@ modules = 29
 name = "NeoFlSply"
 cluster = 6
 title = "Fuel Supply"
-purpose = "Low- and high-pressure fuel supply, including rail-pressure control."
+purpose = "Low-pressure fuel supply, and the sensors, actuator drivers and service tests of the high-pressure side; also fuel data and consumption."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/01_NeoFlSply.md"
 files = { arxml = 4, neobam = 1, c = 34, h = 82, other = 21, xml = 147 }
 modules = 44
@@ -447,7 +447,7 @@ modules = 44
 name = "NeoInjCor"
 cluster = 6
 title = "Injection Correction"
-purpose = "Corrections of injection quantities and timings."
+purpose = "Cylinder balancing: corrections of the fuel quantity for each cylinder, found from the engine speed."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/02_NeoInjCor.md"
 files = { c = 4, h = 13, other = 1, xml = 18 }
 modules = 8
@@ -456,7 +456,7 @@ modules = 8
 name = "NeoInjHyd"
 cluster = 6
 title = "Injection Hydraulics"
-purpose = "Hydraulic models of the injectors and the rail."
+purpose = "Hydraulic models of the injectors: from fuel quantity to injection duration, and the hand-over to the injector driver."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/03_NeoInjHyd.md"
 files = { c = 25, h = 65, other = 7, xml = 92 }
 modules = 29
@@ -465,7 +465,7 @@ modules = 29
 name = "NeoInjSet"
 cluster = 6
 title = "Injection Setpoint"
-purpose = "Setpoints of injection pattern, quantities and timing."
+purpose = "Set points of the injection: the pattern, and base values with corrections for each kind of injection."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/04_NeoInjSet.md"
 files = { neobam = 1, c = 21, h = 32, other = 6, xml = 62 }
 modules = 24
@@ -474,7 +474,7 @@ modules = 24
 name = "NeoInjSys"
 cluster = 6
 title = "Injection System"
-purpose = "Turns setpoints into injection pulses per cylinder."
+purpose = "Turns fuel demand and set points into the final quantity and start of each injection, and adds up the quantities."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/05_NeoInjSys.md"
 files = { neobam = 1, c = 15, h = 51, other = 6, xml = 74 }
 modules = 21
@@ -482,8 +482,8 @@ modules = 21
 [[package]]
 name = "NeoDrAs"
 cluster = 7
-title = "Driver Assistance"
-purpose = "Interface to driver-assistance requests such as cruise control (to verify)."
+title = "Driver Assistance Support"
+purpose = "Provides the road inclination for the application."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/01_NeoDrAs.md"
 files = { c = 1, h = 1, other = 1, xml = 5 }
 modules = 2
@@ -492,7 +492,7 @@ modules = 2
 name = "NeoElSS"
 cluster = 7
 title = "Electrical Supply System"
-purpose = "Battery, alternator and electrical supply functions."
+purpose = "Generator torque, idle speed wish and energy management of the electrical supply."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/02_NeoElSS.md"
 files = { c = 5, h = 4, other = 1, xml = 21 }
 modules = 7
@@ -501,7 +501,7 @@ modules = 7
 name = "NeoFieDataMngt"
 cluster = 7
 title = "Field Data Management"
-purpose = "Collects field data and statistics in the ECU (to verify)."
+purpose = "Collects and stores statistics about the use of the product."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/03_NeoFieDataMngt.md"
 files = { arxml = 32, neobam = 2, c = 171, h = 71, java = 2, other = 3, tpl = 14, xml = 7 }
 modules = 18
@@ -510,7 +510,7 @@ modules = 18
 name = "NeoPwrTrn"
 cluster = 7
 title = "Powertrain"
-purpose = "Powertrain coordination with gearbox and clutch."
+purpose = "Powertrain information for the engine software: operating mode, desired speed, torque ratio, gear and shift state, grip, and start functions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/04_NeoPwrTrn.md"
 files = { c = 15, h = 9, other = 12, xml = 67 }
 modules = 22
@@ -518,8 +518,8 @@ modules = 22
 [[package]]
 name = "NeoSpdCtl"
 cluster = 7
-title = "Speed Control"
-purpose = "Idle and limiting-speed governors and vehicle speed limiting."
+title = "Engine Speed Control"
+purpose = "Desired engine speeds at idle and at the upper end, and the proportional part of the idle governor."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/05_NeoSpdCtl.md"
 files = { c = 4, h = 3, other = 2, xml = 18 }
 modules = 5
@@ -528,7 +528,7 @@ modules = 5
 name = "NeoThS"
 cluster = 7
 title = "Thermal System"
-purpose = "Cooling and thermal management."
+purpose = "Thermal information and thermal coordination, for example for start-stop."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/06_NeoThS.md"
 files = { c = 4, h = 1, other = 1, xml = 15 }
 modules = 5
@@ -536,8 +536,8 @@ modules = 5
 [[package]]
 name = "NeoVehC"
 cluster = 7
-title = "Vehicle Coordinator"
-purpose = "Coordinates vehicle-level states and requests."
+title = "Vehicle Data"
+purpose = "Vehicle-wide data such as total distance, run-in distance and a common actuator activation state."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/07_NeoVehC.md"
 files = { c = 6, h = 14, other = 1, xml = 31 }
 modules = 10
@@ -545,8 +545,8 @@ modules = 10
 [[package]]
 name = "NeoVehM"
 cluster = 7
-title = "Vehicle Motion"
-purpose = "Vehicle speed, acceleration and related quantities."
+title = "Vehicle Motion and Modes"
+purpose = "Desired wheel torque, engine load value and coordination of special vehicle modes."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/08_NeoVehM.md"
 files = { c = 4, h = 3, other = 4, xml = 19 }
 modules = 7
@@ -555,7 +555,7 @@ modules = 7
 name = "NeoAirSnsr"
 cluster = 8
 title = "Air Sensors"
-purpose = "Device encapsulation of air-path sensors (pressure, temperature, mass flow)."
+purpose = "Device encapsulation of the sensors of the air path: air mass flow, charge air pressure, ambient pressure and humidity."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/01_NeoAirSnsr.md"
 files = { arxml = 3, c = 35, h = 31, other = 24, xml = 144 }
 modules = 42
@@ -564,7 +564,7 @@ modules = 42
 name = "NeoDALibEnhd"
 cluster = 8
 title = "Device Abstraction Library Enhanced"
-purpose = "Extended helper library for device abstraction (to verify)."
+purpose = "Generator that writes one copy of a helper function for each configured actuator; the function tells whether a tester controls the actuator."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/02_NeoDALibEnhd.md"
 files = { arxml = 2, neobam = 1, java = 7, other = 4, tpl = 3, xml = 1 }
 modules = 3
@@ -573,7 +573,7 @@ modules = 3
 name = "NeoDASrvLib"
 cluster = 8
 title = "Device Abstraction Service Library"
-purpose = "Service library used by device-abstraction packages (to verify)."
+purpose = "Library of single steps for device components, such as reading an input, range and noise checks, and offset correction."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/03_NeoDASrvLib.md"
 files = { c = 34, h = 36, other = 3, xml = 25 }
 modules = 22
@@ -582,7 +582,7 @@ modules = 22
 name = "NeoDELib"
 cluster = 8
 title = "Device Encapsulation Library"
-purpose = "Common functions of device encapsulation: signal conversion, plausibility, substitute values (to verify)."
+purpose = "Framework that builds standard sensors and actuators from templates, generators and common libraries, with a set of AUTOSAR component building blocks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/04_NeoDELib.md"
 files = { arxml = 230, neobam = 5, c = 86, h = 184, java = 17, other = 340, tpl = 7, xml = 64 }
 modules = 161
@@ -591,7 +591,7 @@ modules = 161
 name = "NeoEGSDia"
 cluster = 8
 title = "Exhaust-Gas Sensor Diagnosis"
-purpose = "Diagnosis of exhaust-gas sensors (to verify)."
+purpose = "Diagnosis of the signals of exhaust-gas sensors, with common building blocks for oxygen and NOx signals."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/05_NeoEGSDia.md"
 files = { c = 16, h = 5, other = 6, xml = 72 }
 modules = 17
@@ -600,7 +600,7 @@ modules = 17
 name = "NeoElDev"
 cluster = 8
 title = "Electrical Devices"
-purpose = "Device encapsulation of electrical devices."
+purpose = "Device encapsulation of the electrical supply: battery voltage with correction factors, and the standby supply."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/06_NeoElDev.md"
 files = { c = 4, h = 5, xml = 17 }
 modules = 7
@@ -609,7 +609,7 @@ modules = 7
 name = "NeoExhDvP"
 cluster = 8
 title = "Exhaust Devices Pressure"
-purpose = "Device encapsulation of exhaust pressure sensors (to verify)."
+purpose = "Device encapsulation of exhaust pressure sensors, such as a differential pressure sensor."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/07_NeoExhDvP.md"
 files = { c = 4, h = 7, xml = 24 }
 modules = 7
@@ -618,7 +618,7 @@ modules = 7
 name = "NeoExhDvT"
 cluster = 8
 title = "Exhaust Devices Temperature"
-purpose = "Device encapsulation of exhaust temperature sensors (to verify)."
+purpose = "Device encapsulation of exhaust temperature sensors, and a field with temperatures for other functions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/08_NeoExhDvT.md"
 files = { c = 8, h = 4, xml = 31 }
 modules = 10
@@ -627,7 +627,7 @@ modules = 10
 name = "NeoFlDev"
 cluster = 8
 title = "Fuel Devices"
-purpose = "Device encapsulation of fuel-system sensors and actuators."
+purpose = "Device encapsulation of the fuel level sensor and of the sensor for water in the fuel filter."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/09_NeoFlDev.md"
 files = { c = 5, h = 7, xml = 30 }
 modules = 8
@@ -636,7 +636,7 @@ modules = 8
 name = "NeoHEGN"
 cluster = 8
 title = "Heated Exhaust-Gas NOx Sensor"
-purpose = "Device encapsulation of NOx or lambda sensors (to verify)."
+purpose = "Device encapsulation of the heated NOx sensor with its lambda signal."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/10_NeoHEGN.md"
 files = { arxml = 2, c = 17, h = 4, other = 12, xml = 76 }
 modules = 18
@@ -644,8 +644,8 @@ modules = 18
 [[package]]
 name = "NeoOil"
 cluster = 8
-title = "NeoOil"
-purpose = "Oil level, pressure and quality functions."
+title = "Lubrication Devices"
+purpose = "Device encapsulation of the oil pressure and oil level sensors, and the control of the oil pressure."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/11_NeoOil.md"
 files = { arxml = 1, c = 17, h = 6, other = 3, xml = 55 }
 modules = 20
@@ -654,7 +654,7 @@ modules = 20
 name = "NeoPtDev"
 cluster = 8
 title = "Powertrain Devices"
-purpose = "Device encapsulation of powertrain sensors and actuators."
+purpose = "Device encapsulation of the starting system (starter, start signal)."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/12_NeoPtDev.md"
 files = { arxml = 1, c = 4, h = 2, other = 3, xml = 21 }
 modules = 7
@@ -663,7 +663,7 @@ modules = 7
 name = "NeoSCRDev"
 cluster = 8
 title = "SCR Devices"
-purpose = "Device encapsulation of the urea dosing system."
+purpose = "Device encapsulation of the sensors and heaters of the urea system."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/13_NeoSCRDev.md"
 files = { c = 13, h = 4, other = 1, xml = 69 }
 modules = 14
@@ -672,7 +672,7 @@ modules = 14
 name = "NeoTDev"
 cluster = 8
 title = "Temperature Devices"
-purpose = "Device encapsulation of temperature sensors."
+purpose = "Device encapsulation of temperature sensors and temperature models for coolant, oil and air."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/14_NeoTDev.md"
 files = { c = 42, h = 66, other = 3, xml = 208 }
 modules = 49
@@ -681,7 +681,7 @@ modules = 49
 name = "NeoThDev"
 cluster = 8
 title = "Thermal Devices"
-purpose = "Device encapsulation of thermal-system actuators."
+purpose = "Device encapsulation of the thermal system: fan, coolant valve and cabin heater."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/15_NeoThDev.md"
 files = { arxml = 1, c = 5, other = 4, xml = 22 }
 modules = 6
@@ -690,7 +690,7 @@ modules = 6
 name = "NeoVehDev"
 cluster = 8
 title = "Vehicle Devices"
-purpose = "Device encapsulation of vehicle sensors and switches."
+purpose = "Device encapsulation of the vehicle movement (speed, longitudinal and transverse acceleration), with shared data for the pedal signals."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/08_Device-Encapsulation/01_learning/16_NeoVehDev.md"
 files = { c = 6, h = 2, other = 1, xml = 32 }
 modules = 10
@@ -709,7 +709,7 @@ modules = 29
 name = "NeoCDShdG"
 cluster = 10
 title = "Complex Driver Shared Generic Timer"
-purpose = "Helper functions shared by complex drivers that use the generic timer module (to verify)."
+purpose = "Library of timer functions for complex drivers: event lists for outputs and inputs, and the programs that execute them in the timer module."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/01_NeoCDShdG.md"
 files = { c = 2, h = 6, other = 2, xml = 2 }
 modules = 2
@@ -718,7 +718,7 @@ modules = 2
 name = "NeoDosCpt"
 cluster = 10
 title = "Dosing Components"
-purpose = "Complex driver for the urea dosing pump and valve."
+purpose = "Complex driver for the actuators of the dosing system in the exhaust after-treatment."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/02_NeoDosCpt.md"
 files = { arxml = 2, neobam = 3, c = 23, h = 30, other = 8, xml = 64 }
 modules = 24
@@ -736,7 +736,7 @@ modules = 63
 name = "NeoESVlv"
 cluster = 10
 title = "Electric Solenoid Valve"
-purpose = "Drive and adaptation of solenoid valves (to verify)."
+purpose = "Complex driver for a solenoid valve of the high-pressure fuel supply, with adaptation of its switching times."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/10_Complex-Drivers/01_learning/04_NeoESVlv.md"
 files = { c = 15, h = 25, other = 10, xml = 59 }
 modules = 19
@@ -764,7 +764,7 @@ modules = 5
 name = "NeoComCo"
 cluster = 11
 title = "Communication Coordinator"
-purpose = "Network-management application adapters and communication coordination."
+purpose = "Collects the reasons that need a bus and turns them into communication requests; network-management application adapters."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/02_NeoComCo.md"
 files = { arxml = 5, neobam = 3, c = 3, h = 7, other = 8, tpl = 16, xml = 9 }
 modules = 5
@@ -783,7 +783,7 @@ modules = 42
 name = "NeoComEOL"
 cluster = 11
 title = "End-of-Line Communication"
-purpose = "End-of-line and service routines."
+purpose = "End-of-line and workshop test sequences, started by diagnostic routines."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/04_NeoComEOL.md"
 files = { neobam = 1, c = 72, h = 199, other = 5, xml = 96 }
 modules = 70
@@ -792,7 +792,7 @@ modules = 70
 name = "NeoComPtc"
 cluster = 11
 title = "Communication Protocols"
-purpose = "Transport layers and the measurement protocol."
+purpose = "Transport layers for CAN and FlexRay, the measurement protocol XCP, and the adapter between Dcm and the OBD services."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/05_NeoComPtc.md"
 autosar = ["CanTp", "FrArTp", "Xcp"]
 files = { arxml = 18, neobam = 6, c = 82, h = 43, other = 91, tpl = 30, xml = 7 }
@@ -802,7 +802,7 @@ modules = 8
 name = "NeoComServices"
 cluster = 11
 title = "Communication Services"
-purpose = "Signal-level communication and communication management."
+purpose = "Com, PDU router, IPDU multiplexer, large data Com, network-management interface and communication manager."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/06_NeoComServices.md"
 autosar = ["Com", "ComM", "PduR", "Nm", "LdCom", "IpduM"]
 files = { arxml = 19, neobam = 8, c = 168, h = 29, java = 23, other = 146, tpl = 123, xml = 1 }
@@ -812,7 +812,7 @@ modules = 8
 name = "NeoComVeh"
 cluster = 11
 title = "Vehicle Communication"
-purpose = "Vehicle-specific communication layers built from the network matrix."
+purpose = "Vehicle-specific communication layers and the network database with the generators that derive the configuration of the stack."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/07_NeoComVeh.md"
 files = { arxml = 60, neobam = 11, c = 15, h = 46, java = 6, other = 307, tpl = 212, xml = 33 }
 modules = 19
@@ -831,9 +831,9 @@ modules = 5
 name = "NeoLinStack"
 cluster = 11
 title = "LIN Stack"
-purpose = "LIN driver, interface, state manager and transceiver."
+purpose = "LIN driver, interface with the LIN transport layer, state manager and transceiver."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/01_learning/09_NeoLinStack.md"
-autosar = ["Lin", "LinIf", "LinSM", "LinTrcv"]
+autosar = ["Lin", "LinIf", "LinTp", "LinSM", "LinTrcv"]
 files = { arxml = 11, neobam = 4, c = 44, h = 17, java = 15, other = 82, tpl = 47 }
 modules = 5
 
@@ -850,7 +850,7 @@ modules = 4
 name = "NeoBootCtrl"
 cluster = 12
 title = "Boot Control"
-purpose = "Boot control blocks that tell the boot stage which software is valid and where it starts."
+purpose = "Generators and device templates that build the first software stage, boot control, from the project's settings."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/01_NeoBootCtrl.md"
 files = { arxml = 3, java = 44, other = 86, tpl = 5 }
 modules = 2
@@ -859,7 +859,7 @@ modules = 2
 name = "NeoBswLib"
 cluster = 12
 title = "BSW Library"
-purpose = "Platform services: per-core main entry, memory layout, reset handling, platform service functions."
+purpose = "Platform services: per-core main entry, memory layout, reset and exception handling, trap log, locks, memory functions and FIFO."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/02_NeoBswLib.md"
 files = { arxml = 18, c = 32, h = 54, java = 80, other = 26, tpl = 41 }
 modules = 8
@@ -868,7 +868,7 @@ modules = 8
 name = "NeoCalSup"
 cluster = 12
 title = "Calibration Support"
-purpose = "Calibration emulation, overlay RAM, bypass and calibration wake-up."
+purpose = "Calibration emulation with overlay RAM, measurement tables, bypass and calibration wake-up."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/03_NeoCalSup.md"
 files = { arxml = 30, c = 134, h = 59, java = 94, other = 21, tpl = 44, xml = 1 }
 modules = 12
@@ -876,8 +876,8 @@ modules = 12
 [[package]]
 name = "NeoCB"
 cluster = 12
-title = "Common Base"
-purpose = "Common base definitions and generators shared by many packages (to verify)."
+title = "Customer Boot Block"
+purpose = "Application side of the customer boot block: description of the flash blocks, build check and hand-over of programming data."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/04_NeoCB.md"
 files = { arxml = 6, neobam = 3, c = 6, h = 31, java = 3, other = 8, tpl = 4, xml = 7 }
 modules = 7
@@ -885,8 +885,8 @@ modules = 7
 [[package]]
 name = "NeoCel"
 cluster = 12
-title = "Compiler Abstraction and Element Library"
-purpose = "Base types, compiler abstraction and MemMap templates used by every package (to verify)."
+title = "Compiler Abstraction and Base Types"
+purpose = "Templates for base types, compiler abstraction and MemMap headers, the EcuC module and shared description elements."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/05_NeoCel.md"
 autosar = ["Std_Types", "Platform_Types", "Compiler", "MemMap"]
 files = { arxml = 17, h = 2, other = 40, tpl = 18 }
@@ -896,7 +896,7 @@ modules = 11
 name = "NeoPartnMgr"
 cluster = 12
 title = "Partition Manager"
-purpose = "Data exchange and state handling between OS partitions."
+purpose = "Queues for data exchange between tasks, cores and separately built programs."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/06_NeoPartnMgr.md"
 files = { c = 1, h = 1 }
 modules = 1
@@ -914,7 +914,7 @@ modules = 13
 name = "NeoSftyHw"
 cluster = 12
 title = "Safety Hardware"
-purpose = "Hardware safety tests, MPU context wrapper, program-flow checks, shut-off paths and the external watchdog."
+purpose = "Hardware safety tests, error handling, program-flow checks, shut-off paths, MPU context wrapper and the external watchdog."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/01_learning/08_NeoSftyHw.md"
 files = { arxml = 68, neobam = 15, c = 54, h = 62, java = 46, other = 27, tpl = 58 }
 modules = 31
@@ -923,7 +923,7 @@ modules = 31
 name = "NeoDEDia"
 cluster = 13
 title = "Device Diagnosis"
-purpose = "Diagnosis services for device encapsulation (to verify)."
+purpose = "Library functions that judge the electrical and range diagnosis of sensors and actuators and report to the fault checks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/01_learning/01_NeoDEDia.md"
 files = { c = 19, h = 34, xml = 19 }
 modules = 12
@@ -951,7 +951,7 @@ modules = 19
 name = "Mem"
 cluster = 14
 title = "Memory"
-purpose = "NV data handling: NvM, memory abstraction, flash EEPROM emulation and flash drivers."
+purpose = "Memory stack from NvM down to the flash drivers: memory abstraction, flash emulation with its file system, EEPROM adapter for older functions, memory diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/14_Memory-Stack/01_learning/01_Mem.md"
 autosar = ["NvM", "MemIf", "Fee", "Fls"]
 files = { arxml = 46, neobam = 3, c = 237, h = 206, java = 124, other = 68, tpl = 79, xml = 3 }
@@ -971,7 +971,7 @@ modules = 3
 name = "NeoDiaApl"
 cluster = 15
 title = "Diagnostic Application"
-purpose = "Application-side diagnostic functions."
+purpose = "Product side of UDS diagnosis: functions behind data identifiers and routines."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/02_NeoDiaApl.md"
 files = { arxml = 28, c = 45, h = 89, other = 1, xml = 84 }
 modules = 24
@@ -980,7 +980,7 @@ modules = 24
 name = "NeoDiaBas"
 cluster = 15
 title = "Diagnostic Base"
-purpose = "OBD base services."
+purpose = "OBD service handlers and the lists of signals, actuator values, adjustment values and engine tests for diagnosis."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/03_NeoDiaBas.md"
 files = { arxml = 1, neobam = 7, c = 121, h = 51, other = 128, xml = 42 }
 modules = 17
@@ -988,8 +988,8 @@ modules = 17
 [[package]]
 name = "NeoDiaSrv"
 cluster = 15
-title = "Diagnostic Services"
-purpose = "Diagnostic service functions shared by applications (to verify)."
+title = "Project Part of the Diagnostic Base"
+purpose = "Project-specific part of the diagnostic base: hook functions and extensions that NeoDiaBas calls."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/04_NeoDiaSrv.md"
 files = { arxml = 1, c = 17, h = 26, xml = 21 }
 modules = 12
@@ -998,7 +998,7 @@ modules = 12
 name = "NeoDSMApl"
 cluster = 15
 title = "Diagnostic System Management Application"
-purpose = "Application-side parts of fault management."
+purpose = "Project side of fault management: central settings, environment data, observers and the reading interface for Dcm."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/05_NeoDSMApl.md"
 files = { arxml = 4, neobam = 1, c = 12, h = 36, other = 1, xml = 25 }
 modules = 12
@@ -1027,7 +1027,7 @@ modules = 10
 name = "NeoESM"
 cluster = 15
 title = "ECU State Manager"
-purpose = "ECU state machine, init lists, startup and shutdown."
+purpose = "ECU state manager: init lists, startup, wakeup and shutdown."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/08_NeoESM.md"
 autosar = ["EcuM"]
 files = { arxml = 3, c = 17, h = 6, other = 27, tpl = 21 }
@@ -1037,7 +1037,7 @@ modules = 2
 name = "NeoSigQly"
 cluster = 15
 title = "Signal Quality"
-purpose = "Signal quality and status handling (to verify)."
+purpose = "Common list of signal quality states with inline functions to set, check and copy them."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/09_NeoSigQly.md"
 files = { arxml = 1, h = 3, xml = 2 }
 modules = 4
@@ -1046,7 +1046,7 @@ modules = 4
 name = "NeoSysA"
 cluster = 15
 title = "System Adapters"
-purpose = "Adapters between legacy and AUTOSAR interfaces (to verify)."
+purpose = "Adapters that offer the states of NeoSysB under older message and function names."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/10_NeoSysA.md"
 files = { arxml = 1, c = 4, h = 17, other = 1, xml = 15 }
 modules = 8
@@ -1055,7 +1055,7 @@ modules = 8
 name = "NeoSysB"
 cluster = 15
 title = "System Base"
-purpose = "System control: main relay, terminal 15, power and real-time clock."
+purpose = "System control: state machine of the ECU, main relay, terminal 15, power and real-time clock."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/11_NeoSysB.md"
 files = { arxml = 17, neobam = 9, c = 27, h = 48, other = 57, tpl = 47 }
 modules = 9
@@ -1074,7 +1074,7 @@ modules = 2
 name = "NeoWdgSApl"
 cluster = 15
 title = "Watchdog Stack Application"
-purpose = "Supervision adapters for application entities."
+purpose = "Common configuration of the watchdog stack and generated functions that report checkpoints of tasks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/13_NeoWdgSApl.md"
 files = { arxml = 3, neobam = 3, h = 2, other = 26, tpl = 9 }
 modules = 3
@@ -1083,7 +1083,7 @@ modules = 3
 name = "Rte"
 cluster = 16
 title = "Runtime Environment"
-purpose = "RTE configuration and generator inputs."
+purpose = "Inputs of the RTE generation: parameter definitions, header templates, RTE plugins and a timer helper. The RTE itself is generated."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE/01_learning/01_Rte.md"
 autosar = ["Rte", "SchM"]
 files = { arxml = 10, c = 2, h = 2, java = 46, other = 12, tpl = 26 }
@@ -1113,7 +1113,7 @@ modules = 9
 name = "NeoSrvLibs"
 cluster = 17
 title = "Service Libraries"
-purpose = "AUTOSAR math, interpolation and bit-handling libraries."
+purpose = "AUTOSAR math, interpolation and bit-handling libraries, with extensions for ramps, buffers and matrix mathematics."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/03_NeoSrvLibs.md"
 autosar = ["Bfx", "Efx", "Ifl", "Ifx", "Mfl", "Mfx"]
 files = { arxml = 22, neobam = 1, c = 1000, h = 137, java = 1, other = 53, tpl = 12 }
@@ -1123,7 +1123,7 @@ modules = 30
 name = "NeoSrvPT"
 cluster = 17
 title = "Powertrain Service Libraries"
-purpose = "Powertrain-specific service functions: filters, debounce, ramps (to verify)."
+purpose = "Powertrain service functions: filters, controllers, curves and maps, timers and bit access, partly forwarded to the AUTOSAR libraries."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/01_learning/04_NeoSrvPT.md"
 files = { c = 209, h = 97, xml = 4 }
 modules = 4
@@ -1141,7 +1141,7 @@ modules = 4
 name = "NeoCEL"
 cluster = 18
 title = "Conversion and Element Library"
-purpose = "Common element library (to verify)."
+purpose = "Common element library: conversions, units and shared constants, as legacy descriptions and as ARXML."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/02_NeoCEL.md"
 files = { arxml = 2, xml = 3 }
 modules = 5
@@ -1149,8 +1149,8 @@ modules = 5
 [[package]]
 name = "NeoCELLCY"
 cluster = 18
-title = "Element Library Lifecycle"
-purpose = "Lifecycle variant of the element library (to verify)."
+title = "Element Library Supplement"
+purpose = "Small supplement to the element library: conversions of diagnosis test results and older lock names."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/03_NeoCELLCY.md"
 files = { h = 1, xml = 2 }
 modules = 2
@@ -1159,7 +1159,7 @@ modules = 2
 name = "NeoCELPrj"
 cluster = 18
 title = "Element Library Project"
-purpose = "Project part of the element library (to verify)."
+purpose = "Project elements: conversions, units, fixed constants, common structures and basic headers."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/04_NeoCELPrj.md"
 files = { h = 5, other = 1, xml = 16 }
 modules = 17
@@ -1177,7 +1177,7 @@ modules = 88
 name = "NeoGConf"
 cluster = 18
 title = "Global Configuration"
-purpose = "Global system constants and conditions."
+purpose = "Global system constants for the build, for both tool families, and long names of labels."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/06_NeoGConf.md"
 files = { arxml = 2, xml = 2 }
 modules = 3
@@ -1186,7 +1186,7 @@ modules = 3
 name = "NeoPrjFrame"
 cluster = 18
 title = "Project Frame"
-purpose = "Project frame and build settings (to verify)."
+purpose = "Root of the component tree: the project frame with a generated description of packages and older components."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/07_NeoPrjFrame.md"
 files = { xml = 2 }
 modules = 1
@@ -1195,7 +1195,7 @@ modules = 1
 name = "NeoMLLib"
 cluster = 18
 title = "Machine Learning Library"
-purpose = "Inference functions for small models."
+purpose = "Inference functions for small models, and a table that learns at run time."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/18_Software-and-Tool-Configuration/01_learning/08_NeoMLLib.md"
 files = { c = 9, h = 36, other = 4, xml = 6 }
 modules = 7
@@ -1212,8 +1212,8 @@ modules = 6
 [[package]]
 name = "NeoSwSACust"
 cluster = 19
-title = "Shared Software A"
-purpose = "Customer-shared application software (to verify)."
+title = "Shared Software Adapters"
+purpose = "Adapters between the supplier's application software and the shared software of the customer."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/01_NeoSwSACust.md"
 masked = true
 files = { arxml = 3, c = 119, h = 26, other = 1, xml = 290 }
@@ -1222,8 +1222,8 @@ modules = 119
 [[package]]
 name = "NeoSwSACust_Secu"
 cluster = 19
-title = "Shared Software A Security"
-purpose = "Security part of the customer-shared software (to verify)."
+title = "Shared Software Adapters, Security"
+purpose = "Security part of the customer-shared software, integrated by the supplier of the ECU."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/02_NeoSwSACust_Secu.md"
 masked = true
 files = { arxml = 3, c = 3, h = 4, xml = 2 }
@@ -1232,8 +1232,8 @@ modules = 3
 [[package]]
 name = "NeoSwSComVeh_Cust"
 cluster = 19
-title = "Shared Software Vehicle Communication"
-purpose = "Customer vehicle-communication replacement (to verify)."
+title = "Customer Part of the Vehicle Communication"
+purpose = "Customer-specific part of the vehicle communication: mostly configuration values and signal mapping."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/03_NeoSwSComVeh_Cust.md"
 masked = true
 files = { arxml = 11, c = 1, h = 3 }
@@ -1242,8 +1242,8 @@ modules = 3
 [[package]]
 name = "NeoSwSEBCust"
 cluster = 19
-title = "Shared Software EB"
-purpose = "Customer-shared software block (to verify)."
+title = "Third-Party Component as Source Code"
+purpose = "Software component of a third-party supplier for the customer, delivered as source code."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/04_NeoSwSEBCust.md"
 masked = true
 files = { arxml = 4, c = 40, h = 45 }
@@ -1252,8 +1252,8 @@ modules = 1
 [[package]]
 name = "NeoSwSITKCust"
 cluster = 19
-title = "Shared Software ITK"
-purpose = "Customer-shared software block (to verify)."
+title = "Third-Party Software with an AUTOSAR Adapter"
+purpose = "Software of a third-party supplier for the customer, delivered as source code with an AUTOSAR adapter."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/05_NeoSwSITKCust.md"
 masked = true
 files = { arxml = 6, c = 13, h = 32 }
@@ -1262,8 +1262,8 @@ modules = 2
 [[package]]
 name = "NeoSwSVectorCust"
 cluster = 19
-title = "Shared Software Vector"
-purpose = "Customer-shared software based on third-party BSW (to verify)."
+title = "Third-Party Modules with Configuration"
+purpose = "Modules of a third-party supplier for the customer, delivered as source code together with their configuration."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/06_NeoSwSVectorCust.md"
 masked = true
 files = { arxml = 3, c = 7, h = 18 }
@@ -1272,8 +1272,8 @@ modules = 2
 [[package]]
 name = "NeoSwSCust"
 cluster = 19
-title = "Shared Software"
-purpose = "Customer-shared software and replacement switches (to verify)."
+title = "Shared Software Library"
+purpose = "Prebuilt library of the customer with its descriptions, replacement switches and calibration data description."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/07_NeoSwSCust.md"
 masked = true
 files = { arxml = 4, c = 1, h = 2, other = 7, xml = 7 }
@@ -1282,8 +1282,8 @@ modules = 7
 [[package]]
 name = "NeoSwSCust_SIL"
 cluster = 19
-title = "Shared Software SIL"
-purpose = "Simulation part of the customer-shared software (to verify)."
+title = "Shared Software Library for the PC"
+purpose = "Version of the shared software for the virtual ECU: archive for the PC and linker headers."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/08_NeoSwSCust_SIL.md"
 masked = true
 files = { h = 2, other = 1 }
@@ -1292,8 +1292,8 @@ modules = 1
 [[package]]
 name = "NeoCmbEstCust"
 cluster = 19
-title = "Combustion Estimation Customer Variant"
-purpose = "Customer variant of combustion estimation (to verify)."
+title = "Customer Functions as Source Code"
+purpose = "Application functions for one customer, kept as source code beside the platform package."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/09_NeoCmbEstCust.md"
 masked = true
 files = { c = 4, h = 1, other = 4, xml = 17 }
@@ -1302,8 +1302,8 @@ modules = 6
 [[package]]
 name = "NeoDevExlCust"
 cluster = 19
-title = "Device Excel Customer Variant"
-purpose = "Customer device variant (to verify)."
+title = "Connections to Services"
+purpose = "Small components that connect functions of the customer with services of the supplier's software."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/19_Customer-Shared-Software/01_learning/10_NeoDevExlCust.md"
 masked = true
 files = { arxml = 1, c = 2, h = 1, xml = 4 }
@@ -1313,7 +1313,7 @@ modules = 3
 name = "NeoSIL_Tools"
 cluster = 20
 title = "SIL Tools"
-purpose = "Scripts that build and patch a virtual ECU."
+purpose = "Python scripts on the build PC that prepare, connect and document the build of the virtual ECU."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/01_NeoSIL_Tools.md"
 files = { other = 9 }
 modules = 1
@@ -1322,7 +1322,7 @@ modules = 1
 name = "NeoVecuSup"
 cluster = 20
 title = "Virtual ECU Support"
-purpose = "Support code for running the software as a virtual ECU."
+purpose = "Support library of the virtual ECU: a router between drivers and models, and helpers for the PC."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/02_NeoVecuSup.md"
 files = { arxml = 1, neobam = 1, c = 5, h = 14, java = 1, other = 2, tpl = 2 }
 modules = 9
@@ -1330,8 +1330,8 @@ modules = 9
 [[package]]
 name = "NeoVBsw"
 cluster = 20
-title = "Virtual BSW"
-purpose = "Stubs of basic-software modules for software-in-the-loop."
+title = "Virtual Basic Software"
+purpose = "Virtual basic software for the PC: scheduler, virtual drivers and buses, and models of the hardware around the software."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/20_Simulation-Support/01_learning/03_NeoVBsw.md"
 files = { c = 229, h = 164, java = 67, other = 115, tpl = 2, xml = 12 }
 modules = 78
@@ -1340,7 +1340,7 @@ modules = 78
 name = "generated_intermediates"
 cluster = 21
 title = "Generated intermediates (_neogen)"
-purpose = "Build intermediates: file groups, generated sources and headers, objects, linker file."
+purpose = "Intermediates of the software build: generated sources and headers, objects, linker files, one working folder per stage."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/01_generated_intermediates.md"
 
 [[package]]
@@ -1354,28 +1354,28 @@ page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Work
 name = "forwarded_values"
 cluster = 21
 title = "Forwarded values (_neofwd)"
-purpose = "Configuration values forwarded from one module's generator to another."
+purpose = "The converted process schedule, and a record of all values that one module forwarded to another."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/03_forwarded_values.md"
 
 [[package]]
 name = "binaries"
 cluster = 21
 title = "Binaries (_bin)"
-purpose = "Final deliverables: ELF, hex, four A2L variants, two debugger files and the link maps."
+purpose = "Results of the software build: ELF, hex, A2L files, debugger files and link maps, and a model for the checks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/04_binaries.md"
 
 [[package]]
 name = "logs"
 cluster = 21
 title = "Logs (_neolog)"
-purpose = "Logs of the configuration process and the build."
+purpose = "Logs of the configuration process, the software build and the checks after it."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/05_logs.md"
 
 [[package]]
 name = "ci_reports"
 cluster = 21
 title = "CI reports (_ci)"
-purpose = "Reports written for continuous integration."
+purpose = "Reports about the source for continuous integration: comparison with the platform, variants, unused switches."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/06_ci_reports.md"
 
 [[package]]
@@ -1389,19 +1389,19 @@ page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Work
 name = "generator_classes_and_accessors"
 cluster = 21
 title = "Generator classes and accessors"
-purpose = "Compiled generators and typed configuration-value accessors."
+purpose = "Compiled Java generators, and typed Java classes for the configuration values."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/08_generator_classes_and_accessors.md"
 
 [[package]]
 name = "ide_settings"
 cluster = 21
 title = "IDE settings"
-purpose = "Workbench project settings."
+purpose = "Project files and settings of the workbench and of the build tool."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/09_ide_settings.md"
 
 [[package]]
 name = "root_files"
 cluster = 21
 title = "Root files"
-purpose = "Tool pinning, component list, project properties and build log at the workspace root."
+purpose = "Tool pinning, component list, project properties, workspace database and build log at the workspace root."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/21_Workspace-Folders/01_learning/10_root_files.md"

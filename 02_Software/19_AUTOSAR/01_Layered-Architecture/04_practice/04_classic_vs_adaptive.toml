@@ -61,12 +61,12 @@ prompt = "Classic vs Adaptive in one line each"
 back = "Classic: embedded ECUs with hard real-time and safety constraints. Adaptive: high-performance computing ECUs for safety-related systems such as automated driving."
 
 [[item]]
-id = "ar-layered-architecture-q-0030"
+id = "ar-layered-architecture-q-0032"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Where does Ethernet appear in the reference package?"
-back = "Only in simulation: Ethernet stubs in `NeoVBsw` for the virtual ECU. XCP on Ethernet is off in `_neoout/Xcp_Cfg.h` (XCP runs on FlexRay); there is no socket adaptor, TCP/IP or SOME/IP module."
+prompt = "How can you see whether a Classic project uses service-oriented communication?"
+back = "Look for the modules it needs (Ethernet interface, TCP/IP, socket adaptor, service discovery) and for their configuration in the generated output."
 
 [[item]]
 id = "ar-layered-architecture-q-0031"

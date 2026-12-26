@@ -1,0 +1,65 @@
+note = "ecu-asw-combustion-n-02-combustion-estimation"
+
+[[item]]
+id = "ecu-asw-combustion-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Why does the estimation look at one frequency of the crankshaft speed?"
+options = ["It makes the crankshaft sensor unnecessary", "It isolates the ripple of the combustions", "It gives the mean speed more precisely", "It removes the influence of the fuel"]
+answer = 1
+explanation = "The ripple with the combustion frequency carries the information about torque and centre."
+
+[[item]]
+id = "ecu-asw-combustion-q-0048"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Which component of `NeoCmbEst` belongs to the backward way?"
+options = ["`NeoCmbPMdl_Adpr`", "`NeoCmbPMdl_InjChartc`", "`NeoCmbPMdl_PCalcn`", "`NeoCmbPosn_CalcPosn`"]
+answer = 3
+explanation = "Its job is the centre of combustion from the crankshaft speed. The three `NeoCmbPMdl_…` components belong to the pressure model, the forward way."
+
+[[item]]
+id = "ecu-asw-combustion-q-0010"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: four speed samples per combustion are 1,492, 1,500, 1,508 and 1,500 rpm. The cosine wave is 1, 0, −1, 0 and the sine part is zero. What is the amplitude of the ripple?"
+answer = 8
+answer_unit = "rpm"
+abs_tolerance = 0.01
+explanation = "Cosine part: (1,492 − 1,508) / 4 = −4 rpm. The amplitude is twice its size: 8 rpm."
+
+[[item]]
+id = "ecu-asw-combustion-q-0011"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "`NeoInjHyd` asks the pressure model for the cylinder pressure at an injection. Why can a measurement not replace the model here?"
+model_answer = "The injection must be corrected before the fuel flows, so the pressure is needed ahead of time. A sensor can only show a pressure that already exists. The model calculates it from air, fuel and the injection plan."
+rubric = ["Say that the value is needed before the injection", "Say that a sensor shows only the present or the past", "Name the inputs from which the model calculates"]
+
+[[item]]
+id = "ecu-asw-combustion-q-0012"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is the difference between the backward and the forward way of estimation?"
+back = "Backward: from the effect (speed ripple) to the last combustion. Forward: from the cause (air, fuel, injection plan) to a pressure still ahead."
+
+[[item]]
+id = "ecu-asw-combustion-q-0049"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which three building blocks does a textbook model of the cylinder pressure have?"
+back = "The start state (air mass and temperature), the compression along the known volume, and the heat of each planned injection."
+
+[[item]]
+id = "ecu-asw-combustion-q-0014"
+status = "reviewed"
+part = 4
+type = "card"
+prompt = "Why is the estimation from the speed harder at high engine speed?"
+back = "The crankshaft stores more energy, so the same combustion changes the speed less."

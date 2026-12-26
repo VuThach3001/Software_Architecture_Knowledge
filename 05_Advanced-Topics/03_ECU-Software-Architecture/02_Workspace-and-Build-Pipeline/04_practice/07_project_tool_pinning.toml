@@ -8,7 +8,7 @@ part = 2
 prompt = "A `CUSTOM_TOOL` pin in the tools `.ini` differs from the build tool's baseline. What does the build do?"
 options = ["Warns in pre-processing and goes on; the build stays productive", "Stops in pre-processing with an error until the pin matches the baseline", "Silently ignores the pin and uses the baseline version instead", "Continues but marks the build non-productive so it cannot be released"]
 answer = 0
-explanation = "In the studied run four deviations were reported as warnings, each stating that the build stays productive."
+explanation = "The deviation is reported as a warning, which states that the build stays productive."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0052"
@@ -31,12 +31,12 @@ answer = 0
 explanation = "TPS_GenericStructureTemplate 10.2.3: a build action refers to its required environment, with free-form properties."
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0054"
+id = "ecu-workspace-and-build-pipeline-q-0068"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "`tool_details.json` lists 238 distinct tool-and-version pairs for 222 distinct tools. How many extra versions (beyond one per tool) are present?"
-answer = 16
+prompt = "An invented `tool_details.json` lists 48 distinct tool-and-version pairs for 40 distinct tools. How many extra versions (beyond one per tool) are present?"
+answer = 8
 answer_unit = "1"
 abs_tolerance = 0
 

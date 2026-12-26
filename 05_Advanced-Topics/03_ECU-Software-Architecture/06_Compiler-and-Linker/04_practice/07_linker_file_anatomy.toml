@@ -6,9 +6,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Where are the load images (initial values) of all initialised RAM sections placed in the reference package?"
-options = ["In `ASW0_Flash`, as `ROM(...)` twins of the RAM sections", "In the data-set flash block of the same core", "In `RAM_ALL_TCMB`, copied there by the boot stage", "Nowhere: initialised data is set by generated init code"]
+options = ["In a program flash block, as `ROM(...)` twins of the RAM sections", "In the data-set flash, next to the calibration data", "In `RAM_ALL_TCMB`, copied there by the boot stage", "Nowhere: initialised data is set by generated init code"]
 answer = 0
-explanation = "All 77 `ROM(...)` load copies go to `ASW0_Flash`, with flash start and end symbols for the start-up copy loop."
+explanation = "The `ROM(...)` load copies go to program flash, with flash start and end symbols for the start-up copy loop."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0050"
@@ -31,13 +31,13 @@ answer = 0
 explanation = "Memory protection describes a region by a start and an end address. One contiguous, aligned block per owner makes this possible, and symbols name the bounds."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0052"
+id = "ecu-compiler-and-linker-q-0084"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Each of the six cores has a 64 KiB TCM-A and a 16 KiB TCM-C. How many KiB of core-local TCM is that in total?"
-answer = 480
-answer_unit = "KiB"
+prompt = "Invented numbers: a region has 40 KiB (40,960 bytes). Shared data need 8,000 bytes and the blocks of two OS-Applications 12,000 and 16,000 bytes. How many bytes does the `_free` section get, without alignment gaps?"
+answer = 4960
+answer_unit = "bytes"
 abs_tolerance = 0
 
 [[item]]
@@ -48,7 +48,7 @@ part = 2
 prompt = "Describe the layout of one RAM region in the absolute linker file, from its start marker to its end, and say what each part is for."
 model_answer = """
 A start section defines the region's start symbol. Then come the shared zero-initialised sections (NOLOAD, cleared by
-start-up code per reset class) and initialised sections, whose ROM twin in ASW0_Flash holds the initial values for the
+start-up code per reset class) and initialised sections, whose ROM twin in flash holds the initial values for the
 copy loop. Next, one block per OS-Application: an aligned start section with a start symbol, its bss and data, and an
 end section with an end symbol, so that one MPU region can describe the block. Finally a free section takes the rest
 of the region and names the free space; an overflow becomes a link error.
@@ -65,8 +65,8 @@ id = "ecu-compiler-and-linker-q-0054"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Kinds of memory regions in `prj_linker_cmd.lcf` (47 in total)"
-back = "Reset vector; program flash ASW0–5; data-set flash DS0–5; overlay RAM ×6; cluster RAM ×6; TCM-A and TCM-C per core; shared TCM-B; system RAM ×2; small flash and RAM regions with a fixed purpose; `must_be_empty`."
+prompt = "Kinds of memory regions in `prj_linker_cmd.lcf`"
+back = "Reset vector; program flash ASW0–5; data-set flash DS0–5; overlay RAM; shared RAM; TCM-A and TCM-C per core; shared TCM-B; system RAM ×2; small flash and RAM regions with a fixed purpose; `must_be_empty`."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0055"

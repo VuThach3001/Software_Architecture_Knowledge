@@ -12,7 +12,7 @@ sources:
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, FUNC, P2VAR, LOCAL_INLINE] }
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -52,6 +52,9 @@ flowchart LR
 `SQUARE_BAD(a + 1)` becomes `a + 1 * a + 1`. So put parentheses around each parameter and around the
 whole body. They do not help with **double evaluation**: `SQUARE(i++)` still increments twice, which is
 undefined behaviour. Only a function evaluates its argument once.
+
+![SQUARE_BAD(a + 1) becomes a + 1 * a + 1 and gives 7. With parentheses the result is 16.](assets/04_macro_layers_and_compiler_abstraction-text-replacement.svg)
+*A macro replaces text and knows no values. The parentheses keep the argument together.*
 
 **The two operators.** `#x` turns the argument into a string; `a ## b` joins two tokens into one. Both use
 the argument *as written*, before expansion, so a second level is needed to expand it first
@@ -104,7 +107,7 @@ Two macro layers are stacked:
   `FUNC(rettype, memclass)` is just `rettype`; `LOCAL_INLINE` is a forced static inline, or plain
   `static` in the SIL build. The why and the class names are in
   [Compiler abstraction](../../../19_AUTOSAR/05_BSW-General/01_learning/03_compiler_abstraction.md).
-- **Generator runtime.** Model-generated code calls service macros from `NeoCdGen` (43 headers in
+- **Generator runtime.** Model-generated code calls service macros from `NeoCdGen` (folder
   `CodeGen`), for example arithmetic with and without limitation, so a new generator version and the
   macros must fit together. See
   [Model-generated application code](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/08_model_generated_application_code.md).

@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsIsr] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -70,6 +70,9 @@ lists them (2.4.3):
 
 If a handler calls something that may change `errno`, it saves `errno` first and restores it at the end.
 
+![Ctrl-C interrupts the loop. The handler sets stop to 1 and returns, the loop sees the flag and ends cleanly.](assets/34_signals-flag.svg)
+*The handler does one thing: it sets the flag. All the real work happens in the main loop.*
+
 **The safe pattern: set a flag, return.** The type is `volatile sig_atomic_t`. `sig_atomic_t` is read and written in one piece;
 `volatile` makes the main loop read it again each time. The guarantee covers a plain read and a plain write, not
 `flag++`. The range may be as small as −127 to 127. It is for a handler and the code it interrupts, *not* for two threads.
@@ -95,8 +98,7 @@ Not used: signals belong to processes, and the target has none. The nearest rela
 rule about handlers returns in stricter form:
 
 - A category 1 interrupt routine may call only the six OS services that lock and unlock interrupts
-  ([Tasks, ISRs and resources](../../../04_Operating-Systems/03_RTOS/11_RTAOS/01_learning/04_tasks_isrs_resources.md)). The configuration
-  has 80 interrupt routines, 25 of them in category 1.
+  ([Tasks, ISRs and resources](../../../04_Operating-Systems/03_RTOS/11_RTAOS/01_learning/04_tasks_isrs_resources.md)).
 - A processor fault does not end one program; it leads to a reset. Before that, `neo_TrapLog_Handler` saves registers and call
   stack, the most important data first
   ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).

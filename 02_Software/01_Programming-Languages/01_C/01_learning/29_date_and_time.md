@@ -12,7 +12,7 @@ sources:
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Driver_Arm.c", symbols: [Os_Cbk_Now_SystemTimer] }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsScheduleTable] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -64,6 +64,9 @@ with Sunday = 0, and `tm_sec` may be 60 for a leap second. For `mktime`, set `tm
 **`mktime` also calculates.** It accepts values outside the normal range and puts them in order: 61 January becomes 1 March in a leap year. It
 ignores the `tm_wday` and `tm_yday` you pass and fills them in. That makes it the simplest way to add days or to find a weekday.
 
+![time_t 1700000000 is split into the fields of struct tm and printed as text. Year and month have an offset.](assets/29_date_and_time-time-to-fields.svg)
+*One moment in three forms: number, fields, text. `mktime` goes the other way and repairs the fields.*
+
 **Text.** `strftime` writes into *your* buffer and checks its size; it returns 0 if the text does not fit. Use `%Y-%m-%d %H:%M:%S` (ISO 8601 order: it sorts
 correctly as text). Avoid `ctime` and `asctime`: fixed English format, a newline at the end, and undefined behaviour for years after 9999.
 
@@ -94,9 +97,9 @@ runs on a battery, or time from a network.
 #### 2. In the Reference Package
 - The time base is a hardware counter, not a calendar: `SystemTimer` has ticks of 1 ns, and the OS reads it through `Os_Cbk_Now_SystemTimer`
   ([Target port layer](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/06_target_port_layer.md)).
-- The schedule tables last 10,000,000 ticks, that is 10 ms
+- Schedule tables count these ticks: in an invented project, a table of 10,000,000 ticks lasts 10 ms
   ([OS configuration values](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md)).
-- An RTC is started with the I/O diagnosis block of core 0
+- An RTC is started with the I/O diagnosis block
   ([State manager init lists](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/07_state_manager_init_lists.md)), and
   the trap log stores the system time of an exception
   ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).

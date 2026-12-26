@@ -1,0 +1,65 @@
+note = "atlas-infrastructure-n-06-neopartnmgr"
+
+[[item]]
+id = "atlas-infrastructure-q-0031"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does the package `NeoPartnMgr` offer to its users?"
+options = ["A queue between one writer and one reader", "The start and stop of OS partitions", "A state machine for partition modes", "A memory protection set per partition"]
+answer = 0
+explanation = "The name suggests management, but the package contains only the queue. Partitions are the subject of the OS and the ECU state management."
+
+[[item]]
+id = "atlas-infrastructure-q-0032"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A queue needs more space. Where do you begin the change?"
+options = ["In the C file of `NeoPartnMgr_Fifo`", "In the project utility in `NeoConf/NeoPartnMgr`", "In the OS configuration of the IOC", "In the configuration of the queue's user"]
+answer = 3
+explanation = "The package owns only the algorithm. Descriptor and buffer belong to the user, here the generated instance layer of `NeoSftyHw`."
+
+[[item]]
+id = "atlas-infrastructure-q-0033"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Two tasks in different OS-Applications of one OS must exchange data. Which mechanism do you consider first, and when would you choose `NeoPartnMgr_Fifo` instead?"
+model_answer = """
+Inside one OS the IOC is the standard solution. The OS generator creates it from the configuration, and
+it handles the protection border. The own queue fits when the two sides are separately built programs
+without a common OS configuration, or when the same source code must work in both situations. It needs
+shared memory with fitting write rights, and one writer and one reader per queue.
+"""
+rubric = [
+  "IOC first inside one OS",
+  "IOC is generated from the OS configuration",
+  "Own queue for separately built programs",
+  "It needs shared memory with fitting write rights",
+  "One writer and one reader per queue",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0034"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the project add for `NeoPartnMgr` in `NeoConf`?"
+back = "A small utility, one C file and one header, with the common start pattern for both sides of a queue."
+
+[[item]]
+id = "atlas-infrastructure-q-0035"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Two meanings of 'partition' around `NeoPartnMgr`"
+back = "A separately built program on the same controller, or an OS-Application with its own memory rights."
+
+[[item]]
+id = "atlas-infrastructure-q-0036"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Who runs the functions of `NeoPartnMgr_Fifo`?"
+back = "The caller. The package has no task and no cyclic process, and no service waits. The caller must handle the case 'queue is full'."

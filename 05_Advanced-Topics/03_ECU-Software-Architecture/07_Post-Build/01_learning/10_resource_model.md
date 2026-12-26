@@ -22,9 +22,9 @@ status: reviewed
 - What does AUTOSAR's task "Measure Resources" consume and produce?
 - Why is a resource model built from the linked ELF and not from the sources?
 - Which two models does the reference package write after the build, in which formats?
-- What do 31,765 runnables, 95,431 labels and 607,611 access links describe?
+- What do the runnables, labels and access links of the first model describe?
 - What does the second model contain besides the ELF, and why does it record the hex checksum?
-- How full are RAM, the application code area and the dataset area?
+- Why can a new function not fit although the usage total shows enough free RAM?
 
 ### Notes Section
 
@@ -65,16 +65,16 @@ timing analysis.
 
 ```mermaid
 flowchart TB
-    subgraph BUILD["the build, until 15:07:49"]
+    subgraph BUILD["the build"]
         ELF["_bin/neobuild/&lt;project&gt;.elf"]
         ADX["final ADX"]
         HEX["final hex"]
     end
-    ELF --> E2A["ELF to AMALTHEA<br/>15:09:53 to 15:12:59"]
+    ELF --> E2A["ELF to AMALTHEA"]
     E2A --> AM[("_bin/mtp/e2a/&lt;project&gt;.amxmi")]
     AM --> ACC["access checks"]
     AM --> ALL["allocation check"]
-    ELF --> RM["resource analysis<br/>from 15:23"]
+    ELF --> RM["resource analysis"]
     ADX --> RM
     HEX --> RM
     RM --> X[("NeoEcuResModel.xmi")]
@@ -85,21 +85,20 @@ flowchart TB
 Neither model is a build action: both are made after the 47 actions. The AMALTHEA model
 and its checks come from the project's post-build batch file in
 `NeoTOOLCONF/ToolConfig/NeoSwVerTools`, which calls a script of "safeguard" verifications; the
-resource model comes from a separate resource-analysis run that started at 15:23 (which
-script starts it is not visible in the inputs, to verify).
+resource model comes from a separate resource-analysis run.
 
 ##### Model 1: ELF to AMALTHEA
-`_neolog/mtp/e2a/e2a.log` records the run (185 s):
-- 31,765 **runnables** (functions) and 95,431 **labels** (variables) found in the ELF;
-  3 symbols ignored (start at 0 with a size), 156 aliases ignored, 699 static symbols
-  renamed to make them unique;
-- 30,776 functions disassembled and analysed for symbol and pointer accesses; the
+`_neolog/mtp/e2a/e2a.log` records the steps of the run:
+
+- find the **runnables** (functions) and **labels** (variables) in the ELF, ignore aliases, and
+  rename static symbols to make them unique;
+- disassemble the functions and analyse them for symbol and pointer accesses; the
   disassembly is kept in `_neogen/mtp/e2a/<project>_disassembly.zip`;
-- a task-to-core mapping loaded, component models built for runnables and labels;
-- 607,611 of 613,828 access links (who reads or writes what) added; 6,217 ignored and
+- load a task-to-core mapping and build component models for runnables and labels;
+- add the access links (who reads or writes what); links that cannot be used are
   listed in a report.
 
-The model is `_bin/mtp/e2a/<project>.amxmi`: a zip of 12.5 MB with one 515 MB XML file.
+The model is `_bin/mtp/e2a/<project>.amxmi`: a zip with one very large XML file.
 The script then checks the model against rules. The rules are in selector and constraint files
 in `NeoTOOLCONF/ToolConfig/NeoSwVerTools`:
 - an **access check** follows the access links. A selector describes a group of
@@ -118,42 +117,53 @@ functions, and a pointer access can be resolved wrongly. Somebody who knows the 
 judge each new entry. This note does not describe the rules or the results of this package.
 
 ##### Model 2: the ECU resource model
-`NeoEcuResModel.xmi` in the workspace root is a zip of 8.1 MB holding a 112 MB XMI file. The
+`NeoEcuResModel.xmi` in the workspace root is a zip holding one XMI file. The
 resource-analysis tool builds it from four partial models and merges them:
 
-| Part | Built from | Contents (counts in the XMI) |
+| Part | Built from | Contents |
 |---|---|---|
-| Architecture | workspace folders and files | 7,518 folders, 7,119 files, 13,006 + 7,341 attributes |
-| ELF | ELF, object linker file, relocatable map, final ADX | 11 archives, 9,179 object files, 302,543 sections, 235,075 symbols |
-| OS | OS configuration and measurement configuration | 6 OS cores, 177 task-map and 12 OS-application-map entries, 5,492 processes, 9,642 trace functions |
-| Hardware and memory | memory layout, flash and EEPROM-emulation reports | 12 cores, 67 memory blocks in 49 categories, 164 resource limits, 345 NV blocks in 4 groups |
+| Architecture | workspace folders and files | folders, files and their attributes |
+| ELF | ELF, object linker file, relocatable map, final ADX | archives, object files, sections, symbols |
+| OS | OS configuration and measurement configuration | OS cores, maps of tasks and OS-Applications, processes, trace functions |
+| Hardware and memory | memory layout, flash and EEPROM-emulation reports | cores, memory blocks with their categories, resource limits, NV blocks in groups |
 
-It reads the final ADX (1,164,077 elements) for stack usage, maps the RTE's own symbols to
-components (128 symbols of `Rte.c` in the MC support data, 101 moved, 27 left over and
+It reads the final ADX for stack usage, maps the RTE's own symbols to
+components (symbols without a component are
 listed in `Rte_RemainingSymbolsList.txt` in the workspace root), and **stamps the checksum
 of the final hex into the model**, so a model can always be matched to the image it
-describes. It then tries to validate the device's resource maxima and to upload the
-model to a central database; both need a network service and fail in this copy.
+describes. Such a tool can also upload the
+model to a central database, so that releases can be compared.
 
 ##### The results summary
-A results JSON in `_neolog` holds three numbers:
-
-| Area | Used | Total | Use |
-|---|---|---|---|
-| RAM (all RAM of the device) | 1,109,928 B | 1,817,600 B | 61.07 % |
-| Application code area | 6,451,576 B | 9,846,784 B | 65.52 % |
-| Dataset area (calibration data) | 3,857,696 B | 6,029,312 B | 63.98 % |
-
-All three are marked "OK".
+A results JSON in `_neolog` holds three areas: the RAM of the device, the application code area
+and the dataset area with the calibration data. For each area it gives the used bytes, the
+total, the use in percent and a status. A build server can read this short file without
+opening the model.
 
 #### 3. Worked Example
-**Headroom for the next release.** A new function needs 40 KiB of code, 6 KiB of RAM and
-10 KiB of calibration data.
-- Code: free = 9,846,784 − 6,451,576 = 3,395,208 B (about 3.2 MiB); 40 KiB is 1.2 % of that.
-- RAM: free = 1,817,600 − 1,109,928 = 707,672 B (about 691 KiB); 6 KiB is fine, but RAM is
-  split per core and per area, so the free bytes must be in the right partition: the
-  allocation report, not the total, answers that.
-- Dataset: free = 6,029,312 − 3,857,696 = 2,171,616 B; 10 KiB is fine.
+**Headroom for the next release.** All numbers are invented. A new function needs 40 KiB of
+code, 6 KiB of RAM and 10 KiB of calibration data. The summary says:
+
+| Area | Used | Total | Use | Free |
+|---|---:|---:|---:|---:|
+| RAM | 1,200,000 B | 2,000,000 B | 60 % | 800,000 B |
+| Application code area | 6,000,000 B | 10,000,000 B | 60 % | 4,000,000 B |
+| Dataset area | 2,000,000 B | 4,000,000 B | 50 % | 2,000,000 B |
+
+- Code: 40 KiB = 40,960 B, about 1.0 % of the free bytes. Dataset: 10,240 B, about 0.5 %.
+- RAM: 6 KiB = 6,144 B, about 0.8 % of the free bytes. But RAM is split per core and per area.
+  The function runs on core 1 and needs fast local RAM. The model shows:
+
+| RAM area | Free |
+|---|---:|
+| Local RAM of core 0 | 60,000 B |
+| Local RAM of core 1 | 4,000 B |
+| Shared RAM | 736,000 B |
+
+Together this is the 800,000 B of the summary. Still, the function does not
+fit: core 1 has 4,000 B left, and 6,144 B are needed. The team can move other data out of the local
+RAM of core 1, or place a part of the new data in shared RAM and accept slower accesses. The
+access links of model 1 help with this choice: they show which functions use each variable.
 
 The totals say "yes"; the model says *where*. That is the difference between a map-file
 summary and a resource model.

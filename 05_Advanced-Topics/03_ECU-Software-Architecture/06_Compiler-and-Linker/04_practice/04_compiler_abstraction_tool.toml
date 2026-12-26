@@ -31,12 +31,12 @@ answer = 0
 explanation = "`versioncheck` (interface version 20) and `ppc_sat_instruction_check` over the eight prebuilt archives."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0028"
+id = "ecu-compiler-and-linker-q-0089"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The tool runs \"2 thread per core, 8 threads in total\". How many CPU cores does the build machine have?"
-answer = 4
+prompt = "The abstraction tool starts two threads per core. An invented build machine reports 12 threads in total. How many CPU cores does it have?"
+answer = 6
 answer_unit = "cores"
 abs_tolerance = 0
 

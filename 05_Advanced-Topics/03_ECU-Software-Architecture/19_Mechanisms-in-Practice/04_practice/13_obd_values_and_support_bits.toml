@@ -1,0 +1,84 @@
+note = "ecu-mechanisms-in-practice-n-13-obd-values-and-support-bits"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1301"
+type = "mcq"
+status = "reviewed"
+part = 3
+prompt = "An invented ECU supports the PIDs 05, 0C, 0D and 11 and nothing above 20 (hexadecimal). What is the answer to `01 00`?"
+options = ["`41 00 08 18 80 01`", "`41 00 10 30 80 00`", "`41 00 08 18 80 00`", "`41 00 08 0C 01 00`"]
+answer = 2
+explanation = "PID 05 gives 0x08 in byte A. 0C and 0D give 0x10 + 0x08 = 0x18 in byte B. 11 gives 0x80 in byte C. The last bit is 0, because the next block is empty."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1302"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "The scan tool receives `41 0C 1A F0`. What is the engine speed?"
+answer = 1724
+answer_unit = "rpm"
+abs_tolerance = 0
+explanation = "0x1A = 26 and 0xF0 = 240. (256 x 26 + 240) / 4 = 6,896 / 4 = 1,724 rpm."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1303"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A variable has 0.1 °C per bit and holds 965. Which decimal value has the data byte of PID 05? Cut the decimals."
+answer = 136
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "965 / 10 = 96.5, plus 40 = 136.5. Cut to 136 = 0x88. The tool shows 96 °C."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1304"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Two ECUs report the same CALID but different CVNs. What does this tell you?"
+options = ["Their software or calibration is not identical", "One of them does not support service 09", "The scan tool calculated one CVN wrongly", "The two ECUs use different OBD protocols"]
+answer = 0
+explanation = "The CALID is a name. The CVN is calculated by the ECU over its content, so different content gives a different number."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1305"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Your tool sends a request for one PID to all ECUs and gets no answer. Which steps find the reason?"
+model_answer = "First check the connection: ignition, connector and protocol. Then read the support bits for the block of this PID. If the bit is 0, silence is the normal behaviour. If the reason is still not visible, send the request to one ECU only, because some negative answers are not sent after a request to all ECUs. Also check that support PIDs and data PIDs are not mixed in one request."
+rubric = ["Connection and protocol first", "Support bit of the PID", "Request to one ECU makes negative answers visible", "No mix of support PIDs and data PIDs"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1306"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does the last bit of the four support bytes say?"
+back = "The next support PID exists too, so the tool can ask for the next block of 32 PIDs."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1307"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Formulas of PID 0x0C and PID 0x05?"
+back = "0x0C, engine speed: (256 x A + B) / 4 rpm. 0x05, coolant temperature: A - 40 °C."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1308"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "How do classic PIDs and InfoTypes look in OBD on UDS?"
+back = "PID xx of service 01 becomes the identifier 0xF4xx. InfoType xx of service 09 becomes 0xF8xx. The scaling of a PID stays the same."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1309"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why can a scan tool not calculate the CVN itself?"
+back = "The manufacturer chooses the algorithm. The tool can only compare the number from the ECU with a list."

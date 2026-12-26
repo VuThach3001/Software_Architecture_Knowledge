@@ -11,7 +11,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/linker/libs" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/obj_linker_cmd.lcf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -62,6 +62,9 @@ reads from left to right, and a library named before the object that needs it co
 has `--start-group … --end-group`. An archive does not store which other libraries it needs. Details are in
 [Object, archive, ELF, map, hex](../../../05_Build-System/01_Compilers-GCC/01_learning/04_object_archive_elf_map_hex.md).
 
+![A static library is copied into every program at link time. A shared library is loaded once and used by both programs.](assets/27_static_and_shared_libraries-copy-or-share.svg)
+*A static library is copied into each program, a shared library exists once. That also decides how a bug fix reaches the user.*
+
 **Shared library.** The program stores only the *name* of the library. The loader finds the file at start and connects the symbols. The library
 must work at any address, so it is compiled as **position-independent code** (`-fPIC`): jumps are relative, and external
 symbols go through a table that the loader fills. The code itself stays unchanged and can be shared between processes; each process gets its own
@@ -100,10 +103,10 @@ automatically. POSIX guarantees that the `void *` from `dlsym` can be converted 
 archives to protect their source code or to keep a tested binary unchanged.
 
 #### 2. In the Reference Package
-- The build makes three archives. The largest holds all 6,552 objects of the main C group and the reset vectors; the link took 4,135 of
-  them. The rest resolved no symbol.
-- The link input is one `GROUP( … )` of eleven archives, eight of them prebuilt, so their order does not matter.
-- The OS kernel comes as a static library. The build removes eight members before the link
+- The build makes three archives. The largest holds the objects of the main C group and the reset vectors. The link takes
+  only the members that resolve a needed symbol.
+- The link input is one `GROUP( … )` of archives, some of them prebuilt, so their order does not matter.
+- The OS kernel comes as a static library. The build removes a few members before the link
   ([Assemble, compile, archive](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/05_assemble_compile_archive.md)).
 
 The link inputs in these notes are objects and archives only; no shared library is among them.

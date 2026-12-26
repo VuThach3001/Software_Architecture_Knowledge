@@ -1,0 +1,69 @@
+note = "atlas-communication-stack-n-05-neocomptc"
+
+[[item]]
+id = "atlas-communication-stack-q-0029"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "In which folder is the transport layer for LIN?"
+options = ["`NeoComPtc/CanTp`", "`NeoLinStack/LinIf`", "`NeoComPtc/FrArTp`", "`NeoComServices/PduR`"]
+answer = 1
+explanation = "AUTOSAR describes LinTp in the specification of the LIN interface, and the code follows this. CanTp and FrArTp are in `NeoComPtc`."
+
+[[item]]
+id = "atlas-communication-stack-q-0030"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What is the job of `neo_DiagAdapt`?"
+options = ["It cuts long diagnostic messages into bus frames", "It checks sessions before Dcm sees a request", "It writes the tester description for the workshop", "It connects Dcm with OBD services of an older interface"]
+answer = 3
+explanation = "The adapter offers one handler per OBD service to Dcm and calls the services in `NeoDiaBas`."
+
+[[item]]
+id = "atlas-communication-stack-q-0031"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which path does an XCP message take on CAN?"
+options = ["`CanIf` calls `Xcp` directly", "`CanIf` calls PduR, which calls `Xcp`", "`CanIf` calls `CanTp`, which calls `Xcp`", "`CanIf` calls Com, which calls `Xcp`"]
+answer = 0
+explanation = "XCP sits directly on the bus interface. It needs no router and no transport layer."
+
+[[item]]
+id = "atlas-communication-stack-q-0032"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why are the values of a transport connection stored per use case and not per module?"
+model_answer = "A connection needs entries in several modules: the transport layer, PduR, the bus interface and the driver. If all entries are in one file, they fit together and the connection can be added or removed as a whole. The generator merges the file with the values of the other owners. The price is that you cannot find all values of one module in one place."
+rubric = [
+  "One connection needs entries in several modules",
+  "One file keeps these entries consistent",
+  "The connection can be added or removed as a whole",
+  "Drawback: the values of one module are spread",
+]
+
+[[item]]
+id = "atlas-communication-stack-q-0033"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Protocols in `NeoComPtc`"
+back = "`CanTp`, `FrArTp` (transport) and `Xcp` (measurement and calibration). Not Dcm, not LinTp."
+
+[[item]]
+id = "atlas-communication-stack-q-0034"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Two ways to bring diagnosis to a sub-node"
+back = "Transport gateway in PduR: forwards whole messages. Folder `Diag`: gateway for single data identifiers."
+
+[[item]]
+id = "atlas-communication-stack-q-0035"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Does a cyclic application signal pass through `NeoComPtc`?"
+back = "No. It goes from the bus interface through PduR to Com."

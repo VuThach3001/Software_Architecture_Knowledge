@@ -1,0 +1,63 @@
+note = "ar-watchdog-stack-n-02-watchdog-interface"
+
+[[item]]
+id = "ar-watchdog-stack-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Which task belongs to the Watchdog Interface in the standard?"
+options = ["Pass a call to the driver chosen by the device index", "Decide if the software is still healthy", "Service the hardware at exact points in time", "Hide the differences between the watchdogs"]
+answer = 0
+explanation = "WdgIf only selects the driver. WdgM decides, the driver handles the timing, and WdgIf does not hide driver properties."
+
+[[item]]
+id = "ar-watchdog-stack-q-0009"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented example: a watchdog driver services its hardware every 40 ms. WdgM sets a trigger condition of 230 ms once and then hangs. How many more times does the driver service the hardware, if it divides the condition by its period and drops the remainder?"
+answer = 5
+answer_unit = "services"
+abs_tolerance = 0
+explanation = "230 / 40 = 5.75, and the driver drops the remainder. The counter starts at 5 and allows five services."
+
+[[item]]
+id = "ar-watchdog-stack-q-0010"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "Compare two faults in the invented example: WdgM hangs after a normal call, and WdgM reports STOPPED. In which case does the hardware run out earlier, and why?"
+model_answer = "It runs out earlier with STOPPED. WdgM then sets the condition to 0, so the last service was up to 25 ms before this call, and the 80 ms end 55 to 80 ms after it. When WdgM hangs after a normal call, the counter is still 4. The driver services the hardware four more times. The last service comes 75 to 100 ms after the call, so the time runs out after 155 to 180 ms."
+rubric = ["STOPPED runs out earlier", "STOPPED sets the counter to 0 at once", "A hanging WdgM leaves four services", "Gives 55 to 80 ms and 155 to 180 ms"]
+
+[[item]]
+id = "ar-watchdog-stack-q-0011"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does one entry of the WdgIf device table hold?"
+back = "Two function pointers of one driver instance: one to set the mode and one to set the trigger condition. The position in the table is the device index."
+
+[[item]]
+id = "ar-watchdog-stack-q-0012"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why does the generated WdgIf file contain a second structure of function pointers?"
+back = "The external watchdog has functions of its own that do not fit the two standard ones. The structure uses the same pattern: the caller sees only WdgIf, and the generated pointers lead to the driver."
+
+[[item]]
+id = "ar-watchdog-stack-q-0013"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is the trigger condition of a watchdog driver?"
+back = "A permission to service the hardware for a limited time. The driver keeps it as a counter and stops at 0."
+
+[[item]]
+id = "ar-watchdog-stack-q-0014"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "Why is a trigger condition of 20 ms dangerous for a driver that divides by its 25 ms period?"
+back = "The driver divides 20 by 25 and drops the remainder. The counter is 0, so the hardware is never serviced."

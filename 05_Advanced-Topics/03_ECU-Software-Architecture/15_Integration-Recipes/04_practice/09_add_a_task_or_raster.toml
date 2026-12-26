@@ -1,0 +1,65 @@
+note = "ecu-integration-recipes-n-09-add-a-task-or-raster"
+
+[[item]]
+id = "ecu-integration-recipes-q-0057"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The report shows a new task with the right cycle, owner and content. What is still not proved?"
+options = ["That it has a priority", "That it belongs to a core", "That the task body exists", "That somebody activates it"]
+answer = 3
+explanation = "Only a measurement, such as the raster counter on the target, proves the activation."
+
+[[item]]
+id = "ecu-integration-recipes-q-0058"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A function needs 200 ms, and a 100 ms task exists. What is the cheapest good solution?"
+options = ["Run it in the 100 ms task, every second call", "Add a new task with a cycle of 200 ms", "Run it in the 100 ms task, in every call", "Add a second schedule table for 200 ms"]
+answer = 0
+explanation = "A divider needs no new task, no new priority and no new activation."
+
+[[item]]
+id = "ecu-integration-recipes-q-0059"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "Invented numbers: the counter for slow rasters runs every 5 ms. Which reload value belongs to a raster of 70 ms?"
+answer = 14
+answer_unit = "1"
+explanation = "70 / 5 = 14."
+
+[[item]]
+id = "ecu-integration-recipes-q-0060"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A task needs 0.3 ms and runs every 40 ms. Which share of the core does it use?"
+answer = 0.75
+answer_unit = "%"
+explanation = "0.3 / 40 = 0.0075 = 0.75 %."
+
+[[item]]
+id = "ecu-integration-recipes-q-0061"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Who activates fast tasks and who activates slow tasks in this package?"
+back = "Fast rasters: points in a schedule table of the OS. Slower rasters: counters in a function near the end of a fast base task."
+
+[[item]]
+id = "ecu-integration-recipes-q-0062"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why do slow tasks get different start values of their counters?"
+back = "So that they do not all start in the same run of the base task."
+
+[[item]]
+id = "ecu-integration-recipes-q-0063"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the raster counter of a 50 ms task show after one second?"
+back = "It has grown by 20, because 1,000 / 50 = 20."

@@ -12,7 +12,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [neo_Reset_Callback_Cfg] }
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
     - { package: configuration_output, path: "_neoout/Fls_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -62,6 +62,9 @@ A function name turns into a pointer to the function almost everywhere (6.3.2.1)
 compatible with the function is undefined (6.3.2.3). A typical case is a comparison function written with `int *` parameters and
 cast to fit `qsort`. Write it with `const void *` parameters and convert inside.
 
+![The table stores function addresses. The same line in the loop runs a different function for each row.](assets/26_function_pointers_and_callbacks-dispatch-table.svg)
+*The table holds addresses, the loop calls them. A new step needs a new row and no new code in the loop.*
+
 **Three patterns**
 
 | Pattern | Who chooses the function | Example |
@@ -103,9 +106,9 @@ Both forms occur:
   ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)), and `Det_ReportError`
   calls the configured error hooks
   ([Development and production errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)).
-- **Left empty.** The flash driver has two job notification pointers. For its only user they are empty
+- **Optional.** The flash driver has two job notification functions, job end and job error; a configuration can use them
   ([Flash driver](../../../19_AUTOSAR/09_Memory-Stack/01_learning/05_flash_driver.md)).
-- Prototypes of callbacks for lower modules are in `_Cbk.h` headers, 32 in total
+- Prototypes of callbacks for lower modules are in `_Cbk.h` headers
   ([Header suffix roles](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/08_header_suffix_roles.md)).
 
 #### 3. Worked Example

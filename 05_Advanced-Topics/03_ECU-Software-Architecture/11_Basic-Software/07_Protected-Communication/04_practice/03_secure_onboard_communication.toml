@@ -1,0 +1,55 @@
+note = "ecu-bsw-protected-communication-n-03-secure-onboard-communication"
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0014"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "In which generated file do you find the calls to the MAC services of Csm?"
+options = ["SecOC_PduRIF.c", "SecOC_Prv_FreshIF.c", "SecOC_Prv_Utilities.c", "SecOC_Prv_CryptIF.c"]
+answer = 3
+explanation = "SecOC_Prv_CryptIF.c is the thin interface to Csm. It has one function each for generate, verify and cancel."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0015"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented timing: the transmit main function runs every 5 ms. A transmit request arrives 2 ms after its last call. How long does the request wait before SecOC starts to work on it?"
+answer = 3
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "SecOC_IfTransmit only copies the data. The work starts in the next main function call, 5 − 2 = 3 ms later."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0016"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Explain what the SecOC forwarder saves the engineer from doing, and which modules receive entries from it."
+model_answer = "The engineer describes the secured message once in SecOC. The crypto stack needs matching entries for it. The forwarder creates the missing ones: jobs, keys, primitives and, for asynchronous jobs, callbacks in Csm, keys in CryIf, and keys, key types and key elements in the crypto driver. In SecOC it fills the PDU handles and the references to the Csm jobs. This keeps the references consistent. If a job reference exists already, the forwarder keeps it, so a project can still set a special case by hand."
+rubric = ["The message is described once in SecOC", "Csm receives jobs and keys", "CryIf and the crypto driver receive key entries", "SecOC receives handles and job references", "An existing job reference is kept"]
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0017"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which four things must the project add before the generated SecOC module works?"
+back = "Exclusive areas in SecOC_Cfg_SchM.h, the freshness functions, OS tasks for the two main functions, and the routing paths in the PDU Router."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0018"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is the difference between SecOC_PduRIF.c and SecOC_Prv_PduRIF.c?"
+back = "SecOC_PduRIF.c holds the functions that the PDU Router calls. SecOC_Prv_PduRIF.c, with its header, does the copy-in work and calls back to the router."
+
+[[item]]
+id = "ecu-bsw-protected-communication-q-0019"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "Which work does SecOC do in the call of SecOC_RxIndication, and what comes later?"
+back = "The call reserves an entry and copies the message. Freshness, verification and handing the message to the router happen in the receive main function."

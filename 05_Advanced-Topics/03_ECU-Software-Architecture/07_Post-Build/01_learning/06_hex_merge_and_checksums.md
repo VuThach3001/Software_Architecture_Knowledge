@@ -68,16 +68,16 @@ flowchart LR
     OTH["separately built<br/>hex pieces"] --> MERGE
     ADX["address table<br/>(note 02)"] --> MERGE
     TPL["XML configuration<br/>written from templates"] --> MERGE
-    MERGE["exectarget.hexmod, 9.7 s<br/>copy ranges, fill gaps,<br/>link blocks, set checksums"] --> TMP[("_tmp.hex")]
+    MERGE["exectarget.hexmod<br/>copy ranges, fill gaps,<br/>link blocks, set checksums"] --> TMP[("_tmp.hex")]
     TMP --> FINAL[("_bin/neobuild/&lt;project&gt;.hex")]
     MERGE --> CLEAN[("second variant in<br/>filegroup/results")]
 ```
 *Several input hex files, one merge, two outputs: the final image and a second variant.*
 
 ##### The action
-`exectarget.hexmod` runs after the calibration check and takes 9.7 seconds. The build
-switch `HEX_TREATMENT = merge_and_clean` in `NeoTOOLCONF/NeoMake/swbuild_config.xml`
-selects merge, info blocks, checksums and cleaning in one call. The hex tool is driven by
+`exectarget.hexmod` runs after the calibration check. The build
+switch `HEX_TREATMENT` in `NeoTOOLCONF/NeoMake/swbuild_config.xml`
+selects the treatments, for example merge, info blocks, checksums and cleaning in one call. The hex tool is driven by
 an options file in `_neogen/neobuild/module/hexmod/opt`, which the build writes from small
 templates (`INPUT.XT`, `OUTPUT.XT`, `INFOBLOCK.XT`, `CLEANUP.XT`, `RULES.XT`, …) into
 XML configurations: input, output, info block, checksum, clean and rules. It also gets
@@ -88,7 +88,7 @@ The log is `_neolog/neobuild/module/hexmod/hexmod_merge.log`.
 The linker hex comes first ([note 01](01_hex_generation_and_cross_check.md)). The build copies it
 to `<project>_src.hex`, so the original stays untouched. A list file, `all_hex_files.lst`, names
 the other hex files. They come from packages that build or deliver their part on their own,
-for example the boot control and the common base. All files are Intel HEX.
+for example the boot control and the customer boot block. All files are Intel HEX.
 
 The input configuration names the address ranges to copy and the value that fills the gaps
 inside them. Two properties of a merge deserve attention:
@@ -110,15 +110,14 @@ checksum. A checksum that is computed too early does not cover the final bytes.
 ##### What the merge changes in the application
 The merge writes only into fields that are reserved for it. Code, constants and calibration
 data of the application stay as the linker wrote them. The image grows because of the other
-pieces and the filled gaps:
+pieces and the filled gaps. All sizes in this table are invented:
 
 | | Linker hex | Final hex |
 |---|---|---|
-| File | 24.8 MB | 39.7 MB |
-| Data | 10.3 MB in many separate ranges | 16.5 MB in a few filled regions |
-| Data records | 322,334 | 516,098 |
+| File | 2.4 MB | 4.8 MB |
+| Data | 1.0 MB in many separate ranges | 2.0 MB in a few filled regions |
 
-A hex file is about 2.4 times as large as its data, because each byte needs two
+With 32-byte records, a hex file is about 2.4 times as large as its data, because each byte needs two
 characters and each line carries its address and a checksum.
 
 ##### The second variant

@@ -1,0 +1,70 @@
+note = "cpp-n-13-operator-overloading"
+
+[[item]]
+id = "cpp-q-1301"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which operator must be a member function?"
+options = ["`operator+`", "`operator[]`", "`operator==`", "`operator<<`"]
+answer = 1
+explanation = "`=`, `[]`, `()` and `->` must be members. The others may be free functions, and `<<` for streams has to be one."
+source = { ref = "ISO C++17 (draft N4659)", section = "[over.oper]" }
+
+[[item]]
+id = "cpp-q-1302"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "What does the declaration `T operator++(int);` describe?"
+options = ["An increment by a given number", "The prefix form `++x`", "A conversion from int", "The postfix form `x++`"]
+answer = 3
+explanation = "The unnamed int only marks the postfix form. It returns the old value, so it needs a copy; the prefix form returns a reference."
+
+[[item]]
+id = "cpp-q-1303"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Why should `&&` not be overloaded?"
+options = ["Its precedence changes", "It must return an int", "Both sides are then always evaluated", "The compiler forbids it for classes"]
+answer = 2
+explanation = "An overloaded && is a normal function call, so the short circuit is lost. A test such as `p && p->ok()` could then crash."
+
+[[item]]
+id = "cpp-q-1304"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "A function takes `(double speed, double distance)`, and callers mix up the two. Design a protection with strong types, and say what it costs at run time."
+model_answer = """
+Define two small classes, Speed and Distance, each with one double and an explicit constexpr constructor. The function takes Speed and
+Distance, so swapped arguments do not compile. Offer only operations with a physical meaning, for example Distance divided by Speed gives a
+time, but no Speed + Distance. Literals such as 50.0_kmh make constants readable. The object has the size of a double and the inline operators
+disappear, so with optimisation there is no cost.
+"""
+rubric = ["Own type for each quantity", "explicit constructor", "Only operations that make sense", "No size or run-time cost with optimisation"]
+
+[[item]]
+id = "cpp-q-1305"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why is `operator+` usually a free function and not a member?"
+back = "Both operands are then treated alike: conversions work on the left side too. It is built on the member `+=`."
+
+[[item]]
+id = "cpp-q-1306"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `auto operator<=>(const T &) const = default;` give you?"
+back = "All six comparisons, member by member in the order of declaration (C++20). A hand-written <=> does not bring `==`; write that too."
+
+[[item]]
+id = "cpp-q-1307"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why `explicit operator bool()`?"
+back = "`if (x)` works, but x does not turn into a number by itself, so `int n = x;` or `x + y` does not compile."

@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-09-neofldev"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0049"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which folder uses the fuel consumption to judge the fuel level?"
+options = ["`NeoFlLvl_DD`", "`NeoFlLvl_VDPlaus`", "`NeoFlFWLvl_VD`", "`NeoFlFWLvl_DD`"]
+answer = 1
+explanation = "`NeoFlLvl_VDPlaus` is the plausibility of the level. The consumption comes from `NeoFlSply`."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0050"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Where do you look for the temperature of the fuel?"
+options = ["In `NeoFlFWLvl_DD` of this package", "In the packages of the fuel system", "In the adapter of `NeoExhDvT`", "In `NeoFlLvl_VD` of this package"]
+answer = 1
+explanation = "`NeoFlDev` only holds the fuel level and the water sensor. Pressure and temperature of the fuel belong to the fuel system."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0051"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain how the software can check the fuel level although it has only one level sensor."
+model_answer = "It uses a second source of information: the fuel consumption that `NeoFlSply` calculates. The level in the tank and the used fuel belong together, so one can be compared with the other. The folder `NeoFlLvl_VDPlaus` does this."
+rubric = ["The second source is the calculated consumption", "It comes from `NeoFlSply`", "Level and used fuel belong together and can be compared"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0052"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "`FlLvl` and `FlFWLvl`"
+back = "`FlLvl`: fuel level in the tank. `FlFWLvl`: water level in the fuel filter."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0053"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which inputs can the water sensor have?"
+back = "A digital or an analogue one. A value in the calibration data selects the kind."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0054"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why is water in the fuel filter a problem?"
+back = "Water collects at the bottom of the filter. It must be drained before it reaches the injection system."

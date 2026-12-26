@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
     - { package: NeoConf, path: "NeoConf/NeoDSMBas/Det", symbols: [Det_ErrorSaver] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -48,6 +48,9 @@ int err = queue_push(&q, item);
 assert(err == 0);                      /* right */
 (void)err;                             /* no "unused" warning */
 ```
+
+![An assert with a side effect works in the debug build. With NDEBUG the push is never executed.](assets/28_assert_and_stdlib-ndebug.svg)
+*The release build loses the push together with the check. Work never belongs inside an `assert`.*
 
 `_Static_assert(sizeof(Frame) == 8, "layout");` (macro `static_assert`) costs nothing at run time and cannot be forgotten in a test.
 Use it whenever the compiler knows the answer.
@@ -93,8 +96,8 @@ series software. If they do, define the reaction; if not, test the build *withou
 The task of `assert` is done by the Default Error Tracer (Det). Modules report a broken precondition with `Det_ReportError` and four numbers instead of
 a text: module, instance, API and error. A switch per module removes the checks at compile time, as `NDEBUG` does for a file.
 
-One difference is important: here the report does **not** stop the program. Det stores the first ten distinct reports and calls one hook, which
-counts them ([Development and production errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)). So the code after a
+One difference is important: do not count on a stop. Det stores the report in a buffer and calls the configured hooks. The standard asks it to stop
+after a development error (SWS_Det_00026), but a project decides how its build reacts ([Development and production errors](../../../19_AUTOSAR/05_BSW-General/01_learning/06_development_and_production_errors.md)). So the code after a
 report must still behave safely.
 
 #### 3. Worked Example

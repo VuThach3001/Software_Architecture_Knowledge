@@ -1,0 +1,63 @@
+note = "ecu-bsw-security-n-08-intrusion-detection"
+
+[[item]]
+id = "ecu-bsw-security-q-0050"
+status = "reviewed"
+part = 3
+type = "mcq"
+prompt = "An attacker causes one failed check every 10 minutes. Which rule reports it?"
+options = ["At least 5 events in one minute", "At least 20 events in one day", "At least 2 events in one minute", "At least 200 events in one day"]
+answer = 1
+explanation = "The attack produces 144 events per day, but never two in one minute."
+
+[[item]]
+id = "ecu-bsw-security-q-0051"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "200,000 healthy vehicles send a false report with a probability of 0.1 % per day. How many false reports arrive per day on average?"
+answer = 200
+answer_unit = "reports"
+abs_tolerance = 0
+explanation = "200,000 × 0.001 = 200."
+
+[[item]]
+id = "ecu-bsw-security-q-0052"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "A detector is right for 99.9 % of the healthy vehicles, but 98 % of all reports are false. Explain this and name one way to improve the result."
+model_answer = "Real attacks are very rare compared with the number of healthy vehicles. Even a small error rate produces more false reports than there are attacks. The backend can compare many vehicles and look for reports with the same event, release and time."
+rubric = ["Attacks are rare", "A small error rate acts on many vehicles", "Compare reports across the fleet"]
+
+[[item]]
+id = "ecu-bsw-security-q-0053"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why is one security event a hint and not a proof?"
+back = "Such events also occur in normal operation, for example after a restart of a partner or a transfer error."
+
+[[item]]
+id = "ecu-bsw-security-q-0054"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why is an automatic strong reaction inside the ECU risky?"
+back = "A false alarm could switch off a function during a drive, and an attacker could trigger the reaction on purpose."
+
+[[item]]
+id = "ecu-bsw-security-q-0055"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What must a security event report never contain?"
+back = "Keys or other secrets. Personal data such as a location needs a legal basis."
+
+[[item]]
+id = "ecu-bsw-security-q-0056"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What does a signature on a report give the backend?"
+back = "Proof that the report comes from the ECU and was not changed on its way."

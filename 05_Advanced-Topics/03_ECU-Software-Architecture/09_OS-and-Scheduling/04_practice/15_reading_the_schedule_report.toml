@@ -15,8 +15,8 @@ id = "ecu-os-and-scheduling-q-0114"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "In the task list, what does the schedule value `NeoRes_COOP_ASW0` for `NeoTask_C0_Q1_100ms` mean?"
-options = ["It is scheduled by a schedule table named ASW0", "It shares an internal resource with slow core-0 tasks", "It runs on core 0 only during a cooperative mode", "It is non-preemptive towards every other task"]
+prompt = "In the task list, what does the schedule value `NeoRes_COOP_ASW0` for `NeoTask_CY_Q1_100ms` mean?"
+options = ["It is scheduled by a schedule table named ASW0", "It shares an internal resource with other slow tasks", "It runs on core Y only during a cooperative mode", "It is non-preemptive towards every other task"]
 answer = 1
 explanation = "Tasks holding the same internal resource do not preempt each other; higher-priority tasks outside the group still do."
 
@@ -28,17 +28,18 @@ part = 2
 prompt = "What is the reduced schedule file?"
 options = ["The schedule as actually built, after unrequired entries are filtered out", "A shortened schedule for the calibration wake-up mode", "A diff between two builds", "The schedule file without comments"]
 answer = 0
-explanation = "Same tasks and ISRs, but 4,320 processes and 526 events instead of 5,529 and 556."
+explanation = "It keeps the tasks and ISRs, but lists only the processes and events that are really built."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0116"
+id = "ecu-os-and-scheduling-q-0148"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many legacy processes does the report list with `n times` = 1 (scheduled exactly once)?"
-answer = 4070
+prompt = "Invented report: 40 processes have `n times` = 1, 8 have 2 and 3 have 4. How many process calls does the schedule contain?"
+answer = 68
 answer_unit = "1"
 abs_tolerance = 0
+explanation = "40 × 1 + 8 × 2 + 3 × 4 = 40 + 16 + 12 = 68."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0117"

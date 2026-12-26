@@ -3,7 +3,7 @@ note = "c-n-28-assert-and-stdlib"
 [[item]]
 id = "c-q-2801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which condition is a good candidate for `assert`?"
 options = ["The user typed a valid number", "The sensor answered in time", "The file could be opened", "The internal index is below the array size"]
@@ -13,7 +13,7 @@ explanation = "Only the index is under the full control of the program. The othe
 [[item]]
 id = "c-q-2802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`assert(init_timer() == 0);` The program is built with `-DNDEBUG`. What happens?"
 options = ["The timer is not initialised", "The timer starts, the result is ignored", "The compiler reports an error", "The program aborts at this line"]
@@ -23,7 +23,7 @@ explanation = "With NDEBUG the macro is empty and its argument is not evaluated.
 [[item]]
 id = "c-q-2803"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "`RAND_MAX` is 32,767. From how many different values of `rand()` does `rand() % 1000` give the result 5?"
 answer = 33
@@ -34,7 +34,7 @@ explanation = "32,768 = 32 x 1000 + 768. Results 0 to 767 come from 33 values ea
 [[item]]
 id = "c-q-2804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A comparison function for `qsort` ends with `return *(const int *)a - *(const int *)b;`. When does it fail, and how do you write it correctly?"
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Difference can overflow", "Signed overflow is undefined, the sign may
 [[item]]
 id = "c-q-2805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which three checks does a strict use of `strtol` need?"
 back = "`end == text` (no digits), `*end != '\\0'` (rest after the number), `errno == ERANGE` (does not fit; set errno to 0 before the call)."
@@ -55,7 +55,7 @@ back = "`end == text` (no digits), `*end != '\\0'` (rest after the number), `err
 [[item]]
 id = "c-q-2806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`exit`, `_Exit`, `abort`: who runs the `atexit` functions?"
 back = "Only `exit` (and `return` from `main`), in reverse order of registration. `_Exit` and `abort` skip them."
@@ -63,7 +63,7 @@ back = "Only `exit` (and `return` from `main`), in reverse order of registration
 [[item]]
 id = "c-q-2807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does a Det report in the reference package differ from `assert`?"
-back = "It sends numbers (module, instance, API, error) instead of text, and it only records them. The program continues."
+back = "It sends numbers (module, instance, API, error) instead of text, stores the report and calls hooks. Whether the program stops is a decision of the project."

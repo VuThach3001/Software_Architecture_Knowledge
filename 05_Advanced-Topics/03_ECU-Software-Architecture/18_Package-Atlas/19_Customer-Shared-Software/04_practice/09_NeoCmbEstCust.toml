@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-09-neocmbestcust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0049"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Why does `NeoCmbEstCust` need no adapter?"
+options = ["It is linked before all other packages", "It already uses the names of the supplier", "It exchanges no values", "Its values are only used in the simulation"]
+answer = 1
+explanation = "The source code is written in the format of the supplier and reads and writes its messages directly."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0050"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A function for one customer shall not reach other customers. What is the cleanest way?"
+options = ["A comment in the common file", "A separate package", "A calibration value that is zero", "A second copy of the common package"]
+answer = 1
+explanation = "A separate package can be left out of a delivery. With a comment or a calibration value the code would still be delivered."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0051"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Compare a switch inside a common package with a separate customer package. Name one advantage of each."
+model_answer = "With a switch there is only one place to maintain, so a correction reaches all variants. With a separate package the common code stays clean, the owner is visible, and the customer part can be left out of a delivery."
+rubric = ["Switch: only one place to maintain", "Separate package: common code stays clean", "Separate package: can be left out of a delivery"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0052"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "In which form is `NeoCmbEstCust` kept?"
+back = "As source code with descriptions, like a normal application package."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0053"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Name two differences between `NeoCmbEstCust` and the library in `NeoSwSCust`."
+back = "Source code instead of object code, and names of the supplier instead of names of the customer. So it needs no adapter."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0054"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which file of an application folder names the processes that it requires?"
+back = "The configuration data, `*_confdata.xml`."

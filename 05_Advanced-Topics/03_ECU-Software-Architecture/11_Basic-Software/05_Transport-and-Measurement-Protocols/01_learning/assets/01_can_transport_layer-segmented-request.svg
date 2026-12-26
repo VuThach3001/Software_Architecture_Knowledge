@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">A 200-byte diagnostic request on CAN</title>
+  <desc id="description">Four stages of one segmented reception with invented values and a length of 200 bytes. First, the first frame with 6 bytes is handled in the CAN receive interrupt. Second, a cyclic task sends flow control with block size 8 and a separation time of 10 milliseconds. Third, 28 consecutive frames arrive in blocks of 8, 8, 8 and 4, with 240 milliseconds of pauses. Fourth, the Dcm task handles the complete request. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">A 200-byte diagnostic request on CAN</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+
+  <g transform="translate(32 82)">
+    <rect class="step" width="216" height="286" rx="16"/>
+    <rect class="active" width="216" height="286" rx="16"/>
+    <text class="phase" x="17" y="34">1. First frame</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <rect x="46" y="80" width="124" height="30" rx="5" fill="#fff"/>
+      <rect x="46" y="80" width="30" height="30" rx="5" fill="#c2a9fa"/>
+      <path d="M92 80V110 M108 80V110 M124 80V110 M139 80V110 M155 80V110"/>
+    </g>
+    <text class="key" x="17" y="177">6 of 200 bytes</text>
+    <text class="body" x="17" y="210">Receive interrupt.</text>
+    <text class="body" x="17" y="234">Dcm accepts 200</text>
+    <text class="body" x="17" y="258">bytes, 6 are copied.</text>
+  </g>
+
+  <g transform="translate(272 82)">
+    <rect class="step" width="216" height="286" rx="16"/>
+    <rect class="active second" width="216" height="286" rx="16"/>
+    <text class="phase" x="17" y="34">2. Flow control</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <circle cx="65" cy="95" r="22" fill="#fff"/>
+      <path d="M65 81V95L75 102"/>
+      <path d="M160 95H108 M118 84L107 95L118 106" stroke="#00796b" stroke-width="5"/>
+    </g>
+    <text class="key" x="17" y="177">BS 8, 10 ms</text>
+    <text class="body" x="17" y="210">Sent by a cyclic</text>
+    <text class="body" x="17" y="234">task. Needed again</text>
+    <text class="body" x="17" y="258">after 8 frames.</text>
+  </g>
+
+  <g transform="translate(512 82)">
+    <rect class="step" width="216" height="286" rx="16"/>
+    <rect class="active third" width="216" height="286" rx="16"/>
+    <text class="phase" x="17" y="34">3. 28 more frames</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <path d="M36 78H48 M58 78H70 M80 78H92 M102 78H114 M124 78H136 M146 78H158 M168 78H180" stroke-width="9" stroke-linecap="butt"/>
+      <path d="M36 98H180 M44 92L36 98L44 104 M172 92L180 98L172 104"/>
+    </g>
+    <text class="body" x="108" y="126" text-anchor="middle">8, 8, 8, then 4</text>
+    <text class="key" x="17" y="177">240 ms pauses</text>
+    <text class="body" x="17" y="210">24 pauses of</text>
+    <text class="body" x="17" y="234">10 ms. Each frame is</text>
+    <text class="body" x="17" y="258">copied directly.</text>
+  </g>
+
+  <g transform="translate(752 82)">
+    <rect class="step" width="216" height="286" rx="16"/>
+    <rect class="active fourth" width="216" height="286" rx="16"/>
+    <text class="phase" x="17" y="34">4. Dcm takes over</text>
+    <rect x="17" y="54" width="182" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <rect x="46" y="72" width="124" height="46" rx="6" fill="#fff"/>
+      <rect x="52" y="78" width="112" height="34" rx="3" fill="#c2a9fa" stroke="none"/>
+      <path d="M92 95L103 106L124 84" stroke="#00796b" stroke-width="5"/>
+    </g>
+    <text class="key" x="17" y="177">200 bytes</text>
+    <text class="body" x="17" y="210">The Dcm task</text>
+    <text class="body" x="17" y="234">checks the request</text>
+    <text class="body" x="17" y="258">and calls the service.</text>
+  </g>
+
+  <path d="M140 398H860" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="140" cy="398" r="6"/><circle cx="380" cy="398" r="6"/>
+    <circle cx="620" cy="398" r="6"/><circle cx="860" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="140" cy="398" r="9"/>
+  <circle class="dot second" cx="380" cy="398" r="9"/>
+  <circle class="dot third" cx="620" cy="398" r="9"/>
+  <circle class="dot fourth" cx="860" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">33 frames, about 248 to 278 ms in total. The pauses make up most of the time.</text>
+</svg>

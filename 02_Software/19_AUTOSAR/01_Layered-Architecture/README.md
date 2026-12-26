@@ -59,7 +59,7 @@ flowchart LR
 - Package clusters of the reference package follow these layers; see `05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview`.
 - Packages cut the layers by stack: `NeoCanStack` holds the CAN driver `neo_Can` (MCAL), `CanIf` and `CanTrcv` (ECU abstraction) and `CanSM`/`CanNm` (services).
 - Service modules have both faces: C APIs in their packages and RTE headers (`Rte_NvM.h`, `Rte_Dem.h`, `Rte_Det.h` …) in `_neogen/neobuild/filegroup/includes/rtegen`.
-- Classic only: static OS, generated RTE, signal-based CAN, FlexRay, LIN and SENT; Ethernet only in simulation stubs (XCP on Ethernet is switched off).
+- Classic only: static OS, generated RTE, signal-based CAN, FlexRay, LIN and SENT; the virtual ECU has Ethernet stubs.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

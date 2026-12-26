@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/LdCom_Model_Export.arxml" }
     - { package: NeoComServices, path: "NeoComServices/LdCom/LdCom_Transmit.c" }
     - { package: NeoComServices, path: "NeoComServices/LdCom/LdCom_Receive.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -125,14 +125,14 @@ sequenceDiagram
 
 #### 2. In the Reference Package
 
-In the reference package, `_neoout/IpduM_Cfg.h` reports four receive multiplexed PDUs and zero transmit
-multiplexed PDUs. It disables static and dynamic container handling in both directions. Compare the
-selected tables in `IpduM_PBcfg.c` with the wider set of cases handled by
-`NeoComServices/IpduM/IpduM_RxIndication.c`.
+In the reference package, `_neoout/IpduM_Cfg.h` states the number of multiplexed PDUs per direction. It
+also holds the switches for static and dynamic container handling. Compare the selected tables in
+`IpduM_PBcfg.c` with the wider set of cases handled by `NeoComServices/IpduM/IpduM_RxIndication.c`.
 
-In `_neoout/LdCom_Model_Export.arxml`, the two `LdComIPdu` entries both select TP. One sends and one
-receives. Follow `NeoComServices/LdCom/LdCom_Transmit.c` to `PduR_LdComTransmit` and inspect the
-reception callbacks in `LdCom_Receive.c`. These files establish the configured paths. A runtime trace
+In `_neoout/LdCom_Model_Export.arxml`, each `LdComIPdu` entry states its direction and its API type,
+interface or TP. In an **invented** project, `Demo_Text` with 100 bytes is one entry that receives with
+TP. For sending, follow `NeoComServices/LdCom/LdCom_Transmit.c` to `PduR_LdComTransmit`. For reception,
+inspect the callbacks in `LdCom_Receive.c`. These files establish the configured paths. A runtime trace
 would show when each path runs.
 
 #### 3. Worked Example

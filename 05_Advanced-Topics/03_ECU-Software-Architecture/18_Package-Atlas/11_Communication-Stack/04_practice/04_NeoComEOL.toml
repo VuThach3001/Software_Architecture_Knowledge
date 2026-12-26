@@ -1,0 +1,69 @@
+note = "atlas-communication-stack-n-04-neocomeol"
+
+[[item]]
+id = "atlas-communication-stack-q-0022"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does `NeoComEOL` contain?"
+options = ["A transport protocol for the assembly line", "The table of UDS services with their handlers", "Test sequences that diagnosis can start", "The driver for a production test connector"]
+answer = 2
+explanation = "The name suggests communication, but the package holds tests and the state machine that runs them. The protocol is in `NeoComDia` and `NeoComPtc`."
+
+[[item]]
+id = "atlas-communication-stack-q-0023"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know which tests this project contains. Where do you look first?"
+options = ["In the generated table of `NeoBasSvrAppl_StSdTSel` in `_neoout`", "In the folder list, because every folder is one test", "In `NeoConf/NeoComEOL`, because it holds the values", "In `NeoComDia/DcmDspUDS_RC`, because it starts them"]
+answer = 0
+explanation = "The table lists the tests with their functions. Several entries may share one function, and `NeoConf` has no folder for this package."
+
+[[item]]
+id = "atlas-communication-stack-q-0024"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The start request of a test is answered positively. What do you know?"
+options = ["The test has finished and the result is good", "The request was accepted; the test runs later", "The test runs inside the diagnostic task", "The actuator has reached its position"]
+answer = 1
+explanation = "The sequence runs in a slower task. The result must be asked for with a separate request."
+
+[[item]]
+id = "atlas-communication-stack-q-0025"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A project needs a new end-of-line test. Which packages do you touch, and which one stays unchanged?"
+model_answer = "Write a test function with the common interface, or reuse a standard test from `NeoBasSvrAppl_StSdT` with other parameters. Add an entry to the project's list in `NeoConf/NeoComDia`; the generator then writes the table. Set the calibration parameters of the test. The sequence `NeoBasSvrAppl_St` and Dcm itself do not change."
+rubric = [
+  "A function with the common interface, or a reused standard test",
+  "An entry in the list in `NeoConf/NeoComDia`",
+  "Parameters of the test are calibrated",
+  "The sequence stays unchanged",
+]
+
+[[item]]
+id = "atlas-communication-stack-q-0026"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "`NeoBasSvrAppl_St`, `_StLib`, `_StSdT`, `_StSdTSel`"
+back = "Sequence (runs the tests), library (requests, state, results), standard tests, selection (generates the table)."
+
+[[item]]
+id = "atlas-communication-stack-q-0027"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where is the project's list of end-of-line tests?"
+back = "In `NeoConf/NeoComDia`, next to the values of Dcm. There is no `NeoConf/NeoComEOL`."
+
+[[item]]
+id = "atlas-communication-stack-q-0028"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "UDS service behind end-of-line tests"
+back = "RoutineControl: start a routine, stop it, ask for its result."

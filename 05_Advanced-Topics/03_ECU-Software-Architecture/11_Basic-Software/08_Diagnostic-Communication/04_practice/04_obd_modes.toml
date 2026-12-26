@@ -1,0 +1,65 @@
+note = "ecu-bsw-diagnostic-communication-n-04-obd-modes"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0024"
+status = "reviewed"
+part = 3
+type = "mcq"
+prompt = "The answer to 01 20 is 41 20 80 02 00 01. Which PIDs does the ECU support in this group?"
+options = ["20, 21 and 2F", "21, 2F and 40", "21, 2E and 3F", "01, 0F and 20"]
+answer = 1
+explanation = "Bit 31 stands for PID 21, bit 17 for PID 2F and bit 0 for PID 40."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0025"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "By how many places does the code shift a one for PID 2C? The number is hexadecimal."
+answer = 20
+answer_unit = "places"
+abs_tolerance = 0
+explanation = "2C is 44 in decimal. The remainder of 44 / 32 is 12, and 32 - 12 = 20."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0062"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "When does the package build the mask of supported PIDs?"
+options = ["For each request, before the answer", "In every run of a cyclic process", "At startup, before the first request", "Only when the software is built"]
+answer = 2
+explanation = "An init function builds the array. A request only copies the finished word."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0027"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "How can one implementation serve an OBD request and a UDS request?"
+model_answer = "OBD requests go through generated handlers and the adapter to the function for service 01. For UDS, a DID range covers the OBD numbers. Its callbacks take the low byte of the DID as the PID and call the same library functions. The PIDs are therefore configured only once."
+rubric = ["OBD requests come through the adapter", "A DID range with callbacks handles the UDS requests", "The low byte of the DID is the PID", "Both ways end in the same library functions"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0028"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is an availability PID?"
+back = "A PID such as 00, 20 or 40. The answer is a 32-bit mask of the supported PIDs in the next group."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0029"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does the last bit of an availability mask mean?"
+back = "The next availability PID is supported, so it makes sense to ask for the next group."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0063"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is the difference between OBD services 01 and 02?"
+back = "Service 01 returns current values. Service 02 returns values that were stored with a fault. Both use the same PID numbers."

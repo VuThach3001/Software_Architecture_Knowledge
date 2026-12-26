@@ -11,7 +11,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Update_RamMirror_Ini] }
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Cdrv.c" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg_RequestQueue.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -31,12 +31,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    ISR["Producer: interrupt<br/>writes head"] -->|"1. data, 2. head + 1"| B["Ring buffer<br/>slots 0 ... N-1"]
-    B -->|"1. data, 2. tail + 1"| T["Consumer: task<br/>writes tail"]
-```
-*A ring buffer between an interrupt and a task. Each index has exactly one writer; that is what makes a lock unnecessary.*
+![Four slots. head and tail only count up, the lowest two bits select the slot. After five writes and one read the ring is full.](assets/31_stacks_and_queues-ring.svg)
+*A ring buffer between an interrupt (producer) and a task (consumer). Each index has exactly one writer; that is what makes a lock unnecessary.*
 
 **Two rules of access.** A *stack* gives back the newest element first (LIFO): `push` and `pop` work at the same end. A
 *queue* gives back the oldest first (FIFO): `enqueue` at one end, `dequeue` at the other. This says nothing about
@@ -96,14 +92,14 @@ a second producer, for example two interrupts that can preempt each other, the s
 - A queue where only the latest value matters. An old speed value is worse than none; one variable is enough.
 
 #### 2. In the Reference Package
-- **Log, newest first.** The trap logger treats its non-volatile data as a ring buffer of 4 entries. It shifts the old
+- **Log, newest first.** The trap logger treats its non-volatile data as a ring buffer. It shifts the old
   entries and copies the new trap to index 0
   ([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)).
-- **Job queue.** The generated request queue of NvM has eight standard slots and is served in order of arrival
+- **Job queue.** The request queue of NvM has a configured number of slots. Without job prioritisation it is served in order of arrival
   ([NVRAM manager](../../../19_AUTOSAR/09_Memory-Stack/01_learning/02_nvram_manager.md)).
 - **Between cores.** A small driver passes interrupt ids to another core through one FIFO per core
   ([Target port layer](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/06_target_port_layer.md)).
-- **Not a queue:** all 31 IOC channels of the RTE keep only the last value
+- **Not a queue:** an unqueued IOC channel keeps only the last value
   ([Cross-core communication](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes/01_learning/11_cross_core_communication.md)).
 
 #### 3. Worked Example

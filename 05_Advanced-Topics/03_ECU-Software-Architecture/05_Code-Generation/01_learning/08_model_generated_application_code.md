@@ -85,10 +85,9 @@ compile list gives:
 | Neither (hand-written C, configuration and RTE output) | about 5,660 | — |
 
 The ASCET units are spread over 62 top-level folders, from monitoring (`NeoMo`)
-and after-treatment (`NeoDnoxCtl`) to the air system (`NeoAirSnsr`), and one customer package
-holds 109 of them. 97 sit in `_neoout`, written there during configuration. Their banners mark them
+to the air system (`NeoAirSnsr`). Some sit in `_neoout`, written there during configuration. Their banners mark them
 as configuration-template sources, and each name joins a device with a library class
-(`<device>_neodelib_<class>_auto.c` for 92 of them, `<device>_neodalibenhd_<class>.c` for five):
+(`<device>_neodelib_<class>_auto.c` or `<device>_neodalibenhd_<class>.c`):
 they are per-device copies of library classes. The Simulink files are mostly
 infrastructure: 102 belong to the generator runtime in `NeoCdGen`, 31 to a diagnosis service
 library, 9 to `_neoout` and only six to application packages.
@@ -102,7 +101,7 @@ files written by the same generator run. Read in own words:
 | `<unit>_neoparvar.xml` | Data description: the unit's variables, parameters, messages, conversions | The data stage (one of the 1,396 entries of `neoparvar_files.lst`), see [note 06](06_calibration_and_measurement_data_code.md) |
 | `<unit>_ascet_confdata.xml` or `_matlab_confdata.xml` | Configuration items of the unit, mostly references to system constants | The configuration stage; the merged export `_neogen/neobuild/module/coreproc/merged_corecfg_export.xml` lists it |
 | `<unit>_types.h` (Simulink) | Model-specific types | The unit's own C file |
-| `<unit>_neospecdata.xml` | Diagnosis data: the unit's fault codes with name, debounce method and related settings | The diagnosis configuration: the merged export `merged_corecfg_export.xml` cites it as the source of each fault-code entry (1,141 references) |
+| `<unit>_neospecdata.xml` | Diagnosis data: the unit's fault codes with name, debounce method and related settings | The diagnosis configuration: the merged export `merged_corecfg_export.xml` cites it as the source of each fault-code entry |
 | `<unit>_neospecdoc.xml` | Document data: file name, author, function, revision | Not found in any build list (to verify who reads it) |
 
 So the generator's output splits in two: the C code that `build.compile` compiles, and

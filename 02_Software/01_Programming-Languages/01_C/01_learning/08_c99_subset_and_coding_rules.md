@@ -11,7 +11,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rules named in the text" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -30,13 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    C89["C89 / C90<br/>first standard"] --> C99["C99<br/>stdint, inline, //"]
-    C99 --> C11["C11<br/>atomics, static assert"]
-    C11 --> C17["C17<br/>corrections only"]
-    C17 --> C23["C23<br/>attributes, bool, nullptr"]
-```
+![Timeline from C89 to C23 with one typical line of code per edition.](assets/08_c99_subset_and_coding_rules-editions.svg)
 *Five editions. Most embedded projects fix one of them, usually C99 or C11, and switch parts of it off.*
 
 **What each edition brought**
@@ -89,7 +83,7 @@ analyser and explaining each deviation.
 - C files are compiled as C99 (`-c99`), with variable-length arrays switched off (`--no_vla`): a subset enforced by the compiler.
 - `-Wundef`, `-Wimplicit-int` and `-Wshadow` are on. Four compiler diagnostics are errors: an undefined macro in `#if`,
   a missing `return`, returning a pointer to a local variable, and an implicit function declaration.
-- The log of the project's compile group still holds about 29,800 warning lines for 6,551 files. Raising the important ones to
+- A compile of thousands of files can still print a very long list of harmless warnings. Raising the important ones to
   errors is what keeps them visible
   ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
 

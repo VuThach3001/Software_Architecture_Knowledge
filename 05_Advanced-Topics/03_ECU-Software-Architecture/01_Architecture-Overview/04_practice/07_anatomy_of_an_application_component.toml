@@ -15,7 +15,7 @@ id = "ecu-architecture-overview-q-0052"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Where is it decided that `NeoEGRClgLP_Mon_Proc` runs in `NeoTask_C0_Q1_100ms`?"
+prompt = "Where is it decided which task calls `NeoEGRClgLP_Mon_Proc`?"
 options = ["In `neoegrclglp_mon.c`", "In `neoegrclglp_mon_neoparvar.xml`", "In `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched`", "In `NeoConf/NeoOs/Os/Os_EcucValues.arxml`"]
 answer = 2
 explanation = "The schedule configuration lists processes per task body; the scheduling extension and the RTE generator turn it into task code."
@@ -54,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Files of the AUTOSAR-style component `neoesc_stack`"
-back = "`neoesc_stack.c` (runnables), `neoesc_stack_SWCD.arxml` (type, 19 runnables, ports, events), `neoesc_stack_EOC.arxml` (execution order), plus generated `Rte_neoesc_stack.h` and `Rte_neoesc_stack_Type.h`."
+back = "`neoesc_stack.c` (runnables), `neoesc_stack_SWCD.arxml` (type, runnables, ports, events), `neoesc_stack_EOC.arxml` (execution order), plus generated `Rte_neoesc_stack.h` and `Rte_neoesc_stack_Type.h`."
 
 [[item]]
 id = "ecu-architecture-overview-q-0057"

@@ -11,7 +11,7 @@ sources:
     - { package: NeoComServices, path: "NeoComServices/Com/Com_ReceiveSignal.c" }
     - { package: NeoComServices, path: "NeoComServices/Com/Com_RxIndication.c" }
     - { package: configuration_output, path: "_neoout/Com_Model_Export.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -114,12 +114,14 @@ by itself.
 
 #### 2. In the Reference Package
 
-In the reference package, count definition references ending in `ComSignal` and `ComIPdu` in
-`_neoout/Com_Model_Export.arxml`. The export contains 1,789 of the former and 337 of the latter. Follow a
-`ComIPduSignalRef` to see which field belongs to which payload. In `NeoComServices/Com`, compare the
-service entry points in `Com_SendSignal.c` and `Com_ReceiveSignal.c` with the incoming PDU callback in
-`Com_RxIndication.c`. The counts describe configuration entries across the export. An active network
-trace can cover a much smaller subset.
+In the reference package, `_neoout/Com_Model_Export.arxml` describes every signal and every I-PDU. Follow a
+`ComIPduSignalRef` to see which field belongs to which payload. To measure a configuration, count the
+definition references ending in `ComSignal` and `ComIPdu`. An **invented** project with 32 of the former
+and 9 of the latter has about 3.6 signals per I-PDU. Such counts describe configuration entries across
+the export. An active network trace can cover a much smaller subset.
+
+In `NeoComServices/Com`, compare the service entry points in `Com_SendSignal.c` and `Com_ReceiveSignal.c`
+with the incoming PDU callback in `Com_RxIndication.c`.
 
 #### 3. Worked Example
 

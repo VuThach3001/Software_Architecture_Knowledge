@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="t d">
+<title id="t">The path of a limited addition</title>
+<desc id="d">Generated code calls Add_limit_s16s16_s16 with 30000 and 5000. A runtime macro and a forwarding macro change the name. The library function Mfx_Add_s32s32_s16 adds the values and returns the limit 32767. Only this function is in the image.</desc>
+<style>
+text{fill:#152f43;font-family:system-ui,sans-serif}
+.title{font-size:29px;font-weight:750}.phase{font-size:18px;font-weight:650}.key{font-size:22px;font-weight:750}
+.name{font-size:15px;font-family:ui-monospace,Consolas,monospace}.body{font-size:17px;fill:#375165}.small{font-size:15px;fill:#375165}
+.step{fill:#fff;stroke:#ccd9e1;stroke-width:1.5}.active{fill:none;stroke:#00796b;stroke-width:4;opacity:0}
+@keyframes follow{0%,21%{opacity:1}25%,96%{opacity:0}100%{opacity:1}}
+@media screen and (prefers-reduced-motion:no-preference){.active{animation:follow 8s linear infinite}.a2{animation-delay:-6s}.a3{animation-delay:-4s}.a4{animation-delay:-2s}}
+</style>
+<rect width="1000" height="480" rx="20" fill="#f3f7fa"/>
+<text class="title" x="30" y="50">One limited addition, three names</text>
+<text class="body" x="30" y="80">Each layer passes the call on. Only the last one is machine code.</text>
+<path d="M140 400H860" stroke="#9db3c0" stroke-width="3"/>
+<g transform="translate(30 105)">
+<rect class="step" width="220" height="265" rx="16"/>
+<path d="M1 55V16Q1 1 16 1H204Q219 1 219 16V55Z" fill="#cfe8ff"/>
+<text class="phase" x="110" y="35" text-anchor="middle">1 Generated C</text>
+<text class="key" x="110" y="95" text-anchor="middle">call</text>
+<text class="name" x="110" y="130" text-anchor="middle">Add_limit_s16s16_s16</text>
+<text class="body" x="110" y="170" text-anchor="middle">x = 30,000</text>
+<text class="body" x="110" y="193" text-anchor="middle">y = 5,000</text>
+<text class="small" x="110" y="240" text-anchor="middle">Written by the generator</text>
+<rect class="active a1" width="220" height="265" rx="16"/>
+</g>
+<circle cx="140" cy="400" r="8" fill="#00796b"/>
+<g transform="translate(270 105)">
+<rect class="step" width="220" height="265" rx="16"/>
+<path d="M1 55V16Q1 1 16 1H204Q219 1 219 16V55Z" fill="#e6d9ff"/>
+<text class="phase" x="110" y="35" text-anchor="middle">2 Runtime macro</text>
+<text class="key" x="110" y="95" text-anchor="middle">macro</text>
+<text class="name" x="110" y="130" text-anchor="middle">NeoSrvB_Add_S32S32_S16</text>
+<text class="body" x="110" y="170" text-anchor="middle">Both inputs become</text>
+<text class="body" x="110" y="193" text-anchor="middle">sint32</text>
+<text class="small" x="110" y="240" text-anchor="middle">Gone after preprocessing</text>
+<rect class="active a2" width="220" height="265" rx="16"/>
+</g>
+<circle cx="380" cy="400" r="8" fill="#00796b"/>
+<g transform="translate(510 105)">
+<rect class="step" width="220" height="265" rx="16"/>
+<path d="M1 55V16Q1 1 16 1H204Q219 1 219 16V55Z" fill="#e6d9ff"/>
+<text class="phase" x="110" y="35" text-anchor="middle">3 Forwarding macro</text>
+<text class="key" x="110" y="95" text-anchor="middle">macro</text>
+<text class="name" x="110" y="130" text-anchor="middle">Mfx_Add_s32s32_s16</text>
+<text class="body" x="110" y="170" text-anchor="middle">Same inputs,</text>
+<text class="body" x="110" y="193" text-anchor="middle">AUTOSAR name</text>
+<text class="small" x="110" y="240" text-anchor="middle">Gone after preprocessing</text>
+<rect class="active a3" width="220" height="265" rx="16"/>
+</g>
+<circle cx="620" cy="400" r="8" fill="#00796b"/>
+<g transform="translate(750 105)">
+<rect class="step" width="220" height="265" rx="16"/>
+<path d="M1 55V16Q1 1 16 1H204Q219 1 219 16V55Z" fill="#d9f2d9"/>
+<text class="phase" x="110" y="35" text-anchor="middle">4 Library function</text>
+<text class="key" x="110" y="95" text-anchor="middle">code</text>
+<text class="name" x="110" y="130" text-anchor="middle">sum = 35,000</text>
+<text class="body" x="110" y="170" text-anchor="middle">Above the sint16 limit:</text>
+<text class="body" x="110" y="193" text-anchor="middle">returns 32,767</text>
+<text class="small" x="110" y="240" text-anchor="middle">One function in the image</text>
+<rect class="active a4" width="220" height="265" rx="16"/>
+</g>
+<circle cx="860" cy="400" r="8" fill="#00796b"/>
+<text class="body" x="500" y="445" text-anchor="middle">A plain addition with a cast would return -30,536 for the same inputs.</text>
+</svg>

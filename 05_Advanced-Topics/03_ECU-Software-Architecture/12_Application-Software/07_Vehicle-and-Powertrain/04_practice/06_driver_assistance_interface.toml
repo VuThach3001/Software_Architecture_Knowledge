@@ -1,0 +1,67 @@
+note = "ecu-asw-vehicle-and-powertrain-n-06-driver-assistance-interface"
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0036"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Which quantity does an assistance function give to the longitudinal control?"
+options = ["An engine torque", "An acceleration", "A gear number", "A fuel quantity"]
+answer = 1
+explanation = "The longitudinal control then turns the acceleration into force and torque."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0037"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "What does the package `NeoDrAs` hold?"
+options = ["A complete distance control", "A radar sensor driver", "The arbitration of all torques", "The inclination of the road"]
+answer = 3
+explanation = "The component `NeoACCI_FrcRoad` provides it as an angle. The assistance functions in the note are general knowledge."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0038"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: a vehicle of 2,000 kg shall accelerate with 0.4 m/s² on a flat road. Roll and air resistance are 300 N, the wheel radius is 0.30 m. Which torque is needed at the wheels?"
+answer = 330
+answer_unit = "Nm"
+abs_tolerance = 0.1
+explanation = "2,000 × 0.4 = 800 N. 800 + 300 = 1,100 N. 1,100 × 0.30 = 330 Nm."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0039"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values, arbitration by the larger request: the assistance asks for 420 Nm at the wheels and the driver for 350 Nm. Which torque goes to the powertrain?"
+answer = 420
+answer_unit = "Nm"
+abs_tolerance = 0.1
+explanation = "max(420, 350) = 420 Nm. The assistance function decides."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0040"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Give two reasons for a component that only converts the road inclination."
+back = "One place for the unit and one place for the sign."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0041"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is needed before two torque requests can be compared?"
+back = "Both must use the same quantity at the same place, for example torque at the wheels."
+
+[[item]]
+id = "ecu-asw-vehicle-and-powertrain-q-0042"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why is the slope force used as a pre-control?"
+back = "The torque changes together with the road. The controller only has to correct small errors."

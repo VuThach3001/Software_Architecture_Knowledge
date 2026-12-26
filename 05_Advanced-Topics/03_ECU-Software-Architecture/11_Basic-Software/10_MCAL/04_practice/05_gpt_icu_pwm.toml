@@ -1,0 +1,72 @@
+note = "ecu-bsw-mcal-n-05-gpt-icu-pwm"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0029"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A PWM channel has no start offset. Which function writes its start period and duty into the timer registers?"
+options = [
+  "`Pwm_Init`",
+  "`neo_Gtm_Init`",
+  "`Port_Init`",
+  "`neo_IoMcuPwm`",
+]
+answer = 1
+explanation = "The Pwm generator forwards the start values to `neo_Gtm`. Without a start offset, `Pwm_Init` only enables output and counter."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0030"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented numbers: a PWM has 2,000 ticks of 500 ns. A new duty is written when the counter is at 1,500. After how many µs does it take effect?"
+answer = 250
+answer_unit = "µs"
+abs_tolerance = 0.5
+explanation = "2,000 - 1,500 = 500 ticks. 500 × 500 ns = 250 µs."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0031"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Why does the driver block the copy from shadow to active registers before it writes a new period and pulse?"
+model_answer = "Period and pulse are two registers. If the period ends between the two writes, the hardware would copy the new period with the old pulse. Blocking the copy makes both values valid together at the end of a period."
+rubric = [
+  "Two registers must change together",
+  "The end of the period can fall between two writes",
+  "After the release both are copied together",
+]
+
+[[item]]
+id = "ecu-bsw-mcal-q-0032"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Eight channels share the register with the enable bits. Why is no lock needed?"
+back = "The register takes a two-bit command per channel, and one command means \"no change\". One write changes one channel."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0065"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Name three destinations of a PWM signal from the timer module."
+back = "A pin of the microcontroller, the serial link to the power stages, or the trigger input of an ADC unit."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0034"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why does each PWM channel have its own state variable and not one array?"
+back = "The linker can then place each state in RAM near the core that uses the channel."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0035"
+status = "reviewed"
+part = 4
+type = "card"
+prompt = "A PWM output must stop at once. Which AUTOSAR function helps?"
+back = "`Pwm_SetOutputToIdle`. It sets the idle level immediately and does not wait for the end of the period."

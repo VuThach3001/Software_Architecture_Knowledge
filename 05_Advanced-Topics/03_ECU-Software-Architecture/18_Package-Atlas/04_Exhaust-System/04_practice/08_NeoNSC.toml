@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-08-neonsc"
+
+[[item]]
+id = "atlas-exhaust-system-q-0043"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does the letter S at the end of `__NeoNSCS` stand for?"
+options = ["Sensor", "Storage", "Service", "Schedule"]
+answer = 2
+explanation = "The folder belongs to the service part of the package."
+
+[[item]]
+id = "atlas-exhaust-system-q-0044"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You need the temperature of the exhaust gas near a storage catalyst. Which package offers it?"
+options = ["`NeoNSC`", "`NeoExhMod`", "`NeoComEOL`", "`NeoEGSDia`"]
+answer = 1
+explanation = "`NeoExhMod` is the model of the exhaust line and offers temperatures and flows."
+
+[[item]]
+id = "atlas-exhaust-system-q-0045"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "How does a value of a tester come into `NeoNSC`?"
+model_answer = "A configuration file in `__NeoNSCS` describes the value and names two functions, one to read and one to write. When a tester asks, the diagnosis calls one of these functions. The package stores the value and sends a notice to the service coordination."
+rubric = ["Configuration file names two functions", "Diagnosis calls a function when a tester asks", "Package passes a notice on"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0046"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do the files of `NeoNSC` contain?"
+back = "Shared definitions for a NOx storage catalyst and a service function for a diagnostic tester."
+
+[[item]]
+id = "atlas-exhaust-system-q-0047"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which AUTOSAR module handles requests of a tester?"
+back = "The diagnostic communication manager, `Dcm`."
+
+[[item]]
+id = "atlas-exhaust-system-q-0048"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is special about a NOx storage catalyst compared with SCR?"
+back = "It needs no second tank. It first stores NOx and turns it into nitrogen in a short second phase."

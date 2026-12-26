@@ -5,10 +5,10 @@ id = "ecu-os-and-scheduling-q-0033"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which OS-Application owns `SystemTimer` and the three schedule tables?"
-options = ["`NeoApp_0_Q_1`", "`NeoApp_0_C_1`", "`NeoApp_1_Q_1`", "`NeoApp_2_Q_1`"]
+prompt = "In the training project of the note, `SystemTimer` and the schedule tables are on core X, partition `Q`. Which OS-Application owns them?"
+options = ["`NeoApp_Y_Q_1`", "`NeoApp_Y_C_1`", "`NeoApp_X_Q_1`", "`NeoApp_Z_Q_1`"]
 answer = 2
-explanation = "The system timer, its ISR and all schedule tables are on core 1 in `NeoApp_1_Q_1`."
+explanation = "The name is `NeoApp_<core>_<partition>_<instance>`. A schedule table must use a counter of its own core, so both are owned there."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0125"
@@ -21,25 +21,25 @@ answer = 1
 explanation = "The application keeps privileged mode, but its writes are restricted in the same way as those of a non-trusted application (SWS_OS 7.7.1.2)."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0035"
+id = "ecu-os-and-scheduling-q-0137"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which core runs the most interrupt service routines?"
-options = ["Core 3", "Core 0", "Core 1", "Core 5"]
+prompt = "In a table of tasks and ISRs per core, one core has very few tasks but most of the ISRs. What does this core mainly do?"
+options = ["It serves peripherals", "It runs the slow rasters", "It runs the background work", "It starts the other cores"]
 answer = 0
-explanation = "`NeoApp_3_Q_1` owns 24 ISRs (timers, DMA, ADC, SENT, MSC) but only 4 tasks."
+explanation = "ISRs react to timers, converters and bus controllers. A core with many ISRs and few tasks takes this work away from the cores that calculate."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0130"
+id = "ecu-os-and-scheduling-q-0138"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The reference package has 80 ISRs. 24 of them belong to `NeoApp_3_Q_1`. What share of all ISRs does core 3 serve?"
-answer = 30
+prompt = "Invented project: 15 ISRs, 9 of them on core Z. What share of all ISRs does core Z serve?"
+answer = 60
 answer_unit = "%"
 abs_tolerance = 0.1
-explanation = "The safety application of core 3 has no ISR, so core 3 serves 24 of 80: 24 / 80 = 0.30."
+explanation = "9 / 15 = 0.60."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0037"
@@ -47,15 +47,15 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "OS-Applications of the reference package"
-back = "12, two per core: `NeoApp_<n>_Q_1` (QM) and a small safety one, `NeoApp_<n>_C_1` (cores 0–3) or `NeoApp_<n>_A_1` (cores 4–5). Each belongs to one core and one `EcucPartition`."
+back = "Named `NeoApp_<core>_<partition letter>_1`; one core can have several. Each one references its core (`OsApplicationCoreRef`) and its own `EcucPartition` (`OsAppEcucPartitionRef`)."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0038"
+id = "ecu-os-and-scheduling-q-0139"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Work split per core"
-back = "Core 0: slow application rasters, engine-synchronous tasks. Core 1: fast rasters, system timer, schedule tables. Core 2: communication, slow-raster trigger. Cores 3–4: peripheral and crank/cam interrupts. Core 5: second application group."
+prompt = "How do you find the work split between the cores from the OS values?"
+back = "Every OS-Application references one core and lists its tasks, ISRs, counters and schedule tables. Count these references per OS-Application and add them up per core. Many ISRs and few tasks: the core serves peripherals. The core of the system timer also owns the schedule tables."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0039"

@@ -52,10 +52,10 @@ sequenceDiagram
     participant M as Configuration model
     participant G as NvM_GenerateCode
     participant F as _neofwd file
-    O->>M: add 55 NvM block descriptors (24 from the trap logger)
-    NF->>M: one block per SWC NV block need (switch off here: none)
+    O->>M: add NvM block descriptors, for example one per core for the trap logger
+    NF->>M: one block per SWC NV block need, if its switch is on
     G->>M: read merged NvM configuration
-    Note over G: writes NvM_Cfg.c/.h with 79 blocks
+    Note over G: writes NvM_Cfg.c/.h with all blocks
     M->>F: at the end of the run: every forwarded value saved as one ARXML file
 ```
 *Forwarders change the shared configuration model; generators read the merged model; the forwarded part is saved separately in `_neofwd` when the run ends.*
@@ -76,19 +76,17 @@ reach phase 2 through what the generators and exporters wrote into `_neoout`. Th
 person wrote and what a tool derived never mix on disk
 ([Two phase build](../../02_Workspace-and-Build-Pipeline/01_learning/03_two_phase_build.md)).
 
-Containers in the forwarded file can carry an administrative mark `FWD-STATE=DELETED` (61
-times): a forwarder can also **remove** a container that some values file contributed. Five
-of the eight sensor-gradient NvM blocks from `NeoConf/NeoDELib/NeoDELib_StdSens/daswcomps_stdsnsr_ecucvalues.arxml`
-are marked this way by the device-encapsulation component action
-(`neodaswcpt_multiinstnsrv_action`, `NeoDELib/__NeoDASwCpt/neodaswcpt.neobam`) and are missing from the
-generated NvM configuration (to verify why these five).
+Containers in the forwarded file can carry an administrative mark `FWD-STATE=DELETED`: a forwarder can also **remove** a container that some values file
+contributed. For example, a component library ships one NvM block for each possible sensor, and its
+forwarder removes the blocks of sensors that the project does not use. Such a block is in the values file
+but not in the generated NvM configuration.
 
 ##### Four kinds of forwarding
 
 | Forwarder | Reads | Writes into |
 |---|---|---|
 | `NvM_ForwardServiceNeeds` (NvM itself) | NV block needs in software-component descriptions | NvM: one block descriptor per need |
-| `ComMForwarder` (ComM) | ComM's general settings, NM partial-networking references, PDU routing paths | declared: NvM (block length, RAM address), Com (notification, callback header), the description generator (module entries, data types); in this run 124 description-generator entries and Com's callback header, nothing into NvM |
+| `ComMForwarder` (ComM) | ComM's general settings, NM partial-networking references, PDU routing paths | declared: NvM (block length, RAM address), Com (notification, callback header), the description generator (module entries, data types); which of them are written depends on the project |
 | `neo_IoExt<Device>_ForwardDevInfo` (external I/O devices) | the device driver's own configuration | I/O signal services: register as a diagnostic device, as an external DIO, PWM or timer device, as a power-monitoring device |
 | `neo_OsArSchedExtn_OsTaskPeriod_Forward`, `…_Trigger_Forward` | converted process schedule | OS and scheduling values |
 
@@ -100,10 +98,9 @@ then walks all NV block descriptors of NV-block components and all service depen
 needs are NV block needs, creates an NvM block descriptor for each, named like the NV block
 descriptor or the service dependency it came from, and sets its parameters from the needs (management type, CRC, write protection,
 auto-validation, …). A second need with the same block name is reported as an error instead
-of silently overwriting the first. In this project the switch is not set (the parameter is in
-no values file, and the code defaults to off), so the action runs for a second and creates
-nothing: none of the forwarded NvM blocks carries its mark. The same module's
-`NvM_ForwardWriteMon` adds the block of the optional write monitor (one block here).
+of silently overwriting the first. A project that does not enable the switch describes these blocks
+in values files instead. The `FWD_INFO` marks show which way a block came. The same module's
+`NvM_ForwardWriteMon` adds the block of the optional write monitor.
 
 In the Perl core log the variants are visible by name: `ForwardDevInfo` (8 modules),
 `ForwardPresetData` (5), `ForwardToMcal` and `PreForward` (1 each), next to 59 plain Forward
@@ -115,23 +112,20 @@ steps — each a different kind of hand-over between core modules.
 > own values, or the switch that enables the forwarder — and run the configuration process again.
 
 #### 3. Worked Example
-**Who gave NvM its blocks?** Grouping the 55 NvM block descriptors in the forwarded file by the
-action named in their `FWD_INFO` mark:
+**Who gave NvM its blocks?** Group the NvM block descriptors in the forwarded file by the
+action named in their `FWD_INFO` mark. In the **invented** project of
+[note 02](02_project_values_per_module.md), which has three cores, the file holds 11 of them:
 
-| Action that wrote the block | Blocks |
+| Action that wrote the block | Blocks (invented) |
 |---|---:|
-| `neo_TrapLog_Generate`: registers, context and call stack, one per core and one common, plus three more | 24 |
-| `neo_OsMeasmt_NvM_Forward`: multi-stack trace (6) and OS measurement (1) | 7 |
-| `neodaswcpt_multiinstnsrv_action`: sensor-gradient counters (5 of them marked deleted) | 8 |
-| `neo_SyC_…` forwarders: system states, observation counters, real-time clock | 6 |
-| `neo_Reset_Generate`: reset history | 2 |
-| One each: EcuM, crypto keys, main relay, real-time-clock signal, OS measurement, external I/O library, NvM write monitor; one without a mark | 8 |
+| `neo_TrapLog_Generate`: two kinds of record, for each kind one block per core and one common block | 8 |
+| `neo_Reset_Generate`: reset history | 1 |
+| `NvM_ForwardWriteMon`: write monitor | 1 |
+| A component library's forwarder: a block of an unused sensor, marked deleted | 1 |
 
-*Own count from `_neofwd/ecuc_configuration_values_fwd.arxml`.*
-
-So the trap logger's own generate action alone accounts for a block per core and kind of
-record: if the number of cores changed, the forwarded set would change without anyone editing
-NvM. That is the strength of forwarding — and the reason the final NvM configuration (79
+The trap logger alone writes 2 × (3 + 1) = 8 blocks, one per core and kind of
+record plus the common ones: if the number of cores changed, the forwarded set would change without anyone editing
+NvM. That is the strength of forwarding — and the reason the final NvM configuration (20
 blocks, see [note 02](02_project_values_per_module.md)) can only be read from generated output.
 
 #### 4. Elsewhere

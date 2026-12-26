@@ -1,0 +1,66 @@
+note = "atlas-infrastructure-n-03-neocalsup"
+
+[[item]]
+id = "atlas-infrastructure-q-0013"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A tool writes a new value for a constant over XCP. Which module of `NeoCalSup` receives the write request?"
+options = ["`neo_Distab`", "`neo_CalWup`", "`neo_BypAdapt`", "`neo_Dme`"]
+answer = 3
+explanation = "The XCP module is a client of `neo_Dme`, which redirects the flash block to RAM. `neo_Distab` only collects measured values."
+
+[[item]]
+id = "atlas-infrastructure-q-0014"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You need the configuration of the bypass over XCP. Where is it?"
+options = ["In a folder of its own for `neo_SvbbXcp`", "In the configuration of `neo_Svbb`", "In the configuration of the XCP module", "In the configuration of `neo_BypAdapt`"]
+answer = 1
+explanation = "The four bypass add-ons have no configuration folder. The generator and the values of `neo_Svbb` cover them."
+
+[[item]]
+id = "atlas-infrastructure-q-0015"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A colleague says: 'XCP, bypass and hooks are the same thing.' Separate the three terms."
+model_answer = """
+XCP is the protocol between the tool and the ECU. Its module is in the communication package and not in
+`NeoCalSup`. A bypass replaces the result of a function by the result of a prototype. The service-based
+form wraps a whole process and uses the answer in the same cycle. The hooks-based form replaces one value
+at one place and uses the answer of the cycle before. XCP can carry the data of a bypass, but it is not
+the bypass itself.
+"""
+rubric = [
+  "XCP is the tool protocol, in another package",
+  "A bypass replaces a result of the software",
+  "Service-based: wraps a process, same cycle",
+  "Hooks-based: one value, answer of the cycle before",
+  "XCP is only one possible transport for a bypass",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0016"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "The four jobs of `NeoCalSup`"
+back = "Emulation of constants in RAM, measurement tables for a probe, bypass of functions, and calibration wake-up."
+
+[[item]]
+id = "atlas-infrastructure-q-0017"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "`neo_Eec` and `neo_Dme`: who does what?"
+back = "`neo_Eec` owns the overlay RAM: it prepares, checks and shares it out. `neo_Dme` uses it to redirect flash blocks for write requests."
+
+[[item]]
+id = "atlas-infrastructure-q-0018"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why is a C function in `NeoCalSup` no proof that it runs?"
+back = "The package holds code for several chip families and access paths. The configuration selects a part of it. The generated header shows the selection."

@@ -72,7 +72,7 @@ Each note has three exercises and three flashcards in `04_practice/`.
 | 08 | [Measurement and calibration support](01_learning/08_measurement_and_calibration_support.md) · [practice](04_practice/08_measurement_and_calibration_support.toml) | `01_learning/08_measurement_and_calibration_support.md` | reviewed |
 
 ## In the Reference Package
-- The RTE generator produces `Rte.c`, 97 task source files and 2,685 headers in the RTE file groups. For the task bodies, message transfers and scheduler headers, see [RTE and legacy processes](../../../05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes/README.md).
+- The RTE generator produces `Rte.c`, one source file per task and 2,685 headers in the RTE file groups. For the task bodies, message transfers and scheduler headers, see [RTE and legacy processes](../../../05_Advanced-Topics/03_ECU-Software-Architecture/10_RTE-and-Legacy-Processes/README.md).
 - Package pages: [Rte](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/16_RTE/)
 
 ## Practice

@@ -1,0 +1,65 @@
+note = "ecu-bsw-can-stack-n-07-configuration-generators"
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0043"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Which kind of action changes the configuration but writes no C code?"
+options = ["A validator", "A generator", "A compiler", "A forwarder"]
+answer = 3
+explanation = "Forwarders add or change values. Validators only read them. Generators write the code."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0045"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "A CanIf value in the generated table is wrong. The project folder of CanIf looks correct. Where can the value come from, and how do you search?"
+model_answer = "Forwarder actions of another package also write CanIf values, for example the network data and the length check callback. Look in the manifests for actions that create CanIf values. Then check their inputs and their logs."
+rubric = ["Another package forwards values into CanIf", "Find the actions that create CanIf values in the manifests", "Check the inputs and logs of those actions"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0046"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Which pair uses Java classes with FreeMarker templates?"
+options = ["CanIf and CanSM", "CanNm and CanTrcv", "The driver and CanIf", "CanSM and CanNm"]
+answer = 1
+explanation = "CanNm and CanTrcv use Java and FreeMarker. The driver, CanIf and CanSM use Xpand and Xtend."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0048"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which generated file do you open first to look up a CAN driver or CanIf setting?"
+back = "The CSV report of the CAN stack in the output folder. It lists the settings in readable form."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0049"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why do validators run before generators?"
+back = "A bad configuration then stops the build before any code is written from it."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0082"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "An invented waiting time of 0.6 s is configured. The main function runs every 20 ms. Which number does the generator write into the C table?"
+answer = 30
+answer_unit = "ticks"
+abs_tolerance = 0
+explanation = "(0.6 × 1000) / (0.02 × 1000) = 600 / 20 = 30."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0083"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "A time of 0.205 s is converted into 10 ms ticks. What must you watch?"
+back = "The result is 20.5, but a tick count is a whole number. Use times that are multiples of the period, and check the generated value."

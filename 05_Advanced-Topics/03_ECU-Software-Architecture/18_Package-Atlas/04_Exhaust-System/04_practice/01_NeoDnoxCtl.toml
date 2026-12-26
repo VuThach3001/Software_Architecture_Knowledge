@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-01-neodnoxctl"
+
+[[item]]
+id = "atlas-exhaust-system-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You look for the function that turns a wanted urea quantity into an opening time. Which group do you open?"
+options = ["`NeoUHC`", "`NeoUDC`", "`NeoPFC`", "`NeoDnoxHsi`"]
+answer = 1
+explanation = "`NeoUDC` is the dosing group. `NeoUHC` is about heating and `NeoPFC` about pressure."
+
+[[item]]
+id = "atlas-exhaust-system-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What do the files in `NeoConf/NeoDnoxCtl` describe?"
+options = ["Tasks of the operating system", "Messages of the vehicle network", "Blocks of the non-volatile memory", "Pins of the microcontroller"]
+answer = 2
+explanation = "They describe memory blocks of heating components: name, content, start value and moment of writing."
+
+[[item]]
+id = "atlas-exhaust-system-q-0003"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "How do `NeoDnoxCtl`, `NeoSCRDev` and `NeoDosCpt` share the work of the dosing system?"
+model_answer = "`NeoDnoxCtl` is the control and decides what should happen. `NeoSCRDev` wraps the sensors and heaters as devices. `NeoDosCpt` is the complex driver that produces the signals for the dosing components."
+rubric = ["`NeoDnoxCtl` decides", "`NeoSCRDev` holds sensors and heaters as devices", "`NeoDosCpt` drives the dosing components"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0004"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "How do you find the folder of a signal in `NeoDnoxCtl`?"
+back = "By the prefix. The signal, the component and the folder of one group start with the same letters."
+
+[[item]]
+id = "atlas-exhaust-system-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which package offers the state control in which `NeoDnoxCtl` is registered as a user?"
+back = "`NeoSysB`, with the module `neo_SyC`. The build generates a header with the functions for this user."
+
+[[item]]
+id = "atlas-exhaust-system-q-0006"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does SCR mean, and what does the urea become?"
+back = "Selective catalytic reduction. In the hot gas the urea becomes ammonia, which reacts with NOx in the catalyst."

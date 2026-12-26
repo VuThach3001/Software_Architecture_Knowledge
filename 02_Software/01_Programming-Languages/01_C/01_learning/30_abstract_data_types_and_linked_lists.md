@@ -9,7 +9,7 @@ sources:
     - { title: "MISRA C:2012", section: "Dir 4.8, Dir 4.12, Rules 18.4, 21.3" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Update_RamMirror_Ini] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -28,16 +28,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    H["log.head"] --> A["id 30<br/>next"]
-    A --> B["id 10<br/>next"]
-    B --> C["id 20<br/>next"]
-    C --> N["NULL"]
-    F["free_list"] --> P["unused node<br/>next"]
-    P --> N2["NULL"]
-```
-*Used and unused nodes come from one static array. The order of the list is in the pointers, not in the addresses.*
+![Node 30 is inserted between 20 and 40. The new node is linked to 40 before 20 is linked to the new node.](assets/30_abstract_data_types_and_linked_lists-insert.svg)
+*The order of the list is in the pointers, not in the addresses. Used and unused nodes can come from one static array.*
 
 **An abstract data type (ADT)** is described by what you can *do* with it: open a log, add an event, count the events. How the data is
 stored is a private matter of one `.c` file. In C an **opaque type** does this:
@@ -107,9 +99,9 @@ can fragment, and the RAM use is known at link time. "Pool empty" is then a norm
 - A search without a limit. A damaged pointer turns the list into a ring, and the loop never ends. The pool size is a natural bound.
 
 #### 2. In the Reference Package
-The notes on the package describe fixed arrays rather than linked lists. The trap log, for example, keeps the last four traps in a ring buffer: a new trap
+The notes on the package describe fixed arrays rather than linked lists. The trap log, for example, keeps the latest traps in a ring buffer: a new trap
 moves the older entries by one and goes to index 0
-([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)). With four entries the moving costs little,
+([Trap logging](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/12_trap_logging.md)). With a few entries the moving costs little,
 and an array can be stored in non-volatile memory as it is; pointers could not. Whether the OS kernel uses lists inside is not in these notes (to verify).
 
 #### 3. Worked Example

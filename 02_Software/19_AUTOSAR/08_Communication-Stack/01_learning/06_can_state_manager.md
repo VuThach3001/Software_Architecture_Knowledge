@@ -12,7 +12,7 @@ sources:
     - { package: NeoCanStack, path: "NeoCanStack/CanSM/CanSM_Main.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanSM/CanSM_ControllerBusoff.c" }
     - { package: configuration_output, path: "_neoout/CanSM_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -119,23 +119,23 @@ interval from the latest bus-off event. The controller restart can occupy part o
 
 #### 2. In the Reference Package
 
-In the reference package, `_neoout/CanSM_Cfg.h` selects one CAN network and one CAN controller with
-transceiver support enabled. Under `NeoCanStack/CanSM/`, start with the request handler in
+In the reference package, `_neoout/CanSM_Cfg.h` sets the number of CAN networks and CAN controllers and
+the switch for transceiver support. Under `NeoCanStack/CanSM/`, start with the request handler in
 `CanSM_RequestComMode.c`. Next inspect `CanSM_Main.c` for the scheduled processing and
 `CanSM_ControllerBusoff.c` for the callback and recovery logic. The latter file contains both controller
 mode and PDU mode requests.
 
 #### 3. Worked Example
 
-Assume a bus-off event at 100 ms, a first recovery delay of 50 ms and no additional delay. The controller
-restart indication arrives at 130 ms. Assume the network still needs full communication and CanSM can act
-exactly when the delay expires.
+All times here are **invented**. Assume a bus-off event at 100 ms, a first recovery delay of 200 ms
+and no additional delay. The controller restart indication arrives at 130 ms. Assume the network
+still needs full communication and CanSM can act exactly when the delay expires.
 
-The earliest return to online operation in this example is 150 ms. At controller restart, 30 ms of the
-recovery interval have already passed. Only 20 ms remain. Starting a fresh 50 ms timer at the restart
-indication would predict 180 ms and overestimate the interruption.
+The earliest return to online operation in this example is 300 ms. At controller restart, 30 ms of the
+recovery interval have already passed. Only 170 ms remain. Starting a fresh 200 ms timer at the restart
+indication would predict 330 ms and overestimate the interruption.
 
-If the restart indication arrives at 160 ms instead, the delay alone cannot restore transmission at 150
+If the restart indication arrives at 320 ms instead, the delay alone cannot restore transmission at 300
 ms. Both conditions must hold. On a target, also record the processing instant when CanSM acts on them.
 
 #### 4. Elsewhere

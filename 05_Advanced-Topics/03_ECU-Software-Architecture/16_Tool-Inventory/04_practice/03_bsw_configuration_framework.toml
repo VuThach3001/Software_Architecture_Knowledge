@@ -1,0 +1,68 @@
+note = "ecu-tool-inventory-n-03-bsw-configuration-framework"
+
+[[item]]
+id = "ecu-tool-inventory-q-0015"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Who delivers the generator for one BSW module?"
+options = ["The compiler supplier", "The framework itself", "The module package", "The RTE generator"]
+answer = 2
+explanation = "The framework uses generators that are delivered as part of the individual modules (TR_Methodology 3.6.3.2)."
+
+[[item]]
+id = "ecu-tool-inventory-q-0016"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A header in `_neoout` has no version block. What can you conclude?"
+options = ["Nothing certain, since some generators write no block", "It was written by hand and copied to the folder", "Its generator stopped before the end of the file", "It belongs to phase 2 and not to phase 1"]
+answer = 0
+explanation = "The block proves generation, but a missing block proves nothing. `NvM_Cfg.h` is generated and has only a copyright header."
+
+[[item]]
+id = "ecu-tool-inventory-q-0017"
+type = "numeric"
+status = "reviewed"
+part = 2
+prompt = "340 of 2,389 C files and headers in `_neoout` have a generator entry. How many do not have one?"
+answer = 2049
+answer_unit = "files"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-tool-inventory-q-0018"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Explain why it is useful that the generator belongs to the module and not to the framework."
+model_answer = "A new module version brings a generator that fits its own code and parameters. The framework stays unchanged and offers the model, the order of the steps and the logs. Modules from different teams can be updated independently."
+rubric = [
+  "New module version brings its matching generator",
+  "Framework stays unchanged",
+  "Framework offers model, order and logs",
+]
+
+[[item]]
+id = "ecu-tool-inventory-q-0019"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What are the three inputs of a BSW configuration framework?"
+back = "Parameter definitions, project values and the module generators."
+
+[[item]]
+id = "ecu-tool-inventory-q-0020"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two entries of the version block matter, and what do they name?"
+back = "Generator: the BSW module package and its version. Editor: the workbench and its version."
+
+[[item]]
+id = "ecu-tool-inventory-q-0021"
+type = "card"
+status = "reviewed"
+part = 4
+prompt = "Where does Kconfig stop, compared with an AUTOSAR configuration?"
+back = "It has options with ranges and dependencies, but no containers with many instances and no ARXML."

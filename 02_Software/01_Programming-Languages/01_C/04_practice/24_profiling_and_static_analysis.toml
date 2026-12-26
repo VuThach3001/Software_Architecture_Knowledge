@@ -3,7 +3,7 @@ note = "c-n-24-profiling-and-static-analysis"
 [[item]]
 id = "c-q-2401"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A function takes 60 % of the run time. You make it 3 times faster. By which factor does the whole program get faster?"
 answer = 1.667
@@ -14,7 +14,7 @@ explanation = "1 / (0.4 + 0.6 / 3) = 1 / 0.6 = 1.667."
 [[item]]
 id = "c-q-2402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Where do the times in a gprof profile come from?"
 options = ["From a clock read at the start and end of each call", "From counting the executed instructions", "From sampling the program counter at intervals", "From the sizes of the functions in the ELF file"]
@@ -24,7 +24,7 @@ explanation = "Only the call counts come from inserted code. The times are sampl
 [[item]]
 id = "c-q-2403"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A static analyser reports a null pointer access on a path that the callers make impossible. What is this?"
 options = ["A false positive", "A false negative", "A coverage gap", "A sampling error"]
@@ -34,7 +34,7 @@ explanation = "The report concerns a path that cannot happen. A false negative w
 [[item]]
 id = "c-q-2404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "In the worked example, `add_checksum` is called 40,000 times and `count_pairs` once. Why is `count_pairs` the hot spot, how does gcov show it, and what is the repair?"
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Call count is not run time", "Quadratic number of comparisons", "gcov
 [[item]]
 id = "c-q-2405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "gprof, gcov, `-fanalyzer`: one sentence each"
 back = "gprof: time and calls per function. gcov: how often each line and branch ran. `-fanalyzer`: follows paths through the source without running it and reports, for example, leaks."
@@ -56,7 +56,7 @@ back = "gprof: time and calls per function. gcov: how often each line and branch
 [[item]]
 id = "c-q-2406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Name three limits of gprof"
 back = "Inlined functions disappear, shared libraries are not covered, threads are poorly supported. It also needs a normal program exit to write `gmon.out`."
@@ -64,7 +64,7 @@ back = "Inlined functions disappear, shared libraries are not covered, threads a
 [[item]]
 id = "c-q-2407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is 100 % line coverage no proof of correct code?"
 back = "It shows that each line ran at least once. It does not show that the results were checked, or that all paths and values were tried."

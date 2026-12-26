@@ -12,7 +12,7 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml" }
     - { package: NeoESC, path: "NeoESC/NeoESC_TaskLink/neoesc_tasklink_SWCD.arxml" }
     - { package: configuration_output, path: "_neoout/NvM_General_Cfg_SWCD.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -111,14 +111,14 @@ queue size and any override of the modeled policy.
 
 #### 2. In the Reference Package
 
-In the reference package, `_neoout/WdgM_Cfg_SWCD.arxml` declares two mode switch interfaces. Follow each
-`MODE-GROUP` to its type reference. In `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml`, 16 required ports
-refer to trigger interfaces, while the file contains eight external trigger events. These counts describe
-different model elements.
+In the reference package, `_neoout/WdgM_Cfg_SWCD.arxml` declares mode switch interfaces. Follow each
+`MODE-GROUP` to its type reference. In `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml`, some required ports
+refer to trigger interfaces, and the file also contains external trigger events. A port and an event are
+different model elements, so their counts can differ.
 
 The parameter and NV examples above are illustrative. In
-`NeoESC/NeoESC_TaskLink/neoesc_tasklink_SWCD.arxml`, six parameter prototypes sit under
-`SHARED-PARAMETERS`. In `_neoout/NvM_General_Cfg_SWCD.arxml`, six client-server interfaces describe
+`NeoESC/NeoESC_TaskLink/neoesc_tasklink_SWCD.arxml`, the parameter prototypes sit under
+`SHARED-PARAMETERS`. In `_neoout/NvM_General_Cfg_SWCD.arxml`, client-server interfaces describe
 operations. Check the owning element and the interface type before classifying either file by its name.
 
 #### 3. Worked Example

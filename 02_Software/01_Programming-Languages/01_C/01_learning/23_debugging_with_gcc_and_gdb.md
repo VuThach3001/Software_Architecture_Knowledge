@@ -11,7 +11,7 @@ sources:
     - { package: binaries, path: "_bin/neobuild" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -58,6 +58,9 @@ With optimisation, a variable can live in a register for a few instructions only
 functions have no frame of their own. If a bug disappears at `-O0`, suspect undefined behaviour or timing, not the
 compiler.
 
+![A program crashes on a null pointer. gdb shows the call stack and the pointer, the cause is a missing check.](assets/23_debugging_with_gcc_and_gdb-backtrace.svg)
+*Three commands lead from the crash to the cause: `run`, `bt` and `print`.*
+
 **The commands you need every day**
 
 | Command | Effect |
@@ -95,7 +98,7 @@ breakpoints, and a core has only a few of them. And a stopped core does not stop
 partner may time out.
 
 #### 2. In the Reference Package
-- The deliverable ELF is about 120 MB with debug information, and two Green Hills debugger files (`.dla`, `.dnm`) lie
+- The deliverable ELF contains the debug information, and two Green Hills debugger files (`.dla`, `.dnm`) lie
   next to it ([From sources to a flashable image](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)).
 - The compiler gets `-g -dwarf2` *together with* full optimisation, so debugging is done on the real, optimised code.
   Other flags make the source paths in the debug data relative ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).

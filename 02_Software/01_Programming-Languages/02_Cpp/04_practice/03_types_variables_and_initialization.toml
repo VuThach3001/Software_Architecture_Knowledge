@@ -1,0 +1,71 @@
+note = "cpp-n-03-types-variables-and-initialization"
+
+[[item]]
+id = "cpp-q-0301"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`double t = 21.9;` Which line does not compile?"
+options = ["`int a = t;`", "`int a(t);`", "`int a{t};`", "`int a = static_cast<int>(t);`"]
+answer = 2
+explanation = "List initialisation refuses a narrowing conversion. The first two lines lose the fraction silently; the cast loses it visibly."
+source = { ref = "ISO C++17 (draft N4659)", section = "[dcl.init.list]" }
+
+[[item]]
+id = "cpp-q-0302"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "What does `Timer t();` inside a function do?"
+options = ["It declares a function that returns a Timer", "It creates a Timer with default values", "It creates a Timer without initialising it", "It calls the constructor and discards the object"]
+answer = 0
+explanation = "Whatever can be read as a declaration of a function is one. Write `Timer t;` or `Timer t{};`."
+
+[[item]]
+id = "cpp-q-0303"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "`int raw = 1000; std::uint8_t b = raw;` Which number does b hold?"
+answer = 232
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "1000 modulo 256: 1000 - 3 * 256 = 232."
+
+[[item]]
+id = "cpp-q-0304"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "A state arrives as one byte from a CAN message. Describe how you store it in an `enum class` and why the check before is needed."
+model_answer = """
+Give the enumeration a fixed underlying type: enum class State : std::uint8_t. Read the byte as a number, compare it with the known range or
+use a switch, and only then convert with static_cast<State>. The check is needed because a cast accepts every number that fits the
+underlying type, also numbers without an enumerator. A later switch would then match no case. Unknown values must lead to a defined
+reaction, such as an error state.
+"""
+rubric = ["Fixed underlying type", "Check before the cast", "A cast accepts values outside the list", "Defined reaction to unknown values"]
+
+[[item]]
+id = "cpp-q-0305"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `auto y = r;` give if `r` is a `const int &`?"
+back = "A plain `int`, a copy. auto drops the reference and the top-level const. Write `const auto &y = r;` to avoid the copy."
+
+[[item]]
+id = "cpp-q-0306"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `enum class` do better than a plain `enum`?"
+back = "Its names stay inside (`State::off`), and it does not convert to int silently. Its underlying type is int unless you choose another, such as `: std::uint8_t`."
+
+[[item]]
+id = "cpp-q-0307"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "When is a `static` local variable initialised?"
+back = "The first time control reaches its definition, once, and thread-safe since C++11. Constant initial values need no run-time code."

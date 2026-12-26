@@ -1,0 +1,64 @@
+note = "atlas-infrastructure-n-05-neocel"
+
+[[item]]
+id = "atlas-infrastructure-q-0025"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You look for the resolution and unit of a temperature signal. Where do you start?"
+options = ["In `NeoCel/Platform`", "In `NeoCEL` (cluster 18)", "In `NeoCel/Compiler`", "In `NeoCel/EcuC`"]
+answer = 1
+explanation = "Conversions and units are the subject of `NeoCEL`. `NeoCel` in cluster 12 holds types, keywords and memory mapping."
+
+[[item]]
+id = "atlas-infrastructure-q-0026"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Your project needs an additional compiler keyword macro. Which file do you change?"
+options = ["`Compiler.h` in `_neoout`", "The `Compiler.h` template in `NeoCel`", "`compiler_cfg.h` in `NeoConf`", "`Std_Types.h` in `_neoout`"]
+answer = 2
+explanation = "The configuration header is the place for project macros. Files in `_neoout` are overwritten by the next build, and the template serves all projects."
+
+[[item]]
+id = "atlas-infrastructure-q-0027"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why are the MemMap headers generated later than `Std_Types.h` and `Compiler.h`?"
+model_answer = """
+The base headers need only a few project values, such as the chip and the compiler. A MemMap header
+belongs to one BSW module and needs its list of memory sections. This list is in the module descriptions,
+and some of them are generated themselves. So the build first collects these descriptions and then writes
+one MemMap header per BSW module with the pragma profiles of `NeoCel/MemMap`.
+"""
+rubric = [
+  "Base headers need only chip and compiler settings",
+  "A MemMap header belongs to one module",
+  "Its sections come from the module description",
+  "All descriptions must exist first",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0028"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "How do you tell `NeoCel` and `NeoCEL` apart?"
+back = "`NeoCel` (cluster 12): how code is compiled and placed. `NeoCEL` (all capitals after Neo, cluster 18): how numbers are converted and named."
+
+[[item]]
+id = "atlas-infrastructure-q-0029"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which folder of `NeoCel` holds settings of the whole ECU, and which ones?"
+back = "`EcuC`: the collection of PDUs, the partitions and general switches. It is the AUTOSAR module for settings that belong to no single BSW module."
+
+[[item]]
+id = "atlas-infrastructure-q-0030"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why is `Platform_Types.h` not found in the package `NeoCel`?"
+back = "The package holds only its template. The build generates the header for the chosen chip into `_neoout`."

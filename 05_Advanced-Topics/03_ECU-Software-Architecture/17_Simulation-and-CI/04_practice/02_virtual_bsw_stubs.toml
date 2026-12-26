@@ -1,0 +1,65 @@
+note = "ecu-simulation-and-ci-n-02-virtual-bsw-stubs"
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0008"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "In the simulation build, how does the original digital input driver get a pin level?"
+options = ["The driver asks the model instead of a register", "A hook fills the register variable first", "A second driver with the same interface answers", "The simulator writes the result of the driver call"]
+answer = 1
+explanation = "The hook runs first. Then the original line reads the register, which is a variable in RAM."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0009"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Two receivers in the router table fit the same request. What does the router do?"
+options = ["It calls the first one and stops", "It reports an error and calls none", "It calls the one with the longer name", "It calls both of them"]
+answer = 3
+explanation = "The search does not stop at a match. It goes on to the end mark and calls every receiver that fits."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0010"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A router table has 60 rows. The drivers send 250 requests per simulated millisecond. How many row comparisons does this need per simulated millisecond?"
+answer = 15000
+answer_unit = "comparisons"
+abs_tolerance = 0
+explanation = "Every request walks through the whole table: 60 x 250 = 15,000."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0011"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "You can cut the simulation at the driver interface or at the register. Compare both ways."
+model_answer = "A cut at the driver interface is easy: a simple replacement driver answers the calls. But the original driver is not part of the test. A cut at the register keeps the original driver, so errors in the driver and its configuration can be found. It needs a model that knows the registers in more detail."
+rubric = ["High cut is simple but skips the driver", "Low cut runs the original driver code", "Low cut needs a more exact hardware model"]
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0012"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Stub, fake, model: what is the difference?"
+back = "A stub returns a fixed answer. A fake works in a simple way. A model behaves like the real part, with states and errors."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0013"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "A script replaces a function without changing its callers. How?"
+back = "It renames the original function and adds a new function with the old name. The callers find the new one, and the original can still be called."
+
+[[item]]
+id = "ecu-simulation-and-ci-q-0014"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which way of changing the software needs no new build?"
+back = "The simulation hook. It changes calls or values in the loaded library at run time."

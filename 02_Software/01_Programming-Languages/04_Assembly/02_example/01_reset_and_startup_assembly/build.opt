@@ -1,0 +1,7 @@
+-mcpu=cortex-m4 -mthumb -Os -g -Wall -Wextra -std=c99
+-ffreestanding -nostdlib
+-I../01_reset_and_startup_assembly
+-T../01_reset_and_startup_assembly/link.ld
+-Wl,--fatal-warnings
+../01_reset_and_startup_assembly/startup.s
+../01_reset_and_startup_assembly/console.c

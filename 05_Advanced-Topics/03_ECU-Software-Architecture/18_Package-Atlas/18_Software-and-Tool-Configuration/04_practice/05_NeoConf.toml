@@ -1,0 +1,58 @@
+note = "atlas-software-and-tool-configuration-n-05-neoconf"
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0025"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A value of a communication module is not in `NeoConf`. Where do you look next?"
+options = ["`NeoGConf/NeoGConf_Sy`", "`NeoComVeh/NeoComScl_NetMtrx`", "`NeoTOOLCONF/NeoMake`", "`NeoCEL/NeoCEL_Const`"]
+answer = 1
+explanation = "Values that follow from the network description lie next to it. The build merges them with the values in `NeoConf`."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0026"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which setting do you find in `NeoConf`?"
+options = ["The version of the compiler", "The global constant of a variant", "The order of processes in a task", "The template of the A2L head"]
+answer = 2
+explanation = "The schedule is in `NeoConf/NeoOsShell`. Tool settings are in `NeoTOOLCONF`, global constants in `NeoGConf`."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0027"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "You changed a value in `NeoConf`, but the generated file still shows another one. Give possible reasons and your way to find the cause."
+model_answer = """
+The same container may also get values from the supplier file in the package, from network data or from a component. A
+forwarder may write the value. Or the configuration process did not run again. I start with the generated file or the
+report in _neoout, then search the parameter in all sources, and check the log of the configuration process.
+"""
+rubric = ["Other files contribute to the same container", "A forwarder can write the value", "The configuration process must run again", "Start from the result and go back"]
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0028"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Order of search for the value of a module"
+back = "1. `NeoConf/<Package>/<Module>`; 2. supplier values in the package; 3. network data; 4. the component or module that needs the service; 5. the result in `_neoout`."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0029"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Content of `NeoConf/__CONFIG`"
+back = "ECU extract, top-level composition, RTE values and partitions."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0030"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "By what do the tools merge containers from several files?"
+back = "By their short name."

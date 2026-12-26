@@ -8,8 +8,8 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "1, 2.1, 4.3, 7.1.1, 7.7.2.1, 7.9.2, 10.2.31" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsTaskPriority, OsTaskSchedule, OsTaskActivation, OsEvent] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_1ms.c", symbols: [TASK, TerminateTask] }
-status: draft
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [TASK, TerminateTask] }
+status: reviewed
 ---
 
 # Cornell Notes
@@ -121,15 +121,16 @@ SWS_OS 7.11 keeps all four classes inside every AUTOSAR scalability class.
 
 | Fact | Where |
 |---|---|
-| 97 tasks, all basic: the configuration has no `OsEvent`, so no task can enter WAITING | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
-| 92 tasks `FULL`, 5 `NON`: four init or dummy tasks of core 2 at priority 1 and `NeoTask_Event_SFD` at 7 | same file, `OsTaskSchedule` |
-| Priorities 0 (background and init) to 22 (the shutdown 10 ms task) | `OsTaskPriority` |
-| Activation limit 1 for 87 tasks, 2 for 8, 9 for `NeoTask_Event_SFD`, 40 for `NeoTask_C5_Q1_OI` | `OsTaskActivation` |
-| Several tasks share a priority on one core, e.g. `NeoTask_C0_Q1_Infra_10ms` and `NeoTask_C0_C1_10ms` at 8 on core 0 | `OsTaskPriority` |
-| Each body is a generated `TASK(<name>)` function that calls its runnables in order and ends with `TerminateTask()` | `_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_1ms.c` |
+| The tasks are basic tasks: they never wait for an `OsEvent`, so none enters WAITING | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| Most tasks are `FULL`; a few short init and event tasks are `NON` | same file, `OsTaskSchedule` |
+| Background and init tasks have priority 0, the lowest; the shutdown tasks are above every raster | `OsTaskPriority` |
+| The activation limit is 1 for most tasks; event-driven tasks can have more, because events come in bursts | `OsTaskActivation` |
+| Several tasks may share a priority on one core, e.g. two tasks of the same raster in different partitions | `OsTaskPriority` |
+| Each body is a generated `TASK(<name>)` function that calls its runnables in order and ends with `TerminateTask()` | `_neogen/neobuild/filegroup/src_files/rtegen/<task>.c` |
 
 Basic tasks only, with queued activations and shared priorities, is BCC2 in OSEK terms (my
-reading; the configuration names no class). How the names encode core and partition, which
+reading; the configuration names no class). An invented training project with counts and priorities is in
+[02 OS configuration values](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md). How the names encode core and partition, which
 priority each raster gets, and how slower runnables ride inside faster tasks is covered in the
 ECU notes [04 Task naming](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/04_task_naming_core_partition_raster.md),
 [07 Processes and rasters](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)

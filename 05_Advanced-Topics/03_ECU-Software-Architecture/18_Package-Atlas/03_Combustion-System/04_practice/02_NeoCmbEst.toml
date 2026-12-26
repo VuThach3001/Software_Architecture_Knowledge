@@ -1,0 +1,54 @@
+note = "atlas-combustion-system-n-02-neocmbest"
+
+[[item]]
+id = "atlas-combustion-system-q-0007"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A new function needs the cylinder pressure at some crank angles. Which component does it call?"
+options = ["`NeoCmbPMdl_PCalcn`", "`NeoCmbPMdl_InjChartc`", "`NeoCmbPMdl_Adpr`", "`NeoCmbPosn_CalcPosn`"]
+answer = 2
+explanation = "`NeoCmbPMdl_Adpr` is the request desk. It hides the model from its callers."
+
+[[item]]
+id = "atlas-combustion-system-q-0008"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The new function has many requests, and the request buffer is too small. Where is its size set?"
+options = ["In `NeoConf/NeoCmbEst_NeoConf`", "In `NeoCmbEst/__NeoCmbEst`", "In the calibration data", "In the caller of the model"]
+answer = 0
+explanation = "The size is a constant of the project configuration, because it depends on the callers in the project."
+
+[[item]]
+id = "atlas-combustion-system-q-0009"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why does the pressure model have a request desk in front of it?"
+model_answer = "Callers only hand in crank angles and collect pressures. They do not know how the model works. So the model can change without a change in the callers, and several requests can be collected in one buffer."
+rubric = ["Callers need only angles and results", "The model can change without changing the callers", "Requests are collected in a buffer"]
+
+[[item]]
+id = "atlas-combustion-system-q-0010"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two estimates does `NeoCmbEst` provide?"
+back = "The cylinder pressure at requested crank angles, and the centre of combustion of each cylinder."
+
+[[item]]
+id = "atlas-combustion-system-q-0011"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where do you change the pressure model: in the C file or somewhere else?"
+back = "In the graphical model. A tool generates the C file from it."
+
+[[item]]
+id = "atlas-combustion-system-q-0012"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does the injection hydraulics need the cylinder pressure?"
+back = "The pressure in the cylinder acts against the fuel that flows out of the injector."

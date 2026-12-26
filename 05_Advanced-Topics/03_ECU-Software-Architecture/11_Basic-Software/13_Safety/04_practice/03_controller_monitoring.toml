@@ -1,0 +1,69 @@
+note = "ecu-bsw-safety-n-03-controller-monitoring"
+
+[[item]]
+id = "ecu-bsw-safety-q-0015"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A jump error skips the comparison in level 2. What does level 2 report?"
+options = ["A plausibility error", "A complement error", "Nothing at all", "A converter error"]
+answer = 2
+explanation = "The code that would complain never runs. Only a program-flow check notices the missing step."
+
+[[item]]
+id = "ecu-bsw-safety-q-0016"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "In the pattern `…Cen`, `…Partn`, `…Diag`: which part accesses the hardware unit?"
+options = ["`…Diag`", "`…Cen`", "`…Partn`", "All three parts"]
+answer = 1
+explanation = "The central part reads the hardware and checks the result. The partition part decides what it means, and the diagnosis part reports."
+
+[[item]]
+id = "ecu-bsw-safety-q-0017"
+type = "numeric"
+status = "reviewed"
+part = 2
+prompt = "A 16-bit variable holds 1,370 and one RAM bit with the value 128 flips from 0 to 1. Which value is read?"
+answer = 1498
+answer_unit = "(decimal value)"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-bsw-safety-q-0018"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Describe the way of an error request from a monitor to the hardware pin."
+model_answer = """
+The monitor calls the request interface of the error-handling module. The module passes the request on to the central
+part, by a direct call or through a queue. There the software model collects the requests of all partitions for each pin.
+Only the hardware module controls the pin.
+A generated table connects applications and pins.
+"""
+rubric = ["Request interface instead of direct pin access", "Request passed on to the central part", "Software model collects per pin", "One module owns the hardware pin", "Generated table connects applications and pins"]
+
+[[item]]
+id = "ecu-bsw-safety-q-0019"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the instance layer `neof_NeoSftyHw_InstLyr` do?"
+back = "It gives access to the data of the instance that fits the running OS-application and task, so one source file can serve many instances."
+
+[[item]]
+id = "ecu-bsw-safety-q-0020"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why do function names with `NeoMoCPFC` still exist?"
+back = "They are the old interface. They forward the call to the new program-flow functions, so old monitor models need no change."
+
+[[item]]
+id = "ecu-bsw-safety-q-0021"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Name the four jobs of controller monitoring."
+back = "Test the hardware, check the program flow, agree with an external partner, test the shut-off paths."

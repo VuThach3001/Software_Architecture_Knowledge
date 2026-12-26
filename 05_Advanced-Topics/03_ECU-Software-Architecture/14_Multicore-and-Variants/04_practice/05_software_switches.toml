@@ -1,0 +1,76 @@
+note = "ecu-multicore-and-variants-n-05-software-switches"
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0030"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "What is the main difference between a software switch and a system constant?"
+options = ["The switch is checked by the preprocessor", "The switch needs a new build for each change", "The switch can only have the values 0 and 1", "The switch leaves both branches in the binary"]
+answer = 3
+explanation = "The program decides at run time. Therefore both branches must exist."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0031"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Who defines the order of the switches in the memory?"
+options = ["The master configuration of the project", "The component that defines the switch", "The linker, by the size of the switch", "The first call of the read function"]
+answer = 0
+explanation = "A component only defines its own switch. The order list belongs to the project."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0032"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Switches of 3, 4 and 2 bits are packed in this order. No switch may cross a byte border. At which bit position of byte 1 does the third switch start?"
+answer = 0
+answer_unit = "bit position"
+abs_tolerance = 0
+explanation = "3 + 4 = 7 bits fill byte 0 up to bit 6. Only 1 bit is free, so the 2-bit switch starts at bit 0 of byte 1."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0033"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A byte has the value 0x59. A switch lies at bit 4 with the size 3. Which value does it have?"
+answer = 5
+answer_unit = "(value)"
+abs_tolerance = 0
+explanation = "0x59 = 89. 89 >> 4 = 5 and 5 & 7 = 5."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0034"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "A new program version removes a switch from the middle of the order list. The ECU keeps its memory. Explain the problem and the right way."
+model_answer = "All later switches can move to other bit positions. The program then reads old memory at new positions and gets wrong values. These can be legal values, so no check finds them. The removed switch must be replaced by a gap of the same size, and new switches go to the end."
+rubric = ["Says that later positions move", "Says that the old memory stays", "Says that wrong values can be legal", "Names the gap of the same size"]
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0035"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does a switch without an entry in the order list return?"
+back = "Always the value of the data set. It has an id, but no place in the memory."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0036"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Where does the first content of the memory block come from?"
+back = "From the first values in the order list. A callback can also copy values of the data set into the block."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0037"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Name three errors that stop the switch generator."
+back = "For example: an id is used twice, the size is not between 1 and 8 bits, or a first value does not fit into the size."

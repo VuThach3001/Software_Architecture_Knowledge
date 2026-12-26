@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">From reset to main on a Cortex-M</title>
+<desc id="d">The core loads SP and PC from the vector table. The reset handler copies .data from flash to RAM, clears .bss and calls main.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:0}
+.v8{opacity:1}
+.v9{opacity:1}
+.v10{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v7{animation:kv7 13s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v8{animation:kv8 13s linear infinite}
+@keyframes kv9{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v9{animation:kv9 13s linear infinite}
+@keyframes kv10{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v10{animation:kv10 13s linear infinite}
+}
+</style>
+<rect width="960" height="560" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">From reset to main on a Cortex-M</text>
+<rect x="28" y="66" width="350" height="280" rx="10" fill="#1d2b36"/><text x="42" y="86" font-size="12.5" fill="#9fb6c6" xml:space="preserve">startup.s (loads of the addresses left out)</text>
+<g class="s v0"><rect x="33" y="97" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="121" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="145" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="169" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="193" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="241" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="265" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="289" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="313" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="112.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">Reset_Handler:</text>
+<text x="42" y="136.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">1: ldr  r3, [r0], #4</text>
+<text x="42" y="160.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   str  r3, [r1], #4</text>
+<text x="42" y="184.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">2: cmp  r1, r2</text>
+<text x="42" y="208.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   blo  1b</text>
+<text x="42" y="232.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="256.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">3: str  r3, [r1], #4</text>
+<text x="42" y="280.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">4: cmp  r1, r2</text>
+<text x="42" y="304.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   blo  3b</text>
+<text x="42" y="328.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   bl   main</text>
+<text x="420" y="84" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">Flash</text>
+<text x="700" y="84" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">RAM</text>
+<rect x="420" y="94" width="230" height="46" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="112.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0x20010000</text><text x="535" y="131.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">word 0: start of SP</text>
+<g class="s v4"><rect x="418" y="92" width="234" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="420" y="144" width="230" height="46" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="162.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0x00000041</text><text x="535" y="181.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">word 1: reset entry</text>
+<g class="s v0"><rect x="418" y="142" width="234" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="420" y="204" width="230" height="46" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="232.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">code from 0x40</text>
+<g class="s v3"><rect x="418" y="202" width="234" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="420" y="264" width="230" height="46" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="282.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0x12345678</text><text x="535" y="301.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">start value of .data</text>
+<g class="s v1"><rect x="418" y="262" width="234" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="700" y="264" width="230" height="46" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="815" y="282.55" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">unknown</text><text x="815" y="301.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">.data at 0x20000000</text></g>
+<g class="s v6"><rect x="700" y="264" width="230" height="46" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="815" y="282.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0x12345678</text><text x="815" y="301.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">.data at 0x20000000</text></g>
+<g class="s v1"><rect x="698" y="262" width="234" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="700" y="204" width="230" height="46" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="815" y="222.55" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">unknown</text><text x="815" y="241.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">.bss at 0x20000004</text></g>
+<g class="s v8"><rect x="700" y="204" width="230" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="815" y="222.55" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0x00000000</text><text x="815" y="241.05" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">.bss at 0x20000004</text></g>
+<g class="s v2"><rect x="698" y="202" width="234" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v9"><rect x="700" y="94" width="230" height="46" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="815" y="112.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">stack</text><text x="815" y="131.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">grows down from 0x20010000</text></g>
+<g class="s v4"><rect x="698" y="92" width="234" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><path d="M652,117 L696,117" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M696,117 L686.0,122.5 L686.0,111.5 Z" fill="#375165"/></g>
+<g class="s v1"><path d="M652,287 L696,287" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M696,287 L686.0,292.5 L686.0,281.5 Z" fill="#375165"/></g>
+<g class="s v9"><rect x="420" y="330" width="120" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="480" y="350.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">SP</text><text x="480" y="368.12" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0x20010000</text></g>
+<g class="s v4"><rect x="418" y="328" width="124" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="560" y="330" width="120" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="620" y="349.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">PC</text><text x="620" y="368.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">unknown</text></g>
+<g class="s v0"><rect x="560" y="330" width="120" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="620" y="350.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">PC</text><text x="620" y="368.12" font-size="13" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0x00000040</text></g>
+<g class="s v0"><rect x="558" y="328" width="124" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v10"><rect x="560" y="330" width="120" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="620" y="349.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">PC</text><text x="620" y="368.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">in the loops</text></g>
+<g class="s v3"><rect x="560" y="330" width="120" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="620" y="349.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">PC</text><text x="620" y="368.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">in main</text></g>
+<g class="s v3"><rect x="558" y="328" width="124" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="24" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="445" r="11" fill="#152f43"/><text x="44" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="450" font-size="14" fill="#152f43" xml:space="preserve">The core loads SP from word 0 of the</text><text x="62" y="468" font-size="14" fill="#152f43" xml:space="preserve">table.</text>
+<rect x="332" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="332" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="445" r="11" fill="#152f43"/><text x="352" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="450" font-size="14" fill="#152f43" xml:space="preserve">It loads PC from word 1. Bit 0 only</text><text x="370" y="468" font-size="14" fill="#152f43" xml:space="preserve">means Thumb.</text>
+<rect x="640" y="424" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="640" y="424" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="445" r="11" fill="#152f43"/><text x="660" y="450" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="450" font-size="14" fill="#152f43" xml:space="preserve">The copy loop brings the start value</text><text x="678" y="468" font-size="14" fill="#152f43" xml:space="preserve">to RAM.</text>
+<rect x="24" y="488" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="24" y="488" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="509" r="11" fill="#152f43"/><text x="44" y="514" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="514" font-size="14" fill="#152f43" xml:space="preserve">The second loop writes 0 to .bss.</text>
+<rect x="332" y="488" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="332" y="488" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="509" r="11" fill="#152f43"/><text x="352" y="514" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="514" font-size="14" fill="#152f43" xml:space="preserve">Now C can run: bl main.</text>
+</svg>

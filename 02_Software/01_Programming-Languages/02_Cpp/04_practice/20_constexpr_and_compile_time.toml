@@ -1,0 +1,71 @@
+note = "cpp-n-20-constexpr-and-compile-time"
+
+[[item]]
+id = "cpp-q-2001"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`constexpr int f(int x)` exists. In which line is the evaluation at compile time guaranteed?"
+options = ["`int a = f(5);`", "`const int b = f(n);`", "`constexpr int c = f(5);`", "`return f(5);`"]
+answer = 2
+explanation = "A constexpr variable needs a constant. In the other lines the function may run at run time, even with a constant argument."
+source = { ref = "ISO C++17 (draft N4659)", section = "[expr.const]" }
+
+[[item]]
+id = "cpp-q-2002"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "What does `constinit` promise for a global variable?"
+options = ["It can never change", "It is initialised without run-time code", "It is stored in flash", "It is initialised after main starts"]
+answer = 1
+explanation = "The initial value must be a constant, so nothing runs before main. Unlike constexpr, the variable may change later and lies in RAM."
+
+[[item]]
+id = "cpp-q-2003"
+type = "numeric"
+status = "reviewed"
+part = 1
+prompt = "The clock is 48 MHz, the baud rate 9600. What does `baud_divider` from the note return, that is (clock + baud / 2) / baud in integers?"
+answer = 5000
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "(48,000,000 + 4,800) / 9,600 = 5000.5, cut to 5000."
+
+[[item]]
+id = "cpp-q-2004"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "A Python script generates a sine table as a C file. What do you gain, and what do you lose, if a constexpr function builds the table instead?"
+model_answer = """
+Gain: one tool less in the build, the formula stands beside its use, size and type are checked, and static_assert can test single values;
+the table still lies in flash. Lose: longer compile times for large tables, functions such as std::sin are not constexpr in the standard
+before C++26, so an own approximation is needed, and tools outside the compiler, for example a calibration tool, cannot change the input
+as easily. For small fixed tables constexpr is better, for data from other tools the generator.
+"""
+rubric = ["No extra tool in the build", "Checks with static_assert", "Table still in flash", "Compile time or missing constexpr math functions", "Data from other tools speaks for a generator"]
+
+[[item]]
+id = "cpp-q-2005"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "`const` and `constexpr` for a variable: what is the difference?"
+back = "const: cannot be changed after initialisation, which may happen at run time. constexpr: the value is known at compile time, and the variable is const too."
+
+[[item]]
+id = "cpp-q-2006"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What happens to the branch that `if constexpr` does not take inside a template?"
+back = "It is not instantiated, so it may contain code that would not compile for this type."
+
+[[item]]
+id = "cpp-q-2007"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why is a `constexpr` test stricter than a run-time test?"
+back = "Undefined behaviour is not allowed in a constant expression. Overflow or an index out of range becomes a compile error."

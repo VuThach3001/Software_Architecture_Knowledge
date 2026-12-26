@@ -1,0 +1,72 @@
+note = "cpp-n-15-virtual-functions-and-interfaces"
+
+[[item]]
+id = "cpp-q-1501"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "The base has `virtual int get() const;`. The derived class writes `int get() override;`. What happens?"
+options = ["The derived version overrides it", "The base version is hidden silently", "Both versions run", "The compiler reports an error"]
+answer = 3
+explanation = "Without const the function does not override anything, and override turns this into an error. Without the word override it would be a new function and the base version would still be called through the base."
+source = { ref = "ISO C++17 (draft N4659)", section = "[class.virtual]" }
+
+[[item]]
+id = "cpp-q-1502"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "The constructor of Base calls the virtual function `id()`. An object of Derived is created, which overrides `id()`. Which version runs?"
+options = ["Derived::id, because the object is a Derived", "Base::id, because Derived is not built yet", "Neither: the program ends", "Both, first Base then Derived"]
+answer = 1
+explanation = "During the base constructor the object has the type Base. Its derived members do not exist, so calling the derived version would be unsafe."
+
+[[item]]
+id = "cpp-q-1503"
+type = "numeric"
+status = "reviewed"
+part = 1
+prompt = "A class on a 32-bit CPU has one `std::int32_t` and three virtual functions. How large is one object?"
+answer = 8
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "4 bytes of data and one pointer to the vtable. The number of virtual functions changes the table, not the object."
+
+[[item]]
+id = "cpp-q-1504"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Compare a virtual interface and a template parameter for a driver that is chosen when the program is built. Name an advantage of each and give a recommendation."
+model_answer = """
+Virtual interface: one compiled version of the code, the driver can be chosen at run time, and a test can pass a fake object. It costs a
+pointer per object, a table per class and an indirect call without inlining. Template parameter: direct calls that can be inlined and no
+table, and a fake type works as well; but the code must be in headers, is compiled for each type, and error messages are longer. If the
+choice is fixed at build time and the function is called often, take the template. If several drivers exist at the same time in one list, take
+the interface.
+"""
+rubric = ["Virtual: choice at run time, one version of the code", "Cost: vptr, table, no inlining", "Template: direct calls, can be inlined", "Template: header code, one version per type", "Recommendation with a reason"]
+
+[[item]]
+id = "cpp-q-1505"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Which destructor does a class with virtual functions need?"
+back = "Either public and virtual, so that delete through the base works, or protected and non-virtual, so that it is forbidden."
+
+[[item]]
+id = "cpp-q-1506"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is a pure virtual function?"
+back = "One declared with `= 0`. It makes the class abstract: no objects, and derived classes stay abstract until they override it."
+
+[[item]]
+id = "cpp-q-1507"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What happens step by step in a virtual call?"
+back = "Load the vtable pointer from the object, load the function address from the table, branch to it. Two loads and one indirect branch."

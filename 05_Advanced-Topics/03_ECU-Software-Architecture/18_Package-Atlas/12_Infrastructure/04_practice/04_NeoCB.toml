@@ -1,0 +1,64 @@
+note = "atlas-infrastructure-n-04-neocb"
+
+[[item]]
+id = "atlas-infrastructure-q-0019"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does CB stand for in the package name `NeoCB`?"
+options = ["Common base", "Callback", "Customer boot block", "Configuration builder"]
+answer = 2
+explanation = "The package is the application side of the boot block that is made for the vehicle manufacturer. General types and macros are in `NeoCel`."
+
+[[item]]
+id = "atlas-infrastructure-q-0020"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which folder of the package turns the project's list of flash blocks into C tables?"
+options = ["`FlashConfig`", "`__NeoCB`", "`NeoCBIfc_Eep`", "`NeoCBTr_Eep`"]
+answer = 0
+explanation = "`FlashConfig` has the generator and the static access code. `__NeoCB` only holds the common format, and the other two belong to the hand-over of data."
+
+[[item]]
+id = "atlas-infrastructure-q-0021"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why does the application's workspace need a package about a bootloader, although the bootloader is a separate program?"
+model_answer = """
+Both programs share the same flash. They must agree on how it is divided into blocks, and they exchange
+data about a programming session. `NeoCB` describes the blocks in a common format, compares this
+description with the memory layout during the build, and hands the data to the application. It also
+delivers the finished boot block as a hex file, because the merged image contains it.
+"""
+rubric = [
+  "Both programs share the flash",
+  "They need one description of the flash blocks",
+  "Data of a programming session is handed over",
+  "A build check finds a mismatch early",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0022"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two inputs of `FlashConfig` come from other packages?"
+back = "The place of the boot block from `NeoBootCtrl`, and the memory layout from `neo_MemLay` in `NeoBswLib`."
+
+[[item]]
+id = "atlas-infrastructure-q-0023"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "`NeoBootCtrl` or `NeoCB`: which one do you open?"
+back = "`NeoBootCtrl` for the first software stage after reset. `NeoCB` for the flash blocks and the hand-over data around the customer bootloader."
+
+[[item]]
+id = "atlas-infrastructure-q-0024"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where does AUTOSAR describe the border between application and bootloader?"
+back = "In the Dcm (SWS_DiagnosticCommunicationManager 7.5.4.1): the application prepares the change and jumps. The bootloader itself is outside the standard."

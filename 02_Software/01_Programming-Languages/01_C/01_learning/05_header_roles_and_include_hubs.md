@@ -12,7 +12,7 @@ sources:
   code:
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -66,6 +66,9 @@ linker notices. Keeping one declaration, in one header, that both sides include,
 1. *A `.c` file includes its own header, first.* The compiler then checks prototype against definition,
    and a header that forgot one of its own includes fails at once.
 2. *A header is self-contained:* including it alone compiles.
+
+![main.c reaches motor.h twice. The second time MOTOR_H is already defined and the content is skipped.](assets/05_header_roles_and_include_hubs-guard.svg)
+*The second visit finds `MOTOR_H` defined and skips the whole content.*
 
 **Include guards.** A header reached by two routes would define its types twice, which is an error. A guard makes the
 second copy empty:

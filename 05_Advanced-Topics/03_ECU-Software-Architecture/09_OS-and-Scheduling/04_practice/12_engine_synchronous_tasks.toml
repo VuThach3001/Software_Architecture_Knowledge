@@ -5,30 +5,30 @@ id = "ecu-os-and-scheduling-q-0089"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "How does the crank path on core 4 get `NeoTask_SyncPre` started on core 0?"
-options = ["It calls `ActivateTask` from the crank ISR", "It sets an OS event that the pre-task waits for", "It raises a priority-1 software interrupt on core 0", "It starts a schedule table synchronised to angle"]
+prompt = "How does the crank path get `NeoTask_SyncPre` started on another core?"
+options = ["It calls `ActivateTask` from the crank ISR", "It sets an OS event that the pre-task waits for", "It raises a software interrupt on the target core", "It starts a schedule table synchronised to angle"]
 answer = 2
 explanation = "`CE_NeoESC_ActivateSyncPre` raises `NeoIsr_NeoESC_SyncPreSwActv`; that ISR activates the pre-task."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0090"
+id = "ecu-os-and-scheduling-q-0131"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What happens if the scheduler wants to start `NeoTask_SyncS0` but it is not suspended?"
-options = ["The OS queues a second activation of the task", "The error number is stored and the request dropped", "The request waits in the FIFO until the next event", "The ECU resets through the safety path"]
-answer = 1
-explanation = "`GetTaskState` must return `SUSPENDED`; otherwise the task link records the error number per core."
+prompt = "Why is a fixed 10 ms budget a poor description of the time that a segment task has?"
+options = ["The segment gets shorter as the engine speeds up", "The segment task always runs in the lowest priority", "The crank interrupt runs on a core without an OS", "The RTE cannot start a task by an external trigger"]
+answer = 0
+explanation = "The work per segment stays about the same, but the time between two segments shrinks with the engine speed."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0091"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Which task finds the next pending sync task after `NeoTask_SyncS1` ends?"
-options = ["`NeoTask_C0_Q1_NeoMo_SyncS1`, reached by `ChainTask`", "`NeoTask_SyncPre`, activated again by the crank ISR", "The 1 ms task on core 0", "The OS idle callback"]
+prompt = "How is the next pending sync task found after `NeoTask_SyncS1` ends?"
+options = ["The last task of the chain calls the task-link scheduler", "The crank interrupt activates `NeoTask_SyncPre` once more", "The 1 ms task of this core looks into the FIFO each time", "The OS idle callback reads the queue of the task link"]
 answer = 0
-explanation = "Each sync task chains to its monitoring twin, which calls `RE_NeoESC_Schedule_Proc`."
+explanation = "`NeoTask_SyncS1` ends with `ChainTask`; the last task of the chain calls `RE_NeoESC_Schedule_Proc`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0092"
@@ -47,7 +47,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Sync task set"
-back = "SyncPre (every angle event, decides) · SyncS0/SyncS1 (segment types) · SyncFirst (first segment) · SyncIni (position re-init) · NeoEpmNoSync (not synchronised, measurement) · NeoMo_Sync* (chained, runs scheduler). All core 0, priority 11."
+back = "SyncPre (every angle event, decides) · SyncS0/SyncS1 (segment types) · SyncFirst (first segment) · SyncIni (position re-init) · NeoEpmNoSync (not synchronised, measurement) · follow-up tasks (chained; the last one runs the scheduler). All on one core, usually above the 10 ms raster."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0094"
@@ -55,7 +55,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Sample-time stack"
-back = "32 of the 97 task bodies push their time step at start and pop it at end (`NeoESC/NeoESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
+back = "Many task bodies push their time step at start and pop it at end (`NeoESC/NeoESC_Stack`); integrators read the top, so the same process works in a 10 ms task and in a speed-dependent segment task."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0095"
@@ -63,24 +63,23 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Inputs of `RE_NeoESC_Proc`"
-back = "Type of the last engine-position interrupt, system sub-state (drive/post-drive), time since drive start → enqueue NeoEpmNoSync, SyncIni, SyncFirst, SyncS0 or SyncS1."
+back = "Type of the last engine-position interrupt, system sub-state (drive/post-drive), time since drive start → decides which sync tasks to enqueue."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0096"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Explain why the reference package serialises sync tasks through a FIFO and chained monitoring tasks instead of letting each angle event activate its task directly."
+prompt = "Explain why the reference package serialises sync tasks through a FIFO and chained tasks instead of letting each angle event activate its task directly."
 model_answer = """
 Segment tasks share engine-position data and must run in angle order. Direct activation could start a new segment
 task while the previous chain still runs, or queue several activations whose order the OS does not know. The FIFO
-keeps order, the pre-task state machine counts events that arrive during a chain, and the monitoring task at the end
-of each chain starts the next one. Only a suspended task is started, so overload shows up as recorded drops rather
-than as hidden backlog.
+keeps order, the pre-task state machine counts events that arrive during a chain, and the last task of each chain
+starts the next one. So the order of the segments is visible in one place, the task link.
 """
 rubric = [
   "Order and data consistency of segments",
   "One chain at a time",
   "FIFO and counting during an active chain",
-  "Overload visible as recorded drops",
+  "The last task of a chain starts the next one",
 ]

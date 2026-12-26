@@ -12,7 +12,7 @@ sources:
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, INLINE, LOCAL_INLINE] }
     - { package: Mem, path: "Mem/NvM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -46,6 +46,9 @@ drop the separate copy, or warn that it is never used. Rule of thumb: every func
 **What a call costs.** Arguments go into registers or onto the stack, the CPU branches and returns, and registers are
 saved. For a two-line function that can be more than the work itself. *Inlining* puts the body in place of the call. The
 larger gain is often what follows: with constant arguments, whole branches vanish.
+
+![A normal call jumps to the function and back. After inlining the body stands in the caller.](assets/07_inline_and_static_functions-call-or-inline.svg)
+*A call jumps away and comes back. After inlining, only the body is left, in the place of the call.*
 
 **`inline` is not an order.** It suggests that calls be fast; how far that is followed is
 implementation-defined (6.7.4). At `-O2` compilers inline small functions without being asked, and at `-O0` GCC inlines
@@ -83,7 +86,7 @@ promise: if the function does return, the behaviour is undefined (6.7.4). It is 
 #### 2. In the Reference Package
 - `Compiler.h` offers `INLINE` and `LOCAL_INLINE` (SWS_CompilerAbstraction 7.1.3). Here `LOCAL_INLINE` is a *forced* static
   inline; in the SIL build it is plain `static`, so the same helper is an ordinary function on the PC.
-- About 220 `_Inl.h` headers hold the inline functions of BSW modules and are included through private headers; `NvM` is one
+- `_Inl.h` headers hold the inline functions of BSW modules and are included through private headers; `NvM` is one
   such module. The suffixes are explained in
   [Header suffix roles](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/01_Architecture-Overview/01_learning/08_header_suffix_roles.md).
 - RAM initialisation at start-up uses inline functions that walk the section tables

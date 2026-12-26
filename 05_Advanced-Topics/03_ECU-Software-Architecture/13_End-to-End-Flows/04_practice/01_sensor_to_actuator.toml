@@ -1,0 +1,66 @@
+note = "ecu-end-to-end-flows-n-01-sensor-to-actuator"
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0001"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "What starts the step from the ADC result buffer to `NeoCEngDsT_DD`?"
+options = ["A callback of the ADC driver", "The next run of its own task", "A change of the voltage at the pin", "The next interrupt of the crank"]
+answer = 1
+explanation = "The interrupt only stores the result. The device component reads it when its own task runs."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0002"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: ADC scan every 2 ms, two waits for a 100 ms task, one combustion distance of 40 ms. What is the longest age of the temperature, without filters and run times?"
+answer = 242
+answer_unit = "ms"
+abs_tolerance = 0.5
+explanation = "2 + 100 + 100 + 40 = 242 ms."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0003"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented curve: factor 1 at 20 °C and 0 at 100 °C. Which factor does the interpolation give at 60 °C?"
+answer = 0.5
+answer_unit = "factor"
+abs_tolerance = 0.001
+explanation = "(100 − 60) ÷ (100 − 20) = 0.5."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0080"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "The coolant temperature in the global message is right, but the injection works with another temperature. Which places do you check?"
+model_answer = "First the engine temperature that `NeoEngDa_TEng` makes, because a function can use it and not the coolant message. Then the inputs of the function: which of the two messages does it read? At last the age: the value waits for each slow task on its way, so it can be older than the message that I look at."
+rubric = ["`NeoEngDa_TEng` stands between coolant and injection", "Check which message the function really reads", "The value may be older because of the task periods"]
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0081"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How do you find out whether a message changes the core between its writer and its reader?"
+back = "Look into `neomsgcp_adaptrefs.txt`. The suffix of a copy names the priority and the core of its task. Compare the copies of the writer and the reader."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0006"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why may the temperature be 200 ms old, but the start of the pulse needs a timer?"
+back = "The coolant changes very slowly. The crank angle changes by 12° in each ms at 2,000 rpm."
+
+[[item]]
+id = "ecu-end-to-end-flows-q-0082"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why can a system fix the start of a pulse early and its duration late?"
+back = "The start angle comes from the plan of the combustion. The duration depends on the fuel pressure, and the newest pressure gives the best result."

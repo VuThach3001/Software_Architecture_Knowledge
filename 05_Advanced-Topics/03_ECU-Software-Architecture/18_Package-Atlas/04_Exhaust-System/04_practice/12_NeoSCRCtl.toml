@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-12-neoscrctl"
+
+[[item]]
+id = "atlas-exhaust-system-q-0067"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You look for the control of the urea dosing. Which package do you open?"
+options = ["`NeoSCRCtl`", "`NeoDnoxCtl`", "`NeoSCRCat`", "`NeoDiaBas`"]
+answer = 1
+explanation = "The control of the dosing system is in `NeoDnoxCtl`. `NeoSCRCtl` holds diagnostic data."
+
+[[item]]
+id = "atlas-exhaust-system-q-0068"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A scan tool shows a strange value of the SCR system. What is the best first step?"
+options = ["Change the scaling in the standard", "Follow the value back to its source", "Rebuild the operating system", "Delete the entry in the diagnosis"]
+answer = 1
+explanation = "`NeoSCRCtl` only passes values on. The value is calculated in another package."
+
+[[item]]
+id = "atlas-exhaust-system-q-0069"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why does the software need a package between the SCR functions and the scan tool?"
+model_answer = "A published standard defines number, length and scaling of the data. The functions of the SCR system use their own forms. A separate package translates between both. The functions do not need to know the standard, and the diagnosis does not need to know the functions."
+rubric = ["A standard fixes number and scaling", "The functions use their own forms", "A separate package translates"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0070"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is a parameter identifier (PID)?"
+back = "A fixed number for a value that a scan tool can read. The published standard SAE J1979 defines such numbers."
+
+[[item]]
+id = "atlas-exhaust-system-q-0071"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which AUTOSAR module answers a scan tool?"
+back = "The diagnostic communication manager, `Dcm`."
+
+[[item]]
+id = "atlas-exhaust-system-q-0072"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which packages deliver most values for `NeoSCRCtl`?"
+back = "`NeoDnoxCtl` for the dosing system and `NeoSCRDev` for the urea sensors, besides software of the project."

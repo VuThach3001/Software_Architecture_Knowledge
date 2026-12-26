@@ -1,0 +1,55 @@
+note = "ecu-asw-exhaust-aftertreatment-n-01-exhaust-model"
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0001"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "The gas flow through a catalyst brick falls to one half. What happens to its time constant in the first-order model?"
+options = ["It falls to one half", "It stays the same", "It doubles", "It becomes zero"]
+answer = 2
+explanation = "The time constant is the heat capacity of the brick divided by the heat flow per kelvin of the gas. Half the flow brings half the heat, so the brick needs twice as long."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0002"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: a brick of 3.3 kg with 1.0 J/(g·K), a gas flow of 50 g/s with 1.1 J/(g·K). What is the time constant?"
+answer = 60
+answer_unit = "s"
+abs_tolerance = 0.5
+explanation = "3300 J/K ÷ 55 W/K = 60 s."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0003"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "Why does an ECU use an exhaust model although temperature sensors exist? What is the role of the sensors then?"
+model_answer = "Sensors sit at only a few places, never inside a brick, and they react slowly. The model gives values at every place and without the delay of a sensor. It has errors that grow, because real parts age and differ. The sensors show the truth at their place, and an observer uses the difference to correct the model a little in each step."
+rubric = ["Values at places without a sensor", "Sensors are slow", "The model drifts away from the real part", "The difference to the sensor corrects the model"]
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0004"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why does a small gas flow cool down more in a pipe than a large one?"
+back = "The pipe loses about the same heat, but a small flow carries less heat per kelvin. So its temperature falls more."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0005"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "How does a lambda model find the oxygen in the exhaust?"
+back = "It subtracts the air that the fuel needs from the air that came in. The oxygen of the unused air is left."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0006"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What kinds of building blocks do the folder names of `NeoExhMod` show?"
+back = "Models for temperatures and lambda, coordination and interface, and a library."

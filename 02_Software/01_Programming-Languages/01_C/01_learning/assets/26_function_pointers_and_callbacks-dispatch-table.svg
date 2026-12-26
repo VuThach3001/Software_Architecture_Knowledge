@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A table of functions, called by one loop</title>
+<desc id="d">The table stores function addresses. The same line in the loop runs a different function for each row.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="470" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A table of functions, called by one loop</text>
+<rect x="28" y="70" width="410" height="214" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="107" width="400" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="131" width="400" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="227" width="400" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="227" width="400" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="83" width="400" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">static const Step steps[] = {</text>
+<text x="42" y="122.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    { "clock",  Clock_Start  },</text>
+<text x="42" y="146.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    { "sensor", Sensor_Start },</text>
+<text x="42" y="170.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">};</text>
+<text x="42" y="194.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="218.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">for (size_t i = 0; i &lt; COUNT; i++) {</text>
+<text x="42" y="242.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    steps[i].start();</text>
+<text x="42" y="266.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="570" y="84" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">steps[]</text>
+<text x="822" y="84" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">code in flash</text>
+<rect x="470" y="98" width="200" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="124.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">"clock"</text><text x="570" y="143.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">start: address</text>
+<g class="s v0"><rect x="468" y="96" width="204" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="735" y="98" width="190" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="830" y="133.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Clock_Start()</text>
+<path d="M674,129 L730,129" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M730,129 L720.0,134.5 L720.0,123.5 Z" fill="#375165"/>
+<g class="s v1"><path d="M674,129 L730,129" fill="none" stroke="#d9730d" stroke-width="5" stroke-linejoin="round"/><path d="M730,129 L720.0,134.5 L720.0,123.5 Z" fill="#d9730d"/></g>
+<g class="s v1"><rect x="733" y="96" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="470" y="180" width="200" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="206.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">"sensor"</text><text x="570" y="225.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">start: address</text>
+<g class="s v0"><rect x="468" y="178" width="204" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="735" y="180" width="190" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="830" y="215.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Sensor_Start()</text>
+<path d="M674,211 L730,211" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M730,211 L720.0,216.5 L720.0,205.5 Z" fill="#375165"/>
+<g class="s v2"><path d="M674,211 L730,211" fill="none" stroke="#d9730d" stroke-width="5" stroke-linejoin="round"/><path d="M730,211 L720.0,216.5 L720.0,205.5 Z" fill="#d9730d"/></g>
+<g class="s v2"><rect x="733" y="178" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="470" y="262" width="200" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="288.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">"filter"</text><text x="570" y="307.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">start: address</text></g>
+<g class="s v3"><rect x="468" y="260" width="204" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="735" y="262" width="190" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="830" y="297.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Filter_Start()</text></g>
+<g class="s v3"><rect x="733" y="260" width="194" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M674,293 L730,293" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M730,293 L720.0,298.5 L720.0,287.5 Z" fill="#375165"/></g>
+<g class="s v0"><rect x="28" y="300" width="410" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="233" y="330.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">calls so far: none</text></g>
+<g class="s v1"><rect x="28" y="300" width="410" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="233" y="330.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">calls so far: clock</text></g>
+<g class="s v2"><rect x="28" y="300" width="410" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="233" y="330.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">calls so far: clock, sensor</text></g>
+<g class="s v3"><rect x="28" y="300" width="410" height="50" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="233" y="330.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">a new row, no new code in the loop</text></g>
+<rect x="24" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="401" r="11" fill="#152f43"/><text x="44" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="406" font-size="14" fill="#152f43" xml:space="preserve">The table stores</text><text x="62" y="424" font-size="14" fill="#152f43" xml:space="preserve">addresses. No brackets,</text><text x="62" y="442" font-size="14" fill="#152f43" xml:space="preserve">so nothing is called yet.</text>
+<rect x="255" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="401" r="11" fill="#152f43"/><text x="275" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="406" font-size="14" fill="#152f43" xml:space="preserve">i = 0: the call follows the</text><text x="293" y="424" font-size="14" fill="#152f43" xml:space="preserve">first address to</text><text x="293" y="442" font-size="14" fill="#152f43" xml:space="preserve">Clock_Start.</text>
+<rect x="486" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="401" r="11" fill="#152f43"/><text x="506" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="406" font-size="14" fill="#152f43" xml:space="preserve">i = 1: the same line now</text><text x="524" y="424" font-size="14" fill="#152f43" xml:space="preserve">runs Sensor_Start.</text>
+<rect x="717" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="401" r="11" fill="#152f43"/><text x="737" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="406" font-size="14" fill="#152f43" xml:space="preserve">One more step is one</text><text x="755" y="424" font-size="14" fill="#152f43" xml:space="preserve">more row. The loop stays</text><text x="755" y="442" font-size="14" fill="#152f43" xml:space="preserve">as it is.</text>
+</svg>

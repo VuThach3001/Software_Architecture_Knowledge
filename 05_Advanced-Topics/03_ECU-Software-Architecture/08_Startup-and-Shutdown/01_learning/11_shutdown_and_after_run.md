@@ -27,7 +27,8 @@ status: reviewed
 - Where are `NvM_WriteAll` and the main relay handled?
 - Why does the OS keep running here, and how does the ECU really switch off?
 - What happens if a wakeup event arrives during the shutdown?
-- Who looks after the hardware watchdog when the Watchdog Manager is already de-initialised?
+- Which two ways does AUTOSAR name to cover the watchdog after the Watchdog Manager is de-initialised?
+- How much time does saving need, and what can you do when it does not fit?
 
 ### Notes Section
 
@@ -87,14 +88,14 @@ sequenceDiagram
   SC->>EM: EcuM_OnGoOffOne (enter SHUTDOWN)
   SC->>OS: switch to shutdown task list
   OS->>OS: per core: shutdown process, sync, shutdown hooks
-  OS->>OS: core 0: start the shutdown schedule table
+  OS->>OS: one core: start the shutdown schedule table
   OS->>EM: neo_OsShell calls EcuM_OnGoOffTwo
-  EM->>EM: NvM_WriteAll, EEPROM, crypto deinit
+  EM->>EM: NvM_WriteAll, EEPROM shutdown
   OS->>EM: EcuM_AL_SwitchOff
   EM->>HW: open main relay, neo_SyC_PowerOff
   HW-->>OS: power drops
 ```
-*The OS keeps running until the power is gone: OffPostOS work runs on core 0 inside the OS shell's shutdown code, with the shutdown tasks still scheduled, not after `ShutdownOS`.*
+*The OS keeps running until the power is gone: OffPostOS work runs on one core inside the OS shell's shutdown code, with the shutdown tasks still scheduled, not after `ShutdownOS`.*
 
 ##### The after-run
 POSTDRIVE has its own sub-state machine in `neo_SyC_States`:
@@ -130,15 +131,15 @@ makes sure that no such write is in progress.
 - The new task list starts a shutdown process on each core. It stops the interrupts that
   are no longer needed, meets the other cores at a first sync and runs the OS-application
   shutdown hooks. A second sync ends the normal work of all cores.
-- Core 0 runs the last part of the shutdown,
+- One core runs the last part of the shutdown,
   `neo_OsShell_switch2ShutdownExit` (`NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c`).
 - In general, a driver that works with interrupts needs another way to finish once these
   are off, such as polling. Otherwise its last transfer would never report its end.
 
-##### OffPostOS on core 0
+##### OffPostOS on one core
 `neo_OsShell_switch2ShutdownExit` first starts the schedule table `NeoTable_Shutdown` and
 then calls `EcuM_OnGoOffTwo` and `EcuM_AL_SwitchOff` directly. The table activates
-`NeoTask_C0_Q1_Shutdown_10ms`, a small task that looks for wakeups while the shutdown code
+a small periodic shutdown task that looks for wakeups while the shutdown code
 runs.
 
 `EcuM_OnGoOffTwo` (`_neoout/EcuM_Cfg_Shutdown.c`) is a generated list of calls, like the
@@ -150,7 +151,6 @@ init lists of note 07:
 | System control | `neo_SyC_ShutDownFirst`, `…Mid`, `…Last` |
 | Devices | system chip, power signal module, RTC |
 | Memory | EEPROM shutdown init, **`NvM_WriteAll`**, EEPROM shutdown, memory diagnosis, a last Fee call that writes its persistent data |
-| Security | SecOC, Csm and crypto deinit |
 
 The order matters. A module that wants to store something must hand over its data before
 `NvM_WriteAll`. The memory drivers must stay alive until the last write is finished.
@@ -162,31 +162,33 @@ for the supply to fail.
 > [!NOTE]
 > There is no `ShutdownOS` and no `ShutdownAllCores` in this path. The cores leave their
 > normal work, but the OS is still there when the power goes away. A software that ends in
-> this way needs an answer for the case that the power stays on. The answer of this
-> project is left out here on purpose.
+> this way must also define what happens if the power stays on.
 
 #### 3. Worked Example
-**All times are invented.** How long must the final watchdog timeout be? The Watchdog
-Manager is gone, so the last permission must cover everything that follows:
+**All numbers are invented.** Does the saving fit into the shutdown? The vehicle maker allows
+800 ms from the start of `EcuM_OnGoOffTwo` until the main relay opens.
 
-| Step after the last service | Longest time |
-|---|---|
+| Step | Longest time |
+|---|---:|
 | Bookkeeping and devices | 50 ms |
 | `NvM_WriteAll` with 20 changed blocks, 30 ms each | 600 ms |
-| EEPROM shutdown, crypto deinit | 60 ms |
-| Relay opens, the supply falls below the limit | 140 ms |
-| **Sum** | **850 ms** |
+| EEPROM shutdown | 60 ms |
+| **Sum** | **710 ms** |
 
-1. With a final timeout of 1,000 ms the margin is 150 ms. The ECU switches off cleanly.
-2. A new software version adds 6 blocks. `NvM_WriteAll` now needs 26 × 30 ms = 780 ms, and
-   the sum is 1,030 ms. In the worst case the watchdog resets the ECU 30 ms too early, while
-   the supply is still falling.
-3. The error does not show in most tests, because usually only a few blocks have changed.
+1. The sum is 710 ms, so the margin is 90 ms.
+2. A new software version adds 6 blocks. `NvM_WriteAll` now needs 26 × 30 ms = 780 ms, and the sum
+   is 890 ms. That is 90 ms too much.
+3. How many blocks fit? 800 − 50 − 60 = 690 ms are left for blocks, and 690 / 30 = 23. So 23
+   changed blocks fit and 26 do not.
 
-A longer timeout solves this, but it has a price. If the software hangs in the shutdown,
-the watchdog also reacts later. The other way is to service the watchdog between the long
-steps, in the callouts of the EcuM. Then the timeout only has to cover the longest single
-step.
+Usually only a few blocks have changed, so most tests do not show the problem. Test the case in
+which every block has changed. There are three ways out:
+
+| Way | Price |
+|---|---|
+| Save some blocks earlier, for example in the storage phase of the after-run | a value that changes later is not saved |
+| Put small blocks together into one | one changed byte writes the whole block |
+| Ask for a longer time | the ECU draws current from the battery for longer |
 
 #### 4. Elsewhere
 
@@ -195,7 +197,7 @@ step.
 | Decision to go down | BswM rules, no run requests | `neo_SyC_States`, prolongers released |
 | `NvM_WriteAll` | UP phase, before OffPreOS | In `EcuM_OnGoOffTwo` (OS still running) |
 | OS end | `ShutdownOS`/`ShutdownAllCores` | Not called; shutdown task list |
-| OffPostOS | After the OS, from `ShutdownHook` | Called by the OS shell on core 0 after the shutdown syncs |
+| OffPostOS | After the OS, from `ShutdownHook` | Called by the OS shell on one core after the shutdown syncs |
 | Final step | `EcuM_AL_SwitchOff` or `EcuM_AL_Reset` | `EcuM_AL_SwitchOff` opens the relay and waits for the supply to fail |
 
 **Related**

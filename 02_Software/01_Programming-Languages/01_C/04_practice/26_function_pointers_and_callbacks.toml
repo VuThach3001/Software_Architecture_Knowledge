@@ -3,7 +3,7 @@ note = "c-n-26-function-pointers-and-callbacks"
 [[item]]
 id = "c-q-2601"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `uint8_t *(*p)(void);` declare?"
 options = ["A function that returns a pointer to a function", "A pointer to a function that returns `uint8_t *`", "An array of pointers to functions", "A pointer to a pointer to `uint8_t`"]
@@ -13,7 +13,7 @@ explanation = "Start at the name: p is a pointer, to a function without paramete
 [[item]]
 id = "c-q-2602"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does a registration function usually take a `void *ctx` beside the callback?"
 options = ["To check the type of the callback", "To make the call faster", "To give the driver memory to work with", "To tell the callback for which object it runs"]
@@ -23,7 +23,7 @@ explanation = "The driver stores ctx and hands it back unchanged. One callback f
 [[item]]
 id = "c-q-2603"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A command table has 20 entries of `struct { uint16_t id; void (*run)(void); }` on a CPU with 4-byte pointers, aligned to 4. How many bytes of flash does it need?"
 answer = 160
@@ -34,7 +34,7 @@ explanation = "2 bytes id + 2 bytes padding + 4 bytes pointer = 8 bytes per entr
 [[item]]
 id = "c-q-2604"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A CAN driver calls your receive callback from its interrupt. Name three rules for this callback and give the reason for each."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Runs in interrupt context, so it must be short", "No blocking or wait
 [[item]]
 id = "c-q-2605"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why should a dispatch table be `const`?"
 back = "It stays in flash, uses no RAM, and a stray write cannot redirect a call."
@@ -56,7 +56,7 @@ back = "It stays in flash, uses no RAM, and a stray write cannot redirect a call
 [[item]]
 id = "c-q-2606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Callback by name or by pointer: what is the difference?"
 back = "By name: the linker connects one fixed function; cheap and easy to analyse, one receiver. By pointer: chosen at run time or in a table; several receivers, but tools cannot see the target."
@@ -64,7 +64,7 @@ back = "By name: the linker connects one fixed function; cheap and easy to analy
 [[item]]
 id = "c-q-2607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A comparison function takes `const int *` and is cast to fit `qsort`. What is wrong?"
 back = "qsort calls it through an incompatible function type: undefined behaviour. Declare the parameters as `const void *` and convert inside."

@@ -28,13 +28,28 @@ Supervision of program execution: watchdog manager supervision types and the wat
 - Supervised entities and checkpoints
 - Watchdog interface and driver
 
+## Map
+```mermaid
+flowchart TB
+  A["01 · WdgM<br/>Is the software still healthy?"] --> B["02 · WdgIf<br/>Which watchdog is meant?"]
+  B --> C["Wdg driver<br/>When is the hardware serviced?"]
+  C --> D["Hardware watchdog<br/>Has the time run out?"]
+  classDef svc fill:#e6d9ff,color:#302448
+  classDef ecu fill:#d9f2d9,color:#193c2c
+  classDef mcal fill:#ffd6d6,color:#512321
+  class A svc
+  class B ecu
+  class C,D mcal
+```
+*Each layer answers one question. The hardware resets the controller when the answers from above stop coming.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Watchdog manager supervision types | `01_learning/01_watchdog_manager_supervision_types.md` | planned |
-| 02 | Watchdog interface | `01_learning/02_watchdog_interface.md` | planned |
+| 01 | [Watchdog manager supervision types](01_learning/01_watchdog_manager_supervision_types.md) · [practice](04_practice/01_watchdog_manager_supervision_types.toml) | `01_learning/01_watchdog_manager_supervision_types.md` | reviewed |
+| 02 | [Watchdog interface](01_learning/02_watchdog_interface.md) · [practice](04_practice/02_watchdog_interface.toml) | `01_learning/02_watchdog_interface.md` | reviewed |
 
 ## In the Reference Package
 - `NeoWdgS` (WdgM, WdgIf), `NeoWdgSApl`, `Mcal/Wdg`.

@@ -23,7 +23,7 @@ status: reviewed
 - Why does the reference package *generate* the RTE configuration instead of editing it by hand?
 - Which two inputs does the RTE configuration generator combine?
 - Name the five ARXML files it writes and say who reads each one.
-- How many runnable-event-to-task mappings does the generated RTE configuration hold?
+- Which kinds of containers does the generated RTE configuration hold, and which one connects a runnable with a task?
 - What is the task recurrence file, and which tool option does it become?
 - Which side job does this generator do that has nothing to do with the RTE values?
 - Why is this the slowest action of the `rtegen` stage?
@@ -93,18 +93,15 @@ export. Everything it writes except the MemMap headers goes to the RTE generator
 
 ##### The run
 The action logs into `build.log` and `_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log`.
-It starts because a global build switch for mixed-mode scheduling is on; with it off the
-action would do nothing. The tool is an Eclipse-based Java application (version 1.9.1)
-that reads its options from `_neogen/neobuild/module/rtegen/neortecfggen/neortecfggen.opt`. In the
-recorded build it ran for 4 min 10 s, the longest action of the `rtegen` stage:
+A global build switch for mixed-mode scheduling decides whether it has work to do. The tool is an Eclipse-based Java application (version 1.9.1)
+that reads its options from `_neogen/neobuild/module/rtegen/neortecfggen/neortecfggen.opt`. It is the longest action of the `rtegen` stage and runs in five phases:
 
-| Phase (from the log) | Time |
-|---|---|
-| Load the 943 files of `all_autosar_files.lst` into one model, merging split elements | about 2 min 20 s |
-| Write the ECU extract, flat view and flat map | about 30 s |
-| Map the scheduling export onto RTE elements | about 30 s |
-| Write the RTE values, the task recurrence file, the partition values | about 40 s |
-| Write the component MemMap headers | 2 s |
+1. Load the 943 files of `all_autosar_files.lst` into one model, merging split elements. This takes more than half of
+   the time.
+2. Write the ECU extract, flat view and flat map.
+3. Map the scheduling export onto RTE elements.
+4. Write the RTE values, the task recurrence file, the partition values.
+5. Write the component MemMap headers. This is the shortest phase.
 
 Loading the model dominates. The extract and the values are cheap once the model is in
 memory, which is why the merged-element and proxy lists it writes to the log folder
@@ -114,20 +111,22 @@ look when it gets slower.
 ##### What comes out
 All files land in `_neogen/neobuild/module/rtegen/neortecfggen` unless noted.
 
-| File | Size | Content (own words) | Read by |
-|---|---|---|---|
-| `NeoRteCfgGen_Ecu_Extract.arxml` | 1.3 MB | System mappings for this ECU: component prototype to ECU, component to implementation | RTE generator |
-| `NeoRteCfgGen_FlatView_swcd.arxml` | 1.2 MB | The top-level composition flattened: one prototype per component instance | RTE generator |
-| `NeoRteCfgGen_FlatMap.arxml` | < 1 KB | An empty flat map: only the named element, no entries. The log notes that the package already has a flat-map entry for the one component it would add | RTE generator |
-| `NeoRteCfgGen_Rte_EcucValues.arxml` | 17 MB | The RTE configuration proper (counts below) | RTE generator |
-| `NeoRteCfgGen_EcucPartition_EcucValues.arxml` | 1.2 MB | 12 EcuC partitions, one per OS-Application | RTE generator |
-| `neortecfggen_rteopts.txt` | 1.5 KB | A `--task-recurrence` option giving the period of 56 tasks in seconds | RTE generator command line |
-| `includes/neortecfggen/*_MemMap.h` | 1,072 files | Component memory-mapping headers | compile, see note 03 |
+| File | Content (own words) | Read by |
+|---|---|---|
+| `NeoRteCfgGen_Ecu_Extract.arxml` | System mappings for this ECU: component prototype to ECU, component to implementation | RTE generator |
+| `NeoRteCfgGen_FlatView_swcd.arxml` | The top-level composition flattened: one prototype per component instance | RTE generator |
+| `NeoRteCfgGen_FlatMap.arxml` | The flat map: unique names of component instances. The generator adds only entries that the package does not already have | RTE generator |
+| `NeoRteCfgGen_Rte_EcucValues.arxml` | The RTE configuration proper (see below) | RTE generator |
+| `NeoRteCfgGen_EcucPartition_EcucValues.arxml` | The EcuC partitions, one per OS-Application | RTE generator |
+| `neortecfggen_rteopts.txt` | A `--task-recurrence` option giving the period of each cyclic task in seconds | RTE generator command line |
+| `includes/neortecfggen/*_MemMap.h` | 1,072 component memory-mapping headers | compile, see note 03 |
 
-The 17 MB RTE values file is easy to summarise by counting its containers: 1,168
-component instances, 5,040 RTE-event-to-task mappings, 57 BSW module instances, 205
-BSW-event-to-task mappings and 22 task chains. The task chains link tasks that the OS
-runs back to back, for example the calibration wake-up tasks of the six cores.
+The RTE values file is large, but it has only a few kinds of containers: component instances,
+RTE-event-to-task mappings, BSW module instances,
+BSW-event-to-task mappings and task chains. The task chains link tasks that the OS
+runs back to back. Counting the containers is a quick check after a change. An invented small project has
+10 component instances with 40 RTE-event mappings, and 2 module instances with 8 BSW-event mappings. If you add one
+cyclic runnable, the count of RTE-event mappings must become 41.
 
 > [!NOTE]
 > The values file is the place to answer "which task runs this runnable?" without
@@ -135,28 +134,25 @@ runs back to back, for example the calibration wake-up tasks of the six cores.
 > position.
 
 ##### What the log warns about
-A clean build still prints 249 warnings and many info notes here. By code: 157 say a BSW
-module instance "is already instantiated" (the same module is met several times), 26 trigger
-ports are connected to nothing, 25 parameters have no default value (24 of them in the
-partition container), 15 events refer to a component instance that does not exist or was
-skipped, and 11 RTE generation parameters get the tool's default. Among the info notes, 90
-component prototypes of the flat view have no configuration in the input (service
-components such as `BswM`, `Dcm` and `Dem` among them). The default-value group matters: VFB tracing, measurement and
-calibration support are left at their defaults here, which shapes what notes 02 and 05
+A build without errors can still print many warnings and info notes here. Typical messages say that a BSW
+module instance "is already instantiated" (the same module is met several times), that a trigger
+port is connected to nothing, that a parameter has no default value, that an event refers to a component instance that does not exist or was
+skipped, or that an RTE generation parameter gets the tool's default. The last group matters: VFB tracing, measurement and
+calibration support are such parameters. When the input does not set them, the default decides what notes 02 and 05
 find in the generated code.
 
 #### 3. Worked Example
 **Follow one runnable into a task.** Suppose a feature has a 10 ms process wrapped as the
 runnable `MyFeat_Proc10ms` (an invented name).
 
-1. The schedule specification puts it into the 10 ms task of core 2; the configuration
+1. The schedule specification puts it into a 10 ms task of core A; the configuration
    process writes that into the scheduling export `_neoout/neo_OsArSchedExtn_OsOverallConf.xml`.
 2. `neortecfggen` finds the component instance in the flat view and the runnable's timing
    event in its internal behaviour, and writes one `RteEventToTaskMapping` into
    `NeoRteCfgGen_Rte_EcucValues.arxml`: the event, the task, and the position in the task.
 3. It also adds the task's period (0.01 s) to `neortecfggen_rteopts.txt`.
 4. The RTE generator (note 02) reads both and writes the call into the task body
-   `NeoTask_C2_Q1_10ms.c` (the body's layout is explained in
+   `NeoTask_<Core>_<Partition>_10ms.c` (the body's layout is explained in
    [Generated task bodies](../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md)).
 
 If the runnable shows up in the wrong task, the order of checks is therefore: schedule

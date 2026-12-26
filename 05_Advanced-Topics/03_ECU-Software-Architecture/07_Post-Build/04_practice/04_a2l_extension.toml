@@ -32,15 +32,15 @@ abs_tolerance = 0
 explanation = "12 names should be deleted, but 1,000 - 989 = 11 are gone. One name was not found, for example because the parameter was renamed."
 
 [[item]]
-id = "ecu-post-build-q-0094"
+id = "ecu-post-build-q-0110"
 type = "numeric"
 status = "reviewed"
 part = 3
-prompt = "The internal A2L has 3,068 FUNCTION blocks, the extended A2L 3,169. How many groups did run 2 add?"
-answer = 101
+prompt = "Invented numbers: an A2L has 300 FUNCTION blocks before the extension run and 351 after it. How many groups did the run add?"
+answer = 51
 answer_unit = "functions"
 abs_tolerance = 0
-explanation = "3,169 - 3,068 = 101: one group for each of 100 packages and one for functions without a package."
+explanation = "351 - 300 = 51, for example one group for each of 50 packages and one for functions without a package."
 
 [[item]]
 id = "ecu-post-build-q-0029"

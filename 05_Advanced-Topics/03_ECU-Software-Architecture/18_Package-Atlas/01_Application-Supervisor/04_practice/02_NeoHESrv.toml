@@ -1,0 +1,54 @@
+note = "atlas-application-supervisor-n-02-neohesrv"
+
+[[item]]
+id = "atlas-application-supervisor-q-0007"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You need the higher of two temperatures, one from each bank. Which folder offers a function for this?"
+options = ["`NeoHESrv_MacroDef`", "`NeoHESrv_RCVnsync`", "`NeoHESrv_Lib`", "`__NeoHESrv`"]
+answer = 2
+explanation = "The library combines values of two banks or of the cylinders of one bank. The macros only build names."
+
+[[item]]
+id = "atlas-application-supervisor-q-0008"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You find a variable that ends with a bank number, but no line of source assigns it. What is the most likely reason?"
+options = ["The name is built by a macro from a text without the ending", "The variable is written by the calibration tool", "The linker creates the variable from the memory layout", "The variable belongs to the other control unit"]
+answer = 0
+explanation = "The macros of `NeoHESrv_MacroDef` add the bank to a name while the code is compiled. Search for the name without the ending."
+
+[[item]]
+id = "atlas-application-supervisor-q-0009"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why does a component include the same header twice, and what must change between the two includes?"
+model_answer = "The header contains the part of the function that depends on the bank. Before each include the C file sets another bank number. The macros then build other variable names from the same text, so the function exists for both banks with one source."
+rubric = ["The header holds the part that depends on the bank", "The bank number changes between the includes", "The result is other variable names from one source text"]
+
+[[item]]
+id = "atlas-application-supervisor-q-0010"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Purpose of `NeoHESrv`"
+back = "Helpers for engines with several cylinder banks or two control units: combine values, build names per bank, copy the values of the current bank."
+
+[[item]]
+id = "atlas-application-supervisor-q-0011"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where does a project choose the layout that `NeoHESrv` supports?"
+back = "In the system constants of `NeoGConf`. The preprocessor keeps the form that fits."
+
+[[item]]
+id = "atlas-application-supervisor-q-0012"
+type = "card"
+status = "reviewed"
+part = 4
+prompt = "Which AUTOSAR feature could replace the bank macros?"
+back = "Two instances of one component type, one for each bank. The RTE keeps their data apart."

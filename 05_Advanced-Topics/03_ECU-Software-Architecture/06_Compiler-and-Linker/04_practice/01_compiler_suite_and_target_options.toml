@@ -31,14 +31,15 @@ answer = 0
 explanation = "The OS generator builds its 109 C files into `RTAOS.a` itself; the build only trims and links that archive."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0004"
+id = "ecu-compiler-and-linker-q-0083"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The `<Device>` has three clusters of two Cortex-R52 cores. How many cores run code of the reference package?"
-answer = 6
-answer_unit = "cores"
+prompt = "Invented numbers: a function has 1,000 Thumb instructions. 700 of them have 16 bits, the others have 32 bits. How many bytes of code is that?"
+answer = 2600
+answer_unit = "bytes"
 abs_tolerance = 0
+explanation = "Thumb mixes 16-bit and 32-bit instructions: 700 × 2 bytes + 300 × 4 bytes = 2,600 bytes."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0005"

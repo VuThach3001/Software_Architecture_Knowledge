@@ -1,0 +1,67 @@
+note = "ecu-asw-application-architecture-n-01-domain-structure"
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0001"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Two functions exchange many values with each other. What does a good domain cut do with them?"
+options = ["It puts them into two clusters", "It puts them into the same domain", "It merges them into one component", "It links them through the supervisor"]
+answer = 1
+explanation = "A good cut keeps related things together, so that most data stays inside a domain."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0046"
+status = "reviewed"
+part = 2
+type = "numeric"
+prompt = "The invented demo project has 50 links with a clear source. 8, 8, 4 and 10 of them stay inside the four clusters. What share stays inside one cluster, in percent?"
+answer = 60
+answer_unit = "%"
+abs_tolerance = 0.5
+explanation = "8 + 8 + 4 + 10 = 30, and 30 / 50 = 0.60."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0047"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "You count the data links of a project. Why do you leave out a variable that several components export?"
+options = ["Its value changes too often", "It has no unit in the description", "Its writer is not clear", "It is never read by a function"]
+answer = 2
+explanation = "The components can be alternatives of which a project builds one. Until this is decided, the link has no clear source."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0004"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "A domain function needs the ambient pressure. Describe how it gets the value and which rules make this possible."
+model_answer = """
+The function declares an import of the variable in its own description file. The component `NeoEnvP_VD` in device encapsulation writes it. The value moves as a global message, and it is already a physical value. The function never calls the hardware. The schedule decides when both components run.
+"""
+rubric = ["Declares an import in its description file", "One writer, many readers through a global message", "The value comes from device encapsulation as a physical value", "No hardware access from the domain function"]
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0005"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What do the folder endings `_DD`, `_VD` and `_Co` tell you?"
+back = "`_DD`: device driver, raw signal to physical value. `_VD`: virtual device, the value that others should use. `_Co`: coordinator, selects between several demands."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0006"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Who decides in which task a component runs?"
+back = "The schedule file. The component only offers processes, which are C functions without arguments."
+
+[[item]]
+id = "ecu-asw-application-architecture-q-0007"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Name the domains of the application in the order from demand to exhaust gas."
+back = "Powertrain and vehicle, engine and torque, air and fuel, combustion, exhaust. Device encapsulation serves all of them."

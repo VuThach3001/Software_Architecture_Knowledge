@@ -1,0 +1,67 @@
+note = "open-toolchain-ecu-platform-n-06-calibration-toolchain-alternatives"
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0039"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "The program was linked again after a small change. What must happen to the A2L file?"
+options = ["Nothing, the names are the same", "Its conversions must be recalculated", "Its limits must be measured again", "Its addresses must be updated"]
+answer = 3
+explanation = "An address is valid for one link result only. ELF and A2L are a pair."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0040"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A limit has 0.1 km/h per bit. Which raw value stands for 90.0 km/h?"
+answer = 900
+answer_unit = "raw"
+abs_tolerance = 0
+explanation = "90.0 / 0.1 = 900 = 0x0384."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0041"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "The bytes of a hex record before the checksum add up to 0x89. The checksum is the two's complement in one byte. Give it as a decimal number."
+answer = 119
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "0x100 − 0x89 = 0x77 = 119."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0042"
+status = "reviewed"
+part = 3
+type = "mcq"
+prompt = "The skeleton was built with link-time optimisation. What happened to the calibration value?"
+options = ["It moved into the RAM of the program", "It became part of a compare instruction", "It was stored twice in the hex file", "It kept its section but lost its name"]
+answer = 1
+explanation = "The compiler used the number 800 itself, and the section .caldata was gone. A patch at the old address has no effect then."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0043"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which part of the calibration chain has the weakest free offer on CAN?"
+back = "The XCP slave in the ECU. XCPlite works over Ethernet only. For CAN there is the module of AS (GPL-3.0 or commercial), or a slave of your own."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0044"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does an EPK check protect against?"
+back = "Using an A2L that belongs to another program. The same identification string must be in the A2L and in the hex file."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0045"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Name the two ways to change a calibration value without a new build."
+back = "Through XCP while the ECU runs, or in the hex file before flashing."

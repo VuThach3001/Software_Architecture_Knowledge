@@ -1,0 +1,54 @@
+note = "atlas-combustion-system-n-01-neocmbctl"
+
+[[item]]
+id = "atlas-combustion-system-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You must change how the desired centre of combustion is formed. Which folders do you open?"
+options = ["The `NeoCpp_…` folders", "The `NeoPosnCmb_…` folders", "The `NeoTrqInrCtl_…` folders", "The `NeoCmbSig_…` folders"]
+answer = 1
+explanation = "`NeoPosnCmb_…` forms the desired centre. `NeoCpp_…` processes the measured pressure."
+
+[[item]]
+id = "atlas-combustion-system-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You need a change in the file `<component>auto_inl.h`. What do you change?"
+options = ["The file in `_neoout` directly", "The converter configuration in `NeoConf`", "The header in the shared `__` folder", "The `*auto_confdata.xml` of the component"]
+answer = 3
+explanation = "The file is generated. Its input is the `*auto_confdata.xml` file in the folder of the component."
+
+[[item]]
+id = "atlas-combustion-system-q-0003"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Describe the closed loop of `NeoCmbCtl` from the pressure signal back to the next combustion."
+model_answer = "The pressure processing turns the signal into results such as the centre of combustion. The `NeoCmbSig` folders provide them to the control. The control compares them with the desired value and gives a correction to the injection packages. The next injection changes the next combustion."
+rubric = ["Pressure processing calculates results from the signal", "The control compares the result with the desired value", "A correction goes to `NeoInjSys` and `NeoInjSet`", "The next combustion closes the loop"]
+
+[[item]]
+id = "atlas-combustion-system-q-0004"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What is the job of the `NeoCmbSig_…` folders?"
+back = "They provide combustion signals to the control and hide where a value comes from."
+
+[[item]]
+id = "atlas-combustion-system-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does `NeoCmbCtl` have its own generator?"
+back = "The control needs calibration data for each operating mode. The generator writes the descriptions and the access functions."
+
+[[item]]
+id = "atlas-combustion-system-q-0006"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is the centre of combustion?"
+back = "The crank angle at which half of the energy of the combustion is released."

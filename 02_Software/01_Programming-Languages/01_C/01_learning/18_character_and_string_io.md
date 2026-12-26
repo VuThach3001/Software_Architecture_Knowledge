@@ -8,7 +8,7 @@ sources:
     - { title: "ISO C11 (draft N1570)", section: "7.4, 7.21.2, 7.21.3, 7.21.5.2, 7.21.7", url: "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" }
     - { title: "POSIX.1-2017", section: "getline()", url: "https://pubs.opengroup.org/onlinepubs/9699919799/functions/getline.html" }
     - { title: "MISRA C:2012", section: "Rules 21.6, 22.7" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -56,6 +56,9 @@ With a signed `char`, the byte `0xFF` looks like `EOF` and the loop stops too ea
 comparison is never true and the loop never ends. `EOF` is not a character in the file. It
 says "no character available"; `feof` and `ferror` tell why. Ask them *after* a failed read: `while (!feof(in))`
 runs one time too often.
+
+![The byte 0xFF stored in a signed char becomes minus one and looks like EOF. An int keeps 255 and EOF apart.](assets/18_character_and_string_io-eof.svg)
+*A `char` cannot hold both 255 and `EOF`. Where plain `char` is signed, the byte 0xFF ends the loop too early.*
 
 The functions of `<ctype.h>` have the same trap from the other side. `isspace` accepts only `EOF` and values that fit
 `unsigned char` (7.4), so write `isspace((unsigned char)ch)` for a `char`.

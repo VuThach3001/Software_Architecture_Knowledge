@@ -15,30 +15,31 @@ id = "ecu-os-and-scheduling-q-0081"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What does `neo_OsArSchedExtn_CntrNeoTask_C1_Q1_1ms_Proc` do?"
+prompt = "What does `neo_OsArSchedExtn_CntrNeoTask_CX_Q1_1ms_Proc` do?"
 options = ["Divides the 1 ms task into a 10 ms raster", "Activates the 10 ms task every tenth run", "Increments a run counter and calls the response-time monitor", "Resets the RTE dividers"]
 answer = 2
-explanation = "Raster counters count up and feed monitoring; they never gate calls."
+explanation = "Raster counters only count up, one step per run of the task; they never gate calls."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0082"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "When is `Rte_RECount_NeoTask_C1_Q1_1ms_divby10_0` updated?"
+prompt = "When is `Rte_RECount_NeoTask_CX_Q1_1ms_divby10_0` updated?"
 options = ["Before each divided runnable is called", "Once, as the last RTE step of every activation", "In the schedule-table ISR of the system timer", "Only when it reaches zero, inside the gated block"]
 answer = 1
 explanation = "At the end of the body it is decremented, or reloaded with 9 when it is zero."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0083"
+id = "ecu-os-and-scheduling-q-0146"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many RTE divider counters does `Rte.c` define?"
-answer = 6
+prompt = "A runnable with a period of 50 ms is mapped to a 5 ms task. With which value does the RTE reload the divider counter after a run?"
+answer = 9
 answer_unit = "1"
 abs_tolerance = 0
+explanation = "The divider is 50 / 5 = 10, and the counter is reloaded with N - 1 = 9."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0084"
@@ -65,7 +66,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Three counters, three jobs"
-back = "RTE divider: gates runnables in a faster task. Shell long-period counter: activates 20 ms–1 s tasks. Raster counter: counts runs for monitoring."
+back = "RTE divider: gates runnables in a faster task. Shell long-period counter: activates 20 ms–1 s tasks. Raster counter: counts how often a task ran."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0087"
@@ -73,7 +74,7 @@ type = "card"
 status = "reviewed"
 part = 1
 prompt = "Activation offset (SWS_RTE 4.2.3.2)"
-back = "Shifts the phase of time-triggered runnables in one task to smooth load; requires the worst-case execution time below the GCD of all periods and offsets. Not used in the reference package (all dividers start at 0)."
+back = "Shifts the phase of time-triggered runnables in one task to smooth load; requires the worst-case execution time below the GCD of all periods and offsets. Without an offset the divider counter starts at 0."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0088"

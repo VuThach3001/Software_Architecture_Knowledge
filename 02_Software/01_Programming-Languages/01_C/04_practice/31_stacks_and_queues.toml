@@ -3,7 +3,7 @@ note = "c-n-31-stacks-and-queues"
 [[item]]
 id = "c-q-3101"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A ring buffer uses free-running `uint8_t` counters. head = 3 (write index), tail = 254 (read index). How many elements are stored?"
 answer = 5
@@ -15,7 +15,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.3.1.1" }
 [[item]]
 id = "c-q-3102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An interrupt puts bytes into a ring buffer, one task takes them out. Why is no lock needed?"
 options = ["The indices are declared volatile", "The interrupt cannot be preempted", "Each index has only one writer", "The buffer size is a power of two"]
@@ -25,7 +25,7 @@ explanation = "Only the interrupt writes head and only the task writes tail, so 
 [[item]]
 id = "c-q-3103"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A UART runs at 57,600 baud with 10 bits per byte. The task that empties the buffer can be up to 20 ms apart in the worst case. How many bytes can arrive in that time (round up)?"
 answer = 116
@@ -36,7 +36,7 @@ explanation = "5,760 bytes per second x 0.020 s = 115.2, so 116 bytes must fit. 
 [[item]]
 id = "c-q-3104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A producer writes `data[i] = v; head = head + 1;` with `volatile` only on `head`. Another core reads. What can go wrong, and what is the C11 cure?"
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["volatile does not order the data write", "Consumer can see the index 
 [[item]]
 id = "c-q-3105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Three ways to tell a full ring buffer from an empty one"
 back = "Keep one slot free; keep a separate count (needs a lock); let the counters run freely and compare the difference with N (N a power of two)."
@@ -57,7 +57,7 @@ back = "Keep one slot free; keep a separate count (needs a lock); let the counte
 [[item]]
 id = "c-q-3106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Three possible reactions to a full queue"
 back = "Refuse the new element and count the loss, overwrite the oldest, or let the writer wait (threads only, never an interrupt)."
@@ -65,7 +65,7 @@ back = "Refuse the new element and count the loss, overwrite the oldest, or let 
 [[item]]
 id = "c-q-3107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why must the size be a power of two with free-running counters?"
 back = "Then masking gives the slot, and the slots still follow each other when the counter overflows to zero."

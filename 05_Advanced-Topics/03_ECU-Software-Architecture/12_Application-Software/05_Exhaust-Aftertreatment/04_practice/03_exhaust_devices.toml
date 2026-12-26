@@ -1,0 +1,55 @@
+note = "ecu-asw-exhaust-aftertreatment-n-03-exhaust-devices"
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0013"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A resistor sensor and its ADC use the same supply voltage. The voltage falls by 2 %. What happens to the calculated temperature?"
+options = ["It falls by about 2 %", "It rises by about 2 %", "It is no longer valid", "It stays the same"]
+answer = 3
+explanation = "The measurement is ratiometric. The signal and the reference change by the same factor, so the ratio stays the same."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0014"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented pressure sensor: 25 kPa per volt, 0 kPa at 0.5 V. It reads 0.58 V without gas flow and 1.30 V with gas flow. What is the corrected pressure?"
+answer = 18
+answer_unit = "kPa"
+abs_tolerance = 0.1
+explanation = "Offset: (0.58 − 0.5) × 25 = 2 kPa. Reading: (1.30 − 0.5) × 25 = 20 kPa. Corrected: 18 kPa."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0015"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "What does device encapsulation mean, and what happens when a sensor is replaced by another type?"
+model_answer = "A device component hides the electrical details of a sensor or an actuator and offers a physical value. Functions use this value and do not know sensor type, pin or voltage. If another sensor type is fitted, only the device component and its characteristic curve change. The functions stay as they are."
+rubric = ["Electrical details are hidden", "Functions see a physical value", "Only the device component changes", "The functions stay unchanged"]
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0016"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why does a differential pressure sensor over a filter need an offset correction?"
+back = "The measured pressures are small, so a small offset is a large relative error. Without gas flow the true difference is zero, so the reading shows the offset."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0017"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What do the endings DD and VD of a component name mean?"
+back = "DD is the device driver, which knows the hardware. VD is the virtual device, which offers the checked value to the functions."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0018"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which package wraps the devices of the SCR system, and which one is the complex driver of the dosing system?"
+back = "`NeoSCRDev` wraps the devices. `NeoDosCpt` is the complex driver."

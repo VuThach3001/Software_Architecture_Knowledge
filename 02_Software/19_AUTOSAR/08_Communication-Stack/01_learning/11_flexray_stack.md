@@ -16,7 +16,7 @@ sources:
     - { package: NeoFrStack, path: "NeoFrStack/Fr/Fr.c" }
     - { package: NeoFrStack, path: "NeoFrStack/FrSM/FrSM.c" }
     - { package: NeoFrStack, path: "NeoFrStack/FrNm/FrNm.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -112,9 +112,10 @@ finishing its work leaves other nodes free to continue voting to stay awake.
 
 #### 2. In the Reference Package
 
-In the reference package, `_neoout/FrIf_Cfg.h` defines 56 transmit I-PDUs, 135 receive I-PDUs and a
-maximum of ten PDUs per frame. Use `_neoout/FrIf_PBcfg.c` to inspect the configured callbacks. The
-maximum alone tells you little about how full a particular frame is.
+In the reference package, `_neoout/FrIf_Cfg.h` sets the number of transmit and receive I-PDUs and the
+maximum number of PDUs per frame. Use `_neoout/FrIf_PBcfg.c` to inspect the configured callbacks. With an
+**invented** maximum of four, a particular frame may still carry a single PDU. The maximum alone tells
+you little about how full a frame is.
 
 Start at `NeoFrStack/FrIf/FrIf_Transmit.c` for the request interface. In `NeoFrStack/Fr/Fr.c`, locate
 both `Fr_TransmitTxLPdu` and `Fr_CheckTxLPduStatus`. For a startup investigation, follow

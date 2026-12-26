@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os.h", symbols: [Os_StartCoreGate, Os_AwaitStartup] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Ioc.h", symbols: [IocWrite_, IocRead_] }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsNumberOfCores, OsApplicationCoreRef] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -32,9 +32,9 @@ status: draft
 
 ```mermaid
 sequenceDiagram
-    participant M as Master core 0
-    participant S1 as Core 1
-    participant S2 as Core 2
+    participant M as Master core
+    participant S1 as Slave core 1
+    participant S2 as Slave core 2
     M->>S1: StartCore(1)
     M->>S2: StartCore(2)
     M->>M: StartOS(mode)
@@ -88,7 +88,7 @@ protection borders; it is part of the OS (SWS_Os_00671).
 
 ```mermaid
 flowchart LR
-    subgraph A0["OS-Application on core 0"]
+    subgraph A0["OS-Application on core X"]
         S["SWC: Rte_Write"]
     end
     subgraph RTE["RTE"]
@@ -100,7 +100,7 @@ flowchart LR
         BUF["buffer in shared section"]
         R["IocRead_ch"]
     end
-    subgraph A1["OS-Application on core 1"]
+    subgraph A1["OS-Application on core Y"]
         D["SWC: Rte_Read"]
     end
     S --> RW --> W --> BUF --> R --> RR --> D
@@ -126,11 +126,11 @@ flowchart LR
 #### 2. In the Reference Package
 | Fact | Where |
 |---|---|
-| `OsNumberOfCores` = 6; 12 OS-Applications, two per core | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| `OsNumberOfCores` = 6; each OS-Application references its core | `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
 | The ECU state manager starts the cores in a loop over the configured OS cores, calling `StartCore` and its own error hook on failure, before `StartOS` | `EcuM_Prv_StartSlaveCores` in `NeoESM/EcuM/EcuM_Prv.c` |
-| `Os_StartCoreGate` is a macro for the vendor service `Os_AwaitStartup`: core 0 passes at once, the other cores wait until core 0's `StartCore` releases them — a gate, not a barrier where all cores meet | `Os.h` in `includes/corepost` |
-| No `OsSpinlock` (0 spinlocks); the post-process deletes the generated `GetSpinlock.c` among eight services, and code uses the platform's own lock services | OS values; generated kernel |
-| `Ioc.h` declares 30 `IocWrite_…` and 21 `IocRead_…` functions and no `IocSend_`/`IocReceive_`: only unqueued channels (`IocWrite` is the unqueued form, 8.5.4.1). Writers outnumber readers because one task reads nine channels together through a single generated group-read function of the vendor, not through `IocRead_…`; several short write and read functions are plain macros on a shared variable | `_neogen/neobuild/filegroup/includes/corepost/Ioc.h` |
+| `Os_StartCoreGate` is a macro for the vendor service `Os_AwaitStartup`: the master core passes at once, the other cores wait until its `StartCore` releases them — a gate, not a barrier where all cores meet | `Os.h` in `includes/corepost` |
+| The platform has its own lock services for data shared between cores. The post-process therefore removes the generated `GetSpinlock.c` | `NeoBswLib/neo_BswSrv`; generated kernel |
+| `Ioc.h` declares the generated functions. The prefix shows the kind of channel: `IocWrite_`/`IocRead_` for unqueued, `IocSend_`/`IocReceive_` for queued ones (8.5.4). The numbers of writers and readers can differ, because a vendor function can read a group of channels at once. Short functions can be plain macros on a shared variable | `_neogen/neobuild/filegroup/includes/corepost/Ioc.h` |
 
 Where each OS-Application runs and why is in
 [OS-Applications per core](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md);
@@ -140,7 +140,7 @@ how init steps hop between cores with `ChainTask` instead of spinlocks is in
 [Init, shutdown and special tasks](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/13_init_shutdown_and_special_tasks.md).
 
 #### 3. Worked Example
-*A nesting deadlock and its fix.* Task A on core 0 needs locks `L1` then `L2`; task B on core 1
+*A nesting deadlock and its fix.* Task A on one core needs locks `L1` then `L2`; task B on another core
 needs `L2` then `L1`.
 
 1. A takes `L1`; at the same moment B takes `L2`.

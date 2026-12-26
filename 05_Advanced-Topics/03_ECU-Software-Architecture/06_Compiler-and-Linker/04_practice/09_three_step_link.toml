@@ -16,7 +16,7 @@ type = "mcq"
 status = "reviewed"
 part = 1
 prompt = "Why must reference editing happen before the absolute link?"
-options = ["References are still relocations to symbols, not encoded addresses", "The absolute link deletes every symbol from the ELF", "The editor cannot read files larger than 150 MB", "The map file is only written by the relocatable link"]
+options = ["References are still relocations to symbols, not encoded addresses", "The absolute link deletes every symbol from the ELF", "The editor cannot read files that contain debug data", "The map file is only written by the relocatable link"]
 answer = 0
 explanation = "In a relocatable object, changing a reference means changing the symbol of a relocation; after the absolute link it would mean patching instructions."
 
@@ -31,12 +31,12 @@ answer = 0
 explanation = "All objects were merged in step 1; step 3 only places the single edited ELF with `prj_linker_cmd.lcf`."
 
 [[item]]
-id = "ecu-compiler-and-linker-q-0068"
+id = "ecu-compiler-and-linker-q-0094"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Relocatable link 31.0 s, reference edit 4.5 s, absolute link 21.8 s. How many seconds do the three link steps take together?"
-answer = 57.3
+prompt = "In the invented demo build the relocatable link takes 20 s, the reference edit 5 s and the absolute link 20 s. How many seconds do the three link steps take together?"
+answer = 45
 answer_unit = "s"
 abs_tolerance = 0.2
 
@@ -73,7 +73,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "What is `.VarEd_Info` in the final ELF?"
-back = "A section the reference editor adds: the whole instruction file (1,432,607 bytes) embedded, so the ELF records which references were redirected."
+back = "A section the reference editor adds: the whole instruction file embedded, so the ELF records which references were redirected."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0072"

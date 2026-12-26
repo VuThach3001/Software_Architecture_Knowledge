@@ -63,79 +63,76 @@ legacy units that never pass through the RTE, so a separate data stage generates
 
 ```mermaid
 gantt
-    title Data stage in the recorded build, minutes from its start
+    title Data stage of the demo build, minutes from its start (invented times)
     dateFormat mm:ss
     axisFormat %M:%S
     section data
-    data.eos load and model 2.5 min      :a1, 00:00, 147s
-    data.msrdatavalidate 15 min          :a2, 02:28, 901s
-    data.data code generation 9 min      :a3, 02:29, 549s
-    data.neoparvalospgen 17 s               :a4, 02:31, 17s
-    data.msra2lgen 11 min                :a5, 02:48, 681s
+    data.eos load and model 2 min        :a1, 00:00, 120s
+    data.msrdatavalidate 10 min          :a2, 02:00, 600s
+    data.data code generation 6 min      :a3, 02:00, 360s
+    data.neoparvalospgen 1 min              :a4, 02:00, 60s
+    data.msra2lgen 7 min                 :a5, 03:00, 420s
 ```
-*The data stage's five actions with their real start times: after the model is loaded, the other four run side by side.*
+*The data stage's five actions with the invented times of the [demo build](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md): after the model is loaded, the other four run side by side.*
 
 ##### Inputs
 `data.eos` gathers the descriptions: 1,396 NeoParVar files (the per-unit data
 descriptions; list in `_neogen/neobuild/filegroup/src_lists/neoparvar_files.lst`), those written by
 the configuration generators and by the RTE generator, the platform and customer
 definition bases, the calibration adjustment list, codeword and variant-coding data. It
-builds one in-memory data model (the log reports about 104 s for that step) and saves it
-under `_neogen/neobuild/module/data/xmo`. `data.msrdatavalidate` checks the model for 15 minutes.
-`data.data` then runs the generator (ICE 3.15.0) over 2,846 component fragments with 386
-generation strategies; each output file is one strategy (for example the merged C file
-takes 46 s, the data headers 92 s). The message code of [note 07](07_message_headers.md)
+builds one in-memory data model and saves it
+under `_neogen/neobuild/module/data/xmo`. `data.msrdatavalidate` checks the model, the longest action of the stage.
+`data.data` then runs the generator over all component fragments with many
+generation strategies; each kind of output file is one strategy (for example the merged C file
+or the data headers). The message code of [note 07](07_message_headers.md)
 comes out of the same run.
 
 ##### Outputs
-| File | Size | Content (own words) |
+| File | Files | Content (own words) |
 |---|---|---|
-| `src_files/data/_merged_dat.c` | 22 MB, 535,076 lines | Definitions and initial values of all variables, parameters and constants of all units |
-| `src_files/data/pta_vect.c` | 14 KB | Per-feature type definitions for the pointer tables, mostly empty blocks |
-| `src_files/data/_epk.c` | 1 KB | The data-set identifier string in its own section |
-| `includes/data/<unit>_dat.h` | 1,775 files | Declarations, structure types and system constants per unit |
-| `includes/data/<lib>_comp.h`, `*.d` | 2 + 17 files | Library-level data; a `.d` header includes its unit's `_dat.h` and adds `extern` declarations of the variables the unit imports (seven compiled files include one directly) |
+| `src_files/data/_merged_dat.c` | 1 | Definitions and initial values of all variables, parameters and constants of all units |
+| `src_files/data/pta_vect.c` | 1 | Per-feature type definitions for the pointer tables, mostly empty blocks |
+| `src_files/data/_epk.c` | 1 | The data-set identifier string in its own section |
+| `includes/data/<unit>_dat.h` | 1,775 | Declarations, structure types and system constants per unit |
+| `includes/data/<lib>_comp.h`, `*.d` | 2 + 17 | Library-level data; a `.d` header includes its unit's `_dat.h` and adds `extern` declarations of the variables the unit imports (seven compiled files include one directly) |
 | `module/data/mapping_*.adx` and lists | — | Mapping data for the A2L, file lists for compile |
 
 **`<unit>_dat.h`.** Each header starts with the unit's system constants. Every constant is
 written as "define it if nobody has, else check that the value is the same, else stop the
 compile with an error". The same constant appears in many units' headers, and the guard
-makes sure all of them agree; there are about 61,000 such guards over all headers. Then
+makes sure all of them agree. Then
 come the structure types of the unit's parameter blocks and the `extern` declarations of
-its variables and parameters (about 16,600 plain `extern` lines and 1,800 `extern const`).
+its variables and parameters (`extern const` for constant data).
 About 1,300 compiled C files include a `_dat.h` directly.
 
 **Calibration through pointer tables.** A feature's parameters are grouped in a structure.
 The structure is defined once in a read-only section whose name starts with `.pta_data`, and
 a constant pointer to it is defined in an initialised-data section starting with
-`.data.pta_vect`; there are 1,351 such pairs in the merged file. Code reaches the parameters
+`.data.pta_vect`. Code reaches the parameters
 through the pointer. The pointer only organises the access: it is a constant in application
 flash, so the software cannot redirect it at run time. When a calibration tool works on a
 copy of a group in RAM, **overlay hardware** does the redirection. The code still reads the
 flash address, and the hardware answers with the data from RAM. The topic
 [Calibration and measurement](../../11_Basic-Software/15_Calibration-and-Measurement/README.md)
-is about this mechanism. Six actuator features also put parameter data into twelve named `.rodata.caldata…`
-sections outside the pointer tables ("no pointer table" and internal-RAM data).
+is about this mechanism. A unit can also put parameter data into a named `.rodata.caldata…`
+section outside the pointer tables.
 
-**Measurement and other RAM.** The merged file holds about 21,700 section pragmas; most of
-them switch back to the default section after a named one. 4,741 pragmas name a `.bss.…`
-section for a variable, placed by purpose as far as the names tell (to verify in the
-linker file): RAM of the monitoring layer that is checked
-cyclically or kept as a complement copy (`.bss.NeoMo_…`), protected RAM areas (`.bss.mpram…`,
-`.bss.protram`, `.bss.accpr`), variables cleared only on power-on or on re-initialisation
-(`.bss.porst_clrd`, `.bss.ReIni`) and the environment RAM (`.bss.envram`). These names come from the units'
-data descriptions; the linker file gives them addresses.
+**Measurement and other RAM.** The merged file holds many section pragmas. One names a `.bss.…`
+section for a variable, and the next one switches back to the default section. The name tells the purpose, for example variables that are
+initialised only after certain resets (`.bss.porst_clrd`), variables for a re-initialisation
+(`.bss.ReIni`) and the environment RAM (`.bss.envram`). A project can add sections for its own
+groups of data. The unit's data description asks for the section, and the linker file gives it
+an address. So a developer names a purpose, and the integrator decides about the place.
 
 **The identifier.** `_epk.c` holds a single string in a section of its own. No C code
 reads it; the A2L file describes its address, so a calibration tool can check that the
 data set and the flashed software belong together.
 
 ##### How it is consumed
-- `build.compile` compiles the three C files with the other generated units
-  (3 of the 103 generated files in the project compile list); `includes/data` is the fourth
+- `build.compile` compiles the three C files with the other generated units; `includes/data` is the fourth
   folder of the include path.
 - The A2L is assembled later: `data.msra2lgen` prepares the description from the same model
-  (11 min; to verify its exact output), and the `asap2` stage after the link adds the
+  (to verify its exact output), and the `asap2` stage after the link adds the
   addresses from the ELF and merges in the RTE's measurement data (note 02).
 
 > [!IMPORTANT]

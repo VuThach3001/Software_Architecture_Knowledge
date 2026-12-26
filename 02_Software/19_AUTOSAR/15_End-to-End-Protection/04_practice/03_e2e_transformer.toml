@@ -1,0 +1,63 @@
+note = "ar-end-to-end-protection-n-03-e2e-transformer"
+
+[[item]]
+id = "ar-end-to-end-protection-q-0015"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Rte_Read reports the E2E transformer code 0x43. What did the RTE do with the received bytes?"
+options = ["It stopped the chain and returned no data", "It asked the sender to repeat the message", "It continued the chain and passed on the data", "It replaced the data with the initial value"]
+answer = 2
+explanation = "0x43 is a soft error (0x01 to 0x7F), so the chain continues. The component itself must refuse the data: state 4 is invalid and result 3 is an error."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0016"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A serializer output of 30 bytes is protected with profile 4 (12-byte header). How many bytes does COM get?"
+answer = 42
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "The transformer adds the header length to the input length: 30 + 12 = 42."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0017"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "An E2E transformer module is part of a project. Describe how you find out whether the project really protects its data with it."
+model_answer = "Look in the generated code for protect and check functions of single data elements, not only for the init function. Read the generation report and the configuration. Check that the module has symbols in the linker map. Then follow a real message through the callouts and wrapper functions to see which code calls the E2E library."
+rubric = ["Looks for functions per data element", "Uses the report or configuration", "Uses the linker map or callers", "Follows a real message on the other routes"]
+
+[[item]]
+id = "ar-end-to-end-protection-q-0018"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What do the high and the low hexadecimal digit of an E2E transformer return code tell you?"
+back = "High digit: state of the state machine. Low digit: result of the current message."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0019"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why must the first transformer on the sender side work out of place?"
+back = "It must not change the component's own data, so it writes its output to a second buffer."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0020"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does the protection wrapper of the reference package differ from the standard wrapper?"
+back = "The standard wrapper calls the E2E library and the RTE. The wrapper of the package calls only the library and works on raw bytes."
+
+[[item]]
+id = "ar-end-to-end-protection-q-0021"
+status = "reviewed"
+part = 4
+type = "card"
+prompt = "Name one advantage and one condition of the transformer route compared with a protection wrapper."
+back = "No hand-written glue code is needed. In return, the RTE must be suitable for the safety level."

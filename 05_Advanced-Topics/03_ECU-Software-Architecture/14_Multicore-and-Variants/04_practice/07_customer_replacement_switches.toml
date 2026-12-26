@@ -1,0 +1,75 @@
+note = "ecu-multicore-and-variants-n-07-customer-replacement-switches"
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0045"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Which question does a replacement switch answer?"
+options = ["Who produces this signal?", "How often is this signal sent?", "Who may read this signal?", "Which unit does this signal have?"]
+answer = 0
+explanation = "Each signal needs exactly one producer. The switch selects it for the build."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0046"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "The schedule contains a process that no component requires in this variant. What does the build do?"
+options = ["It calls an empty function", "It stops with an unresolved symbol", "It moves the process to another task", "It leaves the process out of the task"]
+answer = 3
+explanation = "The scheduling extension compares the schedule with the requirements of the components. The task bodies contain only the remaining processes."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0047"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "The adapter is not compiled, but the library archive is in the link command. What happens to the library function?"
+options = ["It is linked and called by the OS", "It stays out of the binary", "It causes an unresolved symbol", "It replaces the own function"]
+answer = 1
+explanation = "The linker takes an object from an archive only if one of its symbols is needed."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0048"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A library value has 10 mV per bit. The own variable has 1 mV per bit. The library writes 125. Which value in mV does the adapter write?"
+answer = 1250
+answer_unit = "mV"
+abs_tolerance = 0
+explanation = "125 × 10 = 1,250, and one bit is 1 mV."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0049"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "Both the own function and the adapter write the same signal. The adapter runs later in the same task. What do you see, and with which report can you find it before the first test?"
+model_answer = "The build is correct. The adapter overwrites the value, so the last writer wins. Readers between the two see the other value. The cross-reference of the messages lists two senders for the signal."
+rubric = ["Says that the build gives no error", "Says that the last writer wins", "Mentions readers in between", "Names the cross-reference with two senders"]
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0050"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Where does an adapter component write its condition?"
+back = "At the requirement of the process, at each accessed variable in the description, and in the C file as #if."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0051"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which step of the build does not know the replacement switch at all?"
+back = "The linker. It only follows the references that are left after the preprocessor."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0052"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why can one schedule file serve several variants?"
+back = "Each component states which processes it requires, and this entry can carry a condition. The scheduling extension keeps only the required ones. The reduced schedule report shows the result."

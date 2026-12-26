@@ -11,15 +11,15 @@ answer = 1
 explanation = "The two ports lie on opposite sides of one composition boundary."
 
 [[item]]
-id = "ar-software-components-and-vfb-q-0044"
-status = "draft"
+id = "ar-software-components-and-vfb-q-0062"
+status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "A file contains 292 assembly records and 261 distinct provider endpoint pairs. How many records remain after reserving one per distinct pair?"
-answer = 31
+prompt = "An invented file contains 50 assembly records and 42 distinct provider endpoint pairs. How many records remain after reserving one per distinct pair?"
+answer = 8
 answer_unit = "records"
 abs_tolerance = 0
-explanation = "Reserve 261 records and subtract from 292. The remainder counts extra uses. A single provider can account for several of them."
+explanation = "Reserve 42 records and subtract from 50. The remainder counts extra uses. A single provider can account for several of them."
 
 [[item]]
 id = "ar-software-components-and-vfb-q-0045"

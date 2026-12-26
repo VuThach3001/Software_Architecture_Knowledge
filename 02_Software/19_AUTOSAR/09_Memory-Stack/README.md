@@ -47,7 +47,7 @@ flowchart TB
   class C,D ecu
   class E mcal
 ```
-*Follow the eight-byte shutdown block down to flash. At the next startup, work back up the stack to explain where the saved value ends up.*
+*Follow the shutdown block down to flash. At the next startup, work back up the stack to explain where the saved value ends up.*
 
 ## Notes
 Each note has seven practice items in `04_practice/`, except note 03 with six.

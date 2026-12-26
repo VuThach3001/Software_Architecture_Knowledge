@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-07-neoindcmngt"
+
+[[item]]
+id = "atlas-exhaust-system-q-0037"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Why does an SCR system need an inducement, while an empty fuel tank does not?"
+options = ["The engine also runs without the reagent", "The reagent is more expensive than fuel", "The fuel tank has no sensor", "The reagent is needed for cooling"]
+answer = 0
+explanation = "Without fuel the vehicle stops. Without reagent it still drives, and the user would not notice the higher emissions."
+
+[[item]]
+id = "atlas-exhaust-system-q-0038"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Where do the requirements for an inducement come from?"
+options = ["From AUTOSAR", "From emission law", "From the operating system", "From the network data"]
+answer = 1
+explanation = "AUTOSAR defines no such function. The law of a market contains the requirements."
+
+[[item]]
+id = "atlas-exhaust-system-q-0039"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why must a project check the valid legal text before it works on such a function?"
+model_answer = "The rules depend on the market and on the class of the vehicle. They also change with the years. A function that fits one market can be wrong for another one. So the text that is valid for the own market decides."
+rubric = ["Rules depend on the market", "Rules depend on the vehicle class", "Rules change with time"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0040"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is inducement?"
+back = "The vehicle motivates its user to keep the emission control working. The word comes from emission law."
+
+[[item]]
+id = "atlas-exhaust-system-q-0041"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Name two EU texts that are the background of an inducement."
+back = "Regulation (EU) No 582/2011, Annex XIII, for heavy-duty vehicles, and Regulation (EU) 2024/1257 (\"Euro 7\")."
+
+[[item]]
+id = "atlas-exhaust-system-q-0042"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which AUTOSAR module is the standard counterpart for the status of faults?"
+back = "The diagnostic event manager, `Dem`."

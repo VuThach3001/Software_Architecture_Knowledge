@@ -1,0 +1,68 @@
+note = "ecu-bsw-com-services-n-07-vehicle-communication-layers"
+
+[[item]]
+id = "ecu-bsw-com-services-q-0044"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "How are the conversion functions of the signal layer divided?"
+options = ["One function per signal", "One function per network", "One function per task", "One function per PDU"]
+answer = 3
+explanation = "There is one conversion per PDU, for receiving and for sending, each in its own generated file."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0045"
+status = "reviewed"
+part = 2
+type = "numeric"
+prompt = "The signal mapping gives a factor of 0.5 and an offset of -40. The raw value is 200. What does the conversion write?"
+answer = 60
+answer_unit = "units"
+abs_tolerance = 0
+explanation = "200 x 0.5 - 40 = 60."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0065"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented numbers: a transfer counter has 3 bits, and its PDU arrives every 50 ms. After which time does the counter show the same number again?"
+answer = 400
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "3 bits give 2^3 = 8 values, and 8 x 50 ms = 400 ms. The reader must look at the counter much more often than that."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0047"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "What does the copy step do if the transfer counter has moved during the copy?"
+options = ["It copies the whole PDU once more", "It takes a lock and waits for the writer", "It drops the PDU and keeps the old one", "It asks Com for the transmission again"]
+answer = 0
+explanation = "The step reads the counter before and after the copy. A difference means that old and new signals can be mixed."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0066"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Why does the coordinator start the job tasks from the FlexRay clock and not from the clock of the ECU?"
+model_answer = "FlexRay sends each frame in a fixed time slot. When the job tasks follow the bus clock, converting, sending through Com and filling the frame always happen in the same order before the slot. The age of the data stays constant. A task that follows only the ECU clock drifts against the bus. Sometimes the PDU is ready just after its slot and waits for a later one."
+rubric = ["Frames have fixed time slots", "The order of the steps before the slot stays the same", "Constant age of the data", "Without the tie the two clocks drift apart"]
+
+[[item]]
+id = "ecu-bsw-com-services-q-0049"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is the difference between the signal layer and the interface layer?"
+back = "The signal layer copies and converts each signal. The interface layer switches PDUs on and off and adapts values for the application."
+
+[[item]]
+id = "ecu-bsw-com-services-q-0050"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "An application value looks wrong. Which two variables do you compare in the conversion function, and what follows?"
+back = "The raw variable and the application variable. If the raw value is right and the result is not, check factor and offset in the signal mapping."

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoSrvLibs, path: "NeoSrvLibs" }
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen_Simulink" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -63,6 +63,9 @@ teams put unit and scale in the name: `uBatt_mV`.
 
 **Order matters.** `raw / 4096 * 20000` is 0 for every 12-bit value; `raw * 20000 / 4096` keeps the precision, but
 the intermediate product needs a wide enough type. Work out its maximum before you write the line.
+
+![A raw value of 1000 out of 4096 at 20000 mV full scale: dividing first gives 0, multiplying first gives 4882 mV.](assets/06_fixed_point_arithmetic-order.svg)
+*The same three numbers in a different order: 0 or 4882. Multiply first, in a type that is wide enough.*
 
 **Rounding.** Integer division truncates towards zero (6.5.5). For non-negative values add half the divisor first:
 `(x + d / 2) / d`. For signed values the half must have the sign of `x`. A right shift of a

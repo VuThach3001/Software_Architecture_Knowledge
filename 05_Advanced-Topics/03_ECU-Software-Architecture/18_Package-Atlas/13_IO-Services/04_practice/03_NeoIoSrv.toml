@@ -1,0 +1,69 @@
+note = "atlas-io-services-n-03-neoiosrv"
+
+[[item]]
+id = "atlas-io-services-q-0015"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "An output moves from a microcontroller pin to an external chip. What do you change?"
+options = ["The application code that sets the output", "The entry *connected to* of the signal", "The device table in `_neoout`", "The state machine in `NeoDEDia`"]
+answer = 1
+explanation = "The name of the signal stays. The entry *connected to* names the device type, the device number and the pin. The tables are generated again."
+
+[[item]]
+id = "atlas-io-services-q-0016"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which package knows both the name of a signal and the driver behind it?"
+options = ["`Mcal`", "`NeoDEDia`", "`NeoIoSrv`", "`NeoDSMBas`"]
+answer = 2
+explanation = "`Mcal` knows pins but no names. `NeoDEDia` judges faults but does not know the chip. `NeoIoSrv` connects the two sides."
+
+[[item]]
+id = "atlas-io-services-q-0017"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A camshaft input is in the generated digital table, but you do not find it in `NeoConf/NeoIoSrv`. What is the best explanation?"
+options = ["A complex driver created it by a forward step", "The generated table is older than the values", "The empty driver adds one signal per device", "The application added it during the startup"]
+answer = 0
+explanation = "Forward steps can also go from a complex driver into the signal service. `NeoEpm` does this for a digital input."
+
+[[item]]
+id = "atlas-io-services-q-0018"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain the border between `Mcal`, `NeoIoSrv` and `NeoDEDia` with the example of one digital output on a pin."
+model_answer = "`Mcal` sets the level of the pin and knows only registers and pin numbers. `NeoIoSrv` knows the name of the signal, finds the driver in its table and applies the inversion. It also offers the raw fault bits if the output has diagnosis. `NeoDEDia` evaluates these bits and reports to a fault check. It does not know which hardware is behind the signal."
+rubric = [
+  "`Mcal` knows pins and registers only",
+  "`NeoIoSrv` maps the signal name to a driver",
+  "`NeoIoSrv` delivers raw fault bits without a judgement",
+  "`NeoDEDia` evaluates the bits and reports to a fault check",
+]
+
+[[item]]
+id = "atlas-io-services-q-0019"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "`neo_IoSig…` and `neo_IoDiag…`"
+back = "`neo_IoSig…` modules move values of signals. `neo_IoDiag…` modules collect raw electrical faults of outputs."
+
+[[item]]
+id = "atlas-io-services-q-0020"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do the adapters `neo_IoSigIfAdapt` and `neo_IoDiagAdapt` do?"
+back = "They offer the older interface, so existing code can use the newer services."
+
+[[item]]
+id = "atlas-io-services-q-0021"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where do you see which driver serves a signal?"
+back = "In the generated signal table and device table of the service in `_neoout`."

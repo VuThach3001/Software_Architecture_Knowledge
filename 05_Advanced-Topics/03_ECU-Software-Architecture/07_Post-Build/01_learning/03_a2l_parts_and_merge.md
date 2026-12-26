@@ -27,7 +27,7 @@ status: reviewed
 - Why does the big A2L part from the data stage contain no addresses?
 - What does `asap2.ara2lgen` read, and what does it write?
 - What happens in the three parts of `asap2.a2lmerge`?
-- About 6,700 merge warnings: what are they about, and why does the build still pass?
+- What are merge warnings about duplicates, and how do you judge one?
 
 ### Notes Section
 
@@ -61,14 +61,14 @@ note follows the parts.
 ```mermaid
 flowchart TB
     subgraph EARLY["Written before the link"]
-        TPL["A2L template of the data stage<br/>text template, 86 MB<br/>94,877 CHAR, 71,087 MEAS, no addresses"]
+        TPL["A2L template of the data stage<br/>text template, no addresses"]
         NEOMSGCP["measurement-copy part<br/>data/neomsgcp/neomsgcp.a2l"]
-        AGI["interface parts per access path<br/>agi/: XCP, ETK, SVBB, bypass, dataset ext."]
+        AGI["interface parts<br/>one set per access path"]
     end
     subgraph POST["asap2 stage, after the link"]
-        ARA["asap2.ara2lgen, 20 s<br/>RTE MC support data to ar_a2lgen.a2l"]
+        ARA["asap2.ara2lgen<br/>RTE MC support data to ar_a2lgen.a2l"]
         ADC["asap2.adc.greenhills<br/>final ADX (note 02)"]
-        M["asap2.a2lmerge, 64 s"]
+        M["asap2.a2lmerge"]
     end
     CUST["2 A2L snippets<br/>asap2_files.lst"]
     TPL --> M
@@ -85,70 +85,64 @@ flowchart TB
 ##### The parts
 1. **The A2L template of the data stage.** `data.msra2lgen` turns the parameter and
    variable descriptions of the application and many BSW packages into one template file
-   (`*.a2ltpl`, 86 MB) in `_neogen/neobuild/module/asap2`. It is a text template: where an
+   (`*.a2ltpl`) in `_neogen/neobuild/module/asap2`. It is a text template: where an
    address belongs, it holds a placeholder call that looks the object's name up in the
-   address table. It holds 94,877 `CHARACTERISTIC` and 71,087 `MEASUREMENT` blocks.
-2. **The RTE part.** `asap2.ara2lgen` (20.5 s) loads the RTE's MC support data, writes an
-   updated copy (`mc_support_update/Rte_McSupportData_updated.arxml`, 87 MB), validates
+   address table. Most `CHARACTERISTIC` and `MEASUREMENT` blocks come from here.
+2. **The RTE part.** `asap2.ara2lgen` loads the RTE's MC support data, writes an
+   updated copy (`mc_support_update/Rte_McSupportData_updated.arxml`), validates
    units, conversion methods, record layouts and every MC data instance, and writes
-   `ar_a2lgen.a2l` (2.5 MB, ASAM version 1.6, German as the description language) plus
-   the name mapping `ar_a2lgen_mapping.adx`. Its log has many "missing long name"
-   warnings and a few errors for instances without a short name, which are skipped.
+   `ar_a2lgen.a2l` plus
+   the name mapping `ar_a2lgen_mapping.adx`. Its log names instances without a long name or
+   without a short name.
 3. **The measurement-copy part.** `_neogen/neobuild/module/data/neomsgcp/neomsgcp.a2l`, listed together
    with the RTE part in `neomsgcp_ara2lgen_combined_files.lst`.
-4. **Interface parts.** Per access path the data stage copies a template from
-   `NeoTOOLCONF/AGI` (`ASAP_XCP`, `ASAP_ETK`, `ASAP_SVBB`, `ASAP_BYPASS`, `Common`) and
-   generates address maps and parameters into `_neogen/neobuild/module/asap2/agi` (20 files,
-   four per path, for XCP, ETK, service-based bypass, bypass and dataset extension). In
-   the final A2L this shows as about 20,800 `IF_DATA ETK_XETK` and 20,800 `IF_DATA XCP`
-   blocks, plus the service-based-bypass block.
+4. **Interface parts.** An access path is one way for a tool to reach the data in the ECU, for
+   example XCP on a bus. For each path the data stage copies a template from `NeoTOOLCONF/AGI`
+   and generates address maps and parameters into `_neogen/neobuild/module/asap2/agi`. In the A2L
+   each path becomes `IF_DATA` blocks of its own type: one block for the whole module describes
+   the connection, and small blocks inside the single objects say how to measure them. A tool
+   reads the blocks whose type it knows and ignores the others, so one A2L can serve several
+   tools.
 5. **Snippets.** `_neogen/neobuild/filegroup/src_lists/asap2_files.lst` names two hand-written
    A2L files: one from the customer shared software (`NeoSwSCust/NeoSwSCust_Common`) and one
    bypass-adaptation snippet in `NeoConf/NeoCalSup/neo_BypAdapt`.
 
 ##### The merge, in three parts
-`asap2.a2lmerge` takes 64 seconds; its options are in
+The options of `asap2.a2lmerge` are in
 `_neogen/neobuild/module/asap2/opt/a2lmerger_internal.opt` and the A2L header template lives in
 `NeoTOOLCONF/A2LmergerTmplt`.
 1. **ADX processing** builds the final address table ([note 02](02_address_calculation.md)).
 2. **Header and template rendering** fills every placeholder of the template with its
-   address and writes `_bin/neobuild/<project>_internal_org.a2l` (76.5 MB). Objects without
-   an address are skipped (option "skip elements with missing address").
+   address and writes `_bin/neobuild/<project>_internal_org.a2l`. An option
+   decides whether objects without an address are skipped.
 3. **Merging** adds the RTE and measurement-copy parts, the interface data and the
    snippets, combines multiple `MODULE`s into one and writes
-   `_neogen/neobuild/module/asap2/<project>_merged.a2l` (93.7 MB). The mode is "productive" and
-   the ASAM version is checked.
+   `_neogen/neobuild/module/asap2/<project>_merged.a2l`.
 
-| Block | `_internal_org.a2l` | after the merge (`_internal.a2l`) |
+Block counts show what the merge added. All numbers in this table are invented:
+
+| Block | `_internal_org.a2l` | `_merged.a2l` |
 |---|---|---|
-| `CHARACTERISTIC` | 94,877 | 118,262 |
-| `MEASUREMENT` | 71,087 | 78,964 |
-| `FUNCTION` | 2,831 | 3,068 |
-| `COMPU_METHOD` | 5,783 | 6,780 |
-| `RECORD_LAYOUT` | 113 | 212 |
-| `MEMORY_SEGMENT` | 73 | 73 |
+| `CHARACTERISTIC` | 900 | 1,100 |
+| `MEASUREMENT` | 600 | 650 |
+| `FUNCTION` | 30 | 35 |
+| `COMPU_METHOD` | 50 | 60 |
 
-The counts after the merge are read from `_internal.a2l`, which the next step writes
-from the merged file after adding only two system constants
-([note 04](04_a2l_extension.md)). To repeat the count, search for `/begin`, then any number of
-spaces, then the block name: the parts do not all use the same spacing, and a search with exactly
-one space misses the 997 conversion methods that the other parts add.
+To make such a count, search for `/begin`, then any number of
+spaces, then the block name: the parts do not all use the same spacing, so a search with exactly
+one space can miss blocks of the other parts.
 
 ##### Duplicates
 When an object exists in a platform part *and* in the customer snippet, the merger
-compares them and warns on differences. In this build: 4,560 measurements with a
-different upper limit, 758 with a different lower limit, 310 with different conversion
-coefficients and 1,056 functions with a different version, 6,684 in total; an option
-(`deactivate_specific_dupmeas_warnings`) turns off some further duplicate-measurement
-warnings. They are warnings, not errors. In the cases checked, the merged A2L keeps one
-copy of the measurement with the snippet's limits and the address from the ADX; whether
-that holds for every kind of duplicate is not stated in the inputs (to verify). All of it
-is in `_neolog/neobuild/module/asap2/a2lmerger.log`.
+compares them and warns on differences: another upper or lower limit, other conversion
+coefficients, or another version of a function. They are warnings, not errors. The merged A2L can keep only one
+copy, so somebody must know which one wins. The messages are
+in `_neolog/neobuild/module/asap2/a2lmerger.log`.
 
 > [!WARNING]
-> Read a few of the limit warnings before judging them. The ones checked here are only
-> rounding: the platform part writes a limit with three decimals, the snippet the exact
-> binary value (for example 199.994 against 199.9939…). A real mismatch would matter,
+> Read a few of the limit warnings before judging them. Some are only
+> rounding: one part writes a limit with three decimals, the other the exact
+> binary value (invented example: 0.333 against 0.33334…). A real mismatch would matter,
 > because a calibration tool enforces the A2L's limits.
 
 #### 3. Worked Example
@@ -162,8 +156,8 @@ global variable inside `Rte.c`.
    mapping name.
 4. The merge adds the measurement to the internal A2L with the address from the ADX.
 
-**Counting the parts.** 118,262 − 94,877 = 23,385 characteristics and
-78,964 − 71,087 = 7,877 measurements are not in the data-stage template; they come from
+**Counting the parts.** In the invented table above, 1,100 − 900 = 200 characteristics and
+650 − 600 = 50 measurements are not in the data-stage template; they come from
 the RTE and measurement-copy parts and the two snippets.
 
 #### 4. Elsewhere

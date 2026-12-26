@@ -11,7 +11,7 @@ sources:
     - { title: "ISO C11 (draft N1570)", section: "5.2.4.2.1, 6.2.5, 6.3.1.1, 6.3.1.8, 7.20", url: "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Platform_Types.h, Std_Types.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -30,12 +30,7 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    A["uint8 a = 200<br/>uint8 b = 100"] -->|"integer promotion"| B["int 200 + int 100"]
-    B -->|"arithmetic in int"| C["int 300"]
-    C -->|"conversion on assignment<br/>modulo 256"| D["uint8 sum = 44"]
-```
+![200 plus 100 is calculated as a 32-bit int, 300. Storing it in 8 bits keeps only the lowest byte, 44.](assets/01_fixed_width_and_platform_types-promotion.svg)
 *Small types only exist in memory. Every calculation is done in `int` or wider; the narrow type comes back at the assignment.*
 
 **What the standard promises.** C fixes *minimum ranges*, not sizes: `char` has at least 8 bits,

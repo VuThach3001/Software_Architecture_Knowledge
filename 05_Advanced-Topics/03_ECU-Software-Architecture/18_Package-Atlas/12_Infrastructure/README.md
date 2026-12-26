@@ -12,28 +12,28 @@ One package page per package of the Infrastructure cluster: purpose, position, f
 - 🔗 Links:
 
 ## Key Concepts
-- NeoBootCtrl — Boot control blocks that tell the boot stage which software is valid and where it starts.
-- NeoBswLib — Platform services: per-core main entry, memory layout, reset handling, platform service functions.
-- NeoCalSup — Calibration emulation, overlay RAM, bypass and calibration wake-up.
-- NeoCB — Common base definitions and generators shared by many packages (to verify).
-- NeoCel — Base types, compiler abstraction and MemMap templates used by every package (to verify).
-- NeoPartnMgr — Data exchange and state handling between OS partitions.
+- NeoBootCtrl — Generators and device templates that build the first software stage, boot control, from the project's settings.
+- NeoBswLib — Platform services: per-core main entry, memory layout, reset and exception handling, trap log, locks, memory functions and FIFO.
+- NeoCalSup — Calibration emulation with overlay RAM, measurement tables, bypass and calibration wake-up.
+- NeoCB — Application side of the customer boot block: description of the flash blocks, build check and hand-over of programming data.
+- NeoCel — Templates for base types, compiler abstraction and MemMap headers, the EcuC module and shared description elements.
+- NeoPartnMgr — Queues for data exchange between tasks, cores and separately built programs.
 - NeoSecuMgr — HSM driver, secure boot, secure debug, feature activation and software update.
-- NeoSftyHw — Hardware safety tests, MPU context wrapper, program-flow checks, shut-off paths and the external watchdog.
+- NeoSftyHw — Hardware safety tests, error handling, program-flow checks, shut-off paths, MPU context wrapper and the external watchdog.
 
 ## Notes
 Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | NeoBootCtrl | `01_learning/01_NeoBootCtrl.md` | planned |
-| 02 | NeoBswLib | `01_learning/02_NeoBswLib.md` | planned |
-| 03 | NeoCalSup | `01_learning/03_NeoCalSup.md` | planned |
-| 04 | NeoCB | `01_learning/04_NeoCB.md` | planned |
-| 05 | NeoCel | `01_learning/05_NeoCel.md` | planned |
-| 06 | NeoPartnMgr | `01_learning/06_NeoPartnMgr.md` | planned |
-| 07 | NeoSecuMgr | `01_learning/07_NeoSecuMgr.md` | planned |
-| 08 | NeoSftyHw | `01_learning/08_NeoSftyHw.md` | planned |
+| 01 | [NeoBootCtrl — builds the first software stage of the ECU](01_learning/01_NeoBootCtrl.md) · [practice](04_practice/01_NeoBootCtrl.toml) | `01_learning/01_NeoBootCtrl.md` | reviewed |
+| 02 | [NeoBswLib — platform services from core entry to reset](01_learning/02_NeoBswLib.md) · [practice](04_practice/02_NeoBswLib.toml) | `01_learning/02_NeoBswLib.md` | reviewed |
+| 03 | [NeoCalSup — calibration support behind the tool access](01_learning/03_NeoCalSup.md) · [practice](04_practice/03_NeoCalSup.toml) | `01_learning/03_NeoCalSup.md` | reviewed |
+| 04 | [NeoCB — application side of the customer boot block](01_learning/04_NeoCB.md) · [practice](04_practice/04_NeoCB.toml) | `01_learning/04_NeoCB.md` | reviewed |
+| 05 | [NeoCel — base types, compiler abstraction and memory mapping](01_learning/05_NeoCel.md) · [practice](04_practice/05_NeoCel.toml) | `01_learning/05_NeoCel.md` | reviewed |
+| 06 | [NeoPartnMgr — queues between tasks, cores and programs](01_learning/06_NeoPartnMgr.md) · [practice](04_practice/06_NeoPartnMgr.toml) | `01_learning/06_NeoPartnMgr.md` | reviewed |
+| 07 | [NeoSecuMgr — platform side of the ECU security](01_learning/07_NeoSecuMgr.md) · [practice](04_practice/07_NeoSecuMgr.toml) | `01_learning/07_NeoSecuMgr.md` | reviewed |
+| 08 | [NeoSftyHw — safety mechanisms close to the hardware](01_learning/08_NeoSftyHw.md) · [practice](04_practice/08_NeoSftyHw.toml) | `01_learning/08_NeoSftyHw.md` | reviewed |
 
 ## In the Reference Package
 - Layer: services.
@@ -45,7 +45,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 - `NeoPartnMgr`: 1 module folders; 1 c, 1 h.
 - `NeoSecuMgr`: 13 module folders; 5 arxml, 65 c, 167 h, 1 xml.
 - `NeoSftyHw`: 31 module folders; 68 arxml, 54 c, 62 h, 46 java, 58 tpl.
-- Package pages: [NeoBootCtrl](./), [NeoBswLib](./), [NeoCalSup](./), [NeoCB](./), [NeoCel](./), [NeoPartnMgr](./), [NeoSecuMgr](./), [NeoSftyHw](./)
+- Package pages: [NeoBootCtrl](01_learning/01_NeoBootCtrl.md), [NeoBswLib](01_learning/02_NeoBswLib.md), [NeoCalSup](01_learning/03_NeoCalSup.md), [NeoCB](01_learning/04_NeoCB.md), [NeoCel](01_learning/05_NeoCel.md), [NeoPartnMgr](01_learning/06_NeoPartnMgr.md), [NeoSecuMgr](01_learning/07_NeoSecuMgr.md), [NeoSftyHw](01_learning/08_NeoSftyHw.md)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

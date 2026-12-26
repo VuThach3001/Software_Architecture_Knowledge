@@ -1,0 +1,54 @@
+note = "atlas-air-system-n-01-neoairmod"
+
+[[item]]
+id = "atlas-air-system-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know which building blocks belong to the air model. What do you open first?"
+options = ["The axis-point folder of the package", "The header `neoairmod.h` of the package", "The monitoring folders of the package", "The calibration data of the project"]
+answer = 1
+explanation = "The include list of the common header names the building blocks. The axis-point folder holds only sizes."
+
+[[item]]
+id = "atlas-air-system-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A map of the air model needs more support points. What does this change require?"
+options = ["Only a new value in the calibration tool", "A new entry in the fault management", "A new axis-point constant and a new build", "A new sensor component in `NeoAirSnsr`"]
+answer = 2
+explanation = "The size of a map is a constant for the compiler. Only the values in the map are calibration data."
+
+[[item]]
+id = "atlas-air-system-q-0003"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A value has the prefix `NeoASMod`. Why should you still look for its export before you search the code in `NeoAirMod`?"
+model_answer = "The prefix shows the subject of the value, not its place. Some values with this prefix come from `NeoExhMod`, and the algorithm of a block can also come from shared software. The export list in the `*_neoparvar.xml` files shows which component provides the value."
+rubric = ["The prefix shows the subject only", "Values can come from another package or from shared software", "The export list names the component that provides the value"]
+
+[[item]]
+id = "atlas-air-system-q-0004"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which folder of `NeoAirMod` adapts model values for other packages?"
+back = "`NeoAirMod_If`. For example `NeoExhMod` and `NeoEGSPrepn` read its values."
+
+[[item]]
+id = "atlas-air-system-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Name the three jobs of `NeoAirMod`."
+back = "Describe the building blocks of the air model, adapt model values for other packages, and monitor parts of the air path."
+
+[[item]]
+id = "atlas-air-system-q-0006"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why is a sensor in the intake pipe not enough to know the air in a cylinder?"
+back = "The pipes store air while the pressure changes. So the flow at the sensor and the flow into the cylinders differ."

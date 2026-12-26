@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoBSMM, path: "NeoBSMM/BswM", symbols: [BswM_Init, BswM_MainFunction, BswM_RequestMode] }
     - { package: configuration_output, path: "_neoout", symbols: [BswM_Cfg_General.h, BswM_Cfg_AC.h, BswM_Cfg_MRP.h, BswM_PBcfg.c, BswM_PBcfg.h, BSWM_IMMEDIATE, BSWM_TRIGGER, BSWM_CONDITION] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -148,20 +148,26 @@ main function and are always arbitrated deferred (7.3). **Multicore:** there is 
 partition, each with its own configuration, executing its action lists locally (7.4).
 
 #### 2. In the Reference Package
-- One BswM (`NeoBSMM/BswM`), not distributed: multicore support is off and the main function
-  period is 10 ms (`_neoout/BswM_Cfg_General.h`); `BswM_MainFunction` runs in `NeoTask_C2_Q1_10ms`.
-- 7 mode request ports — one CAN, one FlexRay and one LIN state-manager indication, three
-  diagnostic communication-mode requests and one generic request — all `BSWM_IMMEDIATE`
-  (`_neoout/BswM_PBcfg.c`, `_neoout/BswM_Cfg_MRP.h`). There is no ComM indication port.
-- 13 rules, all with initial state FALSE; 12 have only a true action list, and the rule for
-  "diagnostics: receive on, transmit off" also has a false list (`BswM_Cfg_Rule_cast` in
-  `_neoout/BswM_PBcfg.c`).
-- 13 action lists (`BSWM_TOTAL_NO_OF_ACTIONLIST`): 11 triggered, 2 conditional (the two
-  lists for the diagnostic communication-control modes).
-- Actions (`_neoout/BswM_Cfg_AC.h`): 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch
-  and 9 user callouts. Zero ComM, EcuM, RTE or SchM actions, and no timers.
+- The module is `NeoBSMM/BswM`. The generated `_neoout/BswM_Cfg_General.h` holds the main function
+  period and the switch for multicore support.
+- There is no single rule file. Each package that owns a bus supplies the rules for it, and the
+  generator merges them into `_neoout/BswM_PBcfg.c`.
+- The request ports are in `_neoout/BswM_Cfg_MRP.h`. Typical ports are the indications of the bus
+  state managers, the communication-mode requests of diagnostics and generic requests.
+- The actions are in `_neoout/BswM_Cfg_AC.h`: I-PDU group switches, NM control, LIN schedule switches
+  and user callouts.
 
-So this BswM is a communication-mode switchboard only; the ECU life cycle runs elsewhere. See
+To read such a configuration, count its parts first. A small **invented** ECU has two CAN buses:
+
+| Part | Number | Content |
+|---|---|---|
+| Request ports | 3 | State of bus A, state of bus B, one generic request "start or stop transmission" |
+| Rules | 6 | Initial state FALSE; four for bus A, two for bus B |
+| Action lists | 6 | One triggered true list per rule |
+| Actions | 13 | 10 I-PDU group switches, 1 NM control, 2 callouts |
+
+Such a BswM is a switchboard for communication modes. In the reference package, the ECU life cycle
+runs elsewhere. See
 [09 Startup two and mode manager](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/09_startup_two_and_mode_manager.md)
 (rules and a bus-off walk-through) and
 [10 System control, power and terminal 15](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/10_system_control_power_and_terminal_15.md).

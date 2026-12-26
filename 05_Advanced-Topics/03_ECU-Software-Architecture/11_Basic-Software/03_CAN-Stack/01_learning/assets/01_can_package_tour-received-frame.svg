@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One received CAN frame, from the wire to the signal</title>
+  <desc id="description">An invented example frame with id 0x321 and 8 bytes. Step 1: the controller filter matches and the frame enters a receive FIFO. Step 2: the interrupt copies it. Step 3: CanIf, PduR and Com run in the same interrupt and store 8 bytes in the Com buffer. Step 4: a 10 millisecond task unpacks the signals. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .layer { font-size: 15px; font-weight: 700; fill: #193c2c }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">From the wire to the signal</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED EXAMPLE, ID 0x321</text>
+
+  <path d="M32 85H238 M266 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="112" height="26" fill="#f3f7fa"/>
+  <rect x="264" y="70" width="112" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="58" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">HARDWARE</text>
+  <text class="small" x="266" y="90">INTERRUPT</text>
+  <text class="small" x="754" y="90">TASK</text>
+  <path d="M730 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Filter</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <path d="M36 95H62"/>
+      <path d="M64 72H104L90 94V118L78 112V94Z" fill="#fff"/>
+      <path d="M108 95H122M115 88L122 95L115 102"/>
+      <path d="M130 74H172V118H130Z M130 85H172 M130 96H172 M130 107H172" fill="#fff"/>
+    </g>
+    <text class="key" x="17" y="177">FIFO</text>
+    <text class="body" x="17" y="210">A filter matches.</text>
+    <text class="body" x="17" y="233">The frame waits.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Copy</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#ffd6d6"/>
+    <g class="icon">
+      <path d="M58 64L42 98H58L50 126L76 88H60L70 64Z" fill="#fff"/>
+      <path d="M88 95H106M99 88L106 95L99 102"/>
+      <rect x="118" y="76" width="54" height="38" rx="6" fill="#fff"/>
+      <path d="M127 88H163 M127 101H150"/>
+    </g>
+    <text class="key" x="17" y="177">Driver</text>
+    <text class="body" x="17" y="210">Clear the flag, read</text>
+    <text class="body" x="17" y="233">and acknowledge.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Find the target</text>
+    <rect x="17" y="54" width="172" height="27" rx="8" fill="#d9f2d9"/>
+    <rect x="17" y="85" width="172" height="25" rx="8" fill="#e6d9ff"/>
+    <rect x="17" y="114" width="172" height="25" rx="8" fill="#e6d9ff"/>
+    <text class="layer" x="29" y="73">CanIf: id, length</text>
+    <text class="layer" x="29" y="103" style="fill:#302448">PduR: table</text>
+    <text class="layer" x="29" y="132" style="fill:#302448">Com: buffer</text>
+    <text class="key" x="17" y="177">8 bytes</text>
+    <text class="body" x="17" y="210">Still the same</text>
+    <text class="body" x="17" y="233">interrupt.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Unpack</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <circle cx="56" cy="96" r="25" fill="#fff"/>
+      <path d="M56 80V96L67 103"/>
+      <path d="M92 95H108M101 88L108 95L101 102"/>
+      <path d="M120 80H178 M120 96H162 M120 112H172" stroke="#00796b" stroke-width="6"/>
+    </g>
+    <text class="key" x="17" y="177">every 10 ms</text>
+    <text class="body" x="17" y="210">Com turns bytes</text>
+    <text class="body" x="17" y="233">into signals.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The longest wait is usually before step 4: up to 10 ms until the task runs again.</text>
+</svg>

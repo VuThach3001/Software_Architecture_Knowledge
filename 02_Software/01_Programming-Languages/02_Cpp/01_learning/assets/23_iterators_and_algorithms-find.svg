@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">std::find walks from begin to end</title>
+<desc id="d">find gets two iterators and a value. It tests each element and stops at the first match. If nothing matches it returns end, which is one past the last element.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes km18{0.00%,25.00%{transform:translate(-352px,0px)}32.50%,50.00%{transform:translate(-264px,0px)}57.50%,75.00%{transform:translate(-176px,0px)}82.50%,100.00%{transform:translate(0px,0px)}}.m18{animation:km18 10.4s ease-in-out infinite}
+}
+</style>
+<rect width="960" height="440" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">std::find walks from begin to end</text>
+<rect x="28" y="66" width="400" height="94" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="79" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="103" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="79" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="103" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="127" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="94.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">auto it = std::find(v.begin(),</text>
+<text x="42" y="118.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">                    v.end(), 9);</text>
+<text x="42" y="142.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">if (it != v.end()) use(*it);</text>
+<rect x="470" y="130" width="88" height="60" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="514" y="167.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">4</text><rect x="558" y="130" width="88" height="60" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="602" y="167.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">7</text><rect x="646" y="130" width="88" height="60" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="690" y="167.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">9</text><rect x="734" y="130" width="88" height="60" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="778" y="167.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text>
+<g class="s v0"><rect x="468" y="128" width="92" height="64" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="556" y="128" width="92" height="64" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="644" y="128" width="92" height="64" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="822" y="130" width="88" height="60" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g class="s v3"><rect x="820" y="128" width="92" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="514" y="116" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">begin</text>
+<text x="866" y="116" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">end</text>
+<text x="866" y="166" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">no element</text>
+<g class="m18"><circle cx="866" cy="232" r="17" fill="#d9730d" stroke="#fff" stroke-width="2"/><text x="866" y="239.65" font-size="20.4" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">it</text></g>
+<g class="s v2"><text x="690" y="288" font-size="16" fill="#2e7d32" font-weight="700" text-anchor="middle" xml:space="preserve">it != v.end()  -&gt;  found</text></g>
+<g class="s v3"><text x="690" y="288" font-size="16" fill="#b71c1c" font-weight="700" text-anchor="middle" xml:space="preserve">it == v.end()  -&gt;  not found</text></g>
+<rect x="24" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="371" r="11" fill="#152f43"/><text x="44" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="376" font-size="14" fill="#152f43" xml:space="preserve">begin is the first element,</text><text x="62" y="394" font-size="14" fill="#152f43" xml:space="preserve">end is one past the last.</text>
+<rect x="255" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="371" r="11" fill="#152f43"/><text x="275" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="376" font-size="14" fill="#152f43" xml:space="preserve">Is it 9? No: ++it goes to</text><text x="293" y="394" font-size="14" fill="#152f43" xml:space="preserve">the next.</text>
+<rect x="486" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="371" r="11" fill="#152f43"/><text x="506" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="376" font-size="14" fill="#152f43" xml:space="preserve">Found: find returns this</text><text x="524" y="394" font-size="14" fill="#152f43" xml:space="preserve">iterator.</text>
+<rect x="717" y="350" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="350" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="371" r="11" fill="#152f43"/><text x="737" y="376" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="376" font-size="14" fill="#152f43" xml:space="preserve">Search for 5: nothing fits.</text><text x="755" y="394" font-size="14" fill="#152f43" xml:space="preserve">The result is end; do not</text><text x="755" y="412" font-size="14" fill="#152f43" xml:space="preserve">read *it.</text>
+</svg>

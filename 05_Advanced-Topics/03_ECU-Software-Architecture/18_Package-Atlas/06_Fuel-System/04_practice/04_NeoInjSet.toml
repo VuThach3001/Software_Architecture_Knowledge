@@ -1,0 +1,54 @@
+note = "atlas-fuel-system-n-04-neoinjset"
+
+[[item]]
+id = "atlas-fuel-system-q-0019"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A project needs its own addition to the main injection. Which folder is made for this?"
+options = ["`NeoInjCrv_MI1Set`", "`NeoInjSys_CorLib`", "`NeoInjCrv_Co`", "`NeoInjCrv_MI1AddCor`"]
+answer = 3
+explanation = "The ending `AddCor` marks the further additions of a project."
+
+[[item]]
+id = "atlas-fuel-system-q-0020"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The cross reference shows no own process for a component of `NeoInjSet`. What is the likely reason?"
+options = ["The generator has written it to the wrong folder", "`NeoInjSys` calls it as a function", "The component only holds axis points", "The operating mode has blocked it"]
+answer = 1
+explanation = "Many components of the package are functions that `NeoInjSys` calls when it plans an injection."
+
+[[item]]
+id = "atlas-fuel-system-q-0021"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain the difference between the results of `NeoInjSet` and those of `NeoInjSys`."
+model_answer = "NeoInjSet gives wishes: a pattern and set points that suit the operating point. NeoInjSys knows the real fuel demand of the torque path and forms the final quantity and start of each injection from both."
+rubric = ["NeoInjSet gives pattern and set points", "NeoInjSys knows the real demand", "NeoInjSys forms the final quantity and start"]
+
+[[item]]
+id = "atlas-fuel-system-q-0022"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is an injection pattern?"
+back = "The information which injections take place in one combustion."
+
+[[item]]
+id = "atlas-fuel-system-q-0023"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do the endings `Set`, `Cor` and `AddCor` mean?"
+back = "Base value, correction for the environment, and further additions of a project."
+
+[[item]]
+id = "atlas-fuel-system-q-0024"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two folders of `NeoInjSet` carry the name of the neighbour package?"
+back = "`NeoInjSys_Co` and `NeoInjSys_CorLib`."

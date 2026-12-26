@@ -75,45 +75,48 @@ flowchart LR
    workspace and writes `_neogen/neobuild` (intermediates) and `_bin/neobuild` (deliverables).
 
 ##### The software build, stage by stage
-| # | Stage | What happens | Time in one full build |
-|---|-------|--------------|------------------------|
-| 1 | `configure`, `coreproc` | Read project and component list; collect headers and memory-layout inventory files of all packages | < 1 min |
-| 2 | `rtegen` | Build the ECU extract and RTE configuration values, generate the RTE (`Rte.c`, one C file per OS task, ~2,700 headers) and the MemMap headers | 6.5 min |
-| 3 | `data` | Validate parameter/variable descriptions, generate calibration and measurement data code and the A2L parts | 38 min |
-| 4 | `corepost` | Plausibility of fault-management data, **generate and compile the OS kernel** from the OS configuration export, generate the software-trace configuration | 1.4 min |
-| 5 | `build.compile` | Assemble, compile about 6,600 units, archive libraries | 19 min |
-| 6 | `build.link` | Linker file from the memory layout, link relocatable → redirect references to message copies (`gvared`) → link absolute, generate hex | 1.3 min |
-| 7 | `asap2` | Compute addresses, merge and extend the A2L | 2.2 min |
-| 8 | `exectarget` | Patch calibration data into the hex, merge hex files and add checksums, prepare bypass hooks | 7 min |
-| 9 | `writeback` | Copy results to `_bin/neobuild` | < 1 min |
+All times in this topic belong to one **demo build**. It is invented, with round numbers. The real times of a build are in
+its performance log.
 
-The action times add up to about 77 minutes, but some data-stage actions run in
-parallel, so the software build takes about 57 minutes of wall-clock time (see
-[note 04](04_build_stages_in_order.md)). Generation weighs as much as compilation: in
+| # | Stage | What happens | Time in the demo build |
+|---|-------|--------------|------------------------|
+| 1 | `configure`, `coreproc` | Read project and component list; collect headers and memory-layout inventory files of all packages | 1 min |
+| 2 | `rtegen` | Build the ECU extract and RTE configuration values, generate the RTE (`Rte.c`, one C file per OS task, ~2,700 headers) and the MemMap headers | 4 min |
+| 3 | `data` | Validate parameter/variable descriptions, generate calibration and measurement data code and the A2L parts | 26 min of action time |
+| 4 | `corepost` | Plausibility of fault-management data, **generate and compile the OS kernel** from the OS configuration export, generate the software-trace configuration | 2 min |
+| 5 | `build.compile` | Assemble, compile about 6,600 units, archive libraries | 14 min |
+| 6 | `build.link` | Linker file from the memory layout, link relocatable → redirect references to message copies (`gvared`) → link absolute, generate hex | 1 min |
+| 7 | `asap2` | Compute addresses, merge and extend the A2L | 2 min |
+| 8 | `exectarget` | Patch calibration data into the hex, merge hex files and add checksums, prepare bypass hooks | 3 min |
+| 9 | `writeback` | Enter the results in the workspace database. The files in `_bin/neobuild` were written by the stages before | 1 min |
+
+The action times add up to 54 minutes. But some data-stage actions run in
+parallel, so the demo build takes 40 minutes of wall-clock time (see
+[note 04](04_build_stages_in_order.md)). Generation can weigh as much as compilation: in
 summed action time the **data stage** — thousands of parameter and variable descriptions
-validated and turned into code and A2L fragments — takes 38 min, twice the compile
-stage's 19 min; on the wall clock its parallel actions bring it down to 17.5 min, just
-under the 19.8 min of compiling.
+validated and turned into code and A2L fragments — takes 26 min, almost twice the compile
+stage's 14 min. On the wall clock its parallel actions bring it down to 12 min, just
+under the time of compiling.
 
 ```mermaid
 gantt
-    title Software build of the reference package, wall clock
+    title Demo build, wall clock (invented times)
     dateFormat HH:mm:ss
     axisFormat %H:%M
     section Generate
-    configure and coreproc 0.3 min :s1, 14:11:11, 14:11:29
-    rtegen 6.6 min                 :s2, 14:11:29, 14:18:03
-    data 17.5 min                  :crit, s3, 14:18:03, 14:35:32
-    corepost 1.5 min               :s4, 14:35:32, 14:36:59
+    configure and coreproc 1 min :s1, 10:00:00, 10:01:00
+    rtegen 4 min                 :s2, 10:01:00, 10:05:00
+    data 12 min                  :crit, s3, 10:05:00, 10:17:00
+    corepost 2 min               :s4, 10:17:00, 10:19:00
     section Build
-    compile 19.8 min               :crit, s5, 14:36:59, 14:56:48
-    link 1.3 min                   :s6, 14:56:48, 14:58:06
+    compile 14 min               :crit, s5, 10:19:00, 10:33:00
+    link 1 min                   :s6, 10:33:00, 10:34:00
     section After the link
-    asap2 2.3 min                  :s7, 14:58:06, 15:00:22
-    exectarget 6.9 min             :s8, 15:00:22, 15:07:15
-    writeback 0.6 min              :s9, 15:07:15, 15:07:49
+    asap2 2 min                  :s7, 10:34:00, 10:36:00
+    exectarget 3 min             :s8, 10:36:00, 10:39:00
+    writeback 1 min              :s9, 10:39:00, 10:40:00
 ```
-*The nine stages to scale, from the start times in `_neolog/neobuild/performanceLog.txt`: data and compile dominate. The table adds up action times (about 77 min); the wall clock is about 57 min because four of the data stage's actions run in parallel — see note 04.*
+*The nine stages of the demo build to scale: data and compile dominate. For a real build, take the start times from `_neolog/neobuild/performanceLog.txt`. The table adds up action times (54 min). The wall clock is 40 min because four of the data stage's actions run in parallel — see note 04.*
 
 ##### Why this order
 - The RTE comes first because it decides which runnables run in which OS task and
@@ -133,7 +136,7 @@ gantt
 - `_neogen/neobuild/filegroup/src_files/<stage>` and `…/includes/<stage>`: generated sources and
   headers per generator folder (`rtegen`, `armemmap`, `neortecfggen`, `neomsgcp`, `data`, `corepost`; `neomsgcp` is filled by the message-copy step inside the `data` stage).
 - `_neogen/neobuild/module/build`: the generated linker file.
-- `_bin/neobuild`: ELF (~120 MB with debug information), hex (~40 MB), A2L (~95 MB), a
+- `_bin/neobuild`: ELF (with debug information), hex, A2L, a
   variant of the A2L without bypass hooks and two internal A2L variants, plus two Green
   Hills debugger files (`.dla`, `.dnm`).
 
@@ -147,7 +150,7 @@ per OS service — and 7 assembler files into `src_files/corepost`, and `Os.h`, 
 `Os_ConfigInterrupts.h` and `Ioc.h` into `includes/corepost`. It then compiles the
 kernel itself into `_neogen/neobuild/module/corepost/libs/RTAOS.a`; `build.compile` does not
 compile these C files (no compile list names them) and only makes a reduced copy of the
-library, `_reduced_rtaos.a`, without eight objects. The link places the kernel code and
+library, `_reduced_rtaos.a`, without a few objects. The link places the kernel code and
 each task's stack where the memory layout says; the map file then shows every OS
 object's address. The package itself is described in the atlas page
 `18_Package-Atlas/15_System-Services` (07 `NeoOs`).

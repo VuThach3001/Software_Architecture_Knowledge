@@ -24,7 +24,7 @@ status: reviewed
 - Which task runs first after power-on, and what does the init task chain look like?
 - Where is `EcuM_StartupTwo` called, and how does that differ from the standard?
 - Why are the slow cyclic tasks given different start offsets?
-- What does the idle hook do here?
+- What is the idle hook for?
 
 ### Notes Section
 
@@ -66,27 +66,27 @@ sequenceDiagram
   autonumber
   participant HW as Reset and boot chain
   participant M as neo_Main_Core0
-  participant E as EcuM (core 0)
-  participant S as Cores 1..5
+  participant E as EcuM (master core)
+  participant S as Slave cores
   participant OS as OS (RTA-OS)
   participant T as First tasks
-  HW->>M: jump table entry 0
-  M->>M: RAM init, reset info, self-tests
+  HW->>M: master core starts in its entry function
+  M->>M: stack, RAM and reset information
   M->>E: EcuM_Init
   E->>S: StartCore for each slave
-  E->>E: DriverInitOne (core 0 list)
+  E->>E: DriverInitOne (list of the master)
   S->>S: DriverInitOne (own lists)
   E->>OS: StartOS(NEO_POWERTRAIN_OPERATION)
   S->>OS: StartOS on every core
   OS->>OS: sync 1, then StartupHook
   OS->>E: EcuM_StartupTwo from StartupHook
   OS->>OS: OS-application startup hooks, sync 2
-  OS->>T: autostart NeoTask_C1_Q1_Ini
+  OS->>T: autostart the first init task
   T->>T: init task chain, then cyclic rasters
 ```
 *Power-on to the first task: everything before step 7 runs without the OS; `EcuM_StartupTwo` runs inside the start-up hook, before any task.*
 
-![Power-on to first task, step by step](assets/08_starting_the_os-power-on-to-first-task.svg)
+![Nine steps from power-on through boot stage, per-core entry, EcuM and OS start to the first task](assets/08_starting_the_os-power-on-to-first-task.svg)
 *The same path as an animation: steps 7 to 9 are this note.*
 
 ##### `StartOS` and the application modes
@@ -97,61 +97,61 @@ post-build data (`_neoout/EcuM_PBcfg.c`): `NEO_POWERTRAIN_OPERATION`. The OS con
 
 | Application mode | Autostart task | Use |
 |---|---|---|
-| `NEO_POWERTRAIN_OPERATION` | `NeoTask_C1_Q1_Ini` | Normal operation (default) |
-| `NEO_CALIBRATION_WAKEUP` | `NeoTask_C0_Q1_CalWup_Ini` | Calibration wake-up, started by `neo_CalWup` (use with the ECU woken by the tool: to verify) |
+| `NEO_POWERTRAIN_OPERATION` | the first init task, `NeoTask_C<n>_Q1_Ini` | Normal operation (default) |
+| `NEO_CALIBRATION_WAKEUP` | the init task of this mode, `NeoTask_C<n>_Q1_CalWup_Ini` | Calibration access with the engine off |
 | `OSDEFAULTAPPMODE` | — | Required by the standard |
 
-The EcuM hook to choose another mode is `EcuM_SwitchOsAppMode`, called just before
-`StartOS`; in this project it is an empty stub. The calibration wake-up mode is entered
-elsewhere: `neo_CalWup_StartOS` (`NeoConf/NeoCalSup/neo_CalWup/neo_CalWup_Cfg_Cbk.h`) calls the
-OS core gate itself (when so configured) and then `StartOS(NEO_CALIBRATION_WAKEUP)`.
+The EcuM calls the hook `EcuM_SwitchOsAppMode` just before `StartOS`. It is the place where a
+project can choose another mode. The choice must be made for the whole ECU: all cores that name
+a mode must name the same one. A core may also pass `DONOTCARE` and then takes the mode of the
+others (`SWS_Os_00608`, `SWS_Os_00609`). The OS compares the modes at the first
+synchronisation point.
 
 ##### Where `EcuM_StartupTwo` runs
-`NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` defines the global `StartupHook` with
-a single call: `EcuM_StartupTwo()`. The per-OS-application start-up hooks
-(`StartupHook_NeoApp_<core>_<class>_1`) are empty. So StartPostOS runs inside the OS
+`NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c` defines the global `StartupHook`, which
+calls `EcuM_StartupTwo()`. The start-up hooks per OS-Application are named
+`StartupHook_NeoApp_<core>_<partition>_1`. So StartPostOS runs inside the OS
 start-up, after the first synchronisation and before scheduling. This deviates from the
 standard (which wants an autostarted task) but has one clear advantage: BswM and the
 schedule manager are initialised on every core before *any* task can run (note 09).
 
 > [!NOTE]
-> OS objects are named by core and class: `NeoApp_0_Q_1`, `NeoApp_0_C_1`, … one QM and one
-> safety-class application per core (`C` on cores 0–3, `A` on cores 4–5); task names
-> such as `NeoTask_C1_Q1_Ini` follow the same scheme (core 1, QM application). The letters
-> likely mean the ASIL of the partition (to verify).
+> OS objects are named by core and partition. In the invented training project below, `NeoApp_X_Q_1` is the first
+> OS-Application of partition `Q` on core X, and `NeoTask_CX_Q1_Ini` is a task of this OS-Application
+> ([task naming](../../09_OS-and-Scheduling/01_learning/04_task_naming_core_partition_raster.md)).
 
 ##### The first task and the init chain
-`NeoTask_C1_Q1_Ini` is the only autostart task in normal mode. Its type is an *init* task
-and it carries 666 processes (functions configured into it; counts from
-`_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`). It runs the application's
-init processes and then activates the next task, forming a chain across cores:
+In normal mode one init task starts automatically. The type *init* means: its
+processes (functions configured into it) run once. It runs
+init processes and then activates the next task, forming a chain across cores. The picture shows the chain of the
+**invented** training project from [OS configuration values](../../09_OS-and-Scheduling/01_learning/02_os_configuration_values.md):
 
 ```mermaid
 flowchart LR
-  A["NeoTask_C1_Q1_Ini (666)"] --> B["NeoTask_C0_Q1_Ini (4)"]
-  B --> C["NeoTask_C2_Q1_Ini (2)"]
-  C --> D["NeoTask_C0_C1_Ini"]
-  D --> E["NeoTask_C5_Q1_Ini"]
-  E --> F["NeoTask_C1_Q1_IniEnd (670)"]
-  F --> G["NeoTask_C0_C1_IniEnd"]
-  G --> H["Cyclic rasters start"]
+  A["NeoTask_CX_Q1_Ini (12)"] --> B["NeoTask_CZ_Q1_Ini (2)"]
+  B --> C["NeoTask_CY_Q1_Ini (6)"]
+  C --> H["Cyclic rasters start"]
   classDef os fill:#e0e0e0
-  class A,B,C,D,E,F,G,H os
+  class A,B,C,H os
 ```
-*Init work is chained task by task (process counts in brackets; the two unmarked tasks run only events), so only one init step is active at a time and the cyclic rasters start only after the chain ends.*
+*Init work is chained task by task (invented process counts in brackets), so only one init step is active at a time and the cyclic rasters start only after the chain ends.*
 
-An engine-synchronous init task (`NeoTask_SyncIni`, 41 processes) follows its own chain.
+You find the real counts of a project in `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt`.
+An engine-synchronous init task (`NeoTask_SyncIni`) follows its own chain.
 
 ##### Starting the rasters without a load peak
-`neo_OsShell_LastIniTaskProc` runs as an event of `NeoTask_C5_Q1_Ini`, the last `Ini` task
-of the chain, and sets the start counters of the slow rasters so they do not all fire in
-the same 10 ms slot: 1 for the 20 ms and 50 ms rasters, 2 for 40 ms and 100 ms, 4 for
-200 ms and 8 for 1000 ms. The idle hook `Os_Cbk_Idle` returns `FALSE`, so an idle core simply loops in the
-OS's idle mechanism (no sleep).
+`neo_OsShell_LastIniTaskProc` runs near the end
+of the chain and sets the start counters of the slow rasters so they do not all fire in
+the same slot. In the training project, with slots of 10 ms, they are 1 for the 20 ms raster, 2 for 100 ms and 4 for
+1000 ms. The first runs are then in the slots 1, 2 and 4, and later runs never meet either
+([processes and rasters](../../09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)).
+
+When no task is ready, the OS calls the idle hook `Os_Cbk_Idle`. A project can use it to
+measure idle time or to put the core into a light sleep.
 
 #### 3. Worked Example
-A function that must run once after all BSW is up but before the 10 ms raster: configure
-it as a process of an init task (for example in the core 1 init task). It then runs
+A function that must run once after all BSW is up but before the cyclic rasters: configure
+it as a process of an init task. It then runs
 after `EcuM_StartupTwo` (BswM and SchM ready), with OS services available, and before
 the cyclic rasters start. A function in the `DriverInitOne` list instead would run
 without the OS.

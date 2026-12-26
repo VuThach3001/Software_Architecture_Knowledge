@@ -1,0 +1,70 @@
+note = "go-n-02-variables-types-and-functions"
+
+[[item]]
+id = "go-q-0201"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Where is `count := 0` not allowed?"
+options = ["Inside a loop", "At package level", "Inside an if statement", "In a function with results"]
+answer = 1
+explanation = "Outside functions each statement starts with a keyword: var, const, type or func. Write var count = 0."
+source = { ref = "Go specification", section = "Short variable declarations" }
+
+[[item]]
+id = "go-q-0202"
+type = "numeric"
+status = "reviewed"
+part = 1
+prompt = "`var x uint8 = 250; x += 10`. What is the value of x?"
+answer = 4
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "260 - 256 = 4. Integer overflow wraps around in Go; it is defined, but nobody reports it."
+
+[[item]]
+id = "go-q-0203"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`for i := 0; i < 3; i++ { defer fmt.Print(i) }` What does the function print at its end?"
+options = ["012", "333", "222", "210"]
+answer = 3
+explanation = "Each defer stores the value of i at that moment: 0, 1, 2. The calls run in reverse order."
+
+[[item]]
+id = "go-q-0204"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "An outer `var err error` stays nil although a call inside an `if` block fails. The line is `n, err := f.Read(buf)`. Explain the cause and give a correction."
+model_answer = """
+:= declares new variables in the innermost block. In the if block neither n nor err exists yet, so both are new, and the inner err hides the
+outer one. The error is stored in the inner variable and is lost at the closing brace. Correction: declare n before with var n int and write
+n, err = f.Read(buf) with a plain =, or return the error inside the block at once.
+"""
+rubric = [":= declares in the current block", "The outer variable is hidden", "Use = with variables declared before, or return at once"]
+
+[[item]]
+id = "go-q-0205"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Zero values of int, string, bool, pointer and slice"
+back = "0, \"\", false, nil, nil"
+
+[[item]]
+id = "go-q-0206"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `len(\"°C\")` return, and why?"
+back = "3. len counts bytes, and the degree sign needs two bytes in UTF-8. utf8.RuneCountInString returns 2."
+
+[[item]]
+id = "go-q-0207"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `iota` do?"
+back = "Inside a const block it counts the lines from 0. It is used for enumerations and bit masks (1 << iota)."

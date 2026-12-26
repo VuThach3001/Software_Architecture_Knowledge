@@ -1,0 +1,69 @@
+note = "cpp-n-09-references-and-value-categories"
+
+[[item]]
+id = "cpp-q-0901"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which expression is an lvalue?"
+options = ["`a + b`", "`std::move(a)`", "`\"text\"`", "`i++`"]
+answer = 2
+explanation = "A string literal is an array with an address in read-only memory. The sum and i++ are temporaries; std::move produces an rvalue."
+source = { ref = "ISO C++17 (draft N4659)", section = "[basic.lval]" }
+
+[[item]]
+id = "cpp-q-0902"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`const std::string s = \"abc\"; std::string t = std::move(s);` What happens?"
+options = ["s is copied, because it is const", "s is emptied and t owns its text", "The line does not compile", "t refers to the same memory as s"]
+answer = 0
+explanation = "std::move gives a const rvalue. The move constructor needs a non-const one, so the copy constructor is chosen, without a warning."
+
+[[item]]
+id = "cpp-q-0903"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which line leaves a dangling reference?"
+options = ["`const std::string &s = make_string();`", "`const int &m = std::max(20, 30);`", "`int m = std::max(20, 30);`", "`const int &m = 30;`"]
+answer = 1
+explanation = "max returns a reference to one of its parameters, which refer to temporaries that die at the semicolon. The lifetime is extended only if the reference binds directly to the temporary."
+
+[[item]]
+id = "cpp-q-0904"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Explain to a C programmer why `void store(Buffer &&b) { data_ = b; }` still copies, and how to correct it."
+model_answer = """
+b is declared as an rvalue reference, but the expression b has a name, and every name is an lvalue. So data_ = b selects the copy
+assignment. With data_ = std::move(b) the expression becomes an rvalue and the move assignment is selected, which takes over the
+contents. The rule is a protection: b can be used several times in the function and is emptied only where you say so.
+"""
+rubric = ["A named variable is an lvalue", "Copy assignment is selected", "std::move(b) selects the move assignment", "std::move is only a cast"]
+
+[[item]]
+id = "cpp-q-0905"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "`int &r = x; r = y;` What happens?"
+back = "The value of y is copied into x. A reference cannot be redirected after its initialisation."
+
+[[item]]
+id = "cpp-q-0906"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What may you do with an object after `std::move(obj)` was passed on?"
+back = "Assign a new value or destroy it. Its content is valid but unspecified, so do not rely on reading it."
+
+[[item]]
+id = "cpp-q-0907"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What do `T &`, `const T &` and `T &&` accept?"
+back = "`T &`: named, non-const objects. `const T &`: everything. `T &&`: temporaries and std::move(x). In a template with deduced T, `T &&` accepts both kinds."

@@ -1,0 +1,70 @@
+note = "cpp-n-14-inheritance-and-composition"
+
+[[item]]
+id = "cpp-q-1401"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A motor controller needs a low-pass filter. Which design fits best?"
+options = ["The controller inherits publicly from the filter", "The filter inherits from the controller", "Both inherit from a common class `Device`", "The controller has the filter as a private member"]
+answer = 3
+explanation = "A controller is not a filter, it has one. A member couples less and can be exchanged."
+
+[[item]]
+id = "cpp-q-1402"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`Base` has `log(int)` and `log(double)`. `Derived` adds `log(const char *)`. What does `Derived d; d.log(5);` do?"
+options = ["It calls Base::log(int)", "It does not compile", "It calls Base::log(double)", "It calls the new function with address 5"]
+answer = 1
+explanation = "The name log in Derived hides all functions log of Base, and 5 does not convert to a pointer. `using Base::log;` brings them back."
+source = { ref = "ISO C++17 (draft N4659)", section = "[class.member.lookup]" }
+
+[[item]]
+id = "cpp-q-1403"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`void show(Sensor s);` is called with a `TempSensor`. What does the function get?"
+options = ["A Sensor object with only the base part", "A reference to the complete object", "A TempSensor object, copied completely", "A pointer to the base part"]
+answer = 0
+explanation = "The parameter is a Sensor object, so only the base part is copied. This is slicing. Use const Sensor &."
+
+[[item]]
+id = "cpp-q-1404"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Explain with the example Square and Rectangle why 'is a' in everyday language is not enough for public inheritance."
+model_answer = """
+In mathematics a square is a rectangle. A class Rectangle with set_width and set_height promises that both can change independently. Code
+that sets width 4 and height 5 and expects an area of 20 fails if it receives a Square, because one of the two calls changes both sides.
+The derived object cannot stand in for the base everywhere. The behaviour decides, not the word. Better: separate classes, or a common
+interface with only area(), or objects that cannot change.
+"""
+rubric = ["Base promises independent sides", "Code that relies on it fails with a Square", "Replaceability of behaviour decides", "Alternative: common interface or separate classes"]
+
+[[item]]
+id = "cpp-q-1405"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Order of construction for a derived class with members"
+back = "Base class, then the members in the order of declaration, then the body of the constructor. Destruction runs in reverse."
+
+[[item]]
+id = "cpp-q-1406"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is slicing, and how do you prevent it?"
+back = "Copying a derived object into a base object cuts off the derived part. Pass by reference or pointer, and delete or protect the copy functions of base classes."
+
+[[item]]
+id = "cpp-q-1407"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does inheritance without virtual functions cost?"
+back = "Nothing extra: the object is laid out like a structure with the base as first member, and calls are direct."

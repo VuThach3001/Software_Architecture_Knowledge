@@ -73,7 +73,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "The reference package in one sentence"
-back = "The complete workspace of a production multi-core diesel engine-control ECU: AUTOSAR Classic basic software with vendor extensions, a large legacy and model-generated application, project configuration, generators and build tooling."
+back = "The complete workspace of a production multi-core engine-control ECU: AUTOSAR Classic basic software with vendor extensions, a large legacy and model-generated application, project configuration, generators and build tooling."
 
 [[item]]
 id = "ecu-architecture-overview-q-0008"

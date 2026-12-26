@@ -24,7 +24,7 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 <text class="cap" x="20" y="48">One row per generator action, in build order; then the compile reads every output folder. Folders are under _neogen/neobuild/filegroup or _neogen/neobuild.</text>
 <g class="s0"><rect class="box" x="20" y="62" width="940" height="52" rx="8"/>
 <circle class="dt" cx="34" cy="80" r="5" fill="#c77700"/>
-<text class="t" x="46" y="84">1. rtegen.conf.neortecfggen</text><text class="m" x="46" y="102">4 min 10 s</text>
+<text class="t" x="46" y="84">1. rtegen.conf.neortecfggen</text><text class="m" x="46" y="102">RTE configuration</text>
 <text class="d" x="250" y="84">in: 943 ARXML files + scheduling export (_neoout)</text><text class="d" x="250" y="102">out: ECU extract, RTE + partition values, 1,072 SWC MemMap headers</text>
 <rect class="fold" x="764" y="69" width="188" height="38" rx="4"/>
 <text class="f" x="772" y="84">includes/neortecfggen</text>
@@ -32,22 +32,22 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 </g>
 <g class="s1"><rect class="box" x="20" y="122" width="940" height="52" rx="8"/>
 <circle class="dt" cx="34" cy="140" r="5" fill="#c77700"/>
-<text class="t" x="46" y="144">2. rtegen.codegen.rtegen</text><text class="m" x="46" y="162">49 s</text>
-<text class="d" x="250" y="144">in: 577 ARXML files incl. the step above</text><text class="d" x="250" y="162">out: 99 C files, 2,685 headers, MC-support and IOC needs</text>
+<text class="t" x="46" y="144">2. rtegen.codegen.rtegen</text><text class="m" x="46" y="162">RTE code</text>
+<text class="d" x="250" y="144">in: 577 ARXML files incl. the step above</text><text class="d" x="250" y="162">out: one C file per task, 2,685 headers, MC-support and IOC needs</text>
 <rect class="fold" x="764" y="129" width="188" height="38" rx="4"/>
 <text class="f" x="772" y="144">src_files/rtegen</text>
 <text class="f" x="772" y="160">includes/rtegen</text>
 </g>
 <g class="s2"><rect class="box" x="20" y="182" width="940" height="52" rx="8"/>
 <circle class="dt" cx="34" cy="200" r="5" fill="#c77700"/>
-<text class="t" x="46" y="204">3. rtegen.codegen.armemmap</text><text class="m" x="46" y="222">1 min 34 s</text>
+<text class="t" x="46" y="204">3. rtegen.codegen.armemmap</text><text class="m" x="46" y="222">memory sections</text>
 <text class="d" x="250" y="204">in: 565 ARXML files + pragma templates</text><text class="d" x="250" y="222">out: 269 BSW MemMap headers</text>
 <rect class="fold" x="764" y="189" width="188" height="38" rx="4"/>
 <text class="f" x="772" y="204">includes/armemmap</text>
 </g>
 <g class="s3 svc"><rect class="box" x="20" y="242" width="940" height="52" rx="8"/>
 <circle class="dt" cx="34" cy="260" r="5" fill="#c77700"/>
-<text class="t" x="46" y="264">4. data.eos → data.data</text><text class="m" x="46" y="282">2.5 + 9 min</text>
+<text class="t" x="46" y="264">4. data.eos → data.data</text><text class="m" x="46" y="282">data and messages</text>
 <text class="d" x="250" y="264">in: 1,396 NeoParVar files + defbase files</text><text class="d" x="250" y="282">out: 3 data C files, 1,794 headers; 1 copy C file, 368 _msg.h</text>
 <rect class="fold" x="764" y="249" width="188" height="38" rx="4"/>
 <text class="f" x="772" y="264">src_files/data · neomsgcp</text>
@@ -55,7 +55,7 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 </g>
 <g class="s4 os"><rect class="box" x="20" y="302" width="940" height="52" rx="8"/>
 <circle class="dt" cx="34" cy="320" r="5" fill="#c77700"/>
-<text class="t" x="46" y="324">5. corepost.rtaos</text><text class="m" x="46" y="342">1 min 22 s</text>
+<text class="t" x="46" y="324">5. corepost.rtaos</text><text class="m" x="46" y="342">OS kernel</text>
 <text class="d" x="250" y="324">in: OS export (_neoout) + IOC needs of the RTE</text><text class="d" x="250" y="342">out: 5 OS headers, kernel C for reading, RTAOS.a</text>
 <rect class="fold" x="764" y="309" width="188" height="38" rx="4"/>
 <text class="f" x="772" y="324">includes/corepost</text>
@@ -63,7 +63,7 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 </g>
 <g class="s5 svc"><rect class="box" x="20" y="362" width="940" height="52" rx="8"/>
 <circle class="dt" cx="34" cy="380" r="5" fill="#c77700"/>
-<text class="t" x="46" y="384">6. corepost.swtrace</text><text class="m" x="46" y="402">4 s</text>
+<text class="t" x="46" y="384">6. corepost.swtrace</text><text class="m" x="46" y="402">timing tracer</text>
 <text class="d" x="250" y="384">in: 3 trace .inv files from NeoConf</text><text class="d" x="250" y="402">out: T1_config.h, T1_bid.h, T1_configGen.c, T1 project</text>
 <rect class="fold" x="764" y="369" width="188" height="38" rx="4"/>
 <text class="f" x="772" y="384">includes/swtrace</text>
@@ -72,9 +72,9 @@ text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #222; }
 <path class="arrow" d="M490,416 L490,434"/>
 <g class="s6 cc"><rect class="box" x="20" y="436" width="940" height="74" rx="8"/>
 <circle class="dt" cx="34" cy="454" r="5" fill="#c77700"/>
-<text class="t" x="46" y="458">7. build.compile: 6,574 C units in two compile groups, 104 of them from _neogen/neobuild</text>
+<text class="t" x="46" y="458">7. build.compile: 6,574 C units in two compile groups</text>
 <text class="d" x="46" y="478">include path, searched in this order: project · corecfg · rtegen · data · neomsgcp · corepost · armemmap · neortecfggen · swtrace</text>
-<text class="d" x="46" y="496">compiled here: 99 RTE files, 3 data files, 1 message-copy file, 1 trace file; the OS kernel is linked from its library instead</text>
+<text class="d" x="46" y="496">compiled here: the RTE files, 3 data files, 1 message-copy file, 1 trace file; the OS kernel is linked from its library instead</text>
 </g>
 <text class="cap" x="20" y="532">Not generated in the build: model code (ASCET, Simulink) arrives as C source in the packages, about 890 compiled units.</text>
 </svg>

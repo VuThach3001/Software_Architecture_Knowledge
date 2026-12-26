@@ -1,0 +1,69 @@
+note = "cpp-n-25-cpp-on-microcontrollers"
+
+[[item]]
+id = "cpp-q-2501"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "All global objects of a new C++ firmware contain zeros, although their constructors set other values. What is the most likely cause?"
+options = ["The optimiser removed the objects", "The start-up code never calls .init_array", "The objects lie in flash", "RTTI is switched off"]
+answer = 1
+explanation = "The start-up code of a C project copies .data and clears .bss only. For C++ it must also call the constructors listed in .init_array."
+
+[[item]]
+id = "cpp-q-2502"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`void TIM2_IRQHandler()` is defined in a `.cpp` file. The interrupt always lands in the default handler. Why?"
+options = ["Handlers must be members of a class", "C++ forbids interrupt handlers", "The function must be static", "extern \"C\" is missing, so the name differs"]
+answer = 3
+explanation = "The mangled name does not replace the weak default symbol in the vector table. The linker sees no error."
+
+[[item]]
+id = "cpp-q-2503"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which change usually saves the most flash in a small bare-metal project?"
+options = ["Replace <iostream> by an own UART output", "Replace enum class by #define", "Replace std::array by a C array", "Replace references by pointers"]
+answer = 0
+explanation = "<iostream> pulls in more than 100 KiB. The other three produce the same machine code."
+
+[[item]]
+id = "cpp-q-2504"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Your team wants to start using C++ in an existing C firmware. Propose three features for the first step, two options for the compiler and one check that shows the cost. Give reasons."
+model_answer = """
+First step: enum class (no mixing of states), constexpr with static_assert (checks during the build), RAII for interrupt locks (no
+forgotten release), or std::array with its size. None of them needs a library at run time. Options: -fno-exceptions and -fno-rtti, because they remove tables and
+unwinding code that nobody uses. Check: compare size and map file before and after, and look at the assembler code of one driver function. The start-up
+code must call .init_array before the first global object with a constructor is used.
+"""
+rubric = ["Three features without run-time cost", "-fno-exceptions and -fno-rtti with reason", "Compare map file or size", "Mentions start-up or extern C"]
+
+[[item]]
+id = "cpp-q-2505"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `-fno-threadsafe-statics` change?"
+back = "GCC leaves out the guard that makes the first initialisation of a local static object safe between threads. It saves code, and you must ensure that two contexts do not enter first at the same time."
+
+[[item]]
+id = "cpp-q-2506"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why is `reg += 1` on a volatile register deprecated in C++20?"
+back = "It looks like one access but is a read and a write. An interrupt can come between them. Write both accesses separately."
+
+[[item]]
+id = "cpp-q-2507"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Name four C++ features that cost nothing on the target"
+back = "For example enum class, references, constexpr with static_assert, std::array, namespaces, RAII with inline functions."

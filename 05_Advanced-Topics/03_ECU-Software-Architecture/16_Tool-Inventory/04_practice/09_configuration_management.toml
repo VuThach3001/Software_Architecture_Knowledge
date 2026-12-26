@@ -1,0 +1,69 @@
+note = "ecu-tool-inventory-n-09-configuration-management"
+
+[[item]]
+id = "ecu-tool-inventory-q-0057"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "What is a baseline?"
+options = ["The oldest stored version of a file", "A fixed list of component versions", "A folder with all generated files", "The main branch of a Git project"]
+answer = 1
+explanation = "If you check out the same baseline again, you get the same files."
+
+[[item]]
+id = "ecu-tool-inventory-q-0058"
+type = "numeric"
+status = "reviewed"
+part = 2
+prompt = "The snapshot has 28,662 artifacts and the work database has 48,710. How many artifacts did the build add?"
+answer = 20048
+answer_unit = "artifacts"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-tool-inventory-q-0059"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "How can the CM tool find a delivered file that was edited?"
+options = ["It compares the file size with a limit", "It reads the comment header of the file", "It asks the build tool for the log", "It compares a hash with the stored one"]
+answer = 3
+explanation = "The database holds a hash of each delivered file. A different hash on disk means that the file was changed."
+
+[[item]]
+id = "ecu-tool-inventory-q-0060"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "The work database separates read-only and read-write artifacts. Name two questions this answers and explain how."
+model_answer = "What did I change? Read-only files have a stored checksum, so a different value shows an edit. What may I delete? Read-write artifacts were made by the build and can be built again."
+rubric = [
+  "Question about changed files",
+  "Uses the stored checksum",
+  "Question about files that can be deleted",
+  "Generated files can be built again",
+]
+
+[[item]]
+id = "ecu-tool-inventory-q-0061"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is the difference between BSW configuration and configuration management?"
+back = "BSW configuration sets parameters of modules. Configuration management manages versions of components."
+
+[[item]]
+id = "ecu-tool-inventory-q-0062"
+type = "card"
+status = "reviewed"
+part = 3
+prompt = "Why is a CRC or an MD5 hash not enough against a person who wants to hide a change?"
+back = "One can build another file with the same value. Use a strong hash such as SHA-256, and protect the list itself, for example with a signature."
+
+[[item]]
+id = "ecu-tool-inventory-q-0063"
+type = "card"
+status = "reviewed"
+part = 4
+prompt = "What does `west manifest --freeze` print?"
+back = "A manifest in which every project has a fixed commit."

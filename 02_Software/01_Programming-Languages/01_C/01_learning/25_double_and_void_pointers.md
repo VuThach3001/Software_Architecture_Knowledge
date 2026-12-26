@@ -11,7 +11,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/data", symbols: [_merged_dat.c] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -30,13 +30,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-flowchart LR
-    PP["pp<br/>type int **"] -->|"*pp"| P["p<br/>type int *"]
-    P -->|"**pp or *p"| X["x<br/>type int"]
-    V["v<br/>type void *"] -.->|"address only,<br/>type unknown"| X
-```
-*A double pointer adds one step, and each step has a type. A void pointer keeps the address and forgets the type.*
+![use_spare gets the address of p and writes the address of spare into it. Afterwards p points to 9 instead of 5.](assets/25_double_and_void_pointers-change-the-pointer.svg)
+*A double pointer adds one step, and each step has a type. Here the function changes `p` itself, not the value behind it.*
 
 **Why a pointer to a pointer?** C passes arguments by value. A function that shall change the caller's `int` gets an `int *`; one that shall
 change the caller's *pointer* gets the address of that pointer:
@@ -92,7 +87,7 @@ of `const` pointers stays in flash. Each level of indirection costs one more loa
 
 #### 2. In the Reference Package
 - **Calibration through pointer tables.** The parameters of a feature form one structure, and a constant pointer leads to
-  it. The merged data file has 1,351 such pairs. The pointer only organises the access; when a tool calibrates in RAM, overlay hardware
+  it. The pointer only organises the access; when a tool calibrates in RAM, overlay hardware
   redirects the read
   ([Calibration and measurement data code](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/06_calibration_and_measurement_data_code.md)).
 - **Diagnostics about pointers.** Returning a pointer to a local variable is a compile error; a cast to a pointer with

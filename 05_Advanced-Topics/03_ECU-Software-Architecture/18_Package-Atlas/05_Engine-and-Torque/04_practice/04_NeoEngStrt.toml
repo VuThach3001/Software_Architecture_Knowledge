@@ -1,0 +1,54 @@
+note = "atlas-engine-and-torque-n-04-neoengstrt"
+
+[[item]]
+id = "atlas-engine-and-torque-q-0019"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A start of the engine is requested. Which package holds the request, before `NeoEngStrt` carries it out?"
+options = ["`NeoPtDev`", "`NeoPwrTrn`", "`NeoCoEng`", "`NeoTCE`"]
+answer = 1
+explanation = "The request belongs to the powertrain. `NeoEngStrt` coordinates the start of the engine, and `NeoPtDev` knows the starter."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0020"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which folder do you open to see how the base value of the start torque is formed?"
+options = ["`NeoEngStrt_StrtEnd`", "`NeoEngStrt_StrtCoor`", "`NeoEngStrt_StrtSysRels`", "`NeoStSys_StrtBas`"]
+answer = 3
+explanation = "The prefix `NeoStSys_` stands for the torque of the start."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0021"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Describe the loop between `NeoEngStrt` and `NeoCoEng`, and say why it is not a mistake."
+model_answer = "NeoEngStrt reports events such as start detected and end of start. The state machine in NeoCoEng uses them and publishes a new engine state. NeoEngStrt reads this state to know in which phase it is. One package finds events, the other one owns the state."
+rubric = ["NeoEngStrt reports events", "NeoCoEng changes and publishes the state", "NeoEngStrt reads the state again"]
+
+[[item]]
+id = "atlas-engine-and-torque-q-0022"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why does a start need its own torque?"
+back = "The driver demand has no meaning yet, and the speed is low and uneven."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0023"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which generator processes the lists in `NeoConf/NeoEngStrt`?"
+back = "The one in `NeoCoEng_NeoConf`, a folder of `NeoCoEng`."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0024"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do the prefixes `NeoEngStrt_` and `NeoStSys_` separate?"
+back = "The course of the start and the torque of the start."

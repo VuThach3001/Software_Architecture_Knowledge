@@ -1,0 +1,55 @@
+note = "ecu-asw-exhaust-aftertreatment-n-02-exhaust-temperature-management"
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0007"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "The heat in the exhaust stays the same, but the gas flow falls. What happens to the gas temperature?"
+options = ["It falls, because less gas carries less heat", "It rises, because less gas shares the heat", "It stays, because the heat has not changed", "It falls first and then returns to its value"]
+answer = 1
+explanation = "The temperature rise is the heat flow divided by mass flow and heat capacity. Less mass means a higher rise."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0008"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: 40 g/s of exhaust with 1.1 J/(g·K) should become 50 K hotter. How much heat per second is needed?"
+answer = 2.2
+answer_unit = "kW"
+abs_tolerance = 0.02
+explanation = "40 × 1.1 × 50 = 2200 W = 2.2 kW."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0009"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "Explain why a cascade of two loops controls the temperature of a catalyst brick better than one controller."
+model_answer = "The brick reacts very slowly, so a single controller notices a disturbance late. The inner loop controls the gas temperature in front of the brick. It is fast and removes disturbances before they reach the brick. The outer loop watches the slow brick temperature and corrects the target of the inner loop."
+rubric = ["The brick is slow", "The inner loop controls the fast gas temperature", "The outer loop sets the target of the inner loop", "Disturbances are removed before they reach the brick"]
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0010"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why does exhaust temperature management need a coordinator?"
+back = "Several devices can ask for different temperatures at the same time, but there is only one exhaust stream. One function has to choose the target and share the work."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0011"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Where is the difference between heating by late combustion and by fuel on the oxidation catalyst?"
+back = "Late combustion heats everything behind the cylinder. Fuel on the oxidation catalyst heats only the parts from there on."
+
+[[item]]
+id = "ecu-asw-exhaust-aftertreatment-q-0012"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which package has the exhaust temperature as its subject, and which one contains the model of the exhaust gas?"
+back = "`NeoExhMgT` is about the control of the exhaust temperature. `NeoExhMod` contains the exhaust model."

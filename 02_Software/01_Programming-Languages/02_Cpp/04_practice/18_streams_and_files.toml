@@ -1,0 +1,69 @@
+note = "cpp-n-18-streams-and-files"
+
+[[item]]
+id = "cpp-q-1801"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`int n = 7; std::cin >> n;` and the user types `abc`. What does n hold afterwards (C++11 or later)?"
+options = ["7, and the stream stays good", "97, the code of the letter a", "0, and the stream has failed", "Any value, it is undefined"]
+answer = 2
+explanation = "A failed conversion stores 0 and sets failbit. The letters stay in the input, and every further read fails until clear() is called."
+source = { ref = "ISO C++17 (draft N4659)", section = "[facet.num.get.virtuals]" }
+
+[[item]]
+id = "cpp-q-1802"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which loop reads all numbers of a file correctly?"
+options = ["`while (in >> x) { use(x); }`", "`while (!in.eof()) { in >> x; use(x); }`", "`do { in >> x; use(x); } while (in);`", "`while (in.good()) { in >> x; use(x); }`"]
+answer = 0
+explanation = "Only here a value is used after a successful read. The others use x once more after the read that failed."
+
+[[item]]
+id = "cpp-q-1803"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`std::cout << std::setw(4) << std::setfill('0') << 7 << ' ' << 8;` What is printed?"
+options = ["`0007 0008`", "`0007 8`", "`7 0008`", "`0007 000 8`"]
+answer = 1
+explanation = "setw is valid for the next output only. The fill character stays, but without a width it has no effect."
+
+[[item]]
+id = "cpp-q-1804"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Why should a parser take `std::istream &` instead of a file name? Name the advantage for tests and one point the caller must check."
+model_answer = """
+With std::istream & the parser does not know where the text comes from. In the product it gets a std::ifstream, in a unit test a
+std::istringstream with a short text, so the test needs no file and can contain any error case. The caller opens the file and must check
+that opening worked, because a stream that failed to open looks to the parser like an empty input.
+"""
+rubric = ["Independent of the source", "Test with a string stream, no file", "Error cases are easy to write", "Caller checks that the file is open"]
+
+[[item]]
+id = "cpp-q-1805"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "`std::endl` or `'\\n'`?"
+back = "Both end the line; std::endl also flushes the buffer, which is slow in loops. Use '\\n' and flush only where it matters."
+
+[[item]]
+id = "cpp-q-1806"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "`std::cin >> n; std::getline(std::cin, s);` Why is s empty?"
+back = ">> stops before the line end and leaves it in the input. getline reads up to it and finds nothing. Read whole lines and convert them."
+
+[[item]]
+id = "cpp-q-1807"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "How do you learn that writing a file failed because the disk is full?"
+back = "Call flush() or close() and test the stream afterwards. The destructor closes the file too, but cannot report an error."

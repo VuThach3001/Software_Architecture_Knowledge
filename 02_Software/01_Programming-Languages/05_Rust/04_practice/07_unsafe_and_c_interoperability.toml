@@ -1,0 +1,72 @@
+note = "rust-n-07-unsafe-and-c-interoperability"
+
+[[item]]
+id = "rust-q-0701"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What is still checked inside an `unsafe` block?"
+options = ["Nothing", "Borrows and types", "Lifetimes of raw pointers", "Data races"]
+answer = 1
+explanation = "unsafe only allows five more operations. All other rules of the language stay active."
+source = { ref = "The Rust Programming Language", section = "Unsafe Rust" }
+
+[[item]]
+id = "rust-q-0702"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A panic arrives at the border of an `extern \"C\"` function that C has called. What happens?"
+options = ["C gets the value 0", "The panic goes through the C code", "The program is aborted", "Only the thread ends"]
+answer = 2
+explanation = "Unwinding must not run into C code. The Rust function aborts instead."
+source = { ref = "The Rust Reference", section = "Unwinding across FFI boundaries" }
+
+[[item]]
+id = "rust-q-0703"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`#[repr(C)] struct S { a: u8, b: u32, c: u8 }` on a 32-bit target. How many bytes?"
+answer = 12
+answer_unit = "byte"
+abs_tolerance = 0
+explanation = "a at 0, padding, b at 4, c at 8, then padding to a multiple of 4. Without repr(C) the compiler may reorder the fields and needs only 8."
+source = { ref = "The Rust Reference", section = "The C representation" }
+
+[[item]]
+id = "rust-q-0704"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Write in words a safe wrapper for `uint8_t sum8(const uint8_t *data, size_t length)`. Which conditions does the C function have, and how does the wrapper fulfil them?"
+model_answer = """
+Conditions: data points to at least length readable bytes, and nobody writes to them during the call. The wrapper takes a slice &[u8]. A slice always consists
+of a valid pointer and the matching length, and the shared borrow excludes a writer. In an unsafe block it passes as_ptr() and len(), with a SAFETY comment that names
+this reason. The wrapper itself is a normal safe function, because no caller can break the conditions.
+"""
+rubric = ["Pointer and length must match", "A slice guarantees both", "unsafe block with a SAFETY comment", "The wrapper is safe"]
+
+[[item]]
+id = "rust-q-0705"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The five powers of `unsafe`"
+back = "Read or write through a raw pointer; call an unsafe function; access a static mut; implement an unsafe trait; read a field of a union."
+
+[[item]]
+id = "rust-q-0706"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`unsafe fn` against `unsafe { }`"
+back = "unsafe fn: the caller must fulfil the conditions under # Safety. unsafe { }: the author of the block promises to have fulfilled them."
+
+[[item]]
+id = "rust-q-0707"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How do you receive an `enum` from C?"
+back = "As an integer such as c_int, then TryFrom with a match. A Rust enum with an unlisted value is undefined behaviour."

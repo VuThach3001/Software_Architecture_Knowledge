@@ -1,0 +1,66 @@
+note = "ar-crypto-stack-n-04-intrusion-detection"
+
+[[item]]
+id = "ar-crypto-stack-q-0023"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A sensor reports an event with context data. An event buffer is free, but no context data buffer is large enough. What does IdsM do?"
+options = ["It drops the whole event", "It keeps the event without the data", "It shortens the data to fit", "It returns the event to the sensor"]
+answer = 1
+explanation = "The event itself is worth more than its details. It continues without context data, and IdsM can raise an internal event about the loss."
+
+[[item]]
+id = "ar-crypto-stack-q-0024"
+status = "reviewed"
+part = 1
+type = "numeric"
+prompt = "A forward-every-nth filter uses n = 4. The sensor reports 14 events. How many events pass the filter?"
+answer = 4
+answer_unit = "events"
+abs_tolerance = 0
+explanation = "The first event always passes. Events 1, 5, 9 and 13 pass."
+
+[[item]]
+id = "ar-crypto-stack-q-0025"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values: aggregated events arrive with counts 5, 2 and 8 within one threshold interval. The threshold is 12. Which count does the forwarded event carry?"
+answer = 8
+answer_unit = "count"
+abs_tolerance = 0
+explanation = "The sums are 5, 7 and 15. Only the third event passes, and it keeps its own count of 8."
+
+[[item]]
+id = "ar-crypto-stack-q-0026"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "List what one call of IdsM_MainFunction does, in order. Why does it try to send twice?"
+model_answer = "It first sends messages that wait from the last cycle. Then it handles internal events, then buffered sensor events, then the interval counters of the filters. At the end it sends again, so that events qualified in this call can leave without waiting for the next cycle."
+rubric = ["Send waiting messages first", "Internal events before sensor events", "Interval counters after the events", "The second send saves one cycle for new events"]
+
+[[item]]
+id = "ar-crypto-stack-q-0027"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is the difference between an SEv and a QSEv?"
+back = "An SEv is one report from a sensor. A QSEv is an event that passed its filter chain and may go to a sink."
+
+[[item]]
+id = "ar-crypto-stack-q-0028"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Does IdsM stop an attack?"
+back = "No. It collects, filters and forwards observations. A backend judges them."
+
+[[item]]
+id = "ar-crypto-stack-q-0029"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why do IdsM's internal events have their own buffers?"
+back = "So that IdsM can still report the overload when all normal event buffers are in use."

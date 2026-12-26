@@ -1,0 +1,69 @@
+note = "atlas-communication-stack-n-06-neocomservices"
+
+[[item]]
+id = "atlas-communication-stack-q-0036"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which package holds both Com and PduR?"
+options = ["`NeoComVeh`", "`NeoCanStack`", "`NeoComServices`", "`NeoComPtc`"]
+answer = 2
+explanation = "All bus-independent AUTOSAR services of communication are in `NeoComServices`: Com, PduR, IpduM, LdCom, ComM and Nm."
+
+[[item]]
+id = "atlas-communication-stack-q-0037"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A new signal is added to a message. In which package do you make the change?"
+options = ["`NeoComVeh`, in the network data", "`NeoComServices`, in the folder `Com`", "`NeoConf/NeoComServices`, in a new folder", "`NeoComServices`, in the folder `PduR`"]
+answer = 0
+explanation = "The code of Com knows no signal of the vehicle. Its values are derived from the network data in `NeoComVeh`."
+
+[[item]]
+id = "atlas-communication-stack-q-0038"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does `neo_ComStackCdd` produce?"
+options = ["The routing tables that PduR reads at run time", "Headers with PDU numbers for complex drivers", "A driver for buses that AUTOSAR does not know", "The list of ComM users for the application"]
+answer = 1
+explanation = "It has no C code. It generates `Cdd_<driver>_Up_Cbk.h`, so a complex driver above PduR knows its PDU numbers."
+
+[[item]]
+id = "atlas-communication-stack-q-0039"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Nm is in `NeoComServices`, but `CanNm` is in `NeoCanStack`. Explain this split."
+model_answer = "Nm is an interface that is the same for all buses. It passes calls from ComM to the module of the right bus and passes notifications back. `CanNm` implements the network-management protocol of CAN: messages, timers and states. The rule of the packages is: what depends on the bus type belongs to the bus package, what does not belongs to `NeoComServices`. ComM and `CanSM` are split in the same way."
+rubric = [
+  "Nm is an interface independent of the bus",
+  "`CanNm` implements the protocol for CAN",
+  "Bus-dependent modules are in the bus package",
+  "Names a second pair, for example ComM and `CanSM`",
+]
+
+[[item]]
+id = "atlas-communication-stack-q-0040"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Six AUTOSAR modules in `NeoComServices`"
+back = "Com, PduR, IpduM, LdCom, ComM, Nm."
+
+[[item]]
+id = "atlas-communication-stack-q-0041"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "When does PduR run?"
+back = "In the context of its caller. It has no periodic function in a task."
+
+[[item]]
+id = "atlas-communication-stack-q-0042"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which package adds protection to a PDU: `NeoComServices`?"
+back = "No. SecOC is in `NeoSecServices` and end-to-end protection in `NeoE2EServices`. PduR only leads the PDU there."

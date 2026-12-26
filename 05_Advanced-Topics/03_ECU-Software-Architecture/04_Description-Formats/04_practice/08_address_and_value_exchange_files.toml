@@ -66,12 +66,12 @@ prompt = "DCM keywords"
 back = "`FESTWERT` value, `FESTWERTEBLOCK` value block, `KENNLINIE` curve, `KENNFELD` map, `GRUPPENKENNLINIE` curve with shared axis, `STUETZSTELLENVERTEILUNG` axis points; each block ends with `END`."
 
 [[item]]
-id = "ecu-description-formats-q-0063"
+id = "ecu-description-formats-q-0072"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "The delivered hex in numbers"
-back = "About 40 MB, 516,352 records: 516,098 data, 253 extended-linear-address (253 windows of 64 KiB), 1 end of file."
+prompt = "Three kinds of records in the delivered hex"
+back = "Data records (type `00`), extended-linear-address records (type `04`, each opens a window of 64 KiB) and one end-of-file record (type `01`)."
 
 [[item]]
 id = "ecu-description-formats-q-0064"
@@ -79,4 +79,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "What `exectarget.icecdp` does with A2L and hex"
-back = "Loads the internal A2L (118,484 parameters, 78,964 measurements) and the hex, checks each initial value against its limits (violations reported, value not written), and can patch values from DCM files."
+back = "Loads the internal A2L and the hex, compares each initial value with its limits, and can patch values from DCM files."

@@ -39,7 +39,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | # | Note | File | Status |
 |---|------|------|--------|
 | 01 | [RTOS objects](01_learning/01_rtos_objects.md) · [practice](04_practice/01_rtos_objects.toml) | `01_learning/01_rtos_objects.md` | reviewed |
-| 02 | [Rate monotonic and rasters](01_learning/02_rate_monotonic_and_rasters.md) · [practice](04_practice/02_rate_monotonic_and_rasters.toml) | `01_learning/02_rate_monotonic_and_rasters.md` | draft |
+| 02 | [Rate monotonic and rasters](01_learning/02_rate_monotonic_and_rasters.md) · [practice](04_practice/02_rate_monotonic_and_rasters.toml) | `01_learning/02_rate_monotonic_and_rasters.md` | reviewed |
 | 03 | [Timing and response time](01_learning/03_timing_and_response_time.md) · [practice](04_practice/03_timing_and_response_time.toml) | `01_learning/03_timing_and_response_time.md` | reviewed |
 
 ## Map
@@ -57,8 +57,8 @@ flowchart LR
 
 ## In the Reference Package
 - Rasters from 1 ms to 1000 ms plus engine-synchronous and background tasks; task names encode core, partition and raster.
-- The project OS values configure 97 basic tasks (no events), 80 ISRs (25 category 1, 55 category 2), 14 resources (2 internal), 4 counters, 1 alarm and 3 schedule tables.
-- Raster priorities fall as periods grow (on core 1: 1 ms 13, 2 ms and 2.5 ms 10, 5 ms 9, 10 ms 8, background 0); the fast rasters divide 10 ms, the length of the main schedule table.
+- The project OS values configure basic tasks, category 1 and 2 ISRs, standard and internal resources, hardware and software counters, alarms and schedule tables.
+- Raster priorities fall as periods grow (the background task has 0); the length of the main schedule table is a common multiple of the fast rasters.
 - `neo_OsMeasmt` measures the response time per task (activation to end, after the RTE copies) and the load per core.
 - Package pages: [NeoOs](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/)
 

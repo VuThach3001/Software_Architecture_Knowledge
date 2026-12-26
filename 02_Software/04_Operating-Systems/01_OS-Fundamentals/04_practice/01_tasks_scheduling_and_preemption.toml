@@ -88,9 +88,9 @@ prompt = "What does `OsTaskActivation = 1` mean for a periodic task that overrun
 back = "Only one activation may be pending. An activation that arrives while the task is still READY or RUNNING is refused (E_OS_LIMIT, seen by the error hook), so the period is lost."
 
 [[item]]
-id = "os-fundamentals-q-0009"
+id = "os-fundamentals-q-0026"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
-prompt = "Task model of the reference package in numbers"
-back = "97 tasks, all basic (no OsEvent); 92 FULL and 5 NON; priorities 0 to 22; 87 allow one activation, 8 allow two, NeoTask_Event_SFD allows 9 and NeoTask_C5_Q1_OI 40."
+prompt = "Which parameters of an OS configuration show the task model of a project?"
+back = "`OsEvent` (without events all tasks are basic), `OsTaskSchedule` (FULL or NON), `OsTaskPriority` (0 is the lowest) and `OsTaskActivation` (how many requests can queue). In the reference package the tasks are basic, most are FULL, and most allow one activation."

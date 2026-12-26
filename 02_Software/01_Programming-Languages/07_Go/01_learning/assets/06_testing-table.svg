@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A table test: four cases, one loop</title>
+<desc id="d">Each row of the table is put into Clamp. The result is compared with the wanted value. All four rows pass.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:1}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="450" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A table test: four cases, one loop</text>
+<text x="30" y="84" font-size="14" fill="#375165" xml:space="preserve">name</text>
+<text x="170" y="84" font-size="14" fill="#375165" xml:space="preserve">v</text>
+<text x="250" y="84" font-size="14" fill="#375165" xml:space="preserve">want</text>
+<rect x="30" y="94" width="290" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<g class="s v0"><rect x="28" y="92" width="294" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="46" y="123" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">inside</text>
+<text x="170" y="123" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">80</text>
+<text x="250" y="123" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">80</text>
+<g class="s v0"><path d="M324,117 L380,117 L380,202 L426,202" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M426,202 L416.0,207.5 L416.0,196.5 Z" fill="#375165"/></g>
+<g class="s v0"><rect x="660" y="166" width="110" height="72" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="715" y="199.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">80</text><text x="715" y="218.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">got</text></g>
+<g class="s v0"><path d="M849,200 L857,209 L872,190" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="s v0"><text x="860" y="236" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">want 80</text></g>
+<g class="s v1"><text x="346" y="122" font-size="15" fill="#2e7d32" font-weight="700" xml:space="preserve">ok</text></g>
+<rect x="30" y="152" width="290" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<g class="s v2"><rect x="28" y="150" width="294" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="46" y="181" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">above</text>
+<text x="170" y="181" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">300</text>
+<text x="250" y="181" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">150</text>
+<g class="s v2"><path d="M324,175 L380,175 L380,202 L426,202" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M426,202 L416.0,207.5 L416.0,196.5 Z" fill="#375165"/></g>
+<g class="s v2"><rect x="660" y="166" width="110" height="72" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="715" y="199.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">150</text><text x="715" y="218.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">got</text></g>
+<g class="s v2"><path d="M849,200 L857,209 L872,190" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="s v2"><text x="860" y="236" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">want 150</text></g>
+<g class="s v3"><text x="346" y="180" font-size="15" fill="#2e7d32" font-weight="700" xml:space="preserve">ok</text></g>
+<rect x="30" y="210" width="290" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<g class="s v4"><rect x="28" y="208" width="294" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="46" y="239" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">below</text>
+<text x="170" y="239" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">-5</text>
+<text x="250" y="239" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">0</text>
+<g class="s v4"><path d="M324,233 L380,233 L380,202 L426,202" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M426,202 L416.0,207.5 L416.0,196.5 Z" fill="#375165"/></g>
+<g class="s v4"><rect x="660" y="166" width="110" height="72" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="715" y="199.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text><text x="715" y="218.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">got</text></g>
+<g class="s v4"><path d="M849,200 L857,209 L872,190" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="s v4"><text x="860" y="236" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">want 0</text></g>
+<g class="s v5"><text x="346" y="238" font-size="15" fill="#2e7d32" font-weight="700" xml:space="preserve">ok</text></g>
+<rect x="30" y="268" width="290" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<g class="s v5"><rect x="28" y="266" width="294" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="46" y="297" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">at limit</text>
+<text x="170" y="297" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">150</text>
+<text x="250" y="297" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">150</text>
+<g class="s v5"><path d="M324,291 L380,291 L380,202 L426,202" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M426,202 L416.0,207.5 L416.0,196.5 Z" fill="#375165"/></g>
+<g class="s v5"><rect x="660" y="166" width="110" height="72" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="715" y="199.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">150</text><text x="715" y="218.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">got</text></g>
+<g class="s v5"><path d="M849,200 L857,209 L872,190" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="s v5"><text x="860" y="236" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">want 150</text></g>
+<g class="s v6"><text x="346" y="296" font-size="15" fill="#2e7d32" font-weight="700" xml:space="preserve">ok</text></g>
+<rect x="430" y="166" width="170" height="72" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="515" y="207.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">Clamp(v, 0, 150)</text>
+<path d="M604,202 L656,202" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M656,202 L646.0,207.5 L646.0,196.5 Z" fill="#375165"/>
+<path d="M774,202 L836,202" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M836,202 L826.0,207.5 L826.0,196.5 Z" fill="#375165"/>
+<rect x="24" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="381" r="11" fill="#152f43"/><text x="44" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="386" font-size="14" fill="#152f43" xml:space="preserve">80 lies inside: it stays 80.</text>
+<rect x="255" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="255" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="381" r="11" fill="#152f43"/><text x="275" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="386" font-size="14" fill="#152f43" xml:space="preserve">300 is above the limit:</text><text x="293" y="404" font-size="14" fill="#152f43" xml:space="preserve">150.</text>
+<rect x="486" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="486" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="381" r="11" fill="#152f43"/><text x="506" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="386" font-size="14" fill="#152f43" xml:space="preserve">-5 is below: 0.</text>
+<rect x="717" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="717" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="381" r="11" fill="#152f43"/><text x="737" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="386" font-size="14" fill="#152f43" xml:space="preserve">150 is exactly the limit: it</text><text x="755" y="404" font-size="14" fill="#152f43" xml:space="preserve">stays. Borders find most</text><text x="755" y="422" font-size="14" fill="#152f43" xml:space="preserve">mistakes.</text>
+</svg>

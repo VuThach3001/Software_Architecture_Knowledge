@@ -18,7 +18,7 @@ part = 2
 prompt = "Which binding time do almost all `SW-SYSCOND` conditions in the package's ARXML use?"
 options = ["Code-generation time", "Pre-compile time", "Link time", "Post-build"]
 answer = 0
-explanation = "5,689 conditions are bound at code generation, 44 at pre-compile, 34 at link time, 11 at system design; none post-build."
+explanation = "The generators decide most conditions. The other binding times are system design, pre-compile, link and post-build."
 
 [[item]]
 id = "ecu-description-formats-q-0027"
@@ -31,12 +31,12 @@ answer = 0
 explanation = "Each `_dat.h` defines the constant only if it is undefined and raises `#error` if it already has a different value."
 
 [[item]]
-id = "ecu-description-formats-q-0028"
+id = "ecu-description-formats-q-0069"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The data headers contain 61,231 guarded system-constant definitions of 27,625 distinct names. On average, how many headers define each name?"
-answer = 2.2
+prompt = "An invented project has 30 guarded system-constant definitions of 12 distinct names in its data headers. On average, how many headers define each name?"
+answer = 2.5
 answer_unit = "headers per name"
 tolerance = 0.05
 
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "System constants: AUTOSAR side vs MSR side in the package"
-back = "ARXML: 6 files declare `SW-SYSTEMCONST`, 8 hold the 10 value sets, 8 the 10 predefined variants, 6,805 variation points in package files. MSR: 49,746 declarations in neoparvar files, 128,764 `SW-SYSCOND`."
+back = "ARXML: declarations (`SW-SYSTEMCONST`), value sets, predefined variants and variation points, in separate files per package. MSR: declarations with their values in the neoparvar files, and `SW-SYSCOND` conditions."
 
 [[item]]
 id = "ecu-description-formats-q-0031"
@@ -70,7 +70,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where do conditions sit in a neoparvar file?"
-back = "Mostly on references: variable references (46,003), accessed variables (44,468), service references (14,278), calibration-parameter references (7,431). The component's interface changes with the variant."
+back = "Mostly on references: variables, accessed variables, services and calibration parameters. The component's interface changes with the variant."
 
 [[item]]
 id = "ecu-description-formats-q-0032"

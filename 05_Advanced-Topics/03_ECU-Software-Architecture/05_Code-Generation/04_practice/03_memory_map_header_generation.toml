@@ -21,12 +21,12 @@ answer = 1
 explanation = "The keyword becomes `NEORTECFGGEN_START_SEC_NeoApp_…_CODE` and the central header `NeoRteCfgGen_MemMap.h` decides about the placement."
 
 [[item]]
-id = "ecu-code-generation-q-0019"
+id = "ecu-code-generation-q-0063"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Of 3,948 section pragma lines in the BSW MemMap headers, 3,626 select the default section. What share in percent names a real section?"
-answer = 8.2
+prompt = "An invented set of BSW MemMap headers has 200 section pragma lines, and 180 of them select the default section. What share in percent names a real section?"
+answer = 10
 answer_unit = "%"
 tolerance = 0.05
 

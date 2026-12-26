@@ -81,11 +81,11 @@ sequenceDiagram
 
 ##### Position and timing
 The action `corepost.rtaos` runs after the whole data stage and a short plausibility check
-(`corepost.dsmplausibility`), and took 1 min 22 s in the recorded build (the ordering is analysed in
-[Build stages in order](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md)).
+(`corepost.dsmplausibility`). The ordering is analysed in
+[Build stages in order](../../02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md).
 It is driven by the scheduling extension's post-process script
-`NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl` and ends with the summary that
-the OS generator reported 13 warnings, pointing to its own log under
+`NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl` and ends with a summary of
+the OS generator's warnings, pointing to its own log under
 `_neolog/neobuild/module/corepost/os_postproc`.
 
 ##### Inputs from earlier generators
@@ -98,8 +98,7 @@ copied from `_neoout`) it lists:
 - an MC-support file to update, `_neogen/neobuild/module/corepost/Rte_McSupportData_updated.arxml`.
   Before the run it is a copy of the RTE's `Rte_McSupportData.arxml` (the generator's
   backup `Rte_McSupportData_updated.bak` is byte-identical to it). The RTE leaves a
-  placeholder where the symbol of each measured IOC communication belongs (12 of the 31 in
-  `iocNeeds.arxml` carry a measurement reference); the OS generator
+  placeholder where the symbol of each measured IOC communication belongs; the OS generator
   fills in the names of its IOC buffers (`Os_Ioc_…`), so that the A2L generator can
   describe them later;
 - include folders of earlier stages: `corepost`, `corecfg`, `rtaos`, `rtegen`, `armemmap`,
@@ -110,7 +109,7 @@ directory of project headers for the OS call": it holds the same 4,744 headers a
 `includes/project` (identical folder contents), so the OS tool sees one flat folder
 instead of hundreds of package folders.
 
-Before calling the generator, the post-process also scans all 97 RTE task bodies for the
+Before calling the generator, the post-process also scans all RTE task bodies for the
 mixed-mode scheduling check and logs every prescaler condition it finds (the rate
 division of [Rate division inside a task](../../09_OS-and-Scheduling/01_learning/11_rate_division_inside_a_task.md))
 into `neo_OsArSchedExtn_MMS_Check.log`.
@@ -120,7 +119,7 @@ into `neo_OsArSchedExtn_MMS_Check.log`.
 |---|---|
 | `includes/corepost`: `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h`, `Ioc.h`, `neo_OsShell_Cfg.h` | Every compiled unit that calls the OS or the IOC; `corepost` is the sixth folder of the include path |
 | `src_files/corepost`: 102 C and 7 assembler files | Nobody in the build: read them in the debugger |
-| `module/corepost/libs/RTAOS.a` (1.6 MB) and its signature file | The link, via `filelist_corepost_gen_lib.lst` |
+| `module/corepost/libs/RTAOS.a` and its signature file | The link, via `filelist_corepost_gen_lib.lst` |
 | `module/corepost/Rte_McSupportData_updated.arxml` | `asap2.ara2lgen` |
 
 > [!NOTE]
@@ -128,14 +127,12 @@ into `neo_OsArSchedExtn_MMS_Check.log`.
 > (`_prj_c_compilegroup.lst`, 6,551 entries; `_neoos_c_compilegroup.lst`, 23 entries)
 > contains a single file from `src_files/corepost`. The project's link library list
 > (`_neogen/neobuild/module/build/prj_libraries.lst`) names `_reduced_rtaos.a`, which
-> `build.compile.libgen` makes from `RTAOS.a` by deleting eight objects listed in
-> `module/corepost/lib_rtaos_o_filenames.lst`: the interrupt disable, enable, suspend and
-> resume services, `GetSpinlock` and `Idle` (to verify where the project supplies these
-> eight instead).
+> `build.compile.libgen` makes from `RTAOS.a` by deleting a few objects listed in
+> `module/corepost/lib_rtaos_o_filenames.lst`, functions that the project supplies itself.
 
 #### 3. Worked Example
-**A new IOC channel.** A component on core 0 starts sending a value to a component on
-core 3 (different OS-Applications).
+**A new IOC channel.** A component on core A starts sending a value to a component on
+core B (different OS-Applications).
 
 1. `neortecfggen` and the RTE generator (notes 01 and 02) see the cross-partition connection.
    RTA-RTE adds a channel to `iocNeeds.arxml` and writes the `Rte_` code that calls the IOC.

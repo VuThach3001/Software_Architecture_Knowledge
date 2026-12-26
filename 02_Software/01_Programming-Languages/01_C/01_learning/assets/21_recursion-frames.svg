@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Down with calls, back with results</title>
+<desc id="d">sum(3) calls sum(2), sum(1) and sum(0). Four frames wait on the stack, then the results come back: 0, 1, 3, 6.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:1}
+.v8{opacity:1}
+.v9{opacity:1}
+.v10{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 16.07%{opacity:1} 16.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 15.6s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 15.6s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 15.6s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 15.6s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 82.73%{opacity:1} 83.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 15.6s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 82.73%{opacity:0} 83.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 15.6s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 82.73%{opacity:1} 83.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v6{animation:kv6 15.6s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 16.07%{opacity:0} 16.67%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 15.6s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v8{animation:kv8 15.6s linear infinite}
+@keyframes kv9{0.00%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v9{animation:kv9 15.6s linear infinite}
+@keyframes kv10{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v10{animation:kv10 15.6s linear infinite}
+}
+</style>
+<rect width="960" height="510" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Down with calls, back with results</text>
+<rect x="28" y="70" width="400" height="142" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="155" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="155" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="155" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="131" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="155" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v5"><rect x="33" y="155" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">uint32_t sum(uint32_t n)</text>
+<text x="42" y="122.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{</text>
+<text x="42" y="146.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    if (n == 0u) { return 0u; }</text>
+<text x="42" y="170.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    return n + sum(n - 1u);</text>
+<text x="42" y="194.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="700" y="78" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">stack</text>
+<g class="s v6"><rect x="500" y="88" width="400" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="700" y="112.19" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum(3)</text><text x="700" y="130.69" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">waits: 3 + ?</text></g>
+<g class="s v0"><rect x="498" y="86" width="404" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><rect x="500" y="152" width="400" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="700" y="176.19" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum(2)</text><text x="700" y="194.69" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">waits: 2 + ?</text></g>
+<g class="s v1"><rect x="498" y="150" width="404" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v8"><rect x="500" y="216" width="400" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="700" y="240.19" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum(1)</text><text x="700" y="258.69" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">waits: 1 + ?</text></g>
+<g class="s v2"><rect x="498" y="214" width="404" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="500" y="280" width="400" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="700" y="304.19" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum(0) = 0</text><text x="700" y="322.69" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">base case</text></g>
+<g class="s v3"><rect x="498" y="278" width="404" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="500" y="152" width="400" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="700" y="185.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum(2) = 2 + 1 = 3</text></g>
+<g class="s v4"><rect x="498" y="150" width="404" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="500" y="216" width="400" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="700" y="249.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum(1) = 1 + 0 = 1</text></g>
+<g class="s v4"><rect x="498" y="214" width="404" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="500" y="88" width="400" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="700" y="121.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">sum(3) = 3 + 3 = 6</text></g>
+<g class="s v5"><rect x="498" y="86" width="404" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v9"><path d="M470,92 L470,330" fill="none" stroke="#8aa3b5" stroke-width="5" stroke-linejoin="round"/><path d="M470,330 L464.5,320.0 L475.5,320.0 Z" fill="#8aa3b5"/></g>
+<g class="s v10"><path d="M470,330 L470,92" fill="none" stroke="#d9730d" stroke-width="5" stroke-linejoin="round"/><path d="M470,92 L475.5,102.0 L464.5,102.0 Z" fill="#d9730d"/></g>
+<rect x="24" y="374" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="374" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="395" r="11" fill="#152f43"/><text x="44" y="400" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="400" font-size="14" fill="#152f43" xml:space="preserve">sum(3) needs sum(2) and waits.</text>
+<rect x="332" y="374" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="374" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="395" r="11" fill="#152f43"/><text x="352" y="400" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="400" font-size="14" fill="#152f43" xml:space="preserve">sum(2) needs sum(1) and waits.</text>
+<rect x="640" y="374" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="374" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="395" r="11" fill="#152f43"/><text x="660" y="400" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="400" font-size="14" fill="#152f43" xml:space="preserve">sum(1) needs sum(0) and waits.</text>
+<rect x="24" y="438" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="438" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="459" r="11" fill="#152f43"/><text x="44" y="464" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="464" font-size="14" fill="#152f43" xml:space="preserve">Base case: sum(0) is 0. The stack is at</text><text x="62" y="482" font-size="14" fill="#152f43" xml:space="preserve">its deepest: 4 frames.</text>
+<rect x="332" y="438" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="332" y="438" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="459" r="11" fill="#152f43"/><text x="352" y="464" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="464" font-size="14" fill="#152f43" xml:space="preserve">On the way back each call adds its n.</text>
+<rect x="640" y="438" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="640" y="438" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="459" r="11" fill="#152f43"/><text x="660" y="464" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">6</text><text x="678" y="464" font-size="14" fill="#152f43" xml:space="preserve">The last frame returns 6. The stack is</text><text x="678" y="482" font-size="14" fill="#152f43" xml:space="preserve">empty again.</text>
+</svg>

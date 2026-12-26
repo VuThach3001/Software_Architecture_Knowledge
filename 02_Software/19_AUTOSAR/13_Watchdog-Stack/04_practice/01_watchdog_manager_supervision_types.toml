@@ -1,0 +1,65 @@
+note = "ar-watchdog-stack-n-01-watchdog-manager-supervision-types"
+
+[[item]]
+id = "ar-watchdog-stack-q-0001"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A step of a safety function is skipped, but the function still ends in time. Which supervision type is made to find this?"
+options = ["Alive supervision", "Deadline supervision", "Logical supervision", "The hardware watchdog"]
+answer = 2
+explanation = "Logical supervision compares the order of the checkpoints with a graph of allowed transitions. The other checks only see counts or times."
+
+[[item]]
+id = "ar-watchdog-stack-q-0002"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented example: a deadline supervision has a maximum of 90 ms. The main function of WdgM runs every 40 ms. The code blocks right after the start checkpoint. After how many milliseconds, at the latest, does the main function find the fault?"
+answer = 130
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "In the worst case a main function run at 90 ms just misses the fault. The next run is 40 ms later: 90 + 40 = 130 ms."
+
+[[item]]
+id = "ar-watchdog-stack-q-0003"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "The standard wants WdgM_MainFunction in a task that is separate from the supervised code. Explain why, and explain what still protects an ECU when the main function itself stops running."
+model_answer = "If the main function shares a task with supervised code and this code hangs, the main function no longer runs. Then nobody checks for timeouts, and the global status is not updated. The trigger condition is the protection behind it. It is a permission that runs out. If the main function stops, nobody renews it, the drivers use up the rest, and the hardware watchdogs run out."
+rubric = ["A hanging task would also stop the main function", "Without the main function there is no timeout check", "The trigger condition is no longer renewed", "The hardware watchdogs run out"]
+
+[[item]]
+id = "ar-watchdog-stack-q-0004"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which kind of data is in `WdgM_Cfg.h`, and which in `WdgM_Cfg.c`?"
+back = "The header has the feature switches, the table sizes and the symbolic names of entities and checkpoints. The C file has the tables: entities, supervisions with limits, mode settings and trigger entries."
+
+[[item]]
+id = "ar-watchdog-stack-q-0005"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does a generated checkpoint function reach WdgM, and who calls the function?"
+back = "It calls `WdgM_CheckpointReached` with the symbolic names of one entity and one checkpoint. The integrator places the function in the matching OS task."
+
+[[item]]
+id = "ar-watchdog-stack-q-0006"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Which supervision type can have a tolerance before the local status becomes EXPIRED?"
+back = "Only alive supervision. It can go to FAILED first and recover. A bad deadline or logical result leads to EXPIRED at once."
+
+[[item]]
+id = "ar-watchdog-stack-q-0007"
+status = "reviewed"
+part = 3
+type = "mcq"
+prompt = "In the invented example, the function reaches its end checkpoint once after 48 ms. The maximum is 35 ms. Then it runs normally again. What is the final result?"
+options = ["Nothing, because the function has recovered", "The local status is FAILED for one cycle", "Only the watchdog of one core is stopped", "The global status is STOPPED for good"]
+answer = 3
+explanation = "48 ms is above the limit, so the entity expires. The global status is EXPIRED for the one tolerated cycle and then STOPPED, which is final. It affects every watchdog that WdgM controls."

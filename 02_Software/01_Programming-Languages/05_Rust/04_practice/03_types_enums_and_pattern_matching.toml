@@ -1,0 +1,72 @@
+note = "rust-n-03-types-enums-and-pattern-matching"
+
+[[item]]
+id = "rust-q-0301"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "What is `300u32 as u8`?"
+answer = 44
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "as keeps the lower 8 bits: 300 - 256 = 44. u8::try_from(300u32) returns an error instead."
+source = { ref = "The Rust Reference", section = "Type cast expressions" }
+
+[[item]]
+id = "rust-q-0302"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`let x: u8 = 250;` Which call returns `None`?"
+options = ["x.wrapping_add(10)", "x.saturating_add(10)", "x.checked_add(10)", "x.overflowing_add(10)"]
+answer = 2
+explanation = "checked_add returns an Option. The others give 4, 255 and (4, true)."
+source = { ref = "The Rust Reference", section = "Overflow" }
+
+[[item]]
+id = "rust-q-0303"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A new variant is added to an enum. Which `match` does not help you to find the places that need a change?"
+options = ["One with an arm for each variant", "One with an arm `_ =>`", "One with guards and all variants", "One that returns a value"]
+answer = 1
+explanation = "The arm _ silently takes the new variant. Without it the compiler reports E0004 for each incomplete match."
+source = { ref = "The Rust Programming Language", section = "The match Control Flow Construct" }
+
+[[item]]
+id = "rust-q-0304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A byte from the CAN bus shall become `enum Gear { Park, Reverse, Drive }`. Why is a conversion with `unsafe` (transmute) dangerous, and what do you write?"
+model_answer = """
+The bus can deliver any value from 0 to 255. An enum with a value that belongs to no variant is undefined behaviour, already when it is created, not
+only when it is used. Write impl TryFrom<u8> for Gear with a match: three arms for the known values, and one that returns an error with the
+unknown byte. After this one place the program has only valid values, and the caller decides about the error.
+"""
+rubric = ["An invalid enum value is undefined behaviour", "TryFrom with a match", "The unknown value becomes a normal error"]
+
+[[item]]
+id = "rust-q-0305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is a newtype?"
+back = "A struct with one field, such as struct Rpm(u16). Same size, but a type of its own: it cannot be mixed up with another u16, and it can have its own methods."
+
+[[item]]
+id = "rust-q-0306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Size of `Option<&T>`, and why"
+back = "That of a pointer. A reference is never 0, so the compiler uses 0 for None. NonZeroU32 works the same way."
+
+[[item]]
+id = "rust-q-0307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`if let` against `let … else`"
+back = "if let: do something only if the pattern fits. let … else: go on with the value, and leave the function or loop if it does not fit."

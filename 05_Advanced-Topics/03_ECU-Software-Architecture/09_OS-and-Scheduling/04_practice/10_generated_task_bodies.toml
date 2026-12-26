@@ -5,17 +5,17 @@ id = "ecu-os-and-scheduling-q-0072"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Why do the `Rte_Runnable_…_Start()` and `_Return()` calls cost nothing at runtime?"
-options = ["The compiler inlines the runnable", "They are only called in debug builds of the kernel", "The OS skips them when no tracer is attached", "VFB tracing is off, so `Rte_Hook.h` defines them as empty macros"]
+prompt = "Why do the `Rte_Runnable_…_Start()` and `_Return()` calls cost nothing at runtime when VFB tracing is off?"
+options = ["The compiler inlines the runnable", "They are only called in debug builds of the kernel", "The OS skips them when no tracer is attached", "`Rte_Hook.h` then defines them as empty macros"]
 answer = 3
-explanation = "`RTE_VFB_TRACE` defaults to 0; each hook expands to `((void)(0))`."
+explanation = "With `RTE_VFB_TRACE` at 0, each hook expands to `((void)(0))`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0073"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Where do BSW runnables such as the CAN transport layer's timing event run inside `NeoTask_C1_Q1_2ms`?"
+prompt = "Where do BSW runnables run inside a generated task body?"
 options = ["Before `Asw_Enter`, after the message receive", "Inside the extension's task end hook", "After `Asw_Exit`, before the message send", "In a separate BSW task with its own priority"]
 answer = 2
 explanation = "The application part is framed by `Asw_Enter`/`Asw_Exit`; BSW follows, so it keeps running when the application part is disabled."
@@ -31,14 +31,15 @@ answer = 1
 explanation = "Order at the end: flush, `Rte_Task_Terminate`, end hook, then `TerminateTask()` or `ChainTask()`."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0075"
+id = "ecu-os-and-scheduling-q-0145"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many runnable calls does `NeoTask_C1_Q1_1ms.c` contain?"
-answer = 96
+prompt = "Invented numbers: the schedule lists 10 processes and 2 RTE events for a task, and the framework adds 4 calls of its own (time push and pop, message receive and send). How many calls does the body contain between its two hooks?"
+answer = 16
 answer_unit = "1"
 abs_tolerance = 0
+explanation = "Each process and each event gives one call: 10 + 2 + 4 = 16."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0076"
@@ -69,7 +70,7 @@ id = "ecu-os-and-scheduling-q-0079"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "A runnable in `NeoTask_C1_Q1_2ms` reads a signal written by a runnable in `NeoTask_C1_Q1_1ms`. Using the task frame, explain how old the value can be."
+prompt = "A runnable in `NeoTask_CX_Q1_2ms` reads a signal written by a runnable in `NeoTask_CX_Q1_1ms`. Using the task frame, explain how old the value can be."
 model_answer = """
 The 2 ms task copies data in at its start. The value it sees is what the 1 ms task published at its own end,
 i.e. the last completed 1 ms activation before the 2 ms task started. Since the 1 ms task has higher priority and

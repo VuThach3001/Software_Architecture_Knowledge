@@ -15,19 +15,19 @@ id = "ecu-rte-and-legacy-processes-q-0050"
 status = "reviewed"
 part = 3
 type = "numeric"
-prompt = "The monitor event has a 0.1 second period and task position 240. How many complete nominal periods span one second?"
+prompt = "The monitor event has a 0.1 second period and task position 3. How many complete nominal periods span one second?"
 answer = 10
 answer_unit = "periods"
 abs_tolerance = 0
-explanation = "One second divided by 0.1 seconds gives ten intervals. Position 240 orders work within the task and contributes no time."
+explanation = "One second divided by 0.1 seconds gives ten intervals. Position 3 orders work within the task and contributes no time."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0051"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "The monitor has initialization position 404 and cyclic position 240. Can those numbers determine which call executes first?"
-model_answer = "No. Position 404 is local to NeoTask_C1_Q1_IniEnd and 240 to NeoTask_C0_Q1_100ms. Resolve each task activation and compare the actual calls on a common time base."
+prompt = "The monitor has initialization position 9 and cyclic position 3. Can those numbers determine which call executes first?"
+model_answer = "No. Position 9 is local to NeoTask_CX_Q1_Ini and 3 to NeoTask_CY_Q1_100ms. Resolve each task activation and compare the actual calls on a common time base."
 rubric = ["Name both tasks", "Explain the local scope of position", "Use an independent timing observation"]
 
 [[item]]
@@ -35,16 +35,16 @@ id = "ecu-rte-and-legacy-processes-q-0052"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "A prefix search finds an InitEvent and an external trigger. Which one initializes NeoEGRClgLP_Mon?"
-back = "The external trigger targets the monitor initialization in NeoTask_C1_Q1_IniEnd. The similar NeoEGRClgLP_MonEta component has the InitEvent."
+prompt = "A prefix search finds an InitEvent and an external trigger. Which one initializes the example component NeoDemo_Mon?"
+back = "The external trigger targets the monitor initialization in NeoTask_CX_Q1_Ini. The similar NeoDemo_MonAux component has the InitEvent."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0053"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "How do you confirm the mapping to position 240 after finding two similar calls in the 100 ms task?"
-back = "Match the exact event and symbol for NeoEGRClgLP_Mon_Proc. Its call appears between its hooks after the other component's cyclic call at 239."
+prompt = "How do you confirm the mapping to position 3 after finding two similar calls in the 100 ms task?"
+back = "Match the exact event and symbol for NeoDemo_Mon_Proc. Its call appears between its hooks after the other component's cyclic call at 2."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0054"

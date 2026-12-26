@@ -1,0 +1,72 @@
+note = "rust-n-09-registers-pac-and-hal"
+
+[[item]]
+id = "rust-q-0901"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `write(|w| w.cen().set_bit())` do with the other fields of the register?"
+options = ["It leaves them unchanged", "It sets them all to 0", "It sets them to their reset value", "It reads them first"]
+answer = 2
+explanation = "write starts from the reset value. Use modify if the other fields must stay."
+source = { ref = "Crate svd2rust", section = "read / modify / write API" }
+
+[[item]]
+id = "rust-q-0902"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `Peripherals::take()` return at the second call?"
+options = ["None", "The same set again", "A copy", "A panic"]
+answer = 0
+explanation = "There is one owner. The Option makes this visible; steal() goes around it and is unsafe."
+source = { ref = "Crate svd2rust", section = "Peripheral API" }
+
+[[item]]
+id = "rust-q-0903"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "Each pin has two mode bits, 01 means output. Which value (decimal) has the mode register if only pin 5 is an output?"
+answer = 1024
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "Pin 5 has the bits 10 and 11. 1 << 10 = 1024 = 0x400."
+source = { ref = "The Embedded Rust Book", section = "Memory Mapped Registers" }
+
+[[item]]
+id = "rust-q-0904"
+type = "written"
+status = "draft"
+part = 1
+prompt = "The main loop calls `modify` on an output register, and an interrupt handler changes another bit of the same register. What can go wrong, and what are two solutions?"
+model_answer = """
+modify reads, changes and writes. If the interrupt comes after the read, the main loop writes back the old value of the other bit, and the change of the handler is
+lost. volatile does not help, because it only keeps the accesses, it does not join them. Solutions: a set/clear register of the hardware, where one write changes only
+the named bits; or a critical section around modify in the main loop. A third way: only one side owns the register and the other sends a request.
+"""
+rubric = ["Read-change-write is not indivisible", "The change of the handler is lost", "Set/clear register", "Critical section or single owner"]
+
+[[item]]
+id = "rust-q-0905"
+type = "card"
+status = "draft"
+part = 1
+prompt = "PAC and HAL"
+back = "PAC: a type for every register, generated from the SVD file, protects little. HAL: written by hand on top of it, with safe states, implements the embedded-hal traits."
+
+[[item]]
+id = "rust-q-0906"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is typestate?"
+back = "The state is a type parameter: Pin<Input>, Pin<Output>. A change uses up the old value and returns a new type. Wrong calls do not compile, and it costs nothing at run time."
+
+[[item]]
+id = "rust-q-0907"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Volatile in C and in Rust"
+back = "C: a property of the variable. Rust: a property of the single access, read_volatile and write_volatile. Neither gives synchronisation."

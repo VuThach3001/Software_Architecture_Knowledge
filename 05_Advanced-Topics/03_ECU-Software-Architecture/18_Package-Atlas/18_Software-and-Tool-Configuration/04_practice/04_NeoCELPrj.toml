@@ -1,0 +1,58 @@
+note = "atlas-software-and-tool-configuration-n-04-neocelprj"
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0019"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A constant in `NeoCELPrj` ends in `_RES`. What is it?"
+options = ["A switch that selects a variant", "A reserved memory section", "The resolution of a value", "The result of a diagnosis test"]
+answer = 2
+explanation = "Resolutions, reciprocals and limits are facts for calculations. Constants that select variants are in `NeoGConf`."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0020"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which header stands at the end of the include chain of the common project header?"
+options = ["`Std_Types.h` from `NeoCel`", "`neocdgen.h` from `NeoCdGen`", "`Rte_Type.h` from the RTE", "`neosrvx_conf.h` from `NeoConf`"]
+answer = 0
+explanation = "The older type names are defined on top of the AUTOSAR standard types."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0021"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "You want to change one line in the common header of `NeoCELPrj`. What do you have to consider?"
+model_answer = """
+Almost all older components include this header through the project header. So nearly everything is compiled again,
+and a changed type or macro can act in components that you do not know. A definition in the component itself is better
+if only one component needs it.
+"""
+rubric = ["Very many components include it", "Long rebuild", "Prefer a local definition for a local need"]
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0022"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Search order for a conversion"
+back = "Description of the component, then `NeoCEL`, then `NeoCELPrj`."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0023"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Five groups of folders in `NeoCELPrj`"
+back = "Basic headers, common header, conversions, fixed constants, structure types."
+
+[[item]]
+id = "atlas-software-and-tool-configuration-q-0024"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "By what are the folders inside a group of `NeoCELPrj` sorted?"
+back = "By the circle of users: everybody, several projects, one group of projects."

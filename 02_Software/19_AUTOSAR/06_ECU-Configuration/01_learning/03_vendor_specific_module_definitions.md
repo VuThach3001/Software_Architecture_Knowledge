@@ -104,10 +104,9 @@ None of the 371 module definitions is a standardized one: 217 are categorised as
 specific, the other 154 carry no category. 94 refine a standardized module with
 `refinedModuleDef`, 270 are pure vendor modules with neither a refinement nor a single
 `AUTOSAR_ECUC` element (complex drivers, libraries, helpers), and 7 use some standard
-elements without naming a refined module. 566 elements are kept with an upper
-multiplicity of 0, 432 of them with the standard origin. Element origins: about 5,400
-`AUTOSAR_ECUC` against roughly 24,100 with the vendor's tag (name, version and date);
-a few hundred carry the tags of the RTE and OS suppliers.
+elements without naming a refined module. An element that the implementation does not support is kept with an upper
+multiplicity of 0. Most elements carry the vendor's tag (name, version and date) as their origin, fewer carry
+`AUTOSAR_ECUC`, and some carry the tags of the RTE and OS suppliers.
 
 CanIf's definition (`NeoCanStack/CanIf/CanIf_EcucParamdef_confrules.arxml`) lives in its own
 `AUTOSAR_CanIf/EcucModuleDefs` package, refines `/AUTOSAR/EcucDefs/CanIf`, keeps the

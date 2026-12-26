@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Why the output needs an early clobber</title>
+<desc id="d">The same three instructions for 10 + a + b with a = 7 and b = 3. Without the ampersand the output shares register r0 with input a.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v3{animation:kv3 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="500" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Why the output needs an early clobber</text>
+<text x="28" y="86" font-size="17" fill="#152f43" font-weight="700" xml:space="preserve">"=r": output shares r0 with a</text>
+<rect x="28" y="98" width="438" height="103.6" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="111" width="428" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="138.2" width="428" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="165.4" width="428" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="129.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">mov  r0, #10</text>
+<text x="42" y="156.24" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">add  r0, r0, r0</text>
+<text x="42" y="183.44" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">add  r0, r0, r1</text>
+<g class="s v3"><rect x="28" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="97" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 7</text><text x="97" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">a</text></g>
+<g class="s v3"><rect x="178" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="247" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="247" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v0"><rect x="28" y="216" width="138" height="62" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="97" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 10</text><text x="97" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">output, a is gone</text></g>
+<g class="s v0"><rect x="26" y="214" width="142" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="178" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="247" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="247" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v1"><rect x="28" y="216" width="138" height="62" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="97" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 20</text><text x="97" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">output, a is gone</text></g>
+<g class="s v1"><rect x="26" y="214" width="142" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="178" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="247" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="247" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v2"><rect x="28" y="216" width="138" height="62" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="97" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 23</text><text x="97" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">output, a is gone</text></g>
+<g class="s v2"><rect x="26" y="214" width="142" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="178" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="247" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="247" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<text x="494" y="86" font-size="17" fill="#152f43" font-weight="700" xml:space="preserve">"=&amp;r": output has its own r3</text>
+<rect x="494" y="98" width="438" height="103.6" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="499" y="111" width="428" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="499" y="138.2" width="428" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="499" y="165.4" width="428" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="508" y="129.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">mov  r3, #10</text>
+<text x="508" y="156.24" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">add  r3, r3, r0</text>
+<text x="508" y="183.44" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">add  r3, r3, r1</text>
+<g class="s v3"><rect x="494" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="563" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 7</text><text x="563" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">a</text></g>
+<g class="s v3"><rect x="644" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="713" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="713" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v3"><rect x="794" y="216" width="138" height="62" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="863" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = ?</text><text x="863" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">output</text></g>
+<g class="s v0"><rect x="494" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="563" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 7</text><text x="563" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">a</text></g>
+<g class="s v0"><rect x="644" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="713" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="713" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v0"><rect x="794" y="216" width="138" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="863" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = 10</text><text x="863" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">output</text></g>
+<g class="s v0"><rect x="792" y="214" width="142" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="494" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="563" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 7</text><text x="563" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">a</text></g>
+<g class="s v1"><rect x="644" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="713" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="713" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v1"><rect x="794" y="216" width="138" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="863" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = 17</text><text x="863" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">output</text></g>
+<g class="s v1"><rect x="792" y="214" width="142" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="494" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="563" y="243.76" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r0 = 7</text><text x="563" y="261.76" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">a</text></g>
+<g class="s v2"><rect x="644" y="216" width="138" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="713" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r1 = 3</text><text x="713" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">b</text></g>
+<g class="s v2"><rect x="794" y="216" width="138" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="863" y="243.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = 20</text><text x="863" y="262.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">output</text></g>
+<g class="s v2"><rect x="792" y="214" width="142" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><path d="M249,309 L271,331 M271,309 L249,331" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v2"><path d="M701,320 L709,329 L724,310" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="24" y="428" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="24" y="428" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="449" r="11" fill="#152f43"/><text x="44" y="454" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="454" font-size="14" fill="#152f43" xml:space="preserve">Start: a = 7 in r0, b = 3 in</text><text x="62" y="472" font-size="14" fill="#152f43" xml:space="preserve">r1.</text>
+<rect x="255" y="428" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="255" y="428" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="449" r="11" fill="#152f43"/><text x="275" y="454" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="454" font-size="14" fill="#152f43" xml:space="preserve">mov writes the output.</text><text x="293" y="472" font-size="14" fill="#152f43" xml:space="preserve">Left: a is lost.</text>
+<rect x="486" y="428" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="486" y="428" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="449" r="11" fill="#152f43"/><text x="506" y="454" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="454" font-size="14" fill="#152f43" xml:space="preserve">add a: the left side adds</text><text x="524" y="472" font-size="14" fill="#152f43" xml:space="preserve">10 to itself.</text>
+<rect x="717" y="428" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="717" y="428" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="449" r="11" fill="#152f43"/><text x="737" y="454" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="454" font-size="14" fill="#152f43" xml:space="preserve">add b: 23 is wrong, 20 is</text><text x="755" y="472" font-size="14" fill="#152f43" xml:space="preserve">right.</text>
+</svg>

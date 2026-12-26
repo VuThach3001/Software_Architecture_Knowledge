@@ -9,7 +9,7 @@ sources:
     - { title: "GCC manual", section: "When is a Volatile Object Accessed?", url: "https://gcc.gnu.org/onlinedocs/gcc/Volatiles.html" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -51,6 +51,9 @@ variable lives in a register or on the stack like any other. Unlike a `#define`,
 scope and an address, but in C it is not a constant expression: it cannot size a file-scope array
 or label a `case`.
 
+![An interrupt changes a flag in memory. Without volatile the loop keeps testing an old copy in a CPU register.](assets/02_volatile_const_and_qualifiers-flag.svg)
+*Without `volatile` the loop tests an old copy in a register. With it, every pass reads the memory again.*
+
 **`volatile` is about the generated accesses.** Normally the compiler may keep a value in a
 register, merge two writes or drop a read whose result is unused. A volatile access is a *side
 effect*: it is carried out exactly as the abstract machine says and is not reordered against other
@@ -88,8 +91,8 @@ between `memcpy` (restrict, no overlap) and `memmove`. A false promise is undefi
 no diagnostic is required. C++ has no `restrict`.
 
 #### 2. In the Reference Package
-Data headers are generated: each unit's `<unit>_dat.h` declares its variables and parameters, about
-16,600 plain `extern` lines and 1,800 `extern const` lines in total (see
+Data headers are generated: each unit's `<unit>_dat.h` declares its variables with
+plain `extern` lines and its constant parameters with `extern const` lines (see
 [Calibration and measurement data code](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/06_calibration_and_measurement_data_code.md)).
 The `const` there is what sends parameters to read-only sections that the linker file places
 together. Whether those declarations are also volatile is not recorded in these notes (to verify).

@@ -1,0 +1,70 @@
+note = "cpp-n-11-constructors-and-destructors"
+
+[[item]]
+id = "cpp-q-1101"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A class declares `int a_; int b_;`. The constructor has the list `: b_{5}, a_{b_}`. What does `a_` contain?"
+options = ["5, because b_ comes first in the list", "0, the default for an int", "An indeterminate value", "Nothing: it does not compile"]
+answer = 2
+explanation = "Members are initialised in the order of their declaration: a_ first, when b_ has no value yet. -Wreorder in -Wall reports it."
+source = { ref = "ISO C++17 (draft N4659)", section = "[class.base.init]" }
+
+[[item]]
+id = "cpp-q-1102"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which member can only be initialised in the initialiser list (or at its declaration)?"
+options = ["A `const int`", "An `int`", "A `std::string`", "A `bool`"]
+answer = 0
+explanation = "A const member cannot be assigned in the body. The same holds for references and for members without a default constructor."
+
+[[item]]
+id = "cpp-q-1103"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "The constructor of class T throws after two of its three members are built. Which destructors run?"
+options = ["The destructor of T, then the members", "Only the destructor of T", "None at all", "Those of the two finished members"]
+answer = 3
+explanation = "The T object never existed, so ~T does not run. Completed members are destroyed. This is why each resource should have its own member object."
+
+[[item]]
+id = "cpp-q-1104"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "A global `Uart uart1{115200};` configures the hardware in its constructor. It works on one board and not on another. What can be wrong, and how do you redesign the class?"
+model_answer = """
+Global constructors run before main. The clock or the pins may not be configured yet, or another global object that this constructor uses may
+not exist yet, because the order between source files is not specified. Redesign: the constructor only stores the base address and the baud rate, ideally
+constexpr, so that no start-up code is needed. A function start() configures the hardware; main calls it after the clock set-up and can
+check a returned error.
+"""
+rubric = ["Constructor runs before main", "Clock or pins not ready yet", "Order between files not specified", "Constructor only stores settings", "Explicit start() after the clock set-up"]
+
+[[item]]
+id = "cpp-q-1105"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `explicit` on a constructor prevent?"
+back = "The use as an implicit conversion. With `explicit Buffer(int)`, a call `send(100)` for `send(const Buffer &)` no longer compiles."
+
+[[item]]
+id = "cpp-q-1106"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "When does the compiler generate a default constructor?"
+back = "Only if the class declares no constructor at all. `T() = default;` brings it back. It leaves an int member without initialiser indeterminate."
+
+[[item]]
+id = "cpp-q-1107"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "In which order are local objects of one block destroyed?"
+back = "In the reverse order of their construction, at the end of the block, also when it is left by return, break or an exception."

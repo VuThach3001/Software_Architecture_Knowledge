@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Multiply first, divide last</title>
+<desc id="d">A raw value of 1000 out of 4096 at 20000 mV full scale: dividing first gives 0, multiplying first gives 4882 mV.</desc>
+<style>
+.v0{opacity:1}
+.v1{opacity:1}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="450" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Multiply first, divide last</text>
+<rect x="28" y="68" width="904" height="49.2" rx="10" fill="#1d2b36"/>
+<text x="42" y="99.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">uint32_t mV = raw / 4096u * 20000u;</text>
+<g class="s v0"><rect x="60" y="128" width="200" height="58" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="160" y="163.72" font-size="21" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1000</text></g>
+<g class="s v1"><rect x="370" y="128" width="200" height="58" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="470" y="163.72" font-size="21" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v2"><rect x="368" y="126" width="204" height="62" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><path d="M266,157 L364,157" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M364,157 L354.0,162.5 L354.0,151.5 Z" fill="#375165"/><text x="315" y="150" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">/ 4096</text></g>
+<g class="s v1"><rect x="680" y="128" width="200" height="58" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="780" y="163.72" font-size="21" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v2"><rect x="678" y="126" width="204" height="62" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><path d="M576,157 L674,157" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M674,157 L664.0,162.5 L664.0,151.5 Z" fill="#375165"/><text x="625" y="150" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">* 20000</text></g>
+<rect x="28" y="202" width="904" height="49.2" rx="10" fill="#1d2b36"/>
+<text x="42" y="233.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">uint32_t mV = raw * 20000u / 4096u;</text>
+<g class="s v0"><rect x="60" y="262" width="200" height="58" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="160" y="297.72" font-size="21" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1000</text></g>
+<g class="s v3"><rect x="370" y="262" width="200" height="58" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="470" y="297.72" font-size="21" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">20,000,000</text></g>
+<g class="s v4"><rect x="368" y="260" width="204" height="62" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M266,291 L364,291" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M364,291 L354.0,296.5 L354.0,285.5 Z" fill="#375165"/><text x="315" y="284" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">* 20000</text></g>
+<g class="s v5"><rect x="680" y="262" width="200" height="58" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="780" y="297.72" font-size="21" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">4882</text></g>
+<g class="s v5"><rect x="678" y="260" width="204" height="62" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M576,291 L674,291" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M674,291 L664.0,296.5 L664.0,285.5 Z" fill="#375165"/><text x="625" y="284" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">/ 4096</text></g>
+<g class="s v1"><path d="M893,146 L915,168 M915,146 L893,168" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v5"><path d="M893,291 L901,300 L916,281" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="24" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v6"><rect x="24" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="381" r="11" fill="#152f43"/><text x="44" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="386" font-size="14" fill="#152f43" xml:space="preserve">The sensor gives raw =</text><text x="62" y="404" font-size="14" fill="#152f43" xml:space="preserve">1000 of 4096 steps. Full</text><text x="62" y="422" font-size="14" fill="#152f43" xml:space="preserve">scale is 20,000 mV.</text>
+<rect x="255" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="255" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="381" r="11" fill="#152f43"/><text x="275" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="386" font-size="14" fill="#152f43" xml:space="preserve">Divide first: 1000 / 4096</text><text x="293" y="404" font-size="14" fill="#152f43" xml:space="preserve">is 0. The information is</text><text x="293" y="422" font-size="14" fill="#152f43" xml:space="preserve">gone.</text>
+<rect x="486" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="486" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="381" r="11" fill="#152f43"/><text x="506" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="386" font-size="14" fill="#152f43" xml:space="preserve">Multiply first: the product</text><text x="524" y="404" font-size="14" fill="#152f43" xml:space="preserve">needs a 32-bit type.</text>
+<rect x="717" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="717" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="381" r="11" fill="#152f43"/><text x="737" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="386" font-size="14" fill="#152f43" xml:space="preserve">Divide at the end: 4882</text><text x="755" y="404" font-size="14" fill="#152f43" xml:space="preserve">mV. The rest of 0.8 is cut</text><text x="755" y="422" font-size="14" fill="#152f43" xml:space="preserve">off.</text>
+</svg>

@@ -15,10 +15,10 @@ id = "ecu-description-formats-q-0018"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "The task schedule names a process that no component requires with `NEO_PROCESS_REQUIRE`. What happens in this build?"
+prompt = "The task schedule names a process that no component requires with `NEO_PROCESS_REQUIRE`. What happens?"
 options = ["The generator warns and ignores it", "The build stops with an error", "The RTE creates a new task for it", "The process runs in the idle task"]
 answer = 0
-explanation = "The OS scheduling extension's generator logs a warning per such process (1,147 in `_neolog/neofw/project.log`) and goes on."
+explanation = "The OS scheduling extension's generator logs a warning per such process in `_neolog/neofw/project.log` and goes on."
 
 [[item]]
 id = "ecu-description-formats-q-0019"
@@ -31,30 +31,30 @@ answer = 0
 explanation = "TPS_GenericStructureTemplate 4.5: special data groups carry tool or vendor data in a standard way."
 
 [[item]]
-id = "ecu-description-formats-q-0020"
+id = "ecu-description-formats-q-0065"
 type = "numeric"
 status = "reviewed"
 part = 3
-prompt = "The internal A2L has 118,262 characteristics, the delivered one 113,534. How many labels did the deletion lists remove?"
-answer = 4728
-answer_unit = "labels"
+prompt = "Invented example: a generator keeps the states of all fault checks in an array of `uint16` at `0x70002000`. The label of one fault check belongs to element 12. How many bytes after the start of the array is its address?"
+answer = 24
+answer_unit = "bytes"
 abs_tolerance = 0
+hint = "Index times the size of one element."
 
 [[item]]
-id = "ecu-description-formats-q-0021"
+id = "ecu-description-formats-q-0066"
 type = "written"
 status = "reviewed"
-part = 2
-prompt = "Explain what a label is and trace how a diagnostic label can end up missing from the delivered A2L while its data is still flashed."
+part = 3
+prompt = "Explain what a label is, why the linker often knows the same object under another name, and how the build connects the two."
 model_answer = """
-A label is the name under which a calibration parameter or measurement appears in the A2L, as the
-calibration tool sees it. Diagnostic configuration items (`DSM`, NEOSPEC) are read by the diagnostic
-generators in phase 1; besides C code and label-to-symbol files they write
-a list of labels into `_neoout`. The asap2 stage builds an internal A2L and removes every
-name on that list (and on the project lists) from the delivered one. The data object is still compiled,
-linked and in the hex; only the tool can no longer see it.
+A label is the name of a parameter or a measurement in the A2L, as the calibration tool shows it. The linker
+knows C symbols. A parameter is often a member of a structure of its unit, and the state of a fault check is an
+element of a generated array, so the linker name is longer or only a number. The generators write label maps
+(`.adx`) with pairs: `LABEL-NAME` for the linker side, `MAP-LABEL-NAME` for the A2L side. After the link, the asap2
+stage joins these pairs with the addresses from the ELF. The label can stay the same when the place changes.
 """
-rubric = ["Label = A2L name seen by the tool", "Diagnostic generator writes the deletion list", "asap2 removes listed names from the delivered A2L", "Data still in the hex"]
+rubric = ["Label = A2L name seen by the tool", "Structure member or array element on the linker side", "Label map (.adx) with pairs of names", "Joined with the ELF addresses in the asap2 stage"]
 
 [[item]]
 id = "ecu-description-formats-q-0022"
@@ -62,7 +62,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "`*_confdata.xml`: count, structure, value kinds"
-back = "1,330 files (1,241 in function packages, 89 in `NeoConf`); MSR-SW `CONF-SPEC` with nested `CONF-ITEM`s; text values `VT` (~150,000) and numbers `VF` (~16,800)."
+back = "1,330 files (1,241 in function packages, 89 in `NeoConf`); MSR-SW `CONF-SPEC` with nested `CONF-ITEM`s; text values `VT` and numbers `VF`."
 
 [[item]]
 id = "ecu-description-formats-q-0023"
@@ -73,9 +73,9 @@ prompt = "NEOSPEC and XDD files"
 back = "515 `*_neospecdata.xml`, 512 `*_neospecdoc.xml`, 129 `*_xdd*.xml`: diagnostic data as configuration items — which fault path inhibits which function, names, enables, limp-home."
 
 [[item]]
-id = "ecu-description-formats-q-0024"
+id = "ecu-description-formats-q-0067"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "The three A2L deletion lists"
-back = "A generated list in `_neoout` (4,722 labels) and two hand-written project lists in `NeoTOOLCONF/NeoMake` (6 characteristics, 20 measurements)."
+prompt = "`mapping_h_c.adx`: what is in it?"
+back = "Pairs of a linker name and an A2L label, written by the data stage. Both names can be equal, or the linker name is a member of a structure and the label is shorter."

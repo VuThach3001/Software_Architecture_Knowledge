@@ -12,14 +12,14 @@ explanation = "Each earlier step can occur before the network transition finishe
 
 [[item]]
 id = "ar-communication-stack-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
-prompt = "Bus-off occurs at 100 ms. A 50 ms delay applies with no extra delay. Restart completes at 130 ms. How much of the delay remains then?"
-answer = 20
+prompt = "Invented times: bus-off occurs at 100 ms, a 200 ms delay applies with no extra delay, and the restart completes at 130 ms. How much of the delay remains then?"
+answer = 170
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "The delay runs from the fault. At 130 ms, 30 of the 50 ms have elapsed."
+explanation = "The delay runs from the fault. At 130 ms, 30 of the 200 ms have elapsed."
 
 [[item]]
 id = "ar-communication-stack-q-0033"

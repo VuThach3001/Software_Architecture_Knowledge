@@ -1,0 +1,70 @@
+note = "python-n-06-bytes-struct-and-hex-files"
+
+[[item]]
+id = "python-q-0601"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Why does `struct.calcsize(\"BI\")` give 8, but `\"<BI\"` gives 5?"
+options = ["Without a prefix, I has 7 bytes", "Without a prefix, C alignment adds 3 padding bytes", "With <, the I is packed into 4 bits less", "< cuts the number to 24 bits"]
+answer = 1
+explanation = "The default is the native layout of this PC, with padding. < and > use standard sizes and no padding."
+source = { ref = "Python 3.14 library reference", section = "struct: Byte Order, Size, and Alignment" }
+
+[[item]]
+id = "python-q-0602"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which bytes does `struct.pack(\">H\", 0x1234)` give, in hex?"
+options = ["34 12", "00 00 12 34", "31 32 33 34", "12 34"]
+answer = 3
+explanation = "> is big endian: the high byte 0x12 comes first. H has two bytes. print shows b'\\x124', because 0x34 is the character 4."
+source = { ref = "Python 3.14 library reference", section = "struct: Format Characters" }
+
+[[item]]
+id = "python-q-0603"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "An Intel HEX file has the line `:020000040800F2`. What does it say?"
+options = ["The upper 16 address bits are 0x0800", "Two data bytes 08 00 at address 4", "The program starts at 0x0800", "The file ends here"]
+answer = 0
+explanation = "02 bytes, address 0000, type 04: extended linear address. All following data lines are at 0x0800xxxx."
+source = { ref = "Intel Hexadecimal Object File Format Specification, Revision A, 1988", section = "Extended Linear Address Record" }
+
+[[item]]
+id = "python-q-0604"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Check by hand whether the Intel HEX line `:0300300002337A1E` is correct, and say where its data bytes are stored if the last type 04 record was `0800`."
+model_answer = """
+Length 03, address 0030, type 00, data 02 33 7A, checksum 1E. Sum of all bytes: 03 + 00 + 30 + 00 + 02 + 33 + 7A + 1E = 0x100, so the lowest
+eight bits are 0 and the line is correct. The upper address is 0x0800, so the three bytes are at 0x08000030, 0x08000031 and 0x08000032.
+"""
+rubric = ["Splits length, address, type, data, checksum", "Sum of all bytes is 0x100", "Lowest eight bits 0 means correct", "Address 0x08000030 to 0x08000032"]
+
+[[item]]
+id = "python-q-0605"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is `b\"abc\"[0]`, and what is `b\"abc\"[0:1]`?"
+back = "97, a number; and b'a', again bytes."
+
+[[item]]
+id = "python-q-0606"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How is the checksum of an Intel HEX line computed?"
+back = "-sum(bytes) & 0xFF. The sum of all bytes with the checksum then ends in 00."
+
+[[item]]
+id = "python-q-0607"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why must a tool agree on a fill value before it computes a block CRC?"
+back = "A hex file can have gaps. The CRC covers them too, and 0xFF or 0x00 in the gap gives different results."

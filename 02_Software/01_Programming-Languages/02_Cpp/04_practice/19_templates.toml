@@ -1,0 +1,70 @@
+note = "cpp-n-19-templates"
+
+[[item]]
+id = "cpp-q-1901"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A class template is declared in `buf.h`, its member functions are defined in `buf.cpp`. `main.cpp` uses `Buf<int>`. What happens?"
+options = ["It works, as for a normal class", "The compiler rejects buf.cpp", "The linker reports undefined references", "main.cpp uses a version for void"]
+answer = 2
+explanation = "While compiling main.cpp the bodies are not visible, and in buf.cpp nobody asks for int. Put the bodies in the header, or instantiate explicitly in buf.cpp."
+
+[[item]]
+id = "cpp-q-1902"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`template <typename T> T add(T a, T b);` Why does `add(1, 2.5)` not compile?"
+options = ["T would be int and double at once", "A template cannot take double", "The arguments must be variables", "The return type is missing"]
+answer = 0
+explanation = "Deduction gives two different answers for T, and no conversion is tried. Write add<double>(1, 2.5) or use two parameters."
+source = { ref = "ISO C++17 (draft N4659)", section = "[temp.deduct.call]" }
+
+[[item]]
+id = "cpp-q-1903"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "How large is `RingBuffer<std::uint16_t, 8>` from the worked example on a CPU with a 4-byte `std::size_t`?"
+answer = 24
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "8 x 2 = 16 bytes of data, plus head_ and count_ with 4 bytes each: 24. No padding is needed."
+
+[[item]]
+id = "cpp-q-1904"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "The flash is nearly full. The map file shows 14 versions of `Queue<T, N>::push`. Explain how they arise and give three ways to reduce them."
+model_answer = """
+Each combination of T and N is an own class with own functions, even if only the size differs. Remedies: use few standard sizes; use the same
+element type where possible; move the logic into a non-template base class or function that takes the element pointer and the capacity as run-time values, so
+that the template is only a thin cover that holds the array; check inlining and compile with -Os. Afterwards compare the map file.
+"""
+rubric = ["One instantiation per combination of T and N", "Fewer different sizes or types", "Common non-template part with the size at run time", "Check with the map file"]
+
+[[item]]
+id = "cpp-q-1905"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is instantiation?"
+back = "The compiler creates a concrete function or class from a template for one set of arguments. It happens at compile time and only for combinations that are used."
+
+[[item]]
+id = "cpp-q-1906"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does a concept (C++20) do?"
+back = "It names requirements for a type, checked at the call. Error messages become short, and overloads can be selected by properties of a type."
+
+[[item]]
+id = "cpp-q-1907"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why is a function template better than the macro MAX(a, b)?"
+back = "Arguments are evaluated once, types are checked, and it is a real function with a scope and a name in the debugger."

@@ -9,7 +9,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rules 12.3, 15.1, 15.2, 15.3, 15.5, 21.4" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -63,6 +63,9 @@ fail:
     return -1;
 }
 ```
+
+![Clock and pins are opened, the DMA fails. goto jumps to the label that undoes the finished steps in reverse order.](assets/17_jumps_goto_and_setjmp-cleanup.svg)
+*The DMA fails, so only pins and clock are closed, in reverse order. The labels stand in the order of the cleanup.*
 
 Each new step adds one `if` and one label. Without `goto` you nest the calls deeper and deeper or repeat the
 cleanup in every branch. All jumps go *forward*, and the labels say what they do.

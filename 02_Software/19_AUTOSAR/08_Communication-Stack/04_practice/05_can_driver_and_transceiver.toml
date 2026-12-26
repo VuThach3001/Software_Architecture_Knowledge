@@ -47,9 +47,9 @@ prompt = "How does a transceiver move from NORMAL to SLEEP?"
 back = "Request and establish STANDBY first, then request SLEEP on hardware that supports it."
 
 [[item]]
-id = "ar-communication-stack-q-0030"
-status = "draft"
+id = "ar-communication-stack-q-0067"
+status = "reviewed"
 part = 2
 type = "card"
-prompt = "What do the counts of 25 and one describe in the reference package?"
-back = "A maximum of 25 transmit handles in the controller configuration and one configured transceiver."
+prompt = "An invented bus has five transmit handles but only one transceiver. Why is that no contradiction?"
+back = "A handle selects a transmit resource of the controller. The transceiver connects the whole controller to the bus, so all handles share it."

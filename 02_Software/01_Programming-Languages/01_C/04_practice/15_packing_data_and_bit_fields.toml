@@ -3,7 +3,7 @@ note = "c-n-15-packing-data-and-bit-fields"
 [[item]]
 id = "c-q-1501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why should a bus frame not be described with a bit-field structure?"
 options = ["Bit-fields are slower than the bus", "The compiler decides the bit order", "Bit-fields cannot be unsigned", "A frame may not contain padding"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.7.2.1" }
 [[item]]
 id = "c-q-1502"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`struct { uint8_t a; uint32_t b; uint16_t c; uint8_t d; }` with natural alignment: how large is it?"
 answer = 12
@@ -25,7 +25,7 @@ explanation = "a at 0, three bytes of padding, b at 4, c at 8, d at 10, one byte
 [[item]]
 id = "c-q-1503"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Bits 0-1 hold a mode (2), bits 2-7 a counter (37), bits 8-15 a temperature (90). What is the packed 16-bit value in decimal?"
 answer = 23190
@@ -36,7 +36,7 @@ explanation = "2 + (37 << 2) + (90 << 8) = 2 + 148 + 23,040 = 23,190 = 0x5A96."
 [[item]]
 id = "c-q-1504"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`struct { uint8_t ready : 1; uint8_t error : 1; } f;` An interrupt sets `f.ready`, the main loop clears `f.error`. Why is this a bug, although they are different members?"
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Both fields share one storage unit", "Write is read, change, write", 
 [[item]]
 id = "c-q-1505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you reduce padding in a structure without `packed`?"
 back = "Order the members from large to small alignment."
@@ -57,7 +57,7 @@ back = "Order the members from large to small alignment."
 [[item]]
 id = "c-q-1506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is dangerous about `uint32_t *p = &s->b;` when `s` points to a packed structure?"
 back = "The pointer type promises alignment, but the address may be odd. Reading `*p` can fault or be undefined. Read the member through the structure or use memcpy."
@@ -65,7 +65,7 @@ back = "The pointer type promises alignment, but the address may be odd. Reading
 [[item]]
 id = "c-q-1507"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Is `int f : 3;` signed?"
 back = "Implementation-defined. With GCC it is, so 5 is read back as -3. Write unsigned or signed explicitly."

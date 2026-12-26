@@ -76,10 +76,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same stem).
 | 12 | [BSW scheduler headers](01_learning/12_bsw_scheduler_headers.md) · [practice](04_practice/12_bsw_scheduler_headers.toml) | `01_learning/12_bsw_scheduler_headers.md` | reviewed |
 
 ## In the Reference Package
-- In `NeoConf/__CONFIG`, the top-level composition has 63 prototypes and 200 assembly connectors. The configured ECU flat view has 91 prototypes, 292 assembly connectors and three delegation connectors.
-- `_neoout/neo_OsArSchedExtn_Component_SWCD.arxml` describes 1,078 application component types and 4,191 runnable entities. Timing, external trigger, initialization and background events all occur in this file.
-- For a plugin investigation, [resolve a connector](01_learning/02_top_level_composition_and_flat_view.md), [check the flat map](01_learning/03_ecu_extract_and_flat_map.md) and [trace the SRCom selection](01_learning/05_rte_plugins_in_use.md).
-- Of the 31 communication objects in `iocNeeds.arxml`, 13 have endpoints on different cores. Only one of those 13 selects a receiver pull callback. [Note 11](01_learning/11_cross_core_communication.md) follows that route.
+- `NeoConf/__CONFIG` holds the top-level composition, the ECU flat view, the ECU extract and the flat map. The RTE configuration step adds generated counterparts beside its input list.
+- `_neoout/neo_OsArSchedExtn_Component_SWCD.arxml` describes the legacy processes as application component types with runnable entities. Timing, external trigger, initialization and background events can all occur in this file.
+- For a plugin investigation, [resolve a connector](01_learning/02_top_level_composition_and_flat_view.md), [check the flat map](01_learning/03_ecu_extract_and_flat_map.md) and [follow the selection to a call](01_learning/05_rte_plugins_in_use.md).
+- `iocNeeds.arxml` lists the communication objects that the RTE asks from the OS. [Note 11](01_learning/11_cross_core_communication.md) shows how to find the cores at both ends.
+- Counts, positions, tasks and cores in the examples of these notes belong to small invented projects. The monitor `NeoDemo_Mon` is invented as well.
 
 ## Practice
 Each practice link above leads to three exercises and three flashcards in `04_practice/`. See [the practice format](../../../docs/FORMAT.md).

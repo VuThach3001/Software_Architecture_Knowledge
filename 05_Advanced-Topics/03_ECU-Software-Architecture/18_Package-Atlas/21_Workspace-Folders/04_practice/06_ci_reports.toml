@@ -1,0 +1,54 @@
+note = "atlas-workspace-folders-n-06-ci-reports"
+
+[[item]]
+id = "atlas-workspace-folders-q-0031"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which report do you read before an update of the platform?"
+options = ["The list of unused switches", "The comparison with the platform version", "The complexity of the variants", "The build status"]
+answer = 1
+explanation = "The comparison shows for each file how far the project is from the platform."
+
+[[item]]
+id = "atlas-workspace-folders-q-0032"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You delete `_ci`. What is the effect on the next build?"
+options = ["Phase 1 stops", "The A2L file is incomplete", "The pin file is lost", "None, no stage reads the folder"]
+answer = 3
+explanation = "The reports are made beside the build. Only the checks must run again if somebody needs the report."
+
+[[item]]
+id = "atlas-workspace-folders-q-0033"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "The report lists a switch as unused. Why do you not delete the switch at once, and what do you check?"
+model_answer = "The tool searches the name of the switch as text. If a generator or a script builds the name from parts, the search does not find it, but the switch is used. So I search for parts of the name in the generators and templates and ask the owner. Then I remove the switch and build the project."
+rubric = ["The tool makes a text search", "Names can be built from parts", "Search generators and templates", "Build after the removal"]
+
+[[item]]
+id = "atlas-workspace-folders-q-0034"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What is the difference between `_ci` and `_neolog`?"
+back = "`_ci` holds reports about the source. `_neolog` holds the results and logs of the build."
+
+[[item]]
+id = "atlas-workspace-folders-q-0035"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "How do you judge a number in a trend report?"
+back = "Compare it with the last delivery of the same project. The direction says more than the value."
+
+[[item]]
+id = "atlas-workspace-folders-q-0036"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where are the build switches defined that the report checks?"
+back = "In `NeoGConf`."

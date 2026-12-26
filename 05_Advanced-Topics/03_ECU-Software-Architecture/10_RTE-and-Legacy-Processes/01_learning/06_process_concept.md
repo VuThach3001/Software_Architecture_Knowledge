@@ -2,20 +2,15 @@
 id: ecu-rte-and-legacy-processes-n-06-process-concept
 title: Process concept
 kind: concept
-packages: [NeoConf, NeoAirMod, generated_intermediates]
+packages: [NeoConf, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: TPS_SoftwareComponentTemplate, section: "7.2, 7.2.3" }
     - { release: R19-11, document: SWS_RTE, section: "8.5.1" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
-    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_IniEnd.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_DSM_Clear.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data/neoegrclglp_mon_dat.h" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: reviewed
 ---
 
@@ -36,8 +31,8 @@ status: reviewed
 flowchart LR
   subgraph Tasks["Generated task bodies"]
     I["End of initialization"]
-    P["100 ms on core 0"]
-    D["Diagnostic clear"]
+    P["100 ms task on core Y"]
+    D["Clear request"]
   end
   subgraph M["One monitoring component"]
     A["Initialize"]
@@ -71,44 +66,47 @@ calls it? What makes the task reach that call? Each answer comes from a differen
 
 ##### Start with the callable functions
 
-Open `NeoAirMod/NeoEGRClgLP_Mon`. This component monitors low-pressure exhaust gas recirculation cooling.
-The public header `neoegrclglp_mon_pub.h` declares three functions with no arguments and no return value.
-The aggregate header `neoegrclglp.h` includes that public header. A caller can learn how to call each
+The example of notes 06 to 10 is **invented**: a component `NeoDemo_Mon` that monitors a temperature. It has
+the usual structure of a legacy component in the reference package. Its tasks belong to the
+[training project](../../09_OS-and-Scheduling/01_learning/02_os_configuration_values.md) with the cores X, Y and Z;
+only the event task `NeoTask_Demo_Clear` is added.
+The public header `neodemo_mon_pub.h` declares three functions with no arguments and no return value.
+The aggregate header `neodemo.h` includes that public header. A caller can learn how to call each
 entry point from this pair, but the declarations say nothing about how often it runs.
 
 | Entry point | Generated task containing the call | Purpose |
 |---|---|---|
-| `NeoEGRClgLP_Mon_Proc_Ini` | `NeoTask_C1_Q1_IniEnd` | Prepare the monitor during initialization |
-| `NeoEGRClgLP_Mon_Proc` | `NeoTask_C0_Q1_100ms` | Run the periodic calculation |
-| `NeoEGRClgLP_Mon_DSMClear_Proc` | `NeoTask_DSM_Clear` | Handle diagnostic clearing |
+| `NeoDemo_Mon_Proc_Ini` | `NeoTask_CX_Q1_Ini` | Prepare the monitor during initialization |
+| `NeoDemo_Mon_Proc` | `NeoTask_CY_Q1_100ms` | Run the periodic calculation |
+| `NeoDemo_Mon_Clear_Proc` | `NeoTask_Demo_Clear` | Handle a clear request |
 
-The different cores in the first two rows matter when setting a breakpoint. Watching core 0 during
+The different cores in the first two rows matter when setting a breakpoint. Watching core Y during
 initialization can miss the entry that prepares this component. Conversely, observing initialization on
-core 1 tells you very little about subsequent periodic execution on core 0.
+core X tells you very little about subsequent periodic execution on core Y.
 
 ##### Find the body behind a short function
 
-In `neoegrclglp_mon.c` the three definitions are short enough to make the monitor look almost empty. Look
-at the include directives inside the braces. The file includes `neoegrclglp_mon_priv.h` five times in
+In `neodemo_mon.c` the three definitions are short enough to make the monitor look almost empty. Look
+at the include directives inside the braces. The file includes `neodemo_mon_priv.h` five times in
 total. The first two inclusions occur outside the functions. The other three bring different sections of
 the same private header into the function bodies.
 
 The preprocessor selects the contents using `CODE_SECTION`. The initialization function selects section
-2, the diagnostic clear function selects section 3 and the cyclic function selects section 4. The private
+2, the clear function selects section 3 and the cyclic function selects section 4. The private
 header tests the selector and undefines it. Reading the header from top to bottom as one uninterrupted
 calculation would combine work that runs under different conditions.
 
 The cyclic section uses data that never appears in the argument list. Follow
-`neoegrclglp_mon_inf.h` into two different directories under `_neogen/neobuild/filegroup/includes/`.
-Look for message declarations in `neomsgcp/neoegrclglp_msg.h` and component data declarations in
-`data/neoegrclglp_mon_dat.h`. To understand when an input changes, follow the message path in note 07.
+`neodemo_mon_inf.h` into two different directories under `_neogen/neobuild/filegroup/includes/`.
+Look for message declarations in `neomsgcp/neodemo_msg.h` and component data declarations in
+`data/neodemo_mon_dat.h`. To understand when an input changes, follow the message path in note 07.
 
 ##### Check the caller
 
-Which core handles a clear request? The name `NeoTask_DSM_Clear` gives no core number. In
+Which core handles a clear request? The name `NeoTask_Demo_Clear` gives no core number. In
 `NeoConf/NeoOs/Os/Os_EcucValues.arxml`, follow the task assignment to its OS application, then follow
-`OsApplicationCoreRef`. Both the clear task and the cyclic task belong to `NeoApp_0_Q_1` on core 0.
-The initialization task belongs to `NeoApp_1_Q_1` on core 1. Filtering a trace by core 0 still leaves
+`OsApplicationCoreRef`. Both the clear task and the cyclic task belong to `NeoApp_Y_Q_1` on core Y.
+The initialization task belongs to `NeoApp_X_Q_1` on core X. Filtering a trace by core Y still leaves
 two different paths into the monitor. Keep the task and function name with every hit.
 
 Find each full name in `NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched`. Search for the complete
@@ -126,10 +124,10 @@ two hook names alongside the one call of interest.
 #### 3. Worked Example
 
 Suppose a monitor appears to run only once, shortly after power-up. A breakpoint report shows
-`NeoEGRClgLP_Mon_Proc_Ini`. First identify the caller in the report. Finding the initialization task
+`NeoDemo_Mon_Proc_Ini`. First identify the caller in the report. Finding the initialization task
 accounts for that observation.
 
-Move the breakpoint to the call of `NeoEGRClgLP_Mon_Proc` in the 100 ms task on core 0. If the task
+Move the breakpoint to the call of `NeoDemo_Mon_Proc` in the 100 ms task on core Y. If the task
 reaches the call, follow the cyclic section of the private header and inspect the inputs. If the task
 never reaches it, check task activation and the path through the generated caller before changing the
 calculation.
@@ -138,8 +136,8 @@ The nominal period gives ten opportunities per second in steady operation. That 
 period is serviced. A count of actual executions needs a trace over a defined time window.
 
 Start a two-second trace just after a cyclic call. With calls exactly 100 ms apart, the trace
-contains the next 20 cyclic entries. One diagnostic clear brings the total to 21 entries into
-the component on core 0. Filter on the exact caller and symbol before treating the extra hit as
+contains the next 20 cyclic entries. One clear request brings the total to 21 entries into
+the component on core Y. Filter on the exact caller and symbol before treating the extra hit as
 a scheduling fault.
 
 #### 4. Elsewhere

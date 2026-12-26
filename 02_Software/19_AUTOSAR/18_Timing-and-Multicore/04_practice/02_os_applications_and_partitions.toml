@@ -66,21 +66,21 @@ prompt = "IOC: communication kinds and semantics"
 back = "Sender-receiver only; 1:1, N:1 and unqueued N:M. Queued (IocSend/IocReceive, event semantics) or unqueued (IocWrite/IocRead, last-is-best). Each transfer is atomic; an optional callback notifies the receiver. Normal client: the RTE."
 
 [[item]]
-id = "ar-timing-and-multicore-q-0017"
+id = "ar-timing-and-multicore-q-0028"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
-prompt = "How many OS-Applications does the reference package configure per core?"
-answer = 2
-answer_unit = "OS-Applications"
+prompt = "An invented ECU has four cores with three OS-Applications each. Every OS-Application implements its own partition. How many `EcucPartition` containers do the `OsAppEcucPartitionRef` references point to?"
+answer = 12
+answer_unit = "partitions"
 abs_tolerance = 0
 
 [[item]]
 id = "ar-timing-and-multicore-q-0018"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
-prompt = "A schedule table on core 1 activates tasks on all six cores. List the OS rules that make this legal and the one rule that limits where the table may live."
+prompt = "A schedule table on core 2 activates tasks on three cores. List the OS rules that make this legal and the one rule that limits where the table may live."
 model_answer = """
 The table is processed on the core of its OS-Application (SWS_Os_00643). Its expiry points may activate tasks and set events
 on other cores (SWS_Os_00641, 00642), provided the target tasks grant access to the table's OS-Application. Each remote

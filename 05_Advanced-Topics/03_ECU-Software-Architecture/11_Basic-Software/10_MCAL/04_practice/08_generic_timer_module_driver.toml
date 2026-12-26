@@ -1,0 +1,70 @@
+note = "ecu-bsw-mcal-n-08-generic-timer-module-driver"
+
+[[item]]
+id = "ecu-bsw-mcal-q-0066"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Which kind of user typically needs the 24-bit channels and the timer processors?"
+options = [
+  "The Icu driver for slow input signals",
+  "The Pwm driver for simple switched loads",
+  "The operating system for its periodic tasks",
+  "A complex driver that reacts in microseconds",
+]
+answer = 3
+explanation = "The standard drivers use mostly input and 16-bit channels. AUTOSAR has no standard driver for timer processors."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0051"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented numbers: 80 timer channels are reserved. Pwm and Icu hold 20 of them. What is their share of the reserved channels in percent?"
+answer = 25
+answer_unit = "%"
+abs_tolerance = 0.3
+explanation = "20 / 80 = 25 %."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0052"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "An invented image for a timer processor has 9,600 bytes. How many 32-bit words does the init function copy?"
+answer = 2400
+answer_unit = "words"
+abs_tolerance = 0
+explanation = "9,600 / 4 = 2,400 words."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0053"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does the generator check when a module asks for a timer channel?"
+back = "That the channel is free, and that no two users change the same group register while the engine runs."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0054"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does the program of a timer processor get into the timer module?"
+back = "A generator step assembles it into a constant array. `neo_Gtm_Init` copies it into the RAM of the module."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0055"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Why does a vendor driver own the timer module and not Pwm, Icu or Gpt?"
+back = "AUTOSAR has only narrow views of a timer. The whole module has many more users, so one owner must program it."
+
+[[item]]
+id = "ecu-bsw-mcal-q-0056"
+status = "reviewed"
+part = 4
+type = "card"
+prompt = "What is missing when a chip has several independent timers instead of one large module?"
+back = "A common time base and free triggers between all channels."

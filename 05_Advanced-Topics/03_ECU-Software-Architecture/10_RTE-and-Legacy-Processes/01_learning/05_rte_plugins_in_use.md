@@ -13,13 +13,10 @@ sources:
     - { package: Rte, path: "Rte/Rte_Rips_CSSafety" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_Rte_Rips_Cfg.arxml" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_Rte_Rips_EcucValues.arxml" }
-    - { package: NeoConf, path: "NeoConf/__CONFIG/config_Rte_Rips_SRCom_Prot_EcucValues_4Rte.arxml" }
-    - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_rte_ecucvalues.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/autosar_files_all.lst" }
     - { package: logs, path: "_neolog/neobuild/module/rtegen/rtegen.log" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rips" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_flatview_swcd.arxml" }
 status: reviewed
@@ -31,7 +28,7 @@ status: reviewed
 
 ### Cue Column
 - How can you distinguish an available plugin from a selected one?
-- Which evidence connects SRCom to an explicit write?
+- Which evidence connects a plugin to an explicit write?
 - Would an implicit read necessarily follow the same path?
 
 ### Notes Section
@@ -42,15 +39,15 @@ status: reviewed
 flowchart TB
   S["Available implementation plugins"] --> A["SRCom"]
   S --> B["CSSafety"]
-  A --> C["Configuration selects SRCom"]
-  C --> D["RTE read, write and feedback calls"]
-  C --> E["Lifecycle calls"]
-  B --> F["Inputs and templates present"]
-  F -.-> Q["Use on a particular route needs more evidence"]
+  A --> C["Does the configuration select it?"]
+  B --> C
+  C -->|yes| D["Find its read, write and feedback calls"]
+  C -->|yes| E["Find its lifecycle calls"]
+  C -->|no| F["Only inputs and templates are present"]
   classDef rte fill:#ffe4b3
   class S,A,B,C,D,E rte
 ```
-*Both families appear among the inputs. The selected configuration and generated callers establish a concrete use of SRCom.*
+*Both families are available. The selected configuration and the generated callers show which one a particular access uses.*
 
 An RTE implementation plugin supplies part of the runtime implementation behind an RTE interface. For
 example, a generator can delegate work related to buffering or protection. The application still uses the
@@ -72,10 +69,10 @@ Under `Rte/` the common `Rte_Rips` module supplies a BSW description, a header t
 including `Rte_Rips_MemCpy.c`. Two more directories contain their own metadata, configuration
 descriptions, Java sources and FreeMarker templates.
 
-| Family | Java files | FreeMarker templates | One place to start |
-|---|---:|---:|---|
-| `Rte_Rips_SRCom` | 21 | 11 | SRCom generator action |
-| `Rte_Rips_CSSafety` | 22 | 15 | CSSafety generator action |
+| Family | Contents | One place to start |
+|---|---|---|
+| `Rte_Rips_SRCom` | Java sources and FreeMarker templates for sender-receiver communication | SRCom generator action |
+| `Rte_Rips_CSSafety` | Java sources and FreeMarker templates for client-server communication | CSSafety generator action |
 
 Open `Rte_Rips_SRCom/rteripssrcom/RteRipsSRComAction.java` and look for the loop over component
 instances. In addition to the main implementation, callbacks and timers, the action processes a
@@ -86,58 +83,52 @@ once regardless of how many instances the generator visits.
 The CSSafety action also refers to templates, including invocation handlers and IOC needs. To
 establish which plugin handles a particular access, follow the configuration and generated callers.
 
-Both families occur in `autosar_files_all.lst` and the RTE generation log. A text search across the log
-thus gives two candidates. To tell which candidate answers a specific question, follow the configuration
-references.
+A family can occur in `autosar_files_all.lst` and in the RTE generation log only because it was read as an
+input. To tell which candidate answers a specific question, follow the configuration references.
 
 ##### Resolve the selected configuration
 
-Start in `NeoConf/__CONFIG/`. In `config_Rte_Rips_Cfg.arxml`, support is switched on and
-`RteRipsPluginConfigurationRef` targets `SRCom`. In `config_Rte_Rips_EcucValues.arxml`, the corresponding
-implementation reference selects `BSWIMPL_Rte_Rips_SRCom`. Keep the two links together. One identifies
-the chosen configuration and the other names the implementation.
+Start in `NeoConf/__CONFIG/`. In `config_Rte_Rips_Cfg.arxml`, read whether plugin support is configured and
+where `RteRipsPluginConfigurationRef` points. In `config_Rte_Rips_EcucValues.arxml`, read the corresponding
+implementation reference. Keep the two links together. One identifies the chosen configuration and the
+other names the implementation.
 
-Now examine `config_Rte_Rips_SRCom_Prot_EcucValues_4Rte.arxml`. The capability for explicit read and
-write is enabled. The capability for implicit read and write is disabled. This gives you a positive test
-and a useful boundary. Look for an explicit access in the RTE source. Investigate an implicit access
-separately instead of assuming it follows the same route.
+A plugin also declares its capabilities, for example whether it supports explicit or implicit read and
+write. Read them in the configuration values of the plugin. They tell you which kind of access to look for
+in the RTE source. Investigate the other kind separately instead of assuming that it follows the same route.
+The selection and the capabilities of a build are project settings and are left out here.
 
 ##### Follow the selection back to a port
 
-Start with the two plugin descriptors in [the flat map](03_ecu_extract_and_flat_map.md). For each
-one, compare `ASSOCIATED-RTE-PLUGIN-REF` with the configuration target just resolved. Both point
-to the selected SRCom configuration.
+Take a plugin descriptor in [the flat map](03_ecu_extract_and_flat_map.md). Compare its
+`ASSOCIATED-RTE-PLUGIN-REF` with the configuration target just resolved.
 
-Now follow each descriptor's ECU-side port context into `config_ecu_flatview_swcd.arxml`.
-One matches a provided outer port and the other a required outer port. Look up their
-`OUTER-PORT-REF` values on the delegation connectors. Both inner contexts lead to the same component
-prototype. This checks the association in the model. To establish what happens when code executes,
-follow the generated calls next.
+Now follow the descriptor's ECU-side port context into `config_ecu_flatview_swcd.arxml`.
+It can lead to an outer port of the composition. Look up the `OUTER-PORT-REF` value on the delegation
+connectors. The inner context leads to the component prototype behind the port. This checks the association
+in the model. To establish what happens when code executes, follow the generated calls next.
 
 ##### Inspect what the generated code requests
 
 | Evidence under `_neogen/neobuild/filegroup/` | What it establishes |
 |---|---|
-| `src_files/rtegen/Rte.c` | A read, a write and a feedback path call the corresponding `Rte_Rips_SRCom_` functions |
-| `src_files/rtegen/Rte_Lib.c` | Startup and shutdown invoke the SRCom lifecycle functions |
-| `objects/` | Four SRCom objects cover the main implementation (`Rte_Rips_SRCom.o`), callbacks (`Rte_Rips_SRCom_Cbk.o`), timers (`Rte_Rips_SRCom_Timers.o`) and the component instance that owns both ports |
-| `objects/Rte_Rips_MemCpy.o` | The common plugin support supplies this additional object |
+| `src_files/rtegen/Rte.c` | Whether a read, a write or a feedback path calls a function named `Rte_Rips_<Plugin>_…` |
+| `src_files/rtegen/Rte_Lib.c` | Whether startup and shutdown invoke the lifecycle functions of the plugin |
+| `objects/` | Which plugin parts were compiled: main implementation, callbacks, timers and one part per component instance |
+| `objects/Rte_Rips_MemCpy.o` | Whether the common plugin support was compiled |
 
-In `config_ecu_rte_ecucvalues.arxml`, CSSafety has `RtePluginSupportsInterCoreWithoutTimeout`
-set to false. That setting answers a question about one capability. Neither of the two runtime C files
-above contains a CSSafety reference. The defensible conclusion is limited to these paths. There is direct
-evidence for SRCom here. Establishing a CSSafety call elsewhere would require its own caller or another
-resolved implementation path.
+A conclusion is limited to the paths that you checked. A call in one path is direct evidence for this path.
+For another access you need its own caller or another resolved implementation path.
 
-##### Decide what a missing file means
+##### Decide what an object file means
 
-Both port paths lead to one prototype, so the instance loop accounts for one additional object in
-this build. Match the suffix of that fourth SRCom object to the prototype reached through the two
-delegation connectors. Counting the ports separately would predict an extra object.
+The generator action writes one source and one header per participating component instance. An invented
+example: two ports of the plugin lead to the same prototype. The instance loop then adds one object, and
+together with the main implementation, callbacks and timers there are 3 + 1 = 4 plugin objects. Counting the
+ports separately would predict five.
 
-In this snapshot `src_files/rips` is empty even though all four SRCom objects and the common
-support object are present. To determine when and how each object was produced, inspect its
-dependency records and compilation command.
+A missing source file proves little, because a build step can remove or move it after compilation. To
+determine when and how an object was produced, inspect its dependency records and compilation command.
 
 The reverse error is also possible. Finding an old object can suggest that a feature is still active
 after a configuration change. Require a matching call in the generated path under review and keep the
@@ -145,16 +136,17 @@ build identity with your observations.
 
 #### 3. Worked Example
 
-A developer sees the write return hook fire and concludes that SRCom accepted the value. Check the
-order in `Rte.c` for the wrapper that delegates the explicit write to SRCom.
+An invented example: a project has selected a plugin for explicit writes. A developer sees the write return
+hook fire and concludes that the plugin accepted the value. Check the order in `Rte.c`, in the wrapper that
+delegates the write.
 
 ```mermaid
 sequenceDiagram
   participant A as Caller
   participant R as RTE
-  participant P as SRCom
+  participant P as Plugin
   A->>R: Explicit write
-  Note over R: Start hook, then return hook
+  Note over R: Where are the start and return hooks?
   R->>P: Request the write
   P-->>R: Write result
   R-->>A: Forward result
@@ -165,23 +157,22 @@ sequenceDiagram
     R-->>A: Return feedback
   end
 ```
-*The write wrapper reaches both hook sites before calling the plugin. Feedback has its own entry point.*
+*A write and its feedback are two entry points. The position of the hooks relative to the plugin call decides what a trace at a hook means.*
 
-In this wrapper the return expression calls the plugin. Both hook sites occur before that expression.
-A trace at the return hook can therefore precede even the start of the plugin write. To capture the
-outcome, observe the plugin result or stop back in the caller after the write returns.
+A hook is a call at a fixed place in the wrapper. If the return hook stands before the plugin call, a trace
+at this hook can precede even the start of the plugin write. If it stands after the call, the write request
+has returned. So read the generated wrapper first. To capture the outcome in both cases, observe the plugin
+result or stop back in the caller after the write returns.
 
 Match the suffix of the `Rte_Write_` operation to the corresponding `Rte_Feedback_` operation.
-The feedback wrapper returns the plugin result directly. Its `_Return` hook follows that return
-statement and is unreachable. A missing hook hit here tells you nothing about whether feedback
-was requested. Trace the wrapper entry and inspect the result at its caller.
+It has its own wrapper with its own hooks. Trace the wrapper entry and inspect the result at its caller. This
+works without any assumption about the hooks.
 
-Repeat the exercise with an implicit access. The capability setting just examined gives a reason to
-follow the generated expansion from scratch. Setting a breakpoint inside the explicit write path could
-miss the operation completely.
+Repeat the exercise with an implicit access and follow the generated expansion from scratch. Setting a
+breakpoint inside the explicit write path could miss the operation completely.
 
 When recording the result of this experiment, keep the full operation name with the component and the
-access mode. A log entry that only says SRCom ran leaves a later reader unable to separate startup from
+access mode. A log entry that only says that the plugin ran leaves a later reader unable to separate startup from
 an actual transfer. A trace at the caller and at the plugin entry can distinguish a skipped call from a
 call that ran and returned an error.
 

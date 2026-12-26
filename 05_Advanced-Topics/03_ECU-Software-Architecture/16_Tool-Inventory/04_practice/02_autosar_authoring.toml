@@ -1,0 +1,69 @@
+note = "ecu-tool-inventory-n-02-autosar-authoring"
+
+[[item]]
+id = "ecu-tool-inventory-q-0008"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which job is NOT part of AUTOSAR authoring as described in the note?"
+options = ["Connecting component ports", "Describing the whole system", "Defining an ECU extract", "Setting NvM block parameters"]
+answer = 3
+explanation = "Parameters of basic software modules belong to the BSW configuration framework (note 03)."
+
+[[item]]
+id = "ecu-tool-inventory-q-0009"
+type = "numeric"
+status = "reviewed"
+part = 2
+prompt = "The main file of the top-level composition has 63 component prototypes and the flat view has 91. By how many is the flat view larger?"
+answer = 28
+answer_unit = "component prototypes"
+abs_tolerance = 0
+
+[[item]]
+id = "ecu-tool-inventory-q-0010"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The flat view has more component prototypes than the main file of the top-level composition. Where do the others come from?"
+options = ["From further files, with nested compositions", "From a list with one entry per ECU core", "From unused component types, added for checks", "From basic software modules, counted as well"]
+answer = 0
+explanation = "The composition is spread over several files. The other files add one component and nested compositions, and the flat view holds the parts of these."
+
+[[item]]
+id = "ecu-tool-inventory-q-0011"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain how rule-based connection of ports changes the daily work of an architect, and name one risk."
+model_answer = "The tool connects ports that have compatible interfaces and matching names, so nobody draws each line. The decision moves from the drawing to the naming rules. A port that does not follow the rules stays open, so the log must be read after each run."
+rubric = [
+  "Ports are connected by compatible interface and name",
+  "The decision moves to naming rules",
+  "Ports that break the rules stay open",
+  "The log must be checked",
+]
+
+[[item]]
+id = "ecu-tool-inventory-q-0012"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does an ECU extract contain?"
+back = "The part of the system description that one ECU needs. It is the basis for configuring that ECU."
+
+[[item]]
+id = "ecu-tool-inventory-q-0013"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "In which folders do you find authored and generated ECU extracts in the reference package?"
+back = "Authored: `NeoConf/__CONFIG`. Generated: `_neogen`."
+
+[[item]]
+id = "ecu-tool-inventory-q-0014"
+type = "card"
+status = "reviewed"
+part = 3
+prompt = "A required port has no connector. What does the reader get, and does the compiler warn?"
+back = "It reads the initial value for ever, and no compiler reports it."

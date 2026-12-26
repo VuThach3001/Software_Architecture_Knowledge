@@ -1,0 +1,69 @@
+note = "atlas-io-services-n-01-neodedia"
+
+[[item]]
+id = "atlas-io-services-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Where is the code that turns the raw word of a power stage into a report to the fault check?"
+options = ["In `neo_IoDiagPs` in `NeoIoSrv`", "In `NeoDiaActr_ElecPsDiag` in `NeoDEDia`", "In the chip driver in `NeoIoExtDev`", "In the pin driver in `Mcal`"]
+answer = 1
+explanation = "`NeoIoSrv` and the chip driver only deliver raw bits. The diagnosis object in `NeoDEDia` evaluates them and reports to the fault check."
+
+[[item]]
+id = "atlas-io-services-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to change which fault checks one output uses. What do you open?"
+options = ["A folder for `NeoDEDia` in `NeoConf`", "The header `_priv.h` of the library", "The generated output of `NeoDEDia`", "The device driver that calls the library"]
+answer = 3
+explanation = "The library knows no device. The caller passes its fault checks as parameters. There is no folder for `NeoDEDia` in `NeoConf`."
+
+[[item]]
+id = "atlas-io-services-q-0003"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A sensor voltage is outside the possible range. Which folder holds the check of this raw voltage?"
+options = ["`NeoDevLib_SRC`", "`NeoDevLib_TransStage`", "`NeoDevLib_PhysRngChk`", "`NeoDevLib_ActrPrt`"]
+answer = 0
+explanation = "`NeoDevLib_SRC` is the signal range check of the raw voltage. `NeoDevLib_PhysRngChk` checks the converted physical value."
+
+[[item]]
+id = "atlas-io-services-q-0004"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Follow one fault bit of an output from the chip to the fault check. Name the packages and the job of each one."
+model_answer = "The chip driver in `NeoIoExtDev` reads the bit from the chip. The diagnosis service in `NeoIoSrv` offers it as a raw word for the signal, and `NeoDEDia` reads it through an adapter. The diagnosis object in `NeoDEDia` evaluates the word and reports faulty or good to a fault check in `NeoDSMBas`."
+rubric = [
+  "The chip driver in `NeoIoExtDev` reads the bit",
+  "`NeoIoSrv` offers the raw word per signal",
+  "`NeoDEDia` evaluates the word",
+  "The fault check in `NeoDSMBas` receives the result",
+]
+
+[[item]]
+id = "atlas-io-services-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "In which task does the library `NeoDEDia` run?"
+back = "In the task of the caller. Only two folders with common states have small processes of their own."
+
+[[item]]
+id = "atlas-io-services-q-0006"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "`NeoDevLib_TransStage`"
+back = "Library folder for the smooth change between the measured value and the substitute value of a sensor."
+
+[[item]]
+id = "atlas-io-services-q-0007"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Older handlers and newer object in `NeoDEDia`: what is the difference?"
+back = "Older: one handler per output type. Newer: one kind of diagnosis object, `NeoDiaActr_ElecPsDiag`, for all types of power stages."

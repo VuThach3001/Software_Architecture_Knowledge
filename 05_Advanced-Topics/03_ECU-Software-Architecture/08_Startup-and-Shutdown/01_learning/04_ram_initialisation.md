@@ -144,7 +144,6 @@ shutdown modules seen here the kinds are `VAR_CLEARED`, `VAR_INIT`,
 - `VAR_SAVED_ZONE` (EcuM, the trap log mirror, `neo_Reset`) goes to `.bss.TRAPRST.*`, the
   TrapRst class: it survives software resets but is cleared after a trap, destructive or
   simulated power-on reset.
-- `neo_Reset`'s early RAM goes to a SYSRAM0 software-reset section.
 - `VAR_CLEARED` and `VAR_INIT` of EcuM use the compiler's default sections; which class
   those end up in is not settled here (to verify in the linker file).
 

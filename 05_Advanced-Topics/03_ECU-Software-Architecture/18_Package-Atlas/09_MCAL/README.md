@@ -19,12 +19,12 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Mcal | `01_learning/01_Mcal.md` | planned |
+| 01 | [Mcal — the microcontroller driver package](01_learning/01_Mcal.md) · [practice](04_practice/01_Mcal.toml) | `01_learning/01_Mcal.md` | reviewed |
 
 ## In the Reference Package
 - Layer: mcal.
 - `Mcal`: 29 module folders; 72 arxml, 230 c, 377 h, 689 java, 194 tpl.
-- Package pages: [Mcal](./)
+- Package pages: [Mcal](01_learning/01_Mcal.md)
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../../docs/FORMAT.md).

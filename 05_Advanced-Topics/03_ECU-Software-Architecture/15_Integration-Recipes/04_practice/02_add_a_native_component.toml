@@ -1,0 +1,64 @@
+note = "ecu-integration-recipes-n-02-add-a-native-component"
+
+[[item]]
+id = "ecu-integration-recipes-q-0008"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "What is the difference between a component type and a prototype?"
+options = ["A type has ports, a prototype has only events", "A type is generated, a prototype is written by hand", "A type is a description, a prototype is one instance of it", "A type belongs to the project, a prototype to the supplier"]
+answer = 2
+explanation = "The composition contains prototypes. Each one refers to a type."
+
+[[item]]
+id = "ecu-integration-recipes-q-0009"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Where does this package decide which task runs the event of a native component?"
+options = ["In the common schedule file, with `Event`", "In the execution order file of the component", "In the top-level composition, at the connector", "In the C file, with a macro at the runnable"]
+answer = 0
+explanation = "The RTE configuration step then creates the event-to-task mapping from this line."
+
+[[item]]
+id = "ecu-integration-recipes-q-0010"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A port element has a resolution of 0.5 % per bit. Which raw value stands for a fan duty of 45 %?"
+answer = 90
+answer_unit = "1"
+explanation = "45 / 0.5 = 90."
+
+[[item]]
+id = "ecu-integration-recipes-q-0011"
+type = "written"
+status = "reviewed"
+part = 3
+prompt = "A receiver always sees the start value of a port. Describe a search in three questions, with the file that answers each one."
+model_answer = "First: is the runnable called? The generated task file shows it. Second: does it write the value? The buffer of the instance in Rte.c shows it on the target. Third: is the port connected? The composition must have a connector with both ends, and the flat map marks open ports."
+rubric = ["Is the runnable called? Task file", "Is the value written? Buffer in `Rte.c`", "Is the port connected? Composition or flat map", "Goes backwards from the result, step by step"]
+
+[[item]]
+id = "ecu-integration-recipes-q-0012"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Name the project files in `NeoConf/__CONFIG` that must know a new native component."
+back = "Top-level composition, ECU flat view, flat map, ECU extract and system extract."
+
+[[item]]
+id = "ecu-integration-recipes-q-0013"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does an unconnected port look like in the flat map?"
+back = "It gets a name that starts with `Unconnected_`."
+
+[[item]]
+id = "ecu-integration-recipes-q-0014"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the RTE do when a component writes to an unconnected port?"
+back = "The call behaves as if the port were connected and the other side did nothing."

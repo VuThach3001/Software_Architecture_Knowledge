@@ -72,17 +72,17 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | 10 | [Reading the map file](01_learning/10_reading_the_map_file.md) · [practice](04_practice/10_reading_the_map_file.toml) | `01_learning/10_reading_the_map_file.md` | reviewed |
 
 ## In the Reference Package
-- About 6,600 compile entries; the compile stage takes about 19 minutes in a full build.
-- The generated linker file (about 106,000 lines, about 2,750 of them with text) is in `_neogen/neobuild/module/build/`.
-- Memory regions: reset vector, code and data-set flash areas, overlay RAM, cluster RAM, per-core TCM, system RAM.
+- About 6,600 compile entries; the compile stage takes most of the time of a full build.
+- The generated linker file is in `_neogen/neobuild/module/build/`.
+- Memory regions: reset vector, code and data-set flash areas, overlay RAM, shared RAM, per-core TCM, system RAM.
 - Three compile groups: one assembly file (reset vectors), 6,551 C files, and 23 C files of the OS extensions built with the timing-tool switch; 6,575 objects in one flat folder.
 - Every compiler-suite step goes through the Compiler Suite Abstraction Layer (generic `.opt` files in, vendor commands out, all logged in `build_cmds.log`).
-- The flag authorisation list in `NeoTOOLCONF/ToolConfig/CompileGroups` covers 21 device types but not this one, so every project flag is reported as unauthorised and the build goes on.
-- The RTA-OS kernel arrives as `RTAOS.a` from `corepost`; eight members are deleted before linking (`_reduced_rtaos.a`).
-- `group.inv` becomes `rel_linker_cmd.lcf` (relocatable link), `locate.inv` becomes `prj_linker_cmd.lcf` (absolute link, 47 regions).
-- About 112,000 objects are placed by measured access frequency (`neo_MemLay_Cfg_Relocation_LoCoMo.h`).
-- The middle link step rewrites about 16,000 variable references in 2,779 functions to message copies (`gvared`, `neomsgcp_adaptrefs.txt`).
-- Core 0's TCM-A and system RAM 0 are full; program flash block `ASW2` is 99 % used.
+- The flag authorisation list in `NeoTOOLCONF/ToolConfig/CompileGroups` lists allowed flags per device type and task; a flag that is not on it gives a warning and the build goes on.
+- The RTA-OS kernel arrives as `RTAOS.a` from `corepost`; a few members are deleted before linking (`_reduced_rtaos.a`).
+- `group.inv` becomes `rel_linker_cmd.lcf` (relocatable link), `locate.inv` becomes `prj_linker_cmd.lcf` (absolute link, memory regions).
+- Many objects are placed by measured access frequency (`neo_MemLay_Cfg_Relocation_LoCoMo.h`).
+- The middle link step rewrites variable references, function by function, to message copies (`gvared`, `neomsgcp_adaptrefs.txt`).
+- Every memory region ends with a `_free` section, so the map shows the free space of each region directly.
 
 ## Practice
 Quiz items and flashcards per note in `04_practice/NN_<note>.toml`; see [docs/FORMAT.md](../../../docs/FORMAT.md).

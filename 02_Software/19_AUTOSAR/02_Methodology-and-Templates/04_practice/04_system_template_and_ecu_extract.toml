@@ -34,12 +34,12 @@ explanation = "An AUTOSAR ECU is one microcontroller running one AUTOSAR stack; 
 source = { spec = "R19-11:TPS_SystemTemplate", section = "2" }
 
 [[item]]
-id = "ar-methodology-and-templates-q-0028"
+id = "ar-methodology-and-templates-q-0058"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many data elements does the reference package's ECU Extract map to system signals?"
-answer = 3
+prompt = "Invented numbers: a component of an ECU Extract exchanges 12 data elements. 8 stay inside the ECU, the others go to a bus. How many need a mapping to a system signal?"
+answer = 4
 answer_unit = "mappings"
 abs_tolerance = 0
 
@@ -83,4 +83,4 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Where does the reference package's bus communication matrix come from?"
-back = "Not from the ECU Extract (only three signal mappings): it arrives as ready-made configuration values, one `*_EcucValues.arxml` per bus, in `NeoComVeh/NeoComScl_NetMtrx`."
+back = "Mostly not from the ECU Extract: it arrives as ready-made configuration values, one `*_EcucValues.arxml` per bus, in `NeoComVeh/NeoComScl_NetMtrx`."

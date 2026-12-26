@@ -1,0 +1,54 @@
+note = "atlas-workspace-folders-n-02-configuration-output"
+
+[[item]]
+id = "atlas-workspace-folders-q-0007"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know which value the module NvM really uses. What do you open first?"
+options = ["`NvM_Cfg_BSWMD.arxml`", "The values file in `NeoConf`", "`NvM_Report.txt`", "`NvM_Cfg_SWCD.arxml`"]
+answer = 2
+explanation = "The report lists the values after the merge. The file in `NeoConf` shows only what a person set there."
+
+[[item]]
+id = "atlas-workspace-folders-q-0008"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You changed a value in `NeoConf`. What must run?"
+options = ["Phase 1, then phase 2", "Only phase 2", "Only the stage `writeback`", "Only phase 1"]
+answer = 0
+explanation = "Phase 1 generates new code in `_neoout`. Phase 2 compiles it. Phase 2 alone would use the old files."
+
+[[item]]
+id = "atlas-workspace-folders-q-0009"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why must nobody edit a file in `_neoout`, even if the change is small?"
+model_answer = "Phase 1 writes the file again, and the change is lost without a message. In addition, the source in NeoConf and the program no longer fit together, so another person cannot repeat the build. The right way is to change the value in NeoConf or in the package and to run phase 1."
+rubric = ["The next run of phase 1 replaces the file", "Source and program would not fit together", "Change the value at its source and run phase 1"]
+
+[[item]]
+id = "atlas-workspace-folders-q-0010"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "How do you see in `_neoout` which module a file belongs to?"
+back = "By the start of the file name. The folder is almost flat."
+
+[[item]]
+id = "atlas-workspace-folders-q-0011"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the ending `_EcucValuesPro.arxml` mean?"
+back = "Completed values: the merged configuration of a module with its defaults."
+
+[[item]]
+id = "atlas-workspace-folders-q-0012"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why is `Rte.c` not in `_neoout`?"
+back = "The RTE is generated in phase 2. Its files are in `_neogen`."

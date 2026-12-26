@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "4.5.3, 7.1.1, 7.1.2.1, 7.7, 7.7.3.2, 7.7.3.3, 7.9.2, 7.9.22, 7.11, 10.2.17, 10.2.22, 10.2.31" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTaskSchedule, OsTaskActivation, OsIsrCategory, OsResourceProperty, OsUseResScheduler, NeoRes_COOP_ASW0] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -87,24 +87,24 @@ blocks all task switching, is no longer created automatically: a project may con
 an ordinary resource (SWS_OS 7.1.2.1, `OsUseResScheduler`).
 
 > [!WARNING]
-> Priorities are per core. Raising a task to a ceiling on core 0 does not stop a task on
-> core 1, so resources only work between tasks of one core (SWS_OS 4.5.3, 7.9.22). Across
+> Priorities are per core. Raising a task to a ceiling on core X does not stop a task on
+> core Y, so resources only work between tasks of one core (SWS_OS 4.5.3, 7.9.22). Across
 > cores you need spinlocks (note 07).
 
 #### 2. In the Reference Package
-The project's task and ISR set (`NeoConf/NeoOs/Os/Os_EcucValues.arxml`), counted:
+Tasks and ISRs are in `NeoConf/NeoOs/Os/Os_EcucValues.arxml`. The numbers in this table belong to the **invented**
+training project of the ECU note [OS configuration values](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md):
 
 | Object | Values |
 |---|---|
-| 97 tasks | all basic (0 `OsEvent`); 92 `FULL`, 5 `NON`; 87 allow one activation, 8 allow two, one 9 and one 40 |
-| Priorities | 0 (init, background) to 22 (shutdown 10 ms task); many tasks share a priority across cores |
-| 80 ISRs | 55 `CATEGORY_2`, 25 `CATEGORY_1` |
-| 14 resources | 12 `STANDARD` (one RTE resource per OS-Application), 2 `INTERNAL` (`NeoRes_COOP_ASW0`, `NeoRes_COOP_ASW5`) |
-| `OsUseResScheduler` | `false` |
+| 21 tasks | all basic (no `OsEvent`); 18 `FULL`, 3 `NON`; 19 allow one activation, 2 allow two |
+| Priorities | 0 (init, background) to 12 (shutdown); tasks of the same raster share a priority across cores |
+| 15 ISRs | 10 `CATEGORY_2`, 5 `CATEGORY_1` |
+| 5 resources | 4 `STANDARD` (one RTE resource per OS-Application), 1 `INTERNAL` (`NeoRes_COOP_ASW0`) |
 
 In OSEK terms this is a basic-task system with queued activations and shared priorities, which
-matches BCC2 (my reading). The two internal resources make the slow application rasters of
-cores 0 and 5 cooperative within their group. The meaning of each priority and the special
+matches BCC2. The reference package has the same structure (my reading). An internal resource makes the slow
+application rasters of one core cooperative within their group. The meaning of each priority and the special
 tasks are in
 [Task naming](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/04_task_naming_core_partition_raster.md)
 and [Init, shutdown and special tasks](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/13_init_shutdown_and_special_tasks.md);

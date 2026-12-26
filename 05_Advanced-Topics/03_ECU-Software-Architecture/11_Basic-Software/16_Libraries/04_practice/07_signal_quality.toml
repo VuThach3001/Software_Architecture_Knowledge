@@ -1,0 +1,76 @@
+note = "ecu-bsw-libraries-n-07-signal-quality"
+
+[[item]]
+id = "ecu-bsw-libraries-q-0049"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "What does a signal quality tell the receiver?"
+options = ["How often the value is sent", "Which unit the value has", "Who is allowed to read it", "How the value was made"]
+answer = 3
+explanation = "The quality reports the origin of the value, for example measured, modelled or replaced."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0050"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does the set function store when the mask has two bits set?"
+options = ["The higher of the two states", "The state `INVALID`", "The state `NOTCALC`", "The mask without a change"]
+answer = 1
+explanation = "Only a mask with exactly one bit is accepted. All others give `INVALID`."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0051"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A receiver accepts `INIT`, `OK` and `FROZEN` (numbers 1, 2 and 5). What is its mask?"
+answer = 38
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "2 + 4 + 32 = 38."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0052"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "The set function gets the mask 32. The 32-bit word has 26 leading zeros. Which number is stored in the message?"
+answer = 5
+answer_unit = "state number"
+abs_tolerance = 0
+explanation = "31 - 26 = 5, the state `FROZEN`."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0053"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain why the library stores the quality as a number but works with masks in the code."
+model_answer = "The number from 0 to 6 fits into a small message and the calibration tool can show it as text. A mask has one bit per state, so one 16-bit value can hold several accepted states. The get permission function checks whether the bit of the current state is set."
+rubric = ["Number: small and readable in the tool", "Mask: one bit per state", "One mask can hold several accepted states", "The check looks at the bit of the current state"]
+
+[[item]]
+id = "ecu-bsw-libraries-q-0054"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Who decides whether a replaced value is good enough?"
+back = "Each receiver, with its own mask of accepted states."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0055"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "A function calculates its output with a model from inputs that are all `OK`. Which quality fits?"
+back = "`MODEL`, because the origin of the output is a model."
+
+[[item]]
+id = "ecu-bsw-libraries-q-0056"
+type = "card"
+status = "reviewed"
+part = 4
+prompt = "Why should a message not be compared with a constant of the library?"
+back = "The message holds a state number. The constant is a mask with one bit."

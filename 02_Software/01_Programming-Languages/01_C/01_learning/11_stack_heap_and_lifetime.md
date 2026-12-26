@@ -14,7 +14,7 @@ sources:
     - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_MultiStackTrace.c" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Main", symbols: [NEO_MAIN_STACK_INIT] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -80,6 +80,9 @@ buf[0] = 1u;                  /* 3: use after free              */
 
 GCC 13 with `-Wall -O2` warns about all three, but only in such simple cases. Repairs: let the caller supply the buffer, make the object
 static (then it is shared by all callers), or return it by value.
+
+![A function returns the address of a local array. Its stack frame is released and the next call overwrites it.](assets/11_stack_heap_and_lifetime-dangling.svg)
+*Case 1 in pictures: the pointer survives, the object does not. The next call uses the same place on the stack.*
 
 **Heap rules**
 

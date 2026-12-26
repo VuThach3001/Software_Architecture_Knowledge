@@ -80,9 +80,9 @@ prompt = "Production versus extended production error"
 back = "Both hardware/environment problems reported to Dem. Production errors meet the criteria (emissions, other monitors, limp home, repair). Extended ones add detail on the same root cause or fall below the criteria and may not create a primary event-memory entry directly."
 
 [[item]]
-id = "ar-bsw-general-q-0047"
+id = "ar-bsw-general-q-0066"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "How does the reference package's Det handle a development error?"
-back = "Returns if uninitialised; calls its one hook `Det_ErrorSaver` (counts, keeps first and last report); stores the first 10 distinct reports in a RAM buffer (duplicates filtered); returns E_OK without halting — a deviation from SWS_Det_00026."
+prompt = "Which two places in the reference package can hold a development error after `Det_ReportError`?"
+back = "The RAM buffer of Det, with a filter for duplicate reports, and the project hook `Det_ErrorSaver`, which counts the reports and keeps the first and the last one."

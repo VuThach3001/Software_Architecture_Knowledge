@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Nm_Cfg.h" }
     - { package: NeoCanStack, path: "NeoCanStack/CanNm/CanNm_NetworkRequest.c" }
     - { package: NeoCanStack, path: "NeoCanStack/CanNm/CanNm.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -115,12 +115,12 @@ before adding two configured durations to predict the sleep time.
 #### 2. In the Reference Package
 
 In the reference package, start at `NeoComServices/Nm/Nm_NetworkRequest.c`. The generated
-`_neoout/Nm_Cfg.h` defines two channels with coordinator support disabled. In `_neoout/Nm_Cfg.c`, find
-the request and release functions for both CanNm and FrNm.
+`_neoout/Nm_Cfg.h` sets the number of channels and holds the switch for coordinator support. In
+`_neoout/Nm_Cfg.c`, find the request and release functions for both CanNm and FrNm.
 
 Follow the CAN branch to `NeoCanStack/CanNm/CanNm_NetworkRequest.c`. Then open `CanNm.c` in the same
 folder and locate the scheduled main function and the states from the diagram. Having two bus types in
-the configuration does not imply coordinated shutdown.
+the configuration does not imply coordinated shutdown. The coordinator switch answers that question.
 
 #### 3. Worked Example
 

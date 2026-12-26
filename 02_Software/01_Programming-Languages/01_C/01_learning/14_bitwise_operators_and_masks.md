@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp", symbols: ["<module>_msg.h"] }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_States" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -45,6 +45,9 @@ With `#define BIT(n) (UINT32_C(1) << (n))` and a `uint32_t` variable `v`:
 | Replace a field | `v = (v & ~MASK) \| ((x << POS) & MASK);` | First clear, then insert |
 
 *A mask is a number whose 1 bits select positions. Each operator treats the positions that are not selected as "leave unchanged".*
+
+![An 8-bit value is changed by OR, AND and XOR with a mask, then a three-bit field is read.](assets/14_bitwise_operators_and_masks-set-clear-toggle.svg)
+*Set, clear, toggle and read, on the same value. Only the positions selected by the mask change.*
 
 **Counting starts at 0.** Bit 0 is the least significant bit with the value 1, bit n has the value $2^n$. One hexadecimal digit is exactly four
 bits, so masks are written in hex: `0xF00` is bits 8 to 11.
@@ -91,11 +94,11 @@ chooses the fast instruction itself.
 
 #### 2. In the Reference Package
 - **Bit messages.** Many one-bit signals are packed in shared words. The generated message headers give four macros for each: read, set,
-  clear, and put a value. With 6,123 bit messages that makes 6,123 macros of each kind
+  clear, and put a value. Ten bit messages therefore need 40 macros
   ([Message headers](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/07_message_headers.md)).
-- **A set as bits.** 35 users may keep the ECU awake; each is one bit in a field of 5 bytes, one field per state
-  ([System control](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/10_system_control_power_and_terminal_15.md)). 35 bits
-  need more than one 32-bit word.
+- **A set as bits.** Functions that may keep the ECU awake register as users; each user is one bit, with one field per state
+  ([System control](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/10_system_control_power_and_terminal_15.md)). An
+  invented project with 50 users needs 7 bytes, so one 32-bit word is not enough.
 - Bit positions that several files of a component share are constants in its `_prot.h` header.
 - AUTOSAR forbids bitwise operators on `boolean`; use `&&`, `||` and `!`
   ([Standard and platform types](../../../19_AUTOSAR/05_BSW-General/01_learning/02_standard_and_platform_types.md)).

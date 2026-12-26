@@ -1,0 +1,69 @@
+note = "go-n-01-toolchain-packages-and-modules"
+
+[[item]]
+id = "go-q-0101"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A file starts with `package apple` and contains `func main()`. What happens with `go build` in this folder?"
+options = ["It compiles, but gives no program", "It fails: main is not allowed here", "It writes a program called apple", "It renames the package to main"]
+answer = 0
+explanation = "Outside package main, a function called main is an ordinary private function. Only package main becomes an executable."
+source = { ref = "Go specification", section = "Program execution" }
+
+[[item]]
+id = "go-q-0102"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "Which command installs a tool from another module (Go 1.18 or later)?"
+options = ["`go get example.com/tool`", "`go install example.com/tool@latest`", "`go mod tidy example.com/tool`", "`go build example.com/tool -i`"]
+answer = 1
+explanation = "go get only changes the dependencies in go.mod since Go 1.18. go install with a version builds and installs the program."
+
+[[item]]
+id = "go-q-0103"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "In package `bus` there is `type frame struct { ID int }`. Who can use the name `frame`?"
+options = ["Every package that imports bus", "Only the file that defines it", "All files of package bus", "All packages of the module"]
+answer = 2
+explanation = "A small first letter means: private to the package. The capital letter of the field ID does not change this."
+
+[[item]]
+id = "go-q-0104"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Sketch the folders of a module with two programs `flash` and `trace` that share a protocol package which other projects must not use. Name the package line of each folder."
+model_answer = """
+go.mod in the root with the module path. cmd/flash/main.go and cmd/trace/main.go, both with package main; each folder gives one
+program. internal/protocol/protocol.go with package protocol; only code of this module can import it. Tests stand beside the code as _test.go files.
+`go build ./...` compiles everything.
+"""
+rubric = ["go.mod in the root", "One folder with package main per program", "Shared package under internal/", "Correct import path or package name"]
+
+[[item]]
+id = "go-q-0105"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Module and package in Go"
+back = "Package: all .go files of one folder. Module: a tree of packages with a go.mod, published and versioned together."
+
+[[item]]
+id = "go-q-0106"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "How is a name exported in Go?"
+back = "By a capital first letter. Everything else is private to the package."
+
+[[item]]
+id = "go-q-0107"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does `go vet` do?"
+back = "It reports code that compiles but is probably wrong, for example a Printf format that does not match its arguments."

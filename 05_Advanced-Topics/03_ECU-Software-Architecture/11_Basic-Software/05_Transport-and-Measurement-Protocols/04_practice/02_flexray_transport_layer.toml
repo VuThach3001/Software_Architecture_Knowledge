@@ -1,0 +1,66 @@
+note = "ecu-bsw-transport-and-measurement-protocols-n-02-flexray-transport-layer"
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Which property belongs to a FrArTp channel, not to a single connection?"
+options = ["The timeouts and the frame layout", "The address of the remote node", "The message identifier in PduR", "The payload of one single frame"]
+answer = 0
+explanation = "A channel groups connections with the same properties: layout, timeouts and flow control parameters."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0014"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What does trigger transmit mean for a FrArTp frame?"
+back = "FrArTp announces the frame first. FrIf fetches the bytes shortly before the slot."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0035"
+status = "reviewed"
+part = 2
+type = "numeric"
+prompt = "An invented FrArTp timeout is configured as 50 main calls. The main function runs four times per 10 ms cycle. How long is the timeout, in milliseconds?"
+answer = 125
+answer_unit = "ms"
+abs_tolerance = 0.5
+explanation = "50 calls / 4 calls per cycle = 12.5 cycles, and 12.5 × 10 ms = 125 ms."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0036"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A message has 900 bytes. A connection uses the extended layout with 55 bytes in the first frame and 59 bytes in a consecutive frame. How many consecutive frames are needed?"
+answer = 15
+answer_unit = "frames"
+abs_tolerance = 0
+explanation = "900 − 55 = 845 bytes remain. 845 / 59 = 14.3, so 15 frames are needed."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0037"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Two FrArTp channels share a transmit pool with a single N-PDU. Explain what a pool is and what this sharing means when both channels want to send."
+model_answer = "A pool is a group of N-PDUs that active transfers share. A transfer has no fixed frame of its own and takes the next free N-PDU. If both channels want to send, their frames use the N-PDU in turn. Each of them then gets fewer slots and takes longer."
+rubric = ["A pool is a set of shared N-PDUs", "A transfer takes the next free N-PDU", "Both channels take turns, so each transfer takes longer"]
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0038"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "When does a FlexRay connection use the ISO layout, although FlexRay allows long frames?"
+back = "When its messages continue on CAN. The payloads then equal those of classic CAN frames."
+
+[[item]]
+id = "ecu-bsw-transport-and-measurement-protocols-q-0039"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why can STmin often be 0 on FlexRay?"
+back = "The slots of the N-PDUs already set the distance of two consecutive frames. The schedule limits the speed."

@@ -123,7 +123,7 @@ Application software of the reference package and automotive domain concepts.
 | Topic: Vehicle and Powertrain · 05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/07_Vehicle-and-Powertrain | XL | recommended | 10 |
 | Topic: System Diagnosis · 05_Advanced-Topics/03_ECU-Software-Architecture/12_Application-Software/08_System-Diagnosis | M | recommended | 3 |
 
-## M7 Flows and recipes (6 cards)
+## M7 Flows and recipes (7 cards)
 
 End-to-end flows, multicore and variants, integration recipes, tools, simulation and the open-toolchain product concept.
 
@@ -134,6 +134,7 @@ End-to-end flows, multicore and variants, integration recipes, tools, simulation
 | Topic: Integration Recipes · 05_Advanced-Topics/03_ECU-Software-Architecture/15_Integration-Recipes | XL | required | 10 |
 | Topic: Tool Inventory · 05_Advanced-Topics/03_ECU-Software-Architecture/16_Tool-Inventory | XL | required | 10 |
 | Topic: Simulation and CI · 05_Advanced-Topics/03_ECU-Software-Architecture/17_Simulation-and-CI | M | recommended | 5 |
+| Topic: Mechanisms in Practice · 05_Advanced-Topics/03_ECU-Software-Architecture/19_Mechanisms-in-Practice | XL | required | 14 |
 | Topic: Open-Toolchain ECU Platform · 06_Product_Concepts/01_Open-Toolchain-ECU-Platform | L | recommended | 7 |
 
 ## M8 Atlas (21 cards)

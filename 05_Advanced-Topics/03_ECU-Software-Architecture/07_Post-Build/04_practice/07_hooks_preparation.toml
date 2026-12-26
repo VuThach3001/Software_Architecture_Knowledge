@@ -32,12 +32,12 @@ tolerance = 0.01
 explanation = "3 x 48 + 5,000 = 5,144 bytes. 5,144 / 8,192 = 62.8 %."
 
 [[item]]
-id = "ecu-post-build-q-0053"
+id = "ecu-post-build-q-0113"
 type = "numeric"
 status = "reviewed"
 part = 3
-prompt = "The hooks preparation takes 346 s of 588 s of post-link actions. What share is that, in percent?"
-answer = 59
+prompt = "In the invented demo build the actions after the link take 360 s, and the hooks preparation takes 120 s of them. What share is that, in percent?"
+answer = 33.3
 answer_unit = "%"
 tolerance = 0.02
 

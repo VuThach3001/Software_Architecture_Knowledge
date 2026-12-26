@@ -78,21 +78,22 @@ rubric = [
 ]
 
 [[item]]
-id = "ar-mode-management-q-0008"
+id = "ar-mode-management-q-0037"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
-prompt = "How many EcuM wakeup sources does the reference package configure?"
-answer = 7
-answer_unit = "sources"
+prompt = "An invented ECU stores its wakeup sources as a bit mask, one bit per source, starting at bit 0. The fourth source reports a wakeup. Which decimal mask value does it set?"
+answer = 8
+answer_unit = "mask value"
 abs_tolerance = 0
+explanation = "The fourth source uses bit 3, and 2 to the power of 3 is 8."
 
 [[item]]
-id = "ar-mode-management-q-0009"
+id = "ar-mode-management-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
-prompt = "In the reference package, which setting explains why no SW-C calls `EcuM_RequestRUN`?"
-options = ["Sleep support is set to FALSE", "ECU mode handling is switched off", "The default target is RESET", "Multicore support is switched off"]
+prompt = "Which part of the reference package plays the role of the RUN and POST_RUN states?"
+options = ["The action lists of the BswM", "The DRIVE and POSTDRIVE states of system control", "The start and stop hooks of the OS shell", "The init and shutdown lists of the EcuM"]
 answer = 1
-explanation = "`ECUM_CFG_MODE_HANDLING` is `STD_OFF` in `_neoout/EcuM_Cfg.h`; system control's DRIVE and POSTDRIVE replace RUN and POST_RUN. Multicore is on and the default target is OFF."
+explanation = "System control has its own state machine. Its DRIVE and POSTDRIVE states replace RUN and POST_RUN; the EcuM does start-up, reset-reason bookkeeping and the switch-off callouts."

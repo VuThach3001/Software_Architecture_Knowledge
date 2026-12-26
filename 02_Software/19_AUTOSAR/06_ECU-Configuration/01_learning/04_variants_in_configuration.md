@@ -106,21 +106,19 @@ checksum stored on both sides.
 > look set yet apply to no variant in your build.
 
 #### 2. In the Reference Package
-- Variation points are common — about 6,800 in the package's ARXML — and every one uses
-  `SwSysCond`; there is no post-build variant condition, no post-build criterion and no
-  module with `postBuildVariantUsed` set. Most conditions are bound at code-generation
-  time (5,689), a few dozen at pre-compile and link time, 11 at system-design time.
-- The largest single user is `NeoComVeh/NeoComScl_NetMtrx/neocomscl_netmtrx_signal_mapping_ecucvalues.arxml`
-  with about 3,000 variation points on the signal mapping.
-- System constants: `NeoGConf/NeoGConf_AR/neogconf_sy_ar_con.arxml` declares 3,965 of them, and
+- Variation points are common in the package's ARXML. They use
+  `SwSysCond`, a condition on system constants, and most of them are bound at code-generation
+  time.
+- A typical user is `NeoComVeh/NeoComScl_NetMtrx/neocomscl_netmtrx_signal_mapping_ecucvalues.arxml`,
+  with variation points on the signal mapping.
+- System constants: `NeoGConf/NeoGConf_AR/neogconf_sy_ar_con.arxml` declares them, and
   `neogconf_sy_ar_val.arxml` gives a value for each one in a value set with its own predefined
-  variant. The package holds ten value sets and ten predefined variants in all.
+  variant.
 - EcuC's `EcucVariationResolver` in `NeoConf/__CONFIG/config_ecucpartition_ecucvalues.arxml`
-  references three predefined variants (two from the NeoESC area, one for adjustable
-  system constants); there is no `EcucPostBuildVariants` container.
-- On the definition side 3,742 elements allow a post-build-variant value and 1,982 a
-  post-build-variant multiplicity; 99 modules declare `postBuildVariantSupport = true`.
-  The capability exists; this build does not use it.
+  references the predefined variants that the build resolves.
+- On the definition side an element can allow a post-build-variant value or
+  multiplicity, and a module declares `postBuildVariantSupport`. This is a capability of the
+  module. Whether a project uses it is visible in the values, in a container `EcucPostBuildVariants`.
 
 How system constants are named and grouped, and how switches become code, is the
 subject of the planned notes

@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-02-neoegspm"
+
+[[item]]
+id = "atlas-exhaust-system-q-0007"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What does \"PM\" in `NeoEGSPM` stand for?"
+options = ["Power management", "Particulate matter", "Pressure model", "Process monitor"]
+answer = 1
+explanation = "The package is about the soot sensor. Soot is particulate matter."
+
+[[item]]
+id = "atlas-exhaust-system-q-0008"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know which outside values the package uses. Which group do you open first?"
+options = ["`NeoEGSPMMon`", "`NeoEGSPMCoor`", "`NeoEGSPMIf`", "`NeoEGSPMSrv`"]
+answer = 2
+explanation = "The interface group collects the inputs of the ECU and of the sensor, and it holds the outputs."
+
+[[item]]
+id = "atlas-exhaust-system-q-0009"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why does `NeoEGSPM` have separate interface folders for its inputs and outputs?"
+model_answer = "The interface folders form the border of the package. All outside values enter at one place, and other packages read only the outputs. A change of a message or of a foreign signal then touches only the interface. The inner components can change without an effect on the readers."
+rubric = ["All outside values enter at one place", "Readers use only the outputs", "Inner parts can change without an effect outside"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0010"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where are the messages of the soot sensor defined?"
+back = "In the network data of `NeoComVeh`, not in `NeoEGSPM`."
+
+[[item]]
+id = "atlas-exhaust-system-q-0011"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which package exchanges requests and results with the soot sensor?"
+back = "`NeoPFlt`, the package of the particulate filter."
+
+[[item]]
+id = "atlas-exhaust-system-q-0012"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why does a soot sensor work in cycles?"
+back = "Soot collects on the sensor until a current can flow. Then a heater burns the soot away, and the sensor can start again."

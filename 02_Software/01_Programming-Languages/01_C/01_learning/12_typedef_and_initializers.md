@@ -11,7 +11,7 @@ sources:
   code:
     - { package: logs, path: "build.log" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -66,6 +66,9 @@ in a typedef, except for function pointers, where the name makes the code readab
 (`typedef struct Motor Motor;` with the members only in the `.c` file). For plain structs it is a matter of style: the Linux kernel writes
 `struct x`, embedded projects mostly use typedefs. Stay with one style. C11 allows the same typedef twice in one scope (6.7); C99 does not.
 
+![When two struct members swap places, a positional initialiser gives wrong values, designated initialisers stay right.](assets/12_typedef_and_initializers-by-name.svg)
+*Someone swaps two members of the struct. The list by position is now wrong without an error, the list by name stays right.*
+
 **What an initialiser guarantees.** All members that the initialiser leaves out are set like static objects: zero, 0.0 or `NULL`
 (6.7.9). `Config c = { 0 };` therefore clears every member. Padding bytes between members are not guaranteed, so do not compare structures with `memcmp`.
 A local variable *without* an initialiser has an indeterminate value.
@@ -100,8 +103,8 @@ Inside a function the object lives until the enclosing block ends. Do not store 
 stay in flash and can be read like a data sheet.
 
 #### 2. In the Reference Package
-- Typedefs come from shared generated headers, and some exist twice. "A typedef declared twice with the same type" is the most frequent
-  compiler warning of the build: 10,598 lines. The code is compiled as C99, where this is not allowed; in C11 it would be legal
+- Typedefs come from shared generated headers, and some exist twice. "A typedef declared twice with the same type" is a typical
+  compiler warning of a large build. The code is compiled as C99, where this is not allowed; in C11 it would be legal
   ([Build logs and failure triage](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/05_build_logs_and_failure_triage.md)).
 - The diagnostic "not enough initialisers" is set to warning level
   ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).

@@ -11,14 +11,14 @@ answer = 0
 explanation = "Patching works on the image with A2L facts only: address, layout, conversion and limits. The source is not needed; that is the point of patching."
 
 [[item]]
-id = "ecu-post-build-q-0034"
+id = "ecu-post-build-q-0111"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What did `exectarget.icecdp` change in the hex of the analysed build?"
+prompt = "The options of a calibration data processor in the mode \"DCM to hex\" name no dataset. What does the step do with the hex?"
 options = ["It wrote corrected values for all limit messages", "It wrote the values of a dataset into the hex", "Nothing; it acted as a consistency check", "It rewrote the axes so that all points rise"]
 answer = 2
-explanation = "The options name no dataset. The linker hex kept its time stamp, and the hex merge copies it unchanged."
+explanation = "Without a dataset there are no values to write. The tool still compares the values in the hex with their A2L description."
 
 [[item]]
 id = "ecu-post-build-q-0035"

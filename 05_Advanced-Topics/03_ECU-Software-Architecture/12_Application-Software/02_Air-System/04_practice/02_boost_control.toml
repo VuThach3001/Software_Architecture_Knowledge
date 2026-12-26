@@ -1,0 +1,65 @@
+note = "ecu-asw-air-system-n-02-boost-control"
+
+[[item]]
+id = "ecu-asw-air-system-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "What does the integral part of the boost governor do?"
+options = ["It gives the expected position at once", "It removes the error that remains over time", "It limits the speed of the turbocharger", "It smooths the noise of the pressure sensor"]
+answer = 1
+explanation = "The integral part keeps growing while an error exists. In steady state it carries what the pre-control does not know."
+
+[[item]]
+id = "ecu-asw-air-system-q-0009"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "The turbocharger position follows its set point well, but the boost pressure does not. Where do you look first?"
+options = ["In the power stage of the actuator", "In the position governor of `NeoDELib`", "In the filter of the set-point arbitration", "In the boost loop of the air system"]
+answer = 3
+explanation = "The inner loop does its work. The outer loop asks for the wrong position, or the air path has changed."
+
+[[item]]
+id = "ecu-asw-air-system-q-0010"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Invented values as in the note: pre-control 60 %, governor 0.4 % per kPa and 0.8 % per kPa and second, step 25 ms. The integral part starts at zero. The error is 25 kPa. What is the output after the first step?"
+answer = 70.5
+answer_unit = "%"
+abs_tolerance = 0.05
+explanation = "Proportional: 0.4 × 25 = 10 %. Integral: 0.8 × 25 × 0.025 = 0.5 %. Sum: 60 + 10 + 0.5 = 70.5 %."
+
+[[item]]
+id = "ecu-asw-air-system-q-0011"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Explain why the position loop runs in a faster raster than the boost loop."
+model_answer = "The two loops form a cascade. The boost pressure changes slowly, in tenths of a second, because the turbocharger must speed up and the pipes must fill. A slower raster is enough for it. The actuator motor moves within milliseconds, so its position governor needs a faster one. The inner loop must be faster, so that the outer loop can treat the position as reached."
+rubric = ["Name the outer pressure loop and the inner position loop", "Name the pressure loop as the slower one", "Connect the raster with the speed of the physics", "Say why the inner loop has to be the faster one"]
+
+[[item]]
+id = "ecu-asw-air-system-q-0012"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is compressor surge?"
+back = "Air pushes back through the compressor wheel when the flow drops suddenly while the pressure is still high. It is noisy and can damage the turbocharger."
+
+[[item]]
+id = "ecu-asw-air-system-q-0013"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is anti-windup?"
+back = "The integral part stops growing when the output has reached its limit. Without it the pressure would overshoot later."
+
+[[item]]
+id = "ecu-asw-air-system-q-0014"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How do `NeoTCPrt_ChrgNoiDet` and `NeoTCPrt_ChrgNoiCtl` share the work?"
+back = "The first detects the situation and sets status bits. The second turns the status into requested actuator positions."

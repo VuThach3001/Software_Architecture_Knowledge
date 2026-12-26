@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-05-neoegsdia"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0025"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know which value of a NOx sensor the control functions read. Which package is the right one?"
+options = ["`NeoEGSDia`", "`NeoEGSPrepn`", "`NeoDELib`", "`NeoExhDvP`"]
+answer = 1
+explanation = "`NeoEGSPrepn` prepares the value for its users. `NeoEGSDia` only judges the signal."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0026"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You open `NeoEGSDia` for the first time and want to see all inputs of one part. Where do you start?"
+options = ["In the class library of the part", "In the service folder of the part", "In the folder in `NeoConf`", "In the generated files of `_neoout`"]
+answer = 1
+explanation = "The service folder collects the inputs of a part. The package has no folder in `NeoConf`."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0027"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain the different jobs of `NeoHEGN`, `NeoEGSPrepn` and `NeoEGSDia`."
+model_answer = "`NeoHEGN` is the device. It talks to the sensor and provides its signals. `NeoEGSPrepn` prepares these signals for the control functions. `NeoEGSDia` stands beside this path. It looks at the signals, judges their quality and reports the result."
+rubric = ["`NeoHEGN` is the device of the sensor", "`NeoEGSPrepn` prepares the value for the users", "`NeoEGSDia` judges the signal and reports the result"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0028"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which signals does `NeoEGSDia` support?"
+back = "Oxygen or lambda signals and NOx signals. A common part holds what both need."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0029"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Does `NeoEGSDia` decide how the engine runs?"
+back = "No. It only judges signals. The coordination of the engine decides about the operation."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0030"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why is an electrical check not enough for a sensor in the exhaust gas?"
+back = "It finds a broken wire. It does not find an aged sensor that still delivers a signal of poor quality."

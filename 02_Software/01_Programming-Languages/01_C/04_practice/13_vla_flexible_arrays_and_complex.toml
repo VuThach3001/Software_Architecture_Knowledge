@@ -3,7 +3,7 @@ note = "c-n-13-vla-flexible-arrays-and-complex"
 [[item]]
 id = "c-q-1301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int n = 4; int v[n]; n = 10;` What is true after the last statement?"
 options = ["`v` has 10 elements, the new ones are zero", "`v` has 10 elements with random values", "`v` still has 4 elements", "The assignment to `n` is an error"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.7.6.2" }
 [[item]]
 id = "c-q-1302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`a` and `b` point to structures with a flexible array member. What does `*b = *a;` copy?"
 options = ["Only the pointer", "Only the fixed members", "Everything, data included", "Nothing, it is an error"]
@@ -25,7 +25,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.7.2.1" }
 [[item]]
 id = "c-q-1303"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "`typedef struct { uint32_t time; uint8_t length; uint8_t data[]; } Entry;` on a target where `uint32_t` is aligned to 4. How many bytes does `offsetof(Entry, data) + 6` give?"
 answer = 11
@@ -36,7 +36,7 @@ explanation = "data follows length directly at offset 5, and 5 + 6 = 11. sizeof(
 [[item]]
 id = "c-q-1304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A driver copies a received message into `uint8_t tmp[len];`, with `len` from the message. What are the risks, and how would you write it?"
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Length comes from outside", "Stack overflow without an error value", 
 [[item]]
 id = "c-q-1305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which macros tell that a C11 compiler has no VLAs or no complex numbers?"
 back = "`__STDC_NO_VLA__` and `__STDC_NO_COMPLEX__`."
@@ -57,7 +57,7 @@ back = "`__STDC_NO_VLA__` and `__STDC_NO_COMPLEX__`."
 [[item]]
 id = "c-q-1306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Rules for a flexible array member"
 back = "Written `type name[];`, last member, not the only named member. It adds nothing to sizeof; the memory behind it must be allocated."
@@ -65,7 +65,7 @@ back = "Written `type name[];`, last member, not the only named member. It adds 
 [[item]]
 id = "c-q-1307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Magnitude and phase of a `double complex z`"
 back = "`cabs(z)` and `carg(z)` from <complex.h>; the phase is in radians."

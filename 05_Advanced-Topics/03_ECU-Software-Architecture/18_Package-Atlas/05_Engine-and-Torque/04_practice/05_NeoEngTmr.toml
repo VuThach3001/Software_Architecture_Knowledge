@@ -1,0 +1,54 @@
+note = "atlas-engine-and-torque-n-05-neoengtmr"
+
+[[item]]
+id = "atlas-engine-and-torque-q-0025"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You write a function that needs the time since the engine stopped. What do you check first?"
+options = ["Whether the clock component can be copied", "Whether the running time can be reset", "Which engine-off time the neighbours read", "Which core the timer package uses"]
+answer = 2
+explanation = "Two components offer an engine-off time. Functions that work together should use the same one."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0026"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A project needs one more running-time counter. Where does the work start?"
+options = ["In the list in `NeoConf/NeoEngTmr`", "In the component `NeoTiOff_VdClk`", "In the adapter of `NeoCoEng`", "In the interrupt of a timer"]
+answer = 0
+explanation = "The running-time counters are described by a configuration list."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0027"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Why is an off-time harder to get than a running time?"
+model_answer = "The controller sleeps while the engine stands, so it cannot count. It needs a clock that keeps running, or a time from another controller. After waking up it calculates the difference of two clock values."
+rubric = ["The controller sleeps and cannot count", "A clock must keep running or another controller sends the time", "The result is a difference of two clock values"]
+
+[[item]]
+id = "atlas-engine-and-torque-q-0028"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What is `NeoTiOff_VdClk` for?"
+back = "It prepares a clock that also covers the sleep of the controller. Two of the off-times are calculated from it."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0029"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does `NeoTDev` read an off-time?"
+back = "Temperatures change while the engine stands. The off-time helps to find sensible first values."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0030"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do the letters `Vd` tell you in a folder name?"
+back = "The component is a virtual device: it offers a value and hides its source."

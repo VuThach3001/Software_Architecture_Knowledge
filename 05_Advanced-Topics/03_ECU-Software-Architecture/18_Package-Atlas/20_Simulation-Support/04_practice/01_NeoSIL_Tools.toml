@@ -1,0 +1,54 @@
+note = "atlas-simulation-support-n-01-neosil-tools"
+
+[[item]]
+id = "atlas-simulation-support-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The final A2L file of the virtual ECU has a wrong character encoding. In which package is the script that corrects it?"
+options = ["`NeoVBsw`", "`NeoTOOLCONF`", "`NeoSIL_Tools`", "`NeoVecuSup`"]
+answer = 2
+explanation = "`NeoSIL_Tools` holds the Python scripts around the build, one of them corrects the finished A2L file. `NeoTOOLCONF` only starts it."
+
+[[item]]
+id = "atlas-simulation-support-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know in which order the scripts of `NeoSIL_Tools` run. Which file do you open?"
+options = ["`sil_vecu_toolchain.neobam`", "`vECU_Creator.py`", "The workspace database", "The A2L file of the virtual ECU"]
+answer = 0
+explanation = "The order belongs to the tool chain in `NeoTOOLCONF/NeoMake`. A script does not know its neighbours."
+
+[[item]]
+id = "atlas-simulation-support-q-0003"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A colleague says: \"`NeoSIL_Tools` contains the simulated drivers.\" Correct this and say where three different parts of the simulation really are."
+model_answer = "`NeoSIL_Tools` contains only Python scripts that run on the build PC. The simulated drivers and the virtual operating system are in `NeoVBsw`. The router and other support code for drivers are in `NeoVecuSup`. The tool chain that starts the scripts is in `NeoTOOLCONF`."
+rubric = ["`NeoSIL_Tools` holds build scripts and no code of the virtual ECU", "Simulated drivers are in `NeoVBsw`", "Router in `NeoVecuSup` or tool chain in `NeoTOOLCONF`"]
+
+[[item]]
+id = "atlas-simulation-support-q-0004"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the creator script do?"
+back = "It fills the placeholders in the tool chain, the simulator settings and other files with the data of the present software version."
+
+[[item]]
+id = "atlas-simulation-support-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Does a script of `NeoSIL_Tools` run in the virtual ECU?"
+back = "No. All of them run on the build PC, before, between and after the two builds."
+
+[[item]]
+id = "atlas-simulation-support-q-0006"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where do most scripts get the name and version of the software from?"
+back = "From the workspace database, which knows the software version and all registered files."

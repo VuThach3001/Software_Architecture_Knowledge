@@ -1,0 +1,77 @@
+note = "ecu-mechanisms-in-practice-n-09-power-stage-faults-and-test-pulses"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0901"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A low-side output is on all the time. The chip has no check for a too small current. Which wire fault can it find?"
+options = ["Short to ground", "Short to battery", "Open load", "Short to ground and open load"]
+answer = 1
+explanation = "While the switch is on, a short to battery gives a very high current. Short to ground and open load need the off phase."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0902"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "All numbers are invented. The PWM period is 6 ms, the chip needs at least 60 us on and 150 us off. The active level switches the stage on. What is the shortest duty at which the on phase is tested, in percent?"
+answer = 1
+answer_unit = "%"
+abs_tolerance = 0.01
+explanation = "60 us / 6000 us = 1 %."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0903"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Same invented output: period 6 ms, at least 60 us on and 150 us off. Now the active level switches the stage off. What is the shortest duty at which the off phase is tested, in percent?"
+answer = 2.5
+answer_unit = "%"
+abs_tolerance = 0.01
+explanation = "With this polarity the duty is the off part: 150 us / 6000 us = 2.5 %."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0904"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "A short to battery was confirmed on a low-side output, and the output was switched off. Why does the software need a test pulse to see that the wire is repaired?"
+model_answer = "The output is off now. In the off state the pin is at battery voltage, both with a short to battery and with a good load. So the fault is hidden and its tested bit stays 0, which means unknown and not good. A test pulse switches the stage on for a very short time. In this phase the chip can measure the current and give a tested result. The load is too slow to move."
+rubric = ["The output is off after the fault", "Short to battery is visible only in the on phase", "Not tested means unknown, not good", "The pulse creates a short on phase"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0905"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Fault bit 0 and tested bit 0: what do you know about the output?"
+back = "Nothing. The result is unknown. It must not heal a fault and must not create one."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0906"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which three facts do you need before you can say what 100 % duty means for a load?"
+back = "The polarity of the signal, a possible inversion in the software, and the reaction of the chip to the level."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0907"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Name the three limits for a test pulse."
+back = "Longer than the minimum times of the chip, shorter than the reaction of the load, and rare enough that a stage with a short circuit does not get too hot."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0908"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "All numbers are invented. The software reads every 20 ms and confirms a fault after 160 ms of tested, bad results. Each tested read counts for 20 ms. The output repeats 80 ms on and 120 ms off. A short to battery is present, and the first tested read is at 0 ms. How many ms after the first read is the fault confirmed?"
+answer = 260
+answer_unit = "ms"
+abs_tolerance = 0
+explanation = "Eight tested reads are needed. The first on phase gives reads at 0, 20, 40 and 60 ms, the second one at 200, 220, 240 and 260 ms."

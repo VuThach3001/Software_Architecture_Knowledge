@@ -1,0 +1,54 @@
+note = "atlas-engine-and-torque-n-07-neotce"
+
+[[item]]
+id = "atlas-engine-and-torque-q-0037"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A boost pressure function needs the torque for which air must be prepared. Which folder of `NeoTCE` delivers it?"
+options = ["`NeoPthSet_TrqCalc`", "`NeoPthSet_OvrRunCoord`", "`NeoPthLead_TrqCalc`", "`NeoCoETS_StTrqLimCalc`"]
+answer = 2
+explanation = "Air is slow, so it follows the lead path."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0038"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which question can `NeoTCE` not answer?"
+options = ["How much fuel a torque needs", "Which torque the fast path wants", "Whether the wheels drive the engine", "Which inner torque belongs to a demand"]
+answer = 0
+explanation = "The conversion between torque and fuel quantity is the job of `NeoTME`."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0039"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "You want to change the meaning of a torque signal of `NeoTCE`. Why must you look beyond the torque path?"
+model_answer = "Many functions read the torque as a measure of the load, for example injection, exhaust and oil functions. They do not control the torque, but their maps depend on it. The cross reference shows all readers."
+rubric = ["Torque is used as a measure of the load", "Functions outside the torque path read it", "The cross reference shows the readers"]
+
+[[item]]
+id = "atlas-engine-and-torque-q-0040"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is the inner torque?"
+back = "The torque that combustion must produce, before the losses of the engine are taken away."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0041"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do \"lead\" and \"set\" mean in the folder names?"
+back = "Lead is the slow path, set is the fast path."
+
+[[item]]
+id = "atlas-engine-and-torque-q-0042"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What is overrun?"
+back = "The wheels drive the engine, for example when the vehicle rolls downhill in gear."

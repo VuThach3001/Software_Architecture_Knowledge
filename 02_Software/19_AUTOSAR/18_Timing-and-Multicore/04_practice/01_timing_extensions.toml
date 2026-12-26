@@ -70,12 +70,12 @@ abs_tolerance = 0
 [[item]]
 id = "ar-timing-and-multicore-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which kind of timing constraint do the reference package's `*_EOC.arxml` files contain?"
 options = ["Latency constraints on event chains", "Only execution-order constraints", "Periodic event triggering per task", "Execution-time budgets per runnable"]
 answer = 1
-explanation = "All 495 constraints in the 137 EOC files are execution-order constraints; no other constraint type appears in the package's ARXML."
+explanation = "EOC stands for execution-order constraint. The files say in which order entities or events run; they set no latency, period or time budget."
 source = { code = "NeoCanStack/CanIf/CanIf_EOC.arxml" }
 
 [[item]]

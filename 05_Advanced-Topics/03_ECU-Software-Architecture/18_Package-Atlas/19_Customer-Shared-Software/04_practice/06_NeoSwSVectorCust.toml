@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-06-neoswsvectorcust"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0031"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A setting of a module in `NeoSwSVectorCust` must change. What is the right way?"
+options = ["Edit `<Module>_Cfg.c` by hand", "Generate the files again with their tool", "Change the value in `_neoout`", "Delete the file, the build creates it"]
+answer = 1
+explanation = "The configuration files are results of a tool outside of this build. A change by hand would be lost and would not fit the tool data."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0032"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which file of a module does the RTE generator read?"
+options = ["`<Module>_swc.arxml`", "`<Module>_Cfg.c`", "`<Module>_Cfg.h`", "`<Module>.c`"]
+answer = 0
+explanation = "The component description holds the ports and runnables. The other files are input for the compiler."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0033"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A foreign module calls a standard service of your basic software. It compiles, but the result is always taken as an error. Describe what you compare."
+model_answer = "I compare the AUTOSAR release of both sides. The same function name can have other return values or data types in another release. I look at the header that the module includes, the type of the result and the values that the module compares with. The difference belongs into the adapter."
+rubric = ["Compare the AUTOSAR release of both sides", "Compare types and return values", "Correct the difference in the adapter, not in the delivered code"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0034"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where are the configuration files of a module in `NeoSwSVectorCust`?"
+back = "In the package itself, beside the source code. They are not generated in this build."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0035"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where are the values and the C configuration files of an own module, in contrast to `NeoSwSVectorCust`?"
+back = "The values are in `NeoConf`, and the generated C files are in `_neoout`."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0036"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why can a foreign module bring finished configuration files?"
+back = "It comes from another tool chain. Its configuration was made with another tool, and the result is a set of C files."

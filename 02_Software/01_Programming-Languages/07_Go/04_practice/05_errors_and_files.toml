@@ -1,0 +1,69 @@
+note = "go-n-05-errors-and-files"
+
+[[item]]
+id = "go-q-0501"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`err = fmt.Errorf(\"load: %v\", fs.ErrNotExist)`. What does `errors.Is(err, fs.ErrNotExist)` return?"
+options = ["true, the text is inside", "false, %v copies only the text", "It does not compile", "true, but only for *PathError"]
+answer = 1
+explanation = "Only %w keeps the original error inside the new one. With %v the connection is lost."
+source = { ref = "Go standard library", section = "Package errors" }
+
+[[item]]
+id = "go-q-0502"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`buf := make([]byte, 1024); n, err := f.Read(buf)`. What is guaranteed if `err == nil`?"
+options = ["buf holds the whole file", "n is 1024", "The first n bytes of buf are valid", "The file was closed"]
+answer = 2
+explanation = "Read may deliver fewer bytes than there is room for, and a larger file needs more calls. Use os.ReadFile or io.ReadAll for everything."
+
+[[item]]
+id = "go-q-0503"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`strings.Split(\"a, b\", \",\")` returns which parts?"
+options = ["`\"a\"` and `\" b\"`", "`\"a\"` and `\"b\"`", "`\"a,\"` and `\" b\"`", "`\"a\"`, `\",\"` and `\"b\"`"]
+answer = 0
+explanation = "Only the comma is removed; the space stays at the second part. Split with \", \" or trim each part."
+
+[[item]]
+id = "go-q-0504"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "Write in words what a function `saveConfig(name string, data []byte) error` must do so that a power failure never leaves half a file. Which errors do you return?"
+model_answer = """
+Create a temporary file in the same folder, write the data, call Sync so that it reaches the disk, close it, and then rename it to
+name. The old file exists until the rename, so there is always one complete file. Return the errors of create, write, sync, close and rename, each
+wrapped with %w and a short context, and remove the temporary file in the error case.
+"""
+rubric = ["Temporary file in the same folder", "Sync and Close with test of the error", "Rename at the end", "Errors wrapped with %w"]
+
+[[item]]
+id = "go-q-0505"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "`errors.Is` and `errors.As`"
+back = "Is: is this particular error value in the chain? As: is there an error of this type in the chain? If so, it is stored in the target variable."
+
+[[item]]
+id = "go-q-0506"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why only use `log.Fatal` in `main`?"
+back = "It ends the program with os.Exit(1), so deferred calls do not run and no caller can handle the error."
+
+[[item]]
+id = "go-q-0507"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What replaced `ioutil.ReadFile`?"
+back = "os.ReadFile (since Go 1.16). io.ReadAll replaced ioutil.ReadAll."

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">One number for the computer, fields for people</title>
+<desc id="d">time_t 1700000000 is split into the fields of struct tm and printed as text. Year and month have an offset.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v7{animation:kv7 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="460" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">One number for the computer, fields for people</text>
+<g class="s v0"><rect x="28" y="76" width="260" height="66" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="158" y="106.79" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">1700000000</text><text x="158" y="125.29" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">time_t</text></g>
+<g class="s v1"><rect x="26" y="74" width="264" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="28" y="76" width="260" height="66" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="158" y="106.15" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">61 January 2024</text><text x="158" y="124.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">typed in by hand</text></g>
+<g class="s v3"><path d="M294,109 L420,109" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M420,109 L410.0,114.5 L410.0,103.5 Z" fill="#d9730d"/><text x="357" y="102" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">gmtime()</text></g>
+<g class="s v3"><text x="436" y="100" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">struct tm</text></g>
+<g class="s v3"><rect x="28" y="176" width="150" height="54" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="103" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">123</text><rect x="178" y="176" width="150" height="54" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="253" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">10</text><rect x="328" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="403" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">14</text><rect x="478" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="553" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">22</text><rect x="628" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="703" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">13</text><rect x="778" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="853" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">20</text></g>
+<g class="s v4"><rect x="26" y="174" width="154" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="176" y="174" width="154" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="28" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="103" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">124</text><rect x="178" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="253" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0</text><rect x="328" y="176" width="150" height="54" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="403" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">61</text><rect x="478" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="553" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">12</text><rect x="628" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="703" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0</text><rect x="778" y="176" width="150" height="54" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="853" y="210.7" font-size="22" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0</text></g>
+<g class="s v2"><rect x="326" y="174" width="154" height="58" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><text x="103" y="168" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">tm_year</text></g>
+<g class="s v5"><text x="253" y="168" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">tm_mon</text></g>
+<g class="s v5"><text x="403" y="168" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">tm_mday</text></g>
+<g class="s v5"><text x="553" y="168" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">tm_hour</text></g>
+<g class="s v5"><text x="703" y="168" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">tm_min</text></g>
+<g class="s v5"><text x="853" y="168" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">tm_sec</text></g>
+<g class="s v3"><text x="103" y="250" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">+ 1900 = 2023</text></g>
+<g class="s v3"><text x="253" y="250" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">+ 1 = November</text></g>
+<g class="s v6"><path d="M478,256 L478,288" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M478,288 L472.5,278.0 L483.5,278.0 Z" fill="#d9730d"/></g>
+<g class="s v7"><text x="496" y="276" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">strftime()</text></g>
+<g class="s v2"><text x="496" y="276" font-size="14" fill="#152f43" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">mktime(), then strftime()</text></g>
+<g class="s v7"><rect x="28" y="292" width="900" height="52" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="478" y="324.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">2023-11-14 22:13:20</text></g>
+<g class="s v7"><rect x="26" y="290" width="904" height="56" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="28" y="292" width="900" height="52" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="478" y="324.4" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">2024-03-01 12:00:00</text></g>
+<g class="s v2"><rect x="26" y="290" width="904" height="56" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="24" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="391" r="11" fill="#152f43"/><text x="44" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="396" font-size="14" fill="#152f43" xml:space="preserve">time() gives one number:</text><text x="62" y="414" font-size="14" fill="#152f43" xml:space="preserve">seconds since 1970</text><text x="62" y="432" font-size="14" fill="#152f43" xml:space="preserve">(POSIX).</text>
+<rect x="255" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="255" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="391" r="11" fill="#152f43"/><text x="275" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="396" font-size="14" fill="#152f43" xml:space="preserve">gmtime() splits it. Watch</text><text x="293" y="414" font-size="14" fill="#152f43" xml:space="preserve">out: year minus 1900,</text><text x="293" y="432" font-size="14" fill="#152f43" xml:space="preserve">month from 0.</text>
+<rect x="486" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v7"><rect x="486" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="391" r="11" fill="#152f43"/><text x="506" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="396" font-size="14" fill="#152f43" xml:space="preserve">strftime() knows both</text><text x="524" y="414" font-size="14" fill="#152f43" xml:space="preserve">offsets and writes</text><text x="524" y="432" font-size="14" fill="#152f43" xml:space="preserve">readable text.</text>
+<rect x="717" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="717" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="391" r="11" fill="#152f43"/><text x="737" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="396" font-size="14" fill="#152f43" xml:space="preserve">mktime() also tidies up:</text><text x="755" y="414" font-size="14" fill="#152f43" xml:space="preserve">61 January 2024 is 1</text><text x="755" y="432" font-size="14" fill="#152f43" xml:space="preserve">March.</text>
+</svg>

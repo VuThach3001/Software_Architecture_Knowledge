@@ -1,0 +1,54 @@
+note = "atlas-fuel-system-n-01-neoflsply"
+
+[[item]]
+id = "atlas-fuel-system-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You look for the density of the fuel that all functions use. Which folder holds it?"
+options = ["`NeoFlSply_FuDataLib`", "`NeoRailP_...`", "`NeoLPSys_PSet`", "`NeoHPUn_...`"]
+answer = 0
+explanation = "Fuel data is in one library, so all users calculate with the same fuel."
+
+[[item]]
+id = "atlas-fuel-system-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A value for the fuel consumption looks wrong. With which group of folders do you start?"
+options = ["`NeoRailP_...`", "`NeoPSP...`", "`NeoFlSys_...`", "`NeoFuelT_...`"]
+answer = 2
+explanation = "`NeoFlSys_` stands for the fuel system as a whole: demand and consumption."
+
+[[item]]
+id = "atlas-fuel-system-q-0003"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Why is it useful that an actuator driver of `NeoFlSply` takes only a demand and does not know how it was calculated?"
+model_answer = "Driver and control are independent. A project can use another control function or another actuator without a change on the other side. The interface is one value, so each side can be tested alone."
+rubric = ["Driver and control are independent", "One side can be exchanged without the other", "The interface is a single value"]
+
+[[item]]
+id = "atlas-fuel-system-q-0004"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Which two sides does a common-rail system have?"
+back = "A low-pressure side from the tank to the pump, and a high-pressure side with pump and rail."
+
+[[item]]
+id = "atlas-fuel-system-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which injection packages read the rail pressure of `NeoFlSply`?"
+back = "For example `NeoInjHyd` and `NeoInjSys`."
+
+[[item]]
+id = "atlas-fuel-system-q-0006"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Is the control of the rail pressure a part of `NeoFlSply`?"
+back = "No. The package holds sensors, actuator drivers and service tests of the high-pressure side. Set point and control are not part of it."

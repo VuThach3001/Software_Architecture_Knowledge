@@ -1,0 +1,65 @@
+note = "ecu-asw-system-diagnosis-n-02-diagnostic-application"
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0008"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Where does the link between a DID and a plain signal of the list stand?"
+options = ["In the C code of the component", "In the calibration data", "In the transport protocol", "In the header of the Dcm"]
+answer = 1
+explanation = "A list in the calibration data connects DIDs with signal numbers, so a project can add a pair without new code."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0009"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A value must be calculated at the moment of the request. Which kind of signal fits?"
+options = ["A plain signal", "A bit combination", "A measurement point", "A virtual signal"]
+answer = 3
+explanation = "A virtual signal calls a function and returns its result."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0010"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "The internal temperature is 250 with 0.1 °C per step. The external value has 1 °C per step and an offset of 40. How many external steps stand in the answer, as a decimal number?"
+answer = 65
+answer_unit = "steps"
+abs_tolerance = 0.01
+explanation = "250 × 0.1 + 40 = 65."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0011"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "A sensor wire is broken, but the tester shows a normal temperature. Explain why, and say what the component should offer to the workshop."
+model_answer = "The component no longer trusts the sensor and uses a substitute value, so that other functions can go on. The temperature signal shows this substitute. The component should also offer the raw sensor voltage as a signal, because this value shows the problem. The stored fault completes the picture."
+rubric = ["Name the substitute value", "Say why the component uses it", "Ask for the raw value as a second signal", "Mention the stored fault as further information"]
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0012"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why can a pure measurement point not become a signal?"
+back = "The software only writes it for the measurement tool. No C code may read it back."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0013"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which file shows after the build whether a new signal was accepted?"
+back = "The report of the signal generator, `neosignals_report.txt`. It lists the signals with their conversion, and the errors."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0014"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is an ECUC fragment of a DID function?"
+back = "A small piece of Dcm configuration next to the code, with the number, the length and the function name."

@@ -1,0 +1,66 @@
+note = "ecu-bsw-security-n-07-software-update"
+
+[[item]]
+id = "ecu-bsw-security-q-0043"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "Release 7 has a known weakness and a genuine signature. Release 8 repairs it. What stops somebody from installing release 7 again?"
+options = ["The signature check of the new release", "The completeness check of all pieces", "The stored minimum security version", "The dependency check with other ECUs"]
+answer = 2
+explanation = "The signature of release 7 stays valid. Only a minimum version makes the ECU refuse it."
+
+[[item]]
+id = "ecu-bsw-security-q-0044"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A release of 6 MiB is sent in pieces of 4 KiB. How many pieces are needed?"
+answer = 1536
+answer_unit = "pieces"
+abs_tolerance = 0
+explanation = "6 × 1,024 KiB / 4 KiB = 1,536."
+
+[[item]]
+id = "ecu-bsw-security-q-0045"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "636 pieces are left after a break. Each takes 50 ms. How long does the rest of the transfer take?"
+answer = 31.8
+answer_unit = "s"
+abs_tolerance = 0.05
+explanation = "636 × 0.05 s = 31.8 s."
+
+[[item]]
+id = "ecu-bsw-security-q-0046"
+status = "reviewed"
+part = 3
+type = "written"
+prompt = "An ECU raises its minimum security version before the trial start of the new release. What can go wrong?"
+model_answer = "The new release may fail to start. The previous release now has a security version below the minimum, so the ECU must refuse it as well. No permitted software is left. The minimum should rise only after the confirmation."
+rubric = ["The new release can fail", "The old release is below the new minimum", "Raise the minimum after the confirmation"]
+
+[[item]]
+id = "ecu-bsw-security-q-0047"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What is the difference between a rollback and a downgrade attack?"
+back = "Rollback: a wanted return after an error. Downgrade attack: somebody installs an old release on purpose to get its weakness back."
+
+[[item]]
+id = "ecu-bsw-security-q-0048"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Which phase of an update needs a safe state of the vehicle?"
+back = "The activation. Download, installation and verification can run during normal operation if the hardware allows it."
+
+[[item]]
+id = "ecu-bsw-security-q-0049"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What does an update with one slot need in addition to an update with two slots?"
+back = "A copy step during the activation, a second check after it and a backup of the old version."

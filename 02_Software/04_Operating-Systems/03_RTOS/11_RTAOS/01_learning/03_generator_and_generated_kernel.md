@@ -11,7 +11,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost", symbols: [Os.h, Os_Cfg.h, Ioc.h, Os_ConfigInterrupts.h] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/corepost/libs", symbols: [RTAOS.a] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -102,10 +102,10 @@ The four output kinds of the table above are all visible in the build output. Th
 RTA-OS 12.3.0 (`rtaosgen`), runs in the `corepost` stage, called by the post-process script of
 the scheduling extension (`NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl`). It writes
 the public headers `Os.h`, `Os_Cfg.h`, `Os_ConfigInterrupts.h` and `Ioc.h` to
-`_neogen/neobuild/filegroup/includes/corepost`, 102 kernel and configuration C files and 7 port
+`_neogen/neobuild/filegroup/includes/corepost`, kernel and configuration C files and port
 assembler files to `src_files/corepost`, and a kernel library
 `_neogen/neobuild/module/corepost/libs/RTAOS.a` that it compiles itself. So the kernel reaches the
-linker as a library, not as sources: no compile list names the 102 C files, and the link uses a
+linker as a library, not as sources: no compile list names the generated C files, and the link uses a
 reduced copy of the library. The details (who copies which input, the options
 file, which services are removed and why) are in
 [Generated kernel and headers](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/03_generated_kernel_and_headers.md)
@@ -139,8 +139,7 @@ was decided by the generator, which is why the same `ActivateTask.c` serves ever
 | Kernel | Generator | Input | Output |
 |---|---|---|---|
 | RTA-OS | `rtaosgen` | AUTOSAR ARXML | Headers, C, port assembler, kernel library, report |
-| Trampoline (open OSEK/AUTOSAR) | `goil` | OIL | Configuration C and headers (public knowledge) |
-| ERIKA Enterprise | RT-Druid | OIL | Configuration and makefiles (public knowledge) |
+| Trampoline (open OSEK/AUTOSAR) | `goil` | OIL or ARXML | Configuration C and headers (public knowledge) |
 | FreeRTOS | none | `FreeRTOSConfig.h` macros | The same kernel sources, compiled with those macros |
 | Zephyr | Kconfig and devicetree scripts | Kconfig, devicetree | Generated headers; kernel built from source |
 

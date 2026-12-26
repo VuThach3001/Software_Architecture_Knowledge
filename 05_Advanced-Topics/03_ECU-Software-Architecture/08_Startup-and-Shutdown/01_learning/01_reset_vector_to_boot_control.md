@@ -9,7 +9,6 @@ sources:
   code:
     - { package: NeoBootCtrl, path: "NeoBootCtrl/neo_NeoBootCtrl" }
     - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_Main", symbols: [neo_Main_JumpTable_cau32, neo_Main_Core0] }
-    - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay", symbols: [neo_Main_JumpTable_cau32] }
 status: reviewed
 ---
 
@@ -20,8 +19,8 @@ status: reviewed
 ### Cue Column
 - What runs between the moment reset is released and the first line of the application?
 - Why does an ECU have several images (boot control, bootloader, application) instead of one?
-- How does the boot stage find where the application starts on each core?
-- Why does a boot stage find the next image through ids and a table, not through a fixed address?
+- In which ways can a boot stage find the next image and its entry functions?
+- What is the benefit of ids and a table compared with a fixed address?
 - Why is there no `main()` in the reference package?
 - What may the application assume about the content of its RAM when it starts?
 
@@ -63,8 +62,8 @@ covered in `02_Software/03_Microcontrollers/10_Bootloader-DFU`.
 
 #### 2. In the Reference Package
 
-![Power-on to first task, step by step](assets/01_reset_vector_to_boot_control-power-on-to-first-task.svg)
-*The whole topic in one picture: steps 1 to 5 are this note and the next two; step 6 is RAM and self-tests; steps 7 to 9 are EcuM, OS start and the first task.*
+![Nine steps from power-on through boot stage, per-core entry, EcuM and OS start to the first task](assets/01_reset_vector_to_boot_control-power-on-to-first-task.svg)
+*The whole topic in one picture: steps 1 to 5 are this note and the next two; step 6 prepares the stack and the RAM of each core (notes 03 and 04); steps 7 to 9 are EcuM, OS start and the first task.*
 
 ##### The chain of images
 The reference package delivers the first two software stages as hex files, not as C code:
@@ -77,24 +76,27 @@ The reference package delivers the first two software stages as hex files, not a
 | Customer bootloader | Reprogramming image | Separate image, outside this workspace |
 | Application | The software built from this workspace | `_bin/neobuild` hex |
 
-Boot control does not need to know the address of the next image. Its configuration names
-the target by two ids instead: one id says **which block** of the memory layout is meant,
-the other says **which entry** of that block is wanted. The addresses are looked up at run
-time (to verify). Section 3 plays this through with invented numbers.
+##### How a boot stage can find the next image
+Boot stage and application are built separately, so they need a contract about the hand-over.
+In any product there are three common ways:
 
-##### How the application is found
-The application's memory-layout module (`NeoConf/NeoBswLib/neo_MemLay`) generates a header
-for the application block. Part of this header is an **info table**: a list of entries
-with a tag, a size and an address. One entry points to `neo_Main_JumpTable_cau32`.
+| Way | What both sides must agree on |
+|---|---|
+| Fixed address | the address of the first instruction |
+| Header with a start address | the place and the format of the header |
+| **Info table** with tagged entries (tag, size, address) | the place of the table and the tag of the wanted entry |
 
-The jump table is a constant array with one entry per available core, each the address of
-`neo_Main_Core0` … `neo_Main_Core5` (see note 03). A reader needs only two facts: where
-the block starts, and which tag it is looking for. All other addresses may change from
-build to build.
+The third way is the most flexible one: a reader needs only two facts, where the block starts and which tag
+it is looking for. All other addresses may change from build to build. Section 3 plays this through with
+invented numbers.
+
+On the application side, the entry functions of the reference package are listed in a **jump table**: a
+constant array with one entry per available core, each the address of `neo_Main_Core0` … `neo_Main_Core5`
+(see note 03).
 
 > [!NOTE]
-> There is no `main()`. Each core's first C function is its `neo_Main_Core<n>`, taken
-> from the jump table. It ends with the call of `EcuM_Init`, which does not return in
+> There is no `main()`. Each core's first C function is its
+> `neo_Main_Core<n>`. It ends with the call of `EcuM_Init`, which does not return in
 > normal operation, because `StartOS` runs inside it.
 
 ##### Two programs, one RAM
@@ -156,7 +158,7 @@ After a reset caused by a trap, the same chain runs again from the start (note 1
 | Cortex-M MCU | Reset handler from the vector table at address 0 | Fixed vector table; bootloader jumps to the application's vector table |
 | Multicore automotive MCU | Vendor boot ROM | Boot header in flash names the start address (to verify per device) |
 | Embedded Linux | ROM → SPL → U-Boot | Environment variables and partition table |
-| The reference package | Vendor ROM → NeoBootCtrl → bootloader → application | Block and entry are named by ids and looked up in an info table |
+| The reference package | Vendor ROM → NeoBootCtrl → bootloader → application | Contract between separately built images; entry functions listed per core |
 
 What carries over to any platform: a tiny, stable first stage; an image header that the
 stage before can check; and a table of entry points instead of a hard-coded address.

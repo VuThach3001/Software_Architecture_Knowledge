@@ -23,7 +23,7 @@ status: reviewed
 - Why can no A2L address be known before the absolute link?
 - What does DWARF debug information add to the ELF symbol table for address calculation?
 - What is an ADX file, and which two ADX files does the reference package build?
-- Where does the net gain of 82,733 elements in the final ADX come from?
+- Why does the final ADX have more elements than the one from the ELF?
 - How does a struct member or a bit field get its own address?
 - Which later steps read the final ADX besides the A2L merge?
 
@@ -69,13 +69,13 @@ note follows only the steps.
 
 ```mermaid
 flowchart LR
-    ELF["_bin/neobuild/&lt;project&gt;.elf"] --> ADC["asap2.adc.greenhills<br/>address calculator, 13 s"]
-    ADC --> A1[("&lt;project&gt;_adc.adx<br/>1,081,344 elements")]
+    ELF["_bin/neobuild/&lt;project&gt;.elf"] --> ADC["asap2.adc.greenhills<br/>address calculator"]
+    ADC --> A1[("&lt;project&gt;_adc.adx")]
     A1 --> MRG["ADX processing<br/>first part of asap2.a2lmerge"]
     MAP["mapping ADX files<br/>adlcal_mapadl.lst"] --> MRG
-    CUS["16 extra ADX files<br/>customer_adl.lst"] --> MRG
+    CUS["extra ADX files<br/>customer_adl.lst"] --> MRG
     CORE["core export list"] --> MRG
-    MRG --> A2[("&lt;project&gt;.adx<br/>1,164,077 elements")]
+    MRG --> A2[("&lt;project&gt;.adx")]
     A2 --> USE["A2L template,<br/>hex merge, hooks preparation,<br/>resource model"]
 ```
 *Two ADX files: one straight from the ELF, one merged with mappings and extra files. The merged one is used by four later steps.*
@@ -84,42 +84,27 @@ flowchart LR
 The action runs the compiler-suite layer's `addresscalc` task, configured in
 `_neogen/neobuild/module/asap2/opt/…_addresscal.opt`: input `_bin/neobuild/<project>.elf`, output
 `_neogen/neobuild/module/asap2/<project>_adc.adx`, log `_neolog/neobuild/module/asap2/address_calculator.log`.
-It takes about 13 seconds and writes an XML file of 448 MB with **1,081,344** memory
+It writes a very large XML file of memory
 elements. Each element carries a label name, a category, an absolute address and a
 size; most also carry the compilation unit and its folder and an offset from their root
 symbol; arrays carry element count and element size, bit fields their bit position and
-width, functions often a stack consumption (15,760 of them).
+width, functions often a stack consumption.
 
-<details>
-<summary>Elements by category in the ELF-derived ADX</summary>
-
-| Category | Elements |
-|---|---|
-| DATA | 854,714 |
-| ARRAY | 70,128 |
-| COMPILER (linker-generated labels) | 67,636 |
-| STRUCTURE | 41,338 |
-| FUNCTION | 30,517 |
-| POINTER | 11,843 |
-| LABEL | 4,992 |
-| UNION | 176 |
-
-</details>
+The categories are DATA, ARRAY, STRUCTURE, UNION, POINTER, FUNCTION, LABEL and COMPILER (labels that the linker generates).
 
 ##### Step 2: merge (`asap2.a2lmerge`, first part)
 The A2L merge action starts with "ADX processing" (options in
 `_neogen/neobuild/module/asap2/opt/a2lmerger_internal.opt`, switch `--enable_adc`). It reads:
 - the ELF-derived ADX above;
 - the **mapping ADX files** listed in `adlcal_mapadl.lst`: one from the RTE's A2L part
-  generator (`ar_a2lgen_mapping.adx`, 463 name mappings) and two from the data stage;
-- **16 extra ADX files** listed in `customer_adl.lst`: one address-offset file from the
-  customer shared software (`NeoSwSCust/NeoSwSCust_Common`) and 15 generated into `_neoout` by the
+  generator (`ar_a2lgen_mapping.adx`) and two from the data stage;
+- **extra ADX files** listed in `customer_adl.lst`: an address-offset file from the
+  customer shared software (`NeoSwSCust/NeoSwSCust_Common`) and files generated into `_neoout` by the
   fault-management and diagnostic configuration;
 - the list of core configuration exports, used to shift the addresses of affected elements.
 
-It writes `_neogen/neobuild/module/asap2/<project>.adx`: 474 MB and **1,164,077** elements, of
-which 221,357 carry a mapping label name next to their ELF label name, and 13 have the
-category "unknown". The log line order shows the inputs: ADX, optimised labels, mapping
+It writes `_neogen/neobuild/module/asap2/<project>.adx`. An element with a mapping
+carries the mapping label name next to its ELF label name. The log line order shows the inputs: ADX, optimised labels, mapping
 list, customer ignore list, customer ADX list, core list, then sorting and writing.
 
 ##### Who reads the final ADX
@@ -131,8 +116,8 @@ list, customer ignore list, customer ADX list, core list, then sorting and writi
 
 > [!TIP]
 > When an A2L object has no address, check the final ADX first: if the name is missing
-> there, the problem is a mapping or a name, not the linker. The merge option
-> "skip elements with missing address" means such objects silently disappear from the A2L.
+> there, the problem is a mapping or a name, not the linker. With the merge option
+> "skip elements with missing address", such objects silently disappear from the A2L.
 
 #### 3. Worked Example
 **One member, one bit.** A self-made structure `Demo_st` holds a `uint16` curve of
@@ -140,22 +125,22 @@ eight points at offset 0x0C and a status byte with a 3-bit field at bit position
 
 | Step | Source | Value |
 |---|---|---|
-| Root symbol address | symbol table | 0x6000_1000 |
+| Root symbol address | symbol table | 0x2000_1000 |
 | Member offset | DWARF member location | 0x0C |
-| Member address | root + offset | 0x6000_100C |
+| Member address | root + offset | 0x2000_100C |
 | Array element size and count | DWARF array type | 2 bytes × 8 |
-| Last element address | 0x6000_100C + 7 × 2 | 0x6000_101A |
+| Last element address | 0x2000_100C + 7 × 2 | 0x2000_101A |
 | Bit field | DWARF bit position and width | bit 2, 3 bits, mask 0x1C |
 
 An ADX entry for the curve would carry the root offset 0x0C, the element size and count;
-the A2L `CHARACTERISTIC` gets the member address 0x6000_100C, and an A2L `BIT_MASK`
+the A2L `CHARACTERISTIC` gets the member address 0x2000_100C, and an A2L `BIT_MASK`
 of 0x1C describes the bit field. If the A2L calls the curve `Demo_Curve_C` while the C
 member is `Demo_st.curve`, a mapping entry links both names.
 
-**Counts.** 1,164,077 − 1,081,344 = 82,733 is a *net* gain. The merge log shows both
-directions: it first drops 219 root symbols (with all their sub-elements) that are not
-unique, leaving 1,080,458 elements; the three mapping files bring it to 1,081,343; the
-16 extra ADX files and the core list make up the rest.
+**Counts.** The merge works in both directions. An invented example: the ELF gives 1,000 elements. The merge first
+drops root symbols (with all their sub-elements) that are not
+unique, here 10 elements, so 990 are left. The mapping files add 40 and the
+extra ADX files 50. The final ADX has 1,080 elements, a *net* gain of 80.
 
 #### 4. Elsewhere
 

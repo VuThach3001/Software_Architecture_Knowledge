@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Embedding: where does s.Name come from?</title>
+<desc id="d">Sensor contains a Device without a field name. The compiler looks for a name first in Sensor and then one level deeper, in Device.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:1}
+.v4{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 7.8s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 7.8s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v2{animation:kv2 7.8s linear infinite}
+@keyframes kv3{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v3{animation:kv3 7.8s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 7.8s linear infinite}
+}
+</style>
+<rect width="960" height="470" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Embedding: where does s.Name come from?</text>
+<rect x="28" y="66" width="350" height="238" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="223" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="247" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="271" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="94.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">type Sensor struct {</text>
+<text x="42" y="118.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    Device</text>
+<text x="42" y="142.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    Unit   string</text>
+<text x="42" y="166.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    offset int</text>
+<text x="42" y="190.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="42" y="214.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="238.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">s.Unit</text>
+<text x="42" y="262.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">s.Name    // s.Device.Name</text>
+<text x="42" y="286.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">s.Label() // s.Device.Label()</text>
+<rect x="430" y="72" width="500" height="280" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="448" y="98" font-size="17" fill="#152f43" font-weight="700" xml:space="preserve">s : Sensor</text>
+<rect x="456" y="114" width="290" height="170" rx="10" fill="#d9f2d9" stroke="#6aa56a" stroke-width="1.5"/>
+<text x="472" y="140" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">Device</text>
+<rect x="476" y="152" width="118" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="535" y="172.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Name</text><text x="535" y="191.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">ntc1</text>
+<g class="s v1"><rect x="474" y="150" width="122" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="608" y="152" width="118" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="667" y="172.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Port</text><text x="667" y="191.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="476" y="218" width="250" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="601" y="238.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Label()</text><text x="601" y="257.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">method of Device</text>
+<g class="s v2"><rect x="474" y="216" width="254" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="766" y="114" width="144" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="838" y="134.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Unit</text><text x="838" y="153.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">°C</text>
+<g class="s v0"><rect x="764" y="112" width="148" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="766" y="176" width="144" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="838" y="196.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">offset</text><text x="838" y="215.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">3</text>
+<g class="s v3"><text x="456" y="316" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">1. look here</text></g>
+<g class="s v4"><text x="580" y="316" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">2. then in the embedded Device</text></g>
+<rect x="24" y="380" width="296" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="380" width="296" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="401" r="11" fill="#152f43"/><text x="44" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="406" font-size="14" fill="#152f43" xml:space="preserve">Unit is a field of Sensor itself: found</text><text x="62" y="424" font-size="14" fill="#152f43" xml:space="preserve">at once.</text>
+<rect x="332" y="380" width="296" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="332" y="380" width="296" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="401" r="11" fill="#152f43"/><text x="352" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="406" font-size="14" fill="#152f43" xml:space="preserve">Name is not in Sensor. The compiler</text><text x="370" y="424" font-size="14" fill="#152f43" xml:space="preserve">looks one level deeper and finds it in</text><text x="370" y="442" font-size="14" fill="#152f43" xml:space="preserve">Device.</text>
+<rect x="640" y="380" width="296" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="640" y="380" width="296" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="401" r="11" fill="#152f43"/><text x="660" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="406" font-size="14" fill="#152f43" xml:space="preserve">Label works the same way. It gets</text><text x="678" y="424" font-size="14" fill="#152f43" xml:space="preserve">only the Device, not the whole</text><text x="678" y="442" font-size="14" fill="#152f43" xml:space="preserve">Sensor.</text>
+</svg>

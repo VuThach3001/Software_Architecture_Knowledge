@@ -9,7 +9,7 @@ sources:
     - { title: "ISO C11 (draft N1570)", section: "5.1.2.4, 7.26", url: "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsTaskPriority, OsTaskActivation] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -37,6 +37,9 @@ status: draft
 **A thread is a second flow of control in the same program.** Starting one is cheaper than starting a process, and data
 needs no copying: a pointer is valid in every thread. The same fact is the danger. A wild pointer in one thread damages
 all of them, and two threads that use the same variable need rules ([note 36](36_thread_synchronization.md)).
+
+![A second thread sums one half of an array while the main thread sums the other half. Join waits and the results are added: 21.](assets/35_threads-shared-and-own.svg)
+*Both threads read the same array, but each has its own stack. `pthread_join` is the point where the results are safe to use.*
 
 **What threads are good for**
 - *Waiting without stopping:* one thread waits for the network while another serves the user.
@@ -97,11 +100,11 @@ No threads, but *tasks* of the AUTOSAR OS. They are fixed in the configuration, 
 
 | | POSIX thread | Task there |
 |---|---|---|
-| Created | At run time, any number | 97 tasks, all known at build time |
+| Created | At run time, any number | In the configuration, all known at build time |
 | Life | Often a loop that blocks | Starts, runs to the end, is activated again; none ever waits for an event |
 | Stop until something happens | Condition variable, `read` | Not possible inside a task: the next activation does it |
 | Core | Any, the kernel moves it | Fixed |
-| Order | Mostly fair sharing | Highest priority runs, 0 to 22 |
+| Order | Mostly fair sharing | Highest priority runs |
 
 Sources and details:
 [Tasks, scheduling and preemption](../../../04_Operating-Systems/01_OS-Fundamentals/01_learning/01_tasks_scheduling_and_preemption.md) and

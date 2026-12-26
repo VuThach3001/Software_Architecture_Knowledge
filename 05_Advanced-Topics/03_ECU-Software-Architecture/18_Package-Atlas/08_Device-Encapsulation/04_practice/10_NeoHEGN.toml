@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-10-neohegn"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0055"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A new control function needs the NOx concentration. From which package should it read?"
+options = ["From `NeoHEGN`, the device", "From `NeoEGSPrepn`, the preparation", "From `NeoEGSDia`, the diagnosis", "From `NeoComVeh`, the vehicle layer"]
+answer = 1
+explanation = "The chain is device, preparation, use. The prepared value is the one for control functions."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0056"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The sensor supplier changes the layout of a message. Where does the work start?"
+options = ["In the network data of `NeoComVeh`", "In the heater control of `NeoHEGN`", "In the configuration of the ADC", "In the library folders of `NeoDELib`"]
+answer = 0
+explanation = "The sensor sends its values on a bus. The messages are defined in the network data."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0057"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Compare a NOx sensor with its own electronics and an analogue sensor. What is different for the software of the ECU?"
+model_answer = "For an analogue sensor the ECU measures a voltage and converts it with a curve. A sensor with its own electronics has already done this and sends physical values in messages. The ECU takes the values and the status from the messages, and sends commands such as the release of the heater."
+rubric = ["Analogue: measure a voltage and convert it", "Own electronics: values arrive in messages", "The ECU also sends commands, for example for the heater"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0058"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two signals does the sensor of `NeoHEGN` deliver?"
+back = "The NOx concentration and a lambda signal, which tells how much oxygen is left in the exhaust gas."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0059"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why does a NOx sensor have a heater?"
+back = "Its ceramic element works only when it is hot."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0060"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does the adapter of `NeoHEGN` have two processes in the same task?"
+back = "The first one prepares common inputs before the other components run. The second one passes on status values that these components have formed."

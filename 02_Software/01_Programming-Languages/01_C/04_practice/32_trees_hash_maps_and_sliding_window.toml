@@ -3,7 +3,7 @@ note = "c-n-32-trees-hash-maps-and-sliding-window"
 [[item]]
 id = "c-q-3201"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The keys 10, 20, 30, 40, 50 are inserted in this order into an empty, unbalanced binary search tree. How many levels does it have?"
 answer = 5
@@ -14,7 +14,7 @@ explanation = "Each key is larger than all before, so it becomes the right child
 [[item]]
 id = "c-q-3202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A hash table with linear probing deletes a key by marking its slot as empty. What is the effect?"
 options = ["Later searches may miss other keys", "The table can no longer be filled", "The load factor becomes too high", "The hash function must be changed"]
@@ -24,7 +24,7 @@ explanation = "A search stops at an empty slot. Keys that were pushed past the d
 [[item]]
 id = "c-q-3203"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A moving average over 5 samples has the running sum 150. The oldest sample is 20, the new one is 45. What is the new mean?"
 answer = 35
@@ -35,7 +35,7 @@ explanation = "150 - 20 + 45 = 175, and 175 / 5 = 35."
 [[item]]
 id = "c-q-3204"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An ECU must find a record for one of 300 fixed ids. Compare a sorted const table with a hash map and choose one."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Keys are fixed at build time", "Table in flash, no RAM", "At most 9 s
 [[item]]
 id = "c-q-3205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which tree walk returns the keys of a binary search tree in sorted order?"
 back = "In-order: left subtree, node, right subtree."
@@ -57,7 +57,7 @@ back = "In-order: left subtree, node, right subtree."
 [[item]]
 id = "c-q-3206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Load factor of a hash table: definition and rule of thumb"
 back = "Entries divided by slots. Above about 0.7, linear probing becomes clearly slower. A lower factor costs memory."
@@ -65,7 +65,7 @@ back = "Entries divided by slots. Above about 0.7, linear probing becomes clearl
 [[item]]
 id = "c-q-3207"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why use integers for the running sum of a sliding window?"
 back = "Integer addition and subtraction are exact. With float each step rounds, and the error stays in the sum."

@@ -84,15 +84,15 @@ map next to the executable as an output of the build).
 
 #### 2. In the Reference Package
 One full build produces 6,575 objects in a single folder (`_neogen/neobuild/filegroup/objects`),
-three archives in `_neogen/neobuild/filegroup/linker/libs` — one project archive of about 157 MB,
+three archives in `_neogen/neobuild/filegroup/linker/libs` — one project archive,
 an OS archive and a reduced OS archive, built by the Green Hills archiver `ax` from MRI scripts — a relocatable
-ELF of about 184 MB, the final ELF of about 121 MB (with DWARF), a map of about 68 MB, and
-an Intel HEX file. The map has an image summary (base and size of 607 output sections), a
+ELF, the final ELF (with DWARF), a map, and
+an Intel HEX file. The map has an image summary (base and size of the output sections), a
 module summary, all symbols sorted by address and by name, a global cross reference and a
 linker section map. The hex is generated twice — with the Green Hills converter `gsrec`,
 called through the compiler-abstraction tool, and with a GNU `objcopy` — and the hex tool
 compares the two (`hexcompare`), a cheap guard against a tool error. The hex in
-`_bin/neobuild` (about 40 MB) is the result of later post-build steps that patch calibration
+`_bin/neobuild` is the result of later post-build steps that patch calibration
 data, merge hex files and add checksums. Details:
 [From sources to a flashable image](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/01_from_sources_to_a_flashable_image.md)
 and [Post-Build](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/07_Post-Build/README.md).

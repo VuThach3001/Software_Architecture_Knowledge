@@ -67,7 +67,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "`_EcucValuesPro.arxml`"
-back = "Completed values written by a module's export action (9 modules, e.g. NvM, Dem, Fee, MemIf), defaults filled in. NvM: 79 blocks with 18 to 38 parameter values each, where the project file may set only one. File class `PJTECUCVPRO`."
+back = "Completed values written by a module's export action (9 modules, e.g. NvM, Dem, Fee, MemIf), defaults filled in. For an NvM block it holds every parameter, where the project file may set only one. File class `PJTECUCVPRO`."
 
 [[item]]
 id = "ecu-configuration-process-q-0069"

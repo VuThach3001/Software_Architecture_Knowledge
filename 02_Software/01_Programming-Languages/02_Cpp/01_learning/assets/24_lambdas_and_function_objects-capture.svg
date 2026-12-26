@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Captured by value or by reference?</title>
+<desc id="d">A lambda with limit in the capture stores a copy of 10. A lambda with an ampersand stores a reference. After limit is changed to 50 the two lambdas give different answers for 20.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+.v6{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="450" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Captured by value or by reference?</text>
+<rect x="28" y="66" width="440" height="190" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="103" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="127" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="151" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="175" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="199" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="223" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="94.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int limit = 10;</text>
+<text x="42" y="118.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">auto byCopy = [limit](int x)</text>
+<text x="42" y="142.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">              { return x &gt; limit; };</text>
+<text x="42" y="166.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">auto byRef = [&amp;limit](int x)</text>
+<text x="42" y="190.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">             { return x &gt; limit; };</text>
+<text x="42" y="214.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">limit = 50;</text>
+<text x="42" y="238.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">byCopy(20);  byRef(20);</text>
+<g class="s v4"><rect x="610" y="72" width="200" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="710" y="105.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">limit = 10</text></g>
+<g class="s v5"><rect x="610" y="72" width="200" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="710" y="105.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">limit = 50</text></g>
+<g class="s v2"><rect x="608" y="70" width="204" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="510" y="196" width="190" height="64" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="605" y="223.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">byCopy</text><text x="605" y="242.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">limit = 10</text>
+<g class="s v0"><rect x="508" y="194" width="194" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><rect x="730" y="196" width="190" height="64" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="825" y="223.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">byRef</text><text x="825" y="242.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">reference</text></g>
+<g class="s v1"><rect x="728" y="194" width="194" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M825,194 L770,132" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M770,132 L780.8,135.8 L772.5,143.1 Z" fill="#375165"/></g>
+<g class="s v0"><path d="M650,132 L605,192" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M605,192 L606.6,180.7 L615.4,187.3 Z" fill="#d9730d"/></g>
+<g class="s v0"><text x="652" y="172" font-size="13" fill="#375165" xml:space="preserve">copy</text></g>
+<g class="s v3"><text x="605" y="294" font-size="17" fill="#2e7d32" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">20 &gt; 10: true</text></g>
+<g class="s v3"><text x="825" y="294" font-size="17" fill="#b71c1c" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">20 &gt; 50: false</text></g>
+<rect x="24" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="381" r="11" fill="#152f43"/><text x="44" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="386" font-size="14" fill="#152f43" xml:space="preserve">[limit] stores a copy of</text><text x="62" y="404" font-size="14" fill="#152f43" xml:space="preserve">the value 10 in the</text><text x="62" y="422" font-size="14" fill="#152f43" xml:space="preserve">lambda.</text>
+<rect x="255" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="381" r="11" fill="#152f43"/><text x="275" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="386" font-size="14" fill="#152f43" xml:space="preserve">[&amp;limit] stores a</text><text x="293" y="404" font-size="14" fill="#152f43" xml:space="preserve">reference to the variable.</text>
+<rect x="486" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="381" r="11" fill="#152f43"/><text x="506" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="386" font-size="14" fill="#152f43" xml:space="preserve">limit becomes 50. The</text><text x="524" y="404" font-size="14" fill="#152f43" xml:space="preserve">copy stays 10.</text>
+<rect x="717" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="381" r="11" fill="#152f43"/><text x="737" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="386" font-size="14" fill="#152f43" xml:space="preserve">byCopy(20) compares</text><text x="755" y="404" font-size="14" fill="#152f43" xml:space="preserve">with 10, byRef(20) with</text><text x="755" y="422" font-size="14" fill="#152f43" xml:space="preserve">50.</text>
+</svg>

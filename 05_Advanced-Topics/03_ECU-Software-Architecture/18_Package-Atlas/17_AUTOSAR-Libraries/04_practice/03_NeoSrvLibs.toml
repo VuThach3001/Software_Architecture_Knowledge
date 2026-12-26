@@ -1,0 +1,58 @@
+note = "atlas-autosar-libraries-n-03-neosrvlibs"
+
+[[item]]
+id = "atlas-autosar-libraries-q-0013"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You need to solve a small system of linear equations. Which module do you open?"
+options = ["`Mfl_AR`", "`Efx`", "`neo_SrvExt`", "`neo_SrvMT`"]
+answer = 3
+explanation = "Matrices and solvers are not part of the AUTOSAR libraries. The extension `neo_SrvMT` offers them."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0014"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "What decides which chip-specific bodies the math libraries use?"
+options = ["The processor in the `Mcu` configuration", "A macro that each calling file must set", "A list in `NeoConf/NeoSrvPT`", "The order of the folders in the build"]
+answer = 0
+explanation = "A generator derives a header from the `Mcu` configuration. The selection headers of the libraries read it."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0015"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "You write a new platform module that adds two numbers with saturation and calculates a check number over a buffer. Which packages do you use, and why?"
+model_answer = """
+For the addition, Mfx in NeoSrvLibs: it has a standardised name, so the module can move to another AUTOSAR platform. For
+the check number, Crc in NeoE2EServices, because NeoSrvLibs does not contain the CRC library. NeoSrvPT is not
+needed: its names serve the application and older code.
+"""
+rubric = ["Mfx from NeoSrvLibs for the addition", "Reason: standardised name", "Crc from NeoE2EServices for the check number"]
+
+[[item]]
+id = "atlas-autosar-libraries-q-0016"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "`Mfx` and `Mfl`: what does the last letter say?"
+back = "`x`: fixed point. `l`: floating point."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0017"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where is the algorithm of a library function such as `Mfx_Add_…`?"
+back = "Usually in a header with inline bodies (`*_Inl.h`), or in a folder for the chip. The C file with the public name is often only a shell."
+
+[[item]]
+id = "atlas-autosar-libraries-q-0018"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Content of `neo_SrvExt`"
+back = "Ramps and ramped switches in the style of the older services, a ring buffer, decompression and sorting of indices. The module itself is not part of AUTOSAR."

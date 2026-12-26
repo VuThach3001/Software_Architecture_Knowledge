@@ -1,0 +1,65 @@
+note = "open-toolchain-ecu-platform-n-01-what-is-tool-independent"
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0001"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A project moves to another RTE generator. Which of these is made again and not ported by hand?"
+options = ["The linker script of the project", "The device drivers of the chip", "The task bodies of the RTE", "The start-up code of each core"]
+answer = 2
+explanation = "Task bodies are generated. The new generator writes its own version from the same description. The other three are text written for one tool or one chip."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0002"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A supplier delivers a component as object code. What must match besides the RTE header?"
+options = ["The compiler and its options", "The name of the build system", "The version of the A2L file", "The editor for the ARXML files"]
+answer = 0
+explanation = "SWS_RTE 5.1.2.1 names the same compiler with compatible options, in both operating modes of the RTE generator."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0003"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "The compile list has 6,551 C files and the RTE generator wrote 99 of them. 382 files of the list include an Rte header directly, among them all 99 generated ones. How many other C files include an Rte header directly?"
+answer = 283
+answer_unit = "files"
+abs_tolerance = 0
+explanation = "382 − 99 = 283. These files must compile against the new headers without an edit."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0004"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "The OS configuration is a standard AUTOSAR value file. Explain why another kernel still cannot use all of it."
+model_answer = "The file also holds vendor containers, for example the one that names the port of the kernel. Another tool can read the standard part with tasks and alarms, but it ignores the vendor part. Somebody must supply that information in the form the new tool expects."
+rubric = ["A standard format can hold vendor content", "Gives an example such as the port container", "The missing information must be supplied in another way"]
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0005"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Name the three groups in a change of tools."
+back = "It stays (interfaces, source, descriptions). It is ported by hand (linker script, start-up, drivers). It is made again by the new tool (RTE, kernel, configuration code)."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0006"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Which hard part of the port is a legal question?"
+back = "The right to use the standard. The AUTOSAR documents are for information, and commercial exploitation needs a licence."
+
+[[item]]
+id = "open-toolchain-ecu-platform-q-0007"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "Why change only one tool at a time?"
+back = "The rest of the chain stays as the reference, so a new difference points to the tool that changed."

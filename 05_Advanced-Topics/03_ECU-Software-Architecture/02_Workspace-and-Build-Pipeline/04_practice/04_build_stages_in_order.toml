@@ -11,14 +11,14 @@ answer = 0
 explanation = "The performance log has a start time and duration per action; `build.log` prints each action as one block when it ends."
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0028"
+id = "ecu-workspace-and-build-pipeline-q-0064"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "`corepost.dsmplausibility` started at 14:35:32. Which action's end decided that?"
+prompt = "In the invented demo build `corepost.dsmplausibility` starts at 10:17. Which action's end decides that?"
 options = ["`data.msrdatavalidate`", "`data.msra2lgen`", "`data.data`", "`rtegen.codegen.rtegen`"]
 answer = 0
-explanation = "The validation ended at 14:35:32 and has a solid (data) edge to it; `data.msra2lgen`, its dashed predecessor, had ended at 14:32:12."
+explanation = "The validation ends at 10:17 and has a solid (data) edge to it; `data.msra2lgen`, its dashed predecessor, ended at 10:15."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0029"
@@ -31,33 +31,33 @@ answer = 0
 explanation = "Only the longest chain of dependent actions fixes the wall-clock time."
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0030"
+id = "ecu-workspace-and-build-pipeline-q-0065"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "The data stage's actions add up to about 38 minutes but the stage lasts 17.5 minutes of wall clock. How many minutes does the overlap save?"
-answer = 20.5
+prompt = "In the invented demo build the data stage's actions add up to 26 minutes but the stage lasts 12 minutes of wall clock. How many minutes does the overlap save?"
+answer = 14
 answer_unit = "min"
 tolerance = 0.05
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0031"
+id = "ecu-workspace-and-build-pipeline-q-0066"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Explain why adding up the `Time taken` lines of `build.log` gives about 77 minutes, while the software build really takes about 57 minutes."
+prompt = "Adding up the `Time taken` lines of `build.log` gives 54 minutes for the invented demo build, but it really takes 40 minutes. Explain why."
 model_answer = """
 `build.log` prints each action's output as one block with its duration when the action ends, so the log
 looks strictly sequential. The performance log shows start times: after `data.eos`, four data actions
-(`msrdatavalidate`, `data`, `neoparvalospgen`, `msra2lgen`) start within 20 seconds and overlap. Their 38
-minutes of action time fill only 17.5 minutes of wall clock, so the sum of all actions overstates the
-real duration by about 20 minutes.
+(`msrdatavalidate`, `data`, `neoparvalospgen`, `msra2lgen`) start close together and overlap. The 26
+minutes of action time of the data stage fill only 12 minutes of wall clock, so the sum of all actions overstates the
+real duration by 14 minutes.
 """
 rubric = [
   "`build.log` blocks are printed when an action ends",
   "The performance log gives start times",
   "Four data actions overlap",
-  "Overlap saves about 20 minutes",
+  "Overlap saves 14 minutes",
 ]
 
 [[item]]

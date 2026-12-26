@@ -1,0 +1,69 @@
+note = "atlas-communication-stack-n-01-neocanstack"
+
+[[item]]
+id = "atlas-communication-stack-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to read the C code of the CAN driver. Where do you find it?"
+options = ["In `NeoCanStack/neo_Can`, one C file per service", "In `_neoout/Can.c`, generated from a template of `neo_Can`", "In `NeoConf/NeoCanStack/Can`, next to the values", "In `Mcal`, together with the other hardware drivers"]
+answer = 1
+explanation = "`neo_Can` holds no C file. The template `neo_CanMcan_Src_c.xpt` becomes `Can.c` during the build."
+
+[[item]]
+id = "atlas-communication-stack-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A long diagnostic message on CAN is joined wrongly. Which folder do you open first?"
+options = ["`NeoCanStack/CanIf`", "`NeoCanStack/CanSM`", "`NeoComPtc/CanTp`", "`NeoComServices/Com`"]
+answer = 2
+explanation = "`NeoCanStack` works on single frames. Joining frames to a long message is the job of the transport layer, which is in `NeoComPtc`."
+
+[[item]]
+id = "atlas-communication-stack-q-0003"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "`NeoConf/NeoCanStack` has no folder for `CanSM`. Where are its values?"
+options = ["In `NeoComVeh/NeoComScl_NetMtrx`", "In `NeoComServices/ComM`", "In `NeoIoExtDev`", "In `NeoComCo/NeoNmAppl_Std`"]
+answer = 0
+explanation = "The general switches of the stack and the values per bus are stored with the network data of the vehicle layer."
+
+[[item]]
+id = "atlas-communication-stack-q-0004"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "The CAN network does not go online. Which modules do you check, in which order, and what does each one tell you?"
+model_answer = "First ComM in `NeoComServices`: does any user request the network? Then `CanSM`: did it receive the request, and in which state is it, for example in bus-off recovery? Then `CanIf` and the driver: is the controller started and are the PDUs switched on? In parallel `CanTrcv`: is the transceiver in normal mode? `CanTrcv` depends on the device driver in `NeoIoExtDev`."
+rubric = [
+  "Starts with the request at ComM",
+  "Names `CanSM` as the module that starts the network and recovers from bus-off",
+  "Checks controller mode through `CanIf` and the driver",
+  "Checks the transceiver mode in `CanTrcv`",
+]
+
+[[item]]
+id = "atlas-communication-stack-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Five modules of `NeoCanStack`"
+back = "`neo_Can` (driver), `CanIf` (interface), `CanSM` (start, stop, bus-off), `CanNm` (network management), `CanTrcv` (transceiver)."
+
+[[item]]
+id = "atlas-communication-stack-q-0006"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "How does `CanNm` receive its messages here?"
+back = "`CanIf` calls a function in `NeoComCo`, and this function passes the message on to `CanNm`."
+
+[[item]]
+id = "atlas-communication-stack-q-0007"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which package drives the chip that contains the CAN transceiver?"
+back = "`NeoIoExtDev`. `CanTrcv` calls its driver for the external device."

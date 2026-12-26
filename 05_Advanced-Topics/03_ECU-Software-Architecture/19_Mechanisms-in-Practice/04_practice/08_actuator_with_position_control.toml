@@ -1,0 +1,77 @@
+note = "ecu-mechanisms-in-practice-n-08-actuator-with-position-control"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0801"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "Why does the deviation monitoring compare the position with an expected position instead of the set point?"
+options = ["The set point is not available in a slower task.", "The set point has another unit than the position.", "A healthy flap always follows its set point with a delay.", "The expected position is independent of the request."]
+answer = 2
+explanation = "During a fast movement a healthy flap is behind its set point. The expected position includes this delay, so only a real deviation counts."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0802"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "All numbers are invented. A flap has learned end stops of 0.70 V (closed) and 4.50 V (open). The sensor gives 3.17 V. What is the position in percent?"
+answer = 65
+answer_unit = "%"
+abs_tolerance = 0.2
+explanation = "(3.17 - 0.70) / (4.50 - 0.70) = 2.47 / 3.80 = 65 %."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0803"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "All numbers are invented. Set point 60 %, position 57 %, Kp = 2, Ki = 4 per second, step time 0.01 s, last I part 8.0 %. The pre-control curve is 6 + 0.15 x set point. Which duty does the governor calculate in this step, in percent?"
+answer = 29.12
+answer_unit = "%"
+abs_tolerance = 0.02
+explanation = "Pre-control 6 + 9 = 15. P = 2 x 3 = 6. I = 8.0 + 4 x 3 x 0.01 = 8.12. The sum is 29.12 %."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0804"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "The application asks for 50 %, but the flap does not move and the duty is 0. Describe how you search for the cause."
+model_answer = "Record the chain together: request, set point, position, governor output and duty. If the set point is already wrong, look at the coordination and the limits. If the set point is good and the duty is 0, go through the enable levels from top to bottom: function in the build, process in the schedule, switch word, permission, conditions such as the supply, request for the power stage. The first level that says no is the cause or leads to it."
+rubric = ["Measures the whole chain in one recording", "Finds the first value that is wrong", "Checks the enable levels in order", "Names at least three levels, for example build, schedule, switch word, permission"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0805"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Pre-control, P part, I part: what does each one react to?"
+back = "Pre-control reacts to the set point, without waiting for an error. The P part reacts to the present deviation. The I part collects past deviations."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0806"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "What is anti-windup, and when is it needed?"
+back = "The I part stops growing when the output is at its limit. Without it, a blocked flap would collect a large I part and be pushed much too long after the release."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0807"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "Why is a newly learned end stop accepted only inside a voltage window?"
+back = "A flap that is blocked half-way would otherwise teach a wrong stop. Then every calculated position would be wrong."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-0808"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "All numbers are invented. The real closed stop is 0.70 V and the open stop is 4.50 V. By mistake the software uses 0.90 V as the closed stop. Which position does it calculate for a flap that really stands at 25 % (1.65 V)?"
+answer = 20.83
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "(1.65 - 0.90) / (4.50 - 0.90) = 0.75 / 3.60 = 20.83 %. The error is about 4 percentage points."

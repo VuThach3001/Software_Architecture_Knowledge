@@ -73,7 +73,7 @@ sequenceDiagram
   participant PR as Power-on-cleared RAM
   participant INI as DriverInitOne
   participant MR as RAM mirror (saved zone)
-  participant T50 as NeoTask_C0_Q1_50ms
+  participant T50 as Cyclic task
   participant NV as NvM
   CPU->>RR: exception vector
   RR->>TL: log callback
@@ -86,7 +86,7 @@ sequenceDiagram
   T50->>NV: neo_TrapLog_Proc writes the blocks step by step
   T50->>PR: release the temporary log
 ```
-*Read top to bottom: the trap is logged in the exception context, survives the trap reset in power-on-cleared RAM, is copied into the RAM mirror during the next start and reaches NvM from a 50 ms task.*
+*Read top to bottom: the trap is logged in the exception context, survives the trap reset in power-on-cleared RAM, is copied into the RAM mirror during the next start and reaches NvM from a cyclic task.*
 
 ##### Who calls the logger
 The reset module owns the exception vectors. Its exception handling structure in
@@ -129,11 +129,12 @@ below).
 
 ##### From RAM to NvM
 - In `EcuM_AL_DriverInitOne`, after `NvM_ReadAll` and `Dcm_Init`,
-  `neo_TrapLog_Update_RamMirror_Ini` treats the NvM data as a **ring buffer of 4 trap
-  instances** (`NEO_TRAPLOG_INSTANCE_NB`). If a new trap is waiting, it shifts older
+  `neo_TrapLog_Update_RamMirror_Ini` treats the NvM data as a **ring buffer of trap
+  instances**. Their number is a configuration value (`NEO_TRAPLOG_INSTANCE_NB`); with an invented value of 3,
+  the fourth trap overwrites the oldest entry. If a new trap is waiting, it shifts older
   entries by one and copies the new trap from the temporary variables to index 0 of the
   RAM mirror. The mirror arrays are `VAR_SAVED_ZONE` (the TrapRst class).
-- `neo_TrapLog_Proc` in `NeoTask_C0_Q1_50ms` looks for a new entry in the mirror and writes
+- `neo_TrapLog_Proc` in a cyclic task looks for a new entry in the mirror and writes
   it to NvM. The log is larger than one block, so the function asks for one block per call.
 - When the log is stored, the temporary log is released.
 
@@ -143,10 +144,10 @@ The remaining risk is a loss of supply before the last block is written. How the
 handles failed writes and damaged entries is left out here on purpose.
 
 #### 3. Worked Example
-A null pointer is dereferenced on core 2 in a 10 ms task. The data abort enters
+A null pointer is dereferenced in a cyclic task. The data abort enters
 `neo_Reset`, `neo_TrapLog_Handler` writes the log, and the trap reset follows. RAM init
 after a trap keeps the PoRst class that holds the log. In the next `DriverInitOne` the
-mirror is updated, and the 50 ms task then writes it to NvM.
+mirror is updated, and the cyclic task then writes it to NvM.
 
 A developer has read the log and wants function names. **The addresses are invented.** The
 map file of the same build says:
@@ -174,7 +175,7 @@ is why an id of the software belongs in the log.
 
 | Platform | Capture | Survives reset in | Persisted by |
 |---|---|---|---|
-| Reference package | `neo_Reset` → `neo_TrapLog_Handler` | Power-on-cleared RAM, then a saved-zone mirror | Ring buffer in NvM, written from a 50 ms task |
+| Reference package | `neo_Reset` → `neo_TrapLog_Handler` | Power-on-cleared RAM, then a saved-zone mirror | Ring buffer in NvM, written from a cyclic task |
 | Cortex-M (typical) | HardFault handler stacks registers | `.noinit` RAM | Flash write after reboot |
 | Zephyr | `k_sys_fatal_error_handler`, coredump | Retained memory | Coredump backend (flash, UART) |
 | Linux | Kernel oops/panic | pstore / ramoops | pstore filesystem |

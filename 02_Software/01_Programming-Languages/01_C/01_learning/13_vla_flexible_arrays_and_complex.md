@@ -10,7 +10,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rules 18.7, 18.8" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -72,6 +72,9 @@ Frame *f = malloc(sizeof(Frame) + length);
 ```
 
 One allocation instead of two: header and data lie side by side, one `free` releases both. The pattern fits messages, log entries and strings with a length.
+
+![A flexible array member adds nothing to sizeof. malloc provides the bytes behind the header.](assets/13_vla_flexible_arrays_and_complex-frame.svg)
+*The array adds nothing to `sizeof`. Header and data come from one `malloc` and go back with one `free`.*
 
 Mistakes:
 

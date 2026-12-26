@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout", symbols: [EcuM_Cfg_Startup.c, EcuM_Cfg_Shutdown.c, NvM_ReadAll, NvM_WriteAll] }
     - { package: NeoConf, path: "NeoConf/SWAdp/swadp.c", symbols: [Rte_Start] }
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [ShutdownOS, ShutdownAllCores] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -147,8 +147,8 @@ and signal the master, which waits for all of them and then calls `ShutdownAllCo
 
 The EcuM *module* still contains the standard path: `NeoESM/EcuM/EcuM_MainFunction.c` calls
 `EcuM_OnGoOffOne`, `BswM_Deinit`, `SchM_Deinit` and `ShutdownAllCores` or `ShutdownOS`. The
-project never enters it: apart from the BswM's (unconfigured) action, no code calls
-`EcuM_GoDownHaltPoll`. OS start on all six cores is covered in
+entry is `EcuM_GoDownHaltPoll`. Here system control takes the decision and uses its own path. OS
+start on all six cores is covered in
 [08 Starting the OS](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/08_starting_the_os.md).
 
 #### 3. Worked Example

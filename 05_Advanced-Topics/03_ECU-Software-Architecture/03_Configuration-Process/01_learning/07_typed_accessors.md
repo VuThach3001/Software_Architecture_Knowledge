@@ -57,7 +57,7 @@ decides which elements are visible in a given variant (2.4.7).
 module definition — `NvM.java`, `ComM.java`, `Os.java`, `neo_OsShell.java`, … — and the root
 class `EcucValues.java`. All 218 carry the same time stamp, 13:14 on the day of the run: just
 after the schedule converter (13:13) and before the configuration process starts, so they are
-regenerated from the parameter definitions for each run (to verify which tool step writes them).
+regenerated from the parameter definitions for each run, in the session of phase 1 before its first action.
 
 ```mermaid
 flowchart TB
@@ -129,8 +129,8 @@ for (NvM.NvMBlockDescriptor b : nvm.getNvMBlockDescriptors()) {
 The typed version cannot misspell a parameter without failing to compile, and the IDE can
 list every parameter of a container. Its price: when a definition changes, the accessor
 classes and every generator that uses them must be regenerated and recompiled — which is why
-the reference package writes them, like the compiled generators in `.bin`, outside the steps
-of the two build phases ([Generators and templates](06_generators_and_templates.md)).
+the reference package writes the accessors anew before the first action of phase 1. The compiled generators in
+`.bin` come from the Java compiler of the workbench ([Generators and templates](06_generators_and_templates.md)).
 
 #### 4. Elsewhere
 | | Generic access | Typed accessors |

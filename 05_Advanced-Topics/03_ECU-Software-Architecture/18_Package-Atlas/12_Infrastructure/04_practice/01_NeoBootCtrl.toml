@@ -1,0 +1,64 @@
+note = "atlas-infrastructure-n-01-neobootctrl"
+
+[[item]]
+id = "atlas-infrastructure-q-0001"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Two projects use the same hardware, but their boot stages behave differently. Which generated output do you compare first?"
+options = ["The hex files of the code parts", "The `neo_NeoBootCtrl_Report.txt` files", "The reset vectors of `neo_Reset`", "The `.hxt` templates of the package"]
+answer = 1
+explanation = "The code parts come from fixed templates. The difference starts in the project's values, which also select optional parts, and the report shows them as readable tables."
+
+[[item]]
+id = "atlas-infrastructure-q-0002"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which file in `NeoBootCtrl` tells the build that there is a generate action?"
+options = ["The `.hxt` template of the code part", "The JSON file of the device", "The parameter definition in ARXML", "The `_NEOBAM.arxml` manifest"]
+answer = 3
+explanation = "The manifest declares the actions of a package. The parameter definition only describes what can be configured."
+
+[[item]]
+id = "atlas-infrastructure-q-0003"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain why `NeoBootCtrl` contains no C source, although it builds a program that runs on the ECU."
+model_answer = """
+The boot code is delivered as finished binary templates for the supported hardware. The package does not compile
+it. Its own source is a Java generator. It reads the project's values and the device data, computes a
+configuration hex, and writes it next to the code parts from the templates. The post-build steps merge all parts
+into the image.
+"""
+rubric = [
+  "Boot code is delivered as binary templates",
+  "The package's own source is a generator in Java",
+  "Project values become a separate configuration hex",
+  "Post-build merges the parts into the image",
+]
+
+[[item]]
+id = "atlas-infrastructure-q-0004"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Generator folder of `neo_NeoBootCtrl`: what is in `devices`, `hxt`, `hexgen` and `templates`?"
+back = "`devices`: device data as JSON. `hxt`: binary templates of the boot code. `hexgen`: Java classes that compute the configuration hex. `templates`: FreeMarker templates for headers and the report."
+
+[[item]]
+id = "atlas-infrastructure-q-0005"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two packages use an export of `NeoBootCtrl` at build time, and for what?"
+back = "`NeoBswLib` (module `neo_Reset`): lists of resets and traps. `NeoCB` (`FlashConfig`): data about the boot block. Both avoid a second hand-written list."
+
+[[item]]
+id = "atlas-infrastructure-q-0006"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What does AUTOSAR Classic say about the boot stage?"
+back = "It does not specify it. The EcuM only offers functions to select and read a boot target (SWS_ECUStateManager 7.11.1)."

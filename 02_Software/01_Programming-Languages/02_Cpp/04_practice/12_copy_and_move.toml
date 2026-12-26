@@ -1,0 +1,71 @@
+note = "cpp-n-12-copy-and-move"
+
+[[item]]
+id = "cpp-q-1201"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "`Buffer b = a;` Which function runs?"
+options = ["The copy assignment operator", "The default constructor, then the copy assignment", "The move constructor", "The copy constructor"]
+answer = 3
+explanation = "b does not exist before this line, so it is a construction. Assignment needs an object that is already alive: `b = a;`."
+
+[[item]]
+id = "cpp-q-1202"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "A class has a user-written destructor and no other special functions. What does `T b = std::move(a);` do?"
+options = ["It copies, because no move constructor is generated", "It moves each member in turn", "It does not compile", "It calls the destructor of a first"]
+answer = 0
+explanation = "A declared destructor stops the generation of the move functions. The const T & of the copy constructor accepts the rvalue, so it copies silently."
+source = { ref = "ISO C++17 (draft N4659)", section = "[class.copy.ctor]" }
+
+[[item]]
+id = "cpp-q-1203"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A vector with doubling capacity (1, 2, 4, 8 ...) grows to 8 elements by emplace_back. The element type has a noexcept move. How many moves happen in total?"
+answer = 7
+answer_unit = "moves"
+abs_tolerance = 0
+explanation = "Growth moves 1, 2 and 4 old elements: 7. New elements are built in place."
+
+[[item]]
+id = "cpp-q-1204"
+type = "written"
+status = "reviewed"
+part = 1
+prompt = "A class owns memory through a raw pointer and has only a constructor and a destructor. Describe what goes wrong in `{ T a{5}; T b = a; }` and give the two best repairs."
+model_answer = """
+The generated copy constructor copies only the address, so a and b own the same block. At the end of the block b is destroyed first and
+frees the memory; then a frees it a second time, which is undefined and often ends with a heap error. Best repair: use std::vector or
+std::unique_ptr as member and write no special functions (rule of zero). Otherwise write or delete all five functions (rule of five),
+with a deep copy or with copying forbidden.
+"""
+rubric = ["Only the address is copied", "Two owners, double delete", "Rule of zero with a container or smart pointer", "Rule of five, or copying deleted"]
+
+[[item]]
+id = "cpp-q-1205"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Rule of zero and rule of five"
+back = "Zero: use members that manage themselves and write none of the five special functions. Five: if you write a destructor for a resource, decide about both copies and both moves too."
+
+[[item]]
+id = "cpp-q-1206"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why mark a move constructor `noexcept`?"
+back = "A growing std::vector moves its elements only if the move cannot throw. Otherwise it copies them (if copying is possible)."
+
+[[item]]
+id = "cpp-q-1207"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why not write `return std::move(result);` for a local variable?"
+back = "It prevents the compiler from building result directly at the caller. Plain `return result;` is elided or moved automatically."

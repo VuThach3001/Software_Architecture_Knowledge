@@ -78,21 +78,22 @@ rubric = [
 ]
 
 [[item]]
-id = "ar-mode-management-q-0026"
+id = "ar-mode-management-q-0040"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
-prompt = "How many ComM channels does the reference package configure?"
+prompt = "An invented ComM has bus A with 3 users and bus B with 1 user. Two users of bus A and the user of bus B request FULL. How many users must release their request before both buses can go to sleep?"
 answer = 3
-answer_unit = "channels"
+answer_unit = "users"
 abs_tolerance = 0
+explanation = "Highest wins per channel: bus A needs both of its requests released, bus B needs its one."
 
 [[item]]
 id = "ar-mode-management-q-0027"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the reference package, who sets `ComM_CommunicationAllowed` to TRUE?"
 options = ["A BswM action list", "The EcuM after StartOS", "An NM application init process", "`ComM_Init` itself"]
 answer = 2
-explanation = "`NmAppl_Std_Proc_Ini` in `_neoout/nmappl_std_comm_lcfg.c` sets it TRUE for all channels; the BswM has no ComM actions."
+explanation = "`NeoNmAppl_Std_Proc_Ini` in `_neoout/neonmappl_std_comm_lcfg.c` sets it from an init task. In the standard sequence, a BswM action would do this."

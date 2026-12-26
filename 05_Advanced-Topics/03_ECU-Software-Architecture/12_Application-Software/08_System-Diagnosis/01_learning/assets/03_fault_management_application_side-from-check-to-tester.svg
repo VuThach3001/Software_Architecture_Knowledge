@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From a broken wire to the tester</title>
+  <desc id="description">All values are invented. The component measures 4.92 volts, above its limit of 4.80 volts. After 300 milliseconds the fault check becomes failed. The function identifier of the pump test loses its permission. In the workshop the tester reads the trouble code, here the placeholder EX-01, and the stored voltage. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">From a broken wire to the tester</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+
+  <path d="M32 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="128" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="132" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">IN THE ECU</text>
+  <text class="small" x="754" y="90">WORKSHOP</text>
+  <path d="M730 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Component</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M34 84H172" stroke="#a33a3a" stroke-dasharray="6 6"/>
+      <path d="M34 119H84L104 72H172"/>
+    </g>
+    <text class="key" x="17" y="177">4.92 V</text>
+    <text class="body" x="17" y="210">The limit is 4.80 V.</text>
+    <text class="body" x="17" y="233">It reports &#8220;bad&#8221;.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Fault check</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <circle cx="68" cy="96" r="24" fill="#fff"/>
+      <path d="M68 80V96L79 103"/>
+      <path d="M104 96H122 M116 89L123 96L116 103"/>
+      <path d="M136 84L160 108 M160 84L136 108" stroke="#a33a3a" stroke-width="5"/>
+    </g>
+    <text class="key" x="17" y="177">HtrT_High</text>
+    <text class="body" x="17" y="210">Bad for 300 ms,</text>
+    <text class="body" x="17" y="233">so it has failed.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Function</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <circle cx="103" cy="96" r="28" fill="#fff"/>
+      <path d="M92 84V108 M114 84V108" stroke-width="7"/>
+    </g>
+    <text class="key" x="17" y="177">Pump test</text>
+    <text class="body" x="17" y="210">It has no permission</text>
+    <text class="body" x="17" y="233">and stops.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Tester</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#e0e0e0"/>
+    <g class="icon">
+      <rect x="58" y="66" width="98" height="59" rx="7" fill="#fff"/>
+      <path d="M71 82H143 M71 96H128 M71 110H110"/>
+    </g>
+    <text class="key" x="17" y="177">EX-01</text>
+    <text class="body" x="17" y="210">The code comes with</text>
+    <text class="body" x="17" y="233">the stored 4.92 V.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The component delivers the test, the check and the function. The project chooses code and links.</text>
+</svg>

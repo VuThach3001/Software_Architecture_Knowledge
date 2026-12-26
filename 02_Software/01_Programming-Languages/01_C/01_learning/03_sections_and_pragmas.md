@@ -12,7 +12,7 @@ sources:
     - { title: "GNU C Preprocessor manual", section: "Pragmas", url: "https://gcc.gnu.org/onlinedocs/cpp/Pragmas.html" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -46,6 +46,9 @@ flowchart LR
 Start-up code copies `.data` from flash to RAM and clears `.bss` before `main`, because C requires
 static objects to have their initial values before the program starts. So `static int a = 5;` costs flash *and* RAM,
 `static int b;` costs RAM only. Static variables are never on the heap or the stack.
+
+![Code, constants and start values are in flash. Start-up code copies .data to RAM and clears .bss, then main starts.](assets/03_sections_and_pragmas-startup.svg)
+*Before `main` starts, the start-up code copies `.data` from flash to RAM and clears `.bss`.*
 
 **Why name a section.** Fast code in tightly coupled memory, a RAM block that survives a reset, a
 calibration area that can be flashed alone, a table at a fixed address, data of one core or protection domain together.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">The base object lies inside the derived one</title>
+<desc id="d">A TempSensor contains a complete Sensor and adds its own member. A reference to Sensor still refers to the whole object. A copy into a Sensor takes only the base part.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:1}
+.v2{opacity:0}
+.v3{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 32.73%{opacity:1} 33.33%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 7.8s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v1{animation:kv1 7.8s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 32.73%{opacity:0} 33.33%{opacity:1} 66.07%{opacity:1} 66.67%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 7.8s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 66.07%{opacity:0} 66.67%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 7.8s linear infinite}
+}
+</style>
+<rect width="960" height="470" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">The base object lies inside the derived one</text>
+<rect x="60" y="80" width="320" height="220" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/>
+<g class="s v0"><rect x="58" y="78" width="324" height="224" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="78" y="108" font-size="17" fill="#152f43" font-weight="700" xml:space="preserve">t : TempSensor</text>
+<rect x="80" y="122" width="280" height="90" rx="10" fill="#d9f2d9" stroke="#6aa56a" stroke-width="1.5"/>
+<text x="96" y="146" font-size="14" fill="#375165" xml:space="preserve">Sensor part</text>
+<rect x="96" y="154" width="248" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="220" y="182.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">channel = 3</text>
+<g class="s v1"><rect x="94" y="152" width="252" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="80" y="228" width="280" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="220" y="258.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">offset = 7</text>
+<g class="s v0"><rect x="78" y="226" width="284" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="640" y="90" width="250" height="56" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="765" y="114.51" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">s</text><text x="765" y="133.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">Sensor &amp;</text></g>
+<g class="s v2"><path d="M636,118 L420,118 L366,150" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M366,150 L371.8,140.2 L377.4,149.6 Z" fill="#d9730d"/></g>
+<g class="s v2"><text x="765" y="180" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">s.read()  -&gt;  TempSensor::read</text></g>
+<g class="s v3"><rect x="640" y="90" width="250" height="110" rx="10" fill="#d9f2d9" stroke="#6aa56a" stroke-width="1.5"/></g>
+<g class="s v3"><text x="656" y="114" font-size="16" fill="#152f43" font-weight="700" xml:space="preserve">c : Sensor</text></g>
+<g class="s v3"><rect x="656" y="130" width="218" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="765" y="160.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">channel = 3</text></g>
+<g class="s v3"><rect x="654" y="128" width="222" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><path d="M364,176 L636,156" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M636,156 L626.4,162.2 L625.6,151.2 Z" fill="#d9730d"/><text x="500" y="159" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">copy</text></g>
+<g class="s v3"><rect x="640" y="220" width="250" height="46" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="765" y="248.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">offset</text></g>
+<g class="s v3"><path d="M905,232 L927,254 M927,232 L905,254" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v3"><text x="765" y="304" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">c.read()  -&gt;  Sensor::read</text></g>
+<rect x="24" y="380" width="296" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="380" width="296" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="401" r="11" fill="#152f43"/><text x="44" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="406" font-size="14" fill="#152f43" xml:space="preserve">A TempSensor contains a whole</text><text x="62" y="424" font-size="14" fill="#152f43" xml:space="preserve">Sensor and adds offset.</text>
+<rect x="332" y="380" width="296" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="332" y="380" width="296" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="401" r="11" fill="#152f43"/><text x="352" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="406" font-size="14" fill="#152f43" xml:space="preserve">Sensor &amp;s = t: s sees the base part,</text><text x="370" y="424" font-size="14" fill="#152f43" xml:space="preserve">but the whole object is still there.</text><text x="370" y="442" font-size="14" fill="#152f43" xml:space="preserve">read() is the one of TempSensor.</text>
+<rect x="640" y="380" width="296" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="640" y="380" width="296" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="401" r="11" fill="#152f43"/><text x="660" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="406" font-size="14" fill="#152f43" xml:space="preserve">Sensor c = t: only the base part is</text><text x="678" y="424" font-size="14" fill="#152f43" xml:space="preserve">copied. offset is cut off (slicing),</text><text x="678" y="442" font-size="14" fill="#152f43" xml:space="preserve">read() is the one of Sensor.</text>
+</svg>

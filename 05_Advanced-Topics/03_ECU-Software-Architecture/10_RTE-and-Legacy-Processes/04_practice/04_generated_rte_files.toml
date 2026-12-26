@@ -8,25 +8,25 @@ type = "mcq"
 prompt = "Rte_Main.h gives the declaration of Rte_Start. Which file contains the body to inspect for plugin startup?"
 options = ["Rte_Main.h", "Rte_Lib.c", "Rte_Hook.h", "Rte.c"]
 answer = 1
-explanation = "In this build Rte_Lib.c defines Rte_Start and calls the SRCom lifecycle entry."
+explanation = "Rte_Lib.c defines Rte_Start. The lifecycle call of a plugin is inside this function."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0020"
 status = "reviewed"
 part = 2
 type = "numeric"
-prompt = "The rtegen group has 99 C files. Two are Rte.c and Rte_Lib.c. How many individual task source files should you expect?"
-answer = 97
+prompt = "Invented example: the rtegen group has 24 C files. Two are Rte.c and Rte_Lib.c. How many individual task source files should you expect?"
+answer = 22
 answer_unit = "files"
 abs_tolerance = 0
-explanation = "Each of the other 97 files contains one TASK definition. Count definitions to check the assumption."
+explanation = "24 - 2 = 22. Each of these files contains one TASK definition. Count definitions to check the assumption."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0021"
 status = "reviewed"
 part = 3
 type = "written"
-prompt = "SRCom starts successfully, yet the signal stays stale. Where would you put separate breakpoints for startup and an explicit write?"
+prompt = "An RTE plugin starts successfully, yet the signal stays stale. Where would you put separate breakpoints for startup and an explicit write?"
 model_answer = "Follow the declaration in Rte_Main.h to Rte_Start in Rte_Lib.c. Observe the plugin startup there. Trace the selected Rte_Write operation in Rte.c and observe its plugin result independently."
 rubric = ["Resolve the declaration to the lifecycle body", "Identify the startup call", "Observe a separate write and its result"]
 
@@ -51,5 +51,5 @@ id = "ecu-rte-and-legacy-processes-q-0024"
 status = "reviewed"
 part = 2
 type = "card"
-prompt = "Four generated task filenames contain 100ms. How do you find the monitor's actual caller?"
-back = "Find the exact call of NeoEGRClgLP_Mon_Proc in NeoTask_C0_Q1_100ms.c. Separate it from the surrounding hooks and check any guards."
+prompt = "Several generated task filenames contain 100ms. How do you find the actual caller of the example monitor?"
+back = "Find the exact call of NeoDemo_Mon_Proc in NeoTask_CY_Q1_100ms.c. Separate it from the surrounding hooks and check any guards."

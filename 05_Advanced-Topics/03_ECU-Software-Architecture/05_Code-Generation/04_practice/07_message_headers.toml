@@ -21,12 +21,12 @@ answer = 1
 explanation = "The receive and send functions are runnables of the scheduling extension, called near the start and end of the RTE-generated task body."
 
 [[item]]
-id = "ecu-code-generation-q-0048"
+id = "ecu-code-generation-q-0066"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "Of 177 receive functions in `neomsgcp_copy.c`, 152 are empty. What percentage actually copies something (one decimal)?"
-answer = 14.1
+prompt = "An invented `neomsgcp_copy.c` has 40 receive functions, and 34 of them are empty. What percentage actually copies something?"
+answer = 15
 answer_unit = "%"
 abs_tolerance = 0.1
 
@@ -36,7 +36,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Four access macros per bit message in `<module>_msg.h`"
-back = "Read it, set it, clear it, put a value into it. 6,123 bit messages, so 6,123 macros of each kind."
+back = "Read it, set it, clear it, put a value into it. Ten bit messages therefore need 40 macros."
 
 [[item]]
 id = "ecu-code-generation-q-0050"
@@ -52,7 +52,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Messages versus RTE in the compiled code"
-back = "About 1,040 compiled C files include a `_msg.h`, about 380 an `Rte_…` header (99 of them the RTE's own files): most data still flows as messages."
+back = "About 1,040 compiled C files include a `_msg.h`, about 380 an `Rte_…` header (among them the RTE's own files): most data still flows as messages."
 
 [[item]]
 id = "ecu-code-generation-q-0052"

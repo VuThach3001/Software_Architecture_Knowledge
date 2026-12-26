@@ -1,0 +1,69 @@
+note = "atlas-communication-stack-n-08-neofrstack"
+
+[[item]]
+id = "atlas-communication-stack-q-0050"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which module knows at which time a FlexRay frame must be handled?"
+options = ["`FrSM`, with its state machine", "`Fr`, with its buffer table", "`FrIf`, with its job list", "`FrNm`, with its repeat cycle"]
+answer = 2
+explanation = "The job list of `FrIf` is calculated during the build. The driver only offers buffers and the timer."
+
+[[item]]
+id = "atlas-communication-stack-q-0051"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Who activates the three FlexRay job tasks?"
+options = ["`NeoComScl_Coor` in `NeoComVeh`", "`FrSM` in `NeoFrStack`", "`neo_FrOsSync` in `NeoOs`", "`ComM` in `NeoComServices`"]
+answer = 0
+explanation = "The timer interrupt of the driver reports to the coordinator, and the coordinator activates the tasks. `neo_FrOsSync` only synchronises schedule tables."
+
+[[item]]
+id = "atlas-communication-stack-q-0052"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "In which folder is the FlexRay transport layer?"
+options = ["`NeoFrStack/FrIf`", "`NeoComPtc/FrArTp`", "`NeoFrStack/Fr`", "`NeoComServices/PduR`"]
+answer = 1
+explanation = "As for CAN, the transport layer is not in the bus package. Only LIN has it inside the bus package."
+
+[[item]]
+id = "atlas-communication-stack-q-0053"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain \"trigger transmit\" and why it fits FlexRay."
+model_answer = "The upper layer does not hand over the data when it asks for a transmission. It only announces that a PDU is ready. Shortly before the time slot, the job list of `FrIf` asks for the bytes and copies them into the buffer. On FlexRay the time of sending is fixed, so fetching the data late gives the newest value and needs no extra buffer in between."
+rubric = [
+  "The request comes without the data being taken",
+  "`FrIf` fetches the bytes in a job",
+  "The job runs shortly before the fixed slot",
+  "Advantage: newest value",
+]
+
+[[item]]
+id = "atlas-communication-stack-q-0054"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Five modules of `NeoFrStack`"
+back = "`Fr` (driver), `FrIf` (job list), `FrSM` (state), `FrNm` (network management), `FrTrcv` (transceiver)."
+
+[[item]]
+id = "atlas-communication-stack-q-0055"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Three FlexRay parts outside `NeoFrStack`"
+back = "`FrArTp` in `NeoComPtc`, start of the job tasks in `NeoComVeh`, synchronisation with the OS in `NeoOs`."
+
+[[item]]
+id = "atlas-communication-stack-q-0056"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which functions run together with the sending part of the job list?"
+back = "`FrNm`, `FrSM` and the main function of `FrIf`."

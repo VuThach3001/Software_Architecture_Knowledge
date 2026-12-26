@@ -1,0 +1,84 @@
+note = "ecu-mechanisms-in-practice-n-12-actuator-and-end-of-line-tests"
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1201"
+type = "mcq"
+status = "reviewed"
+part = 1
+prompt = "The selector sits just before the output. Why is the way back to normal control so simple?"
+options = ["The ECU restarts after each test", "Normal control was calculated all the time", "The tester sends the old value back", "The driver stores the last normal value"]
+answer = 1
+explanation = "Normal control never stops. When the flag is cleared, the next run uses its current value."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1202"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "Use the result byte of the note. The test was aborted because a condition was lost, and the fan was already turning. Which decimal value has the byte?"
+answer = 161
+answer_unit = "decimal"
+abs_tolerance = 0
+explanation = "Phase 1, verdict 0, reason 2 x 16 = 32, evidence 128. The sum is 161 = 0xA1."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1203"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "The value is set in run 2. The fan gains 120 rpm per run until it stays at 1,830 rpm. The band starts at 1,620 rpm and needs 5 runs in a row. In which run is the fifth good sample?"
+answer = 20
+answer_unit = "run"
+abs_tolerance = 0
+explanation = "1,620 / 120 = 13.5, so 14 runs after run 2 the speed is 1,680 rpm. That is run 16. Runs 16, 17, 18, 19 and 20 are five good samples."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1204"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which observation is the best evidence that the fan really moved in this test?"
+options = ["The written duty cycle is 60 %", "The start request was accepted", "The time limit was not reached", "The measured speed rose after the command"]
+answer = 3
+explanation = "Evidence needs a feedback that does not come from the command itself, and samples that are newer than the command."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1205"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "You review the design of a new actuator test. Name the events after which the test value must be taken back, and explain why two time limits are useful."
+model_answer = "The value goes back at the normal end, at a time limit, after a stop request, after a session change or when the tester is gone, and when a condition is lost. After a reset the ECU starts with normal control. The sequence has a short time limit. The service that holds the value has a longer one. It still works if the sequence no longer runs."
+rubric = ["Normal end and time limit", "Stop request and session change or lost tester", "Lost condition", "The second limit works without the sequence"]
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1206"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Name the five states of a multi-step test in this note."
+back = "Check, Move, Wait, Evaluate, End. Every way out goes through End, because End gives the actuator back."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1207"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does a good test measure once before the command?"
+back = "If the part already stands at the target, a movement cannot be seen. The start value makes the change visible."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1208"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "What is the difference between an actuator test and an end-of-line test?"
+back = "An actuator test sets one output, and a person watches. An end-of-line test checks conditions, moves the actuator, measures the reaction and gives a verdict."
+
+[[item]]
+id = "ecu-mechanisms-in-practice-q-1209"
+type = "card"
+status = "reviewed"
+part = 4
+prompt = "What does the AUTOSAR R19-11 Dcm do with a value that service 0x2F controls when the session changes to default?"
+back = "It takes the control back and returns it to the ECU."

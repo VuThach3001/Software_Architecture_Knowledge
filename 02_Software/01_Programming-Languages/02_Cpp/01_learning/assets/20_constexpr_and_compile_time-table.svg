@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Calculated on the PC, stored in flash</title>
+<desc id="d">A constexpr table is calculated by the compiler. static_assert checks it. The finished values go into flash and the target only reads them.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="460" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Calculated on the PC, stored in flash</text>
+<rect x="30" y="70" width="420" height="260" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="48" y="98" font-size="17" fill="#152f43" font-weight="700" xml:space="preserve">PC, while compiling</text>
+<rect x="520" y="70" width="410" height="260" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="538" y="98" font-size="17" fill="#152f43" font-weight="700" xml:space="preserve">target, at run time</text>
+<rect x="54" y="116" width="372" height="50" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="240" y="145.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">constexpr auto t = make_table();</text>
+<g class="s v0"><rect x="52" y="114" width="376" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="54" y="190" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="85" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0</text><rect x="116" y="190" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="147" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text><rect x="178" y="190" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="209" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">4</text><rect x="240" y="190" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="271" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">9</text><rect x="302" y="190" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="333" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">16</text><rect x="364" y="190" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="395" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">25</text>
+<g class="s v0"><rect x="52" y="188" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="114" y="188" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="176" y="188" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="238" y="188" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="300" y="188" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="362" y="188" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="54" y="260" width="372" height="48" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="240" y="288.8" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">static_assert(t[5] == 25);</text>
+<g class="s v1"><rect x="52" y="258" width="376" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="546" y="180" font-size="14" fill="#375165" xml:space="preserve">flash</text>
+<g class="s v2"><rect x="546" y="190" width="60" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="606" y="190" width="60" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="666" y="190" width="60" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="726" y="190" width="60" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="786" y="190" width="60" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="846" y="190" width="60" height="46" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v3"><rect x="546" y="190" width="60" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="576" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">0</text><rect x="606" y="190" width="60" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="636" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text><rect x="666" y="190" width="60" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="696" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">4</text><rect x="726" y="190" width="60" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="756" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">9</text><rect x="786" y="190" width="60" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="816" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">16</text><rect x="846" y="190" width="60" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="876" y="218.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">25</text></g>
+<g class="s v4"><rect x="544" y="188" width="64" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="604" y="188" width="64" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="664" y="188" width="64" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="724" y="188" width="64" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="784" y="188" width="64" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="844" y="188" width="64" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="724" y="188" width="64" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><path d="M432,213 L540,213" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M540,213 L530.0,218.5 L530.0,207.5 Z" fill="#d9730d"/></g>
+<g class="s v5"><rect x="640" y="268" width="170" height="44" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="725" y="295.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">y = t[3];</text></g>
+<g class="s v5"><rect x="638" y="266" width="174" height="48" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M756,240 L740,264" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M740,264 L741.0,252.6 L750.1,258.7 Z" fill="#d9730d"/></g>
+<rect x="24" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="391" r="11" fill="#152f43"/><text x="44" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="396" font-size="14" fill="#152f43" xml:space="preserve">The compiler runs the</text><text x="62" y="414" font-size="14" fill="#152f43" xml:space="preserve">function make_table()</text><text x="62" y="432" font-size="14" fill="#152f43" xml:space="preserve">itself.</text>
+<rect x="255" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="391" r="11" fill="#152f43"/><text x="275" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="396" font-size="14" fill="#152f43" xml:space="preserve">static_assert checks the</text><text x="293" y="414" font-size="14" fill="#152f43" xml:space="preserve">result. If it is wrong, there</text><text x="293" y="432" font-size="14" fill="#152f43" xml:space="preserve">is no program.</text>
+<rect x="486" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="486" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="391" r="11" fill="#152f43"/><text x="506" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="396" font-size="14" fill="#152f43" xml:space="preserve">The finished table goes</text><text x="524" y="414" font-size="14" fill="#152f43" xml:space="preserve">into flash as a constant.</text>
+<rect x="717" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="717" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="391" r="11" fill="#152f43"/><text x="737" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="396" font-size="14" fill="#152f43" xml:space="preserve">The target only reads it:</text><text x="755" y="414" font-size="14" fill="#152f43" xml:space="preserve">no calculation at start-up,</text><text x="755" y="432" font-size="14" fill="#152f43" xml:space="preserve">no RAM.</text>
+</svg>

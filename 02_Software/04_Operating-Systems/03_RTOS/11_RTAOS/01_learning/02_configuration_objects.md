@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsIsr, OsResource, OsCounter, OsAlarm, OsScheduleTable, OsApplication, OsAppMode] }
     - { package: NeoOs, path: "NeoOs/Os/Os_EcucParamDef_confrules.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -22,7 +22,7 @@ status: draft
 - Which configuration class do priority, preemptability and ISR category have, and why does that matter?
 - What does `OsTaskPriority = 0` mean, and why is the value only relative?
 - Which application mode must always exist, and why?
-- Which object counts does the reference package configure, and which kinds does it leave empty?
+- How do you count the objects of a project, and which kinds may stay empty?
 
 ### Notes Section
 
@@ -112,24 +112,27 @@ the modes of BswM or the ECU state manager.
 > that activate them.
 
 #### 2. In the Reference Package
-`NeoConf/NeoOs/Os/Os_EcucValues.arxml` (about 1.2 MB) holds the project values. Counting its
-containers:
+`NeoConf/NeoOs/Os/Os_EcucValues.arxml` holds the project values. One container is one
+object, so counting containers gives the size of the system. The counts below belong to an **invented** training
+project, the same as in the ECU notes:
 
-| Kind | Count | Kind | Count |
+| Kind | Count (invented) | Kind | Count (invented) |
 |---|---|---|---|
-| `OsTask` | 97 | `OsCounter` | 4 |
-| `OsIsr` | 80 | `OsAlarm` | 1 |
-| `OsResource` | 14 | `OsScheduleTable` | 3 (18 expiry points) |
-| `OsApplication` | 12 | `OsAppMode` | 3 |
-| `OsEvent`, `OsSpinlock`, `OsIoc` | 0 | | |
+| `OsTask` | 21 | `OsCounter` | 3 |
+| `OsIsr` | 15 | `OsAlarm` | 2 |
+| `OsResource` | 5 | `OsScheduleTable` | 2 |
+| `OsApplication` | 4 | `OsAppMode` | 2 |
+
+Not every kind must be used. A system of basic tasks needs no `OsEvent`. Channels of the IOC come from the
+RTE generator, so a project file need not hold an `OsIoc` container.
 
 Besides the standard containers the file has vendor containers of RTA-OS, such as
 `OsRTATarget` (the port and its version) and `OsTrace`, defined in the vendor parameter
 definition `NeoOs/Os/Os_EcucParamDef_confrules.arxml`. The OS tool does not read these
-values directly: the scheduling extension exports an extended copy with 6 counters and
-3 alarms. Every container and number is explained in
+values directly: the scheduling extension exports an extended copy with more counters and
+alarms for the RTE. Every container and number is explained in
 [OS configuration values](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md);
-the naming scheme of the 97 tasks is in
+the naming scheme of the tasks is in
 [Task naming](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/04_task_naming_core_partition_raster.md).
 
 #### 3. Worked Example
@@ -155,7 +158,7 @@ What OIL does not have: the owner. In ARXML the task also needs an `OsApplicatio
 #### 4. Elsewhere
 | System | Where the object set is declared | Created at run time? |
 |---|---|---|
-| OSEK OS (Trampoline, ERIKA) | OIL file | No |
+| OSEK OS (Trampoline) | OIL file; Trampoline also reads ARXML | No |
 | AUTOSAR Classic OS | ARXML values of SWS_OS 10.2 | No |
 | FreeRTOS | `FreeRTOSConfig.h` for features; tasks, queues, timers in code | Yes (`xTaskCreate`), or with static buffers |
 | Zephyr | Kconfig for features; `K_THREAD_DEFINE` and similar macros, or calls | Both |

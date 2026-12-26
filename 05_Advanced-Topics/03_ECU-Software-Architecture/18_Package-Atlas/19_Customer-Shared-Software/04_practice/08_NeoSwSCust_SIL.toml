@@ -1,0 +1,54 @@
+note = "atlas-customer-shared-software-n-08-neoswscust-sil"
+
+[[item]]
+id = "atlas-customer-shared-software-q-0043"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Why does the simulation need an archive of its own for the shared software?"
+options = ["The archive of the ECU is too large", "The ECU archive has code for another processor", "The simulator cannot read A2L files", "The adapters do not exist on the PC"]
+answer = 1
+explanation = "Object code fits one processor. A PC program needs an archive that was compiled for the PC."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0044"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Who writes the linker header with the names of fault events for the PC?"
+options = ["The customer", "The linker", "The creator script", "The RTE generator"]
+answer = 2
+explanation = "The creator script in `NeoSIL_Tools` makes it from the linker header of the ECU build."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0045"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "A function works in the simulation but not in the ECU. The function belongs to the shared software. Which two causes in the area of the archives do you check first?"
+model_answer = "First I check the versions: both archives must come from the same source version. If not, the simulation tested other software. Then I check the compiler and options: both archives are made with different compilers, so data sizes or optimisation can lead to a different behaviour."
+rubric = ["Both archives must have the same version", "Different compilers make the two archives", "The PC result proves the source and not the ECU code"]
+
+[[item]]
+id = "atlas-customer-shared-software-q-0046"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What keeps `NeoSwSCust_SIL` out of the ECU build?"
+back = "An exclude list of the tool chain in `NeoTOOLCONF`."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0047"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which two changes does the creator script make in the linker header?"
+back = "It removes the preprocessor lines and puts an underscore before the names."
+
+[[item]]
+id = "atlas-customer-shared-software-q-0048"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which parts of the delivery does the simulation share with the ECU?"
+back = "The descriptions and the adapters. Only the archive and the linker headers are separate."

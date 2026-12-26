@@ -5,31 +5,31 @@ id = "ecu-os-and-scheduling-q-0048"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "What starts the 100 ms task on core 0?"
-options = ["An expiry point of `NeoTable_Drv`", "An OS alarm on `SystemTimer`", "A chain from `NeoTask_C0_Q1_50ms`", "A down-counter at the end of `NeoTask_C2_Q1_10ms`"]
+prompt = "In the training project, what starts the 100 ms task `NeoTask_CY_Q1_100ms`?"
+options = ["An expiry point of `NeoTable_Drv`", "An OS alarm on `SystemTimer`", "A chain from `NeoTask_CY_Q1_50ms`", "A down-counter near the end of a 10 ms task"]
 answer = 3
-explanation = "Rasters of 20 ms and above come from `neo_OsShell_ActivateLongPeriodTasks`, triggered at the end of the core-2 10 ms task."
+explanation = "Rasters of 20 ms and above come from `neo_OsShell_ActivateLongPeriodTasks`, called near the end of a 10 ms task of this project."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0049"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Why are the 10 ms tasks spread over offsets 0, 2, 3, 5, 7 and 9 ms?"
+prompt = "Why are the 10 ms tasks spread over several offsets of the 10 ms cycle?"
 options = ["Because each core has its own schedule table", "Because the timer cannot fire twice in a millisecond", "To lower the peak load in any one millisecond", "To give each core its own 10 ms phase"]
 answer = 2
 explanation = "Spreading avoids all 10 ms work landing in the same slot as the fast rasters; several cores still share offsets."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0050"
+id = "ecu-os-and-scheduling-q-0141"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many expiry points does `NeoTable_Drv` have?"
+prompt = "A repeating 10 ms schedule table activates a 1 ms, a 5 ms and a 2.5 ms task, all starting at offset 0. How many expiry points does it need?"
 answer = 12
 answer_unit = "1"
 abs_tolerance = 0
-explanation = "0, 1, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8 and 9 ms."
+explanation = "The 1 ms task needs the ten points 0 to 9 ms. The 5 ms task uses 0 and 5 ms, which exist already. The 2.5 ms task uses 0 and 5 ms and adds 2.5 and 7.5 ms: 10 + 2 = 12."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0051"
@@ -55,27 +55,27 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Three levels of raster activation"
-back = "1. `NeoTable_Drv` (1, 2, 2.5, 5, 10 ms). 2. Long-period counter after `NeoTask_C2_Q1_10ms` (20 ms–1 s on core 0). 3. Processes at the end of core-0 slow tasks activate core-5 twins (20, 100, 1000 ms)."
+back = "1. `NeoTable_Drv` (rasters up to 10 ms). 2. Long-period counter in one fast periodic task (20 ms–1 s). 3. A process at the end of a slow task activates its twin on another core."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0054"
+id = "ecu-os-and-scheduling-q-0142"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Start values of the long-period counters"
-back = "20 ms: 1, 50 ms: 1, 100 ms: 2, 200 ms: 4, 1000 ms: 8 (the 40 ms branch is compiled out) — chosen so slow tasks rarely share a 10 ms slot (per second: 24 slots empty, 66 with one, 10 with two)."
+prompt = "Why do the long-period counters have different start values?"
+back = "The start value decides in which 10 ms slot a raster runs for the first time. With different values the slow tasks fall into different slots, so the load is spread. Invented example: 1 for 20 ms (slots 1, 3, 5 …) and 2 for 100 ms (slots 2, 12, 22 …) never meet."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0055"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "Name one advantage and one risk of activating all slow rasters from a counter inside a 10 ms task instead of from the schedule table."
+prompt = "Name one advantage and one risk of activating all slow rasters from a counter inside one fast task (here a 10 ms task) instead of from the schedule table."
 model_answer = """
 Advantage: the schedule table stays short (10 ms), and the phase of each slow raster is chosen freely with start
 values so slow tasks rarely coincide; adding a raster needs no new table. Risk: the slow rasters depend on one
-task. If `NeoTask_C2_Q1_10ms` overruns, is delayed by higher-priority work, or loses an activation, every slow raster
-jitters or slips with it, and the OS cannot detect it as a missed expiry.
+task. If this 10 ms task overruns, is delayed by higher-priority work, or loses an activation, every slow raster
+jitters or slips with it.
 """
 rubric = [
   "Advantage: short table or free phasing",

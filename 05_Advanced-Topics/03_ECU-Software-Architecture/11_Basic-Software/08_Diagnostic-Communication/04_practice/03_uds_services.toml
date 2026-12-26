@@ -1,0 +1,76 @@
+note = "ecu-bsw-diagnostic-communication-n-03-uds-services"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0016"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "A request reads two valid DIDs with 3 and 8 data bytes. How long is the positive response, including the byte 62?"
+answer = 16
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "1 + (2 + 3) + (2 + 8) = 16."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0017"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A request contains three DIDs. One of them is unknown to the ECU. What does the tester get?"
+options = ["NRC 31 for the whole request", "The values of the other two DIDs", "NRC 13, because the format is wrong", "Three values, one of them filled with zeros"]
+answer = 1
+explanation = "The unknown DID is left out. NRC 31 comes only if no DID remains."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0018"
+status = "reviewed"
+part = 2
+type = "mcq"
+prompt = "A number matches the catch-all range and also an entry in the table of single DIDs. Which one is used?"
+options = ["The table entry", "The range", "Both, one after the other", "None, the answer is NRC 31"]
+answer = 0
+explanation = "The ranges are checked first, but a hit in the table wins."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0019"
+status = "reviewed"
+part = 2
+type = "written"
+prompt = "Why does the handler write the data of the last DID first?"
+model_answer = "Request and response share one buffer. The list of requested DIDs is at its start. If the handler wrote from the front, it would overwrite DIDs that it has not read yet. Writing from the end keeps them until they are needed."
+rubric = ["Request and response use the same buffer", "The list of DIDs is at the start of the buffer", "Writing from the end protects DIDs that are still needed"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0061"
+status = "reviewed"
+part = 2
+type = "numeric"
+prompt = "How many steps does a binary search need at most in a sorted table with 20 entries?"
+answer = 5
+answer_unit = "steps"
+abs_tolerance = 0
+explanation = "2^4 = 16 is too small, 2^5 = 32 is enough."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0021"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "What are the three operation status values for a handler in this note?"
+back = "DCM_INITIAL for the first call, DCM_PENDING for a repeated call, DCM_CANCEL for an abort."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0022"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "When is a DID range better than single DIDs?"
+back = "When many similar values come from a list. One set of functions then serves all of them."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0023"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does the search for a routine differ from the search for a DID?"
+back = "It is linear and looks at the single routines first. The range is only the fallback."

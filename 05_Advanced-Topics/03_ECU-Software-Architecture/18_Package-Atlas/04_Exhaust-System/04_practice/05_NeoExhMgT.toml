@@ -1,0 +1,54 @@
+note = "atlas-exhaust-system-n-05-neoexhmgt"
+
+[[item]]
+id = "atlas-exhaust-system-q-0025"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The filter should become hotter. Which package turns this wish into requests for the injection?"
+options = ["`NeoPFlt`", "`NeoExhMod`", "`NeoExhMgT`", "`NeoExhDvT`"]
+answer = 2
+explanation = "`NeoPFlt` wants a temperature. `NeoExhMgT` controls it and sends requests to the injection packages."
+
+[[item]]
+id = "atlas-exhaust-system-q-0026"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want a quick overview of all building blocks. Which file helps most?"
+options = ["The common header in `__NeoETCtl`", "The axis-point description", "The header of the monitoring", "The schedule file in `NeoConf`"]
+answer = 0
+explanation = "It includes the headers of all building blocks of the temperature control."
+
+[[item]]
+id = "atlas-exhaust-system-q-0027"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Which four steps lead from a cold exhaust to a warm one, and which packages do them?"
+model_answer = "First the temperature must be known: `NeoExhDvT` measures and `NeoExhMod` calculates. Then a device package such as `NeoPFlt` wants a temperature. `NeoExhMgT` compares and controls. The packages of injection and air path realise the result."
+rubric = ["Know: `NeoExhDvT` and `NeoExhMod`", "Want: for example `NeoPFlt`", "Control: `NeoExhMgT`", "Realise: injection and air path"]
+
+[[item]]
+id = "atlas-exhaust-system-q-0028"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does the prefix `NeoETCtl` stand for?"
+back = "Exhaust temperature control. Most folders of `NeoExhMgT` start with it."
+
+[[item]]
+id = "atlas-exhaust-system-q-0029"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where do you change the size of a map in `NeoExhMgT`?"
+back = "In an axis-point folder. It needs a new build. The values of the map are calibration data."
+
+[[item]]
+id = "atlas-exhaust-system-q-0030"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Why does one function have to collect all temperature wishes?"
+back = "Several devices can want different temperatures, but the engine has only one stream of exhaust gas."

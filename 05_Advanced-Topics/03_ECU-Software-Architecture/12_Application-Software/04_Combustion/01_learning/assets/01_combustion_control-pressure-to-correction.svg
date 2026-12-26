@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">From cylinder pressure to a corrected injection</title>
+  <desc id="description">Invented numbers. The pressure in the cylinder rises to 115 bar. The summed heat reaches 1,197 joules. Half of this heat, 598 joules, is reached at 8.8 degrees after top dead centre. The desired centre is 8.0 degrees, so the controller moves the injection 0.4 degrees earlier. The next combustion of the same cylinder uses the correction. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 26px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .bar { font-size: 15px; font-weight: 700 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .base { stroke: #778fa0; stroke-width: 2; fill: none }
+    .curve { stroke: #1674ae; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .mark { stroke: #b4540a; stroke-width: 2.5; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">From cylinder pressure to a corrected injection</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED NUMBERS</text>
+
+  <path d="M32 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="222" height="26" fill="#f3f7fa"/>
+  <rect x="752" y="70" width="120" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">LOOK AT THE RESULT</text>
+  <text class="small" x="754" y="90">CORRECT</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Pressure</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <path class="base" d="M27 128H187"/>
+    <path class="curve" d="M29.0 114.8 C33.3 113.7 46.2 110.6 54.8 108.2 C63.4 105.8 72.1 102.7 80.7 100.5 C89.3 98.3 100.0 97.3 106.5 95.0 C113.0 92.7 115.1 90.4 119.4 86.8 C123.7 83.1 128.0 76.7 132.3 73.0 C136.6 69.3 140.9 65.7 145.2 64.8 C149.6 63.8 153.9 65.7 158.2 67.5 C162.5 69.3 166.8 73.0 171.1 75.8 C175.4 78.5 181.8 82.6 184.0 84.0"/>
+    <path class="mark" d="M106.5 128V121"/>
+    <text class="bar" x="27" y="76">bar</text>
+    <text class="key" x="17" y="177">115 bar</text>
+    <text class="body" x="17" y="210">Highest value of</text>
+    <text class="body" x="17" y="233">this combustion.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Heat</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <path class="base" d="M27 128H187"/>
+    <path class="curve" d="M29.0 128.0 C33.3 126.5 46.2 123.5 54.8 118.9 C63.4 114.4 72.1 106.8 80.7 100.8 C89.3 94.7 97.9 87.3 106.5 82.6 C115.1 78.0 123.7 75.1 132.3 72.7 C140.9 70.4 149.6 69.7 158.2 68.6 C166.8 67.5 179.7 66.4 184.0 66.0"/>
+    <text class="bar" x="27" y="76">heat</text>
+    <text class="key" x="17" y="177">1,197 J</text>
+    <text class="body" x="17" y="210">Sum of all steps</text>
+    <text class="body" x="17" y="233">from 0° to 24°.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Centre</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <path class="base" d="M27 128H187"/>
+    <path class="curve" d="M29.0 128.0 C33.3 126.5 46.2 123.5 54.8 118.9 C63.4 114.4 72.1 106.8 80.7 100.8 C89.3 94.7 97.9 87.3 106.5 82.6 C115.1 78.0 123.7 75.1 132.3 72.7 C140.9 70.4 149.6 69.7 158.2 68.6 C166.8 67.5 179.7 66.4 184.0 66.0"/>
+    <path class="mark" d="M27 97H86.0V128"/>
+    <circle cx="86.0" cy="97" r="5" fill="#b4540a"/>
+    <text class="bar" x="27" y="90">half</text>
+    <text class="key" x="17" y="177">8.8°</text>
+    <text class="body" x="17" y="210">Half of the heat,</text>
+    <text class="body" x="17" y="233">598 J, is released.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Controller</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <path class="base" d="M27 116H187"/>
+    <path class="mark" d="M87.8 106V126"/>
+    <path class="curve" d="M136.4 106V126"/>
+    <text class="bar" x="87.8" y="98" text-anchor="middle">8.0°</text>
+    <text class="bar" x="136.4" y="98" text-anchor="middle">8.8°</text>
+    <path class="curve" d="M132.4 73H112.1M119.1 67L112.1 73L119.1 79"/>
+    <text class="key" x="17" y="177">0.4° earlier</text>
+    <text class="body" x="17" y="210">Half of the deviation</text>
+    <text class="body" x="17" y="233">from the desired 8.0°.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">The next combustion of the same cylinder uses the correction. Then the loop starts again.</text>
+</svg>

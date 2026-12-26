@@ -15,10 +15,10 @@ id = "ecu-os-and-scheduling-q-0010"
 type = "mcq"
 status = "reviewed"
 part = 2
-prompt = "Why does the configuration contain no `OsEvent` at all?"
-options = ["Events are added by the RTE export", "All tasks are basic tasks that never wait", "Events are configured in `neo_OsShell`", "Events are not allowed in multicore systems"]
+prompt = "Why does a configuration with only basic tasks need no `OsEvent`?"
+options = ["Events are added by the RTE export", "Basic tasks run to their end and never wait", "Events are configured in `neo_OsShell`", "Events are not allowed in multicore systems"]
 answer = 1
-explanation = "Without events no task can call WaitEvent; the generated header also counts 0 events."
+explanation = "Only an extended task can call WaitEvent, so events are needed only for extended tasks."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0011"
@@ -30,22 +30,23 @@ answer = 7.5
 answer_unit = "ms"
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0012"
+id = "ecu-os-and-scheduling-q-0132"
 type = "numeric"
 status = "reviewed"
 part = 2
-prompt = "How many of the 80 configured ISRs are category 2?"
-answer = 55
+prompt = "Invented project: 15 ISRs are configured, 5 of them category 1. How many ISRs does the generated `Os_Cfg.h` count?"
+answer = 10
 answer_unit = "1"
 abs_tolerance = 0
+explanation = "The header counts only the category 2 ISRs, because category 1 ISRs bypass the OS: 15 - 5 = 10."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0013"
+id = "ecu-os-and-scheduling-q-0133"
 type = "card"
 status = "reviewed"
 part = 2
-prompt = "Object counts in `Os_EcucValues.arxml`"
-back = "97 tasks, 80 ISRs (55 cat 2, 25 cat 1), 14 resources (12 standard, 2 internal), 12 OS-Applications, 4 counters, 1 alarm, 3 schedule tables (18 expiry points, 65 activations), 3 application modes."
+prompt = "How do you find the number of tasks, ISRs and resources in `Os_EcucValues.arxml`?"
+back = "Count the containers: each `OsTask`, `OsIsr` or `OsResource` is one object. For ISRs also look at the category, for resources at the property (standard or internal), because the generated header counts only category 2 ISRs and standard resources."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0014"
@@ -53,7 +54,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "What the export adds to the OS values"
-back = "`OsTaskPeriod` for every cyclic task, plus RTE time-out counters and alarms: the kernel ends with 6 counters and 3 alarms."
+back = "`OsTaskPeriod` for every cyclic task, plus counters and alarms for RTE time-outs. So the kernel has more counters and alarms than the project file."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0124"
@@ -68,10 +69,10 @@ id = "ecu-os-and-scheduling-q-0016"
 type = "written"
 status = "reviewed"
 part = 2
-prompt = "What do the internal resources `NeoRes_COOP_ASW0` and `NeoRes_COOP_ASW5` change in the behaviour of the slow tasks?"
+prompt = "What does an internal resource such as `NeoRes_COOP_ASW0` change in the behaviour of the slow tasks of one core?"
 model_answer = """
 An internal resource is taken automatically when a task of its group starts and released when it ends, so the
-task runs at the resource's ceiling priority. The slow application tasks of core 0 (or core 5) therefore do not
+task runs at the resource's ceiling priority. The slow application tasks of the core therefore do not
 preempt each other: they behave cooperatively within the group, while faster tasks outside the group still
 preempt them. This keeps data shared between slow rasters consistent without locks.
 """

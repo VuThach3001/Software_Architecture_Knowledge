@@ -1,0 +1,64 @@
+note = "ecu-integration-recipes-n-10-integrate-a-prebuilt-library"
+
+[[item]]
+id = "ecu-integration-recipes-q-0064"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "A library is in the link list, but the map file does not mention it. Why?"
+options = ["Its sections have no place", "No code needs a symbol from it", "Its version is too old", "It comes last in the group"]
+answer = 1
+explanation = "The linker takes only members that define a missing symbol."
+
+[[item]]
+id = "ecu-integration-recipes-q-0065"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Why does the example put its own module around the library?"
+options = ["To make the archive smaller", "To hide the archive from the linker", "To keep all contact in one place", "To avoid a memory mapping header"]
+answer = 2
+explanation = "If the interface of the library changes, only the wrapper changes."
+
+[[item]]
+id = "ecu-integration-recipes-q-0066"
+type = "numeric"
+status = "reviewed"
+part = 3
+prompt = "A wrapper calls `FD_Step`. Its member has 1,200 bytes and needs `FD_Interp` from a member with 400 bytes. A third member with 900 bytes is not needed. How many bytes of the library are linked?"
+answer = 1600
+answer_unit = "bytes"
+explanation = "Only the two needed members are taken: 1,200 + 400 = 1,600 bytes."
+
+[[item]]
+id = "ecu-integration-recipes-q-0067"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Which questions do you ask the supplier before you link a prebuilt library? Give four with a reason."
+model_answer = "Compiler, version and options, because calling rules and data sizes must be the same on both sides. Section names, because the linker file must place them. Functions that the project must provide, because the link stops without them. Interrupts, timers and stacks, because they are shared with the rest. How to read the version, because you must know later what is in the image."
+rubric = ["Compiler, version and options", "Section names for the linker file", "Functions that the project must provide", "Shared resources such as timers and stacks", "Way to read the version"]
+
+[[item]]
+id = "ecu-integration-recipes-q-0068"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which file proves that a member of a library is in the image?"
+back = "`relocatable.map`. It names the archive and the member for each input section."
+
+[[item]]
+id = "ecu-integration-recipes-q-0069"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does the order of the archives not matter in a `GROUP`?"
+back = "The linker searches them again and again until no new symbol is resolved."
+
+[[item]]
+id = "ecu-integration-recipes-q-0070"
+type = "card"
+status = "reviewed"
+part = 3
+prompt = "The interface document says \"time in microseconds\". How do you make sure that the project delivers this unit?"
+back = "With a review of the interface document and a test with a known time. A C type has no unit."

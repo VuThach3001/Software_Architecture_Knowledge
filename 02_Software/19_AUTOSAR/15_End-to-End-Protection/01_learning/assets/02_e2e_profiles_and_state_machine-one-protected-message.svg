@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One protected message, one changed bit</title>
+  <desc id="description">The sender protects the payload 10 27 05 with counter 4 and an invented data ID 49, which gives CRC B6. On the way one bit changes, so byte 2 becomes 11. The receiver computes CRC 03 over the received bytes and the same data ID. 03 differs from B6, so the status is WRONGCRC and the receiver does not use the new data. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 17px }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .cell { fill: #fff; stroke: #223f56; stroke-width: 1.5 }
+    .crc { fill: #c2a9fa; stroke: #223f56; stroke-width: 1.5 }
+    .bad { fill: #ffb3b3; stroke: #a11f1f; stroke-width: 2.5 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One protected message, one changed bit</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">PROFILE 2, HEX BYTES</text>
+
+  <path d="M32 85H238 M266 85H472 M500 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="86" height="26" fill="#f3f7fa"/>
+  <rect x="264" y="70" width="70" height="26" fill="#f3f7fa"/>
+  <rect x="498" y="70" width="104" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">SENDER</text>
+  <text class="small" x="266" y="90">PATH</text>
+  <text class="small" x="500" y="90">RECEIVER</text>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Protect</text>
+    <rect x="11" y="54" width="184" height="83" rx="12" fill="#e6d9ff"/>
+    <rect class="crc" x="18" y="78" width="34" height="34"/>
+    <rect class="cell" x="52" y="78" width="34" height="34"/>
+    <rect class="cell" x="86" y="78" width="34" height="34"/>
+    <rect class="cell" x="120" y="78" width="34" height="34"/>
+    <rect class="cell" x="154" y="78" width="34" height="34"/>
+    <g class="mono" text-anchor="middle">
+      <text x="35" y="101">B6</text><text x="69" y="101">04</text><text x="103" y="101">10</text><text x="137" y="101">27</text><text x="171" y="101">05</text>
+    </g>
+    <text class="key" x="17" y="177">CRC = B6</text>
+    <text class="body" x="17" y="210">Counter 4 selects</text>
+    <text class="body" x="17" y="233">the hidden ID 49.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Transport</text>
+    <rect x="11" y="54" width="184" height="83" rx="12" fill="#e0e0e0"/>
+    <rect class="crc" x="18" y="78" width="34" height="34"/>
+    <rect class="cell" x="52" y="78" width="34" height="34"/>
+    <rect class="cell" x="120" y="78" width="34" height="34"/>
+    <rect class="cell" x="154" y="78" width="34" height="34"/>
+    <rect class="bad" x="86" y="78" width="34" height="34"/>
+    <g class="mono" text-anchor="middle">
+      <text x="35" y="101">B6</text><text x="69" y="101">04</text><text x="103" y="101">11</text><text x="137" y="101">27</text><text x="171" y="101">05</text>
+    </g>
+    <text class="key" x="17" y="177">10 → 11</text>
+    <text class="body" x="17" y="210">One bit changes on</text>
+    <text class="body" x="17" y="233">the way.</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Check</text>
+    <rect x="11" y="54" width="184" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="mono">
+      <text x="24" y="86">received  B6</text>
+      <text x="24" y="118">computed  03</text>
+    </g>
+    <text class="key" x="17" y="177">B6 ≠ 03</text>
+    <text class="body" x="17" y="210">Same rules and the</text>
+    <text class="body" x="17" y="233">same hidden ID 49.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. React</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g fill="none" stroke="#a11f1f" stroke-width="7" stroke-linecap="round">
+      <circle cx="107" cy="95" r="28"/>
+      <path d="M88 114L126 76"/>
+    </g>
+    <text class="key" x="17" y="177">WRONGCRC</text>
+    <text class="body" x="17" y="210">The caller does not</text>
+    <text class="body" x="17" y="233">use the new bytes.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Byte 0 is the CRC, byte 1 holds the counter. The ID (invented here) is never sent.</text>
+</svg>

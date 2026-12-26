@@ -1,0 +1,189 @@
+---
+id: ar-io-hardware-abstraction-and-cdd-n-01-io-hardware-abstraction
+title: IO hardware abstraction
+kind: concept
+packages: [NeoIoSrv, NeoIoExtDev, NeoElDev, Mcal, NeoConf, configuration_output]
+sources:
+  spec:
+    - { release: R19-11, document: SWS_IOHardwareAbstraction, section: "1, 5.1.2, 5.2, 7.1.2, 7.2.1, 7.2.2, 7.3.2.1, 7.3.2.2, 7.4.2, 7.5.2.4, 7.10.2.1" }
+  code:
+    - { package: Mcal, path: "Mcal/neo_IoMcuAdc" }
+    - { package: NeoIoSrv, path: "NeoIoSrv/neo_IoSigAdc" }
+    - { package: NeoIoSrv, path: "NeoIoSrv/neo_IoSigIfAdapt" }
+    - { package: NeoIoExtDev, path: "NeoIoExtDev" }
+    - { package: NeoElDev, path: "NeoElDev" }
+    - { package: NeoConf, path: "NeoConf/__CONFIG/config_toplvlcomposition_swcd.arxml" }
+    - { package: configuration_output, path: "_neoout/neo_IoSigAdc_Cfg.h" }
+    - { package: configuration_output, path: "_neoout/neo_IoSigAdc_PBcfg.c" }
+    - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
+status: reviewed
+---
+
+# Cornell Notes
+
+## Topic: IO hardware abstraction
+
+### Cue Column
+- What is an ECU signal, and why does it not name a pin or an ADC channel?
+- Why does AUTOSAR give no C functions for this layer?
+- What does it mean that the signal ports of the reference package have no connector?
+- How old can a supply voltage be when the application reads it?
+
+### Notes Section
+
+#### 1. Essence
+
+```mermaid
+flowchart TB
+  A["Software component<br/>wants a pressure"] -->|"port"| R["RTE"]
+  R --> I["IO hardware abstraction<br/>one port per ECU signal"]
+  I --> M["MCAL drivers<br/>ADC, DIO, PWM, ICU, OCU"]
+  I --> E["Drivers for external chips"]
+  E --> S["SPI driver"]
+  M --> P["Pins of the microcontroller"]
+  S --> X["Pins of another chip"]
+  classDef app fill:#cfe8ff,color:#152f43
+  classDef rte fill:#ffe4b3,color:#4a3410
+  classDef ecu fill:#d9f2d9,color:#193c2c
+  classDef mcal fill:#ffd6d6,color:#512321
+  class A app
+  class R rte
+  class I,E ecu
+  class M,S,P,X mcal
+```
+*The layering in the standard. The component names a signal. Only the layers below know the chip and the pin.*
+
+The IO hardware abstraction (IoHwAb) belongs to the ECU abstraction layer. It connects the signals
+of one ECU to the drivers. A component can then read a value without knowing the driver or its units (1).
+
+An **ECU signal** stands for one electrical signal at the ECU pins (7.2.2). If a new board moves the
+signal to another channel, IoHwAb changes and the component stays the same.
+
+IoHwAb is special among the basic software parts:
+
+| Property | Meaning |
+|---|---|
+| Guideline only | The specification defines no C functions. IoHwAb can be one module or several (1). |
+| ECU specific | It is integration code. It depends on the circuit of one ECU (7.1.2). |
+| AUTOSAR interfaces | Its ports are not standardized, because they depend on the signal chain (7.2.1). |
+| A component type of its own | It is described as `EcuAbstractionSwComponentType` (7.4.2). |
+
+##### Quality of a signal
+
+Two attributes describe what a component can expect:
+
+- **Filtering or debouncing** applies to input signals. It cleans the raw value (7.3.2.1).
+- **Age** is a maximum time. For an input it limits how old the value may be. For an output it limits
+  the delay until the pin changes (7.3.2.2).
+
+##### What stays outside
+
+IoHwAb may switch off an output when it detects a short circuit. It must not decide how to recover.
+That decision belongs to the responsible component (7.1.2).
+
+#### 2. In the Reference Package
+
+There is no module with the name IoHwAb. The package `NeoIoSrv` plays this role. It has
+modules for signals (`neo_IoSig…`) and modules for the diagnosis of outputs (`neo_IoDiag…`). A second layer sits on top.
+The device encapsulation, for example `NeoElDev`, turns a pin voltage into a physical value.
+
+```mermaid
+flowchart TB
+  C["Application"] -->|"reads a global message"| D["Device driver<br/>in NeoElDev"]
+  D -->|"C call"| S["Analog signal service<br/>in NeoIoSrv"]
+  P["Ports described in ARXML"] -.-|"same module"| S
+  N["No connector uses the ports"] -.- P
+  S -->|"function pointer"| M["Result buffer module<br/>in Mcal"]
+  S -->|"function pointer"| X["Empty device<br/>for signals not fitted"]
+  classDef app fill:#cfe8ff,color:#152f43
+  classDef ecu fill:#d9f2d9,color:#193c2c
+  classDef mcal fill:#ffd6d6,color:#512321
+  classDef note fill:#e0e0e0,color:#222222
+  class C app
+  class D,S,X ecu
+  class M mcal
+  class P,N note
+```
+*Reading an analog input. The described ports exist, but the calls take another way.*
+
+##### Described as components, used as C functions
+
+The modules are described with the component type of the standard and placed in the
+top-level composition. The analog module offers one port per configured signal. That fits
+the advice in 7.10.2.1.
+
+However, no connector in any ARXML file of the package refers to these components. An RTE generator only
+considers connected ports (7.4.2), and the generated RTE indeed contains no call to these services. Software calls them directly in C,
+from generated files and from hand-written ones.
+
+| Topic | R19-11 | Reference package |
+|---|---|---|
+| Access from above | Only through ports (7.4.2) | Direct C calls and global messages |
+| Component type | ECU abstraction | The same type, but without connectors |
+| Pin voltage to physical value | Hidden from the component (1) | In two steps: signal service, then device driver |
+| Initialization | Only by the ECU state manager (7.5.2.4) | The same: the analog modules are in its startup list |
+
+##### Two details of the analog service
+
+- The service finds the driver through a table. An entry can be the microcontroller ADC, an external chip or an
+  empty device for signals that are not fitted.
+- There can be layers between the service and the reader, for example for compatibility with older software. Check what
+  each layer passes on: only the value, or also its quality. A range check at the reader, as in part 3, is useful in both cases.
+
+#### 3. Worked Example
+
+We follow the supply voltage from the pin to the application. The ECU is the **invented** one for a small electric drive that the
+topic [MCAL in the package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/10_MCAL/README.md)
+uses. **All numbers, periods and limits are invented.** The steps show the usual division of work.
+
+![Four steps of the supply voltage from the ADC result to the application](assets/01_io_hardware_abstraction-battery-voltage.svg)
+*The same signal at four stations. All values are made up for this example.*
+
+1. **ADC hardware.** A timer starts a conversion every 500 µs. The result has 10 bits, so it lies between 0 and 1023.
+   An interrupt copies it to a RAM buffer. We assume the raw value 640.
+2. **Result buffer module, in `Mcal`.** It scales the raw value to a ratio with the full scale 10,000. The ratio does not
+   depend on the ADC resolution:
+
+$$640 \cdot 10000 / 1024 = 6250$$
+
+3. **Signal service, in `NeoIoSrv`.** It multiplies by the reference of 4 V. One digit is 1 mV:
+
+$$6250 \cdot 4000 / 10000 = 2500 \text{ digits} = 2.5\ \text{V at the pin}$$
+
+4. **Device driver, in `NeoElDev`.** It stores one sample every 5 ms. Steps 2 and 3 run inside this read call. A 20 ms task
+   takes the last five samples and picks the middle one, the **median**. A single spike has no effect. A divider on the
+   board made the voltage five times smaller, so the driver multiplies by 5:
+
+$$2.5\ \text{V} \cdot 5 = 12.5\ \text{V} = 125 \text{ digits of } 100\ \text{mV}$$
+
+5. **Range check.** The driver also checks if the pin voltage is possible at all. We assume 0.5 V to 3.5 V. A value
+   outside points to a broken wire or a short circuit. It must be marked as invalid. 2.5 V is fine.
+6. **Application.** A 50 ms task reads the value. It checks if the voltage is too low or too high for the motor. We assume a
+   low limit of 9 V, with a return at 9.5 V, and a high limit of 16 V, with a return at 15.5 V. At 12.5 V nothing happens.
+
+##### How old is the value?
+
+Assume that the supply voltage drops suddenly. The median of five samples becomes low when
+three samples are low. This takes up to 15 ms. The value can then wait 20 ms for the filter task and 50 ms for
+the application task:
+
+$$15 + 20 + 50 = 85\ \text{ms}$$
+
+This is an upper bound for the tasks. The ADC trigger period and the run times come on top. The largest
+part comes from the reader, so an age attribute for the IO layer alone would not show it.
+
+#### 4. Elsewhere
+
+A project that follows the standard closely connects the ports. The component then calls the RTE,
+and the RTE calls IoHwAb. This costs a call layer, but every dependency is visible in the model.
+In a very small ECU, one hand-written file with a read and a write function per signal can be enough.
+
+**Related**
+- [02 · Complex driver rules](02_complex_driver_rules.md), for hardware that this layer cannot serve
+- [Component types](../../03_Software-Components-and-VFB/01_learning/02_component_types.md)
+- [Compositions and connectors](../../03_Software-Components-and-VFB/01_learning/08_compositions_and_connectors.md)
+- [Standardized and abstract interfaces](../../01_Layered-Architecture/01_learning/03_standardized_vs_abstract_interfaces.md)
+- [Reference package · IO services](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/11_IO-Services/README.md)
+
+### Summary Section
+<!-- Written by me, from memory, after practising. -->

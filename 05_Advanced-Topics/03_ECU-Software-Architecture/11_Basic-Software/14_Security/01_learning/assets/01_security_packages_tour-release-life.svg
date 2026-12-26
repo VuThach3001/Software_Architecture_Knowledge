@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">One release, four stages</title>
+  <desc id="description">An invented release 8 with security version 4 passes four stages. The backend signs it. The ECU checks signature and version before it installs the release. At every start the ECU checks the stored software again. While it runs, the ECU checks messages and reports failed checks to the backend, which may lead to a new release. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 22px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">One release, four stages</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">INVENTED VALUES</text>
+
+  <path d="M32 85H238 M290 85H968" stroke="#a9becd" stroke-width="1.5"/>
+  <rect x="30" y="70" width="104" height="26" fill="#f3f7fa"/>
+  <rect x="264" y="70" width="112" height="26" fill="#f3f7fa"/>
+  <text class="small" x="32" y="90">BACKEND</text>
+  <text class="small" x="266" y="90">IN THE ECU</text>
+  <path d="M252 68V382" stroke="#92a9ba" stroke-width="2" stroke-dasharray="4 7"/>
+
+  <g transform="translate(32 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Sign</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e0e0e0"/>
+    <g class="icon">
+      <path d="M50 70H88L98 80V121H50Z" fill="#fff"/>
+      <path d="M58 86H88 M58 96H88 M58 106H78"/>
+      <circle cx="128" cy="84" r="11" fill="#ffe4b3"/>
+      <path d="M128 95V121 M128 111H138 M128 119H136"/>
+    </g>
+    <text class="key" x="17" y="177">Release 8</text>
+    <text class="body" x="17" y="210">The private key</text>
+    <text class="body" x="17" y="233">never leaves here.</text>
+  </g>
+
+  <g transform="translate(266 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Install</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <rect x="42" y="72" width="54" height="48" rx="6" fill="#fff"/>
+      <rect x="110" y="72" width="54" height="48" rx="6" fill="#c2a9fa"/>
+      <path d="M69 80V108 M59 98L69 108L79 98"/>
+      <path d="M124 97L133 106L150 87" stroke="#00796b" stroke-width="5"/>
+    </g>
+    <text class="key" x="17" y="177">4 ≥ 3</text>
+    <text class="body" x="17" y="210">Signature right,</text>
+    <text class="body" x="17" y="233">version new enough?</text>
+  </g>
+
+  <g transform="translate(500 112)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Start</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#ffe4b3"/>
+    <g class="icon">
+      <rect x="32" y="83" width="36" height="26" rx="13" fill="#fff"/>
+      <rect x="85" y="83" width="36" height="26" rx="13" fill="#fff"/>
+      <rect x="138" y="83" width="36" height="26" rx="13" fill="#fff"/>
+      <path d="M58 96H95 M111 96H148"/>
+    </g>
+    <text class="key" x="17" y="177">Every start</text>
+    <text class="body" x="17" y="210">Each stage checks</text>
+    <text class="body" x="17" y="233">the next one.</text>
+  </g>
+
+  <g transform="translate(754 112)">
+    <rect class="step" width="214" height="256" rx="16"/>
+    <rect class="active fourth" width="214" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Run and watch</text>
+    <rect x="17" y="54" width="180" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <path d="M38 96C58 70 92 70 112 96C92 122 58 122 38 96Z" fill="#fff"/>
+      <circle cx="75" cy="96" r="9" fill="#1674ae"/>
+      <path d="M128 96H142L148 80L158 112L164 96H178"/>
+    </g>
+    <text class="key" x="17" y="177">Events</text>
+    <text class="body" x="17" y="210">Check messages,</text>
+    <text class="body" x="17" y="233">report failed checks.</text>
+  </g>
+
+  <path d="M135 398H861" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="135" cy="398" r="6"/><circle cx="369" cy="398" r="6"/>
+    <circle cx="603" cy="398" r="6"/><circle cx="861" cy="398" r="6"/>
+  </g>
+  <circle class="dot" cx="135" cy="398" r="9"/>
+  <circle class="dot second" cx="369" cy="398" r="9"/>
+  <circle class="dot third" cx="603" cy="398" r="9"/>
+  <circle class="dot fourth" cx="861" cy="398" r="9"/>
+  <text x="500" y="448" class="body" text-anchor="middle">Reports go back to the backend. A weakness found there becomes the next signed release.</text>
+</svg>

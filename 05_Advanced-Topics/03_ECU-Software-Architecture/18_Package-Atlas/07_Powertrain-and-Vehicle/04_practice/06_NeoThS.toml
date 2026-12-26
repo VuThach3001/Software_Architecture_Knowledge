@@ -1,0 +1,54 @@
+note = "atlas-powertrain-and-vehicle-n-06-neoths"
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0031"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You want to know how fast the fan turns. Which package do you open?"
+options = ["`NeoThS`", "`NeoTDev`", "`NeoThDev`", "`NeoCoEng`"]
+answer = 2
+explanation = "The fan is a device and belongs to `NeoThDev`. `NeoThS` gives other functions a thermal answer."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0032"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which folder combines several values into one thermal answer?"
+options = ["`NeoCoTS_EnaSSE`", "`NeoTSDa_tClnt`", "The folder of the optional device", "`__NeoThS`"]
+answer = 0
+explanation = "The coordinator of the thermal system gives the start-stop function one answer."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0033"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Name the question that `NeoTDev`, `NeoThDev` and `NeoThS` each answer."
+model_answer = "`NeoTDev` answers how warm it is, with sensors and models. `NeoThDev` answers what the thermal devices do, such as the fan. `NeoThS` answers what this means for other functions, for example for start-stop."
+rubric = ["`NeoTDev`: temperatures", "`NeoThDev`: devices such as the fan", "`NeoThS`: meaning for other functions"]
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0034"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does the start-stop logic not read all temperatures itself?"
+back = "A coordinator gives it one answer. A new thermal reason then changes only the coordinator."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0035"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What do `CoTS` and `Clnt` mean in the folder names?"
+back = "Coordinator of the thermal system, and coolant."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0036"
+type = "card"
+status = "reviewed"
+part = 1
+prompt = "Which two opposite tasks does a thermal system have?"
+back = "Warm up the engine fast, and never let it get too hot."

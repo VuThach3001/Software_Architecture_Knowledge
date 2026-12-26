@@ -1,0 +1,54 @@
+note = "atlas-device-encapsulation-n-08-neoexhdvt"
+
+[[item]]
+id = "atlas-device-encapsulation-q-0043"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "One function reads an implausible exhaust temperature, but all sensors look right. What do you check first?"
+options = ["The curve of the generated sensor", "The index that the function uses", "The order of the initialisation", "The axis points of the package"]
+answer = 1
+explanation = "The function selects an element of the temperature field with an index in its calibration data."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0044"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Where is the substitute value of a measured exhaust temperature formed?"
+options = ["In the driver part of `NeoExhDvT`", "In the temperature field", "In the generated standard sensor", "In `NeoTDev`"]
+answer = 2
+explanation = "The generated sensor of `NeoDELib` already contains the stage of the virtual device. The driver parts here are adapters."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0045"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Explain the advantage of the temperature field compared with single names."
+model_answer = "The field holds many temperatures in one array. A function reads an element with an index from its calibration data. A project can therefore choose another source for this function without a change in the code. With a single name the source would be fixed in the code."
+rubric = ["One array holds many temperatures", "The index is calibration data of the user", "The source can change without new code"]
+
+[[item]]
+id = "atlas-device-encapsulation-q-0046"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "What does a driver part of `NeoExhDvT` do?"
+back = "It is an adapter. It takes the value of a generated sensor, changes the number format and publishes it under the established name with a quality."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0047"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Where is the coolant temperature?"
+back = "In `NeoTDev`. `NeoExhDvT` only holds temperatures of the exhaust."
+
+[[item]]
+id = "atlas-device-encapsulation-q-0048"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Why does the order inside the task matter for the temperature field?"
+back = "The driver parts must run first. Otherwise the field holds the values of the last run."

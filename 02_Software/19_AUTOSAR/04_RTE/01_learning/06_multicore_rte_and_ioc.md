@@ -106,14 +106,14 @@ missing from the OS header, check whether both outputs came from the same config
 
 #### 2. In the Reference Package
 
-In the reference package, `iocNeeds.arxml` lists 31 communication objects. Joining the sending and
-receiving OS applications to their `OsApplicationCoreRef` values in `Os_EcucValues.arxml` puts 13 routes
-across cores. The other 18 have both endpoints in one application on core 5. All 31 select last-is-best
-semantics.
+In the reference package, `iocNeeds.arxml` lists the communication objects. Join the sending and
+receiving OS applications to their `OsApplicationCoreRef` values in `Os_EcucValues.arxml`. The result shows which
+routes cross cores and which have both endpoints on one core. The same file tells for each object whether it uses
+last-is-best semantics or a queue.
 
-For `Rte_Rx_000048`, the sender is on core 2 and the receiver on core 5. Find `IocWrite_Rte_Rx_000048`
-and `IocRead_Rte_Rx_000048_0` in `Rte.c`. Then inspect the macros in `Ioc.h`. The last digit of the
-reader name alone would lead you to the wrong core.
+Take an invented object `Rte_Rx_000999` with the sender on core A and the receiver on core B. Find `IocWrite_Rte_Rx_000999`
+and `IocRead_Rte_Rx_000999_0` in `Rte.c`. Then inspect the macros in `Ioc.h`. The last digit of the
+reader name is not a core number.
 
 #### 3. Worked Example
 

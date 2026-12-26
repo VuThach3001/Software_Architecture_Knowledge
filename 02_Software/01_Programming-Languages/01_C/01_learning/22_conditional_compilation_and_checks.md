@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap", symbols: ["<Module>_MemMap.h"] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -47,6 +47,9 @@ are dropped, together with their syntax errors. `#ifdef X` is short for `#if def
 !defined(X)`. Only `defined` can be combined: `#if defined(A) && !defined(B)`. C23 adds `#elifdef`, `#elifndef` and
 `#warning`; GCC has had `#warning` for a long time as an extension. A macro can come from the source or from the
 command line: `-DBOARD=2`; `-DTRACE` alone defines it as 1.
+
+![With BOARD equal to 2 only one line survives. An unknown board stops the build with #error.](assets/22_conditional_compilation_and_checks-branches.svg)
+*One value decides which line the compiler gets. `#error` catches a value that nobody thought of.*
 
 **What `#if` can calculate.** Only integer constant expressions after macro replacement: arithmetic, comparisons,
 `&&`, `||`, `defined`. The preprocessor runs before types exist, so there is no `sizeof`, no cast and no variable.
@@ -91,11 +94,11 @@ code compiles in all variants. Macros themselves are in [note 04](04_macro_layer
 include guards in [note 05](05_header_roles_and_include_hubs.md).
 
 #### 2. In the Reference Package
-- **`#error` as a net.** Each of the 269 generated `<Module>_MemMap.h` headers is one `#if defined … #elif … #error`
+- **`#error` as a net.** Each generated `<Module>_MemMap.h` header is one `#if defined … #elif … #error`
   chain: an unknown section name stops the compile. In `CanIf_MemMap.h`, for example, the matching branch also removes
   its keyword with `#undef` ([Memory map header generation](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/05_Code-Generation/01_learning/03_memory_map_header_generation.md),
   [Memory mapping](../../../19_AUTOSAR/05_BSW-General/01_learning/04_memory_mapping.md)).
-- **Same constant, many headers.** System constants are repeated in 1,506 data headers. A guard with `#elif` and
+- **Same constant, many headers.** A system constant is repeated in the data header of every user. A guard with `#elif` and
   `#error` stops the build if two values differ ([System constants](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/04_Description-Formats/01_learning/04_system_constants_and_conditions.md)).
 - **Undefined macros** in `#if` are errors in this build ([Compiler flags explained](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/06_Compiler-and-Linker/01_learning/02_compiler_flags_explained.md)).
 - AUTOSAR compares switches with `STD_ON` and does not test them with `#ifdef` ([Configuration classes](../../../19_AUTOSAR/05_BSW-General/01_learning/08_config_classes_precompile_link_postbuild.md)), and

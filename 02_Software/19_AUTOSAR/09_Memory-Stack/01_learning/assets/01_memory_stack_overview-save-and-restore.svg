@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
   <title id="title">A shutdown value across a power cycle</title>
-  <desc id="description">An illustrative duration changes from 40 to 46 milliseconds. NvM block 11 is marked changed. Its eight bytes go to Fee block 321 on device zero. After startup, a callback copies the restored 46 milliseconds to a private EcuM variable and refills the RAM block, so look for the value in EcuM. The four highlights repeat in order.</desc>
+  <desc id="description">An illustrative duration changes from 40 to 46 milliseconds. NvM block 10 is marked changed. Its 12 bytes go to Fee block 85 on device zero. After startup, a callback copies the restored 46 milliseconds to a private EcuM variable and refills the RAM block, so look for the value in EcuM. The four highlights repeat in order.</desc>
   <style>
     text { font-family: system-ui, sans-serif; fill: #152f43 }
     .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
@@ -26,7 +26,7 @@
   </style>
   <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
   <text x="34" y="46" font-size="29" font-weight="750">A shutdown value across a power cycle</text>
-  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">8-BYTE BLOCK</text>
+  <text class="small" x="964" y="44" text-anchor="end" style="fill:#436079">12-BYTE BLOCK</text>
 
   <path d="M32 85H706 M754 85H968" stroke="#a9becd" stroke-width="1.5"/>
   <rect x="30" y="70" width="126" height="26" fill="#f3f7fa"/>
@@ -62,7 +62,7 @@
       <circle cx="137" cy="104" r="18" fill="#c2a9fa"/>
       <path d="M137 93V104L145 109"/>
     </g>
-    <text class="key" x="17" y="177">NvM ID 11</text>
+    <text class="key" x="17" y="177">NvM ID 10</text>
     <text class="body" x="17" y="210">Mark it changed.</text>
     <text class="body" x="17" y="233">Request WriteAll.</text>
   </g>
@@ -79,7 +79,7 @@
       <path d="M68 86H137 M68 96H137 M68 106H137" stroke="#77a696" stroke-width="6"/>
       <path d="M68 96H137" stroke="#00796b" stroke-width="6"/>
     </g>
-    <text class="key" x="17" y="177">Fee 321</text>
+    <text class="key" x="17" y="177">Fee 85</text>
     <text class="body" x="17" y="210">Device 0. Check</text>
     <text class="body" x="17" y="233">the write result.</text>
   </g>

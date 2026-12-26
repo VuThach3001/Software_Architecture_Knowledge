@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title description">
+  <title id="title">What stays and what is replaced</title>
+  <desc id="description">Five columns: compiler, operating system, RTE, basic software configuration and calibration. The upper card of each column names what stays: C source and ELF, tasks and alarms, Rte API names, parameter values, and the A2L, hex and MDF formats. The lower card names what is replaced, with the tool used before and one open candidate. A highlight moves from column to column, because only one tool should change at a time.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.4px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .body { font-size: 17px; fill: #375165 }
+    .old { font-size: 16px; fill: #5b7285 }
+    .new { font-size: 17px; font-weight: 700; fill: #00594f }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .dot { fill: #00796b; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    @keyframes follow {
+      0%, 17% { opacity: 1 }
+      20%, 97% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active, .dot { animation: follow 10s linear infinite }
+      .c2 { animation-delay: -8s }
+      .c3 { animation-delay: -6s }
+      .c4 { animation-delay: -4s }
+      .c5 { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="560" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">What stays and what is replaced</text>
+  <text class="small" x="966" y="44" text-anchor="end" style="fill:#436079">ONE TOOL AT A TIME</text>
+  <text class="small" x="34" y="88">STAYS: INTERFACES AND FORMATS</text>
+  <text class="small" x="34" y="234">REPLACED: THE TOOL BELOW THE INTERFACE</text>
+
+  <g transform="translate(32 102)">
+    <rect class="step" width="176" height="84" rx="14"/>
+    <rect width="176" height="8" rx="4" fill="#cfe8ff"/>
+    <text class="phase" x="14" y="37">1. Compiler</text>
+    <text class="body" x="14" y="65">C source, ELF</text>
+    <path d="M88 84V110 M88 138V146" stroke="#a9becd" stroke-width="2.5"/>
+    <g transform="translate(0 146)">
+      <rect class="step" width="176" height="236" rx="14"/>
+      <rect class="active c1" width="176" height="236" rx="14"/>
+      <rect x="14" y="14" width="148" height="84" rx="12" fill="#ffd6d6"/>
+      <g class="icon" transform="translate(52 20)"><path d="M20 24L8 36L20 48 M52 24L64 36L52 48 M42 18L30 54"/></g>
+      <text class="body" x="14" y="124">Compiler</text>
+      <text class="body" x="14" y="146">linker script</text>
+      <text class="old" x="14" y="180">Commercial</text>
+      <path d="M22 188V198 M18 194L22 199L26 194" class="icon" style="stroke-width:2"/>
+      <text class="new" x="14" y="219">GCC or Clang</text>
+    </g>
+  </g>
+
+  <g transform="translate(222 102)">
+    <rect class="step" width="176" height="84" rx="14"/>
+    <rect width="176" height="8" rx="4" fill="#cfe8ff"/>
+    <text class="phase" x="14" y="37">2. OS</text>
+    <text class="body" x="14" y="65">Tasks, alarms</text>
+    <path d="M88 84V110 M88 138V146" stroke="#a9becd" stroke-width="2.5"/>
+    <g transform="translate(0 146)">
+      <rect class="step" width="176" height="236" rx="14"/>
+      <rect class="active c2" width="176" height="236" rx="14"/>
+      <rect x="14" y="14" width="148" height="84" rx="12" fill="#e0e0e0"/>
+      <g class="icon" transform="translate(52 20)"><circle cx="36" cy="36" r="22"/><path d="M36 22V36L47 43"/></g>
+      <text class="body" x="14" y="124">Kernel</text>
+      <text class="body" x="14" y="146">and core port</text>
+      <text class="old" x="14" y="180">RTA-OS</text>
+      <path d="M22 188V198 M18 194L22 199L26 194" class="icon" style="stroke-width:2"/>
+      <text class="new" x="14" y="219">Trampoline</text>
+    </g>
+  </g>
+
+  <g transform="translate(412 102)">
+    <rect class="step" width="176" height="84" rx="14"/>
+    <rect width="176" height="8" rx="4" fill="#cfe8ff"/>
+    <text class="phase" x="14" y="37">3. RTE</text>
+    <text class="body" x="14" y="65">Rte_ API names</text>
+    <path d="M88 84V110 M88 138V146" stroke="#a9becd" stroke-width="2.5"/>
+    <g transform="translate(0 146)">
+      <rect class="step" width="176" height="236" rx="14"/>
+      <rect class="active c3" width="176" height="236" rx="14"/>
+      <rect x="14" y="14" width="148" height="84" rx="12" fill="#ffe4b3"/>
+      <g class="icon" transform="translate(52 20)"><rect x="6" y="24" width="20" height="24" rx="4"/><rect x="46" y="24" width="20" height="24" rx="4"/><path d="M26 36H46"/></g>
+      <text class="body" x="14" y="124">Generator</text>
+      <text class="body" x="14" y="146">and wrapper</text>
+      <text class="old" x="14" y="180">RTA-RTE</text>
+      <path d="M22 188V198 M18 194L22 199L26 194" class="icon" style="stroke-width:2"/>
+      <text class="new" x="14" y="219">Own generator</text>
+    </g>
+  </g>
+
+  <g transform="translate(602 102)">
+    <rect class="step" width="176" height="84" rx="14"/>
+    <rect width="176" height="8" rx="4" fill="#cfe8ff"/>
+    <text class="phase" x="14" y="37">4. BSW config</text>
+    <text class="body" x="14" y="65">Parameter values</text>
+    <path d="M88 84V110 M88 138V146" stroke="#a9becd" stroke-width="2.5"/>
+    <g transform="translate(0 146)">
+      <rect class="step" width="176" height="236" rx="14"/>
+      <rect class="active c4" width="176" height="236" rx="14"/>
+      <rect x="14" y="14" width="148" height="84" rx="12" fill="#e6d9ff"/>
+      <g class="icon" transform="translate(52 20)"><path d="M14 12H44L56 24V60H14Z M44 12V24H56 M23 34H47 M23 44H47"/></g>
+      <text class="body" x="14" y="124">Generators</text>
+      <text class="body" x="14" y="146">and checks</text>
+      <text class="old" x="14" y="180">Eclipse tool</text>
+      <path d="M22 188V198 M18 194L22 199L26 194" class="icon" style="stroke-width:2"/>
+      <text class="new" x="14" y="219">Python, Jinja2</text>
+    </g>
+  </g>
+
+  <g transform="translate(792 102)">
+    <rect class="step" width="176" height="84" rx="14"/>
+    <rect width="176" height="8" rx="4" fill="#cfe8ff"/>
+    <text class="phase" x="14" y="37">5. Calibration</text>
+    <text class="body" x="14" y="65">A2L, hex, MDF</text>
+    <path d="M88 84V110 M88 138V146" stroke="#a9becd" stroke-width="2.5"/>
+    <g transform="translate(0 146)">
+      <rect class="step" width="176" height="236" rx="14"/>
+      <rect class="active c5" width="176" height="236" rx="14"/>
+      <rect x="14" y="14" width="148" height="84" rx="12" fill="#d9f2d9"/>
+      <g class="icon" transform="translate(52 20)"><path d="M10 58V14 M10 58H64 M14 50C26 48 30 22 44 22S56 18 62 16"/></g>
+      <text class="body" x="14" y="124">Merge and</text>
+      <text class="body" x="14" y="146">patch tools</text>
+      <text class="old" x="14" y="180">Data tools</text>
+      <path d="M22 188V198 M18 194L22 199L26 194" class="icon" style="stroke-width:2"/>
+      <text class="new" x="14" y="219">a2ltool, asammdf</text>
+    </g>
+  </g>
+
+  <path d="M120 510H880" stroke="#a9becd" stroke-width="3"/>
+  <g fill="#f3f7fa" stroke="#778fa0" stroke-width="2">
+    <circle cx="120" cy="510" r="6"/><circle cx="310" cy="510" r="6"/><circle cx="500" cy="510" r="6"/><circle cx="690" cy="510" r="6"/><circle cx="880" cy="510" r="6"/>
+  </g>
+  <circle class="dot c1" cx="120" cy="510" r="9"/><circle class="dot c2" cx="310" cy="510" r="9"/><circle class="dot c3" cx="500" cy="510" r="9"/><circle class="dot c4" cx="690" cy="510" r="9"/><circle class="dot c5" cx="880" cy="510" r="9"/>
+  <text x="500" y="542" class="body" text-anchor="middle">The candidates are examples. The notes explain what each change costs.</text>
+</svg>

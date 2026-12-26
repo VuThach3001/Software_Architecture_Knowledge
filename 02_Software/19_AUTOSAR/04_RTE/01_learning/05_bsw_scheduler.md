@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/NvM_Cfg_BSWMD.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_Rte_EcucValues.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/SchM_NvM.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Bg.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: ["NeoTask_<task>.c"] }
 status: reviewed
 ---
 
@@ -136,7 +136,7 @@ leaves that choice open.
 
 For the nonvolatile memory manager in the reference package, `NvM_Cfg_BSWMD.arxml` connects the
 background event `EV_MainFunction` to `SE_MainFunction`. Its implemented entry is `NvM_MainFunction`. The
-RTE configuration maps the event to `NeoTask_C1_Q1_Bg`. Compare the declaration in `SchM_NvM.h` with the
+RTE configuration maps the event to an OS task. Compare the declaration in `SchM_NvM.h` with the
 call in that task's generated C file. This trace gives the caller without assigning a period to the
 background event.
 

@@ -6,7 +6,7 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "What starts `NeoTable_Drv` in normal operation?"
-options = ["Autostart in `NEO_POWERTRAIN_OPERATION`", "The ECU state manager after `StartOS`", "The end hook of `NeoTask_C0_C1_IniEnd`, 50 µs later", "The first 1 ms task"]
+options = ["Autostart in `NEO_POWERTRAIN_OPERATION`", "The ECU state manager after `StartOS`", "The end hook of the last init task", "The first fast raster task"]
 answer = 2
 explanation = "`neo_OsShell_LastIniEndTaskProc` calls `StartScheduleTableRel` as the last init step; no table autostarts."
 
@@ -16,9 +16,9 @@ type = "mcq"
 status = "reviewed"
 part = 2
 prompt = "Why can the init steps on different cores never overlap?"
-options = ["They share a spinlock", "Each init task ends with `ChainTask` to the next one", "They all run on core 0", "They have strictly falling priorities"]
+options = ["They share a spinlock", "Each init task ends with `ChainTask` to the next one", "They all run on the same core", "They have strictly falling priorities"]
 answer = 1
-explanation = "The init chain hops core 1 → 0 → 2 → 0 → 5 → 1 → 0 by `ChainTask`."
+explanation = "The init chain hops from core to core by `ChainTask`; a step starts only when the previous one has ended."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0099"
@@ -31,15 +31,15 @@ answer = 0
 explanation = "The OS shell brings its own shutdown tasks and the table `NeoTable_Shutdown`; the ECU state manager switches off at the end."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0100"
+id = "ecu-os-and-scheduling-q-0147"
 type = "numeric"
 status = "reviewed"
-part = 2
-prompt = "How many tasks does the calibration wake-up 10 ms chain visit per cycle?"
-answer = 12
+part = 3
+prompt = "Invented project with 6 OS-Applications: the calibration wake-up 10 ms chain visits each of them once. How many `ChainTask` calls does one cycle need?"
+answer = 5
 answer_unit = "1"
 abs_tolerance = 0
-explanation = "One per OS-Application: 0Q1, 0C1, 1C1, 1Q1, 2C1, 2Q1, 3C1, 3Q1, 4A1, 4Q1, 5A1, 5Q1."
+explanation = "Six tasks run one after the other. The first five end with `ChainTask`, the last one with `TerminateTask`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0101"
@@ -47,7 +47,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Pre-drive → drive switch"
-back = "`NeoTask_ReIniModeM` (prio 0): application off → wait until no core is inside `Asw_Enter`/`Asw_Exit` → run non-preemptive `NeoTask_C2_Q1_IniDrv` → application on → hook."
+back = "`NeoTask_ReIniModeM`: application off → wait until no core is inside `Asw_Enter`/`Asw_Exit` → run the non-preemptive `IniDrv` task → application on → hook."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0102"
@@ -55,7 +55,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Background tasks"
-back = "Basic tasks at priority 0, one per QM application plus one on core 1's safety app; re-activated by `neo_OsShell_TriggerBg_Proc` in `NeoTask_C5_Q1_1ms` when `SUSPENDED`."
+back = "Basic tasks at priority 0, one `NeoTask_C<n>_Q1_Bg` per core; re-activated by `neo_OsShell_TriggerBg_Proc` in a fast periodic task when `SUSPENDED`."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0103"
@@ -63,7 +63,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "Event-activated tasks"
-back = "`NeoTask_Event_SFD` (RTE mode switches, prio 7, non-preemptive) · `NeoTask_C5_Q1_OI` (mostly RTE operation-invoked events, 40 activations) · DSM clear/re-init · FlexRay sync jobs · rail-pressure ADC sync."
+back = "`NeoTask_Event_ModeSwitch` (RTE mode switches, non-preemptive) · tasks with the role `OI` (mostly RTE operation-invoked events) · DSM clear/re-init · FlexRay sync jobs. Their activation limit is often above 1, because events come in bursts."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0104"

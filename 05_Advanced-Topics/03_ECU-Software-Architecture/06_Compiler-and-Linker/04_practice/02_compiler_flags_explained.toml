@@ -47,7 +47,7 @@ status = "reviewed"
 part = 2
 prompt = "Explain why the reference package promotes a handful of diagnostics to errors by number instead of using a general \"warnings as errors\" switch."
 model_answer = """
-The 6,551-file compile already produces about 29,800 warning lines, mostly harmless ones such as a missing newline
+A compile of several thousand files can print many harmless warnings, such as a missing newline
 or a repeated typedef. A general switch would stop every build. Promoting a few chosen diagnostics by number
 (`--diag_error=…`, one linker diagnostic as well) makes exactly the dangerous cases fatal while the noise stays a
 warning. The price is that new, unlisted warnings remain hard to see in the log.
@@ -73,7 +73,7 @@ type = "card"
 status = "reviewed"
 part = 2
 prompt = "What do `-globalcheck` and `-argcheck` buy the reference package?"
-back = "The linker compares the declarations of a global across files; mismatched function types are reported (four \"bad argument types\" warnings in the final link)."
+back = "The linker compares how a global or a function is declared in different files. It can report a mismatch that the compiler cannot see, because the compiler reads one file at a time."
 
 [[item]]
 id = "ecu-compiler-and-linker-q-0016"

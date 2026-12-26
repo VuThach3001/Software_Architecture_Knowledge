@@ -84,7 +84,7 @@ flowchart LR
 
 ##### The action
 Hex generation is the last action of the link stage, `build.link.hexgen`. It runs right
-after `build.link.linker.absolute` and takes about 5.6 seconds. The build framework's
+after `build.link.linker.absolute`. The build framework's
 compiler-suite layer reads its task from
 `_neogen/neobuild/module/build/opt/createhex.opt`: the absolute ELF, the two output names, the
 report file and the tool roots. The exact commands land in
@@ -99,11 +99,11 @@ report file and the tool roots. The exact commands land in
 
 | | Linker hex (`gsrec`) | Compare hex (`objcopy`) |
 |---|---|---|
-| File size | 24.8 MB | 29.0 MB |
-| Lines | 322,521 | 644,834 |
 | Data per record | 32 bytes | 16 bytes |
-| Extended-address records | 186 | 172, plus one start-address record (type 05) |
-| Data bytes | 10,314,310 bytes (about 10.3 MB) in 19 address ranges, 40 if every small alignment gap between sections counts | same content |
+| Lines | fewer | about twice as many |
+| File size | smaller | larger: each line repeats address and checksum |
+| Start-address record (type 05) | no | yes |
+| Data bytes | the loadable flash content | same content |
 
 The files differ as text: record length, line count and record order. Their
 **content** is the same. The hex tool's `hexcompare` command reads both, sorts the
@@ -127,12 +127,12 @@ The linker hex is **not** a deliverable. It is the input of two later steps:
 - the hex merge copies it to `_neogen/neobuild/module/hexmod/<project>_src.hex` and builds the
   final image around it ([note 06](06_hex_merge_and_checksums.md)).
 
-It holds only the application: about 10.3 MB of the final image's 16.5 MB. The boot
-pieces, the HSM firmware and the common-base block are added later.
+It holds only the application. An image can also contain pieces that were
+built separately; they come in later, during the hex merge.
 
 > [!NOTE]
-> `<project>` stands for the reference package's project name, which is masked here.
-> Every deliverable in `_bin/neobuild` uses it as its file stem.
+> `<project>` is a placeholder for the project name. Every deliverable in `_bin/neobuild`
+> uses it as its file stem.
 
 #### 3. Worked Example
 **Read one record.** Take the self-made record `:04001000DEADBEEFB4`.
@@ -151,8 +151,8 @@ Add every byte before the checksum: 0x04 + 0x00 + 0x10 + 0x00 + 0xDE + 0xAD + 0x
 expects 0x00 in the low byte. If the last type-04 record before this line set the upper
 address bits to 0x2800, the four bytes belong at 0x2800_0010 … 0x2800_0013.
 
-The same arithmetic explains the line counts above: 10.3 MB in 32-byte records is about
-322,000 data lines; in 16-byte records it is about 645,000.
+The record size also explains the different line counts. An invented application has 1,000,000 bytes:
+in 32-byte records this is 31,250 data lines; in 16-byte records it is 62,500.
 
 #### 4. Elsewhere
 

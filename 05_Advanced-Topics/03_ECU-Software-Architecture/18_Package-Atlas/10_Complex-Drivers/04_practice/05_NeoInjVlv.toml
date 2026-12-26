@@ -1,0 +1,69 @@
+note = "atlas-complex-drivers-n-05-neoinjvlv"
+
+[[item]]
+id = "atlas-complex-drivers-q-0029"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "You search the component `NeoInjVlv_ProgInj`. In which package is it?"
+options = ["`NeoInjVlv`", "`NeoIoExtDev`", "`NeoInjHyd`", "`NeoConf`"]
+answer = 2
+explanation = "The prefix misleads. The component belongs to the application and hands the plan to the driver."
+
+[[item]]
+id = "atlas-complex-drivers-q-0030"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "Which package calculates the final duration of an injection?"
+options = ["`NeoInjHyd`, when the driver asks for it", "`NeoEpm`, from the angle of the crankshaft", "`NeoCDShdG`, when it executes the events", "`NeoIoExtDev`, from the current profile"]
+answer = 0
+explanation = "The driver asks shortly before the pulse. So the newest fuel pressure is used."
+
+[[item]]
+id = "atlas-complex-drivers-q-0031"
+type = "mcq"
+status = "reviewed"
+part = 2
+prompt = "The plan arrived, but the wake-up before the pulse comes too late. Where do you look?"
+options = ["In the folders `NeoIVActr_*`", "In the folders `NeoIVH_*`", "In the folders `NeoInjVlvPs*`", "In the folder `NeoInjVlv_ProgInj`"]
+answer = 1
+explanation = "`NeoIVH_*` holds the interrupts of a pulse. The wake-up is in `NeoIVH_WupInt`."
+
+[[item]]
+id = "atlas-complex-drivers-q-0032"
+type = "written"
+status = "reviewed"
+part = 2
+prompt = "Describe the interface between `NeoInjHyd` and `NeoInjVlv` in both directions."
+model_answer = "`NeoInjHyd` hands over a planned injection with its start angle and type. The driver sorts it and prepares the pulse. Shortly before the pulse the driver calls a function of `NeoInjHyd` to get the final duration. After the pulse the driver gives measured values back to the application."
+rubric = [
+  "The application hands over the planned injection",
+  "The driver decides the order and creates the pulse",
+  "The driver asks for the final duration shortly before the pulse",
+  "Measured values go back to the application",
+]
+
+[[item]]
+id = "atlas-complex-drivers-q-0033"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which hardware does `NeoInjVlv` own?"
+back = "The timer channels of the injector signals, and converter and DMA channels for the measurement."
+
+[[item]]
+id = "atlas-complex-drivers-q-0034"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "`NeoIVActr_*`"
+back = "Folders of `NeoInjVlv` for measurement, evaluation and control of the injector movement."
+
+[[item]]
+id = "atlas-complex-drivers-q-0035"
+type = "card"
+status = "reviewed"
+part = 2
+prompt = "Which part of an injection runs in a task, and which part in interrupts?"
+back = "The plan is stored in an engine-synchronous task. The pulse is programmed and evaluated in interrupts of the driver."

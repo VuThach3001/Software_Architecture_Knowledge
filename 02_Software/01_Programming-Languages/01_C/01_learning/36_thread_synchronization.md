@@ -11,7 +11,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsResource] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h" }
     - { package: Rte, path: "NeoConf/Rte/Rte/Rte_UserCfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
@@ -31,18 +31,8 @@ status: draft
 
 #### 1. Essence
 
-```mermaid
-sequenceDiagram
-    participant A as Thread A
-    participant M as counter in memory
-    participant B as Thread B
-    M-->>A: read 41
-    M-->>B: read 41
-    A->>M: write 42
-    B->>M: write 42
-    Note over M: two increments, one counted
-```
-*A lost update. `counter++` is three steps, and the second thread reads before the first has written.*
+![Without a lock two threads read 41 and both write 42. With a mutex the second thread waits and writes 43.](assets/36_thread_synchronization-lost-update.svg)
+*A lost update. `counter++` is three steps, and the second thread reads before the first has written. A mutex puts the threads in order.*
 
 **Race condition and data race.** A *race condition* means that the result depends on timing. A *data race* is a precise term of the standard
 (5.1.2.4): two threads access the same object, at least one writes, at least one access is not atomic, and nothing orders them. That is
@@ -96,14 +86,14 @@ The problem is the same, the tools differ:
 
 | POSIX | AUTOSAR OS | Use there |
 |---|---|---|
-| Mutex, same core | Resource with priority ceiling | 12 standard resources, one per OS-Application |
-| Mutex, between cores | Spinlock | No OS spinlock; the lock library `neo_BswSrv` does it |
+| Mutex, same core | Resource with priority ceiling | Standard resources, for tasks of one core |
+| Mutex, between cores | Spinlock | The lock library `neo_BswSrv` offers locks that work across cores |
 | Condition variable | Event of an extended task | None: no task waits, tasks are activated instead |
 | – | Lock interrupts of this core | The usual protection inside the RTE, for short sections |
 
 With the ceiling protocol a task never finds a resource taken, so two resources on one core cannot deadlock. Between cores the danger
-is back, and the order rule applies again. Of 74 integrator headers with exclusive areas, 38 use the common lock of the
-library. Details:
+is back, and the order rule applies again. The integrator header of a BSW module decides what its exclusive
+area does: take a lock of the library or suspend the interrupts of its own core. Details:
 [BSW distribution on multicore](../../../19_AUTOSAR/18_Timing-and-Multicore/01_learning/03_bsw_distribution_on_multicore.md),
 [Multicore and the IOC](../../../04_Operating-Systems/03_RTOS/11_RTAOS/01_learning/07_multicore_and_ioc.md).
 

@@ -1,0 +1,66 @@
+note = "ar-libraries-n-02-interpolation"
+
+[[item]]
+id = "ar-libraries-q-0008"
+status = "reviewed"
+part = 1
+type = "mcq"
+prompt = "A curve ends at breakpoint 400. The input is 500. What does the integrated curve function return?"
+options = ["The first value of the curve", "The value stored for breakpoint 400", "A value on the extended last line", "Zero, because the input is not valid"]
+answer = 1
+explanation = "There is no extrapolation. The output is held at the last value."
+
+[[item]]
+id = "ar-libraries-q-0009"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Axis 0, 100, 200, 400 and values 50, 70, 110, 90. What is the output for input 300?"
+answer = 100
+answer_unit = "raw value"
+abs_tolerance = 0
+explanation = "300 lies halfway between 200 and 400. Halfway between 110 and 90 is 100."
+
+[[item]]
+id = "ar-libraries-q-0010"
+status = "reviewed"
+part = 3
+type = "numeric"
+prompt = "Use the map of the note: X axis 1,000 and 2,000, Y axis 10, 20, 30, values 100, 140, 160, 120, 180, 220 with the Y values of one X point stored together. What is the output for X = 1,500 and Y = 25?"
+answer = 175
+answer_unit = "raw value"
+abs_tolerance = 0
+explanation = "Along Y: halfway between 140 and 160 is 150, halfway between 180 and 220 is 200. Along X: halfway between 150 and 200 is 175."
+
+[[item]]
+id = "ar-libraries-q-0011"
+status = "reviewed"
+part = 1
+type = "written"
+prompt = "Six curves share one engine speed axis and are read in the same function. Describe how you would call the Ifx functions and why."
+model_answer = "Call the data point search once for the shared axis. It returns the index and the ratio. Then call the curve interpolation six times with this result and the values of each curve. The axis is searched once instead of six times."
+rubric = ["One data point search for the axis", "Result holds index and ratio", "One interpolation call per curve", "Saves repeated searches"]
+
+[[item]]
+id = "ar-libraries-q-0012"
+status = "reviewed"
+part = 1
+type = "card"
+prompt = "Which two numbers does a data point search return?"
+back = "The index of the breakpoint at or below the input, and the ratio: the position between this breakpoint and the next."
+
+[[item]]
+id = "ar-libraries-q-0013"
+status = "reviewed"
+part = 2
+type = "card"
+prompt = "How does the reference package keep index and ratio consistent for another reader?"
+back = "The structure is aligned to 4 bytes and copied as one 32-bit value."
+
+[[item]]
+id = "ar-libraries-q-0014"
+status = "reviewed"
+part = 3
+type = "card"
+prompt = "What happens when a map is stored in the wrong order?"
+back = "The function still returns a plausible number, but it is wrong. No error is reported."

@@ -56,23 +56,24 @@ three files in `_neoout`.
 #### 2. In the Reference Package
 
 ##### The HTML report at a glance
-`_neoout/neo_OsArSchedExtn_Report.html` (about 730 KB, with a style sheet next to it) has
+`_neoout/neo_OsArSchedExtn_Report.html` (with a style sheet next to it) has
 17 tables in four parts:
 
 | Part | Tables | Answers |
 |------|--------|---------|
 | Extension general | parameters, extra required processes, components without memory-mapping generation | how the extension was configured |
-| OS with extended configuration | AUTOSAR version, software tasks (97), ISRs (80) | the task and ISR model |
+| OS with extended configuration | AUTOSAR version, software tasks, ISRs | the task and ISR model |
 | AUTOSAR support | ASW trigger sources, BSW release triggers, start-hook and end-hook scheduling | how events and hooks were wired |
 | Scheduling report | processes used, processes not required, AUTOSAR events scheduled, undefined events, ISR entities, bypassed processes, processes in both worlds | where calls run and what is wrong |
 
 ##### The task list
 Each row of the software-task table combines OS values and the extension's virtual
-task settings:
+task settings. The examples in this note belong to the invented training project of
+[note 02](02_os_configuration_values.md):
 
-| Column | Meaning | Example for `NeoTask_C1_Q1_1ms` |
+| Column | Meaning | Example for `NeoTask_CX_Q1_1ms` |
 |--------|---------|-------------------------------|
-| priority, owning application | from OS values | 13, `NeoApp_1_Q_1` |
+| priority, owning application | from OS values | 10, `NeoApp_X_Q_1` |
 | task type | software task (ISRs have their own table) | `SOFTWARE` |
 | event type | `I` init, `T` timed, `BG` background, `ETO` external trigger | `T` |
 | schedule | preemptive, or the internal resource that groups it | `Preemptive` |
@@ -83,33 +84,32 @@ task settings:
 | chain task | `ChainTask` target, if any | — |
 
 With one sorted view you can check that every raster has the intended priority on
-every core, which tasks are cooperative through an internal resource (the slow core-0
-and core-5 groups), and which ones chain.
+every core, which tasks are cooperative through an internal resource (the slow
+rasters), and which ones chain.
 
 ##### The ISR list and the trigger tables
-The ISR table has 80 rows with priority, owning application, interrupt source and
+The ISR table has one row per ISR with priority, owning application, interrupt source and
 category; it is the quickest way to see the priority bands of note 06 and which core
-serves which peripheral. The two trigger tables (31 rows each) map every externally
+serves which peripheral. The two trigger tables map every externally
 triggered task to its trigger source — for example each engine-synchronous task to its
 task-link trigger — so a task with event type `ETO` but no trigger row would never run.
 
 ##### Where a process runs
-"MSR processes used in one or more tasks or ISRs" lists 4,312 legacy processes with
+"MSR processes used in one or more tasks or ISRs" lists every legacy process with
 `n times` (how often the process is scheduled) and the tasks or ISRs that call it.
-4,070 are scheduled once; 98 twice, 32 three times, 110 four times and 2 six times. A
-repeat can be in the same task: counted by distinct tasks and ISRs, 4,112 processes run
-in one, 196 in two, one each in three and four, and two in six, for example the
-cross-core ISR process on all six cores. A process in several tasks is either code shared
+In the training project the table has 170 processes: 155 are scheduled once, 10 twice and 5 three times. That
+makes 155 + 20 + 15 = 190 calls. A repeat can be in the same task, so also look at the list of tasks. A typical
+process with one call per core is the cross-core ISR process. A process in several tasks is either code shared
 between operating modes (normal and calibration wake-up, drive and init) or a candidate
 for a mistake — compare its rasters.
 
 ##### Tables that point at problems
-| Table | Count | What to do |
-|-------|-------|------------|
-| processes configured but not required | 897 | names in the schedule file with no software description requiring them: dead lines or missing components |
-| undefined AUTOSAR events | 27 | events named in the schedule file that no component defines: renamed or removed runnables |
-| processes in both AUTOSAR and legacy form | 5 | possible double call |
-| bypassed processes | 0 (empty in this build) | processes replaced by a bypass for rapid prototyping |
+| Table | What to do |
+|-------|------------|
+| processes configured but not required | names in the schedule file with no software description requiring them: dead lines or missing components |
+| undefined AUTOSAR events | events named in the schedule file that no component defines: renamed or removed runnables |
+| processes in both AUTOSAR and legacy form | possible double call |
+| bypassed processes | processes replaced by a bypass for rapid prototyping |
 
 > [!TIP]
 > After a merge of the schedule file, diff these four tables against the previous
@@ -118,8 +118,8 @@ for a mistake — compare its rasters.
 
 ##### The reduced schedule
 `_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt` repeats the schedule file in its own
-format, after filtering: 100 tasks, 96 ISRs, 11 end hooks, but 4,320 processes and 526
-events instead of 5,529 and 556. It is the best answer to "in what order does task X
+format, after filtering. Tasks and ISRs stay, but entries that nothing requires are gone: in the training
+project 190 processes and 18 events are left of 200 and 20. It is the best answer to "in what order does task X
 really call things in this build", without reading generated C.
 
 ##### The measurement report
@@ -128,11 +128,11 @@ ISRs (priority, category, core) that the measurement module knows. After you add
 it up here: a task in this list has a measured response time (note 14).
 
 #### 3. Worked Example
-Read two real rows side by side. `NeoTask_C0_Q1_100ms`: priority 3, `NeoApp_0_Q_1`, event
+Read two rows of the training project side by side. `NeoTask_CY_Q1_100ms`: priority 2, `NeoApp_Y_Q_1`, event
 type `T`, schedule `NeoRes_COOP_ASW0`, cycle `100`, measurement raster `100ms` — a timed
-task that runs cooperatively with the other slow core-0 tasks. `NeoTask_SyncS0`:
-priority 11, event type `ETO`, cycle `SYNC`, measurement raster `SYNC_0`, chain task
-`NeoTask_C0_Q1_NeoMo_SyncS0` — an externally triggered, angle-synchronous task (note 12).
+task that runs cooperatively with the other slow tasks of its core. `NeoTask_SyncS0`:
+priority 8, event type `ETO`, cycle `SYNC`, measurement raster `SYNC_0`, and a
+follow-up task in the chain column — an externally triggered, angle-synchronous task (note 12).
 
 Now a hypothetical question: "Why does my 100 ms function run every 10 ms?" Look up
 its process in "MSR processes used". If it lists two tasks, the 100 ms task and a
