@@ -1,0 +1,74 @@
+note = "ecu-bsw-calibration-and-measurement-n-06-hooks-based-bypass"
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0039"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "When is a hook a better choice than a service point?"
+options = ["The new value must replace one written inside a process", "The answer must be used in the same cycle", "The prototype replaces the whole process", "The inputs of a process must be changed before it runs"]
+answer = 0
+explanation = "A hook sits at a single write access. A service point works only at the border of a process."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0040"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "When does a hook use the answer to the values of cycle k?"
+options = ["In cycle k, before the process ends", "In cycle k, after a short wait", "In the initialisation of the next start", "In cycle k + 1 of the same raster"]
+answer = 3
+explanation = "The measure process sends at the end of cycle k. The stim process checks the data at the start of cycle k + 1."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0041"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A hook in add mode has the limits 0 and 250 Nm. The own value is 200 Nm and the prototype sends +65 Nm. Which value does the hook return?"
+answer = 250
+answer_unit = "Nm"
+abs_tolerance = 0.5
+explanation = "200 + 65 = 265, and the limit is 250."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0042"
+type = "written"
+status = "draft"
+part = 4
+prompt = "Compare service-based and hook-based bypass by place, delay and load."
+model_answer = """
+A service point replaces values before or after a process. The answer arrives in the same cycle, but the task waits, so
+the load is high. A hook replaces a value at a write access inside the code. Its data is one raster cycle old, but
+nobody waits, so the load is low.
+"""
+rubric = [
+  "Service point: border of a process",
+  "Hook: write access inside the code",
+  "Service point: same cycle, high load",
+  "Hook: one cycle later, low load",
+]
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0043"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does an intervention point cost if it is not selected?"
+back = "Nothing. The macro is empty or returns its argument unchanged."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0044"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Name the two modes of a selected hook."
+back = "Replace takes the new value. Add uses it as an offset, with saturation and limits."
+
+[[item]]
+id = "ecu-bsw-calibration-and-measurement-q-0045"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why must a build leave room for a hook tool?"
+back = "The tool changes the finished image. After the link it cannot add a call to the schedule or find new memory."
