@@ -11,7 +11,7 @@ sources:
     - { package: NeoVBsw, path: "NeoVBsw/vCan" }
     - { package: NeoVBsw, path: "NeoVBsw/vRam" }
     - { package: NeoConf, path: "NeoConf/NeoVBsw/NeoVBswConf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

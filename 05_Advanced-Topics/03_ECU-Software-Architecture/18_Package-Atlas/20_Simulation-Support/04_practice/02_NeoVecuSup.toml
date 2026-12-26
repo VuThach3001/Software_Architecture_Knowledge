@@ -3,7 +3,7 @@ note = "atlas-simulation-support-n-02-neovecusup"
 [[item]]
 id = "atlas-simulation-support-q-0007"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A new model shall receive PWM values from an original driver. What do you extend first?"
 options = ["The C code of the PWM driver", "The schedule file of the OS", "The routes in `NeoConf/NeoVecuSup`", "The scripts of `NeoSIL_Tools`"]
@@ -13,7 +13,7 @@ explanation = "The router looks for receivers in a generated table. The table co
 [[item]]
 id = "atlas-simulation-support-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the router code not cost flash in the ECU?"
 options = ["The linker script of the ECU removes it", "A compile switch leaves it out", "It is copied only on a debug build", "The package is deleted before the ECU build"]
@@ -23,7 +23,7 @@ explanation = "Each C file is inside an `#if` for the simulation switch. In the 
 [[item]]
 id = "atlas-simulation-support-q-0009"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You find `neo_VecuTime.h` in the package but no C file for it. Explain why this is not automatically a mistake and what you check next."
 model_answer = "The header describes an interface. The environment that uses it must supply the function, so the driver does not depend on one simulator. Next I check whether the code that is compiled really calls a function of this header. If yes, I look for the implementation in the environment. If there is none, the linker reports the missing symbol."
@@ -32,7 +32,7 @@ rubric = ["A header without C code is an interface", "The simulation environment
 [[item]]
 id = "atlas-simulation-support-q-0010"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which file holds the routing table, and who writes it?"
 back = "`_neoout/neo_VecuRouter_Cfg.c`. A Java generator of `neo_VecuRouter` writes it in the configuration process."
@@ -40,7 +40,7 @@ back = "`_neoout/neo_VecuRouter_Cfg.c`. A Java generator of `neo_VecuRouter` wri
 [[item]]
 id = "atlas-simulation-support-q-0011"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `neo_VecuOsAb` hide?"
 back = "The PC operating system: real time and mutex, with one C file for Windows and one for Linux."
@@ -48,7 +48,7 @@ back = "The PC operating system: real time and mutex, with one C file for Window
 [[item]]
 id = "atlas-simulation-support-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What happens to a request that fits no route?"
 back = "It goes to an error callout of the project or to the log. An option of the router selects which."

@@ -3,7 +3,7 @@ note = "atlas-simulation-support-n-03-neovbsw"
 [[item]]
 id = "atlas-simulation-support-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "In the virtual ECU two tasks run in an unexpected order. Which folder do you open first?"
 options = ["`NeoVecuSup/neo_VecuRouter`", "`NeoVBsw/vOS`", "`NeoVBsw/vSpi`", "`NeoSIL_Tools/Common_SIL`"]
@@ -13,7 +13,7 @@ explanation = "`vOS` holds the scheduler and the generator that fixes the order 
 [[item]]
 id = "atlas-simulation-support-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The linker of the PC build reports a driver function twice. What is the most likely reason?"
 options = ["The original driver file is still in the PC build", "The router has two receivers for one signal", "The A2L file was extended twice", "The simulator calls the scheduler too often"]
@@ -23,7 +23,7 @@ explanation = "A virtual driver offers the same function names. The original fil
 [[item]]
 id = "atlas-simulation-support-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "For each question say which package you open: (a) a request finds no receiver, (b) an external chip gives a wrong answer, (c) the tool chain stops in a Python script."
 model_answer = "(a) `NeoVecuSup`, because the router looks for the receiver, and its routes in `NeoConf`. (b) `NeoVBsw`, because the models of external chips are there. (c) `NeoSIL_Tools`, because it holds the Python scripts of the tool chain."
@@ -32,7 +32,7 @@ rubric = ["(a) `NeoVecuSup` or its configuration", "(b) `NeoVBsw`", "(c) `NeoSIL
 [[item]]
 id = "atlas-simulation-support-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How is `NeoVBsw` kept out of the ECU?"
 back = "An exclude list of the tool chain in `NeoTOOLCONF` leaves the package out of the ECU build."
@@ -40,7 +40,7 @@ back = "An exclude list of the tool chain in `NeoTOOLCONF` leaves the package ou
 [[item]]
 id = "atlas-simulation-support-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where is the project part of the virtual basic software?"
 back = "In `NeoConf/NeoVBsw/NeoVBswConf`: settings of single modules, the GNU linker script and C files for small stand-ins."
@@ -48,7 +48,7 @@ back = "In `NeoConf/NeoVBsw/NeoVBswConf`: settings of single modules, the GNU li
 [[item]]
 id = "atlas-simulation-support-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do many generators of `NeoVBsw` read the configuration of the real ECU?"
 back = "So channel names and task lists of the simulation always fit the software that is tested."

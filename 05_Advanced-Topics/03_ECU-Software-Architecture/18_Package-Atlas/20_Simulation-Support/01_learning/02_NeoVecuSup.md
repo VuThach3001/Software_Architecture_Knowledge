@@ -11,7 +11,7 @@ sources:
     - { package: NeoVecuSup, path: "NeoVecuSup/neo_VecuDataCnv" }
     - { package: NeoConf, path: "NeoConf/NeoVecuSup/neo_VecuRouter" }
     - { package: configuration_output, path: "_neoout/neo_VecuRouter_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

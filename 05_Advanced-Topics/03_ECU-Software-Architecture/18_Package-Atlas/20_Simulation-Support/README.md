@@ -45,9 +45,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoSIL_Tools](01_learning/01_NeoSIL_Tools.md) · [practice](04_practice/01_NeoSIL_Tools.toml) | `01_learning/01_NeoSIL_Tools.md` | draft |
-| 02 | [NeoVecuSup](01_learning/02_NeoVecuSup.md) · [practice](04_practice/02_NeoVecuSup.toml) | `01_learning/02_NeoVecuSup.md` | draft |
-| 03 | [NeoVBsw](01_learning/03_NeoVBsw.md) · [practice](04_practice/03_NeoVBsw.toml) | `01_learning/03_NeoVBsw.md` | draft |
+| 01 | [NeoSIL_Tools](01_learning/01_NeoSIL_Tools.md) · [practice](04_practice/01_NeoSIL_Tools.toml) | `01_learning/01_NeoSIL_Tools.md` | reviewed |
+| 02 | [NeoVecuSup](01_learning/02_NeoVecuSup.md) · [practice](04_practice/02_NeoVecuSup.toml) | `01_learning/02_NeoVecuSup.md` | reviewed |
+| 03 | [NeoVBsw](01_learning/03_NeoVBsw.md) · [practice](04_practice/03_NeoVBsw.toml) | `01_learning/03_NeoVBsw.md` | reviewed |
 
 ### Which package do I open?
 
