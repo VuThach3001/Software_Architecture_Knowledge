@@ -1,0 +1,65 @@
+note = "ecu-bsw-can-stack-n-01-can-package-tour"
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0001"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "You want to read the CAN driver code that is really compiled. Where do you look?"
+options = ["In the driver folder of the package, as a C file", "In the output folder, as the generated Can.c", "In the RTE folder, inside the 5 ms task body", "In the project folder, beside the CanIf values"]
+answer = 1
+explanation = "The package holds only a template for the driver. The generator writes Can.c into the output folder."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which two modules of the CAN package use Java and FreeMarker for generation?"
+back = "CanNm and CanTrcv. The driver, CanIf and CanSM use Xpand templates."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0050"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "The invented example ECU has 12 receive PDUs on bus A and 6 on bus B, 8 transmit PDUs on bus A and 4 on bus B. How many PDUs does CanIf know in total?"
+answer = 30
+answer_unit = "PDUs"
+abs_tolerance = 0
+explanation = "12 + 6 = 18 receive PDUs and 8 + 4 = 12 transmit PDUs, together 30."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0051"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Describe the path of a received frame with a deferred PDU up to the signal. Say what runs in the interrupt and what runs in a task."
+model_answer = "The filter matches and the frame enters the receive FIFO. The interrupt copies it and calls CanIf, PduR and Com. Com stores the bytes and sets a flag. The cyclic communication task runs the Com receive main function, which unpacks the signals."
+rubric = ["Filter and FIFO in hardware", "Driver, CanIf, PduR and Com buffer in the interrupt", "Signals are unpacked later in the cyclic task"]
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0052"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which part of a CAN stack usually runs in the interrupt and not in a cyclic task?"
+options = ["The state machine of CanSM", "The NM timers of CanNm", "The copy of a received frame", "The mode change of CanTrcv"]
+answer = 2
+explanation = "Reception is an event, so the driver copies the frame in the interrupt. The state machines run in cyclic main functions."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0053"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why should CanTrcv run directly after CanSM in the same task?"
+back = "A mode request from CanSM is then carried out in the same activation instead of one period later."
+
+[[item]]
+id = "ecu-bsw-can-stack-q-0054"
+status = "draft"
+part = 3
+type = "card"
+prompt = "A frame takes about 0.2 ms on the wire. Com unpacks it in a 10 ms task. How old can its signal be, and why?"
+back = "Up to about 10 ms. Com only stores the bytes in the interrupt, and the signals are unpacked at the next activation of the task."
