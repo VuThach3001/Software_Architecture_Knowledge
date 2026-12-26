@@ -2,7 +2,7 @@ note = "ar-diagnostic-stack-n-03-dem"
 
 [[item]]
 id = "ar-diagnostic-stack-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The battery voltage is too low, so sensor faults must not count at all. Which mechanism fits?"
@@ -12,7 +12,7 @@ explanation = "An unmet enable condition makes Dem ignore the report. A storage 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Bits 0, 1, 2, 3, 5 and 7 of a UDS status byte are 1, the others are 0. Give the value as a decimal number."
@@ -23,7 +23,7 @@ explanation = "1 + 2 + 4 + 8 + 32 + 128 = 175, which is AF hex. It is 2F with th
 
 [[item]]
 id = "ar-diagnostic-stack-q-0017"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A monitor reports pre-failed, and Dem_SetEventStatus returns E_OK. What does the monitor know now?"
@@ -33,7 +33,7 @@ explanation = "The return value is about the report. Debouncing, storage conditi
 
 [[item]]
 id = "ar-diagnostic-stack-q-0018"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Compare the processing after Dem_SetEventStatus in the standard and in the reference package."
@@ -42,7 +42,7 @@ rubric = ["Standard: monitor status at once, UDS status later", "Package: state,
 
 [[item]]
 id = "ar-diagnostic-stack-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which status byte does a DTC have right after a clear, and which bits are set?"
@@ -50,7 +50,7 @@ back = "50 hex. Bits 4 and 6 are set: no verdict since the clear and no verdict 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0039"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does an event id tell the adapter of the reference package?"
@@ -58,7 +58,7 @@ back = "The number of the fault check and its debounce method. So the adapter ne
 
 [[item]]
 id = "ar-diagnostic-stack-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are the end values of the fault detection counter?"

@@ -19,7 +19,7 @@ sources:
     - { package: NeoComPtc, path: "NeoComPtc/neo_DiagAdapt" }
     - { package: configuration_output, path: "_neoout/Dem_EcucValuesPro.arxml" }
     - { package: configuration_output, path: "_neoout/neodsm2autosar_dem_intevtid.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

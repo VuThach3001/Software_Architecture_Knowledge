@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Det_Cfg.h" }
     - { package: configuration_output, path: "_neoout/Det_Externals.h" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

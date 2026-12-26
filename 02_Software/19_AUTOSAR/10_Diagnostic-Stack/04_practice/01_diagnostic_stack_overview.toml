@@ -2,7 +2,7 @@ note = "ar-diagnostic-stack-n-01-diagnostic-stack-overview"
 
 [[item]]
 id = "ar-diagnostic-stack-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A module is called with a null pointer. Which part of the diagnostic stack should receive this report?"
@@ -12,7 +12,7 @@ explanation = "A null pointer is a programming mistake. Det collects such report
 
 [[item]]
 id = "ar-diagnostic-stack-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "How are Dem and FiM built in the reference package?"
@@ -22,7 +22,7 @@ explanation = "They offer the standard function names. Each call is translated f
 
 [[item]]
 id = "ar-diagnostic-stack-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A tester asks with 19 02 for DTCs by status mask, and three DTCs match. How many bytes does the positive response have, from 59 to the last status byte?"
@@ -33,7 +33,7 @@ explanation = "There are 3 bytes at the start and 4 bytes per DTC: 3 + 4 · 3 = 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Invented project: the AUTOSAR configuration has 20 Dem events, and the generated list has 100 fault checks. A colleague concludes from the AUTOSAR file that the software has 20 fault checks. Explain what is wrong."
@@ -42,7 +42,7 @@ rubric = ["The AUTOSAR file covers only part of the fault checks", "The generate
 
 [[item]]
 id = "ar-diagnostic-stack-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Event, DTC, FID: what does each one identify?"
@@ -50,7 +50,7 @@ back = "An event is the result of one diagnostic test. A DTC is the fault number
 
 [[item]]
 id = "ar-diagnostic-stack-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does a pre-failed report mean?"
@@ -58,7 +58,7 @@ back = "One more bad sample, but not yet a verdict. Debouncing decides when the 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does Dcm work with the native event memory of the reference package?"

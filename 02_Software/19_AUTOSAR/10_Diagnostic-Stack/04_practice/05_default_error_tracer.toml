@@ -2,7 +2,7 @@ note = "ar-diagnostic-stack-n-05-default-error-tracer"
 
 [[item]]
 id = "ar-diagnostic-stack-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which report function shall not return, according to R19-11?"
@@ -12,7 +12,7 @@ explanation = "A development error stops the execution. The other Det functions 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0030"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "In the reference package, Det receives these reports after init: A, B, A, A, C, B. Each letter is a different set of four numbers. How many buffer entries are used?"
@@ -23,7 +23,7 @@ explanation = "The filter stores A, B and C once each. The hook still counts all
 
 [[item]]
 id = "ar-diagnostic-stack-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A project wants its own code to run after each runtime error. What must it configure in Det?"
@@ -33,7 +33,7 @@ explanation = "Det_ReportRuntimeError calls the configured runtime error callout
 
 [[item]]
 id = "ar-diagnostic-stack-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Invented example: a Det buffer entry shows module 200, instance 0, api 5, error 20 hex. The hook counter shows 48, and this is the only entry. Describe how you find the cause."
@@ -42,7 +42,7 @@ rubric = ["Translate api and error number with the header of the module", "48 re
 
 [[item]]
 id = "ar-diagnostic-stack-q-0033"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which four numbers does a Det report carry?"
@@ -50,7 +50,7 @@ back = "Module id, instance id, api id and error id."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What happens to a report that reaches Det before Det_Init?"
@@ -58,7 +58,7 @@ back = "It is lost. The report function returns without any action."
 
 [[item]]
 id = "ar-diagnostic-stack-q-0035"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "What does the Linux macro WARN_ON_ONCE show that a Det buffer entry does not?"

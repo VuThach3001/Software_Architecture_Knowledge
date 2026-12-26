@@ -50,11 +50,11 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Diagnostic stack overview](01_learning/01_diagnostic_stack_overview.md) · [practice](04_practice/01_diagnostic_stack_overview.toml) | `01_learning/01_diagnostic_stack_overview.md` | draft |
-| 02 | [DCM](01_learning/02_dcm.md) · [practice](04_practice/02_dcm.toml) | `01_learning/02_dcm.md` | draft |
-| 03 | [DEM](01_learning/03_dem.md) · [practice](04_practice/03_dem.toml) | `01_learning/03_dem.md` | draft |
-| 04 | [FIM](01_learning/04_fim.md) · [practice](04_practice/04_fim.toml) | `01_learning/04_fim.md` | draft |
-| 05 | [Default error tracer](01_learning/05_default_error_tracer.md) · [practice](04_practice/05_default_error_tracer.toml) | `01_learning/05_default_error_tracer.md` | draft |
+| 01 | [Diagnostic stack overview](01_learning/01_diagnostic_stack_overview.md) · [practice](04_practice/01_diagnostic_stack_overview.toml) | `01_learning/01_diagnostic_stack_overview.md` | reviewed |
+| 02 | [DCM](01_learning/02_dcm.md) · [practice](04_practice/02_dcm.toml) | `01_learning/02_dcm.md` | reviewed |
+| 03 | [DEM](01_learning/03_dem.md) · [practice](04_practice/03_dem.toml) | `01_learning/03_dem.md` | reviewed |
+| 04 | [FIM](01_learning/04_fim.md) · [practice](04_practice/04_fim.toml) | `01_learning/04_fim.md` | reviewed |
+| 05 | [Default error tracer](01_learning/05_default_error_tracer.md) · [practice](04_practice/05_default_error_tracer.toml) | `01_learning/05_default_error_tracer.md` | reviewed |
 
 ## In the Reference Package
 - `NeoComDia` (Dcm), `NeoDSMBas` (fault manager with Dem/FiM adapter and Det), `NeoDiaBas` (OBD services).

@@ -15,7 +15,7 @@ sources:
     - { package: NeoDSMApl, path: "NeoDSMApl/NeoDemDcmIf/neodemdcmif_conf.c" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neodsm2autosar_dem_intevtid.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ar-diagnostic-stack-n-02-dcm"
 
 [[item]]
 id = "ar-diagnostic-stack-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A service exists, but the active session does not allow it. Which negative response code does the tester get?"
@@ -12,7 +12,7 @@ explanation = "7F means that the service is not supported in the active session.
 
 [[item]]
 id = "ar-diagnostic-stack-q-0037"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented project: the first pending response is due at 30 ms. Each following one comes 4.98 s later. How many pending responses does a routine of 7 s cause?"
@@ -23,7 +23,7 @@ explanation = "They are due at 0.03 s and 5.01 s. The next one would come at 9.9
 
 [[item]]
 id = "ar-diagnostic-stack-q-0010"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Where does the reference package process an OBD request such as service 03?"
@@ -33,7 +33,7 @@ explanation = "The service table names a generated handler. It passes the reques
 
 [[item]]
 id = "ar-diagnostic-stack-q-0038"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "In the reference package, confirmed is a state of an entry in the event memory. Why can 19 02 08 be answered faster than 19 02 01?"
@@ -42,7 +42,7 @@ rubric = ["Confirmed faults have an entry in the event memory", "testFailed can 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are the tasks of DSL, DSD and DSP?"
@@ -50,7 +50,7 @@ back = "DSL handles buffer, session and time. DSD finds and checks the service. 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does S3 do?"
@@ -58,7 +58,7 @@ back = "It limits a non-default session. Without a request for 5 s, Dcm returns 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0014"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "A table entry has session mask 6. Bit 0 is default, bit 1 programming and bit 2 extended. Where is the service allowed?"

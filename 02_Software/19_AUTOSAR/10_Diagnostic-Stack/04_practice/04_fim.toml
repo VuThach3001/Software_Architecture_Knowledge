@@ -2,7 +2,7 @@ note = "ar-diagnostic-stack-n-04-fim"
 
 [[item]]
 id = "ar-diagnostic-stack-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A monitor should run only once per cycle and then stop itself. Which inhibition mask on its own event does this?"
@@ -12,7 +12,7 @@ explanation = "As soon as the event has a result in this cycle, the FID of the m
 
 [[item]]
 id = "ar-diagnostic-stack-q-0040"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Three faults, A, B and C, inhibit one function. No reason is active at the start. Then A fails, B fails, A passes and C fails. How many reasons are active now?"
@@ -23,7 +23,7 @@ explanation = "The count goes 1, 2, 1, 2. B and C are still active, so the funct
 
 [[item]]
 id = "ar-diagnostic-stack-q-0024"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why should a caller set its permission variable to FALSE before it calls FiM_GetFunctionPermission?"
@@ -33,7 +33,7 @@ explanation = "A request that is not accepted returns E_NOT_OK. The start value 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Two faults inhibit the same function. Explain why one shared 'inhibited' flag gives a wrong result when the first fault heals."
@@ -42,7 +42,7 @@ rubric = ["The first pass clears the shared flag", "The second fault is still ac
 
 [[item]]
 id = "ar-diagnostic-stack-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the start order of Dem and FiM in the standard?"
@@ -50,7 +50,7 @@ back = "Dem_PreInit, restored NvM data, FiM_Init, then Dem_Init, which calls FiM
 
 [[item]]
 id = "ar-diagnostic-stack-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two conditions must be true before the reference package gives a normal function its permission?"
@@ -58,7 +58,7 @@ back = "No reason to stop is active, and the permission for the current trip is 
 
 [[item]]
 id = "ar-diagnostic-stack-q-0028"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "What is the difference between FiM and the enable conditions of Dem?"

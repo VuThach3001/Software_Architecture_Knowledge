@@ -20,7 +20,7 @@ sources:
     - { package: NeoDSMApl, path: "NeoDSMApl/NeoDemDcmIf/neodemdcmif.c" }
     - { package: NeoComPtc, path: "NeoComPtc/neo_DiagAdapt/neo_DiagAdapt_Internal.c" }
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoI15031_srv37" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/FiM_EcucValuesPro.arxml" }
     - { package: configuration_output, path: "_neoout/neodsm2autosar_fim_cfg.h" }
     - { package: configuration_output, path: "_neoout/neodinh_auto_pub.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
