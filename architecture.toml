@@ -482,8 +482,8 @@ modules = 21
 [[package]]
 name = "NeoDrAs"
 cluster = 7
-title = "Driver Assistance"
-purpose = "Interface to driver-assistance requests such as cruise control (to verify)."
+title = "Driver Assistance Support"
+purpose = "Provides the road inclination for the application."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/01_NeoDrAs.md"
 files = { c = 1, h = 1, other = 1, xml = 5 }
 modules = 2
@@ -492,7 +492,7 @@ modules = 2
 name = "NeoElSS"
 cluster = 7
 title = "Electrical Supply System"
-purpose = "Battery, alternator and electrical supply functions."
+purpose = "Generator torque, idle speed wish and energy management of the electrical supply."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/02_NeoElSS.md"
 files = { c = 5, h = 4, other = 1, xml = 21 }
 modules = 7
@@ -501,7 +501,7 @@ modules = 7
 name = "NeoFieDataMngt"
 cluster = 7
 title = "Field Data Management"
-purpose = "Collects field data and statistics in the ECU (to verify)."
+purpose = "Collects and stores statistics about the use of the product."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/03_NeoFieDataMngt.md"
 files = { arxml = 32, neobam = 2, c = 171, h = 71, java = 2, other = 3, tpl = 14, xml = 7 }
 modules = 18
@@ -510,7 +510,7 @@ modules = 18
 name = "NeoPwrTrn"
 cluster = 7
 title = "Powertrain"
-purpose = "Powertrain coordination with gearbox and clutch."
+purpose = "Powertrain information for the engine software: operating mode, desired speed, torque ratio, gear and shift state, grip, and start functions."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/04_NeoPwrTrn.md"
 files = { c = 15, h = 9, other = 12, xml = 67 }
 modules = 22
@@ -518,8 +518,8 @@ modules = 22
 [[package]]
 name = "NeoSpdCtl"
 cluster = 7
-title = "Speed Control"
-purpose = "Idle and limiting-speed governors and vehicle speed limiting."
+title = "Engine Speed Control"
+purpose = "Desired engine speeds at idle and at the upper end, and the proportional part of the idle governor."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/05_NeoSpdCtl.md"
 files = { c = 4, h = 3, other = 2, xml = 18 }
 modules = 5
@@ -528,7 +528,7 @@ modules = 5
 name = "NeoThS"
 cluster = 7
 title = "Thermal System"
-purpose = "Cooling and thermal management."
+purpose = "Thermal information and thermal coordination, for example for start-stop."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/06_NeoThS.md"
 files = { c = 4, h = 1, other = 1, xml = 15 }
 modules = 5
@@ -536,8 +536,8 @@ modules = 5
 [[package]]
 name = "NeoVehC"
 cluster = 7
-title = "Vehicle Coordinator"
-purpose = "Coordinates vehicle-level states and requests."
+title = "Vehicle Data"
+purpose = "Vehicle-wide data such as total distance, run-in distance and a common actuator activation state."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/07_NeoVehC.md"
 files = { c = 6, h = 14, other = 1, xml = 31 }
 modules = 10
@@ -545,8 +545,8 @@ modules = 10
 [[package]]
 name = "NeoVehM"
 cluster = 7
-title = "Vehicle Motion"
-purpose = "Vehicle speed, acceleration and related quantities."
+title = "Vehicle Motion and Modes"
+purpose = "Desired wheel torque, engine load value and coordination of special vehicle modes."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/07_Powertrain-and-Vehicle/01_learning/08_NeoVehM.md"
 files = { c = 4, h = 3, other = 4, xml = 19 }
 modules = 7

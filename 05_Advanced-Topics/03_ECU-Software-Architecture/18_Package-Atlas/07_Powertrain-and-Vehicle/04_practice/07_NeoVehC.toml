@@ -1,0 +1,54 @@
+note = "atlas-powertrain-and-vehicle-n-07-neovehc"
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0037"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You look for the coordination of special vehicle modes. Which package do you open?"
+options = ["`NeoVehC`", "`NeoVehM`", "`NeoVehDev`", "`NeoComVeh`"]
+answer = 1
+explanation = "The name `NeoVehC` suggests a coordinator, but the modes are in `NeoVehM`."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0038"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which folder provides information about the run-in of the engine?"
+options = ["`NeoGlbDa_LSum`", "`NeoGlbDa_ActrActvn`", "`NeoEngDa_LRunIn`", "`__NeoGlbDa`"]
+answer = 2
+explanation = "`EngDa` means engine data, and `LRunIn` points to the run-in."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0039"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why should a function read the total distance from `NeoVehC` and not calculate its own?"
+model_answer = "One component owns the value, so all functions see the same number. Own calculations would drift apart. When the number looks wrong, there is one place to check."
+rubric = ["One owner", "All readers see the same number", "One place to check"]
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0040"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What do `NeoGlbDa`, `NeoEngDa` and `NeoDsplCtl` mean in the folder names?"
+back = "Global data, engine data and display control."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Why can `NeoGlbDa_LSum` and a generated component be used in the same way?"
+back = "Both have a process, inputs, outputs and a description file. The origin of the code is not visible from outside."
+
+[[item]]
+id = "atlas-powertrain-and-vehicle-q-0042"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is the vehicle level?"
+back = "The place for information that many domains need and none of them owns."
