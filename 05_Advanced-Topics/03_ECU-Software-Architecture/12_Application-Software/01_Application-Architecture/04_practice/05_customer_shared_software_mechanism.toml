@@ -2,7 +2,7 @@ note = "ecu-asw-application-architecture-n-05-customer-shared-software-mechanism
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The system constant of a signal says that the library produces it. Which adapter is needed?"
@@ -12,7 +12,7 @@ explanation = "The library writes its own name. The *Out* adapter copies the val
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0032"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What is the main reason to deliver object code and not source code?"
@@ -22,7 +22,7 @@ explanation = "Object code hides how the function works. The price is that compi
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0033"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented signal: the own value has 0.1 °C per bit, the library value has 1 °C per bit and an offset of −40 °C. Which library number belongs to an own value of 650?"
@@ -33,7 +33,7 @@ explanation = "650 is 65 °C. (650 + 400) / 10 = 105, and 105 − 40 = 65 °C."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0034"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A library function takes over the job of an own function. Explain why the readers of the signal do not have to change."
@@ -44,7 +44,7 @@ rubric = ["Readers depend on the variable name", "The own producer is left out o
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0035"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "In which order are the four groups called inside a task?"
@@ -52,7 +52,7 @@ back = "Own functions, *In* adapters, library functions, *Out* adapters. Later o
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which jobs does an adapter have, and which job does it not have?"
@@ -60,7 +60,7 @@ back = "It reads one name, converts unit or scaling and writes the other name. I
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does AUTOSAR prepare an object-code component?"

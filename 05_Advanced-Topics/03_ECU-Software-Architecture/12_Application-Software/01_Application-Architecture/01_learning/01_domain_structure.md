@@ -10,7 +10,7 @@ sources:
     - { package: NeoVehDev, path: "NeoVehDev/NeoVehV_VD/neovehv_vd_neoparvar.xml" }
     - { package: NeoTCE, path: "NeoTCE/NeoPthSet_TrqCalc/neopthset_trqcalc_neoparvar.xml" }
     - { package: NeoCoEng, path: "NeoCoEng" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

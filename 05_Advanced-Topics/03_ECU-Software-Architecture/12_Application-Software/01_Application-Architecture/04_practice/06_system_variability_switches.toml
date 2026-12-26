@@ -2,7 +2,7 @@ note = "ecu-asw-application-architecture-n-06-system-variability-switches"
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0038"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "An engineer wants to compare two strategies in the vehicle without a new build. Which switch fits?"
@@ -12,7 +12,7 @@ explanation = "A calibration switch selects a branch by data. Both branches are 
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0039"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "numeric"
 prompt = "Four independent system constants have two values each. How many different binaries are possible?"
@@ -23,7 +23,7 @@ explanation = "2⁴ = 16."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "In the invented demo project 20 variables have a false condition. 19 of them are missing in the generated data file. What share is that, in percent?"
@@ -34,7 +34,7 @@ explanation = "19 / 20 = 0.95. Another component exports the last variable witho
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the callback in `NeoSSwtS_CbF` do?"
@@ -44,7 +44,7 @@ explanation = "The non-volatile block then starts with the values of the calibra
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A variable has a condition in the description, but the C code uses it without `#if`. What happens in the two possible cases?"
@@ -55,7 +55,7 @@ rubric = ["True: variable exists, code compiles", "False: variable is removed by
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three stages of the build evaluate conditions?"
@@ -63,7 +63,7 @@ back = "The data stage (variables), the RTE generator (AUTOSAR components, write
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What are the two possible sources of a software switch in `NeoSysVar`?"
@@ -71,7 +71,7 @@ back = "The calibration data set or a block in non-volatile memory. One global c
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0045"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Compile-time and run-time switch: what happens to unused code?"

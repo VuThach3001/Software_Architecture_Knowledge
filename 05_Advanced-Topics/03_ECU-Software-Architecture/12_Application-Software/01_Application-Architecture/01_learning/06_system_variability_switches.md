@@ -13,7 +13,7 @@ sources:
     - { package: NeoSysVar, path: "NeoSysVar/NeoSSwtS/neosswts_getswt.c" }
     - { package: NeoSysVar, path: "NeoSysVar/NeoSSwtS_CbF/neosswts_cbf.c" }
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_StdSensVdLib/neodelib_stdsensvdlib.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-asw-application-architecture-n-03-device-encapsulation-layer"
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which value should a control function read?"
@@ -12,7 +12,7 @@ explanation = "The consolidated value is the result of the virtual device. The a
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented sensor: 1.0 V is 90 °C and 2.0 V is 60 °C, with a straight line between them. Which temperature belongs to 1.8 V?"
@@ -23,7 +23,7 @@ explanation = "90 − 0.8 × 30 = 66 °C."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The last valid value is 70 °C, the model says 85 °C and the ramp is 3 °C per second (invented). How long does the ramp take?"
@@ -34,7 +34,7 @@ explanation = "(85 − 70) / 3 = 5 s."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A receiver gets a temperature with the quality `MODEL`. What does it know?"
@@ -44,7 +44,7 @@ explanation = "`MODEL` marks an estimated value. The function can use it, but ma
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Compare the sensor layer of the reference package with the sensor and actuator concept of AUTOSAR."
@@ -55,7 +55,7 @@ rubric = ["Same three layers", "AUTOSAR has a special component type with two si
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are the tasks of the electrical driver, the device driver and the virtual device?"
@@ -63,7 +63,7 @@ back = "Electrical driver: read volt or duty cycle. Device driver: convert to a 
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three questions must the designer of a substitute value answer?"
@@ -71,7 +71,7 @@ back = "What replaces the measured value, how the output gets there and back (st
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0023"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Feature constant and calibration bit: what is the difference in the sensor code?"

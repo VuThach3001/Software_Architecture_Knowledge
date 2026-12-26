@@ -13,7 +13,7 @@ sources:
     - { package: NeoHESrv, path: "NeoHESrv/NeoHESrv_Lib/neohesrv_lib.c" }
     - { package: NeoSysVar, path: "NeoSysVar/NeoSSwtS/neosswts_getswt.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-asw-application-architecture-n-02-coordinators-and-torque-path"
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does one torque demand become a lead value and a set value?"
@@ -12,7 +12,7 @@ explanation = "The lead value prepares the slow air. The set value decides the f
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented engine: the vehicle asks for 120 Nm at the crankshaft. The losses are 30 Nm, and no limit is active. What is the inner torque?"
@@ -23,7 +23,7 @@ explanation = "120 + 30 = 150 Nm."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented engine: the lead quantity is 30 mg of fuel, 14.5 mg of air are needed for each milligram and the engine runs with 1.3 times this amount. What is the air set point?"
@@ -34,7 +34,7 @@ explanation = "30 × 14.5 × 1.3 = 565.5 mg."
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which package converts torque into a fuel quantity and calculates the actual torque back?"
@@ -44,7 +44,7 @@ explanation = "`NeoTME` holds the model of the engine. `NeoTCE` coordinates torq
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A project must place two calculations: one for the fuel of the next injection and one for a slow air actuator. Which kind of task fits each one, and what is the price of using two tasks?"
@@ -55,7 +55,7 @@ rubric = ["Fuel: engine-synchronous, ready at a crank angle", "Air: fixed period
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a coordinator?"
@@ -63,7 +63,7 @@ back = "A component that receives several demands for the same thing and gives o
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two packages say *when* and *how*, but not *how much*?"
@@ -71,7 +71,7 @@ back = "`NeoCoEng` owns the engine state and the operating mode. `NeoEngStrt` gi
 
 [[item]]
 id = "ecu-asw-application-architecture-q-0015"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Why does an electric drive need no lead path?"

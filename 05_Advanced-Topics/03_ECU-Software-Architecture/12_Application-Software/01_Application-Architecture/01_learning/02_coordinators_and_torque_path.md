@@ -13,7 +13,7 @@ sources:
     - { package: NeoTME, path: "NeoTME/NeoCnvLead_Trq2Q/neocnvlead_trq2q.c" }
     - { package: NeoInjSys, path: "NeoInjSys/NeoInjCtl_qCo/neoinjctl_qco.c" }
     - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StEng/neocoeng_steng.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -14,7 +14,7 @@ sources:
     - { package: NeoDEDia, path: "NeoDEDia/NeoDevLib_TransStage/neodevlib_transstage_r32.c" }
     - { package: NeoSigQly, path: "NeoSigQly/NeoSigQly_GlbDefn" }
     - { package: NeoConf, path: "NeoConf/NeoDELib/NeoDELib_StdSens" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
