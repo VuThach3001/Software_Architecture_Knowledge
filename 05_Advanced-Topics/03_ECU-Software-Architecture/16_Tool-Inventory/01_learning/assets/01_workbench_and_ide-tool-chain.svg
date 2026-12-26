@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title description">
+  <title id="title">Tool groups in one full build</title>
+  <desc id="description">Five tool groups from left to right. The workbench edits and checks sources and ARXML. The configuration framework turns definitions and values into configuration code. The build tool runs the RTE, OS and data generators. The compiler suite makes one ELF file. The post-build tools make the final hex and A2L. A highlight moves from group to group in this order. Documentation tools and configuration management work beside the whole chain.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .label { font-size: 15px; font-weight: 700; fill: #436079 }
+    .key { font-size: 21px; font-weight: 750 }
+    .body { font-size: 16px; fill: #375165 }
+    .val { font-size: 16px; font-weight: 650 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .side { fill: #e4edf3; stroke: #b9cbd7 }
+    .num { fill: #00796b }
+    @keyframes follow {
+      0%, 17% { opacity: 1 }
+      20%, 97% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active { animation: follow 10s linear infinite }
+      .s2 { animation-delay: -8s }
+      .s3 { animation-delay: -6s }
+      .s4 { animation-delay: -4s }
+      .s5 { animation-delay: -2s }
+    }
+  </style>
+  <rect width="1000" height="430" rx="20" fill="#f3f7fa"/>
+  <text x="24" y="46" font-size="28" font-weight="750">Tool groups in one full build</text>
+  <g transform="translate(20 74)">
+    <rect class="step" width="184" height="250" rx="14"/>
+    <rect class="active s1" width="184" height="250" rx="14"/>
+    <circle class="num" cx="26" cy="28" r="14"/>
+    <text x="26" y="34" text-anchor="middle" font-size="16" font-weight="700" style="fill:#fff">1</text>
+    <text class="label" x="50" y="34">Note 01, 02</text>
+    <text class="key" x="14" y="76">Workbench</text>
+    <text class="body" x="14" y="100">edit and check</text>
+    <path d="M14 118H170" stroke="#d5e0e7"/>
+    <text class="label" x="14" y="144">IN</text>
+    <text class="val" x="14" y="166">Sources, ARXML</text>
+    <text class="label" x="14" y="202">OUT</text>
+    <text class="val" x="14" y="224">Checked inputs</text>
+  </g>
+  <path d="M205 199l8 0m-5 -5l5 5l-5 5" stroke="#223f56" stroke-width="2.4" fill="none"/>
+  <g transform="translate(214 74)">
+    <rect class="step" width="184" height="250" rx="14"/>
+    <rect class="active s2" width="184" height="250" rx="14"/>
+    <circle class="num" cx="26" cy="28" r="14"/>
+    <text x="26" y="34" text-anchor="middle" font-size="16" font-weight="700" style="fill:#fff">2</text>
+    <text class="label" x="50" y="34">Note 03</text>
+    <text class="key" x="14" y="76">Configuration</text>
+    <text class="body" x="14" y="100">framework, phase 1</text>
+    <path d="M14 118H170" stroke="#d5e0e7"/>
+    <text class="label" x="14" y="144">IN</text>
+    <text class="val" x="14" y="166">Definitions, values</text>
+    <text class="label" x="14" y="202">OUT</text>
+    <text class="val" x="14" y="224">Config code, ARXML</text>
+  </g>
+  <path d="M399 199l8 0m-5 -5l5 5l-5 5" stroke="#223f56" stroke-width="2.4" fill="none"/>
+  <g transform="translate(408 74)">
+    <rect class="step" width="184" height="250" rx="14"/>
+    <rect class="active s3" width="184" height="250" rx="14"/>
+    <circle class="num" cx="26" cy="28" r="14"/>
+    <text x="26" y="34" text-anchor="middle" font-size="16" font-weight="700" style="fill:#fff">3</text>
+    <text class="label" x="50" y="34">Note 04, 05</text>
+    <text class="key" x="14" y="76">Build tool</text>
+    <text class="body" x="14" y="100">and its generators</text>
+    <path d="M14 118H170" stroke="#d5e0e7"/>
+    <text class="label" x="14" y="144">IN</text>
+    <text class="val" x="14" y="166">ECU extract, data</text>
+    <text class="label" x="14" y="202">OUT</text>
+    <text class="val" x="14" y="224">RTE, OS, data code</text>
+  </g>
+  <path d="M593 199l8 0m-5 -5l5 5l-5 5" stroke="#223f56" stroke-width="2.4" fill="none"/>
+  <g transform="translate(602 74)">
+    <rect class="step" width="184" height="250" rx="14"/>
+    <rect class="active s4" width="184" height="250" rx="14"/>
+    <circle class="num" cx="26" cy="28" r="14"/>
+    <text x="26" y="34" text-anchor="middle" font-size="16" font-weight="700" style="fill:#fff">4</text>
+    <text class="label" x="50" y="34">Note 04</text>
+    <text class="key" x="14" y="76">Compiler suite</text>
+    <text class="body" x="14" y="100">compile and link</text>
+    <path d="M14 118H170" stroke="#d5e0e7"/>
+    <text class="label" x="14" y="144">IN</text>
+    <text class="val" x="14" y="166">All .c and .h files</text>
+    <text class="label" x="14" y="202">OUT</text>
+    <text class="val" x="14" y="224">One ELF file</text>
+  </g>
+  <path d="M787 199l8 0m-5 -5l5 5l-5 5" stroke="#223f56" stroke-width="2.4" fill="none"/>
+  <g transform="translate(796 74)">
+    <rect class="step" width="184" height="250" rx="14"/>
+    <rect class="active s5" width="184" height="250" rx="14"/>
+    <circle class="num" cx="26" cy="28" r="14"/>
+    <text x="26" y="34" text-anchor="middle" font-size="16" font-weight="700" style="fill:#fff">5</text>
+    <text class="label" x="50" y="34">Note 06, 07</text>
+    <text class="key" x="14" y="76">Post-build</text>
+    <text class="body" x="14" y="100">hex and A2L tools</text>
+    <path d="M14 118H170" stroke="#d5e0e7"/>
+    <text class="label" x="14" y="144">IN</text>
+    <text class="val" x="14" y="166">ELF, A2L parts</text>
+    <text class="label" x="14" y="202">OUT</text>
+    <text class="val" x="14" y="224">Final hex and A2L</text>
+  </g>
+  <rect class="side" x="20" y="344" width="960" height="62" rx="12"/>
+  <text class="label" x="36" y="370">BESIDE THE CHAIN</text>
+  <text class="body" x="36" y="393">Documentation tools (note 08) read its data. Configuration management (note 09) fixes all versions.</text>
+</svg>
