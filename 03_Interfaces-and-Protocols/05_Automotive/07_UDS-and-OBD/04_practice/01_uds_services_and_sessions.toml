@@ -2,7 +2,7 @@ note = "uds-and-obd-n-01-uds-services-and-sessions"
 
 [[item]]
 id = "uds-and-obd-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The ECU answers `7F 2E 31`. What does this say?"
@@ -12,7 +12,7 @@ explanation = "7F marks a negative answer. The second byte is the requested serv
 
 [[item]]
 id = "uds-and-obd-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A session change is answered with `50 03 00 64 00 C8`. How long is P2* in milliseconds?"
@@ -23,7 +23,7 @@ explanation = "The first two bytes after 50 03 are P2 = 0x0064 = 100 ms. P2* is 
 
 [[item]]
 id = "uds-and-obd-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented fan speed has 0.5 rpm per bit. The answer is `62 2A 10 0B B8`. What is the speed?"
@@ -34,7 +34,7 @@ explanation = "The data bytes are 0B B8, high byte first: 0x0BB8 = 3,000. 3,000 
 
 [[item]]
 id = "uds-and-obd-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Three trouble codes have the status bytes 2C, 50 and AF. The tester sends `19 02 04`. How many trouble codes are in the answer?"
@@ -45,7 +45,7 @@ explanation = "Mask 04 selects bit 2, pendingDTC. 2C = 0010 1100 and AF = 1010 1
 
 [[item]]
 id = "uds-and-obd-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A tester sends `3E 80` every two seconds and never gets an answer. Which statement is right?"
@@ -55,7 +55,7 @@ explanation = "80 is sub-function 00 with bit 7 set. The ECU accepts the request
 
 [[item]]
 id = "uds-and-obd-q-0006"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Decode the status byte 68 bit by bit. What does a mechanic learn from it, and what should happen next?"
@@ -64,7 +64,7 @@ rubric = ["Bits 3, 5 and 6 are found", "Confirmed is separated from present now"
 
 [[item]]
 id = "uds-and-obd-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the timer S3, and how does a tester keep a session alive?"
@@ -72,7 +72,7 @@ back = "S3 is the time without a request after which the ECU returns to the defa
 
 [[item]]
 id = "uds-and-obd-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does NRC 78 mean, and which time limit follows?"
@@ -80,7 +80,7 @@ back = "Response pending: the request is accepted, but the ECU needs more time. 
 
 [[item]]
 id = "uds-and-obd-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why does a tester send `85 02` and `28 01 01` before it programs an ECU?"

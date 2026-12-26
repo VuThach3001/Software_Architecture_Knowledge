@@ -12,7 +12,7 @@ sources:
   ref:
     - { title: "ASAM MCD-1 XCP (Universal Measurement and Calibration Protocol), public overview page", url: "https://www.asam.net/standards/detail/mcd-1-xcp/wiki" }
     - { title: "pyXCP, open-source XCP master: command codes and data types", url: "https://github.com/christoph2/pyxcp" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

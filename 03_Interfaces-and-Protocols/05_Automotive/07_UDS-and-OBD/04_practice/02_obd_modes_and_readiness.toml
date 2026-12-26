@@ -2,7 +2,7 @@ note = "uds-and-obd-n-02-obd-modes-and-readiness"
 
 [[item]]
 id = "uds-and-obd-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A petrol car answers `41 01 00 07 E1 21`. How many supported groups are not complete? Count the groups of byte B and of byte D."
@@ -13,7 +13,7 @@ explanation = "B = 0000 0111: three groups are supported and bits 4 to 6 are 0, 
 
 [[item]]
 id = "uds-and-obd-q-0011"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The answer to service 01, PID 0C is `41 0C 1A F0`. What is the engine speed?"
@@ -24,7 +24,7 @@ explanation = "A = 0x1A = 26 and B = 0xF0 = 240. (256 × 26 + 240) / 4 = 6,896 /
 
 [[item]]
 id = "uds-and-obd-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which trouble code has the two bytes `92 34`?"
@@ -34,7 +34,7 @@ explanation = "9 = 1001. The two upper bits 10 give the letter B, the next two b
 
 [[item]]
 id = "uds-and-obd-q-0013"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "An ECU answers `41 20 00 02 10 01` to the request `01 20`. Which PIDs does it support in this block, and what does the tester do next? Show the way."
@@ -43,7 +43,7 @@ rubric = ["The block starts at PID 21", "PID 2F is found", "PID 34 is found", "T
 
 [[item]]
 id = "uds-and-obd-q-0014"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Somebody clears the memory just before an inspection. What still shows that a fault was there?"
@@ -53,7 +53,7 @@ explanation = "Service 04 clears confirmed and pending codes and the freeze fram
 
 [[item]]
 id = "uds-and-obd-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "PID 01: what does a 1 mean in byte C, and what in byte D?"
@@ -61,7 +61,7 @@ back = "Byte C: the group is supported. Byte D: the group is not complete. In D,
 
 [[item]]
 id = "uds-and-obd-q-0016"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which services read pending, confirmed and permanent trouble codes?"
@@ -69,7 +69,7 @@ back = "07 pending, 03 confirmed, 0A permanent."
 
 [[item]]
 id = "uds-and-obd-q-0017"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a freeze frame, and which service reads it?"

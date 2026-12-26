@@ -16,7 +16,7 @@ sources:
     - { title: "SAE J1979 E/E Diagnostic Test Modes" }
     - { title: "California Code of Regulations, title 13, section 1968.2", section: "(c), (d)(9.2), (g)(4.1), (g)(4.4)", url: "https://www.law.cornell.edu/regulations/california/13-CCR-1968.2" }
     - { title: "OBD-II PIDs, Wikipedia", url: "https://en.wikipedia.org/wiki/OBD-II_PIDs" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

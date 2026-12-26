@@ -14,7 +14,7 @@ sources:
     - { title: "ISO 14229-1 Road vehicles - Unified diagnostic services (UDS) - Part 1: Application layer" }
     - { title: "ISO 14229-2 Road vehicles - Unified diagnostic services (UDS) - Part 2: Session layer services" }
     - { title: "UDS Knowledge Base, public documentation of an open-source UDS library", url: "https://uds.readthedocs.io/en/latest/pages/knowledge_base/service.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "xcp-n-01-commands-daq-and-stim"
 
 [[item]]
 id = "xcp-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A trace shows a packet from the slave that starts with `FE 25`. What is it?"
@@ -12,7 +12,7 @@ explanation = "From the slave, FE marks an error and the second byte is the erro
 
 [[item]]
 id = "xcp-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Low byte first. An invented DTO is `03 B0 04 0C 1C 6E`: PID, 2 bytes time stamp, 2 bytes speed with 0.25 rpm per bit, 1 byte temperature. What is the speed?"
@@ -23,7 +23,7 @@ explanation = "The speed bytes are 0C 1C. Low byte first this is 0x1C0C = 7,180.
 
 [[item]]
 id = "xcp-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A time stamp has 2 bytes and 0.1 ms per tick. Two DTOs that follow each other carry the times 0xFF6A and 0x0032. How much time lies between them?"
@@ -34,7 +34,7 @@ explanation = "The counter has started again at 0. 0x10000 + 0x0032 − 0xFF6A =
 
 [[item]]
 id = "xcp-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "On classic CAN a DAQ list samples three signals of 4 bytes. Each DTO has 1 byte PID, only the first DTO of a sample has a time stamp of 2 bytes, and one DTO holds at most 8 bytes. The sample period is 50 ms. How many packet bytes per second does the list need?"
@@ -45,7 +45,7 @@ explanation = "Each DTO has room for one signal. The first has 1 + 2 + 4 = 7 byt
 
 [[item]]
 id = "xcp-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Two values must come from the same calculation cycle. Which set-up is right?"
@@ -55,7 +55,7 @@ explanation = "All ODTs of a DAQ list are sampled at the same event. Commands ar
 
 [[item]]
 id = "xcp-q-0006"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The tool must record a 4-byte signal at the invented address 0x00ABCF38. The slave uses low byte first. Write the WRITE_DAQ command, explain its bytes, and say which command must come before it."
@@ -64,7 +64,7 @@ rubric = ["Code E1 and length 04 are right", "Address bytes in the order 38 CF A
 
 [[item]]
 id = "xcp-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "XCP: what do the first bytes FF, FE, FD and FC from the slave mean?"
@@ -72,7 +72,7 @@ back = "FF positive response, FE error, FD event, FC service request. Smaller va
 
 [[item]]
 id = "xcp-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between DAQ and STIM?"
@@ -80,7 +80,7 @@ back = "DAQ sends measured values from the ECU to the tool. STIM sends values fr
 
 [[item]]
 id = "xcp-q-0009"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why must the A2L file belong to exactly the same build as the software?"

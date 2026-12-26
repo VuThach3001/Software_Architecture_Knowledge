@@ -40,7 +40,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Commands, DAQ and STIM](01_learning/01_commands_daq_and_stim.md) · [practice](04_practice/01_commands_daq_and_stim.toml) | `01_learning/01_commands_daq_and_stim.md` | draft |
+| 01 | [Commands, DAQ and STIM](01_learning/01_commands_daq_and_stim.md) · [practice](04_practice/01_commands_daq_and_stim.toml) | `01_learning/01_commands_daq_and_stim.md` | reviewed |
 
 ## In the Reference Package
 - `NeoComPtc/Xcp`; the XCP part of the A2L is generated in the configuration output.

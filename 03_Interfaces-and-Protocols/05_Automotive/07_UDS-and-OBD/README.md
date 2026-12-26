@@ -41,8 +41,8 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [UDS services and sessions](01_learning/01_uds_services_and_sessions.md) · [practice](04_practice/01_uds_services_and_sessions.toml) | `01_learning/01_uds_services_and_sessions.md` | draft |
-| 02 | [OBD modes and readiness](01_learning/02_obd_modes_and_readiness.md) · [practice](04_practice/02_obd_modes_and_readiness.toml) | `01_learning/02_obd_modes_and_readiness.md` | draft |
+| 01 | [UDS services and sessions](01_learning/01_uds_services_and_sessions.md) · [practice](04_practice/01_uds_services_and_sessions.toml) | `01_learning/01_uds_services_and_sessions.md` | reviewed |
+| 02 | [OBD modes and readiness](01_learning/02_obd_modes_and_readiness.md) · [practice](04_practice/02_obd_modes_and_readiness.toml) | `01_learning/02_obd_modes_and_readiness.md` | reviewed |
 
 ## In the Reference Package
 - `NeoComDia` (Dcm with UDS and OBD service handlers), `NeoDiaBas` (OBD services 1 to 9 per ISO 15031).
