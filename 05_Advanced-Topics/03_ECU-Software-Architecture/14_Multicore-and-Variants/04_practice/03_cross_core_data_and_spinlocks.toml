@@ -1,0 +1,76 @@
+note = "ecu-multicore-and-variants-n-03-cross-core-data-and-spinlocks"
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A task suspends the interrupts of its core around counter++. A task on another core also increments the counter. What is true?"
+options = ["The other core can still change the counter in between", "The other core waits until the interrupts are resumed", "The increment is atomic because no task can preempt it", "The OS reports an error for the second access"]
+answer = 0
+explanation = "Suspending interrupts affects only the own core. The other core continues and an update can be lost."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Which kind of data can the generated copy code transfer in one indivisible access, so that no lock is needed?"
+options = ["A whole array of values", "A coherency group", "A single aligned value", "A value with its status"]
+answer = 2
+explanation = "A single aligned value is read or written in one access. Arrays and groups need several accesses and are copied under a lock."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Two cores increment one counter, one 200 times per second, the other 50 times per second. The phases are independent, and the starts collide inside a window of 100 ns in total. How many lost updates do you expect in 1,000 seconds?"
+answer = 1
+answer_unit = "lost updates"
+abs_tolerance = 0
+explanation = "200 × 50 × 100 × 10⁻⁹ s = 0.001 per second. In 1,000 s this is 1."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0018"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Four cores share a lock that serves them in the order of their requests. Each holds it for at most 3 µs. What is the longest waiting time?"
+answer = 9
+answer_unit = "µs"
+abs_tolerance = 0
+explanation = "At most the three others are served first: (4 − 1) × 3 = 9 µs."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0019"
+status = "draft"
+part = 2
+type = "written"
+prompt = "A value and its status are two separate messages. Explain the error that a reader on another core can see, and the cure in the reference package."
+model_answer = "The writer publishes both one after the other. The reader can copy between these two steps. It then gets the new status with the old value, or the other way round. A coherency group makes the generator copy both under one lock, on the send side and on the receive side."
+rubric = ["Says that the values are published one after the other", "Describes a mixed pair", "Names the coherency group", "Says that both sides copy under a lock"]
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0020"
+status = "draft"
+part = 3
+type = "card"
+prompt = "How do you count events on two cores without a lock?"
+back = "Give each core its own counter with one writer. The reader adds the counters."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0021"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is the difference between a copied and a direct access?"
+back = "A copied value stays the same during one run of the task but can be older. A direct access gives the newest value, but it can change between two reads."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0022"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why should the owner of a spinlock suspend its interrupts?"
+back = "An interrupt could stop the owner for a long time while the other core waits actively. If the interrupt wants the same lock, it would wait forever."

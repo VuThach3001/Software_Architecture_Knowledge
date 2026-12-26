@@ -1,0 +1,65 @@
+note = "ecu-multicore-and-variants-n-04-system-constants"
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0023"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Who can change a system constant in a finished ECU?"
+options = ["A calibration engineer with a measurement tool", "Nobody, it is only an input of the build", "A diagnostic tester in the workshop", "The mode manager during start-up"]
+answer = 1
+explanation = "The constant is used by the build tools. In the binary only the result of the decisions is left."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0024"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A project changes a global constant only in the description file of the data stage. What is the risk?"
+options = ["The compiler reports a missing macro", "The ARXML file is corrected automatically", "The RTE and the data get different variants", "The calibration values are deleted"]
+answer = 2
+explanation = "The RTE generator reads the value from the ARXML value set. Both files must have the same value."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0025"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A project has one constant with three values and three independent constants with two values each. How many different builds are possible?"
+answer = 24
+answer_unit = "builds"
+abs_tolerance = 0
+explanation = "3 × 2 × 2 × 2 = 24."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0026"
+status = "draft"
+part = 3
+type = "written"
+prompt = "A variable is removed by a condition, but one reader in C has no condition. Another reader has a condition with an #else branch that uses 0. Which of the two is more dangerous, and why?"
+model_answer = "The first reader stops the build with an unknown name, so it is found at once. The second one compiles. It works with a fixed 0 and nobody sees that the value is missing. It is more dangerous."
+rubric = ["Says that the first case stops the build", "Says that the second case compiles", "Explains the fixed value", "Chooses the second as more dangerous"]
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0027"
+status = "draft"
+part = 2
+type = "card"
+prompt = "How does the RTE generator learn which value set is valid?"
+back = "The container EcucVariationResolver refers to predefined variants. Each predefined variant points to a value set (TPS_ECUConfiguration 3.3.4)."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0028"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a macro that begins with Rte_SysCon_?"
+back = "A number or the result of a condition that the RTE generator writes for the preprocessor, when the binding time is pre-compile (SWS_RTE 5.3.8.2.1)."
+
+[[item]]
+id = "ecu-multicore-and-variants-q-0029"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which four steps of the build read system constants?"
+back = "In this order: the configuration process, the RTE generator, the data stage and the preprocessor."
