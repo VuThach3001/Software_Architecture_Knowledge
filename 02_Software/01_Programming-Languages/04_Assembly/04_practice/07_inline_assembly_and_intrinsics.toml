@@ -1,0 +1,72 @@
+note = "assembly-n-07-inline-assembly-and-intrinsics"
+
+[[item]]
+id = "assembly-q-0701"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does the clobber `\"memory\"` tell GCC?"
+options = ["The statement must run exactly once", "The statement changes the flags", "The processor must finish all writes", "The statement may read or write other memory"]
+answer = 3
+explanation = "The compiler then keeps no memory values in registers across the statement. It creates no instruction, so it is no barrier for the processor."
+source = { ref = "Using the GNU Compiler Collection (GCC 10.3)", section = "6.47.2.6" }
+
+[[item]]
+id = "assembly-q-0702"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "An output is written before the last input is read. Which constraint is right?"
+options = ["`\"=r\"`", "`\"=&r\"`", "`\"r\"`", "`\"=m\"`"]
+answer = 1
+explanation = "The & (early clobber) forbids that the output shares a register with an input."
+source = { ref = "Using the GNU Compiler Collection (GCC 10.3)", section = "6.47.2.3" }
+
+[[item]]
+id = "assembly-q-0703"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You need the upper 32 bits of a 32 x 32 bit product. What do you try first?"
+options = ["C with a cast to `uint64_t`", "Inline assembly with `umull`", "A separate assembly file", "A `naked` function"]
+answer = 0
+explanation = "GCC produces umull from plain C. The C version is portable and checked by the compiler."
+
+[[item]]
+id = "assembly-q-0704"
+type = "written"
+status = "draft"
+part = 3
+prompt = "Explain why this reads a wrong value sometimes: `asm volatile (\"ldrex %0, [%1]\" : \"=r\" (v) : \"r\" (p)); v++; asm volatile (\"strex %0, %2, [%1]\" : \"=&r\" (fail) : \"r\" (p), \"r\" (v));` Give two better ways."
+model_answer = """
+The compiler may place its own instructions between the two statements, for example a store of another variable to the
+stack. The architecture asks for no other memory access between LDREX and STREX, because it can clear the monitor;
+then the STREX can fail again and again. The statements also do not say that memory is changed: *p is no operand, and
+there is no memory clobber, so the compiler may keep an old copy of *p. Better: a C11 atomic operation such as
+atomic_fetch_add, or one asm statement (or one assembly function) with the whole loop and a memory clobber.
+"""
+rubric = ["Compiler can insert code between two asm statements", "A store in between can clear the monitor", "Memory change is not declared", "Better: C11 atomics", "Or: whole sequence in one asm or .s function"]
+
+[[item]]
+id = "assembly-q-0705"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `volatile` at an extended asm do?"
+back = "GCC does not remove the statement when its outputs are unused and does not move it out of a loop. It does not order other code around it."
+
+[[item]]
+id = "assembly-q-0706"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Intrinsic: definition and advantage"
+back = "A function name that the compiler replaces by an instruction. It has C types, the compiler picks the registers and can optimise around it."
+
+[[item]]
+id = "assembly-q-0707"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which asm form is safe in a `naked` function?"
+back = "Only basic asm, without operands. The compiler writes no entry and exit code, so your code must also do the return."

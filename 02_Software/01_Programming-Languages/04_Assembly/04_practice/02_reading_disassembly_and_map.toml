@@ -1,0 +1,71 @@
+note = "assembly-n-02-reading-disassembly-and-map"
+
+[[item]]
+id = "assembly-q-0201"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You have the address 0x00004F2C from a fault log and an ELF built with `-g`. Which command gives the source line?"
+options = ["`size app.elf`", "`nm -n -S --defined-only app.elf`", "`objdump -h app.elf`", "`addr2line -f -e app.elf 0x4F2C`"]
+answer = 3
+explanation = "addr2line reads the debug information. nm knows only symbols, size and objdump -h only sections."
+source = { ref = "GNU Binary Utilities", section = "addr2line" }
+
+[[item]]
+id = "assembly-q-0202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Behind the last `bx lr` of a function stands `.word 0x20000010`. What is it?"
+options = ["A constant loaded by the function", "An instruction that is never reached", "The size of the function in bytes", "The return address of the caller"]
+answer = 0
+explanation = "It is the literal pool: a value that did not fit into an instruction, here probably the address of a variable in RAM."
+source = { ref = "Using as (GNU Binutils)", section = "9.4.5" }
+
+[[item]]
+id = "assembly-q-0203"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "`main` calls `a()`, and `a()` ends with `b.w <b>`. A fault happens in `b()`. What does LR show (nothing was pushed yet)?"
+options = ["An address in `a`", "An address in `main`", "An address in `b`", "The value 0xFFFFFFFF"]
+answer = 1
+explanation = "`b.w` is a tail call and leaves LR alone. LR still holds the return address of `a`, which lies in main."
+
+[[item]]
+id = "assembly-q-0204"
+type = "written"
+status = "draft"
+part = 3
+prompt = "PC = 0x000000E4 and r0 = 0x2000FFF4. At 0xE4 stands `ldrsh.w r0, [r0, #10]`. RAM reaches from 0x20000000 to 0x2000FFFF. Which address is read? Is this instruction the reason for a bus fault at 0x20010000? What do you check next?"
+model_answer = """
+The address is 0x2000FFF4 + 10 = 0x2000FFFE. Two bytes from there end at 0x2000FFFF, the last byte of RAM, so this
+access is valid and cannot be the reason. The registers and the fault address do not belong together. Check whether
+the log really comes from this build (ELF, map and image), whether PC is the stacked PC and not that of the handler,
+and whether the fault was reported late, by an earlier write.
+"""
+rubric = ["Address 0x2000FFFE", "2 bytes end inside the RAM", "So not the cause", "Check that ELF and image are from the same build", "Check which PC was logged or whether the fault is imprecise"]
+
+[[item]]
+id = "assembly-q-0205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "LR = 0x00000107. How do you find the call?"
+back = "Clear bit 0: 0x106 is the place where the program continues. The call is the instruction before it, here a 4-byte `bl` at 0x102."
+
+[[item]]
+id = "assembly-q-0206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Mapping symbols `$t`, `$a`, `$d`"
+back = "Marks in the object file: from here Thumb code, A32 code, data. The disassembler needs them to print each part correctly."
+
+[[item]]
+id = "assembly-q-0207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does a breakpoint on a source line sometimes stop somewhere else in an optimised build?"
+back = "The line has no own instructions: removed, merged with another line or moved. The debugger takes the next address that has a line entry."

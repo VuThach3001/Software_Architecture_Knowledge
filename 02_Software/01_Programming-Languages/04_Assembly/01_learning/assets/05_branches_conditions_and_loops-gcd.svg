@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">One comparison, two possible instructions</title>
+<desc id="d">gcd of 48 and 36: cmp sets the flags, ITE lets one of two subtractions run, bne repeats until both numbers are equal.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="440" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">One comparison, two possible instructions</text>
+<rect x="28" y="70" width="360" height="185.2" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="110.2" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="137.4" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="137.4" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="219" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="101.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">1: ite   hi</text>
+<text x="42" y="128.24" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   subhi r0, r0, r1</text>
+<text x="42" y="155.44" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   subls r1, r1, r0</text>
+<text x="42" y="182.64" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   cmp   r0, r1</text>
+<text x="42" y="209.84" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   bne   1b</text>
+<text x="42" y="237.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">2: bx    lr</text>
+<g class="s v0"><text x="430" y="114" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r0</text></g>
+<g class="s v0"><rect x="470" y="84" width="108" height="46" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="112.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v0"><rect x="468" y="82" width="112" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><text x="430" y="184" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r1</text></g>
+<g class="s v0"><rect x="470" y="154" width="324" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="632" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">36</text></g>
+<g class="s v1"><text x="430" y="114" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r0</text></g>
+<g class="s v1"><rect x="470" y="84" width="108" height="46" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="112.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v1"><text x="430" y="184" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r1</text></g>
+<g class="s v1"><rect x="470" y="154" width="216" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="578" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">24</text></g>
+<g class="s v1"><rect x="468" y="152" width="220" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><text x="430" y="114" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r0</text></g>
+<g class="s v2"><rect x="470" y="84" width="108" height="46" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="112.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v2"><text x="430" y="184" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r1</text></g>
+<g class="s v2"><rect x="470" y="154" width="108" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v2"><rect x="468" y="152" width="112" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><text x="430" y="114" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r0</text></g>
+<g class="s v3"><rect x="470" y="84" width="108" height="46" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="112.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v3"><text x="430" y="184" font-size="18" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">r1</text></g>
+<g class="s v3"><rect x="470" y="154" width="108" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v0"><rect x="470" y="84" width="432" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/></g>
+<g class="s v0"><rect x="470" y="84" width="108" height="46" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="112.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v0"><rect x="468" y="82" width="112" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><text x="700" y="113" font-size="15" fill="#375165" xml:space="preserve">was 48</text></g>
+<g class="s v1"><rect x="470" y="154" width="324" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/></g>
+<g class="s v1"><rect x="470" y="154" width="216" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="578" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">24</text></g>
+<g class="s v1"><rect x="468" y="152" width="220" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><text x="706" y="183" font-size="15" fill="#375165" xml:space="preserve">was 36</text></g>
+<g class="s v2"><rect x="470" y="154" width="216" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/></g>
+<g class="s v2"><rect x="470" y="154" width="108" height="46" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="524" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">12</text></g>
+<g class="s v2"><rect x="468" y="152" width="112" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><text x="596" y="183" font-size="15" fill="#375165" xml:space="preserve">was 24</text></g>
+<g class="s v3"><path d="M789,140 L797,149 L812,130" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="24" y="368" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="368" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="389" r="11" fill="#152f43"/><text x="44" y="394" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="394" font-size="14" fill="#152f43" xml:space="preserve">48 &gt; 36: HI is true. subhi</text><text x="62" y="412" font-size="14" fill="#152f43" xml:space="preserve">runs: r0 = 12.</text>
+<rect x="255" y="368" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="368" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="389" r="11" fill="#152f43"/><text x="275" y="394" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="394" font-size="14" fill="#152f43" xml:space="preserve">12 &lt; 36: subls runs: r1 =</text><text x="293" y="412" font-size="14" fill="#152f43" xml:space="preserve">24.</text>
+<rect x="486" y="368" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="368" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="389" r="11" fill="#152f43"/><text x="506" y="394" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="394" font-size="14" fill="#152f43" xml:space="preserve">12 &lt; 24: subls runs again:</text><text x="524" y="412" font-size="14" fill="#152f43" xml:space="preserve">r1 = 12.</text>
+<rect x="717" y="368" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="368" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="389" r="11" fill="#152f43"/><text x="737" y="394" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="394" font-size="14" fill="#152f43" xml:space="preserve">Equal: bne is not taken.</text><text x="755" y="412" font-size="14" fill="#152f43" xml:space="preserve">The result is 12.</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">An atomic add that is interrupted</title>
+<desc id="d">The main program adds 2 to a counter with LDREX and STREX. An interrupt adds 1 in between, STREX refuses to store, and the loop starts again.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 13s linear infinite}
+}
+</style>
+<rect width="960" height="530" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">An atomic add that is interrupted</text>
+<rect x="28" y="70" width="360" height="176" rx="10" fill="#1d2b36"/><text x="42" y="90" font-size="12.5" fill="#9fb6c6" xml:space="preserve">main program, r1 = 2</text>
+<g class="s v0"><rect x="33" y="101" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="155.4" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="182.6" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="209.8" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="101" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="155.4" width="350" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="119.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">1: ldrex r2, [r0]</text>
+<text x="42" y="146.24" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   add   r2, r2, r1</text>
+<text x="42" y="173.44" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   strex r3, r2, [r0]</text>
+<text x="42" y="200.64" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   cmp   r3, #0</text>
+<text x="42" y="227.84" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">   bne   1b</text>
+<g class="s v4"><rect x="28" y="262" width="360" height="58" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="208" y="296.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Interrupt: counter + 1</text></g>
+<g class="s v5"><rect x="28" y="262" width="360" height="58" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="208" y="296.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Interrupt: counter + 1</text></g>
+<g class="s v5"><rect x="26" y="260" width="364" height="62" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="470" y="80" width="200" height="80" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="119.71" font-size="28" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="570" y="138.21" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">counter in memory</text></g>
+<g class="s v0"><rect x="710" y="80" width="200" height="80" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="116.51" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mark set</text><text x="810" y="135.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">exclusive monitor</text></g>
+<g class="s v0"><rect x="708" y="78" width="204" height="84" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="470" y="200" width="200" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r2 = 5</text><text x="570" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">own copy</text></g>
+<g class="s v0"><rect x="468" y="198" width="204" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="710" y="200" width="200" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = -</text><text x="810" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">answer of strex</text></g>
+<g class="s v5"><rect x="470" y="80" width="200" height="80" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="119.71" font-size="28" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">6</text><text x="570" y="138.21" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">counter in memory</text></g>
+<g class="s v5"><rect x="468" y="78" width="204" height="84" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="710" y="80" width="200" height="80" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="116.51" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">no mark</text><text x="810" y="135.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">exclusive monitor</text></g>
+<g class="s v5"><rect x="708" y="78" width="204" height="84" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="470" y="200" width="200" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r2 = 7</text><text x="570" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">own copy</text></g>
+<g class="s v5"><rect x="710" y="200" width="200" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = -</text><text x="810" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">answer of strex</text></g>
+<g class="s v1"><rect x="470" y="80" width="200" height="80" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="119.71" font-size="28" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">6</text><text x="570" y="138.21" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">counter in memory</text></g>
+<g class="s v1"><rect x="710" y="80" width="200" height="80" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="116.51" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">no mark</text><text x="810" y="135.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">exclusive monitor</text></g>
+<g class="s v1"><rect x="470" y="200" width="200" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r2 = 7</text><text x="570" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">own copy</text></g>
+<g class="s v1"><rect x="710" y="200" width="200" height="70" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = 1</text><text x="810" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">answer of strex</text></g>
+<g class="s v1"><rect x="708" y="198" width="204" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="470" y="80" width="200" height="80" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="119.71" font-size="28" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">6</text><text x="570" y="138.21" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">counter in memory</text></g>
+<g class="s v2"><rect x="710" y="80" width="200" height="80" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="116.51" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mark set</text><text x="810" y="135.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">exclusive monitor</text></g>
+<g class="s v2"><rect x="708" y="78" width="204" height="84" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="470" y="200" width="200" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r2 = 6</text><text x="570" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">own copy</text></g>
+<g class="s v2"><rect x="468" y="198" width="204" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="710" y="200" width="200" height="70" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = 1</text><text x="810" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">answer of strex</text></g>
+<g class="s v3"><rect x="470" y="80" width="200" height="80" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="119.71" font-size="28" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">8</text><text x="570" y="138.21" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">counter in memory</text></g>
+<g class="s v3"><rect x="468" y="78" width="204" height="84" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="710" y="80" width="200" height="80" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="116.51" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">no mark</text><text x="810" y="135.01" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">exclusive monitor</text></g>
+<g class="s v3"><rect x="470" y="200" width="200" height="70" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r2 = 8</text><text x="570" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">own copy</text></g>
+<g class="s v3"><rect x="710" y="200" width="200" height="70" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="810" y="232.15" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">r3 = 0</text><text x="810" y="250.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">answer of strex</text></g>
+<g class="s v3"><rect x="708" y="198" width="204" height="74" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="415" r="11" fill="#152f43"/><text x="44" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="420" font-size="14" fill="#152f43" xml:space="preserve">ldrex reads 5 and sets the mark.</text>
+<rect x="332" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="332" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="415" r="11" fill="#152f43"/><text x="352" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="420" font-size="14" fill="#152f43" xml:space="preserve">An interrupt adds 1. The exception</text><text x="370" y="438" font-size="14" fill="#152f43" xml:space="preserve">clears the mark.</text>
+<rect x="640" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="640" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="415" r="11" fill="#152f43"/><text x="660" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="420" font-size="14" fill="#152f43" xml:space="preserve">strex sees no mark: nothing stored,</text><text x="678" y="438" font-size="14" fill="#152f43" xml:space="preserve">r3 = 1.</text>
+<rect x="24" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="24" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="479" r="11" fill="#152f43"/><text x="44" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="484" font-size="14" fill="#152f43" xml:space="preserve">Second round: ldrex reads the fresh</text><text x="62" y="502" font-size="14" fill="#152f43" xml:space="preserve">6.</text>
+<rect x="332" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="332" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="479" r="11" fill="#152f43"/><text x="352" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="484" font-size="14" fill="#152f43" xml:space="preserve">strex stores 8: r3 = 0. No update is</text><text x="370" y="502" font-size="14" fill="#152f43" xml:space="preserve">lost.</text>
+</svg>
