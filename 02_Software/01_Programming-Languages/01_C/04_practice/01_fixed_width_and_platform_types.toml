@@ -1,0 +1,72 @@
+note = "c-n-01-fixed-width-and-platform-types"
+
+[[item]]
+id = "c-q-0101"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "On a 32-bit target, `uint8_t x = 0x0F;`. What is the value of `~x`, before any assignment?"
+options = ["0xF0", "0xFFFFFFF0 as a bit pattern", "0x000000F0", "Undefined behaviour"]
+answer = 1
+explanation = "x is promoted to int before `~` is applied, so all 32 bits are inverted. Cast the result to uint8_t to get 0xF0."
+source = { ref = "ISO C11 (draft N1570)", section = "6.3.1.1, 6.5.3.3" }
+
+[[item]]
+id = "c-q-0102"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which statement about overflow in C is right?"
+options = ["Both signed and unsigned overflow wrap around", "Unsigned arithmetic wraps, signed overflow is undefined", "Signed arithmetic wraps, unsigned overflow is undefined", "Both are undefined behaviour"]
+answer = 1
+explanation = "Unsigned arithmetic is defined modulo 2^n (6.2.5). Signed overflow is undefined, so the compiler may assume it never happens."
+source = { ref = "ISO C11 (draft N1570)", section = "6.2.5, 6.5" }
+
+[[item]]
+id = "c-q-0103"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A free-running 16-bit counter reads 65,000 at the start of a pulse and 1,000 at its end (one wrap). How many counts long is the pulse?"
+answer = 1536
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "(1000 - 65000) mod 65536 = 1536."
+
+[[item]]
+id = "c-q-0104"
+type = "written"
+status = "draft"
+part = 1
+prompt = "`uint16_t a = 65535, b = 65535; uint32_t p = a * b;` Explain what is wrong on a target with 32-bit `int`, and how to fix it."
+model_answer = """
+Both operands are promoted to int, because a 32-bit int can hold every uint16_t value. The product 4,294,836,225 does
+not fit in a 32-bit signed int, so the multiplication overflows, which is undefined behaviour. The uint32_t on the left
+does not help: it is only used after the multiplication. Cast one operand first: `(uint32_t)a * b` is done in unsigned
+arithmetic and fits.
+"""
+rubric = ["Both operands are promoted to signed int", "The product exceeds INT_MAX, so the behaviour is undefined", "The type of the target does not influence the multiplication", "Fix: cast an operand to uint32_t before multiplying"]
+
+[[item]]
+id = "c-q-0105"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`uint8_t`, `uint_least8_t`, `uint_fast8_t`: what does each promise?"
+back = "Exactly 8 bits (may be missing); the smallest type with at least 8 bits; a type with at least 8 bits that is usually the fastest."
+
+[[item]]
+id = "c-q-0106"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `-1 < 1u` false?"
+back = "The int is converted to unsigned int, so -1 becomes UINT_MAX (usual arithmetic conversions, 6.3.1.8)."
+
+[[item]]
+id = "c-q-0107"
+type = "card"
+status = "draft"
+part = 4
+prompt = "Which `stdint.h` family matches AUTOSAR's `uint8_least`?"
+back = "`uint_fast8_t`: AUTOSAR picks the fastest type with at least 8 bits. C's `uint_least8_t` is the smallest such type."

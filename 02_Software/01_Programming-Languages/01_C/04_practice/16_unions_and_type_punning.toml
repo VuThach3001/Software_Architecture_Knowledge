@@ -1,0 +1,78 @@
+note = "c-n-16-unions-and-type-punning"
+
+[[item]]
+id = "c-q-1601"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`float f; uint32_t u;` Which way to get the bits of `f` into `u` is undefined behaviour in C11?"
+options = ["`memcpy(&u, &f, sizeof u);`", "`u = *(uint32_t *)&f;`", "Write `x.f`, read `x.u` of one union", "Read `f` through `unsigned char *`"]
+answer = 1
+explanation = "The object has type float and is read through an lvalue of type uint32_t, which the aliasing rule does not allow. memcpy, a union and character access are fine in C11."
+source = { ref = "ISO C11 (draft N1570)", section = "6.5, 6.5.2.3" }
+
+[[item]]
+id = "c-q-1602"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`union { uint8_t a; uint32_t b; char s[6]; } x;` with 4-byte alignment for `uint32_t`: what is `sizeof x`?"
+answer = 8
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "The largest member has 6 bytes; the size is rounded up to a multiple of the alignment 4, which gives 8."
+
+[[item]]
+id = "c-q-1603"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "`store_both` writes 1 through an `int *` and then 2.0f through a `float *` to the same address, and returns `*i`. Why does it return 1 at `-O2`?"
+options = ["The float write is lost in the store buffer", "`int` and `float` have different sizes", "The compiler assumes that the pointers never alias", "The union keeps the first value"]
+answer = 2
+explanation = "Strict aliasing lets the compiler assume that a float write cannot change an int, so it returns the constant 1. The code is wrong, not the compiler."
+
+[[item]]
+id = "c-q-1604"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Two bytes of a bus message hold a 16-bit value, low byte first. Why is decoding with shifts better than with a union of `uint8_t[2]` and `uint16_t`?"
+model_answer = """
+The union gives the bytes the order of the CPU: on a little-endian machine the value is right, on a big-endian one the bytes are
+swapped. The shift expression b[0] | (b[1] << 8) states the byte order of the message itself, so it gives the same value on every
+CPU. It also needs no alignment and no assumption about padding, and it is valid in C++ too.
+"""
+rubric = ["Union depends on the byte order of the CPU", "Shifts state the byte order of the message", "Same result on every target", "No padding, alignment or C++ problem"]
+
+[[item]]
+id = "c-q-1605"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Tagged union: what is it, and which rule keeps it correct?"
+back = "A struct with an enum tag and a union. Write tag and member together, and check the tag before every read."
+
+[[item]]
+id = "c-q-1606"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Through which types may an object be accessed (strict aliasing)?"
+back = "Its own type (also qualified, or with other signedness), a struct or union that contains it, or a character type."
+
+[[item]]
+id = "c-q-1607"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Reading another union member than the last one written: C11 and C++?"
+back = "C11: the bytes are reinterpreted in the new type. C++: undefined; use memcpy or std::bit_cast."
+
+[[item]]
+id = "c-q-1608"
+type = "card"
+status = "draft"
+part = 4
+prompt = "MISRA C:2012 on unions"
+back = "Rule 19.2, advisory: the union keyword should not be used. Tagged unions need a documented reason."

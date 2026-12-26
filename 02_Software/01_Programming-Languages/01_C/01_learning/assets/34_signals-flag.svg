@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">The handler only sets a flag</title>
+<desc id="d">Ctrl-C interrupts the loop. The handler sets stop to 1 and returns, the loop sees the flag and ends cleanly.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:0}
+.v8{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v7{animation:kv7 10.4s linear infinite}
+@keyframes kv8{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v8{animation:kv8 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">The handler only sets a flag</text>
+<rect x="28" y="70" width="440" height="238" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="203" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="227" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="227" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="131" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="155" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="203" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="275" width="430" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">static volatile sig_atomic_t stop = 0;</text>
+<text x="42" y="122.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="146.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">static void on_int(int sig)</text>
+<text x="42" y="170.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{   (void)sig;   stop = 1;   }</text>
+<text x="42" y="194.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="218.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">while (!stop) {</text>
+<text x="42" y="242.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    do_work();</text>
+<text x="42" y="266.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="42" y="290.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">save_and_close();</text>
+<g class="s v4"><rect x="520" y="80" width="180" height="64" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="107.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main loop</text><text x="610" y="126.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">running</text></g>
+<g class="s v0"><rect x="518" y="78" width="184" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="520" y="80" width="180" height="64" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="610" y="107.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main loop</text><text x="610" y="126.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">interrupted</text></g>
+<rect x="752" y="80" width="180" height="64" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="842" y="117.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">kernel</text>
+<g class="s v1"><rect x="750" y="78" width="184" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><rect x="752" y="220" width="180" height="64" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="842" y="257.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">on_int</text></g>
+<g class="s v2"><rect x="752" y="220" width="180" height="64" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="842" y="247.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">on_int</text><text x="842" y="266.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">runs</text></g>
+<g class="s v2"><rect x="750" y="218" width="184" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><text x="842" y="72" font-size="15" fill="#d9730d" font-weight="700" text-anchor="middle" xml:space="preserve">Ctrl-C</text></g>
+<g class="s v1"><path d="M748,112 L704,112" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M704,112 L714.0,106.5 L714.0,117.5 Z" fill="#d9730d"/></g>
+<g class="s v2"><path d="M842,148 L842,214" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M842,214 L836.5,204.0 L847.5,204.0 Z" fill="#d9730d"/><text x="842" y="174" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">  </text></g>
+<g class="s v7"><rect x="520" y="220" width="180" height="64" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="249.79" font-size="22" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">0</text><text x="610" y="268.29" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">stop</text></g>
+<g class="s v8"><rect x="520" y="220" width="180" height="64" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="249.79" font-size="22" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="610" y="268.29" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">stop</text></g>
+<g class="s v2"><rect x="518" y="218" width="184" height="68" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><path d="M748,252 L704,252" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M704,252 L714.0,246.5 L714.0,257.5 Z" fill="#d9730d"/></g>
+<g class="s v3"><path d="M610,216 L610,148" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M610,148 L615.5,158.0 L604.5,158.0 Z" fill="#d9730d"/></g>
+<g class="s v3"><text x="626" y="188" font-size="14" fill="#152f43" xml:space="preserve">read again</text></g>
+<g class="s v3"><rect x="520" y="310" width="412" height="48" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="726" y="339.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">save_and_close()</text></g>
+<g class="s v3"><rect x="518" y="308" width="416" height="52" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="421" r="11" fill="#152f43"/><text x="44" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="426" font-size="14" fill="#152f43" xml:space="preserve">The loop works. stop is 0.</text>
+<rect x="255" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="421" r="11" fill="#152f43"/><text x="275" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">Ctrl-C: the kernel</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">interrupts the program,</text><text x="293" y="462" font-size="14" fill="#152f43" xml:space="preserve">at any point.</text>
+<rect x="486" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="421" r="11" fill="#152f43"/><text x="506" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">The handler sets the flag</text><text x="524" y="444" font-size="14" fill="#152f43" xml:space="preserve">and returns at once.</text>
+<rect x="717" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="421" r="11" fill="#152f43"/><text x="737" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">The loop goes on, sees</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">stop, and ends in an</text><text x="755" y="462" font-size="14" fill="#152f43" xml:space="preserve">orderly way.</text>
+</svg>

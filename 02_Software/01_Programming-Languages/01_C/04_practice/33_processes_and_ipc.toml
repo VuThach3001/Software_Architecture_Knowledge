@@ -1,0 +1,77 @@
+note = "c-n-33-processes-and-ipc"
+
+[[item]]
+id = "c-q-3301"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A program executes `fork(); fork();` without looking at the return values. How many processes exist afterwards, the first one included?"
+answer = 4
+answer_unit = "processes"
+abs_tolerance = 0
+explanation = "The first call makes 2 processes. Both execute the second call, so there are 4."
+
+[[item]]
+id = "c-q-3302"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A child reads from a pipe until `read` returns 0, but it hangs although the parent has closed its write end. What is the likely reason?"
+options = ["The parent did not call waitpid", "The pipe still contains some data", "The child has not closed its own write end", "The parent wrote more than PIPE_BUF bytes"]
+answer = 2
+explanation = "read returns 0 only when all write ends are closed. After fork the child has a copy of the write end too."
+
+[[item]]
+id = "c-q-3303"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which mechanism is fastest for large data between two processes, but needs its own lock?"
+options = ["Shared memory", "Named pipe", "Message queue", "Local socket"]
+answer = 0
+explanation = "The data is not copied through the kernel, but nothing orders the accesses. Add a semaphore or a process-shared mutex."
+
+[[item]]
+id = "c-q-3304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Describe how a shell runs the command `ls` and learns whether it succeeded."
+model_answer = """
+The shell calls fork. In the child, where fork returns 0, it calls exec to replace the program by ls; exec returns only
+on error. The parent got the child's PID and calls waitpid with it. When the child ends, waitpid returns its status and
+removes the zombie. With WIFEXITED and WEXITSTATUS the shell reads the exit code, where 0 means success.
+"""
+rubric = ["fork makes a copy", "exec in the child replaces the program", "waitpid in the parent", "WIFEXITED and WEXITSTATUS give the exit code"]
+
+[[item]]
+id = "c-q-3305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "The three results of `fork()`"
+back = "0 in the child, the child's PID in the parent, -1 on error (no child exists)."
+
+[[item]]
+id = "c-q-3306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is a zombie process?"
+back = "A process that has ended but whose exit status the parent has not read yet. waitpid removes it."
+
+[[item]]
+id = "c-q-3307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why call `fflush` before `fork` and `_exit` in the child?"
+back = "The stdio buffer is copied by fork. Without this, buffered text can be written twice."
+
+[[item]]
+id = "c-q-3308"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the word \"process\" mean in the reference package?"
+back = "A C function that a task calls as a unit of work. It has no address space of its own."

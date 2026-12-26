@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Compile alone, link together</title>
+<desc id="d">main.c and filter.c are compiled separately. The linker fills in the missing address of Filter_Step.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:1}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="470" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Compile alone, link together</text>
+<rect x="28" y="70" width="320" height="112" rx="10" fill="#1d2b36"/><text x="42" y="90" font-size="12.5" fill="#9fb6c6" xml:space="preserve">main.c</text>
+<g class="s v0"><rect x="33" y="149" width="310" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="116.8" font-size="15" fill="#9fd3a8" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">#include "filter.h"</text>
+<text x="42" y="140.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int main(void)</text>
+<text x="42" y="164.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{ return Filter_Step(3); }</text>
+<rect x="28" y="210" width="320" height="112" rx="10" fill="#1d2b36"/><text x="42" y="230" font-size="12.5" fill="#9fb6c6" xml:space="preserve">filter.c</text>
+<g class="s v1"><rect x="33" y="265" width="310" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="256.8" font-size="15" fill="#9fd3a8" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">#include "filter.h"</text>
+<text x="42" y="280.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int Filter_Step(int x)</text>
+<text x="42" y="304.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{ return x / 2; }</text>
+<g class="s v0"><path d="M352,126 L412,126" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M412,126 L402.0,131.5 L402.0,120.5 Z" fill="#d9730d"/><text x="382" y="119" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">gcc -c</text></g>
+<g class="s v1"><path d="M352,266 L412,266" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M412,266 L402.0,271.5 L402.0,260.5 Z" fill="#d9730d"/><text x="382" y="259" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">gcc -c</text></g>
+<rect x="418" y="82" width="210" height="88" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="523" y="121.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main.o</text><text x="523" y="140.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">needs Filter_Step: ?</text>
+<g class="s v0"><rect x="416" y="80" width="214" height="92" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="418" y="222" width="210" height="88" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="523" y="261.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">filter.o</text><text x="523" y="280.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">defines Filter_Step</text></g>
+<g class="s v1"><rect x="416" y="220" width="214" height="92" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="418" y="222" width="210" height="88" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="523" y="261.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">filter.o</text><text x="523" y="280.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">missing</text></g>
+<g class="s v4"><path d="M632,126 L694,170" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M694,170 L682.7,168.7 L689.0,159.7 Z" fill="#d9730d"/></g>
+<g class="s v5"><path d="M632,266 L694,222" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M694,222 L689.0,232.3 L682.7,223.3 Z" fill="#d9730d"/></g>
+<g class="s v5"><rect x="700" y="120" width="232" height="152" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="816" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">program</text><text x="816" y="201.76" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">main calls</text><text x="816" y="220.76" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">Filter_Step at 0x1040</text></g>
+<g class="s v5"><rect x="698" y="118" width="236" height="156" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="700" y="120" width="232" height="152" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="816" y="182.76" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">linker error</text><text x="816" y="201.76" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">undefined reference</text><text x="816" y="220.76" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">to Filter_Step</text></g>
+<g class="s v3"><rect x="698" y="118" width="236" height="156" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="401" r="11" fill="#152f43"/><text x="44" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="406" font-size="14" fill="#152f43" xml:space="preserve">The compiler sees main.c</text><text x="62" y="424" font-size="14" fill="#152f43" xml:space="preserve">alone. The address of</text><text x="62" y="442" font-size="14" fill="#152f43" xml:space="preserve">Filter_Step stays open.</text>
+<rect x="255" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="401" r="11" fill="#152f43"/><text x="275" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="406" font-size="14" fill="#152f43" xml:space="preserve">filter.c is compiled on its</text><text x="293" y="424" font-size="14" fill="#152f43" xml:space="preserve">own. Its object defines</text><text x="293" y="442" font-size="14" fill="#152f43" xml:space="preserve">Filter_Step.</text>
+<rect x="486" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="486" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="401" r="11" fill="#152f43"/><text x="506" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="406" font-size="14" fill="#152f43" xml:space="preserve">The linker joins both and</text><text x="524" y="424" font-size="14" fill="#152f43" xml:space="preserve">fills in the address.</text>
+<rect x="717" y="380" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="380" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="401" r="11" fill="#152f43"/><text x="737" y="406" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="406" font-size="14" fill="#152f43" xml:space="preserve">Without filter.o the hole</text><text x="755" y="424" font-size="14" fill="#152f43" xml:space="preserve">stays: undefined</text><text x="755" y="442" font-size="14" fill="#152f43" xml:space="preserve">reference.</text>
+</svg>

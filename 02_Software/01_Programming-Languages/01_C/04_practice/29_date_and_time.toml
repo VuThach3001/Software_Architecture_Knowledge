@@ -1,0 +1,70 @@
+note = "c-n-29-date-and-time"
+
+[[item]]
+id = "c-q-2901"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`tm_mon` is 11 and `tm_year` is 126. Which month is it?"
+options = ["November 126", "November 2026", "December 2026", "December 1926"]
+answer = 2
+explanation = "Months count from 0, so 11 is December. Years count from 1900: 1900 + 126 = 2026."
+
+[[item]]
+id = "c-q-2902"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "A free-running 32-bit counter ticks every 10 µs. After how many hours does it overflow?"
+answer = 11.93
+answer_unit = "h"
+tolerance = 0.01
+explanation = "2^32 x 10 µs = 42,949.7 s; divided by 3600 this is 11.93 h."
+
+[[item]]
+id = "c-q-2903"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which clock is right for a 500 ms timeout on Linux?"
+options = ["`time(NULL)`", "`CLOCK_MONOTONIC`", "`clock()`", "`CLOCK_REALTIME`"]
+answer = 1
+explanation = "A monotonic clock never jumps. Calendar clocks can be set, `time` counts only seconds, and `clock` counts CPU time, which stands still while waiting."
+
+[[item]]
+id = "c-q-2904"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Explain with numbers why `now >= start + timeout` fails near the overflow of a `uint32_t` counter, and why the difference form works."
+model_answer = """
+Take start = 0xFFFFFFF0 and timeout = 0x20. The sum wraps to 0x10. One tick later now is 0xFFFFFFF1, which is larger than 0x10, so
+the timeout seems to be over at once. The unsigned difference now - start is 1 at that moment and grows correctly to 0x20 when
+now is 0x10, because unsigned arithmetic works modulo 2^32. The only condition is that the real span is shorter than one full
+turn of the counter.
+"""
+rubric = ["start + timeout wraps to a small number", "The condition is true too early", "Unsigned subtraction is modulo 2^32", "Valid if the span is shorter than one turn"]
+
+[[item]]
+id = "c-q-2905"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which function leads from `struct tm` to `time_t`, and what does it expect?"
+back = "`mktime`. It expects local time, puts members outside their range in order and fills in `tm_wday` and `tm_yday`. Set `tm_isdst` to -1."
+
+[[item]]
+id = "c-q-2906"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why must you not keep the pointer that `localtime` returns?"
+back = "It points to a static object that the next call overwrites. Copy the structure or use `localtime_r`."
+
+[[item]]
+id = "c-q-2907"
+type = "card"
+status = "draft"
+part = 3
+prompt = "When does a signed 32-bit `time_t` end, and why?"
+back = "2038-01-19 03:14:07 UTC: 2^31 - 1 seconds after 1970-01-01 00:00 UTC."

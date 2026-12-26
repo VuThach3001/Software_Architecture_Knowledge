@@ -1,0 +1,69 @@
+note = "c-n-30-abstract-data-types-and-linked-lists"
+
+[[item]]
+id = "c-q-3001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A header contains only `typedef struct Log Log;` and function prototypes. What can a user of the header do?"
+options = ["Hold a `Log *` and pass it on", "Define a variable of type `Log`", "Read `log->count`", "Compute `sizeof(Log)`"]
+answer = 0
+explanation = "The type is incomplete outside its .c file. Only pointers to it are possible; size and members are unknown."
+
+[[item]]
+id = "c-q-3002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which operation takes constant time in a singly linked list with only a `head` pointer?"
+options = ["Appending at the end", "Inserting into a sorted list", "Inserting at the front", "Reading element number i"]
+answer = 2
+explanation = "Only the front is reachable at once. All others walk through the list first."
+
+[[item]]
+id = "c-q-3003"
+type = "numeric"
+status = "draft"
+part = 3
+prompt = "A pool has 50 nodes of `struct { struct Node *next; uint32_t time; uint8_t id; }` on a CPU with 4-byte pointers. How many bytes of RAM does it need?"
+answer = 600
+answer_unit = "bytes"
+abs_tolerance = 0
+explanation = "4 (pointer) + 4 (time) + 1 (id) + 3 (padding) = 12 bytes per node; 50 x 12 = 600."
+
+[[item]]
+id = "c-q-3004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does a loop with `Node **link` need no special case for removing the first node? Describe what `link` points to."
+model_answer = """
+link holds the address of the pointer that leads to the current node. For the first node this is the head pointer, for every other node it is
+the next member of the node before. In both cases the pointer that must change is *link, so the statement *link = n->next removes
+the node. With a separate prev pointer, the first node has no predecessor and head must be changed in its own branch.
+"""
+rubric = ["link is the address of a pointer, not of a node", "First node: address of head", "Other nodes: address of the previous next member", "The same statement removes both"]
+
+[[item]]
+id = "c-q-3005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is an intrusive list?"
+back = "The link is a member of the object itself. No extra node is needed; `offsetof` leads from the link back to the object. An object can be in a list once per link member."
+
+[[item]]
+id = "c-q-3006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How does a static node pool work, and what are its advantages?"
+back = "Unused nodes of a static array form a free list. Taking and returning are O(1), there is no fragmentation, and the RAM use is known at link time."
+
+[[item]]
+id = "c-q-3007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Two disadvantages of an opaque type"
+back = "The user cannot create the object, so the module must supply the memory. Every access needs a function call."

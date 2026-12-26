@@ -1,0 +1,79 @@
+note = "c-n-18-character-and-string-io"
+
+[[item]]
+id = "c-q-1801"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`char c; while ((c = getc(f)) != EOF)` on a platform where plain `char` is unsigned. What happens?"
+options = ["The loop never ends", "It stops at the first byte 0xFF", "It works for text files only", "The last byte is read twice"]
+answer = 0
+explanation = "EOF is negative. Stored in an unsigned char it becomes 255, which never equals EOF. With a signed char the loop stops at 0xFF instead."
+source = { ref = "ISO C11 (draft N1570)", section = "7.21.7.5" }
+
+[[item]]
+id = "c-q-1802"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`char buf[16]; fgets(buf, sizeof buf, f);` How many characters of the file can one call store at most?"
+answer = 15
+answer_unit = "characters"
+abs_tolerance = 0
+explanation = "fgets stores at most size - 1 characters, because the last place is needed for the '\\0'."
+
+[[item]]
+id = "c-q-1803"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`fgets` returned the buffer, but there is no newline in it. What do you know?"
+options = ["A read error occurred", "The file was opened in binary mode", "Line too long, or end of the input", "The line was empty"]
+answer = 2
+explanation = "fgets keeps the newline. If it is missing, the buffer was full or the last line has no newline. An error or end without data gives NULL."
+source = { ref = "ISO C11 (draft N1570)", section = "7.21.7.2" }
+
+[[item]]
+id = "c-q-1804"
+type = "written"
+status = "draft"
+part = 1
+prompt = "A program writes its log with `printf` into a file and crashes. The last messages are missing although the debugger shows that the calls were executed. Explain, and give two repairs."
+model_answer = """
+stdout is fully buffered when it goes to a file. The messages were copied into the buffer of the stream, and the crash ended the
+program before the buffer was written. Repairs: write diagnostics to stderr, which is never fully buffered, call fflush(stdout) after
+important messages, or change the buffering with setvbuf. A normal exit would have flushed the buffer.
+"""
+rubric = ["Output waits in a buffer", "Fully buffered for a file, line-buffered on a terminal", "A crash does not flush", "Two repairs: stderr, fflush or setvbuf"]
+
+[[item]]
+id = "c-q-1805"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does `getchar` return `int`?"
+back = "It must deliver 256 byte values and, in addition, the negative value EOF."
+
+[[item]]
+id = "c-q-1806"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`feof` or `ferror`: when do you ask?"
+back = "After a read has failed, to find out why. Not as the loop condition before the read."
+
+[[item]]
+id = "c-q-1807"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How do you call `isdigit` with a `char ch` correctly?"
+back = "isdigit((unsigned char)ch): the argument must be EOF or fit unsigned char."
+
+[[item]]
+id = "c-q-1808"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`gets`, `fgets`, `getline`: status and length check"
+back = "gets: no size, removed in C11. fgets: ISO C, cuts at size - 1. getline: POSIX, grows a heap buffer that you must free."

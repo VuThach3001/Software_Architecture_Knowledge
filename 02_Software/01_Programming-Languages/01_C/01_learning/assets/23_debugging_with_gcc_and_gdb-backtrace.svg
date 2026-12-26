@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">From the crash back to the cause</title>
+<desc id="d">A program crashes on a null pointer. gdb shows the call stack and the pointer, the cause is a missing check.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">From the crash back to the cause</text>
+<rect x="28" y="66" width="420" height="232" rx="10" fill="#1d2b36"/><text x="42" y="86" font-size="12.5" fill="#9fb6c6" xml:space="preserve">lookup_crash.c</text>
+<g class="s v0"><rect x="33" y="241" width="410" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="169" width="410" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="217" width="410" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="241" width="410" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="121" width="410" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="217" width="410" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="112.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">const Entry *lookup(int id);</text>
+<text x="42" y="136.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">  /* returns NULL if not found */</text>
+<text x="42" y="160.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="184.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int limit_of(int id)</text>
+<text x="42" y="208.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{</text>
+<text x="42" y="232.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    const Entry *e = lookup(id);</text>
+<text x="42" y="256.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    return e-&gt;limit;</text>
+<text x="42" y="280.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<rect x="480" y="66" width="452" height="208" rx="10" fill="#1d2b36"/><text x="494" y="86" font-size="12.5" fill="#9fb6c6" xml:space="preserve">gdb, output shortened</text>
+<g class="s v0"><rect x="485" y="97" width="442" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="485" y="121" width="442" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="485" y="145" width="442" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="485" y="169" width="442" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="485" y="193" width="442" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="485" y="217" width="442" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="485" y="241" width="442" height="22" rx="5" fill="#b85c00"/></g>
+<text x="494" y="112.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">(gdb) run</text>
+<text x="494" y="136.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">Program received signal SIGSEGV</text>
+<text x="494" y="160.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">(gdb) bt</text>
+<text x="494" y="184.8" font-size="15" fill="#9fd3a8" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">#0  limit_of (id=3)</text>
+<text x="494" y="208.8" font-size="15" fill="#9fd3a8" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">#1  main ()</text>
+<text x="494" y="232.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">(gdb) print e</text>
+<text x="494" y="256.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">$1 = (const Entry *) 0x0</text>
+<text x="28" y="336" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">ids in the table</text>
+<rect x="160" y="312" width="80" height="42" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="200" y="338.95" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">1</text><rect x="240" y="312" width="80" height="42" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="280" y="338.95" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">2</text><rect x="320" y="312" width="80" height="42" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="360" y="338.95" font-size="17" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">4</text>
+<g class="s v3"><rect x="158" y="310" width="84" height="46" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="238" y="310" width="84" height="46" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="318" y="310" width="84" height="46" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="430" y="312" width="80" height="42" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="470" y="338.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">3 ?</text></g>
+<g class="s v3"><rect x="428" y="310" width="84" height="46" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="560" y="304" width="372" height="58" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="746" y="328.87" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">if (e == NULL) { ... }</text><text x="746" y="347.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">this check was missing</text></g>
+<g class="s v3"><rect x="558" y="302" width="376" height="62" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="421" r="11" fill="#152f43"/><text x="44" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="426" font-size="14" fill="#152f43" xml:space="preserve">run: the program stops at</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">the line that crashed.</text>
+<rect x="255" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="421" r="11" fill="#152f43"/><text x="275" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">bt: the call stack with the</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">arguments. id is 3.</text>
+<rect x="486" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="421" r="11" fill="#152f43"/><text x="506" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">print e: a null pointer.</text><text x="524" y="444" font-size="14" fill="#152f43" xml:space="preserve">That is why the access</text><text x="524" y="462" font-size="14" fill="#152f43" xml:space="preserve">failed.</text>
+<rect x="717" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="421" r="11" fill="#152f43"/><text x="737" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">The cause: id 3 is not in</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">the table, and nobody</text><text x="755" y="462" font-size="14" fill="#152f43" xml:space="preserve">checked.</text>
+</svg>

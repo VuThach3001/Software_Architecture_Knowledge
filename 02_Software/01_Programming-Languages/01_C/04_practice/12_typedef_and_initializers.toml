@@ -1,0 +1,72 @@
+note = "c-n-12-typedef-and-initializers"
+
+[[item]]
+id = "c-q-1201"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`typedef uint8_t *BytePtr; const BytePtr p = buf;` Which statement compiles?"
+options = ["`*p = 1u;`", "`p = buf + 1;`", "`p++;`", "`p = NULL;`"]
+answer = 0
+explanation = "const applies to the alias as a whole, so the pointer is const and the data is not: the type is `uint8_t *const`."
+source = { ref = "ISO C11 (draft N1570)", section = "6.7.8" }
+
+[[item]]
+id = "c-q-1202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`typedef uint32_t Metre; typedef uint32_t Second; Metre m = 5u; Second s = m;` What does the compiler do?"
+options = ["Reports an incompatible type", "Accepts it without a message", "Converts metres to seconds", "Asks for an explicit cast"]
+answer = 1
+explanation = "A typedef is only another name. Both variables have the type uint32_t. A struct around the number would make two different types."
+
+[[item]]
+id = "c-q-1203"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`int a[] = { 1, [5] = 2, 3 };` How many elements does the array have?"
+answer = 7
+answer_unit = "elements"
+abs_tolerance = 0
+explanation = "The value 3 follows index 5 and goes to index 6. The highest index is 6, so the array has 7 elements."
+source = { ref = "ISO C11 (draft N1570)", section = "6.7.9" }
+
+[[item]]
+id = "c-q-1204"
+type = "written"
+status = "draft"
+part = 3
+prompt = "A table of handlers is indexed with an `enum`. Why is it better to write `[CMD_STOP] = …` than a plain list, and which mistake can still happen?"
+model_answer = """
+With designated initialisers each row is tied to its enum value. If somebody sorts the enum again or inserts a value in the
+middle, the rows still fit; with a plain list all following rows would be shifted without an error. A forgotten row is
+still possible: it is filled with zero, so the handler is NULL, and the compiler usually does not warn. Test for NULL before the call, or check the
+table once at start-up.
+"""
+rubric = ["Row is tied to the enum value", "Plain list shifts when the enum changes", "Forgotten row becomes zero or NULL", "Check before the call or at start-up"]
+
+[[item]]
+id = "c-q-1205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which value do structure members get that the initialiser does not mention?"
+back = "The same as static objects without an initialiser: zero, 0.0 or NULL."
+
+[[item]]
+id = "c-q-1206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Typedef for a pointer to a function that takes `uint8_t` and returns `int`"
+back = "`typedef int (*Handler)(uint8_t);`"
+
+[[item]]
+id = "c-q-1207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Compound literal: what is it, and how long does it live inside a function?"
+back = "`(Type){ … }` creates an unnamed object. Inside a function it lives until the enclosing block ends."

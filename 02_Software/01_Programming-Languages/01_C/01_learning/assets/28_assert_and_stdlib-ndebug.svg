@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">With NDEBUG the whole line disappears</title>
+<desc id="d">An assert with a side effect works in the debug build. With NDEBUG the push is never executed.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">With NDEBUG the whole line disappears</text>
+<rect x="28" y="66" width="904" height="49.2" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="79" width="894" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="79" width="894" height="25.2" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="79" width="894" height="25.2" rx="5" fill="#b85c00"/></g>
+<text x="42" y="97.04" font-size="17" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">assert(queue_push(&amp;q, 7) == 0);        /* wrong */</text>
+<text x="240" y="146" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">debug build</text>
+<text x="706" y="146" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">release build with NDEBUG</text>
+<rect x="28" y="158" width="424" height="50" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="240" y="188.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">queue_push(&amp;q, 7) runs</text>
+<g class="s v0"><rect x="26" y="156" width="428" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="494" y="158" width="438" height="50" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="713" y="188.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">((void)0);</text></g>
+<g class="s v1"><rect x="492" y="156" width="442" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="494" y="158" width="438" height="50" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="713" y="188.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">queue_push(&amp;q, 7) runs</text></g>
+<g class="s v4"><rect x="492" y="156" width="442" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="28" y="246" font-size="15" fill="#152f43" xml:space="preserve">queue</text>
+<text x="494" y="246" font-size="15" fill="#152f43" xml:space="preserve">queue</text>
+<rect x="96" y="220" width="80" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="136" y="248.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">7</text><rect x="176" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="256" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="336" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<g class="s v0"><rect x="94" y="218" width="84" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="562" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="642" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="722" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="802" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v2"><rect x="560" y="218" width="324" height="48" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><path d="M901,233 L919,251 M919,233 L901,251" stroke="#c62828" stroke-width="5" stroke-linecap="round"/></g>
+<g class="s v4"><rect x="562" y="220" width="80" height="44" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="602" y="248.65" font-size="19" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">7</text><rect x="642" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="722" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><rect x="802" y="220" width="80" height="44" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v4"><path d="M899,242 L907,251 L922,232" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="28" y="290" width="904" height="46.8" rx="10" fill="#1d2b36"/>
+<g class="s v4"><rect x="33" y="303" width="894" height="22.8" rx="5" fill="#b85c00"/></g>
+<text x="42" y="319.36" font-size="15.5" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int err = queue_push(&amp;q, 7);  assert(err == 0);        /* right: 7 arrives in both builds */</text>
+<rect x="24" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="421" r="11" fill="#152f43"/><text x="44" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="426" font-size="14" fill="#152f43" xml:space="preserve">Debug build: assert</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">evaluates the expression.</text><text x="62" y="462" font-size="14" fill="#152f43" xml:space="preserve">7 is in the queue.</text>
+<rect x="255" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="421" r="11" fill="#152f43"/><text x="275" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">With NDEBUG the macro</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">is empty.</text>
+<rect x="486" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="421" r="11" fill="#152f43"/><text x="506" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">So the push never</text><text x="524" y="444" font-size="14" fill="#152f43" xml:space="preserve">happens. The queue stays</text><text x="524" y="462" font-size="14" fill="#152f43" xml:space="preserve">empty.</text>
+<rect x="717" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="717" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="421" r="11" fill="#152f43"/><text x="737" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">Right: do the work first,</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">then assert only the</text><text x="755" y="462" font-size="14" fill="#152f43" xml:space="preserve">result.</text>
+</svg>

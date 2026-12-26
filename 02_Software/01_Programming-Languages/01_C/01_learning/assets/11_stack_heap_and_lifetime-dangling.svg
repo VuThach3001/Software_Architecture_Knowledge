@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A frame comes and goes. The pointer stays behind</title>
+<desc id="d">A function returns the address of a local array. Its stack frame is released and the next call overwrites it.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A frame comes and goes. The pointer stays behind</text>
+<rect x="28" y="66" width="400" height="238" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="223" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="127" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="151" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="247" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="271" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="94.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">const uint8_t *Id_Get(void)</text>
+<text x="42" y="118.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{</text>
+<text x="42" y="142.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    uint8_t id[4] = {1, 2, 3, 4};</text>
+<text x="42" y="166.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    return id;      /* wrong */</text>
+<text x="42" y="190.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="42" y="214.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="238.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int main(void) {</text>
+<text x="42" y="262.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    const uint8_t *p = Id_Get();</text>
+<text x="42" y="286.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    Log();</text>
+<text x="790" y="78" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">RAM</text>
+<g class="s v4"><rect x="660" y="88" width="260" height="52" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="109.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main</text><text x="790" y="128.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">p: ?</text></g>
+<g class="s v5"><rect x="660" y="88" width="260" height="52" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="109.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main</text><text x="790" y="128.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">p: address of id</text></g>
+<g class="s v2"><rect x="658" y="86" width="264" height="56" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="660" y="146" width="260" height="62" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="790" y="182.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">free</text></g>
+<g class="s v1"><rect x="660" y="146" width="260" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="172.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Id_Get</text><text x="790" y="191.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">id: 1 2 3 4</text></g>
+<g class="s v1"><rect x="658" y="144" width="264" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><rect x="660" y="146" width="260" height="62" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="790" y="172.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">released</text><text x="790" y="191.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">id: 1 2 3 4 (still there)</text></g>
+<g class="s v3"><rect x="660" y="146" width="260" height="62" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="172.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Log</text><text x="790" y="191.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">87 0 13 200</text></g>
+<g class="s v3"><rect x="658" y="144" width="264" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M656,114 L628,114 L628,177 L656,177" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/><path d="M656,177 L646.0,182.5 L646.0,171.5 Z" fill="#c62828"/></g>
+<g class="s v5"><text x="618" y="150" font-size="17" fill="#c62828" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="end" xml:space="preserve">p</text></g>
+<text x="480" y="116" font-size="14" fill="#375165" xml:space="preserve">stack grows</text>
+<text x="480" y="134" font-size="14" fill="#375165" xml:space="preserve">downwards</text>
+<path d="M470,100 L470,200" fill="none" stroke="#8aa3b5" stroke-width="4" stroke-linejoin="round"/><path d="M470,200 L464.5,190.0 L475.5,190.0 Z" fill="#8aa3b5"/>
+<rect x="660" y="214" width="260" height="34" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="790" y="235.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">free</text>
+<rect x="660" y="254" width="260" height="34" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="275.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">heap (malloc, often absent)</text>
+<rect x="660" y="294" width="260" height="34" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="790" y="315.48" font-size="14" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">.bss and .data (static)</text>
+<rect x="24" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="421" r="11" fill="#152f43"/><text x="44" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="426" font-size="14" fill="#152f43" xml:space="preserve">main has a frame on the</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">stack. p has no value yet.</text>
+<rect x="255" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="421" r="11" fill="#152f43"/><text x="275" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">Id_Get gets its own</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">frame. id lives in it.</text>
+<rect x="486" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="421" r="11" fill="#152f43"/><text x="506" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">Return: the frame is</text><text x="524" y="444" font-size="14" fill="#152f43" xml:space="preserve">released. p now points to</text><text x="524" y="462" font-size="14" fill="#152f43" xml:space="preserve">a dead object.</text>
+<rect x="717" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="421" r="11" fill="#152f43"/><text x="737" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">The next call uses the</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">same place. p reads</text><text x="755" y="462" font-size="14" fill="#152f43" xml:space="preserve">foreign values.</text>
+</svg>

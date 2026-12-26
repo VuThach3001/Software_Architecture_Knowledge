@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">One place in memory, three views</title>
+<desc id="d">The four bytes of a union are written as float 1.0 and read as an integer, then overwritten by an integer.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="460" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">One place in memory, three views</text>
+<rect x="28" y="70" width="350" height="238" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="107" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="131" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v0"><rect x="33" y="155" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="227" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="251" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="275" width="340" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">union {</text>
+<text x="42" y="122.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    float    f;</text>
+<text x="42" y="146.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    uint32_t u;</text>
+<text x="42" y="170.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    uint8_t  b[4];</text>
+<text x="42" y="194.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">} v;</text>
+<text x="42" y="218.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve"></text>
+<text x="42" y="242.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">v.f = 1.0f;</text>
+<text x="42" y="266.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">printf("%08X", v.u);</text>
+<text x="42" y="290.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">v.u = 5u;</text>
+<text x="424" y="124" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">bytes</text>
+<g class="s v0"><rect x="510" y="96" width="98" height="50" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="559" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">?</text><rect x="608" y="96" width="98" height="50" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="657" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">?</text><rect x="706" y="96" width="98" height="50" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="755" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">?</text><rect x="804" y="96" width="98" height="50" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="853" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">?</text></g>
+<g class="s v4"><rect x="510" y="96" width="98" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="559" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">00</text><rect x="608" y="96" width="98" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="657" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">00</text><rect x="706" y="96" width="98" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="755" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">80</text><rect x="804" y="96" width="98" height="50" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="853" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">3F</text></g>
+<g class="s v1"><rect x="508" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="606" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="704" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="802" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="510" y="96" width="98" height="50" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="559" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">05</text><rect x="608" y="96" width="98" height="50" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="657" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">00</text><rect x="706" y="96" width="98" height="50" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="755" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">00</text><rect x="804" y="96" width="98" height="50" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="853" y="128" font-size="20" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">00</text></g>
+<g class="s v3"><rect x="508" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="606" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="704" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="802" y="94" width="102" height="54" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="424" y="196" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">v.f</text>
+<text x="424" y="252" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">v.u</text>
+<text x="424" y="308" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" xml:space="preserve">v.b</text>
+<g class="s v0"><rect x="510" y="170" width="392" height="42" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="706" y="196.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">4 bytes from offset 0</text></g>
+<g class="s v4"><rect x="510" y="170" width="392" height="42" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="706" y="196.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">1.0</text></g>
+<g class="s v3"><rect x="510" y="170" width="392" height="42" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="706" y="196.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">about 7.0e-45: meaningless</text></g>
+<g class="s v5"><rect x="510" y="226" width="392" height="42" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="706" y="252.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">the same 4 bytes</text></g>
+<g class="s v2"><rect x="510" y="226" width="392" height="42" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="706" y="252.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">0x3F800000</text></g>
+<g class="s v2"><rect x="508" y="224" width="396" height="46" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="510" y="226" width="392" height="42" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="706" y="252.44" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">5</text></g>
+<rect x="510" y="282" width="98" height="42" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="559" y="308.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">b[0]</text><rect x="608" y="282" width="98" height="42" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="657" y="308.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">b[1]</text><rect x="706" y="282" width="98" height="42" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="755" y="308.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">b[2]</text><rect x="804" y="282" width="98" height="42" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="853" y="308.25" font-size="15" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">b[3]</text>
+<rect x="24" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="391" r="11" fill="#152f43"/><text x="44" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="396" font-size="14" fill="#152f43" xml:space="preserve">All members start at</text><text x="62" y="414" font-size="14" fill="#152f43" xml:space="preserve">offset 0. The union has 4</text><text x="62" y="432" font-size="14" fill="#152f43" xml:space="preserve">bytes, not 12.</text>
+<rect x="255" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="391" r="11" fill="#152f43"/><text x="275" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="396" font-size="14" fill="#152f43" xml:space="preserve">Write f: the bytes of 1.0</text><text x="293" y="414" font-size="14" fill="#152f43" xml:space="preserve">are in memory, lowest</text><text x="293" y="432" font-size="14" fill="#152f43" xml:space="preserve">byte first.</text>
+<rect x="486" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="391" r="11" fill="#152f43"/><text x="506" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="396" font-size="14" fill="#152f43" xml:space="preserve">Read u: the same bytes,</text><text x="524" y="414" font-size="14" fill="#152f43" xml:space="preserve">now taken as an integer.</text>
+<rect x="717" y="370" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="370" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="391" r="11" fill="#152f43"/><text x="737" y="396" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="396" font-size="14" fill="#152f43" xml:space="preserve">Write u: the bytes</text><text x="755" y="414" font-size="14" fill="#152f43" xml:space="preserve">change, and f is no</text><text x="755" y="432" font-size="14" fill="#152f43" xml:space="preserve">longer 1.0.</text>
+</svg>

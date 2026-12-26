@@ -1,0 +1,79 @@
+note = "c-n-22-conditional-compilation-and-checks"
+
+[[item]]
+id = "c-q-2201"
+type = "mcq"
+status = "draft"
+part = 3
+prompt = "Neither `TARGET` nor `TARGET_B` is defined. What does `#if TARGET == TARGET_B` do?"
+options = ["The build stops with an error", "The condition is false", "The result is unspecified", "The condition is true"]
+answer = 3
+explanation = "Unknown names count as 0, so the test is 0 == 0. -Wundef reports it."
+source = { ref = "ISO C11 (draft N1570)", section = "6.10.1" }
+
+[[item]]
+id = "c-q-2202"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The size of a struct must be 8 bytes. Which check works?"
+options = ["`_Static_assert(sizeof(Frame) == 8u, \"size\");`", "`#if sizeof(Frame) != 8` with `#error`", "`#ifdef Frame` with `#error`", "`#if Frame == 8` with `#error`"]
+answer = 0
+explanation = "sizeof is known to the compiler, not to the preprocessor, which runs before types exist."
+source = { ref = "ISO C11 (draft N1570)", section = "6.7.10, 6.10.1" }
+
+[[item]]
+id = "c-q-2203"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "A component has 6 independent on/off switches. How many variants of the program exist?"
+answer = 64
+answer_unit = "variants"
+abs_tolerance = 0
+explanation = "Each switch doubles the number: 2^6 = 64."
+
+[[item]]
+id = "c-q-2204"
+type = "written"
+status = "draft"
+part = 1
+prompt = "The code contains `#ifdef TRACE`. A colleague adds `#define TRACE 0` to switch the trace off. What happens, and how do you write the switch better?"
+model_answer = """
+#ifdef asks only whether the name exists, not for its value, so the trace is switched on. Better is a switch that is always defined with a
+value, for example 0 or 1, and tested with #if TRACE == 1. If the definition is missing, -Wundef gives a warning, and with -Werror=undef an
+error, instead of silently switching the feature off.
+"""
+rubric = ["ifdef tests existence, not the value", "The trace is on", "Always define the switch and compare its value", "-Wundef finds a missing definition"]
+
+[[item]]
+id = "c-q-2205"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `#line 100 \"model.txt\"` do, and who uses it?"
+back = "The next line is reported as line 100 of model.txt. Code generators use it, so that errors point to the original source."
+
+[[item]]
+id = "c-q-2206"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`#error` or `_Static_assert`?"
+back = "#error: facts the preprocessor knows (macros). _Static_assert: facts the compiler knows (sizeof, enumerators, types)."
+
+[[item]]
+id = "c-q-2207"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why does a choice of variants end with `#else` and `#error`?"
+back = "A new or mistyped variant then stops the build, instead of silently taking the last branch."
+
+[[item]]
+id = "c-q-2208"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does a generated `<Module>_MemMap.h` react to an unknown section name?"
+back = "It is one #if defined ... #elif chain that ends in #error, so the compile stops."

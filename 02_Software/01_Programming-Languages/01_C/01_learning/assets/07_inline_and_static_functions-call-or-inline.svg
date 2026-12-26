@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">A call jumps, an inlined function does not</title>
+<desc id="d">A normal call jumps to the function and back. After inlining the body stands in the caller.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes km22{0.00%,25.00%{transform:translate(-136px,-151px)}32.50%,50.00%{transform:translate(352px,-151px)}57.50%,75.00%{transform:translate(-136px,-125px)}82.50%,100.00%{transform:translate(0px,0px)}}.m22{animation:km22 10.4s ease-in-out infinite}
+}
+</style>
+<rect width="960" height="450" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">A call jumps, an inlined function does not</text>
+<rect x="28" y="70" width="400" height="116.8" rx="10" fill="#1d2b36"/><text x="42" y="90" font-size="12.5" fill="#9fb6c6" xml:space="preserve">caller</text>
+<g class="s v0"><rect x="33" y="126.6" width="390" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="152.2" width="390" height="23.6" rx="5" fill="#b85c00"/></g>
+<text x="42" y="117.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">speed = Read();</text>
+<text x="42" y="143.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">speed = Clamp(speed, 80);</text>
+<text x="42" y="169.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">Send(speed);</text>
+<rect x="560" y="70" width="372" height="91.2" rx="10" fill="#1d2b36"/><text x="574" y="90" font-size="12.5" fill="#9fb6c6" xml:space="preserve">function</text>
+<g class="s v2"><rect x="565" y="126.6" width="362" height="23.6" rx="5" fill="#b85c00"/></g>
+<text x="574" y="117.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int Clamp(int x, int hi)</text>
+<text x="574" y="143.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">{ return x &gt; hi ? hi : x; }</text>
+<g class="s v3"><path d="M432,128 L556,108" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M556,108 L547.0,115.0 L545.3,104.2 Z" fill="#d9730d"/><text x="494" y="102" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">jump</text></g>
+<g class="s v1"><path d="M556,150 L432,160" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/><path d="M432,160 L441.5,153.7 L442.4,164.7 Z" fill="#d9730d"/><text x="494" y="179" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">return</text></g>
+<text x="28" y="222" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">after inlining</text>
+<rect x="28" y="232" width="540" height="98.8" rx="10" fill="#1d2b36"/>
+<g class="s v4"><rect x="33" y="245" width="530" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="270.6" width="530" height="23.6" rx="5" fill="#b85c00"/></g>
+<g class="s v4"><rect x="33" y="296.2" width="530" height="23.6" rx="5" fill="#b85c00"/></g>
+<text x="42" y="261.92" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">speed = Read();</text>
+<text x="42" y="287.52" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">speed = speed &gt; 80 ? 80 : speed;</text>
+<text x="42" y="313.12" font-size="16" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">Send(speed);</text>
+<g class="s v4"><rect x="620" y="240" width="312" height="74" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="776" y="272.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">no call, no return</text><text x="776" y="291.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">80 is known: more can be simplified</text></g>
+<g class="s v4"><rect x="618" y="238" width="316" height="78" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="m22"><circle cx="548" cy="289" r="9" fill="#d9730d" stroke="#fff" stroke-width="2"/></g>
+<rect x="24" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="381" r="11" fill="#152f43"/><text x="44" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="386" font-size="14" fill="#152f43" xml:space="preserve">A normal call puts the</text><text x="62" y="404" font-size="14" fill="#152f43" xml:space="preserve">arguments into registers.</text>
+<rect x="255" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="255" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="381" r="11" fill="#152f43"/><text x="275" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="386" font-size="14" fill="#152f43" xml:space="preserve">The CPU jumps to the</text><text x="293" y="404" font-size="14" fill="#152f43" xml:space="preserve">function and runs it.</text>
+<rect x="486" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="486" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="381" r="11" fill="#152f43"/><text x="506" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="386" font-size="14" fill="#152f43" xml:space="preserve">It jumps back with the</text><text x="524" y="404" font-size="14" fill="#152f43" xml:space="preserve">result.</text>
+<rect x="717" y="360" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v4"><rect x="717" y="360" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="381" r="11" fill="#152f43"/><text x="737" y="386" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="386" font-size="14" fill="#152f43" xml:space="preserve">Inlined: the body stands</text><text x="755" y="404" font-size="14" fill="#152f43" xml:space="preserve">in place of the call. No</text><text x="755" y="422" font-size="14" fill="#152f43" xml:space="preserve">jump at all.</text>
+</svg>

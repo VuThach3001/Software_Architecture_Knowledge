@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">Static: a copy in each program. Shared: one copy for all</title>
+<desc id="d">A static library is copied into every program at link time. A shared library is loaded once and used by both programs.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">Static: a copy in each program. Shared: one copy for all</text>
+<text x="240" y="82" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">static: libfilter.a</text>
+<text x="715" y="82" font-size="17" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">shared: libfilter.so</text>
+<path d="M478,66 L478,372" stroke="#8aa3b5" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="140" y="94" width="200" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="240" y="127.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mean.o, clip.o</text>
+<g class="s v0"><rect x="138" y="92" width="204" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="615" y="94" width="200" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="715" y="127.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mean, clip</text></g>
+<g class="s v2"><rect x="613" y="92" width="204" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="615" y="94" width="200" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="715" y="127.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mean, clip (fixed)</text></g>
+<g class="s v3"><rect x="613" y="92" width="204" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="40" y="220" width="190" height="130" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="135" y="244" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">program A</text>
+<g class="s v0"><path d="M165,154 L135,214" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M135,214 L134.6,202.6 L144.4,207.5 Z" fill="#d9730d"/></g>
+<g class="s v1"><rect x="60" y="262" width="150" height="66" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="135" y="290.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mean</text><text x="135" y="309.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">own copy</text></g>
+<g class="s v0"><rect x="58" y="260" width="154" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="60" y="262" width="150" height="66" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="135" y="290.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mean</text><text x="135" y="309.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">old copy</text></g>
+<g class="s v3"><rect x="58" y="260" width="154" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="258" y="220" width="190" height="130" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="353" y="244" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">program B</text>
+<g class="s v0"><path d="M323,154 L353,214" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M353,214 L343.6,207.5 L353.4,202.6 Z" fill="#d9730d"/></g>
+<g class="s v1"><rect x="278" y="262" width="150" height="66" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="353" y="290.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mean</text><text x="353" y="309.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">own copy</text></g>
+<g class="s v0"><rect x="276" y="260" width="154" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="278" y="262" width="150" height="66" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="353" y="290.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">mean</text><text x="353" y="309.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">old copy</text></g>
+<g class="s v3"><rect x="276" y="260" width="154" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="515" y="220" width="190" height="130" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="610" y="244" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">program C</text>
+<g class="s v4"><rect x="527" y="262" width="166" height="66" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="610" y="290.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">needs</text><text x="610" y="309.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">libfilter.so.1</text></g>
+<g class="s v5"><rect x="525" y="260" width="170" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M610,214 L660,156" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M660,156 L657.6,167.2 L649.3,160.0 Z" fill="#d9730d"/></g>
+<rect x="733" y="220" width="190" height="130" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="828" y="244" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">program D</text>
+<g class="s v4"><rect x="745" y="262" width="166" height="66" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="828" y="290.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">needs</text><text x="828" y="309.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">libfilter.so.1</text></g>
+<g class="s v5"><rect x="743" y="260" width="170" height="70" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M828,214 L778,156" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M778,156 L788.7,160.0 L780.4,167.2 Z" fill="#d9730d"/></g>
+<rect x="24" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="421" r="11" fill="#152f43"/><text x="44" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="426" font-size="14" fill="#152f43" xml:space="preserve">Static: the linker copies</text><text x="62" y="444" font-size="14" fill="#152f43" xml:space="preserve">the needed code into</text><text x="62" y="462" font-size="14" fill="#152f43" xml:space="preserve">each program.</text>
+<rect x="255" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="255" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="421" r="11" fill="#152f43"/><text x="275" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">Shared: the program</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">stores only the name of</text><text x="293" y="462" font-size="14" fill="#152f43" xml:space="preserve">the library.</text>
+<rect x="486" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="421" r="11" fill="#152f43"/><text x="506" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">At start the loader maps</text><text x="524" y="444" font-size="14" fill="#152f43" xml:space="preserve">the library. Both</text><text x="524" y="462" font-size="14" fill="#152f43" xml:space="preserve">programs use one copy.</text>
+<rect x="717" y="400" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="400" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="421" r="11" fill="#152f43"/><text x="737" y="426" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">A bug fix: replace one</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">file. Static programs must</text><text x="755" y="462" font-size="14" fill="#152f43" xml:space="preserve">be linked again.</text>
+</svg>

@@ -1,0 +1,80 @@
+note = "c-n-10-storage-classes-and-linkage"
+
+[[item]]
+id = "c-q-1001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What does `static` change for a variable declared *inside* a function?"
+options = ["Its scope becomes the file", "It can no longer be written", "Its lifetime becomes the whole run", "It moves to the heap"]
+answer = 2
+explanation = "The name stays local to the block. The object has static storage duration and keeps its value between calls; it is in .data or .bss."
+source = { ref = "ISO C11 (draft N1570)", section = "6.2.4" }
+
+[[item]]
+id = "c-q-1002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which line at file level is only a declaration and reserves no memory?"
+options = ["`int level;`", "`extern int level;`", "`extern int level = 1;`", "`static int level;`"]
+answer = 1
+explanation = "With an initialiser, even an extern line is a definition. `int level;` is a tentative definition, and the static line defines a private object."
+source = { ref = "ISO C11 (draft N1570)", section = "6.9.2" }
+
+[[item]]
+id = "c-q-1003"
+type = "numeric"
+status = "draft"
+part = 1
+prompt = "`int f(void) { static int n = 5; n += 2; return n; }` What does the third call return?"
+answer = 11
+answer_unit = "-"
+abs_tolerance = 0
+explanation = "The initialiser is applied once, before the program starts. The calls return 7, 9 and 11."
+
+[[item]]
+id = "c-q-1004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Two modules from different suppliers both contain `int count;` at file level. With an old compiler the program links and behaves strangely; with GCC 10 or later it does not link. Explain both results and give the repair."
+model_answer = """
+Without an initialiser, `int count;` is a tentative definition with external linkage. Older compilers put it in a common
+block (-fcommon), and the linker merged both into one variable. Each module then changed the counter of the other one. Since GCC 10
+the default is -fno-common: both files really define count, and the linker reports a multiple definition. If the variables are
+private, make both static. If one shared variable is wanted, define it in one file and declare it extern in a header.
+"""
+rubric = ["Tentative definition with external linkage", "Common block: merged into one variable", "GCC 10 uses -fno-common, so the linker reports it", "Repair with static, or one definition plus an extern declaration"]
+
+[[item]]
+id = "c-q-1005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Scope, linkage, storage duration: which question does each answer?"
+back = "Scope: where can I use the name? Linkage: does the same name elsewhere mean the same object? Storage duration: how long does the object live?"
+
+[[item]]
+id = "c-q-1006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Start value of a variable without an initialiser: static or automatic?"
+back = "Static storage duration: zero. Automatic: indeterminate, so it must be set before it is read."
+
+[[item]]
+id = "c-q-1007"
+type = "card"
+status = "draft"
+part = 3
+prompt = "What do `T`, `B`, `d` and `U` mean in the output of `nm`?"
+back = "T: code, visible. B: .bss, visible. d: .data, private (lower case is local). U: undefined, the linker must find it elsewhere."
+
+[[item]]
+id = "c-q-1008"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which rule remains for a `register` variable?"
+back = "Its address may not be taken with `&`. Whether it really is in a CPU register is up to the compiler."

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">fork makes two processes out of one</title>
+<desc id="d">After fork parent and child each have their own x. The child changes its copy to 9, the parent still prints 5.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:0}
+.v5{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="490" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">fork makes two processes out of one</text>
+<rect x="28" y="70" width="400" height="214" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="83" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="107" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="155" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="227" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="251" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="98.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">int x = 5;</text>
+<text x="42" y="122.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">pid_t pid = fork();</text>
+<text x="42" y="146.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">if (pid == 0) {          /* child */</text>
+<text x="42" y="170.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    x = 9;</text>
+<text x="42" y="194.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    _exit(0);</text>
+<text x="42" y="218.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">}</text>
+<text x="42" y="242.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">waitpid(pid, NULL, 0);   /* parent */</text>
+<text x="42" y="266.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">printf("%d\n", x);</text>
+<rect x="470" y="70" width="214" height="214" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/>
+<text x="577" y="98" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">parent</text>
+<g class="s v4"><rect x="712" y="70" width="214" height="214" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/></g>
+<g class="s v4"><text x="819" y="98" font-size="18" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">child</text></g>
+<g class="s v3"><rect x="712" y="70" width="214" height="214" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/></g>
+<g class="s v3"><text x="819" y="98" font-size="18" fill="#8a9aa6" font-weight="700" text-anchor="middle" xml:space="preserve">child</text></g>
+<g class="s v3"><text x="819" y="186" font-size="17" fill="#8a9aa6" text-anchor="middle" xml:space="preserve">ended</text></g>
+<rect x="490" y="116" width="174" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="577" y="145.43" font-size="24" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="577" y="163.93" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">x</text>
+<g class="s v3"><rect x="488" y="114" width="178" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><rect x="490" y="200" width="174" height="62" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="577" y="226.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">not set</text><text x="577" y="245.37" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">pid</text></g>
+<g class="s v5"><rect x="490" y="200" width="174" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="577" y="228.15" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">4711</text><text x="577" y="246.65" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">pid: the child</text></g>
+<g class="s v1"><rect x="488" y="198" width="178" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="732" y="116" width="174" height="62" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="819" y="145.43" font-size="24" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="819" y="163.93" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">x</text></g>
+<g class="s v2"><rect x="732" y="116" width="174" height="62" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="819" y="145.43" font-size="24" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">9</text><text x="819" y="163.93" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">x: own copy</text></g>
+<g class="s v2"><rect x="730" y="114" width="178" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="732" y="200" width="174" height="62" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="819" y="228.15" font-size="20" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">0</text><text x="819" y="246.65" font-size="13.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">pid</text></g>
+<g class="s v1"><rect x="730" y="198" width="178" height="66" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><path d="M688,60 L752,60" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M752,60 L742.0,65.5 L742.0,54.5 Z" fill="#d9730d"/></g>
+<g class="s v3"><path d="M708,310 L600,310" fill="none" stroke="#d9730d" stroke-width="4" stroke-linejoin="round"/><path d="M600,310 L610.0,304.5 L610.0,315.5 Z" fill="#d9730d"/><text x="654" y="334" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">exit status</text></g>
+<g class="s v3"><rect x="470" y="300" width="120" height="44" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="530" y="326.8" font-size="15" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">prints 5</text></g>
+<rect x="24" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="403" r="11" fill="#152f43"/><text x="44" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="408" font-size="14" fill="#152f43" xml:space="preserve">One process. x is 5.</text>
+<rect x="255" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="403" r="11" fill="#152f43"/><text x="275" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="408" font-size="14" fill="#152f43" xml:space="preserve">fork: two processes</text><text x="293" y="426" font-size="14" fill="#152f43" xml:space="preserve">continue behind the</text><text x="293" y="444" font-size="14" fill="#152f43" xml:space="preserve">same call. Only pid</text><text x="293" y="462" font-size="14" fill="#152f43" xml:space="preserve">differs.</text>
+<rect x="486" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="403" r="11" fill="#152f43"/><text x="506" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="408" font-size="14" fill="#152f43" xml:space="preserve">The child writes x. The</text><text x="524" y="426" font-size="14" fill="#152f43" xml:space="preserve">kernel gives it its own</text><text x="524" y="444" font-size="14" fill="#152f43" xml:space="preserve">copy.</text>
+<rect x="717" y="382" width="219" height="90" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="382" width="219" height="90" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="403" r="11" fill="#152f43"/><text x="737" y="408" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="408" font-size="14" fill="#152f43" xml:space="preserve">The child has ended. The</text><text x="755" y="426" font-size="14" fill="#152f43" xml:space="preserve">parent collects it and still</text><text x="755" y="444" font-size="14" fill="#152f43" xml:space="preserve">has 5.</text>
+</svg>
