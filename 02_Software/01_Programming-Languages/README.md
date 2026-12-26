@@ -10,4 +10,4 @@ The languages of embedded work; C first, then the languages around it for toolin
 | [Assembly](04_Assembly/) | ⬜ Optional | 🔗 linked |
 | [Rust](05_Rust/) | ⬜ Optional | reserved |
 | [Zig](06_Zig/) | ⬜ Optional | reserved |
-| [Go](07_Go/) | ⬜ Optional | reserved |
+| [Go](07_Go/) | ⬜ Optional | general |

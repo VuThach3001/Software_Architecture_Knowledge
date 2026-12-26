@@ -1,0 +1,70 @@
+note = "go-n-10-cross-compiling-and-embedded-tools"
+
+[[item]]
+id = "go-q-1001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which settings build a program for a 64-bit Raspberry Pi OS on a Windows PC?"
+options = ["`GOOS=arm GOARCH=linux`", "`GOOS=linux GOARCH=arm64`", "`GOOS=linux GOARCH=amd64`", "`GOOS=windows GOARCH=arm64`"]
+answer = 1
+explanation = "GOOS is the operating system of the target, GOARCH its processor. No other toolchain is needed as long as no C code is involved."
+source = { ref = "Go documentation", section = "Installing Go from source" }
+
+[[item]]
+id = "go-q-1002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "When does cross-compiling a Go program need a C cross-compiler as well?"
+options = ["When a used package contains C code (cgo)", "Always when the target is ARM", "When goroutines are used", "When the program reads files"]
+answer = 0
+explanation = "Pure Go needs no C tools. With cgo the C parts must be compiled and linked for the target."
+
+[[item]]
+id = "go-q-1003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The files `io_linux.go` and `io_other.go` both define `func open()`. What must `io_other.go` contain?"
+options = ["`#ifndef linux`", "`package other`", "`import \"!linux\"`", "`//go:build !linux`"]
+answer = 3
+explanation = "The ending _other has no meaning for the tool. Without the build constraint both files would be compiled on Linux, and open would exist twice."
+
+[[item]]
+id = "go-q-1004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Your product has a Cortex-M4 controller and an embedded Linux gateway with 256 MiB of RAM. For which software would you propose Go, for which not? Give reasons."
+model_answer = """
+Go for the gateway: network services, updates and log collection. One file per architecture, easy to copy, many connections at once with
+goroutines, and enough memory for the runtime. Also Go for the PC tools, such as flashing and log decoding, on Windows and Linux. Not for
+the Cortex-M4: the normal compiler has no bare-metal target, garbage collector and scheduler give no guaranteed reaction time, and flash is small. TinyGo runs on many
+such chips, but I would use it for prototypes and stay with C, C++ or Rust for the product.
+"""
+rubric = ["Gateway: yes, with reasons", "PC tools: yes", "Cortex-M4: no, because of target, timing or size", "Places TinyGo correctly"]
+
+[[item]]
+id = "go-q-1005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How do you put a version number into a Go program at build time?"
+back = "go build -ldflags=\"-X main.version=1.2.0\"; it sets the string variable version of package main."
+
+[[item]]
+id = "go-q-1006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `CGO_ENABLED=0` do?"
+back = "It switches off C code in the build. On Linux the program then needs no shared libraries and starts on a very small system."
+
+[[item]]
+id = "go-q-1007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What is TinyGo?"
+back = "A second Go compiler, based on LLVM, for microcontrollers and WebAssembly. Package machine gives access to pins; parts of the standard library are missing or limited."

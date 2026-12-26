@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">From a folder to a running program: go run . 123456789</title>
+<desc id="d">The go command reads go.mod, finds the packages through the imports, compiles each package, links one program and starts it. It prints F4.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:1}
+.v7{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 19.40%{opacity:1} 20.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 13s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 13s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 19.40%{opacity:0} 20.00%{opacity:1} 39.40%{opacity:1} 40.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 13s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 59.40%{opacity:1} 60.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v3{animation:kv3 13s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 39.40%{opacity:0} 40.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 13s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 79.40%{opacity:1} 80.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 13s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 59.40%{opacity:0} 60.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 13s linear infinite}
+@keyframes kv7{0.00%{opacity:0} 79.40%{opacity:0} 80.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v7{animation:kv7 13s linear infinite}
+}
+</style>
+<rect width="960" height="530" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">From a folder to a running program: go run . 123456789</text>
+<rect x="30" y="70" width="250" height="50" rx="10" fill="#e6d9ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="155" y="91.37" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">go.mod</text><text x="155" y="108.87" font-size="12.5" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">module example.com/crctool</text>
+<g class="s v0"><rect x="28" y="68" width="254" height="54" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="30" y="150" width="250" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="155" y="173.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main.go</text><text x="155" y="192.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">package main</text>
+<g class="s v1"><rect x="28" y="148" width="254" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="30" y="230" width="250" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="155" y="253.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">internal/crc8/crc8.go</text><text x="155" y="272.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">package crc8</text>
+<g class="s v1"><rect x="28" y="228" width="254" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="30" y="310" width="250" height="56" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="155" y="333.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">standard library</text><text x="155" y="352.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">fmt, os</text>
+<g class="s v1"><rect x="28" y="308" width="254" height="60" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v2"><path d="M155,208 L155,228" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M155,228 L149.5,218.0 L160.5,218.0 Z" fill="#375165"/></g>
+<g class="s v2"><path d="M282,178 L306,178 L306,338 L284,338" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M284,338 L294.0,332.5 L294.0,343.5 Z" fill="#375165"/></g>
+<g class="s v3"><path d="M284,178 L396,178" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M396,178 L386.0,183.5 L386.0,172.5 Z" fill="#375165"/></g>
+<g class="s v4"><rect x="400" y="150" width="150" height="56" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="475" y="173.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">main</text><text x="475" y="192.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">compiled</text></g>
+<g class="s v5"><path d="M552,178 L610,178 L610,258 L646,258" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M646,258 L636.0,263.5 L636.0,252.5 Z" fill="#375165"/></g>
+<g class="s v3"><path d="M284,258 L396,258" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M396,258 L386.0,263.5 L386.0,252.5 Z" fill="#375165"/></g>
+<g class="s v4"><rect x="400" y="230" width="150" height="56" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="475" y="253.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">crc8</text><text x="475" y="272.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">compiled</text></g>
+<g class="s v5"><path d="M552,258 L610,258 L610,258 L646,258" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M646,258 L636.0,263.5 L636.0,252.5 Z" fill="#375165"/></g>
+<g class="s v3"><path d="M284,338 L396,338" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M396,338 L386.0,343.5 L386.0,332.5 Z" fill="#375165"/></g>
+<g class="s v4"><rect x="400" y="310" width="150" height="56" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="475" y="333.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">fmt, os, ...</text><text x="475" y="352.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">compiled</text></g>
+<g class="s v5"><path d="M552,338 L610,338 L610,258 L646,258" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M646,258 L636.0,263.5 L636.0,252.5 Z" fill="#375165"/></g>
+<g class="s v6"><rect x="650" y="222" width="140" height="72" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="720" y="253.87" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">crctool</text><text x="720" y="272.37" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">one file</text></g>
+<g class="s v5"><rect x="648" y="220" width="144" height="76" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v7"><path d="M792,258 L826,258" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M826,258 L816.0,263.5 L816.0,252.5 Z" fill="#375165"/></g>
+<g class="s v7"><rect x="830" y="222" width="104" height="72" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="882" y="256.43" font-size="24" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">F4</text><text x="882" y="274.93" font-size="13.5" fill="#375165" text-anchor="middle" xml:space="preserve">output</text></g>
+<g class="s v7"><rect x="828" y="220" width="108" height="76" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<rect x="24" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="415" r="11" fill="#152f43"/><text x="44" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="420" font-size="14" fill="#152f43" xml:space="preserve">go.mod gives the module its name.</text>
+<rect x="332" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="332" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="415" r="11" fill="#152f43"/><text x="352" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="370" y="420" font-size="14" fill="#152f43" xml:space="preserve">The imports in main.go lead to all</text><text x="370" y="438" font-size="14" fill="#152f43" xml:space="preserve">other packages.</text>
+<rect x="640" y="394" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="640" y="394" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="660" cy="415" r="11" fill="#152f43"/><text x="660" y="420" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="678" y="420" font-size="14" fill="#152f43" xml:space="preserve">Each package is compiled for itself.</text><text x="678" y="438" font-size="14" fill="#152f43" xml:space="preserve">The result is cached.</text>
+<rect x="24" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="24" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="479" r="11" fill="#152f43"/><text x="44" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="62" y="484" font-size="14" fill="#152f43" xml:space="preserve">The linker joins them into one file.</text>
+<rect x="332" y="458" width="296" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v7"><rect x="332" y="458" width="296" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="352" cy="479" r="11" fill="#152f43"/><text x="352" y="484" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">5</text><text x="370" y="484" font-size="14" fill="#152f43" xml:space="preserve">The program starts, gets the</text><text x="370" y="502" font-size="14" fill="#152f43" xml:space="preserve">argument and prints F4.</text>
+</svg>

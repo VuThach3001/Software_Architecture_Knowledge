@@ -1,0 +1,70 @@
+note = "go-n-08-pointers-and-value-semantics"
+
+[[item]]
+id = "go-q-0801"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`func f(a [3]int) { a[0] = 9 }` and `x := [3]int{1, 2, 3}; f(x)`. What is `x[0]` afterwards?"
+options = ["9", "0", "1", "It does not compile"]
+answer = 2
+explanation = "An array is a value; the function gets a copy of all three elements. With a slice parameter the caller would see 9."
+
+[[item]]
+id = "go-q-0802"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A function returns `&c` for a local variable c. What is true in Go?"
+options = ["c is moved to the heap and stays valid", "The pointer is invalid after the return", "The compiler reports an error", "c must be created with new"]
+answer = 0
+explanation = "Escape analysis sees that the address leaves the function. The variable lives as long as it can be reached."
+source = { ref = "Go FAQ", section = "Pointers and Allocation" }
+
+[[item]]
+id = "go-q-0803"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`func (c Counter) Inc() { c.n++ }` is called three times on the same variable that starts at 0. What is `n`?"
+options = ["3", "1", "Not defined", "0"]
+answer = 3
+explanation = "A value receiver gets a copy each time. The method needs a pointer receiver: func (c *Counter) Inc()."
+
+[[item]]
+id = "go-q-0804"
+type = "written"
+status = "draft"
+part = 1
+prompt = "'Pointers are faster, so all my methods have pointer parameters.' Discuss this for a struct of 24 bytes and for one of 4 KiB."
+model_answer = """
+24 bytes are copied in a few instructions, probably in registers. A pointer may move the value to the heap: this costs an allocation, work for the
+garbage collector and an indirect access. So a value is usually as fast or faster and is safe against changes. For 4 KiB, copying in each call costs
+time, and a pointer is reasonable. More important than speed is the meaning: a pointer says that the function may change the object. Measure
+with a benchmark before deciding by speed.
+"""
+rubric = ["Small copy is cheap", "Pointer may cause a heap allocation", "Large struct: pointer reasonable", "Meaning before speed", "Measure"]
+
+[[item]]
+id = "go-q-0805"
+type = "card"
+status = "draft"
+part = 1
+prompt = "When does a method need a pointer receiver?"
+back = "When it changes the object, or when the object must not be copied (for example because it contains a mutex). For large structs it also saves the copy."
+
+[[item]]
+id = "go-q-0806"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which command shows what escapes to the heap?"
+back = "go build -gcflags=-m"
+
+[[item]]
+id = "go-q-0807"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Name three things a C pointer can do and a Go pointer cannot"
+back = "Arithmetic (p + 1), free conversion to another pointer type, and pointing to memory that was released."

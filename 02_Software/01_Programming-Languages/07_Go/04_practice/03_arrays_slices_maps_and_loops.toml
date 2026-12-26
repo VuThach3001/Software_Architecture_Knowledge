@@ -1,0 +1,69 @@
+note = "go-n-03-arrays-slices-maps-and-loops"
+
+[[item]]
+id = "go-q-0301"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "What is `x := []int{1, 2, 3}`?"
+options = ["An array of three elements", "An array of unknown length", "A pointer to an array", "A slice of length three"]
+answer = 3
+explanation = "Empty brackets mean a slice. An array has its size in the type: [3]int{...} or [...]int{...}."
+source = { ref = "Go specification", section = "Composite literals" }
+
+[[item]]
+id = "go-q-0302"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`a := [4]int{1, 2, 3, 4}; s := a[:2]; s = append(s, 9)`. What is a now?"
+options = ["[1 2 3 4]", "[1 2 9 4]", "[1 2 9 3 4]", "[9 1 2 3 4]"]
+answer = 1
+explanation = "s has capacity 4, so append writes into the array behind it: a[2] becomes 9. a[:2:2] would force a new array."
+
+[[item]]
+id = "go-q-0303"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`m := map[string]int{}`. What happens with `n := m[\"x\"]`?"
+options = ["n is 0, and m stays empty", "n is 0, and m has one entry", "The program panics", "n is nil"]
+answer = 0
+explanation = "A missing key reads as the zero value and creates nothing (unlike std::map in C++). n, ok := m[\"x\"] tells the difference."
+
+[[item]]
+id = "go-q-0304"
+type = "written"
+status = "draft"
+part = 1
+prompt = "`func add(list []string, s string) { list = append(list, s) }` The caller's list does not grow. Explain why and correct the function."
+model_answer = """
+The slice header (pointer, length, capacity) is passed by value. append returns a new header with a larger length, and perhaps a new array. The
+function stores it only in its own copy, so the caller still has the old length. Correction: return the new slice, func add(list []string,
+s string) []string { return append(list, s) }, and call it with list = add(list, s).
+"""
+rubric = ["Slice header is copied", "append gives a new header", "Return the slice and assign it"]
+
+[[item]]
+id = "go-q-0305"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Which three values form a slice?"
+back = "A pointer to the first element, the length, and the capacity up to the end of the array behind it."
+
+[[item]]
+id = "go-q-0306"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does the third index in `a[1:3:3]` do?"
+back = "It limits the capacity (here to 3 - 1 = 2), so that the next append takes a new array and does not overwrite a."
+
+[[item]]
+id = "go-q-0307"
+type = "card"
+status = "draft"
+part = 1
+prompt = "In which order does `range` step through a map?"
+back = "In no defined order; it differs from run to run. Collect the keys and sort them for stable output."
