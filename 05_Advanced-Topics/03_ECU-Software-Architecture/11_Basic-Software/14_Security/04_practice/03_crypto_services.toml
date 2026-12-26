@@ -1,0 +1,66 @@
+note = "ecu-bsw-security-n-03-crypto-services"
+
+[[item]]
+id = "ecu-bsw-security-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Millions of vehicles must check a software package. None of them may hold a secret that could create a valid package. What fits?"
+options = ["A hash that is sent with the package", "A MAC with one common key", "Encryption with a common key", "A digital signature"]
+answer = 3
+explanation = "A signature is checked with a public key. A MAC key in every vehicle could also create valid packages."
+
+[[item]]
+id = "ecu-bsw-security-q-0016"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Toy hash: start with 7, then (old value × 5 + byte) mod 97. What is the result for the bytes 12, 30, 5?"
+answer = 69
+answer_unit = "(toy hash value)"
+abs_tolerance = 0
+explanation = "7 × 5 + 12 = 47. 47 × 5 + 30 = 265, mod 97 = 71. 71 × 5 + 5 = 360, mod 97 = 69."
+
+[[item]]
+id = "ecu-bsw-security-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "How many different values does a 20-bit tag have?"
+answer = 1048576
+answer_unit = "values"
+abs_tolerance = 0
+explanation = "2 to the power of 20 is 1,048,576."
+
+[[item]]
+id = "ecu-bsw-security-q-0018"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Why does a hash that travels together with the data not protect against an attacker? What does a MAC change?"
+model_answer = "Anyone can compute a hash. An attacker changes the data and replaces the hash, and the receiver sees no difference. A MAC needs a secret key, so without the key the attacker cannot compute a matching value."
+rubric = ["Everybody can compute the hash", "The attacker replaces data and hash together", "A MAC depends on a secret key"]
+
+[[item]]
+id = "ecu-bsw-security-q-0019"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What can a MAC not prove?"
+back = "Which holder of the key created it. Every holder can."
+
+[[item]]
+id = "ecu-bsw-security-q-0020"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does crypto agility mean?"
+back = "An algorithm can be replaced with little or no change in its callers. Message formats and memory need room for longer values."
+
+[[item]]
+id = "ecu-bsw-security-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What does AUTOSAR R19-11 say about access protection in Csm?"
+back = "Csm has no user management. The application or the crypto library must protect the access."
