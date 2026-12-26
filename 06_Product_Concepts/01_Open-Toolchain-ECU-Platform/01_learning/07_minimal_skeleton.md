@@ -11,7 +11,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay/locate.inv" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Main" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap" }
     - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_MemLay/locate.inv" }
     - { package: logs, path: "_neolog/neobuild/module/build/build_cmds.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

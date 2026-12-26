@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/hexmod" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/AGI" }
     - { package: binaries, path: "_bin/neobuild" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

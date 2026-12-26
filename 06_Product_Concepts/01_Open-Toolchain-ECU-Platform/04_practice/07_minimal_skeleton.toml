@@ -2,7 +2,7 @@ note = "open-toolchain-ecu-platform-n-07-minimal-skeleton"
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The 20 ms task shall run every 50 ms. Which file of the skeleton changes?"
@@ -12,7 +12,7 @@ explanation = "The task table is the only place that knows periods and offsets."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0047"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The filter computes (3 × old + raw + 2) / 4 in integers. The old value is 763 and raw is 1000. What is the new value?"
@@ -23,7 +23,7 @@ explanation = "3 × 763 = 2289. 2289 + 1002 = 3291. 3291 / 4 = 822.75, and the r
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0048"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A row of the task table has a pointer and two uint16. How large is a table of three rows on a 32-bit target?"
@@ -34,7 +34,7 @@ explanation = "4 + 2 + 2 = 8 bytes per row, and 3 × 8 = 24."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0049"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The lamp request is set at 50 ms, but the pin changes at 65 ms. Explain the gap."
@@ -43,7 +43,7 @@ rubric = ["The request goes into an RTE buffer first", "The 20 ms task has offse
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What two jobs does the start-up code have for .data and .bss?"
@@ -51,7 +51,7 @@ back = "Copy the start values of .data from flash to RAM, and clear .bss."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0051"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the calibration value have its own memory region?"
@@ -59,7 +59,7 @@ back = "A tool can exchange this region alone, without touching the code."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0052"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "What was not proven by the build of the skeleton?"

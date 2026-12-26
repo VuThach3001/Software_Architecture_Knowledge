@@ -2,7 +2,7 @@ note = "open-toolchain-ecu-platform-n-04-rte-alternatives"
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0024"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Where does AUTOSAR place the mapping from an RTE API name to its implementation?"
@@ -12,7 +12,7 @@ explanation = "SWS_RTE 5.2.6. Because of this, a macro, an inline function or a 
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A 10 ms task with offset 0 writes a value. A 20 ms task with offset 5 ms reads it. The value changes at 50 ms. After how many milliseconds does the reader see it?"
@@ -23,7 +23,7 @@ explanation = "The reader runs at 45 and 65 ms. 65 − 50 = 15."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Same tasks, but the reader now has offset 1 ms. What is the longest delay from a write that changes the value to the read?"
@@ -34,7 +34,7 @@ explanation = "The reader runs at 1, 21, 41, 61 ms. A change at 50 ms is read at
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which case needs compatibility mode when the RTE generator changes?"
@@ -44,7 +44,7 @@ explanation = "Source code can always be compiled against the new header. Object
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Name the three jobs of an RTE."
@@ -52,7 +52,7 @@ back = "Names: a header per component. Data: buffers and their protection. Calls
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which four lists does the minimum description for an own RTE generator hold?"
@@ -60,7 +60,7 @@ back = "Components with runnables, ports with type and initial value, connection
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0030"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "When is a simple RTE buffer not enough?"
@@ -68,7 +68,7 @@ back = "When no value may be lost, for example events. The writer is faster than
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0031"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "How does Zephyr zbus differ from an RTE for the component?"

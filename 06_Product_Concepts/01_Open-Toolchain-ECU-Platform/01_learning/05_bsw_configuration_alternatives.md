@@ -12,7 +12,7 @@ sources:
     - { package: Mem, path: "Mem/NvM/nvm/codegen/NvMCodeGen.java" }
     - { package: NeoComServices, path: "NeoComServices/Com" }
     - { package: build_framework_state, path: ".buildframework/default/actionLogging" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

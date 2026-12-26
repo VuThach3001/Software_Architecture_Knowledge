@@ -2,7 +2,7 @@ note = "open-toolchain-ecu-platform-n-06-calibration-toolchain-alternatives"
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0039"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The program was linked again after a small change. What must happen to the A2L file?"
@@ -12,7 +12,7 @@ explanation = "An address is valid for one link result only. ELF and A2L are a p
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0040"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A limit has 0.1 km/h per bit. Which raw value stands for 90.0 km/h?"
@@ -23,7 +23,7 @@ explanation = "90.0 / 0.1 = 900 = 0x0384."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0041"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The bytes of a hex record before the checksum add up to 0x89. The checksum is the two's complement in one byte. Give it as a decimal number."
@@ -34,7 +34,7 @@ explanation = "0x100 − 0x89 = 0x77 = 119."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0042"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "The skeleton was built with link-time optimisation. What happened to the calibration value?"
@@ -44,7 +44,7 @@ explanation = "The compiler used the number 800 itself, and the section .caldata
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which part of the calibration chain has the weakest free offer on CAN?"
@@ -52,7 +52,7 @@ back = "The XCP slave in the ECU. XCPlite works over Ethernet only. For CAN ther
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does an EPK check protect against?"
@@ -60,7 +60,7 @@ back = "Using an A2L that belongs to another program. The same identification st
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0045"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Name the two ways to change a calibration value without a new build."

@@ -2,7 +2,7 @@ note = "open-toolchain-ecu-platform-n-03-os-alternatives"
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "Three tasks have the FreeRTOS priorities 3, 2 and 1. Somebody copies the numbers into Zephyr. What is the result?"
@@ -12,7 +12,7 @@ explanation = "In FreeRTOS a larger number is more urgent. In Zephyr a smaller n
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Tasks run every 10 ms, 20 ms and 100 ms and never fall on the same instant. A hardware counter is always set to the next due time. How many timer interrupts occur per second?"
@@ -23,7 +23,7 @@ explanation = "1000/10 + 1000/20 + 1000/100 = 100 + 50 + 10 = 160."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A kernel uses a periodic 1 ms tick. Each tick interrupt costs 2 µs (assumed). How much time per second does the tick need? Answer in milliseconds."
@@ -34,7 +34,7 @@ explanation = "1,000 ticks × 2 µs = 2,000 µs = 2 ms, or 0.2 % of one core."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which open kernel in the note reads its configuration from OIL or ARXML?"
@@ -44,7 +44,7 @@ explanation = "The goil compiler of Trampoline accepts OIL and ARXML."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Someone wants to run a commercial RTE on FreeRTOS with a small adapter that offers ActivateTask. Explain the risk."
@@ -53,7 +53,7 @@ rubric = ["The RTE expects OS objects and services of AUTOSAR", "Behaviour count
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does static mean for an AUTOSAR OS?"
@@ -61,7 +61,7 @@ back = "Tasks, interrupts, resources and alarms are configured before the build.
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which four callbacks does each hardware counter need in the reference package?"
@@ -69,7 +69,7 @@ back = "Set the next match, read the time, report the state, cancel."
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0023"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "SAFERTOS is certified. What does that say about the free FreeRTOS kernel?"

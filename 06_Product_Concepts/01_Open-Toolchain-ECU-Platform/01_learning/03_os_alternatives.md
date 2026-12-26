@@ -12,7 +12,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
     - { package: NeoOs, path: "NeoOs/neo_OsShell" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

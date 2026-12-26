@@ -57,13 +57,13 @@ Each note has seven or eight practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [What is tool independent](01_learning/01_what_is_tool_independent.md) · [practice](04_practice/01_what_is_tool_independent.toml) | `01_learning/01_what_is_tool_independent.md` | draft |
-| 02 | [Compiler and linker port](01_learning/02_compiler_and_linker_port.md) · [practice](04_practice/02_compiler_and_linker_port.toml) | `01_learning/02_compiler_and_linker_port.md` | draft |
-| 03 | [OS alternatives](01_learning/03_os_alternatives.md) · [practice](04_practice/03_os_alternatives.toml) | `01_learning/03_os_alternatives.md` | draft |
-| 04 | [RTE alternatives](01_learning/04_rte_alternatives.md) · [practice](04_practice/04_rte_alternatives.toml) | `01_learning/04_rte_alternatives.md` | draft |
-| 05 | [BSW configuration alternatives](01_learning/05_bsw_configuration_alternatives.md) · [practice](04_practice/05_bsw_configuration_alternatives.toml) | `01_learning/05_bsw_configuration_alternatives.md` | draft |
-| 06 | [Calibration toolchain alternatives](01_learning/06_calibration_toolchain_alternatives.md) · [practice](04_practice/06_calibration_toolchain_alternatives.toml) | `01_learning/06_calibration_toolchain_alternatives.md` | draft |
-| 07 | [Minimal skeleton](01_learning/07_minimal_skeleton.md) · [practice](04_practice/07_minimal_skeleton.toml) | `01_learning/07_minimal_skeleton.md` | draft |
+| 01 | [What is tool independent](01_learning/01_what_is_tool_independent.md) · [practice](04_practice/01_what_is_tool_independent.toml) | `01_learning/01_what_is_tool_independent.md` | reviewed |
+| 02 | [Compiler and linker port](01_learning/02_compiler_and_linker_port.md) · [practice](04_practice/02_compiler_and_linker_port.toml) | `01_learning/02_compiler_and_linker_port.md` | reviewed |
+| 03 | [OS alternatives](01_learning/03_os_alternatives.md) · [practice](04_practice/03_os_alternatives.toml) | `01_learning/03_os_alternatives.md` | reviewed |
+| 04 | [RTE alternatives](01_learning/04_rte_alternatives.md) · [practice](04_practice/04_rte_alternatives.toml) | `01_learning/04_rte_alternatives.md` | reviewed |
+| 05 | [BSW configuration alternatives](01_learning/05_bsw_configuration_alternatives.md) · [practice](04_practice/05_bsw_configuration_alternatives.toml) | `01_learning/05_bsw_configuration_alternatives.md` | reviewed |
+| 06 | [Calibration toolchain alternatives](01_learning/06_calibration_toolchain_alternatives.md) · [practice](04_practice/06_calibration_toolchain_alternatives.toml) | `01_learning/06_calibration_toolchain_alternatives.md` | reviewed |
+| 07 | [Minimal skeleton](01_learning/07_minimal_skeleton.md) · [practice](04_practice/07_minimal_skeleton.toml) | `01_learning/07_minimal_skeleton.md` | reviewed |
 
 ## In the Reference Package
 - Each note starts from a unit of [ECU Software Architecture](../../05_Advanced-Topics/03_ECU-Software-Architecture/README.md) and replaces its tools.

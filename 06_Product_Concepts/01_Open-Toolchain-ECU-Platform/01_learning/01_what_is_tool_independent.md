@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

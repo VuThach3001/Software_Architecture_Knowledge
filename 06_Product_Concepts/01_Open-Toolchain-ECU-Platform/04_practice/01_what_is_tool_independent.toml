@@ -2,7 +2,7 @@ note = "open-toolchain-ecu-platform-n-01-what-is-tool-independent"
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A project moves to another RTE generator. Which of these is made again and not ported by hand?"
@@ -12,7 +12,7 @@ explanation = "Task bodies are generated. The new generator writes its own versi
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A supplier delivers a component as object code. What must match besides the RTE header?"
@@ -22,7 +22,7 @@ explanation = "SWS_RTE 5.1.2.1 names the same compiler with compatible options, 
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The compile list has 6,551 C files and the RTE generator wrote 99 of them. 382 files of the list include an Rte header directly, among them all 99 generated ones. How many other C files include an Rte header directly?"
@@ -33,7 +33,7 @@ explanation = "382 − 99 = 283. These files must compile against the new header
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0004"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "The OS configuration is a standard AUTOSAR value file. Explain why another kernel still cannot use all of it."
@@ -42,7 +42,7 @@ rubric = ["A standard format can hold vendor content", "Gives an example such as
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Name the three groups in a change of tools."
@@ -50,7 +50,7 @@ back = "It stays (interfaces, source, descriptions). It is ported by hand (linke
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which hard part of the port is a legal question?"
@@ -58,7 +58,7 @@ back = "The right to use the standard. The AUTOSAR documents are for information
 
 [[item]]
 id = "open-toolchain-ecu-platform-q-0007"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why change only one tool at a time?"
