@@ -2,7 +2,7 @@ note = "ecu-asw-fuel-and-injection-n-05-fuel-supply-and-rail-pressure"
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which actuator can lower the rail pressure quickly?"
@@ -12,7 +12,7 @@ explanation = "The valve lets fuel out of the rail. The metering unit can only s
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0030"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: each combustion takes 45 mm³ of fuel and the leaks take 15 mm³. There are 40 combustions per second. How much must the pump deliver?"
@@ -23,7 +23,7 @@ explanation = "(45 + 15) · 40 = 2,400 mm³ per second."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0031"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 1 mm³ changes the pressure by 1 bar. A controller adds 0.5 mm³ per bar of error in each step. The error is 40 bar. How large is it after two steps?"
@@ -34,7 +34,7 @@ explanation = "Each step removes half of the error: 40 → 20 → 10 bar."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "The feed-forward value is a little too small. Why does a purely proportional controller leave a permanent error, and what solves this?"
@@ -43,7 +43,7 @@ rubric = ["Missing fuel must come from the controller", "Proportional output nee
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0033"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can the driver of an actuator stay the same when the control law changes?"
@@ -51,7 +51,7 @@ back = "It receives only a demand. How the demand was calculated does not matter
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does the feed-forward part of the pressure loop calculate?"
@@ -59,7 +59,7 @@ back = "The fuel that is needed anyway: the injected quantity plus the expected 
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is a single sample of the rail pressure now and then not enough?"

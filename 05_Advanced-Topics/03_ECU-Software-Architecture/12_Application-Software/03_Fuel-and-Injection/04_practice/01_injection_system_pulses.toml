@@ -2,7 +2,7 @@ note = "ecu-asw-fuel-and-injection-n-01-injection-system-pulses"
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which package turns the quantity and start of a pulse into a duration and passes the plan to the driver?"
@@ -12,7 +12,7 @@ explanation = "`NeoInjHyd` belongs to the application software. `NeoInjSet` give
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 3,000 rpm (18° per ms), main start at 350°, pilot start 1.5 ms earlier. At which angle does the pilot start?"
@@ -23,7 +23,7 @@ explanation = "1.5 ms · 18° per ms = 27°. 350° − 27° = 323°."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the demand is 30 mg and the pilot gets 3 mg. Both pulses give the same torque per mg. How much does the main injection get?"
@@ -34,7 +34,7 @@ explanation = "30 − 3 = 27 mg."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0045"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A demand can be split by mass or by torque. Explain both ways and say when the split by mass is exact."
@@ -43,7 +43,7 @@ rubric = ["Mass: demand minus pilot", "Torque: take away the pilot torque, conve
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does a pilot injection do?"
@@ -51,7 +51,7 @@ back = "It burns first and warms the cylinder. The main injection then ignites q
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Early or late engine-synchronous event: what is the compromise when a pulse is planned?"
@@ -59,7 +59,7 @@ back = "Early: much time until the pulse, but older input values. Late: fresh in
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0047"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why must the division of work between two events be checked at the highest engine speed?"

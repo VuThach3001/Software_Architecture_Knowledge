@@ -13,7 +13,7 @@ sources:
     - { package: NeoInjSet, path: "NeoInjSet/NeoInjSys_CorLib/neoinjsys_corlib.c" }
     - { package: NeoInjSet, path: "NeoInjSet/NeoInjSys_Co/neoinjsys_co.c" }
     - { package: NeoInjSys, path: "NeoInjSys/NeoInjCrv_MI1/neoinjcrv_mi1.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

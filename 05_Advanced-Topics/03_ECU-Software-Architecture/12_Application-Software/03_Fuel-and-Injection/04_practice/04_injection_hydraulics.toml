@@ -2,7 +2,7 @@ note = "ecu-asw-fuel-and-injection-n-04-injection-hydraulics"
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0054"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What is the advantage of a duration that is calculated just before the pulse?"
@@ -12,7 +12,7 @@ explanation = "The flow depends on the pressure at the moment of the pulse. An e
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0023"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 24 mg, density 0.8 mg/mm³, flow 50 mm³ per ms, equal opening and closing delays. How long is the energising time?"
@@ -23,7 +23,7 @@ explanation = "24 ÷ 0.8 = 30 mm³. 30 ÷ 50 = 0.6 ms. Equal delays cancel."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: at 1,000 bar a pulse needs 0.64 ms. How long is it at 640 bar in the square-root model, with equal delays?"
@@ -34,7 +34,7 @@ explanation = "√(640 ÷ 1000) = 0.8. The flow falls to 80 %, so the duration i
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A design calculates the duration early for the plan and again just before the pulse. Name one advantage and two costs."
@@ -43,7 +43,7 @@ rubric = ["Safe plan and right quantity", "More computing time", "Long calculati
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which steps lead from the fuel mass to the energising time?"
@@ -51,7 +51,7 @@ back = "Mass to volume with the density, volume to injection duration with the r
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the first pulse change the quantity of the second one?"
@@ -59,7 +59,7 @@ back = "It causes a pressure wave in the pipe. The second pulse meets a high or 
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0028"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why are small pulses the most sensitive ones?"

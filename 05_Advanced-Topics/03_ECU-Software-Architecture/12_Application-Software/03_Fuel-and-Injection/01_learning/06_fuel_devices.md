@@ -13,7 +13,7 @@ sources:
     - { package: NeoFlDev, path: "NeoFlDev/NeoFlFWLvl_DD/neoflfwlvl_dd.c" }
     - { package: NeoFlDev, path: "NeoFlDev/NeoFlFWLvl_VD/neoflfwlvl_vd.c" }
     - { package: NeoFlSply, path: "NeoFlSply/NeoFuelT_DD/neofuelt_dd.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

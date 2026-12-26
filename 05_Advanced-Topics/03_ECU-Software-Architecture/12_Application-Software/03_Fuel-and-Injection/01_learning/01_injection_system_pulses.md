@@ -14,7 +14,7 @@ sources:
     - { package: NeoInjSys, path: "NeoInjSys/NeoInjSys_CtlQnt/neoinjsys_ctlqnt.c" }
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjVlv_ProgInj/neoinjvlv_proginj.c" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched", symbols: [NeoTask_SyncS0, NeoTask_SyncS1] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

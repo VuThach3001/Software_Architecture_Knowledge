@@ -2,7 +2,7 @@ note = "ecu-asw-fuel-and-injection-n-02-injection-setpoints"
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why can the injection pattern be decided in a slower raster than the values of each pulse?"
@@ -12,7 +12,7 @@ explanation = "Temperatures and modes change in seconds. A slower decision saves
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: base pilot quantity 2 mg, correction value 5 mg, factor 0.4. What is the set point?"
@@ -23,7 +23,7 @@ explanation = "2 + 0.4 · 5 = 4 mg."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a factor falls in a straight line from 1 at 0 °C to 0 at 80 °C. How large is it at 60 °C?"
@@ -34,7 +34,7 @@ explanation = "(80 − 60) ÷ (80 − 0) = 0.25."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0011"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why does the software store a correction value and a separate factor instead of a full map for each temperature?"
@@ -43,7 +43,7 @@ rubric = ["Less memory", "Less bench time", "Value says how much, factor says ho
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do the endings `Set`, `Cor` and `AddCor` mean in `NeoInjSet`?"
@@ -51,7 +51,7 @@ back = "`Set`: base values. `Cor`: corrections. `AddCor`: further additions, whe
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the injection pattern?"
@@ -59,7 +59,7 @@ back = "The answer to the question which pulses exist in this cycle. It is decid
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A slow task decides the pattern. Why should all pulses of one combustion use the same copy of it?"

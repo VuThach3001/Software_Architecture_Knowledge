@@ -43,12 +43,12 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Injection system pulses](01_learning/01_injection_system_pulses.md) · [practice](04_practice/01_injection_system_pulses.toml) | `01_learning/01_injection_system_pulses.md` | draft |
-| 02 | [Injection setpoints](01_learning/02_injection_setpoints.md) · [practice](04_practice/02_injection_setpoints.toml) | `01_learning/02_injection_setpoints.md` | draft |
-| 03 | [Injection corrections](01_learning/03_injection_corrections.md) · [practice](04_practice/03_injection_corrections.toml) | `01_learning/03_injection_corrections.md` | draft |
-| 04 | [Injection hydraulics](01_learning/04_injection_hydraulics.md) · [practice](04_practice/04_injection_hydraulics.toml) | `01_learning/04_injection_hydraulics.md` | draft |
-| 05 | [Fuel supply and rail pressure](01_learning/05_fuel_supply_and_rail_pressure.md) · [practice](04_practice/05_fuel_supply_and_rail_pressure.toml) | `01_learning/05_fuel_supply_and_rail_pressure.md` | draft |
-| 06 | [Fuel devices](01_learning/06_fuel_devices.md) · [practice](04_practice/06_fuel_devices.toml) | `01_learning/06_fuel_devices.md` | draft |
+| 01 | [Injection system pulses](01_learning/01_injection_system_pulses.md) · [practice](04_practice/01_injection_system_pulses.toml) | `01_learning/01_injection_system_pulses.md` | reviewed |
+| 02 | [Injection setpoints](01_learning/02_injection_setpoints.md) · [practice](04_practice/02_injection_setpoints.toml) | `01_learning/02_injection_setpoints.md` | reviewed |
+| 03 | [Injection corrections](01_learning/03_injection_corrections.md) · [practice](04_practice/03_injection_corrections.toml) | `01_learning/03_injection_corrections.md` | reviewed |
+| 04 | [Injection hydraulics](01_learning/04_injection_hydraulics.md) · [practice](04_practice/04_injection_hydraulics.toml) | `01_learning/04_injection_hydraulics.md` | reviewed |
+| 05 | [Fuel supply and rail pressure](01_learning/05_fuel_supply_and_rail_pressure.md) · [practice](04_practice/05_fuel_supply_and_rail_pressure.toml) | `01_learning/05_fuel_supply_and_rail_pressure.md` | reviewed |
+| 06 | [Fuel devices](01_learning/06_fuel_devices.md) · [practice](04_practice/06_fuel_devices.toml) | `01_learning/06_fuel_devices.md` | reviewed |
 
 ## In the Reference Package
 - `NeoInjSys`, `NeoInjSet`, `NeoInjCor`, `NeoInjHyd`, `NeoFlSply`, `NeoFlDev`.

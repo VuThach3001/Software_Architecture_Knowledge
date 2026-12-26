@@ -2,7 +2,7 @@ note = "ecu-asw-fuel-and-injection-n-06-fuel-devices"
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0036"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A project replaces a sensor by another type with a different voltage curve. Which part should change?"
@@ -12,7 +12,7 @@ explanation = "The device driver knows the sensor and converts its raw value. Th
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0037"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: 32 mg per combustion, 25 combustions per second, density 0.8 mg/mm³. How much fuel is used in one hour?"
@@ -23,7 +23,7 @@ explanation = "32 · 25 = 800 mg per second = 1,000 mm³ = 1 cm³ per second. In
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0038"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a filter runs every 0.1 s and takes over 2 % of the difference in each step. It shows 20 litres, and the raw level is 30 litres. What does it show after one step?"
@@ -34,7 +34,7 @@ explanation = "20 + 0.02 · (30 − 20) = 20.2 litres."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0039"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "In general, a value can come from an own sensor, another ECU or shared software. Why should a device driver hide this source?"
@@ -43,7 +43,7 @@ rubric = ["Hides the source of the value", "Only one component changes", "Report
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What are typical jobs of a virtual device?"
@@ -51,7 +51,7 @@ back = "Filter the value, check its plausibility, switch to a replacement value 
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does hysteresis mean for a yes/no signal?"
@@ -59,7 +59,7 @@ back = "It switches on at one limit and off at another one. Noise near one limit
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0058"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is an electrical range check not enough for a level sensor?"

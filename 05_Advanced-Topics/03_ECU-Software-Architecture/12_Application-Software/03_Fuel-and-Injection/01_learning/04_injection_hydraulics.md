@@ -13,7 +13,7 @@ sources:
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjVlv_SOELib/neoinjvlv_soelib.c" }
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjVlv_QntMin/neoinjvlv_qntmin.c" }
     - { package: NeoFlSply, path: "NeoFlSply/NeoFlSply_FuDataLib/neoflsply_fudatalib.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

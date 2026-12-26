@@ -2,7 +2,7 @@ note = "ecu-asw-fuel-and-injection-n-03-injection-corrections"
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0051"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why must the balancing corrections of all cylinders add up to zero?"
@@ -12,7 +12,7 @@ explanation = "Balancing makes the cylinders equal. The total torque is the job 
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: learned value 1.00, measured value 0.90, learning part k = 0.1. What is the new learned value?"
@@ -23,7 +23,7 @@ explanation = "1.00 + 0.1 · (0.90 − 1.00) = 0.99."
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0052"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: the speed rises of three cylinders are 28, 31 and 31 rpm. A cylinder gets 3 % more fuel for each rpm that it is below the average. The main set point is 50 mg. How large is the corrected main quantity of the first cylinder?"
@@ -34,7 +34,7 @@ explanation = "The average is 30 rpm. The first cylinder is 2 rpm below it: 2 ·
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0053"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Why must the errors of the toothed wheel be known before the cylinders are balanced?"
@@ -43,7 +43,7 @@ rubric = ["Speed is measured with the teeth", "A tooth error looks like a speed 
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between tolerance and drift?"
@@ -51,7 +51,7 @@ back = "Tolerance: new parts differ from the first day. Drift: one part changes 
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0020"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which three rules protect a learning function?"
@@ -59,7 +59,7 @@ back = "Learn only in suitable conditions, reject implausible measurements, and 
 
 [[item]]
 id = "ecu-asw-fuel-and-injection-q-0021"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What must happen in the workshop after an injector is replaced?"

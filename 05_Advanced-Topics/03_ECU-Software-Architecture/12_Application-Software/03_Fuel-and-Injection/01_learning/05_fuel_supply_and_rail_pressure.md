@@ -12,7 +12,7 @@ sources:
     - { package: NeoFlSply, path: "NeoFlSply/NeoLPSys_PSet/neolpsys_pset.c" }
     - { package: NeoFlSply, path: "NeoFlSply/NeoLPSys_PCtl/neolpsys_pctl.c" }
     - { package: NeoFlSply, path: "NeoFlSply/NeoFlSys_FlCons/neoflsys_flcons.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
