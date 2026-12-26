@@ -2,7 +2,7 @@ note = "ar-mcal-n-02-mcu-port-dio"
 
 [[item]]
 id = "ar-mcal-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A pin must become a PWM output instead of a digital output. Which driver holds that setting?"
@@ -12,7 +12,7 @@ explanation = "Port decides the function of every pin. Pwm creates the signal, b
 
 [[item]]
 id = "ar-mcal-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "An invented board configures 80 pin signals. 8 are digital outputs and 4 are digital inputs. What percentage of the signals is plain digital?"
@@ -23,7 +23,7 @@ explanation = "(8 + 4) / 80 = 12 / 80 = 15 %."
 
 [[item]]
 id = "ar-mcal-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "An active-low enable pin gives a short pulse at every start. Which order of register writes causes it, and how do you fix it?"
@@ -32,7 +32,7 @@ rubric = ["Direction is set before the level", "The data register still holds th
 
 [[item]]
 id = "ar-mcal-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does Mcu_Init do in the reference package?"
@@ -42,7 +42,7 @@ explanation = "The boot control has already set the clocks, so only the pointer 
 
 [[item]]
 id = "ar-mcal-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why is there no Dio_Init in the R19-11 Dio specification?"
@@ -50,7 +50,7 @@ back = "The Port driver initialises the pins that Dio uses. The reference packag
 
 [[item]]
 id = "ar-mcal-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Mcu_InitClock has returned. Is the PLL locked?"
@@ -58,7 +58,7 @@ back = "Not necessarily. The function returns before the lock. Check the PLL sta
 
 [[item]]
 id = "ar-mcal-q-0014"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Port_SetPinMode is called for a pin that is not configured as changeable. What happens in the reference package?"

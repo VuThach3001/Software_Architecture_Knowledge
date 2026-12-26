@@ -2,7 +2,7 @@ note = "ar-mcal-n-06-watchdog-driver"
 
 [[item]]
 id = "ar-mcal-q-0036"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What does Wdg_SetTriggerCondition(100) tell the watchdog driver?"
@@ -12,7 +12,7 @@ explanation = "The trigger condition is a permission with a time limit. The driv
 
 [[item]]
 id = "ar-mcal-q-0037"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented example: a driver services its hardware every 40 ms. The manager gives a trigger condition of 140 ms. How many services does this allow with integer division?"
@@ -23,7 +23,7 @@ explanation = "140 / 40 = 3.5, and integer division drops the remainder. The 20 
 
 [[item]]
 id = "ar-mcal-q-0038"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Several watchdog driver instances share the same fixed code. What do the generated functions of one instance add?"
@@ -33,7 +33,7 @@ explanation = "The generated functions are thin. They pass the variables and set
 
 [[item]]
 id = "ar-mcal-q-0039"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A colleague raises a trigger condition from 100 ms to 120 ms to get more margin. The driver services every 25 ms and uses integer division. What changes, and what would you advise?"
@@ -42,7 +42,7 @@ rubric = ["Both values give a counter of 4", "The remainder is dropped", "125 ms
 
 [[item]]
 id = "ar-mcal-q-0040"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "In the invented example the manager runs on core 1, and core 1 hangs. Why does healthy core 0 lose its watchdog too?"
@@ -50,7 +50,7 @@ back = "The manager gives the permission for both cores. Without a new permissio
 
 [[item]]
 id = "ar-mcal-q-0041"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the job of WdgIf?"
@@ -58,7 +58,7 @@ back = "It passes each call to the right watchdog driver, selected by a device n
 
 [[item]]
 id = "ar-mcal-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where are the variables of one watchdog driver instance, and where is the service logic?"

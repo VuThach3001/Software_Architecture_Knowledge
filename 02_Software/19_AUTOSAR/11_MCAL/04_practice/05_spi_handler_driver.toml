@@ -2,7 +2,7 @@ note = "ar-mcal-n-05-spi-handler-driver"
 
 [[item]]
 id = "ar-mcal-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A chip needs a command word and a data word while its chip select stays active. How do you configure this?"
@@ -12,7 +12,7 @@ explanation = "The chip select belongs to the job. It stays active for all chann
 
 [[item]]
 id = "ar-mcal-q-0030"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A sequence has jobs with 3, 3 and 10 words of 16 bits. The bus runs at 2 Mbit/s. How long is the data phase? Ignore the chip-select delays."
@@ -23,7 +23,7 @@ explanation = "16 words x 16 bits = 256 bits. 256 bits / 2 Mbit/s = 128 µs."
 
 [[item]]
 id = "ar-mcal-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The OS is running. Which event tells the Spi handler of the reference package that a job has been received?"
@@ -33,7 +33,7 @@ explanation = "The receive channel ends when the last word has arrived. Its DMA 
 
 [[item]]
 id = "ar-mcal-q-0032"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Spi_SyncTransmit has returned E_OK, but the received data is wrong. Explain how this can happen and what the caller must check."
@@ -42,7 +42,7 @@ rubric = ["E_OK means the request was accepted", "The transfer can still have fa
 
 [[item]]
 id = "ar-mcal-q-0033"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "When may another sequence run in the middle of an interruptible sequence?"
@@ -50,7 +50,7 @@ back = "Between two of its jobs. A job that is already running is never cut."
 
 [[item]]
 id = "ar-mcal-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Who must keep an external SPI buffer stable, and for how long?"
@@ -58,7 +58,7 @@ back = "The user of the driver, until the transfer has finished."
 
 [[item]]
 id = "ar-mcal-q-0035"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why do the clients of the reference package use a transmit wrapper instead of Spi_AsyncTransmit?"

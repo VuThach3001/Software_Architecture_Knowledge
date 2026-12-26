@@ -2,7 +2,7 @@ note = "ar-mcal-n-07-flash-and-other-drivers"
 
 [[item]]
 id = "ar-mcal-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Where do you look for the FlexRay driver of the reference package?"
@@ -12,7 +12,7 @@ explanation = "Drivers that serve one stack lie beside that stack. The MCAL laye
 
 [[item]]
 id = "ar-mcal-q-0044"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented example: a serial link sends frames of 22 bits plus a pause of 3 bits at 12.5 Mbit/s. How long is one frame time?"
@@ -23,7 +23,7 @@ explanation = "22 + 3 = 25 bits. 25 / 12.5 = 2 µs."
 
 [[item]]
 id = "ar-mcal-q-0045"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which task fits Ocu better than Pwm?"
@@ -33,7 +33,7 @@ explanation = "Ocu reacts when a counter reaches a threshold. The other three ta
 
 [[item]]
 id = "ar-mcal-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A colleague finds a header Eep.h in the reference package and writes: 'This ECU stores its data in an external EEPROM.' How do you answer?"
@@ -42,7 +42,7 @@ rubric = ["A file name does not prove a driver", "Eep.h belongs to an adapter fo
 
 [[item]]
 id = "ar-mcal-q-0047"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between a foreground and a background RAM test?"
@@ -50,7 +50,7 @@ back = "A foreground test finishes in one call. A background test does a small p
 
 [[item]]
 id = "ar-mcal-q-0048"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does one driver own all DMA channels?"
@@ -58,7 +58,7 @@ back = "Several drivers need DMA. A central owner prevents two of them from taki
 
 [[item]]
 id = "ar-mcal-q-0049"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does neo_Msc do?"

@@ -11,7 +11,7 @@ sources:
     - { package: Mcal, path: "Mcal/Wdg" }
     - { package: NeoWdgS, path: "NeoWdgS/WdgIf" }
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

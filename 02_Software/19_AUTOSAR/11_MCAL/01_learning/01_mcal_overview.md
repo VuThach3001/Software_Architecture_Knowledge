@@ -11,7 +11,7 @@ sources:
     - { package: Mcal, path: "Mcal" }
     - { package: NeoConf, path: "NeoConf/Mcal" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

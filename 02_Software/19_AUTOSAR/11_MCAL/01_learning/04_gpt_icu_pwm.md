@@ -14,7 +14,7 @@ sources:
     - { package: Mcal, path: "Mcal/Gpt/Gpt.c" }
     - { package: Mcal, path: "Mcal/neo_IoMcuPwm/neo_IoMcuPwm.c" }
     - { package: Mcal, path: "Mcal/neo_Gtm" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

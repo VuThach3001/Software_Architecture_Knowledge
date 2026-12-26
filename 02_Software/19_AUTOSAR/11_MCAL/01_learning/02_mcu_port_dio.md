@@ -17,7 +17,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Mcu_Report.txt" }
     - { package: configuration_output, path: "_neoout/Port_Report.txt" }
     - { package: configuration_output, path: "_neoout/Dio_Report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

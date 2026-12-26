@@ -2,7 +2,7 @@ note = "ar-mcal-n-01-mcal-overview"
 
 [[item]]
 id = "ar-mcal-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "You find a complete driver in the MCAL source folder. What proves that the ECU uses it?"
@@ -12,7 +12,7 @@ explanation = "The fixed code may be delivered without being used. The generated
 
 [[item]]
 id = "ar-mcal-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The invented drive leaves Gpt without a configuration. What follows for the C files of this driver?"
@@ -22,7 +22,7 @@ explanation = "The generated switch says that the driver is not configured. The 
 
 [[item]]
 id = "ar-mcal-q-0051"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented numbers: a project has 9 standard drivers and 16 vendor extension folders. Two standard drivers and 4 extensions are not configured, and 2 more extension folders hold no driver. How many drivers are configured?"
@@ -33,7 +33,7 @@ explanation = "Standard: 9 - 2 = 7. Extensions: 16 - 4 - 2 = 10. Together 17."
 
 [[item]]
 id = "ar-mcal-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Why must core 1 wait before it starts the drivers of the SPI chips? Name the drivers that must be ready and what each one adds."
@@ -42,7 +42,7 @@ rubric = ["Names Spi as the driver that controls the units", "Names Port as the 
 
 [[item]]
 id = "ar-mcal-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "May one MCAL driver call another MCAL driver, according to the layered architecture?"
@@ -50,7 +50,7 @@ back = "No. Horizontal interfaces are not allowed in the MCAL. Configurable noti
 
 [[item]]
 id = "ar-mcal-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can Mcu_Init run after Spi_Init and Adc_Init in the reference package?"
@@ -58,7 +58,7 @@ back = "The boot control has already set the clocks. Mcu_Init does not need to s
 
 [[item]]
 id = "ar-mcal-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "When does a function belong in a complex driver instead of the MCAL?"

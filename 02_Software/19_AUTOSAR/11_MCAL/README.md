@@ -60,13 +60,13 @@ Each note has seven practice items in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [MCAL overview](01_learning/01_mcal_overview.md) · [practice](04_practice/01_mcal_overview.toml) | `01_learning/01_mcal_overview.md` | draft |
-| 02 | [MCU port DIO](01_learning/02_mcu_port_dio.md) · [practice](04_practice/02_mcu_port_dio.toml) | `01_learning/02_mcu_port_dio.md` | draft |
-| 03 | [ADC](01_learning/03_adc.md) · [practice](04_practice/03_adc.toml) | `01_learning/03_adc.md` | draft |
-| 04 | [GPT ICU PWM](01_learning/04_gpt_icu_pwm.md) · [practice](04_practice/04_gpt_icu_pwm.toml) | `01_learning/04_gpt_icu_pwm.md` | draft |
-| 05 | [SPI handler driver](01_learning/05_spi_handler_driver.md) · [practice](04_practice/05_spi_handler_driver.toml) | `01_learning/05_spi_handler_driver.md` | draft |
-| 06 | [Watchdog driver](01_learning/06_watchdog_driver.md) · [practice](04_practice/06_watchdog_driver.toml) | `01_learning/06_watchdog_driver.md` | draft |
-| 07 | [Flash and other drivers](01_learning/07_flash_and_other_drivers.md) · [practice](04_practice/07_flash_and_other_drivers.toml) | `01_learning/07_flash_and_other_drivers.md` | draft |
+| 01 | [MCAL overview](01_learning/01_mcal_overview.md) · [practice](04_practice/01_mcal_overview.toml) | `01_learning/01_mcal_overview.md` | reviewed |
+| 02 | [MCU port DIO](01_learning/02_mcu_port_dio.md) · [practice](04_practice/02_mcu_port_dio.toml) | `01_learning/02_mcu_port_dio.md` | reviewed |
+| 03 | [ADC](01_learning/03_adc.md) · [practice](04_practice/03_adc.toml) | `01_learning/03_adc.md` | reviewed |
+| 04 | [GPT ICU PWM](01_learning/04_gpt_icu_pwm.md) · [practice](04_practice/04_gpt_icu_pwm.toml) | `01_learning/04_gpt_icu_pwm.md` | reviewed |
+| 05 | [SPI handler driver](01_learning/05_spi_handler_driver.md) · [practice](04_practice/05_spi_handler_driver.toml) | `01_learning/05_spi_handler_driver.md` | reviewed |
+| 06 | [Watchdog driver](01_learning/06_watchdog_driver.md) · [practice](04_practice/06_watchdog_driver.toml) | `01_learning/06_watchdog_driver.md` | reviewed |
+| 07 | [Flash and other drivers](01_learning/07_flash_and_other_drivers.md) · [practice](04_practice/07_flash_and_other_drivers.toml) | `01_learning/07_flash_and_other_drivers.md` | reviewed |
 
 ## In the Reference Package
 - `Mcal` (standard drivers plus vendor extensions `neo_*`).

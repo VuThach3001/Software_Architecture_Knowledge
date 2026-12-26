@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_IoMcuAdc_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Isr_Cfg.c" }
     - { package: Mcal, path: "Mcal/neo_AdcDs" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
