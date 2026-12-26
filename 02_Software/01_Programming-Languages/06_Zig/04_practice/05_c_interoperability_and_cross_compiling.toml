@@ -3,7 +3,7 @@ note = "zig-n-05-c-interoperability-and-cross-compiling"
 [[item]]
 id = "zig-q-0501"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A struct is passed from Zig to C. How must it be declared in Zig?"
 options = ["`struct`", "`packed struct`", "`extern struct`", "`union(enum)`"]
@@ -14,7 +14,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "extern struct" }
 [[item]]
 id = "zig-q-0502"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "An example uses `@cImport` and does not compile with Zig 0.17. What replaced it?"
 options = ["The package translate-c in the build, or `zig translate-c`", "The builtin `@import` with the name of the header", "The keyword `extern` in front of the header name", "An `@embedFile` of the header"]
@@ -25,7 +25,7 @@ source = { ref = "Zig 0.17.0 Release Notes", section = "C Translation Moving to 
 [[item]]
 id = "zig-q-0503"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You write `extern fn step(x: i64) i32;`, but the C function takes an `int32_t`. What happens?"
 options = ["The linker reports different parameter types", "The compiler reads the header and stops", "Zig converts the value at the call", "It builds, and the call may go wrong at run time"]
@@ -35,7 +35,7 @@ explanation = "The linker knows only the name. Nobody compares a hand-written de
 [[item]]
 id = "zig-q-0504"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "You want to write one new module of an existing C program for an Arm Linux board in Zig. Describe the interface and the build, and name two risks."
 model_answer = """
@@ -51,7 +51,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "Exporting a C Libra
 [[item]]
 id = "zig-q-0505"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What do the three parts of `aarch64-linux-musl` say?"
 back = "Processor (64-bit Arm), operating system (Linux), ABI with the C library (musl)."
@@ -59,7 +59,7 @@ back = "Processor (64-bit Arm), operating system (Linux), ABI with the C library
 [[item]]
 id = "zig-q-0506"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does Zig bring along so that `zig cc -target …` works without a system root?"
 back = "Clang, a linker, and headers and sources of C libraries. The library for the target is built at the first use and then cached."
@@ -67,7 +67,7 @@ back = "Clang, a linker, and headers and sources of C libraries. The library for
 [[item]]
 id = "zig-q-0507"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a `[*c]T`?"
 back = "A C pointer in translated code: it can be null, point to one or to many. In your own code use a more exact pointer type."

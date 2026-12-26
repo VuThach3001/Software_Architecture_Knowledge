@@ -11,7 +11,7 @@ sources:
     - { release: R19-11, document: SWS_MemoryMapping, section: "7.2.2" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap", symbols: ["<Module>_MemMap.h"] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -30,12 +30,12 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Th
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Toolchain and build system](01_learning/01_toolchain_and_build_system.md) · [practice](04_practice/01_toolchain_and_build_system.toml) | `01_learning/01_toolchain_and_build_system.md` | draft |
-| 02 | [Types, errors and optionals](01_learning/02_types_errors_and_optionals.md) · [practice](04_practice/02_types_errors_and_optionals.toml) | `01_learning/02_types_errors_and_optionals.md` | draft |
-| 03 | [Pointers, slices and allocators](01_learning/03_pointers_slices_and_allocators.md) · [practice](04_practice/03_pointers_slices_and_allocators.toml) | `01_learning/03_pointers_slices_and_allocators.md` | draft |
-| 04 | [comptime](01_learning/04_comptime.md) · [practice](04_practice/04_comptime.toml) | `01_learning/04_comptime.md` | draft |
-| 05 | [C interoperability and cross-compiling](01_learning/05_c_interoperability_and_cross_compiling.md) · [practice](04_practice/05_c_interoperability_and_cross_compiling.toml) | `01_learning/05_c_interoperability_and_cross_compiling.md` | draft |
-| 06 | [Bare metal and MicroZig](01_learning/06_bare_metal_and_microzig.md) · [practice](04_practice/06_bare_metal_and_microzig.toml) | `01_learning/06_bare_metal_and_microzig.md` | draft |
+| 01 | [Toolchain and build system](01_learning/01_toolchain_and_build_system.md) · [practice](04_practice/01_toolchain_and_build_system.toml) | `01_learning/01_toolchain_and_build_system.md` | reviewed |
+| 02 | [Types, errors and optionals](01_learning/02_types_errors_and_optionals.md) · [practice](04_practice/02_types_errors_and_optionals.toml) | `01_learning/02_types_errors_and_optionals.md` | reviewed |
+| 03 | [Pointers, slices and allocators](01_learning/03_pointers_slices_and_allocators.md) · [practice](04_practice/03_pointers_slices_and_allocators.toml) | `01_learning/03_pointers_slices_and_allocators.md` | reviewed |
+| 04 | [comptime](01_learning/04_comptime.md) · [practice](04_practice/04_comptime.toml) | `01_learning/04_comptime.md` | reviewed |
+| 05 | [C interoperability and cross-compiling](01_learning/05_c_interoperability_and_cross_compiling.md) · [practice](04_practice/05_c_interoperability_and_cross_compiling.toml) | `01_learning/05_c_interoperability_and_cross_compiling.md` | reviewed |
+| 06 | [Bare metal and MicroZig](01_learning/06_bare_metal_and_microzig.md) · [practice](04_practice/06_bare_metal_and_microzig.toml) | `01_learning/06_bare_metal_and_microzig.md` | reviewed |
 
 ## Map
 ```mermaid

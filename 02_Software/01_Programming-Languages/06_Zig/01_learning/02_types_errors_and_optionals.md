@@ -12,7 +12,7 @@ sources:
     - { release: R19-11, document: SWS_StandardTypes, section: "8.1.1" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Platform_Types.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

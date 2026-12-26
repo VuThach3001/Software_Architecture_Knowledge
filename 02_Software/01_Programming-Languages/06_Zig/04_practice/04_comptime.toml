@@ -3,7 +3,7 @@ note = "zig-n-04-comptime"
 [[item]]
 id = "zig-q-0401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you write a generic container type in Zig?"
 options = ["A struct with the keyword generic", "A macro that is expanded for each type", "A file per type, made by the build", "A function that takes a type and returns a struct"]
@@ -14,7 +14,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "Generic Data Struct
 [[item]]
 id = "zig-q-0402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`const table = makeTable();` stands at file level. When does `makeTable` run?"
 options = ["While the program is compiled", "At the start of main", "At the first access to table", "When the build script calls it"]
@@ -25,7 +25,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "Compile-Time Expres
 [[item]]
 id = "zig-q-0403"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A loop at compile time ends with \"evaluation exceeded 1000 backwards branches\". What is the right step, if the loop is correct?"
 options = ["Build in the mode fast", "Raise the limit with @setEvalBranchQuota", "Replace for by inline for", "Mark the function as export"]
@@ -36,7 +36,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "@setEvalBranchQuota
 [[item]]
 id = "zig-q-0404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Compare a configuration check written with `#if … #error` in C and one written in a `comptime` block in Zig. Name two advantages of Zig and one job that still needs a generator."
 model_answer = """
@@ -51,7 +51,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "comptime" }
 [[item]]
 id = "zig-q-0405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the C counterpart of `@compileError(\"text\")`?"
 back = "`#error text`. In Zig it counts only if the compiler really evaluates this branch, so it can stand inside a normal `if`."
@@ -59,7 +59,7 @@ back = "`#error text`. In Zig it counts only if the compiler really evaluates th
 [[item]]
 id = "zig-q-0406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does a loop over the fields of a struct need `inline for`?"
 back = "The list of field types exists only in the compiler. `inline for` is unrolled there: one copy of the body per field, each with its own type."
@@ -67,7 +67,7 @@ back = "The list of field types exists only in the compiler. `inline for` is unr
 [[item]]
 id = "zig-q-0407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A generic Zig function has a mistake that concerns only `f32`. When do you see it?"
 back = "At the first use with `f32`. Generic code is checked only for the types it is really used with."

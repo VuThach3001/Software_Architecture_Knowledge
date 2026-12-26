@@ -12,7 +12,7 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "7.1" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, P2VAR] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

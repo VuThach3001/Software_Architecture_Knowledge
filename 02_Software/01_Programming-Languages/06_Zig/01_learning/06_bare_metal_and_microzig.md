@@ -13,7 +13,7 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoBswLib/neo_Main/neo_Main_Cfg_<Device>.c", symbols: [neo_Main_JumpTable_cau32] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_MemLay/neo_MemLay_RamInit.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

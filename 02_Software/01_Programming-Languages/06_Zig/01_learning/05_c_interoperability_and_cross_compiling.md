@@ -11,7 +11,7 @@ sources:
     - { title: "translate-c, README", section: "Usage; Options", url: "https://codeberg.org/ziglang/translate-c" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

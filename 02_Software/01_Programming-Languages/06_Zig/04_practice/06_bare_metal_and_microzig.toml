@@ -3,7 +3,7 @@ note = "zig-n-06-bare-metal-and-microzig"
 [[item]]
 id = "zig-q-0601"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`const Reg = packed struct(u32) { enable: bool, mode: u2, reserved: u29 };` Which bits does `mode` have?"
 options = ["Bits 30 and 29", "Bits 1 and 2", "Depends on the compiler", "Bits 0 and 1"]
@@ -14,7 +14,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "packed struct" }
 [[item]]
 id = "zig-q-0602"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why should you not write `reg.enable = true;` through a volatile pointer to a packed struct?"
 options = ["The compiler removes the access in small", "It does not compile for a packed struct", "It writes only one byte of the register", "It reads, changes and writes the register, and is not atomic"]
@@ -25,7 +25,7 @@ source = { ref = "Zig Language Reference 0.17.1", section = "packed struct" }
 [[item]]
 id = "zig-q-0603"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which work does `resetHandler` do before the application starts?"
 options = ["Copy .data to RAM and set .bss to 0", "Load the program from flash to RAM", "Register all interrupts with MicroZig", "Create the heap for the allocators"]
@@ -35,7 +35,7 @@ explanation = "Without this step, global variables would not have their start va
 [[item]]
 id = "zig-q-0604"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The LED of a self-written Zig program for a Cortex-M4 board does not blink. Name the points you check, in a sensible order, and how you check them."
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Vector table at the right address, not removed by the linker", "Stack
 [[item]]
 id = "zig-q-0605"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the target system `freestanding` mean?"
 back = "There is no operating system and no C library. Start-up code, vector table and linker script are your job."
@@ -58,7 +58,7 @@ back = "There is no operating system and no C library. Start-up code, vector tab
 [[item]]
 id = "zig-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `regz` in MicroZig do?"
 back = "It reads the register description of the chip vendor (for example SVD) and generates typed Zig registers."
@@ -66,7 +66,7 @@ back = "It reads the register description of the chip vendor (for example SVD) a
 [[item]]
 id = "zig-q-0607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Is `volatile` enough for a variable shared with an interrupt?"
 back = "No. It keeps the accesses, but does not make them atomic. Use `@atomicLoad`, `@atomicStore`, `@atomicRmw` or a critical section."
