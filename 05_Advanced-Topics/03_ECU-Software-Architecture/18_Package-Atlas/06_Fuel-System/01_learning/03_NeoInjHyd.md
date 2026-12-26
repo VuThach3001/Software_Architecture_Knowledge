@@ -11,7 +11,7 @@ sources:
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjVlv_CalcET" }
     - { package: NeoInjHyd, path: "NeoInjHyd/NeoInjVlv_ProgInj" }
     - { package: NeoConf, path: "NeoConf/NeoInjHyd" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

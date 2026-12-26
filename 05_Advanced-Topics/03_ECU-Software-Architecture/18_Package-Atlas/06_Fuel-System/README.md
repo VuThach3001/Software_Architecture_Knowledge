@@ -66,11 +66,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoFlSply — fuel supply from the tank side to the rail sensor](01_learning/01_NeoFlSply.md) · [practice](04_practice/01_NeoFlSply.toml) | `01_learning/01_NeoFlSply.md` | draft |
-| 02 | [NeoInjCor — the same work from each cylinder](01_learning/02_NeoInjCor.md) · [practice](04_practice/02_NeoInjCor.toml) | `01_learning/02_NeoInjCor.md` | draft |
-| 03 | [NeoInjHyd — from fuel quantity to injection duration](01_learning/03_NeoInjHyd.md) · [practice](04_practice/03_NeoInjHyd.toml) | `01_learning/03_NeoInjHyd.md` | draft |
-| 04 | [NeoInjSet — the wishes for each kind of injection](01_learning/04_NeoInjSet.md) · [practice](04_practice/04_NeoInjSet.toml) | `01_learning/04_NeoInjSet.md` | draft |
-| 05 | [NeoInjSys — the final quantity and start of each injection](01_learning/05_NeoInjSys.md) · [practice](04_practice/05_NeoInjSys.toml) | `01_learning/05_NeoInjSys.md` | draft |
+| 01 | [NeoFlSply — fuel supply from the tank side to the rail sensor](01_learning/01_NeoFlSply.md) · [practice](04_practice/01_NeoFlSply.toml) | `01_learning/01_NeoFlSply.md` | reviewed |
+| 02 | [NeoInjCor — the same work from each cylinder](01_learning/02_NeoInjCor.md) · [practice](04_practice/02_NeoInjCor.toml) | `01_learning/02_NeoInjCor.md` | reviewed |
+| 03 | [NeoInjHyd — from fuel quantity to injection duration](01_learning/03_NeoInjHyd.md) · [practice](04_practice/03_NeoInjHyd.toml) | `01_learning/03_NeoInjHyd.md` | reviewed |
+| 04 | [NeoInjSet — the wishes for each kind of injection](01_learning/04_NeoInjSet.md) · [practice](04_practice/04_NeoInjSet.toml) | `01_learning/04_NeoInjSet.md` | reviewed |
+| 05 | [NeoInjSys — the final quantity and start of each injection](01_learning/05_NeoInjSys.md) · [practice](04_practice/05_NeoInjSys.toml) | `01_learning/05_NeoInjSys.md` | reviewed |
 
 ### Which package do I open?
 

@@ -11,7 +11,7 @@ sources:
     - { package: NeoFlSply, path: "NeoFlSply/__NeoRail" }
     - { package: NeoFlSply, path: "NeoFlSply/NeoFlSply_FuDataLib" }
     - { package: NeoFlSply, path: "NeoFlSply/NeoLPSys_PSet" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -11,7 +11,7 @@ sources:
     - { package: NeoInjSys, path: "NeoInjSys/NeoInjCtl_qCo" }
     - { package: NeoInjSys, path: "NeoInjSys/NeoInjCrv_MI1" }
     - { package: NeoInjSys, path: "NeoInjSys/NeoInjSys_CtlQnt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

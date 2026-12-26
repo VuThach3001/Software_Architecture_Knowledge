@@ -8,7 +8,7 @@ sources:
     - { package: NeoInjCor, path: "NeoInjCor/__NeoInjCor" }
     - { package: NeoInjCor, path: "NeoInjCor/__NeoFBC" }
     - { package: NeoInjCor, path: "NeoInjCor/NeoFBC_Equal" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

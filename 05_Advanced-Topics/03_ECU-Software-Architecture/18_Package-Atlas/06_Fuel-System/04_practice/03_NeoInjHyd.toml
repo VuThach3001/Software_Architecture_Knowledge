@@ -3,7 +3,7 @@ note = "atlas-fuel-system-n-03-neoinjhyd"
 [[item]]
 id = "atlas-fuel-system-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You find a function with the prefix `NeoInjVlv_` that calculates a duration. Where does it belong?"
 options = ["To the driver package `NeoInjVlv`", "To the fuel supply `NeoFlSply`", "To the application package `NeoInjHyd`", "To the set points in `NeoInjSet`"]
@@ -13,7 +13,7 @@ explanation = "The conversion from quantity to duration is application software 
 [[item]]
 id = "atlas-fuel-system-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A workshop replaced an injector and entered its values. Which folders use them?"
 options = ["`NeoIVAdj_...`", "`NeoQWC_Co`", "`NeoInjVlv_ProgInj`", "`NeoIVPlaus_...`"]
@@ -23,7 +23,7 @@ explanation = "`IVAdj` stands for the adjustment of a single injector."
 [[item]]
 id = "atlas-fuel-system-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why can the same injection duration give two different fuel quantities?"
 model_answer = "The quantity also depends on the rail pressure, on the properties of the fuel and on the injector. A higher pressure pushes more fuel through in the same time, and each injector opens and closes a little differently."
@@ -32,7 +32,7 @@ rubric = ["The rail pressure changes the quantity", "The fuel properties change 
 [[item]]
 id = "atlas-fuel-system-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a hydraulic model of an injector?"
 back = "A description of the relation between quantity, duration, pressure and fuel."
@@ -40,7 +40,7 @@ back = "A description of the relation between quantity, duration, pressure and f
 [[item]]
 id = "atlas-fuel-system-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `NeoInjVlv` get from `NeoInjHyd`?"
 back = "The plan of an injection: which cylinder, when, how long."
@@ -48,7 +48,7 @@ back = "The plan of an injection: which cylinder, when, how long."
 [[item]]
 id = "atlas-fuel-system-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder adds the balancing of `NeoInjCor`?"
 back = "`NeoInjVlv_AddBal`."
