@@ -1,0 +1,65 @@
+note = "ecu-asw-system-diagnosis-n-01-system-observer"
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0001"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "What does the system observer add to the verdict of a monitor?"
+options = ["A trouble code for the tester", "A second decision on the fault", "The distance to the limit", "A switch-off of the function"]
+answer = 2
+explanation = "The verdict only says passed or failed. The observer collects how close the result was to its limit."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0002"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A monitor stores its test result but never calls the observer. How can its result still reach a channel?"
+options = ["The adapter reads and normalises it", "The tester copies it into a channel", "The fault memory sends it on failure", "The generator adds a call to the code"]
+answer = 0
+explanation = "The adapter reads stored test results with their limits, normalises them and calls the same report function."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0003"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A monitor has an upper limit of 90 and a reference of 50. Its result is 74. How far is the result on the way from the reference to the limit?"
+answer = 60
+answer_unit = "%"
+abs_tolerance = 0.1
+explanation = "(74 − 50) ÷ (90 − 50) = 24 ÷ 40 = 0.6, so 60 %. The normalised value is 0.6."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0004"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain why the observer needs normalised values and what the values 0, 1 and 1.05 mean."
+model_answer = "Results of different monitors have different units, so they cannot be compared. The normalised value is the distance from the reference divided by the distance between reference and limit. 0 means the result is at the reference point. 1 means it is exactly at the limit. 1.05 means it is behind the limit."
+rubric = ["Say that different units cannot be compared", "Give the formula or describe it in words", "Explain 0 as the reference point", "Explain 1 as the limit and 1.05 as behind the limit"]
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0005"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Is `NeoSysCo` a coordinator of the engine?"
+back = "No. It holds observation functions for on-board diagnosis."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0006"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Who connects the identifier of a result to a channel of the observer?"
+back = "The project, with calibration data. The component only offers its result."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0022"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a snapshot in an observer, and which question does it answer?"
+back = "Selected signals and the mileage, stored together with a noticeable value. It answers what the vehicle did at this moment."

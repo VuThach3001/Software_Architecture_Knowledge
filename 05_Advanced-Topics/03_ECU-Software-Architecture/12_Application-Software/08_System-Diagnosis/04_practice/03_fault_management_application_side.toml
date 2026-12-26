@@ -1,0 +1,65 @@
+note = "ecu-asw-system-diagnosis-n-03-fault-management-application-side"
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0015"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A component declares a new fault check. What is missing in its file, on purpose?"
+options = ["The debounce method", "The description text", "The name of the check", "The trouble code"]
+answer = 3
+explanation = "The generator creates a calibration parameter for the trouble code. The project fills in the value."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0016"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Where do you find the final list of faults that stop a function?"
+options = ["In the generated report", "In the component file", "In the header of the monitor", "In the tester description"]
+answer = 0
+explanation = "The component file is only a proposal, and the project configuration has the last word. The report shows the result."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0017"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "A monitor runs every 100 ms and its debounce time is 500 ms. The first bad result comes at 200 ms, and all later results are bad. At which time does the verdict become failed?"
+answer = 700
+answer_unit = "ms"
+abs_tolerance = 1
+explanation = "Debouncing starts at 200 ms and lasts 500 ms: 200 + 500 = 700 ms."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0018"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Explain how a fault check and a function can block each other, and which two lists help to find such a circle."
+model_answer = "The check stops the function. But only this function can produce a new result for the check. After one failure the function does not run any more, so the check cannot become good by itself. A review finds such circles with two lists: the faults that stop a function and the checks that a function delivers. A circle can also pass through several components."
+rubric = ["Say that the check stops the function", "Say that only the function can test the check again", "Conclude that the check cannot become good by itself", "Name the list of faults that stop a function", "Name the list of checks that a function delivers"]
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0019"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why does the code of a component not compile if a fault check has no description?"
+back = "The generator creates the name from the description. Without it, the name is unknown to the compiler."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0020"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is an alias name for fault checks?"
+back = "A name that stands for a group of checks. The project says which checks belong to it."
+
+[[item]]
+id = "ecu-asw-system-diagnosis-q-0021"
+status = "draft"
+part = 4
+type = "card"
+prompt = "How can a basic-software module that uses the Dem interface report into the same fault memory?"
+back = "An adapter generator creates a native check for each AUTOSAR event."

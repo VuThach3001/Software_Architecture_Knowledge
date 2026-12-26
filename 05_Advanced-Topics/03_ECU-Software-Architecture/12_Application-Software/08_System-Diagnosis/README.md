@@ -16,14 +16,30 @@ System diagnosis on the application side: system observer, diagnostic applicatio
 - Diagnostic application
 - Fault management, application side
 
+## Map
+```mermaid
+flowchart LR
+  C["Component<br/>with a new check"] --> A["01 · System observer<br/>How close to the limit?"]
+  C --> B["02 · Diagnostic application<br/>Which value can a tester read?"]
+  C --> D["03 · Fault management<br/>What happens when it fails?"]
+  A --> T["Tester in the workshop"]
+  B --> T
+  D --> T
+  classDef app fill:#cfe8ff,stroke:#4a7fa5,color:#152f43
+  classDef oth fill:#e0e0e0,stroke:#777777,color:#222222
+  class C,A,B,D app
+  class T oth
+```
+*All three notes follow the same invented heater component. Each one shows another way from the component to the tester.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). All notes are drafts:
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | System observer | `01_learning/01_system_observer.md` | planned |
-| 02 | Diagnostic application | `01_learning/02_diagnostic_application.md` | planned |
-| 03 | Fault management application side | `01_learning/03_fault_management_application_side.md` | planned |
+| 01 | [System observer](01_learning/01_system_observer.md) · [practice](04_practice/01_system_observer.toml) | `01_learning/01_system_observer.md` | draft |
+| 02 | [Diagnostic application](01_learning/02_diagnostic_application.md) · [practice](04_practice/02_diagnostic_application.toml) | `01_learning/02_diagnostic_application.md` | draft |
+| 03 | [Fault management application side](01_learning/03_fault_management_application_side.md) · [practice](04_practice/03_fault_management_application_side.toml) | `01_learning/03_fault_management_application_side.md` | draft |
 
 ## In the Reference Package
 - `NeoSysCo`, `NeoDiaApl`, `NeoDSMApl`.
