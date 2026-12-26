@@ -33,15 +33,28 @@ Cryptographic services: crypto service manager, interface and driver, secure on-
 - Key manager
 - Intrusion detection
 
+## Map
+```mermaid
+flowchart TB
+  K["03 · KeyM<br/>How do keys get in?"] --> C["01 · Csm, CryIf, driver<br/>Who computes, and when?"]
+  S["02 · SecOC<br/>Is this message genuine?"] --> C
+  S -->|"failed check"| I["04 · IdsM<br/>Is this an attack?"]
+  I -->|"optional signature"| C
+  classDef svc fill:#e6d9ff,color:#302448
+  class K,C,S,I svc
+```
+*Read note 01 first. The other three modules are its users.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Note 01 has seven practice items,
+note 02 has eight, note 03 has seven and note 04 has seven.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | CSM CRYIF crypto driver | `01_learning/01_csm_cryif_crypto_driver.md` | planned |
-| 02 | Secure onboard communication | `01_learning/02_secure_onboard_communication.md` | planned |
-| 03 | Key manager | `01_learning/03_key_manager.md` | planned |
-| 04 | Intrusion detection | `01_learning/04_intrusion_detection.md` | planned |
+| 01 | [Csm, CryIf and the crypto driver](01_learning/01_csm_cryif_crypto_driver.md) · [practice](04_practice/01_csm_cryif_crypto_driver.toml) | `01_learning/01_csm_cryif_crypto_driver.md` | draft |
+| 02 | [Secure onboard communication](01_learning/02_secure_onboard_communication.md) · [practice](04_practice/02_secure_onboard_communication.toml) | `01_learning/02_secure_onboard_communication.md` | draft |
+| 03 | [Key manager](01_learning/03_key_manager.md) · [practice](04_practice/03_key_manager.toml) | `01_learning/03_key_manager.md` | draft |
+| 04 | [Intrusion detection](01_learning/04_intrusion_detection.md) · [practice](04_practice/04_intrusion_detection.toml) | `01_learning/04_intrusion_detection.md` | draft |
 
 ## In the Reference Package
 - `NeoSecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM).
