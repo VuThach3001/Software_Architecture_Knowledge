@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: EXP_AIPowertrain, section: "5.3" }
   code:
     - { package: NeoIndcMngt, path: "NeoIndcMngt/__NeoIndcMngt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

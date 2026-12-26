@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoOxiCat, path: "NeoOxiCat/__NeoOxiCat" }
     - { package: NeoOxiCat, path: "NeoOxiCat/NeoOxiCat_AxisPoints" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoDnoxCtl, path: "NeoDnoxCtl/__NeoDnoxCtl" }
     - { package: NeoConf, path: "NeoConf/NeoDnoxCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

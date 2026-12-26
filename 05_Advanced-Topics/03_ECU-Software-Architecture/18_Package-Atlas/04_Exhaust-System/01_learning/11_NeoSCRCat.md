@@ -11,7 +11,7 @@ sources:
     - { package: NeoSCRCat, path: "NeoSCRCat/NeoSCRCat_If" }
     - { package: NeoSCRCat, path: "NeoSCRCat/NeoSCRCat_Srv" }
     - { package: NeoSCRCat, path: "NeoSCRCat/NeoSCRCat_AdprToObj" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

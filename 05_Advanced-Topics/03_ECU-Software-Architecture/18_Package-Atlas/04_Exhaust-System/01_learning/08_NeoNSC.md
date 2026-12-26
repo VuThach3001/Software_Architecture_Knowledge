@@ -10,7 +10,7 @@ sources:
     - { package: NeoNSC, path: "NeoNSC/__NeoNSC" }
     - { package: NeoNSC, path: "NeoNSC/__NeoNSCS" }
     - { package: NeoNSC, path: "NeoNSC/NeoNSCSrv_Lib" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

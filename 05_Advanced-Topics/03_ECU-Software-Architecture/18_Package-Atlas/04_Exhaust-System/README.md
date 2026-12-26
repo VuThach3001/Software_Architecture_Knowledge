@@ -87,18 +87,18 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoDnoxCtl — control of the urea dosing system](01_learning/01_NeoDnoxCtl.md) · [practice](04_practice/01_NeoDnoxCtl.toml) | `01_learning/01_NeoDnoxCtl.md` | draft |
-| 02 | [NeoEGSPM — the soot sensor](01_learning/02_NeoEGSPM.md) · [practice](04_practice/02_NeoEGSPM.toml) | `01_learning/02_NeoEGSPM.md` | draft |
-| 03 | [NeoEGSPrepn — from a sensor signal to a value for a place](01_learning/03_NeoEGSPrepn.md) · [practice](04_practice/03_NeoEGSPrepn.toml) | `01_learning/03_NeoEGSPrepn.md` | draft |
-| 04 | [NeoEGTaDet — tampering detection of the exhaust system](01_learning/04_NeoEGTaDet.md) · [practice](04_practice/04_NeoEGTaDet.toml) | `01_learning/04_NeoEGTaDet.md` | draft |
-| 05 | [NeoExhMgT — control of the exhaust temperature](01_learning/05_NeoExhMgT.md) · [practice](04_practice/05_NeoExhMgT.toml) | `01_learning/05_NeoExhMgT.md` | draft |
-| 06 | [NeoExhMod — the model of the exhaust line](01_learning/06_NeoExhMod.md) · [practice](04_practice/06_NeoExhMod.toml) | `01_learning/06_NeoExhMod.md` | draft |
-| 07 | [NeoIndcMngt — inducement management](01_learning/07_NeoIndcMngt.md) · [practice](04_practice/07_NeoIndcMngt.toml) | `01_learning/07_NeoIndcMngt.md` | draft |
-| 08 | [NeoNSC — shared parts for a NOx storage catalyst](01_learning/08_NeoNSC.md) · [practice](04_practice/08_NeoNSC.toml) | `01_learning/08_NeoNSC.md` | draft |
-| 09 | [NeoOxiCat — model values for the oxidation catalyst](01_learning/09_NeoOxiCat.md) · [practice](04_practice/09_NeoOxiCat.toml) | `01_learning/09_NeoOxiCat.md` | draft |
-| 10 | [NeoPFlt — functions for the particulate filter](01_learning/10_NeoPFlt.md) · [practice](04_practice/10_NeoPFlt.toml) | `01_learning/10_NeoPFlt.md` | draft |
-| 11 | [NeoSCRCat — interfaces and helpers for the SCR catalyst](01_learning/11_NeoSCRCat.md) · [practice](04_practice/11_NeoSCRCat.toml) | `01_learning/11_NeoSCRCat.md` | draft |
-| 12 | [NeoSCRCtl — diagnostic data of the SCR system](01_learning/12_NeoSCRCtl.md) · [practice](04_practice/12_NeoSCRCtl.toml) | `01_learning/12_NeoSCRCtl.md` | draft |
+| 01 | [NeoDnoxCtl — control of the urea dosing system](01_learning/01_NeoDnoxCtl.md) · [practice](04_practice/01_NeoDnoxCtl.toml) | `01_learning/01_NeoDnoxCtl.md` | reviewed |
+| 02 | [NeoEGSPM — the soot sensor](01_learning/02_NeoEGSPM.md) · [practice](04_practice/02_NeoEGSPM.toml) | `01_learning/02_NeoEGSPM.md` | reviewed |
+| 03 | [NeoEGSPrepn — from a sensor signal to a value for a place](01_learning/03_NeoEGSPrepn.md) · [practice](04_practice/03_NeoEGSPrepn.toml) | `01_learning/03_NeoEGSPrepn.md` | reviewed |
+| 04 | [NeoEGTaDet — tampering detection of the exhaust system](01_learning/04_NeoEGTaDet.md) · [practice](04_practice/04_NeoEGTaDet.toml) | `01_learning/04_NeoEGTaDet.md` | reviewed |
+| 05 | [NeoExhMgT — control of the exhaust temperature](01_learning/05_NeoExhMgT.md) · [practice](04_practice/05_NeoExhMgT.toml) | `01_learning/05_NeoExhMgT.md` | reviewed |
+| 06 | [NeoExhMod — the model of the exhaust line](01_learning/06_NeoExhMod.md) · [practice](04_practice/06_NeoExhMod.toml) | `01_learning/06_NeoExhMod.md` | reviewed |
+| 07 | [NeoIndcMngt — inducement management](01_learning/07_NeoIndcMngt.md) · [practice](04_practice/07_NeoIndcMngt.toml) | `01_learning/07_NeoIndcMngt.md` | reviewed |
+| 08 | [NeoNSC — shared parts for a NOx storage catalyst](01_learning/08_NeoNSC.md) · [practice](04_practice/08_NeoNSC.toml) | `01_learning/08_NeoNSC.md` | reviewed |
+| 09 | [NeoOxiCat — model values for the oxidation catalyst](01_learning/09_NeoOxiCat.md) · [practice](04_practice/09_NeoOxiCat.toml) | `01_learning/09_NeoOxiCat.md` | reviewed |
+| 10 | [NeoPFlt — functions for the particulate filter](01_learning/10_NeoPFlt.md) · [practice](04_practice/10_NeoPFlt.toml) | `01_learning/10_NeoPFlt.md` | reviewed |
+| 11 | [NeoSCRCat — interfaces and helpers for the SCR catalyst](01_learning/11_NeoSCRCat.md) · [practice](04_practice/11_NeoSCRCat.toml) | `01_learning/11_NeoSCRCat.md` | reviewed |
+| 12 | [NeoSCRCtl — diagnostic data of the SCR system](01_learning/12_NeoSCRCtl.md) · [practice](04_practice/12_NeoSCRCtl.toml) | `01_learning/12_NeoSCRCtl.md` | reviewed |
 
 ### Which package do I open?
 

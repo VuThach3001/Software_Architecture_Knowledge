@@ -3,7 +3,7 @@ note = "atlas-exhaust-system-n-10-neopflt"
 [[item]]
 id = "atlas-exhaust-system-q-0055"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The filter should become warmer. What does `NeoPFlt` deliver for this?"
 options = ["A desired temperature", "A heater command", "An injection time", "A sensor message"]
@@ -13,7 +13,7 @@ explanation = "`NeoPFlt` delivers a desired temperature. `NeoExhMgT` controls th
 [[item]]
 id = "atlas-exhaust-system-q-0056"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package leads the soot sensor through its cycles?"
 options = ["`NeoPFlt`", "`NeoExhMod`", "`NeoEGSPM`", "`NeoComEOL`"]
@@ -23,7 +23,7 @@ explanation = "`NeoEGSPM` holds the control of the soot sensor. `NeoPFlt` sends 
 [[item]]
 id = "atlas-exhaust-system-q-0057"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Describe the work of `NeoPFlt`, `NeoEGSPM` and `NeoExhMgT` around a particulate filter."
 model_answer = "`NeoPFlt` holds the functions of the filter. It asks for temperatures and judges the filter. `NeoEGSPM` operates the soot sensor and delivers its results. `NeoExhMgT` takes the desired temperature and controls the temperature of the exhaust."
@@ -32,7 +32,7 @@ rubric = ["`NeoPFlt` asks and judges", "`NeoEGSPM` operates the soot sensor", "`
 [[item]]
 id = "atlas-exhaust-system-q-0058"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which five subjects does `NeoPFlt` have?"
 back = "Desired temperature, soot model, diagnosis, driver information and service values."
@@ -40,7 +40,7 @@ back = "Desired temperature, soot model, diagnosis, driver information and servi
 [[item]]
 id = "atlas-exhaust-system-q-0059"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you start reading in `NeoPFlt`?"
 back = "With the header in `__NeoPFlt`. It includes the headers of the components."
@@ -48,7 +48,7 @@ back = "With the header in `__NeoPFlt`. It includes the headers of the component
 [[item]]
 id = "atlas-exhaust-system-q-0060"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a regeneration of a particulate filter?"
 back = "The burning of the collected soot. It needs a hot exhaust."

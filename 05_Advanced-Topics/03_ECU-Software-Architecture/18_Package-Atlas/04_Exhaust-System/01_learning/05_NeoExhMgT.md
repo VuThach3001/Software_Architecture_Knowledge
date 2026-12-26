@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoExhMgT, path: "NeoExhMgT/__NeoExhMgT" }
     - { package: NeoExhMgT, path: "NeoExhMgT/__NeoETCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

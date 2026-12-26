@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.5.3" }
   code:
     - { package: NeoSCRCtl, path: "NeoSCRCtl/__NeoSCRCtl" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoEGSPM, path: "NeoEGSPM/__NeoEGSPM" }
     - { package: NeoConf, path: "NeoConf/NeoEGSPM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "atlas-exhaust-system-n-03-neoegsprepn"
 [[item]]
 id = "atlas-exhaust-system-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A project moves a sensor to another place in the exhaust line. What changes in this package?"
 options = ["The class library", "The assignment by system constants", "The folder in `NeoConf`", "The names of all outputs"]
@@ -13,7 +13,7 @@ explanation = "System constants assign a sensor to a place. The readers still us
 [[item]]
 id = "atlas-exhaust-system-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A control function needs the NOx value in front of a catalyst. Which output should it read?"
 options = ["The value of a place part", "The raw value of `NeoHEGN`", "A result of `NeoEGSDia`", "A value of the service folder"]
@@ -23,7 +23,7 @@ explanation = "The place parts offer the value for a point of the exhaust line a
 [[item]]
 id = "atlas-exhaust-system-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain the difference between the view \"by sensor\" and the view \"by place\"."
 model_answer = "The view by sensor says what one sensor measures after the correction. Diagnosis needs it, because it judges a sensor. The view by place says what the value is at a point of the exhaust line. Control functions need it, because they do not care which sensor or model delivers it."
@@ -32,7 +32,7 @@ rubric = ["By sensor: corrected value of one device", "By place: value at a poin
 [[item]]
 id = "atlas-exhaust-system-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the difference between `NeoEGSPrepn` and `NeoEGSDia`?"
 back = "`NeoEGSPrepn` prepares the value for the users. `NeoEGSDia` judges whether the signal is good."
@@ -40,7 +40,7 @@ back = "`NeoEGSPrepn` prepares the value for the users. `NeoEGSDia` judges wheth
 [[item]]
 id = "atlas-exhaust-system-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where do you find the common inputs of `NeoEGSPrepn`?"
 back = "In the service folder `NeoEGSPrepn_Srv`. It collects, for example, the exhaust-gas flow at the sensors."
@@ -48,7 +48,7 @@ back = "In the service folder `NeoEGSPrepn_Srv`. It collects, for example, the e
 [[item]]
 id = "atlas-exhaust-system-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Can a place have a value although no sensor sits there?"
 back = "Yes. A place part can also assign a model value."

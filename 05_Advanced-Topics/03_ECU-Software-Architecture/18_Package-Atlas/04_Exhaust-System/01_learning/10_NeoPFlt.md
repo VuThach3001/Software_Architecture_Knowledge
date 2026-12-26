@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoPFlt, path: "NeoPFlt/__NeoPFlt" }
     - { package: NeoPFlt, path: "NeoPFlt/NeoPFlt_TempDesVal" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

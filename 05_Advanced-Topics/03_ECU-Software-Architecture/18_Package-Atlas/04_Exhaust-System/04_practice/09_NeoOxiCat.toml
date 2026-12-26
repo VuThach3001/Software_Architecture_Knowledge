@@ -3,7 +3,7 @@ note = "atlas-exhaust-system-n-09-neooxicat"
 [[item]]
 id = "atlas-exhaust-system-q-0049"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the model of the temperature in the oxidation catalyst. Which package do you open?"
 options = ["`NeoOxiCat`", "`NeoExhMod`", "`NeoExhMgT`", "`NeoComEOL`"]
@@ -13,7 +13,7 @@ explanation = "`NeoExhMod` holds the temperature models. `NeoOxiCat` uses their 
 [[item]]
 id = "atlas-exhaust-system-q-0050"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What can you change in this package without a new build?"
 options = ["The number of points of a curve", "The set of components", "The place of the temperature", "The name of an output"]
@@ -23,7 +23,7 @@ explanation = "Temperatures come as a field value, and the index is a calibratio
 [[item]]
 id = "atlas-exhaust-system-q-0051"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the advantage of an adapter folder?"
 model_answer = "Other packages read a value under a fixed name. They do not know which component or project part delivers it. The source can change without a change in the readers. The adapter is the only place that has to be adapted."
@@ -32,7 +32,7 @@ rubric = ["Readers use a fixed name", "The source is hidden", "Only the adapter 
 [[item]]
 id = "atlas-exhaust-system-q-0052"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three independent parts does `NeoOxiCat` have?"
 back = "A conversion model, an adapter and a service value for the tester."
@@ -40,7 +40,7 @@ back = "A conversion model, an adapter and a service value for the tester."
 [[item]]
 id = "atlas-exhaust-system-q-0053"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does conversion mean for a catalyst?"
 back = "The part of a gas that disappears in the catalyst."
@@ -48,7 +48,7 @@ back = "The part of a gas that disappears in the catalyst."
 [[item]]
 id = "atlas-exhaust-system-q-0054"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do all components of `NeoOxiCat` run in a slow task?"
 back = "The temperature of a catalyst changes slowly, so a faster calculation has no advantage."

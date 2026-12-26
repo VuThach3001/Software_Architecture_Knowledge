@@ -10,7 +10,7 @@ sources:
     - { package: NeoExhMod, path: "NeoExhMod/__NeoExhMod" }
     - { package: NeoExhMod, path: "NeoExhMod/NeoExhMod_Lib" }
     - { package: NeoExhMod, path: "NeoExhMod/NeoExhMod_If" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

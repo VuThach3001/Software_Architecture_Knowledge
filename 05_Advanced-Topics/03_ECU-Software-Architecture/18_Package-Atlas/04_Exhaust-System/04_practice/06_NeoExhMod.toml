@@ -3,7 +3,7 @@ note = "atlas-exhaust-system-n-06-neoexhmod"
 [[item]]
 id = "atlas-exhaust-system-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does a reader select a place in a field value?"
 options = ["With the name of a sensor", "With an index into an array", "With a separate message", "With a function of the library"]
@@ -13,7 +13,7 @@ explanation = "A field value is an array. Each position stands for one place in 
 [[item]]
 id = "atlas-exhaust-system-q-0032"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You want to know which building blocks the model has. What do you open first?"
 options = ["The header `neoexhmod.h`", "The page of `NeoExhMgT`", "The folder in `NeoConf`", "The calibration data"]
@@ -23,7 +23,7 @@ explanation = "Its include list names the building blocks. The package has no fo
 [[item]]
 id = "atlas-exhaust-system-q-0033"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is it useful that the readers do not know which model delivers a value?"
 model_answer = "A project can take a block from the package or from its own shared software. The names and the form of the values stay the same. So the model can be exchanged without a change in the packages that read the values."
@@ -32,7 +32,7 @@ rubric = ["A block can come from different sources", "Names and form of the valu
 [[item]]
 id = "atlas-exhaust-system-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which folder of `NeoExhMod` puts single values into field values?"
 back = "`NeoExhMod_Co`, the collection."
@@ -40,7 +40,7 @@ back = "`NeoExhMod_Co`, the collection."
 [[item]]
 id = "atlas-exhaust-system-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Does `NeoExhMod` control something?"
 back = "No. It is a supplier of values. `NeoExhMgT` controls the temperature."
@@ -48,7 +48,7 @@ back = "No. It is a supplier of values. `NeoExhMgT` controls the temperature."
 [[item]]
 id = "atlas-exhaust-system-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which package shares the prefix `NeoASMod` with `NeoExhMod`?"
 back = "`NeoAirMod`, the model of the air path."

@@ -10,7 +10,7 @@ sources:
     - { package: NeoEGSPrepn, path: "NeoEGSPrepn/__NeoEGSPrepn" }
     - { package: NeoEGSPrepn, path: "NeoEGSPrepn/NeoEGSPrepn_ClassLib" }
     - { package: NeoEGSPrepn, path: "NeoEGSPrepn/NeoEGSPrepn_Srv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
