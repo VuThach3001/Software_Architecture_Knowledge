@@ -1,0 +1,69 @@
+note = "atlas-io-services-n-02-neoioextdev"
+
+[[item]]
+id = "atlas-io-services-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A new digital output is connected to a stage of an external chip. Where do you write the signal?"
+options = ["In the values of the serial channel in `Mcal`", "In the values of the chip driver", "In the values of the signal service in `NeoConf/NeoIoSrv`", "In the C code of the chip driver"]
+answer = 2
+explanation = "The signal is written once, at the signal service. A forward step copies it into the configuration of the chip driver."
+
+[[item]]
+id = "atlas-io-services-q-0009"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A complex driver switches a stage directly with the timer. What does the chip driver still do for this stage?"
+options = ["It delivers the diagnosis of the stage", "It calculates the start of the pulse", "It repeats the pulse on the serial link", "It does nothing, the stage is unknown"]
+answer = 0
+explanation = "The stage is reserved for the complex driver. The timer switches it, and the chip driver delivers only the diagnosis."
+
+[[item]]
+id = "atlas-io-services-q-0010"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A call to switch an output returns `E_OK`, but the board has no such output. Which module answered?"
+options = ["`neo_IoExtLib`", "`neo_IoDiagAdapt`", "`neo_Msc`", "`neo_IoExtNull`"]
+answer = 3
+explanation = "The empty driver accepts every call. So the same application works on boards that do not have the hardware."
+
+[[item]]
+id = "atlas-io-services-q-0011"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Why does `NeoIoExtDev` contain sequencer modules in addition to normal chip drivers? Explain what they do and who gives them values."
+model_answer = "Some loads need a current curve with very short steps. A task on the microcontroller is too slow for this. The sequencer chip runs its own small program. The build creates the program from templates, and the common driver loads it into the chip. There is one module per kind of load. The complex drivers give the values through a service in `NeoIoSrv`, and the microcontroller gives the start signal."
+rubric = [
+  "The current curve is too fast for a task",
+  "The chip runs its own program",
+  "The build creates the program and the driver loads it",
+  "Complex drivers give values through `NeoIoSrv`",
+]
+
+[[item]]
+id = "atlas-io-services-q-0012"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Three forward steps around a chip driver"
+back = "1. The driver announces its chip to the services. 2. The signal service forwards its signals to the driver. 3. The driver forwards its needs to `Mcal`."
+
+[[item]]
+id = "atlas-io-services-q-0013"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who normally calls a chip driver?"
+back = "`NeoIoSrv`, and `CanTrcv` for a transceiver inside the chip. The application uses `NeoIoSrv` instead."
+
+[[item]]
+id = "atlas-io-services-q-0014"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Name four roles that an external chip can have."
+back = "For example output stages, bridges, supply voltages, a clock or a sensor on the board."

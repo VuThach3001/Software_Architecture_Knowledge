@@ -923,7 +923,7 @@ modules = 31
 name = "NeoDEDia"
 cluster = 13
 title = "Device Diagnosis"
-purpose = "Diagnosis services for device encapsulation (to verify)."
+purpose = "Library functions that judge the electrical and range diagnosis of sensors and actuators and report to the fault checks."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/13_IO-Services/01_learning/01_NeoDEDia.md"
 files = { c = 19, h = 34, xml = 19 }
 modules = 12
