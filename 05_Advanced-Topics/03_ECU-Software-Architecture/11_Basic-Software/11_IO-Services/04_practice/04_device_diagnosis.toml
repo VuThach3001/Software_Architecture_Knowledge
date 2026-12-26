@@ -2,7 +2,7 @@ note = "ecu-bsw-io-services-n-04-device-diagnosis"
 
 [[item]]
 id = "ecu-bsw-io-services-q-0022"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The word of an output has a communication error. What does the diagnosis object report to the fault checks?"
@@ -12,7 +12,7 @@ explanation = "Without a usable result the object reports nothing. The fault che
 
 [[item]]
 id = "ecu-bsw-io-services-q-0023"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "An output has a short circuit. In which order do the parts of the software act until it is switched off?"
@@ -22,7 +22,7 @@ explanation = "The chip driver reads the bits, the device layer confirms the fau
 
 [[item]]
 id = "ecu-bsw-io-services-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented times: the word shows the fault from 40 ms on. The object runs every 30 ms (0, 30, 60 …) and reports 30 ms of error each time. The fault check needs 120 ms. It compares the collected time first and adds the new report after that. The task of the power-stage driver switches off 2 ms later. When is the output off? Enter milliseconds."
@@ -33,7 +33,7 @@ explanation = "The reports at 60, 90, 120 and 150 ms collect 120 ms. The report 
 
 [[item]]
 id = "ecu-bsw-io-services-q-0025"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Describe the loop from a confirmed fault back to the output."
@@ -42,7 +42,7 @@ rubric = ["The fault check is debounced", "The monitoring function sets a switch
 
 [[item]]
 id = "ecu-bsw-io-services-q-0026"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Who counts the debounce time, the diagnosis object or the fault check?"
@@ -50,7 +50,7 @@ back = "The fault check. The object only reports 0 % or 100 % together with the 
 
 [[item]]
 id = "ecu-bsw-io-services-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the diagnosis of an output need a normal supply voltage?"
@@ -58,7 +58,7 @@ back = "At a very low voltage a healthy load can look broken. The result would b
 
 [[item]]
 id = "ecu-bsw-io-services-q-0028"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why does the chip still need its own overload protection?"

@@ -12,7 +12,7 @@ sources:
     - { package: NeoIoExtDev, path: "NeoIoExtDev/neo_IoExtNull" }
     - { package: Mcal, path: "Mcal/neo_Msc" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

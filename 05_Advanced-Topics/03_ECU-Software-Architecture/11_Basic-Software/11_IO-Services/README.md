@@ -38,10 +38,10 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [IO signal services](01_learning/01_io_signal_services.md) · [practice](04_practice/01_io_signal_services.toml) | `01_learning/01_io_signal_services.md` | draft |
-| 02 | [IO diagnosis services](01_learning/02_io_diagnosis_services.md) · [practice](04_practice/02_io_diagnosis_services.toml) | `01_learning/02_io_diagnosis_services.md` | draft |
-| 03 | [External IO chips](01_learning/03_external_io_chips.md) · [practice](04_practice/03_external_io_chips.toml) | `01_learning/03_external_io_chips.md` | draft |
-| 04 | [Device diagnosis](01_learning/04_device_diagnosis.md) · [practice](04_practice/04_device_diagnosis.toml) | `01_learning/04_device_diagnosis.md` | draft |
+| 01 | [IO signal services](01_learning/01_io_signal_services.md) · [practice](04_practice/01_io_signal_services.toml) | `01_learning/01_io_signal_services.md` | reviewed |
+| 02 | [IO diagnosis services](01_learning/02_io_diagnosis_services.md) · [practice](04_practice/02_io_diagnosis_services.toml) | `01_learning/02_io_diagnosis_services.md` | reviewed |
+| 03 | [External IO chips](01_learning/03_external_io_chips.md) · [practice](04_practice/03_external_io_chips.toml) | `01_learning/03_external_io_chips.md` | reviewed |
+| 04 | [Device diagnosis](01_learning/04_device_diagnosis.md) · [practice](04_practice/04_device_diagnosis.toml) | `01_learning/04_device_diagnosis.md` | reviewed |
 
 ## In the Reference Package
 - `NeoIoSrv` (`neo_IoSig*`, `neo_IoDiag*`), `NeoIoExtDev` (external power-stage, supervisor and IO chips), `NeoDEDia` (device diagnosis).

@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_IoDiagPs_Cfg.h" }
     - { package: configuration_output, path: "_neoout/neo_IoDiagPs_Cfg.c" }
     - { package: configuration_output, path: "_neoout/neo_IoDiagPs_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

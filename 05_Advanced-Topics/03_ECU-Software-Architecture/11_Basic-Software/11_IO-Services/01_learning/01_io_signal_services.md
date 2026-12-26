@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_IoSigDio_Cfg.c" }
     - { package: configuration_output, path: "_neoout/neo_IoSigDio_PBcfg.c" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

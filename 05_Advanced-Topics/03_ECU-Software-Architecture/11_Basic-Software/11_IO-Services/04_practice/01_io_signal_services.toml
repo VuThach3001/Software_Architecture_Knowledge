@@ -2,7 +2,7 @@ note = "ecu-bsw-io-services-n-01-io-signal-services"
 
 [[item]]
 id = "ecu-bsw-io-services-q-0001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A set call for a digital signal returned E_OK, but no pin changed. The signal is on the empty driver. What is true?"
@@ -12,7 +12,7 @@ explanation = "The empty driver returns E_OK for a write and has no hardware beh
 
 [[item]]
 id = "ecu-bsw-io-services-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which part of the signal table row selects the driver at run time?"
@@ -22,7 +22,7 @@ explanation = "The device type is the index into the device table. The local id 
 
 [[item]]
 id = "ecu-bsw-io-services-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented periods: a request is ready in a 200 ms task. It then passes a 10 ms, a 30 ms and a 2 ms task that are not synchronised. What is the longest wait after the decision? Enter milliseconds and ignore run times."
@@ -33,7 +33,7 @@ explanation = "Each following task adds at most one period: 10 + 30 + 2 = 42 ms.
 
 [[item]]
 id = "ecu-bsw-io-services-q-0004"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain what 'a signal is defined once' means in the package, and what the forwarder does."
@@ -42,7 +42,7 @@ rubric = ["One container in the signal service holds the definition", "The conne
 
 [[item]]
 id = "ecu-bsw-io-services-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the device table of the digital service contain?"
@@ -50,7 +50,7 @@ back = "One pointer per driver. Each points to a structure with four functions: 
 
 [[item]]
 id = "ecu-bsw-io-services-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the difference between the requests 'set' and 'switch off'?"
@@ -58,7 +58,7 @@ back = "Set gives the signal a logical value, for normal control. Switch off wan
 
 [[item]]
 id = "ecu-bsw-io-services-q-0007"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "An output moves from an external chip to a microcontroller pin. What changes?"

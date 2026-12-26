@@ -14,7 +14,7 @@ sources:
     - { package: NeoIoSrv, path: "NeoIoSrv/neo_IoDiagAdapt" }
     - { package: NeoDSMBas, path: "NeoDSMBas/NeoDDRC" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_OsOverallConf.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

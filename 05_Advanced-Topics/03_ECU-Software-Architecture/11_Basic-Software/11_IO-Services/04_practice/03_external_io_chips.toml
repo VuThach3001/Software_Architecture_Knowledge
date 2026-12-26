@@ -2,7 +2,7 @@ note = "ecu-bsw-io-services-n-03-external-io-chips"
 
 [[item]]
 id = "ecu-bsw-io-services-q-0015"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A set call arrives while a test pulse runs on the same output of a power-stage chip. What does the driver do?"
@@ -12,7 +12,7 @@ explanation = "The driver only stores the wanted state and returns E_OK. The end
 
 [[item]]
 id = "ecu-bsw-io-services-q-0016"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why does the process of a chip driver first check the old read commands and then send new ones?"
@@ -22,7 +22,7 @@ explanation = "The process does not wait for the chip. It uses the answers to th
 
 [[item]]
 id = "ecu-bsw-io-services-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An error counter of a chip driver is 0. A bad run adds 3, a good run subtracts 1. The limits are 0 and 12 (invented numbers). The runs are: bad, bad, good, bad, bad. What is the counter now?"
@@ -33,7 +33,7 @@ explanation = "3, 6, 5, 8, 11. The limit of 12 is not reached, so the stages are
 
 [[item]]
 id = "ecu-bsw-io-services-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Invented period: a chip process runs every 20 ms. Explain why a fault can take almost 40 ms until the stored word shows it."
@@ -42,7 +42,7 @@ rubric = ["The fault may appear just after a read", "The next read is up to one 
 
 [[item]]
 id = "ecu-bsw-io-services-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name the four kinds of module folders in NeoIoExtDev."
@@ -50,7 +50,7 @@ back = "Chip drivers, sequencer modules for a chip with its own small programs, 
 
 [[item]]
 id = "ecu-bsw-io-services-q-0020"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does a changed bit reach an output that is switched over a serial channel?"
@@ -58,7 +58,7 @@ back = "The driver changes one bit in the data register. The hardware repeats th
 
 [[item]]
 id = "ecu-bsw-io-services-q-0021"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Name one advantage and one new risk of a smart chip on a serial link."
