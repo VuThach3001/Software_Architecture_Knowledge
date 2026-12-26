@@ -1,0 +1,54 @@
+note = "atlas-application-supervisor-n-05-neosysvar"
+
+[[item]]
+id = "atlas-application-supervisor-q-0025"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A variant must not take any flash memory when it is not wanted. Which package do you use?"
+options = ["`NeoSysVar`, with a software switch", "`NeoGConf`, with a system constant", "`Mem`, with a memory block", "`NeoSSwtS_CbF`, with a callback"]
+answer = 1
+explanation = "Only a system constant removes the code. With a software switch both variants stay in the binary."
+
+[[item]]
+id = "atlas-application-supervisor-q-0026"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Which file do you open to see in which byte and bit each switch is stored?"
+options = ["`neosswts_getswt.c`", "`neosswts_cbf.c`", "`neosswts_report.txt`", "`neosswts_process.pm`"]
+answer = 2
+explanation = "The generator writes the place of every switch into the report in `_neoout`."
+
+[[item]]
+id = "atlas-application-supervisor-q-0027"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe who does what when a new software switch is added."
+model_answer = "The component that needs the switch defines it with id, description, size and calibration label. The project adds the switch to the order list in `NeoConf`, which gives it a place in the memory block. The generator then writes the id, the table and the block definition. The function reads the switch with its id and selects the variant."
+rubric = ["The component defines the switch", "The project gives it a place in the order list", "The generator writes id and table", "The function reads the value and selects the variant"]
+
+[[item]]
+id = "atlas-application-supervisor-q-0028"
+type = "card"
+status = "draft"
+part = 2
+prompt = "How does a software switch select a variant?"
+back = "The function asks for the value with an id and takes one of the paths with a normal `if` or `switch`. All variants are in the binary."
+
+[[item]]
+id = "atlas-application-supervisor-q-0029"
+type = "card"
+status = "draft"
+part = 2
+prompt = "What does the reader of a switch get when the memory block is not valid?"
+back = "The value of the calibration data set, together with an error status."
+
+[[item]]
+id = "atlas-application-supervisor-q-0030"
+type = "card"
+status = "draft"
+part = 1
+prompt = "PreBuild or PostBuild: when is a software switch decided?"
+back = "Its value is decided after the build. Only its existence, size and place belong to the build."
