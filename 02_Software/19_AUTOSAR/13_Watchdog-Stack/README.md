@@ -48,8 +48,8 @@ Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Watchdog manager supervision types](01_learning/01_watchdog_manager_supervision_types.md) · [practice](04_practice/01_watchdog_manager_supervision_types.toml) | `01_learning/01_watchdog_manager_supervision_types.md` | draft |
-| 02 | [Watchdog interface](01_learning/02_watchdog_interface.md) · [practice](04_practice/02_watchdog_interface.toml) | `01_learning/02_watchdog_interface.md` | draft |
+| 01 | [Watchdog manager supervision types](01_learning/01_watchdog_manager_supervision_types.md) · [practice](04_practice/01_watchdog_manager_supervision_types.toml) | `01_learning/01_watchdog_manager_supervision_types.md` | reviewed |
+| 02 | [Watchdog interface](01_learning/02_watchdog_interface.md) · [practice](04_practice/02_watchdog_interface.toml) | `01_learning/02_watchdog_interface.md` | reviewed |
 
 ## In the Reference Package
 - `NeoWdgS` (WdgM, WdgIf), `NeoWdgSApl`, `Mcal/Wdg`.

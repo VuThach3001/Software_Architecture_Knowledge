@@ -2,7 +2,7 @@ note = "ar-watchdog-stack-n-01-watchdog-manager-supervision-types"
 
 [[item]]
 id = "ar-watchdog-stack-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A step of a safety function is skipped, but the function still ends in time. Which supervision type is made to find this?"
@@ -12,7 +12,7 @@ explanation = "Logical supervision compares the order of the checkpoints with a 
 
 [[item]]
 id = "ar-watchdog-stack-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented example: a deadline supervision has a maximum of 90 ms. The main function of WdgM runs every 40 ms. The code blocks right after the start checkpoint. After how many milliseconds, at the latest, does the main function find the fault?"
@@ -23,7 +23,7 @@ explanation = "In the worst case a main function run at 90 ms just misses the fa
 
 [[item]]
 id = "ar-watchdog-stack-q-0003"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "The standard wants WdgM_MainFunction in a task that is separate from the supervised code. Explain why, and explain what still protects an ECU when the main function itself stops running."
@@ -32,7 +32,7 @@ rubric = ["A hanging task would also stop the main function", "Without the main 
 
 [[item]]
 id = "ar-watchdog-stack-q-0004"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which kind of data is in `WdgM_Cfg.h`, and which in `WdgM_Cfg.c`?"
@@ -40,7 +40,7 @@ back = "The header has the feature switches, the table sizes and the symbolic na
 
 [[item]]
 id = "ar-watchdog-stack-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does a generated checkpoint function reach WdgM, and who calls the function?"
@@ -48,7 +48,7 @@ back = "It calls `WdgM_CheckpointReached` with the symbolic names of one entity 
 
 [[item]]
 id = "ar-watchdog-stack-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which supervision type can have a tolerance before the local status becomes EXPIRED?"
@@ -56,7 +56,7 @@ back = "Only alive supervision. It can go to FAILED first and recover. A bad dea
 
 [[item]]
 id = "ar-watchdog-stack-q-0007"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "In the invented example, the function reaches its end checkpoint once after 48 ms. The maximum is 35 ms. Then it runs normally again. What is the final result?"

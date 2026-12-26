@@ -2,7 +2,7 @@ note = "ar-watchdog-stack-n-02-watchdog-interface"
 
 [[item]]
 id = "ar-watchdog-stack-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which task belongs to the Watchdog Interface in the standard?"
@@ -12,7 +12,7 @@ explanation = "WdgIf only selects the driver. WdgM decides, the driver handles t
 
 [[item]]
 id = "ar-watchdog-stack-q-0009"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented example: a watchdog driver services its hardware every 40 ms. WdgM sets a trigger condition of 230 ms once and then hangs. How many more times does the driver service the hardware, if it divides the condition by its period and drops the remainder?"
@@ -23,7 +23,7 @@ explanation = "230 / 40 = 5.75, and the driver drops the remainder. The counter 
 
 [[item]]
 id = "ar-watchdog-stack-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Compare two faults in the invented example: WdgM hangs after a normal call, and WdgM reports STOPPED. In which case does the hardware run out earlier, and why?"
@@ -32,7 +32,7 @@ rubric = ["STOPPED runs out earlier", "STOPPED sets the counter to 0 at once", "
 
 [[item]]
 id = "ar-watchdog-stack-q-0011"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does one entry of the WdgIf device table hold?"
@@ -40,7 +40,7 @@ back = "Two function pointers of one driver instance: one to set the mode and on
 
 [[item]]
 id = "ar-watchdog-stack-q-0012"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the generated WdgIf file contain a second structure of function pointers?"
@@ -48,7 +48,7 @@ back = "The external watchdog has functions of its own that do not fit the two s
 
 [[item]]
 id = "ar-watchdog-stack-q-0013"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the trigger condition of a watchdog driver?"
@@ -56,7 +56,7 @@ back = "A permission to service the hardware for a limited time. The driver keep
 
 [[item]]
 id = "ar-watchdog-stack-q-0014"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Why is a trigger condition of 20 ms dangerous for a driver that divides by its 25 ms period?"

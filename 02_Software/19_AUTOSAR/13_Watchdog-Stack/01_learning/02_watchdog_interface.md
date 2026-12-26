@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.h" }
     - { package: configuration_output, path: "_neoout/WdgIf_Cfg.c" }
     - { package: configuration_output, path: "_neoout/WdgM_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

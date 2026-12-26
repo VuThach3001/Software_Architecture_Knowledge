@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/WdgM_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_WdgAlv_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_WdgDeadline_Report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
