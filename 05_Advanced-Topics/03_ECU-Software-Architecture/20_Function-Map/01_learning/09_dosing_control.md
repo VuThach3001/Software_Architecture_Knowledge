@@ -76,7 +76,7 @@ One small component that records status values for the emission law is not liste
 `__NeoDnoxCtl`, `__NeoSCRMon` and `__NeoUDC` hold only shared headers.
 
 ##### NeoDnoxCtl: system states
-`NeoCoSCR_Main` is the state machine. The components with SCRMon in the name do not switch the state themselves. Each looks at one state and reports to the state machine.
+`NeoCoSCR_Main` is the state machine. The components with `NeoSCRMon` in the name do not switch the state themselves. Each looks at one state and reports to the state machine.
 
 | Component | What it does | Works with |
 |---|---|---|

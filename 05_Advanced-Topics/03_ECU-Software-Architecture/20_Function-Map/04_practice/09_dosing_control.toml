@@ -8,7 +8,7 @@ type = "mcq"
 prompt = "Which component coordinates the states of the hydraulic dosing system, for example filling, pressure build-up and emptying?"
 options = ["`NeoPFC_Main`", "`NeoCoSCR_Main`", "`NeoUDC_Main`", "`NeoSCRMon_Idle`"]
 answer = 1
-explanation = "`NeoCoSCR_Main` is the state machine. The components with SCRMon in the name each evaluate one state and report to it."
+explanation = "`NeoCoSCR_Main` is the state machine. The components with `NeoSCRMon` in the name each evaluate one state and report to it."
 
 [[item]]
 id = "ecu-function-map-q-0902"
@@ -34,7 +34,7 @@ id = "ecu-function-map-q-0904"
 status = "draft"
 part = 2
 type = "card"
-prompt = "What do the components with SCRMon in the name do, and to whom do they report?"
+prompt = "What do the components with `NeoSCRMon` in the name do, and to whom do they report?"
 back = "Almost every one evaluates one state of the dosing system. They report to the state machine `NeoCoSCR_Main`, which changes the state."
 
 [[item]]

@@ -89,7 +89,7 @@ the positions, mainly `NeoExhMod_If` and the pipe model `NeoASMod_TempPipeSlw`.
 `__NeoExhMod` holds only shared headers.
 
 ##### NeoExhMgT: control of the exhaust temperature
-The components with ETCtl in the name form one controller with an outer and an inner loop, as in the textbook cascade.
+The components with `NeoETCtl` in the name form one controller with an outer and an inner loop, as in the textbook cascade.
 
 | Component | What it does | Works with |
 |---|---|---|

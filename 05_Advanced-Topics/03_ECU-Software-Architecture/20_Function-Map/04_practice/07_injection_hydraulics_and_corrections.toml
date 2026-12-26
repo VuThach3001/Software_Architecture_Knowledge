@@ -18,7 +18,7 @@ part = 2
 prompt = "Which component corrects the quantity because an earlier injection caused a pressure wave?"
 options = ["NeoInjHyd_BPP", "NeoInjHyd_CFA", "NeoQWC_Co", "NeoIVAdj_Co"]
 answer = 2
-explanation = "NeoQWC_Co handles pressure waves. BPP handles the pressure in the cylinder, CFA cold fuel, and IVAdj_Co the production code of the injector."
+explanation = "`NeoQWC_Co` handles pressure waves. `NeoInjHyd_BPP` handles the pressure in the cylinder, `NeoInjHyd_CFA` cold fuel, and `NeoIVAdj_Co` the production code of the injector."
 
 [[item]]
 id = "ecu-function-map-q-0703"
