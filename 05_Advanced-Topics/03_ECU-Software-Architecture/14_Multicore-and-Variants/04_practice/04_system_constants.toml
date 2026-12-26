@@ -2,7 +2,7 @@ note = "ecu-multicore-and-variants-n-04-system-constants"
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0023"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Who can change a system constant in a finished ECU?"
@@ -12,7 +12,7 @@ explanation = "The constant is used by the build tools. In the binary only the r
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0024"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A project changes a global constant only in the description file of the data stage. What is the risk?"
@@ -22,7 +22,7 @@ explanation = "The RTE generator reads the value from the ARXML value set. Both 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A project has one constant with three values and three independent constants with two values each. How many different builds are possible?"
@@ -33,7 +33,7 @@ explanation = "3 × 2 × 2 × 2 = 24."
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A variable is removed by a condition, but one reader in C has no condition. Another reader has a condition with an #else branch that uses 0. Which of the two is more dangerous, and why?"
@@ -42,7 +42,7 @@ rubric = ["Says that the first case stops the build", "Says that the second case
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the RTE generator learn which value set is valid?"
@@ -50,7 +50,7 @@ back = "The container EcucVariationResolver refers to predefined variants. Each 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0028"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is a macro that begins with Rte_SysCon_?"
@@ -58,7 +58,7 @@ back = "A number or the result of a condition that the RTE generator writes for 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which four steps of the build read system constants?"

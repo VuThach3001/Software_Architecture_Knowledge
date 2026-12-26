@@ -11,7 +11,7 @@ sources:
     - { package: NeoSwSACust, path: "NeoSwSACust" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

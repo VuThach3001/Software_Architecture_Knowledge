@@ -53,13 +53,13 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Core allocation](01_learning/01_core_allocation.md) · [practice](04_practice/01_core_allocation.toml) | `01_learning/01_core_allocation.md` | draft |
-| 02 | [Partitions and trust levels](01_learning/02_partitions_and_trust_levels.md) · [practice](04_practice/02_partitions_and_trust_levels.toml) | `01_learning/02_partitions_and_trust_levels.md` | draft |
-| 03 | [Cross-core data and spinlocks](01_learning/03_cross_core_data_and_spinlocks.md) · [practice](04_practice/03_cross_core_data_and_spinlocks.toml) | `01_learning/03_cross_core_data_and_spinlocks.md` | draft |
-| 04 | [System constants](01_learning/04_system_constants.md) · [practice](04_practice/04_system_constants.toml) | `01_learning/04_system_constants.md` | draft |
-| 05 | [Software switches](01_learning/05_software_switches.md) · [practice](04_practice/05_software_switches.toml) | `01_learning/05_software_switches.md` | draft |
-| 06 | [Device variants](01_learning/06_device_variants.md) · [practice](04_practice/06_device_variants.toml) | `01_learning/06_device_variants.md` | draft |
-| 07 | [Customer replacement switches](01_learning/07_customer_replacement_switches.md) · [practice](04_practice/07_customer_replacement_switches.toml) | `01_learning/07_customer_replacement_switches.md` | draft |
+| 01 | [Core allocation](01_learning/01_core_allocation.md) · [practice](04_practice/01_core_allocation.toml) | `01_learning/01_core_allocation.md` | reviewed |
+| 02 | [Partitions and trust levels](01_learning/02_partitions_and_trust_levels.md) · [practice](04_practice/02_partitions_and_trust_levels.toml) | `01_learning/02_partitions_and_trust_levels.md` | reviewed |
+| 03 | [Cross-core data and spinlocks](01_learning/03_cross_core_data_and_spinlocks.md) · [practice](04_practice/03_cross_core_data_and_spinlocks.toml) | `01_learning/03_cross_core_data_and_spinlocks.md` | reviewed |
+| 04 | [System constants](01_learning/04_system_constants.md) · [practice](04_practice/04_system_constants.toml) | `01_learning/04_system_constants.md` | reviewed |
+| 05 | [Software switches](01_learning/05_software_switches.md) · [practice](04_practice/05_software_switches.toml) | `01_learning/05_software_switches.md` | reviewed |
+| 06 | [Device variants](01_learning/06_device_variants.md) · [practice](04_practice/06_device_variants.toml) | `01_learning/06_device_variants.md` | reviewed |
+| 07 | [Customer replacement switches](01_learning/07_customer_replacement_switches.md) · [practice](04_practice/07_customer_replacement_switches.toml) | `01_learning/07_customer_replacement_switches.md` | reviewed |
 
 ## In the Reference Package
 - OS applications per core in the values of `NeoOs`, system constants in `NeoGConf`, software switches in `NeoSysVar`, device variants in `Mcal`, `NeoOs` and `NeoBswLib`, customer replacements in the `NeoSwS*` packages.

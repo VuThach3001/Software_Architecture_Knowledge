@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Mcu_Cfg_Machine.h" }
     - { package: Mcal, path: "Mcal/neo_Reg" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Arch.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

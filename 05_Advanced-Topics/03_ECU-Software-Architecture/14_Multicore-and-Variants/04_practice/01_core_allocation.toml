@@ -2,7 +2,7 @@ note = "ecu-multicore-and-variants-n-01-core-allocation"
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A helper function is called directly from a task on core 2 and from a task on core 4. Where does it run?"
@@ -12,7 +12,7 @@ explanation = "A plain C call has no core setting. The function runs where the c
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which entry finally decides the core of a task in the reference package?"
@@ -22,7 +22,7 @@ explanation = "The task name follows a naming rule for people. The reference OsA
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A function needs 0.45 ms every 15 ms. By how many percentage points does the load of the target core rise when you move the function there? Ignore extra copies."
@@ -33,7 +33,7 @@ explanation = "0.45 / 15 = 0.03, which is 3 %."
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "You move a filter from core 1 to core 5. The filter starts earlier than before, but its input is older. Explain why."
@@ -42,7 +42,7 @@ rubric = ["Names the order given by priority on one core", "Says that two cores 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which report shows all readers and writers of a message with their cores?"
@@ -50,7 +50,7 @@ back = "The message cross-reference of the data stage, neomsgcp_crossref.txt. Re
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the difference between moving a process and moving a task?"
@@ -58,7 +58,7 @@ back = "A process moves by changing its line in the schedule file. A task moves 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0007"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Can an AUTOSAR OS task migrate to another core at run time?"

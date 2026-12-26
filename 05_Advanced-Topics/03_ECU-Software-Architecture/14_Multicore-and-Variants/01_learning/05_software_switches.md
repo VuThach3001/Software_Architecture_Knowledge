@@ -14,7 +14,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoSysVar/NeoSSwtS/neosswts_confdata.xml" }
     - { package: configuration_output, path: "_neoout/neosswts_auto_conf.h" }
     - { package: configuration_output, path: "_neoout/neosswts_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

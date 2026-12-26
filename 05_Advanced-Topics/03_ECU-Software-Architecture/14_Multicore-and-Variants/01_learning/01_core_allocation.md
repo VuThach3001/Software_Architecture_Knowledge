@@ -11,7 +11,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsAppTaskRef, OsApplicationCoreRef, EcucCoreId] }
     - { package: logs, path: "_neolog/neobuild/module/data/neomsgcp_crossref.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

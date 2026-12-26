@@ -2,7 +2,7 @@ note = "ecu-multicore-and-variants-n-06-device-variants"
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0038"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Neither DEV nor DEV_X is defined. What is the result of #if (DEV == DEV_X)?"
@@ -12,7 +12,7 @@ explanation = "An unknown name counts as 0 in #if. The comparison is 0 == 0, whi
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0039"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which level of the machine selection do most C files of the reference package test?"
@@ -22,7 +22,7 @@ explanation = "About 330 of 360 files test the family. The sub type is used only
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0040"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A driver has 900 lines in a common file and 500 lines for each of 4 families. How many lines are saved compared with four separate complete drivers?"
@@ -33,7 +33,7 @@ explanation = "Separate: 4 × 1,400 = 5,600. With common file: 900 + 2,000 = 2,9
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0041"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "All driver files of all families are compiled, although only one family is used. Explain how this works, with one advantage and one disadvantage."
@@ -42,7 +42,7 @@ rubric = ["Names the guard on the family", "Says that unselected files become em
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the project configure only the exact sub type?"
@@ -50,7 +50,7 @@ back = "The generator derives type, device, family and properties from a table. 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0043"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How does the simulation on a PC fit into the device variants?"
@@ -58,7 +58,7 @@ back = "As a virtual device with one used core. The library header asks for it b
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0044"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "How can a device variant influence the core allocation?"

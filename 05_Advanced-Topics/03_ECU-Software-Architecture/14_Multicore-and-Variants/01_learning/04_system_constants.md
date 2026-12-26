@@ -15,7 +15,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecucpartition_ecucvalues.arxml", symbols: [EcucVariationResolver, PredefinedVariantRef] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data/neogconf_sy_dat.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

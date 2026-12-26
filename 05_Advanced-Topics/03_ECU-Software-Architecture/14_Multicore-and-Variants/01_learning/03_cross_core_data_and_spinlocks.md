@@ -13,7 +13,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h" }
     - { package: logs, path: "_neolog/neobuild/module/data/neomsgcp_crossref.txt" }
     - { package: logs, path: "_neolog/neobuild/module/data/coherency_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

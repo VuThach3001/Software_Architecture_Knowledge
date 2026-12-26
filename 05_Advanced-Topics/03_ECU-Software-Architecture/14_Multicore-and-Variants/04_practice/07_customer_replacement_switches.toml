@@ -2,7 +2,7 @@ note = "ecu-multicore-and-variants-n-07-customer-replacement-switches"
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0045"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which question does a replacement switch answer?"
@@ -12,7 +12,7 @@ explanation = "Each signal needs exactly one producer. The switch selects it for
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0046"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The schedule contains a process that no component requires in this variant. What does the build do?"
@@ -22,7 +22,7 @@ explanation = "The scheduling extension compares the schedule with the requireme
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The adapter is not compiled, but the library archive is in the link command. What happens to the library function?"
@@ -32,7 +32,7 @@ explanation = "The linker takes an object from an archive only if one of its sym
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0048"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A library value has 10 mV per bit. The own variable has 1 mV per bit. The library writes 125. Which value in mV does the adapter write?"
@@ -43,7 +43,7 @@ explanation = "125 × 10 = 1,250, and one bit is 1 mV."
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0049"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Both the own function and the adapter write the same signal. The adapter runs later in the same task. What do you see, and with which report can you find it before the first test?"
@@ -52,7 +52,7 @@ rubric = ["Says that the build gives no error", "Says that the last writer wins"
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Where does an adapter component write its condition?"
@@ -60,7 +60,7 @@ back = "At the requirement of the process, at each accessed variable in the desc
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0051"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which step of the build does not know the replacement switch at all?"
@@ -68,7 +68,7 @@ back = "The linker. It only follows the references that are left after the prepr
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can one schedule file serve several variants?"

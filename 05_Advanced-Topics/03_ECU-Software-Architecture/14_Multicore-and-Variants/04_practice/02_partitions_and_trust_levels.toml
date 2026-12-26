@@ -2,7 +2,7 @@ note = "ecu-multicore-and-variants-n-02-partitions-and-trust-levels"
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0008"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "What does the word \"trusted\" say about an OS-Application?"
@@ -12,7 +12,7 @@ explanation = "Trust describes rights, not quality. An error in a trusted applic
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0009"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A line in the schedule file moves a process to a task of another OS-Application. What happens to the partition list for the RTE?"
@@ -22,7 +22,7 @@ explanation = "For old processes wrapped as components, the generator takes the 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0010"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "A function in P5 must store a request in the data of P1. Both partitions are non-trusted, and memory protection is active. Which way works?"
@@ -32,7 +32,7 @@ explanation = "A direct call keeps the rights of the caller. CallTrustedFunction
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0011"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "After a move, a component runs in partition P5, but its variable still lies in the memory region of P1. Both partitions are non-trusted and memory protection is active. Describe what happens, and why the build did not find it."
@@ -41,7 +41,7 @@ rubric = ["Names the write access from the wrong partition", "Names the violatio
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0012"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the relation between EcucPartition and OS-Application?"
@@ -49,7 +49,7 @@ back = "EcucPartition is the view of the ECU configuration. An OS-Application im
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0013"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name the three ways to use a function of another partition."
@@ -57,7 +57,7 @@ back = "Activate a task or set an event there, use CallTrustedFunction, or call 
 
 [[item]]
 id = "ecu-multicore-and-variants-q-0014"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "To which OS-Application does a spinlock belong?"

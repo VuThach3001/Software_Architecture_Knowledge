@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [EcucPartition, OsApplication, OsAppEcucPartitionRef] }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_EcucConfigExport_EcucValues.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_EcucPartition_EcucValues.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
