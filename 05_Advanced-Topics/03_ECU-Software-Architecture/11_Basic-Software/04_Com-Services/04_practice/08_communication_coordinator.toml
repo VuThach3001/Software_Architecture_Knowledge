@@ -2,7 +2,7 @@ note = "ecu-bsw-com-services-n-08-communication-coordinator"
 
 [[item]]
 id = "ecu-bsw-com-services-q-0051"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the request function of the demand layer do when a function asks for full communication?"
@@ -12,7 +12,7 @@ explanation = "The bit is evaluated later in the FlexRay task, which then calls 
 
 [[item]]
 id = "ecu-bsw-com-services-q-0052"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented size: each demand bit has a calibration array of 3 bytes that selects partial networks. How many partial networks can it select?"
@@ -23,7 +23,7 @@ explanation = "3 x 8 = 24 bits, one for each partial network."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0053"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The demand word reads 0x0208. How many users still ask for communication?"
@@ -34,7 +34,7 @@ explanation = "0x208 = 0x200 + 0x008, so bits 9 and 3 are set."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0054"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Older code can only say that it needs communication now. How does the adapter turn this into a demand that also ends?"
@@ -43,7 +43,7 @@ rubric = ["Calls increment a counter", "A moving counter means demand", "A delay
 
 [[item]]
 id = "ecu-bsw-com-services-q-0067"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A suppression rule removes a bus request at a limit. Why does it need two thresholds?"
@@ -53,7 +53,7 @@ explanation = "One threshold starts the suppression and another one ends it. A v
 
 [[item]]
 id = "ecu-bsw-com-services-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can a bus trace show which function keeps this ECU awake?"
@@ -61,7 +61,7 @@ back = "The network-management message can carry one bit each for selected funct
 
 [[item]]
 id = "ecu-bsw-com-services-q-0057"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does the package send all requests to ComM in every cycle?"
@@ -69,7 +69,7 @@ back = "ComM then always has the complete picture, and a single request cannot g
 
 [[item]]
 id = "ecu-bsw-com-services-q-0058"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "The demand word is 0 and the bus is still awake. What follows?"

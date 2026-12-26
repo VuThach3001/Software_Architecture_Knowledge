@@ -14,7 +14,7 @@ sources:
     - { package: NeoComServices, path: "IpduM/IpduM_MainFunctionRx.c" }
     - { package: configuration_output, path: "_neoout/LdCom_PBcfg.c" }
     - { package: NeoComServices, path: "LdCom/LdCom_Receive.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

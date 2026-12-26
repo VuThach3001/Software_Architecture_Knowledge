@@ -52,14 +52,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name):
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Com services package tour](01_learning/01_com_services_package_tour.md) · [practice](04_practice/01_com_services_package_tour.toml) | `01_learning/01_com_services_package_tour.md` | draft |
-| 02 | [Com](01_learning/02_com.md) · [practice](04_practice/02_com.toml) | `01_learning/02_com.md` | draft |
-| 03 | [PDU router](01_learning/03_pdu_router.md) · [practice](04_practice/03_pdu_router.toml) | `01_learning/03_pdu_router.md` | draft |
-| 04 | [Network management interface](01_learning/04_network_management_interface.md) · [practice](04_practice/04_network_management_interface.toml) | `01_learning/04_network_management_interface.md` | draft |
-| 05 | [IPDU multiplexer and large data com](01_learning/05_ipdu_multiplexer_and_large_data_com.md) · [practice](04_practice/05_ipdu_multiplexer_and_large_data_com.toml) | `01_learning/05_ipdu_multiplexer_and_large_data_com.md` | draft |
-| 06 | [Network matrix to configuration](01_learning/06_network_matrix_to_configuration.md) · [practice](04_practice/06_network_matrix_to_configuration.toml) | `01_learning/06_network_matrix_to_configuration.md` | draft |
-| 07 | [Vehicle communication layers](01_learning/07_vehicle_communication_layers.md) · [practice](04_practice/07_vehicle_communication_layers.toml) | `01_learning/07_vehicle_communication_layers.md` | draft |
-| 08 | [Communication coordinator](01_learning/08_communication_coordinator.md) · [practice](04_practice/08_communication_coordinator.toml) | `01_learning/08_communication_coordinator.md` | draft |
+| 01 | [Com services package tour](01_learning/01_com_services_package_tour.md) · [practice](04_practice/01_com_services_package_tour.toml) | `01_learning/01_com_services_package_tour.md` | reviewed |
+| 02 | [Com](01_learning/02_com.md) · [practice](04_practice/02_com.toml) | `01_learning/02_com.md` | reviewed |
+| 03 | [PDU router](01_learning/03_pdu_router.md) · [practice](04_practice/03_pdu_router.toml) | `01_learning/03_pdu_router.md` | reviewed |
+| 04 | [Network management interface](01_learning/04_network_management_interface.md) · [practice](04_practice/04_network_management_interface.toml) | `01_learning/04_network_management_interface.md` | reviewed |
+| 05 | [IPDU multiplexer and large data com](01_learning/05_ipdu_multiplexer_and_large_data_com.md) · [practice](04_practice/05_ipdu_multiplexer_and_large_data_com.toml) | `01_learning/05_ipdu_multiplexer_and_large_data_com.md` | reviewed |
+| 06 | [Network matrix to configuration](01_learning/06_network_matrix_to_configuration.md) · [practice](04_practice/06_network_matrix_to_configuration.toml) | `01_learning/06_network_matrix_to_configuration.md` | reviewed |
+| 07 | [Vehicle communication layers](01_learning/07_vehicle_communication_layers.md) · [practice](04_practice/07_vehicle_communication_layers.toml) | `01_learning/07_vehicle_communication_layers.md` | reviewed |
+| 08 | [Communication coordinator](01_learning/08_communication_coordinator.md) · [practice](04_practice/08_communication_coordinator.toml) | `01_learning/08_communication_coordinator.md` | reviewed |
 
 ## In the Reference Package
 - `NeoComServices` (Com, ComM, PduR, Nm, LdCom, IpduM), `NeoComVeh` (interface layer, signal layer, network matrix), `NeoComCo` (network-management application adapters).

@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neonmappl_std_comm_lcfg.c" }
     - { package: configuration_output, path: "_neoout/neonmappl_usrdata_activebits_cfg.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

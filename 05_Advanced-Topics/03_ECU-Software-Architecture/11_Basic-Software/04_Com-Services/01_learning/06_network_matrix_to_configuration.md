@@ -12,7 +12,7 @@ sources:
     - { package: NeoComVeh, path: "neo_NeoComScl/neo_NeoComScl.neobam" }
     - { package: forwarded_values, path: "_neofwd/ecuc_configuration_values_fwd.arxml" }
     - { package: configuration_output, path: "_neoout/Com_Model_Export.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

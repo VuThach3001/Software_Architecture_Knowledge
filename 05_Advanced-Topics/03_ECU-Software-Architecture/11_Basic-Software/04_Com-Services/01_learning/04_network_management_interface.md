@@ -14,7 +14,7 @@ sources:
     - { package: NeoComServices, path: "Nm/Nm_Extensions.c" }
     - { package: NeoComServices, path: "Nm/Nm_MainFunction.c" }
     - { package: configuration_output, path: "_neoout/neonmappl_std_nm_lcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-bsw-com-services-n-01-com-services-package-tour"
 
 [[item]]
 id = "ecu-bsw-com-services-q-0001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which route carries almost all received Com signals to the application in the reference package?"
@@ -12,7 +12,7 @@ explanation = "Both routes exist, but the generated vehicle layer makes nearly a
 
 [[item]]
 id = "ecu-bsw-com-services-q-0002"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented numbers: a configuration has 50 receive signals. The vehicle layer reads 38 of them by name, and the RTE reads 2 others. How many signals have no read call?"
@@ -23,7 +23,7 @@ explanation = "50 - (38 + 2) = 10. This is no error by itself. A matrix also des
 
 [[item]]
 id = "ecu-bsw-com-services-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented times: a value waits at most 4 ms for the converting task and at most 20 ms for the reading task. The tasks are independent. What is the largest total waiting time, without run time?"
@@ -34,7 +34,7 @@ explanation = "Both waits can be at their maximum in the same transfer: 4 + 20 =
 
 [[item]]
 id = "ecu-bsw-com-services-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A periodic function reads an old value, but the Com signal buffer already holds the new one. Where do you look next, and in which order?"
@@ -43,7 +43,7 @@ rubric = ["Raw value first", "Then the global message", "Then the reader's own c
 
 [[item]]
 id = "ecu-bsw-com-services-q-0005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which package holds Com, PduR, IpduM, LdCom, Nm and ComM?"
@@ -51,7 +51,7 @@ back = "NeoComServices. NeoComVeh holds the vehicle layer, and NeoComCo holds th
 
 [[item]]
 id = "ecu-bsw-com-services-q-0006"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "What do the two numbers in the ending `__C<n>_<m>` of a message copy mean?"
@@ -59,7 +59,7 @@ back = "The first is the priority, the second is the core number of the task tha
 
 [[item]]
 id = "ecu-bsw-com-services-q-0007"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "How do you find out quickly whether a project moves its signals through the RTE?"

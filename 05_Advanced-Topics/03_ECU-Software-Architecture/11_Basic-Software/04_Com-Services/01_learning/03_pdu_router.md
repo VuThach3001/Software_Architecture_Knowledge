@@ -12,7 +12,7 @@ sources:
     - { package: NeoComServices, path: "PduR/PduR_Gateway_IfRxInd.c" }
     - { package: NeoComServices, path: "PduR/PduR_Gateway_TTIfTransmit_Buf.c" }
     - { package: NeoComServices, path: "PduR/PduR_Gateway_TTIfTransmit_FiFo.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

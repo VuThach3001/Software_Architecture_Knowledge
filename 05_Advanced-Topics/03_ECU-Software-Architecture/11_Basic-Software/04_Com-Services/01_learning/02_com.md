@@ -15,7 +15,7 @@ sources:
     - { package: NeoComServices, path: "Com/Com_MainFunctionTx.c" }
     - { package: NeoComServices, path: "Com/Com_TriggerTransmit.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

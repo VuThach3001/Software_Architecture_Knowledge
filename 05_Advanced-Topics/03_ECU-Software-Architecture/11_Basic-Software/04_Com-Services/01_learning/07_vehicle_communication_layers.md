@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neocomscl_coor_auto_fr.c" }
     - { package: configuration_output, path: "_neoout/neocomscl_coor_auto.c" }
     - { package: configuration_output, path: "_neoout/neocomscl_coor_pdu_cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

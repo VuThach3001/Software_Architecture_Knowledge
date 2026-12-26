@@ -2,7 +2,7 @@ note = "ecu-bsw-com-services-n-04-network-management-interface"
 
 [[item]]
 id = "ecu-bsw-com-services-q-0062"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which part of Nm needs `Nm_MainFunction` according to the standard?"
@@ -12,7 +12,7 @@ explanation = "The coordinator has timers. The bus modules run their own timers,
 
 [[item]]
 id = "ecu-bsw-com-services-q-0024"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented numbers: Nm has one function table per bus type with 12 entries, and three bus types are configured. How many entries does it hold in total?"
@@ -23,7 +23,7 @@ explanation = "3 x 12 = 36. Services that a bus module does not offer point to a
 
 [[item]]
 id = "ecu-bsw-com-services-q-0063"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Another node has started the network. What is the job of the generated user callback in the reference package's design?"
@@ -33,7 +33,7 @@ explanation = "The passive start becomes a demand, as if an application had aske
 
 [[item]]
 id = "ecu-bsw-com-services-q-0026"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A bus should sleep but stays awake. How does the Nm state tell you whether this ECU or another node is the cause?"
@@ -42,7 +42,7 @@ rubric = ["Read the Nm state", "Normal operation points to this ECU", "Ready sle
 
 [[item]]
 id = "ecu-bsw-com-services-q-0027"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the main job of the Nm module?"
@@ -50,7 +50,7 @@ back = "It takes network requests from ComM and passes them to the network-manag
 
 [[item]]
 id = "ecu-bsw-com-services-q-0028"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does user data via Com mean?"
@@ -58,7 +58,7 @@ back = "The free bytes of the network-management message are a normal Com PDU. C
 
 [[item]]
 id = "ecu-bsw-com-services-q-0029"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "Which two messages reach ComM when another node starts the FlexRay bus?"

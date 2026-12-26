@@ -2,7 +2,7 @@ note = "ecu-bsw-com-services-n-05-ipdu-multiplexer-and-large-data-com"
 
 [[item]]
 id = "ecu-bsw-com-services-q-0030"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "IpduM receives a PDU whose selector is not in its table. What happens?"
@@ -12,7 +12,7 @@ explanation = "The search finds no entry, so no dynamic part is passed on. The s
 
 [[item]]
 id = "ecu-bsw-com-services-q-0031"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented numbers: three multiplexed PDUs have 4, 8 and 2 dynamic layouts. Two of them also have a static part. How many PDUs does Com get from them?"
@@ -23,7 +23,7 @@ explanation = "4 + 8 + 2 = 14 dynamic parts, plus 2 static parts, gives 16."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An invented sender transmits a multiplexed PDU every 20 ms and goes through 6 layouts in a fixed round. How often does one layout arrive?"
@@ -34,7 +34,7 @@ explanation = "6 x 20 ms = 120 ms. The static part arrives with every frame, so 
 
 [[item]]
 id = "ecu-bsw-com-services-q-0033"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Compare a Com signal and an LdCom PDU: unit, storage in the module, and way to the application in this package."
@@ -43,7 +43,7 @@ rubric = ["Signal versus whole PDU", "Com stores, LdCom does not", "Vehicle laye
 
 [[item]]
 id = "ecu-bsw-com-services-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a selector field?"
@@ -51,7 +51,7 @@ back = "A few bits in a multiplexed PDU. They say which layout the dynamic part 
 
 [[item]]
 id = "ecu-bsw-com-services-q-0064"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which job of IpduM needs its main functions, and which one does not?"
@@ -59,7 +59,7 @@ back = "Containers need them, because a container can be unpacked or sent later.
 
 [[item]]
 id = "ecu-bsw-com-services-q-0036"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "One frame with a dynamic and a static part arrives. How many receive indications does Com get?"

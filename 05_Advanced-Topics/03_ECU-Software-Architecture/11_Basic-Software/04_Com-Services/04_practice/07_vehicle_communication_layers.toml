@@ -2,7 +2,7 @@ note = "ecu-bsw-com-services-n-07-vehicle-communication-layers"
 
 [[item]]
 id = "ecu-bsw-com-services-q-0044"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "How are the conversion functions of the signal layer divided?"
@@ -12,7 +12,7 @@ explanation = "There is one conversion per PDU, for receiving and for sending, e
 
 [[item]]
 id = "ecu-bsw-com-services-q-0045"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "The signal mapping gives a factor of 0.5 and an offset of -40. The raw value is 200. What does the conversion write?"
@@ -23,7 +23,7 @@ explanation = "200 x 0.5 - 40 = 60."
 
 [[item]]
 id = "ecu-bsw-com-services-q-0065"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented numbers: a transfer counter has 3 bits, and its PDU arrives every 50 ms. After which time does the counter show the same number again?"
@@ -34,7 +34,7 @@ explanation = "3 bits give 2^3 = 8 values, and 8 x 50 ms = 400 ms. The reader mu
 
 [[item]]
 id = "ecu-bsw-com-services-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the copy step do if the transfer counter has moved during the copy?"
@@ -44,7 +44,7 @@ explanation = "The step reads the counter before and after the copy. A differenc
 
 [[item]]
 id = "ecu-bsw-com-services-q-0066"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Why does the coordinator start the job tasks from the FlexRay clock and not from the clock of the ECU?"
@@ -53,7 +53,7 @@ rubric = ["Frames have fixed time slots", "The order of the steps before the slo
 
 [[item]]
 id = "ecu-bsw-com-services-q-0049"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between the signal layer and the interface layer?"
@@ -61,7 +61,7 @@ back = "The signal layer copies and converts each signal. The interface layer sw
 
 [[item]]
 id = "ecu-bsw-com-services-q-0050"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "An application value looks wrong. Which two variables do you compare in the conversion function, and what follows?"
