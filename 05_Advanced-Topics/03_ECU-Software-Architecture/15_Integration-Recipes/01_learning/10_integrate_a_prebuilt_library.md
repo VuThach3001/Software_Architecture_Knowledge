@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/obj_linker_cmd.lcf" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/relocatable.map" }
     - { package: logs, path: "_neolog/neobuild/fileinfo.csv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

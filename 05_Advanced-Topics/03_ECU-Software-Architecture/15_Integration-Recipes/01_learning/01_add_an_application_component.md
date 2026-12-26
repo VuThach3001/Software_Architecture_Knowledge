@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_NeoSched_Reduced.txt" }
     - { package: logs, path: "_neolog/neobuild/fileinfo.csv" }
     - { package: logs, path: "_neolog/neobuild/module/data/neomsgcp_crossref.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

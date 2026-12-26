@@ -3,7 +3,7 @@ note = "ecu-integration-recipes-n-03-add-a-bsw-module-configuration"
 [[item]]
 id = "ecu-integration-recipes-q-0015"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the values file of `MemIf` also contain a small configuration for the `Rte`?"
 options = ["It sets the priority of the main function", "It replaces the parameter definition", "It selects the core of the module", "It tells the RTE that the module exists"]
@@ -13,7 +13,7 @@ explanation = "The container points to the implementation in the module descript
 [[item]]
 id = "ecu-integration-recipes-q-0016"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You set a parameter and want to know which value the generator really used. Which file do you open?"
 options = ["The parameter definition of the module", "The report of the module in `_neoout`", "Your own values file in `NeoConf`", "The build action manifest of the module"]
@@ -23,7 +23,7 @@ explanation = "The report shows the final value, after defaults and forwarded va
 [[item]]
 id = "ecu-integration-recipes-q-0017"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A module reports a fault after 20 cycles without a pulse. Its main function is called every 20 ms. After how many milliseconds does the report come?"
 answer = 400
@@ -33,7 +33,7 @@ explanation = "20 × 20 ms = 400 ms."
 [[item]]
 id = "ecu-integration-recipes-q-0018"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A colleague edits a generated header in `_neoout` for a quick test. Why is this a bad idea, and what is the right way?"
 model_answer = "The next build generates the header again and the change is lost. The report and the processed values also no longer match the code. The right way is to change the value in the values file under NeoConf and to build again."
@@ -42,7 +42,7 @@ rubric = ["The next build overwrites the file", "The change is lost", "Report an
 [[item]]
 id = "ecu-integration-recipes-q-0019"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does a delivered template with the ending `_tpl` ask from the project?"
 back = "To copy it, to choose the right lock for each exclusive area, and to complete it with a review."
@@ -50,7 +50,7 @@ back = "To copy it, to choose the right lock for each exclusive area, and to com
 [[item]]
 id = "ecu-integration-recipes-q-0020"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Four generated files of `MemIf` in `_neoout`, and who reads them?"
 back = "`Cfg.h`: compiler. `Cfg_BSWMD.arxml`: RTE generator. `EcucValuesPro.arxml`: tools and people. `Report.txt`: people."
@@ -58,7 +58,7 @@ back = "`Cfg.h`: compiler. `Cfg_BSWMD.arxml`: RTE generator. `EcucValuesPro.arxm
 [[item]]
 id = "ecu-integration-recipes-q-0021"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Why must you check *where* the main function is called, and not only *that* it is called?"
 back = "The period in the parameter and the raster of the task are two separate entries. If they differ, all times of the module are wrong by a constant factor."

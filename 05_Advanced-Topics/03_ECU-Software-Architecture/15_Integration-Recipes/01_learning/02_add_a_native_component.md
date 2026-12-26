@@ -14,7 +14,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_extr.arxml" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_sys_extr.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_Rte_EcucValues.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

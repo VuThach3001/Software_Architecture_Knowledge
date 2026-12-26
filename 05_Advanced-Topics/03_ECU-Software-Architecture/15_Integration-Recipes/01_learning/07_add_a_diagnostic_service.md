@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.h" }
     - { package: configuration_output, path: "_neoout/odxinformation.xml" }
     - { package: logs, path: "_neolog/neofw/project.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

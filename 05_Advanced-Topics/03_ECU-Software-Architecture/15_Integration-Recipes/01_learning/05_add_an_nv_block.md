@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/NvM_Report.txt" }
     - { package: configuration_output, path: "_neoout/Fee_Report.txt" }
     - { package: configuration_output, path: "_neoout/neo_EepAdaptDGS_Report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

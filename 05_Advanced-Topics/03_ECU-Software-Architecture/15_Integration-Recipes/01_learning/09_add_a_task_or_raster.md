@@ -14,7 +14,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsMeasmt/neo_OsMeasmt_EcucValues.arxml" }
     - { package: NeoConf, path: "NeoConf/NeoOsShell/neo_osarschedextn_schedcfg.neosched" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_RasterCnt_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

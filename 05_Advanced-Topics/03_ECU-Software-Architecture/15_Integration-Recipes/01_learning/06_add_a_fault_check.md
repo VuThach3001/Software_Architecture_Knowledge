@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
     - { package: configuration_output, path: "_neoout/neodfc_auto_conf.c" }
     - { package: configuration_output, path: "_neoout/neoddrc_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

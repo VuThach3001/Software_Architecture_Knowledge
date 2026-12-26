@@ -13,7 +13,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/data/_merged_dat.c" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
     - { package: logs, path: "_neolog/neobuild/module/data/ice_user.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

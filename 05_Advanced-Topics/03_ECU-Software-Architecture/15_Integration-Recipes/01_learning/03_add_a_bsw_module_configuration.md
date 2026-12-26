@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/MemIf_Report.txt" }
     - { package: configuration_output, path: "_neoout/MemIf_EcucValuesPro.arxml" }
     - { package: logs, path: "_neolog/neofw/project.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

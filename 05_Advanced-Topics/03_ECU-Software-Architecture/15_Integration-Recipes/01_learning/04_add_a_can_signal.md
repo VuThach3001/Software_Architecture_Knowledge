@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Com_Cfg_SymbolicNames.h" }
     - { package: configuration_output, path: "_neoout/Com_PBcfg.c" }
     - { package: logs, path: "_neolog/neofw/project.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

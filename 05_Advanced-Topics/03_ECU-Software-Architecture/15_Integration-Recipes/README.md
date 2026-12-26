@@ -50,16 +50,16 @@ names, ids and numbers are invented. Each note has seven practice items in `04_p
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Add an application component](01_learning/01_add_an_application_component.md) · [practice](04_practice/01_add_an_application_component.toml) | `01_learning/01_add_an_application_component.md` | draft |
-| 02 | [Add a native component](01_learning/02_add_a_native_component.md) · [practice](04_practice/02_add_a_native_component.toml) | `01_learning/02_add_a_native_component.md` | draft |
-| 03 | [Add a BSW module configuration](01_learning/03_add_a_bsw_module_configuration.md) · [practice](04_practice/03_add_a_bsw_module_configuration.toml) | `01_learning/03_add_a_bsw_module_configuration.md` | draft |
-| 04 | [Add a CAN signal](01_learning/04_add_a_can_signal.md) · [practice](04_practice/04_add_a_can_signal.toml) | `01_learning/04_add_a_can_signal.md` | draft |
-| 05 | [Add an NV block](01_learning/05_add_an_nv_block.md) · [practice](04_practice/05_add_an_nv_block.toml) | `01_learning/05_add_an_nv_block.md` | draft |
-| 06 | [Add a fault check](01_learning/06_add_a_fault_check.md) · [practice](04_practice/06_add_a_fault_check.toml) | `01_learning/06_add_a_fault_check.md` | draft |
-| 07 | [Add a diagnostic service](01_learning/07_add_a_diagnostic_service.md) · [practice](04_practice/07_add_a_diagnostic_service.toml) | `01_learning/07_add_a_diagnostic_service.md` | draft |
-| 08 | [Add a calibration parameter](01_learning/08_add_a_calibration_parameter.md) · [practice](04_practice/08_add_a_calibration_parameter.toml) | `01_learning/08_add_a_calibration_parameter.md` | draft |
-| 09 | [Add a task or raster](01_learning/09_add_a_task_or_raster.md) · [practice](04_practice/09_add_a_task_or_raster.toml) | `01_learning/09_add_a_task_or_raster.md` | draft |
-| 10 | [Integrate a prebuilt library](01_learning/10_integrate_a_prebuilt_library.md) · [practice](04_practice/10_integrate_a_prebuilt_library.toml) | `01_learning/10_integrate_a_prebuilt_library.md` | draft |
+| 01 | [Add an application component](01_learning/01_add_an_application_component.md) · [practice](04_practice/01_add_an_application_component.toml) | `01_learning/01_add_an_application_component.md` | reviewed |
+| 02 | [Add a native component](01_learning/02_add_a_native_component.md) · [practice](04_practice/02_add_a_native_component.toml) | `01_learning/02_add_a_native_component.md` | reviewed |
+| 03 | [Add a BSW module configuration](01_learning/03_add_a_bsw_module_configuration.md) · [practice](04_practice/03_add_a_bsw_module_configuration.toml) | `01_learning/03_add_a_bsw_module_configuration.md` | reviewed |
+| 04 | [Add a CAN signal](01_learning/04_add_a_can_signal.md) · [practice](04_practice/04_add_a_can_signal.toml) | `01_learning/04_add_a_can_signal.md` | reviewed |
+| 05 | [Add an NV block](01_learning/05_add_an_nv_block.md) · [practice](04_practice/05_add_an_nv_block.toml) | `01_learning/05_add_an_nv_block.md` | reviewed |
+| 06 | [Add a fault check](01_learning/06_add_a_fault_check.md) · [practice](04_practice/06_add_a_fault_check.toml) | `01_learning/06_add_a_fault_check.md` | reviewed |
+| 07 | [Add a diagnostic service](01_learning/07_add_a_diagnostic_service.md) · [practice](04_practice/07_add_a_diagnostic_service.toml) | `01_learning/07_add_a_diagnostic_service.md` | reviewed |
+| 08 | [Add a calibration parameter](01_learning/08_add_a_calibration_parameter.md) · [practice](04_practice/08_add_a_calibration_parameter.toml) | `01_learning/08_add_a_calibration_parameter.md` | reviewed |
+| 09 | [Add a task or raster](01_learning/09_add_a_task_or_raster.md) · [practice](04_practice/09_add_a_task_or_raster.toml) | `01_learning/09_add_a_task_or_raster.md` | reviewed |
+| 10 | [Integrate a prebuilt library](01_learning/10_integrate_a_prebuilt_library.md) · [practice](04_practice/10_integrate_a_prebuilt_library.toml) | `01_learning/10_integrate_a_prebuilt_library.md` | reviewed |
 
 ## In the Reference Package
 - Builds on the configuration process, code generation and RTE units.
