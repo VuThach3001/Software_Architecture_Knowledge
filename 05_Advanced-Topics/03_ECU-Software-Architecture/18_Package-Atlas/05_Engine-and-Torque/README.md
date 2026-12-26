@@ -68,14 +68,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoCoEng — engine state and operating mode for all functions](01_learning/01_NeoCoEng.md) · [practice](04_practice/01_NeoCoEng.toml) | `01_learning/01_NeoCoEng.md` | draft |
-| 02 | [NeoEngDem — demands that come from the engine itself](01_learning/02_NeoEngDem.md) · [practice](04_practice/02_NeoEngDem.toml) | `01_learning/02_NeoEngDem.md` | draft |
-| 03 | [NeoEngM — helpers around the engine mechanics and the oil service](01_learning/03_NeoEngM.md) · [practice](04_practice/03_NeoEngM.toml) | `01_learning/03_NeoEngM.md` | draft |
-| 04 | [NeoEngStrt — from the start request to the running engine](01_learning/04_NeoEngStrt.md) · [practice](04_practice/04_NeoEngStrt.toml) | `01_learning/04_NeoEngStrt.md` | draft |
-| 05 | [NeoEngTmr — how long the engine has run and how long it stood](01_learning/05_NeoEngTmr.md) · [practice](04_practice/05_NeoEngTmr.toml) | `01_learning/05_NeoEngTmr.md` | draft |
-| 06 | [NeoSysCo — the observer for on-board diagnosis](01_learning/06_NeoSysCo.md) · [practice](04_practice/06_NeoSysCo.toml) | `01_learning/06_NeoSysCo.md` | draft |
-| 07 | [NeoTCE — one torque for the slow path, one for the fast path](01_learning/07_NeoTCE.md) · [practice](04_practice/07_NeoTCE.toml) | `01_learning/07_NeoTCE.md` | draft |
-| 08 | [NeoTME — the torque model between torque and fuel](01_learning/08_NeoTME.md) · [practice](04_practice/08_NeoTME.toml) | `01_learning/08_NeoTME.md` | draft |
+| 01 | [NeoCoEng — engine state and operating mode for all functions](01_learning/01_NeoCoEng.md) · [practice](04_practice/01_NeoCoEng.toml) | `01_learning/01_NeoCoEng.md` | reviewed |
+| 02 | [NeoEngDem — demands that come from the engine itself](01_learning/02_NeoEngDem.md) · [practice](04_practice/02_NeoEngDem.toml) | `01_learning/02_NeoEngDem.md` | reviewed |
+| 03 | [NeoEngM — helpers around the engine mechanics and the oil service](01_learning/03_NeoEngM.md) · [practice](04_practice/03_NeoEngM.toml) | `01_learning/03_NeoEngM.md` | reviewed |
+| 04 | [NeoEngStrt — from the start request to the running engine](01_learning/04_NeoEngStrt.md) · [practice](04_practice/04_NeoEngStrt.toml) | `01_learning/04_NeoEngStrt.md` | reviewed |
+| 05 | [NeoEngTmr — how long the engine has run and how long it stood](01_learning/05_NeoEngTmr.md) · [practice](04_practice/05_NeoEngTmr.toml) | `01_learning/05_NeoEngTmr.md` | reviewed |
+| 06 | [NeoSysCo — the observer for on-board diagnosis](01_learning/06_NeoSysCo.md) · [practice](04_practice/06_NeoSysCo.toml) | `01_learning/06_NeoSysCo.md` | reviewed |
+| 07 | [NeoTCE — one torque for the slow path, one for the fast path](01_learning/07_NeoTCE.md) · [practice](04_practice/07_NeoTCE.toml) | `01_learning/07_NeoTCE.md` | reviewed |
+| 08 | [NeoTME — the torque model between torque and fuel](01_learning/08_NeoTME.md) · [practice](04_practice/08_NeoTME.toml) | `01_learning/08_NeoTME.md` | reviewed |
 
 ### Which package do I open?
 

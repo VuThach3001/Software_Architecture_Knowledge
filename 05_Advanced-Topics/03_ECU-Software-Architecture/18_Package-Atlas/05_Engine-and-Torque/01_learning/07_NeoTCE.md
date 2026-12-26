@@ -11,7 +11,7 @@ sources:
     - { package: NeoTCE, path: "NeoTCE/NeoCoETS_TrqCalc" }
     - { package: NeoTCE, path: "NeoTCE/NeoPthLead_TrqCalc" }
     - { package: NeoTCE, path: "NeoTCE/NeoPthSet_TrqCalc" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

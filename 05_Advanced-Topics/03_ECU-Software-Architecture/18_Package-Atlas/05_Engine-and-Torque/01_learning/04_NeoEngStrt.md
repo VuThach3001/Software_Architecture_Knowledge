@@ -11,7 +11,7 @@ sources:
     - { package: NeoEngStrt, path: "NeoEngStrt/NeoEngStrt_StrtCoor" }
     - { package: NeoEngStrt, path: "NeoEngStrt/NeoStSys_StrtBas" }
     - { package: NeoConf, path: "NeoConf/NeoEngStrt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

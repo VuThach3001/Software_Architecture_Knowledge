@@ -3,7 +3,7 @@ note = "atlas-engine-and-torque-n-02-neoengdem"
 [[item]]
 id = "atlas-engine-and-torque-q-0007"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A torque demand for a smooth engine stop exists. Which package decides how it is combined with other torque demands?"
 options = ["`NeoEngDem`, the origin", "`NeoTCE`, the coordination", "`NeoSpdCtl`, the speed control", "`NeoEpm`, the engine position"]
@@ -13,7 +13,7 @@ explanation = "`NeoEngDem` forms demands. The coordination of torque demands is 
 [[item]]
 id = "atlas-engine-and-torque-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You look for the wish of the driver. Why do you not find it in `NeoEngDem`?"
 options = ["It is stored in the shared headers only", "It is generated later into `_neoout`", "It is part of the axis point folder", "It comes from vehicle and powertrain functions"]
@@ -23,7 +23,7 @@ explanation = "`NeoEngDem` holds demands of the engine itself."
 [[item]]
 id = "atlas-engine-and-torque-q-0009"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A signal has the prefix of `NeoEngDem`. Explain why you must still search for its writer, and where you search."
 model_answer = "The prefix shows which package defined the interface. A project can connect another writer to it. The generated cross reference in _neolog shows which process writes the signal."
@@ -32,7 +32,7 @@ rubric = ["The prefix shows the owner of the interface", "The writer can be anot
 [[item]]
 id = "atlas-engine-and-torque-q-0010"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why are demands expressed as torque or speed?"
 back = "A coordinator can compare values only when they have the same unit."
@@ -40,7 +40,7 @@ back = "A coordinator can compare values only when they have the same unit."
 [[item]]
 id = "atlas-engine-and-torque-q-0011"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who reads the speed demand of `NeoHLSDem_NMaxEng`?"
 back = "`NeoSpdCtl`, the package for speed control."
@@ -48,7 +48,7 @@ back = "`NeoSpdCtl`, the package for speed control."
 [[item]]
 id = "atlas-engine-and-torque-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do `Req` and `Prt` mean in the folder names of `NeoEngDem`?"
 back = "Request and protection."

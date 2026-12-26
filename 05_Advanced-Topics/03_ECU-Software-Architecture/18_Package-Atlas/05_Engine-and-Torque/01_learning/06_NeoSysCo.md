@@ -9,7 +9,7 @@ sources:
     - { package: NeoSysCo, path: "NeoSysCo/NeoSysDiag_ObdObsvr" }
     - { package: NeoSysCo, path: "NeoSysCo/NeoSysOba_TstrIf" }
     - { package: NeoConf, path: "NeoConf/NeoSysCo" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

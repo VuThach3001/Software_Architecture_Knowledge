@@ -3,7 +3,7 @@ note = "atlas-engine-and-torque-n-03-neoengm"
 [[item]]
 id = "atlas-engine-and-torque-q-0013"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You need the component that estimates the time until the next oil change. Which package do you open?"
 options = ["`NeoEngM`", "`NeoOil`", "`NeoTDev`", "`NeoEngTmr`"]
@@ -13,7 +13,7 @@ explanation = "`NeoOil` holds the oil sensors and the pressure control. Ageing a
 [[item]]
 id = "atlas-engine-and-torque-q-0014"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Where does the engine speed come from that `NeoEngM` uses?"
 options = ["From its own shared folder", "From the oil package `NeoOil`", "From the position driver `NeoEpm`", "From the timers in `NeoEngTmr`"]
@@ -23,7 +23,7 @@ explanation = "The name \"engine mechanics\" is misleading here. Speed belongs t
 [[item]]
 id = "atlas-engine-and-torque-q-0015"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why do `NeoEngM` and `NeoOil` exchange values in both directions?"
 model_answer = "Both packages work with the same oil. The lubrication function in NeoEngM reads oil values from NeoOil, and NeoOil reads the state of the lubrication function. A change on one side can therefore affect the other one."
@@ -32,7 +32,7 @@ rubric = ["Both work with the same oil", "NeoEngM reads oil values from NeoOil",
 [[item]]
 id = "atlas-engine-and-torque-q-0016"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is oil called a wearing part?"
 back = "It ages with heat, time and use, and must be changed."
@@ -40,7 +40,7 @@ back = "It ages with heat, time and use, and must be changed."
 [[item]]
 id = "atlas-engine-and-torque-q-0017"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which three groups does `NeoEngM` have, sorted by role?"
 back = "Lubrication, crankcase and oil service."
@@ -48,7 +48,7 @@ back = "Lubrication, crankcase and oil service."
 [[item]]
 id = "atlas-engine-and-torque-q-0018"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why can most of `NeoEngM` run in a slow task?"
 back = "Temperatures and the condition of the oil change slowly, and nothing must fit a single combustion."

@@ -11,7 +11,7 @@ sources:
     - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StEng" }
     - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_NeoConf" }
     - { package: NeoConf, path: "NeoConf/NeoCoEng" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

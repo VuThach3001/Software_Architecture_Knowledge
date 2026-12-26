@@ -9,7 +9,7 @@ sources:
     - { package: NeoEngTmr, path: "NeoEngTmr/NeoTiEngOn_TotEngRt" }
     - { package: NeoEngTmr, path: "NeoEngTmr/NeoTiOff_VdClk" }
     - { package: NeoConf, path: "NeoConf/NeoEngTmr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

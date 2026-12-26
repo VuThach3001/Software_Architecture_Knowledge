@@ -9,7 +9,7 @@ sources:
     - { package: NeoEngM, path: "NeoEngM/__NeoOilCtl" }
     - { package: NeoEngM, path: "NeoEngM/NeoOilLfT_Cal" }
     - { package: NeoEngM, path: "NeoEngM/NeoOilQl_ParSet" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

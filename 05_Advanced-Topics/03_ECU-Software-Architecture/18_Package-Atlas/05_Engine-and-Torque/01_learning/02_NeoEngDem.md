@@ -10,7 +10,7 @@ sources:
     - { package: NeoEngDem, path: "NeoEngDem/__NeoEngDem" }
     - { package: NeoEngDem, path: "NeoEngDem/NeoEngReq_SoftShOff" }
     - { package: NeoEngDem, path: "NeoEngDem/NeoHLSDem_NMaxEng" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

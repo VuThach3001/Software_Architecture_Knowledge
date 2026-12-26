@@ -3,7 +3,7 @@ note = "atlas-engine-and-torque-n-08-neotme"
 [[item]]
 id = "atlas-engine-and-torque-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A display shows a wrong actual torque. Which group of folders calculates it?"
 options = ["`NeoCnvSet_...`", "`NeoActMod_...`", "`NeoCnvLead_...`", "`NeoRngMod_...`"]
@@ -13,7 +13,7 @@ explanation = "The backward conversion from quantity to torque has the prefix `N
 [[item]]
 id = "atlas-engine-and-torque-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A project adds an operating mode. What must happen for `NeoTME`?"
 options = ["The library `NeoTME_SrvLib` gets a new process", "The slow path is moved to another package", "The header in `_neoout` is edited by hand", "The configuration needs map data for the mode"]
@@ -23,7 +23,7 @@ explanation = "The sets of maps for each mode are in `NeoConf/NeoTME`. Generated
 [[item]]
 id = "atlas-engine-and-torque-q-0045"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why is it useful that the backward direction uses the efficiency of the forward direction?"
 model_answer = "If you convert a torque to a quantity and back, you must get the same torque. With two different efficiencies, wanted and actual torque would differ even without any fault, and functions that compare them would react wrongly."
@@ -32,7 +32,7 @@ rubric = ["Forward and back must give the same torque", "Otherwise wanted and ac
 [[item]]
 id = "atlas-engine-and-torque-q-0046"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What do `Trq2Q` and `Q2Trq` mean?"
 back = "Torque to quantity, and quantity to torque."
@@ -40,7 +40,7 @@ back = "Torque to quantity, and quantity to torque."
 [[item]]
 id = "atlas-engine-and-torque-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Is the actual torque measured?"
 back = "No. It is a model value, calculated from the injected quantity."
@@ -48,7 +48,7 @@ back = "No. It is a model value, calculated from the injected quantity."
 [[item]]
 id = "atlas-engine-and-torque-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is `NeoTME_SrvLib` for?"
 back = "It offers model calculations, so other functions do not need a torque model of their own."
