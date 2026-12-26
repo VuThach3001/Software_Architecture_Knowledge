@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">The default list is made only once</title>
+<desc id="d">The default value of a parameter is created when def runs. Every call without this argument uses the same list. With None as default each call makes its own list.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="500" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">The default list is made only once</text>
+<rect x="28" y="62" width="392" height="160" rx="10" fill="#1d2b36"/><text x="42" y="82" font-size="12.5" fill="#9fb6c6" xml:space="preserve">wrong</text>
+<g class="s v0"><rect x="33" y="93" width="382" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="117" width="382" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="165" width="382" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="117" width="382" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="189" width="382" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="108.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">def add(name, names=[]):</text>
+<text x="42" y="132.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    names.append(name)</text>
+<text x="42" y="156.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    return names</text>
+<text x="42" y="180.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">add("a")</text>
+<text x="42" y="204.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">add("b")</text>
+<rect x="28" y="234" width="392" height="112" rx="10" fill="#1d2b36"/><text x="42" y="254" font-size="12.5" fill="#9fb6c6" xml:space="preserve">right</text>
+<g class="s v3"><rect x="33" y="289" width="382" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="313" width="382" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="280.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">def add(name, names=None):</text>
+<text x="42" y="304.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    if names is None:</text>
+<text x="42" y="328.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        names = []</text>
+<rect x="470" y="70" width="170" height="58" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="555" y="104.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">function add</text>
+<path d="M642,99 L726,99" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M726,99 L716.0,104.5 L716.0,93.5 Z" fill="#375165"/><text x="684" y="92" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">default</text>
+<g class="s v0"><rect x="730" y="76" width="124" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="792" y="104.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">empty list</text></g>
+<g class="s v0"><rect x="728" y="74" width="128" height="50" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><rect x="730" y="76" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="761" y="104.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"a"</text></g>
+<g class="s v1"><rect x="728" y="74" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><rect x="730" y="76" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="761" y="104.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"a"</text><rect x="792" y="76" width="62" height="46" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="823" y="104.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"b"</text></g>
+<g class="s v2"><rect x="790" y="74" width="66" height="50" rx="5" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><rect x="600" y="176" width="130" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="665" y="204.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">add("a")</text></g>
+<g class="s v5"><path d="M690,174 L752,126" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M752,126 L747.5,136.5 L740.7,127.8 Z" fill="#375165"/></g>
+<g class="s v4"><rect x="780" y="176" width="130" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="845" y="204.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">add("b")</text></g>
+<g class="s v4"><path d="M836,174 L808,126" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M808,126 L817.8,131.9 L808.3,137.4 Z" fill="#375165"/></g>
+<g class="s v3"><rect x="600" y="252" width="130" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="665" y="280.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">add("a")</text></g>
+<g class="s v3"><path d="M732,275 L786,275" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M786,275 L776.0,280.5 L776.0,269.5 Z" fill="#375165"/></g>
+<g class="s v3"><rect x="790" y="252" width="62" height="46" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="821" y="280.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"a"</text></g>
+<g class="s v3"><rect x="600" y="314" width="130" height="46" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="665" y="342.12" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle" xml:space="preserve">add("b")</text></g>
+<g class="s v3"><path d="M732,337 L786,337" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M786,337 L776.0,342.5 L776.0,331.5 Z" fill="#375165"/></g>
+<g class="s v3"><rect x="790" y="314" width="62" height="46" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="821" y="342.6" font-size="16" fill="#152f43" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">"b"</text></g>
+<g class="s v3"><text x="470" y="310" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">own lists</text></g>
+<g class="s v4"><text x="470" y="204" font-size="15" fill="#152f43" font-weight="700" xml:space="preserve">same list</text></g>
+<rect x="24" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="431" r="11" fill="#152f43"/><text x="44" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="436" font-size="14" fill="#152f43" xml:space="preserve">def runs once and makes</text><text x="62" y="454" font-size="14" fill="#152f43" xml:space="preserve">one list. It belongs to the</text><text x="62" y="472" font-size="14" fill="#152f43" xml:space="preserve">function.</text>
+<rect x="255" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="431" r="11" fill="#152f43"/><text x="275" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="436" font-size="14" fill="#152f43" xml:space="preserve">The first call writes into</text><text x="293" y="454" font-size="14" fill="#152f43" xml:space="preserve">this list.</text>
+<rect x="486" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="431" r="11" fill="#152f43"/><text x="506" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="436" font-size="14" fill="#152f43" xml:space="preserve">The second call finds the</text><text x="524" y="454" font-size="14" fill="#152f43" xml:space="preserve">"a" of the first one.</text>
+<rect x="717" y="410" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="410" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="431" r="11" fill="#152f43"/><text x="737" y="436" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="436" font-size="14" fill="#152f43" xml:space="preserve">With None as the default,</text><text x="755" y="454" font-size="14" fill="#152f43" xml:space="preserve">each call makes its own</text><text x="755" y="472" font-size="14" fill="#152f43" xml:space="preserve">list.</text>
+</svg>

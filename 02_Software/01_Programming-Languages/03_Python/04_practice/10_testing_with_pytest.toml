@@ -1,0 +1,72 @@
+note = "python-n-10-testing-with-pytest"
+
+[[item]]
+id = "python-q-1001"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "Which function does pytest run as a test with its default settings?"
+options = ["def test_save() in test_frame.py", "def test_save() in frame.py", "def check_save() in test_frame.py", "def save_test() in test_frame.py"]
+answer = 0
+explanation = "The file must be test_*.py or *_test.py, and the function name must start with test."
+source = { ref = "pytest documentation", section = "Good Integration Practices: Conventions for Python test discovery" }
+
+[[item]]
+id = "python-q-1002"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "A fixture contains `p = open_port(); yield p; p.close()`. The test fails. What happens to the port?"
+options = ["It stays open", "It is closed only at the end of all tests", "It is closed after this test", "The fixture runs again"]
+answer = 2
+explanation = "The code after yield runs after the test, whether it passed or failed."
+source = { ref = "pytest documentation", section = "How to use fixtures: Teardown/Cleanup" }
+
+[[item]]
+id = "python-q-1003"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "The CI job runs pytest in a wrong folder without tests. Which exit code does pytest give?"
+options = ["0", "5", "1", "2"]
+answer = 1
+explanation = "5 means that no tests were collected. A job that accepts 5 does not notice that nothing was tested."
+source = { ref = "pytest documentation", section = "Exit codes" }
+
+[[item]]
+id = "python-q-1004"
+type = "written"
+status = "draft"
+part = 1
+prompt = "The function `read_temperature()` opens COM3 itself, sends a request, waits one second and returns a number. How do you make it testable without the device, and what do such tests not show?"
+model_answer = """
+Pass the port as an argument, so that a test can give a fake with write and read, prepared answers and a list of what was sent. Replace the
+waiting time by monkeypatch or pass the clock. Test a good answer, no answer, half an answer and a wrong check byte, and what was sent. The
+tests do not show whether the real device behaves like the fake: timing, line errors, other firmware. So keep a few marked tests with the
+device.
+"""
+rubric = ["Port as an argument", "Fake with prepared answers", "Waiting time replaced", "Bad cases: nothing, half, wrong", "Real behaviour stays unproven"]
+
+[[item]]
+id = "python-q-1005"
+type = "card"
+status = "draft"
+part = 1
+prompt = "What does `tmp_path` give a test?"
+back = "An own empty folder as a pathlib.Path."
+
+[[item]]
+id = "python-q-1006"
+type = "card"
+status = "draft"
+part = 1
+prompt = "`module.py` says `from time import sleep`. Which name does the test replace?"
+back = "module.sleep: the name where it is used. Replacing time.sleep has no effect on it."
+
+[[item]]
+id = "python-q-1007"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why is `decode(encode(x)) == x` not enough?"
+back = "If both functions have the same mistake, for example the wrong byte order, it still passes. Add a frame with known bytes."

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">The exit code decides whether the build goes on</title>
+<desc id="d">A script runs four build steps. Two end with 0, the third ends with 3, so the fourth never starts and the script itself ends with 3.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:0}
+.v2{opacity:0}
+.v3{opacity:1}
+.v4{opacity:1}
+.v5{opacity:1}
+.v6{opacity:1}
+.v7{opacity:0}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:1}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+@keyframes kv7{0.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v7{animation:kv7 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="480" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">The exit code decides whether the build goes on</text>
+<rect x="28" y="66" width="400" height="118" rx="10" fill="#1d2b36"/>
+<g class="s v0"><rect x="33" y="103" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v1"><rect x="33" y="103" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v2"><rect x="33" y="127" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<g class="s v3"><rect x="33" y="151" width="390" height="22" rx="5" fill="#b85c00"/></g>
+<text x="42" y="94.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">for command in steps:</text>
+<text x="42" y="118.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    result = subprocess.run(command)</text>
+<text x="42" y="142.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">    if result.returncode != 0:</text>
+<text x="42" y="166.8" font-size="15" fill="#f2f6f9" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">        sys.exit(result.returncode)</text>
+<rect x="470" y="66" width="200" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="101.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">settings</text>
+<g class="s v0"><rect x="468" y="64" width="204" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v4"><path d="M672,96 L738,96" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M738,96 L728.0,101.5 L728.0,90.5 Z" fill="#375165"/></g>
+<g class="s v4"><rect x="742" y="66" width="188" height="60" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="836" y="101.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">exit code 0</text></g>
+<rect x="470" y="142" width="200" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="177.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">patch</text>
+<g class="s v1"><rect x="468" y="140" width="204" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v5"><path d="M672,172 L738,172" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M738,172 L728.0,177.5 L728.0,166.5 Z" fill="#375165"/></g>
+<g class="s v5"><rect x="742" y="142" width="188" height="60" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="836" y="177.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">exit code 0</text></g>
+<rect x="470" y="218" width="200" height="60" rx="10" fill="#cfe8ff" stroke="#8aa3b5" stroke-width="1.5"/><text x="570" y="253.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">compile</text>
+<g class="s v2"><rect x="468" y="216" width="204" height="64" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v6"><path d="M672,248 L738,248" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M738,248 L728.0,253.5 L728.0,242.5 Z" fill="#375165"/></g>
+<g class="s v6"><rect x="742" y="218" width="188" height="60" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="836" y="253.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">exit code 3</text></g>
+<rect x="470" y="294" width="200" height="60" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="570" y="329.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">package</text>
+<g class="s v3"><rect x="742" y="294" width="188" height="60" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="836" y="329.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">never started</text></g>
+<g class="s v7"><rect x="28" y="216" width="180" height="80" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="118" y="251.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Script</text><text x="118" y="270.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">still running</text></g>
+<g class="s v3"><rect x="28" y="216" width="180" height="80" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="118" y="251.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Script</text><text x="118" y="270.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">ends with 3</text></g>
+<g class="s v3"><path d="M210,256 L244,256" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M244,256 L234.0,261.5 L234.0,250.5 Z" fill="#375165"/></g>
+<g class="s v7"><rect x="248" y="216" width="180" height="80" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="338" y="251.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Build tool</text><text x="338" y="270.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">waits</text></g>
+<g class="s v3"><rect x="248" y="216" width="180" height="80" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5"/><text x="338" y="251.62" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Build tool</text><text x="338" y="270.62" font-size="14" fill="#375165" text-anchor="middle" xml:space="preserve">stops the build</text></g>
+<rect x="24" y="408" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="408" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="429" r="11" fill="#152f43"/><text x="44" y="434" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="434" font-size="14" fill="#152f43" xml:space="preserve">settings ends with 0: go</text><text x="62" y="452" font-size="14" fill="#152f43" xml:space="preserve">on.</text>
+<rect x="255" y="408" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v1"><rect x="255" y="408" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="429" r="11" fill="#152f43"/><text x="275" y="434" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="434" font-size="14" fill="#152f43" xml:space="preserve">patch ends with 0: go on.</text>
+<rect x="486" y="408" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="486" y="408" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="429" r="11" fill="#152f43"/><text x="506" y="434" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="434" font-size="14" fill="#152f43" xml:space="preserve">compile ends with 3:</text><text x="524" y="452" font-size="14" fill="#152f43" xml:space="preserve">something failed.</text>
+<rect x="717" y="408" width="219" height="54" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v3"><rect x="717" y="408" width="219" height="54" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="429" r="11" fill="#152f43"/><text x="737" y="434" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="434" font-size="14" fill="#152f43" xml:space="preserve">package never starts. The</text><text x="755" y="452" font-size="14" fill="#152f43" xml:space="preserve">script passes the 3 on.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif">
+<title id="t">The lock file keeps the versions</title>
+<desc id="d">The project asks for a range. The lock file stores the exact version. When a newer version appears, another PC still installs the locked one.</desc>
+<style>
+.v0{opacity:0}
+.v1{opacity:1}
+.v2{opacity:0}
+.v3{opacity:0}
+.v4{opacity:1}
+.v5{opacity:0}
+.v6{opacity:1}
+@media screen and (prefers-reduced-motion: no-preference){
+@keyframes kv0{0.00%{opacity:1} 24.40%{opacity:1} 25.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v0{animation:kv0 10.4s linear infinite}
+@keyframes kv1{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v1{animation:kv1 10.4s linear infinite}
+@keyframes kv2{0.00%{opacity:0} 24.40%{opacity:0} 25.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v2{animation:kv2 10.4s linear infinite}
+@keyframes kv3{0.00%{opacity:1} 49.40%{opacity:1} 50.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:1}}.v3{animation:kv3 10.4s linear infinite}
+@keyframes kv4{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v4{animation:kv4 10.4s linear infinite}
+@keyframes kv5{0.00%{opacity:0} 49.40%{opacity:0} 50.00%{opacity:1} 74.40%{opacity:1} 75.00%{opacity:0} 99.40%{opacity:0} 100.00%{opacity:0}}.v5{animation:kv5 10.4s linear infinite}
+@keyframes kv6{0.00%{opacity:0} 74.40%{opacity:0} 75.00%{opacity:1} 99.40%{opacity:1} 100.00%{opacity:0}}.v6{animation:kv6 10.4s linear infinite}
+}
+</style>
+<rect width="960" height="480" rx="18" fill="#f3f7fa"/>
+<text x="26" y="42" font-size="23" fill="#152f43" font-weight="700" xml:space="preserve">The lock file keeps the versions</text>
+<rect x="28" y="78" width="230" height="84" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="143" y="115.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">pyproject.toml</text><text x="143" y="135.12" font-size="15" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">demo&gt;=1.0</text>
+<path d="M260,120 L362,120" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M362,120 L352.0,125.5 L352.0,114.5 Z" fill="#375165"/><text x="311" y="113" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">uv lock</text>
+<rect x="366" y="78" width="228" height="84" rx="10" fill="#d9f2d9" stroke="#8aa3b5" stroke-width="1.5"/><text x="480" y="115.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">uv.lock</text><text x="480" y="135.12" font-size="15" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">demo 1.2 and its hash</text>
+<g class="s v0"><rect x="364" y="76" width="232" height="88" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v1"><path d="M596,104 L698,104" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M698,104 L688.0,109.5 L688.0,98.5 Z" fill="#375165"/><text x="647" y="97" font-size="13" fill="#375165" text-anchor="middle" xml:space="preserve">uv sync</text></g>
+<g class="s v1"><rect x="702" y="78" width="230" height="84" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="817" y="115.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">.venv on your PC</text><text x="817" y="135.12" font-size="15" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">demo 1.2</text></g>
+<g class="s v2"><rect x="700" y="76" width="234" height="88" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v3"><rect x="28" y="236" width="230" height="84" rx="10" fill="#ffffff" stroke="#8aa3b5" stroke-width="1.5"/><text x="143" y="273.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Package index</text><text x="143" y="293.12" font-size="15" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">newest: demo 1.2</text></g>
+<g class="s v4"><rect x="28" y="236" width="230" height="84" rx="10" fill="#ffe4b3" stroke="#8aa3b5" stroke-width="1.5"/><text x="143" y="273.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Package index</text><text x="143" y="293.12" font-size="15" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">newest: demo 1.3</text></g>
+<g class="s v5"><rect x="26" y="234" width="234" height="88" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<g class="s v0"><path d="M230,234 L400,168" fill="none" stroke="#375165" stroke-width="2.4" stroke-dasharray="6 5" stroke-linejoin="round"/><path d="M400,168 L392.7,176.7 L388.7,166.5 Z" fill="#375165"/></g>
+<g class="s v6"><path d="M260,278 L362,278" fill="none" stroke="#375165" stroke-width="2.4" stroke-dasharray="6 5" stroke-linejoin="round"/><path d="M362,278 L352.0,283.5 L352.0,272.5 Z" fill="#375165"/></g>
+<g class="s v6"><rect x="366" y="236" width="228" height="84" rx="10" fill="#ffd6d6" stroke="#8aa3b5" stroke-width="1.5" stroke-dasharray="6 5"/><text x="480" y="273.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">Without a lock file</text><text x="480" y="293.12" font-size="15" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">demo 1.3</text></g>
+<g class="s v6"><path d="M596,140 L646,140 L646,278 L698,278" fill="none" stroke="#375165" stroke-width="2.4" stroke-linejoin="round"/><path d="M698,278 L688.0,283.5 L688.0,272.5 Z" fill="#375165"/></g>
+<g class="s v6"><text x="656" y="212" font-size="14" fill="#375165" font-family="ui-monospace, Consolas, monospace" xml:space="preserve">uv sync --locked</text></g>
+<g class="s v6"><rect x="702" y="236" width="230" height="84" rx="10" fill="#e3e9ee" stroke="#8aa3b5" stroke-width="1.5"/><text x="817" y="273.12" font-size="16" fill="#152f43" font-weight="700" text-anchor="middle" xml:space="preserve">.venv on the CI server</text><text x="817" y="293.12" font-size="15" fill="#375165" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" xml:space="preserve">demo 1.2</text></g>
+<g class="s v6"><rect x="700" y="234" width="234" height="88" rx="12" fill="none" stroke="#d9730d" stroke-width="3.5"/></g>
+<text x="28" y="354" font-size="14" fill="#375165" xml:space="preserve">Green: in version control. Grey: can be created again at any time. The package demo is invented.</text>
+<rect x="24" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v0"><rect x="24" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="44" cy="411" r="11" fill="#152f43"/><text x="44" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">1</text><text x="62" y="416" font-size="14" fill="#152f43" xml:space="preserve">You allow a range. The</text><text x="62" y="434" font-size="14" fill="#152f43" xml:space="preserve">lock file stores what was</text><text x="62" y="452" font-size="14" fill="#152f43" xml:space="preserve">chosen.</text>
+<rect x="255" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v2"><rect x="255" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="275" cy="411" r="11" fill="#152f43"/><text x="275" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">2</text><text x="293" y="416" font-size="14" fill="#152f43" xml:space="preserve">Your environment gets</text><text x="293" y="434" font-size="14" fill="#152f43" xml:space="preserve">exactly this version.</text>
+<rect x="486" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v5"><rect x="486" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="506" cy="411" r="11" fill="#152f43"/><text x="506" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">3</text><text x="524" y="416" font-size="14" fill="#152f43" xml:space="preserve">A month later a newer</text><text x="524" y="434" font-size="14" fill="#152f43" xml:space="preserve">version is published.</text>
+<rect x="717" y="390" width="219" height="72" rx="10" fill="#fff" stroke="#ccd9e1" stroke-width="1.5"/>
+<g class="s v6"><rect x="717" y="390" width="219" height="72" rx="10" fill="#fff4e5" stroke="#d9730d" stroke-width="3"/></g>
+<circle cx="737" cy="411" r="11" fill="#152f43"/><text x="737" y="416" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">4</text><text x="755" y="416" font-size="14" fill="#152f43" xml:space="preserve">The CI server still gets</text><text x="755" y="434" font-size="14" fill="#152f43" xml:space="preserve">1.2. Without the lock file</text><text x="755" y="452" font-size="14" fill="#152f43" xml:space="preserve">it would get 1.3.</text>
+</svg>

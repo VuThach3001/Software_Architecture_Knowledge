@@ -1,0 +1,72 @@
+note = "python-n-07-xml-arxml-json-and-toml"
+
+[[item]]
+id = "python-q-0701"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`root.findall(\".//SHORT-NAME\")` returns an empty list for a correct ARXML file. Why?"
+options = ["findall looks only at direct children", "SHORT-NAME is an attribute", "The file is too large", "The elements are in a namespace"]
+answer = 3
+explanation = "xmlns=... puts every element into the namespace, and the tag is {uri}SHORT-NAME. Search with a prefix and a dict of namespaces."
+source = { ref = "Python 3.14 library reference", section = "xml.etree.ElementTree: Parsing XML with Namespaces" }
+
+[[item]]
+id = "python-q-0702"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "You read an XML file with ElementTree and write it again. What is lost?"
+options = ["The comments", "The attributes", "The order of the elements", "The text of the elements"]
+answer = 0
+explanation = "The parser skips comments. The namespace prefixes can change too, so a file under version control shows many differences."
+source = { ref = "Python 3.14 library reference", section = "xml.etree.ElementTree: Tutorial" }
+
+[[item]]
+id = "python-q-0703"
+type = "mcq"
+status = "draft"
+part = 1
+prompt = "`json.loads(json.dumps({1: \"a\"}))` gives:"
+options = ["{1: 'a'}", "A TypeError", "{'1': 'a'}", "[[1, 'a']]"]
+answer = 2
+explanation = "Keys in JSON are always text. The number 1 becomes \"1\" and stays text when it is read."
+source = { ref = "Python 3.14 library reference", section = "json: Basic Usage" }
+
+[[item]]
+id = "python-q-0704"
+type = "written"
+status = "draft"
+part = 1
+prompt = "You need all signals with their base types from an ARXML file of 2 GB. How do you proceed, and which traps do you expect?"
+model_answer = """
+Use iterparse with end events and not ET.parse, because the whole tree would need much more memory than the file. Compare the full tag with
+the namespace. When a signal element is complete, take its short name and its type reference, then call clear. References are paths, so the
+package names on the way must be collected too, for example with start events and a stack. Empty elements remain in the parent, so memory
+still grows slowly.
+"""
+rubric = ["iterparse, not parse", "Tag with namespace", "clear after use", "Paths need the short names of the parents", "Remaining memory growth"]
+
+[[item]]
+id = "python-q-0705"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How is the ARXML path `/Demo/Signals/OilTemp` made?"
+back = "From the SHORT-NAMEs on the way down. Containers without a short name, such as ELEMENTS, add nothing."
+
+[[item]]
+id = "python-q-0706"
+type = "card"
+status = "draft"
+part = 1
+prompt = "How must a file be opened for `tomllib.load`?"
+back = "In binary mode: open(name, \"rb\"). tomllib can only read; the standard library does not write TOML."
+
+[[item]]
+id = "python-q-0707"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Why `indent=2, sort_keys=True` in a generated JSON file?"
+back = "One value per line in a fixed order. A comparison of two versions then shows only real changes."
