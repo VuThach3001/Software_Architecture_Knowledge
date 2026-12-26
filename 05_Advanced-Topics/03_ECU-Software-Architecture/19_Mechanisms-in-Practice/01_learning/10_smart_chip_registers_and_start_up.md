@@ -14,7 +14,7 @@ sources:
     - { package: Mcal, path: "Mcal/Spi" }
     - { package: NeoConf, path: "NeoConf/NeoIoExtDev" }
     - { package: configuration_output, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

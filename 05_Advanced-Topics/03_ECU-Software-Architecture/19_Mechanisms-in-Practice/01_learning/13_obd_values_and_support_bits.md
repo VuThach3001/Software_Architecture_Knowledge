@@ -15,7 +15,7 @@ sources:
     - { title: "SAE J1979 E/E Diagnostic Test Modes" }
     - { title: "SAE J1979-2 E/E Diagnostic Test Modes: OBDonUDS" }
     - { title: "ISO 15031-5 Road vehicles - Communication between vehicle and external equipment for emissions-related diagnostics - Part 5: Emissions-related diagnostic services" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

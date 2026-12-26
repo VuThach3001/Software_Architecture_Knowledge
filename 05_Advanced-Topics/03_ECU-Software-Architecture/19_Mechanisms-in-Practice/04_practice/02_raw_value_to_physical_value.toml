@@ -2,7 +2,7 @@ note = "ecu-mechanisms-in-practice-n-02-raw-value-to-physical-value"
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0201"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "Invented signal `Demo_TAmb`: 0.5 °C per bit, offset -40 °C. The internal value has 0.1 °C per bit and offset 0. Which internal value belongs to the raw value 100?"
@@ -13,7 +13,7 @@ explanation = "Multiplier 0.5 / 0.1 = 5, summand -40 / 0.1 = -400. 100 x 5 - 400
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0202"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A timer value is internal x 255 / 1000. The internal value is 600. The product is stored in a uint16 before the division, and the division cuts off. Which wrong timer value do you get?"
@@ -24,7 +24,7 @@ explanation = "600 x 255 = 153000. In 16 bits 153000 - 2 x 65536 = 21928 remains
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0203"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The internal value is wrong by the same difference at two different raw values. What is wrong?"
@@ -34,7 +34,7 @@ explanation = "A wrong offset moves the whole line. A wrong factor gives an erro
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0204"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A build should calculate internal = raw x 5 - 400. You measure -200 at raw 50 and 0 at raw 100. Which multiplier does this build really use?"
@@ -45,7 +45,7 @@ explanation = "(0 - (-200)) / (100 - 50) = 200 / 50 = 4. The summand is 0 - 100 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0205"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A sender converts an internal value into the raw value of `Demo_FanSpdReq` (range 0 to 200, 254 = error, 255 = not available). Why must it limit the result, and how does it send \"no value\"?"
@@ -54,7 +54,7 @@ rubric = ["A too large value could become a special raw value", "Limit to 200", 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0206"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Integer code: why multiply first and divide last?"
@@ -62,7 +62,7 @@ back = "An early division cuts off the fraction, and the later multiplication ca
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0207"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "An 8-bit signal is right up to raw 127. From raw 128 on, the internal value is too low by 256 x multiplier. What is the cause?"
@@ -70,7 +70,7 @@ back = "The sign: an unsigned byte is read as signed. In the reverse case, posit
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0208"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Raw, physical and internal value: what are they?"
@@ -78,7 +78,7 @@ back = "Raw: the integer on the bus or in a register. Physical: the value with a
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0209"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "Which part of the conversion does AUTOSAR Com do, and which part does it not do?"

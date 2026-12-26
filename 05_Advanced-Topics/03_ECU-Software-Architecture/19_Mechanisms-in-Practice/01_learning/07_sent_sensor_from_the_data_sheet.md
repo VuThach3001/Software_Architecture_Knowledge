@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neo_SentDrv_report.txt" }
   ref:
     - { title: "SAE J2716, SENT: Single Edge Nibble Transmission for Automotive Applications" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

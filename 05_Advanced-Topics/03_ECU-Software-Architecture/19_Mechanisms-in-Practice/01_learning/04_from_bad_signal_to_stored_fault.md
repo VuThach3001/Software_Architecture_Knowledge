@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
   ref:
     - { title: "ISO 14229-1, Road vehicles: Unified diagnostic services (UDS)" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

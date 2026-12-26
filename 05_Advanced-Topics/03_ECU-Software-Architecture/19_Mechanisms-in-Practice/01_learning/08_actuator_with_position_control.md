@@ -14,7 +14,7 @@ sources:
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_ActrPwrStgDrvr" }
     - { package: NeoIoSrv, path: "NeoIoSrv/neo_IoSigHlfBr" }
     - { package: NeoConf, path: "NeoConf/NeoDELib/NeoDELib_ElecActr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

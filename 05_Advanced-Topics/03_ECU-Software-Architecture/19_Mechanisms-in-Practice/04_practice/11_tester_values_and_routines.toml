@@ -3,7 +3,7 @@ note = "ecu-mechanisms-in-practice-n-11-tester-values-and-routines"
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1101"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "`FanDemo_nFan` has 0.2 rpm per bit. DID 0x2A10 sends 0.5 rpm per bit. The fan turns at 1,250 rpm. Which decimal number stands in the two data bytes?"
 answer = 2500
@@ -14,7 +14,7 @@ explanation = "The variable is 1,250 / 0.2 = 6,250. Times 0.4 this is 2,500 = 0x
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A start function returns `DCM_E_PENDING`. What must it do so that the tester gets NRC 0x78 in time?"
 options = ["Write 0x78 into the answer bytes", "Wait in a loop until P2 is over", "Nothing, Dcm sends it by itself", "Return the code 0x78 as an error"]
@@ -24,7 +24,7 @@ explanation = "Dcm watches the time limit and sends the message. The function on
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1103"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Dcm calls the start function at 0 ms and then every 10 ms. The slow task accepts the order at 50 ms, just after the Dcm run at 50 ms. How often is the start function called until it returns the positive result?"
 answer = 7
@@ -35,7 +35,7 @@ explanation = "Calls at 0, 10, 20, 30, 40, 50 and 60 ms. The call at 60 ms is th
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1104"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Service 0x22 is allowed in the active session, but this one DID is not. Which NRC does the tester get if it asks only for this DID?"
 options = ["0x31", "0x7F", "0x24", "0x78"]
@@ -45,7 +45,7 @@ explanation = "0x7F is for the whole service. A single DID or routine in the wro
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1105"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A routine needs a task that runs every 100 ms. Describe how the start function and the slow task work together, and what happens at `DCM_CANCEL`."
 model_answer = "The start function stores an order and returns pending. Dcm calls it again in each cycle. The slow task sees the order, checks the conditions and writes accepted or refused. The next call of the start function returns this answer. If Dcm calls with DCM_CANCEL, the function withdraws the order, so that the test does not start without a waiting tester."
@@ -54,7 +54,7 @@ rubric = ["Order is stored, function returns pending and never waits", "Slow tas
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a positive answer to \"start routine\" tell you?"
 back = "The order was accepted. The result must be read with \"request results\"."
@@ -62,7 +62,7 @@ back = "The order was accepted. The result must be read with \"request results\"
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "When is a row in the signal table enough for a new DID, and when do you write a read function?"
 back = "A row is enough for one variable with a linear conversion. Write a function for several values, collected bits or data from a memory block."
@@ -70,7 +70,7 @@ back = "A row is enough for one variable with a linear conversion. Write a funct
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1108"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "NRC 0x13, 0x22 and 0x24: what do you look at first?"
 back = "0x13: count the bytes of the request. 0x22: the condition that the function checks. 0x24: the order of the requests, for example result before start."
@@ -78,7 +78,7 @@ back = "0x13: count the bytes of the request. 0x22: the condition that the funct
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1109"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Why can the same routine sometimes show NRC 0x78 and sometimes not?"
 back = "The slow task runs at a different distance after the request. If it accepts before the first time limit, no 0x78 is necessary."

@@ -2,7 +2,7 @@ note = "ecu-mechanisms-in-practice-n-03-signal-quality-and-substitute-values"
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0301"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A receiver reads the quality first. Then the provider changes value and quality from (450, OK) to (300, replacement). Then the receiver reads the value. Which pair does it have?"
@@ -12,7 +12,7 @@ explanation = "The quality is from before the change and the value is from after
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0302"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented example: the last good frame arrives at 640 ms. A frame is late after 150 ms, and the time-out is 500 ms. At which time does the substitute value replace the last value?"
@@ -23,7 +23,7 @@ explanation = "640 + 500 = 1140 ms. From 790 ms on the last value was held, with
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0303"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Frames arrive regularly. One signal has the quality \"replacement\", its neighbours in the same PDU are OK. Where do you look first?"
@@ -33,7 +33,7 @@ explanation = "A time-out belongs to the PDU, so all its signals would fail toge
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0304"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A colleague chooses the largest number of the data type as substitute value, because it is easy to see in a measurement. Which danger do you explain, and what must the receiver do?"
@@ -42,7 +42,7 @@ rubric = ["A limiter turns the marker into the largest allowed value", "The rece
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0305"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which two sources can a substitute value have, and when is each one used?"
@@ -50,7 +50,7 @@ back = "The evaluation of the signal: a frame arrived, but its raw value is not 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0306"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Who sets the signal quality, and who judges it?"
@@ -58,7 +58,7 @@ back = "The provider sets it, because it knows the source. Each receiver judges 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0307"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why can a signal be replaced although no fault is stored?"
@@ -66,7 +66,7 @@ back = "The quality changes at once. A fault check has a debounce time and a mem
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0308"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the quality \"frozen\" mean?"

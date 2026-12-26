@@ -15,7 +15,7 @@ sources:
     - { package: NeoDEDia, path: "NeoDEDia/NeoDevLib_TransStage" }
     - { package: NeoConf, path: "NeoConf/NeoIoSrv/neo_IoSigAdc" }
     - { package: NeoConf, path: "NeoConf/NeoDELib/NeoDELib_StdSens" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

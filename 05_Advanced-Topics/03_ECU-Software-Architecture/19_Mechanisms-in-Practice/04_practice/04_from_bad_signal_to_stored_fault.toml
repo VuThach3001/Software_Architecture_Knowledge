@@ -3,7 +3,7 @@ note = "ecu-mechanisms-in-practice-n-04-from-bad-signal-to-stored-fault"
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A fault failed in an earlier cycle and is pending. In which case does the pending bit go back to 0?"
 options = ["At the first passed verdict", "At the end of any cycle", "At the end of a clean cycle", "When the lamp goes off"]
@@ -13,7 +13,7 @@ explanation = "A clean cycle has a passed verdict and no failed verdict. The bit
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0402"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "An invented check runs every 20 ms. Bad for 140 ms means failed. The method is up/down: a bad result adds 20 ms, a good one takes 20 ms away. The first bad result is at 0 ms, and three single good results come before the verdict. The count never goes back to 0. At which time does the verdict come?"
 answer = 260
@@ -24,7 +24,7 @@ explanation = "Each good result costs 40 ms: its own 20 ms and the 20 ms that it
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0403"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A check needs 120 ms of bad results and always reports a step of 20 ms. Somebody moves the process to a 50 ms raster and does not change the reported step. After how many ms does a constant fault get the verdict failed?"
 answer = 300
@@ -35,7 +35,7 @@ explanation = "The count needs 120 / 20 = 6 steps. Each step now takes 50 ms in 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0404"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A tester reads the status byte 28 (hexadecimal). What does it say?"
 options = ["Confirmed, failed since the last clear, not failed now", "Pending, failed in this cycle, lamp requested", "Failed now, but not yet confirmed", "No verdict since the last clear"]
@@ -45,7 +45,7 @@ explanation = "28 = 20 + 08. Bit 5 is failed since clear and bit 3 is confirmed.
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0405"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The raw signal is clearly bad, but the tester shows no fault. In which order do you search, and what do you check at each step?"
 model_answer = "Follow the chain from the signal to the tester. First: does the process run, and does the check have permission? Then compare the raw value with the limit. Then look at the count: does it rise, or do good results and a wrong time step disturb it? Then check if the reports are accepted: enable conditions and the DTC setting of the tester. If the verdict is failed, look at the memory: storage conditions, free places and priority. If the entry exists, check the trouble code and the status mask of the request."
@@ -54,7 +54,7 @@ rubric = ["Starts with running process and permission", "Checks raw value, limit
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the difference between passed, healed and aged?"
 back = "Passed: the signal was good for long enough, in milliseconds. Healed: enough clean cycles, the lamp request ends. Aged: enough further cycles, the entry is removed."
@@ -62,7 +62,7 @@ back = "Passed: the signal was good for long enough, in milliseconds. Healed: en
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which status byte does a fault have directly after a clear, and why?"
 back = "50 hexadecimal. Bit 4 (no verdict since clear) and bit 6 (no verdict in this cycle) are 1, all others are 0."
@@ -70,7 +70,7 @@ back = "50 hexadecimal. Bit 4 (no verdict since clear) and bit 6 (no verdict in 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0408"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does one good result do before the verdict failed: in a row, and up/down?"
 back = "In a row: the count is lost and starts again at 0 with the next bad result. Up/down: the count goes back by one step."
@@ -78,7 +78,7 @@ back = "In a row: the count is lost and starts again at 0 with the next bad resu
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0409"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Why can a monitor with the time-based debounce of the AUTOSAR Dem not report a wrong time step?"
 back = "It reports no time. A pre-failed report starts a timer in the Dem, and this timer runs by itself."

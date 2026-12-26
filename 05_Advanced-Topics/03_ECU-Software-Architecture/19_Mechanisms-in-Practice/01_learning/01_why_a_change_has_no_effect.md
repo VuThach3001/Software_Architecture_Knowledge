@@ -18,7 +18,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/neomsgcp/neomsgcp_copy.c" }
   ref:
     - { title: "Linux kernel documentation, Kconfig Language", url: "https://docs.kernel.org/kbuild/kconfig-language.html" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

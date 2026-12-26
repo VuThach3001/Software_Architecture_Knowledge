@@ -2,7 +2,7 @@ note = "ecu-mechanisms-in-practice-n-09-power-stage-faults-and-test-pulses"
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0901"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "A low-side output is on all the time. The chip has no check for a too small current. Which wire fault can it find?"
@@ -12,7 +12,7 @@ explanation = "While the switch is on, a short to battery gives a very high curr
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0902"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All numbers are invented. The PWM period is 6 ms, the chip needs at least 60 us on and 150 us off. The active level switches the stage on. What is the shortest duty at which the on phase is tested, in percent?"
@@ -23,7 +23,7 @@ explanation = "60 us / 6000 us = 1 %."
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0903"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Same invented output: period 6 ms, at least 60 us on and 150 us off. Now the active level switches the stage off. What is the shortest duty at which the off phase is tested, in percent?"
@@ -34,7 +34,7 @@ explanation = "With this polarity the duty is the off part: 150 us / 6000 us = 2
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0904"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "A short to battery was confirmed on a low-side output, and the output was switched off. Why does the software need a test pulse to see that the wire is repaired?"
@@ -43,7 +43,7 @@ rubric = ["The output is off after the fault", "Short to battery is visible only
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0905"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Fault bit 0 and tested bit 0: what do you know about the output?"
@@ -51,7 +51,7 @@ back = "Nothing. The result is unknown. It must not heal a fault and must not cr
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0906"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three facts do you need before you can say what 100 % duty means for a load?"
@@ -59,7 +59,7 @@ back = "The polarity of the signal, a possible inversion in the software, and th
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0907"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name the three limits for a test pulse."
@@ -67,7 +67,7 @@ back = "Longer than the minimum times of the chip, shorter than the reaction of 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0908"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All numbers are invented. The software reads every 20 ms and confirms a fault after 160 ms of tested, bad results. Each tested read counts for 20 ms. The output repeats 80 ms on and 120 ms off. A short to battery is present, and the first tested read is at 0 ms. How many ms after the first read is the fault confirmed?"

@@ -13,7 +13,7 @@ sources:
     - { package: NeoDSMApl, path: "NeoDSMApl" }
     - { package: NeoSigQly, path: "NeoSigQly/NeoSigQly_Srv" }
     - { package: configuration_output, path: "_neoout/neodsm_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

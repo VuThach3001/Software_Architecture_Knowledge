@@ -14,7 +14,7 @@ sources:
     - { package: configuration_output, path: "_neoout/neoats_auto_conf.c" }
   ref:
     - { title: "ISO 14229-1 Road vehicles - Unified diagnostic services (UDS) - Part 1: Application layer" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

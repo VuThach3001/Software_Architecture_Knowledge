@@ -13,7 +13,7 @@ sources:
     - { package: NeoDSMBas, path: "NeoDSMBas" }
     - { package: configuration_output, path: "_neoout" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/neomsgcp/neomsgcp_copy.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

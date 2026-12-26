@@ -2,7 +2,7 @@ note = "ecu-mechanisms-in-practice-n-08-actuator-with-position-control"
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0801"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why does the deviation monitoring compare the position with an expected position instead of the set point?"
@@ -12,7 +12,7 @@ explanation = "During a fast movement a healthy flap is behind its set point. Th
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0802"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All numbers are invented. A flap has learned end stops of 0.70 V (closed) and 4.50 V (open). The sensor gives 3.17 V. What is the position in percent?"
@@ -23,7 +23,7 @@ explanation = "(3.17 - 0.70) / (4.50 - 0.70) = 2.47 / 3.80 = 65 %."
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0803"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All numbers are invented. Set point 60 %, position 57 %, Kp = 2, Ki = 4 per second, step time 0.01 s, last I part 8.0 %. The pre-control curve is 6 + 0.15 x set point. Which duty does the governor calculate in this step, in percent?"
@@ -34,7 +34,7 @@ explanation = "Pre-control 6 + 9 = 15. P = 2 x 3 = 6. I = 8.0 + 4 x 3 x 0.01 = 8
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0804"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "The application asks for 50 %, but the flap does not move and the duty is 0. Describe how you search for the cause."
@@ -43,7 +43,7 @@ rubric = ["Measures the whole chain in one recording", "Finds the first value th
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0805"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Pre-control, P part, I part: what does each one react to?"
@@ -51,7 +51,7 @@ back = "Pre-control reacts to the set point, without waiting for an error. The P
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0806"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is anti-windup, and when is it needed?"
@@ -59,7 +59,7 @@ back = "The I part stops growing when the output is at its limit. Without it, a 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0807"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is a newly learned end stop accepted only inside a voltage window?"
@@ -67,7 +67,7 @@ back = "A flap that is blocked half-way would otherwise teach a wrong stop. Then
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0808"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All numbers are invented. The real closed stop is 0.70 V and the open stop is 4.50 V. By mistake the software uses 0.90 V as the closed stop. Which position does it calculate for a flap that really stands at 25 % (1.65 V)?"

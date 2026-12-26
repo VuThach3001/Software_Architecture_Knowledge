@@ -2,7 +2,7 @@ note = "ecu-mechanisms-in-practice-n-01-why-a-change-has-no-effect"
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0101"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Your change has no effect. Which of the six questions saves the most time as the first one?"
@@ -12,7 +12,7 @@ explanation = "Question 3 is in the middle of the chain. If the generated file c
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0102"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "The generated code contains both your new value and the old value. What is the most likely reason?"
@@ -22,7 +22,7 @@ explanation = "The generator has read the change, so the file is known. The old 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0103"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented example: `FanDemo_rReq` has 0.1 % per bit. The substitute value shall be 40 %. Which integer do you search in the generated code?"
@@ -33,7 +33,7 @@ explanation = "40 / 0.1 = 400."
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0104"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In the FanDemo example the generated code contains 400, but `FanDemo_rReq` stays at 300 when the PDU stops. Explain the cause, and name a test that proves it without a new build."
@@ -42,7 +42,7 @@ rubric = ["Names the two sources: evaluation and start value", "Says that the st
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0105"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How can a deliberate mistake prove whether the build reads a file?"
@@ -50,7 +50,7 @@ back = "Write a syntax error into the file and build. If the build is still succ
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0106"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the difference between \"built\" and \"active\"?"
@@ -58,7 +58,7 @@ back = "Built: the code is in the image. Active: it runs. A switch label, a labe
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0107"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Give three reasons why a generator can drop an entry that it has read."
@@ -66,7 +66,7 @@ back = "A condition is false in this variant, another entry has a higher priorit
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0108"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why use a marker value such as 29873 for a test change?"

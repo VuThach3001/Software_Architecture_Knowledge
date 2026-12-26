@@ -2,7 +2,7 @@ note = "ecu-mechanisms-in-practice-n-10-smart-chip-registers-and-start-up"
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why does the general start-up pattern release the outputs as the last step?"
@@ -12,7 +12,7 @@ explanation = "Before the comparison, a lost setting such as a wrong current lim
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented chip DemoPsc: register LIMIT has two bits per output for outputs 1 to 4, output 1 in the lowest bits. Codes: 0 = 0.5 A, 1 = 1 A, 2 = 2 A, 3 = 4 A. Outputs 1 to 4 need 1 A, 4 A, 0.5 A and 2 A. What is the register value as a decimal number?"
@@ -23,7 +23,7 @@ explanation = "The codes are 1, 3, 0, 2. From output 4 down to output 1: 10 00 1
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In DemoPsc, output 3 should get 0.5 A instead of 1 A, so LIMIT (address 0x11) changes from 0xD2 to 0xC2. Build the complete 16-bit write word. The word has the write bit in bit 15, the address in bits 14 to 9, the data in bits 8 to 1 and the parity bit in bit 0 (odd number of ones)."
@@ -32,7 +32,7 @@ rubric = ["Write bit 0x8000 and address 0x2200", "Data shifted by one: 0x0184", 
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All numbers are invented. An error counter adds 5 for a bad answer (at most 15) and subtracts 2 for a good one (at least 0). It starts at 0. The answers are bad, bad, good, good, bad. What is the counter value now?"
@@ -43,7 +43,7 @@ explanation = "5, 10, 8, 6, 11. The limit 15 is not reached, so the link does no
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1005"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the shadow of a register, and which mistake does it prevent?"
@@ -51,7 +51,7 @@ back = "A copy of the last written value in RAM. The caller changes only its own
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1006"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "card"
 prompt = "An answer has correct parity but a wrong value. What is the difference to an answer with wrong parity?"
@@ -59,7 +59,7 @@ back = "With correct parity the transfer looks good, so the register content doe
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "You need a base for the driver of a new chip. Which two similarities count most?"
@@ -67,7 +67,7 @@ back = "The same serial link and the most similar protection of the transfer. Th
 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-1008"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "All numbers are invented. A chip has 15 setting registers. Each answer comes one transfer later. A transfer takes 10 us including the pause. How long do writing and reading back take, in microseconds?"

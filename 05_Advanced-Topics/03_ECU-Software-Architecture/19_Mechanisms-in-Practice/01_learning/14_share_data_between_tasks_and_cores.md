@@ -14,7 +14,7 @@ sources:
   ref:
     - { title: "ISO/IEC 9899:2011 (C11)" }
     - { title: "Arm Architecture Reference Manual Supplement, Armv8-R AArch32 architecture profile" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

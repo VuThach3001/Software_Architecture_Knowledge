@@ -3,7 +3,7 @@ note = "ecu-mechanisms-in-practice-n-06-analog-sensor-step-by-step"
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0601"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Invented circuit: an NTC with 3000 Ω from the pin to ground, a pull-up of 1000 Ω to 5.0 V. Which voltage is at the pin?"
 answer = 3.75
@@ -13,7 +13,7 @@ explanation = "5.0 × 3000 ÷ (3000 + 1000) = 3.75 V. A high resistance means a 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0602"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The invented curve has the points 1200 mV = 80 °C and 2500 mV = 45 °C. Which temperature belongs to 1460 mV?"
 answer = 73
@@ -24,7 +24,7 @@ explanation = "80 + (1460 − 1200) × (45 − 80) ÷ (2500 − 1200) = 80 − 7
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0603"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An NTC is connected to ground, with a pull-up to 5 V in the ECU. The sensor line is cut. What does the ADC measure?"
 options = ["0 V, as with a short circuit to ground", "About 2.5 V, the middle of the range", "5 V, as with a short circuit to the supply", "The last voltage before the cut"]
@@ -34,7 +34,7 @@ explanation = "No current flows through the pull-up, so there is no voltage drop
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0604"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The temperature is always too low, but the electrical range check reports no fault. Which cause fits an NTC with pull-up?"
 options = ["Short circuit from the line to ground", "Extra resistance in the plug", "Open line between ECU and sensor", "Filter time that is too short"]
@@ -44,7 +44,7 @@ explanation = "Extra resistance raises the voltage a little. It stays inside the
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0605"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The wire of the oil temperature sensor breaks. Describe what the application gets, from the first bad sample until the fault has been present for a long time."
 model_answer = """With the first bad sample the voltage is above the electrical limit. The output keeps the last good value and the quality is "frozen". The debounce runs. When the fault is confirmed after 100 ms, the output moves with a ramp to the substitute value of 100 °C, and the quality is "replacement". It stays there until the samples have been good for 200 ms. Then a ramp leads back to the measured value."""
@@ -53,7 +53,7 @@ rubric = ["Last good value and quality frozen during the debounce", "Substitute 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0606"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Electrical range check and plausible range check: what does each one look at?"
 back = "Electrical: the voltage. Can a healthy sensor produce it at all? Plausible: the physical value. Can the oil have this temperature now?"
@@ -61,7 +61,7 @@ back = "Electrical: the voltage. Can a healthy sensor produce it at all? Plausib
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0607"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A filter smooths the voltage before the electrical range check. Why must its filter time be short?"
 back = "The filtered voltage passes the limit later than the real one. With a long filter time the debounce starts late, and until then a wrong value is used."
@@ -69,7 +69,7 @@ back = "The filtered voltage passes the limit later than the real one. With a lo
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0608"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "How do you choose the substitute value of a sensor?"
 back = "It should lead to the harmless side. For the temperature of a fan control this is a hot value, because the fan then runs."
@@ -77,7 +77,7 @@ back = "It should lead to the harmless side. For the temperature of a fan contro
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0609"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "What is a ratiometric measurement?"
 back = "Sensor supply and ADC reference come from the same source. The ADC measures a ratio, so a small error of this voltage cancels out."

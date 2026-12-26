@@ -3,7 +3,7 @@ note = "ecu-mechanisms-in-practice-n-07-sent-sensor-from-the-data-sheet"
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0701"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A SENT sensor has a tick time of 5 µs. How long is a nibble with the value 11?"
 answer = 115
@@ -14,7 +14,7 @@ explanation = "12 + 11 = 23 ticks. 23 × 5 µs = 115 µs."
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0702"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A frame has a sync pulse, 8 nibbles (status, 6 data nibbles, CRC) and no pause pulse. The sum of the 8 nibble values is 44. How many ticks does the frame have?"
 answer = 196
@@ -25,7 +25,7 @@ explanation = "56 + 8 × 12 + 44 = 196 ticks."
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0703"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The wire of a SENT sensor breaks. Why does the receiver interrupt not report it?"
 options = ["Without edges there is no interrupt", "The CRC of the last frame is wrong", "The pause pulse hides the break", "The interrupt waits for the slow channel"]
@@ -35,7 +35,7 @@ explanation = "An interrupt needs an event on the wire. Only a cyclic check with
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0704"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "All frames have CRC errors, but sync pulse and nibble lengths are good. What do you check first?"
 options = ["The supply of the sensor", "The characteristic of the pressure", "The limit of the silence check", "The CRC option and the nibble count"]
@@ -45,7 +45,7 @@ explanation = "The pulses arrive well, so sensor and receiver calculate the chec
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0705"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The receiver measures 274.4 µs for the sync pulse. What is the real tick time of the sensor?"
 answer = 4.9
@@ -56,7 +56,7 @@ explanation = "274.4 ÷ 56 = 4.9 µs."
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0706"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A pressure sensor was unplugged, but the measured pressure still shows 4.0 bar. Explain why, and say what a good interface offers against this mistake."
 model_answer = """After the last good frame the raw value stays in memory. No new frame overwrites it, and a variable does not know how old it is. So the value looks healthy. A good interface gives a frame counter or an age and a quality together with the value. A cyclic check sees that the counter stands still and changes the quality. The user of the value must look at this quality."""
@@ -65,7 +65,7 @@ rubric = ["The memory keeps the last value", "Counter or age shows that no new f
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0707"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "SENT: how long is the sync pulse, and what is it for?"
 back = "56 ticks. The receiver measures it and calculates the real tick time of this sensor."
@@ -73,7 +73,7 @@ back = "56 ticks. The receiver measures it and calculates the real tick time of 
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0708"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which nibbles does the SENT frame CRC protect?"
 back = "The data nibbles. The status nibble is not included."
@@ -81,7 +81,7 @@ back = "The data nibbles. The status nibble is not included."
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0709"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Fast channel and slow channel of SENT: what is the difference?"
 back = "Fast: data nibbles, complete in each frame. Slow: two status bits per frame, so one message needs 16 frames (short format) or 18 frames (enhanced format)."
@@ -89,7 +89,7 @@ back = "Fast: data nibbles, complete in each frame. Slow: two status bits per fr
 [[item]]
 id = "ecu-mechanisms-in-practice-q-0710"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Channel 2 of a SENT frame gives a wrong value, but the CRC is right. What is a typical cause?"
 back = "The nibble order. Some sensors send the low nibble of the second value first. The CRC does not depend on how the receiver puts the nibbles together."

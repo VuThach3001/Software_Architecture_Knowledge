@@ -16,7 +16,7 @@ sources:
     - { package: configuration_output, path: "_neoout" }
   ref:
     - { title: "ISO/IEC 9899, Programming languages: C" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

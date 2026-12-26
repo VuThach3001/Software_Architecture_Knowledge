@@ -14,7 +14,7 @@ sources:
     - { package: NeoDEDia, path: "NeoDEDia/NeoDiaActr_ElecPsDiag" }
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_StdActrVdMonLib" }
     - { package: NeoConf, path: "NeoConf/NeoIoSrv/neo_IoSigPwm" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
