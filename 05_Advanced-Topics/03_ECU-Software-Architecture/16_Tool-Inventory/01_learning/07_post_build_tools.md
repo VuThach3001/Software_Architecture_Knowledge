@@ -14,7 +14,7 @@ sources:
     - { package: binaries, path: "_bin/neobuild" }
     - { package: binaries, path: "_bin/mtp/e2a" }
     - { package: root_files, path: "NeoEcuResModel.xmi" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

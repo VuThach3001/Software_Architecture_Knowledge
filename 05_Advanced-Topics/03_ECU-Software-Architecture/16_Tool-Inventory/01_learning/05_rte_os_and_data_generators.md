@@ -15,7 +15,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoDatGen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

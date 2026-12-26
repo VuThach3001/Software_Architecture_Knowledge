@@ -3,7 +3,7 @@ note = "ecu-tool-inventory-n-07-post-build-tools"
 [[item]]
 id = "ecu-tool-inventory-q-0043"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why can the A2L only be finished after the link?"
 options = ["The linker writes the A2L file", "The final addresses are known only then", "The compiler removes unused comments", "The hex file contains the names"]
@@ -13,7 +13,7 @@ explanation = "Each object gets its final address in the link step. The address 
 [[item]]
 id = "ecu-tool-inventory-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the first comment line of the final A2L name?"
 options = ["The calibration engineer", "The linker version", "The target ECU", "The A2L merger"]
@@ -23,7 +23,7 @@ explanation = "The merger was the last tool that wrote the start of the file. Th
 [[item]]
 id = "ecu-tool-inventory-q-0045"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A variable moves from 0x20000100 to 0x20000140. By how many bytes, as a decimal number?"
 answer = 64
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-tool-inventory-q-0046"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The reference package makes the hex twice, with two programs. Explain the purpose and why the second program should come from another source."
 model_answer = "Both programs convert the same ELF, and a comparison reports whether the results are the same. This checks the conversion tool. Two programs from different sources rarely have the same bug, so equal results give trust in both."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "ecu-tool-inventory-q-0047"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How can you open an `.amxmi` file from the package?"
 back = "It is a ZIP archive. Rename a copy to `.zip` and unpack it, or read it with Python's `zipfile`."
@@ -55,7 +55,7 @@ back = "It is a ZIP archive. Rename a copy to `.zip` and unpack it, or read it w
 [[item]]
 id = "ecu-tool-inventory-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which open tool has a fixed place in the hex step of the reference package?"
 back = "GNU `objcopy`. It writes the second hex for the comparison."
@@ -63,7 +63,7 @@ back = "GNU `objcopy`. It writes the second hex for the comparison."
 [[item]]
 id = "ecu-tool-inventory-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Which SRecord programs merge and compare hex files?"
 back = "`srec_cat` merges, crops and fills. `srec_cmp` compares."

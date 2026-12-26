@@ -13,7 +13,7 @@ sources:
     - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
     - { package: logs, path: "_neolog/neofw/build_configuration_report.txt" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/NeoMake/swbuild_config.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

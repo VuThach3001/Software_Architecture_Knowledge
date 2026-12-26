@@ -13,7 +13,7 @@ sources:
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools/generate_documentation.bat" }
     - { package: logs, path: "_neolog/neofw/build_configuration_report.txt" }
     - { package: root_files, path: "tool_details.json" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

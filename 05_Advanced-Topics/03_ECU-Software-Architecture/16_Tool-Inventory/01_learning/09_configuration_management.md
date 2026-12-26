@@ -12,7 +12,7 @@ sources:
     - { package: root_files, path: "ProjectComponents.json" }
     - { package: root_files, path: "proj_properties.txt" }
     - { package: root_files, path: "rev.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

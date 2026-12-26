@@ -12,7 +12,7 @@ sources:
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/AGI" }
     - { package: logs, path: "_neolog/neobuild/All_Commands.log" }
     - { package: logs, path: "_neolog/neobuild/performanceLog.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

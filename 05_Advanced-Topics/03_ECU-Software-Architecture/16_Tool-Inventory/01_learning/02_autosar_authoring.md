@@ -13,7 +13,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_ecu_extr.arxml" }
     - { package: NeoConf, path: "NeoConf/__CONFIG/config_sys_extr.arxml" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools/autoconnection.bat" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

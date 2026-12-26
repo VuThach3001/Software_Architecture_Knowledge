@@ -3,7 +3,7 @@ note = "ecu-tool-inventory-n-06-calibration-data-tools"
 [[item]]
 id = "ecu-tool-inventory-q-0036"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a data set processor do when a build gives it a data set?"
 options = ["It measures the signals on the running ECU", "It compiles the parameter files another time", "It writes the values of the set into the hex", "It creates unique names for new parameters"]
@@ -13,7 +13,7 @@ explanation = "It takes the A2L, the hex and the data set files and puts the val
 [[item]]
 id = "ecu-tool-inventory-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is NOT stored in a DCM file?"
 options = ["Addresses of the parameters", "Names of the parameters", "Physical values of the maps", "Units of the values"]
@@ -23,7 +23,7 @@ explanation = "A DCM file holds values by name. The address comes from the A2L o
 [[item]]
 id = "ecu-tool-inventory-q-0038"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A parameter has the physical value 1.5 and the rule: physical = raw × 0.001. What is the raw value?"
 answer = 1500
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-tool-inventory-q-0039"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why an old data set can still be used with a new software version, and when it fails."
 model_answer = "The data set stores values by name. The processor looks up the new address in the new A2L, so moved parameters are found. A parameter that was renamed or removed has no entry in the A2L, so its value cannot be placed. The log of the step must be checked."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "ecu-tool-inventory-q-0040"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How do you recognise a DCM file?"
 back = "Comment lines start with `*`, the first keyword line is `KONSERVIERUNG_FORMAT` with a version, and the keywords are German."
@@ -55,7 +55,7 @@ back = "Comment lines start with `*`, the first keyword line is `KONSERVIERUNG_F
 [[item]]
 id = "ecu-tool-inventory-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What should you do before you share a DCM file outside the project?"
 back = "Clean its comment header. It can name the project, the user and the source of the data."
@@ -63,7 +63,7 @@ back = "Clean its comment header. It can name the project, the user and the sour
 [[item]]
 id = "ecu-tool-inventory-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "How is the raw value 0x05DC stored in little endian?"
 back = "`DC` at the lower address and `05` at the next one."

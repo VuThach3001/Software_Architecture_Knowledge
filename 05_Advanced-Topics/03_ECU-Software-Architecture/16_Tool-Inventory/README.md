@@ -50,16 +50,16 @@ Cornell notes in `01_learning/`. Each note has practice items in `04_practice/` 
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Workbench and IDE](01_learning/01_workbench_and_ide.md) · [practice](04_practice/01_workbench_and_ide.toml) | `01_learning/01_workbench_and_ide.md` | draft |
-| 02 | [AUTOSAR authoring](01_learning/02_autosar_authoring.md) · [practice](04_practice/02_autosar_authoring.toml) | `01_learning/02_autosar_authoring.md` | draft |
-| 03 | [BSW configuration framework](01_learning/03_bsw_configuration_framework.md) · [practice](04_practice/03_bsw_configuration_framework.toml) | `01_learning/03_bsw_configuration_framework.md` | draft |
-| 04 | [Build framework](01_learning/04_build_framework.md) · [practice](04_practice/04_build_framework.toml) | `01_learning/04_build_framework.md` | draft |
-| 05 | [RTE, OS and data generators](01_learning/05_rte_os_and_data_generators.md) · [practice](04_practice/05_rte_os_and_data_generators.toml) | `01_learning/05_rte_os_and_data_generators.md` | draft |
-| 06 | [Calibration data tools](01_learning/06_calibration_data_tools.md) · [practice](04_practice/06_calibration_data_tools.toml) | `01_learning/06_calibration_data_tools.md` | draft |
-| 07 | [Post-build tools](01_learning/07_post_build_tools.md) · [practice](04_practice/07_post_build_tools.toml) | `01_learning/07_post_build_tools.md` | draft |
-| 08 | [Documentation tools](01_learning/08_documentation_tools.md) · [practice](04_practice/08_documentation_tools.toml) | `01_learning/08_documentation_tools.md` | draft |
-| 09 | [Configuration management](01_learning/09_configuration_management.md) · [practice](04_practice/09_configuration_management.toml) | `01_learning/09_configuration_management.md` | draft |
-| 10 | [Alternatives table](01_learning/10_alternatives_table.md) · [practice](04_practice/10_alternatives_table.toml) | `01_learning/10_alternatives_table.md` | draft |
+| 01 | [Workbench and IDE](01_learning/01_workbench_and_ide.md) · [practice](04_practice/01_workbench_and_ide.toml) | `01_learning/01_workbench_and_ide.md` | reviewed |
+| 02 | [AUTOSAR authoring](01_learning/02_autosar_authoring.md) · [practice](04_practice/02_autosar_authoring.toml) | `01_learning/02_autosar_authoring.md` | reviewed |
+| 03 | [BSW configuration framework](01_learning/03_bsw_configuration_framework.md) · [practice](04_practice/03_bsw_configuration_framework.toml) | `01_learning/03_bsw_configuration_framework.md` | reviewed |
+| 04 | [Build framework](01_learning/04_build_framework.md) · [practice](04_practice/04_build_framework.toml) | `01_learning/04_build_framework.md` | reviewed |
+| 05 | [RTE, OS and data generators](01_learning/05_rte_os_and_data_generators.md) · [practice](04_practice/05_rte_os_and_data_generators.toml) | `01_learning/05_rte_os_and_data_generators.md` | reviewed |
+| 06 | [Calibration data tools](01_learning/06_calibration_data_tools.md) · [practice](04_practice/06_calibration_data_tools.toml) | `01_learning/06_calibration_data_tools.md` | reviewed |
+| 07 | [Post-build tools](01_learning/07_post_build_tools.md) · [practice](04_practice/07_post_build_tools.toml) | `01_learning/07_post_build_tools.md` | reviewed |
+| 08 | [Documentation tools](01_learning/08_documentation_tools.md) · [practice](04_practice/08_documentation_tools.toml) | `01_learning/08_documentation_tools.md` | reviewed |
+| 09 | [Configuration management](01_learning/09_configuration_management.md) · [practice](04_practice/09_configuration_management.toml) | `01_learning/09_configuration_management.md` | reviewed |
+| 10 | [Alternatives table](01_learning/10_alternatives_table.md) · [practice](04_practice/10_alternatives_table.toml) | `01_learning/10_alternatives_table.md` | reviewed |
 
 ## In the Reference Package
 - Tool versions are pinned in files of the project. `tool_details.json` has 508 records for 222 different tools; 179 of them are Eclipse plug-in packages.

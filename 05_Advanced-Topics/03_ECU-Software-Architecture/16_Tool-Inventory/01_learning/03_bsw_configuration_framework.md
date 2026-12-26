@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Com_Cfg.h" }
     - { package: configuration_output, path: "_neoout/PduR_Cfg.h" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

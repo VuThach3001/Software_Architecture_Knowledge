@@ -14,7 +14,7 @@ sources:
     - { package: logs, path: "_neolog/neobuild/tool_vers.log" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools/generate_documentation.bat" }
     - { package: NeoTOOLCONF, path: "NeoTOOLCONF/ToolConfig/NeoSwVerTools/autoconnection.bat" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

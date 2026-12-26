@@ -10,7 +10,7 @@ sources:
     - { package: root_files, path: "tool_details.json" }
     - { package: logs, path: "_neolog/neobuild/tool_vers.log" }
     - { package: logs, path: "_neolog/neobuild/All_Commands.log" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

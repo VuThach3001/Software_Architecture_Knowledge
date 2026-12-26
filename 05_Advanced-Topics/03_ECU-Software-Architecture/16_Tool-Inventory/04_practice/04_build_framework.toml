@@ -3,7 +3,7 @@ note = "ecu-tool-inventory-n-04-build-framework"
 [[item]]
 id = "ecu-tool-inventory-q-0022"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the job of a build framework?"
 options = ["It translates C code into object files for the ECU", "It starts the tools in order with their options", "It edits the parameters of all the BSW modules", "It stores the versions of all the components"]
@@ -13,7 +13,7 @@ explanation = "The framework makes no code itself. It decides which tool runs, w
 [[item]]
 id = "ecu-tool-inventory-q-0023"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The build log has 6,636 commands and 6,584 of them call the compiler suite. How many commands call something else?"
 answer = 52
@@ -23,7 +23,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-tool-inventory-q-0024"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does RTA-OS have no command line of its own in `All_Commands.log`?"
 options = ["It runs in phase 1, before this log is opened", "It was switched off in the recorded build", "It is a part of the call of the linker", "A Perl script of the OS package calls it"]
@@ -33,7 +33,7 @@ explanation = "The post-process script of the OS package starts the generator. T
 [[item]]
 id = "ecu-tool-inventory-q-0025"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "You must find out which tools a build really used. Which two logs do you compare, and why is one not enough?"
 model_answer = "`All_Commands.log` shows each command of the framework, but not tools that are called inside another script. `tool_vers.log` names each tool with its folder, whether it was called directly or not. The comparison shows the hidden tools, such as the OS generator."
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "ecu-tool-inventory-q-0026"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which log answers how long each action of phase 2 took?"
 back = "`performanceLog.txt`, with one line for each of the 47 actions."
@@ -55,7 +55,7 @@ back = "`performanceLog.txt`, with one line for each of the 47 actions."
 [[item]]
 id = "ecu-tool-inventory-q-0027"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "What does `ninja -t commands` do?"
 back = "It prints the commands of the build without running them."
@@ -63,7 +63,7 @@ back = "It prints the commands of the build without running them."
 [[item]]
 id = "ecu-tool-inventory-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Which mistake is typical for a parallel build?"
 back = "An input that is not declared. The order may then be wrong, and this often shows only on a machine with many cores."

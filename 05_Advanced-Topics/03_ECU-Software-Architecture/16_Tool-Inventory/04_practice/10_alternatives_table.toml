@@ -3,7 +3,7 @@ note = "ecu-tool-inventory-n-10-alternatives-table"
 [[item]]
 id = "ecu-tool-inventory-q-0064"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "For which job did the note find no complete open tool?"
 options = ["ELF to hex conversion", "A2L address update", "RTE generation", "Diagram drawing"]
@@ -13,7 +13,7 @@ explanation = "Open tools exist for the other three jobs. A complete open RTE ge
 [[item]]
 id = "ecu-tool-inventory-q-0065"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A candidate has the marks 4 (maturity), 4 (small interface) and 4 (comparable). What is the product?"
 answer = 64
@@ -23,7 +23,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-tool-inventory-q-0066"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Why does the method multiply the marks and not add them?"
 options = ["One very bad mark pulls the result down", "The result always stays below one hundred", "The order of the marks becomes important", "The calculation needs no table of marks"]
@@ -33,7 +33,7 @@ explanation = "A mature tool that cannot be checked is still a risk. A product s
 [[item]]
 id = "ecu-tool-inventory-q-0067"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An open tool does the same job as a commercial one. Name three more questions that a series project must ask."
 model_answer = "Is there evidence that the tool works correctly, as ISO 26262 asks for tools whose errors could reach the product? Who maintains it during the life of the vehicle? Which licence applies to the parts that end up in the product? Does it support the chip?"
@@ -47,7 +47,7 @@ rubric = [
 [[item]]
 id = "ecu-tool-inventory-q-0068"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Name four open tools that already run inside the reference package."
 back = "For example Eclipse, Perl, GNU `objcopy` and Graphviz. TeX and Java are used too."
@@ -55,7 +55,7 @@ back = "For example Eclipse, Perl, GNU `objcopy` and Graphviz. TeX and Java are 
 [[item]]
 id = "ecu-tool-inventory-q-0069"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why compare tools by job and not by product name?"
 back = "One commercial product may do several jobs, and several small open tools may replace it."
@@ -63,7 +63,7 @@ back = "One commercial product may do several jobs, and several small open tools
 [[item]]
 id = "ecu-tool-inventory-q-0070"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "What is the price of a mixed tool chain?"
 back = "The company must maintain the glue between the tools: wrappers, scripts and templates."
