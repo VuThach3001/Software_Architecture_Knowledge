@@ -32,16 +32,29 @@ Diagnostics in AUTOSAR: the communication manager Dcm, the event manager Dem, fu
 - FiM: inhibition
 - Det: development errors
 
+## Map
+```mermaid
+flowchart TB
+  A["01 · Overview<br/>Who detects, remembers, reacts?"] --> B["02 · DCM<br/>What does the tester want?"]
+  A --> C["03 · DEM<br/>Is it a real fault?"]
+  A --> E["05 · Det<br/>Who used a module wrongly?"]
+  C --> D["04 · FIM<br/>May the function still run?"]
+  B <-->|"read and clear faults"| C
+  classDef svc fill:#e6d9ff,color:#302448
+  class A,B,C,D,E svc
+```
+*Read 03 and 04 together, because every permission starts with an event. Det is a separate path for software mistakes.*
+
 ## Notes
-Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Planned:
+Each note has seven practice items in `04_practice/`.
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | Diagnostic stack overview | `01_learning/01_diagnostic_stack_overview.md` | planned |
-| 02 | DCM | `01_learning/02_dcm.md` | planned |
-| 03 | DEM | `01_learning/03_dem.md` | planned |
-| 04 | FIM | `01_learning/04_fim.md` | planned |
-| 05 | Default error tracer | `01_learning/05_default_error_tracer.md` | planned |
+| 01 | [Diagnostic stack overview](01_learning/01_diagnostic_stack_overview.md) · [practice](04_practice/01_diagnostic_stack_overview.toml) | `01_learning/01_diagnostic_stack_overview.md` | draft |
+| 02 | [DCM](01_learning/02_dcm.md) · [practice](04_practice/02_dcm.toml) | `01_learning/02_dcm.md` | draft |
+| 03 | [DEM](01_learning/03_dem.md) · [practice](04_practice/03_dem.toml) | `01_learning/03_dem.md` | draft |
+| 04 | [FIM](01_learning/04_fim.md) · [practice](04_practice/04_fim.toml) | `01_learning/04_fim.md` | draft |
+| 05 | [Default error tracer](01_learning/05_default_error_tracer.md) · [practice](04_practice/05_default_error_tracer.toml) | `01_learning/05_default_error_tracer.md` | draft |
 
 ## In the Reference Package
 - `NeoComDia` (Dcm), `NeoDSMBas` (fault manager with Dem/FiM adapter and Det), `NeoDiaBas` (OBD services).

@@ -1,0 +1,65 @@
+note = "ar-diagnostic-stack-n-05-default-error-tracer"
+
+[[item]]
+id = "ar-diagnostic-stack-q-0029"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "Which report function shall not return, according to R19-11?"
+options = ["Det_ReportRuntimeError", "Det_ReportTransientFault", "Det_ReportError", "Dem_SetEventStatus"]
+answer = 2
+explanation = "A development error stops the execution. The other Det functions return to the caller."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0030"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "In the reference package, Det receives these reports after init: A, B, A, A, C, B. Each letter is a different set of four numbers. How many buffer entries are used?"
+answer = 3
+answer_unit = "entries"
+abs_tolerance = 0
+explanation = "The filter stores A, B and C once each. The hook still counts all six reports."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0031"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A project wants its own code to run after each runtime error. What must it configure in Det?"
+options = ["A runtime error callout", "A larger error buffer", "A second error hook", "A filter for duplicates"]
+answer = 0
+explanation = "Det_ReportRuntimeError calls the configured runtime error callouts. Error hooks belong to development errors."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0032"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Invented example: a Det buffer entry shows module 200, instance 0, api 5, error 20 hex. The hook counter shows 48, and this is the only entry. Describe how you find the cause."
+model_answer = "I open the header of module 200 and translate the numbers: api 5 is Demo_Stop and error 20 hex means not initialized. The counter shows 48 reports but there is one entry, so the same mistake happened 48 times and the filter stored it once. The entry does not name the caller. I set a breakpoint in the error hook, run the test again and read the call stack."
+rubric = ["Translate api and error number with the header of the module", "48 reports of one kind, stored once by the filter", "The entry does not name the caller", "Find the caller with a breakpoint in the hook"]
+
+[[item]]
+id = "ar-diagnostic-stack-q-0033"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which four numbers does a Det report carry?"
+back = "Module id, instance id, api id and error id."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0034"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What happens to a report that reaches Det before Det_Init?"
+back = "It is lost. The report function returns without any action."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0035"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What does the Linux macro WARN_ON_ONCE show that a Det buffer entry does not?"
+back = "A call stack, so the caller is visible."

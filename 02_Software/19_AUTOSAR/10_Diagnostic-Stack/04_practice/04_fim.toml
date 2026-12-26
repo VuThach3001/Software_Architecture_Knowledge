@@ -1,0 +1,65 @@
+note = "ar-diagnostic-stack-n-04-fim"
+
+[[item]]
+id = "ar-diagnostic-stack-q-0022"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A monitor should run only once per cycle and then stop itself. Which inhibition mask on its own event does this?"
+options = ["FIM_LAST_FAILED", "FIM_TESTED", "FIM_NOT_TESTED", "FIM_TESTED_AND_FAILED"]
+answer = 1
+explanation = "As soon as the event has a result in this cycle, the FID of the monitor is inhibited."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0040"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Three faults, A, B and C, inhibit one function. No reason is active at the start. Then A fails, B fails, A passes and C fails. How many reasons are active now?"
+answer = 2
+answer_unit = "reasons"
+abs_tolerance = 0
+explanation = "The count goes 1, 2, 1, 2. B and C are still active, so the function stays inhibited."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0024"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Why should a caller set its permission variable to FALSE before it calls FiM_GetFunctionPermission?"
+options = ["The call then runs faster on another core.", "The FiM needs FALSE to find the right FID.", "The inhibition counter then starts at zero.", "The function then stays off if the query fails."]
+answer = 3
+explanation = "A request that is not accepted returns E_NOT_OK. The start value FALSE makes sure that the function does not run in this case."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0025"
+status = "draft"
+part = 3
+type = "written"
+prompt = "Two faults inhibit the same function. Explain why one shared 'inhibited' flag gives a wrong result when the first fault heals."
+model_answer = "Both faults set the same flag. When the first fault heals, it clears the flag, although the second fault is still active. The function would run with a known fault. A counter goes from 2 to 1, so the function stays inhibited until the last reason is gone."
+rubric = ["The first pass clears the shared flag", "The second fault is still active", "A counter remembers the number of reasons"]
+
+[[item]]
+id = "ar-diagnostic-stack-q-0026"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What is the start order of Dem and FiM in the standard?"
+back = "Dem_PreInit, restored NvM data, FiM_Init, then Dem_Init, which calls FiM_DemInit."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0041"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which two conditions must be true before the reference package gives a normal function its permission?"
+back = "No reason to stop is active, and the permission for the current trip is there."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0028"
+status = "draft"
+part = 4
+type = "card"
+prompt = "What is the difference between FiM and the enable conditions of Dem?"
+back = "FiM uses faults to stop functions. Enable conditions use system states to stop fault reports."

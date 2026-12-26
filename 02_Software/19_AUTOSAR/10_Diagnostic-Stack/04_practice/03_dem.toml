@@ -1,0 +1,65 @@
+note = "ar-diagnostic-stack-n-03-dem"
+
+[[item]]
+id = "ar-diagnostic-stack-q-0015"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "The battery voltage is too low, so sensor faults must not count at all. Which mechanism fits?"
+options = ["An enable condition", "A storage condition", "A freeze frame", "An aging counter"]
+answer = 0
+explanation = "An unmet enable condition makes Dem ignore the report. A storage condition would only prevent the memory entry."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0016"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Bits 0, 1, 2, 3, 5 and 7 of a UDS status byte are 1, the others are 0. Give the value as a decimal number."
+answer = 175
+answer_unit = "decimal value"
+abs_tolerance = 0
+explanation = "1 + 2 + 4 + 8 + 32 + 128 = 175, which is AF hex. It is 2F with the lamp bit added."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0017"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "A monitor reports pre-failed, and Dem_SetEventStatus returns E_OK. What does the monitor know now?"
+options = ["The event is failed and confirmed.", "The fault has a memory entry.", "The Dem has taken over the report.", "The dependent function is inhibited."]
+answer = 2
+explanation = "The return value is about the report. Debouncing, storage conditions and the number of failed cycles decide about the rest."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0018"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Compare the processing after Dem_SetEventStatus in the standard and in the reference package."
+model_answer = "In R19-11 the monitor status is processed at once in the call, while the UDS status is processed later, outside the call. In the reference package one report call updates the check state, the event memory and the function permissions. The UDS byte is not stored as such. It is computed when somebody reads it."
+rubric = ["Standard: monitor status at once, UDS status later", "Package: state, memory entry and permissions in the same call", "Package: the UDS byte is computed on reading"]
+
+[[item]]
+id = "ar-diagnostic-stack-q-0019"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Which status byte does a DTC have right after a clear, and which bits are set?"
+back = "50 hex. Bits 4 and 6 are set: no verdict since the clear and no verdict in this cycle."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0039"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What does an event id tell the adapter of the reference package?"
+back = "The number of the fault check and its debounce method. So the adapter needs no search in a table."
+
+[[item]]
+id = "ar-diagnostic-stack-q-0021"
+status = "draft"
+part = 1
+type = "card"
+prompt = "What are the end values of the fault detection counter?"
+back = "+127 means failed and −128 means passed."
