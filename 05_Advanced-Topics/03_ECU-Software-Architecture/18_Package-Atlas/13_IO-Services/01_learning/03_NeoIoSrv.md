@@ -15,7 +15,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoIoSrv" }
     - { package: NeoConf, path: "NeoConf/NeoDosCpt" }
     - { package: configuration_output, path: "_neoout/neo_IoDiagPs_PBcfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -46,9 +46,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoDEDia — library functions that judge the diagnosis of a device](01_learning/01_NeoDEDia.md) · [practice](04_practice/01_NeoDEDia.toml) | `01_learning/01_NeoDEDia.md` | draft |
-| 02 | [NeoIoExtDev — drivers for the chips around the microcontroller](01_learning/02_NeoIoExtDev.md) · [practice](04_practice/02_NeoIoExtDev.toml) | `01_learning/02_NeoIoExtDev.md` | draft |
-| 03 | [NeoIoSrv — one name for every signal, whatever hardware is behind it](01_learning/03_NeoIoSrv.md) · [practice](04_practice/03_NeoIoSrv.toml) | `01_learning/03_NeoIoSrv.md` | draft |
+| 01 | [NeoDEDia — library functions that judge the diagnosis of a device](01_learning/01_NeoDEDia.md) · [practice](04_practice/01_NeoDEDia.toml) | `01_learning/01_NeoDEDia.md` | reviewed |
+| 02 | [NeoIoExtDev — drivers for the chips around the microcontroller](01_learning/02_NeoIoExtDev.md) · [practice](04_practice/02_NeoIoExtDev.toml) | `01_learning/02_NeoIoExtDev.md` | reviewed |
+| 03 | [NeoIoSrv — one name for every signal, whatever hardware is behind it](01_learning/03_NeoIoSrv.md) · [practice](04_practice/03_NeoIoSrv.toml) | `01_learning/03_NeoIoSrv.md` | reviewed |
 
 ### Which package do I open?
 

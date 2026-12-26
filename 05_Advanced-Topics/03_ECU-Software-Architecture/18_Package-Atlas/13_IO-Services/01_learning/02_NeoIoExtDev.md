@@ -11,7 +11,7 @@ sources:
     - { package: NeoIoExtDev, path: "NeoIoExtDev/neo_IoExtLib" }
     - { package: NeoIoExtDev, path: "NeoIoExtDev/neo_IoExtNull" }
     - { package: NeoConf, path: "NeoConf/NeoIoExtDev" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

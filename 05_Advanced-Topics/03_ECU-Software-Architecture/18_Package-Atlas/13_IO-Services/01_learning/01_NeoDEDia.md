@@ -12,7 +12,7 @@ sources:
     - { package: NeoDEDia, path: "NeoDEDia/NeoDevLib_TransStage" }
     - { package: NeoIoSrv, path: "NeoIoSrv/neo_IoDiagAdapt" }
     - { package: NeoDELib, path: "NeoDELib/NeoDELib_StdActrVdMonLib" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
