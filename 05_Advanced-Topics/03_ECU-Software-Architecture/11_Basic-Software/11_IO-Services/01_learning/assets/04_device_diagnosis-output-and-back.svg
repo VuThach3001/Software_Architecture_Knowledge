@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+  <title id="title">A switched output and its diagnosis</title>
+  <desc id="description">Four steps of one invented output. The cores and periods are invented too. Step 1: the request is prepared on core A in 200, 10 and 30 millisecond tasks. Step 2: the output is switched on core B in a 2 millisecond task. Step 3: the fault bits are read from the chip on core B in a 20 millisecond task. Step 4: the fault is confirmed on core A in a 30 millisecond task. A return arrow leads from step 4 to step 2, because a confirmed fault asks for switch-off. The four highlights repeat in order.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #152f43 }
+    .small { font-size: 15px; font-weight: 700; letter-spacing: 1.2px }
+    .phase { font-size: 18px; font-weight: 700 }
+    .key { font-size: 24px; font-weight: 750 }
+    .body { font-size: 17px; fill: #375165 }
+    .step { stroke: #ccd9e1; stroke-width: 1.5; fill: #fff }
+    .active { fill: none; stroke: #00796b; stroke-width: 4; opacity: 0 }
+    .icon { stroke: #223f56; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .flow { stroke: #778fa0; stroke-width: 3; fill: none }
+    .back { stroke: #b3403a; stroke-width: 3; fill: none; stroke-dasharray: 9 6 }
+    @keyframes follow {
+      0%, 21% { opacity: 1 }
+      25%, 96% { opacity: 0 }
+      100% { opacity: 1 }
+    }
+    @keyframes run { to { stroke-dashoffset: -30 } }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .active { animation: follow 8s linear infinite }
+      .second { animation-delay: -6s }
+      .third { animation-delay: -4s }
+      .fourth { animation-delay: -2s }
+      .back { animation: run 1.6s linear infinite }
+    }
+  </style>
+  <rect width="1000" height="476" rx="20" fill="#f3f7fa"/>
+  <text x="34" y="46" font-size="29" font-weight="750">A switched output and its diagnosis</text>
+  <text class="small" x="966" y="44" text-anchor="end" style="fill:#436079">INVENTED OUTPUT AND TIMES</text>
+
+  <g transform="translate(32 84)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">1. Request</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#cfe8ff"/>
+    <g class="icon">
+      <rect x="45" y="72" width="50" height="46" rx="6" fill="#fff"/>
+      <path d="M56 95L66 105L84 84" stroke="#00796b" stroke-width="5"/>
+      <path d="M108 95H156 M146 85L156 95L146 105"/>
+    </g>
+    <text class="key" x="17" y="176">Core A</text>
+    <text class="body" x="17" y="207">200, 10, 30 ms tasks</text>
+    <text class="body" x="17" y="231">decide on or off.</text>
+  </g>
+
+  <g transform="translate(275 84)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active second" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">2. Switch</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <path d="M40 103H78L112 80 M118 103H166"/>
+      <circle cx="78" cy="103" r="5" fill="#fff"/><circle cx="118" cy="103" r="5" fill="#fff"/>
+    </g>
+    <text class="key" x="17" y="176">Core B</text>
+    <text class="body" x="17" y="207">2 ms task calls the</text>
+    <text class="body" x="17" y="231">signal service.</text>
+  </g>
+
+  <g transform="translate(518 84)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active third" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">3. Read fault bits</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#d9f2d9"/>
+    <g class="icon">
+      <rect x="50" y="72" width="60" height="48" rx="6" fill="#fff"/>
+      <path d="M50 84H40 M50 96H40 M50 108H40 M110 84H120 M110 96H120 M110 108H120"/>
+      <path d="M84 78L72 97H88L76 114" stroke="#b3403a" stroke-width="4"/>
+      <path d="M132 96H160 M151 87L160 96L151 105"/>
+    </g>
+    <text class="key" x="17" y="176">Core B</text>
+    <text class="body" x="17" y="207">20 ms process asks</text>
+    <text class="body" x="17" y="231">the external chip.</text>
+  </g>
+
+  <g transform="translate(761 84)">
+    <rect class="step" width="206" height="256" rx="16"/>
+    <rect class="active fourth" width="206" height="256" rx="16"/>
+    <text class="phase" x="17" y="34">4. Confirm</text>
+    <rect x="17" y="54" width="172" height="83" rx="12" fill="#e6d9ff"/>
+    <g class="icon">
+      <path d="M40 118H166 M40 118V70"/>
+      <path d="M44 112H68V102H92V91H116V80H156" stroke="#b3403a" stroke-width="4"/>
+      <path d="M44 78H160" stroke-dasharray="5 6"/>
+    </g>
+    <text class="key" x="17" y="176">Core A</text>
+    <text class="body" x="17" y="207">30 ms task: did the</text>
+    <text class="body" x="17" y="231">fault last long enough?</text>
+  </g>
+
+  <path class="flow" d="M240 212H271 M263 204L271 212L263 220"/>
+  <path class="flow" d="M483 212H514 M506 204L514 212L506 220"/>
+  <path class="flow" d="M726 212H757 M749 204L757 212L749 220"/>
+
+  <path class="back" d="M864 344V392H378V350"/>
+  <path d="M369 359L378 347L387 359" stroke="#b3403a" stroke-width="3" fill="none"/>
+  <rect x="478" y="376" width="286" height="32" fill="#f3f7fa"/>
+  <text class="phase" x="621" y="398" text-anchor="middle" style="fill:#8f2f2a">confirmed fault: switch off</text>
+  <text x="500" y="446" class="body" text-anchor="middle">The request path takes milliseconds. The debounce time decides how fast the way back is.</text>
+</svg>

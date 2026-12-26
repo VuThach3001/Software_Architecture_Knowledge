@@ -1,0 +1,65 @@
+note = "ecu-bsw-io-services-n-02-io-diagnosis-services"
+
+[[item]]
+id = "ecu-bsw-io-services-q-0008"
+status = "draft"
+part = 1
+type = "mcq"
+prompt = "A diagnosis word has no error bit and no tested bit for open load. What do you know about open load?"
+options = ["The load is connected.", "The wire is broken.", "The chip has failed.", "Nothing about it yet."]
+answer = 3
+explanation = "Without the tested bit there is no result. Only 'tested, no error' means good."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0009"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "In the device design, who evaluates the fault bits of a digital output?"
+options = ["The device diagnosis in NeoDEDia", "The state machine in neo_IoDiagPs", "The chip driver in NeoIoExtDev", "The Dem module by reading the chip"]
+answer = 0
+explanation = "The service and its adapter pass on the raw word. The diagnosis object of the device layer evaluates it."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0010"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Bits 0 to 3 are errors and bits 4 to 7 the tested bits, both in the order short to battery, short to ground, open load, over-temperature. Bit 8 is 'new'. How many fault types were tested in the word 0x1B2?"
+answer = 3
+answer_unit = "fault types"
+abs_tolerance = 0
+explanation = "0x1B2 is 1 1011 0010. Bits 4, 5 and 7 are set: short to battery, short to ground and over-temperature were tested."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0011"
+status = "draft"
+part = 2
+type = "written"
+prompt = "The package offers two designs for the evaluation of fault bits. Describe both, and explain why only one may be responsible for an output."
+model_answer = "In the service design, the state machine inside neo_IoDiagPs evaluates the bits and reports one Dem event per fault type. In the device design, the service only carries the raw word. The diagnosis object in NeoDEDia evaluates it and reports to one fault check per fault type. If both were responsible for one output, the same fault would be counted twice, and the two states could be different."
+rubric = ["Service design: state machine in the service, Dem events", "Device design: the service carries raw data", "Device design: the diagnosis object evaluates and reports", "Two evaluators could count twice or disagree"]
+
+[[item]]
+id = "ecu-bsw-io-services-q-0012"
+status = "draft"
+part = 1
+type = "card"
+prompt = "Why does a power stage need both states, on and off, for a full diagnosis?"
+back = "A short to battery shows as high current only while a ground-side stage is on. A broken wire shows as a wrong voltage only while it is off."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0013"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a test pulse?"
+back = "The driver switches the stage on and then off, each for a very short time, so that the chip can measure in both states. Then it restores the wanted state."
+
+[[item]]
+id = "ecu-bsw-io-services-q-0014"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Why should one output have exactly one reader of its diagnosis word?"
+back = "Reading clears the collected fault bits in the driver. A second reader would take results away from the first one."
