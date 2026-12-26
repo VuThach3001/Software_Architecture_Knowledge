@@ -13,20 +13,20 @@ explanation = "It reads `_neoout/neo_OsArSchedExtn_OsOverallConf.xml`, written b
 [[item]]
 id = "ecu-code-generation-q-0002"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Which phase takes most of the 4 min 10 s of `rtegen.conf.neortecfggen`?"
+prompt = "Which phase takes most of the time of `rtegen.conf.neortecfggen`?"
 options = ["Writing the RTE values file", "Loading and merging the 943 input files", "Writing the 1,072 MemMap headers", "Writing the ECU extract and flat view"]
 answer = 1
-explanation = "About 2 min 20 s go to loading the AUTOSAR model; the MemMap headers take about 2 s."
+explanation = "More than half of the time goes to loading the AUTOSAR model; writing the MemMap headers is the shortest phase."
 
 [[item]]
-id = "ecu-code-generation-q-0003"
+id = "ecu-code-generation-q-0061"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The generated RTE values hold 5,040 RTE-event-to-task mappings and 205 BSW-event-to-task mappings. How many event mappings is that in total?"
-answer = 5245
+prompt = "The RTE values of an invented project hold 40 RTE-event-to-task mappings and 8 BSW-event-to-task mappings. How many event mappings is that in total?"
+answer = 48
 answer_unit = "mappings"
 abs_tolerance = 0
 
@@ -60,10 +60,10 @@ back = "ECU extract, flat view (flattened composition), flat map, RTE values (`R
 [[item]]
 id = "ecu-code-generation-q-0006"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "`neortecfggen_rteopts.txt`"
-back = "A generated `--task-recurrence` option listing the period of 56 tasks in seconds; it is appended to the RTE generator's command line."
+back = "A generated `--task-recurrence` option listing the period of each cyclic task in seconds; it is appended to the RTE generator's command line."
 
 [[item]]
 id = "ecu-code-generation-q-0007"

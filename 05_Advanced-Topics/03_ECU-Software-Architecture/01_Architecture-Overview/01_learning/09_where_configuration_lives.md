@@ -87,9 +87,9 @@ flowchart TB
 |---|---|---|
 | `NeoConf/<Package>/<Module>/` | Project values per configurable module (`NvM_EcucValues.arxml`), project-filled templates (`NvM_Cfg_SchM.h`), project hooks | 88 folders (58 named after a package), 771 files, 142 `*_EcucValues.arxml` |
 | `NeoConf/__CONFIG/` | ECU-level inputs: ECU configuration values, ECU extract, flat map and flat views, the top-level composition, RTE connection inputs | 21 files |
-| `NeoConf/NeoOsShell/` | The process schedule `neo_osarschedextn_schedcfg.neosched`: 100 tasks, their bodies and processes | 1 file |
+| `NeoConf/NeoOsShell/` | The process schedule `neo_osarschedextn_schedcfg.neosched`: the tasks, their bodies and processes | 1 file |
 | `NeoConf/NeoBswLib/neo_MemLay` | The memory layout from which the linker file is generated | see [06 Compiler and Linker](../../06_Compiler-and-Linker/) |
-| `NeoGConf/` | `NeoGConf_AR`: about 3,970 system constants and their values in ARXML; `NeoGConf_Sy`: global conversion methods; `NeoGConf_LN`: long names of labels | 4 files, about 70 MB |
+| `NeoGConf/` | `NeoGConf_AR`: the system constants and their values in ARXML; `NeoGConf_Sy`: global conversion methods; `NeoGConf_LN`: long names of labels | 4 files, about 70 MB |
 | `NeoTOOLCONF/` | Tool and build-framework configuration: A2L merge templates, compile groups, tool settings | 171 files |
 | Inside packages | Parameter definitions with rules (371 `*_confrules.arxml`), supplier presets (`*_Prot_EcucValues.arxml`), function configuration data (1,330 `*_confdata.xml`), templates (`*.h_tpl`, `*.c_tpl`) | — |
 | `_neofwd/` | The converted schedule (a phase-1 input) and a record of the values forwarded between modules, written at the end of phase 1; the build framework excludes that record from its inputs | 2 files |
@@ -110,8 +110,8 @@ readable name for documentation and calibration tools.
    in the strict sense.
 2. **System constants** (`NeoGConf`) are global switches and dimensions that select variants
    at compile time; `#if` lines in C code test them. The data stage writes them as
-   macros: `_neogen/neobuild/filegroup/includes/data/neogconf_sy_dat.h` defines about 1,440 of them,
-   and 1,414 of the 1,775 component headers `*_dat.h` repeat the ones they reference,
+   macros: `_neogen/neobuild/filegroup/includes/data/neogconf_sy_dat.h` defines them,
+   and most component headers `*_dat.h` repeat the ones they reference,
    guarded by `#ifndef`. See
    [04 Description Formats](../../04_Description-Formats/) and
    [14 Multicore and Variants](../../14_Multicore-and-Variants/).

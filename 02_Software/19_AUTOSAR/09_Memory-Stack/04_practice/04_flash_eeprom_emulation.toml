@@ -22,13 +22,13 @@ abs_tolerance = 0
 explanation = "Three pages hold 48 bytes. Subtract the 37 payload bytes."
 
 [[item]]
-id = "ar-memory-stack-q-0021"
-status = "reviewed"
+id = "ar-memory-stack-q-0035"
+status = "draft"
 part = 3
 type = "written"
-prompt = "Power failed while block 321 was being written in the reference package. After startup the read reports MEMIF_JOB_OK. Which value can the buffer hold, and how do you check whether the save arrived?"
-model_answer = "The buffer can hold the new value or the previous one. The new data goes to the section without the valid copy, so an interrupted write leaves the old copy intact and the block headers still name it. A finished copy that is damaged later fails its CRC32 check, and the read falls back to the older copy. Both reads report success. Compare the returned value with the value that should have been saved."
-rubric = ["Name both possible values", "Explain the second section and the CRC32 check", "Compare the value and do not rely on the result alone"]
+prompt = "A file system keeps two sections and writes the block header after the data. Power fails while the data of a block is being programmed. Which value does the block hold afterwards, and why?"
+model_answer = "It holds the previous value. The new data goes to the section that does not hold the current copy, so the old copy is not touched. The header is updated only after the data is complete. Until then it still names the section with the old copy. The new save is lost, and only a comparison with the expected value shows it."
+rubric = ["Name the previous value", "Explain that the new data goes to the other section", "Explain that the header is written last"]
 
 [[item]]
 id = "ar-memory-stack-q-0022"
@@ -47,17 +47,17 @@ prompt = "Why might immediate data require prepared space before an urgent reque
 back = "Fee must be able to write immediate data without erasing first. Preparing the destination in advance keeps the erase time out of the urgent write."
 
 [[item]]
-id = "ar-memory-stack-q-0024"
-status = "reviewed"
+id = "ar-memory-stack-q-0036"
+status = "draft"
 part = 2
 type = "card"
-prompt = "Why does a row of 1,024 physical bytes offer only 992 logical bytes in the reference package?"
-back = "Each row starts with a 16-byte header and ends with a 16-byte footer."
+prompt = "In an invented layout, a row of 2,048 physical bytes offers only 2,000 logical bytes. What uses the rest?"
+back = "The row's own management data: here a 24-byte header at the start and a 24-byte footer at the end."
 
 [[item]]
 id = "ar-memory-stack-q-0033"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "card"
-prompt = "Fee block 320 is 172 bytes long. Why is the next block in the reference package still number 321?"
+prompt = "In an invented project, Fee block 84 is 150 bytes long. Why does the reference package still give the next block number 85?"
 back = "The package counts its blocks one by one. The number is an index into the generated block table and does not depend on the length."

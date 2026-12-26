@@ -114,12 +114,12 @@ left by the first.
 
 #### 2. In the Reference Package
 
-In the reference package, the `NeoESC_Stack` component description contains 19 runnable declarations. Its
+In the reference package, the `NeoESC_Stack` component description contains many runnable declarations. Its
 initialization event targets `RE_neoesc_stack_Proc_Ini`, whose symbol has the same spelling.
 
-In the generated wrapper description, focus on the single type `NeoEGRClgLP_Mon`. It contains three
-runnables. Its 100 ms timing event selects `RE_NeoEGRClgLP_Mon_Proc`, whose symbol is
-`NeoEGRClgLP_Mon_Proc`. The other two events use external triggers, including the one for the
+In the generated wrapper description, focus on the single type `NeoEGRClgLP_Mon`. Its
+timing event selects `RE_NeoEGRClgLP_Mon_Proc`, whose symbol is
+`NeoEGRClgLP_Mon_Proc`. Other events use external triggers, including the one for the
 initialization process. The suffix of a function name alone cannot identify its event class.
 
 #### 3. Worked Example

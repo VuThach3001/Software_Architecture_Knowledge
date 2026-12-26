@@ -25,7 +25,7 @@ status: reviewed
 - Why can one module's values be spread over many files, and who puts them back together?
 - What are the `*_Prot_EcucValues.arxml` files next to the module sources?
 - Why does the NvM project file also contain a container of the RTE's configuration?
-- How many files contribute NvM blocks, and how many blocks does the generated NvM configuration finally have?
+- Why do the block counts of the single files not add up to the count in the generated NvM configuration?
 - Which values are never typed by anybody?
 
 ### Notes Section
@@ -52,14 +52,14 @@ the software components (TR_Methodology 2.7.3). Background:
 flowchart LR
     subgraph SRC["Files on disk"]
         direction TB
-        P["Mem/NvM/NvM_Prot_EcucValues.arxml<br/>supplier: 2 internal blocks"]
-        C["NeoConf/Mem/NvM/NvM_EcucValues.arxml<br/>project: common settings, 3 blocks"]
-        A["15 more values files<br/>in other packages: their own blocks"]
+        P["Mem/NvM/NvM_Prot_EcucValues.arxml<br/>supplier: internal blocks"]
+        C["NeoConf/Mem/NvM/NvM_EcucValues.arxml<br/>project: common settings, a few blocks"]
+        A["Values files<br/>in other packages: their own blocks"]
     end
     F["Forwarders<br/>(note 05)"]
     SRC --> M["Merged NvM configuration<br/>in the configuration tool"]
     F --> M
-    M --> PRO["_neoout/NvM_EcucValuesPro.arxml<br/>79 blocks, every parameter filled"]
+    M --> PRO["_neoout/NvM_EcucValuesPro.arxml<br/>all blocks, every parameter filled"]
 ```
 *Many files, one model: the tool merges the files of the same module by container name; forwarders add more; the NvM export writes the completed result.*
 
@@ -85,8 +85,8 @@ is not visible in the workspace; to verify).
 
 ##### One file is not one module
 A values file may carry more than one module. `NeoConf/Mem/NvM/NvM_EcucValues.arxml`
-(214 lines) holds two module configurations: NvM itself (the common container with a
-vendor sub-container, a RAM-init container and three blocks) and an RTE container that
+holds two module configurations: NvM itself (the common container with a
+vendor sub-container and a few blocks) and an RTE container that
 describes NvM as a BSW module instance for the RTE. Keeping the RTE part next to NvM means
 whoever changes NvM sees its scheduling side as well (own reading).
 
@@ -105,23 +105,24 @@ and 1: `NvM_Cfg.h` defines the symbolic names `NvMConf_NvMBlockDescriptor_NvM_Mu
 > a single source file when checking what the generator saw.
 
 #### 3. Worked Example
-**Where do the NvM blocks come from?** Counting `NvMBlockDescriptor` containers:
+**Where do the NvM blocks come from?** You can count the `NvMBlockDescriptor` containers in each source and
+in the result. The numbers below belong to an **invented** example project, which this topic uses again in
+[note 05](05_forwarding_values_between_modules.md):
 
-| Source | Blocks |
+| Source | Blocks (invented) |
 |---|---:|
 | `Mem/NvM/NvM_Prot_EcucValues.arxml` (supplier) | 2 |
 | `NeoConf/Mem/NvM/NvM_EcucValues.arxml` (project; 2 of them extend the supplier's) | 3 |
-| 15 other values files in application, diagnostic, safety and system packages | 1–8 each, 31 in all |
-| Forwarded into `_neofwd/ecuc_configuration_values_fwd.arxml` | 55 |
-| **Generated NvM configuration** (`_neoout/NvM_EcucValuesPro.arxml`, `NvM_Cfg.h`) | **79** |
+| 4 values files in other packages | 2 each, 8 in all |
+| Forwarded into `_neofwd/ecuc_configuration_values_fwd.arxml` | 10 new, 1 marked as deleted |
+| **Generated NvM configuration** (`_neoout/NvM_EcucValuesPro.arxml`, `NvM_Cfg.h`) | **20** |
 
-The rows do not simply add up. The values files name 34 different blocks (two names
-appear twice), the forwarded file 54; 12 names are in both, because a forwarder extended or
-removed a block that a file started. Five blocks of the union are marked deleted by a
-forwarder, and one more (`NeoEpmCrS_EngRev`) is not in the result either (to verify why). Nine
-blocks of the result come from ARXML files without *EcucValues* in their name, for example a
-diagnostic package's `NeoDiaApl/EcuDiagAppl_DID/ecudiagappl_did_nvm.arxml`. The lesson stands:
-fewer than one in ten of the ECU's NvM blocks is written in NvM's own project file. Most come
+The rows do not simply add up. Supplier and project files together name only 3 different blocks,
+because two names appear in both. The other files bring 8 and the forwarders 10 new ones. One block
+of a values file is marked as deleted by a forwarder, so the result is 3 + 8 + 10 − 1 = 20.
+In a real project blocks can also come from ARXML files without *EcucValues* in their name.
+So only a small part of the
+NvM blocks is written in NvM's own project file. Most come
 from the packages that need them — as values files of their own, or written by those
 packages' actions during the run ([note 05](05_forwarding_values_between_modules.md)). To see
 the complete set, read the merged output, not `NeoConf`.

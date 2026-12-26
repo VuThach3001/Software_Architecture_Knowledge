@@ -34,14 +34,15 @@ explanation = "The OS generator must stop with an error for a resource used by t
 source = { spec = "R19-11:SWS_OS", section = "7.9.30" }
 
 [[item]]
-id = "os-fundamentals-q-0021"
+id = "os-fundamentals-q-0027"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "The reference package configures 14 OS resources, 2 of them internal. What value does the generated `OS_NUM_RESOURCES` have?"
-answer = 12
+prompt = "Invented project: 9 OS resources are configured, 3 of them internal. What value does the generated `NEO_NUM_RESOURCES` have?"
+answer = 6
 answer_unit = "resources"
 abs_tolerance = 0
+explanation = "The macro counts only the standard resources: 9 - 3 = 6."
 
 [[item]]
 id = "os-fundamentals-q-0022"

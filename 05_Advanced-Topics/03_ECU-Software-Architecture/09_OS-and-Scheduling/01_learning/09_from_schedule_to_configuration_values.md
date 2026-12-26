@@ -33,7 +33,7 @@ status: reviewed
 ```mermaid
 flowchart TB
     TS["schedule specification file"] --> CV["converter: text to ECUC values"]
-    CV --> FWD["forwarded scheduling values: 100 task call lists"]
+    CV --> FWD["forwarded scheduling values: one call list per task"]
     OSV["OS values: tasks, priorities, tables"] --> EXT["scheduling extension: prepare, check, generate"]
     EXTV["extension values: task mapping, virtual tasks, chains"] --> EXT
     FWD --> EXT
@@ -62,22 +62,23 @@ the **scheduling extension**, `NeoOs/neo_OsArSchedExtn`.
 
 ##### Step 1: text to ECUC values
 A converter reads the schedule file and writes
-`_neofwd/…_neoschedToEcucvalues_fwd.arxml`: 100 task call lists with 5,959 entries
-(5,403 processes and 556 RTE events, each event with an instance parameter), 100
-end-hook lists with 21 entries, 100 start-hook lists (all empty), 96 ISRs with 106 ISR
-entities and the 8 BSW module instances. It runs in about five seconds and logs to `_neolog/NeoSchedToAutosar_Converter/`. The output is a
+`_neofwd/…_neoschedToEcucvalues_fwd.arxml`. For each task block it holds three lists: the start hook, the body
+and the end hook. An entry is a process or an RTE event, and each event has an instance parameter. The ISR
+blocks and the BSW module instances follow. In the invented training project of
+[note 02](02_os_configuration_values.md) this gives 21 body lists with 220 entries: 200 processes and 20 events.
+The converter logs to `_neolog/NeoSchedToAutosar_Converter/`. The output is a
 "forward" file: values for another module's container, not edited by hand.
 
 ##### Step 2: the extension's own configuration
 `NeoConf/NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_EcucValues.arxml` adds what neither the
 OS values nor the schedule file know:
 
-| Container | Count | Purpose |
-|-----------|-------|---------|
-| `OsTaskMapping` | 97 | real task → virtual task (`NeoTask_C1_Q1_1ms` → `NeoTask_1ms`) |
-| `VirtualTaskSetting` | 20 | cycle, measurement raster, event type, trigger source per virtual task (on top of 33 generic settings shipped with the extension, note 04) |
-| `OsChainTask` | 22 | chain relations to emit as `ChainTask` |
-| general parameters | — | mixed-mode scheduling, ISR counter, hook mode, raster counters, ASW disabling |
+| Container | Purpose |
+|-----------|---------|
+| `OsTaskMapping` | real task → virtual task (`NeoTask_CX_Q1_1ms` → `NeoTask_1ms`), one entry per task |
+| `VirtualTaskSetting` | cycle, measurement raster, event type, trigger source per virtual task (on top of the generic settings shipped with the extension, note 04) |
+| `OsChainTask` | chain relations to emit as `ChainTask` |
+| general parameters | mixed-mode scheduling, ISR counter, hook mode, raster counters, ASW disabling |
 
 ##### Step 3: prepare, check, generate
 The extension's build description (`neo_OsArSchedExtn.neobam`) declares 19 actions. They
@@ -98,20 +99,21 @@ other modules' actions, ordered by data dependencies (`_neolog/neofw/project.log
 ##### Step 4: the outputs
 In `_neoout` the main files are:
 
-| File | Size | Consumer |
-|------|------|----------|
-| `…_OsConfigExport_EcucValues.arxml` | 1.2 MB | OS generator (note 03) |
-| `…_RteConfigExport_EcucValues.arxml` | 180 KB | RTE generator |
-| `…_EcucConfigExport_EcucValues.arxml` | 66 KB | EcuC (cores, partitions) |
-| `…_OsOverallConf.xml` | 1.1 MB | read as schedule input by the RTE configuration step, the data, A2L and `coreproc` steps |
-| `…_Component_SWCD.arxml`, `…_Composition_SWCD.arxml` | 5.7 / 1.0 MB | RTE generator — one application component type per legacy component |
-| `…_Cfg.c/.h`, `…_Isr_Cfg.c`, `…_RasterCnt_Cfg.c/.h` | small | compiled into the image |
-| `…_Report.html`, `…_NeoSched_Reduced.txt` | 730 / 264 KB | people (note 15) |
+| File | Consumer |
+|------|----------|
+| `…_OsConfigExport_EcucValues.arxml` | OS generator (note 03) |
+| `…_RteConfigExport_EcucValues.arxml` | RTE generator |
+| `…_EcucConfigExport_EcucValues.arxml` | EcuC (cores, partitions) |
+| `…_OsOverallConf.xml` | read as schedule input by the RTE configuration step, the data, A2L and `coreproc` steps |
+| `…_Component_SWCD.arxml`, `…_Composition_SWCD.arxml` | RTE generator — one application component type per legacy component |
+| `…_Cfg.c/.h`, `…_Isr_Cfg.c`, `…_RasterCnt_Cfg.c/.h` | compiled into the image |
+| `…_Report.html`, `…_NeoSched_Reduced.txt` | people (note 15) |
 
 The OS export is the one the kernel is built from, not the hand-written OS values. It
 adds `OsTaskPeriod` (SWS_OS 10.2.31: information for the RTE, e.g. 0.001 s for 1 ms
-tasks, 0.0025 s for the 2.5 ms task) and the extra RTE counters and alarms — which is
-why the generated kernel has six counters while the OS values declare four.
+tasks, 0.0025 s for a 2.5 ms task) and the extra RTE counters and alarms — which is
+why the generated kernel has more counters than the OS values declare: four instead of three in the training
+project.
 
 > [!TIP]
 > When the kernel and the OS values disagree, read the OS export in `_neoout` first: it is
@@ -121,9 +123,9 @@ why the generated kernel has six counters while the OS values declare four.
 To let the RTE generator call processes, the extension writes a generated software
 component description in which processes appear as runnables with events. The RTE then
 treats legacy and AUTOSAR calls the same way and keeps the order from the schedule file.
-`_neoout/neo_OsArSchedExtn_Component_SWCD.arxml` contains 1,078 application component
-types and 4,191 runnables. For example, the single type `NeoEGRClgLP_Mon` has three
-runnables, one for each of its three processes.
+`_neoout/neo_OsArSchedExtn_Component_SWCD.arxml` contains one application component type per legacy
+component and one runnable per process. For example, a legacy component with three processes (cyclic, init,
+re-init) becomes one type with three runnables.
 
 ##### When it runs, and what it typically finds
 All of this happens in the configuration and generation stage of the build, before the
@@ -132,21 +134,19 @@ matters: the RTE generator needs the RTE export and the overall schedule file, a
 kernel step needs the binary post-processing input written by `EcucProc`. A change in
 the schedule file therefore re-runs the whole chain down to the kernel.
 
-The report written in the same run (note 15) shows what the checks found. In this
-build it lists 897 processes that are configured somewhere but not required by the
-schedule, 27 events named in the schedule that no component defines, and 5 processes
-that appear both as AUTOSAR runnables and as legacy processes. None of these stop the
-build; they are warnings for the integrator to review (to verify which findings the
-validators treat as errors).
+The report written in the same run (note 15) shows the results of the checks: processes that
+are configured somewhere but not required by the schedule, events named in the schedule
+that no component defines, and processes that appear both as AUTOSAR runnables and as
+legacy processes. Read these lists after every change of the schedule.
 
 #### 3. Worked Example
 Follow `neo_Distab_T1ms_Proc`, a measurement process. It sits in the `TaskEndHook` of
-`NeoTask_C1_Q1_1ms` in the schedule file. The converter writes it into that task's call
+`NeoTask_CX_Q1_1ms` in the schedule file. The converter writes it into that task's call
 list. The extension then does two things: it describes it as a runnable
 `RE_neo_Distab_T1ms_Proc` in the generated component description, and — because it is
-an end-hook entry — it writes the C function `NeoTask_C1_Q1_1ms_TaskEndHook()` into its
+an end-hook entry — it writes the C function `NeoTask_CX_Q1_1ms_TaskEndHook()` into its
 `_Cfg.c`, calling the process followed by the raster-counter process of the task. The
-RTE generator's task body `NeoTask_C1_Q1_1ms.c` simply calls that hook as its last step
+RTE generator's task body `NeoTask_CX_Q1_1ms.c` simply calls that hook as its last step
 before `TerminateTask()` (note 10). Body entries take the other path: they appear as
 calls inside the RTE task body itself.
 

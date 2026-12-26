@@ -5,7 +5,7 @@ kind: flow
 packages: [Mem, NeoESM, configuration_output]
 sources:
   spec:
-    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.1, 7.1.2, 7.1.3, 7.2.2.1, 7.2.2.2, 7.2.2.10, 7.2.2.11, 8.1.3.1.5, 8.1.3.2.2, 8.1.3.3.1, 8.1.3.3.2" }
+    - { release: R19-11, document: SWS_NVRAMManager, section: "7.1.1, 7.1.2, 7.1.3, 7.2.2.1, 7.2.2.2, 7.2.2.7, 7.2.2.10, 7.2.2.11, 8.1.3.1.5, 8.1.3.2.2, 8.1.3.3.1, 8.1.3.3.2" }
     - { release: R19-11, document: SWS_MemoryAbstractionInterface, section: "1, 8.2, 8.3, 8.3.3, 8.3.6" }
     - { release: R19-11, document: SWS_FlashEEPROMEmulation, section: "7.1.2, 8.3.4, 8.5.1" }
     - { release: R19-11, document: SWS_FlashDriver, section: "7.1, 8.3.2, 8.3.3, 8.5.1" }
@@ -38,7 +38,7 @@ status: reviewed
 
 ### Cue Column
 - Which copy of a value will survive a reset?
-- Why can the same eight bytes have two different block numbers?
+- Why can the same saved bytes have two different block numbers?
 - Where would you look for the saved shutdown time after the next startup?
 
 ### Notes Section
@@ -92,18 +92,20 @@ these calls in ECU State Manager (EcuM) hooks. To see how it saves a shutdown du
 marks the block changed and later requests `NvM_WriteAll`. At startup, `EcuM_AL_DriverInitOne` in
 `EcuM_Cfg_Startup.c` calls initialization wrappers for Fee and NvM before the wrapper for `NvM_ReadAll`.
 
+The IDs and sizes in this note are **invented**. Read the ones of your project in the same files.
+
 | Where to look | What to carry into the next step |
 |---|---|
-| `_neoout/NvM_Cfg.h` | The shutdown information uses NvM ID **11** and an eight-byte payload. |
+| `_neoout/NvM_Cfg.h` | The shutdown information uses NvM ID **10** and a 12-byte payload. |
 | `_neoout/NvM_Cfg.c` | Its native block descriptor selects device **0** and a symbolic Fee block. |
-| `_neoout/Fee_Cfg_BlockDefines.h` | The symbol resolves to Fee block **321**. |
+| `_neoout/Fee_Cfg_BlockDefines.h` | The symbol resolves to Fee block **85**. |
 
 The measured time runs from the accepted shutdown request to the start of the hook. It leaves out
 the hook's own work, including the save itself.
 
 ##### The restored value moves on at once
 
-Block 11 has a single-block callback in `NeoESM/EcuM/EcuM_Startup.c`. When `NvM_ReadAll` ends with
+Block 10 has a single-block callback in `NeoESM/EcuM/EcuM_Startup.c`. When `NvM_ReadAll` ends with
 `NVM_REQ_OK` for this block, the callback does three things:
 
 1. It copies the restored bytes to a private EcuM variable.
@@ -112,8 +114,11 @@ Block 11 has a single-block callback in `NeoESM/EcuM/EcuM_Startup.c`. When `NvM_
 3. It marks the block changed, so the next `NvM_WriteAll` will consider it again.
 
 The saved time is therefore in EcuM's private copy, and the EcuM service for the last shutdown
-information returns it. The block has no ROM defaults and no initialization callback. A failed
-read ends with an error result, and NvM has nothing to recover from.
+information returns it.
+
+A read can also fail. In general, NvM then loads defaults if the block has a ROM block or an
+initialization callback (`SWS_NvM_00572`, `SWS_NvM_00575`). A project decides this for each block.
+The owner therefore checks the block result before it uses the value.
 
 For comparison, a single-block write enters through `Mem/NvM/NvM_WriteBlock.c`, which first calls the
 adapter in `Mem/neo_NvmAdpr` (see note 02). At the lower boundary, `NvM_MemIf.c` supplies the
@@ -128,8 +133,8 @@ the route a request can take. A measured completion time requires a running syst
 
 Assume the previous duration was 40 ms and this shutdown measures 46 ms. These are illustrative
 values for one field of the block. For a trace expressed in microseconds, expect the field to
-change from 40,000 to 46,000. Capture the eight bytes after the update, then follow block 11
-through the shutdown request. Look for number 321 at the Fee boundary.
+change from 40,000 to 46,000. Capture the 12 bytes after the update, then follow block 10
+through the shutdown request. Look for number 85 at the Fee boundary.
 
 After power returns, a breakpoint behind `NvM_ReadAll` shows 0 in the RAM block. That is the callback
 at work. Read EcuM's private copy instead and expect 46,000 there.
@@ -138,8 +143,8 @@ Now suppose the private copy holds 40,000. Work through the causes in order:
 
 | Possible cause | How to check it |
 |---|---|
-| The write was skipped or failed | Capture block 11's result **before** power-off. `NvM_Init` resets every result to `NVM_REQ_OK`, so the next boot cannot show it. |
-| Fee returned the previous copy | `neo_FeeFs3` can fall back to older valid data and still report success (note 04). |
+| The write was skipped or failed | Capture block 10's result **before** power-off. `NvM_Init` resets every result to `NVM_REQ_OK`, so the next boot cannot show it. |
+| The save was interrupted before the new record was complete | Many Fee designs keep the previous record until the new one is finished (note 04). Compare the value with the one that was captured before power-off. |
 | Flash was not read | After a warm reset, RAM that kept its content can still be marked valid. The block result is then `NVM_REQ_BLOCK_SKIPPED` and the callback copies nothing. |
 
 #### 4. Elsewhere

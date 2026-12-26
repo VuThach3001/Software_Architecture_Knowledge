@@ -57,11 +57,12 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 08 | [Generated configuration code and reports](01_learning/08_generated_configuration_code_and_reports.md) · [practice](04_practice/08_generated_configuration_code_and_reports.toml) | `01_learning/08_generated_configuration_code_and_reports.md` | reviewed |
 
 ## In the Reference Package
+- Numbers of NvM blocks in the notes belong to one invented example project.
 - One run logs about 750 actions (193 generate, 139 forward, 59 validate, 44 register and others).
 - Compiled generators in `.bin`, typed value accessors in `.accessors/ecucvalues`, main log `_neolog/bsw/ConfProcessLog.txt`.
 - 187 BSW parameter definition files (179 of them vendor-specific; 358 definition files in all); 399 values files, 186 of them under `NeoConf`.
 - 251 manifests (179 `.neobam`, 72 `*_NEOBAM.arxml`) declaring 781 actions; categories: 324 forwarder, 292 generator, 79 validator, 58 all-in-one, 25 exporter.
-- `_neofwd/ecuc_configuration_values_fwd.arxml` (68 MB): 132 forwarded module configurations, each container marked with the action that wrote it; NvM gets 55 blocks there, 79 in the end. Written at the end of phase 1 as a record; phase 2 does not read it.
+- `_neofwd/ecuc_configuration_values_fwd.arxml` (68 MB): 132 forwarded module configurations, each container marked with the action that wrote it. Written at the end of phase 1 as a record; phase 2 does not read it.
 - `.accessors/ecucvalues`: 218 Java files, one per module, about 659,000 lines; 1,960 compiled generator classes in `.bin`.
 - `_neoout`: 7,249 files, among them 105 `_Cfg.c`, 72 `_PBcfg.c`, 3 `_Lcfg.c`, 177 report files, 9 `_EcucValuesPro.arxml`.
 

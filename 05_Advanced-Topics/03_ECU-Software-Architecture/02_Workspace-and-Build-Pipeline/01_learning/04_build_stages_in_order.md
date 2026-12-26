@@ -62,8 +62,8 @@ link steps themselves are covered in
 ![The build of the reference package, stage by stage: phase 1, then nine software-build stages lighting up in order, with a to-scale timeline below](assets/04_build_stages_in_order-pipeline.svg)
 
 *Animated: the boxes light up in build order and the timeline segment of the same step
-lights up with them. As a still picture: the timeline shows that phase 1, the data stage
-and the compile take almost all of the time.*
+lights up with them. As a still picture: the timeline of the invented demo build shows that phase 1, the data stage
+and the compile take most of the time.*
 
 ##### 47 actions in nine stages
 `_neolog/neofw/build_configuration_report.txt` lists the software build's 47 **main actions**
@@ -78,19 +78,19 @@ action's name is `<cluster>.<action>`; its log block in `build.log` starts with
 `Execute action:` and ends with its time.
 
 <details>
-<summary>All 47 actions with their times in one full build</summary>
+<summary>All 47 actions</summary>
 
-| Stage | Actions (time) |
+| Stage | Actions |
 |-------|----------------|
-| configure, coreproc | `configure.configure` (1 s, version check), `configure.projectinfo` (1 s), `coreproc.coreproc` (2 s), `coreproc.process_core_headerfiles` (13 s), `coreproc.process_core_invfiles` (1 s), `coreproc.mdx2msr` (0 s) |
-| rtegen | `rtegen.conf.gfaeos` (0 s), `rtegen.conf.condc` (0 s), `rtegen.conf.neortecfggen` (4 min 11 s, RTE configuration), `rtegen.conf.rips` (0 s), `rtegen.codegen.rtegen` (49 s, RTE generator), `rtegen.codegen.armemmap` (1 min 34 s, MemMap headers) |
-| data | `data.eos` (2 min 27 s, loads all descriptions), `data.msrdatavalidate` (15 min 1 s), `data.data` (9 min 9 s), `data.neoparvalospgen` (17 s), `data.msra2lgen` (11 min 21 s, A2L parts) |
-| corepost | `corepost.dsmplausibility` (1 s), `corepost.rtaos` (1 min 22 s, OS kernel), `corepost.swtrace` (4 s, trace project and build-id header) |
-| compile | `build.config.header_default` (57 s), five `build.preprocess.*` actions (0 s each), `build.compile.assemble` (1 s), `.precompile` (1 s), `.compile` (18 min 41 s), `.postcompile` (2 s), `.libgen` (5 s, archives), `.neosafe_compile_compare` (optional comparison of objects) |
-| link | `build.link.linkerpreproc` (15 s, linker file), `.linker.relocatable` (31 s), `.linker.vared` (5 s, `gvared` redirects references to message copies), `.linker.absolute` (22 s), `.hexgen` (6 s) |
-| asap2 | `asap2.ara2lgen` (21 s), `asap2.adc.greenhills` (13 s, addresses from the ELF), `asap2.a2lmerge` (1 min 4 s), `asap2.a2lext1` (18 s), `asap2.a2lext2` (20 s) |
-| exectarget | `exectarget.icecdp` (57 s, calibration data patch), `exectarget.hexmod` (10 s, hex merge and checksums), `exectarget.ehooks` (5 min 46 s, bypass-hook preparation) |
-| writeback | `writeback.write_results_initializer` (0 s), `writeback.write_build_results` (34 s) |
+| configure, coreproc | `configure.configure` (version check), `configure.projectinfo`, `coreproc.coreproc`, `coreproc.process_core_headerfiles`, `coreproc.process_core_invfiles`, `coreproc.mdx2msr` |
+| rtegen | `rtegen.conf.gfaeos`, `rtegen.conf.condc`, `rtegen.conf.neortecfggen` (RTE configuration), `rtegen.conf.rips`, `rtegen.codegen.rtegen` (RTE generator), `rtegen.codegen.armemmap` (MemMap headers) |
+| data | `data.eos` (loads all descriptions), `data.msrdatavalidate`, `data.data`, `data.neoparvalospgen`, `data.msra2lgen` (A2L parts) |
+| corepost | `corepost.dsmplausibility`, `corepost.rtaos` (OS kernel), `corepost.swtrace` (trace project and build-id header) |
+| compile | `build.config.header_default`, five `build.preprocess.*` actions, `build.compile.assemble`, `.precompile`, `.compile`, `.postcompile`, `.libgen` (archives), `.neosafe_compile_compare` (optional comparison of objects) |
+| link | `build.link.linkerpreproc` (linker file), `.linker.relocatable`, `.linker.vared` (`gvared` redirects references to message copies), `.linker.absolute`, `.hexgen` |
+| asap2 | `asap2.ara2lgen`, `asap2.adc.greenhills` (addresses from the ELF), `asap2.a2lmerge`, `asap2.a2lext1`, `asap2.a2lext2` |
+| exectarget | `exectarget.icecdp` (calibration data patch), `exectarget.hexmod` (hex merge and checksums), and the hooks preparation (collects what a bypass-hook tool needs) |
+| writeback | `writeback.write_results_initializer`, `writeback.write_build_results` |
 
 </details>
 
@@ -125,25 +125,26 @@ flowchart LR
 
 ##### What really runs in parallel
 The performance log gives each action's start time, and they show what `build.log`
-hides: after `data.eos`, the other four data actions start within 20 seconds of each
-other and overlap.
+hides: after `data.eos`, the other four data actions start close to each
+other and overlap. The diagram and all times below belong to the invented demo build of
+[note 01](01_from_sources_to_a_flashable_image.md).
 
 ```mermaid
 gantt
-    title Data stage, start and end times from the performance log
+    title Data stage of the demo build (invented times)
     dateFormat HH:mm:ss
     axisFormat %H:%M
-    data.eos            :e, 14:18:03, 14:20:30
-    data.msrdatavalidate :crit, v, 14:20:31, 14:35:32
-    data.data           :d, 14:20:32, 14:29:41
-    data.neoparvalospgen   :p, 14:20:34, 14:20:51
-    data.msra2lgen      :a, 14:20:51, 14:32:12
-    corepost starts     :milestone, c, 14:35:32, 0m
+    data.eos            :e, 10:05:00, 10:07:00
+    data.msrdatavalidate :crit, v, 10:07:00, 10:17:00
+    data.data           :d, 10:07:00, 10:13:00
+    data.neoparvalospgen   :p, 10:07:00, 10:08:00
+    data.msra2lgen      :a, 10:08:00, 10:15:00
+    corepost starts     :milestone, c, 10:17:00, 0m
 ```
 *The red bar is the critical one: `corepost` starts the second `data.msrdatavalidate` ends — the action it has a solid edge from — not when the dashed predecessor `data.msra2lgen` ends.*
 
-So the data stage's actions add up to 38 minutes but fill 17.5 minutes of wall clock,
-and the whole software build's 77 minutes of action time fit into 57 minutes. Outside the
+So the data stage's actions add up to 2 + 10 + 6 + 1 + 7 = 26 minutes but fill 12 minutes of wall clock,
+and the whole demo build's 54 minutes of action time fit into 40 minutes. Outside the
 data stage the start times follow each other without overlap. Why only this cluster runs
 in parallel is not visible in the logs (to verify).
 
@@ -156,23 +157,24 @@ in parallel is not visible in the logs (to verify).
 Eleven actions are not run by a normal build but can be started on their own, for
 example `build.c_to_o` and `build.c_to_temps` (compile one file, or keep its preprocessed
 and assembly output), `build.check_duplicate_symbols`, `build.check_debug_info`,
-`build.gen_no_debug_info`, `ehooks.gen_a2l_hex` and `postproc.archive_cleanup`. They are
+`build.gen_no_debug_info`, an action that writes A2L and hex for a hook tool, and
+`postproc.archive_cleanup`. They are
 the build's tools for investigating a single file or a single deliverable (own reading of
 the names, to verify).
 
 #### 3. Worked Example
 **Where would a faster action pay off?** Suppose two improvements are on offer: make
-`data.data` five minutes faster, or make `data.msrdatavalidate` five minutes faster.
+`data.data` four minutes faster, or make `data.msrdatavalidate` four minutes faster. The times are those of the demo build.
 
-- `data.data` (9 min) runs alongside `data.msrdatavalidate` (15 min) and nothing waits
+- `data.data` (6 min) runs alongside `data.msrdatavalidate` (10 min) and nothing waits
   for it alone: `corepost` waits for the validation. Gain: about **0 minutes**.
 - `data.msrdatavalidate` is on the critical path: `corepost.dsmplausibility` starts the
-  moment it ends. Five minutes faster would move it from 14:35:32 to about 14:30:30 —
-  just past `data.data` (14:29:41) and still before `data.msra2lgen` ends (14:32:12).
+  moment it ends. Four minutes faster would move it from 10:17 to 10:13 —
+  the end of `data.data`, and still before `data.msra2lgen` ends (10:15).
   Whether `corepost` would then wait for `data.msra2lgen` depends on how the framework
-  treats dashed edges; at worst it starts at 14:32:12. Gain: **3 to 5 minutes**.
+  treats dashed edges; at worst it starts at 10:15. Gain: **2 to 4 minutes**.
 
-Likewise the compile (18 min 41 s for 6,551 units on 8 threads, about 5.8 units per second)
+Likewise the compile
 is on the critical path: every following stage needs its objects.
 
 #### 4. Elsewhere
@@ -180,7 +182,7 @@ is on the critical path: every following stage needs its objects.
 |---|---|---|
 | Graph source | Build-action manifests, framework action list | Rules and their inputs/outputs |
 | Order edges | Dashed (list order) + solid (data) | Only data dependencies (plus order-only prerequisites in Ninja) |
-| Parallelism | Inside the data cluster; the compile with 8 threads | Any independent edge, `-j N` |
+| Parallelism | Inside the data cluster; the compile with several threads | Any independent edge, `-j N` |
 | Timings | `performanceLog.txt` | `ninja -d stats`, `.ninja_log`, CMake `--profiling-output` |
 
 In an open toolchain the same picture can be drawn with `ninja -t graph | dot -Tsvg`; the

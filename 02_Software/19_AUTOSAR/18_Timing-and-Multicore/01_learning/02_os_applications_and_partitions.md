@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: EXP_BSWDistributionGuide, section: "3.2.2" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, EcucPartition, OsNumberOfCores] }
-    - { package: NeoOs, path: "NeoOs/neo_OsArSchedExtn/neo_OsArSchedExtn_PostProcess.pl", symbols: [GetSpinlock.c] }
+
     - { package: Rte, path: "_neogen/neobuild/module/rtegen/iocNeeds.arxml" }
 status: reviewed
 ---
@@ -116,14 +116,14 @@ Its normal client is the RTE; inside one OS-Application the RTE alone is cheaper
 
 #### 2. In the Reference Package
 
-| Item | Value in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
+| Item | Where to read it in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` |
 |---|---|
 | Cores | `OsNumberOfCores` 6 |
-| OS-Applications | 12, two per core: one for QM, one for safety software; each has one `OsApplicationCoreRef` |
-| Partitions | 12 `EcucPartition`, one per OS-Application, linked by `OsAppEcucPartitionRef` |
-| Counters, alarm, tables | 4 counters; the one alarm uses `AlarmTimer`, the three schedule tables `SystemTimer` — each owned by the same OS-Application as its user |
-| Spinlocks | no `OsSpinlock` container; the OS post-process script deletes the generated `GetSpinlock.c` |
-| IOC | no `OsIoc` values; the RTE generator's `_neogen/neobuild/module/rtegen/iocNeeds.arxml` requests 31 IOC communications, all last-is-best (unqueued); 12 of them carry a measurement reference |
+| OS-Applications | One `OsApplication` container each, with one `OsApplicationCoreRef` |
+| Partitions | One `EcucPartition` per OS-Application, linked by `OsAppEcucPartitionRef` |
+| Counters, alarms, tables | Alarms and schedule tables name their counter; it is owned by the same OS-Application as its user |
+| Spinlocks | An `OsSpinlock` container for each spinlock of the OS |
+| IOC | Not written by hand: the RTE generator lists the communications it needs in `_neogen/neobuild/module/rtegen/iocNeeds.arxml` |
 
 Trust, fencing and restart are attributes of the same containers (10.2.9). A project decides them from its
 safety concept. The layout per core is in
@@ -132,19 +132,19 @@ how the cores start before `StartOS` is in
 [Jump table and per-core entry](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md).
 
 #### 3. Worked Example
-The three schedule tables of the reference package belong to the QM application of core 1, yet
-the drive table `NeoTable_Drv` alone activates 23 different tasks on all six cores (58
-activations over its 12 expiry points). Is that legal? Check the rules one by one:
+An **invented** schedule table belongs to an OS-Application of core 2. It has 4 expiry points with 8
+activations in total, and they activate 5 different tasks on three cores. Is that legal? Check the
+rules one by one:
 
-1. Counter: the tables are driven by `SystemTimer`, owned by the same OS-Application, so the
-   counter is incremented and processed on core 1 (SWS_Os_00629, 00630, 00643).
+1. Counter: the table is driven by `SystemTimer`, owned by the same OS-Application, so the
+   counter is incremented and processed on core 2 (SWS_Os_00629, 00630, 00643).
 2. Activation: an expiry point may activate a task bound to another core (SWS_Os_00641), as long
    as the task grants access to the application that owns the table. Each task has a list for this,
    `OsTaskAccessingApplication` (10.2.31).
 3. Cost: each remote activation needs a scheduling decision on the target core (7.9.11), so a
-   tick that releases tasks on six cores does cross-core work on every one of them.
+   tick that releases tasks on three cores does cross-core work on every one of them.
 
-Moving one table to core 3 while keeping `SystemTimer` on core 1 would break rule 1, and the OS
+Moving the table to core 3 while keeping `SystemTimer` on core 2 would break rule 1, and the OS
 generator must stop with an error (7.9.30, SWS_Os_00665).
 
 #### 4. Elsewhere

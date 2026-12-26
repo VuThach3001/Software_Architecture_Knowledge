@@ -2,7 +2,7 @@
 id: ecu-rte-and-legacy-processes-n-10-native-component-vs-legacy-process
 title: Native component vs legacy process
 kind: concept
-packages: [NeoESC, NeoAirMod, configuration_output, generated_intermediates]
+packages: [NeoESC, configuration_output, generated_intermediates]
 sources:
   spec:
     - { release: R19-11, document: EXP_VFB, section: "3.8.2" }
@@ -13,14 +13,10 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_EOC.arxml" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack.c" }
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack/neoesc_stack_inf.h" }
-    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
     - { package: configuration_output, path: "_neoout/neo_OsArSchedExtn_Component_SWCD.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/rtegen/neortecfggen/NeoRteCfgGen_Rte_EcucValues.arxml" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_neoesc_stack.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/rtegen/Rte_NeoEGRClgLP_Mon.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_Ini.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C1_Q1_IniEnd.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
 status: reviewed
 ---
 
@@ -77,17 +73,18 @@ alone says little about how a particular function reads its inputs.
 
 ##### Compare the model inputs
 
-Start with `NeoESC/NeoESC_Stack`. The supplied `neoesc_stack_SWCD.arxml` contains one application
-component type and 19 runnable entities. The file also contains variation points. The counts below
-describe the declarations in that file before selecting a specific set of alternatives. For the other
-column, restrict the scheduling extension's output to the single component type `NeoEGRClgLP_Mon`.
+`NeoESC/NeoESC_Stack` is an example of a native component. The supplied `neoesc_stack_SWCD.arxml` contains one
+application component type with its runnable entities. Such a file can also contain variation points, so a count
+describes the declarations before selecting a specific set of alternatives. For the legacy side, restrict the
+scheduling extension's output to one component type, here the invented monitor `NeoDemo_Mon` of note 06.
+All counts in this table are **invented**:
 
-| Declaration | `NeoESC_Stack` source SWCD | `NeoEGRClgLP_Mon` wrapper |
+| Declaration | A native source SWCD | `NeoDemo_Mon` wrapper |
 |---|---|---|
-| Required ports | 16 trigger, 6 sender-receiver, 2 client-server | 2 trigger |
-| Provided ports | 11 sender-receiver, 4 client-server | None |
-| Runnable entities | 19 | 3 |
-| Events | 8 external trigger, 8 operation invoked, 1 initialization | 2 external trigger, 1 timing |
+| Required ports | 4 trigger, 3 sender-receiver, 1 client-server | 2 trigger |
+| Provided ports | 3 sender-receiver, 2 client-server | None |
+| Runnable entities | 7 | 3 |
+| Events | 4 external trigger, 2 operation invoked, 1 initialization | 2 external trigger, 1 timing |
 
 Count the interface references by their destination types to reproduce the port breakdown. A required
 port can receive a trigger or request an operation. Summing all required ports and calling that number
@@ -95,7 +92,7 @@ the quantity of incoming signals would mix three distinct jobs. In the wrapper b
 A search through them for the monitored temperature would therefore fail even if the process reads it
 correctly.
 
-The accompanying `neoesc_stack_EOC.arxml` contains 13 execution order constraints. Inspect these when the
+The accompanying `neoesc_stack_EOC.arxml` contains execution order constraints. Inspect these when the
 question concerns precedence between events. To find the chosen task for a particular event, follow the
 RTE mapping as in note 09. The constraint count cannot tell you how many tasks are involved.
 
@@ -108,20 +105,20 @@ selected read, match the required port and data element in the receive point aga
 generated header. Check conditional compilation around the source call before assuming the access
 survives in this build.
 
-For a concrete check, collect distinct `Rte_DRead_RP_` names in the native C source. The file contains
-five. Only two match macro definitions with the same spelling in this generated application header.
-Before treating the other three as missing APIs, inspect their preprocessor guards. Counting every branch
+For a concrete check, collect distinct `Rte_DRead_RP_` names in the native C source. There can be more
+names than macro definitions with the same spelling in the generated application header.
+Before treating the others as missing APIs, inspect their preprocessor guards. Counting every branch
 of the source and comparing that total with a single generated header mixes different scopes.
 
-For `NeoAirMod/NeoEGRClgLP_Mon`, follow `neoegrclglp_mon.c` to `neoegrclglp_mon_inf.h` and then
-`neoegrclglp_msg.h`. The last header lives under `includes/neomsgcp`. The process source has no `Rte_`
+For `NeoDemo_Mon`, follow `neodemo_mon.c` to `neodemo_mon_inf.h` and then
+`neodemo_msg.h`. The last header lives under `includes/neomsgcp`. The process source has no `Rte_`
 calls. To investigate a missing message, inspect the import and export declarations and generated message
-header described in notes 07 and 08. The generated `Rte_NeoEGRClgLP_Mon.h` remains useful to the task
+header described in notes 07 and 08. The generated `Rte_NeoDemo_Mon.h` remains useful to the task
 code that invokes the process.
 
 #### 3. Worked Example
 
-Compare two initialization breakpoints. Both functions end in `_Proc_Ini`. In each internal
+Compare two initialization breakpoints. The tasks are those of the invented training project (note 06). Both functions end in `_Proc_Ini`. In each internal
 behavior, follow the start reference from the event to the runnable and read its `SYMBOL`.
 Then take the event reference to the task mapping and check the exact call in the generated C file.
 
@@ -132,11 +129,11 @@ the definition even in the right translation unit.
 | Evidence | Native initialization | Monitor initialization |
 |---|---|---|
 | Event kind | Init event | External trigger event |
-| Runnable | `RE_NeoESC_Stack_Proc_Ini` | `RE_NeoEGRClgLP_Mon_Proc_Ini` |
-| C symbol to break on | `RE_NeoESC_Stack_Proc_Ini` | `NeoEGRClgLP_Mon_Proc_Ini` |
-| Caller | `NeoTask_C1_Q1_Ini` | `NeoTask_C1_Q1_IniEnd` |
+| Runnable | `RE_NeoESC_Stack_Proc_Ini` | `RE_NeoDemo_Mon_Proc_Ini` |
+| C symbol to break on | `RE_NeoESC_Stack_Proc_Ini` | `NeoDemo_Mon_Proc_Ini` |
+| Caller | `NeoTask_CZ_Q1_Ini` | `NeoTask_CX_Q1_Ini` |
 
-A breakpoint in `NeoTask_C1_Q1_Ini` misses the monitor's setup. Stripping `RE_` happens to give
+A breakpoint in `NeoTask_CZ_Q1_Ini` misses the monitor's setup. Stripping `RE_` happens to give
 the monitor's process symbol, but doing the same for the native runnable loses part of its C name.
 The symbol field settles both cases.
 

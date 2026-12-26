@@ -67,16 +67,16 @@ sequenceDiagram
     participant A as _internal.a2l
     participant H as _linker.hex
     B->>C: start, mode "DCM to hex"
-    C->>A: load: 118,484 parameters, 78,964 measurements (14 s)
-    C->>H: load hex (1.5 s)
-    C->>C: compare hex values with A2L (8 s)
+    C->>A: load parameters and measurements
+    C->>H: load hex
+    C->>C: compare hex values with A2L
     Note over C: value inside the limits?<br/>axis points in rising order?
-    C-->>B: messages in the log, 57 s in total
+    C-->>B: messages in the log
 ```
 *The step loads the internal A2L and the linker hex and compares the values in the hex with their A2L description.*
 
 ##### The action
-`exectarget.icecdp` is the first action of the `exectarget` stage and takes 57 seconds.
+`exectarget.icecdp` is the first action of the `exectarget` stage.
 Its options are in `_neogen/neobuild/module/asap2/opt/neoara2l_cdp.opt`:
 - the A2L `_bin/neobuild/<project>_internal.a2l` from the first extension run
   ([note 04](04_a2l_extension.md));
@@ -102,15 +102,12 @@ the source, because the same message returns with every build. The project decid
 messages count as errors. The messages are in `_neolog/neobuild/module/asap2`.
 
 ##### Is anything patched?
-The options of this build name no dataset, so there is nothing to write. The content agrees
-with this:
-- `_linker.hex` keeps the time stamp of the hex generation, more than two minutes
-  before this step started;
-- the hex merge copies it unchanged to `_src.hex`.
+The options can name a dataset. Then the tool writes its values
+into the hex, as the name of the mode says. Without a dataset there is nothing to write, and the step works as a
+**consistency check of the compiled initial values against the A2L**. Two signs show which case you have:
 
-So in this build the step works as a **consistency check of the compiled initial values
-against the A2L**. The mode name shows its other use: with a dataset, the tool writes values
-into the hex.
+- the time stamp of `_linker.hex`: is it older than the start of this step?
+- the content of `_linker.hex` before and after the step.
 
 > [!TIP]
 > The time stamp is a hint, the content is the proof. A tool can rewrite a file with the same

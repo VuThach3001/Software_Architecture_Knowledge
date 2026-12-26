@@ -14,43 +14,44 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.2" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0050"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Why does the reference package start the slave cores before `EcuM_AL_DriverInitOne`?"
 options = ["StartOS requires every core to be running before it", "The bootloader expects all cores to be released early", "The slave cores run parts of the init list in parallel", "Early start saves stack RAM on the master core"]
 answer = 2
-explanation = "With early slave start, each core runs its own DriverInitOne list; core 1 initialises external chips, for example."
+explanation = "With early slave start, each core runs its own DriverInitOne list; for example, one core can initialise external chips."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0051"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Why does core 1 wait at wait point 1 before initialising its external chips?"
-options = ["It needs NvM data that core 0 reads with NvM_ReadAll", "It must wait until the OS has started scheduling", "It must wait until terminal 15 has been debounced", "It reaches them over the serial bus that core 0 initialises first"]
+prompt = "In the example of the note, why does the second core wait at wait point 1 before it initialises its external chips?"
+options = ["It needs NvM data that the start-up core reads with NvM_ReadAll", "It must wait until the OS has started scheduling", "It must wait until terminal 15 has been debounced", "It reaches them over the serial bus that the start-up core initialises first"]
 answer = 3
-explanation = "Core 0 sets point 1 after the base drivers, including SPI and DMA."
+explanation = "The start-up core sets point 1 after the base drivers, including SPI and DMA."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0052"
+id = "ecu-startup-and-shutdown-q-0128"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How many init calls does core 0's DriverInitOne list contain in this build?"
-answer = 123
-answer_unit = "calls"
-abs_tolerance = 0
+prompt = "Invented project: the DriverInitOne lists have 40 calls on the start-up core, 10 on the second core and 3 on the third. What share of all calls runs on the start-up core (percent, rounded)?"
+answer = 75
+answer_unit = "%"
+tolerance = 0.01
+explanation = "40 / (40 + 10 + 3) = 40 / 53 = 0.755. You get such numbers by counting the calls per core in `_neoout/EcuM_Cfg_Startup.c`."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0053"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 4
 prompt = "Compare where `NvM_ReadAll` and the communication stacks are initialised in the AUTOSAR standard and in the reference package, and name one benefit and one cost."
 model_answer = """
 The standard places them in the UP phase after StartOS, driven by the BswM (driver init list or rules), and keeps
-the pre-OS phase short. The reference package runs them in EcuM_AL_DriverInitOne before StartOS; the BswM init list is
-empty. Benefit: stored data and communication are ready before the first task runs. Cost: the code in this phase cannot
+the pre-OS phase short. The reference package runs them in EcuM_AL_DriverInitOne before
+StartOS. Benefit: stored data and communication are ready before the first task runs. Cost: the code in this phase cannot
 use OS services such as events, tasks or alarms, and the structure differs from the standard, which makes comparison harder.
 """
 rubric = ["Standard: UP phase via BswM", "Reference package: pre-OS in DriverInitOne", "Benefit: data ready before first task", "Cost: no OS services in this phase"]
@@ -58,10 +59,10 @@ rubric = ["Standard: UP phase via BswM", "Reference package: pre-OS in DriverIni
 [[item]]
 id = "ecu-startup-and-shutdown-q-0054"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "The `EcuM_Init` sequence in the reference package"
-back = "Phase START_PREOS → DriverInitZero (generated empty) → DeterminePbConfiguration and post-build steps → `StartCore` for all OS cores → DriverInitOne on every core → reset reason to wakeup source, default shutdown target → SwitchOsAppMode (stub) → StartOS(default app mode)."
+back = "Phase START_PREOS → DriverInitZero → DeterminePbConfiguration and post-build steps → `StartCore` for all OS cores → DriverInitOne on every core → reset reason to wakeup source, default shutdown target → SwitchOsAppMode (hook) → StartOS(default app mode)."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0055"

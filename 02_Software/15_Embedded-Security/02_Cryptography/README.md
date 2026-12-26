@@ -37,7 +37,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 01 | Symmetric asymmetric hash mac | `01_learning/01_symmetric_asymmetric_hash_mac.md` | planned |
 
 ## In the Reference Package
-- `NeoSecServices` (Csm, CryIf, Crypto with an HSM back-end, SecOC, KeyM, IdsM).
+- `NeoSecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM).
 - Package pages: [NeoSecServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/17_AUTOSAR-Libraries/)
 
 ## Practice

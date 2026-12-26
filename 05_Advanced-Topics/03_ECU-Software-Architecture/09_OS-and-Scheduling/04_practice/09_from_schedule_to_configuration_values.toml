@@ -13,12 +13,12 @@ explanation = "The export adds `OsTaskPeriod` and RTE counters and alarms to the
 [[item]]
 id = "ecu-os-and-scheduling-q-0065"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "What does an `OsTaskMapping` entry in the extension's own values do?"
 options = ["Maps a runnable to a task position", "Maps a task to a core", "Maps a real task to a core-free virtual task", "Maps a task to a schedule table"]
 answer = 2
-explanation = "97 mappings such as `NeoTask_C1_Q1_1ms` → `NeoTask_1ms`; virtual task settings then apply per raster."
+explanation = "For example `NeoTask_CX_Q1_1ms` → `NeoTask_1ms`, one entry per real task; virtual task settings then apply per raster."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0066"
@@ -31,14 +31,15 @@ answer = 1
 explanation = "The extension writes the hook function; the RTE task body calls it just before terminating."
 
 [[item]]
-id = "ecu-os-and-scheduling-q-0067"
+id = "ecu-os-and-scheduling-q-0144"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How many task call lists does the converter write into the forward file?"
-answer = 100
+prompt = "Invented project: the schedule file has 21 `Task` blocks. How many lists for start hook, body and end hook does the converter write in total?"
+answer = 63
 answer_unit = "1"
 abs_tolerance = 0
+explanation = "Every task block gets three lists, even if some are empty: 21 × 3 = 63."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0068"
@@ -51,10 +52,10 @@ back = "Schedule file → converter → forward ECUC values → extension (prepa
 [[item]]
 id = "ecu-os-and-scheduling-q-0069"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Why the kernel has 6 counters but the OS values only 4"
-back = "The scheduling extension's OS export adds two RTE time-out counters and two alarms (owned by `NeoApp_2_Q_1`), plus `OsTaskPeriod`, to the four counters of the OS values (`SystemTimer`, `AlarmTimer` and two RTE counters)."
+prompt = "Why does the kernel have more counters and alarms than the OS values?"
+back = "The scheduling extension's OS export adds the objects that the RTE needs for time-outs, plus `OsTaskPeriod`. The kernel is built from the export, not from the hand-written OS values."
 
 [[item]]
 id = "ecu-os-and-scheduling-q-0070"
@@ -67,14 +68,13 @@ back = "`OsConfigCheck` and `NeoSchedCheck`: check that tasks, events and ISRs i
 [[item]]
 id = "ecu-os-and-scheduling-q-0071"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 1
 prompt = "Explain why the reference package needs generated software-component descriptions for legacy processes."
 model_answer = """
 A legacy C function alone gives the RTE generator no runnable or event to map to a task.
 The scheduling extension generates one application component type per legacy component.
-For example, it represents the three processes of `NeoEGRClgLP_Mon` as three runnables
-of that type. Each runnable has an event and a position in the task mapping. The RTE
+For example, it represents a component with three processes as one type with three runnables. Each runnable has an event and a position in the task mapping. The RTE
 generator can then emit legacy and AUTOSAR calls in the order of the schedule file.
 """
 rubric = [

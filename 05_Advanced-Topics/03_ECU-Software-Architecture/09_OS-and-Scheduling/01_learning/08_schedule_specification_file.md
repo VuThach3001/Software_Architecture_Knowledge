@@ -22,7 +22,7 @@ status: reviewed
 - What kinds of blocks does the file contain?
 - What is the difference between a `Process` line and an `Event` line?
 - What do groups, comments and the task end hook add?
-- How big is the file, and what does that say about how it is maintained?
+- How is such a long file written and maintained?
 - What does the file *not* contain?
 
 ### Notes Section
@@ -31,9 +31,9 @@ status: reviewed
 
 ```mermaid
 flowchart TB
-    F["schedule specification file"] --> T["Task blocks: 100"]
-    F --> I["Isr blocks: 96"]
-    F --> B["BswModuleInstance blocks: 8"]
+    F["schedule specification file"] --> T["Task blocks"]
+    F --> I["Isr blocks"]
+    F --> B["BswModuleInstance blocks"]
     T --> TB["TaskBody: ordered calls"]
     T --> TE["TaskEndHook: calls after the body"]
     TB --> P["Process name: legacy function"]
@@ -63,14 +63,15 @@ skeleton — which tasks exist, priorities, schedule tables — stays in the OS 
 The first line states the format version (3.0). After a generated header comes a flat
 list of blocks with C-like braces:
 
-| Block | Count | Holds |
-|-------|-------|-------|
-| `Task <name>` | 100 | `TaskBody { … }` and `TaskEndHook { … }` |
-| `Isr <name>` | 96 | `Process` lines or one `IsrEntity component :: entity` |
-| `BswModuleInstance <name>` | 8 | a reference to the module's BSW implementation (six FlexRay modules plus `Com` and `ComM`) |
+| Block | Holds |
+|-------|-------|
+| `Task <name>` | `TaskBody { … }` and `TaskEndHook { … }` |
+| `Isr <name>` | `Process` lines or one `IsrEntity component :: entity` |
+| `BswModuleInstance <name>` | a reference to the module's BSW implementation, for example of `Com` or `ComM` |
 
-The file has 7,212 lines (about 390 KB) with 5,529 `Process` lines, 556 `Event` lines and
-33 `Group` blocks. The header says it was produced by a scheduling tool from a
+The file is plain text, so a text search counts its entries: search for lines that start with `Process`, `Event` or
+`Group`. The invented training project of [note 02](02_os_configuration_values.md) has 200 `Process` lines,
+20 `Event` lines and 4 `Group` blocks. A real project is much longer, so nobody writes it only by hand. The header says it was produced by a scheduling tool from a
 spreadsheet-style specification; many comments in the body record manual take-overs
 from basic-software updates, which shows that both routes are used in practice.
 
@@ -86,9 +87,8 @@ A task body is an ordered list of three kinds of entries:
   `Codesharing<raster>Section` (calls that share code with another task) and
   `FixedEndSequence<raster>` (calls that must stay last, e.g. at the end of init).
 
-The two call entries differ only in what they reference in the schedule. In
-`NeoTask_C0_Q1_100ms.c`, compare the BSW event near line 750 with the process
-`NeoEGRClgLP_Mon_Proc` near line 3005. Both sites make a direct C call between the
+The two call entries differ only in what they reference in the schedule. In a generated task body,
+compare the call for an `Event` line with the call for a `Process` line. Both sites make a direct C call between the
 `Rte_Runnable_…_Start` and `Rte_Runnable_…_Return` hooks, followed by `Schedule()`.
 
 Markers like `__Template_ASW_Start__` and `__Template_ASW_End__` frame the application
@@ -96,10 +96,10 @@ part of a task so tools can switch it off (see "ASW disabling" in note 15). Comm
 carry design intent, for instance that a task chains to another one.
 
 ##### Hooks and ISRs
-`TaskEndHook` lists calls that run after the body; 11 tasks use it. The calls are
+`TaskEndHook` lists calls that run after the body. The calls are mostly
 measurement work that should see the finished results of the raster — calibration-tool
-event channels and display-table sampling for 1 ms to 1 s — plus the three processes
-that activate the core-5 slow tasks (note 07). The raster-counter processes of the
+event channels and display-table sampling for 1 ms to 1 s — plus processes
+that activate a slow task on another core (note 07). The raster-counter processes of the
 scheduling extension are *not* written here; the tools add them to the end hooks
 themselves (note 15).
 ISR blocks are short: a counter ISR lists one process, and the software-triggered
@@ -107,30 +107,31 @@ engine-synchronous pre-task ISR names an `IsrEntity` of the engine-synchronous t
 link component.
 
 ##### Big and small tasks
+The training project shows the typical picture. A fast task has a short list, a slow one a long list:
+
 | Task | Processes | Events |
 |------|-----------|--------|
-| `NeoTask_C1_Q1_2ms` | 29 | 3 |
-| `NeoTask_C1_Q1_1ms` | 93 | 7 |
-| `NeoTask_SyncS0` | 249 | 22 |
-| `NeoTask_C0_Q1_100ms` | 713 | 6 |
-| `NeoTask_C2_Q1_10ms` | 824 | 57 |
+| `NeoTask_CX_Q1_2ms` | 8 | 1 |
+| `NeoTask_CX_Q1_1ms` | 10 | 2 |
+| `NeoTask_SyncS0` | 20 | 2 |
+| `NeoTask_CY_Q1_100ms` | 40 | 4 |
+| `NeoTask_CZ_Q1_10ms` | 50 | 6 |
 
-The file also contains task blocks that the OS does not configure (a calibration
-wake-up background task and two CAN ISR blocks). They are carried into the reduced
-schedule listing in `_neoout` and go no further: no OS or RTE export, no task body and no
-line in the converter or generator log mentions them. Conversely, the file has no priorities, periods or cores — those
+The file may contain a task or ISR block that the OS values do not configure. Such a block is carried into the
+reduced schedule listing in `_neoout` and goes no further: it gets no OS or RTE export and no task body.
+So compare the two lists when a task never runs. Conversely, the file has no priorities, periods or cores — those
 belong to the OS values.
 
 > [!WARNING]
-> The file is the single source of call order. A process added to the wrong task block
-> still builds; only the schedule report (note 15) or a timing measurement shows the
-> mistake.
+> The file is the single source of call order. After you add or move a process, look at
+> the schedule report (note 15) or a timing measurement. They show in which task the
+> process now runs.
 
 #### 3. Worked Example
 A self-written miniature in the same style (names invented, end hook folded onto one line):
 
 ```text
-Task NeoTask_C1_Q1_5ms
+Task NeoTask_CX_Q1_5ms
 {
     TaskBody
     {

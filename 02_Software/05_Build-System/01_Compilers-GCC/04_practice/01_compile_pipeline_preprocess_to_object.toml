@@ -51,15 +51,15 @@ rubric = [
 ]
 
 [[item]]
-id = "compilers-gcc-q-0005"
+id = "compilers-gcc-q-0043"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "A full build compiles about 6,600 translation units in about 19 minutes. On average, how many units per second is that?"
-answer = 5.8
+prompt = "Invented numbers: a full build compiles 6,000 translation units in 800 seconds. On average, how many units per second is that?"
+answer = 7.5
 answer_unit = "1"
 tolerance = 0.05
-explanation = "6600 / (19 × 60) ≈ 5.8 units per second — only possible because units compile independently and in parallel."
+explanation = "6,000 / 800 = 7.5 units per second — only possible because units compile independently and in parallel."
 
 [[item]]
 id = "compilers-gcc-q-0006"

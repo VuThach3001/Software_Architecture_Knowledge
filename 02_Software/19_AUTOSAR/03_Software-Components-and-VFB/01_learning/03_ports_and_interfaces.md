@@ -114,8 +114,8 @@ interface while making different choices about how to handle their inputs.
 
 The reference package contains one application component type in
 `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml`. Count declarations before evaluating variation points.
-There are 15 provided ports and 24 required ports. Of the required ports, six reference sender-receiver
-interfaces, two reference client-server interfaces and sixteen reference trigger interfaces. The
+Sort the ports into provided and required ones. Then sort the required ports by their interface: the file has
+sender-receiver, client-server and trigger interfaces. The
 generated `Rte_neoesc_stack.h` exposes accessors for a particular build. Its list of callable names
 answers a different question from the count of modeled ports.
 

@@ -90,11 +90,11 @@ rubric = [
 ]
 
 [[item]]
-id = "ar-mode-management-q-0018"
+id = "ar-mode-management-q-0039"
 type = "mcq"
 status = "draft"
 part = 2
-prompt = "Which kind of action does the reference package's BswM configure most often?"
+prompt = "In the invented ECU of the note, the BswM only switches communication. Which kind of action does it use most often?"
 options = ["EcuM shutdown target", "I-PDU group switch", "RTE start and stop", "ComM allow communication"]
 answer = 1
-explanation = "`_neoout/BswM_Cfg_AC.h`: 16 I-PDU group switches, 4 NM controls, 1 LIN schedule switch and 9 user callouts; EcuM, RTE and ComM actions are all 0."
+explanation = "10 of its 13 actions are I-PDU group switches: each change of a bus state starts or stops reception and transmission groups. One NM control and two callouts complete the lists."

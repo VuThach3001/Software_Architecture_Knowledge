@@ -21,10 +21,10 @@ status: reviewed
 ### Cue Column
 - Which AUTOSAR phase of the RTE generator does the build run, and which one does it skip?
 - How many input files does the generator read, and which of them were written minutes earlier?
-- What are the four kinds of C file it writes, and how many task files are there?
+- Which kinds of C file does it write, and what is in each?
 - Which header pairs exist per component and per BSW module?
 - Which generated description files go to the OS generator, the A2L generator and the bypass preparation?
-- Why does a clean build print 33,727 RTE warnings, and which single warning makes up almost all of them?
+- Why can a build without errors print thousands of RTE warnings, and how do you find the ones that matter?
 - How does the compiler find the generated RTE?
 
 ### Notes Section
@@ -62,18 +62,17 @@ the general topic [AUTOSAR RTE](../../../../02_Software/19_AUTOSAR/04_RTE/README
 ```mermaid
 sequenceDiagram
     participant BF as build action rtegen.codegen.rtegen
-    participant W as config_rtegen 2.24.0
-    participant R as RTA-RTE 12.2.1
+    participant W as config_rtegen
+    participant R as RTA-RTE
     participant FS as _neogen and _neolog
     BF->>W: options file config_rtegen.xml
     W->>W: check parameters, write RtegenOptions.txt
     W->>R: options + 577 input files + task recurrence
-    R->>FS: 99 C files to src_files/rtegen
+    R->>FS: C files to src_files/rtegen
     R->>FS: 2,685 headers to includes/rtegen
     R->>FS: BSWMD, MC-support, IOC and OS needs to module/rtegen
     R->>FS: rtegen.log, RteErr.xml to _neolog
     W->>FS: IOC patch step, config_rtegen.log
-    Note over BF,FS: 49 s in the recorded build
 ```
 *A wrapper prepares the command line, the commercial generator does the work, and a small
 patch step runs after it.*
@@ -81,10 +80,9 @@ patch step runs after it.*
 ##### The call
 The action `rtegen.codegen.rtegen` runs after the configuration generator of
 [note 01](01_rte_configuration_generation.md), with one short configuration step (`rtegen.conf.rips`) in
-between. It calls a project wrapper, `config_rtegen`
-(version 2.24.0), with `_neogen/neobuild/module/rtegen/opt/config_rtegen.xml`. The wrapper checks
+between. It calls a project wrapper, `config_rtegen`, with `_neogen/neobuild/module/rtegen/opt/config_rtegen.xml`. The wrapper checks
 the parameters, writes the real option file `_neogen/neobuild/module/rtegen/RtegenOptions.txt` and
-starts the generator, ETAS RTA-RTE 12.2.1. Afterwards it runs an "IOC patch" script and
+starts the generator, ETAS RTA-RTE. Afterwards it runs an "IOC patch" script and
 reports success. Only the **generation phase** is run: the folder
 `includes/rte_contract` is created but stays empty, so contract headers play no part in
 the integration build.
@@ -95,10 +93,10 @@ Read in own words, `RtegenOptions.txt` says:
   `module/rtegen`, the error report to `_neolog`;
 - read the input list `_neogen/neobuild/module/rtegen/autosar_files_all.lst` (577 files) and
   build the RTE for one named ECU instance;
-- target RTA-OS (the OS environment), allocate implicit-communication buffers per task,
-  keep exclusive-area optimisation off and the configuration check *weak*;
-- demote two named errors to warnings;
-- add the task periods from `neortecfggen_rteopts.txt` (56 tasks).
+- target RTA-OS (the OS environment) and allocate implicit-communication buffers per task;
+- set how exclusive areas are optimised, how the configuration is checked and which severity
+  single messages have;
+- add the task periods from `neortecfggen_rteopts.txt`.
 
 Of the 577 inputs, 298 come straight from the packages and `NeoConf`. 274 come from `_neoout`,
 written earlier in the same build by the configuration process: generated BSW module and
@@ -108,49 +106,49 @@ five are the outputs of `neortecfggen`, written a minute before.
 ##### What comes out
 | Where | Files | Content (own words) |
 |---|---|---|
-| `src_files/rtegen` | `Rte.c` (2.1 MB) | Buffers, API functions, initialisation of the whole RTE |
-| | `Rte_Lib.c` (27 KB) | Library helpers the generated code shares |
-| | 97 × `NeoTask_<task>.c` | One task body per OS task, see [Generated task bodies](../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md) |
-| `includes/rtegen` | 1,168 `Rte_<Comp>_Type.h` and as many `Rte_<Comp>.h` | Type header and application header per component type |
+| `src_files/rtegen` | `Rte.c` | Buffers, API functions, initialisation of the whole RTE |
+| | `Rte_Lib.c` | Library helpers the generated code shares |
+| | `NeoTask_<task>.c`, one per task | One task body per OS task, see [Generated task bodies](../../09_OS-and-Scheduling/01_learning/10_generated_task_bodies.md) |
+| `includes/rtegen` | `Rte_<Comp>_Type.h` and `Rte_<Comp>.h` | Type header and application header per component type |
 | | 169 `SchM_<Mod>.h` + 169 `SchM_<Mod>_Type.h` | Scheduler interlink headers per BSW module |
-| | `Rte.h`, `Rte_Main.h`, `Rte_Type.h` (475 KB), `Rte_Cfg.h`, `Rte_Const.h`, `Rte_Intl.h`, `Rte_Cbk.h`, `Rte_Buffers.h`, `Rte_DataHandleType.h`, `iocNeeds.h` | Fixed RTE-wide headers |
-| | `Rte_Hook.h` (7 MB) | VFB trace hooks, all empty here, see [note 05](05_trace_instrumentation.md) |
-| `module/rtegen` | `Rte_BSWMD.arxml` (17 MB) | BSW module description of the generated RTE |
-| | `Rte_McSupportData.arxml` (129 MB) | Measurement and calibration support for RTE buffers |
+| | `Rte.h`, `Rte_Main.h`, `Rte_Type.h`, `Rte_Cfg.h`, `Rte_Const.h`, `Rte_Intl.h`, `Rte_Cbk.h`, `Rte_Buffers.h`, `Rte_DataHandleType.h`, `iocNeeds.h` | Fixed RTE-wide headers |
+| | `Rte_Hook.h` | VFB trace hooks, empty when VFB tracing is off, see [note 05](05_trace_instrumentation.md) |
+| `module/rtegen` | `Rte_BSWMD.arxml` | BSW module description of the generated RTE |
+| | `Rte_McSupportData.arxml` | Measurement and calibration support for RTE buffers |
 | | `iocNeeds.arxml`, `osNeeds.arxml` | IOC channels and OS objects the RTE needs |
 | | `rte_measurable.xml`, `rte_rteobjects.xml`, `dependency.txt` | Reports and a make-style dependency list |
 
 ##### Who reads what
-- **The compiler.** The 99 C files are 99 of the 6,551 entries of the project compile list
+- **The compiler.** The C files are entries of the project compile list
   (`_neogen/neobuild/filegroup/compiler/src_lists/_prj_c_compilegroup.lst`); `includes/rtegen` is
   the third folder of the include path, after the flattened package headers and the
-  configuration headers. A component includes its own `Rte_<Comp>.h`; 382 compiled C
-  files include an `Rte_…` header directly, 99 of them the RTE's own C files.
+  configuration headers. A component includes its own `Rte_<Comp>.h`; About 380 compiled C
+  files include an `Rte_…` header directly, among them the RTE's own C files.
 - **The OS generator** (`corepost.rtaos`, [note 04](04_os_generation.md)) reads
   `iocNeeds.arxml` and writes `_neogen/neobuild/module/corepost/Rte_McSupportData_updated.arxml`,
   a copy of the RTE's MC-support data in which the symbol names of the IOC buffers are
-  filled in (the RTE leaves a placeholder for each of the 12 IOC communications that are
-  measured; `iocNeeds.arxml` defines 31 IOC communications in all).
+  filled in (the RTE leaves a placeholder for each IOC communication that is
+  measured).
 - **The A2L generator** (`asap2.ara2lgen`) reads that *updated* file; the bypass-hook
-  preparation (`exectarget.ehooks`) reads the original.
+  preparation, the last action of `exectarget`, reads the original.
 - **Nobody** reads `osNeeds.arxml`: the generator says so itself in an info message (the OS
   objects must be integrated upstream), and in this project the scheduling extension
   supplies them.
 
-##### 33,727 warnings, 0 errors
-The run ends with "0 errors, 33,727 warnings and 6,489 info messages", and
-`_neolog/neobuild/module/rtegen/RteErr.xml` holds them in machine-readable form (17 MB).
-One code accounts for 32,839 of the warnings: an RTE event that no event-to-task mapping
-references. The legacy processes declare many events that the schedule never uses, so
-the warning is expected and is not a triage target. Of the other 888, the largest groups
-are 568 "component type has no ports" warnings, 97 flat-map instances that reference
-several component prototypes and 83 components mapped to the same partition more than
-once; small groups include eight data items without MC-support and eight activation-limit
-hints.
+##### Many warnings, no error
+The run ends with a summary of errors, warnings and info messages, and
+`_neolog/neobuild/module/rtegen/RteErr.xml` holds them in machine-readable form.
+In a project with many legacy processes one code can be far more frequent than all others: an RTE event that no event-to-task mapping
+references. A legacy process can declare more events than the schedule uses, so
+this warning is expected and is not a triage target. Other codes say, for example, that a component type has no ports,
+that a flat-map instance references several component prototypes, or that a data item has no MC-support.
+
+An invented example: a run prints 1,000 warnings, 950 of them for unmapped events. After a change it prints 1,004. The
+total hardly moves, but the count per code shows 950 as before and 54 instead of 50 others. These four are new.
 
 > [!WARNING]
 > Count warnings **per code** before and after a change. A new code, or a jump in a small
-> group, is a signal; the 32,839 unmapped events are background noise.
+> group, is a signal; the unmapped events are background noise.
 
 #### 3. Worked Example
 **From a component to its compiled RTE call.** A component type `MyComp` (invented) has a

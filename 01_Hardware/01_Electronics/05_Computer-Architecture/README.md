@@ -3,7 +3,7 @@
 > 🟨 Required · Zone: Hardware · 🔗 Linked to the reference package
 
 ## Overview
-How a processor executes code: pipeline, memory hierarchy, buses, privilege levels and protection. The reference package runs on a six-core Arm Cortex-R52 automotive microcontroller, so this topic is the hardware model behind its startup code, memory layout and OS configuration.
+How a processor executes code: pipeline, memory hierarchy, buses, privilege levels and protection. The reference package runs on a multi-core Arm Cortex-R52 microcontroller, so this topic is the hardware model behind its startup code, memory layout and OS configuration.
 
 ## Learning Resources
 - 📘 Books:
@@ -23,7 +23,7 @@ How a processor executes code: pipeline, memory hierarchy, buses, privilege leve
 
 ## Key Concepts
 - Arm Cortex-R52: Thumb-2 instruction set, single-precision FPU
-- Multi-core clusters and core-local memories
+- Multi-core processors and core-local memories
 - Memory map: flash, RAM, tightly coupled memory, peripherals
 - Caches and the memory protection unit (MPU)
 - Exception levels, modes and the interrupt controller
@@ -41,10 +41,10 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 05 | Hardware security module core | `01_learning/05_hardware_security_module_core.md` | planned |
 
 ## In the Reference Package
-- Target: six Cortex-R52 cores in three clusters plus a Cortex-M4 co-core; the OS target port is in `NeoOs` and the MCU drivers in `Mcal`.
-- Memory regions (code and data-set flash, overlay RAM, cluster RAM, per-core TCM, system RAM) come from the memory-layout inventory in `NeoConf/NeoBswLib/neo_MemLay`.
-- Per-core entry code in `NeoBswLib/neo_Main` switches the exception level, sets up the MPU and runs early memory tests.
-- HSM firmware is delivered as a separate hex in the configuration output; its driver is in `NeoSecuMgr`.
+- Target: a multi-core Arm Cortex-R52 microcontroller; the OS target port is in `NeoOs` and the MCU drivers in `Mcal`.
+- Memory regions (code and data-set flash, overlay RAM, shared RAM, per-core TCM, system RAM) come from the memory-layout inventory in `NeoConf/NeoBswLib/neo_MemLay`.
+- Per-core entry code is in `NeoBswLib/neo_Main`; it prepares stacks, RAM and the exception level.
+- The package for the hardware security module (HSM) is `NeoSecuMgr`.
 - Package pages: [Mcal](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/09_MCAL/), [NeoBswLib](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoOs](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoSftyHw](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/), [NeoSecuMgr](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/12_Infrastructure/)
 
 ## Practice

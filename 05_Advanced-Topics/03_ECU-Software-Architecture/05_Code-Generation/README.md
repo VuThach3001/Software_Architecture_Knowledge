@@ -57,11 +57,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 | 08 | [Model-generated application code: generated before the build, compiled like hand code](01_learning/08_model_generated_application_code.md) · [practice](04_practice/08_model_generated_application_code.toml) | `01_learning/08_model_generated_application_code.md` | reviewed |
 
 ## In the Reference Package
-- Order of the generators: `rtegen.conf.neortecfggen` (4 min) → `rtegen.codegen.rtegen` (RTA-RTE, 49 s) → `rtegen.codegen.armemmap` (1.5 min) → data stage (about 38 min) → `corepost.rtaos` (1.4 min) → `corepost.swtrace` (4 s) → `build.compile`.
-- RTE: 99 C files (`Rte.c`, `Rte_Lib.c`, 97 task bodies) and 2,685 headers in `_neogen/neobuild/filegroup/{src_files,includes}/rtegen`; description outputs in `_neogen/neobuild/module/rtegen`.
-- MemMap: 269 headers in `includes/armemmap` and 1,072 in `includes/neortecfggen`; only 69 BSW headers name a non-default section.
-- Data and messages: `_merged_dat.c` (22 MB), 1,775 `*_dat.h` in `includes/data`, 368 `*_msg.h` in `includes/neomsgcp`, `neomsgcp_copy.c` called from the task bodies.
-- Compile: 6,574 C units in two compile groups, 104 of them from `_neogen/neobuild`; include order `project`, `corecfg`, `rtegen`, `data`, `neomsgcp`, `corepost`, `armemmap`, `neortecfggen`, `swtrace`. The kernel sources in `src_files/corepost` are in neither compile list; the kernel is linked from `_reduced_rtaos.a`, a copy of `RTAOS.a` without eight objects.
+- Order of the generators: `rtegen.conf.neortecfggen` → `rtegen.codegen.rtegen` (RTA-RTE) → `rtegen.codegen.armemmap` → data stage → `corepost.rtaos` → `corepost.swtrace` → `build.compile`.
+- RTE: C files (`Rte.c`, `Rte_Lib.c`, one task body per task) and 2,685 headers in `_neogen/neobuild/filegroup/{src_files,includes}/rtegen`; description outputs in `_neogen/neobuild/module/rtegen`.
+- MemMap: 269 headers in `includes/armemmap` and 1,072 in `includes/neortecfggen`; most BSW headers select the default section.
+- Data and messages: `_merged_dat.c`, 1,775 `*_dat.h` in `includes/data`, 368 `*_msg.h` in `includes/neomsgcp`, `neomsgcp_copy.c` called from the task bodies.
+- Compile: 6,574 C units in two compile groups; include order `project`, `corecfg`, `rtegen`, `data`, `neomsgcp`, `corepost`, `armemmap`, `neortecfggen`, `swtrace`. The kernel sources in `src_files/corepost` are in neither compile list; the kernel is linked from `_reduced_rtaos.a`, a copy of `RTAOS.a` without a few objects.
 - Model code: 744 ASCET and 148 Simulink files in the compile list, all generated before the build.
 
 ## Practice

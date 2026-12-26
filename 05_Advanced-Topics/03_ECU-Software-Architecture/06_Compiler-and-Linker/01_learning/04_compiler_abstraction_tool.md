@@ -71,7 +71,7 @@ sequenceDiagram
     T->>T: read generic keys, check add/del flags
     T->>L: NEOCOMPABS-WARNING lines (unauthorised flags)
     T->>T: build vendor command, write .mak
-    loop every source, 8 threads
+    loop every source, several threads
         T->>C: ccarm … file.c -o file.o
         C-->>T: diagnostics
         T->>L: command to build_cmds.log
@@ -85,8 +85,8 @@ sequenceDiagram
 The tool calls itself the **Compiler Suite Abstraction Layer** (NEOCOMPABS), version 3.18.1,
 installed as a pinned tool next to the compiler. Every compiler-suite step of the software
 build goes through it: build actions call `neocompabs.cmd` with an options file, a compatibility
-mode and a "compiler home" selector that names which installed compiler to use. It reports
-"Running with 2 thread per core, 8 threads in total" — the machine's four cores times two.
+mode and a "compiler home" selector that names which installed compiler to use. It starts
+two threads per core of the build machine and reports the total in the log.
 
 ##### Eleven tasks
 Every options file starts with `--task`. One full build runs these:
@@ -134,14 +134,13 @@ interface version 20, the one the build framework expects (`neocompabs_itf_versi
 `ppc_sat_instruction_check` is given the eight prebuilt archives listed in
 `_neogen/neobuild/module/build/sat_check_obj_lib.lst` (six timing-tool libraries, two customer-shared
 libraries) — code the tool did not compile itself. Its user guide describes a search for
-saturation instructions that is valid only for four PowerPC device types; for this Arm device
-the log shows nothing but the success line, so the check is effectively a pass-through here.
+saturation instructions of PowerPC devices, which explains the name of the task.
 
 ##### What it logs
 | File | Content |
 |---|---|
-| `_neolog/neobuild/module/build/build_cmds.log` | Every command, one block per file: 13,176 non-empty lines, 12 MB |
-| `_neolog/neobuild/module/build/CompilerSuite.ulf` | All messages of all tasks in a structured log format, 79 MB |
+| `_neolog/neobuild/module/build/build_cmds.log` | Every command, one block per file |
+| `_neolog/neobuild/module/build/CompilerSuite.ulf` | All messages of all tasks in a structured log format |
 | `_neolog/neobuild/filegroup/compiler/groups/<group>.log` | Diagnostics of one compile group |
 | `_neolog/neobuild/module/build/<task>.log` | One per link-side task |
 
@@ -172,7 +171,7 @@ pragmas — the expensive part of a compiler change, as the general note argues.
 | Generic options → vendor flags | NEOCOMPABS `.opt` files | CMake toolchain file + compiler-id generator expressions |
 | Compiler selection | "compiler home" selector | `CMAKE_C_COMPILER`, Bazel toolchain resolution |
 | Command logging | `build_cmds.log` | `compile_commands.json`, `ninja -t commands` |
-| Parallel compile | 8 threads inside the tool | `ninja -j`, `make -j` |
+| Parallel compile | Threads inside the tool | `ninja -j`, `make -j` |
 | Pre-flight tool check | `versioncheck` | `cmake_minimum_required`, toolchain version checks |
 
 **Related**

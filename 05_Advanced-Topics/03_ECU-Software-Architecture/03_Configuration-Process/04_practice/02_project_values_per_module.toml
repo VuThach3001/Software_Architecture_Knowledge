@@ -31,27 +31,27 @@ answer = 0
 explanation = "There is no `NeoConf/NeoComServices/ComM` folder; ComM values are in the network-derived files, one per bus. The ComM Prot file holds generator settings, not the channels."
 
 [[item]]
-id = "ecu-configuration-process-q-0013"
+id = "ecu-configuration-process-q-0071"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 3
-prompt = "NvM's own project file defines 3 of the 79 NvM blocks the generated configuration ends up with. What percentage is that (rounded to a whole number)?"
-answer = 4
-answer_unit = "%"
-tolerance = 0.15
-explanation = "3 / 79 ≈ 0.038, about 4 %. Most blocks come from other packages' values files and from forwarders."
+prompt = "Invented project: the supplier file defines 2 NvM blocks. The project file defines 3, two of them with the same names as the supplier's. Other values files add 8 blocks, forwarders add 10 and mark 1 block of a values file as deleted. How many blocks does the generated configuration have?"
+answer = 20
+answer_unit = "blocks"
+abs_tolerance = 0
+explanation = "Containers with the same name are merged, so supplier and project give 3 blocks: 3 + 8 + 10 - 1 = 20."
 
 [[item]]
 id = "ecu-configuration-process-q-0014"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 3
 prompt = "You need to know every NvM block the generator used. Why is `NeoConf/Mem/NvM/NvM_EcucValues.arxml` the wrong place to look, and where do you look instead?"
 model_answer = """
-NvM's project file holds only a few blocks. Blocks also come from the supplier's Prot file, from 15
-values files and a few other ARXML files in other packages (functions bring their own blocks) and from
+NvM's project file holds only a few blocks. Blocks also come from the supplier's Prot file, from
+values files and other ARXML files in other packages (functions bring their own blocks) and from
 other modules' actions that write blocks into NvM's configuration during the run (recorded in `_neofwd`).
-The configuration tool merges all of these by container name. The complete set is in the merged output: `_neoout/NvM_EcucValuesPro.arxml` (79 blocks, all parameters
+The configuration tool merges all of these by container name. The complete set is in the merged output: `_neoout/NvM_EcucValuesPro.arxml` (all blocks, all parameters
 filled), the symbolic names in `_neoout/NvM_Cfg.h` or `_neoout/NvM_Report.txt`.
 """
 rubric = [

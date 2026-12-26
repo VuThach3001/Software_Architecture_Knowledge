@@ -22,9 +22,9 @@ status: draft
 - What is the Liu and Layland utilisation bound, and why is passing it sufficient but not necessary?
 - When is deadline-monotonic the better rule?
 - What is a raster, and why do ECUs group work into a few standard periods?
-- What is a hyperperiod, and why is the main schedule table of the reference package 10 ms long?
+- What is a hyperperiod, and how long must a schedule table be to hold a set of rasters?
 - How does a multicore AUTOSAR OS apply fixed priorities: per core or globally?
-- Where does the reference package deviate from a pure rate-monotonic order, and why?
+- Where do real projects deviate from a pure rate-monotonic order, and why?
 
 ### Notes Section
 
@@ -50,7 +50,7 @@ the next), RM can use the processor up to 100 % (well-known result, to verify th
 original reference).
 
 **Deadline monotonic.** If a deadline is shorter than the period — a task must finish
-2 ms after a crank event although events arrive every 10 ms — order by deadline instead.
+2 ms after an event although events arrive every 10 ms — order by deadline instead.
 Leung and Whitehead (1982) showed this *deadline-monotonic* order is optimal for
 constrained deadlines; RM is the special case where deadline equals period.
 
@@ -94,30 +94,31 @@ high-priority task runs on another (SWS_OS 7.9.2, SWS_Os_00569). So RM is applie
 
 #### 2. In the Reference Package
 
-Priorities from `NeoConf/NeoOs/Os/Os_EcucValues.arxml` for two cores (larger is higher):
+The priorities are in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` (larger is higher). The numbers here belong to the
+**invented** training project of [OS configuration values](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md):
 
-| Raster | Core 0 task | Prio | Core 1 task | Prio |
+| Raster | Core X task | Prio | Core Y task | Prio |
 |---|---|---|---|---|
-| 1 ms | `NeoTask_C0_C1_1ms` | 14 | `NeoTask_C1_Q1_1ms` | 13 |
-| 2 ms | `NeoTask_C0_C1_2ms` | 12 | `NeoTask_C1_Q1_2ms` | 10 |
-| 2.5 ms | — | — | `NeoTask_C1_Q1_2x5ms` | 10 |
-| 5 ms | — | — | `NeoTask_C1_Q1_5ms` | 9 |
-| 10 ms | `NeoTask_C0_C1_10ms` and others | 8 | `NeoTask_C1_C1_10ms` and others | 8 |
-| 20 / 50 / 100 / 200 / 1000 ms | `NeoTask_C0_Q1_<raster>_Task` | 5 / 4 / 3 / 2 / 1 | — | — |
-| background | `NeoTask_C0_Q1_Bg` | 0 | `NeoTask_C1_Q1_Bg` | 0 |
+| 1 ms | `NeoTask_CX_Q1_1ms` | 10 | — | — |
+| 2 ms | `NeoTask_CX_Q1_2ms` | 9 | — | — |
+| engine-synchronous | — | — | `NeoTask_SyncS0` | 8 |
+| 5 ms | `NeoTask_CX_Q1_5ms` | 7 | — | — |
+| 10 ms | `NeoTask_CX_Q1_10ms` | 6 | `NeoTask_CY_Q1_10ms`, `NeoTask_CY_C1_10ms` | 6 |
+| 20 / 100 / 1000 ms | — | — | `NeoTask_CY_Q1_<raster>` | 3 / 2 / 1 |
+| background | `NeoTask_CX_Q1_Bg` | 0 | `NeoTask_CY_Q1_Bg` | 0 |
 
-- Raster tasks follow RM, with three deliberate deviations. On core 1, the 2 ms and 2.5 ms
-  tasks share priority 10, so they run in activation order (SWS_OS 7.9.2). The
-  engine-synchronous tasks (priority 11) sit between the 2 ms and the 10 ms rasters of
-  core 0. They have no period; their deadline is a crank segment, which suggests they are
-  placed by deadline (design intent to verify). The
-  shutdown tasks take the top (20 to 22).
-- The fast rasters 1, 2, 2.5, 5 and 10 ms all divide 10 ms, so `NeoTable_Drv` lasts
-  10 ms with 12 expiry points (0, 1, 2, 2.5, 3 … 9 ms). The slow rasters come from
-  counters in a 10 ms task with reload values 2, 5, 10, 20 and 100
-  (`neo_OsShell_ModeM_Cfg.c`; a 40 ms branch is compiled only when a 40 ms task exists).
+- Raster tasks follow RM, but not every task has a period. The
+  engine-synchronous tasks have none: their deadline is a crank segment, which gets shorter with
+  the engine speed. So they are placed by deadline, here above the 5 ms raster. Shutdown tasks
+  take the top, because nothing may delay them.
+- Two tasks may also share one priority, like the two 10 ms tasks of core Y. They run in activation
+  order (SWS_OS 7.9.2).
+- The fast rasters 1, 2, 5 and 10 ms all divide 10 ms, so a table of 10 ms can hold all their
+  releases. In the reference package this is `NeoTable_Drv`. The slow rasters come from
+  counters in one fast periodic task (`neo_OsShell_ModeM_Cfg.c`). The reload value is the raster divided by
+  the period of that task: with a 10 ms task, 100 for the 1000 ms raster.
   The hyperperiod of all rasters is 1000 ms.
-- The slow core-0 rasters share the internal resource `NeoRes_COOP_ASW0`, so among
+- The slow rasters of a core can share an internal resource such as `NeoRes_COOP_ASW0`, so among
   themselves they behave non-preemptively while faster rasters still preempt them.
 
 Deeper: [processes and rasters](../../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)

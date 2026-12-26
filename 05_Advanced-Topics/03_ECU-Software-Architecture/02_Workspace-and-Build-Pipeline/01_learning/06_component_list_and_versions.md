@@ -73,8 +73,7 @@ time stamps (to verify their meaning).
 
 Kinds on level 1 (own reading of the codes, to verify): 118 base components `NeoBC` — the
 ordinary packages such as `NeoOs`; 2 `NeoBC_MO` for the monitoring and safety-hardware
-packages; 9 `NeoBX` entries: the software shared with the customer (masked as `…Cust` in this
-repository; two of its packages are listed twice, with different versions) and `NeoSIL_Tools`;
+packages; 9 `NeoBX` entries: the software shared with the customer (`…Cust`) and `NeoSIL_Tools`;
 5 `NeoCC` configuration containers; 4 `NeoCEL` element libraries (`NeoCEL`, `NeoCELLCY`,
 `NeoCELPrj`, `NeoCel`); and one each of `NeoAC` (the project frame), `NeoGENC` (global configuration,
 `NeoGConf`) and `NeoIC` (tool configuration, `NeoTOOLCONF`). 137 of the 141 have a folder of the same
@@ -112,8 +111,8 @@ component.
 
 ##### Version strings
 About 90 % of all entries (25,846 of 28,665) use a plain `major.minor.patch`. The rest
-add suffixes: a second dotted number (`…_x.y.z`, 947 entries), or project and customer
-markers (masked in this repository). A suffix tells you that the item was branched for a
+add suffixes: a second dotted number (`…_x.y.z`, 947 entries), or a marker for a project or
+a customer. A suffix tells you that the item was branched for a
 project or a customer.
 
 > [!NOTE]

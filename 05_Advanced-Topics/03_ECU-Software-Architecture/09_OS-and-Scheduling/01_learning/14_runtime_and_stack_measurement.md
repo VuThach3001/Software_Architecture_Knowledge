@@ -137,7 +137,7 @@ More markers give a finer result but cost more run time for the check. The numbe
 their positions and what follows from a high value are project settings.
 
 #### 3. Worked Example
-All times in this example are invented. `NeoTask_C1_Q1_2ms` is activated at t = 4.000 ms and
+All times in this example are invented. `NeoTask_CX_Q1_2ms` is activated at t = 4.000 ms and
 ends at 4.380 ms after being preempted once by the 1 ms task. Its end hook calls the raster counter, which
 increments the run count and calls the monitor: current = 380 µs. If the cycle maximum
 was 350 µs it becomes 380 µs; if the lifetime maximum read from NvM was 420 µs, it

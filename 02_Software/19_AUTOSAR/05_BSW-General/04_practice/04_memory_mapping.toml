@@ -69,19 +69,19 @@ prompt = "Why can NO_INIT variables not live in ECC-protected RAM without extern
 back = "After an undervoltage the ECC codes are invalid, so the hardware or startup must initialise that RAM; the content does not survive. Memory built-in self-tests also overwrite their area."
 
 [[item]]
-id = "ar-bsw-general-q-0030"
+id = "ar-bsw-general-q-0065"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The reference package has 1,383 MemMap headers, 1,072 of them generated for components in `neortecfggen`. How many lie elsewhere?"
-answer = 311
+prompt = "An invented build has 120 MemMap headers, 90 of them generated for components. How many lie elsewhere?"
+answer = 30
 answer_unit = "headers"
 abs_tolerance = 0
 
 [[item]]
 id = "ar-bsw-general-q-0031"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Shape of `CanIf_MemMap.h` in the reference package"
-back = "Generated into `_neogen/neobuild/filegroup/includes/armemmap`; 17 start and 17 stop keywords in one `#if defined … #elif` chain; each branch emits a pragma that selects the default section and undefines the keyword; final branch `#error`; no include guard."
+back = "Generated into `_neogen/neobuild/filegroup/includes/armemmap`; pairs of start and stop keywords in one `#if defined … #elif` chain; each branch emits a pragma that selects the default section and undefines the keyword; final branch `#error`; no include guard."

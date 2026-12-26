@@ -8,12 +8,12 @@ sources:
     - { release: R19-11, document: EXP_BSWDistributionGuide, section: "1, 2.1.1, 2.1.2, 2.1.3, 2.2.1, 2.2.2, 2.2.3, 2.2.4, 2.2.5, 2.2.6, 2.2.7, 2.2.8, 2.3, 2.4.1, 2.4.2, 2.4.3, 2.4.4, 2.5.6, 2.6, 3.2.3, 3.2.9" }
     - { release: R19-11, document: SWS_OS, section: "7.9.29, 7.9.30, 7.10.4" }
   code:
-    - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [NeoTask_C2_Q1_10ms, NeoTask_C5_Q1_5ms, NeoTask_C0_Q1_Infra_10ms, EcuM_MainFunction, BswM_MainFunction] }
+    - { package: Rte, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [EcuM_MainFunction, BswM_MainFunction] }
     - { package: NeoESM, path: "NeoConf/NeoESM/EcuM/EcuM_Common_EcucValues.arxml", symbols: [EcuMEcucCoreDefinitionRef, EcuMDriverInitItem] }
     - { package: NeoConf, path: "NeoConf/NeoBSMM/BswM/BswM_Cfg_SchM.h", symbols: [SchM_Enter_BswM] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h", symbols: [neo_BswSrv_GetLockCommon, neo_BswSrv_GetLockNonest] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap", symbols: [neo_Mpu_MemMap.h] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap" }
 status: draft
 ---
 
@@ -119,31 +119,20 @@ trusted function or a read-only direct call (3.2.3). Overhead shrinks with fewer
 whole stacks per partition and fewer IOC copies (3.2.9).
 
 #### 2. In the Reference Package
-- **One BswM, six EcuM main functions.** `BswM_MainFunction` is called only in
-  `NeoTask_C2_Q1_10ms` (core 2); `EcuM_MainFunction` is called in the `Infra_10ms` task of every
-  core (`NeoTask_C0_Q1_Infra_10ms` … `NeoTask_C5_Q1_Infra_10ms`) in
+- **EcuM on every core.** `EcuM_MainFunction` is called in one periodic task per core, so six times.
+  `BswM_MainFunction` belongs to the core that owns the BswM. The calls are in the task bodies in
   `_neogen/neobuild/filegroup/src_files/rtegen`.
-- **Com split by bus.** The receive and transmit main functions exist once per bus; one pair runs
-  in a 10 ms task on core 2, one in `NeoTask_C5_Q1_5ms` on core 5, and the FlexRay pair in two FlexRay
-  job tasks on core 2 — the disjoint-data pattern.
-- **Per-core init.** In `NeoConf/NeoESM/EcuM/EcuM_Common_EcucValues.arxml`, 75 of the 194
-  `EcuMDriverInitItem`s carry a core reference (20 core 0, 31 core 1, 6 each on cores 2–5); the
-  watchdog driver, for example, has one init item per core instance.
-- **BSW partition flag.** Only one of the 12 partitions sets
-  `EcucPartitionBswModuleExecution`, yet BSW main functions run on all six cores (to verify how
-  the tools use the flag).
-- **Locks without OS spinlocks.** The RTE values in `NeoConf/__CONFIG` give 6 exclusive areas
-  `OS_RESOURCE` and 2 `NONE`, none `OS_SPINLOCK`. Of 74 integrator headers `*_Cfg_SchM.h` under
-  `NeoConf`, 38 map `SchM_Enter_<Module>` to the common lock of `NeoBswLib/neo_BswSrv` (8 of them also
-  use core-local interrupt suspension), 10 to per-object non-nesting locks and 6 only to
-  core-local interrupt suspension; the other 20 call none of these library functions. The
-  library's `neo_BswSrv_Lock.c` describes itself as a spinlock implementation for up to eight
-  cores.
-- **No `_LOCAL` keywords.** None of the 269 memory-mapping headers in
-  `_neogen/neobuild/filegroup/includes/armemmap` uses the suffix. 43 of them offer sections named after
-  the safety OS-Applications (`BSW_NEOAPP_0_C_1_…`): 25 safety-hardware modules
-  (`neof_NeoSftyHw_…`), 8 libraries such as `Crc` and `E2E`, and 10 others such as EcuM and the
-  RTE. `neo_Mpu_MemMap.h` has one code section per core.
+- **Com split by bus.** The receive and transmit main functions exist once per bus. Each pair can run
+  in its own task, with its own period and on its own core — the disjoint-data pattern.
+- **Per-core init.** In `NeoConf/NeoESM/EcuM/EcuM_Common_EcucValues.arxml`, an `EcuMDriverInitItem` can
+  carry a core reference. A driver with one instance per core then has one init item per core.
+- **Locks behind the SchM.** The integrator header `*_Cfg_SchM.h` of a module under `NeoConf` decides
+  what `SchM_Enter_<Module>` does. It can take the common lock of `NeoBswLib/neo_BswSrv`, take a
+  non-nesting lock per object, or suspend the interrupts of its own core. The two library locks work
+  across cores. Suspended interrupts only protect data that one core uses.
+- **Sections per owner.** Memory-mapping headers in `_neogen/neobuild/filegroup/includes/armemmap` can
+  offer sections named after one OS-Application (`BSW_NEOAPP_<core>_…`), so the data of a module can
+  lie together with the other data of its owner. This serves the same goal as the `_LOCAL` suffix.
 
 Deeper: [OS-Applications per core](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/05_os_applications_per_core.md),
 [Jump table and per-core entry](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/08_Startup-and-Shutdown/01_learning/03_jump_table_and_per_core_entry.md),

@@ -111,10 +111,10 @@ each speed to a specific acquisition. The interface grouping alone supplies no o
 
 #### 2. In the Reference Package
 
-In the reference package, `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml` contains eleven nonqueued sender
-communication specifications and six nonqueued receiver specifications before variant selection. The
-runnable descriptions include five explicit receive accesses by value. In the generated
-`Rte_neoesc_stack.h`, two `Rte_DRead` macros each match a port and element pair from that set. To check a
+In the reference package, `NeoESC/NeoESC_Stack/neoesc_stack_SWCD.arxml` contains nonqueued sender
+communication specifications and nonqueued receiver specifications before variant selection. The
+runnable descriptions include explicit receive accesses by value. In the generated
+`Rte_neoesc_stack.h`, each `Rte_DRead` macro matches a port and element pair from that set. To check a
 particular access, match the port and element together. The number of declarations alone cannot predict
 the number of generated macros.
 

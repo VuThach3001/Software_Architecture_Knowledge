@@ -34,15 +34,15 @@ explanation = "SWS_Os_00795: the OS can restrict write access of trusted OS-Appl
 source = { spec = "R19-11:SWS_OS", section = "7.7.1.2" }
 
 [[item]]
-id = "rtaos-q-0066"
+id = "rtaos-q-0073"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "The reference package configures 97 tasks and 80 ISRs in 12 OS-Applications. How many task and ISR references do the 12 containers hold together?"
-answer = 177
+prompt = "Invented project: 21 tasks and 15 ISRs in 4 OS-Applications. How many task and ISR references do the 4 containers hold together?"
+answer = 36
 answer_unit = "references"
 abs_tolerance = 0
-explanation = "Every task and every ISR belongs to exactly one OS-Application (SWS_OS 7.6), so each appears once: 97 + 80 = 177."
+explanation = "Every task and every ISR belongs to exactly one OS-Application (SWS_OS 7.6), so each appears once: 21 + 15 = 36."
 source = { spec = "R19-11:SWS_OS", section = "7.6" }
 
 [[item]]

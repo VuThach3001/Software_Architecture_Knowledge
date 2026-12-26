@@ -79,7 +79,7 @@ is the action's entry point: it takes the configuration model from the framework
 builds the block list (with defaults, sizes and ordering), puts it and a helper object into a
 data map, and makes 16 template calls, each turning one template into one output file
 (`NvM_Cfg_c.ftl` → `NvM_Cfg.c`, `NvM_Cfg_h.ftl` → `NvM_Cfg.h`, …, two report templates →
-`NvM_Report.txt` and, when a switch enables it, a CSV — not written in this run). Some calls
+`NvM_Report.txt` and, when a switch enables it, a CSV). Some calls
 depend on configuration switches, so a run may make fewer. The description files come from four calls in `arxmlgen`; error
 texts and shared macros have templates of their own (`NvM_Errors.ftl`, `NvM_Lib.ftl`). ComM follows the same pattern with eight classes (preparator, forwarder,
 validator, generator and helpers) and ten templates, one per output file.
@@ -128,7 +128,7 @@ FreeMarker template that writes one symbolic name per block:
 ```
 
 The Java side only fills `blocks` (name and index per block, sorted) and calls the template.
-For the reference package's NvM this yields the 79 `NvMConf_NvMBlockDescriptor_<name>`
+For the reference package's NvM this yields the `NvMConf_NvMBlockDescriptor_<name>`
 symbols in `NvM_Cfg.h` ([note 08](08_generated_configuration_code_and_reports.md)). Changing
 the format of the defines means editing one template line; changing the order of the blocks
 means editing Java — and both changes regenerate a header that three quarters of the ECU's

@@ -12,22 +12,22 @@ explanation = "Follow each OS application to OsApplicationCoreRef. Different app
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0062"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "numeric"
-prompt = "A route inventory contains 31 IOC objects. Eighteen stay on core 5, and all others have different sending and receiving cores. How many are cross-core objects?"
-answer = 13
+prompt = "An invented route inventory contains 9 IOC objects. Five stay on core Z, and all others have different sending and receiving cores. How many are cross-core objects?"
+answer = 4
 answer_unit = "objects"
 abs_tolerance = 0
-explanation = "31 - 18 = 13. Count each communication container once, even though it has two endpoints."
+explanation = "9 - 5 = 4. Count each communication container once, even though it has two endpoints."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0063"
-status = "reviewed"
+status = "draft"
 part = 3
 type = "written"
-prompt = "A consumer on core 2 sees an old value on Rte_Rx_000000. How would you separate a skipped write from a late read?"
-model_answer = "Check Com_ReceiveSignal and the guard on the IOC write. Verify storage because the caller discards the write result. Time the activation request and actual read separately. Compare the read status and value with the latest completed write."
+prompt = "A consumer on core Y sees an old value on Rte_Rx_000000. How would you separate a skipped write from a late read?"
+model_answer = "Check Com_ReceiveSignal and the guard on the IOC write. Verify the stored value, because a call of the write is only an attempt. Time the activation request and actual read separately. Compare the read status and value with the latest completed write."
 rubric = ["Verify reception and storage", "Separate the pull callback from execution", "Compare read and write observations on one clock"]
 
 [[item]]
@@ -40,11 +40,11 @@ back = "It can obtain the latest available sample. Earlier values may already ha
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0065"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "card"
-prompt = "Why would breakpoints on a pull callback and an IOC function both miss Rte_Rx_000048?"
-back = "This object has no receiver pull callback. Its IOC accesses expand as macros, so inspect the receiving call site and the underlying variable."
+prompt = "Why would breakpoints on a pull callback and an IOC function both miss a route such as Rte_Rx_000001 in the example?"
+back = "This object selects no receiver pull callback, and its IOC accesses expand as macros, so inspect the receiving call site and the underlying variable."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0066"

@@ -11,7 +11,7 @@ sources:
     - { package: NeoSysB, path: "NeoSysB/neo_T15", symbols: [neo_T15_Init] }
     - { package: NeoSysB, path: "NeoSysB/neo_MRly", symbols: [neo_MRly_Init] }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_Power", symbols: [neo_SyC_PowerOff] }
-    - { package: NeoSysA, path: "NeoSysA", symbols: [T15_Vld2Lcy, MRly_Vld2Lcy, SyC_Vld2Lcy, SyC_AftRunDiag] }
+    - { package: NeoSysA, path: "NeoSysA" }
 status: reviewed
 ---
 
@@ -59,8 +59,8 @@ SLEEP and OFF (7.1). Power basics are in `02_Software/03_Microcontrollers/09_Pow
 
 #### 2. In the Reference Package
 
-The EcuM's RUN/POST_RUN handling is switched off in this project. The life cycle is the
-**system control** package `NeoSysB` instead, configured in `NeoConf/NeoSysB/*`:
+The life cycle is not in the EcuM's RUN and POST_RUN states. It belongs to the
+**system control** package `NeoSysB`, configured in `NeoConf/NeoSysB/*`:
 
 | Module | Job |
 |---|---|
@@ -83,14 +83,14 @@ stateDiagram-v2
   PREPARE_DRIVE --> DRIVE: prepare finished
   PREPARE_DRIVE --> WAIT: drive released
   DRIVE --> POSTDRIVE: T15 off and released
-  POSTDRIVE --> DRIVE: drive requested again
+  POSTDRIVE --> DRIVE: drive requested again (or restart)
   POSTDRIVE --> WAIT: after-run finished
   PREPARE_SHUTDOWN --> RESET: drive or wait requested
   PREPARE_SHUTDOWN --> SHUTDOWN: preparation finished
   RESET --> [*]
   SHUTDOWN --> [*]
 ```
-*Every path from DRIVE to SHUTDOWN goes through POSTDRIVE, WAIT and PREPARE_SHUTDOWN. POSTDRIVE and WAIT can still return to driving; from PREPARE_SHUTDOWN the only way back is an ECU reset.*
+*Every path from DRIVE to SHUTDOWN goes through POSTDRIVE, WAIT and PREPARE_SHUTDOWN. From POSTDRIVE and WAIT the driver can drive again, directly or after a restart, as the project configures it; from PREPARE_SHUTDOWN the only way back is an ECU reset.*
 
 `neo_SyC_States` has eight main states, numbered BOOT 0 to SHUTDOWN 7. WAIT is the hub:
 the ECU sits there after init and after the after-run, and leaves either to drive or to
@@ -105,12 +105,11 @@ starting each part again in the middle of a shutdown. A project configures this 
 `NeoConf/NeoSysB/neo_SyC_States`.
 
 ##### Prolongers
-Functions that need the ECU awake longer register as **users** with rights. This
-project has 35 users (sensor and actuator diagnoses, heater controls, a test interface,
-the NeoSysA adapter …), each a bit in a 5-byte bitfield. Rights are *prolong* (keep the
+Functions that need the ECU awake longer register as **users** with rights, for example a
+diagnosis or a function that must store data. Each user is one bit in a bitfield, so an invented
+project with 10 users needs 2 bytes. Rights are *prolong* (keep the
 current state), *delay* and *shorten or ignore network* (the user may end the wait for
-network management). Here 12 users have *prolong* only and 23 have *prolong* and
-*shorten*; none has *delay*. Each state with prolongers (WAIT, POSTDRIVE, PREPARE_SHUTDOWN)
+network management). Each state with prolongers (WAIT, POSTDRIVE, PREPARE_SHUTDOWN)
 has its own bitfield.
 
 The design has a weak point that every prolonger concept shares: one user that never
@@ -152,9 +151,9 @@ A relay is a mechanical part and wears out, so its function is usually monitored
   `EcuM_OnGoOffOne()` and switches to the shutdown task list (note 11).
 
 > [!NOTE]
-> `NeoSysA` holds legacy adapters (`T15_Vld2Lcy`, `MRly_Vld2Lcy`, `SyC_Vld2Lcy`) that map
-> these states to older application interfaces, and `SyC_AftRunDiag`, which records
-> after-run timeouts and writes them to EEPROM at shutdown.
+> `NeoSysA` holds legacy adapters for terminal 15, the main relay and system control. They map
+> these states to older application interfaces. Another module there records
+> after-run timeouts and stores them at shutdown.
 
 #### 3. Worked Example
 **All times are invented.** Terminal 15 is read every 10 ms. The debounce time for
@@ -174,7 +173,7 @@ before the logical state changes.
 1. The dip at 100 ms could come from the starter motor. The filter hides it.
 2. At 530 ms the after-run starts: diagnosis and storage phases, prolongers hold the ECU.
 3. At 2,020 ms the ECU is still in POSTDRIVE. The relay never opened, so the supply was
-   there all the time. The state machine leaves POSTDRIVE towards DRIVE.
+   there all the time. The state machine can leave POSTDRIVE towards DRIVE.
 
 Step 3 has two possible designs. The ECU continues where it is, or it restarts with a clean
 state. A restart costs time but avoids half finished functions. The project configures it.

@@ -123,14 +123,13 @@ behaviour written with the SWCT (TPS_BSWMDT_04000) — see
 [note 03](03_software_component_template.md).
 
 #### 2. In the Reference Package
-120 BSWMD files (`*_BSWMD.arxml`) declare 98 module descriptions, 89 internal behaviours
-and 80 implementations, with 1,327 module entries, 272 called and 38 schedulable entities,
-9 timing events and 8 interrupt entities. The implementations state their AUTOSAR base:
+120 BSWMD files (`*_BSWMD.arxml`) declare 98 module descriptions and 80 implementations, together with
+internal behaviours, module entries, called, schedulable and interrupt entities, and timing events. The implementations state their AUTOSAR base:
 50 say 4.2.2, 12 say 4.5.0 (that is R19-11), 16 other 4.x releases from 4.0.2 to 4.3.0,
 and two give none. 27 BSWMDs
 refer to a vendor-specific module definition, for example `NeoBswLib/neo_Main/neo_Main_BSWMD.arxml`.
 
-- `NeoCanStack/CanIf/CanIf_BSWMD.arxml` — 39 module entries but no implementation part.
+- `NeoCanStack/CanIf/CanIf_BSWMD.arxml` — module entries but no implementation part.
   The template beside it (`CanIf_BSWMD_Create.ext`) is executed by the code generator
   during the build (the BSW generation log names `templates::BSWMD::CanIf_BSWMD_Create`)
   and writes `_neoout/CanIf_Cfg_BSWMD.arxml` with the `BswImplementation`

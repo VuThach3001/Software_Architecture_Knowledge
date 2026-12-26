@@ -11,14 +11,14 @@ answer = 0
 explanation = "Status first, then the summary line of the first action that did not succeed; only then that action's own logs."
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0036"
+id = "ecu-workspace-and-build-pipeline-q-0059"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "`problems_bak.log` has 1,843 entries marked ERROR, yet the build succeeded. What does that tell you?"
-options = ["A tool's own severity does not stop the build; only a failed action does", "The build status file is wrong, since ERROR entries always stop the build", "Phase 1 was skipped, so its validation findings never reached the framework", "Phase 2 fixed the errors automatically before compilation started"]
+prompt = "A tool's own log has an entry marked ERROR. What decides whether the build stops?"
+options = ["The result of the action that ran the tool", "The highest severity found in any log file", "The number of ERROR entries in all logs", "The severity that the compiler gives the entry"]
 answer = 0
-explanation = "Validation tools grade their own findings; the framework stops only when an action fails."
+explanation = "Each tool grades its own messages. The build looks at the result of the action."
 
 [[item]]
 id = "ecu-workspace-and-build-pipeline-q-0037"
@@ -31,12 +31,12 @@ answer = 0
 explanation = "`build_cmds.log` records the commands; the per-unit `.c.log` holds that unit's diagnostics."
 
 [[item]]
-id = "ecu-workspace-and-build-pipeline-q-0038"
+id = "ecu-workspace-and-build-pipeline-q-0067"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Four compiler warnings occur 10,598 + 7,527 + 5,118 + 2,630 times among the 33,254 warning lines of `build.log`. What percentage is that?"
-answer = 78
+prompt = "An invented build log has 2,000 warning lines. Four kinds of compiler warnings occur 700 + 400 + 300 + 100 times. What percentage of the lines is that?"
+answer = 75
 answer_unit = "%"
 tolerance = 0.03
 

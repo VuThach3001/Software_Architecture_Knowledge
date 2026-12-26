@@ -48,8 +48,8 @@ back = "The RTE initializes its variables. The plugin start calls then precede r
 
 [[item]]
 id = "ar-rte-q-0042"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "card"
-prompt = "What does this SRCom configuration establish about implicit read and write support?"
-back = "It disables that capability. Trace an implicit access separately to identify its implementation."
+prompt = "Where do you see whether a plugin supports implicit read and write, and what does this not tell you?"
+back = "In the capability settings of the plugin configuration. They do not tell which implementation an implicit access really uses; trace the access separately."

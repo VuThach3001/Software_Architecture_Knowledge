@@ -58,7 +58,7 @@ mixes three kinds of C. The general topic is
 |---|---|---|---|
 | **Static, hand-written** | Package folders (`Mem/NvM/*.c`, `NeoBSMM/BswM/*.c`, legacy application functions) | most of the 5,510 C files in package folders | Ordinary header comment; no generator banner |
 | **Model-generated, delivered as source** | Package folders, next to the description of the same function | about 650 C files with an ASCET banner; about 170 with a Simulink Coder banner (about 100 of them are `NeoCdGen` runtime functions) | Banner naming the code generator and model version |
-| **Generated in the workspace** | `_neoout` (configuration process), `_neogen/neobuild/filegroup/src_files` and `…/includes` (software build) | `_neoout`: 1,248 C and 1,141 headers; RTE: 99 C and about 2,700 headers; OS: 102 C (not compiled, see below); data stage: about 1,775 `_dat.h` | Lives only in output folders; rewritten by every build |
+| **Generated in the workspace** | `_neoout` (configuration process), `_neogen/neobuild/filegroup/src_files` and `…/includes` (software build) | `_neoout`: 1,248 C and 1,141 headers; RTE: one C file per task and about 2,700 headers; OS: 102 C (not compiled, see below); data stage: about 1,775 `_dat.h` | Lives only in output folders; rewritten by every build |
 
 ##### Static code
 The basic-software modules are mostly static code delivered as source. `Mem/NvM` alone
@@ -73,7 +73,7 @@ Many application and device-encapsulation functions are designed as models and
 delivered as generated C. Two generators appear:
 - **ASCET**: its banner names the tool version and the code-generator setting.
   About 650 C files carry it, spread over the application, device and customer clusters
-  (`NeoSwSACust` 109, `NeoDnoxCtl` 70, `NeoMo` 49, `NeoAirSnsr` 31, …). Such a function component usually ships its
+  (`NeoSwSACust`, `NeoDnoxCtl`, `NeoMo`, `NeoAirSnsr`, …). Such a function component usually ships its
   `_ascet_confdata.xml` and a model-check result `_mc.ulf` beside the C file.
 - **Simulink Coder**: banners with a model version and the Real-Time
   Workshop file version. They are found in `NeoDELib` and `NeoDASrvLib` (about 65 files) and a
@@ -88,18 +88,18 @@ both tools therefore compiles against one shared library.
 
 ```mermaid
 gantt
-  title When the workspace generates code (minutes into the software build)
+  title When the workspace generates code (invented times)
   dateFormat HH:mm
   axisFormat %H:%M
   section Configuration code
   BSW configuration process (_neoout), before the build :done, c0, 00:00, 1m
   section Build stages
-  rtegen - RTE and MemMap headers :r1, 00:01, 7m
-  data - parameter and variable code, _dat.h, _msg.h :r2, after r1, 17m
+  rtegen - RTE and MemMap headers :r1, 00:01, 5m
+  data - parameter and variable code, _dat.h, _msg.h :r2, after r1, 10m
   corepost - OS kernel :r3, after r2, 2m
-  build.compile - all three kinds compiled :r4, after r3, 20m
+  build.compile - all three kinds compiled :r4, after r3, 15m
 ```
-*The configuration process runs as its own phase before the software build (its duration is not shown); inside the build, three stages generate code before anything is compiled. Wall-clock times from `_neolog/neobuild/performanceLog.txt`: the data stage's actions overlap, so it takes about 17.5 minutes although its action times add up to 38.*
+*The configuration process runs as its own phase before the software build (its duration is not shown); inside the build, three stages generate code before anything is compiled. The lengths of the bars are invented. The real times of a build are in `_neolog/neobuild/performanceLog.txt`. Actions of one stage can overlap, so a stage can be shorter than the sum of its action times.*
 
 1. **Configuration code** — each BSW module's generator reads the project's values
    and writes `<Module>_Cfg.c`, `_Cfg.h`, `_PBcfg.c` and reports into `_neoout`. Example:

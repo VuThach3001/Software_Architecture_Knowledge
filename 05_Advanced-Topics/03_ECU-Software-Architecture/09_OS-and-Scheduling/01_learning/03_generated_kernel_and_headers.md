@@ -83,7 +83,7 @@ tells the story in order:
 1. Read the post-process data that the configuration step left in
    `_neoout/neo_OsArSchedExtn_AutoConf_Postprocess.bin`, and the data-consistency
    configuration of the legacy message concept.
-2. Write `neo_OsShell_Cfg.h` (about 170 KB) into `includes/corepost`.
+2. Write `neo_OsShell_Cfg.h` into `includes/corepost`.
 3. Copy the two exports — OS values and EcuC values — from `_neoout` to
    `_neogen/neobuild/module/corepost/os_postproc`, the generator's project folder.
 4. Write an options file `neo_OsShell_RTAOS.opt` and call `rtaosgen.exe` with it.
@@ -96,24 +96,23 @@ asks for source output for debugging.
 ##### What comes out
 | Output | Content |
 |--------|---------|
-| `includes/corepost/Os.h` (~1,500 lines) | Public API, types, task and ISR declarations |
-| `includes/corepost/Os_Cfg.h` (~130 KB) | Object counts, ids, tick conversion macros per counter |
+| `includes/corepost/Os.h` | Public API, types, task and ISR declarations |
+| `includes/corepost/Os_Cfg.h` | Object counts, ids, tick conversion macros per counter |
 | `includes/corepost/Os_ConfigInterrupts.h` | Interrupt vector and priority set-up |
 | `includes/corepost/Ioc.h` | IOC read/write and send/receive functions for the configured channels |
-| `src_files/corepost/*.c` | 102 files, ~13.8 MB in total |
-| `src_files/corepost/*.s` | 7 assembler files of the port: vectors, IRQ/FIQ entry, core init, set-jump, test-and-set, exception trap |
-| `module/corepost/libs/RTAOS.a` | The compiled kernel (~1.6 MB) with a signature file |
+| `src_files/corepost/*.c` | Kernel services, configuration tables and IOC |
+| `src_files/corepost/*.s` | Assembler files of the port: vectors, IRQ/FIQ entry, core init, set-jump, test-and-set, exception trap |
+| `module/corepost/libs/RTAOS.a` | The compiled kernel with a signature file |
 | `_neolog/.../Configuration Summary.html` | The OS tool's own configuration report |
 
-The C files fall into four groups. About 80 carry **one service each** —
+The C files fall into four groups. Most carry **one service each** —
 `ActivateTask.c`, `ChainTask.c`, `StartScheduleTableRel.c`, `TerminateTask.c`,
 `GetTaskMaxExecutionTime.c` … — so that a service the application never calls costs
-nothing. Some 18 `Os_*.c` files hold **configuration data and port code**: `Os_Cfg.c`
-(the biggest, ~290 KB), `Os_Cfg_Counters.c`, `Os_Cfg_HwCounters.c`, `Os_Cfg_KL.c`,
+nothing. The `Os_*.c` files hold **configuration data and port code**: `Os_Cfg.c`
+(usually the biggest), `Os_Cfg_Counters.c`, `Os_Cfg_HwCounters.c`, `Os_Cfg_KL.c`,
 the ISR wrapper, core start, interrupt initialisation, the cross-core driver
-`Os_CrossCore<Device>.c` and the vector table set-up. Five files implement the
-**IOC**. Each file is large because the generator expands its internal headers inline
-(about five per file), which makes it readable on its own in a debugger.
+`Os_CrossCore<Device>.c` and the vector table set-up. A few files implement the
+**IOC**. Each file is large because the generator expands its internal headers inline, which makes it readable on its own in a debugger.
 
 ##### Library, not sources
 The file list for the link (`_neogen/neobuild/module/corepost/filelist_corepost_gen_lib.lst`)
@@ -134,34 +133,33 @@ generated banner that recommends always using the generator for production code.
 > configuration and rebuild.
 
 ##### Quick checks in `Os_Cfg.h`
-The `OS_NUM_*` macros are a cheap way to confirm the configuration:
-97 tasks, 55 ISRs (category 2 only), 12 resources (standard only), 6 counters,
-3 alarms, 3 schedule tables, 12 applications, 6 cores, 0 events, 0 spinlocks,
-13 trusted functions. Each counter also gets `OSTICKDURATION_<Counter>` and
+The `NEO_NUM_*` macros are a cheap way to confirm the configuration. For the invented training
+project of [note 02](02_os_configuration_values.md) they show 21 tasks, 10 ISRs (category 2 only),
+4 resources (standard only), 4 counters, 4 alarms, 2 schedule tables, 4 applications and 3 cores.
+Each counter also gets `OSTICKDURATION_<Counter>` and
 `OS_TICKS2NS/US/MS_<Counter>` macros; the shell uses them to write offsets in
 nanoseconds and let the preprocessor convert them to ticks.
 
 ##### Log information worth reading
 The generator log also prints facts that are hard to find elsewhere: the number of
-expiry points per schedule table (5, 1 and 12), the mapping of AUTOSAR cores to
-physical cores (cores 0–5 on three clusters of two), that every ISR saves the
-floating-point registers, and informational messages about IOC channels whose sender
+expiry points per schedule table, the mapping of AUTOSAR cores to
+physical cores, which registers an ISR saves, and informational messages about IOC channels whose sender
 and receiver are in the same OS-Application.
 
 #### 3. Worked Example
 Question: *does the kernel contain `WaitEvent`?* `src_files/corepost/WaitEvent.c`
-exists, yet `OS_NUM_EVENTS` is 0. The file is generated, but with no extended task
-no code path can reach it; since the library is linked selectively, the service
+exists even when a project has only basic tasks and `NEO_NUM_EVENTS` is 0. The file is generated, but with
+no extended task no code path can reach it; since the library is linked selectively, the service
 costs nothing at run time. A missing file does not prove the service was not generated:
-the generator log lists `GetSpinlock.c` among its 110 C outputs, but the post-process
+the generator log lists `GetSpinlock.c` among its C outputs, but the post-process
 script deleted it with seven other interrupt and idle services, and their objects are
 removed from the library copy that is linked. `ReleaseSpinlock.c` and `TryToGetSpinlock.c`
-stay, although `OS_NUM_SPINLOCKS` is 0.
+stay.
 
 #### 4. Elsewhere
 | Aspect | RTA-OS in the reference package | Open kernels |
 |--------|---------------------------------|--------------|
-| Generation | `rtaosgen` from ARXML, builds `RTAOS.a` | Trampoline `goil` from OIL; Erika RT-Druid |
+| Generation | `rtaosgen` from ARXML, builds `RTAOS.a` | Trampoline `goil` from OIL or ARXML |
 | Granularity | One C file per service | Usually a few large files plus generated tables |
 | Report | `Configuration Summary.html` | Generator listing or none |
 

@@ -57,30 +57,29 @@ id = "rtos-basics-q-0015"
 type = "numeric"
 status = "draft"
 part = 2
-prompt = "The fast rasters of the reference package are 1, 2, 2.5, 5 and 10 ms. What is their hyperperiod, i.e. the duration a schedule table needs to hold all their releases?"
+prompt = "A project has the fast rasters 1, 2, 2.5, 5 and 10 ms. What is their hyperperiod, i.e. the duration a schedule table needs to hold all their releases?"
 answer = 10
 answer_unit = "ms"
 abs_tolerance = 0
-explanation = "The least common multiple of 1, 2, 2.5, 5 and 10 ms is 10 ms, which is the duration of NeoTable_Drv."
+explanation = "The least common multiple of 1, 2, 2.5, 5 and 10 ms is 10 ms, so a repeating table of 10 ms can hold them all."
 
 [[item]]
-id = "rtos-basics-q-0016"
+id = "rtos-basics-q-0033"
 type = "written"
 status = "draft"
 part = 2
-prompt = "The reference package mostly follows rate monotonic. Name its deviations from a pure rate-monotonic order and explain each."
+prompt = "An engine controller mostly follows rate monotonic. Name typical deviations from a pure rate-monotonic order and explain each."
 model_answer = """
-On core 1 the 2 ms and the 2.5 ms task share priority 10, so they do not preempt each other and run in activation
-order. The engine-synchronous tasks (priority 11) have no period; they sit between the 2 ms and 10 ms rasters of core
-0, which suggests placement by their crank-segment deadline rather than a period (design intent not confirmed
-in the sources). Shutdown tasks take the top priorities (20 to 22), and
-background tasks priority 0. The slow core-0 rasters share an internal resource, so among themselves they do not
-preempt each other, while faster rasters still preempt them.
+Engine-synchronous tasks have no period. Their deadline is a crank segment, so they are placed by deadline, for example
+between the 2 ms and the 5 ms raster. Shutdown tasks take the top priorities, because nothing may delay them, and
+background tasks take the lowest. Two tasks may share one priority; then they do not preempt each other and run in
+activation order. Slow rasters may share an internal resource, so among themselves they do not preempt each other,
+while faster rasters still preempt them.
 """
 rubric = [
-  "Equal priority for 2 ms and 2.5 ms on core 1",
-  "Engine-synchronous tasks (priority 11) have no period; placement suggests a deadline order",
-  "Shutdown at the top, background at 0",
+  "Engine-synchronous tasks have no period and are placed by deadline",
+  "Shutdown at the top, background at the bottom",
+  "Equal priorities run in activation order",
   "Internal resource makes slow rasters non-preemptive among themselves",
 ]
 
@@ -106,4 +105,4 @@ type = "card"
 status = "draft"
 part = 2
 prompt = "Where do the slow rasters of the reference package come from?"
-back = "Not from a schedule table: down-counters in a 10 ms task with reload values 2, 5, 10, 20 and 100 activate the 20, 50, 100, 200 and 1000 ms tasks. A 40 ms branch is compiled only if a 40 ms task exists. The hyperperiod of all rasters is 1000 ms."
+back = "Not from a schedule table: down-counters in one fast periodic task activate them. The reload value is the raster divided by the period of that task: with a 10 ms task, 2 for 20 ms and 100 for 1000 ms. The hyperperiod of all rasters is 1000 ms."

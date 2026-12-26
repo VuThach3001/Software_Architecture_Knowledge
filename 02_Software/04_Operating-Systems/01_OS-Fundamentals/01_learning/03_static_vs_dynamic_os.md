@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_OS, section: "1, 4.4, 4.5.3, 4.6.1, 4.6.3, 4.7, 7.9.2, 7.9.30, 7.11, 8.4" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsOS, OsTask, OsNumberOfCores] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_TASKS, OS_NUM_EVENTS, OS_NUM_SPINLOCKS, OS_NUM_RESOURCES] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [NEO_NUM_TASKS, NEO_NUM_RESOURCES] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c", symbols: [Os_const_tasks, Os_const_resources] }
 status: reviewed
 ---
@@ -103,9 +103,10 @@ extended error checking (SWS_Os_00327).
 - The OS values in `NeoConf/NeoOs/Os/Os_EcucValues.arxml` hold the complete list of objects, one
   container per task, ISR or resource. One more container, `OsOS`, holds the global choices, such as
   the number of cores and the scalability class.
-- The generated `_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h` freezes the counts as macros, for
-  example `OS_NUM_TASKS` 97, `OS_NUM_RESOURCES` 12, `OS_NUM_EVENTS` 0, `OS_NUM_SPINLOCKS` 0 and
-  `OS_NUM_CORES` 6. The two internal resources do not appear among these 12.
+- The generated `_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h` freezes the counts as macros. In the **invented**
+  training project of the ECU note [02 OS configuration values](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/02_os_configuration_values.md)
+  these are `NEO_NUM_TASKS` 21, `NEO_NUM_RESOURCES` 4 and `NEO_NUM_CORES` 3. The project configures five resources;
+  the internal one does not appear in the count.
 - The generated `_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c` holds the task and resource
   tables as constant arrays (`Os_const_tasks`, `Os_const_resources`) whose sizes are the macros
   above: nothing is built at run time.
@@ -118,7 +119,7 @@ for the configuration,
 [03 The generated kernel and its headers](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/03_generated_kernel_and_headers.md)
 for the generation, and
 [07 Processes and rasters](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/09_OS-and-Scheduling/01_learning/07_processes_and_rasters.md)
-for how a fixed set of 97 tasks carries thousands of small functions.
+for how a fixed set of tasks carries a much larger number of small functions.
 
 #### 3. Worked Example
 The same mistake in two worlds: a developer adds a fifth task that shares a lock with a task on

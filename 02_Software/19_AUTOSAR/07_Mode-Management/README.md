@@ -67,9 +67,9 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name).
 
 ## In the Reference Package
 - `NeoESM` (EcuM), `NeoBSMM` (BswM), `NeoComServices/ComM`.
-- EcuM: 6 cores, ECU mode handling off, no sleep, default target OFF, 7 wakeup sources without validation (`_neoout/EcuM_Cfg.h`).
-- BswM: one instance, 7 immediate request ports, 13 action lists, only communication actions (I-PDU groups, NM, LIN schedule, callouts).
-- ComM: 3 channels (FlexRay with 56 PNCs, LIN, CAN), 60 users; `CommunicationAllowed` is set by an NM application process, not by the BswM.
+- EcuM: multicore on six OS cores; `_neoout/EcuM_Cfg.h` holds the switches, wakeup sources, reset modes and shutdown causes.
+- BswM: rules and action lists for communication (I-PDU groups, NM, LIN schedule, callouts), supplied by the packages that own a bus.
+- ComM: one channel per bus, users requested by a project layer; `CommunicationAllowed` is set by an NM application process, not by the BswM.
 - Start-up and shutdown differ from the standard: heavy init pre-OS, `NvM_WriteAll` in `EcuM_OnGoOffTwo`, no `ShutdownOS` (advanced unit 08, notes 07–11).
 - Package pages: [NeoESM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoBSMM](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/), [NeoComServices](../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/11_Communication-Stack/)
 

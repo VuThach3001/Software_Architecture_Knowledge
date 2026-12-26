@@ -91,11 +91,11 @@ The linker files are **generated**: `build.link.linkerpreproc` runs the C prepro
 twice over inventories that include the memory-layout configuration headers.
 `NeoConf/NeoBswLib/neo_MemLay/group.inv` becomes `rel_linker_cmd.lcf` for the relocatable link,
 and `locate.inv` becomes `_neogen/neobuild/module/build/prj_linker_cmd.lcf` for the absolute link
-(about 106,000 lines, but only about 2,750 of them with text; Green Hills syntax with `MEMORY`, `DEFAULTS` and `SECTIONS` blocks). It declares 47 memory
+(Green Hills syntax with `MEMORY`, `DEFAULTS` and `SECTIONS` blocks). It declares memory
 regions — application flash blocks, data-set flash blocks, overlay RAM for calibration,
-cluster RAM, tightly coupled memory per core, system RAM, a flash configuration area and a
+shared RAM, tightly coupled memory per core, system RAM, and a
 region called `must_be_empty` that catches anything placed by mistake — and the map
-reports 607 output sections. Section names carry the target region and the OS
+lists the output sections. Section names carry the target region and the OS
 application, so the MemMap section of a variable decides its memory and its partition at
 once.
 
@@ -110,11 +110,10 @@ so that the archive member defining it is pulled in. Details:
 and [Build stages in order](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/02_Workspace-and-Build-Pipeline/01_learning/04_build_stages_in_order.md).
 
 > [!NOTE]
-> The build asks to *remove* the linker's delete-unused-functions and delete-unused-data
-> flags, but the link log reports that neither flag was on the command line, so the
-> request changes nothing: the absolute link does not delete unreferenced functions or
-> data. That suits calibration and measurement objects that must exist even if no code
-> reads them.
+> A linker can delete unused functions and unused data, but only when its flags ask for it.
+> Calibration and measurement objects must exist even if no code
+> reads them. So an ECU project must either link without this deletion or
+> mark such objects as needed.
 
 #### 3. Worked Example
 A self-written GNU ld script for a small Cortex-R target, with one `NO_INIT` area:

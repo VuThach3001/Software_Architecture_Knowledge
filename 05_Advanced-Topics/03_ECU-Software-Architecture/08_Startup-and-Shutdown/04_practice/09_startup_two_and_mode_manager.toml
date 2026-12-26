@@ -24,34 +24,34 @@ explanation = "Only the start-up core calls BswM_Init; every core calls SchM_Ini
 [[item]]
 id = "ecu-startup-and-shutdown-q-0067"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Who starts the RTE in this project?"
 options = ["An action list of the BswM rules", "`EcuM_StartupTwo` on the master", "`EcuM_Init` right before StartOS", "A process in the first init task"]
 answer = 3
-explanation = "`Rte_Start_Proc` is an early process of `NeoTask_C1_Q1_Ini`, right after `Dem_Init` and two driver processes; the BswM has no RTE-start action configured."
+explanation = "`Rte_Start_Proc` is an early process of the first init task, so the task configuration starts the RTE, not the BswM."
 
 [[item]]
-id = "ecu-startup-and-shutdown-q-0068"
+id = "ecu-startup-and-shutdown-q-0130"
 type = "numeric"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "How many BswM rules are configured in this project?"
-answer = 13
+prompt = "Invented project: the BswM has one port for CAN with 4 rules, one for LIN with 2 rules and one for diagnostics with 2 rules. All ports are immediate. How many rules does the BswM evaluate at once when the CAN state manager reports a new state?"
+answer = 4
 answer_unit = "rules"
 abs_tolerance = 0
+explanation = "An immediate request evaluates only the rules that use this port, in the context of the caller."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0069"
 type = "written"
-status = "reviewed"
+status = "draft"
 part = 4
 prompt = "Compare the role of the BswM in the AUTOSAR standard with its role in the reference package."
 model_answer = """
 In the standard (EcuM-Flex) the BswM is the central mode manager: after StartPostOS it initialises the remaining BSW
 through the driver init list or rules, starts the RTE, arbitrates run requests and triggers EcuM actions such as GoDown.
-In the reference package the BswM only handles communication modes (CAN, FlexRay, LIN, diagnostic Tx), with 13 rules and
-7 ports; init is done pre-OS in the EcuM list, the RTE is started by an init-task process, and the ECU life cycle is
+In the reference package the BswM only handles communication modes (CAN, FlexRay, LIN, diagnostic Tx); init is done pre-OS in the EcuM list, the RTE is started by an init-task process, and the ECU life cycle is
 system control's state machine.
 """
 rubric = ["Standard: central mode manager after StartPostOS", "Standard: init list, RTE start, EcuM actions", "Reference: communication modes only", "Reference: life cycle in system control, init pre-OS"]

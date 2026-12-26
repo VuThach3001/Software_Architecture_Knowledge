@@ -9,8 +9,8 @@ sources:
     - { release: R19-11, document: SRS_OS, section: "4.2.2" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsApplication, OsApplicationCoreRef, OsAppEcucPartitionRef, OsAppTaskRef, OsAppIsrRef] }
-    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c", symbols: [StartupHook_NeoApp_0_Q_1] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [OS_NUM_APPLICATIONS] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_Hooks_Cfg.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/corepost/Os_Cfg.h", symbols: [NEO_NUM_APPLICATIONS] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/corepost/Os_Cfg.c", symbols: [Os_const_applications] }
 status: reviewed
 ---
@@ -141,17 +141,17 @@ flowchart LR
 ```
 *An OS-Application exists only in the configuration. The generator turns it into a constant table that the kernel reads.*
 
-The package has 12 OS-Applications, two per core: one for QM software and one for safety software.
-Their names follow `NeoApp_<core>_<partition>_1`. A container is mostly a list of references. All 12
+The names of the OS-Applications follow `NeoApp_<core>_<partition>_1`. A container is mostly a list of
+references. The counts are those of the **invented** training project of the ECU notes. Its four containers
 together hold:
 
-| Reference | Count | Meaning |
+| Reference | Count (invented) | Meaning |
 |---|---|---|
-| `OsAppTaskRef` | 97 | every task has one owner |
-| `OsAppIsrRef` | 80 | every ISR has one owner |
-| `OsAppCounterRef`, `OsAppAlarmRef`, `OsAppScheduleTableRef` | 4, 1, 3 | the time objects |
-| `OsApplicationCoreRef` | 12 | the core of each application |
-| `OsAppEcucPartitionRef` | 12 | the partition that each application implements |
+| `OsAppTaskRef` | 21 | every task has one owner |
+| `OsAppIsrRef` | 15 | every ISR has one owner |
+| `OsAppCounterRef`, `OsAppAlarmRef`, `OsAppScheduleTableRef` | 3, 2, 2 | the time objects |
+| `OsApplicationCoreRef` | 4 | the core of each application |
+| `OsAppEcucPartitionRef` | 4 | the partition that each application implements |
 
 The first three rows show the rule of SWS_OS 7.6 in practice: the counts equal the numbers of
 configured objects, and no object appears twice.

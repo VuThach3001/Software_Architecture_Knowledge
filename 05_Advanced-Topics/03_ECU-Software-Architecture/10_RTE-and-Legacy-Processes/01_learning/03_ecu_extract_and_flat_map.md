@@ -61,60 +61,61 @@ as you move between models.
 Open `NeoConf/__CONFIG/config_ecu_extr.arxml` and compare it with `NeoRteCfgGen_Ecu_Extract.arxml` under
 `_neogen/neobuild/module/rtegen/neortecfggen/`. Both contain a `SYSTEM` with category `ECU_EXTRACT`. Both
 have exactly one `SWC-TO-ECU-MAPPING`. That count is easy to misread. Inside each mapping there is a
-collection of component instance references and a reference to the ECU.
+collection of component instance references and a reference to the ECU. The numbers below belong to the
+**invented** project of note 02.
 
 | Count in one extract | Configured | Generated |
 |---|---:|---:|
-| Component references in the ECU mapping | 91 | 1,077 |
-| Implementation mapping elements | 68 | 1,074 |
-| Distinct component target paths in implementation mappings | 62 | 1,074 |
+| Component references in the ECU mapping | 6 | 20 |
+| Implementation mapping elements | 5 | 19 |
+| Distinct component target paths in implementation mappings | 4 | 19 |
 
 Reconstruct full paths for the prototypes in the two corresponding flat views from note 02. Compare them
-as sets with `TARGET-COMPONENT-REF` values under the ECU mapping. The configured set of 91 matches the
-configured view exactly. The generated set of 1,077 matches its generated view. Set equality is a
+as sets with `TARGET-COMPONENT-REF` values under the ECU mapping. The configured set of six matches the
+configured view exactly. The generated set of 20 matches its generated view. Set equality is a
 stronger test than equal totals. It catches a repeated entry that hides a missing instance.
 
-Now restrict the same lookup to `SWC-TO-IMPL-MAPPING`. In the configured extract, 59 target paths occur
-once. Three other targets occur twice, three times and four times respectively. That gives 68 records but
-just 62 distinct targets. Do the repeated records select competing implementations?
+Now restrict the same lookup to `SWC-TO-IMPL-MAPPING`. In the configured extract, three target paths occur
+once and one target occurs twice. That gives 3 + 2 = 5 records but
+just four distinct targets. Do the repeated records select competing implementations?
 
-For each repeated target, compare its `CONTEXT-COMPOSITION-REF` and `COMPONENT-IMPLEMENTATION-REF`
-across the group. In all three groups both references stay the same. Grouping by context, target and
-implementation therefore yields 62 distinct combinations. Keep the original 68 records when checking
+For a repeated target, compare its `CONTEXT-COMPOSITION-REF` and `COMPONENT-IMPLEMENTATION-REF`
+across the group. In the example both references stay the same. Grouping by context, target and
+implementation therefore yields four distinct combinations. Keep the original five records when checking
 other properties. This comparison answers only which implementations the references name.
 
 ##### Read the descriptors by target kind
 
-The configured `config_ecu_flatmap.arxml` contains 587 `FLAT-INSTANCE-DESCRIPTOR` elements. Classify them
+In the example, the configured `config_ecu_flatmap.arxml` contains 22 `FLAT-INSTANCE-DESCRIPTOR` elements. Classify them
 by the `DEST` of the target inside `ECU-EXTRACT-REFERENCE-IREF`. Counting all target tags in the file
 would mix the two sides of the trace.
 
 | ECU-side target | Descriptors | With an upstream reference |
 |---|---:|---:|
-| Component prototype | 91 | 91 |
-| Variable data prototype | 350 | 350 |
-| Parameter data prototype | 134 | 37 |
-| Mode declaration group prototype | 12 | 12 |
+| Component prototype | 6 | 6 |
+| Variable data prototype | 10 | 10 |
+| Parameter data prototype | 5 | 2 |
+| Mode declaration group prototype | 1 | 1 |
 
-The component target paths match the same 91 configured prototypes. Most rows describe something smaller
-than a component. The 97 parameter descriptors without an upstream reference are a useful test of a
+The component target paths match the same six configured prototypes. Most rows describe something smaller
+than a component. The three parameter descriptors without an upstream reference are a useful test of a
 reader or script. Keep the ECU-side result available even when the reverse lookup has no answer in this
 file.
 
 ##### Reconcile two different coverage questions
 
-For the configured extract, intersect the component targets of the implementation mappings with the 91
-targets placed on the ECU. All 62 distinct implementation targets are in the placement set. This leaves
-29 placed targets without a matching implementation target in this file. The same test on the generated
-extract leaves three. These differences tell you where to continue reading. They do not prove that the
-build lacks 32 linked functions. A mapping refers to a component instance, a component can contain
+For the configured extract, intersect the component targets of the implementation mappings with the six
+targets placed on the ECU. All four distinct implementation targets are in the placement set. This leaves
+two placed targets without a matching implementation target in this file. The same test on the generated
+extract leaves one. These differences tell you where to continue reading. They do not prove that the
+build lacks three linked functions. A mapping refers to a component instance, a component can contain
 several functions, and the input list contains more than one contribution. Keep the unresolved paths with
 the name of the file you checked.
 
 #### 3. Worked Example
 
 A build investigation starts with a surprising observation. The generated `NeoRteCfgGen_FlatMap.arxml`
-has a named `FLAT-MAP` and zero descriptors. Did all 587 entries disappear?
+has a named `FLAT-MAP` and zero descriptors. Did all 22 entries disappear?
 
 Check `autosar_files_all.lst` under the RTE generation directory. Both the configured and generated
 maps appear there. In `_neolog/neobuild/module/rtegen/neortecfggen/neortecfggen.log`, a `WARN` entry
@@ -122,15 +123,15 @@ reports that the inputs already contain a flat-map entry for one component proto
 scheduling extension. The next `INFO` entry names the map path the generator uses. It matches the
 full path of the `FLAT-MAP` in `config_ecu_flatmap.arxml`.
 
-The warning concerns one prototype. The configured file still supplies all 587 of its descriptors.
+The warning concerns one prototype. The configured file still supplies all 22 of its descriptors.
 A viewer that keeps only the last file for each map path can therefore display an empty map.
 
 There is one more contribution. Search the ARXML files in that list for
-`ASSOCIATED-RTE-PLUGIN-REF` under `FLAT-INSTANCE-DESCRIPTOR`. A third file supplies two additional
+`ASSOCIATED-RTE-PLUGIN-REF` under `FLAT-INSTANCE-DESCRIPTOR`. In the example, a third file supplies two additional
 descriptors under the same map path. Each targets a variable data prototype. The configured file
-contains 587 descriptors, the generated file contributes zero and the combined input set contains
-589 distinct descriptor paths. [Note 05](05_rte_plugins_in_use.md) follows the two added entries
-to the selected plugin.
+contains 22 descriptors, the generated file contributes zero and the combined input set contains
+24 distinct descriptor paths. [Note 05](05_rte_plugins_in_use.md) shows how to follow such entries
+to a plugin.
 
 To test a specific component, take its full path from the configured flat view. Match it first inside the
 ECU mapping and then inside the ECU-side component targets of the map. Only after those matches should

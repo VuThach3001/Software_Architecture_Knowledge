@@ -108,20 +108,18 @@ the Dem configuration assigns and exports as symbolic names (SWS_BSW_00143). The
 cannot be switched off unless the module specification says so (SWS_BSW_00205).
 
 #### 2. In the Reference Package
-- Det lives in `NeoDSMBas/Det` (`Det.c`, `Det.h`, `Det_Prv.h`, `Det_Types.h`); `_neoout/Det_Cfg.h`
-  enables a 10-entry RAM error buffer with duplicate filtering, API consistency checks, no
-  version-info API, no buffer read API and no forwarding to the log and trace module.
-- `Det_ReportError` returns if Det is uninitialised, calls the configured hooks, stores the
-  first ten distinct reports and returns `E_OK` — it does **not** halt. The only hook
-  (`_neoout/Det_Externals.h`: one hook, no runtime-error or transient-fault callouts) is
-  `Det_ErrorSaver` in `NeoConf/NeoDSMBas/Det/Det_ErrorSaver.c`, which only counts the reports and
-  keeps the first and the last one. So this configuration deviates from SWS_Det_00026: a
-  development error is recorded, not stopped. The buffer read services `Det_GetLastBufferIndex`
-  and `Det_GetBufferEntry` exist in `Det.c` but are compiled out here
-  (`DET_CFG_ERRORBUFFERAPI_SUPPORTED` is `FALSE`); the buffer is read with a debugger.
-- 112 generated headers in `_neoout` mention a development-error switch. Of the 89 definitions,
-  10 are off (`STD_OFF` or `FALSE`) and the rest on or tied to another switch
-  (`CANIF_DEV_ERROR_DETECT` is `STD_ON` in `_neoout/CanIf_Cfg.h`).
+- Det lives in `NeoDSMBas/Det` (`Det.c`, `Det.h`, `Det_Prv.h`, `Det_Types.h`). The generated
+  `_neoout/Det_Cfg.h` sets the size of a RAM error buffer, the filter for duplicate reports and the
+  optional APIs.
+- `Det_ReportError` calls the configured hooks (`_neoout/Det_Externals.h`) and stores the report in the
+  buffer. A hook is the place for project code. `Det_ErrorSaver` in
+  `NeoConf/NeoDSMBas/Det/Det_ErrorSaver.c` is an example: it counts the reports and keeps the first and
+  the last one. The standard asks Det to stop after a development error (SWS_Det_00026). A project
+  decides how its development build reacts, so check the hooks before you wait for a halt.
+- The buffer is read with the services `Det_GetLastBufferIndex` and `Det_GetBufferEntry`, if the
+  configuration includes them, or with a debugger.
+- Each module has its development-error switch in its own generated header, for example
+  `CANIF_DEV_ERROR_DETECT` in `_neoout/CanIf_Cfg.h`. The value is on, off or tied to another switch.
 - Details: planned notes [Default error tracer](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/11_Basic-Software/09_Fault-Management/01_learning/08_default_error_tracer.md)
   and [NeoDSMBas package](../../../../05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/15_System-Services/01_learning/06_NeoDSMBas.md).
 

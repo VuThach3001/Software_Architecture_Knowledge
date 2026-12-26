@@ -12,23 +12,23 @@ explanation = "CONTEXT-COMPONENT-REF selects the prototype. The port reference t
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0008"
-status = "reviewed"
+status = "draft"
 part = 2
 type = "numeric"
-prompt = "The configured flat view contains 292 assembly connectors and three delegation connectors. How many connector elements should an unfiltered XML count return?"
-answer = 295
+prompt = "An invented flat view contains 7 assembly connectors and three delegation connectors. How many connector elements should an unfiltered XML count return?"
+answer = 10
 answer_unit = "connectors"
 abs_tolerance = 0
-explanation = "Count each connector once, including those with variation points. The total is 292 + 3 = 295."
+explanation = "Count each connector once, including those with variation points. The total is 7 + 3 = 10."
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0009"
-status = "reviewed"
+status = "draft"
 part = 3
 type = "written"
-prompt = "A viewer reports 817 missing provider contexts in the generated flat view. What would you load, and how would you check the result?"
-model_answer = "Index prototype paths from both contributions to the same composition. All 817 provider contexts resolve in the configured view. Resolve the target ports on the selected types and check any variation points separately."
-rubric = ["Index both contributions by full path", "Resolve 817 provider contexts in the configured view", "Check target ports and conditions"]
+prompt = "In the example project, a viewer reports 12 missing provider contexts in the generated flat view. What would you load, and how would you check the result?"
+model_answer = "Index prototype paths from both contributions to the same composition. All 12 provider contexts resolve in the configured view. Resolve the target ports on the selected types and check any variation points separately."
+rubric = ["Index both contributions by full path", "Resolve the 12 provider contexts in the configured view", "Check target ports and conditions"]
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0010"
@@ -48,8 +48,8 @@ back = "Follow the delegation connector from its outer port to the inner prototy
 
 [[item]]
 id = "ecu-rte-and-legacy-processes-q-0012"
-status = "reviewed"
+status = "draft"
 part = 3
 type = "card"
 prompt = "Why can a generated connector have both endpoints outside its own file?"
-back = "The configured and generated views contribute to the same composition. All 817 providers and seven requesters resolve in the configured view. The other 810 requesters resolve in the generated view."
+back = "The configured and generated views contribute to the same composition. In the example of the note, all 12 providers and two requesters resolve in the configured view. The other ten requesters resolve in the generated view."

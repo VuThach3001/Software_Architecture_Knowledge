@@ -97,14 +97,13 @@ destination.
 
 #### 2. In the Reference Package
 
-Compare the two composition files under `NeoConf/__CONFIG/`. The top-level file has 200 assembly
-connectors and no delegation connectors. The configured flat view has 292 assemblies and three
-delegations. Two of those delegations reference an outer required port and one references an outer
-provided port.
+Compare the two composition files under `NeoConf/__CONFIG/`. Count the assembly
+connectors and the delegation connectors in each file. In the flat view, look at which outer port each
+delegation references: a required one or a provided one.
 
 In the flat view, read `CONTEXT-COMPONENT-REF` alongside `TARGET-P-PORT-REF` for each assembly provider.
-Grouping all 292 references by both paths gives 261 distinct provider pairs. Fourteen pairs occur more
-than once, accounting for 31 extra uses. That is a count of endpoints used in the file, before selecting
+Then group the references by both paths. An invented example: 50 references give 42 distinct provider pairs. Some
+pairs occur more than once, and together they account for 8 extra uses. That is a count of endpoints used in the file, before selecting
 variants. Counting connections and counting providers answer different questions.
 
 #### 3. Worked Example

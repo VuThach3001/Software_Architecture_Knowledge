@@ -24,10 +24,10 @@ status: reviewed
 ## Topic: Three-step link
 
 ### Cue Column
-- What are the three link steps, their inputs, outputs and times?
+- What are the three link steps, their inputs and outputs?
 - What does a relocatable link produce that an absolute link cannot be edited into?
 - What exactly does the middle step change, and where do its instructions come from?
-- Why are thousands of variable references redirected to `…__C<n>_<m>` copies?
+- Why are variable references redirected to `…__C<n>_<m>` copies?
 - How does the absolute link get by with a single input file?
 - What can the logs of the link steps tell you, and where do you check the copies themselves?
 
@@ -71,15 +71,15 @@ sequenceDiagram
     participant A as linker.absolute
     participant H as hexgen
     L->>R: rel_linker_cmd.lcf
-    Note over R: 11 archives, -relobj, 31 s
-    R->>V: relocatable.elf (184 MB)
-    Note over V: gvared + neomsgcp_adaptrefs.txt, 4.5 s
-    V->>A: reloc_vared.elf (187 MB)
+    Note over R: 11 archives, -relobj
+    R->>V: relocatable.elf
+    Note over V: gvared + neomsgcp_adaptrefs.txt
+    V->>A: reloc_vared.elf
     L->>A: prj_linker_cmd.lcf
-    Note over A: one input, 22 s
-    A->>H: final ELF in _bin/neobuild (122 MB) + map
+    Note over A: one input
+    A->>H: final ELF in _bin/neobuild + map
 ```
-*The four link actions of one build and the files they hand on; start times 14:56:48 to 14:58:01 in the performance log.*
+*The four link actions of one build and the files they hand on.*
 
 ##### Step 1: relocatable link
 `build.link.linker.relocatable` calls the compiler driver with the same option profile as the
@@ -89,15 +89,14 @@ compile (minus `-c`), plus:
 - `-T _neogen/neobuild/module/build/rel_linker_cmd.lcf` — the grouping rules from `group.inv`;
 - `@…/obj_linker_cmd_ghs_mode.lcf` — the eleven archives ([note 05](05_assemble_compile_archive.md));
 - `-u neo_Main_Core0` — make the core-0 entry the root of the archive search;
-- `-map=…/relocatable.map` — a 204 MB map of 1.6 million lines, the only one that still names
+- `-map=…/relocatable.map` — a very large map, the only one that still names
   the archive member of every input section.
 
-The result, `relocatable.elf` (184 MB), already has its input sections grouped, sorted by
+The result, `relocatable.elf`, already has its input sections grouped, sorted by
 alignment and named as in [note 08](08_section_naming_core_partition_init_class.md), and the
 linker file records every group's size and alignment as symbols for the next link. The log
-has 30 warnings "section … is not being included; … appears to be empty" — template
-patterns that matched sections with no content — and one about a pattern for a module that
-is not part of the link. Harmless here, but worth diffing between builds.
+can show warnings such as "section … is not being included; … appears to be empty": a template
+pattern matched a section with no content. They are usually harmless, but worth diffing between builds.
 
 ##### Step 2: reference adaptation for message copies
 `build.link.linker.vared` runs the abstraction-tool task `msgcopy`, which calls the Green Hills
@@ -106,8 +105,8 @@ reference editor:
 | Input | Role |
 |---|---|
 | `relocatable.elf` | The merged object |
-| `_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt` | Instructions, generated in the data stage: 16,015 lines (after a comment header) of the form "in function F, replace variable V by V's copy `V__C<n>_<m>`" for 2,779 functions |
-| `reloc_vared.elf` | Output; it carries the instruction file as an extra section `.VarEd_Info` (exactly 1,432,607 bytes, the file's size) |
+| `_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt` | Instructions, generated in the data stage: one line per reference, of the form "in function F, replace variable V by V's copy `V__C<n>_<m>`" |
+| `reloc_vared.elf` | Output; it carries the instruction file as an extra section `.VarEd_Info` |
 
 The idea: data written by one task and read by another (possibly on another core) must not
 change in the middle of the reader's run. The message-copy mechanism gives each reading
@@ -116,8 +115,7 @@ send and receive groups keep related signals consistent (switches
 `ENABLE_NEOMSGCP_ATOMIC_SEND_GROUP`, `…_RECEIVE_GROUP` in `parameter.log`;
 `coherency_report.xml` lists the groups). Instead of recompiling every reader to use its copy,
 the build **rewrites the readers' relocations** in the merged object. The copy suffix
-`__C<n>_<m>` most likely names a copy set per task context (to verify); the most frequent,
-`__C8_2`, has about 3,900 references. The compile flag `-Xgvared` makes the generated code
+`__C<n>_<m>` most likely names a copy set per task context (to verify). The compile flag `-Xgvared` makes the generated code
 safe for this rewrite: the Green Hills supplementary manual says it switches off optimisations
 that do not work with `gvared` ([note 02](02_compiler_flags_explained.md)). The same manual
 describes `gvared` as replacing, per function, references to an original symbol with
@@ -137,10 +135,8 @@ variant or because the compiler has optimised a read away.
 ##### Step 3: absolute link
 `build.link.linker.absolute` links a **single** input, `reloc_vared.elf`, with
 `-T prj_linker_cmd.lcf` (regions and placement from `locate.inv`), the same `-u` root and
-map options, and writes `_bin/neobuild/<project>.elf` (122 MB with DWARF) and the map
-([note 10](10_reading_the_map_file.md)). The build asks to remove `-delete` and `-data_delete`
-(unused-code and unused-data removal); they are not on the command line, so the tool only
-warns that it could not remove them. This is also the step where the linker can compare the
+map options, and writes `_bin/neobuild/<project>.elf` (with DWARF) and the map
+([note 10](10_reading_the_map_file.md)). This is also the step where the linker can compare the
 modules with each other. With the cross-module checks of
 [note 02](02_compiler_flags_explained.md) it reports a function whose definition and call do
 not have the same types. A compiler that sees one file at a time cannot find this.
@@ -158,7 +154,7 @@ written by a 1 ms task on another core.
 | Compile | load from `Spd_v` | `R_ARM_…` → `Spd_v` |
 | Step 1 | same, now inside one merged object | → `Spd_v` |
 | Step 2 | same instruction | → `Spd_v__C5_0` (its copy) |
-| Step 3 | load from `0x6…` (copy's address in RAM) | resolved |
+| Step 3 | load from the address of the copy in RAM | resolved |
 
 The source never mentions the copy. Debugging the variable in `Flt_Proc_10ms` therefore means
 watching `Spd_v__C5_0`, not `Spd_v`; the map's cross reference shows which addresses use which.

@@ -27,7 +27,7 @@ status: reviewed
 - What does the leading `_` in `_neoout`, `_neofwd`, `_neogen`, `_bin` and `_neolog` signal?
 - Which phase writes `_neoout` and `_neofwd`, and which writes `_neogen/neobuild` and `_bin/neobuild`?
 - Where do the generated headers of each build stage go, and why are they kept per stage?
-- How big is each output folder after one full build, and which one is the largest?
+- Which output folder holds the most files, and why?
 - Where would you look for the C code that the configuration of `NvM` produced?
 
 ### Notes Section
@@ -91,29 +91,29 @@ Three more input folders matter for the build:
   and the Eclipse project files of the workbench (`.project`, `.classpath`).
 
 ##### Outputs, one folder per producer
-| Folder | Written by | What is in it (one full build) | Size |
+| Folder | Written by | What is in it (one full build) | Files |
 |--------|-----------|--------------------------------|------|
-| `.bin` | present before the build (to verify) | Compiled generator classes and model validators, one folder per module generator (151 entries) | small |
-| `.accessors/ecucvalues` | present before the build (to verify) | Typed Java accessors to the configuration values, one per module | small |
-| `.buildframework` | phase 1 | One log per configuration action (`default/actionLogging`, about 750 files) and the framework's saved state | 829 files, 293 MB |
-| `_neoout` | phase 1 | Configuration code (1,248 `.c`, 1,141 `.h`), 413 generated ARXML files, reports, and 1,367 diagrams as `.dot` + `.svg` | 7,249 files, 1.4 GB |
-| `_neofwd` | schedule converter, phase 1 | Two ARXML files: the converted schedule, written before phase 1 and read by it, and a record of all forwarded values, written at the end of phase 1 and not read by the software build | 2 files, 77 MB |
-| `_neogen/neobuild` | phase 2 | Intermediates: `filegroup/` (generated sources and headers per stage, 6,575 objects, dependency files, compiler and linker options, archives) and `module/` (one working folder per stage, e.g. `build/` with the linker files, relocatable ELF and map) | 30,604 files, 4.4 GB |
-| `_bin/neobuild` | phase 2, `writeback` | Deliverables: ELF, hex, four A2L variants, two Green Hills debugger files (`.dla`, `.dnm`); in `filegroup/` the ELFs and maps of the link steps and a checksum-cleaned hex | 17 files, 1.4 GB |
-| `_neolog` | both | `bsw/` (configuration process), `neofw/` (framework report and build graph), `neobuild/` (software build: status, timings, tool versions, one compiler log per unit) | 7,143 files, 1.5 GB |
-| `_ci` | CI jobs | Reports of static checks (unused system constants, statistics) | 12 files |
+| `.bin` | the Java compiler of the workbench | Compiled generator classes and model validators, one folder per module generator | 151 folders |
+| `.accessors/ecucvalues` | the session of phase 1, before its first action | Typed Java accessors to the configuration values, one per module | — |
+| `.buildframework` | phase 1 | One log per configuration action (`default/actionLogging`, about 750 files) and the framework's saved state | 829 |
+| `_neoout` | phase 1 | Configuration code (1,248 `.c`, 1,141 `.h`), 413 generated ARXML files, reports, and 1,367 diagrams as `.dot` + `.svg` | 7,249 |
+| `_neofwd` | schedule converter, phase 1 | Two ARXML files: the converted schedule, written before phase 1 and read by it, and a record of all forwarded values, written at the end of phase 1 and not read by the software build | 2 |
+| `_neogen/neobuild` | phase 2 | Intermediates: `filegroup/` (generated sources and headers per stage, 6,575 objects, dependency files, compiler and linker options, archives) and `module/` (one working folder per stage, e.g. `build/` with the linker files, relocatable ELF and map). By far the largest folder | 30,604 |
+| `_bin/neobuild` | phase 2: `coreproc`, link, `asap2` and `exectarget` write their results here | Deliverables: ELF, hex, four A2L variants, two Green Hills debugger files (`.dla`, `.dnm`); in `filegroup/` the ELFs and maps of the link steps and a checksum-cleaned hex | 17 |
+| `_neolog` | both | `bsw/` (configuration process), `neofw/` (framework report and build graph), `neobuild/` (software build: status, timings, tool versions, one compiler log per unit) | 7,143 |
+| `_ci` | CI jobs | Reports of static checks (unused system constants, statistics) | 12 |
 
-The leading underscore is the convention for "generated, safe to throw away": the full clean
+The leading underscore is the convention for "generated, do not edit by hand". For example, the full clean
 at the top of `build.log` runs a clean step for every action of the software build and
-then deletes the build's output folders before the first action starts. Whether a clean also
-empties `_neoout` and `_neofwd`, or whether only phase 1 rewrites them, is not visible in the
-phase-2 log (to verify).
+then deletes the build's output folders before the first action starts. A clean of phase 1 does not empty
+`_neofwd` completely: the converted schedule, written just before, stays. Whether it empties `_neoout` is not
+visible in the logs (to verify).
 
 ##### Generated code is kept per stage
 `_neogen/neobuild/filegroup/includes/<stage>` and `…/src_files/<stage>` hold what each stage
 generated, so the compiler's include path is just the list of these folders in a fixed
 order. The largest are `project` (4,744 headers gathered from all packages), `rtegen`
-(2,685 headers; 99 C files — 97 task bodies plus `Rte.c` and `Rte_Lib.c`), `data` (1,794),
+(2,685 headers; one C file per task plus `Rte.c` and `Rte_Lib.c`), `data` (1,794),
 `corecfg` (1,140), `neortecfggen` (1,072), `neomsgcp` (368), `armemmap` (269 MemMap headers)
 and `corepost` (102 OS C files and 7 assembler files; 5 headers). A per-stage folder tells you at a glance *who*
 generated a header — very useful when two stages produce a file of the same name.

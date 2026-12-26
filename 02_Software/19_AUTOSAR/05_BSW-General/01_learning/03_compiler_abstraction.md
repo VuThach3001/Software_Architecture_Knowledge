@@ -115,7 +115,7 @@ settings decide *where* each section is placed.
   becomes `rettype`, `P2VAR(ptrtype, memclass, ptrclass)` becomes `ptrtype *`, `AUTOMATIC`
   is empty. `INLINE` is `inline`; `LOCAL_INLINE` is a forced static inline, or plain `static`
   when `SIL_BUILD_ENABLED` is set. `NULL_PTR` is not in `Compiler.h` here but in `Std_Types.h`.
-- The project's `Compiler_Cfg.h` is `NeoConf/NeoCel_NeoConf/compiler_cfg.h` (193 lines). Apart from
+- The project's `Compiler_Cfg.h` is `NeoConf/NeoCel_NeoConf/compiler_cfg.h`. Apart from
   four empty classes (`OS_APPL_CODE`, `OS_CONST`, `RTE_DATA`, `REGSPACE`) it defines no memory
   or pointer classes — the macros drop them anyway — only helper macros: an unused-parameter
   macro, compile-time asserts, `NULL` mapped to `NULL_PTR`.

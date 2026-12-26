@@ -7,8 +7,8 @@ sources:
   spec:
     - { release: R19-11, document: SWS_OS, section: "4.5.3, 7.1.2.1, 7.7.2.1, 7.9.22, 7.9.29, 7.9.30, 10.2.20, 10.2.22, 10.2.30, 10.2.31, 12.7" }
   code:
-    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsResource, NeoRes_COOP_ASW0, NeoRes_COOP_ASW5, OsUseResScheduler] }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_1000ms.c", symbols: [Schedule] }
+    - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsResource, NeoRes_COOP_ASW0, OsUseResScheduler] }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen", symbols: [Schedule] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/Rte_Lib.c", symbols: [Rte_WriteQueue_GetProtection, Rte_RealGetResource] }
     - { package: NeoConf, path: "NeoConf/Rte/Rte/Rte_UserCfg.h", symbols: [RTE_RESOURCE_IMPL] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h", symbols: [neo_BswSrv_GetLockCommon, neo_BswSrv_SuspendCoreLocalInt] }
@@ -89,7 +89,7 @@ in AUTOSAR an ordinary resource: `OsUseResScheduler` says whether it is used, an
 needs it configured like any other resource (SWS_OS 7.1.2.1, 10.2.20, 12.7).
 
 **Across cores the ceiling fails.** Priorities are local to a core, so raising a priority on core
-0 does nothing to a task on core 1 (SWS_OS 7.9.22). The generator must reject a resource used
+A does nothing to a task on core Y (SWS_OS 7.9.22). The generator must reject a resource used
 from two cores (SWS_OS 7.9.30, OS662; 4.5.3). Cross-core mutual exclusion uses **spinlocks**:
 busy-waiting on an atomic lock variable (SWS_OS 7.9.29). Spinlocks bring two deadlocks of their
 own — a task spinning on a lock that a preempted task on the same core holds, and two cores
@@ -115,20 +115,18 @@ bounds it with a configured *lock budget* (scalability classes 2 and 4).
 
 #### 2. In the Reference Package
 
-- **14 resources** in `NeoConf/NeoOs/Os/Os_EcucValues.arxml`: twelve `STANDARD` ones, one per
-  OS-Application (`RTE_RESOURCE_OS_APP_<OsApplication>`), and two `INTERNAL` ones,
-  `NeoRes_COOP_ASW0` (seven tasks of core 0, priorities 0 to 5: the 20, 50, 100, 200 and
-  1000 ms tasks and two DSM tasks) and `NeoRes_COOP_ASW5` (the
-  20, 100 and 1000 ms tasks of core 5). `OsUseResScheduler` is false.
+- **Two kinds of resource** in `NeoConf/NeoOs/Os/Os_EcucValues.arxml`: `STANDARD` ones, one per
+  OS-Application (`RTE_RESOURCE_OS_APP_<OsApplication>`), and `INTERNAL` ones for cooperative groups.
+  `NeoRes_COOP_ASW0`, for example, groups the slow application rasters of one core.
 - **Rescheduling points.** The generated bodies of the group members below the group's ceiling
-  call `Schedule()` between runnables: 87 times in `NeoTask_C0_Q1_1000ms.c`, 595 times in
-  `NeoTask_C0_Q1_100ms.c` (in `_neogen/neobuild/filegroup/src_files/rtegen`). The 20 ms tasks, which carry
-  the group's top priority, have none, since no group member could use the gap.
+  call `Schedule()` between runnables
+  (in `_neogen/neobuild/filegroup/src_files/rtegen`). The task with the group's top priority
+  needs none, since no group member could use the gap.
 - **The RTE mostly avoids the OS resource.** `NeoConf/Rte/Rte/Rte_UserCfg.h` maps the RTE's
   protection to a core-local interrupt lock. Only queue writes whose notification activates a
   task or sets an event take the OS-Application's resource (`Rte_WriteQueue_GetProtection` in `Rte_Lib.c`), and a
   nesting counter makes sure `GetResource` is called only for the outermost lock.
-- **No OS spinlocks** are configured. BSW exclusive areas use library locks instead: for example
+- **Library locks for the BSW.** BSW exclusive areas do not need an OS spinlock: for example
   the CanTp exclusive area in `NeoConf/NeoComPtc/CanTp/CanTp_Cfg_SchM.h` enters and leaves the common
   spinlock of `NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h`, which falls back to the core-local
   interrupt lock in a single-core build.

@@ -75,18 +75,18 @@ sequenceDiagram
     participant ISR as NeoIsr_neo_OsShell_SystemTimer
     participant K as Kernel
     participant ST as NeoTable_Drv
-    participant T as NeoTask_C1_Q1_1ms
+    participant T as NeoTask_CX_Q1_1ms
     K->>TMR: Os_Cbk_Set_SystemTimer(match)
     TMR->>ISR: compare match interrupt
     ISR->>ISR: clear request flag
     ISR->>K: Os_AdvanceCounter_SystemTimer()
     K->>ST: expiry point is due
-    ST->>K: activate NeoTask_C1_Q1_1ms
+    ST->>K: activate NeoTask_CX_Q1_1ms
     K->>TMR: Os_Cbk_Set_SystemTimer(next match)
     ISR-->>K: return from ISR
     K->>T: dispatch
 ```
-*From the timer to a task on core 1: the interrupt advances the counter, the schedule table activates the task, and the kernel programs the next match.*
+*From the timer to a task on core X: the interrupt advances the counter, the schedule table activates the task, and the kernel programs the next match.*
 
 ##### What the port folders hold
 The port folders contain **no C code**:
@@ -94,25 +94,21 @@ The port folders contain **no C code**:
 | Folder | Content |
 |--------|---------|
 | `NeoOs/neo_Os<Device>R52GHS` | `…_5_0_7__Os_gen.bat` (runs the OS generator), `…_5_0_7__Os_startOsConfig.bat` (opens the OS configuration GUI), `MetaInfo.yaml` (version 5.0.7) |
-| `NeoOs/neo_Os<Device>M4GHS` | The same pair for port 2.0.4, Cortex-M4 |
 | `NeoOs/Os` | `Os_SetupOSTool.bat` (prepares the tool environment), `RTAOSTool_12_3_0.bat` (selects tool version 12.3.0) |
 
 Both port scripts set the target name and version, call the set-up script, then start
 `rtaosgen` or `rtaoscfg` with the target include. The project selects the port in the
 OS values: the vendor container `OsRTATarget` names the Cortex-R52 Green Hills target,
-its variant and version 5.0.7. The generator log confirms it, and maps AUTOSAR cores
-0–5 one-to-one onto physical cores in three clusters of two. The OS runs on the six
-R52 cores; whether the M4 co-core runs its own OS image is not visible in this
-configuration (to verify).
+its variant and version 5.0.7. The generator log confirms it, and maps every AUTOSAR core
+one-to-one onto a physical core.
 
 ##### What the port generates
-In `corepost` the port contributes the processor-specific kernel files (note 03): seven
+In `corepost` the port contributes the processor-specific kernel files (note 03): the
 assembler files (exception vectors, IRQ and FIQ entry, core initialisation, set-jump,
 test-and-set, unexpected-exception trap), the interrupt and vector-table set-up, core
 start-up (`Os_StartCores.c`), the global lock, and the cross-core driver
-`Os_CrossCore<Device>.c`. Port options in `OsOS` decide details such as single-precision
-floating-point register saving for all ISRs on all cores and blocking the default
-interrupt.
+`Os_CrossCore<Device>.c`. Port options in `OsOS` decide details such as which
+floating-point registers an ISR saves.
 
 ##### Hardware counters: the shell's half of the port
 `SystemTimer` and `AlarmTimer` are **hardware counters** with 1 ns ticks, both on one
@@ -127,7 +123,7 @@ it calls four callbacks that `neo_OsShell_Driver_Arm.c` implements for each coun
 | `Os_Cbk_Cancel_<Counter>()` | Disable the compare interrupt |
 
 Each counter has its own category 2 ISR. When the compare of the system timer fires,
-`NeoIsr_neo_OsShell_SystemTimer` runs on core 1. It clears the request and calls
+`NeoIsr_neo_OsShell_SystemTimer` runs on the core that owns the timer. It clears the request and calls
 `Os_AdvanceCounter_<Counter>()`. The kernel then processes all due
 alarms or expiry points and calls `Os_Cbk_Set_…` again with the next match. For the
 system timer the call is wrapped by a FlexRay macro of `neo_FrOsSync`, so the time base
@@ -136,7 +132,7 @@ source for execution-time metering (note 14). A second driver file serves anothe
 controller family; a build switch picks one.
 
 ##### Interrupt priorities and cross-core signalling
-The 80 ISRs form clear bands, from high to low:
+The ISRs form clear bands, from high to low:
 
 1. category 1 handlers, which run without the OS, for example for processor exceptions;
 2. the per-core `NeoIsr_C<n>_Q1_neo_OsShell_CrossCoreIsr`, the highest category 2 ISR;
@@ -148,27 +144,26 @@ interrupts up to the highest category 2 level, and a category 1 handler may not 
 The cross-core ISR belongs to `neo_OsShell_Cdrv.c`: a small driver that lets one core
 raise a software interrupt on another and passes the interrupt id through a per-core
 FIFO, so platform code can forward work to a specific core. The kernel's own
-cross-core activations use a separate channel: the generator log reports that it
-allocated interrupt id 20 on each core (`CPU<n>_INTID20`) for its cross-core interrupt,
-while the shell's cross-core ISRs sit on id 19 (`Os_ConfigInterrupts.h`).
+cross-core activations use a separate channel with its own interrupt id on each core.
+The generator log shows the id of the kernel, and `Os_ConfigInterrupts.h` shows the id of the shell's ISRs.
 
 > [!TIP]
 > If a schedule-table activation on another core arrives late, look at the kernel's
-> cross-core interrupt (id 20) and at long interrupt locks on the *target* core.
+> cross-core interrupt and at long interrupt locks on the *target* core.
 
 #### 3. Worked Example
-Trace one 1 ms step of `NeoTable_Drv`. At offset 1 ms the system-timer compare
-fires on core 1. The ISR calls `Os_AdvanceCounter_SystemTimer()`. The kernel finds the
-expiry point at 1 ms and activates `NeoTask_C1_Q1_1ms` (same core: placed in the ready
-queue) and `NeoTask_C0_C1_1ms` (core 0: sent by cross-core message). It then calls
-`Os_Cbk_Set_SystemTimer` with the match for 2 ms. When the ISR returns, core 1
-dispatches its 1 ms task at priority 13; core 0 does the same after its cross-core
+Trace one step of `NeoTable_Drv` in the invented training project (notes 02 and 07). At offset 3 ms the
+system-timer compare fires on core X. The ISR calls `Os_AdvanceCounter_SystemTimer()`. The kernel finds the
+expiry point at 3 ms and activates `NeoTask_CX_Q1_1ms` (same core: placed in the ready
+queue) and `NeoTask_CY_Q1_10ms` (core Y: sent by cross-core message). It then calls
+`Os_Cbk_Set_SystemTimer` with the match for 4 ms. When the ISR returns, core X
+dispatches its 1 ms task; core Y can start its 10 ms task after its cross-core
 interrupt.
 
 #### 4. Elsewhere
 | Port element | RTA-OS here | Open alternative |
 |--------------|-------------|------------------|
-| Port selection | `OsRTATarget` + batch scripts | Trampoline machine folders, Erika CPU/MCU layers |
+| Port selection | `OsRTATarget` + batch scripts | Trampoline machine folders |
 | Hardware counter | `Os_Cbk_Set/Now/State/Cancel` callbacks | Tick ISR plus software counter (simpler, more interrupts) |
 | Cross-core signal | generated cross-core driver | Inter-processor interrupt via the GIC or a mailbox |
 

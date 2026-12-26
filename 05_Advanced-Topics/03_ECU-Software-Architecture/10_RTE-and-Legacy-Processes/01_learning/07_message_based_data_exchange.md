@@ -2,7 +2,7 @@
 id: ecu-rte-and-legacy-processes-n-07-message-based-data-exchange
 title: Message-based data exchange
 kind: flow
-packages: [NeoConf, NeoCoEng, NeoAirMod, generated_intermediates, logs]
+packages: [NeoConf, generated_intermediates, logs]
 sources:
   spec:
     - { release: R19-11, document: EXP_VFB, section: "4.3" }
@@ -10,18 +10,11 @@ sources:
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml" }
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c", symbols: [neo_OsShell_ActivateLongPeriodTasks] }
-    - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StAdpr" }
-    - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp/neoegrclglp_msg.h" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/neomsgcp/neomsgcp_copy.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C2_Q1_10ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_100ms.c" }
+    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/opt/msgcopy.opt" }
     - { package: logs, path: "_neolog/neobuild/module/build/msgcopy.log" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_20ms.c" }
-    - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/src_files/rtegen/NeoTask_C0_Q1_50ms.c" }
-    - { package: NeoCoEng, path: "NeoCoEng/NeoCoEng_StAdpr/neocoeng_stadpr.c" }
 status: reviewed
 ---
 
@@ -67,9 +60,9 @@ through generated copies and a link step.
 
 ```mermaid
 sequenceDiagram
-  participant W as Core 2 · 10 ms task
+  participant W as Core X · 10 ms task
   participant B as Base
-  participant R as Core 0 · 100 ms task
+  participant R as Core Y · 100 ms task
   Note over B: Previous publication is 40
   W->>W: Prepare 41 in the writer copy
   W->>R: Activate the task when due
@@ -78,24 +71,25 @@ sequenceDiagram
   W->>B: Send 41
   R->>R: Monitor reads 40
 ```
-*One possible execution on a cycle when the 100 ms task is due. Core 0 samples the previous publication before core 2 sends the new value.*
+*One possible execution on a cycle when the 100 ms task is due. Core Y samples the previous publication before core X sends the new value.*
 
 ##### Follow one variable through the build
 
-Take `NeoCoEng_tiNormal`. The C source of `NeoCoEng_StAdpr` writes it. The private header of
-`NeoEGRClgLP_Mon` uses it in the monitor calculation. The generated header
-`includes/neomsgcp/neoegrclglp_msg.h` under `_neogen/neobuild/filegroup` declares an external unsigned
+The example is **invented** (note 06): names, copy suffixes, tasks and cores are not those of a real
+project. Take the variable `NeoSrc_tiRun`. The C source of `NeoSrc_Adpr` writes it. The private header of
+`NeoDemo_Mon` uses it in the monitor calculation. The generated header
+`includes/neomsgcp/neodemo_msg.h` under `_neogen/neobuild/filegroup` declares an external unsigned
 32-bit object under the base name. A debugger can display that object, but will it show the same value
 that the monitor reads?
 
 Check `_neogen/neobuild/module/data/neomsgcp/neomsgcp_adaptrefs.txt`. Search for the function and the
-exact variable together. The same base name has different targets in different functions. In this build
+exact variable together. The same base name has different targets in different functions. In the example
 the records give the following pair.
 
 | Function | Suffix on the selected copy | Role here |
 |---|---|---|
-| `NeoCoEng_StAdpr_Proc` | `__C8_2` | Writes the new value |
-| `NeoEGRClgLP_Mon_Proc` | `__C3_0` | Reads the sampled value |
+| `NeoSrc_Adpr_Proc` | `__C6_1` | Writes the new value |
+| `NeoDemo_Mon_Proc` | `__C2_0` | Reads the sampled value |
 
 The build options in `module/build/opt/msgcopy.opt` point to the adaptation records. The corresponding
 `msgcopy.log` identifies `gvared`, the tool that edits variable references in the relocatable image. This
@@ -106,28 +100,29 @@ surrounding link stages.
 ##### Follow the value during execution
 
 Read `src_files/neomsgcp/neomsgcp_copy.c` together with the task sources under `src_files/rtegen`.
-Start with the call order on core 2.
+Start with the call order on core X.
 
-1. `NeoTask_C2_Q1_10ms` calls its receive routine before the writer process. The receive code loads the writer copy from the base object.
+1. `NeoTask_CX_Q1_10ms` calls its receive routine before the writer process. The receive code loads the writer copy from the base object.
 2. The writer process runs. Its adaptation record directs accesses to the writer copy.
 3. The same task then calls the adapter's restart process. When its guards allow, that process can call a helper that writes the same copy.
-4. Between runnable hooks, the task calls `neo_OsShell_ActivateLongPeriodTasks`. When the 100 ms counter expires, the helper activates `NeoTask_C0_Q1_100ms` on core 0.
-5. Core 2 reaches its send routine and copies `__C8_2` to the base.
+4. Between runnable hooks, the task calls `neo_OsShell_ActivateLongPeriodTasks`. When the 100 ms counter expires, the helper activates `NeoTask_CY_Q1_100ms` on core Y.
+5. Core X reaches its send routine and copies `__C6_1` to the base.
 
 Follow the counter and the `ActivateTask` call in `NeoConf/NeoOs/neo_OsShell/neo_OsShell_ModeM_Cfg.c`.
 On a cycle when the 100 ms task is due, activation precedes the send. The tasks run on different
-cores, so core 0 can reach its receive routine while core 2 still has work to do before sending.
-That receive routine copies the base into `__C3_0` before the monitor runs. A trace on a common
+cores, so core Y can reach its receive routine while core X still has work to do before sending.
+That receive routine copies the base into `__C2_0` before the monitor runs. A trace on a common
 clock tells you which transfer happened first.
 
-There are two more copies of this variable in the receive code. The 20 ms task on core 0 loads `__C5_0`
-and the 50 ms task on that core loads `__C4_0`. Use the actual assignments to identify the task behind
-each suffix. For instance, the `3` in `__C3_0` would be a poor guess for the monitor's core number.
+There are two more copies of this variable in the receive code. The 20 ms task on core Y loads `__C3_0`
+and the 1000 ms task on that core loads `__C1_0`. The first number of a suffix is the priority of the task,
+the second one is the number of its core. In this example core X is core 1 and core Y is core 0. So the `2` in `__C2_0`
+is the priority of the 100 ms task and not a core number.
 
 ##### Find the last write before publication
 
-In `neocoeng_stadpr.c`, follow the restart path into its helper. Match the cyclic function, the
-restart function and the helper separately in the adaptation records. All three select `__C8_2` for
+In `neosrc_adpr.c`, follow the restart path into its helper. Match the cyclic function, the
+restart function and the helper separately in the adaptation records. All three select `__C6_1` for
 this variable. To see which assignments can execute, check both the compile-time selection and the
 runtime branch in the adapter.
 
@@ -142,21 +137,21 @@ assignment sites as well as the send if you need to identify the last writer.
 
 #### 3. Worked Example
 
-Suppose the base holds 40 and the writer copy holds 41 when core 2 activates the 100 ms task.
+Suppose the base holds 40 and the writer copy holds 41 when core X activates the 100 ms task.
 Assume the writer copy stays at 41 through the send. The same activation can lead to either result.
 
 | First transfer after activation | Second transfer | Base after both | Monitor reads |
 |---|---|---:|---:|
-| Core 0 receives 40 | Core 2 sends 41 | 41 | 40 |
-| Core 2 sends 41 | Core 0 receives 41 | 41 | 41 |
+| Core Y receives 40 | Core X sends 41 | 41 | 40 |
+| Core X sends 41 | Core Y receives 41 | 41 | 41 |
 
 In the first row the monitor can start its calculation after the send and still read 40. Its input
-was fixed earlier, when the receive routine copied the base into `__C3_0`.
+was fixed earlier, when the receive routine copied the base into `__C2_0`.
 
-To distinguish the rows, trace the activation, the send on core 2 and the receive on core 0.
+To distinguish the rows, trace the activation, the send on core X and the receive on core Y.
 In `neomsgcp_copy.c`, stop immediately after the assignment that copies the base into the reader
-copy `__C3_0` in the 100 ms receive routine. Compare that copy with the value at the monitor's
-read. At the send, capture the writer copy `__C8_2` and the base. Record the timestamps as well
+copy `__C2_0` in the 100 ms receive routine. Compare that copy with the value at the monitor's
+read. At the send, capture the writer copy `__C6_1` and the base. Record the timestamps as well
 as the values because two successive publications can carry the same number.
 
 #### 4. Elsewhere

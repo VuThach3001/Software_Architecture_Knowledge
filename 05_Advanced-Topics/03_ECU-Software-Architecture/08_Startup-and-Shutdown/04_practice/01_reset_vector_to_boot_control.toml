@@ -14,9 +14,9 @@ source = { spec = "R19-11:SWS_ECUStateManager", section = "7.3.1" }
 [[item]]
 id = "ecu-startup-and-shutdown-q-0097"
 type = "mcq"
-status = "reviewed"
+status = "draft"
 part = 2
-prompt = "Boot control names the next image by a block id and an entry id instead of an address. What is the benefit?"
+prompt = "A boot stage names the next image by a block id and an entry id instead of an address. What is the benefit?"
 options = ["The next image can be started without any reset before it", "The next image needs no header and no entry functions", "The next image can move its code without a new boot stage", "The next image can run before the clocks have been set up"]
 answer = 2
 explanation = "The addresses are looked up in the info table of the block. When the code moves, only the address in that table changes."
@@ -58,18 +58,18 @@ rubric = ["Separate flashing and protection", "Validity check before starting th
 [[item]]
 id = "ecu-startup-and-shutdown-q-0006"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Chain of stages from reset to the application in the reference package"
-back = "Device boot ROM → boot header → NeoBootCtrl (clocks, cores, system chip) → customer bootloader → info table of the application → jump table → `neo_Main_Core<n>` → `EcuM_Init`."
+back = "Device boot ROM → boot header → NeoBootCtrl (clocks, cores, system chip) → customer bootloader → application entry per core, `neo_Main_Core<n>` → `EcuM_Init`."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0100"
 type = "card"
-status = "reviewed"
+status = "draft"
 part = 2
 prompt = "Why is there no `main()` in the reference package?"
-back = "Each core has its own first C function, `neo_Main_Core<n>`, which is reached through the jump table. It ends with `EcuM_Init`, and `StartOS` runs inside that call."
+back = "Each core has its own first C function, `neo_Main_Core<n>`. It ends with `EcuM_Init`, and `StartOS` runs inside that call."
 
 [[item]]
 id = "ecu-startup-and-shutdown-q-0008"

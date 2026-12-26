@@ -58,7 +58,7 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 | 10 | [Resource model](01_learning/10_resource_model.md) · [practice](04_practice/10_resource_model.toml) | `01_learning/10_resource_model.md` | reviewed |
 
 ## In the Reference Package
-- Post-link stages `build.link.hexgen`, `asap2` (5 actions) and `exectarget` (3 actions), then `writeback`: about 9.8 minutes, more than half of it the hooks preparation.
+- Post-link stages `build.link.hexgen`, `asap2` (5 actions) and `exectarget` (3 actions), then `writeback`; the hooks preparation is the longest of these actions.
 - Intermediates in one folder per stage under `_neogen/neobuild/module` (for example `build`, `asap2` and `hexmod`); logs in folders of the same names under `_neolog/neobuild/module`; switches in `NeoTOOLCONF/NeoMake/swbuild_config.xml`.
 - Final outputs in `_bin/neobuild`: ELF, final hex (the application and separately built pieces, with block checksums), the final A2L and three earlier A2L stages, Green Hills debugger files; `filegroup/` holds the link intermediates and a second hex variant.
 - Security of the image is covered in general terms in [Security](../11_Basic-Software/14_Security/README.md); this topic does not describe the protection of a particular build.
