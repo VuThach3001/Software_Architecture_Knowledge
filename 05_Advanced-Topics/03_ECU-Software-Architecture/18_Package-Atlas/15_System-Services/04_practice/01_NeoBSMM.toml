@@ -1,0 +1,58 @@
+note = "atlas-system-services-n-01-neobsmm"
+
+[[item]]
+id = "atlas-system-services-q-0008"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A rule for the CAN bus must change: a PDU group shall start later. Where do you make the change?"
+options = ["In `NeoBSMM/BswM`, in the C file of the rule", "In the configuration of `NeoComVeh`, then generate", "In `_neoout/BswM_Cfg_RL.c`, then compile", "In `NeoConf/NeoESM/EcuM`, in the init list"]
+answer = 1
+explanation = "The rules for the networks belong to the vehicle layer in `NeoComVeh`. The engine in `NeoBSMM` is generic, and files in `_neoout` are overwritten by the next build."
+
+[[item]]
+id = "atlas-system-services-q-0009"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "You want to know what can happen when the state of one bus changes. What do you open first?"
+options = ["`BswM_Appl.c`, the project hook", "`BswM_CanSM.c`, the request function", "`BswM_PBcfg.c`, the configuration set", "`BswM_Report.html`, the graph of the port"]
+answer = 3
+explanation = "The report shows for each port which rules read it and which action lists follow. The C files show only one part each."
+
+[[item]]
+id = "atlas-system-services-q-0010"
+type = "written"
+status = "draft"
+part = 2
+prompt = "A colleague searches in `NeoBSMM` for the reason why the ECU stays awake after ignition off. Explain where to search and why."
+model_answer = "`NeoBSMM` holds BswM, and its rules in this project deal with communication: which PDU groups run in which bus state. The life of the ECU is not decided there. The reasons to stay awake are users of the state machine `neo_SyC_States` in `NeoSysB`. The last steps of the shutdown are in EcuM in `NeoESM`."
+rubric = [
+  "Says that the rules in `NeoBSMM` deal with communication",
+  "Names `NeoSysB` with `neo_SyC_States` for the reasons to stay awake",
+  "Names EcuM in `NeoESM` for the steps of the shutdown",
+]
+
+[[item]]
+id = "atlas-system-services-q-0011"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Four generated files of BswM and their content"
+back = "`BswM_Cfg_MRP.c`: request ports. `BswM_Cfg_LE.c`: conditions. `BswM_Cfg_RL.c`: rules. `BswM_Cfg_AC.c`: action lists."
+
+[[item]]
+id = "atlas-system-services-q-0012"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Mode arbitration and mode control"
+back = "Arbitration evaluates rules on requests. Control runs the action list that belongs to the result."
+
+[[item]]
+id = "atlas-system-services-q-0013"
+type = "card"
+status = "draft"
+part = 2
+prompt = "In whose context does BswM evaluate a request?"
+back = "In the context of the caller, if the request is not deferred. Deferred work is done in `BswM_MainFunction`, a cyclic function."

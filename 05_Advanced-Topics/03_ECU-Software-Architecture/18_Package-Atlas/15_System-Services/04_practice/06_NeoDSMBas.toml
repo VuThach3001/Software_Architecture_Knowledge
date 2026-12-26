@@ -1,0 +1,59 @@
+note = "atlas-system-services-n-06-neodsmbas"
+
+[[item]]
+id = "atlas-system-services-q-0038"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A function asks: may I run, although a sensor is defective? Which folder forms the answer?"
+options = ["`NeoDFES`, the event memory", "`NeoDDRC`, the debouncing", "`NeoDINH`, the permission", "`NeoDTR`, the test results"]
+answer = 2
+explanation = "`NeoDINH` does the work of the FiM. An AUTOSAR module reaches it through `FiM_GetFunctionPermission` in the adapter."
+
+[[item]]
+id = "atlas-system-services-q-0039"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "Where are the fault checks of one component described?"
+options = ["In a central table in `__NeoDSMBas`", "In `NeoDSM2AUTOSAR`, one file for all", "In `NeoConf/NeoDSMBas/Det`", "In the `*_confdata.xml` of the component"]
+answer = 3
+explanation = "Each component brings its own entries. The generator in `__NeoDSMBas` collects them and writes the tables."
+
+[[item]]
+id = "atlas-system-services-q-0040"
+type = "written"
+status = "draft"
+part = 2
+prompt = "Describe the way of a report from an AUTOSAR module to the event memory. Name the folders."
+model_answer = "The module calls `Dem_SetEventStatus`. The adapter in `NeoDSM2AUTOSAR` translates the call into a report for a native fault check in `NeoDFC`. The report is debounced in `NeoDDRC` or `NeoDem_Deb`. A confirmed result goes to the event memory in `NeoDFES`. The permission of functions in `NeoDINH` uses the result too."
+rubric = [
+  "Starts with the standard call and the adapter `NeoDSM2AUTOSAR`",
+  "Names the fault check in `NeoDFC`",
+  "Names debouncing before the memory",
+  "Ends with the event memory in `NeoDFES`",
+]
+
+[[item]]
+id = "atlas-system-services-q-0041"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Native names for Dem and FiM"
+back = "Dem: `NeoDFC` (checks), `NeoDDRC` (debouncing), `NeoDFES` (memory). FiM: `NeoDINH` (permission)."
+
+[[item]]
+id = "atlas-system-services-q-0042"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Which AUTOSAR event became which native check?"
+back = "See `neodsm2autosar_dem_event_map_report.txt` in `_neoout`."
+
+[[item]]
+id = "atlas-system-services-q-0043"
+type = "card"
+status = "draft"
+part = 1
+prompt = "Dem and Det"
+back = "Dem stores faults of the vehicle or the ECU. Det receives errors that a developer should correct, for example a wrong parameter."

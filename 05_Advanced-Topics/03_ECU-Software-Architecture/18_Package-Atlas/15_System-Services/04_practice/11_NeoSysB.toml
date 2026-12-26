@@ -1,0 +1,59 @@
+note = "atlas-system-services-n-11-neosysb"
+
+[[item]]
+id = "atlas-system-services-q-0062"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "After ignition off, the ECU stays on for a long time. Which file lists all packages that can be the reason?"
+options = ["`neo_SyC_States_Report.txt` in `_neoout`", "`BswM_Report.html` in `_neoout`", "`EcuM_WarningReport.txt` in `_neoout`", "`neo_T15_Cfg.c` in `_neoout`"]
+answer = 0
+explanation = "The report of `neo_SyC_States` lists all users that can keep the ECU awake, with their rights."
+
+[[item]]
+id = "atlas-system-services-q-0063"
+type = "mcq"
+status = "draft"
+part = 2
+prompt = "A function needs to know how long the ECU was switched off, to estimate a temperature. Which module does it ask?"
+options = ["`neo_SyC_Power`", "`neo_SyC_ShutdownServices`", "`neo_SyC_ObservationCounter`", "`neo_SyC_Rtc`"]
+answer = 3
+explanation = "`neo_SyC_Rtc` uses a clock that continues while the ECU is off, and offers the length of the off-time."
+
+[[item]]
+id = "atlas-system-services-q-0064"
+type = "written"
+status = "draft"
+part = 1
+prompt = "Why does an engine control unit need its own main relay control? Describe what happens after ignition off."
+model_answer = "After ignition off the ECU still has work: it stores data and lets functions finish, for example cooling. If the key switched off the supply directly, this work would be lost. So the ECU keeps its supply through the main relay. The state machine waits until no user needs time any more, then the shutdown begins, and at the end the ECU opens the relay."
+rubric = [
+  "Work after ignition off, for example storing data",
+  "The supply is held by the relay and not by the key",
+  "The state machine waits for the users",
+  "The relay is opened at the end of the shutdown",
+]
+
+[[item]]
+id = "atlas-system-services-q-0065"
+type = "card"
+status = "draft"
+part = 2
+prompt = "`NeoSysA` and `NeoSysB`"
+back = "`NeoSysB` decides: terminal 15, state machine, relay, off-time. `NeoSysA` offers its states under older names."
+
+[[item]]
+id = "atlas-system-services-q-0066"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Who declares a user that keeps the ECU awake?"
+back = "The package that needs the time. `NeoSysB` only collects the users in a generated list."
+
+[[item]]
+id = "atlas-system-services-q-0067"
+type = "card"
+status = "draft"
+part = 2
+prompt = "Where does the project add C code to system control?"
+back = "In `NeoConf/NeoSysB`, in the folders of `neo_SyC_States`, `neo_T15` and `neo_MRly`."
