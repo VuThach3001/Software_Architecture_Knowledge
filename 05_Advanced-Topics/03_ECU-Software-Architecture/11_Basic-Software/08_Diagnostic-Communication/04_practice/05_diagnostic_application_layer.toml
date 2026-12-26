@@ -1,0 +1,76 @@
+note = "ecu-bsw-diagnostic-communication-n-05-diagnostic-application-layer"
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0064"
+status = "draft"
+part = 3
+type = "numeric"
+prompt = "Invented project: a list is searched in slices of 25 entries per call. An identifier is at position 80, counted from zero. How many calls does one search need?"
+answer = 4
+answer_unit = "calls"
+abs_tolerance = 0
+explanation = "The slice number is floor(80 / 25) + 1 = 4."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0065"
+status = "draft"
+part = 3
+type = "mcq"
+prompt = "Dcm asks a range three questions about one identifier. What shortens the answer most if each question starts its own search?"
+options = ["Move the list to another memory", "Use a longer P2 in this session", "Send the NRC 78 one call earlier", "Remember the position once found"]
+answer = 3
+explanation = "Then only the first question has to search. The other two are answered at once."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0033"
+status = "draft"
+part = 2
+type = "numeric"
+prompt = "A signal has raw value 2,000, factor 655, norm 15 and offset 0. Which external value does the integer formula give?"
+answer = 39
+answer_unit = "counts"
+abs_tolerance = 0
+explanation = "2,000 * 655 = 1,310,000. Shifted right by 15 places this is 39.98, cut to 39."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0066"
+status = "draft"
+part = 2
+type = "written"
+prompt = "Why should a cyclic task search a long list in slices?"
+model_answer = "The handler runs in a cyclic task together with other functions. A complete search in one call would make this task longer. With slices, each call has a limited run time. The function returns pending and continues in the next main call. The price is a later answer, perhaps with an NRC 78."
+rubric = ["The handler shares the task with other functions", "A slice limits the run time of one call", "Pending makes Dcm call the function again", "The complete read takes more main calls"]
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0067"
+status = "draft"
+part = 2
+type = "mcq"
+prompt = "Invented project: the ECUC fragments contain 26 DID containers, the generated table has 20 rows. What explains the difference?"
+options = ["Variation points leave out containers", "The generator has a limit of 20 rows", "The other DIDs are write-only", "The other DIDs belong to the tester"]
+answer = 0
+explanation = "The generator evaluates the conditions and leaves out what the product does not need."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0036"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Name the three large lists in NeoDiaBas."
+back = "Signals to read, actuator values to replace for a short time, and adjustment values to change."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0037"
+status = "draft"
+part = 2
+type = "card"
+prompt = "What is a virtual signal?"
+back = "A signal without a variable of its own. A function calculates its value on request."
+
+[[item]]
+id = "ecu-bsw-diagnostic-communication-q-0068"
+status = "draft"
+part = 2
+type = "card"
+prompt = "Which three questions can Dcm ask a DID range in R19-11?"
+back = "Is the DID available? How long is its data? What is the value?"
