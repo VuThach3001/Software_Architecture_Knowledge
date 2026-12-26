@@ -438,7 +438,7 @@ modules = 29
 name = "NeoFlSply"
 cluster = 6
 title = "Fuel Supply"
-purpose = "Low- and high-pressure fuel supply, including rail-pressure control."
+purpose = "Low-pressure fuel supply, and the sensors, actuator drivers and service tests of the high-pressure side; also fuel data and consumption."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/01_NeoFlSply.md"
 files = { arxml = 4, neobam = 1, c = 34, h = 82, other = 21, xml = 147 }
 modules = 44
@@ -447,7 +447,7 @@ modules = 44
 name = "NeoInjCor"
 cluster = 6
 title = "Injection Correction"
-purpose = "Corrections of injection quantities and timings."
+purpose = "Cylinder balancing: corrections of the fuel quantity for each cylinder, found from the engine speed."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/02_NeoInjCor.md"
 files = { c = 4, h = 13, other = 1, xml = 18 }
 modules = 8
@@ -456,7 +456,7 @@ modules = 8
 name = "NeoInjHyd"
 cluster = 6
 title = "Injection Hydraulics"
-purpose = "Hydraulic models of the injectors and the rail."
+purpose = "Hydraulic models of the injectors: from fuel quantity to injection duration, and the hand-over to the injector driver."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/03_NeoInjHyd.md"
 files = { c = 25, h = 65, other = 7, xml = 92 }
 modules = 29
@@ -465,7 +465,7 @@ modules = 29
 name = "NeoInjSet"
 cluster = 6
 title = "Injection Setpoint"
-purpose = "Setpoints of injection pattern, quantities and timing."
+purpose = "Set points of the injection: the pattern, and base values with corrections for each kind of injection."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/04_NeoInjSet.md"
 files = { neobam = 1, c = 21, h = 32, other = 6, xml = 62 }
 modules = 24
@@ -474,7 +474,7 @@ modules = 24
 name = "NeoInjSys"
 cluster = 6
 title = "Injection System"
-purpose = "Turns setpoints into injection pulses per cylinder."
+purpose = "Turns fuel demand and set points into the final quantity and start of each injection, and adds up the quantities."
 page = "05_Advanced-Topics/03_ECU-Software-Architecture/18_Package-Atlas/06_Fuel-System/01_learning/05_NeoInjSys.md"
 files = { neobam = 1, c = 15, h = 51, other = 6, xml = 74 }
 modules = 21
