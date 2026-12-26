@@ -17,7 +17,7 @@ sources:
     - { package: NeoComDia, path: "NeoComDia/DcmDspUDS_RDBI/DcmDspUds_Rdbi.c" }
     - { package: NeoComDia, path: "NeoComDia/DcmDspUDS_UDS/DcmDspUds_Did_Support.c" }
     - { package: configuration_output, path: "_neoout/neosignals_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-bsw-diagnostic-communication-n-01-package-tour"
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0001"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "In the reference package, which package holds most of the C functions that read single data elements?"
@@ -12,7 +12,7 @@ explanation = "NeoDiaApl holds the hand-written read functions of the product. N
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0054"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented project: the data table has 25 rows, and 20 of them point to functions in NeoDiaApl. What share is this?"
@@ -23,7 +23,7 @@ explanation = "20 / 25 = 0.8, so 80 %."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0055"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Explain why NeoComDia contains more code than one project runs."
@@ -32,7 +32,7 @@ rubric = ["The OBD folders in Dcm are an alternative solution", "Generators and 
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0056"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "A callout file is much longer than its template. What does this tell you when you analyse an unexpected response?"
@@ -42,7 +42,7 @@ explanation = "A filled callout can change the standard behaviour. It can even h
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a callout?"
@@ -50,7 +50,7 @@ back = "A function that a module calls but does not implement. The product must 
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0006"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the job of neo_DiagAdapt in NeoComPtc?"
@@ -58,7 +58,7 @@ back = "It is the adapter between Dcm and the OBD functions in NeoDiaBas."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which generated file connects data identifiers with their read functions?"

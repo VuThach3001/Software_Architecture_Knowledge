@@ -2,7 +2,7 @@ note = "ecu-bsw-diagnostic-communication-n-05-diagnostic-application-layer"
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0064"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented project: a list is searched in slices of 25 entries per call. An identifier is at position 80, counted from zero. How many calls does one search need?"
@@ -13,7 +13,7 @@ explanation = "The slice number is floor(80 / 25) + 1 = 4."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0065"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "Dcm asks a range three questions about one identifier. What shortens the answer most if each question starts its own search?"
@@ -23,7 +23,7 @@ explanation = "Then only the first question has to search. The other two are ans
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0033"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "numeric"
 prompt = "A signal has raw value 2,000, factor 655, norm 15 and offset 0. Which external value does the integer formula give?"
@@ -34,7 +34,7 @@ explanation = "2,000 * 655 = 1,310,000. Shifted right by 15 places this is 39.98
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0066"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Why should a cyclic task search a long list in slices?"
@@ -43,7 +43,7 @@ rubric = ["The handler shares the task with other functions", "A slice limits th
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0067"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Invented project: the ECUC fragments contain 26 DID containers, the generated table has 20 rows. What explains the difference?"
@@ -53,7 +53,7 @@ explanation = "The generator evaluates the conditions and leaves out what the pr
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0036"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Name the three large lists in NeoDiaBas."
@@ -61,7 +61,7 @@ back = "Signals to read, actuator values to replace for a short time, and adjust
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is a virtual signal?"
@@ -69,7 +69,7 @@ back = "A signal without a variable of its own. A function calculates its value 
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0068"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which three questions can Dcm ask a DID range in R19-11?"

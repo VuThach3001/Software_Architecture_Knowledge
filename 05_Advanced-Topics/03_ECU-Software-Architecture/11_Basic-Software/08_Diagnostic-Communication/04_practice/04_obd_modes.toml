@@ -2,7 +2,7 @@ note = "ecu-bsw-diagnostic-communication-n-04-obd-modes"
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "The answer to 01 20 is 41 20 80 02 00 01. Which PIDs does the ECU support in this group?"
@@ -12,7 +12,7 @@ explanation = "Bit 31 stands for PID 21, bit 17 for PID 2F and bit 0 for PID 40.
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "By how many places does the code shift a one for PID 2C? The number is hexadecimal."
@@ -23,7 +23,7 @@ explanation = "2C is 44 in decimal. The remainder of 44 / 32 is 12, and 32 - 12 
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0062"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "When does the package build the mask of supported PIDs?"
@@ -33,7 +33,7 @@ explanation = "An init function builds the array. A request only copies the fini
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0027"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "How can one implementation serve an OBD request and a UDS request?"
@@ -42,7 +42,7 @@ rubric = ["OBD requests come through the adapter", "A DID range with callbacks h
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is an availability PID?"
@@ -50,7 +50,7 @@ back = "A PID such as 00, 20 or 40. The answer is a 32-bit mask of the supported
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0029"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does the last bit of an availability mask mean?"
@@ -58,7 +58,7 @@ back = "The next availability PID is supported, so it makes sense to ask for the
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0063"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What is the difference between OBD services 01 and 02?"

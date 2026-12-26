@@ -14,7 +14,7 @@ sources:
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoEcuDiagAppl_RC" }
     - { package: NeoComDia, path: "NeoComDia/DcmDspUDS_RC/DcmDspUds_Rc.c" }
     - { package: configuration_output, path: "_neoout/neobassvrappl_stsdtsel_auto_conf.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

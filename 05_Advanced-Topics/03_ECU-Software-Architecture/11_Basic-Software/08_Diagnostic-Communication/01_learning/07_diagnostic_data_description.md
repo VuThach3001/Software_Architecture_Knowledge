@@ -15,7 +15,7 @@ sources:
     - { package: configuration_output, path: "_neoout/DcmDspUDS_DID_VerbalConversion_Cfg_neoparvar.xml" }
     - { package: configuration_output, path: "_neoout/DcmDspUds_DID_OverViewPart_FS.xml" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

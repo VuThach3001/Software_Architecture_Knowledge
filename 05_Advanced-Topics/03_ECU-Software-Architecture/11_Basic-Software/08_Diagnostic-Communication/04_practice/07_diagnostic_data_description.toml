@@ -2,7 +2,7 @@ note = "ecu-bsw-diagnostic-communication-n-07-diagnostic-data-description"
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why are the DIDs of a range missing in the file for the tester data?"
@@ -12,7 +12,7 @@ explanation = "The numbers behind a range are decided by lists in the ECU. The c
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0048"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A response contains the 16-bit value 0BB8 (hexadecimal). The factor is 0.02 V. Which voltage does the tester show?"
@@ -23,7 +23,7 @@ explanation = "0BB8 is 3,000 in decimal, and 3,000 * 0.02 V = 60 V."
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0071"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "written"
 prompt = "Invented project: the table for the calibration tool has 71 entries, the file for the tester data only 20 DIDs. Both come from the same model. Explain."
@@ -32,7 +32,7 @@ rubric = ["The model is the same, the templates differ", "The tester data contai
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0050"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Which information must be added by hand to the description of a single DID?"
@@ -42,7 +42,7 @@ explanation = "The generated file has the number, the length in bits and the fun
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0051"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is ODX?"
@@ -50,7 +50,7 @@ back = "Open Diagnostic Data Exchange, ISO 22901. An XML format that tells a tes
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0052"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why should code and description be generated from one model?"
@@ -58,7 +58,7 @@ back = "Then a change reaches both with the next build, and they cannot drift ap
 
 [[item]]
 id = "ecu-bsw-diagnostic-communication-q-0053"
-status = "draft"
+status = "reviewed"
 part = 4
 type = "card"
 prompt = "What is the AUTOSAR Diagnostic Extract used for?"

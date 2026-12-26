@@ -46,13 +46,13 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Ea
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Package tour](01_learning/01_package_tour.md) · [practice](04_practice/01_package_tour.toml) | `01_learning/01_package_tour.md` | draft |
-| 02 | [Session and service dispatch](01_learning/02_session_and_service_dispatch.md) · [practice](04_practice/02_session_and_service_dispatch.toml) | `01_learning/02_session_and_service_dispatch.md` | draft |
-| 03 | [UDS services](01_learning/03_uds_services.md) · [practice](04_practice/03_uds_services.toml) | `01_learning/03_uds_services.md` | draft |
-| 04 | [OBD modes](01_learning/04_obd_modes.md) · [practice](04_practice/04_obd_modes.toml) | `01_learning/04_obd_modes.md` | draft |
-| 05 | [Diagnostic application layer](01_learning/05_diagnostic_application_layer.md) · [practice](04_practice/05_diagnostic_application_layer.toml) | `01_learning/05_diagnostic_application_layer.md` | draft |
-| 06 | [End of line services](01_learning/06_end_of_line_services.md) · [practice](04_practice/06_end_of_line_services.toml) | `01_learning/06_end_of_line_services.md` | draft |
-| 07 | [Diagnostic data description](01_learning/07_diagnostic_data_description.md) · [practice](04_practice/07_diagnostic_data_description.toml) | `01_learning/07_diagnostic_data_description.md` | draft |
+| 01 | [Package tour](01_learning/01_package_tour.md) · [practice](04_practice/01_package_tour.toml) | `01_learning/01_package_tour.md` | reviewed |
+| 02 | [Session and service dispatch](01_learning/02_session_and_service_dispatch.md) · [practice](04_practice/02_session_and_service_dispatch.toml) | `01_learning/02_session_and_service_dispatch.md` | reviewed |
+| 03 | [UDS services](01_learning/03_uds_services.md) · [practice](04_practice/03_uds_services.toml) | `01_learning/03_uds_services.md` | reviewed |
+| 04 | [OBD modes](01_learning/04_obd_modes.md) · [practice](04_practice/04_obd_modes.toml) | `01_learning/04_obd_modes.md` | reviewed |
+| 05 | [Diagnostic application layer](01_learning/05_diagnostic_application_layer.md) · [practice](04_practice/05_diagnostic_application_layer.toml) | `01_learning/05_diagnostic_application_layer.md` | reviewed |
+| 06 | [End of line services](01_learning/06_end_of_line_services.md) · [practice](04_practice/06_end_of_line_services.toml) | `01_learning/06_end_of_line_services.md` | reviewed |
+| 07 | [Diagnostic data description](01_learning/07_diagnostic_data_description.md) · [practice](04_practice/07_diagnostic_data_description.toml) | `01_learning/07_diagnostic_data_description.md` | reviewed |
 
 ## In the Reference Package
 - `NeoComDia`: Dcm core, UDS services (`DcmDspUDS_*`), base configuration and generators. Its own OBD folders (`DcmDspOBD_*`) are an alternative to the OBD services in `NeoDiaBas`.

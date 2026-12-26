@@ -13,7 +13,7 @@ sources:
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.c" }
     - { package: configuration_output, path: "_neoout/Dcm_Cfg_DspUds.h" }
     - { package: NeoDiaApl, path: "NeoDiaApl/NeoEcuDiagAppl_DID" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

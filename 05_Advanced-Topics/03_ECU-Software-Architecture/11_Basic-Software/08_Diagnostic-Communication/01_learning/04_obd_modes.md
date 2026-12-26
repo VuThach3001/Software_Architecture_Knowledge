@@ -15,7 +15,7 @@ sources:
     - { package: NeoDiaBas, path: "NeoDiaBas/NeoI15031_srv1/neoi15031_srv1_did.c" }
     - { package: NeoDiaSrv, path: "NeoDiaSrv/NeoI15031Extd_srv1/neoi15031extd_srv1_lib.c" }
     - { package: configuration_output, path: "_neoout/neoi15031_report.txt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

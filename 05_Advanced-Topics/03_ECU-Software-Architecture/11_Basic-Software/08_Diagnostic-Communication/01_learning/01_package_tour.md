@@ -16,7 +16,7 @@ sources:
     - { package: NeoComEOL, path: "NeoComEOL/NeoBasSvrAppl_St" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_DspUds.c" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_Dsd.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

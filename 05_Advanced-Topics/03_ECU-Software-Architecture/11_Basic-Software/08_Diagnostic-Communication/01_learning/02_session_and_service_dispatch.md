@@ -17,7 +17,7 @@ sources:
     - { package: NeoComDia, path: "NeoComDia/DcmCore_DslDsd/Dcm_Dsl_Confirmation.c" }
     - { package: configuration_output, path: "_neoout/Dcm_Cfg_DslDsd.h" }
     - { package: configuration_output, path: "_neoout/Dcm_Lcfg_Dsl.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
