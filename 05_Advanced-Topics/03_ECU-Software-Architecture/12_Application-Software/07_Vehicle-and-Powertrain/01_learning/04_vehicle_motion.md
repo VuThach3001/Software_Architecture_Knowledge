@@ -10,7 +10,7 @@ sources:
     - { package: NeoVehM, path: "NeoVehM/NeoCoVMD_TrqDesCoord/neocovmd_trqdescoord.c" }
     - { package: NeoVehM, path: "NeoVehM/NeoVMD_CalcTrqRat/neovmd_calctrqrat.c" }
     - { package: NeoVehM, path: "NeoVehM/NeoCoVeh_ModeCoord/neocoveh_modecoord.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

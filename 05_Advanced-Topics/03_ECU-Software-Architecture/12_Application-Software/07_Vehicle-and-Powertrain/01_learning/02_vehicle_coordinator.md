@@ -11,7 +11,7 @@ sources:
     - { package: NeoVehC, path: "NeoVehC/NeoEngDa_LRunIn/neoengda_lrunin.c" }
     - { package: NeoVehC, path: "NeoVehC/NeoGlbDa_ActrActvn/neoglbda_actractvn.c" }
     - { package: NeoVehM, path: "NeoVehM/NeoCoVeh_ModeCoord/neocoveh_modecoord.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

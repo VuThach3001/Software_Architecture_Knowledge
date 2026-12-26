@@ -2,7 +2,7 @@ note = "ecu-asw-vehicle-and-powertrain-n-03-vehicle-devices"
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which component should a control function read?"
@@ -12,7 +12,7 @@ explanation = "The virtual device offers the value for all functions. The levels
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0076"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does an acceleration sensor along the vehicle axis show on a hill at standstill?"
@@ -22,7 +22,7 @@ explanation = "Gravity acts on the mass in the sensor like an acceleration. This
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0077"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: speed samples come every 40 ms. The newest is 15.3 m/s, the one five samples earlier is 15.0 m/s. What is the acceleration?"
@@ -33,7 +33,7 @@ explanation = "Time between the samples: 5 × 0.040 s = 0.2 s. 0.3 / 0.2 = 1.5 m
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Why does a larger distance between the two speed samples give a calmer acceleration, and what does it cost?"
@@ -42,7 +42,7 @@ rubric = ["Name the limited resolution", "Explain the large error for neighbouri
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0019"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What do the suffixes `_DD` and `_VD` mean?"
@@ -50,7 +50,7 @@ back = "Device driver: makes a physical value from a raw value. Virtual device: 
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0078"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "A vehicle stands on a hill and is then turned around at the same place. How do two readings of its acceleration sensor show the sensor error?"
@@ -58,7 +58,7 @@ back = "The slope part changes its sign, the error does not. Half of the sum of 
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which kind of signal shall not be used as an interface in the AUTOSAR chassis domain, and why?"

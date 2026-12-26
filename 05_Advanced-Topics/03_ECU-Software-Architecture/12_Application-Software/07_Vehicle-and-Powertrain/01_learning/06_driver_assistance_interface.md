@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: EXP_AIPowertrain, section: "6.3.5" }
   code:
     - { package: NeoDrAs, path: "NeoDrAs/NeoACCI_FrcRoad/neoacci_frcroad.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

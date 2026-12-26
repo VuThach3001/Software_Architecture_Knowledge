@@ -47,16 +47,16 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Al
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Powertrain coordination](01_learning/01_powertrain_coordination.md) · [practice](04_practice/01_powertrain_coordination.toml) | `01_learning/01_powertrain_coordination.md` | draft |
-| 02 | [Vehicle coordinator](01_learning/02_vehicle_coordinator.md) · [practice](04_practice/02_vehicle_coordinator.toml) | `01_learning/02_vehicle_coordinator.md` | draft |
-| 03 | [Vehicle devices](01_learning/03_vehicle_devices.md) · [practice](04_practice/03_vehicle_devices.toml) | `01_learning/03_vehicle_devices.md` | draft |
-| 04 | [Vehicle motion](01_learning/04_vehicle_motion.md) · [practice](04_practice/04_vehicle_motion.toml) | `01_learning/04_vehicle_motion.md` | draft |
-| 05 | [Speed control](01_learning/05_speed_control.md) · [practice](04_practice/05_speed_control.toml) | `01_learning/05_speed_control.md` | draft |
-| 06 | [Driver assistance interface](01_learning/06_driver_assistance_interface.md) · [practice](04_practice/06_driver_assistance_interface.toml) | `01_learning/06_driver_assistance_interface.md` | draft |
-| 07 | [Electrical supply](01_learning/07_electrical_supply.md) · [practice](04_practice/07_electrical_supply.toml) | `01_learning/07_electrical_supply.md` | draft |
-| 08 | [Thermal system](01_learning/08_thermal_system.md) · [practice](04_practice/08_thermal_system.toml) | `01_learning/08_thermal_system.md` | draft |
-| 09 | [Temperature devices](01_learning/09_temperature_devices.md) · [practice](04_practice/09_temperature_devices.toml) | `01_learning/09_temperature_devices.md` | draft |
-| 10 | [Field data management](01_learning/10_field_data_management.md) · [practice](04_practice/10_field_data_management.toml) | `01_learning/10_field_data_management.md` | draft |
+| 01 | [Powertrain coordination](01_learning/01_powertrain_coordination.md) · [practice](04_practice/01_powertrain_coordination.toml) | `01_learning/01_powertrain_coordination.md` | reviewed |
+| 02 | [Vehicle coordinator](01_learning/02_vehicle_coordinator.md) · [practice](04_practice/02_vehicle_coordinator.toml) | `01_learning/02_vehicle_coordinator.md` | reviewed |
+| 03 | [Vehicle devices](01_learning/03_vehicle_devices.md) · [practice](04_practice/03_vehicle_devices.toml) | `01_learning/03_vehicle_devices.md` | reviewed |
+| 04 | [Vehicle motion](01_learning/04_vehicle_motion.md) · [practice](04_practice/04_vehicle_motion.toml) | `01_learning/04_vehicle_motion.md` | reviewed |
+| 05 | [Speed control](01_learning/05_speed_control.md) · [practice](04_practice/05_speed_control.toml) | `01_learning/05_speed_control.md` | reviewed |
+| 06 | [Driver assistance interface](01_learning/06_driver_assistance_interface.md) · [practice](04_practice/06_driver_assistance_interface.toml) | `01_learning/06_driver_assistance_interface.md` | reviewed |
+| 07 | [Electrical supply](01_learning/07_electrical_supply.md) · [practice](04_practice/07_electrical_supply.toml) | `01_learning/07_electrical_supply.md` | reviewed |
+| 08 | [Thermal system](01_learning/08_thermal_system.md) · [practice](04_practice/08_thermal_system.toml) | `01_learning/08_thermal_system.md` | reviewed |
+| 09 | [Temperature devices](01_learning/09_temperature_devices.md) · [practice](04_practice/09_temperature_devices.toml) | `01_learning/09_temperature_devices.md` | reviewed |
+| 10 | [Field data management](01_learning/10_field_data_management.md) · [practice](04_practice/10_field_data_management.toml) | `01_learning/10_field_data_management.md` | reviewed |
 
 ## In the Reference Package
 - `NeoPwrTrn`, `NeoVehC`, `NeoVehDev`, `NeoPtDev`, `NeoVehM`, `NeoSpdCtl`, `NeoDrAs`, `NeoElSS`, `NeoElDev`, `NeoThS`, `NeoThDev`, `NeoTDev`, `NeoFieDataMngt`.

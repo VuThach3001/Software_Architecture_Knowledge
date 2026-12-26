@@ -2,7 +2,7 @@ note = "ecu-asw-vehicle-and-powertrain-n-07-electrical-supply"
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0079"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "How does a median filter protect a voltage from a short spike?"
@@ -12,7 +12,7 @@ explanation = "The spike lands at the end of the sorted list, so the middle samp
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0044"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "The electrical power stays the same. When does the generator need the most torque?"
@@ -22,7 +22,7 @@ explanation = "Torque is power divided by angular speed. A low speed means a hig
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a generator needs 1,500 W at its shaft. The angular speed of the crankshaft is 100 rad/s. Which torque does the engine feel?"
@@ -33,7 +33,7 @@ explanation = "1,500 / 100 = 15 Nm."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0046"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a valve needs 50 % duty cycle at a nominal voltage of 14 V. The battery has 10 V. Which duty cycle gives the same mean voltage?"
@@ -44,7 +44,7 @@ explanation = "Factor 14 / 10 = 1.4. 50 % × 1.4 = 70 %. Check: 0.5 × 14 = 7 V 
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0047"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "How do `NeoElDev` and `NeoElSS` share the work?"
@@ -52,7 +52,7 @@ back = "`NeoElDev` holds the devices and measures. `NeoElSS` holds the supply sy
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0048"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is recuperation?"
@@ -60,7 +60,7 @@ back = "The generator works more while the vehicle slows down. The energy then c
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0080"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why does a valve get a longer duty cycle when the battery voltage falls?"

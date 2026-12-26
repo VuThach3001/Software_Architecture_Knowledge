@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt/NeoVehFDE_BascLib/neovehfde_basclib.c" }
     - { package: NeoFieDataMngt, path: "NeoFieDataMngt/NeoVehFDE_RecBasc/neovehfde_recbasc.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

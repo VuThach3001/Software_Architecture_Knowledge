@@ -11,7 +11,7 @@ sources:
     - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_DD/neocengdst_dd.c" }
     - { package: NeoTDev, path: "NeoTDev/NeoCEngDsT_VD/neocengdst_vd.c" }
     - { package: NeoTDev, path: "NeoTDev/NeoEngDa_TEng/neoengda_teng.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

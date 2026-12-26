@@ -2,7 +2,7 @@ note = "ecu-asw-vehicle-and-powertrain-n-01-powertrain-coordination"
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Who carries out the chosen gear ratio in the AUTOSAR description?"
@@ -12,7 +12,7 @@ explanation = "The coordinator chooses the ratio. The realization belongs to the
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0072"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "Why is one gear number not enough during a shift?"
@@ -22,7 +22,7 @@ explanation = "A function that prepares the next gear needs the wanted gear. A f
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a wheel turns with 60 rad/s, the gear ratio is 1.4 and the axle ratio is 3.0. What is the angular speed of the engine with a closed connection?"
@@ -33,7 +33,7 @@ explanation = "60 × 1.4 × 3.0 = 252 rad/s."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0004"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values, no losses: the engine gives 200 Nm and the total ratio changes from 4.0 to 3.2. Which engine torque keeps the wheel torque constant after the shift?"
@@ -44,7 +44,7 @@ explanation = "Wheel torque before: 200 × 4.0 = 800 Nm. After: 800 / 3.2 = 250 
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which four questions does a powertrain coordinator answer?"
@@ -52,7 +52,7 @@ back = "Operating mode, torque, speed and ratio."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0073"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which question does `NeoPT_Grip` answer?"
@@ -60,7 +60,7 @@ back = "Are engine and wheels connected?"
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0074"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "What does more engine torque do when the clutch is open?"

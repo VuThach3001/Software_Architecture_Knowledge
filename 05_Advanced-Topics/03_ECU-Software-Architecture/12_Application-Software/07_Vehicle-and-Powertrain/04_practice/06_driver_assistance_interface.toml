@@ -2,7 +2,7 @@ note = "ecu-asw-vehicle-and-powertrain-n-06-driver-assistance-interface"
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0036"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which quantity does an assistance function give to the longitudinal control?"
@@ -12,7 +12,7 @@ explanation = "The longitudinal control then turns the acceleration into force a
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0037"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "mcq"
 prompt = "What does the package `NeoDrAs` hold?"
@@ -22,7 +22,7 @@ explanation = "The component `NeoACCI_FrcRoad` provides it as an angle. The assi
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0038"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values: a vehicle of 2,000 kg shall accelerate with 0.4 m/s² on a flat road. Roll and air resistance are 300 N, the wheel radius is 0.30 m. Which torque is needed at the wheels?"
@@ -33,7 +33,7 @@ explanation = "2,000 × 0.4 = 800 N. 800 + 300 = 1,100 N. 1,100 × 0.30 = 330 Nm
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0039"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Invented values, arbitration by the larger request: the assistance asks for 420 Nm at the wheels and the driver for 350 Nm. Which torque goes to the powertrain?"
@@ -44,7 +44,7 @@ explanation = "max(420, 350) = 420 Nm. The assistance function decides."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0040"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Give two reasons for a component that only converts the road inclination."
@@ -52,7 +52,7 @@ back = "One place for the unit and one place for the sign."
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0041"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is needed before two torque requests can be compared?"
@@ -60,7 +60,7 @@ back = "Both must use the same quantity at the same place, for example torque at
 
 [[item]]
 id = "ecu-asw-vehicle-and-powertrain-q-0042"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Why is the slope force used as a pre-control?"

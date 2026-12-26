@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoVehDev, path: "NeoVehDev/NeoVehV_VD/neovehv_vd.c" }
     - { package: NeoPtDev, path: "NeoPtDev/NeoStrt_VD/neostrt_vd.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoSpdCtl, path: "NeoSpdCtl" }
     - { package: NeoSpdCtl, path: "NeoSpdCtl/NeoLIGov_PGovr/neoligov_pgovr.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

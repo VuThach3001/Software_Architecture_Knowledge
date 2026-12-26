@@ -12,7 +12,7 @@ sources:
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoPT_TrqRat/neopt_trqrat.c" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoPtCoornEng_ModCmb/neoptcoorneng_modcmb.c" }
     - { package: NeoPwrTrn, path: "NeoPwrTrn/NeoPtCoornSpd_CmbEng/neoptcoornspd_cmbeng.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

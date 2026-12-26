@@ -12,7 +12,7 @@ sources:
     - { package: NeoElSS, path: "NeoElSS/NeoAlt_Demand/neoalt_demand.c" }
     - { package: NeoElSS, path: "NeoElSS/NeoCoESS_Dem/neocoess_dem.c" }
     - { package: NeoElSS, path: "NeoElSS/NeoCoESS_RcptMng/neocoess_rcptmng.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
