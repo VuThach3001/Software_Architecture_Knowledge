@@ -8,7 +8,7 @@ sources:
     - { title: "ISO C11 (draft N1570)", section: "7.4, 7.21.2, 7.21.3, 7.21.5.2, 7.21.7", url: "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" }
     - { title: "POSIX.1-2017", section: "getline()", url: "https://pubs.opengroup.org/onlinepubs/9699919799/functions/getline.html" }
     - { title: "MISRA C:2012", section: "Rules 21.6, 22.7" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

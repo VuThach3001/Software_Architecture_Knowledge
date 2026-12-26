@@ -11,7 +11,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rules named in the text" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

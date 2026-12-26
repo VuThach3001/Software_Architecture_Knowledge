@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoSrvLibs, path: "NeoSrvLibs" }
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen_Simulink" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

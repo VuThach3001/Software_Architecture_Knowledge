@@ -3,7 +3,7 @@ note = "c-n-23-debugging-with-gcc-and-gdb"
 [[item]]
 id = "c-q-2301"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A variable has a wrong value, and you do not know which code writes it. Which GDB command helps most?"
 options = ["`info locals`", "`break main`", "`watch x`", "`finish`"]
@@ -13,7 +13,7 @@ explanation = "A watchpoint stops when the value changes and shows the line that
 [[item]]
 id = "c-q-2302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `-g` do to the program?"
 options = ["It adds debug data, same machine code", "It switches the optimisation off", "It checks array limits at run time", "It makes a crash write a core dump"]
@@ -23,7 +23,7 @@ explanation = "Debug information is stored beside the code. Optimisation is chos
 [[item]]
 id = "c-q-2303"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "`struct { int samples[4]; int state; }` with 4-byte `int`: at which byte offset from the start does writing `samples[4]` land?"
 answer = 16
@@ -34,7 +34,7 @@ explanation = "4 x 4 = 16, which is exactly the offset of state. That is why the
 [[item]]
 id = "c-q-2304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A program crashes in `return e->limit;` and `print e` shows `0x0`. Describe your next steps and where the cause may be."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Null pointer dereference", "bt and frame to look at the callers", "Fo
 [[item]]
 id = "c-q-2305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does GDB show `<optimized out>`?"
 back = "At this point the variable is not stored anywhere: it was in a register for a short time or was removed. Try -Og, or stop earlier."
@@ -55,7 +55,7 @@ back = "At this point the variable is not stored anywhere: it was in a register 
 [[item]]
 id = "c-q-2306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What do you need to read a core dump?"
 back = "The core file and the program file of exactly the same build, with debug information. Then: gdb prog core, bt."
@@ -63,7 +63,7 @@ back = "The core file and the program file of exactly the same build, with debug
 [[item]]
 id = "c-q-2307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Debugger or sanitizer: who finds a write past an array earlier?"
 back = "The sanitizer: it reports the first bad access. In the debugger you see a crash or a wrong value later."
@@ -71,7 +71,7 @@ back = "The sanitizer: it reports the first bad access. In the debugger you see 
 [[item]]
 id = "c-q-2308"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Two special points when you debug a microcontroller"
 back = "Code in flash needs hardware breakpoints, and there are few. While the core stands, watchdog and bus partners go on."

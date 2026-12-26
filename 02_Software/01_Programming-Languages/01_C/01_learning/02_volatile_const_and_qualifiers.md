@@ -9,7 +9,7 @@ sources:
     - { title: "GCC manual", section: "When is a Volatile Object Accessed?", url: "https://gcc.gnu.org/onlinedocs/gcc/Volatiles.html" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

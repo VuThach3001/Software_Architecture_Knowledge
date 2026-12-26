@@ -3,7 +3,7 @@ note = "c-n-18-character-and-string-io"
 [[item]]
 id = "c-q-1801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`char c; while ((c = getc(f)) != EOF)` on a platform where plain `char` is unsigned. What happens?"
 options = ["The loop never ends", "It stops at the first byte 0xFF", "It works for text files only", "The last byte is read twice"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "7.21.7.5" }
 [[item]]
 id = "c-q-1802"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`char buf[16]; fgets(buf, sizeof buf, f);` How many characters of the file can one call store at most?"
 answer = 15
@@ -25,7 +25,7 @@ explanation = "fgets stores at most size - 1 characters, because the last place 
 [[item]]
 id = "c-q-1803"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`fgets` returned the buffer, but there is no newline in it. What do you know?"
 options = ["A read error occurred", "The file was opened in binary mode", "Line too long, or end of the input", "The line was empty"]
@@ -36,7 +36,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "7.21.7.2" }
 [[item]]
 id = "c-q-1804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A program writes its log with `printf` into a file and crashes. The last messages are missing although the debugger shows that the calls were executed. Explain, and give two repairs."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Output waits in a buffer", "Fully buffered for a file, line-buffered 
 [[item]]
 id = "c-q-1805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does `getchar` return `int`?"
 back = "It must deliver 256 byte values and, in addition, the negative value EOF."
@@ -57,7 +57,7 @@ back = "It must deliver 256 byte values and, in addition, the negative value EOF
 [[item]]
 id = "c-q-1806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`feof` or `ferror`: when do you ask?"
 back = "After a read has failed, to find out why. Not as the loop condition before the read."
@@ -65,7 +65,7 @@ back = "After a read has failed, to find out why. Not as the loop condition befo
 [[item]]
 id = "c-q-1807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "How do you call `isdigit` with a `char ch` correctly?"
 back = "isdigit((unsigned char)ch): the argument must be EOF or fit unsigned char."
@@ -73,7 +73,7 @@ back = "isdigit((unsigned char)ch): the argument must be EOF or fit unsigned cha
 [[item]]
 id = "c-q-1808"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`gets`, `fgets`, `getline`: status and length check"
 back = "gets: no size, removed in C11. fgets: ISO C, cuts at size - 1. getline: POSIX, grows a heap buffer that you must free."

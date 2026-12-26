@@ -8,7 +8,7 @@ sources:
     - { title: "ISO C11 (draft N1570)", section: "6.2.6.1, 6.5, 6.5.2.3, 6.7.2.1, 6.7.9", url: "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" }
     - { title: "GCC manual", section: "Options That Control Optimization: -fstrict-aliasing", url: "https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html" }
     - { title: "MISRA C:2012", section: "Rule 19.2" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

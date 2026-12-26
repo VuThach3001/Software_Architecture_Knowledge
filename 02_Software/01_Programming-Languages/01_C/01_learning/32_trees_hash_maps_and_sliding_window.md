@@ -10,7 +10,7 @@ sources:
   code:
     - { package: configuration_output, path: "_neoout/PduR_PBcfg.c" }
     - { package: NeoSrvLibs, path: "NeoSrvLibs" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

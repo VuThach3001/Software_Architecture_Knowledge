@@ -12,7 +12,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_Reset", symbols: [neo_Reset_Callback_Cfg] }
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
     - { package: configuration_output, path: "_neoout/Fls_Cfg.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

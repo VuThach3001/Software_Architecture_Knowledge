@@ -10,7 +10,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rules 18.7, 18.8" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

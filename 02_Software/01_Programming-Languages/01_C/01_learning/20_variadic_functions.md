@@ -10,7 +10,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rule 17.1" }
   code:
     - { package: NeoDSMBas, path: "NeoDSMBas/Det", symbols: [Det_ReportError] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

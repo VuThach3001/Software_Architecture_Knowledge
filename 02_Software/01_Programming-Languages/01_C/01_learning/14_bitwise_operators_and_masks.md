@@ -14,7 +14,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/neomsgcp", symbols: ["<module>_msg.h"] }
     - { package: NeoSysB, path: "NeoSysB/neo_SyC_States" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

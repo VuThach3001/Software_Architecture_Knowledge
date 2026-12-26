@@ -3,7 +3,7 @@ note = "c-n-37-sockets"
 [[item]]
 id = "c-q-3701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A client sends two messages of 100 bytes over TCP with two calls of `send`. What can the server's first `recv` with a 500-byte buffer return?"
 options = ["Always exactly 100", "Always exactly 200", "Either 100 or 200, nothing else", "Any number from 1 to 200"]
@@ -13,7 +13,7 @@ explanation = "TCP is a byte stream without message borders. The receiver must f
 [[item]]
 id = "c-q-3702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`recv` on a TCP socket returns 0. What does it mean?"
 options = ["No data has arrived yet", "The peer has finished sending", "The buffer was too small", "The connection had an error"]
@@ -23,7 +23,7 @@ explanation = "0 is the end of the stream. Without data a blocking recv waits; a
 [[item]]
 id = "c-q-3703"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A little-endian program sets `sin_port = 80` and forgets `htons`. Which port number is really used?"
 answer = 20480
@@ -34,7 +34,7 @@ explanation = "80 = 0x0050 is stored as 50 00. The network reads 0x5000 = 20480.
 [[item]]
 id = "c-q-3704"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "List the calls of a simple TCP server in order and explain why it has two kinds of socket."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["socket, bind, listen, accept in this order", "accept returns a new de
 [[item]]
 id = "c-q-3705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why is `send` called in a loop?"
 back = "It may take over only part of the data. Repeat with the rest until everything is sent or -1 is returned."
@@ -56,7 +56,7 @@ back = "It may take over only part of the data. Repeat with the rest until every
 [[item]]
 id = "c-q-3706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "When is UDP better than TCP? One example."
 back = "When a new value replaces the old one, for example a cyclic measurement: TCP would repeat old data and delay the new."
@@ -64,7 +64,7 @@ back = "When a new value replaces the old one, for example a cyclic measurement:
 [[item]]
 id = "c-q-3707"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `SO_REUSEADDR` solve?"
 back = "After a restart, bind would fail with \"address already in use\" while old connections are in TIME_WAIT. Set it before bind."

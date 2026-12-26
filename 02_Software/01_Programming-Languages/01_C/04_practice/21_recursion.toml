@@ -3,7 +3,7 @@ note = "c-n-21-recursion"
 [[item]]
 id = "c-q-2101"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "The recursive `fib(20)` has a frame of 80 bytes per call and a maximum depth of 20. How much stack do these frames need?"
 answer = 1600
@@ -14,7 +14,7 @@ explanation = "20 x 80 = 1600 bytes. The 21,891 calls matter for time only, beca
 [[item]]
 id = "c-q-2102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which `return` is a tail call?"
 options = ["`return n + f(n - 1);`", "`return f(n - 1) * n;`", "`return f(n - 1, acc + n);`", "`return f(n - 1) + f(n - 2);`"]
@@ -24,7 +24,7 @@ explanation = "In a tail call nothing is left to do after the call returns. In t
 [[item]]
 id = "c-q-2103"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which recursion is a risk for the stack when n is 100,000?"
 options = ["Binary search in n sorted values", "Visiting a linked list, one call per node", "Walking a balanced tree with n nodes", "Halving a number until it is 0"]
@@ -34,7 +34,7 @@ explanation = "One level per element gives a depth of 100,000. The other three h
 [[item]]
 id = "c-q-2104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 4
 prompt = "Why do safety standards for embedded C forbid recursion, also indirect recursion?"
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Fixed stack size must be proven", "Depth of a recursion has no visibl
 [[item]]
 id = "c-q-2105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The two parts of a correct recursive function"
 back = "A base case without a further call, and a step that comes closer to the base case each time."
@@ -55,7 +55,7 @@ back = "A base case without a further call, and a step that comes closer to the 
 [[item]]
 id = "c-q-2106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Stack needed by a recursion"
 back = "About maximum depth x frame size. The total number of calls matters for time, not for memory."
@@ -63,7 +63,7 @@ back = "About maximum depth x frame size. The total number of calls matters for 
 [[item]]
 id = "c-q-2107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Can you rely on tail-call optimisation in C?"
 back = "No. The standard does not promise it, and at -O0 GCC normally keeps the calls."
@@ -71,7 +71,7 @@ back = "No. The standard does not promise it, and at -O0 GCC normally keeps the 
 [[item]]
 id = "c-q-2108"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "How do you get the frame size of each function from GCC?"
 back = "-fstack-usage writes a .su file with the bytes per function."

@@ -3,7 +3,7 @@ note = "c-n-33-processes-and-ipc"
 [[item]]
 id = "c-q-3301"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A program executes `fork(); fork();` without looking at the return values. How many processes exist afterwards, the first one included?"
 answer = 4
@@ -14,7 +14,7 @@ explanation = "The first call makes 2 processes. Both execute the second call, s
 [[item]]
 id = "c-q-3302"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A child reads from a pipe until `read` returns 0, but it hangs although the parent has closed its write end. What is the likely reason?"
 options = ["The parent did not call waitpid", "The pipe still contains some data", "The child has not closed its own write end", "The parent wrote more than PIPE_BUF bytes"]
@@ -24,7 +24,7 @@ explanation = "read returns 0 only when all write ends are closed. After fork th
 [[item]]
 id = "c-q-3303"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which mechanism is fastest for large data between two processes, but needs its own lock?"
 options = ["Shared memory", "Named pipe", "Message queue", "Local socket"]
@@ -34,7 +34,7 @@ explanation = "The data is not copied through the kernel, but nothing orders the
 [[item]]
 id = "c-q-3304"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Describe how a shell runs the command `ls` and learns whether it succeeded."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["fork makes a copy", "exec in the child replaces the program", "waitpi
 [[item]]
 id = "c-q-3305"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The three results of `fork()`"
 back = "0 in the child, the child's PID in the parent, -1 on error (no child exists)."
@@ -55,7 +55,7 @@ back = "0 in the child, the child's PID in the parent, -1 on error (no child exi
 [[item]]
 id = "c-q-3306"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a zombie process?"
 back = "A process that has ended but whose exit status the parent has not read yet. waitpid removes it."
@@ -63,7 +63,7 @@ back = "A process that has ended but whose exit status the parent has not read y
 [[item]]
 id = "c-q-3307"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why call `fflush` before `fork` and `_exit` in the child?"
 back = "The stdio buffer is copied by fork. Without this, buffered text can be written twice."
@@ -71,7 +71,7 @@ back = "The stdio buffer is copied by fork. Without this, buffered text can be w
 [[item]]
 id = "c-q-3308"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the word \"process\" mean in the reference package?"
 back = "A C function that a task calls as a unit of work. It has no address space of its own."

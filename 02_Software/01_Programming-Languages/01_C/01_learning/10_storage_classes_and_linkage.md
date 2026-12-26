@@ -12,7 +12,7 @@ sources:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/data" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

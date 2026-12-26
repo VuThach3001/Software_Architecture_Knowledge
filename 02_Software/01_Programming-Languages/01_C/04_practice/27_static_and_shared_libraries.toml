@@ -3,7 +3,7 @@ note = "c-n-27-static-and-shared-libraries"
 [[item]]
 id = "c-q-2701"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`gcc -L. -lfilter main.o` reports an undefined reference, although `libfilter.a` defines the symbol. Why?"
 options = ["The archive has no index", "The archive is read before `main.o` needs anything", "`-L.` must come after `-lfilter`", "The members were compiled without `-fPIC`"]
@@ -13,7 +13,7 @@ explanation = "The linker works from left to right and takes a member only for a
 [[item]]
 id = "c-q-2702"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which name of a shared library does the finished program store?"
 options = ["The soname, `libfilter.so.1`", "The linker name, `libfilter.so`", "The real name, `libfilter.so.1.0`", "The path that was given with `-L`"]
@@ -23,7 +23,7 @@ explanation = "The linker copies the soname from the library into the program. T
 [[item]]
 id = "c-q-2703"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "An archive holds 2,000 objects; the link takes 1,500 of them (invented numbers). How many percent are left out?"
 answer = 25
@@ -34,7 +34,7 @@ explanation = "2,000 - 1,500 = 500 members resolved no symbol; 500 / 2,000 = 25 
 [[item]]
 id = "c-q-2704"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A shared library gets a new member in the middle of a public `struct`. Old programs are not compiled again. What happens, and what should the maintainer have done?"
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Offsets and size are fixed in the compiled program", "Wrong data with
 [[item]]
 id = "c-q-2705"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `-fPIC` do, and for what is it needed?"
 back = "It makes code that works at any address: relative jumps, and a table for external symbols. Shared libraries need it, because their load address differs."
@@ -56,7 +56,7 @@ back = "It makes code that works at any address: relative jumps, and a table for
 [[item]]
 id = "c-q-2706"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The four functions of `<dlfcn.h>`"
 back = "`dlopen` loads a library, `dlsym` finds a symbol, `dlerror` returns the last error text, `dlclose` gives the library back."
@@ -64,7 +64,7 @@ back = "`dlopen` loads a library, `dlsym` finds a symbol, `dlerror` returns the 
 [[item]]
 id = "c-q-2707"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does an ECU normally use only static libraries?"
 back = "It has no loader and no file system. The image is linked once to fixed addresses, so all code must be inside."

@@ -3,7 +3,7 @@ note = "c-n-14-bitwise-operators-and-masks"
 [[item]]
 id = "c-q-1401"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`uint32_t flags = 0x05u;` and `#define MASK 0x02u`. What is the value of `flags & MASK == MASK`?"
 options = ["0, because bit 1 is clear", "2, the masked bit", "5, the unchanged value", "1, because `==` is evaluated first"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.5" }
 [[item]]
 id = "c-q-1402"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "In a status register, writing 1 clears a flag. Flags A and B are both pending. Which line clears only A?"
 options = ["`SR = FLAG_A;`", "`SR |= FLAG_A;`", "`SR &= ~FLAG_A;`", "`SR ^= FLAG_A;`"]
@@ -24,7 +24,7 @@ explanation = "`|=` writes both pending ones back and clears A and B. `&= ~A` an
 [[item]]
 id = "c-q-1403"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A register holds 0xAB4C. The field in bits 4 to 7 is replaced by 9. What is the new value? Answer in decimal."
 answer = 43932
@@ -35,7 +35,7 @@ explanation = "0xAB4C & ~0xF0 = 0xAB0C; 9 << 4 = 0x90; together 0xAB9C = 43,932.
 [[item]]
 id = "c-q-1404"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The main loop executes `PORT |= LED;`. An interrupt sometimes executes `PORT |= RELAY;`. Now and then the relay does not switch on. Explain it and give two repairs."
 model_answer = """
@@ -48,7 +48,7 @@ rubric = ["Read, change and write are separate steps", "The interrupt's change i
 [[item]]
 id = "c-q-1405"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Set, clear, toggle and test bit n of an unsigned `v`"
 back = "`v |= BIT(n)`, `v &= ~BIT(n)`, `v ^= BIT(n)`, `(v & BIT(n)) != 0u`, with `BIT(n)` = `UINT32_C(1) << (n)`."
@@ -56,7 +56,7 @@ back = "`v |= BIT(n)`, `v &= ~BIT(n)`, `v ^= BIT(n)`, `(v & BIT(n)) != 0u`, with
 [[item]]
 id = "c-q-1406"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which shift counts are undefined?"
 back = "Negative counts and counts equal to or larger than the width of the promoted left operand."
@@ -64,7 +64,7 @@ back = "Negative counts and counts equal to or larger than the width of the prom
 [[item]]
 id = "c-q-1407"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does `v & (v - 1u)` do?"
 back = "It removes the lowest set bit. If v is not 0 and the result is 0, v is a power of two."

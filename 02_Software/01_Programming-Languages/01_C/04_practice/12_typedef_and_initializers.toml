@@ -3,7 +3,7 @@ note = "c-n-12-typedef-and-initializers"
 [[item]]
 id = "c-q-1201"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`typedef uint8_t *BytePtr; const BytePtr p = buf;` Which statement compiles?"
 options = ["`*p = 1u;`", "`p = buf + 1;`", "`p++;`", "`p = NULL;`"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.7.8" }
 [[item]]
 id = "c-q-1202"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`typedef uint32_t Metre; typedef uint32_t Second; Metre m = 5u; Second s = m;` What does the compiler do?"
 options = ["Reports an incompatible type", "Accepts it without a message", "Converts metres to seconds", "Asks for an explicit cast"]
@@ -24,7 +24,7 @@ explanation = "A typedef is only another name. Both variables have the type uint
 [[item]]
 id = "c-q-1203"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "`int a[] = { 1, [5] = 2, 3 };` How many elements does the array have?"
 answer = 7
@@ -36,7 +36,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.7.9" }
 [[item]]
 id = "c-q-1204"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "A table of handlers is indexed with an `enum`. Why is it better to write `[CMD_STOP] = …` than a plain list, and which mistake can still happen?"
 model_answer = """
@@ -50,7 +50,7 @@ rubric = ["Row is tied to the enum value", "Plain list shifts when the enum chan
 [[item]]
 id = "c-q-1205"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which value do structure members get that the initialiser does not mention?"
 back = "The same as static objects without an initialiser: zero, 0.0 or NULL."
@@ -58,7 +58,7 @@ back = "The same as static objects without an initialiser: zero, 0.0 or NULL."
 [[item]]
 id = "c-q-1206"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Typedef for a pointer to a function that takes `uint8_t` and returns `int`"
 back = "`typedef int (*Handler)(uint8_t);`"
@@ -66,7 +66,7 @@ back = "`typedef int (*Handler)(uint8_t);`"
 [[item]]
 id = "c-q-1207"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Compound literal: what is it, and how long does it live inside a function?"
 back = "`(Type){ … }` creates an unnamed object. Inside a function it lives until the enclosing block ends."

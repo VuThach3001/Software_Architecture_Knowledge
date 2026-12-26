@@ -13,7 +13,7 @@ sources:
   code:
     - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_MultiStackTrace.c" }
     - { package: NeoConf, path: "NeoConf/NeoOs/neo_MultiStackTrace/neo_MultiStackTrace_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

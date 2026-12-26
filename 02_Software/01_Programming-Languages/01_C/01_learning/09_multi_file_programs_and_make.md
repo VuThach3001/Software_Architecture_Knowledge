@@ -11,7 +11,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/objects" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/depends" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -12,7 +12,7 @@ sources:
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, FUNC, P2VAR, LOCAL_INLINE] }
     - { package: NeoCdGen, path: "NeoCdGen/CodeGen" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

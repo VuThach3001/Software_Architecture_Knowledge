@@ -3,7 +3,7 @@ note = "c-n-11-stack-heap-and-lifetime"
 [[item]]
 id = "c-q-1101"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Where is `static uint8_t buffer[256];` inside a function placed?"
 options = ["On the heap", "In `.bss`", "On the stack", "In flash only"]
@@ -13,7 +13,7 @@ explanation = "It has static storage duration and no initialiser, so it is in th
 [[item]]
 id = "c-q-1102"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is wrong with `p = realloc(p, 200);` when there is not enough memory?"
 options = ["The block is cut to a smaller size", "The program is stopped at once", "The old block is freed twice", "The address of the old block is lost"]
@@ -24,7 +24,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "7.22.3" }
 [[item]]
 id = "c-q-1103"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Frames: `Task` 16 bytes, `A` 40, `B` 96, `C` 72. `Task` calls `A` and then `B`; `A` calls `C`. An interrupt on the same stack needs 32 + 48 bytes. No nesting. What is the worst-case stack use?"
 answer = 208
@@ -35,7 +35,7 @@ explanation = "Path Task, A, C: 16 + 40 + 72 = 128. Path Task, B: 112. The deepe
 [[item]]
 id = "c-q-1104"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Give reasons why safety-related embedded software usually avoids `malloc`, and name what replaces it."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Run time not bounded", "Fragmentation", "No good reaction to a failed
 [[item]]
 id = "c-q-1105"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Three ways to get a dangling pointer"
 back = "Return the address of a local variable; keep the address of a variable from an inner block; use a pointer after free()."
@@ -57,7 +57,7 @@ back = "Return the address of a local variable; keep the address of a variable f
 [[item]]
 id = "c-q-1106"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How does a stack watermark work?"
 back = "Known words are written into the unused stack. Later a check looks which ones were overwritten: the deepest changed word shows the maximum use so far."
@@ -65,7 +65,7 @@ back = "Known words are written into the unused stack. Later a check looks which
 [[item]]
 id = "c-q-1107"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "What does GCC's `-fstack-usage` write, and what does it not know?"
 back = "A .su file with the frame size of each function. It does not add up call chains, and it knows nothing about interrupts, function pointers or recursion depth."

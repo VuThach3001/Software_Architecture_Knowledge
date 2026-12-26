@@ -9,7 +9,7 @@ sources:
     - { title: "ISO C11 (draft N1570)", section: "5.1.2.4, 7.26", url: "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" }
   code:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsTask, OsTaskPriority, OsTaskActivation] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

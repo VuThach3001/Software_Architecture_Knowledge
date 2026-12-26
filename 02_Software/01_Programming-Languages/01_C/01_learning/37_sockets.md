@@ -9,7 +9,7 @@ sources:
   code:
     - { package: NeoVBsw, path: "NeoVBsw" }
     - { package: configuration_output, path: "_neoout", symbols: [Xcp_Cfg.h, XcpOnEth_Cfg.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

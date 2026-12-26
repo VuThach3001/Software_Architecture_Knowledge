@@ -11,7 +11,7 @@ sources:
   code:
     - { package: logs, path: "build.log" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -14,7 +14,7 @@ sources:
     - { package: NeoOs, path: "NeoOs/neo_OsMeasmt/neo_OsMeasmt_MultiStackTrace.c" }
     - { package: NeoBswLib, path: "NeoBswLib/neo_Main", symbols: [NEO_MAIN_STACK_INIT] }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

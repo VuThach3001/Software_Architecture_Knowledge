@@ -9,7 +9,7 @@ sources:
     - { title: "MISRA C:2012", section: "Rules 12.3, 15.1, 15.2, 15.3, 15.5, 21.4" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

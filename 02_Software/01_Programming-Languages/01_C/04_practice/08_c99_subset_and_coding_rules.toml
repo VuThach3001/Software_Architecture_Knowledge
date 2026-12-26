@@ -3,7 +3,7 @@ note = "c-n-08-c99-subset-and-coding-rules"
 [[item]]
 id = "c-q-0801"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The result of shifting a negative `int` to the right is …"
 options = ["undefined", "unspecified", "implementation-defined", "always an arithmetic shift"]
@@ -14,7 +14,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.5.7" }
 [[item]]
 id = "c-q-0802"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which C99 feature became optional in C11?"
 options = ["`stdint.h`", "Designated initialisers", "Variable-length arrays", "`inline`"]
@@ -25,7 +25,7 @@ source = { ref = "ISO C11 (draft N1570)", section = "6.10.8.3" }
 [[item]]
 id = "c-q-0803"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "A project must break a *required* MISRA C rule in one place. What is the right way?"
 options = ["Change the rule to advisory", "Write a documented deviation", "Switch off the checker for the project", "It is not possible"]
@@ -35,7 +35,7 @@ explanation = "Required guidelines may be broken with a documented, justified de
 [[item]]
 id = "c-q-0804"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 3
 prompt = "Code with `if (x + 1 < x)` as an overflow check for `int x` worked for years and fails after a compiler update. Explain."
 model_answer = """
@@ -49,7 +49,7 @@ rubric = ["Signed overflow is undefined behaviour", "The compiler may assume it 
 [[item]]
 id = "c-q-0805"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Undefined, unspecified, implementation-defined"
 back = "No requirement at all; one of several allowed results without documentation; chosen and documented by the compiler."
@@ -57,7 +57,7 @@ back = "No requirement at all; one of several allowed results without documentat
 [[item]]
 id = "c-q-0806"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "The three categories of MISRA C guidelines"
 back = "Mandatory: no exception. Required: exception only with a documented deviation. Advisory: recommended."
@@ -65,7 +65,7 @@ back = "Mandatory: no exception. Required: exception only with a documented devi
 [[item]]
 id = "c-q-0807"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which part of C99 does the reference package switch off on the compiler command line?"
 back = "Variable-length arrays, with `--no_vla`."

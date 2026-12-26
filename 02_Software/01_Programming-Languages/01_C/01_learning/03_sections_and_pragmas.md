@@ -12,7 +12,7 @@ sources:
     - { title: "GNU C Preprocessor manual", section: "Pragmas", url: "https://gcc.gnu.org/onlinedocs/cpp/Pragmas.html" }
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes/armemmap" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

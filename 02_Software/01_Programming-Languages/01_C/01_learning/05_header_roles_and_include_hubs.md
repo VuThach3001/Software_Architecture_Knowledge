@@ -12,7 +12,7 @@ sources:
   code:
     - { package: NeoAirMod, path: "NeoAirMod/NeoEGRClgLP_Mon" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/includes" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

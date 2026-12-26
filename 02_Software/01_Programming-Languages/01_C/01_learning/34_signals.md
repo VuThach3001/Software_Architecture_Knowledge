@@ -11,7 +11,7 @@ sources:
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Handler] }
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsIsr] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -12,7 +12,7 @@ sources:
     - { package: configuration_output, path: "_neoout", symbols: [Platform_Types.h] }
     - { package: NeoComServices, path: "NeoComServices/Com" }
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/compiler/mak/_prj_c_compilegroup_tool_cmd.mak" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

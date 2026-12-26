@@ -11,7 +11,7 @@ sources:
     - { package: NeoConf, path: "NeoConf/NeoOs/Os/Os_EcucValues.arxml", symbols: [OsResource] }
     - { package: NeoBswLib, path: "NeoBswLib/neo_BswSrv/neo_BswSrv_Lock.h" }
     - { package: Rte, path: "NeoConf/Rte/Rte/Rte_UserCfg.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

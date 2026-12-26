@@ -11,7 +11,7 @@ sources:
   code:
     - { package: generated_intermediates, path: "_neogen/neobuild/filegroup/linker/libs" }
     - { package: generated_intermediates, path: "_neogen/neobuild/module/build/obj_linker_cmd.lcf" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

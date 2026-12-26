@@ -9,7 +9,7 @@ sources:
     - { title: "MISRA C:2012", section: "Dir 4.8, Dir 4.12, Rules 18.4, 21.3" }
   code:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Update_RamMirror_Ini] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

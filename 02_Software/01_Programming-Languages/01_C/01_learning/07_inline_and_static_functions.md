@@ -12,7 +12,7 @@ sources:
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Compiler.h, INLINE, LOCAL_INLINE] }
     - { package: Mem, path: "Mem/NvM" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

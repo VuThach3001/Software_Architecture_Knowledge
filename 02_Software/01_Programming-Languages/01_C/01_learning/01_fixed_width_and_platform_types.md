@@ -11,7 +11,7 @@ sources:
     - { title: "ISO C11 (draft N1570)", section: "5.2.4.2.1, 6.2.5, 6.3.1.1, 6.3.1.8, 7.20", url: "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" }
   code:
     - { package: configuration_output, path: "_neoout", symbols: [Platform_Types.h, Std_Types.h] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

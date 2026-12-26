@@ -11,7 +11,7 @@ sources:
     - { package: NeoBswLib, path: "NeoBswLib/neo_TrapLog", symbols: [neo_TrapLog_Update_RamMirror_Ini] }
     - { package: NeoOs, path: "NeoOs/neo_OsShell/neo_OsShell_Cdrv.c" }
     - { package: configuration_output, path: "_neoout/NvM_Cfg_RequestQueue.h" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
