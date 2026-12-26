@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-08-intrusion-detection"
 
 [[item]]
 id = "ecu-bsw-security-q-0050"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "An attacker causes one failed check every 10 minutes. Which rule reports it?"
@@ -12,7 +12,7 @@ explanation = "The attack produces 144 events per day, but never two in one minu
 
 [[item]]
 id = "ecu-bsw-security-q-0051"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "200,000 healthy vehicles send a false report with a probability of 0.1 % per day. How many false reports arrive per day on average?"
@@ -23,7 +23,7 @@ explanation = "200,000 × 0.001 = 200."
 
 [[item]]
 id = "ecu-bsw-security-q-0052"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "A detector is right for 99.9 % of the healthy vehicles, but 98 % of all reports are false. Explain this and name one way to improve the result."
@@ -32,7 +32,7 @@ rubric = ["Attacks are rare", "A small error rate acts on many vehicles", "Compa
 
 [[item]]
 id = "ecu-bsw-security-q-0053"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why is one security event a hint and not a proof?"
@@ -40,7 +40,7 @@ back = "Such events also occur in normal operation, for example after a restart 
 
 [[item]]
 id = "ecu-bsw-security-q-0054"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why is an automatic strong reaction inside the ECU risky?"
@@ -48,7 +48,7 @@ back = "A false alarm could switch off a function during a drive, and an attacke
 
 [[item]]
 id = "ecu-bsw-security-q-0055"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What must a security event report never contain?"
@@ -56,7 +56,7 @@ back = "Keys or other secrets. Personal data such as a location needs a legal ba
 
 [[item]]
 id = "ecu-bsw-security-q-0056"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does a signature on a report give the backend?"

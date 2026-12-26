@@ -8,7 +8,7 @@ sources:
     - { release: R19-11, document: SWS_DiagnosticCommunicationManager, section: "7.3.4.11, 7.3.4.13, 7.5.2.10.4, 7.5.2.10.5" }
   code:
     - { package: NeoSIA, path: "NeoSIA" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

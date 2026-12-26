@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: RS_FirmwareOverTheAir, section: "4.2.1, 4.2.2" }
   code:
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

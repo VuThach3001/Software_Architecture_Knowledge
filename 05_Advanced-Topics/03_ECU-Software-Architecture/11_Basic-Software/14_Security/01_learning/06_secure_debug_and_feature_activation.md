@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: SRS_CryptoStack, section: "5.1.1.4.4, 5.1.1.4.8" }
   code:
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -8,7 +8,7 @@ sources:
     - { release: R20-11, document: SWS_IntrusionDetectionSystemManager, section: "1, 4.1, 5.1.1, 7.1, 7.3.2, 7.5, 7.7, 7.8.2.1" }
   code:
     - { package: NeoSecServices, path: "NeoSecServices" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

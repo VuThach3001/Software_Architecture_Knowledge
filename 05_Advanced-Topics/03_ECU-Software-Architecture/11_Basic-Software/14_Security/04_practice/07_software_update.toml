@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-07-software-update"
 
 [[item]]
 id = "ecu-bsw-security-q-0043"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Release 7 has a known weakness and a genuine signature. Release 8 repairs it. What stops somebody from installing release 7 again?"
@@ -12,7 +12,7 @@ explanation = "The signature of release 7 stays valid. Only a minimum version ma
 
 [[item]]
 id = "ecu-bsw-security-q-0044"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A release of 6 MiB is sent in pieces of 4 KiB. How many pieces are needed?"
@@ -23,7 +23,7 @@ explanation = "6 × 1,024 KiB / 4 KiB = 1,536."
 
 [[item]]
 id = "ecu-bsw-security-q-0045"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "636 pieces are left after a break. Each takes 50 ms. How long does the rest of the transfer take?"
@@ -34,7 +34,7 @@ explanation = "636 × 0.05 s = 31.8 s."
 
 [[item]]
 id = "ecu-bsw-security-q-0046"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "An ECU raises its minimum security version before the trial start of the new release. What can go wrong?"
@@ -43,7 +43,7 @@ rubric = ["The new release can fail", "The old release is below the new minimum"
 
 [[item]]
 id = "ecu-bsw-security-q-0047"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between a rollback and a downgrade attack?"
@@ -51,7 +51,7 @@ back = "Rollback: a wanted return after an error. Downgrade attack: somebody ins
 
 [[item]]
 id = "ecu-bsw-security-q-0048"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which phase of an update needs a safe state of the vehicle?"
@@ -59,7 +59,7 @@ back = "The activation. Download, installation and verification can run during n
 
 [[item]]
 id = "ecu-bsw-security-q-0049"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does an update with one slot need in addition to an update with two slots?"

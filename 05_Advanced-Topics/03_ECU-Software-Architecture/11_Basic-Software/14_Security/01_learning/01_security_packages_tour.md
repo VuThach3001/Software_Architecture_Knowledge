@@ -12,7 +12,7 @@ sources:
     - { package: NeoSecServices, path: "NeoSecServices" }
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
     - { package: NeoSIA, path: "NeoSIA" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -51,15 +51,15 @@ Each note has seven practice items in `04_practice/`. All worked examples use in
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Security packages tour](01_learning/01_security_packages_tour.md) · [practice](04_practice/01_security_packages_tour.toml) | `01_learning/01_security_packages_tour.md` | draft |
-| 02 | [HSM firmware and driver](01_learning/02_hsm_firmware_and_driver.md) · [practice](04_practice/02_hsm_firmware_and_driver.toml) | `01_learning/02_hsm_firmware_and_driver.md` | draft |
-| 03 | [Crypto services](01_learning/03_crypto_services.md) · [practice](04_practice/03_crypto_services.toml) | `01_learning/03_crypto_services.md` | draft |
-| 04 | [Key manager](01_learning/04_key_manager.md) · [practice](04_practice/04_key_manager.toml) | `01_learning/04_key_manager.md` | draft |
-| 05 | [Secure boot](01_learning/05_secure_boot.md) · [practice](04_practice/05_secure_boot.toml) | `01_learning/05_secure_boot.md` | draft |
-| 06 | [Secure debug and feature activation](01_learning/06_secure_debug_and_feature_activation.md) · [practice](04_practice/06_secure_debug_and_feature_activation.toml) | `01_learning/06_secure_debug_and_feature_activation.md` | draft |
-| 07 | [Software update](01_learning/07_software_update.md) · [practice](04_practice/07_software_update.toml) | `01_learning/07_software_update.md` | draft |
-| 08 | [Intrusion detection](01_learning/08_intrusion_detection.md) · [practice](04_practice/08_intrusion_detection.toml) | `01_learning/08_intrusion_detection.md` | draft |
-| 09 | [Immobiliser and access](01_learning/09_immobiliser_and_access.md) · [practice](04_practice/09_immobiliser_and_access.toml) | `01_learning/09_immobiliser_and_access.md` | draft |
+| 01 | [Security packages tour](01_learning/01_security_packages_tour.md) · [practice](04_practice/01_security_packages_tour.toml) | `01_learning/01_security_packages_tour.md` | reviewed |
+| 02 | [HSM firmware and driver](01_learning/02_hsm_firmware_and_driver.md) · [practice](04_practice/02_hsm_firmware_and_driver.toml) | `01_learning/02_hsm_firmware_and_driver.md` | reviewed |
+| 03 | [Crypto services](01_learning/03_crypto_services.md) · [practice](04_practice/03_crypto_services.toml) | `01_learning/03_crypto_services.md` | reviewed |
+| 04 | [Key manager](01_learning/04_key_manager.md) · [practice](04_practice/04_key_manager.toml) | `01_learning/04_key_manager.md` | reviewed |
+| 05 | [Secure boot](01_learning/05_secure_boot.md) · [practice](04_practice/05_secure_boot.toml) | `01_learning/05_secure_boot.md` | reviewed |
+| 06 | [Secure debug and feature activation](01_learning/06_secure_debug_and_feature_activation.md) · [practice](04_practice/06_secure_debug_and_feature_activation.toml) | `01_learning/06_secure_debug_and_feature_activation.md` | reviewed |
+| 07 | [Software update](01_learning/07_software_update.md) · [practice](04_practice/07_software_update.toml) | `01_learning/07_software_update.md` | reviewed |
+| 08 | [Intrusion detection](01_learning/08_intrusion_detection.md) · [practice](04_practice/08_intrusion_detection.toml) | `01_learning/08_intrusion_detection.md` | reviewed |
+| 09 | [Immobiliser and access](01_learning/09_immobiliser_and_access.md) · [practice](04_practice/09_immobiliser_and_access.toml) | `01_learning/09_immobiliser_and_access.md` | reviewed |
 
 ## In the Reference Package
 - `NeoSecServices` (Csm, CryIf, Crypto, SecOC, KeyM, IdsM), `NeoSecuMgr` (HSM driver, secure boot, debug, feature activation, software update), `NeoSIA` (immobiliser, access protection of memory ranges).

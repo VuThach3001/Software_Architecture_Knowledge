@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-06-secure-debug-and-feature-activation"
 
 [[item]]
 id = "ecu-bsw-security-q-0036"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "A permission has a valid signature, but it contains the random number of an earlier session. What should the ECU do?"
@@ -12,7 +12,7 @@ explanation = "The signature proves the author only. The number shows that the p
 
 [[item]]
 id = "ecu-bsw-security-q-0037"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "An ECU allows 3 wrong responses and then waits 10 minutes. How many attempts are possible per day at most?"
@@ -23,7 +23,7 @@ explanation = "A day has 144 periods of 10 minutes: 3 × 144 = 432."
 
 [[item]]
 id = "ecu-bsw-security-q-0038"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Name the four facts that the ECU in the example checks before it opens, and say why the signature alone is not enough."
@@ -32,7 +32,7 @@ rubric = ["Signature, device, number and scope", "The signature proves only the 
 
 [[item]]
 id = "ecu-bsw-security-q-0039"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is a challenge-response procedure?"
@@ -40,7 +40,7 @@ back = "One side sends a fresh random number. The other computes an answer with 
 
 [[item]]
 id = "ecu-bsw-security-q-0040"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "How do UDS services 0x27 and 0x29 differ in idea?"
@@ -48,7 +48,7 @@ back = "0x27: a seed and a matching key. 0x29: a certificate and the proof that 
 
 [[item]]
 id = "ecu-bsw-security-q-0041"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why should a feature token name one vehicle or ECU?"
@@ -56,7 +56,7 @@ back = "Otherwise a token bought once would activate the feature everywhere."
 
 [[item]]
 id = "ecu-bsw-security-q-0042"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why is debug access tied to the life cycle of a device?"

@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-03-crypto-services"
 
 [[item]]
 id = "ecu-bsw-security-q-0015"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Millions of vehicles must check a software package. None of them may hold a secret that could create a valid package. What fits?"
@@ -12,7 +12,7 @@ explanation = "A signature is checked with a public key. A MAC key in every vehi
 
 [[item]]
 id = "ecu-bsw-security-q-0016"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Toy hash: start with 7, then (old value × 5 + byte) mod 97. What is the result for the bytes 12, 30, 5?"
@@ -23,7 +23,7 @@ explanation = "7 × 5 + 12 = 47. 47 × 5 + 30 = 265, mod 97 = 71. 71 × 5 + 5 = 
 
 [[item]]
 id = "ecu-bsw-security-q-0017"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "How many different values does a 20-bit tag have?"
@@ -34,7 +34,7 @@ explanation = "2 to the power of 20 is 1,048,576."
 
 [[item]]
 id = "ecu-bsw-security-q-0018"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Why does a hash that travels together with the data not protect against an attacker? What does a MAC change?"
@@ -43,7 +43,7 @@ rubric = ["Everybody can compute the hash", "The attacker replaces data and hash
 
 [[item]]
 id = "ecu-bsw-security-q-0019"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What can a MAC not prove?"
@@ -51,7 +51,7 @@ back = "Which holder of the key created it. Every holder can."
 
 [[item]]
 id = "ecu-bsw-security-q-0020"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does crypto agility mean?"
@@ -59,7 +59,7 @@ back = "An algorithm can be replaced with little or no change in its callers. Me
 
 [[item]]
 id = "ecu-bsw-security-q-0021"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does AUTOSAR R19-11 say about access protection in Csm?"

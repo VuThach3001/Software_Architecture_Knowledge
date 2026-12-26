@@ -10,7 +10,7 @@ sources:
     - { release: R19-11, document: SWS_CryptoDriver, section: "7.2.4" }
   code:
     - { package: NeoSecServices, path: "NeoSecServices" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

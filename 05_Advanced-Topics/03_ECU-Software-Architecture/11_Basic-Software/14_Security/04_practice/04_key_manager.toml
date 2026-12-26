@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-04-key-manager"
 
 [[item]]
 id = "ecu-bsw-security-q-0022"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which situation is the best test of a key management concept?"
@@ -12,7 +12,7 @@ explanation = "The new unit does not know the secrets of the vehicle. The concep
 
 [[item]]
 id = "ecu-bsw-security-q-0023"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A vehicle has 6 ECUs. Every pair of ECUs shares its own key. How many keys does the vehicle need?"
@@ -23,7 +23,7 @@ explanation = "6 × 5 / 2 = 15. Each ECU holds 5 of them."
 
 [[item]]
 id = "ecu-bsw-security-q-0024"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "The stored counter is 9. An update with counter 6 and a right proof arrives. What does the ECU do?"
@@ -33,7 +33,7 @@ explanation = "Both conditions must hold: a right proof and a larger counter. Th
 
 [[item]]
 id = "ecu-bsw-security-q-0025"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "Why must the ECU check the proof before it stores the counter of a key update?"
@@ -42,7 +42,7 @@ rubric = ["A forged update would change the counter", "The largest possible valu
 
 [[item]]
 id = "ecu-bsw-security-q-0026"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the key master, and what is its counterpart in the ECU?"
@@ -50,7 +50,7 @@ back = "The key master is the authority outside the single ECU that controls the
 
 [[item]]
 id = "ecu-bsw-security-q-0027"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What must happen to a key that is empty or damaged?"
@@ -58,7 +58,7 @@ back = "It is marked invalid and must not be used."
 
 [[item]]
 id = "ecu-bsw-security-q-0028"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the price of certificates compared with shared keys?"

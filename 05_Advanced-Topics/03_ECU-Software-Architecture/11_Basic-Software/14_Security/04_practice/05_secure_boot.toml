@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-05-secure-boot"
 
 [[item]]
 id = "ecu-bsw-security-q-0029"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Why must the reference value of the root of trust be unchangeable?"
@@ -12,7 +12,7 @@ explanation = "If somebody can replace the reference, they can replace the softw
 
 [[item]]
 id = "ecu-bsw-security-q-0030"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "Hardware hashes 32 MiB per second. How long does it need for 2 MiB?"
@@ -23,7 +23,7 @@ explanation = "2 / 32 of a second is 0.0625 s, or 62.5 ms."
 
 [[item]]
 id = "ecu-bsw-security-q-0031"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "The bootloader needs 15.6 ms for hashing and the critical part 62.5 ms. Each has one signature check of 4 ms. How long are the checks before the start?"
@@ -34,7 +34,7 @@ explanation = "15.6 + 62.5 + 2 × 4 = 86.1 ms, below the budget of 150 ms."
 
 [[item]]
 id = "ecu-bsw-security-q-0032"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "In the toy chain, someone changes the application and also the hash that the bootloader expects. Where does the check fail, and why?"
@@ -43,7 +43,7 @@ rubric = ["The bootloader check fails", "The stored hash is part of the bootload
 
 [[item]]
 id = "ecu-bsw-security-q-0033"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between enforcing and measuring at the start?"
@@ -51,7 +51,7 @@ back = "Enforce: failed software does not run. Measure: the result is recorded a
 
 [[item]]
 id = "ecu-bsw-security-q-0034"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Name two things that secure boot does not detect."
@@ -59,7 +59,7 @@ back = "An error in genuine software and an attack at run time. An old genuine r
 
 [[item]]
 id = "ecu-bsw-security-q-0035"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Why is an endless restart loop a bad reaction to a failed check?"

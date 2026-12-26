@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-09-immobiliser-and-access"
 
 [[item]]
 id = "ecu-bsw-security-q-0057"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "The permission link fails while the vehicle drives at 80 km/h. What should the immobiliser function do?"
@@ -12,7 +12,7 @@ explanation = "An immobiliser acts before a start. A stopped engine on the road 
 
 [[item]]
 id = "ecu-bsw-security-q-0058"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "A certificate has the role value 0110 and a service permits 1010. What is the result of the bitwise AND as a decimal number?"
@@ -23,7 +23,7 @@ explanation = "0110 AND 1010 = 0010, which is 2. The result is not zero, so the 
 
 [[item]]
 id = "ecu-bsw-security-q-0059"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "mcq"
 prompt = "Services permit these roles: read 1111, reset 1010, teach key 0100, write number 1000. How many can a tool with the role 0010 use?"
@@ -33,7 +33,7 @@ explanation = "The AND is not zero only for read (1111) and reset (1010)."
 
 [[item]]
 id = "ecu-bsw-security-q-0060"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "written"
 prompt = "Why should the engine or drive control unit enforce the immobiliser decision and not only the vehicle access unit?"
@@ -42,7 +42,7 @@ rubric = ["The access unit could be replaced or bypassed", "The drive control un
 
 [[item]]
 id = "ecu-bsw-security-q-0061"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between authentication and authorisation?"
@@ -50,7 +50,7 @@ back = "Authentication: who are you? Authorisation: what may you do?"
 
 [[item]]
 id = "ecu-bsw-security-q-0062"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does least privilege mean?"
@@ -58,7 +58,7 @@ back = "Each role gets only the rights that its task needs. A lost tool then ope
 
 [[item]]
 id = "ecu-bsw-security-q-0063"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "Which two access models does the AUTOSAR Dcm support?"

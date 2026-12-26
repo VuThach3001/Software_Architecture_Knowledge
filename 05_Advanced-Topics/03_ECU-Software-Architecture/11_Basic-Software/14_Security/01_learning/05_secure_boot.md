@@ -9,7 +9,7 @@ sources:
     - { release: R19-11, document: SWS_ECUStateManager, section: "7.3, 7.11.1" }
   code:
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

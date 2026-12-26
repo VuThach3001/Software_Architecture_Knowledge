@@ -10,7 +10,7 @@ sources:
     - { release: R19-11, document: EXP_UtilizationOfCryptoServices, section: "4.4, 5.2" }
   code:
     - { package: NeoSecuMgr, path: "NeoSecuMgr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -2,7 +2,7 @@ note = "ecu-bsw-security-n-01-security-packages-tour"
 
 [[item]]
 id = "ecu-bsw-security-q-0001"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "mcq"
 prompt = "Which statement describes the difference between safety and security best?"
@@ -12,7 +12,7 @@ explanation = "A fault is random. An attacker chooses the weakest place on purpo
 
 [[item]]
 id = "ecu-bsw-security-q-0002"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "numeric"
 prompt = "In the invented TARA, a threat has damage 4 and feasibility 3. A mechanism lowers the feasibility to 1. What is the new risk?"
@@ -23,7 +23,7 @@ explanation = "The risk is damage times feasibility: 4 × 1 = 4. The damage does
 
 [[item]]
 id = "ecu-bsw-security-q-0003"
-status = "draft"
+status = "reviewed"
 part = 3
 type = "written"
 prompt = "After you add message authentication, the TARA is not finished. Which new asset appears, and what follows from it?"
@@ -32,7 +32,7 @@ rubric = ["Name the key as the new asset", "Explain that the assumed feasibility
 
 [[item]]
 id = "ecu-bsw-security-q-0004"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What is the difference between a security goal and a security mechanism?"
@@ -40,7 +40,7 @@ back = "The goal says what must stay true. The mechanism is one way to reach it.
 
 [[item]]
 id = "ecu-bsw-security-q-0005"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What does defence in depth mean?"
@@ -48,7 +48,7 @@ back = "Mechanisms overlap, so that another one catches or at least shows the fa
 
 [[item]]
 id = "ecu-bsw-security-q-0006"
-status = "draft"
+status = "reviewed"
 part = 1
 type = "card"
 prompt = "What do UN R155 and UN R156 ask of a vehicle manufacturer?"
@@ -56,7 +56,7 @@ back = "R155: a cyber security management system. R156: a software update manage
 
 [[item]]
 id = "ecu-bsw-security-q-0007"
-status = "draft"
+status = "reviewed"
 part = 2
 type = "card"
 prompt = "Which package stands for which subject: NeoSecServices, NeoSecuMgr, NeoSIA?"

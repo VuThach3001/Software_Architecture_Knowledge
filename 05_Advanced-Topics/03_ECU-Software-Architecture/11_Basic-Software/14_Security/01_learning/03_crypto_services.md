@@ -10,7 +10,7 @@ sources:
     - { release: R19-11, document: EXP_UtilizationOfCryptoServices, section: "4.2, 4.3" }
   code:
     - { package: NeoSecServices, path: "NeoSecServices" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
