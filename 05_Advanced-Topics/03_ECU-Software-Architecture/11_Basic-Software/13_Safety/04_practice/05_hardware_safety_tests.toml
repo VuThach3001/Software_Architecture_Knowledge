@@ -3,7 +3,7 @@ note = "ecu-bsw-safety-n-05-hardware-safety-tests"
 [[item]]
 id = "ecu-bsw-safety-q-0030"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is a latent fault?"
 options = ["A fault that always leads to a reset", "A fault that nobody has noticed yet", "A fault in the application software", "A fault that repairs itself after a time"]
@@ -13,7 +13,7 @@ explanation = "A latent fault sits silently until the broken part is needed. Tes
 [[item]]
 id = "ecu-bsw-safety-q-0031"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does the module `CfgChk` test?"
 options = ["The RAM cells", "The program order", "The register settings", "The bus messages"]
@@ -23,7 +23,7 @@ explanation = "It compares registers, such as those of clock and voltage monitor
 [[item]]
 id = "ecu-bsw-safety-q-0032"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented test: 65,536 bytes, 1,024 bytes per step, one step every 10 ms. How long does one full round take, in ms?"
 answer = 640
@@ -33,7 +33,7 @@ abs_tolerance = 0.5
 [[item]]
 id = "ecu-bsw-safety-q-0033"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Explain why the converter test is split into a central part, a partition part and a diagnosis part."
 model_answer = """
@@ -46,7 +46,7 @@ rubric = ["One part reads and compares", "Status passed on to the partition part
 [[item]]
 id = "ecu-bsw-safety-q-0034"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the basic shape of a hardware test?"
 back = "A known input, an expected result, and a comparison."
@@ -54,7 +54,7 @@ back = "A known input, an expected result, and a comparison."
 [[item]]
 id = "ecu-bsw-safety-q-0035"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the difference between a foreground and a background RAM test in AUTOSAR?"
 back = "A foreground test finishes in one call. A background test is cut into pieces that run over time."
@@ -62,7 +62,7 @@ back = "A foreground test finishes in one call. A background test is cut into pi
 [[item]]
 id = "ecu-bsw-safety-q-0036"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is special about the folder `neof_NeoSftyHw_GtmTestCen`?"
 back = "It contains small programs that run inside the timer module, beside the C code for the core."

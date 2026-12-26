@@ -13,7 +13,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_ErrMngtModlSw" }
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_ErrMngtModlHw" }
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_ProgFlowChk/neof_NeoSftyHw_ProgFlowChk.c", symbols: [NeoMoCPFC_Co_Set] }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

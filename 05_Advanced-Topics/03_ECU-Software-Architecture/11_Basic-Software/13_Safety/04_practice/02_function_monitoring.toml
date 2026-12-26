@@ -3,7 +3,7 @@ note = "ecu-bsw-safety-n-02-function-monitoring"
 [[item]]
 id = "ecu-bsw-safety-q-0008"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does a typical level-2 process do right after its first program-flow mark?"
 options = ["It compares stored variables with their complements", "It writes its result to the output stage", "It resets the state shared by all monitors", "It generates the call order of the task"]
@@ -13,7 +13,7 @@ explanation = "The frame is: enter, check own memory, work, store value and comp
 [[item]]
 id = "ecu-bsw-safety-q-0009"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does `NeoMo` have its own arithmetic library?"
 options = ["The compiler has no multiplication", "Level 1 may not use curves and maps", "AUTOSAR demands one for each package", "Level 2 must not share library faults"]
@@ -23,7 +23,7 @@ explanation = "Own code keeps the levels independent. The library also limits re
 [[item]]
 id = "ecu-bsw-safety-q-0010"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A 16-bit variable holds 1,370. Which value does its bit complement hold?"
 answer = 64165
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-bsw-safety-q-0011"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "One configuration in `NeoMoExe_Co` leads to several generated results. Name them and explain why the common source helps the integrator."
 model_answer = """
@@ -46,7 +46,7 @@ rubric = ["Dispatcher functions", "Expected program flow", "Component descriptio
 [[item]]
 id = "ecu-bsw-safety-q-0012"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the permissible value in function monitoring?"
 back = "The upper limit that the demand justifies. The actual value must stay below it."
@@ -54,7 +54,7 @@ back = "The upper limit that the demand justifies. The actual value must stay be
 [[item]]
 id = "ecu-bsw-safety-q-0013"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which fault does a complement variable reveal, and which fault does it not reveal?"
 back = "It reveals a memory cell that changed by accident. It does not reveal a wrong calculation."
@@ -62,7 +62,7 @@ back = "It reveals a memory cell that changed by accident. It does not reveal a 
 [[item]]
 id = "ecu-bsw-safety-q-0014"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which two branches meet in `NeoMoFTrqCmp_Eng`?"
 back = "The actual torque and the permissible torque."

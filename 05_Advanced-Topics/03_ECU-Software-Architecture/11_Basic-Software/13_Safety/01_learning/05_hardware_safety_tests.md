@@ -16,7 +16,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_HwLogicTest" }
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_CfgChk" }
     - { package: NeoSftyHw, path: "NeoConf/NeoSftyHw" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

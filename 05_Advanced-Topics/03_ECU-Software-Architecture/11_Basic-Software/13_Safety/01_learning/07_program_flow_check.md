@@ -13,7 +13,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_ProgFlowCen" }
     - { package: NeoMo, path: "NeoMo/NeoMoExe_Co" }
     - { package: NeoPartnMgr, path: "NeoPartnMgr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

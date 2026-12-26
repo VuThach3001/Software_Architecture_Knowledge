@@ -12,7 +12,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoConf/NeoSftyHw/neof_NeoSftyHw_MpuCntxtWrpr/neof_NeoSftyHw_MpuCntxtWrpr_ecucvalues.arxml" }
     - { package: NeoSftyHw, path: "_neoout/neof_NeoSftyHw_MpuCntxtWrpr_Wrappers.h" }
     - { package: NeoSftyHw, path: "_neoout/EcuM_Cfg_Startup.c" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

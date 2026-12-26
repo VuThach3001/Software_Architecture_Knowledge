@@ -3,7 +3,7 @@ note = "ecu-bsw-safety-n-07-program-flow-check"
 [[item]]
 id = "ecu-bsw-safety-q-0044"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Which error can a simple step counter not find?"
 options = ["A skipped step", "Two swapped steps", "A repeated step", "A missing last step"]
@@ -13,7 +13,7 @@ explanation = "The number of steps stays the same when two of them change places
 [[item]]
 id = "ecu-bsw-safety-q-0045"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What is the right order of the stages in the reference package?"
 options = ["Partition, task, controller", "Controller, partition, task", "Task, partition, controller", "Task, controller, partition"]
@@ -23,7 +23,7 @@ explanation = "ProgFlowChk works per task, ProgFlowPartn per partition, ProgFlow
 [[item]]
 id = "ecu-bsw-safety-q-0046"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Toy signature: new = (old × 3 + id) mod 256, start value 1. What is the result for the identifiers 5, 9, 2 in this order?"
 answer = 101
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-bsw-safety-q-0047"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why should an integrator not call a monitoring process by hand from another place?"
 model_answer = """
@@ -46,7 +46,7 @@ rubric = ["The process leaves marks", "Expected flow comes from the build", "An 
 [[item]]
 id = "ecu-bsw-safety-q-0048"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does a process mark its start and its end?"
 back = "A process that starts but never reaches its end then leaves an incomplete signature."
@@ -54,7 +54,7 @@ back = "A process that starts but never reaches its end then leaves an incomplet
 [[item]]
 id = "ecu-bsw-safety-q-0049"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What is the limit of a program-flow check inside the controller?"
 back = "It cannot judge a controller that stands still. That needs a watchdog with its own clock."
@@ -62,7 +62,7 @@ back = "It cannot judge a controller that stands still. That needs a watchdog wi
 [[item]]
 id = "ecu-bsw-safety-q-0050"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does a checkpoint graph tell you that a signature does not?"
 back = "Which step was wrong. A signature only says that something in the sequence was wrong."

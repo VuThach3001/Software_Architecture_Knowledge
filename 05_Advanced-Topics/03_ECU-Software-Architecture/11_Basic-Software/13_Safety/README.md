@@ -52,14 +52,14 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name):
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [Three-level monitoring in the package](01_learning/01_three_level_monitoring_in_the_package.md) · [practice](04_practice/01_three_level_monitoring_in_the_package.toml) | `01_learning/01_three_level_monitoring_in_the_package.md` | draft |
-| 02 | [Function monitoring](01_learning/02_function_monitoring.md) · [practice](04_practice/02_function_monitoring.toml) | `01_learning/02_function_monitoring.md` | draft |
-| 03 | [Controller monitoring](01_learning/03_controller_monitoring.md) · [practice](04_practice/03_controller_monitoring.toml) | `01_learning/03_controller_monitoring.md` | draft |
-| 04 | [Watchdog manager and interface](01_learning/04_watchdog_manager_and_interface.md) · [practice](04_practice/04_watchdog_manager_and_interface.toml) | `01_learning/04_watchdog_manager_and_interface.md` | draft |
-| 05 | [Hardware safety tests](01_learning/05_hardware_safety_tests.md) · [practice](04_practice/05_hardware_safety_tests.toml) | `01_learning/05_hardware_safety_tests.md` | draft |
-| 06 | [MPU context wrapper](01_learning/06_mpu_context_wrapper.md) · [practice](04_practice/06_mpu_context_wrapper.toml) | `01_learning/06_mpu_context_wrapper.md` | draft |
-| 07 | [Program-flow check](01_learning/07_program_flow_check.md) · [practice](04_practice/07_program_flow_check.toml) | `01_learning/07_program_flow_check.md` | draft |
-| 08 | [Shut-off paths](01_learning/08_shut_off_paths.md) · [practice](04_practice/08_shut_off_paths.toml) | `01_learning/08_shut_off_paths.md` | draft |
+| 01 | [Three-level monitoring in the package](01_learning/01_three_level_monitoring_in_the_package.md) · [practice](04_practice/01_three_level_monitoring_in_the_package.toml) | `01_learning/01_three_level_monitoring_in_the_package.md` | reviewed |
+| 02 | [Function monitoring](01_learning/02_function_monitoring.md) · [practice](04_practice/02_function_monitoring.toml) | `01_learning/02_function_monitoring.md` | reviewed |
+| 03 | [Controller monitoring](01_learning/03_controller_monitoring.md) · [practice](04_practice/03_controller_monitoring.toml) | `01_learning/03_controller_monitoring.md` | reviewed |
+| 04 | [Watchdog manager and interface](01_learning/04_watchdog_manager_and_interface.md) · [practice](04_practice/04_watchdog_manager_and_interface.toml) | `01_learning/04_watchdog_manager_and_interface.md` | reviewed |
+| 05 | [Hardware safety tests](01_learning/05_hardware_safety_tests.md) · [practice](04_practice/05_hardware_safety_tests.toml) | `01_learning/05_hardware_safety_tests.md` | reviewed |
+| 06 | [MPU context wrapper](01_learning/06_mpu_context_wrapper.md) · [practice](04_practice/06_mpu_context_wrapper.toml) | `01_learning/06_mpu_context_wrapper.md` | reviewed |
+| 07 | [Program-flow check](01_learning/07_program_flow_check.md) · [practice](04_practice/07_program_flow_check.toml) | `01_learning/07_program_flow_check.md` | reviewed |
+| 08 | [Shut-off paths](01_learning/08_shut_off_paths.md) · [practice](04_practice/08_shut_off_paths.toml) | `01_learning/08_shut_off_paths.md` | reviewed |
 
 ## In the Reference Package
 - `NeoMo` (function monitoring), `NeoWdgS`, `NeoWdgSApl`, `NeoSftyHw` (`neof_NeoSftyHw_*`: hardware tests, MPU context wrapper, program-flow checks, shut-off paths).

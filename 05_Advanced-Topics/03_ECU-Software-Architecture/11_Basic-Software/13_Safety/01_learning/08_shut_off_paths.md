@@ -12,7 +12,7 @@ sources:
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_ShtOffPahPwrStg" }
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_ShtOffPahDiag" }
     - { package: NeoSftyHw, path: "NeoSftyHw/neof_NeoSftyHw_ShtOffPahCfgGenr" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -3,7 +3,7 @@ note = "ecu-bsw-safety-n-04-watchdog-manager-and-interface"
 [[item]]
 id = "ecu-bsw-safety-q-0022"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "What does `neo_WdgSConfAdapt` produce?"
 options = ["C code that triggers the watchdogs", "Configuration values for other modules", "The service component of the manager", "The driver for a hardware watchdog"]
@@ -13,7 +13,7 @@ explanation = "Its five forwarders derive values for the manager, the interface,
 [[item]]
 id = "ecu-bsw-safety-q-0023"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which generated file lets an application component report a checkpoint through a port?"
 options = ["`WdgIf_Cfg.c`", "`WdgM_Cfg.c`", "`WdgM_Report.txt`", "`WdgM_Cfg_SWCD.arxml`"]
@@ -23,7 +23,7 @@ explanation = "The software component description contains the service component
 [[item]]
 id = "ecu-bsw-safety-q-0024"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Invented supervision: a 20 ms task, reference cycle 200 ms, minimum margin 1. What is the lowest accepted number of alive indications?"
 answer = 9
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-bsw-safety-q-0025"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "What does the watchdog interface do between manager and drivers?"
 options = ["It selects the driver by a device index", "It counts the alive indications", "It stores the supervision status", "It computes the reference cycle"]
@@ -43,7 +43,7 @@ explanation = "The interface offers one call for all devices and passes it to th
 [[item]]
 id = "ecu-bsw-safety-q-0026"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A task runs exactly on time but computes a wrong heater power. Explain which mechanism finds this and which does not."
 model_answer = """
@@ -56,7 +56,7 @@ rubric = ["Alive supervision only counts", "Time and order do not show a wrong v
 [[item]]
 id = "ecu-bsw-safety-q-0027"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Name the three questions that the watchdog manager can ask about checkpoints."
 back = "Alive: not too rarely and not too often? Deadline: inside the minimum and maximum time? Logical: in the right order?"
@@ -64,7 +64,7 @@ back = "Alive: not too rarely and not too often? Deadline: inside the minimum an
 [[item]]
 id = "ecu-bsw-safety-q-0028"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A value in the generated watchdog manager tables looks wrong. Where do you start?"
 back = "At the small adapter configuration in `NeoConf/NeoWdgS/neo_WdgSConfAdapt` and its report, because the manager's values are derived from it."
@@ -72,7 +72,7 @@ back = "At the small adapter configuration in `NeoConf/NeoWdgS/neo_WdgSConfAdapt
 [[item]]
 id = "ecu-bsw-safety-q-0029"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does a safety concept add a watchdog outside the controller?"
 back = "It has its own clock, so it still works when the whole controller stands still."

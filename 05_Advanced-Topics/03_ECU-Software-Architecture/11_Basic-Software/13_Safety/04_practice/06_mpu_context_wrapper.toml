@@ -3,7 +3,7 @@ note = "ecu-bsw-safety-n-06-mpu-context-wrapper"
 [[item]]
 id = "ecu-bsw-safety-q-0037"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "With whose protection settings does a function run when it is called through `CallTrustedFunction`?"
 options = ["Those of the calling task", "Those of the idle task", "Those of the state manager", "Those of the providing OS-application"]
@@ -13,7 +13,7 @@ explanation = "SWS_OS 8.4.4: the function runs with the protection settings of t
 [[item]]
 id = "ecu-bsw-safety-q-0038"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the wrapper look up its target in a table indexed by core?"
 options = ["A trusted function can only be called on the same core", "The MPU of core 0 protects all the other cores as well", "The CAN driver exists in one single version per core", "The compiler builds a separate image for every core"]
@@ -23,7 +23,7 @@ explanation = "SWS_OS 7.9.20 limits trusted function calls to the same core, so 
 [[item]]
 id = "ecu-bsw-safety-q-0039"
 type = "numeric"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Invented system: 40 wrapped init functions, 3 target partitions. How many trusted functions does the OS need with the design of the reference package?"
 answer = 3
@@ -33,7 +33,7 @@ abs_tolerance = 0
 [[item]]
 id = "ecu-bsw-safety-q-0040"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Follow a call of the wrapped `Can_Init` from the start-up code to the driver and back."
 model_answer = """
@@ -47,7 +47,7 @@ rubric = ["Same parameters as the plain function", "Target from core number", "P
 [[item]]
 id = "ecu-bsw-safety-q-0041"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Which data does one wrapper configuration entry contain?"
 back = "Target function name, header file, return type, arguments, and references to the target OS-applications."
@@ -55,7 +55,7 @@ back = "Target function name, header file, return type, arguments, and reference
 [[item]]
 id = "ecu-bsw-safety-q-0042"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "How is a wrapped function recognised in `_neoout/EcuM_Cfg_Startup.c`?"
 back = "Its name ends with `_neof_NeoSftyHw_MpuCntxtWrpr_Wrapped`."
@@ -63,7 +63,7 @@ back = "Its name ends with `_neof_NeoSftyHw_MpuCntxtWrpr_Wrapped`."
 [[item]]
 id = "ecu-bsw-safety-q-0043"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Why does the wrapper save the previous call data on the stack?"
 back = "A wrapped function may call another wrapped function. After the inner call the data of the outer call must be there again."

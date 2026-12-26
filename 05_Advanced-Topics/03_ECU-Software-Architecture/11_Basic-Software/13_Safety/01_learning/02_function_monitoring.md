@@ -13,7 +13,7 @@ sources:
     - { package: NeoMo, path: "NeoMo/NeoMo_Glbl" }
     - { package: NeoMo, path: "NeoMo/NeoMoExe_Co/neomoexe_co.neobam" }
     - { package: NeoMo, path: "NeoConf/NeoSftySrv/NeoMoExe_Co/neomoexe_co_ecucvalues.arxml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -14,7 +14,7 @@ sources:
     - { package: NeoWdgSApl, path: "NeoWdgSApl/neo_WdgDeadline" }
     - { package: NeoWdgSApl, path: "NeoWdgSApl/neo_WdgAlv" }
     - { package: NeoWdgS, path: "NeoWdgS/WdgM/WdgM_Cfg_SWCD_arxml.xpt" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
