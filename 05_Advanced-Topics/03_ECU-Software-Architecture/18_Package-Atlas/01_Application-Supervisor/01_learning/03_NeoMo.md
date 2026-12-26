@@ -13,7 +13,7 @@ sources:
     - { package: NeoMo, path: "NeoMo/NeoMo_Inst" }
     - { package: NeoMo, path: "NeoMo/NeoMoFSrv_Lib" }
     - { package: NeoConf, path: "NeoConf/NeoSftySrv/NeoMoExe_Co" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

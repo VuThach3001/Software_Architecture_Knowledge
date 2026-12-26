@@ -11,7 +11,7 @@ sources:
     - { package: NeoSysVar, path: "NeoSysVar/NeoSSwtS" }
     - { package: NeoSysVar, path: "NeoSysVar/NeoSSwtS_CbF" }
     - { package: NeoConf, path: "NeoConf/NeoSysVar/NeoSSwtS/neosswts_confdata.xml" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

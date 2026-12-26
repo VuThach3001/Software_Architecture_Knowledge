@@ -10,7 +10,7 @@ sources:
   code:
     - { package: NeoSIA, path: "NeoSIA" }
     - { package: NeoConf, path: "NeoConf/NeoSIA" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

@@ -9,7 +9,7 @@ sources:
     - { package: NeoHESrv, path: "NeoHESrv/NeoHESrv_MacroDef" }
     - { package: NeoHESrv, path: "NeoHESrv/NeoHESrv_RCVnsync" }
     - { package: NeoHESrv, path: "NeoHESrv/__NeoHESrv" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes

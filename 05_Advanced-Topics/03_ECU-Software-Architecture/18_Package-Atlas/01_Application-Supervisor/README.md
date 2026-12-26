@@ -23,11 +23,11 @@ Cornell notes in `01_learning/`, practice in `04_practice/` (same file name). Pl
 
 | # | Note | File | Status |
 |---|------|------|--------|
-| 01 | [NeoESC — engine-synchronous tasks and the sample time](01_learning/01_NeoESC.md) · [practice](04_practice/01_NeoESC.toml) | `01_learning/01_NeoESC.md` | draft |
-| 02 | [NeoHESrv — helpers for engines with several banks](01_learning/02_NeoHESrv.md) · [practice](04_practice/02_NeoHESrv.toml) | `01_learning/02_NeoHESrv.md` | draft |
-| 03 | [NeoMo — function monitoring, level 2 of the safety concept](01_learning/03_NeoMo.md) · [practice](04_practice/03_NeoMo.toml) | `01_learning/03_NeoMo.md` | draft |
-| 04 | [NeoSIA — immobiliser and access protection](01_learning/04_NeoSIA.md) · [practice](04_practice/04_NeoSIA.toml) | `01_learning/04_NeoSIA.md` | draft |
-| 05 | [NeoSysVar — software switches at run time](01_learning/05_NeoSysVar.md) · [practice](04_practice/05_NeoSysVar.toml) | `01_learning/05_NeoSysVar.md` | draft |
+| 01 | [NeoESC — engine-synchronous tasks and the sample time](01_learning/01_NeoESC.md) · [practice](04_practice/01_NeoESC.toml) | `01_learning/01_NeoESC.md` | reviewed |
+| 02 | [NeoHESrv — helpers for engines with several banks](01_learning/02_NeoHESrv.md) · [practice](04_practice/02_NeoHESrv.toml) | `01_learning/02_NeoHESrv.md` | reviewed |
+| 03 | [NeoMo — function monitoring, level 2 of the safety concept](01_learning/03_NeoMo.md) · [practice](04_practice/03_NeoMo.toml) | `01_learning/03_NeoMo.md` | reviewed |
+| 04 | [NeoSIA — immobiliser and access protection](01_learning/04_NeoSIA.md) · [practice](04_practice/04_NeoSIA.toml) | `01_learning/04_NeoSIA.md` | reviewed |
+| 05 | [NeoSysVar — software switches at run time](01_learning/05_NeoSysVar.md) · [practice](04_practice/05_NeoSysVar.toml) | `01_learning/05_NeoSysVar.md` | reviewed |
 
 ## In the Reference Package
 - Layer: application.

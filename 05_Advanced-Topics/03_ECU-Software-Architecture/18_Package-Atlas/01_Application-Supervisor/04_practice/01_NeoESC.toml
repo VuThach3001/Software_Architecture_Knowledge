@@ -3,7 +3,7 @@ note = "atlas-application-supervisor-n-01-neoesc"
 [[item]]
 id = "atlas-application-supervisor-q-0001"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The event from `NeoEpm` comes at the right angle, but the wrong synchronous task starts. Which folder of `NeoESC` do you open first?"
 options = ["`NeoESC_Stack`", "`NeoESC_TaskLink`", "`__NeoESC`", "None, the start is in `NeoOs`"]
@@ -13,7 +13,7 @@ explanation = "The task link starts the task that belongs to the event. The angl
 [[item]]
 id = "atlas-application-supervisor-q-0002"
 type = "mcq"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "The period of a time-based task changes. What has to be done so that its sample time is right again?"
 options = ["Edit the table in `neoesc_stack.c` by hand", "Change the calibration data of the filter", "Run the build, because the table is generated", "Add a second push at the end of the task"]
@@ -23,7 +23,7 @@ explanation = "The generator of `NeoESC_Stack` reads the OS configuration and wr
 [[item]]
 id = "atlas-application-supervisor-q-0003"
 type = "written"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "A colleague searches in `NeoEpm` for the call that starts a synchronous task and finds only a plain C function outside both packages. Explain what this function is and where the path continues."
 model_answer = "It is the adapter `NeoESC_Ladp` in `NeoConf/NeoConfAr`. It offers a plain C function to the position package and calls the task link of `NeoESC`. The task link starts the pre-task through a software interrupt. After that it raises a trigger, and the RTE connects the trigger to the runnables of the synchronous task."
@@ -32,7 +32,7 @@ rubric = ["The function belongs to the adapter in `NeoConf`", "The adapter calls
 [[item]]
 id = "atlas-application-supervisor-q-0004"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Two jobs of `NeoESC`"
 back = "Task link: turn an angle event into the start of the right synchronous task. Sample time: tell an application function how long ago its task ran."
@@ -40,7 +40,7 @@ back = "Task link: turn an angle event into the start of the right synchronous t
 [[item]]
 id = "atlas-application-supervisor-q-0005"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 2
 prompt = "Who calculates the engine position, and who starts the tasks?"
 back = "`NeoEpm` calculates the position, chooses the angle and announces the event. `NeoESC` starts the tasks."
@@ -48,7 +48,7 @@ back = "`NeoEpm` calculates the position, chooses the angle and announces the ev
 [[item]]
 id = "atlas-application-supervisor-q-0006"
 type = "card"
-status = "draft"
+status = "reviewed"
 part = 1
 prompt = "Why does an integrator in an engine-synchronous task need the sample time?"
 back = "The time between two runs changes with the engine speed. With a fixed value the integrator would run too fast or too slow."

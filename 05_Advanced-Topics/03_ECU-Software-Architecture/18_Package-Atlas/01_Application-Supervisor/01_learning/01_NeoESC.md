@@ -12,7 +12,7 @@ sources:
     - { package: NeoESC, path: "NeoESC/NeoESC_Stack" }
     - { package: NeoESC, path: "NeoESC/__NeoESC" }
     - { package: NeoConf, path: "NeoConf/NeoConfAr/NeoESC_Ladp" }
-status: draft
+status: reviewed
 ---
 
 # Cornell Notes
